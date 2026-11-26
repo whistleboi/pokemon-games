@@ -52,6 +52,36 @@
    596
   ]
  },
+ "107": {
+  "b2_id": 107,
+  "class": "LADY",
+  "levels": [
+   36
+  ],
+  "name": "Lady Isabel",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_lady.png",
+  "team": [
+   508
+  ]
+ },
+ "108": {
+  "b2_id": 108,
+  "class": "RICH_BOY",
+  "levels": [
+   36
+  ],
+  "name": "Rich Boy Manuel",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_rich_boy.png",
+  "team": [
+   510
+  ]
+ },
  "125": {
   "b2_id": 125,
   "class": "WORKER",
@@ -305,6 +335,121 @@
    613
   ]
  },
+ "265": {
+  "b2_id": 265,
+  "class": "ACE_TRAINER",
+  "levels": [
+   41
+  ],
+  "name": "Ace Trainer Olwen",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   633
+  ]
+ },
+ "266": {
+  "b2_id": 266,
+  "class": "ACE_TRAINER",
+  "levels": [
+   41
+  ],
+  "name": "Ace Trainer Clara",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   611
+  ]
+ },
+ "267": {
+  "b2_id": 267,
+  "class": "ACE_TRAINER",
+  "levels": [
+   40,
+   40
+  ],
+  "name": "Ace Trainer Dara",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   633,
+   621
+  ]
+ },
+ "270": {
+  "b2_id": 270,
+  "class": "ACE_TRAINER",
+  "levels": [
+   41
+  ],
+  "name": "Ace Trainer Webster",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   611
+  ]
+ },
+ "271": {
+  "b2_id": 271,
+  "class": "ACE_TRAINER",
+  "levels": [
+   40,
+   40
+  ],
+  "name": "Ace Trainer Jose",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   611,
+   611
+  ]
+ },
+ "272": {
+  "b2_id": 272,
+  "class": "ACE_TRAINER",
+  "levels": [
+   39,
+   39,
+   39
+  ],
+  "name": "Ace Trainer Tom",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   633,
+   611,
+   621
+  ]
+ },
+ "275": {
+  "b2_id": 275,
+  "class": "VETERAN",
+  "levels": [
+   40,
+   41
+  ],
+  "name": "Veteran Kim",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_veteran.png",
+  "team": [
+   611,
+   611
+  ]
+ },
  "66": {
   "b2_id": 66,
   "class": "RICH_BOY",
@@ -467,6 +612,40 @@
   "sprite": "b2_waiter.png",
   "team": [
    506
+  ]
+ },
+ "97": {
+  "b2_id": 97,
+  "class": "WAITER",
+  "levels": [
+   36,
+   36
+  ],
+  "name": "Waiter Bert",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_waiter.png",
+  "team": [
+   572,
+   608
+  ]
+ },
+ "98": {
+  "b2_id": 98,
+  "class": "WAITRESS",
+  "levels": [
+   36,
+   36
+  ],
+  "name": "Waitress Flo",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_waitress.png",
+  "team": [
+   572,
+   549
   ]
  }
 }

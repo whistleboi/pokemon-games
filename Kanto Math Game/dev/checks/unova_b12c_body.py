@@ -369,6 +369,40 @@ check(dt["exits"] == {"v": "PAST_ICIRRUS_CITY"} and {"grounds", "f1", "f2", "f3"
       "the tower's grounds and its seven floors")
 check(SP["PAST_ICIRRUS_CITY"].get("wild_tables") and SP["PAST_DRAGONSPIRAL_TOWER"].get("wild_tables"), "White's wild tables for both")
 
+print("24) Route 8, the Moor, Tubeline Bridge and Route 9, two years ago")
+ic, r8, mo, tl, r9, op = (tmaps[k] for k in ("PAST_ICIRRUS_CITY", "PAST_UNOVA_ROUTE_8", "PAST_MOOR_OF_ICIRRUS", "PAST_TUBELINE_BRIDGE",
+                                             "PAST_UNOVA_ROUTE_9", "PAST_OPELUCID_CITY"))
+check(ic["exits"].get(">") == "PAST_UNOVA_ROUTE_8" and set(r8["exits"].values()) == {"PAST_ICIRRUS_CITY", "PAST_MOOR_OF_ICIRRUS"}
+      and r8["rooms"]["gate"]["exits"].get(">") == "PAST_TUBELINE_BRIDGE" and set(tl["exits"].values()) == {"PAST_UNOVA_ROUTE_8", "PAST_UNOVA_ROUTE_9"}
+      and r9["rooms"]["gate_w"]["exits"].get("<") == "PAST_TUBELINE_BRIDGE" and r9["exits"].get(">") == "PAST_OPELUCID_CITY",
+      "Icirrus -> Route 8 (and the Moor) -> Tubeline Bridge -> Route 9 -> Opelucid")
+check({"mall", "stockroom", "gate_w"} <= set(r9["rooms"]) and r9["rooms"]["stockroom"].get("sign_events"),
+      "Shopping Mall Nine and its stockroom's appliances (Rotom's forms)")
+for k in ("PAST_UNOVA_ROUTE_8", "PAST_MOOR_OF_ICIRRUS", "PAST_UNOVA_ROUTE_9"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("25) Opelucid and Drayden, two years ago")
+check(op["rooms"]["gate_w"]["exits"].get("<") == "PAST_UNOVA_ROUTE_9" and {"gym", "center", "drayden", "drayden_2f", "house_w", "house_n"} <= set(op["rooms"]),
+      "Opelucid: the Gym, the Center, Drayden's house and the others")
+flags.pop("w1_ope_drayden_met", None); flags.pop("past_badge_legend", None); story.inventory.pop("TM044", None)
+st = town("PAST_OPELUCID_CITY", (21, 18), face=(0, -1))
+check(talk(st, "Gym guard"), "the guard: the Leader's at home")
+st = town("PAST_OPELUCID_CITY", (4, 6), "drayden", face=(0, -1))
+talk(st, "Drayden"); settle(200)
+check(flags.get("w1_ope_drayden_met"), "meeting Drayden at his house")
+st = town("PAST_OPELUCID_CITY", (21, 18), face=(0, -1))
+check(not talk(st, "Gym guard"), "the guard's gone: the Gym is open")
+st = town("PAST_OPELUCID_CITY", (27, 4), "gym", face=(0, -1))
+talk(st, "Drayden")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t == [(621, 46), (330, 46), (612, 48)], f"Drayden battles with Black 2's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("past_badge_legend") and story.inventory.get("TM044"), "the Legend Badge, a keepsake, and TM044 Dragon Tail")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
