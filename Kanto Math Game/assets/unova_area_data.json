@@ -2,6 +2,50 @@
   "UNOVA_OLD_ROD_POOL_PERCENTAGES": {"550": 40, "118": 30, "129": 30},
   "UNOVA_GOOD_ROD_POOL_PERCENTAGES": {"550": 35, "118": 25, "592": 25, "339": 15},
   "UNOVA_SUPER_ROD_POOL_PERCENTAGES": {"550": 25, "592": 25, "594": 15, "119": 15, "223": 10, "90": 10},
+  "PAST_TWIST_MOUNTAIN_NORTH_PERCENTAGES": {
+    "525": 43,
+    "533": 25,
+    "613": 17,
+    "527": 12,
+    "615": 2
+  },
+  "PAST_TWIST_MOUNTAIN_UPPER_PERCENTAGES": {
+    "525": 43,
+    "533": 25,
+    "613": 17,
+    "527": 12,
+    "615": 2
+  },
+  "PAST_TWIST_MOUNTAIN_PERCENTAGES": {
+    "525": 43,
+    "533": 25,
+    "613": 17,
+    "527": 12,
+    "615": 2
+  },
+  "PAST_CELESTIAL_TOWER_ROOF_PERCENTAGES": {
+    "607": 50,
+    "605": 50
+  },
+  "PAST_CELESTIAL_TOWER_4F_PERCENTAGES": {
+    "607": 70,
+    "605": 30
+  },
+  "PAST_CELESTIAL_TOWER_3F_PERCENTAGES": {
+    "607": 85,
+    "605": 15
+  },
+  "PAST_CELESTIAL_TOWER_2F_PERCENTAGES": {
+    "607": 100
+  },
+  "PAST_UNOVA_ROUTE_7_PERCENTAGES": {
+    "520": 22,
+    "585": 20,
+    "505": 20,
+    "523": 20,
+    "590": 10,
+    "613": 8
+  },
   "PAST_CHARGESTONE_CAVE_B2F_PERCENTAGES": {
     "595": 36,
     "599": 26,
@@ -15305,6 +15349,4299 @@
       }
     },
     "PAST_MISTRALTON_CITY": {"area_type": "town", "route_name": "Mistralton City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_UNOVA_ROUTE_7": {
+      "area_type": "wild_route",
+      "route_name": "Route 7 (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_UNOVA_ROUTE_7_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Youngster Mikey",
+          "class": "YOUNGSTER",
+          "sprite": "b2_youngster.png",
+          "team": [
+            557,
+            512
+          ],
+          "levels": [
+            30,
+            30
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 142
+        },
+        {
+          "name": "Backpacker Ruth",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_f.png",
+          "team": [
+            572
+          ],
+          "levels": [
+            31
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 155
+        },
+        {
+          "name": "Backpacker Terrance",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_m.png",
+          "team": [
+            514
+          ],
+          "levels": [
+            31
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 154
+        },
+        {
+          "name": "Pokemon Ranger Pedro",
+          "class": "RANGER",
+          "sprite": "ranger.png",
+          "team": [
+            577,
+            610
+          ],
+          "levels": [
+            31,
+            31
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 183
+        },
+        {
+          "name": "Pokemon Ranger Mary",
+          "class": "RANGER",
+          "sprite": "ranger.png",
+          "team": [
+            541,
+            516,
+            520
+          ],
+          "levels": [
+            30,
+            30,
+            30
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 187
+        },
+        {
+          "name": "Youngster Parker",
+          "class": "YOUNGSTER",
+          "sprite": "b2_youngster.png",
+          "team": [
+            536,
+            616,
+            545
+          ],
+          "levels": [
+            29,
+            29,
+            29
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 143
+        },
+        {
+          "name": "Harlequin Pat",
+          "class": "HARLEQUIN",
+          "sprite": "b2_harlequin.png",
+          "team": [
+            587,
+            561
+          ],
+          "levels": [
+            30,
+            30
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 503
+        },
+        {
+          "name": "Harlequin Ian",
+          "class": "HARLEQUIN",
+          "sprite": "b2_harlequin.png",
+          "team": [
+            602,
+            580,
+            520
+          ],
+          "levels": [
+            29,
+            29,
+            29
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 504
+        },
+        {
+          "name": "Ace Trainer Elmer",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            510,
+            528,
+            505
+          ],
+          "levels": [
+            32,
+            32,
+            32
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 607,
+          "battle_options": {
+            "double": true
+          }
+        },
+        {
+          "name": "Ace Trainer Elmer",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            510,
+            528,
+            505
+          ],
+          "levels": [
+            32,
+            32,
+            32
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 606,
+          "battle_options": {
+            "double": true
+          }
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "SPRING": {
+          "grass": [
+            [
+              520,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              585,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              505,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              523,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              520,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              523,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              505,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              590,
+              0,
+              5,
+              27,
+              27
+            ],
+            [
+              505,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              590,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              505,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              590,
+              0,
+              1,
+              29,
+              29
+            ]
+          ],
+          "dark": [
+            [
+              520,
+              0,
+              20,
+              30,
+              30
+            ],
+            [
+              585,
+              0,
+              20,
+              30,
+              30
+            ],
+            [
+              505,
+              0,
+              10,
+              31,
+              31
+            ],
+            [
+              523,
+              0,
+              10,
+              31,
+              31
+            ],
+            [
+              520,
+              0,
+              10,
+              32,
+              32
+            ],
+            [
+              523,
+              0,
+              10,
+              33,
+              33
+            ],
+            [
+              505,
+              0,
+              5,
+              32,
+              32
+            ],
+            [
+              590,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              505,
+              0,
+              4,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              4,
+              33,
+              33
+            ],
+            [
+              505,
+              0,
+              1,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              1,
+              33,
+              33
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              531,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              587,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              531,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              531,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              531,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              521,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              521,
+              0,
+              1,
+              29,
+              29
+            ]
+          ]
+        },
+        "SUMMER": {
+          "grass": [
+            [
+              520,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              585,
+              1,
+              20,
+              26,
+              26
+            ],
+            [
+              505,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              523,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              520,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              523,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              505,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              590,
+              0,
+              5,
+              27,
+              27
+            ],
+            [
+              505,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              590,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              505,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              590,
+              0,
+              1,
+              29,
+              29
+            ]
+          ],
+          "dark": [
+            [
+              520,
+              0,
+              20,
+              30,
+              30
+            ],
+            [
+              585,
+              1,
+              20,
+              30,
+              30
+            ],
+            [
+              505,
+              0,
+              10,
+              31,
+              31
+            ],
+            [
+              523,
+              0,
+              10,
+              31,
+              31
+            ],
+            [
+              520,
+              0,
+              10,
+              32,
+              32
+            ],
+            [
+              523,
+              0,
+              10,
+              33,
+              33
+            ],
+            [
+              505,
+              0,
+              5,
+              32,
+              32
+            ],
+            [
+              590,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              505,
+              0,
+              4,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              4,
+              33,
+              33
+            ],
+            [
+              505,
+              0,
+              1,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              1,
+              33,
+              33
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              531,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              587,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              531,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              531,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              531,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              521,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              521,
+              0,
+              1,
+              29,
+              29
+            ]
+          ]
+        },
+        "AUTUMN": {
+          "grass": [
+            [
+              520,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              585,
+              2,
+              20,
+              26,
+              26
+            ],
+            [
+              505,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              523,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              520,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              523,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              505,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              590,
+              0,
+              5,
+              27,
+              27
+            ],
+            [
+              505,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              590,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              505,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              590,
+              0,
+              1,
+              29,
+              29
+            ]
+          ],
+          "dark": [
+            [
+              520,
+              0,
+              20,
+              30,
+              30
+            ],
+            [
+              585,
+              2,
+              20,
+              30,
+              30
+            ],
+            [
+              505,
+              0,
+              10,
+              31,
+              31
+            ],
+            [
+              523,
+              0,
+              10,
+              31,
+              31
+            ],
+            [
+              520,
+              0,
+              10,
+              32,
+              32
+            ],
+            [
+              523,
+              0,
+              10,
+              33,
+              33
+            ],
+            [
+              505,
+              0,
+              5,
+              32,
+              32
+            ],
+            [
+              590,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              505,
+              0,
+              4,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              4,
+              33,
+              33
+            ],
+            [
+              505,
+              0,
+              1,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              1,
+              33,
+              33
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              531,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              587,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              531,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              531,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              531,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              521,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              521,
+              0,
+              1,
+              29,
+              29
+            ]
+          ]
+        },
+        "WINTER": {
+          "grass": [
+            [
+              613,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              585,
+              3,
+              20,
+              26,
+              26
+            ],
+            [
+              505,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              523,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              613,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              523,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              505,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              590,
+              0,
+              5,
+              27,
+              27
+            ],
+            [
+              505,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              590,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              505,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              590,
+              0,
+              1,
+              29,
+              29
+            ]
+          ],
+          "dark": [
+            [
+              613,
+              0,
+              20,
+              30,
+              30
+            ],
+            [
+              585,
+              3,
+              20,
+              30,
+              30
+            ],
+            [
+              505,
+              0,
+              10,
+              31,
+              31
+            ],
+            [
+              523,
+              0,
+              10,
+              31,
+              31
+            ],
+            [
+              613,
+              0,
+              10,
+              32,
+              32
+            ],
+            [
+              523,
+              0,
+              10,
+              33,
+              33
+            ],
+            [
+              505,
+              0,
+              5,
+              32,
+              32
+            ],
+            [
+              590,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              505,
+              0,
+              4,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              4,
+              33,
+              33
+            ],
+            [
+              505,
+              0,
+              1,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              1,
+              33,
+              33
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              531,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              587,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              531,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              531,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              531,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              531,
+              0,
+              1,
+              29,
+              29
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          26,
+          29
+        ]
+      }
+    },
+    "PAST_CELESTIAL_TOWER": {
+      "area_type": "dungeon",
+      "route_name": "Celestial Tower (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "indoor",
+      "wild_pool_percentages": "PAST_CELESTIAL_TOWER_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [],
+      "route_menu": []
+    },
+    "PAST_CELESTIAL_TOWER_2F": {
+      "area_type": "dungeon",
+      "route_name": "Celestial Tower (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "indoor",
+      "wild_pool_percentages": "PAST_CELESTIAL_TOWER_2F_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Pokéfan Georgia",
+          "class": "POK_FAN",
+          "sprite": "pok_fan.png",
+          "team": [
+            541
+          ],
+          "levels": [
+            31
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 139
+        },
+        {
+          "name": "Pokéfan Jude",
+          "class": "POK_FAN",
+          "sprite": "pok_fan.png",
+          "team": [
+            587,
+            507
+          ],
+          "levels": [
+            30,
+            30
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 138
+        },
+        {
+          "name": "Psychic Doreen",
+          "class": "PSYCHIC",
+          "sprite": "b2_psychic_f.png",
+          "team": [
+            605,
+            577,
+            561
+          ],
+          "levels": [
+            30,
+            30,
+            30
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 120
+        },
+        {
+          "name": "Lass Kara",
+          "class": "LASS",
+          "sprite": "b2_lass.png",
+          "team": [
+            585,
+            574
+          ],
+          "levels": [
+            30,
+            30
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 190
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              607,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              607,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              607,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              607,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              607,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              607,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              607,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              607,
+              0,
+              1,
+              29,
+              29
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          26,
+          29
+        ]
+      }
+    },
+    "PAST_CELESTIAL_TOWER_3F": {
+      "area_type": "dungeon",
+      "route_name": "Celestial Tower (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "indoor",
+      "wild_pool_percentages": "PAST_CELESTIAL_TOWER_3F_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Psychic Belle",
+          "class": "PSYCHIC",
+          "sprite": "b2_psychic_f.png",
+          "team": [
+            518
+          ],
+          "levels": [
+            32
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 263
+        },
+        {
+          "name": "Psychic Micki",
+          "class": "PSYCHIC",
+          "sprite": "b2_psychic_m.png",
+          "team": [
+            562,
+            622
+          ],
+          "levels": [
+            31,
+            31
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 118
+        },
+        {
+          "name": "Psychic Lin",
+          "class": "PSYCHIC",
+          "sprite": "b2_psychic_f.png",
+          "team": [
+            607,
+            528
+          ],
+          "levels": [
+            31,
+            31
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 121
+        },
+        {
+          "name": "Psychic Bryce",
+          "class": "PSYCHIC",
+          "sprite": "b2_psychic_m.png",
+          "team": [
+            578
+          ],
+          "levels": [
+            32
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 119
+        },
+        {
+          "name": "Nurse Sachiko",
+          "class": "NURSE",
+          "sprite": "b2_nurse.png",
+          "team": [
+            574,
+            594
+          ],
+          "levels": [
+            31,
+            31
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 152
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              607,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              607,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              607,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              607,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              607,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              605,
+              0,
+              10,
+              26,
+              26
+            ],
+            [
+              607,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              605,
+              0,
+              4,
+              27,
+              27
+            ],
+            [
+              607,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              605,
+              0,
+              1,
+              28,
+              28
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          26,
+          29
+        ]
+      }
+    },
+    "PAST_CELESTIAL_TOWER_4F": {
+      "area_type": "dungeon",
+      "route_name": "Celestial Tower (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "indoor",
+      "wild_pool_percentages": "PAST_CELESTIAL_TOWER_4F_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Ace Trainer Beckett",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            508
+          ],
+          "levels": [
+            33
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 269,
+          "movesets": {
+            "508": [
+              "ICE-FANG",
+              "THUNDER-FANG",
+              "FIRE-FANG",
+              "TAKE-DOWN"
+            ]
+          }
+        },
+        {
+          "name": "Ace Trainer Kassandra",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            528,
+            575
+          ],
+          "levels": [
+            32,
+            32
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 264
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              607,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              607,
+              0,
+              20,
+              27,
+              27
+            ],
+            [
+              607,
+              0,
+              10,
+              26,
+              26
+            ],
+            [
+              605,
+              0,
+              10,
+              26,
+              26
+            ],
+            [
+              607,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              605,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              607,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              605,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              605,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              607,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              605,
+              0,
+              1,
+              29,
+              29
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          26,
+          29
+        ]
+      }
+    },
+    "PAST_CELESTIAL_TOWER_ROOF": {
+      "area_type": "dungeon",
+      "route_name": "Celestial Tower (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "indoor",
+      "wild_pool_percentages": "PAST_CELESTIAL_TOWER_ROOF_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              607,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              605,
+              0,
+              20,
+              26,
+              26
+            ],
+            [
+              607,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              605,
+              0,
+              10,
+              27,
+              27
+            ],
+            [
+              607,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              605,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              605,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              607,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              605,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              607,
+              0,
+              1,
+              29,
+              29
+            ],
+            [
+              605,
+              0,
+              1,
+              29,
+              29
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          26,
+          29
+        ]
+      }
+    },
+    "PAST_TWIST_MOUNTAIN_ENTRANCE": {
+      "area_type": "wild_route",
+      "route_name": "Twist Mountain (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_TWIST_MOUNTAIN_ENTRANCE_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Hiker Terrell",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
+          "team": [
+            525,
+            533
+          ],
+          "levels": [
+            34,
+            34
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 243
+        }
+      ],
+      "route_menu": []
+    },
+    "PAST_TWIST_MOUNTAIN": {
+      "area_type": "dungeon",
+      "route_name": "Twist Mountain (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "cave",
+      "wild_pool_percentages": "PAST_TWIST_MOUNTAIN_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Worker Heath",
+          "class": "WORKER",
+          "sprite": "b2_worker.png",
+          "team": [
+            528
+          ],
+          "levels": [
+            35
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 124
+        },
+        {
+          "name": "Hiker Darrell",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
+          "team": [
+            527,
+            525,
+            533
+          ],
+          "levels": [
+            33,
+            33,
+            33
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 242
+        },
+        {
+          "name": "Battle Girl Sharon",
+          "class": "BATTLE_GIRL",
+          "sprite": "b2_battle_girl.png",
+          "team": [
+            538
+          ],
+          "levels": [
+            36
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 159
+        }
+      ],
+      "route_menu": [],
+      "backgrounds": {
+        "main": "twist_mountain.png",
+        "battle": "battle_twist_mountain.png"
+      },
+      "wild_tables": {
+        "SPRING": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "SUMMER": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              613,
+              0,
+              4,
+              28,
+              28
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              28,
+              28
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "AUTUMN": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "WINTER": {
+          "grass": [
+            [
+              613,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              20,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              613,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              615,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              30,
+              30
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          28,
+          31
+        ]
+      }
+    },
+    "PAST_TWIST_MOUNTAIN_MIDDLE": {
+      "area_type": "dungeon",
+      "route_name": "Twist Mountain (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "cave",
+      "wild_pool_percentages": "PAST_TWIST_MOUNTAIN_MIDDLE_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Ace Trainer Caroll",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            583,
+            575,
+            578
+          ],
+          "levels": [
+            35,
+            35,
+            35
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 518
+        },
+        {
+          "name": "Worker Brand",
+          "class": "WORKER",
+          "sprite": "b2_worker.png",
+          "team": [
+            525,
+            530
+          ],
+          "levels": [
+            34,
+            34
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 241
+        },
+        {
+          "name": "Doctor Hank",
+          "class": "DOCTOR",
+          "sprite": "b2_doctor.png",
+          "team": [
+            578,
+            518
+          ],
+          "levels": [
+            34,
+            34
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 151
+        }
+      ],
+      "route_menu": [],
+      "backgrounds": {
+        "main": "twist_mountain.png",
+        "battle": "battle_twist_mountain.png"
+      }
+    },
+    "PAST_TWIST_MOUNTAIN_UPPER": {
+      "area_type": "dungeon",
+      "route_name": "Twist Mountain (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "cave",
+      "wild_pool_percentages": "PAST_TWIST_MOUNTAIN_UPPER_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Worker Cairn",
+          "class": "WORKER",
+          "sprite": "b2_worker.png",
+          "team": [
+            530
+          ],
+          "levels": [
+            35
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 38
+        },
+        {
+          "name": "Worker Rob",
+          "class": "WORKER",
+          "sprite": "b2_worker.png",
+          "team": [
+            525,
+            525,
+            525
+          ],
+          "levels": [
+            33,
+            33,
+            33
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 122
+        },
+        {
+          "name": "Ace Trainer Jordan",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            552,
+            536,
+            600
+          ],
+          "levels": [
+            35,
+            35,
+            35
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 519
+        },
+        {
+          "name": "Hiker Neil",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
+          "team": [
+            527,
+            525
+          ],
+          "levels": [
+            34,
+            34
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 195
+        }
+      ],
+      "route_menu": [],
+      "backgrounds": {
+        "main": "twist_mountain.png",
+        "battle": "battle_twist_mountain.png"
+      },
+      "wild_tables": {
+        "SPRING": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "SUMMER": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              613,
+              0,
+              4,
+              28,
+              28
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              28,
+              28
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "AUTUMN": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "WINTER": {
+          "grass": [
+            [
+              613,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              20,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              613,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              615,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              30,
+              30
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          28,
+          31
+        ]
+      }
+    },
+    "PAST_TWIST_MOUNTAIN_NORTH": {
+      "area_type": "dungeon",
+      "route_name": "Twist Mountain (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "cave",
+      "wild_pool_percentages": "PAST_TWIST_MOUNTAIN_NORTH_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Worker Rich",
+          "class": "WORKER",
+          "sprite": "b2_worker.png",
+          "team": [
+            533,
+            525
+          ],
+          "levels": [
+            34,
+            34
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 123
+        },
+        {
+          "name": "Black Belt Teppei",
+          "class": "BLACK_BELT",
+          "sprite": "b2_black_belt.png",
+          "team": [
+            539
+          ],
+          "levels": [
+            36
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 110
+        }
+      ],
+      "route_menu": [],
+      "backgrounds": {
+        "main": "twist_mountain.png",
+        "battle": "battle_twist_mountain.png"
+      },
+      "wild_tables": {
+        "SPRING": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "SUMMER": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              613,
+              0,
+              4,
+              28,
+              28
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              28,
+              28
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "AUTUMN": {
+          "grass": [
+            [
+              525,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              533,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              5,
+              30,
+              30
+            ],
+            [
+              527,
+              0,
+              5,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              30,
+              30
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              31,
+              31
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        },
+        "WINTER": {
+          "grass": [
+            [
+              613,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              525,
+              0,
+              20,
+              29,
+              29
+            ],
+            [
+              533,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              613,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              525,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              613,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              5,
+              28,
+              28
+            ],
+            [
+              615,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              4,
+              29,
+              29
+            ],
+            [
+              615,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              527,
+              0,
+              1,
+              30,
+              30
+            ]
+          ],
+          "rustle": [
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              20,
+              28,
+              28
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              29,
+              29
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              10,
+              30,
+              30
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              5,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              4,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ],
+            [
+              529,
+              0,
+              1,
+              31,
+              31
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          28,
+          31
+        ]
+      }
+    },
     "CASTELIA_CITY": {
       "area_type": "town",
       "route_name": "Castelia City",

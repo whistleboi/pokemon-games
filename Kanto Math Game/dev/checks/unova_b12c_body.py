@@ -263,6 +263,7 @@ go(0, -1, 1, 120); settle(300)
 st = g.current_state
 check(getattr(st, "room", None) == "gym" and tuple(st.player) == (25, 37), f"the first cannon shoots you to the east platform ({getattr(st, 'player', None)})")
 flags.pop("past_badge_jet", None)
+flags["w1_ct_bell"] = True   # (part 9: Skyla is back at her Gym once the bell is rung with her)
 st = town("PAST_MISTRALTON_CITY", (15, 6), "gym", face=(0, -1))
 talk(st, "Skyla")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
@@ -272,6 +273,59 @@ if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleS
     win(cur)
 settle(300)
 check(flags.get("past_badge_jet"), "the Jet Badge, a keepsake")
+
+print("19) Route 7 and Celestial Tower, two years ago")
+r7, mi = tmaps["PAST_UNOVA_ROUTE_7"], tmaps["PAST_MISTRALTON_CITY"]
+check(mi["exits"].get("^") == "PAST_UNOVA_ROUTE_7" and set(r7["exits"].values()) == {"PAST_MISTRALTON_CITY", "PAST_TWIST_MOUNTAIN_ENTRANCE", "PAST_CELESTIAL_TOWER"}
+      and r7["edge_to"].get("20,63") == [52, 33] and mi["edge_to"].get("52,32") == [20, 62],
+      "Mistralton -> Route 7 -> Celestial Tower and Twist Mountain")
+trade = r7["rooms"]["house_w"]["people"]
+check(any(isinstance(c, dict) and (c.get("event") or {}).get("trade") == {"want": 525, "give": 587} for o in trade
+          for c in (o if isinstance(o, list) else [o])), "the west house's hiker: his Emolga for your Boldore, as BW")
+cts = [tmaps[k] for k in ("PAST_CELESTIAL_TOWER", "PAST_CELESTIAL_TOWER_2F", "PAST_CELESTIAL_TOWER_3F", "PAST_CELESTIAL_TOWER_4F",
+                          "PAST_CELESTIAL_TOWER_ROOF")]
+check(all(c["exits"] for c in cts) and cts[4]["exits"] == {"v": "PAST_CELESTIAL_TOWER_4F"} and "16,10" in cts[4].get("sign_events", {}),
+      "Celestial Tower: five floors up to the roof's bell")
+for k in ("PAST_UNOVA_ROUTE_7", "PAST_CELESTIAL_TOWER_2F", "PAST_CELESTIAL_TOWER_3F", "PAST_CELESTIAL_TOWER_4F"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    spots = set(tmaps[k].get("trainer_spots", []))
+    check(SP[k].get("wild_tables") and spots and spots <= pool, f"{k}: White's wild tables and trainers ({len(spots)})")
+
+print("20) Skyla on the tower's roof, and the bell")
+flags.pop("w1_ct_bell", None)
+gym_skyla = [c for c in mi["rooms"]["gym"]["people"][[i for i, o in enumerate(mi["rooms"]["gym"]["people"]) if isinstance(o, list)][0]]
+             if c.get("text") == "Skyla"][0]
+check("w1_ct_bell" in gym_skyla["condition"], "Skyla's Gym battle waits till the bell's been rung with her")
+st = town("PAST_CELESTIAL_TOWER_ROOF", (16, 15))
+check(talk(st, "Skyla"), "Skyla waits on the roof")
+ev = cts[4]["sign_events"]["16,10"]["event"]
+check(ev.get("flag") == "w1_ct_bell", "ringing the bell sends you back to her Gym")
+
+print("21) Twist Mountain, two years ago")
+tw = {z: tmaps[k] for z, k in ((198, "PAST_TWIST_MOUNTAIN_ENTRANCE"), (200, "PAST_TWIST_MOUNTAIN"), (199, "PAST_TWIST_MOUNTAIN_MIDDLE"),
+                               (201, "PAST_TWIST_MOUNTAIN_UPPER"), (202, "PAST_TWIST_MOUNTAIN_NORTH"))}
+check(tw[198]["gated_exits"].get("PAST_TWIST_MOUNTAIN") == ["past_badge_jet"] and tw[198]["edge_to"].get("12,10"),
+      "the mouth: in with the Jet Badge")
+pairs = 0
+bad = []
+for z, m in tw.items():
+    for tile, land in m.get("edge_to", {}).items():
+        x, y = (int(v) for v in tile.split(","))
+        ch = m["art"][y][x]
+        tgt = m["exits"].get(ch)
+        if not tgt or not tgt.startswith("PAST_TWIST"):
+            continue
+        far = tmaps[tgt]["art"]
+        pairs += 1
+        if far[land[1]][land[0]] in "c" or far[land[1]][land[0]] in "<>^vn":
+            bad.append((z, tile, tgt, land))
+check(pairs >= 40 and not bad, f"every passage comes out beside its own partner ({pairs} passages, bad {bad[:3]})")
+check({"side"} <= set(tw[202]["rooms"]) and {"side"} <= set(tw[199]["rooms"]), "the two side caves (TM093 Flash Cannon in one)")
+for z, m in tw.items():
+    k = {198: "PAST_TWIST_MOUNTAIN_ENTRANCE", 200: "PAST_TWIST_MOUNTAIN", 199: "PAST_TWIST_MOUNTAIN_MIDDLE",
+         201: "PAST_TWIST_MOUNTAIN_UPPER", 202: "PAST_TWIST_MOUNTAIN_NORTH"}[z]
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(set(m.get("trainer_spots", [])) == pool, f"{k}: White's trainers ({len(pool)})")
 
 for f_ in fails:
     print("  -", f_)
