@@ -204,6 +204,75 @@ if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleS
 settle(300)
 check(flags.get("past_badge_quake"), "the Quake Badge, a keepsake")
 
+print("15) the Cold Storage and Route 6, two years ago")
+cs, r6 = tmaps["PAST_COLD_STORAGE"], tmaps["PAST_UNOVA_ROUTE_6"]
+dr = tmaps["PAST_DRIFTVEIL_CITY"]
+check(dr["exits"].get("<") == "PAST_UNOVA_ROUTE_6" and dr["exits"].get("v") == "PAST_COLD_STORAGE"
+      and dr["edge_to"].get("0,21") == [62, 52] and dr["edge_to"].get("17,63") == [17, 1],
+      "Driftveil: west to Route 6, south to the Cold Storage")
+check(cs["exits"] == {"^": "PAST_DRIFTVEIL_CITY"} and cs["edge_to"].get("17,0") == [17, 62] and {"store", "inner"} <= set(cs["rooms"]),
+      "the Cold Storage: its yard, the warehouse and the container at the back")
+check(set(r6["exits"].values()) == {"PAST_CHARGESTONE_CAVE_ENTRANCE", "PAST_DRIFTVEIL_CITY"} and {"lab", "house"} <= set(r6["rooms"]),
+      "Route 6: Driftveil to Chargestone, the Season Research Lab and the rest house")
+for k, m in (("PAST_COLD_STORAGE", cs), ("PAST_UNOVA_ROUTE_6", r6)):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(m.get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+st = town("PAST_COLD_STORAGE", (20, 28), "store", face=(0, -1))
+talk(st, "Worker Patton")
+cur = until(("TrainerIntroState", "TrainerBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t == [(582, 24), (532, 24)], f"Worker Patton in the warehouse battles with White's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "BattleState"):
+    win(cur)
+settle(300)
+
+print("16) the lab's Deerling, in every season")
+import datetime, types
+from src.world import unova_story, seasons
+ev = r6["rooms"]["lab"]["people"]
+ev = next(c["event"] for o in ev for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict) and c.get("text") == "Scientist with the notes")
+keep_team, keep_today = list(story.player_team), seasons._today
+got = []
+try:
+    story.player_team[:] = [types.SimpleNamespace(id=585, display_name="Deerling")]
+    for k in ("w1_lab_deerling", "w1_lab_deerling_seen"):
+        flags.pop(k, None)
+    story.inventory.pop("LEAF_STONE", None)
+    for month in (1, 1, 2, 3, 4):
+        seasons._today = lambda m=month: datetime.date(2026, m, 1)
+        unova_story.event(types.SimpleNamespace(game=g), ev, [], got.append)
+finally:
+    story.player_team[:] = keep_team
+    seasons._today = keep_today
+check(flags.get("w1_lab_deerling") and story.inventory.get("LEAF_STONE") == 1 and "already" in " ".join(got[1]),
+      "show a Deerling in all four coats (once a season) for a Leaf Stone")
+
+print("17) Chargestone Cave and Mistralton, two years ago")
+ce, c1, c2, c3, mi = (tmaps[k] for k in ("PAST_CHARGESTONE_CAVE_ENTRANCE", "PAST_CHARGESTONE_CAVE", "PAST_CHARGESTONE_CAVE_B1F",
+                                         "PAST_CHARGESTONE_CAVE_B2F", "PAST_MISTRALTON_CITY"))
+check(set(ce["exits"].values()) == {"PAST_UNOVA_ROUTE_6", "PAST_CHARGESTONE_CAVE"} and c1["exits"].get("^") == "PAST_MISTRALTON_CITY"
+      and c2["exits"].get("v") == "PAST_CHARGESTONE_CAVE_B2F" and mi["exits"].get("v") == "PAST_CHARGESTONE_CAVE",
+      "Route 6 -> Chargestone's three floors -> Mistralton")
+check([len(m.get("stones", [])) for m in (c1, c2, c3)] == [10, 5, 6] and c1.get("stone_model"), "the floating stones you push, as Black 2's")
+check({"gym", "center", "house_kids", "cargo", "house_tm"} <= set(mi["rooms"]), "Mistralton: Skyla's Gym, the Center, the cargo service, houses")
+
+print("18) Skyla's cannons and the Jet Badge")
+st = town("PAST_MISTRALTON_CITY", (14, 32), "gym", face=(0, -1))
+st.player = (14, 32); st.facing = (0, -1)
+go(0, -1, 1, 120); settle(300)
+st = g.current_state
+check(getattr(st, "room", None) == "gym" and tuple(st.player) == (25, 37), f"the first cannon shoots you to the east platform ({getattr(st, 'player', None)})")
+flags.pop("past_badge_jet", None)
+st = town("PAST_MISTRALTON_CITY", (15, 6), "gym", face=(0, -1))
+talk(st, "Skyla")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t == [(528, 37), (227, 37), (581, 39)], f"Skyla battles with Black 2's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("past_badge_jet"), "the Jet Badge, a keepsake")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

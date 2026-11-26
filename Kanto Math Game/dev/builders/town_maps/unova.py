@@ -4529,14 +4529,17 @@ for _k, _t in (("hall_w", _RC_HALL), ("hall_e", _RC_HALL), ("east", _RC_HALL), (
 # visited_MISTRALTON_CITY (batch 6b).
 
 
+_OBJ_TAG = "b2"   # (the models' key prefix in the geo: "w1" while _past builds a place from Pokemon White)
+
+
 def _stones(m, z):
     """Chargestone's floating stones (Black 2's model 110 on each floor, the middle of a 3 x 3 block of rock in the file's
     walk grid): out of the map's own models and onto the map as stones you push (Jordan 11-24: as Black 2, each slides till
     it stops, where it ends kept; main 30e27d4a "stones")."""
     objs = m["roofs"].get("_objects") or []
-    m["stones"] = [[int(o["at"][0]), int(o["at"][1])] for o in objs if o["k"] == "b2:%d_110_0" % z]
-    m["stone_model"] = "b2:%d_110_0" % z
-    m["roofs"]["_objects"] = [o for o in objs if o["k"] != "b2:%d_110_0" % z]
+    m["stones"] = [[int(o["at"][0]), int(o["at"][1])] for o in objs if o["k"] == (_OBJ_TAG + ":%d_110_0") % z]
+    m["stone_model"] = (_OBJ_TAG + ":%d_110_0") % z
+    m["roofs"]["_objects"] = [o for o in objs if o["k"] != (_OBJ_TAG + ":%d_110_0") % z]
 
 
 # ---------------------------------------------------------------------------------------------------------------- Route 6
@@ -8465,13 +8468,13 @@ OUTSIDE_W1 = {390: 389, 391: -1, 392: 389, 393: -1, 394: 389, 395: -1, 396: 389}
 
 def _past(build):
     """build() with Pokemon White's layout and doors in place of Black 2's (the helpers read the module's GEO / OUTSIDE)."""
-    global GEO, OUTSIDE
-    keep = GEO, OUTSIDE
-    GEO, OUTSIDE = GEO_W1, OUTSIDE_W1
+    global GEO, OUTSIDE, _OBJ_TAG
+    keep = GEO, OUTSIDE, _OBJ_TAG
+    GEO, OUTSIDE, _OBJ_TAG = GEO_W1, OUTSIDE_W1, "w1"
     try:
         return build()
     finally:
-        GEO, OUTSIDE = keep
+        GEO, OUTSIDE, _OBJ_TAG = keep
 
 
 PAST_BACK = {"text": "Professor Juniper", "action": "EVENT", "event": {
@@ -9392,6 +9395,251 @@ def _past_drift():
 
 PAST_D = _past(_past_drift)
 
+
+
+# ---- 12c, part 8 (11-25): two years ago, south of Driftveil the Cold Storage (191 the yard, 192 the warehouse, 193 the
+# container at its back: White's own; the Plasma raid is story for a later part, so only the workers and the items are
+# here) and west of it Route 6 (331, the Season Research Lab 332 - show the scientist a Deerling in each season's coat
+# for a Leaf Stone, as Black and White - and the rest house 336); Chargestone Cave (194-197: Black 2's grids, so its
+# stones push the same way) and Mistralton City (107: White's own, 108 Skyla's Gym - White's cannons, as pads that shoot
+# you from platform to platform; Black 2's team for Skyla; the Jet Badge a keepsake; 109 the Center, 110-112 houses).
+# Route 7, Mistralton Cave and the airport's cargo run wait for a later part.
+OUTSIDE_W1.update({192: 191, 193: 191, 332: 331, 336: 331, 108: 107, 109: 107, 110: 107, 111: 107, 112: 107})
+
+
+def _past_storm():
+    out = {}
+    inner = room(193, {15: _pball("Poke Ball in the container", "NEVER_MELT_ICE", "cs_nevermeltice", "a NeverMeltIce")},
+                 {}, None, stairs={192: ("v", "ROOM:store")})
+    inner["title"] = "Cold Storage (the container)"
+    store = room(192, {
+        3: _say("Worker by the containers", "When you walk through the containers, some places are frozen, so you go sliding "
+                "around!"),
+        **{n: {"text": name, "action": "EVENT", "condition": ["not:w1_cs_" + flag], "event": {
+                "lines": [line], "battle": _w1(tid), "flag": "w1_cs_" + flag}}
+           for n, tid, name, flag, line in (
+               (2, 76, "Worker Patton", "patton", "Hey! No slacking off in the Cold Storage! Let's battle to warm up!"),
+               (6, 72, "Worker Victor", "victor", "Brr! A battle's the best way to keep warm in here!"),
+               (7, 73, "Worker Filipe", "filipe", "My Pokemon and I work in the cold every day. We're tough!"),
+               (8, 74, "Worker Glenn", "glenn", "You came all the way in here? Then let's battle!"),
+               (9, 75, "Worker Ryan", "ryan", "Careful on the ice! And careful of my Pokemon!"))},
+        4: _pball("Poke Ball by the north wall", "HYPER_POTION", "cs_hyper_potion", "a Hyper Potion"),
+        5: _pball("Poke Ball by the south door", "ICE_HEAL", "cs_ice_heal", "an Ice Heal"),
+        10: _pball("Poke Ball between the containers", "TM188", "cs_tm188", "TM188 Scald"),
+        11: _pball("Poke Ball in the west aisle", "NET_BALL", "cs_net_ball", "a Net Ball")},
+        {}, (4, 24), stairs={193: ("^", "ROOM:inner")})
+    store["title"] = "Cold Storage"
+    cs = route(191, {
+        1: _say("Worker by the gap", "You want to know about this place? This is the Cold Storage. Inside, there are Workers with "
+                "their Pokemon!"),
+        2: _say("Worker by the fence", "You can get to the Cold Storage through the gap between the fence and the container over "
+                "there."),
+        3: _say("Ace Trainer by the crates", "For a few loads, send it by Pokemon. For a lot of loads, send it by ship. Use the best "
+                "method for your needs!"),
+        4: _pball("Poke Ball by the west fence", "HEART_SCALE", "cs_heart_scale", "a Heart Scale"),
+        5: _pball("Poke Ball by the warehouse", "ETHER", "cs_ether", "an Ether"),
+        6: _pball("Poke Ball in the east yard", "PROTEIN", "cs_protein", "a Protein")},
+        {}, exits={"^": ("PAST_DRIFTVEIL_CITY", [(x, 0) for x in range(15, 20)])},
+        trainers={8: "Youngster Albert", 9: "Worker Eddie", 10: "Youngster Kenneth"},
+        hidden={"42,21": "DIVE_BALL", "42,8": "HYPER_POTION", "16,15": "PP_UP"},
+        rooms={"store": store, "inner": inner}, inside={"4,24": "store"}, title="Cold Storage (two years ago)")
+    _doors(cs, cs["inside"])
+    cs["edge_to"] = {"%d,0" % x: [x, 62] for x in range(15, 20)}
+    out["cs"] = cs
+
+    lab = room(332, {
+        0: _say("Scientist by the door", "This is the Season Research Lab. Twist Mountain, just beyond Mistralton, has snow, "
+                "depending on the season."),
+        1: _say("Scientist by the cases", "Some Pokemon change their appearance depending on the season. Could that also be "
+                "considered a type of evolution?"),
+        2: {"text": "Scientist with the notes", "action": "EVENT", "event": {
+            "world": "unova_story", "deerling_seasons": {
+                "flag": "w1_lab_deerling", "seen": "w1_lab_deerling_seen", "gift": {"LEAF_STONE": 1},
+                "ask": ["We research changes in nature that occur due to the seasons. Consider Deerling, which lives in this "
+                        "forest: its appearance is said to change according to the season.",
+                        "We're very busy, and we haven't had a chance to catch many Deerling to study. Please capture a "
+                        "Deerling and show it to me, in each season's Form!"],
+                "thanks": ["{form}! Thank you so much! I want to go catch my own Deerling right away!"],
+                "again": ["We've already seen {form}. Please come back in another season with your Deerling!"],
+                "all": ["Oh! It's you! Thanks to you, we've seen all of the Forms of Deerling. Now we can thoroughly study the "
+                        "relationship between Pokemon, seasons and climate.", "Thank you very much. It isn't much, but please "
+                        "accept this."],
+                "done": ["Thanks to you, our research into the seasons is going splendidly!"]}}},
+        6: _say("Scientist at the glass", "The temperature and humidity inside the case next to me are controlled by a machine."),
+        3: _say("Deerling", "Droon..."), 4: _say("Deerling ", "Dreee! Dree dree!"), 5: _say("Deerling  ", "Dreen! Droooon!"),
+        7: _say("Deerling   ", "Dreee!")}, {}, (39, 17))
+    lab["title"] = "Season Research Lab"
+    rest = room(336, {2: {"text": "Woman by the table", "action": "EVENT", "event": {"heal": True, "lines": [
+        "Oh, dear! Your Pokemon... Somehow, they don't seem well. You should rest here for a little while.", "...",
+        "What's this? Your Pokemon seem to be full of energy!"]}}}, {}, (20, 9))
+    rest["title"] = "Rest House"
+    r6 = route(331, {
+        0: _say("Hiker on the path", "Chargestone Cave seems like a complicated maze, but actually it's a straight road."),
+        1: _say("Girl by the river", "Pokemon with Dry Skin love Water-type moves and rainy weather. I'm talking about the Ability "
+                "of these Pokemon, of course."),
+        9: _say("Old man by the trees", "Here on Route 6, there's a place called Mistralton Cave. Deep in that cave, they say, you "
+                "can find an amazing Pokemon called Cobalion, who protected Pokemon from a sea of fire in ancient Unova.",
+                "I've heard that there are also Pokemon that should be called Cobalion's allies."),
+        10: _pball("Poke Ball by the west bridge", "LEAF_STONE", "r6_leaf_stone", "a Leaf Stone"),
+        11: _pball("Poke Ball by the cave river", "SILK_SCARF", "r6_silk_scarf", "a Silk Scarf"),
+        12: _pball("Poke Ball north of the lab", "HYPER_POTION", "r6_hyper_potion", "a Hyper Potion"),
+        13: _pball("Poke Ball in the south woods", "TM083", "r6_tm083", "TM083 Poison Jab"),
+        14: _pball("Poke Ball by the lab's fence", "ELIXIR", "r6_elixir", "an Elixir")},
+        {}, exits={"^": ("PAST_CHARGESTONE_CAVE_ENTRANCE", [(x, 0) for x in list(range(4, 12)) + list(range(16, 22))]),
+                   ">": ("PAST_DRIFTVEIL_CITY", [(63, y) for y in range(50, 56)])},
+        trainers={2: "Pokemon Ranger Shanti", 3: "Scientist Ron", 4: "Pokemon Ranger Richard", 5: "Parasol Lady Tihana",
+                  6: "Parasol Lady Nicole", 7: "Scientist William", 8: "Scientist Maria"},
+        hidden={"32,10": "TINY_MUSHROOM", "35,10": "BIG_MUSHROOM", "54,9": "TINY_MUSHROOM"},
+        rooms={"lab": lab, "house": rest}, inside={"39,17": "lab", "20,9": "house"}, title="Route 6 (two years ago)")
+    _doors(r6, r6["inside"])
+    _wall(r6, 0, 32, 31, 63)
+    r6["edge_to"] = dict({"%d,0" % x: [min(max(x, 6), 8), 30] for x in range(4, 12)},
+                         **{"%d,0" % x: [min(max(x, 16), 18), 30] for x in range(16, 22)},
+                         **{"63,%d" % y: [1, min(max(y - 31, 19), 23)] for y in range(50, 56)})
+    out["r6"] = r6
+
+    ce = route(194, {}, {}, exits={"v": ("PAST_UNOVA_ROUTE_6", [(x, 31) for x in (6, 7, 8, 16, 17, 18)]),
+                                   "^": ("PAST_CHARGESTONE_CAVE", [(11, 19)])}, title="Chargestone Cave (two years ago)")
+    ce["edge_to"] = {"%d,31" % x: [x, 1] for x in (6, 7, 8, 16, 17, 18)}
+    out["ce"] = ce
+    c1 = route(195, {
+        1: _say("Professor Juniper", "Professor Juniper: {player_name}! Are you working on your Pokedex? Keep encountering lots "
+                "of Pokemon, so you can keep filling in those pages!"),
+        6: _pball("Poke Ball in the north room", "HEAL_BALL", "cc_heal_ball", "a Heal Ball"),
+        7: _pball("Poke Ball by the first stones", "REVIVE", "cc_revive", "a Revive"),
+        8: _pball("Poke Ball in the south-east", "IRON", "cc_iron", "an Iron"),
+        9: _pball("Poke Ball by the east wall", "MAGNET", "cc_magnet", "a Magnet"),
+        15: _pball("Poke Ball by the west wall", "PARALYZE_HEAL", "cc_paralyze_heal", "a Paralyze Heal"),
+        16: _pball("Poke Ball past the bridge", "HYPER_POTION", "cc_hyper_potion", "a Hyper Potion")},
+        {}, exits={"v": ("PAST_CHARGESTONE_CAVE_ENTRANCE", [(5, 60)]), "^": ("PAST_MISTRALTON_CITY", [(73, 5)]),
+                   "<": ("PAST_CHARGESTONE_CAVE_B1F", [(53, 5), (20, 42), (64, 50)])},
+        trainers={10: "Scientist Ronald", 11: "Ace Trainer Jared", 12: "Scientist Naoko", 13: "Ace Trainer Corky",
+                  14: "Hiker Hardy", 17: "Scientist Orville"},
+        hidden={"25,54": "HP_UP", "40,11": "MAX_POTION", "28,10": "ELIXIR"},
+        extra_people=[(7, 45, _say("Bianca", "Bianca: I plan on staying here and catching Pokemon! Traveling is about encounters, "
+                                   "you know!"))],   # (the file stands her on the Professor's tile: she steps aside)
+        title="Chargestone Cave (two years ago)")
+    c2 = route(196, {2: _pball("Poke Ball by the blue rocks", "THUNDER_STONE", "cc_thunder_stone", "a Thunder Stone"),
+                     9: _pball("Poke Ball on the east ledge", "TIMER_BALL", "cc_timer_ball", "a Timer Ball")},
+               {}, exits={"^": ("PAST_CHARGESTONE_CAVE", [(39, 5), (9, 42), (47, 50)]), "v": ("PAST_CHARGESTONE_CAVE_B2F", [(27, 8)])},
+               trainers={8: "Doctor Wayne"}, hidden={"56,42": "REVIVE", "31,44": "PARALYZE_HEAL"},
+               title="Chargestone Cave (two years ago)")
+    c3 = route(197, {0: _pball("Poke Ball in the north", "BRIGHT_POWDER", "cc_bright_powder", "a BrightPowder"),
+                     3: _pball("Poke Ball on the lower level", "RARE_CANDY", "cc_rare_candy", "a Rare Candy"),
+                     4: _pball("Poke Ball by the west wall", "HYPER_POTION", "cc_hyper_potion_b2", "a Hyper Potion")},
+               {}, exits={"^": ("PAST_CHARGESTONE_CAVE_B1F", [(9, 7)])},
+               trainers={1: "Ace Trainer Stella", 2: "Ace Trainer Allison"}, hidden={"10,33": "STAR_PIECE", "25,30": "PARALYZE_HEAL"},
+               title="Chargestone Cave (two years ago)")
+    for m, b2 in ((c1, CHARGE_1F), (c2, CHARGE_B1F), (c3, CHARGE_B2F)):   # (White's stones stand where Black 2's do, the same
+        m["stones"] = [list(p) for p in b2["stones"]]                         #  model: White's file has no picture of its own
+        m["stone_model"] = b2["stone_model"]                                  #  for it, so Black 2's is used)
+    out["c1"], out["c2"], out["c3"] = c1, c2, c3
+
+    # Skyla's Gym: White's cannons shoot you platform to platform (the entrance, then east, the middle, the west, the north)
+    # to Skyla at the top; a cannon by her sends you back down to the door.
+    pads = [((14, 31), (25, 37)), ((28, 38), (27, 30)), ((13, 22), (10, 29)), ((2, 24), (28, 13)), ((28, 11), (7, 13)),
+            ((17, 15), (14, 8)), ((7, 4), (12, 7)), ((11, 1), (15, 37))]
+    shots = [{"trigger": {"zone": [a[0], a[1], a[0], a[1]]}, "cast": [], "room": ["gym", b[0], b[1]],
+              "call": ["You climb into the cannon... BOOM! You're shot across the Gym!"]} for a, b in pads]
+    gym = room(108, {
+        0: _say("Gym guide", "Skyla's Gym is full of cannons! Step into one and you'll be shot to the next platform. Flying-types "
+                "are weak to Electric, Ice and Rock moves!"),
+        **{n: {"text": name, "action": "EVENT", "condition": ["not:w1_gym_" + flag], "event": {
+                "lines": [line], "battle": _w1(tid), "flag": "w1_gym_" + flag}}
+           for n, tid, name, flag, line in (
+               (2, 70, "Pilot Ted", "ted", "Ready for takeoff? Let's battle!"),
+               (3, 71, "Pilot Chase", "chase", "The cannons are a rush, aren't they? So is battling!"),
+               (4, 125, "Worker Cliff", "cliff", "I keep these cannons working! Now let's see how you work!"),
+               (5, 127, "Worker Brady", "brady", "You landed right in front of me! Battle!"),
+               (6, 128, "Worker Arnold", "arnold", "This platform's a long way up. Think you can get past me?"))},
+        1: [{"text": "Skyla", "action": "EVENT", "condition": ["not:past_badge_jet"], "event": {
+                "lines": ["Skyla: Welcome to the Mistralton Gym! I'm Skyla, the Gym Leader. Let's see how high your "
+                          "Pokemon can fly!"],
+                "battle": {"name": "Skyla", "class": "GYM_LEADER", "sprite": "b2_skyla.png", "team": [528, 227, 581],
+                           "levels": [37, 37, 39], "rewards": {"balls": 4},
+                           "dialogue": {"player_won": ["Skyla: You're a fantastic Trainer! Here, the Jet Badge!"]}},
+                "flag": "past_badge_jet"}},
+            _say("Skyla ", "Skyla: That Jet Badge is proof you soared higher than me. Keep flying!",
+                 condition=["past_badge_jet"])]},
+        {}, (14, 12), scenes=shots)
+    gym["title"] = "Mistralton Gym"
+    rooms = {
+        "gym": gym,
+        "center": _past_center(109, (44, 48), 0, {
+            4: {"text": "Shop", "action": "SHOP"},
+            2: _say("Woman in the Center", "When a Pokemon learns Hidden Power, somehow I can tell what type that move will be!"),
+            3: _say("Pilot in the Center", "The Entree and Pass Power... What in the world is the Entralink?")}),
+        "house_kids": room(110, {
+            0: _say("Boy by the table", "Cannons! Cannons! Skyla's Gym is full of cannons!"),
+            1: [_say("Runway kid", "If you have a Gym Badge from Mistralton, I'll tell you something cool!",
+                     condition=["not:past_badge_jet"]),
+                {"text": "Runway kid ", "action": "EVENT", "condition": ["past_badge_jet"], "event": {
+                    "lines": ["Wow! A Jet Badge! You won against Skyla! OK, I'll tell you something cool!",
+                              "We left our treasure at the edge of the runway!"],
+                    "flag": "w1_runway_secret", "done": ["Please use our Technical Machine with extra care!"]}}]},
+            {}, (40, 39)),
+        "cargo": room(111, {
+            0: _say("Worker by the counter", "When you use Fly, you can return to a Pokemon Center you've already visited. But if "
+                    "Pokemon don't know their destinations, they cannot fly there!"),
+            1: _say("Minccino", "Chulululuwa!"),
+            2: _say("Mechanic", "Because I know a lot about planes, I can maintain them! Because I know a lot about Pokemon, I can "
+                    "be strong!"),
+            3: _say("Worker by the window", "For the places that I cannot reach, I ask Flying- or Psychic-type Pokemon for help."),
+            4: _say("Cargo clerk", "Hello! Deliver a lot of cargo quickly! This is Mistralton Cargo Service."),
+            6: _say("Pilot by the tower", "Because of this control tower, planes can fly safely in the sky where there are no roads. "
+                    "If Trainers lead Pokemon correctly, Pokemon will feel safe and fight well."),
+            7: _say("Girl by the plane", "My dream was to become a Pilot and fly away, far away... I still have that dream in my "
+                    "heart.")}, {}, (28, 39)),
+        "house_tm": room(112, {
+            0: _say("Woman in the house", "Our family is very fussy about Pokemon moves."),
+            1: _say("Girl in the house", "Trading Sweet Hearts is one way to get Heart Scales. A lady in Driftveil City gives them "
+                    "out, too."),
+            2: {"text": "Move Reminder", "action": "EVENT", "event": {"lines": ["I'm the Move Reminder!"],
+                                                                      "quips": "move_reminder"}},
+            3: {"text": "Move Deleter", "action": "EVENT", "event": {"lines": ["I'm the Move Deleter!"],
+                                                                     "quips": "move_deleter"}}}, {}, (54, 51)),
+    }
+    mist = town(107, {
+        0: _say("Boy by the hangar", "Skyla's grandfather was a legendary Pilot. Skyla is our city's Gym Leader. She's a really "
+                "nice person!"),
+        1: _say("Man by the runway", "Planes! Their shapes! They are perfectly designed to fly! There is no excess in the "
+                "mechanics for flying!"),
+        2: _say("Pilot by the runway", "The only planes that fly out of Mistralton Airport are cargo planes. If Trainers want to "
+                "fly, they can go with a Pokemon that knows Fly."),
+        3: _say("Worker by the strip", "It's dangerous to play in a landing strip, but you should be OK on ours. We only have one "
+                "cargo flight a day."),
+        4: _say("Woman by the Center", "I hear many people have had their Pokemon stolen by Team Plasma..."),
+        5: _say("Pokemon Ranger", "Pokemon and people worked together to open up desolate land and make a place where everyone "
+                "could live."),
+        11: _say("Pilot by the Gym", "Skyla completed her cargo-plane run. She must have gone somewhere after. Maybe to the "
+                 "Celestial Tower on Route 7?", condition=["past_badge_jet"]),
+        12: _pball("Poke Ball by the greenhouse", "TM278", "mist_tm278", "TM278 Sky Drop"),
+        8: {"text": "The runway kids' treasure", "action": "EVENT", "condition": ["w1_runway_secret", "not:w1_runway_tm027"],
+            "_look": "sheet:w1_item_ball.png", "event": {"lines": ["You found the runway kids' treasure: TM027 Aerial Ace!"],
+                                                         "gift_item": {"TM027": 1}, "flag": "w1_runway_tm027"}}},
+        {}, {108: ("gym", "gym"), 109: ("center", "center"), 110: ("house", "house_kids"), 111: ("house", "cargo"),
+             112: ("house", "house_tm")},
+        rooms, edges={"v": ("PAST_CHARGESTONE_CAVE", [(39, 55)])}, hidden={"8,81": "PARALYZE_HEAL", "22,83": "REPEL",
+                                                                           "18,89": "MAX_ETHER"},
+        title="Mistralton City (two years ago)")
+    _wall(mist, 32, 0, 63, 31)
+    _wall(mist, 32, 64, 63, 95)
+    for r, t in (("center", "Pokémon Center"), ("house_kids", "House"), ("cargo", "Mistralton Cargo Service"), ("house_tm", "House")):
+        mist["rooms"][r]["title"] = t
+    out["mist"] = mist
+    return out
+
+
+PAST_S = _past(_past_storm)
+# (Driftveil two years ago: west to Route 6, south to the Cold Storage)
+for _y in range(19, 24):
+    _put_char(PAST_D["drift"], 0, _y, "<")
+for _x in range(15, 20):
+    _put_char(PAST_D["drift"], _x, 63, "v")
+PAST_D["drift"]["exits"].update({"<": "PAST_UNOVA_ROUTE_6", "v": "PAST_COLD_STORAGE"})
+PAST_D["drift"]["edge_to"] = dict({"0,%d" % y: [62, min(max(y + 31, 50), 55)] for y in range(19, 24)},
+                                  **{"%d,63" % x: [x, 1] for x in range(15, 20)})
+
 # ======================================================================================================== batch 12b (11-25)
 # Black 2's north after the title (walkthrough part 19): Tubeline Bridge (254: from Route 9's gate 349 to Route 8's gate
 # 347), Route 8 (345: the rock giver, a Hip Wader), the Moor of Icirrus (346), Icirrus City (113: the old Gym 114, the
@@ -9612,4 +9860,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)

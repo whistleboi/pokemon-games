@@ -16,6 +16,55 @@
    509
   ]
  },
+ "125": {
+  "b2_id": 125,
+  "class": "WORKER",
+  "levels": [
+   32,
+   32
+  ],
+  "name": "Worker Cliff",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   520,
+   520
+  ]
+ },
+ "127": {
+  "b2_id": 127,
+  "class": "WORKER",
+  "levels": [
+   32,
+   32
+  ],
+  "name": "Worker Brady",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   580,
+   527
+  ]
+ },
+ "128": {
+  "b2_id": 128,
+  "class": "WORKER",
+  "levels": [
+   33
+  ],
+  "name": "Worker Arnold",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   528
+  ]
+ },
  "196": {
   "b2_id": 196,
   "class": "HARLEQUIN",
@@ -111,6 +160,123 @@
   "team": [
    587,
    587
+  ]
+ },
+ "70": {
+  "b2_id": 70,
+  "class": "PILOT",
+  "levels": [
+   32,
+   32
+  ],
+  "name": "Pilot Ted",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_pilot.png",
+  "team": [
+   580,
+   561
+  ]
+ },
+ "71": {
+  "b2_id": 71,
+  "class": "PILOT",
+  "levels": [
+   33
+  ],
+  "name": "Pilot Chase",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_pilot.png",
+  "team": [
+   521
+  ]
+ },
+ "72": {
+  "b2_id": 72,
+  "class": "WORKER",
+  "levels": [
+   24,
+   24
+  ],
+  "name": "Worker Victor",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   513,
+   532
+  ]
+ },
+ "73": {
+  "b2_id": 73,
+  "class": "WORKER",
+  "levels": [
+   25
+  ],
+  "name": "Worker Filipe",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   533
+  ]
+ },
+ "74": {
+  "b2_id": 74,
+  "class": "WORKER",
+  "levels": [
+   24,
+   24
+  ],
+  "name": "Worker Glenn",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   515,
+   532
+  ]
+ },
+ "75": {
+  "b2_id": 75,
+  "class": "WORKER",
+  "levels": [
+   23,
+   23,
+   23
+  ],
+  "name": "Worker Ryan",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   532,
+   532,
+   582
+  ]
+ },
+ "76": {
+  "b2_id": 76,
+  "class": "WORKER",
+  "levels": [
+   24,
+   24
+  ],
+  "name": "Worker Patton",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   582,
+   532
   ]
  },
  "9": {

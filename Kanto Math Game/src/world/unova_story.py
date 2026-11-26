@@ -306,6 +306,33 @@ def event(state, ev, lines, show):
         show([l.replace("{mon}", mon.display_name) for l in sa.get("thanks") or []]
              + (["You received %s!" % ", ".join(k.replace("_", " ").title() for k in sa["gift"])] if sa.get("gift") else []))
         return
+    if ev.get("deerling_seasons"):   # (batch 12c: Route 6's lab, Black/White - show a Deerling in each season's coat, a Leaf Stone)
+        ds = ev["deerling_seasons"]
+        if story.story_flags.get(ds["flag"]):
+            show(ds.get("done") or ["Thanks to you, our research is going splendidly!"])
+            return
+        from src.world import seasons as _sea
+        if not any(p and int(p.id) == 585 for p in story.player_team):
+            show(list(lines or []) + list(ds.get("ask") or []))
+            return
+        season = _sea.current_season()
+        form = "%s Form" % _sea.season_name(season)
+        seen = [s for s in str(story.story_flags.get(ds["seen"]) or "").split(",") if s]
+        if season in seen:
+            show([l.replace("{form}", form) for l in ds.get("again") or []])
+            return
+        seen.append(season)
+        story.story_flags[ds["seen"]] = ",".join(seen)
+        out = [l.replace("{form}", "Deerling's " + form) for l in ds.get("thanks") or []]
+        if len(set(seen)) >= len(_sea.SEASONS):
+            story.story_flags[ds["flag"]] = True
+            for item, n in (ds.get("gift") or {}).items():
+                story.inventory[item] = story.inventory.get(item, 0) + int(n)
+            out += list(ds.get("all") or []) + ["You received %s!" % ", ".join(k.replace("_", " ").title() for k in ds["gift"])]
+        else:
+            out.append("(Seasons shown: %d of %d.)" % (len(set(seen)), len(_sea.SEASONS)))
+        show(out)
+        return
     if ev.get("starter_quiz"):   # (batch 12a: Accumula's quiz on your first partner's height - a Gem of its type, once)
         sq = ev["starter_quiz"]
         if story.story_flags.get(sq["flag"]):
