@@ -9503,8 +9503,11 @@ def _past_storm():
     ce["edge_to"] = {"%d,31" % x: [x, 1] for x in (6, 7, 8, 16, 17, 18)}
     out["ce"] = ce
     c1 = route(195, {
-        1: _say("Professor Juniper", "Professor Juniper: {player_name}! Are you working on your Pokedex? Keep encountering lots "
-                "of Pokemon, so you can keep filling in those pages!"),
+        1: _gift("Professor Juniper", ["Professor Juniper: {player_name}! I'm here researching Klink. Oh! Take this, for your "
+                                       "Pokedex!", "{player_name} received a Lucky Egg!",
+                                       "Professor Juniper: A Pokemon holding a Lucky Egg gets more Exp. Points in battle!"],
+                 "LUCKY_EGG", "w1_cc_lucky_egg", ["Professor Juniper: {player_name}! Are you working on your Pokedex? Keep "
+                                                  "encountering lots of Pokemon, so you can keep filling in those pages!"]),
         6: _pball("Poke Ball in the north room", "HEAL_BALL", "cc_heal_ball", "a Heal Ball"),
         7: _pball("Poke Ball by the first stones", "REVIVE", "cc_revive", "a Revive"),
         8: _pball("Poke Ball in the south-east", "IRON", "cc_iron", "an Iron"),
@@ -9552,7 +9555,7 @@ def _past_storm():
                (4, 125, "Worker Cliff", "cliff", "I keep these cannons working! Now let's see how you work!"),
                (5, 127, "Worker Brady", "brady", "You landed right in front of me! Battle!"),
                (6, 128, "Worker Arnold", "arnold", "This platform's a long way up. Think you can get past me?"))},
-        1: [{"text": "Skyla", "action": "EVENT", "condition": ["not:past_badge_jet"], "event": {
+        1: [{"text": "Skyla", "action": "EVENT", "condition": ["w1_ct_bell", "not:past_badge_jet"], "event": {   # (BW: back from the tower)
                 "lines": ["Skyla: Welcome to the Mistralton Gym! I'm Skyla, the Gym Leader. Let's see how high your "
                           "Pokemon can fly!"],
                 "battle": {"name": "Skyla", "class": "GYM_LEADER", "sprite": "b2_skyla.png", "team": [528, 227, 581],
@@ -9639,6 +9642,186 @@ for _x in range(15, 20):
 PAST_D["drift"]["exits"].update({"<": "PAST_UNOVA_ROUTE_6", "v": "PAST_COLD_STORAGE"})
 PAST_D["drift"]["edge_to"] = dict({"0,%d" % y: [62, min(max(y + 31, 50), 55)] for y in range(19, 24)},
                                   **{"%d,63" % x: [x, 1] for x in range(15, 20)})
+
+
+
+# ---- 12c, part 9 (11-25): two years ago, north of Mistralton Route 7 (337, Black 2's grid; 343 the trade hiker's house -
+# BW's trade: his Emolga for your Boldore - 344 the rest house), Celestial Tower (338-342: as BW, Skyla waits on the roof and
+# her Gym opens once you've rung the bell with her; 1F and 4F walk on Black 2's grid - the same tower, White's own leaks
+# past the walls) and Twist Mountain (198 the mouth: in with the Jet Badge; 200, 199, 201 and 202 its levels, 203 and 204
+# side rooms: every passage joined to its own partner by the file's warps). Twist Mountain's winter tunnels, Cheren and
+# Alder outside it, and the way out to Icirrus wait for a later part.
+OUTSIDE_W1.update({343: 337, 344: 337, 203: 202, 204: 199})
+for _z in ("338", "341"):   # (White's 1F / 4F walk grids leak past the tower's walls; the floors are Black 2's: the same tower)
+    GEO_W1[_z] = dict(GEO_W1[_z], rows=list(GEO[_z]["rows"]))
+
+TWIST_KEYS = {198: "PAST_TWIST_MOUNTAIN_ENTRANCE", 200: "PAST_TWIST_MOUNTAIN", 199: "PAST_TWIST_MOUNTAIN_MIDDLE",
+              201: "PAST_TWIST_MOUNTAIN_UPPER", 202: "PAST_TWIST_MOUNTAIN_NORTH"}
+TWIST_LETTER = {200: "^", 199: "v", 201: "<", 202: ">", 198: "n"}
+
+
+def _twist_land(z, warp):
+    """Where you come out of Twist Mountain zone z's passage number `warp`: the floor beside it (below first)."""
+    g = GEO[str(z)]
+    d = next(d for d in g["doors"] if d["warp"] == warp)
+    rows = g["rows"]
+    doors = {(o["x"], o["y"]) for o in g["doors"]}
+    for dx, dy in ((0, 1), (0, -1), (-1, 0), (1, 0), (1, 1), (-1, 1)):
+        x, y = d["x"] + dx, d["y"] + dy
+        if 0 <= y < len(rows) and 0 <= x < len(rows[0]) and rows[y][x] != "c" and (x, y) not in doors:
+            return [x, y]
+    return [d["x"], d["y"] + 1]
+
+
+def _twist_ways(z):
+    """Zone z's passages to the other Twist Mountain zones: (exits for route(), edge_to: each passage to its partner)."""
+    exits, edge_to = {}, {}
+    for d in GEO[str(z)]["doors"]:
+        if d["to"] not in TWIST_KEYS:
+            continue
+        L = TWIST_LETTER[d["to"]]
+        exits.setdefault(L, (TWIST_KEYS[d["to"]], []))[1].append((d["x"], d["y"]))
+        edge_to["%d,%d" % (d["x"], d["y"])] = _twist_land(d["to"], d["to_warp"])
+    return exits, edge_to
+
+
+def _past_peaks():
+    out = {}
+    trade = room(343, {
+        0: {"text": "Hiker who wants Boldore", "action": "EVENT", "event": {
+            "lines": ["Hi! Have you got a Boldore? Would you trade it for my Emolga?", "OK! Let's start our Pokemon trade!"],
+            "trade": {"want": 525, "give": 587}, "flag": "w1_r7_trade",
+            "fail": ["You don't have a Boldore? Come back when you do!"],
+            "done": ["That Boldore's a fine one! Please take good care of Emolga, too."]}},
+        1: _say("Girl in the house", "I love the moves Mega Drain and Giga Drain! Your opponent's HP is reduced, and the user's HP "
+                "increases!"),
+        2: _say("Pokemon in the house", "Fwoo-ooo-ooosh...")}, {}, (6, 36))
+    trade["title"] = "House"
+    rest = room(344, {
+        0: _say("Granny by the stove", "I'm making a delicious soup with well-stewed vegetables.",
+                "In one day, that stormy Pokemon makes a lap around the entire Unova region. In the mornings it's in the south, "
+                "in the evenings in the north. It shows up here in the evenings!"),
+        1: _say("Old man by the table", "Long ago, right around here, a certain Pokemon taught a lesson to Thundurus, who had been "
+                "causing trouble.", "There's a shrine built to honour that Pokemon somewhere on Route 14."),
+        2: _say("Boy in the house", "Know the electric bulletin boards? They'll tell you when lightning is crashing down "
+                "somewhere!"),
+        3: {"text": "Woman by the window", "action": "EVENT", "event": {"heal": True, "lines": [
+            "Walking on the raised walkways is more tiring than you think, right?",
+            "Oh my. Your Pokemon team... It seems all worn out. Rest for just a moment now!", "...",
+            "Your Pokemon were fully healed!"]}}}, {}, (34, 18))
+    rest["title"] = "Rest House"
+    r7 = route(337, {
+        13: _say("Hiker on the walkway", "That raised walkway... If you stand still, you'll fall off, so you have to keep moving."),
+        7: _pball("Poke Ball in the south grass", "ULTRA_BALL", "r7_ultra_ball", "an Ultra Ball"),
+        8: _pball("Poke Ball by the west walkway", "PP_UP", "r7_pp_up", "a PP Up"),
+        9: _pball("Poke Ball on the east walkway", "TM105", "r7_tm105", "TM105 X-Scissor"),
+        10: _pball("Poke Ball by the walkway", "MAX_ETHER", "r7_max_ether", "a Max Ether")},
+        {}, exits={"v": ("PAST_MISTRALTON_CITY", [(x, 63) for x in range(17, 26)]),
+                   "^": ("PAST_TWIST_MOUNTAIN_ENTRANCE", [(x, 0) for x in range(40, 56)]),
+                   "n": ("PAST_CELESTIAL_TOWER", [(11, 8)])},
+        trainers={0: "Youngster Mikey", 1: "Backpacker Ruth", 2: "Backpacker Terrance", 3: "Pokemon Ranger Pedro",
+                  4: "Pokemon Ranger Mary", 5: "Youngster Parker", 11: "Harlequin Pat", 12: "Harlequin Ian"},
+        rooms={"house_w": trade, "house_e": rest}, inside={"6,36": "house_w", "34,18": "house_e"},
+        title="Route 7 (two years ago)")
+    _doors(r7, r7["inside"])
+    _wall(r7, 32, 32, 63, 63)
+    r7["edge_to"] = dict({"%d,63" % x: [min(max(x + 32, 51), 55), 33] for x in range(17, 26)},
+                         **{"%d,0" % x: [min(max(x - 32, 12), 19), 30] for x in range(40, 56)})
+    out["r7"] = r7
+
+    # Celestial Tower: the same ways up and down as Black 2's floors (the spiral ramps' ends)
+    out["ct1"] = route(338, {0: _say("Woman by the door", "This is Celestial Tower, where Pokemon are laid to rest..."),
+                             1: _say("Man by the stairs", "They say that when you ring the bell on top of this Tower, it pleases "
+                                     "the resting spirits.")},
+                       {}, exits={"v": ("PAST_UNOVA_ROUTE_7", [(10, 23), (11, 23), (12, 23)]),
+                                  "^": ("PAST_CELESTIAL_TOWER_2F", [(8, 1), (9, 1), (10, 1)])}, title="Celestial Tower (two years ago)")
+    out["ct2"] = route(339, {4: _pball("Poke Ball by the west graves", "TM107", "ct_tm107", "TM107 Will-O-Wisp"),
+                             5: _pball("Poke Ball by the east graves", "HYPER_POTION", "ct_hyper_potion", "a Hyper Potion")},
+                       {}, exits={"v": ("PAST_CELESTIAL_TOWER", [(9, 19), (10, 19), (11, 19), (12, 19)]),
+                                  "^": ("PAST_CELESTIAL_TOWER_3F", [(12, 1), (13, 1), (14, 1)])},
+                       trainers={0: "Pokéfan Georgia", 1: "Pokéfan Jude", 2: "Psychic Doreen", 3: "Lass Kara"},
+                       title="Celestial Tower (two years ago)")
+    out["ct3"] = route(340, {5: _pball("Poke Ball by the graves", "SPELL_TAG", "ct_spell_tag", "a Spell Tag")},
+                       {}, exits={"v": ("PAST_CELESTIAL_TOWER_2F", [(5, 16), (6, 16), (7, 16)]),
+                                  "^": ("PAST_CELESTIAL_TOWER_4F", [(9, 1), (10, 1), (11, 1), (12, 1)])},
+                       trainers={0: "Psychic Belle", 1: "Psychic Micki", 2: "Psychic Lin", 3: "Psychic Bryce", 4: "Nurse Sachiko"},
+                       title="Celestial Tower (two years ago)")
+    out["ct4"] = route(341, {2: _pball("Poke Ball by the west graves", "TM061", "ct_tm061", "TM061 Shadow Claw"),
+                             3: _pball("Poke Ball by the east graves", "REVIVE", "ct_revive", "a Revive")},
+                       {}, exits={"v": ("PAST_CELESTIAL_TOWER_3F", [(7, 15), (8, 15), (9, 15), (10, 15)]),
+                                  "^": ("PAST_CELESTIAL_TOWER_ROOF", [(9, 1), (10, 1), (11, 1), (12, 1)])},
+                       trainers={0: "Ace Trainer Beckett", 1: "Ace Trainer Kassandra"}, title="Celestial Tower (two years ago)")
+    roof = route(342, {0: [_say("Skyla", "Skyla: Oh, you came all the way up here! The Pokemon I came to check on is fine now.",
+                                "Skyla: Since you're here, why don't you ring the bell? Come on, don't be shy!",
+                                condition=["not:w1_ct_bell"]),
+                           _say("Skyla ", "Skyla: The sound of the bell reflects the person who rings it. You're kind and strong! "
+                                "Come and battle me at the Mistralton Gym!", condition=["w1_ct_bell", "not:past_badge_jet"])]},
+                 {}, exits={"v": ("PAST_CELESTIAL_TOWER_4F", [(22, 14), (23, 14)])}, title="Celestial Tower (two years ago)")
+    roof["sign_events"] = {"16,10": {"text": "The bell", "action": "EVENT", "event": {
+        "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through "
+                  "the area...", "Skyla: What a beautiful tone! It's a kind sound, and a strong one. I'll be waiting for you at my "
+                  "Gym!"], "flag": "w1_ct_bell"}}}
+    out["ct5"] = roof
+
+    # Twist Mountain
+    mouth = route(198, {3: _say("Worker at the mouth", "You are {player_name}, aren't you? Clay told me about you. To go inside "
+                                "Twist Mountain, you need to have a Gym Badge from the Mistralton Gym! The wild Pokemon here are "
+                                "tougher.", condition=["not:past_badge_jet"])},
+                  {}, exits={"v": ("PAST_UNOVA_ROUTE_7", [(x, 31) for x in range(12, 20)]), "^": ("PAST_TWIST_MOUNTAIN", [(12, 10)])},
+                  trainers={0: "Hiker Terrell"}, hidden={"22,21": "ULTRA_BALL"}, title="Twist Mountain (two years ago)")
+    mouth["edge_to"] = {"%d,31" % x: [x + 32, 1] for x in range(12, 20)}
+    mouth["edge_to"]["12,10"] = _twist_land(200, next(d["to_warp"] for d in GEO["198"]["doors"] if d["to"] == 200))
+    mouth["barred"] = [{"tiles": [[12, 10]], "until": {"flag_condition": "past_badge_jet"}, "look": "unseen",
+                        "lines": ["You need a Gym Badge from the Mistralton Gym to go inside Twist Mountain!"]}]
+    mouth["gated_exits"] = {"PAST_TWIST_MOUNTAIN": ["past_badge_jet"]}
+    out["tm0"] = mouth
+    floors = {
+        200: ({3: _pball("Poke Ball by the north-east wall", "MOON_STONE", "tw_moon_stone", "a Moon Stone")},
+              {0: "Worker Heath", 1: "Hiker Darrell", 2: "Battle Girl Sharon"}, {"43,55": "HYPER_POTION", "44,10": "STARDUST"}, {}),
+        199: ({0: _say("Worker by the tracks", "Snow is so amazing... It's like a clean slate for the world.",
+                       "In winter, the appearance of Twist Mountain changes. When I see that, I feel a sense of relief."),
+               7: _say("Worker on the slope", "When I can stand firm, even though the ground beneath me is slanted, it makes me feel "
+                       "even more alive!"),
+               1: _pball("Poke Ball by the east tunnel", "MAX_POTION", "tw_max_potion", "a Max Potion"),
+               2: _pball("Poke Ball by the west tunnel", "ETHER", "tw_ether", "an Ether"),
+               4: _pball("Poke Ball in the south", "FULL_HEAL", "tw_full_heal", "a Full Heal"),
+               6: _pball("Poke Ball in the north", "REVIVE", "tw_revive", "a Revive")},
+              {3: "Ace Trainer Caroll", 5: "Worker Brand", 8: "Doctor Hank"},
+              {"39,10": "IRON", "47,33": "RARE_CANDY", "27,11": "STARDUST"},
+              {"side": (room(204, {}, {}, (21, 28)), "21,28")}),
+        201: ({4: _pball("Poke Ball in the west", "PP_UP", "tw_pp_up", "a PP Up"),
+               12: _pball("Poke Ball by the south-west wall", "NUGGET", "tw_nugget", "a Nugget"),
+               13: _pball("Poke Ball in the middle", "TM103", "tw_tm103", "TM103 Substitute")},
+              {0: "Worker Cairn", 1: "Worker Rob", 2: "Ace Trainer Jordan", 3: "Hiker Neil"},
+              {"60,59": "STARDUST", "13,47": "REVIVE", "3,59": "ELIXIR"}, {}),
+        202: ({9: _say("Worker digging", "If you look for something in an empty place like this, you can discover things!"),
+               4: _pball("Poke Ball in the north-west", "ULTRA_BALL", "tw_ultra_ball", "an Ultra Ball"),
+               8: _pball("Poke Ball in the south-east", "METAL_COAT", "tw_metal_coat", "a Metal Coat")},
+              {0: "Worker Rich", 1: "Black Belt Teppei"}, {"16,18": "PROTEIN"},
+              {"side": (room(203, {0: _pball("Poke Ball in the side cave", "TM093", "tw_tm093", "TM093 Flash Cannon")}, {},
+                             (21, 49)), "21,49")}),
+    }
+    for z, (people, trainers, hidden, side) in floors.items():
+        exits, edge_to = _twist_ways(z)
+        m = route(z, people, {}, exits=exits, trainers=trainers, hidden=hidden,
+                  rooms={k: r for k, (r, _a) in side.items()}, inside={a: k for k, (_r, a) in side.items()},
+                  title="Twist Mountain (two years ago)")
+        if side:
+            _doors(m, m["inside"])
+            for k, (r, _a) in side.items():
+                m["rooms"][k]["title"] = "Twist Mountain"
+        m["edge_to"] = edge_to
+        m["split"] = True   # (each level in parts, each part reached by its own passages, as the file joins them)
+        out["tm%d" % z] = m
+    return out
+
+
+PAST_P = _past(_past_peaks)
+# (Mistralton two years ago: north to Route 7)
+for _x in range(51, 56):
+    _put_char(PAST_S["mist"], _x, 32, "^")
+PAST_S["mist"]["exits"]["^"] = "PAST_UNOVA_ROUTE_7"
+PAST_S["mist"]["edge_to"] = {"%d,32" % x: [x - 32, 62] for x in range(51, 56)}
 
 # ======================================================================================================== batch 12b (11-25)
 # Black 2's north after the title (walkthrough part 19): Tubeline Bridge (254: from Route 9's gate 349 to Route 8's gate
@@ -9860,4 +10043,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
