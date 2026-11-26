@@ -16,6 +16,42 @@
    509
   ]
  },
+ "102": {
+  "b2_id": 102,
+  "class": "ACE_TRAINER",
+  "levels": [
+   35,
+   35,
+   35
+  ],
+  "name": "Ace Trainer Jamie",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   613,
+   542,
+   555
+  ]
+ },
+ "106": {
+  "b2_id": 106,
+  "class": "ACE_TRAINER",
+  "levels": [
+   36,
+   36
+  ],
+  "name": "Ace Trainer Jesse",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   583,
+   596
+  ]
+ },
  "125": {
   "b2_id": 125,
   "class": "WORKER",
@@ -63,6 +99,45 @@
   "sprite": "b2_worker.png",
   "team": [
    528
+  ]
+ },
+ "131": {
+  "b2_id": 131,
+  "class": "LEADER",
+  "levels": [
+   37,
+   37,
+   39
+  ],
+  "movesets": {
+   "583": [
+    "MIRROR-SHOT",
+    "ACID-ARMOR",
+    "FROST-BREATH",
+    "ASTONISH"
+   ],
+   "614": [
+    "SLASH",
+    "BRINE",
+    "ICICLE-CRASH",
+    "SWAGGER"
+   ],
+   "615": [
+    "REFLECT",
+    "AURORA-BEAM",
+    "FROST-BREATH",
+    "RAPID-SPIN"
+   ]
+  },
+  "name": "Leader Brycen",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "leader.png",
+  "team": [
+   583,
+   615,
+   614
   ]
  },
  "196": {
@@ -128,6 +203,106 @@
   "team": [
    507,
    505
+  ]
+ },
+ "212": {
+  "b2_id": 212,
+  "class": "BATTLE_GIRL",
+  "levels": [
+   37
+  ],
+  "name": "Battle Girl Miriam",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_battle_girl.png",
+  "team": [
+   615
+  ]
+ },
+ "213": {
+  "b2_id": 213,
+  "class": "BATTLE_GIRL",
+  "levels": [
+   36,
+   36
+  ],
+  "name": "Battle Girl Mikiko",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_battle_girl.png",
+  "team": [
+   613,
+   583
+  ]
+ },
+ "214": {
+  "b2_id": 214,
+  "class": "BATTLE_GIRL",
+  "levels": [
+   36,
+   36
+  ],
+  "name": "Battle Girl Chandra",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_battle_girl.png",
+  "team": [
+   583,
+   583
+  ]
+ },
+ "215": {
+  "b2_id": 215,
+  "class": "BLACK_BELT",
+  "levels": [
+   35,
+   35,
+   35
+  ],
+  "name": "Black Belt Grant",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_black_belt.png",
+  "team": [
+   613,
+   613,
+   615
+  ]
+ },
+ "216": {
+  "b2_id": 216,
+  "class": "BLACK_BELT",
+  "levels": [
+   37
+  ],
+  "name": "Black Belt Kendrew",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_black_belt.png",
+  "team": [
+   613
+  ]
+ },
+ "217": {
+  "b2_id": 217,
+  "class": "BLACK_BELT",
+  "levels": [
+   36,
+   36
+  ],
+  "name": "Black Belt Thomas",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_black_belt.png",
+  "team": [
+   583,
+   613
   ]
  },
  "66": {

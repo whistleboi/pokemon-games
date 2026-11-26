@@ -327,6 +327,48 @@ for z, m in tw.items():
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(set(m.get("trainer_spots", [])) == pool, f"{k}: White's trainers ({len(pool)})")
 
+print("22) Icirrus and Brycen's ice Gym, two years ago")
+ic, n2, dt = tmaps["PAST_ICIRRUS_CITY"], tmaps["PAST_TWIST_MOUNTAIN_NORTH"], tmaps["PAST_DRAGONSPIRAL_TOWER"]
+check(n2["exits"].get("^") == "PAST_ICIRRUS_CITY" and "PAST_TWIST_MOUNTAIN_NORTH" in ic["exits"].values()
+      and ic["exits"].get("^") == "PAST_DRAGONSPIRAL_TOWER", "Twist Mountain -> Icirrus -> Dragonspiral Tower")
+check({"gym", "center", "house_c", "aha", "fan_club"} <= set(ic["rooms"]), "Icirrus: the Gym, Center, a house, Aha's quiz, the Fan Club")
+gy = ic["rooms"]["gym"]
+art = gy["art"]
+check(gy.get("slide_ice") and sum(r.count("%") for r in art) > 400, "the Gym's floor is White's ice, slid across")
+H, W = len(art), len(art[0])
+standing = {(x, y) for y, r in enumerate(art) for x, ch in enumerate(r) if ch in "NX"}
+def _free(x, y):
+    return 0 <= x < W and 0 <= y < H and art[y][x] not in "cm" and (x, y) not in standing
+door = next((x, y) for y, r in enumerate(art) for x, ch in enumerate(r) if ch == "v")
+seen, todo = set(), [door]
+while todo:
+    x, y = todo.pop()
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        nx, ny = x + dx, y + dy
+        if not _free(nx, ny):
+            continue
+        while art[ny][nx] == "%" and _free(nx + dx, ny + dy):
+            nx, ny = nx + dx, ny + dy
+        if (nx, ny) not in seen:
+            seen.add((nx, ny)); todo.append((nx, ny))
+unreached = [p for p in standing if not any((p[0] + a, p[1] + b) in seen for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+check(not unreached, f"every trainer and Brycen are reached by sliding from the door ({len(standing)} people, missed {unreached[:4]})")
+flags.pop("past_badge_freeze", None); story.inventory.pop("TM284", None)
+st = town("PAST_ICIRRUS_CITY", (17, 15), "gym", face=(0, -1))
+talk(st, "Brycen")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t == [(583, 37), (615, 37), (614, 39)], f"Brycen battles with White's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("past_badge_freeze") and story.inventory.get("TM284"), f"the Freeze Badge, a keepsake, and TM284 Frost Breath ({flags.get('past_badge_freeze')}, {story.inventory.get('TM284')}, {[k for k in story.inventory if k.startswith('TM')][:5]})")
+
+print("23) Dragonspiral Tower, two years ago")
+check(dt["exits"] == {"v": "PAST_ICIRRUS_CITY"} and {"grounds", "f1", "f2", "f3", "f4", "f5", "f6", "top"} <= set(dt["rooms"]),
+      "the tower's grounds and its seven floors")
+check(SP["PAST_ICIRRUS_CITY"].get("wild_tables") and SP["PAST_DRAGONSPIRAL_TOWER"].get("wild_tables"), "White's wild tables for both")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
