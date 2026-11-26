@@ -230,8 +230,9 @@ for _f in ("hoenn_area_data.json", "johto_area_data.json", "orange_area_data.jso
             for v in o:
                 _w(v)
     _w(_jq.load(open(os.path.join("assets", _f), encoding="utf-8")))
-check(len(_found) == 9 and all(e["quips"] == ("move_reminder" if t in ("Move Reminder", "Move Maniac") else "move_deleter") for t, e in _found),
-      f"all nine Move Reminders and Deleters grumble, Sinnoh's and Two Island's Move Maniac too ({sorted(t for t, _ in _found)})")
+check(len(_found) >= 9 and all(   # (at least the nine of 11-24; a region adding one, past Mistralton's two (Unova 11-25), keeps the check)
+e["quips"] == ("move_reminder" if t in ("Move Reminder", "Move Maniac") else "move_deleter") for t, e in _found),
+      f"every Move Reminder and Deleter grumbles ({len(_found)}), Sinnoh's and Two Island's Move Maniac too ({sorted(t for t, _ in _found)})")
 _mm = next(e for t, e in _found if t == "Move Maniac")
 _said_mm = []
 _cq._run_story_event(g.current_state, dict(_mm), lambda c: True, lambda ls: _said_mm.append(ls))
