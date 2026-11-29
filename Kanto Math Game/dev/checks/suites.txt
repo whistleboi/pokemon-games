@@ -185,6 +185,7 @@ unova_start            unova    story,start
 
 # orre
 canon_species_orre     orre     dex
+orre_canon             orre     report
 orre_story             orre     story,helpers
 orre_b1                orre     story,batch
 orre_b2                orre     story,batch

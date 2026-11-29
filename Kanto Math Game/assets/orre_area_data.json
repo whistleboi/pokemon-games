@@ -4161,6 +4161,126 @@
             "balls": 2
           },
           "music": "orre/cipher_battle"
+        },
+        {
+          "name": "Cooltrainer Gorps",
+          "class": "COOLTRAINER",
+          "sprite": "orre_cool_trainer_m.png",
+          "team": [
+            264,
+            322
+          ],
+          "levels": [
+            22,
+            22
+          ],
+          "team_moves": [
+            [
+              "TAIL-WHIP",
+              "TACKLE"
+            ],
+            [
+              "TACKLE",
+              "GROWL"
+            ]
+          ],
+          "double": true,
+          "rewards": {
+            "balls": 0
+          }
+        },
+        {
+          "name": "Super Trainer Jols",
+          "class": "SUPERTRAINER",
+          "sprite": "orre_cool_trainer_m.png",
+          "team": [
+            210,
+            341,
+            271
+          ],
+          "levels": [
+            23,
+            23,
+            23
+          ],
+          "team_moves": [
+            [
+              "SCARY-FACE",
+              "TACKLE"
+            ],
+            [
+              "HARDEN",
+              "BUBBLE"
+            ],
+            [
+              "ABSORB",
+              "GROWL"
+            ]
+          ],
+          "double": true,
+          "rewards": {
+            "balls": 0
+          }
+        },
+        {
+          "name": "Matron Ladi",
+          "class": "MATRON",
+          "sprite": "orre_matron.png",
+          "team": [
+            331,
+            218
+          ],
+          "levels": [
+            23,
+            23
+          ],
+          "team_moves": [
+            [
+              "POISON-STING",
+              "LEER"
+            ],
+            [
+              "EMBER"
+            ]
+          ],
+          "double": true,
+          "rewards": {
+            "balls": 0
+          }
+        },
+        {
+          "name": "Fun Old Man Cron",
+          "class": "FUN_OLD_MAN",
+          "sprite": "orre_fun_old_man.png",
+          "team": [
+            116,
+            64,
+            286
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "WATER-GUN",
+              "LEER"
+            ],
+            [
+              "FIRE-PUNCH",
+              "THUNDER-PUNCH",
+              "ICE-PUNCH"
+            ],
+            [
+              "ABSORB",
+              "TACKLE"
+            ]
+          ],
+          "double": true,
+          "rewards": {
+            "balls": 0
+          }
         }
       ],
       "shadow_pool": [
@@ -24098,7 +24218,7 @@
               "team": [
                 9403,
                 65,
-                117,
+                230,
                 214,
                 9338,
                 9343
@@ -24106,7 +24226,7 @@
               "levels": [
                 47,
                 46,
-                46,
+                47,
                 46,
                 47,
                 47
