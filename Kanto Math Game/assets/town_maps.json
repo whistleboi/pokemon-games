@@ -350690,7 +350690,7 @@
        "battle": {
         "name": "Bandana Guy Divel",
         "class": "BANDANA_GUY",
-        "sprite": "orre_chaser_m.png",
+        "sprite": "orre_xd_bandana_guy.png",
         "team": [
          9367,
          54
@@ -351164,7 +351164,7 @@
        "battle": {
         "name": "Worker Dobit",
         "class": "WORKER",
-        "sprite": "pt_worker.png",
+        "sprite": "orre_xd_worker.png",
         "team": [
          325,
          81,
@@ -351293,7 +351293,7 @@
        "battle": {
         "name": "Rogue Cail",
         "class": "ROGUE",
-        "sprite": "orre_snagem_grunt.png",
+        "sprite": "orre_xd_cail.png",
         "team": [
          280,
          209,
@@ -351454,7 +351454,7 @@
        "battle": {
         "name": "Rogue Cail",
         "class": "ROGUE",
-        "sprite": "orre_snagem_grunt.png",
+        "sprite": "orre_xd_cail.png",
         "team": [
          9351,
          280,
@@ -351511,7 +351511,7 @@
        "battle": {
         "name": "Rogue Cail",
         "class": "ROGUE",
-        "sprite": "orre_snagem_grunt.png",
+        "sprite": "orre_xd_cail.png",
         "team": [
          9351,
          282,
@@ -351567,7 +351567,7 @@
          "battle": {
           "name": "Rogue Cail",
           "class": "ROGUE",
-          "sprite": "orre_snagem_grunt.png",
+          "sprite": "orre_xd_cail.png",
           "team": [
            210,
            282,
@@ -351846,7 +351846,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_chaser_m.png",
+        "sheet": "orre_trainer_ace_trainer.png",
         "from": [
          5,
          3
@@ -356585,7 +356585,7 @@
          "battle": {
           "name": "Bandana Guy Klest",
           "class": "BANDANA_GUY",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_bandana_guy.png",
           "team": [
            274,
            75,
@@ -358613,7 +358613,7 @@
           {
            "name": "Worker Lobel",
            "class": "WORKER",
-           "sprite": "pt_worker.png",
+           "sprite": "orre_xd_worker.png",
            "team": [
             247,
             28,
@@ -358757,7 +358757,7 @@
           {
            "name": "Researcher Limar",
            "class": "RESEARCHER",
-           "sprite": "orre_scientist.png",
+           "sprite": "orre_xd_researcher.png",
            "team": [
             292,
             132,
@@ -364331,7 +364331,7 @@
          "battle": {
           "name": "Bandana Guy Crudo",
           "class": "BANDANA_GUY",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_bandana_guy.png",
           "team": [
            317,
            110,
@@ -374251,7 +374251,7 @@
           {
            "name": "Worker Toway",
            "class": "WORKER",
-           "sprite": "pt_worker.png",
+           "sprite": "orre_xd_worker.png",
            "team": [
             228,
             203,
@@ -374510,7 +374510,7 @@
           {
            "name": "Bandana Guy Lobert",
            "class": "BANDANA_GUY",
-           "sprite": "orre_chaser_m.png",
+           "sprite": "orre_xd_bandana_guy.png",
            "team": [
             178,
             308,
@@ -374558,7 +374558,7 @@
           {
            "name": "Cipher Admin Dakim",
            "class": "CIPHER_ADMIN",
-           "sprite": "orre_cipher_peon.png",
+           "sprite": "orre_xd_dakim.png",
            "team": [
             9397,
             344,
@@ -374617,7 +374617,7 @@
             "battle": {
              "name": "Cipher Admin Dakim",
              "class": "CIPHER_ADMIN",
-             "sprite": "orre_cipher_peon.png",
+             "sprite": "orre_xd_dakim.png",
              "team": [
               229,
               344,
@@ -374770,7 +374770,7 @@
           {
            "name": "Researcher Zogo",
            "class": "RESEARCHER",
-           "sprite": "orre_scientist.png",
+           "sprite": "orre_xd_researcher.png",
            "team": [
             210,
             327,
@@ -375070,7 +375070,7 @@
           {
            "name": "Cipher Admin Ein",
            "class": "CIPHER_ADMIN",
-           "sprite": "orre_cipher_peon.png",
+           "sprite": "orre_xd_ein.png",
            "team": [
             9396,
             112,
@@ -375129,7 +375129,7 @@
             "battle": {
              "name": "Cipher Admin Ein",
              "class": "CIPHER_ADMIN",
-             "sprite": "orre_cipher_peon.png",
+             "sprite": "orre_xd_ein.png",
              "team": [
               310,
               112,
@@ -375322,7 +375322,7 @@
           {
            "name": "Deep King Agnol",
            "class": "DEEP_KING",
-           "sprite": "orre_chaser_m.png",
+           "sprite": "orre_xd_agnol.png",
            "team": [
             9377,
             203,
@@ -375388,7 +375388,7 @@
             "battle": {
              "name": "Deep King Agnol",
              "class": "DEEP_KING",
-             "sprite": "orre_chaser_m.png",
+             "sprite": "orre_xd_agnol.png",
              "team": [
               203,
               302,
