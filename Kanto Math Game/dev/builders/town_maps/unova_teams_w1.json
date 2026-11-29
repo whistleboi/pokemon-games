@@ -335,6 +335,184 @@
    613
   ]
  },
+ "244": {
+  "b2_id": 244,
+  "class": "ACE_TRAINER",
+  "levels": [
+   45,
+   45
+  ],
+  "name": "Ace Trainer Shanta",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   547,
+   523
+  ]
+ },
+ "245": {
+  "b2_id": 245,
+  "class": "ACE_TRAINER",
+  "levels": [
+   44,
+   44,
+   44
+  ],
+  "name": "Ace Trainer Cathy",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   512,
+   514,
+   516
+  ]
+ },
+ "246": {
+  "b2_id": 246,
+  "class": "ACE_TRAINER",
+  "levels": [
+   45,
+   45
+  ],
+  "name": "Ace Trainer Dwayne",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   508,
+   545
+  ]
+ },
+ "247": {
+  "b2_id": 247,
+  "class": "ACE_TRAINER",
+  "levels": [
+   44,
+   44,
+   44
+  ],
+  "name": "Ace Trainer David",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   600,
+   537,
+   555
+  ]
+ },
+ "248": {
+  "b2_id": 248,
+  "class": "BLACK_BELT",
+  "levels": [
+   43,
+   43,
+   43
+  ],
+  "name": "Black Belt Tyrone",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_black_belt.png",
+  "team": [
+   560,
+   619,
+   534
+  ]
+ },
+ "249": {
+  "b2_id": 249,
+  "class": "DOCTOR",
+  "levels": [
+   43,
+   43
+  ],
+  "name": "Doctor Logan",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_doctor.png",
+  "team": [
+   575,
+   542
+  ]
+ },
+ "250": {
+  "b2_id": 250,
+  "class": "VETERAN",
+  "levels": [
+   45,
+   46
+  ],
+  "movesets": {
+   "526": [
+    "STONE-EDGE",
+    "EARTHQUAKE",
+    "GIGA-IMPACT",
+    "FLASH-CANNON"
+   ],
+   "604": [
+    "CRUSH-CLAW",
+    "CRUNCH",
+    "WILD-CHARGE",
+    "DRAGON-CLAW"
+   ]
+  },
+  "name": "Veteran Martell",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_veteran.png",
+  "team": [
+   526,
+   604
+  ]
+ },
+ "251": {
+  "b2_id": 251,
+  "class": "VETERAN",
+  "levels": [
+   44,
+   44,
+   45
+  ],
+  "movesets": {
+   "549": [
+    "TEETER-DANCE",
+    "QUIVER-DANCE",
+    "ENERGY-BALL",
+    "RETURN"
+   ],
+   "606": [
+    "PSYCHIC",
+    "SHADOW-BALL",
+    "ENERGY-BALL",
+    "THUNDERBOLT"
+   ],
+   "631": [
+    "SLASH",
+    "FLAMETHROWER",
+    "DIG",
+    "SHADOW-CLAW"
+   ]
+  },
+  "name": "Veteran Tiffany",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_veteran.png",
+  "team": [
+   606,
+   631,
+   549
+  ]
+ },
  "265": {
   "b2_id": 265,
   "class": "ACE_TRAINER",
