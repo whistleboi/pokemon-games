@@ -174,21 +174,21 @@
           "id": 9348,
           "name": "Shadow Bayleef",
           "flag": "snagged_shadow_bayleef",
-          "trainer": "Cipher Peon Verde",
+          "trainer": "Cipher Peon Verde (Mystery Troop)",
           "event_only": true
         },
         {
           "id": 9349,
           "name": "Shadow Quilava",
           "flag": "snagged_shadow_quilava",
-          "trainer": "Cipher Peon Rosso",
+          "trainer": "Cipher Peon Rosso (Mystery Troop)",
           "event_only": true
         },
         {
           "id": 9350,
           "name": "Shadow Croconaw",
           "flag": "snagged_shadow_croconaw",
-          "trainer": "Cipher Peon Bluno",
+          "trainer": "Cipher Peon Bluno (Mystery Troop)",
           "event_only": true
         },
         {
@@ -1693,13 +1693,13 @@
           "id": 9386,
           "name": "Shadow Remoraid",
           "flag": "snagged_shadow_remoraid",
-          "trainer": "Miror B.Peon Reath"
+          "trainer": "Miror B. Peon Reath"
         },
         {
           "id": 9388,
           "name": "Shadow Mantine",
           "flag": "snagged_shadow_mantine",
-          "trainer": "Miror B.Peon Ferma"
+          "trainer": "Miror B. Peon Ferma"
         },
         {
           "id": 9375,

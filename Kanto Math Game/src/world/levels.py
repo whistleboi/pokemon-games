@@ -326,8 +326,8 @@ def postgame_cap(story, region=None):
 
 
 # Jordan (11-21): the story level cap is the next Leader's ace + CAP_OVER_ACE, in every region. The next Leader comes
-# from this region's badges: the next Gym (Alola: Ilima's trial, then each Kahuna; Orange: the Orange Crew; Orre: the
-# four tournament champions), and with every badge the Champion (Drake in Orange, Evice in Orre). Only the Exp. cap
+# from this region's badges: the next Gym (Alola: Ilima's trial, then each Kahuna; Orange: the Orange Crew; Orre: its eight
+# Gyms, GYM_ORDER), and with every badge the Champion (Drake in Orange, Eldes in Orre - R6 11-24). Only the Exp. cap
 # gets the + 2: the wild lift, wild legendaries and rematches stay pegged to the ace itself (story_ace).
 CAP_OVER_ACE = 2
 
