@@ -375830,12 +375830,16 @@
     },
     "condition": "not:orange_ivy_met",
     "flag": "orange_ivy_met",
+    "music": "oak",
+    "call": [
+     "Aide: Hey! You there! Wait a moment!"
+    ],
     "cast": [
      {
       "sheet": "oi_101.png",
       "from": [
-       8,
-       25
+       27,
+       31
       ],
       "to": "player",
       "lines": [
@@ -375849,10 +375853,7 @@
         []
        ]
       ],
-      "leave": [
-       8,
-       25
-      ]
+      "stay": true
      },
      {
       "sheet": "oi_99.png",
@@ -375869,9 +375870,35 @@
        "Professor Ivy: Oh! Hello there. I'm Professor Ivy. I study how the Pokémon of these islands differ from the rest.",
        "Professor Ivy: So you're the trainer Professor Oak told me about. Come to my lab, just up the path. I have something for you!"
       ],
+      "leave_path": [
+       [
+        4,
+        11
+       ],
+       [
+        4,
+        23
+       ],
+       [
+        7,
+        23
+       ],
+       [
+        7,
+        24
+       ],
+       [
+        9,
+        24
+       ]
+      ],
+      "fly": true
+     },
+     {
+      "as": 0,
       "leave": [
-       9,
-       24
+       8,
+       25
       ]
      }
     ]
