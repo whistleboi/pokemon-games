@@ -82,6 +82,60 @@
    510
   ]
  },
+ "11": {
+  "b2_id": 11,
+  "class": "LEADER",
+  "levels": [
+   12,
+   14
+  ],
+  "movesets": {
+   "506": [
+    "BITE",
+    "WORK-UP"
+   ],
+   "513": [
+    "INCINERATE",
+    "WORK-UP"
+   ]
+  },
+  "name": "Leader Chili",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "leader.png",
+  "team": [
+   506,
+   513
+  ]
+ },
+ "12": {
+  "b2_id": 12,
+  "class": "LEADER",
+  "levels": [
+   12,
+   14
+  ],
+  "movesets": {
+   "506": [
+    "BITE",
+    "WORK-UP"
+   ],
+   "511": [
+    "VINE-WHIP",
+    "WORK-UP"
+   ]
+  },
+  "name": "Leader Cilan",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "leader.png",
+  "team": [
+   506,
+   511
+  ]
+ },
  "125": {
   "b2_id": 125,
   "class": "WORKER",
@@ -131,6 +185,33 @@
    528
   ]
  },
+ "13": {
+  "b2_id": 13,
+  "class": "LEADER",
+  "levels": [
+   12,
+   14
+  ],
+  "movesets": {
+   "506": [
+    "BITE",
+    "WORK-UP"
+   ],
+   "515": [
+    "WATER-GUN",
+    "WORK-UP"
+   ]
+  },
+  "name": "Leader Cress",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "leader.png",
+  "team": [
+   506,
+   515
+  ]
+ },
  "131": {
   "b2_id": 131,
   "class": "LEADER",
@@ -168,6 +249,45 @@
    583,
    615,
    614
+  ]
+ },
+ "132": {
+  "b2_id": 132,
+  "class": "LEADER",
+  "levels": [
+   41,
+   41,
+   43
+  ],
+  "movesets": {
+   "611": [
+    "DRAGON-DANCE",
+    "DRAGON-RAGE",
+    "DRAGON-TAIL",
+    "ASSURANCE"
+   ],
+   "612": [
+    "DRAGON-DANCE",
+    "SLASH",
+    "DRAGON-TAIL",
+    "ASSURANCE"
+   ],
+   "621": [
+    "CHIP-AWAY",
+    "REVENGE",
+    "DRAGON-TAIL",
+    "NIGHT-SLASH"
+   ]
+  },
+  "name": "Leader Iris",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "leader.png",
+  "team": [
+   611,
+   621,
+   612
   ]
  },
  "196": {
@@ -335,6 +455,45 @@
    613
   ]
  },
+ "22": {
+  "b2_id": 22,
+  "class": "LEADER",
+  "levels": [
+   21,
+   21,
+   23
+  ],
+  "movesets": {
+   "542": [
+    "RAZOR-LEAF",
+    "STRUGGLE-BUG",
+    "STRING-SHOT",
+    "PROTECT"
+   ],
+   "544": [
+    "POISON-TAIL",
+    "STRUGGLE-BUG",
+    "PURSUIT",
+    "SCREECH"
+   ],
+   "557": [
+    "SMACK-DOWN",
+    "STRUGGLE-BUG",
+    "FAINT-ATTACK",
+    "SAND-ATTACK"
+   ]
+  },
+  "name": "Leader Burgh",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "leader.png",
+  "team": [
+   544,
+   557,
+   542
+  ]
+ },
  "228": {
   "b2_id": 228,
   "class": "ELITE_FOUR",
@@ -427,6 +586,39 @@
    539,
    534,
    620
+  ]
+ },
+ "23": {
+  "b2_id": 23,
+  "class": "LEADER",
+  "levels": [
+   25,
+   25,
+   27
+  ],
+  "movesets": {
+   "523": [
+    "QUICK-ATTACK",
+    "SPARK",
+    "VOLT-SWITCH",
+    "FLAME-CHARGE"
+   ],
+   "587": [
+    "PURSUIT",
+    "QUICK-ATTACK",
+    "VOLT-SWITCH",
+    "AERIAL-ACE"
+   ]
+  },
+  "name": "Leader Elesa",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_elesa.png",
+  "team": [
+   587,
+   587,
+   523
   ]
  },
  "230": {
@@ -586,6 +778,45 @@
    635
   ]
  },
+ "24": {
+  "b2_id": 24,
+  "class": "LEADER",
+  "levels": [
+   29,
+   29,
+   31
+  ],
+  "movesets": {
+   "530": [
+    "SLASH",
+    "ROCK-SLIDE",
+    "BULLDOZE",
+    "HONE-CLAWS"
+   ],
+   "536": [
+    "MUDDY-WATER",
+    "AQUA-RING",
+    "BULLDOZE",
+    "BUBBLEBEAM"
+   ],
+   "552": [
+    "CRUNCH",
+    "SWAGGER",
+    "BULLDOZE",
+    "TORMENT"
+   ]
+  },
+  "name": "Leader Clay",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_clay.png",
+  "team": [
+   552,
+   536,
+   530
+  ]
+ },
  "244": {
   "b2_id": 244,
   "class": "ACE_TRAINER",
@@ -692,6 +923,45 @@
   "team": [
    575,
    542
+  ]
+ },
+ "25": {
+  "b2_id": 25,
+  "class": "LEADER",
+  "levels": [
+   33,
+   33,
+   35
+  ],
+  "movesets": {
+   "521": [
+    "QUICK-ATTACK",
+    "AIR-SLASH",
+    "LEER",
+    "RAZOR-WIND"
+   ],
+   "528": [
+    "HEART-STAMP",
+    "AMNESIA",
+    "ACROBATICS",
+    "ASSURANCE"
+   ],
+   "581": [
+    "AQUA-RING",
+    "AERIAL-ACE",
+    "AIR-SLASH",
+    "BUBBLEBEAM"
+   ]
+  },
+  "name": "Leader Skyla",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_skyla.png",
+  "team": [
+   528,
+   521,
+   581
   ]
  },
  "250": {
