@@ -595,6 +595,12 @@ def d_step(st, p, d, through=False):
         if not (f.walkable(*over) and f.mover_at(*over) is None):
             return None
         to = over
+    elif dec == "ramp:%d,%d" % d and story.inventory.get("BICYCLE", 0) > 0:   # (a bike ramp ridden its way: the jump)
+        for k in (3, 1):   # (top gear's far landing first: it clears what the ramp is there to jump)
+            land = (to[0] + d[0] * k, to[1] + d[1] * k)
+            if f.walkable(*land) and f.mover_at(*land) is None and not str(f.decor.get(land, "")):
+                return land, land in f.exits
+        return None
     elif not f.walkable(*to):
         if through and dec.startswith(("boulder:", "crate:")) and (dec.startswith("crate:") or story.inventory.get("HM_STRENGTH", 0) > 0):
             return to, False
@@ -783,7 +789,12 @@ def go(goal, why=""):
             before, w0, s0 = pos(st), world(), len(said)
             try:
                 st.facing = d
-                st.step(*d)
+                _far = want is not None and abs(want[0] - before[0]) + abs(want[1] - before[1]) == 4   # (a bike ramp's top-gear jump)
+                pygame.key.set_mods(pygame.KMOD_SHIFT if _far else 0)
+                try:
+                    st.step(*d)
+                finally:
+                    pygame.key.set_mods(0)
             except Exception:
                 crash(f"stepping {d} from {before} ({why})")
                 fails[(before, d)] += 2
@@ -1010,6 +1021,9 @@ def _came_in(st):
     MEM["was"] = L
     if was is None or was == L:
         return
+    if was[0] != L[0]:   # (a new visit to this place: only this visit's way in counts as the way back)
+        for _k in [k for k in BACK if k[0][0] == L[0]]:
+            BACK.discard(_k)
     p = pos(st)
     for cls, key, tiles, words, dest in things(st):
         if dest is None or not (dest == was or (dest[1] is None and dest[0] == was[0] and was[0] != L[0])):
@@ -1343,6 +1357,109 @@ def turn_gears(st):
         st = settle()
     out(f"  .... [{STATE['mission']}] pressed the gear at {plan} ({how}): walkways now {SG.state(story, ri)}, at {here()}")
     return {"gear": plan}
+
+
+PUSH_SEEN = set()   # ((area, floor), boulders, the part you stand in) searched with no way found
+
+
+def push_boxes(st):
+    """Strength boulders in the way (11-29, the post-game run: Stark Mountain 1F's seven and the Interior's three, Platinum's
+    puzzles; dungeon.py _push_box: one tile a push, onto open floor with nothing on it). Only when the marker shows nothing
+    you can walk to on this floor: where you stand and where the boulders are searched together for the fewest pushes that
+    open a way to stairs or a way out you can't reach now; then each push walked (to the boulder's far side, a step into it;
+    Strength's slide puzzle as settle plays it). Floors with pits (the Distortion World: its own Journal steps) are left
+    alone. -> what was done, or None."""
+    if not is_dun(st):
+        return None
+    art = st._here_art()
+    if not art.get("boxes") or art.get("box_switches"):
+        return None
+    if art.get("box_strength") and not __import__("src.world.hms", fromlist=["field"]).field(story, "HM_STRENGTH"):
+        return None
+    f = st.run.floor
+    here_reach = {_tile(k) for k in flood(st)}
+    mk = marker(st)
+    if mk and (tuple(mk[0]) in here_reach or any((mk[0][0] + dx, mk[0][1] + dy) in here_reach for dx, dy in DIRS)):
+        return None   # (the marker can be walked to: it leads)
+    boxes0 = frozenset(tuple(b) for b in st._box_spots() if b[0] >= 0)
+    targets = set(f.exits)
+    start = pos(st)
+
+    def ground(t):
+        return t in boxes0 or f.walkable(*t)
+
+    def reach(p, boxes):
+        seen, hit, q = {p}, set(), deque([p])
+        while q:
+            c = q.popleft()
+            for dx, dy in DIRS:
+                n = (c[0] + dx, c[1] + dy)
+                if n in targets:
+                    hit.add(n)
+                    continue
+                if n in seen or n in boxes or not ground(n) or f.mover_at(*n) is not None:
+                    continue
+                seen.add(n); q.append(n)
+        return seen, hit
+
+    r0, hit0 = reach(start, boxes0)
+    key = (loc(), boxes0, min(r0), len(r0))   # (the part you stand in: Charon stepping aside after Jupiter widens it)
+    if key in PUSH_SEEN or not (targets - hit0):
+        return None
+
+    def can_to(t, boxes):
+        return (0 <= t[0] < f.w and 0 <= t[1] < f.h and t not in boxes and (t in boxes0 or (f.tile(*t) == core.FLOOR and not f.decor.get(t)))
+                and f.mover_at(*t) is None and t not in f.exits and t not in f.items and t not in f.tm_spots)
+
+    prev, q, found = {(boxes0, min(r0)): None}, deque([(boxes0, r0, 0)]), None
+    while q and found is None and len(prev) < 60000:
+        boxes, seen, depth = q.popleft()
+        if depth >= 40:   # (Stark Mountain 1F takes 10 pushes, the Interior 19: one boulder down a long corridor)
+            continue
+        for b in sorted(boxes):
+            for d in DIRS:
+                side, to = (b[0] - d[0], b[1] - d[1]), (b[0] + d[0], b[1] + d[1])
+                if side not in seen or not can_to(to, boxes):
+                    continue
+                nb = (boxes - {b}) | {to}
+                s2, h2 = reach(b, nb)
+                k2 = (nb, min(s2))
+                if k2 in prev:
+                    continue
+                prev[k2] = ((boxes, min(seen)), (b, d))
+                if h2 - hit0:
+                    found = k2
+                    break
+                q.append((nb, s2, depth + 1))
+            if found is not None:
+                break
+    if found is None:
+        PUSH_SEEN.add(key)   # (only a search that found nothing is remembered: the boulders are back at their start each visit)
+        return None
+    pushes, k = [], found
+    while prev[k] is not None:
+        k, mv = prev[k]
+        pushes.append(mv)
+    pushes.reverse()
+    STATE["puzzles"] += 1
+    for b, d in pushes:
+        side = (b[0] - d[0], b[1] - d[1])
+        if pos(st) != side:
+            go(side, "beside a Strength boulder")
+            st = settle()
+            if not is_dun(st) or pos(st) != side:
+                return None
+        st = settle()
+        st.walk_goal = None
+        st.facing = d
+        st.step(*d)
+        for _ in range(60):
+            st = settle()
+        if not is_dun(st) or b in {tuple(x) for x in st._box_spots()}:
+            out(f"  .... [{STATE['mission']}] the boulder at {b} didn't move ({here()})")
+            return None
+    out(f"  .... [{STATE['mission']}] pushed {len(pushes)} Strength boulder(s) {[(b, d) for b, d in pushes]}: a way to {sorted(reach(pos(st), frozenset(tuple(x) for x in st._box_spots()))[1] - hit0)} open, at {here()}")
+    return {"pushed": pushes}
 
 
 def talk_companions(st):
@@ -1944,6 +2061,8 @@ def play_through():
             continue
         if turn_gears(st) is not None:   # (Sunyshore Gym's turning walkways, Sinnoh S6)
             continue
+        if push_boxes(st) is not None:   # (Strength boulders in the way: Stark Mountain, Sinnoh's post-game)
+            continue
         if talk_companions(st):   # (Lance walking with you in the hideout: his Whirlpool line)
             continue
         spot = marker(st)
@@ -2031,35 +2150,21 @@ shot("END_" + ENDED.replace(" ", "_"))
 # own way-points: area, floor / room, tile), is set down in the nearest town (Fly), and then plays it the way it plays the
 # story: the marker, real steps, every trainer and battle fought. A job that doesn't end with its flag is a finding (POST).
 POST_JOBS = [   # (id, what, where it starts (Fly), steps, the flag that says it's done)
-    ("post_moltres", "Moltres on Mt. Silver", "MT_SILVER_CITY",
-     [{"area": "MT_SILVER", "floor": 3, "at": [10, 9], "label": "Moltres", "done": "mt_silver_moltres_defeated"}], "mt_silver_moltres_defeated"),
-    ("post_gs_ball", "The GS Ball (Goldenrod's Center, for the Champion)", "GOLDENROD_CITY",
-     [{"area": "GOLDENROD_CITY", "room": "center", "at": [5, 18], "label": "Center attendant", "done": "got_gs_ball_johto"}], "got_gs_ball_johto"),
-    ("post_kurt", "Kurt looks at the GS Ball", "AZALEA_TOWN",
-     [{"area": "AZALEA_TOWN", "room": "kurt", "at": [4, 6], "label": "Kurt", "done": "kurt_examined_gs_ball"}], "kurt_examined_gs_ball"),
-    ("post_celebi", "Celebi at Ilex Forest's shrine", "AZALEA_TOWN",
-     [{"area": "ILEX_FOREST", "floor": 0, "at": [13, 77], "label": "The shrine", "done": "ILEX_FOREST_boss_defeated"}], "ILEX_FOREST_boss_defeated"),
-    ("post_hooh", "Ho-Oh on the Bell Tower roof (Rainbow Wing)", "ECRUTEAK_CITY",
-     [{"area": "BELL_TOWER", "floor": 10, "at": [5, 6], "label": "Ho-Oh", "done": "caught_ho_oh"}], "caught_ho_oh"),
-    ("post_kimono", "The Kimono Girls (the Tidal Bell)", "ECRUTEAK_CITY",
-     [{"area": "ECRUTEAK_DANCE_THEATER", "floor": 0, "at": [12, 3], "label": "Kimono Girls", "done": "kimono_girls_defeated"}], "kimono_girls_defeated"),
-    ("post_silver_wing", "The Silver Wing (the Radio Director, on the Observation Deck)", "GOLDENROD_CITY",
-     [{"area": "RADIO_TOWER", "floor": 5, "at": [10, 14], "label": "The Director", "done": "has_item:SILVER_WING"}], "item:SILVER_WING"),
-    ("post_lugia", "Lugia in the Whirl Islands (Silver Wing + Tidal Bell)", "CIANWOOD_CITY",
-     [{"area": "JOHTO_ROUTE_41", "floor": 0, "at": [45, 21], "label": "The north-east island", "done": "visited_WHIRL_ISLANDS"},   # (of the four islands only
-      {"area": "WHIRL_ISLANDS", "floor": 4, "at": [16, 17], "label": "Lugia", "done": "caught_lugia"}], "caught_lugia"),     #  this one leads down to Lugia, as SoulSilver)
-    ("post_groudon", "Groudon in the Embedded Tower (SoulSilver's)", "CIANWOOD_CITY",
-     [{"area": "JOHTO_EMBEDDED_TOWER", "floor": 0, "at": [8, 7], "label": "Groudon", "done": "JOHTO_EMBEDDED_TOWER_boss_defeated"}], "JOHTO_EMBEDDED_TOWER_boss_defeated"),
-    ("post_kyogre", "Kyogre in the Embedded Tower (HeartGold's, after the title)", "CIANWOOD_CITY",
-     [{"area": "JOHTO_EMBEDDED_TOWER", "floor": 0, "at": [6, 8], "label": "Kyogre", "done": "embedded_kyogre_defeated"}], "embedded_kyogre_defeated"),
-    ("post_rayquaza", "Rayquaza in the Embedded Tower (after both)", "CIANWOOD_CITY",
-     [{"area": "JOHTO_EMBEDDED_TOWER", "floor": 0, "at": [10, 8], "label": "Rayquaza", "done": "embedded_rayquaza_defeated"}], "embedded_rayquaza_defeated"),
-    ("post_clair", "Clair and Lance in the Dragon's Den, with the rival", "BLACKTHORN_CITY",
-     [{"area": "DRAGONS_DEN", "floor": 1, "at": [15, 15], "label": "Clair", "done": "dragons_den_clair"},
-      {"area": "DRAGONS_DEN", "floor": 1, "at": [32, 49], "label": "Lance", "done": "dragons_den_lance"}], "dragons_den_lance"),
-    ("post_safari", "The Safari Zone (Route 48's gate)", "CIANWOOD_CITY",
-     [{"area": "SAFARI_ZONE_GATE", "room": "gate", "at": [5, 7], "label": "Into the Safari Zone", "done": "visited_JOHTO_SAFARI_ZONE"},
-      {"area": "JOHTO_SAFARI_ZONE", "label": "The Safari Zone", "done": "visited_JOHTO_SAFARI_ZONE"}], "visited_JOHTO_SAFARI_ZONE"),
+    ("sinnoh_post_battle_zone", "The Battle Zone: Stark Mountain with Buck, Charon arrested, Heatran", "FIGHT_AREA",
+     [{"area": "FIGHT_AREA", "at": [47, 10], "label": "Barry", "done": "fight_area_tag_won"},
+      {"area": "SINNOH_ROUTE_227", "at": [22, 19], "label": "Buck", "done": "r227_buck_patrol"},
+      {"area": "STARK_MOUNTAIN", "floor": 1, "at": [16, 26], "label": "Mars", "done": "stark_mars_beaten"},
+      {"area": "STARK_MOUNTAIN", "floor": 1, "at": [17, 26], "label": "Jupiter", "done": "stark_jupiter_beaten"},
+      {"area": "STARK_MOUNTAIN", "floor": 3, "at": [5, 9], "label": "Charon", "done": "stark_charon_arrested"},
+      {"area": "SURVIVAL_AREA", "room": "house_0101", "at": [10, 7], "label": "Buck", "done": "battleground_buck_talked"},
+      {"area": "SURVIVAL_AREA", "room": "house_0101", "at": [11, 7], "label": "Buck's grandfather", "done": "battleground_heard_legend"},
+      {"area": "STARK_MOUNTAIN", "floor": 3, "at": [5, 4], "label": "Heatran", "done": "STARK_MOUNTAIN_boss_defeated"}], "STARK_MOUNTAIN_boss_defeated"),
+    ("sinnoh_post_cresselia", "Cresselia on Fullmoon Island, the Lunar Wing for the sailor's son", "CANALAVE_CITY",
+     [{"area": "CANALAVE_CITY", "room": "house_0501", "at": [5, 4], "label": "The sailor's son", "done": "canalave_dream_seen"},
+      {"area": "CANALAVE_CITY", "at": [12, 46], "label": "The sailor's boat", "done": "visited_FULLMOON_ISLAND"},
+      {"area": "FULLMOON_ISLAND", "floor": 1, "at": [8, 7], "label": "Cresselia", "done": "FULLMOON_ISLAND_boss_defeated"},
+      {"area": "FULLMOON_ISLAND", "floor": 1, "at": [8, 8], "label": "The Lunar Wing", "done": "has_item:LUNAR_WING"},
+      {"area": "CANALAVE_CITY", "room": "house_0501", "at": [5, 4], "label": "The sailor's son", "done": "canalave_dream_woke"}], "canalave_dream_woke"),
 ]
 POST = []
 
@@ -2078,9 +2183,9 @@ def _the_end():   # (the goal of the job being played: _got(GOAL); the story's o
 if ENDED == "CHAMPION" and os.environ.get("KPT_POST", "1") != "0":
     story.story_flags["move_offer_johto"] = story.story_flags["move_offer_kanto"] = True   # (the title's "where next?" already asked)
     _missions = g.loader.area_data.setdefault("JOURNAL_MISSIONS", [])
-    for _id, _what, _fly, _steps, _flag in []:   # (Johto's post-title jobs aren't Sinnoh's)
+    for _id, _what, _fly, _steps, _flag in POST_JOBS:
         _t0, _b0, _f0 = time.time(), STATE["battles"], len(FIND)
-        _m = {"id": _id, "type": "MAIN", "text": _what, "desc": "After the title: " + _what, "condition": {"required_region": "JOHTO", "flag": ["beat_johto_champion"]},
+        _m = {"id": _id, "type": "MAIN", "text": _what, "desc": "After the title: " + _what, "condition": {"required_region": "SINNOH", "flag": ["beat_sinnoh_champion"]},
               "completed_flag": (_flag if not _flag.startswith("item:") else "post_done_" + _id), "steps": _steps}
         _missions.append(_m); MISSIONS[_id] = _m
         GOAL = _flag

@@ -393,7 +393,14 @@ check(len(_cut) >= 8 and not any(str(v).startswith("cut:") for v in r.run.floor.
 story.badges["SINNOH"] = _cut_bv
 r = route("WAYWARD_CAVE", "SINNOH_ROUTE_206")
 _sl = [p for f in _tm["WAYWARD_CAVE"]["floors"] for row in f["art"] for p in row if p == "7"]
-check(len(_sl) >= 10, f"Wayward Cave: {len(_sl)} tiles of steep muddy slope need the Bicycle")
+_rp = [p for f in _tm["WAYWARD_CAVE"]["floors"] for row in f["art"] for p in row if p in "«»"]
+check(len(_sl) + len(_rp) >= 16 and len(_rp) == 10,   # (11-29, s_clean_ramps.py: Platinum's ten Bike Jump tiles on B1F are ramps)
+      f"Wayward Cave: {len(_sl)} tiles of steep muddy slope and {len(_rp)} bike ramps need the Bicycle")
+_r227 = "".join(_tm["SINNOH_ROUTE_227"]["art"])
+check(_tm["SINNOH_ROUTE_227"]["art"][49][24] == "«" and _tm["SINNOH_ROUTE_227"]["art"][53][17] == "«",
+      "Route 227: Platinum's two bike ramps over the small rocks (ridden west, top gear), the way north from Route 226")
+_fm = _tm["FULLMOON_ISLAND"]["floors"][0]["art"]
+check(_fm[22][9] == "n" and _fm[21][8] == ".", "Fullmoon Island: you land on the dock and walk west onto the island; the dock's end sails home")
 r = route("VICTORY_ROAD_SINNOH", "SINNOH_POKEMON_LEAGUE")
 _nb = sum(len(f.get("boxes") or []) for f in _tm["VICTORY_ROAD_SINNOH"]["floors"])   # (S6: pushed boulders now, the floors' "boxes")
 check(_nb >= 20, f"Victory Road: {_nb} Strength boulders stand where the game has them")
