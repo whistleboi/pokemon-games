@@ -259,7 +259,7 @@ flags["unova_version"] = "BLACK_2"
 at("ASPERTIA_CITY")
 city = walk_town(story.current_area_key, None, play=False)
 UBADGE = {"b2_m7": "BASIC", "b2_m9": "TOXIC", "b2_m17": "INSECT"}
-USCENE = {"b2_m1": ["b2_mom_talk"], "b2_m13": ["b2_castelia_arrived"], "b2_m33": ["b2_lentimas_juniper"]}   # (the scenes between: Mom's talk, the arrival; the send-off is b2_m1b's own, 11-23; Juniper at Lentimas, 11-24)
+USCENE = {"b2_m1": ["b2_mom_talk"], "b2_m13": ["b2_castelia_arrived"], "b2_m33": ["b2_lentimas_juniper"], "b2_m46": ["b2_hall_of_fame"]}   # (the Hall of Fame after Iris: the past opens, 11-29)   # (the scenes between: Mom's talk, the arrival; the send-off is b2_m1b's own, 11-23; Juniper at Lentimas, 11-24)
 n_u = 0
 for arc in ub:
     for ch in arc["chapters"]:
