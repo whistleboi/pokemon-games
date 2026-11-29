@@ -541,6 +541,30 @@ for k in ("PAST_UNOVA_ROUTE_13", "PAST_UNDELLA_BAY"):
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
 
+print("31) Route 14 and the Abundant Shrine, two years ago")
+und, r14, ash = (tmaps[k] for k in ("PAST_UNDELLA_TOWN", "PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"))
+check(und["exits"].get("v") == "PAST_UNOVA_ROUTE_14" and set(r14["exits"].values()) == {"PAST_UNDELLA_TOWN", "PAST_ABUNDANT_SHRINE"}
+      and ash["exits"] == {"v": "PAST_UNOVA_ROUTE_14"} and "house" in ash["rooms"],
+      "Undella's beach -> Route 14 -> the Abundant Shrine (White Forest's gate closed)")
+check(not any(c.get("action") == "BOSS" for o in ash["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)),
+      "no second Landorus: today's shrine has it")
+for k in ("PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
+shut = []
+for k, a_ in SP.items():
+    if not k.startswith("PAST_") or a_.get("area_type") != "town" or k not in tmaps:
+        continue
+    m = tmaps[k]
+    ways = {v for v in m.get("exits", {}).values() if isinstance(v, str) and v in SP}
+    ways |= {v for r in (m.get("rooms") or {}).values() for v in (r.get("exits") or {}).values()
+             if isinstance(v, str) and not v.startswith(("OUT:", "ROOM:")) and v in SP}
+    have = {o.get("target_area") for o in a_.get("travel_options") or []}
+    shut += [(k, w) for w in sorted(ways - have)]
+check(not shut, f"every past town's ways out have their travel options (dev: kanto_handoff/unova_check/past_travel.py) ({shut[:4]})")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
