@@ -11057,8 +11057,8 @@ MOOR["edge_to"] = {"29,49": [41, 6], "30,49": [42, 6]}
 
 # ---- 12c, part 18 (11-26): two years ago, Nimbasa's east gate (92) onto Route 16 (383, Black 2's grid: the small tree for
 # Cut and the boulder as Black 2's; its Bridge Gate 384 up to Marvelous Bridge - a Black 2 place - shut: White's own guards
-# say the bridge is being checked) and north into Lostlorn Forest (385: White's own; the camper 386; BW's Zoroark - the
-# file's flags - waits for a later part).
+# say the bridge is being checked) and north into Lostlorn Forest (385: White's own; the camper 386; BW's Zoroark: part
+# 22, below).
 OUTSIDE_W1.update({384: 383, 386: 385})
 
 
@@ -11086,7 +11086,18 @@ def _past_lostlorn():
     out["r16"] = r16
     camper = room(386, {0: _say("Man in the camper", "...")}, {}, (16, 17))
     camper["title"] = "Camper"
-    ll = route(385, {2: _pball("Poke Ball in the stump", "BIG_MUSHROOM", "ll_big_mushroom", "a Big Mushroom"),
+    # (BW's Zoroark, part 22: White's n1 - a man by the camper, flag 733 - shows only when one of the three beasts is with
+    # you (BW wants the movie's event Raikou, Entei or Suicune; here any of the three); talk and the illusion breaks: a
+    # Zoroark, Lv 25, to battle and catch. One per playthrough: it stays caught or beaten.)
+    zor = [{"text": "Stranger" + " " * i, "action": "BOSS", "_look": "sheet:w1_c48.png",
+            "condition": ["party_has:%d" % beast, "not:w1_ll_zoroark"],
+            "boss": {"id": 571, "name": "Zoroark", "level": 25, "victory_flag": "w1_ll_zoroark",
+                     "lines": ["A man stands among the trees, staring hard at your Pokemon...",
+                               "Stranger: That Pokemon... It's one of the legendary beasts...!",
+                               "The man's outline wavers like a mirage - it was an illusion! A Zoroark leaps out!"]}}
+           for i, beast in enumerate((243, 244, 245))]
+    ll = route(385, {1: zor,
+                     2: _pball("Poke Ball in the stump", "BIG_MUSHROOM", "ll_big_mushroom", "a Big Mushroom"),
                      3: _pball("Poke Ball in the dark grass", "RARE_CANDY", "ll_rare_candy", "a Rare Candy")},
                {}, exits={"v": ("PAST_UNOVA_ROUTE_16", [(12, 52), (13, 52)])},
                hidden={"23,33": "PROTEIN"}, rooms={"camper": camper}, inside={"16,17": "camper"},
