@@ -124,6 +124,46 @@ g.story_manager = story = _story0
 g.dungeon_routes = True
 g.walk_towns = True
 
+# ================================================================================ 1b. older saves, kept frozen
+# (Region Checklist "old saves loaded in a check", 11-29: part 1's saves are remade by every playthrough run, so they are
+#  never old. These three are copies of that run's saves from main ec4f4f0d5 (11-25), before the Frontier rebuild, the
+#  Team Hideout's per-version items and Wallace's sail way-points; kept in dev/checks/old_saves/hoenn, never remade.
+#  Jordan has no Hoenn save of his own yet. Early (1 badge), middle (5) and late (Victory Road, 8 badges).)
+print("1b) older Hoenn saves (frozen copies from main ec4f4f0d5, 11-25) load and play on")
+_new_game, _story0 = copy.deepcopy(g.data.data), g.story_manager
+_old = sorted(glob.glob(os.path.join("dev", "checks", "old_saves", "hoenn", "hoenn_m*.json")))
+check(len(_old) >= 3, f"the frozen old saves are there ({len(_old)})")
+_ems = {}
+exec(open("dev/builders/town_maps/emerald.py", encoding="utf-8").read(), _ems)
+_hkeys = set(_ems["HOENN"])
+for _p in _old:
+    _sv = json.load(open(_p, encoding="utf-8"))
+    g.data.data = copy.deepcopy(_sv["data"])
+    _nm = os.path.basename(_p)
+    try:
+        ok = g.load_game_data()
+        story = g.story_manager
+        st = settle()
+        check(ok and _is_map(st) and story.current_area_key == _sv["data"]["story"].get("current_area_key") and story.player_team,
+              f"{_nm}: Continue lands on the walked map where it was saved ({story.current_area_key}, {type(st).__name__}, "
+              f"{len(story.player_team)} in the party, {len(story.badges.get('HOENN', []))} badges)")
+        for _ in range(60):   # (plays on: a second of the map running and drawn)
+            g.current_state.update(); g.current_state.draw()
+        check(_is_map(g.current_state), f"...the map runs on ({type(g.current_state).__name__})")
+        g.data.save = lambda *a, **k: None
+        exec(open("dev/checks/reach_lib.py", encoding="utf-8").read())
+        _had = {k[8:] for k, v in story.story_flags.items() if k.startswith("visited_") and v and k[8:] in _hkeys}
+        _seen, _gyms = reach(story.current_area_key)
+        _lost = sorted(_had - set(_seen))
+        check(_had and not _lost, f"...every Hoenn place it had been to is still reachable through today's gates ({len(_had)} visited; cut off: {_lost})")
+    except Exception as ex:
+        import traceback
+        check(False, f"{_nm}: loading it crashed: {type(ex).__name__}: {ex} @ {traceback.extract_tb(ex.__traceback__)[-1].lineno}")
+g.data.data = _new_game
+g.story_manager = story = _story0
+g.dungeon_routes = True
+g.walk_towns = True
+
 # ================================================================================ 2. the Gyms
 print("\n2) every Gym: walked in, its Leader's game won, then the Leader fought turn by turn (the badge and the Leader's own TM)")
 from src import minigames as _mg
