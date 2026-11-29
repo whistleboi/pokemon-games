@@ -708,6 +708,10 @@ def region_opening_state(game, region):
     if _uv.needs_choice(story):  # Black 2 or White 2 comes first (Jordan 11-20: "like in Hoenn")
         from src.states.unova import UnovaVersionState
         return UnovaVersionState(game, arrive)
+    from src.world import kalos_version as _kv
+    if _kv.needs_choice(story):  # Pokemon X or Pokemon Y comes first (Jordan 11-29: "like Hoenn is Ruby or Sapphire")
+        from src.states.kalos import KalosVersionState
+        return KalosVersionState(game, arrive)
     return arrive()
 
 
