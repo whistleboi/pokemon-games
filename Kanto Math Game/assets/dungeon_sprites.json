@@ -5443,13 +5443,13 @@
       "sheet": "orre_trainer_cipher_venus.png"
     },
     "CIPHER_COMMAND:CIPHER ADMIN EIN": {
-      "sheet": "orre_trainer_scientist.png"
+      "sheet": "orre_z_ein.png"
     },
     "CIPHER_COMMAND:CIPHER ADMIN MIROR B.": {
       "sheet": "orre_trainer_miror_b.png"
     },
     "CIPHER_COMMAND:CIPHER ADMIN DAKIM": {
-      "sheet": "orre_trainer_blackbelt.png"
+      "sheet": "orre_z_dakim.png"
     },
     "CIPHER_COMMAND:HEALING MACHINE": {
       "sheet": "orre_healing_balls_3.png"
@@ -6876,7 +6876,7 @@
       "sheet": "orre_trainer_cipher_grunt.png"
     },
     "SNAGEM_HIDEOUT:SNAGEM HIDEOUT: GONZAP": {
-      "sheet": "orre_trainer_cipher_grunt.png"
+      "sheet": "orre_z_gonzap.png"
     },
     "XD_CIPHER_KEY_LAIR:SNAG SHADOW POKEMON": {
       "sheet": "orre_trainer_cipher_grunt.png"
@@ -6909,7 +6909,7 @@
       "sheet": "orre_npc_10.png"
     },
     "MT_BATTLE:DAKIM ATTACKS MT. BATTLE": {
-      "sheet": "orre_trainer_cipher_grunt.png"
+      "sheet": "orre_z_dakim.png"
     },
     "MT_BATTLE:SNAG SHADOW POKEMON": {
       "sheet": "orre_trainer_cipher_grunt.png"
@@ -6933,7 +6933,7 @@
       "sheet": "orre_trainer_cipher_grunt.png"
     },
     "SHADOW_PKMN_LAB:SHADOW POKEMON LAB: EIN": {
-      "sheet": "orre_trainer_cipher_grunt.png"
+      "sheet": "orre_z_ein.png"
     },
     "XD_CIPHER_LAB:SNAG SHADOW POKEMON": {
       "sheet": "orre_trainer_cipher_grunt.png"
@@ -18875,7 +18875,7 @@
       "sheet": "orre_trainer_cipher_grunt.png"
     },
     "SNAGEM_HIDEOUT:Snagem Head Gonzap": {
-      "sheet": "orre_trainer_cipher_grunt.png"
+      "sheet": "orre_z_gonzap.png"
     },
     "THE_UNDER:Chaser Gurks": {
       "sheet": "orre_npc_07.png"
@@ -19619,6 +19619,10 @@
     "pt_sis_and_bro.png": "pt_boy2.png"
   },
   "trainers_ORRE": {
+    "name:Cipher Admin Ein": "orre_z_ein.png",
+    "name:Cipher Admin Dakim": "orre_z_dakim.png",
+    "name:Snagem Head Gonzap": "orre_z_gonzap.png",
+    "name:Cipher Nascour": "orre_z_nascour.png",
     "orre_leader_misty.png": "orre_trainer_leader_misty.png",
     "orre_leader_duking.png": "orre_npc_duking.png",
     "orre_leader_blaine_erika.png": "orre_trainer_leader_erika.png",
@@ -20104,5 +20108,10 @@
       "628": "b2_c4712.png",
       "630": "b2_c348.png"
     }
+  },
+  "player_mom": {
+    "_about": "Jordan 11-29: the player's own Mom looks the same in every region (sources/PLAYER'S MOM SPRITE.jpg -> pm_mom.png, 4 x 4, rows down/left/right/up); each AREA:TEXT figure listed here is drawn with it over its own sheet (dungeon._figure_img)",
+    "sheet": "pm_mom.png",
+    "who": ["PALLET_TOWN:Talk to Mom", "VALENCIA_ISLAND:Talk to Mom", "NEW_BARK_TOWN:Visit Mom", "LITTLEROOT_TOWN:Talk to Mom", "LITTLEROOT_TOWN:Mom ", "TWINLEAF_TOWN:Visit Mom", "ASPERTIA_CITY:Mom", "ASPERTIA_CITY:Mom "]
   }
 }

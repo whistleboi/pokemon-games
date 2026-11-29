@@ -1309,8 +1309,9 @@ XD_REALGAM_DESK = {"text": "Realgam Colosseum desk", "action": "EVENT", "conditi
 RECEPTIONIST_SHEET = "orre_npc_15.png"
 
 
-def _walk_sheet(sprite, cls):
-    """A trainer's walking sheet: dungeon_sprites.json's Orre trainers by battle picture, else a look of their class."""
+def _walk_sheet(sprite, cls, name=None):
+    """A trainer's walking sheet: dungeon_sprites.json's Orre trainers by name ("name:<their name>", R5 11-29: a villain with
+    their own sheet whose battle picture is still borrowed), then by battle picture, else a look of their class."""
     import json as _j
     import os as _o
     try:
@@ -1318,7 +1319,7 @@ def _walk_sheet(sprite, cls):
     except (OSError, ValueError):
         d = {}
     t = d.get("trainers_ORRE") or {}
-    return t.get(sprite) or (d.get("trainers") or {}).get(sprite) or         {"GYM_LEADER": "orre_trainer_cooltrainer_m.png", "CHAMPION": "orre_trainer_ace_trainer.png"}.get(cls) or "orre_trainer_ace_trainer.png"
+    return (t.get(f"name:{name}") if name else None) or t.get(sprite) or (d.get("trainers") or {}).get(sprite) or         {"GYM_LEADER": "orre_trainer_cooltrainer_m.png", "CHAMPION": "orre_trainer_ace_trainer.png"}.get(cls) or "orre_trainer_ace_trainer.png"
 
 
 def _gym_of(area, key="gym"):
@@ -1384,7 +1385,7 @@ def _tournament(maps):
             else:
                 call = [f"Referee: The final! {who} takes the field!"] if last else [f"Referee: Round {k + 1}! {who} takes the field!"]
             scenes.append({"trigger": "enter", "condition": [f"world:orre_tournament:round:{k}"] + part, "call": call,
-                           "cast": [{"sheet": _walk_sheet(t.get("sprite"), t.get("class")), "from": back, "to": list(foe),
+                           "cast": [{"sheet": _walk_sheet(t.get("sprite"), t.get("class"), t.get("name")), "from": back, "to": list(foe),
                                      "face": "d", "stay": True,
                                      "lines": list((t.get("dialogue") or {}).get("intro") or [f"{who}: Let's battle!"])[:1],
                                      "event": {"world": "orre_tournament", "fight": True}}]})
