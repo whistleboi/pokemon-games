@@ -579,6 +579,17 @@ check(flags.get("past_hall_of_fame") and g.walk_town_room == ("NUVEMA_TOWN", "la
       f"the Hall of Fame event: past_hall_of_fame set, home into Nuvema's lab ({flags.get('past_hall_of_fame')}, {g.walk_town_room}, {g.walk_town_pos})")
 settle(200)
 
+print("37) Routes 17 and 18 and the P2 Laboratory, two years ago")
+r1, r17, r18, p2 = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_1", "PAST_UNOVA_ROUTE_17", "PAST_UNOVA_ROUTE_18", "PAST_P2_LABORATORY"))
+check(r1["rooms"]["gate"]["exits"].get("<") == "PAST_UNOVA_ROUTE_17" and set(r17["exits"].values()) >= {"PAST_UNOVA_ROUTE_18", "PAST_P2_LABORATORY", "PAST_UNOVA_ROUTE_1"}
+      and set(r18["exits"].values()) == {"PAST_UNOVA_ROUTE_17"} and set(p2["exits"].values()) == {"PAST_UNOVA_ROUTE_17"} and "lab" in p2["rooms"],
+      "Route 1's gate -> Route 17 (the sea) -> Route 18, and the P2 Laboratory's island")
+_eg = [c for o in r18["rooms"]["house"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict) and (c.get("event") or {}).get("gift_egg")]
+check(_eg and _eg[0]["event"]["gift_egg"] == 636, "Route 18's Ranger: BW's Larvesta Egg")
+for k in ("PAST_UNOVA_ROUTE_17", "PAST_UNOVA_ROUTE_18", "PAST_P2_LABORATORY"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
 print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
 shut = []
 for k, a_ in SP.items():
