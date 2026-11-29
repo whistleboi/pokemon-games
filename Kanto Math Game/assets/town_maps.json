@@ -1351361,8 +1351361,8 @@
    "cccccccccccccccccccccccccccccccc",
    "ccccccccccccccc..........ccccccc",
    "cccccccoooooooo...............cc",
-   "cccccccoooooooo...............vv",
-   "ccccooooooooooo...............cc",
+   "cccccccoooooooo.N.....N.N.....vv",
+   "ccccooooooooooo.N.....N.......cc",
    "ccccooooooooooc.ccccccccccccc.cc",
    "ccccooooooooo...c.......c....ccc",
    "ccc..oooooooo..cc..........N.ccc",
@@ -1352519,6 +1352519,173 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Team Plasma Grunt",
+    "action": "EVENT",
+    "condition": [
+     "not:w1_ws_grunt"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: Pokemon should be liberated from foolish people like you! Team Plasma will show you!"
+     ],
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       12
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       504
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Hmph! You got lucky... Guys! Get over here!"
+       ]
+      }
+     },
+     "flag": "w1_ws_grunt"
+    },
+    "_look": "sheet:w1_c98.png"
+   },
+   {
+    "text": "Team Plasma Grunt ",
+    "action": "EVENT",
+    "condition": [
+     "w1_ws_grunt",
+     "not:w1_ws_plasma"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: So, you beat one of us. Two of us, then! Fight us in a Double Battle!",
+      "Cheren: Then {player_name} and I will battle together. Let's go!"
+     ],
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       12
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       504
+      ],
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Cheren",
+        "class": "PKMN_TRAINER",
+        "sprite": "cheren.png",
+        "team": [
+         498,
+         509
+        ],
+        "levels": [
+         14,
+         12
+        ],
+        "team_choice": {
+         "495": [
+          498,
+          509
+         ],
+         "498": [
+          501,
+          509
+         ],
+         "501": [
+          495,
+          509
+         ]
+        }
+       },
+       "second_trainer": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         12
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "plasma_grunt.png",
+        "team": [
+         504
+        ]
+       }
+      },
+      "dialogue": {
+       "player_won": [
+        "Grunt: We were just trying to free the Pokemon from people! ...Retreat!",
+        "The Grunts fled deeper into the cave... then out past you, and away."
+       ]
+      }
+     },
+     "flag": "w1_ws_plasma"
+    },
+    "_look": "sheet:w1_c98.png"
+   },
+   [
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Cheren: Team Plasma, cornered in here... {player_name}, let's stop them together!"
+      ]
+     },
+     "condition": [
+      "not:w1_ws_plasma"
+     ],
+     "_look": "sheet:w1_c7.png"
+    },
+    {
+     "text": "Cheren ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Cheren: They ran off... Team Plasma says they'll liberate Pokemon, but they just take them. I'll head on to Nacrene."
+      ]
+     },
+     "condition": [
+      "w1_ws_plasma"
+     ],
+     "_look": "sheet:w1_c7.png"
+    }
+   ],
+   {
+    "text": "Team Plasma Grunt  ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Don't get in Team Plasma's way!"
+     ]
+    },
+    "condition": [
+     "not:w1_ws_plasma"
+    ],
+    "_look": "sheet:w1_c98.png"
+   },
+   {
+    "text": "Team Plasma Grunt   ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: These Pokemon need to be freed from people!"
+     ]
+    },
+    "condition": [
+     "not:w1_ws_plasma"
+    ],
+    "_look": "sheet:w1_c98.png"
+   },
    {
     "text": "Poke Ball on the ledge",
     "action": "EVENT",
@@ -1354955,7 +1355122,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccADAccccccc..ccccccccccccccccc",
    "cccccccccccccccccccccNcccccccccc.c.c.c...cccc..ccccBDBcccccccccc",
-   "ccccccccc....ccccc.....c..cccccc.........cccc..ccccc.ccccccccccc",
+   "ccccccccc....ccccc.....c..cccccc..N......cccc..ccccc.ccccccccccc",
    "ccccccccc....ccCDC........cccccc.........cccc..ccccc.ccccccccccc",
    "cccccccccccc.............ccccccc.........cccc..cEDEc.ccccccccccc",
    "<.......c.........ccccccccc...............................cccccc",
@@ -1357270,6 +1357437,170 @@
     },
     "_look": "sheet:w1_c132.png"
    },
+   [
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "past_badge_trio",
+      "not:past_badge_basic",
+      "not:w1_nac_n"
+     ],
+     "event": {
+      "lines": [
+       "N: ...Pokemon and people living together. Is that really happiness for Pokemon? I want to see a world where Pokemon are perfect beings. Let me hear your Pokemon's voices again!"
+      ],
+      "flag": "w1_nac_n",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        13,
+        13,
+        13
+       ],
+       "name": "N",
+       "rewards": {
+        "balls": 4
+       },
+       "sprite": "n.png",
+       "team": [
+        519,
+        535,
+        532
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...I have to become stronger. Strong enough to change the world. I'll awaken the legendary Pokemon - and make it my friend."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "past_badge_trio",
+      "not:past_badge_basic",
+      "not:w1_nac_n"
+     ],
+     "event": {
+      "lines": [
+       "N: ...Pokemon and people living together. Is that really happiness for Pokemon? I want to see a world where Pokemon are perfect beings. Let me hear your Pokemon's voices again!"
+      ],
+      "flag": "w1_nac_n",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        13,
+        13,
+        13
+       ],
+       "name": "N",
+       "rewards": {
+        "balls": 4
+       },
+       "sprite": "n.png",
+       "team": [
+        519,
+        535,
+        532
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...I have to become stronger. Strong enough to change the world. I'll awaken the legendary Pokemon - and make it my friend."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "past_badge_trio",
+      "not:past_badge_basic",
+      "not:w1_nac_n"
+     ],
+     "event": {
+      "lines": [
+       "N: ...Pokemon and people living together. Is that really happiness for Pokemon? I want to see a world where Pokemon are perfect beings. Let me hear your Pokemon's voices again!"
+      ],
+      "flag": "w1_nac_n",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        13,
+        13,
+        13
+       ],
+       "name": "N",
+       "rewards": {
+        "balls": 4
+       },
+       "sprite": "n.png",
+       "team": [
+        519,
+        535,
+        532
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...I have to become stronger. Strong enough to change the world. I'll awaken the legendary Pokemon - and make it my friend."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "past_badge_trio",
+      "not:past_badge_basic",
+      "not:w1_nac_n"
+     ],
+     "event": {
+      "lines": [
+       "N: ...Pokemon and people living together. Is that really happiness for Pokemon? I want to see a world where Pokemon are perfect beings. Let me hear your Pokemon's voices again!"
+      ],
+      "flag": "w1_nac_n",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        13,
+        13,
+        13
+       ],
+       "name": "N",
+       "rewards": {
+        "balls": 4
+       },
+       "sprite": "n.png",
+       "team": [
+        519,
+        535,
+        532
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...I have to become stronger. Strong enough to change the world. I'll awaken the legendary Pokemon - and make it my friend."
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Woman by the storehouses",
     "action": "EVENT",
@@ -1409474,7 +1409805,7 @@
      "cc........c",
      "cc.....N..c",
      "cc........c",
-     "cc........c",
+     "cc....N...c",
      "cc........c",
      "cc......cmc",
      "cc......mNc",
@@ -1409773,6 +1410104,174 @@
       },
       "_look": "sheet:w1_c25.png"
      },
+     [
+      {
+       "text": "Bianca",
+       "action": "EVENT",
+       "_look": "sheet:w1_c134.png",
+       "condition": [
+        "world:unova_story:starter:495",
+        "past_badge_insect",
+        "not:w1_cas_bianca"
+       ],
+       "event": {
+        "lines": [
+         "Bianca: {player_name}! You beat Burgh? Me too - well, almost! Let's have a friendly battle, okay?"
+        ],
+        "flag": "w1_cas_bianca",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          18,
+          18,
+          18,
+          20
+         ],
+         "name": "Bianca",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "bianca.png",
+         "team": [
+          507,
+          513,
+          517,
+          502
+         ],
+         "dialogue": {
+          "player_won": [
+           "Bianca: Wow... I still lost! I'm going to get stronger, just you wait!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Bianca",
+       "action": "EVENT",
+       "_look": "sheet:w1_c134.png",
+       "condition": [
+        "world:unova_story:starter:498",
+        "past_badge_insect",
+        "not:w1_cas_bianca"
+       ],
+       "event": {
+        "lines": [
+         "Bianca: {player_name}! You beat Burgh? Me too - well, almost! Let's have a friendly battle, okay?"
+        ],
+        "flag": "w1_cas_bianca",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          18,
+          18,
+          18,
+          20
+         ],
+         "name": "Bianca",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "bianca.png",
+         "team": [
+          507,
+          515,
+          517,
+          496
+         ],
+         "dialogue": {
+          "player_won": [
+           "Bianca: Wow... I still lost! I'm going to get stronger, just you wait!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Bianca",
+       "action": "EVENT",
+       "_look": "sheet:w1_c134.png",
+       "condition": [
+        "world:unova_story:starter:501",
+        "past_badge_insect",
+        "not:w1_cas_bianca"
+       ],
+       "event": {
+        "lines": [
+         "Bianca: {player_name}! You beat Burgh? Me too - well, almost! Let's have a friendly battle, okay?"
+        ],
+        "flag": "w1_cas_bianca",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          18,
+          18,
+          18,
+          20
+         ],
+         "name": "Bianca",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "bianca.png",
+         "team": [
+          507,
+          511,
+          517,
+          499
+         ],
+         "dialogue": {
+          "player_won": [
+           "Bianca: Wow... I still lost! I'm going to get stronger, just you wait!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Bianca",
+       "action": "EVENT",
+       "_look": "sheet:w1_c134.png",
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "past_badge_insect",
+        "not:w1_cas_bianca"
+       ],
+       "event": {
+        "lines": [
+         "Bianca: {player_name}! You beat Burgh? Me too - well, almost! Let's have a friendly battle, okay?"
+        ],
+        "flag": "w1_cas_bianca",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          18,
+          18,
+          18,
+          20
+         ],
+         "name": "Bianca",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "bianca.png",
+         "team": [
+          507,
+          513,
+          517,
+          502
+         ],
+         "dialogue": {
+          "player_won": [
+           "Bianca: Wow... I still lost! I'm going to get stronger, just you wait!"
+          ]
+         }
+        }
+       }
+      }
+     ],
      {
       "text": "Gate guard",
       "action": "EVENT",
@@ -1459269,7 +1459768,7 @@
    "ccccccccccccccccccc.....cccccccccccccc....c.......cccccccccccccc",
    "ccccccccccccccccccc.......................c.......cccccccccccccc",
    "cccccccccccccccccccc......cccccc.ccccccc..c.......cccccccccccccc",
-   "cccccccccccc..............cccccc.ccccccc..c.......cccccccccccccc",
+   "cccccccccccc..............cccccc.ccccccc..c...N...cccccccccccccc",
    "ccccccccccoo..............cccccc.ccccccc..c.......cccccccccccccc",
    "ccccccccccoo.........c....cccccc.ccccccc..c.......cccccccccccccc",
    "ccccccccoooo....ccccccc...cccccc.ccccccc..c..........ccccccccccc",
@@ -1468723,6 +1469222,186 @@
     },
     "_look": "sheet:w1_item_ball.png"
    },
+   [
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "past_badge_insect",
+      "not:w1_r4_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We both have the Insect Badge now... So which of us is really stronger? Let's find out!"
+      ],
+      "flag": "w1_r4_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "499": "SITRUS_BERRY"
+       },
+       "levels": [
+        20,
+        20,
+        20,
+        22
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        519,
+        510,
+        511,
+        499
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I lost again. What is it you have that I don't?"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "past_badge_insect",
+      "not:w1_r4_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We both have the Insect Badge now... So which of us is really stronger? Let's find out!"
+      ],
+      "flag": "w1_r4_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "502": "SITRUS_BERRY"
+       },
+       "levels": [
+        20,
+        20,
+        20,
+        22
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        519,
+        510,
+        513,
+        502
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I lost again. What is it you have that I don't?"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "past_badge_insect",
+      "not:w1_r4_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We both have the Insect Badge now... So which of us is really stronger? Let's find out!"
+      ],
+      "flag": "w1_r4_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "496": "SITRUS_BERRY"
+       },
+       "levels": [
+        20,
+        20,
+        20,
+        22
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        519,
+        510,
+        515,
+        496
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I lost again. What is it you have that I don't?"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "past_badge_insect",
+      "not:w1_r4_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We both have the Insect Badge now... So which of us is really stronger? Let's find out!"
+      ],
+      "flag": "w1_r4_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "499": "SITRUS_BERRY"
+       },
+       "levels": [
+        20,
+        20,
+        20,
+        22
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        519,
+        510,
+        511,
+        499
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I lost again. What is it you have that I don't?"
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Poke Ball in the south",
     "action": "EVENT",
@@ -1488286,7 +1488965,7 @@
      "cccccccccccccccccccccc...............cc^cccccccccccccccccccccccc",
      "cccccccccccccccccccccc......N..NN...........cccccccccccccccccccc",
      "cccccccccv.......................................ccccccccccccccc",
-     "cccccccccv.......................................ccccccccccccccc",
+     "cccccccccv................N......................ccccccccccccccc",
      "cccccccccv.......................................ccccccccccccccc",
      "cccccccccv.................................................ccccc",
      "cccccccccc.................................................ccccc",
@@ -1490538,6 +1491217,178 @@
       },
       "_look": "sheet:w1_c27.png"
      },
+     [
+      {
+       "text": "N",
+       "action": "EVENT",
+       "_look": "sheet:w1_c103.png",
+       "condition": [
+        "world:unova_story:starter:495",
+        "not:w1_nim_n"
+       ],
+       "event": {
+        "lines": [
+         "N: Are you looking for Team Plasma? Let's ride the Ferris wheel - you can see everything from the top.",
+         "The Ferris wheel climbs slowly over Nimbasa...",
+         "N: I'll say it first: I am the king of Team Plasma. Ghetsis asked me to help him save Pokemon. ...The Grunts are getting away. I'll hold you here. Battle me!"
+        ],
+        "flag": "w1_nim_n",
+        "battle": {
+         "class": "TEAM_PLASMA",
+         "levels": [
+          22,
+          22,
+          22,
+          22
+         ],
+         "name": "N",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "n.png",
+         "team": [
+          551,
+          554,
+          559,
+          561
+         ],
+         "dialogue": {
+          "player_won": [
+           "N: ...Sorry. I'm not going to lose next time. I have a destiny - to become the hero who changes the world!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "N",
+       "action": "EVENT",
+       "_look": "sheet:w1_c103.png",
+       "condition": [
+        "world:unova_story:starter:498",
+        "not:w1_nim_n"
+       ],
+       "event": {
+        "lines": [
+         "N: Are you looking for Team Plasma? Let's ride the Ferris wheel - you can see everything from the top.",
+         "The Ferris wheel climbs slowly over Nimbasa...",
+         "N: I'll say it first: I am the king of Team Plasma. Ghetsis asked me to help him save Pokemon. ...The Grunts are getting away. I'll hold you here. Battle me!"
+        ],
+        "flag": "w1_nim_n",
+        "battle": {
+         "class": "TEAM_PLASMA",
+         "levels": [
+          22,
+          22,
+          22,
+          22
+         ],
+         "name": "N",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "n.png",
+         "team": [
+          551,
+          554,
+          559,
+          561
+         ],
+         "dialogue": {
+          "player_won": [
+           "N: ...Sorry. I'm not going to lose next time. I have a destiny - to become the hero who changes the world!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "N",
+       "action": "EVENT",
+       "_look": "sheet:w1_c103.png",
+       "condition": [
+        "world:unova_story:starter:501",
+        "not:w1_nim_n"
+       ],
+       "event": {
+        "lines": [
+         "N: Are you looking for Team Plasma? Let's ride the Ferris wheel - you can see everything from the top.",
+         "The Ferris wheel climbs slowly over Nimbasa...",
+         "N: I'll say it first: I am the king of Team Plasma. Ghetsis asked me to help him save Pokemon. ...The Grunts are getting away. I'll hold you here. Battle me!"
+        ],
+        "flag": "w1_nim_n",
+        "battle": {
+         "class": "TEAM_PLASMA",
+         "levels": [
+          22,
+          22,
+          22,
+          22
+         ],
+         "name": "N",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "n.png",
+         "team": [
+          551,
+          554,
+          559,
+          561
+         ],
+         "dialogue": {
+          "player_won": [
+           "N: ...Sorry. I'm not going to lose next time. I have a destiny - to become the hero who changes the world!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "N",
+       "action": "EVENT",
+       "_look": "sheet:w1_c103.png",
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "not:w1_nim_n"
+       ],
+       "event": {
+        "lines": [
+         "N: Are you looking for Team Plasma? Let's ride the Ferris wheel - you can see everything from the top.",
+         "The Ferris wheel climbs slowly over Nimbasa...",
+         "N: I'll say it first: I am the king of Team Plasma. Ghetsis asked me to help him save Pokemon. ...The Grunts are getting away. I'll hold you here. Battle me!"
+        ],
+        "flag": "w1_nim_n",
+        "battle": {
+         "class": "TEAM_PLASMA",
+         "levels": [
+          22,
+          22,
+          22,
+          22
+         ],
+         "name": "N",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "n.png",
+         "team": [
+          551,
+          554,
+          559,
+          561
+         ],
+         "dialogue": {
+          "player_won": [
+           "N: ...Sorry. I'm not going to lose next time. I have a destiny - to become the hero who changes the world!"
+          ]
+         }
+        }
+       }
+      }
+     ],
      {
       "text": "Clown by the wheel",
       "action": "EVENT",
