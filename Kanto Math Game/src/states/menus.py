@@ -1107,7 +1107,8 @@ class StarterSelectionState(GameState):
             return
         if self.uses_town_rival:
             from src.states.overworld import AreaTransitionState
-            go = lambda: self.game.change_state(AreaTransitionState(self.game, self.region_cfg.get("start_area")))
+            back = (self.game.story_manager.current_area_key if self.region_cfg.get("starter_in_town") else None) or self.region_cfg.get("start_area")   # (a starter given in a town that isn't the start one: Aquacorde's cafe table, X; 11-29)
+            go = lambda: self.game.change_state(AreaTransitionState(self.game, back))
             if self.region == "ORRE":   # (Colosseum's opening: the Snag Machine taken, the hideout blown, the ride in - Q2)
                 story = self.game.story_manager
                 story.inventory["SNAG_MACHINE"] = 1
