@@ -514,6 +514,72 @@ settle(300)
 check(flags.get("past_beat_alder") and R["champion"]["links"].get("16,6") == ["hof", 8, 17]
       and R["hof"]["scenes"][0]["event"]["travel"] == "NUVEMA_TOWN", "Alder beaten: up to the Hall of Fame, and home to today")
 
+print("29) Route 11 to Lacunosa, two years ago")
+op, r11, vb, r12, lac = (tmaps[k] for k in ("PAST_OPELUCID_CITY", "PAST_UNOVA_ROUTE_11", "PAST_VILLAGE_BRIDGE", "PAST_UNOVA_ROUTE_12",
+                                              "PAST_LACUNOSA_TOWN"))
+check(op["rooms"]["gate_e"]["exits"].get(">") == "PAST_UNOVA_ROUTE_11" and set(r11["exits"].values()) == {"PAST_OPELUCID_CITY", "PAST_VILLAGE_BRIDGE"}
+      and vb["rooms"]["gate_w"]["exits"].get("<") == "PAST_UNOVA_ROUTE_11" and vb["rooms"]["gate_e"]["exits"].get(">") == "PAST_UNOVA_ROUTE_12"
+      and set(r12["exits"].values()) == {"PAST_VILLAGE_BRIDGE", "PAST_LACUNOSA_TOWN"} and lac["exits"].get("<") == "PAST_UNOVA_ROUTE_12",
+      "Opelucid's east gate -> Route 11 -> Village Bridge -> Route 12 -> Lacunosa")
+check({"house_1", "bakery", "waders", "house_4", "rest"} <= set(vb["rooms"]), "Village Bridge's houses, the restaurant, the Hip Waders, the rest house")
+day = [c for o in lac["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+night = [c for o in lac["rooms"]["house_ne"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+check(day and all(c.get("condition") == ["not:time:night"] for c in day) and night and all(c.get("condition") == ["time:night"] for c in night),
+      "Lacunosa: its people out by day, indoors by night, as Black and White")
+for k in ("PAST_UNOVA_ROUTE_11", "PAST_VILLAGE_BRIDGE", "PAST_UNOVA_ROUTE_12"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("30) Route 13, Undella and the bay, two years ago")
+lac, r13, und, bay = (tmaps[k] for k in ("PAST_LACUNOSA_TOWN", "PAST_UNOVA_ROUTE_13", "PAST_UNDELLA_TOWN", "PAST_UNDELLA_BAY"))
+check(lac["exits"].get(">") == "PAST_UNOVA_ROUTE_13" and set(r13["exits"].values()) == {"PAST_LACUNOSA_TOWN", "PAST_UNDELLA_TOWN"}
+      and und["rooms"]["gate"]["exits"].get("^") == "PAST_UNOVA_ROUTE_13" and und["exits"].get(">") == "PAST_UNDELLA_BAY"
+      and bay["exits"] == {"<": "PAST_UNDELLA_TOWN"}, "Lacunosa -> Route 13 -> the Undella Gate -> Undella -> the bay")
+summer = [c for o in und["rooms"]["villa_e"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+check(summer and all(c.get("condition") == ["season:summer"] for c in summer), "Undella's holiday crowd: summer only, as Black and White")
+for k in ("PAST_UNOVA_ROUTE_13", "PAST_UNDELLA_BAY"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("31) Route 14 and the Abundant Shrine, two years ago")
+und, r14, ash = (tmaps[k] for k in ("PAST_UNDELLA_TOWN", "PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"))
+check(und["exits"].get("v") == "PAST_UNOVA_ROUTE_14" and set(r14["exits"].values()) == {"PAST_UNDELLA_TOWN", "PAST_ABUNDANT_SHRINE"}
+      and ash["exits"] == {"v": "PAST_UNOVA_ROUTE_14"} and "house" in ash["rooms"],
+      "Undella's beach -> Route 14 -> the Abundant Shrine (White Forest's gate closed)")
+check(not any(c.get("action") == "BOSS" for o in ash["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)),
+      "no second Landorus: today's shrine has it")
+for k in ("PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("34) White Forest and Route 15, two years ago")
+r14, r15, wf = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_14", "PAST_UNOVA_ROUTE_15", "PAST_WHITE_FOREST"))
+check(r14["rooms"]["gate"]["exits"].get("s") == "PAST_WHITE_FOREST" and r15["rooms"]["gate"]["exits"].get(">") == "PAST_WHITE_FOREST"
+      and set(wf["exits"].values()) == {"PAST_UNOVA_ROUTE_14", "PAST_UNOVA_ROUTE_15"} and {"center", "house"} <= set(wf["rooms"]),
+      "Route 14's Black Gate -> White Forest (its Center, its house) -> the Black Gate to Route 15")
+check({"lab", "trailer"} <= set(r15["rooms"]) and "PAST_MARVELOUS_BRIDGE" not in str(r15), "Route 15: the Transfer Lab and the trailer; west, a dead end (Marvelous Bridge is Black 2's)")
+pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_15"]["trainer_pool"]}
+check(SP["PAST_UNOVA_ROUTE_15"].get("wild_tables") and set(r15.get("trainer_spots", [])) == pool, f"Route 15: White's trainers ({len(pool)})")
+
+print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
+shut = []
+for k, a_ in SP.items():
+    if not k.startswith("PAST_") or a_.get("area_type") != "town" or k not in tmaps:
+        continue
+    m = tmaps[k]
+    ways = {v for v in m.get("exits", {}).values() if isinstance(v, str) and v in SP}
+    ways |= {v for r in (m.get("rooms") or {}).values() for v in (r.get("exits") or {}).values()
+             if isinstance(v, str) and not v.startswith(("OUT:", "ROOM:")) and v in SP}
+    have = {o.get("target_area") for o in a_.get("travel_options") or []}
+    shut += [(k, w) for w in sorted(ways - have)]
+check(not shut, f"every past town's ways out have their travel options (dev: kanto_handoff/unova_check/past_travel.py) ({shut[:4]})")
+
+print("33) Celestial Tower's roof: the bell read from below, the stairs up onto the roof (the Journal's PT_FULL, 11-26)")
+for k in ("CELESTIAL_TOWER_ROOF", "PAST_CELESTIAL_TOWER_ROOF"):
+    rf = tmaps[k]["art"]
+    check(rf[10][16] == "!" and rf[11][16] != "c" and all(rf[y][x] == "c" for y in range(9, 14) for x in range(20, 24)),
+          f"{k}: the bell a sign at (16, 10), read from (16, 11); the dead-end pocket north of the stairs walled")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

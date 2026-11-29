@@ -5026,6 +5026,17 @@ CT_ROOF = route(
     hidden={"10,13": "GHOST_GEM"}, title="Celestial Tower")   # (the Black Fog: CELESTIAL_TOWER's route_menu, as every haunt's, 11-24)
 # (Celestial Tower's floors: Black 2's camera 33 looks along the inside walls, and from it or our live camera the spiral floor
 #  is lost. Jordan 11-24, "3D now": live 3D anyway, the floor fix on ROADMAP_UNOVA; they were drawn top-down before.)
+def _bell_roof(m):
+    """Celestial Tower's roof (11-26, the Journal's PT_FULL): the bell is a sign tile read from below it (walk_town reads a
+    sign_event only on a "!"), and the pocket north of the stairs up from 4F (x 20-23, y 9-13: walled off from the roof) is
+    walled in, so you come up beside the stairs on the roof side."""
+    _put_char(m, 16, 10, "!")
+    m["signs"] = [["It's Celestial Tower's bell."]]
+    _wall(m, 20, 9, 23, 13)
+    return m
+
+
+_bell_roof(CT_ROOF)
 CT_ROOF["sign_events"] = {"16,10": {"text": "The bell", "action": "EVENT", "event": {
     "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through the area..."],
     "flag": "b2_celestial_bell"}}}
@@ -9761,6 +9772,7 @@ def _past_peaks():
         "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through "
                   "the area...", "Skyla: What a beautiful tone! It's a kind sound, and a strong one. I'll be waiting for you at my "
                   "Gym!"], "flag": "w1_ct_bell"}}}
+    _bell_roof(roof)
     out["ct5"] = roof
 
     # Twist Mountain
@@ -10150,7 +10162,8 @@ def _past_dragon():
                                      "excitement!"),
                              2: _say("Veteran in the gate", "Victory Road stands in the way of a challenge to the Pokemon League. "
                                      "You need serious skills to get through it.")}, {}, (46, 6), exits_extra={355: ("^", "PAST_UNOVA_ROUTE_10")}),
-        "gate_e": room(133, {0: _say("Guard", "There is something ahead, and the road is closed now.")}, {}, (63, 46)),
+        "gate_e": room(133, {0: _say("Guard", "Trainers heading to Route 11, safe travels!")}, {}, (63, 46),
+                       exits_extra={365: (">", "PAST_UNOVA_ROUTE_11")}),   # (part 15a: Route 11 two years ago)
     }
     ope = town(120, {
         0: _say("Gym guard", "A challenger? I'm sorry, but currently, our Gym Leader is at home.",
@@ -10166,7 +10179,7 @@ def _past_dragon():
                  "don't know.")},
         {}, {121: ("gym", "gym"), 122: ("center", "center"), 123: ("house", "drayden"), 125: ("house", "house_ne"),
              127: ("house", "house_w"), 129: ("house", "house_n"), 131: ("gate", "gate_w", "PAST_UNOVA_ROUTE_9"),
-             132: ("house", "gate_n"), 133: ("house", "gate_e")},
+             132: ("house", "gate_n"), 133: ("gate", "gate_e", "PAST_UNOVA_ROUTE_11")},
         rooms, hidden={"44,51": "MAX_REPEL", "35,20": "ULTRA_BALL"}, title="Opelucid City (two years ago)")
     for r, t in (("center", "Pokémon Center"), ("drayden", "Drayden's House"), ("drayden_2f", "Drayden's House 2F"),
                  ("house_ne", "House"), ("house_ne_2f", "House 2F"), ("house_w", "House"), ("house_w_2f", "House 2F"),
@@ -10545,6 +10558,403 @@ def _past_castle():
 
 PAST_N = _past(_past_castle)
 
+
+
+# ---- 12c, part 15a (11-26): two years ago, east of Opelucid: Route 11 (365, its trailer 367: Black 2's grid and joins),
+# Village Bridge (255: White's own; its houses 256-259 and 261, the rest house; the gates 366 west / 369 east), Route 12
+# (368, Black 2's grid) and Lacunosa Town (406-411: Black 2's grid; as Black and White, its people are out by day and indoors
+# by night - the file's day / night flags as "time:night" conditions). Route 13, Undella and the bay are part 15b; Village
+# Bridge's house 260 (BW's moving-in story) and the room under the bridge 262 wait.
+OUTSIDE_W1.update({367: 365, 366: 255, 369: 255, 256: 255, 257: 255, 258: 255, 259: 255, 261: 255,
+                   407: 406, 408: 406, 409: 406, 410: 406, 411: 406})
+DAY, NIGHT = ["not:time:night"], ["time:night"]
+
+
+GEO_W1["255"] = dict(GEO_W1["255"], rows=[r[:96] for r in GEO["255"]["rows"]])   # (Village Bridge: White's import has only
+#  the banks below the bridge; its deck and houses walk on Black 2's rows - the same bridge, every door where White's file has it)
+
+
+def _past_far_east():
+    out = {}
+    r11 = route(365, {
+        4: _pball("Poke Ball by the gate", "HYPER_POTION", "r11_hyper_potion", "a Hyper Potion"),
+        5: _pball("Poke Ball on the cliff", "TM157", "r11_tm157", "TM157 Overheat"),
+        6: _pball("Poke Ball by the river", "PROTECTOR", "r11_protector", "a Protector")},
+        {}, exits={"<": ("PAST_OPELUCID_CITY", [(6, y) for y in range(14, 17)]), ">": ("PAST_VILLAGE_BRIDGE", [(55, y) for y in range(14, 17)])},
+        trainers={0: "Backpacker Talon", 1: "Backpacker Corin", 2: "Pokemon Ranger Crofton", 3: "Pokemon Ranger Thalia"},
+        hidden={"15,19": "HYPER_POTION", "17,8": "MAX_REVIVE"},
+        rooms={"trailer": room(367, {0: _say("Ranger by the trailer", "Yahoo! There's an awful lot of nothing around here, isn't "
+                                               "there?")}, {}, (39, 12))},
+        inside={"39,12": "trailer"}, title="Route 11 (two years ago)")
+    r11["rooms"]["trailer"]["title"] = "Trailer"
+    _doors(r11, r11["inside"])
+    r11["barred"] = [{"tiles": [[x, 12] for x in range(44, 49)], "until": {"item_condition": "WATERFALL"}, "look": "unseen",
+                      "lines": ["The bank's too steep to climb. The way up is the falls: Waterfall!"]}]
+    out["r11"] = r11
+
+    sandwich = lambda label, line: _say(label, line.replace("{0109}", "Village"))
+    houses = {
+        "house_1": room(256, {0: _say("Old man", "Wahaha. Isn't this a beautiful bridge? It was built when my great-great-great-"
+                                      "grandfather was a boy."),
+                              1: _say("Boy", "My grandpa is a stonecutter for Village Bridge!"),
+                              2: _say("Woman", "A long time ago, the river overflowed, and all the houses were washed away. So "
+                                      "people built their houses on the bridge.")}, {}, (14, 27)),
+        "bakery": room(257, {0: _say("Woman at the table", "I'm totally hooked on Village Sandwiches! We moved closer to the shop "
+                                     "so I could eat there every day."),
+                             1: _say("Man", "Thanks to the elderly man next door who takes care of it, the bridge always looks "
+                                     "great."),
+                             2: _say("Boy with a book", "Village Bridge is the oldest bridge in Unova. It says so right here in my "
+                                     "book!")}, {}, (21, 27)),
+        "waders": room(258, {0: {"text": "Hip Waders fisherman", "action": "EVENT", "event": {"world": "unova_story", "daily_catch": {
+                                 "key": "w1_hip_waders", "species": [550, 318, 183, 418, 118, 129, 339, 592],
+                                 "gift": {"NET_BALL": 3, "DIVE_BALL": 2},
+                                 "ask": ["Yo! Member No. 2! I'll announce the Official Hip Waders Catch of the Day!",
+                                         "The Pokemon we're fishing for today is {species}! Catch one today and show it to me!"],
+                                 "won": ["Oh! A great {species}! Take these!"],
+                                 "done": ["Today's a new day tomorrow, with a new Official Catch of the Day!"]}}}}, {}, (68, 27)),
+        "house_4": room(259, {0: _say("Woman with a Soda Pop", "Soda Pop tastes even better when I drink it on the bridge."),
+                              1: _say("Krokorok", "Buuuurp!"),
+                              2: _say("Man by the window", "The uneven hills of Route 12 are great for training!")}, {}, (28, 27)),
+        "rest": room(261, {0: {"text": "Woman in the rest house", "action": "EVENT", "event": {"heal": True, "lines": [
+                               "Oh, your Pokemon look pretty tired. Don't be shy. Take a nice long rest!", "...",
+                               "Both you and your Pokemon are healthy and energetic!"]}}}, {}, (83, 27)),
+        "gate_w": room(366, {0: _say("Gate guard", "As its name suggests, Village Bridge is a village like a bridge... No, a bridge "
+                                     "like a village..."),
+                             1: _say("Woman in the gate", "Pokemon love Village Sandwiches, too. A Berry topping is crucial to the "
+                                     "taste.")}, {}, (2, 31), exits_extra={365: ("<", "PAST_UNOVA_ROUTE_11")}),
+        "gate_e": room(369, {0: _say("Worker in the gate", "...I'm sorry. I forgot my uniform."),
+                             1: _say("Old man in the gate", "It's difficult to decide which Pokemon is the best for my grandchild to "
+                                     "meet first."),
+                             2: _say("Girl in the gate", "My grandpa is going to catch a Pokemon for me!")},
+                       {}, (93, 31), exits_extra={368: (">", "PAST_UNOVA_ROUTE_12")}),
+    }
+    for r, t in (("house_1", "House"), ("bakery", "Village Bridge Restaurant"), ("waders", "House"), ("house_4", "House"),
+                 ("rest", "Rest House"), ("gate_w", "Bridge Gate"), ("gate_e", "Bridge Gate")):
+        houses[r]["title"] = t
+    vb = route(255, {
+        0: sandwich("Woman by the restaurant", "I'd like a {0109} sandwich. That's my Pokemon's favorite!"),
+        5: sandwich("Girl by the restaurant", "Both my Pokemon and I are craving a {0109} sandwich! Please!"),
+        6: sandwich("Lady by the restaurant", "My Pokemon has gourmet tastes. I'd like a {0109} sandwich, please."),
+        7: sandwich("Man by the restaurant", "We're really hungry today. So, a large {0109} sandwich, please!"),
+        1: _say("Swadloon", "Skwee weep..."), 2: _say("Krokorok", "Kroooko!"), 3: _say("Emolga", "Myu myuweee."),
+        4: _say("Pikachu", "Pikaaaa!"),
+        8: _say("Old man by the river", "During the day, I sunbathe. During the night, I moonbathe... Nature sinks into my body."),
+        9: _say("Girl by the river", "My favorite thing to do nowadays is walking under the bridge!"),
+        16: _say("Backpacker on the bridge", "I will cross all the bridges in Unova!"),
+        19: _say("Derleth", "Derleth: Fweet fweet... Fweeeeeet fweet fweet..."),
+        18: _say("Aickman", "Aickman: How about this? This sound! Doesn't it get to your heart? Your mind?"),
+        17: _say("Russo", "Russo: La la la la la... Testing... Check one, check two."),
+        15: _say("Koontz", "Koontz: Singing gives life to my spirit. Will you listen to the voice of my spirit?"),
+        10: _pball("Poke Ball on the bank", "CALCIUM", "vb_calcium", "a Calcium"),
+        11: _pball("Poke Ball by the river", "ULTRA_BALL", "vb_ultra_ball", "an Ultra Ball")},
+        {}, exits={}, trainers={12: "School Kid Serena", 13: "Scientist Shannon"},
+        hidden={"32,45": "LEFTOVERS", "83,13": "HP_UP", "85,8": "FULL_RESTORE"},
+        rooms=houses, inside={"14,27": "house_1", "21,27": "bakery", "28,27": "house_4", "68,27": "waders", "83,27": "rest",
+                              "2,31": "gate_w", "93,31": "gate_e"},
+        title="Village Bridge (two years ago)")
+    _doors(vb, vb["inside"])
+    out["vb"] = vb
+
+    r12 = route(368, {
+        6: _pball("Poke Ball by the gate", "FULL_HEAL", "r12_full_heal", "a Full Heal"),
+        7: _pball("Poke Ball on the hill", "TM119", "r12_tm119", "TM119 Energy Ball"),
+        8: _pball("Poke Ball up the slope", "REVIVE", "r12_revive", "a Revive")},
+        {}, exits={">": ("PAST_LACUNOSA_TOWN", [(63, y) for y in range(25, 32)]), "<": ("PAST_VILLAGE_BRIDGE", [(7, y) for y in range(14, 17)])},
+        trainers={0: "Backers Fey & Sue", 1: "Backers Fey & Sue", 2: "School Kid Jem", 3: "School Kid Ann", 4: "Pokemon Breeder Eustace",
+                  5: "Pokemon Breeder Ethel"},
+        hidden={"46,14": "TINY_MUSHROOM", "27,5": "TINY_MUSHROOM", "45,8": "BIG_MUSHROOM", "52,14": "TINY_MUSHROOM"},
+        title="Route 12 (two years ago)")
+    r12["edge_to"] = {"63,%d" % y: [1, y] for y in range(25, 32)}
+    out["r12"] = r12
+
+    hole = "At night, a scary monster comes out of the big hole, so you have to go home and be good!"
+    fish = "Along the road ahead, there is a coastline that fishing fans love. Whirrrrr... plunk!"
+    tales = "My grandma loves to tell old stories. She makes me listen to her long stories all the time!"
+    ideas = "There are a lot of people in the world, and there are just as many different characteristics and ideas."
+    lac_rooms = {
+        "center": _past_center(407, (20, 24), 4, {
+            1: {"text": "Shop", "action": "SHOP"},
+            7: _say("Girl by the window", "Since early times in Sinnoh, people made a bouquet of Gracidea flowers to show their "
+                    "feelings of gratitude."),
+            8: _say("Policeman", "I don't have anything to do ever since I took a post here. Since nobody goes outside at night, "
+                    "it's very peaceful.", condition=NIGHT)}),
+        "house_sw": room(408, {0: _say("Woman in the house", "My Pokemon always goes off to play on its own. But it comes back "
+                                       "before dark.", condition=NIGHT),
+                               1: _say("Pokemon", "Gahoohoo...", condition=NIGHT),
+                               2: _say("Old woman", "This is Lacunosa Town. Here, everyone lives according to the rules.",
+                                       condition=NIGHT),
+                               3: _say("Boy in the house", hole, condition=NIGHT)}, {}, (8, 24)),
+        "elder": room(409, {0: _say("Girl in the house", "My grandma loves old stories! Sometimes, if it's late, she tells the one "
+                                    "about the big hole...", condition=NIGHT)}, {}, (12, 9)),
+        "house_n": room(410, {0: _say("Fisherman in the house", fish, condition=NIGHT)}, {}, (17, 9)),
+        "house_ne": room(411, {0: _say("Parasol Lady", ideas, condition=NIGHT), 1: _say("Boy", hole, condition=NIGHT)}, {}, (27, 5),
+                         extra_people=[   # (the file stands the rest of the town's night on one tile (4, 3): each its own spot here)
+                             (6, 4, _say("Fisherman", fish, condition=NIGHT)), (9, 4, _say("Girl", tales, condition=NIGHT)),
+                             (3, 6, _say("Woman", "My Pokemon always goes out to have fun without me.", condition=NIGHT)),
+                             (10, 5, _say("Pokemon", "Gahoon! Gahoon!", condition=NIGHT)),
+                             (7, 7, _say("Businessman", "I leave on a business trip again tomorrow.", condition=NIGHT)),
+                             (4, 8, _say("Policeman", "Ever since I took a post here, I don't really have anything to do.",
+                                         condition=NIGHT))]),
+    }
+    lac = town(406, {
+        0: _say("Old woman by the gate", "Welcome to Lacunosa Town. In this town, people live as methodically as clockwork from "
+                "morning to night.", condition=DAY),
+        2: _say("Boy in town", hole, condition=DAY), 3: _say("Fisherman in town", fish, condition=DAY),
+        4: _say("Girl in town", tales, condition=DAY), 5: _say("Parasol Lady in town", ideas, condition=DAY),
+        6: _say("Policeman in town", "I don't have anything to do ever since I took a post here.", condition=DAY),
+        7: _say("Pokemon in town", "Gahoo! Gahoo!", condition=DAY),
+        8: _say("Woman in town", "My Pokemon always goes out for fun without me.", condition=DAY)},
+        {}, {407: ("center", "center"), 408: ("house", "house_sw"), 409: ("house", "elder"), 410: ("house", "house_n"),
+             411: ("house", "house_ne")},
+        lac_rooms, edges={"<": ("PAST_UNOVA_ROUTE_12", [(0, y) for y in range(25, 32)])},
+        hidden={"6,12": "ELIXIR", "24,9": "MAX_REPEL"}, title="Lacunosa Town (two years ago)")
+    lac["edge_to"] = {"0,%d" % y: [62, y] for y in range(25, 32)}
+    for r, t in (("center", "Pokémon Center"), ("house_sw", "House"), ("elder", "House"), ("house_n", "House"), ("house_ne", "House")):
+        lac["rooms"][r]["title"] = t
+    out["lac"] = lac
+    return out
+
+
+PAST_EA = _past(_past_far_east)
+
+
+
+# ---- 12c, part 15b (11-26): two years ago, Lacunosa's east edge onto Route 13 (370: White's own 128 x 128, its empty canvas
+# blocks walled; the houses 371 and 373; Giant Chasm's mouth at its top waits, closed), the Undella Gate (372) and Undella
+# Town (412: White's own; the Center 413, the villas 415 and 416 - as Black and White, the holiday crowd is there in summer
+# only, "season:summer") and Undella Bay (240: White's own, Surf; its swimmers). The bay's beach on Route 13's east edge
+# (118-127, 111-127) has no way into White's bay on our grid: walled. Undella's 414 / 417 and Route 14 south: later.
+OUTSIDE_W1.update({371: 370, 373: 370, 372: 412, 413: 412, 415: 412, 416: 412})
+SUMMER = ["season:summer"]
+
+
+def _past_south():
+    out = {}
+    r13 = route(370, {
+        16: {"text": "Treasure hunter", "action": "EVENT", "event": {"world": "unova_story", "daily_gift": {
+            "key": "w1_r13_treasure", "items": ["BLUE_FLUTE", "RED_FLUTE", "YELLOW_FLUTE", "BLACK_FLUTE", "WHITE_FLUTE"],
+            "done": ["I'll be hunting for treasure here tomorrow, too. I may find something, so stop by."]},
+            "lines": ["What am I doing? I'm hunting for TREASURE! Sometimes things are buried in the sand dunes.",
+                      "I just found a treasure. But it's the same one as I found before, so I'll give you this one."]}},
+        26: _say("Parasol Lady on the beach", "I'm not so good at talking, so I write Mail instead. ...Why did the letter I mailed "
+                 "fall from the sky...?"),
+        27: _say("Artist on the beach", "Eh? What's that? A letter fell from the sky? I see. That Wingull was working hard for us, "
+                 "too!"),
+        17: _pball("Poke Ball by the stairs", "MAX_ETHER", "r13_max_ether", "a Max Ether"),
+        18: _pball("Poke Ball on the cliff", "RAZOR_CLAW", "r13_razor_claw", "a Razor Claw"),
+        19: _pball("Poke Ball on the beach", "DEEP_SEA_SCALE", "r13_deep_sea_scale", "a DeepSeaScale"),
+        # (20, TM120 Psychic at (52, 85): a pocket of the cliff our grid joins to nothing - its way in is off the walk data: left out)
+        21: _pball("Poke Ball up north", "PRISM_SCALE", "r13_prism_scale", "a Prism Scale"),
+        28: _pball("Poke Ball by the gate", "ELECTIRIZER", "r13_electirizer", "an Electirizer")},
+        {}, exits={"<": ("PAST_LACUNOSA_TOWN", [(32, y) for y in range(14, 20)]), "v": ("PAST_UNDELLA_TOWN", [(112, 127), (113, 127), (114, 127)])},
+        trainers={4: "Lass Fey", 5: "Youngster Astor", 6: "Parasol Lady Laura", 7: "Black Belt Benjamin", 8: "Twins Emy & Lin", 9: "Twins Emy & Lin", 10: "Gentleman Yan",
+                  11: "Socialite Marian", 12: "Artist Zach", 13: "Fisherman Jones", 14: "Fisherman Mick", 15: "Fisherman Vince",
+                  22: "Fisherman Pete"},
+        hidden={"101,103": "PEARL", "105,107": "STARDUST", "97,105": "STARDUST", "76,81": "MAX_REVIVE", "76,88": "RARE_CANDY",
+                "44,64": "HEART_SCALE", "4,55": "PEARL_STRING"},
+        rooms={"house_w": room(371, {0: _say("Man in the house", "They say there's a sunken temple at the bottom of the sea around "
+                                             "Undella Town. The plates rested in the temple...")}, {}, (4, 47)),
+               "house_s": room(373, {1: _say("Woman in the house", "My husband can teach some Pokemon the ultimate moves! The "
+                                             "blazing Fire-type, the restless Water-type, the quiet Grass-type...")}, {}, (37, 74))},
+        inside={"4,47": "house_w", "37,74": "house_s"}, title="Route 13 (two years ago)")
+    _doors(r13, r13["inside"])
+    for box in ((0, 0, 31, 31), (64, 0, 127, 63), (0, 64, 31, 127), (96, 64, 127, 95), (118, 111, 127, 127)):
+        _wall(r13, *box)
+    r13["edge_to"] = {"32,%d" % y: [30, y] for y in range(14, 20)}
+    r13["rooms"]["house_w"]["title"] = r13["rooms"]["house_s"]["title"] = "House"
+    out["r13"] = r13
+
+    gate = room(372, {0: _say("Gate receptionist", "I'm one of the gate receptionists. Our assigned places change daily. Can you "
+                              "believe it?"),
+                      1: _say("Man in the gate", "Do you check the electric bulletin boards? The news about Pokemon mass outbreaks "
+                              "is hot now!")}, {}, (48, 7), exits_extra={370: ("^", "PAST_UNOVA_ROUTE_13")})
+    gate["title"] = "Undella Gate"
+    rooms = {
+        "gate": gate,
+        "center": _past_center(413, (56, 11), 4, {2: {"text": "Shop", "action": "SHOP"},
+                                                  7: _say("Woman in the Center", "Isn't the Prism Scale beautiful? It may be good to "
+                                                          "let a Pokemon hold it.")}),
+        "villa_w": room(415, {0: _say("Gentleman in the villa", "Fun in summer... Hey! I'm just thinking out loud. Please don't "
+                                      "listen to me!", condition=SUMMER),
+                              1: _say("Rich Boy in the villa", "The best luxury is to enjoy just doing nothing.", condition=SUMMER)},
+                        {}, (25, 11)),
+        "villa_e": room(416, {0: _say("Rich Boy", "We come here for vacation from faraway Hoenn during the summer!", condition=SUMMER),
+                              1: _say("Lady", "Hoenn is a nice place. Do you know a Trainer named Steven? He's reeeally strong!",
+                                      condition=SUMMER)}, {}, (32, 11)),
+    }
+    und = town(412, {
+        3: _say("Ace Trainer on the beach", "Ah, Cynthia... Why are you so Cynthia...?", condition=SUMMER),
+        4: _say("Maid on the beach", "Even Maids sometimes have to roost. Oh, I was confused! A Pokemon restores its HP when it "
+                "uses Roost!", condition=SUMMER),
+        5: _say("Parasol Lady on the beach", "The sunlight is strong... Depending on the Pokemon, that can be an advantage or a "
+                "disadvantage.", condition=SUMMER),
+        6: _say("Girl on the beach", "Yaaaay! Yaaay! Undella Town!!", condition=SUMMER),
+        7: _pball("Poke Ball on the cliff", "BIG_NUGGET", "und_big_nugget", "a Big Nugget")},
+        {}, {372: ("gate", "gate", "PAST_UNOVA_ROUTE_13"), 413: ("center", "center"), 415: ("house", "villa_w"),
+             416: ("house", "villa_e")},
+        rooms, edges={">": ("PAST_UNDELLA_BAY", [(63, y) for y in range(16, 25)])}, title="Undella Town (two years ago)")
+    und["edge_to"] = {"63,%d" % y: [1, min(y + 32, 55)] for y in range(16, 25)}
+    for r, t in (("center", "Pokémon Center"), ("villa_w", "Villa"), ("villa_e", "Villa")):
+        und["rooms"][r]["title"] = t
+    out["und"] = und
+
+    bay = route(240, {}, {}, exits={"<": ("PAST_UNDELLA_TOWN", [(0, y) for y in range(48, 56)])},
+                trainers={0: "Swimmer F Rebecca", 1: "Swimmer M Matt", 2: "Swimmer F Tyra", 3: "Swimmer M Bart",
+                          4: "Swimmer F Larissa", 5: "Swimmer M Tim"},
+                hidden={"4,38": "STARDUST", "5,43": "PEARL"}, title="Undella Bay (two years ago)")
+    bay["split"] = True   # (crossed by Surf)
+    bay["edge_to"] = {"0,%d" % y: [62, min(max(y - 32, 16), 24)] for y in range(48, 56)}
+    out["bay"] = bay
+    return out
+
+
+PAST_SO = _past(_past_south)
+# (Lacunosa two years ago: east onto Route 13)
+for _y in range(14, 20):
+    _put_char(PAST_EA["lac"], 31, _y, ">")
+PAST_EA["lac"]["exits"][">"] = "PAST_UNOVA_ROUTE_13"
+PAST_EA["lac"]["edge_to"].update({"31,%d" % y: [33, y] for y in range(14, 20)})
+
+
+
+# ---- 12c, part 16 (11-26): two years ago, Undella's south edge onto Route 14 (374, Black 2's grid and joins; its Black Gate
+# 375 to White Forest, which waits - closed) and the Abundant Shrine (376, its house 377). Landorus is left to today's shrine:
+# one of each legend in a playthrough (Jordan 11-20), and Black and White's needs Tornadus and Thundurus both.
+OUTSIDE_W1.update({375: 374, 377: 376})
+
+
+def _past_shrine():
+    out = {}
+    gate = room(375, {0: _say("Gate guard", "Ahead is White Forest. ...I'm sorry, the way through is closed today."),
+                      1: _say("Backpacker in the gate", "They say White Forest is full of trees and Pokemon, and almost no people.")},
+                {}, (19, 56))
+    gate["title"] = "Black Gate"
+    r14 = route(374, {
+        6: _pball("Poke Ball up the waterfall", "ULTRA_BALL", "r14_ultra_ball", "an Ultra Ball"),
+        7: _pball("Poke Ball past the ledge", "REAPER_CLOTH", "r14_reaper_cloth", "a Reaper Cloth")},
+        {}, exits={"^": ("PAST_UNDELLA_TOWN", [(x, 0) for x in range(43, 85)]), "s": ("PAST_ABUNDANT_SHRINE", [(5, 37), (6, 37)])},
+        trainers={0: "Hiker Jebediah", 1: "Black Belt Jay", 2: "Fisherman Sid", 3: "Ace Trainer Kipp", 4: "Ace Trainer Junko",
+                  8: "Backpacker Vicki"},
+        hidden={"85,16": "MAX_ELIXIR"},
+        rooms={"gate": gate}, inside={"19,56": "gate"}, title="Route 14 (two years ago)")
+    _doors(r14, r14["inside"])
+    r14["edge_to"] = {"%d,0" % x: [x - 32, 30] for x in range(43, 85)}
+    r14["split"] = True
+    out["r14"] = r14
+    shrine = route(376, {
+        4: _pball("Poke Ball in the trees", "TM161", "as_tm161", "TM161 Trick Room"),
+        5: _pball("Poke Ball in the grass", "RARE_CANDY", "as_rare_candy", "a Rare Candy"),
+        6: _pball("Poke Ball by the west trees", "RAZOR_FANG", "as_razor_fang", "a Razor Fang"),
+        7: _pball("Poke Ball by the ruins", "TM125", "as_tm125", "TM125 Flamethrower"),
+        8: _pball("Poke Ball by the pond", "HYPER_POTION", "as_hyper_potion", "a Hyper Potion")},
+        {}, exits={"v": ("PAST_UNOVA_ROUTE_14", [(50, 54), (51, 54)])},
+        trainers={9: "Youngster Lester", 10: "Youngster Wes", 11: "Lass Lurleen", 12: "Lass Maki"},
+        hidden={"14,12": "TINY_MUSHROOM", "27,43": "BALM_MUSHROOM", "32,11": "BIG_MUSHROOM", "32,32": "TINY_MUSHROOM",
+                "43,26": "TINY_MUSHROOM"},
+        rooms={"house": room(377, {0: _say("Old man in the house", "People and Pokemon should work together to protect this "
+                                           "bounteous land.", "Tornadus brings howling windstorms. Thundurus pelts us with "
+                                           "lightning. When the two are together in the same place, the Great Landorus appears.",
+                                           "It is the Great Landorus that protects this land. With its help, we are assured of "
+                                           "rich soil and a prosperous harvest.")}, {}, (36, 46))},
+        inside={"36,46": "house"}, title="Abundant Shrine (two years ago)")
+    _doors(shrine, shrine["inside"])
+    shrine["rooms"]["house"]["title"] = "House"
+    shrine["split"] = True
+    out["shrine"] = shrine
+    return out
+
+
+PAST_SH = _past(_past_shrine)
+# (Undella two years ago: south onto Route 14, by the file's edge)
+_und = PAST_SO["und"]
+for _x in range(11, 53):
+    if _und["art"][31][_x] in ".=,":
+        _put_char(_und, _x, 31, "v")
+_und["exits"]["v"] = "PAST_UNOVA_ROUTE_14"
+_und["edge_to"].update({"%d,31" % x: [x + 32, 1] for x in range(11, 53)})
+
+
+
+# ---- 12c, part 17 (11-26): two years ago, White Forest (424: White's own forest; its Center 425 and house 426; the folk
+# who move in over time in Black and White - the file's flags - all there) between its two Black Gates: 375 from Route 14 and
+# 379 from Route 15 (378, Black 2's grid: a dead end west, as Black and White - the Bridge Gate 380 to Marvelous Bridge, a
+# Black 2 place, shut; the Poke Transfer Lab 381, the trailer 382 and its Ditto-for-Rotom trade).
+OUTSIDE_W1.update({379: 378, 381: 378, 382: 378, 425: 424, 426: 424})
+
+
+def _past_forest():
+    out = {}
+    gate15 = room(379, {0: _say("Gate guard", "Ahead is White Forest. It's a place where people and nature live in harmony."),
+                        1: _say("Backpacker in the gate", "White Forest is full of trees and Pokemon, and almost no people."),
+                        2: _say("Pokefan in the gate", "People move to White Forest from far away. I can see why!")},
+                  {}, (57, 10), exits_extra={0: (">", "PAST_WHITE_FOREST")})
+    gate15["title"] = "Black Gate"
+    trailer = room(382, {0: {"text": "Scientist in the trailer", "action": "EVENT", "event": {
+        "lines": ["I'll trade you my Rotom for a Ditto. Ditto's so mysterious, isn't it?"],
+        "trade": {"want": 132, "give": 479, "level": 30}, "flag": "w1_r15_trade",
+        "done": ["I am so grateful that you traded Pokemon with me! My research is making progress."]}}}, {}, (15, 15))
+    trailer["title"] = "Trailer"
+    lab = room(381, {0: _say("Scientist at the machine", "Welcome to the Poke Transfer Lab! We study how Pokemon move between "
+                             "regions."),
+                     1: _say("Scientist at the desk", "The machine is still being tuned. It will be marvelous when it works!"),
+                     2: _say("Scientist by the shelves", "Pokemon from far away... I'd love to see them here someday."),
+                     3: _say("Scientist by the window", "Route 15's cliffs keep visitors away, which is good for our research.")},
+               {}, (32, 9))
+    lab["title"] = "Poke Transfer Lab"
+    r15 = route(378, {
+        7: _pball("Poke Ball below the ledge", "UP_GRADE", "r15_up_grade", "an Up-Grade"),
+        8: _pball("Poke Ball up the stairs", "TM045", "r15_tm045", "TM045 Venoshock")},
+        {}, exits={},
+        trainers={2: "Pokemon Ranger Shelly", 3: "Battle Girl Susie", 4: "Pokemon Ranger Keith", 5: "Hiker Kit", 6: "Pokéfan Elliot"},
+        hidden={"23,4": "MAX_REVIVE", "31,25": "ULTRA_BALL"},
+        rooms={"lab": lab, "trailer": trailer, "gate": gate15},
+        inside={"32,9": "lab", "15,15": "trailer", "57,10": "gate", "57,11": "gate", "57,12": "gate"},
+        title="Route 15 (two years ago)")
+    _doors(r15, r15["inside"])
+    for _x, _y in ((44, 21), (52, 24)):   # (the file's boulders, as Black 2's: Strength)
+        _put_char(r15, _x, _y, "b")
+    _put_char(r15, 56, 26, ".")
+    r15["split"] = True
+    out["r15"] = r15
+
+    center = _past_center(425, (43, 36), 4, {1: {"text": "Shop", "action": "SHOP"},
+                                            7: _say("Backpacker in the Center", "Many people have come here from Black City. Maybe "
+                                                    "more will move here someday.")})
+    house = room(426, {1: _say("Boy in the house", "Did you notice the sky's beauty today? Tomorrow will be fine, too!"),
+                       2: _say("Woman in the house", "I need Berries for tomorrow's dinner, so go pick some, OK?"),
+                       3: _say("Girl in the house", "Let's go Berry picking together!"),
+                       4: _say("Girl by the table", "I'll work even harder raising my Pokemon!"),
+                       5: _say("Man in the house", "There are so many things to consider, but that is part of the fun of Triple "
+                               "Battles!")}, {}, (19, 46))
+    house["title"] = "House"
+    wf = town(424, {
+        0: _say("Girl in the forest", "It feels so peaceful here. I love it!"),
+        1: _say("Man by the trees", "When you're surrounded by trees, you feel like your entire being has become one with nature."),
+        2: _say("Lady by the pond", "City life seems like it would be really nerve-racking..."),
+        3: _say("Woman in the grass", "Fresh air! A comfortable breeze. Mmmm... This place has everything."),
+        4: _say("Man by the path", "No surprises, no stress - that is the secret of a good life!"),
+        5: _say("Girl by the path", "Pokemon are the same! They prefer to live in a natural setting, too."),
+        6: _say("Woman by the hollow", "Here, everyone is pleasant and kind to everyone else. I want to work with everyone for the "
+                "sake of this incredible forest!"),
+        7: _say("Old man by the trees", "The force of nature commands our respect. It's what supports all life.")},
+        {}, {425: ("center", "center"), 426: ("house", "house"), 375: ("gate", None, "PAST_UNOVA_ROUTE_14"),
+             379: ("gate", None, "PAST_UNOVA_ROUTE_15")},
+        {"center": center, "house": house}, title="White Forest (two years ago)")
+    wf["rooms"]["center"]["title"] = "Pokémon Center"
+    out["wf"] = wf
+    return out
+
+
+PAST_WF = _past(_past_forest)
+# (Route 14's Black Gate two years ago: on into White Forest)
+_g14 = PAST_SH["r14"]["rooms"]["gate"]
+_d0 = next(d for d in GEO_W1["375"]["doors"] if d["to"] == 0)
+for _k in range(max(1, _d0["w"])):
+    _put_char(_g14, _d0["x"] + _k, _d0["y"], "s")
+_g14["exits"]["s"] = "PAST_WHITE_FOREST"
+_g14["people"] = [_say("Gate guard", "Ahead is White Forest. It's a place where people and nature live in harmony."),
+                  _say("Backpacker in the gate", "They say White Forest is full of trees and Pokemon, and almost no people.")][:len(_g14["people"])]
+
 # ======================================================================================================== batch 12b (11-25)
 # Black 2's north after the title (walkthrough part 19): Tubeline Bridge (254: from Route 9's gate 349 to Route 8's gate
 # 347), Route 8 (345: the rock giver, a Hip Wader), the Moor of Icirrus (346), Icirrus City (113: the old Gym 114, the
@@ -10765,4 +11175,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "PAST_UNOVA_ROUTE_11": PAST_EA["r11"], "PAST_VILLAGE_BRIDGE": PAST_EA["vb"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"], "PAST_LACUNOSA_TOWN": PAST_EA["lac"], "PAST_UNOVA_ROUTE_13": PAST_SO["r13"], "PAST_UNDELLA_TOWN": PAST_SO["und"], "PAST_UNDELLA_BAY": PAST_SO["bay"], "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_ABUNDANT_SHRINE": PAST_SH["shrine"], "PAST_UNOVA_ROUTE_15": PAST_WF["r15"], "PAST_WHITE_FOREST": PAST_WF["wf"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)

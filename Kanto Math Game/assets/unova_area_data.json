@@ -2,6 +2,132 @@
   "UNOVA_OLD_ROD_POOL_PERCENTAGES": {"550": 40, "118": 30, "129": 30},
   "UNOVA_GOOD_ROD_POOL_PERCENTAGES": {"550": 35, "118": 25, "592": 25, "339": 15},
   "UNOVA_SUPER_ROD_POOL_PERCENTAGES": {"550": 25, "592": 25, "594": 15, "119": 15, "223": 10, "90": 10},
+  "PAST_UNOVA_ROUTE_15_PERCENTAGES": {
+    "22": 30,
+    "105": 20,
+    "207": 15,
+    "538": 15,
+    "115": 10,
+    "247": 10
+  },
+  "PAST_ABUNDANT_SHRINE_SUPER_ROD_PERCENTAGES": {
+    "118": 70,
+    "550": 30
+  },
+  "PAST_ABUNDANT_SHRINE_SURF_PERCENTAGES": {
+    "550": 70,
+    "79": 30
+  },
+  "PAST_ABUNDANT_SHRINE_PERCENTAGES": {
+    "358": 30,
+    "37": 20,
+    "164": 15,
+    "548": 10,
+    "234": 10,
+    "437": 10,
+    "200": 5
+  },
+  "PAST_UNOVA_ROUTE_14_SUPER_ROD_PERCENTAGES": {
+    "118": 70,
+    "550": 30
+  },
+  "PAST_UNOVA_ROUTE_14_SURF_PERCENTAGES": {
+    "550": 70,
+    "418": 30
+  },
+  "PAST_UNOVA_ROUTE_14_PERCENTAGES": {
+    "55": 20,
+    "39": 20,
+    "357": 15,
+    "619": 10,
+    "334": 10,
+    "426": 10,
+    "606": 10,
+    "213": 5
+  },
+  "PAST_UNDELLA_BAY_SUPER_ROD_PERCENTAGES": {
+    "223": 65,
+    "90": 30,
+    "370": 5
+  },
+  "PAST_UNDELLA_BAY_SURF_PERCENTAGES": {
+    "278": 60,
+    "458": 22,
+    "279": 10,
+    "363": 8
+  },
+  "PAST_UNDELLA_TOWN_SUPER_ROD_PERCENTAGES": {
+    "223": 65,
+    "90": 30,
+    "370": 5
+  },
+  "PAST_UNDELLA_TOWN_SURF_PERCENTAGES": {
+    "278": 60,
+    "458": 30,
+    "279": 10
+  },
+  "PAST_UNOVA_ROUTE_13_SUPER_ROD_PERCENTAGES": {
+    "98": 65,
+    "90": 30,
+    "370": 5
+  },
+  "PAST_UNOVA_ROUTE_13_SURF_PERCENTAGES": {
+    "278": 60,
+    "120": 30,
+    "279": 10
+  },
+  "PAST_UNOVA_ROUTE_13_PERCENTAGES": {
+    "114": 25,
+    "277": 20,
+    "42": 15,
+    "337": 10,
+    "338": 10,
+    "426": 10,
+    "359": 10
+  },
+  "PAST_UNOVA_ROUTE_12_PERCENTAGES": {
+    "415": 20,
+    "191": 20,
+    "520": 15,
+    "78": 10,
+    "421": 10,
+    "11": 10,
+    "214": 5,
+    "127": 5,
+    "206": 5
+  },
+  "PAST_VILLAGE_BRIDGE_SUPER_ROD_PERCENTAGES": {
+    "318": 70,
+    "550": 30
+  },
+  "PAST_VILLAGE_BRIDGE_SURF_PERCENTAGES": {
+    "550": 100
+  },
+  "PAST_VILLAGE_BRIDGE_PERCENTAGES": {
+    "55": 25,
+    "400": 25,
+    "627": 20,
+    "335": 15,
+    "336": 15
+  },
+  "PAST_UNOVA_ROUTE_11_SUPER_ROD_PERCENTAGES": {
+    "118": 70,
+    "550": 30
+  },
+  "PAST_UNOVA_ROUTE_11_SURF_PERCENTAGES": {
+    "550": 70,
+    "418": 30
+  },
+  "PAST_UNOVA_ROUTE_11_PERCENTAGES": {
+    "627": 25,
+    "55": 20,
+    "207": 15,
+    "591": 10,
+    "335": 10,
+    "336": 10,
+    "588": 5,
+    "624": 5
+  },
   "PAST_VICTORY_ROAD_PERCENTAGES": {
     "631": 45,
     "627": 35,
@@ -10203,7 +10329,7 @@
       },
       "surf_pool_percentages": "VIRBANK_CITY_SURF_PERCENTAGES"
     },
-    "PAST_NUVEMA_TOWN": {"area_type": "town", "route_name": "Nuvema Town (two years ago)", "region": "UNOVA", "era": "past", "travel_options": [], "explore_options": [], "on_enter_event": null},
+    "PAST_NUVEMA_TOWN": {"area_type": "town", "route_name": "Nuvema Town (two years ago)", "region": "UNOVA", "era": "past", "travel_options": [{"text": "Route 1", "target_area": "PAST_UNOVA_ROUTE_1"}], "explore_options": [], "on_enter_event": null},
     "NUVEMA_TOWN": {
       "area_type": "town",
       "route_name": "Nuvema Town",
@@ -10244,7 +10370,7 @@
       "next_area": "UNOVA_ROUTE_1",
       "on_enter_event": null
     },
-    "PAST_ACCUMULA_TOWN": {"area_type": "town", "route_name": "Accumula Town (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_ACCUMULA_TOWN": {"area_type": "town", "route_name": "Accumula Town (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 1", "target_area": "PAST_UNOVA_ROUTE_1"}, {"text": "Route 2", "target_area": "PAST_UNOVA_ROUTE_2"}], "explore_options": []},
     "ACCUMULA_TOWN": {
       "area_type": "town",
       "route_name": "Accumula Town",
@@ -10294,7 +10420,20 @@
       "region": "UNOVA",
       "era": "past",
       "on_enter_event": null,
-      "travel_options": [],
+      "travel_options": [
+        {
+          "text": "Route 2",
+          "target_area": "PAST_UNOVA_ROUTE_2"
+        },
+        {
+          "text": "Dreamyard",
+          "target_area": "PAST_DREAMYARD"
+        },
+        {
+          "text": "Route 3",
+          "target_area": "PAST_UNOVA_ROUTE_3"
+        }
+      ],
       "explore_options": [],
       "wild_tables": {
         "ALL": {
@@ -10719,7 +10858,7 @@
       },
       "surf_pool_percentages": "STRIATON_CITY_SURF_PERCENTAGES"
     },
-    "PAST_NACRENE_CITY": {"area_type": "town", "route_name": "Nacrene City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_NACRENE_CITY": {"area_type": "town", "route_name": "Nacrene City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Pinwheel Forest", "target_area": "PAST_PINWHEEL_FOREST_OUTSIDE"}, {"text": "Route 3", "target_area": "PAST_UNOVA_ROUTE_3"}], "explore_options": []},
     "NACRENE_CITY": {
       "area_type": "town",
       "route_name": "Nacrene City",
@@ -10826,7 +10965,7 @@
       "on_enter_event": null,
       "bw_chapter": true
     },
-    "PAST_CASTELIA_CITY": {"area_type": "town", "route_name": "Castelia City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_CASTELIA_CITY": {"area_type": "town", "route_name": "Castelia City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Skyarrow Bridge", "target_area": "PAST_SKYARROW_BRIDGE"}, {"text": "Route 4", "target_area": "PAST_UNOVA_ROUTE_4"}], "explore_options": []},
     "PAST_SKYARROW_BRIDGE": {"area_type": "dungeon", "route_name": "Skyarrow Bridge (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "battle_type": "cave", "min_rounds": 1, "trainer_pool": [], "route_menu": []},
     "PAST_UNOVA_ROUTE_4": {
       "area_type": "wild_route",
@@ -11796,7 +11935,7 @@
         ]
       }
     },
-    "PAST_NIMBASA_CITY": {"area_type": "town", "route_name": "Nimbasa City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_NIMBASA_CITY": {"area_type": "town", "route_name": "Nimbasa City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 5", "target_area": "PAST_UNOVA_ROUTE_5"}, {"text": "Route 4", "target_area": "PAST_UNOVA_ROUTE_4"}], "explore_options": []},
     "PAST_UNOVA_ROUTE_5": {
       "area_type": "wild_route",
       "route_name": "Route 5 (two years ago)",
@@ -12284,7 +12423,20 @@
       "region": "UNOVA",
       "era": "past",
       "on_enter_event": null,
-      "travel_options": [],
+      "travel_options": [
+        {
+          "text": "Driftveil Drawbridge",
+          "target_area": "PAST_DRIFTVEIL_DRAWBRIDGE"
+        },
+        {
+          "text": "Route 6",
+          "target_area": "PAST_UNOVA_ROUTE_6"
+        },
+        {
+          "text": "Cold Storage",
+          "target_area": "PAST_COLD_STORAGE"
+        }
+      ],
       "explore_options": [],
       "wild_tables": {
         "ALL": {
@@ -15412,7 +15564,7 @@
         ]
       }
     },
-    "PAST_MISTRALTON_CITY": {"area_type": "town", "route_name": "Mistralton City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_MISTRALTON_CITY": {"area_type": "town", "route_name": "Mistralton City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Chargestone Cave", "target_area": "PAST_CHARGESTONE_CAVE"}, {"text": "Route 7", "target_area": "PAST_UNOVA_ROUTE_7"}], "explore_options": []},
     "PAST_UNOVA_ROUTE_7": {
       "area_type": "wild_route",
       "route_name": "Route 7 (two years ago)",
@@ -19712,7 +19864,20 @@
       "region": "UNOVA",
       "era": "past",
       "on_enter_event": null,
-      "travel_options": [],
+      "travel_options": [
+        {
+          "text": "Dragonspiral Tower",
+          "target_area": "PAST_DRAGONSPIRAL_TOWER"
+        },
+        {
+          "text": "Twist Mountain",
+          "target_area": "PAST_TWIST_MOUNTAIN_NORTH"
+        },
+        {
+          "text": "Route 8",
+          "target_area": "PAST_UNOVA_ROUTE_8"
+        }
+      ],
       "explore_options": [],
       "wild_tables": {
         "SPRING": {
@@ -23670,7 +23835,7 @@
         ]
       }
     },
-    "PAST_OPELUCID_CITY": {"area_type": "town", "route_name": "Opelucid City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_OPELUCID_CITY": {"area_type": "town", "route_name": "Opelucid City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 9", "target_area": "PAST_UNOVA_ROUTE_9"}, {"text": "Route 11", "target_area": "PAST_UNOVA_ROUTE_11"}, {"text": "Route 10", "target_area": "PAST_UNOVA_ROUTE_10"}], "explore_options": []},
     "PAST_UNOVA_ROUTE_10": {
       "area_type": "wild_route",
       "route_name": "Route 10 (two years ago)",
@@ -24227,8 +24392,4340 @@
         ]
       }
     },
-    "PAST_POKEMON_LEAGUE": {"area_type": "town", "route_name": "Pokémon League (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_POKEMON_LEAGUE": {"area_type": "town", "route_name": "Pokémon League (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Victory Road", "target_area": "PAST_VICTORY_ROAD"}, {"text": "N's Castle", "target_area": "PAST_N_CASTLE"}], "explore_options": []},
     "PAST_N_CASTLE": {"area_type": "dungeon", "route_name": "N's Castle (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "battle_type": "cave", "min_rounds": 1, "trainer_pool": [], "route_menu": [], "backgrounds": {"main": "victory_road_unova.png", "battle": "battle_victory_road_unova.png"}},
+    "PAST_UNOVA_ROUTE_11": {
+      "area_type": "wild_route",
+      "route_name": "Route 11 (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_UNOVA_ROUTE_11_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Backpacker Talon",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_m.png",
+          "team": [
+            453
+          ],
+          "levels": [
+            65
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 440
+        },
+        {
+          "name": "Backpacker Corin",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_f.png",
+          "team": [
+            459
+          ],
+          "levels": [
+            65
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 437
+        },
+        {
+          "name": "Pokemon Ranger Crofton",
+          "class": "RANGER",
+          "sprite": "ranger.png",
+          "team": [
+            87,
+            127,
+            279
+          ],
+          "levels": [
+            64,
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 455
+        },
+        {
+          "name": "Pokemon Ranger Thalia",
+          "class": "RANGER",
+          "sprite": "ranger.png",
+          "team": [
+            78,
+            332,
+            226
+          ],
+          "levels": [
+            64,
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 453
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              627,
+              0,
+              20,
+              48,
+              48
+            ],
+            [
+              55,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              207,
+              0,
+              10,
+              47,
+              47
+            ],
+            [
+              591,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              335,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              336,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              588,
+              0,
+              5,
+              49,
+              49
+            ],
+            [
+              624,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              207,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              627,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              207,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              627,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "dark": [
+            [
+              628,
+              0,
+              20,
+              58,
+              58
+            ],
+            [
+              55,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              207,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              591,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              335,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              336,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              588,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              625,
+              0,
+              5,
+              60,
+              60
+            ],
+            [
+              207,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              628,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              207,
+              0,
+              1,
+              60,
+              60
+            ],
+            [
+              628,
+              0,
+              1,
+              60,
+              60
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              587,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              531,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              472,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              472,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "surf": [
+            [
+              550,
+              1,
+              60,
+              25,
+              55
+            ],
+            [
+              418,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              5,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              4,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              418,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              419,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              419,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              419,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              118,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              550,
+              1,
+              30,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              118,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              119,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              119,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              119,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          47,
+          50
+        ]
+      },
+      "surf_pool_percentages": "PAST_UNOVA_ROUTE_11_SURF_PERCENTAGES"
+    },
+    "PAST_VILLAGE_BRIDGE": {
+      "area_type": "wild_route",
+      "route_name": "Village Bridge (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_VILLAGE_BRIDGE_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "School Kid Serena",
+          "class": "SCHOOL_KID",
+          "sprite": "school_kid.png",
+          "team": [
+            41,
+            261,
+            84,
+            299,
+            218,
+            309
+          ],
+          "levels": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "rewards": {
+            "balls": 5
+          },
+          "b2_id": 579
+        },
+        {
+          "name": "Scientist Shannon",
+          "class": "SCIENTIST",
+          "sprite": "b2_scientist_f.png",
+          "team": [
+            591,
+            23,
+            88,
+            336
+          ],
+          "levels": [
+            62,
+            62,
+            62,
+            62
+          ],
+          "rewards": {
+            "balls": 5
+          },
+          "b2_id": 580
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              55,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              400,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              335,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              336,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              627,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              627,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              55,
+              0,
+              5,
+              49,
+              49
+            ],
+            [
+              400,
+              0,
+              5,
+              49,
+              49
+            ],
+            [
+              335,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              336,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              335,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              336,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "dark": [
+            [
+              55,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              400,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              335,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              336,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              628,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              628,
+              0,
+              10,
+              60,
+              60
+            ],
+            [
+              55,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              400,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              335,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              336,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              335,
+              0,
+              1,
+              60,
+              60
+            ],
+            [
+              336,
+              0,
+              1,
+              60,
+              60
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              587,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              531,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "surf": [
+            [
+              550,
+              1,
+              60,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              30,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              5,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              4,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              550,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              550,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              131,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              131,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              318,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              550,
+              1,
+              30,
+              35,
+              55
+            ],
+            [
+              318,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              318,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              318,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              318,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              319,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              319,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              319,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          47,
+          50
+        ]
+      },
+      "surf_pool_percentages": "PAST_VILLAGE_BRIDGE_SURF_PERCENTAGES"
+    },
+    "PAST_UNOVA_ROUTE_12": {
+      "area_type": "wild_route",
+      "route_name": "Route 12 (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_UNOVA_ROUTE_12_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Backers Fey & Sue",
+          "class": "BACKERS",
+          "sprite": "backers.png",
+          "team": [
+            528,
+            528
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 448,
+          "battle_options": {
+            "double": true
+          }
+        },
+        {
+          "name": "School Kid Jem",
+          "class": "SCHOOL_KID",
+          "sprite": "school_kid.png",
+          "team": [
+            13,
+            14,
+            15
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 427
+        },
+        {
+          "name": "School Kid Ann",
+          "class": "SCHOOL_KID",
+          "sprite": "school_kid.png",
+          "team": [
+            46,
+            413
+          ],
+          "levels": [
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 428
+        },
+        {
+          "name": "Pokemon Breeder Eustace",
+          "class": "BREEDER",
+          "sprite": "b2_breeder.png",
+          "team": [
+            296,
+            236,
+            447
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 451
+        },
+        {
+          "name": "Pokemon Breeder Ethel",
+          "class": "BREEDER",
+          "sprite": "b2_breeder.png",
+          "team": [
+            353,
+            300,
+            361,
+            331,
+            231
+          ],
+          "levels": [
+            61,
+            61,
+            61,
+            61,
+            61
+          ],
+          "rewards": {
+            "balls": 5
+          },
+          "b2_id": 452
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              415,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              191,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              78,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              520,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              421,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              11,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              214,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              127,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              206,
+              0,
+              4,
+              48,
+              48
+            ],
+            [
+              520,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              206,
+              0,
+              1,
+              48,
+              48
+            ],
+            [
+              520,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "dark": [
+            [
+              415,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              191,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              78,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              520,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              421,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              11,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              214,
+              0,
+              5,
+              60,
+              60
+            ],
+            [
+              127,
+              0,
+              5,
+              60,
+              60
+            ],
+            [
+              206,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              520,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              206,
+              0,
+              1,
+              59,
+              59
+            ],
+            [
+              520,
+              0,
+              1,
+              60,
+              60
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              587,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              531,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              521,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              12,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              416,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              192,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              416,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              192,
+              0,
+              1,
+              50,
+              50
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          47,
+          50
+        ]
+      }
+    },
+    "PAST_LACUNOSA_TOWN": {"area_type": "town", "route_name": "Lacunosa Town (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 12", "target_area": "PAST_UNOVA_ROUTE_12"}, {"text": "Route 13", "target_area": "PAST_UNOVA_ROUTE_13"}], "explore_options": []},
+    "PAST_UNOVA_ROUTE_13": {
+      "area_type": "wild_route",
+      "route_name": "Route 13 (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "field",
+      "wild_pool_percentages": "PAST_UNOVA_ROUTE_13_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Lass Fey",
+          "class": "LASS",
+          "sprite": "b2_lass.png",
+          "team": [
+            427,
+            285,
+            209
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 457
+        },
+        {
+          "name": "Youngster Astor",
+          "class": "YOUNGSTER",
+          "sprite": "b2_youngster.png",
+          "team": [
+            290,
+            11,
+            414
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 430
+        },
+        {
+          "name": "Parasol Lady Laura",
+          "class": "PARASOL_LADY",
+          "sprite": "b2_parasol_lady.png",
+          "team": [
+            283,
+            118,
+            119
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 446
+        },
+        {
+          "name": "Black Belt Benjamin",
+          "class": "BLACK_BELT",
+          "sprite": "b2_black_belt.png",
+          "team": [
+            539,
+            106
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 414
+        },
+        {
+          "name": "Twins Emy & Lin",
+          "class": "TWINS",
+          "sprite": "twins.png",
+          "team": [
+            311,
+            312
+          ],
+          "levels": [
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 449,
+          "battle_options": {
+            "double": true
+          }
+        },
+        {
+          "name": "Gentleman Yan",
+          "class": "GENTLEMAN",
+          "sprite": "b2_gentleman.png",
+          "team": [
+            83,
+            210
+          ],
+          "levels": [
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 425
+        },
+        {
+          "name": "Socialite Marian",
+          "class": "SOCIALITE",
+          "sprite": "b2_socialite.png",
+          "team": [
+            401,
+            358
+          ],
+          "levels": [
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 426
+        },
+        {
+          "name": "Artist Zach",
+          "class": "ARTIST",
+          "sprite": "pt_artist.png",
+          "team": [
+            323
+          ],
+          "levels": [
+            65
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 416
+        },
+        {
+          "name": "Fisherman Jones",
+          "class": "FISHERMAN",
+          "sprite": "b2_fisherman.png",
+          "team": [
+            72,
+            211,
+            73
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 433
+        },
+        {
+          "name": "Fisherman Mick",
+          "class": "FISHERMAN",
+          "sprite": "b2_fisherman.png",
+          "team": [
+            129,
+            129,
+            129,
+            129,
+            129,
+            129
+          ],
+          "levels": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "rewards": {
+            "balls": 5
+          },
+          "b2_id": 434
+        },
+        {
+          "name": "Fisherman Vince",
+          "class": "FISHERMAN",
+          "sprite": "b2_fisherman.png",
+          "team": [
+            98,
+            224
+          ],
+          "levels": [
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 436
+        },
+        {
+          "name": "Fisherman Pete",
+          "class": "FISHERMAN",
+          "sprite": "b2_fisherman.png",
+          "team": [
+            349,
+            223,
+            99
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 435
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              114,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              277,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              42,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              337,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              338,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              426,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              359,
+              0,
+              5,
+              48,
+              48
+            ],
+            [
+              359,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              114,
+              0,
+              4,
+              49,
+              49
+            ],
+            [
+              42,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              114,
+              0,
+              1,
+              49,
+              49
+            ],
+            [
+              42,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "dark": [
+            [
+              114,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              277,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              42,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              337,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              338,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              426,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              359,
+              0,
+              5,
+              58,
+              58
+            ],
+            [
+              359,
+              0,
+              5,
+              60,
+              60
+            ],
+            [
+              114,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              42,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              114,
+              0,
+              1,
+              59,
+              59
+            ],
+            [
+              42,
+              0,
+              1,
+              60,
+              60
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              587,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              531,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              169,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              465,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              169,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              465,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "surf": [
+            [
+              278,
+              0,
+              60,
+              25,
+              55
+            ],
+            [
+              120,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              5,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              4,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              120,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              222,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              121,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              121,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              121,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              98,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              90,
+              0,
+              30,
+              35,
+              55
+            ],
+            [
+              98,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              90,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              370,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              99,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              91,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              91,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          47,
+          50
+        ]
+      },
+      "surf_pool_percentages": "PAST_UNOVA_ROUTE_13_SURF_PERCENTAGES"
+    },
+    "PAST_UNDELLA_TOWN": {
+      "area_type": "town",
+      "route_name": "Undella Town (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "travel_options": [
+        {
+          "text": "Undella Bay",
+          "target_area": "PAST_UNDELLA_BAY"
+        },
+        {
+          "text": "Route 13",
+          "target_area": "PAST_UNOVA_ROUTE_13"
+        },
+        {
+          "text": "Route 14",
+          "target_area": "PAST_UNOVA_ROUTE_14"
+        }
+      ],
+      "explore_options": [],
+      "wild_tables": {
+        "ALL": {
+          "surf": [
+            [
+              278,
+              0,
+              60,
+              25,
+              55
+            ],
+            [
+              458,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              5,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              4,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              320,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              222,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              226,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              226,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              226,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              223,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              90,
+              0,
+              30,
+              35,
+              55
+            ],
+            [
+              223,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              90,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              370,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              224,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              91,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              91,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        }
+      },
+      "surf_pool_percentages": "PAST_UNDELLA_TOWN_SURF_PERCENTAGES"
+    },
+    "PAST_UNDELLA_BAY": {
+      "area_type": "wild_route",
+      "route_name": "Undella Bay (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "water",
+      "wild_pool_percentages": "PAST_UNDELLA_BAY_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Swimmer F Rebecca",
+          "class": "SWIMMER_F",
+          "sprite": "swimmer_f.png",
+          "team": [
+            90,
+            170,
+            593
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 571
+        },
+        {
+          "name": "Swimmer M Matt",
+          "class": "SWIMMER_M",
+          "sprite": "swimmer_m.png",
+          "team": [
+            320,
+            320
+          ],
+          "levels": [
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 568
+        },
+        {
+          "name": "Swimmer F Tyra",
+          "class": "SWIMMER_F",
+          "sprite": "swimmer_f.png",
+          "team": [
+            86,
+            594
+          ],
+          "levels": [
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 572
+        },
+        {
+          "name": "Swimmer M Bart",
+          "class": "SWIMMER_M",
+          "sprite": "swimmer_m.png",
+          "team": [
+            120,
+            278,
+            593
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 569
+        },
+        {
+          "name": "Swimmer F Larissa",
+          "class": "SWIMMER_F",
+          "sprite": "swimmer_f.png",
+          "team": [
+            222
+          ],
+          "levels": [
+            65
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 573
+        },
+        {
+          "name": "Swimmer M Tim",
+          "class": "SWIMMER_M",
+          "sprite": "swimmer_m.png",
+          "team": [
+            195,
+            55
+          ],
+          "levels": [
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 570
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "SPRING": {
+          "surf": [
+            [
+              278,
+              0,
+              60,
+              25,
+              55
+            ],
+            [
+              458,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              5,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              4,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              320,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              320,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              226,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              321,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              321,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              223,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              90,
+              0,
+              30,
+              35,
+              55
+            ],
+            [
+              223,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              90,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              370,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              224,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              91,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              91,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        },
+        "SUMMER": {
+          "surf": [
+            [
+              278,
+              0,
+              60,
+              25,
+              55
+            ],
+            [
+              458,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              5,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              4,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              320,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              320,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              226,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              321,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              321,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              223,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              90,
+              0,
+              30,
+              35,
+              55
+            ],
+            [
+              223,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              90,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              370,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              224,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              91,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              91,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        },
+        "AUTUMN": {
+          "surf": [
+            [
+              278,
+              0,
+              60,
+              25,
+              55
+            ],
+            [
+              458,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              5,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              4,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              320,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              320,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              226,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              321,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              321,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              223,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              90,
+              0,
+              30,
+              35,
+              55
+            ],
+            [
+              223,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              90,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              370,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              224,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              91,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              91,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        },
+        "WINTER": {
+          "surf": [
+            [
+              278,
+              0,
+              60,
+              25,
+              55
+            ],
+            [
+              363,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              5,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              4,
+              25,
+              55
+            ],
+            [
+              279,
+              0,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              320,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              364,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              321,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              365,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              365,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              223,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              90,
+              0,
+              30,
+              35,
+              55
+            ],
+            [
+              223,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              370,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              90,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              370,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              224,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              91,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              91,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        }
+      },
+      "surf_pool_percentages": "PAST_UNDELLA_BAY_SURF_PERCENTAGES"
+    },
+    "PAST_UNOVA_ROUTE_14": {
+      "area_type": "wild_route",
+      "route_name": "Route 14 (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_UNOVA_ROUTE_14_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Hiker Jebediah",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
+          "team": [
+            449,
+            221,
+            476
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 458
+        },
+        {
+          "name": "Black Belt Jay",
+          "class": "BLACK_BELT",
+          "sprite": "b2_black_belt.png",
+          "team": [
+            57,
+            560,
+            62
+          ],
+          "levels": [
+            64,
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 415
+        },
+        {
+          "name": "Fisherman Sid",
+          "class": "FISHERMAN",
+          "sprite": "b2_fisherman.png",
+          "team": [
+            339,
+            341,
+            318,
+            340
+          ],
+          "levels": [
+            62,
+            62,
+            62,
+            62
+          ],
+          "rewards": {
+            "balls": 5
+          },
+          "b2_id": 431
+        },
+        {
+          "name": "Ace Trainer Kipp",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            359,
+            85,
+            365
+          ],
+          "levels": [
+            68,
+            68,
+            68
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 411
+        },
+        {
+          "name": "Ace Trainer Junko",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            432,
+            196,
+            131
+          ],
+          "levels": [
+            68,
+            68,
+            68
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 410
+        },
+        {
+          "name": "Backpacker Vicki",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_f.png",
+          "team": [
+            322
+          ],
+          "levels": [
+            65
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 577
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              55,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              39,
+              0,
+              20,
+              48,
+              48
+            ],
+            [
+              357,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              619,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              334,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              426,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              213,
+              0,
+              5,
+              49,
+              49
+            ],
+            [
+              606,
+              0,
+              5,
+              48,
+              48
+            ],
+            [
+              357,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              606,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              357,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              606,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "dark": [
+            [
+              55,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              39,
+              0,
+              20,
+              58,
+              58
+            ],
+            [
+              357,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              620,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              334,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              426,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              213,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              606,
+              0,
+              5,
+              58,
+              58
+            ],
+            [
+              357,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              606,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              357,
+              0,
+              1,
+              60,
+              60
+            ],
+            [
+              606,
+              0,
+              1,
+              60,
+              60
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              587,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              531,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              40,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              40,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "surf": [
+            [
+              550,
+              1,
+              60,
+              25,
+              55
+            ],
+            [
+              418,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              5,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              4,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              418,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              419,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              419,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              419,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              118,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              550,
+              1,
+              30,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              118,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              119,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              119,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              119,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          47,
+          50
+        ]
+      },
+      "surf_pool_percentages": "PAST_UNOVA_ROUTE_14_SURF_PERCENTAGES"
+    },
+    "PAST_ABUNDANT_SHRINE": {
+      "area_type": "dungeon",
+      "route_name": "Abundant Shrine (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_ABUNDANT_SHRINE_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Youngster Lester",
+          "class": "YOUNGSTER",
+          "sprite": "b2_youngster.png",
+          "team": [
+            193,
+            165,
+            291
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 576
+        },
+        {
+          "name": "Youngster Wes",
+          "class": "YOUNGSTER",
+          "sprite": "b2_youngster.png",
+          "team": [
+            10,
+            167,
+            204,
+            284,
+            545
+          ],
+          "levels": [
+            61,
+            61,
+            61,
+            61,
+            61
+          ],
+          "rewards": {
+            "balls": 5
+          },
+          "b2_id": 575
+        },
+        {
+          "name": "Lass Lurleen",
+          "class": "LASS",
+          "sprite": "b2_lass.png",
+          "team": [
+            116,
+            191,
+            77
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 581
+        },
+        {
+          "name": "Lass Maki",
+          "class": "LASS",
+          "sprite": "b2_lass.png",
+          "team": [
+            412,
+            114,
+            586
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 574
+        }
+      ],
+      "route_menu": [],
+      "backgrounds": {
+        "main": "abundant_shrine.png"
+      },
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              37,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              358,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              548,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              358,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              234,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              164,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              200,
+              0,
+              5,
+              48,
+              48
+            ],
+            [
+              437,
+              0,
+              5,
+              48,
+              48
+            ],
+            [
+              164,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              437,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              164,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              437,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "dark": [
+            [
+              37,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              358,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              548,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              358,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              234,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              164,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              200,
+              0,
+              5,
+              58,
+              58
+            ],
+            [
+              437,
+              0,
+              5,
+              58,
+              58
+            ],
+            [
+              164,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              437,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              164,
+              0,
+              1,
+              60,
+              60
+            ],
+            [
+              437,
+              0,
+              1,
+              60,
+              60
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              587,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              531,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              429,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              549,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              38,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              38,
+              0,
+              1,
+              50,
+              50
+            ]
+          ],
+          "surf": [
+            [
+              550,
+              1,
+              60,
+              25,
+              55
+            ],
+            [
+              79,
+              0,
+              30,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              5,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              4,
+              25,
+              55
+            ],
+            [
+              550,
+              1,
+              1,
+              25,
+              55
+            ]
+          ],
+          "ripple": [
+            [
+              79,
+              0,
+              60,
+              25,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              25,
+              60
+            ],
+            [
+              80,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              199,
+              0,
+              4,
+              35,
+              70
+            ],
+            [
+              199,
+              0,
+              1,
+              35,
+              70
+            ]
+          ],
+          "fish": [
+            [
+              118,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              550,
+              1,
+              30,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              118,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              118,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              119,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              119,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              119,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          47,
+          50
+        ]
+      },
+      "surf_pool_percentages": "PAST_ABUNDANT_SHRINE_SURF_PERCENTAGES"
+    },
+    "PAST_UNOVA_ROUTE_15": {
+      "area_type": "wild_route",
+      "route_name": "Route 15 (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_UNOVA_ROUTE_15_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Pokemon Ranger Shelly",
+          "class": "RANGER",
+          "sprite": "ranger.png",
+          "team": [
+            334,
+            460
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 454
+        },
+        {
+          "name": "Battle Girl Susie",
+          "class": "BATTLE_GIRL",
+          "sprite": "b2_battle_girl.png",
+          "team": [
+            307,
+            308,
+            237
+          ],
+          "levels": [
+            64,
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 444
+        },
+        {
+          "name": "Pokemon Ranger Keith",
+          "class": "RANGER",
+          "sprite": "ranger.png",
+          "team": [
+            105,
+            103
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 456
+        },
+        {
+          "name": "Hiker Kit",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
+          "team": [
+            450,
+            207,
+            95
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 459
+        },
+        {
+          "name": "Pokéfan Elliot",
+          "class": "POK_FAN",
+          "sprite": "pok_fan.png",
+          "team": [
+            316,
+            333,
+            363,
+            425
+          ],
+          "levels": [
+            62,
+            62,
+            62,
+            62
+          ],
+          "rewards": {
+            "balls": 5
+          },
+          "b2_id": 429
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              105,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              22,
+              0,
+              20,
+              48,
+              48
+            ],
+            [
+              207,
+              0,
+              10,
+              47,
+              47
+            ],
+            [
+              115,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              22,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              538,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              247,
+              0,
+              5,
+              48,
+              48
+            ],
+            [
+              538,
+              0,
+              5,
+              49,
+              49
+            ],
+            [
+              247,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              207,
+              0,
+              4,
+              49,
+              49
+            ],
+            [
+              247,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              207,
+              0,
+              1,
+              49,
+              49
+            ]
+          ],
+          "dark": [
+            [
+              105,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              22,
+              0,
+              20,
+              58,
+              58
+            ],
+            [
+              207,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              115,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              22,
+              0,
+              10,
+              60,
+              60
+            ],
+            [
+              538,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              247,
+              0,
+              5,
+              58,
+              58
+            ],
+            [
+              538,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              505,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              247,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              505,
+              0,
+              1,
+              60,
+              60
+            ],
+            [
+              247,
+              0,
+              1,
+              59,
+              59
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              587,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              531,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              539,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              472,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              248,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              472,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              248,
+              0,
+              1,
+              50,
+              50
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          47,
+          50
+        ]
+      }
+    },
+    "PAST_WHITE_FOREST": {"area_type": "town", "route_name": "White Forest (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 14", "target_area": "PAST_UNOVA_ROUTE_14"}, {"text": "Route 15", "target_area": "PAST_UNOVA_ROUTE_15"}], "explore_options": []},
     "CASTELIA_CITY": {
       "area_type": "town",
       "route_name": "Castelia City",

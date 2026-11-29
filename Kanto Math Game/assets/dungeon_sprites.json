@@ -1766,6 +1766,12 @@
     "OPELUCID_CITY:Woman upstairs": {"sheet": "b2_c19.png"},
     "OPELUCID_CITY:Woman with a stone": {"sheet": "b2_c33.png"},
     "OPELUCID_CITY:Zinzolin": {"sheet": "b2_c302.png"},
+    "PAST_ABUNDANT_SHRINE:Old man in the house": {"sheet": "w1_c69.png"},
+    "PAST_ABUNDANT_SHRINE:Poke Ball by the pond": {"sheet": "w1_item_ball.png"},
+    "PAST_ABUNDANT_SHRINE:Poke Ball by the ruins": {"sheet": "w1_item_ball.png"},
+    "PAST_ABUNDANT_SHRINE:Poke Ball by the west trees": {"sheet": "w1_item_ball.png"},
+    "PAST_ABUNDANT_SHRINE:Poke Ball in the grass": {"sheet": "w1_item_ball.png"},
+    "PAST_ABUNDANT_SHRINE:Poke Ball in the trees": {"sheet": "w1_item_ball.png"},
     "PAST_ACCUMULA_TOWN:Drummer": {"sheet": "w1_c19.png"},
     "PAST_ACCUMULA_TOWN:Gate guard": {"sheet": "w1_c76.png"},
     "PAST_ACCUMULA_TOWN:Gentleman in town": {"sheet": "w1_c28.png"},
@@ -1954,6 +1960,26 @@
     "PAST_ICIRRUS_CITY:Shop": {"sheet": "w1_c79.png"},
     "PAST_ICIRRUS_CITY:Woman in the house": {"sheet": "w1_c26.png"},
     "PAST_ICIRRUS_CITY:Wye": {"sheet": "w1_c27.png"},
+    "PAST_LACUNOSA_TOWN:Boy": {"sheet": "w1_c153.png"},
+    "PAST_LACUNOSA_TOWN:Boy in the house": {"sheet": "w1_c153.png"},
+    "PAST_LACUNOSA_TOWN:Boy in town": {"sheet": "w1_c153.png"},
+    "PAST_LACUNOSA_TOWN:Fisherman in the house": {"sheet": "w1_c63.png"},
+    "PAST_LACUNOSA_TOWN:Fisherman in town": {"sheet": "w1_c63.png"},
+    "PAST_LACUNOSA_TOWN:Girl by the window": {"sheet": "w1_c15.png"},
+    "PAST_LACUNOSA_TOWN:Girl in the house": {"sheet": "w1_c61.png"},
+    "PAST_LACUNOSA_TOWN:Girl in town": {"sheet": "w1_c61.png"},
+    "PAST_LACUNOSA_TOWN:Old woman": {"sheet": "w1_c26.png"},
+    "PAST_LACUNOSA_TOWN:Old woman by the gate": {"sheet": "w1_c26.png"},
+    "PAST_LACUNOSA_TOWN:Parasol Lady": {"sheet": "w1_c22.png"},
+    "PAST_LACUNOSA_TOWN:Parasol Lady in town": {"sheet": "w1_c22.png"},
+    "PAST_LACUNOSA_TOWN:Pokemon": {"sheet": "w1_c130.png"},
+    "PAST_LACUNOSA_TOWN:Pokemon in town": {"sheet": "w1_c130.png"},
+    "PAST_LACUNOSA_TOWN:Pok\u00e9mon Center": {"sheet": "w1_c78.png"},
+    "PAST_LACUNOSA_TOWN:Policeman": {"sheet": "w1_c72.png"},
+    "PAST_LACUNOSA_TOWN:Policeman in town": {"sheet": "w1_c72.png"},
+    "PAST_LACUNOSA_TOWN:Shop": {"sheet": "w1_c79.png"},
+    "PAST_LACUNOSA_TOWN:Woman in the house": {"sheet": "w1_c25.png"},
+    "PAST_LACUNOSA_TOWN:Woman in town": {"sheet": "w1_c25.png"},
     "PAST_MISTRALTON_CITY:Boy by the hangar": {"sheet": "w1_c15.png"},
     "PAST_MISTRALTON_CITY:Boy by the table": {"sheet": "w1_c9.png"},
     "PAST_MISTRALTON_CITY:Cargo clerk": {"sheet": "w1_c76.png"},
@@ -2210,6 +2236,20 @@
     "PAST_TWIST_MOUNTAIN_UPPER:Poke Ball by the south-west wall": {"sheet": "w1_item_ball.png"},
     "PAST_TWIST_MOUNTAIN_UPPER:Poke Ball in the middle": {"sheet": "w1_item_ball.png"},
     "PAST_TWIST_MOUNTAIN_UPPER:Poke Ball in the west": {"sheet": "w1_item_ball.png"},
+    "PAST_UNDELLA_TOWN:Ace Trainer on the beach": {"sheet": "w1_c30.png"},
+    "PAST_UNDELLA_TOWN:Gate receptionist": {"sheet": "w1_c76.png"},
+    "PAST_UNDELLA_TOWN:Gentleman in the villa": {"sheet": "w1_c44.png"},
+    "PAST_UNDELLA_TOWN:Girl on the beach": {"sheet": "w1_c9.png"},
+    "PAST_UNDELLA_TOWN:Lady": {"sheet": "w1_c17.png"},
+    "PAST_UNDELLA_TOWN:Maid on the beach": {"sheet": "w1_c65.png"},
+    "PAST_UNDELLA_TOWN:Man in the gate": {"sheet": "w1_c55.png"},
+    "PAST_UNDELLA_TOWN:Parasol Lady on the beach": {"sheet": "w1_c84.png"},
+    "PAST_UNDELLA_TOWN:Poke Ball on the cliff": {"sheet": "w1_item_ball.png"},
+    "PAST_UNDELLA_TOWN:Pok\u00e9mon Center": {"sheet": "w1_c78.png"},
+    "PAST_UNDELLA_TOWN:Rich Boy": {"sheet": "w1_c13.png"},
+    "PAST_UNDELLA_TOWN:Rich Boy in the villa": {"sheet": "w1_c13.png"},
+    "PAST_UNDELLA_TOWN:Shop": {"sheet": "w1_c79.png"},
+    "PAST_UNDELLA_TOWN:Woman in the Center": {"sheet": "w1_c24.png"},
     "PAST_UNOVA_ROUTE_10:Badge Check guard": {"sheet": "w1_c32.png"},
     "PAST_UNOVA_ROUTE_10:Badge Check guard ": {"sheet": "w1_c32.png"},
     "PAST_UNOVA_ROUTE_10:Poke Ball by the east gate": {"sheet": "w1_item_ball.png"},
@@ -2217,6 +2257,35 @@
     "PAST_UNOVA_ROUTE_10:Poke Ball in the north grass": {"sheet": "w1_c216.png"},
     "PAST_UNOVA_ROUTE_10:Poke Ball in the west": {"sheet": "w1_c210.png"},
     "PAST_UNOVA_ROUTE_10:Poke Ball on the bridge": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_11:Poke Ball by the gate": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_11:Poke Ball by the river": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_11:Poke Ball on the cliff": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_11:Ranger by the trailer": {"sheet": "w1_c37.png"},
+    "PAST_UNOVA_ROUTE_12:Poke Ball by the gate": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_12:Poke Ball on the hill": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_12:Poke Ball up the slope": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_13:Artist on the beach": {"sheet": "w1_c28.png"},
+    "PAST_UNOVA_ROUTE_13:Man in the house": {"sheet": "w1_c32.png"},
+    "PAST_UNOVA_ROUTE_13:Parasol Lady on the beach": {"sheet": "w1_c84.png"},
+    "PAST_UNOVA_ROUTE_13:Poke Ball by the gate": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_13:Poke Ball by the stairs": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_13:Poke Ball on the beach": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_13:Poke Ball on the cliff": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_13:Poke Ball up north": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_13:Treasure hunter": {"sheet": "w1_c83.png"},
+    "PAST_UNOVA_ROUTE_13:Woman in the house": {"sheet": "w1_c29.png"},
+    "PAST_UNOVA_ROUTE_14:Poke Ball past the ledge": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_14:Poke Ball up the waterfall": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_15:Backpacker in the gate": {"sheet": "w1_c49.png"},
+    "PAST_UNOVA_ROUTE_15:Gate guard": {"sheet": "w1_c76.png"},
+    "PAST_UNOVA_ROUTE_15:Poke Ball below the ledge": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_15:Poke Ball up the stairs": {"sheet": "w1_item_ball.png"},
+    "PAST_UNOVA_ROUTE_15:Pokefan in the gate": {"sheet": "w1_c24.png"},
+    "PAST_UNOVA_ROUTE_15:Scientist at the desk": {"sheet": "w1_c74.png"},
+    "PAST_UNOVA_ROUTE_15:Scientist at the machine": {"sheet": "w1_c73.png"},
+    "PAST_UNOVA_ROUTE_15:Scientist by the shelves": {"sheet": "w1_c73.png"},
+    "PAST_UNOVA_ROUTE_15:Scientist by the window": {"sheet": "w1_c74.png"},
+    "PAST_UNOVA_ROUTE_15:Scientist in the trailer": {"sheet": "w1_c74.png"},
     "PAST_UNOVA_ROUTE_1:Backpacker in the gate": {"sheet": "w1_c49.png"},
     "PAST_UNOVA_ROUTE_1:Gate guard": {"sheet": "w1_c76.png"},
     "PAST_UNOVA_ROUTE_1:Man by the grass": {"sheet": "w1_c18.png"},
@@ -2354,6 +2423,38 @@
     "PAST_VICTORY_ROAD:Veteran Martell": {"sheet": "w1_c32.png"},
     "PAST_VICTORY_ROAD:Veteran Tiffany": {"sheet": "w1_c33.png"},
     "PAST_VICTORY_ROAD:Veteran on the mountainside": {"sheet": "w1_c32.png"},
+    "PAST_VILLAGE_BRIDGE:Aickman": {"sheet": "w1_c152.png"},
+    "PAST_VILLAGE_BRIDGE:Backpacker on the bridge": {"sheet": "w1_c49.png"},
+    "PAST_VILLAGE_BRIDGE:Boy": {"sheet": "w1_c9.png"},
+    "PAST_VILLAGE_BRIDGE:Boy with a book": {"sheet": "w1_c12.png"},
+    "PAST_VILLAGE_BRIDGE:Derleth": {"sheet": "w1_c150.png"},
+    "PAST_VILLAGE_BRIDGE:Emolga": {"sheet": "w1_c130.png"},
+    "PAST_VILLAGE_BRIDGE:Gate guard": {"sheet": "w1_c76.png"},
+    "PAST_VILLAGE_BRIDGE:Girl by the restaurant": {"sheet": "w1_c15.png"},
+    "PAST_VILLAGE_BRIDGE:Girl by the river": {"sheet": "w1_c10.png"},
+    "PAST_VILLAGE_BRIDGE:Girl in the gate": {"sheet": "w1_c9.png"},
+    "PAST_VILLAGE_BRIDGE:Hip Waders fisherman": {"sheet": "w1_c63.png"},
+    "PAST_VILLAGE_BRIDGE:Koontz": {"sheet": "w1_c24.png"},
+    "PAST_VILLAGE_BRIDGE:Krokorok": {"sheet": "w1_c131.png"},
+    "PAST_VILLAGE_BRIDGE:Lady by the restaurant": {"sheet": "w1_c21.png"},
+    "PAST_VILLAGE_BRIDGE:Man": {"sheet": "w1_c21.png"},
+    "PAST_VILLAGE_BRIDGE:Man by the restaurant": {"sheet": "w1_c20.png"},
+    "PAST_VILLAGE_BRIDGE:Man by the window": {"sheet": "w1_c35.png"},
+    "PAST_VILLAGE_BRIDGE:Old man": {"sheet": "w1_c28.png"},
+    "PAST_VILLAGE_BRIDGE:Old man by the river": {"sheet": "w1_c28.png"},
+    "PAST_VILLAGE_BRIDGE:Old man in the gate": {"sheet": "w1_c28.png"},
+    "PAST_VILLAGE_BRIDGE:Pikachu": {"sheet": "w1_c111.png"},
+    "PAST_VILLAGE_BRIDGE:Poke Ball by the river": {"sheet": "w1_item_ball.png"},
+    "PAST_VILLAGE_BRIDGE:Poke Ball on the bank": {"sheet": "w1_item_ball.png"},
+    "PAST_VILLAGE_BRIDGE:Russo": {"sheet": "w1_c25.png"},
+    "PAST_VILLAGE_BRIDGE:Swadloon": {"sheet": "w1_c128.png"},
+    "PAST_VILLAGE_BRIDGE:Woman": {"sheet": "w1_c23.png"},
+    "PAST_VILLAGE_BRIDGE:Woman at the table": {"sheet": "w1_c20.png"},
+    "PAST_VILLAGE_BRIDGE:Woman by the restaurant": {"sheet": "w1_c18.png"},
+    "PAST_VILLAGE_BRIDGE:Woman in the gate": {"sheet": "w1_c20.png"},
+    "PAST_VILLAGE_BRIDGE:Woman in the rest house": {"sheet": "w1_c23.png"},
+    "PAST_VILLAGE_BRIDGE:Woman with a Soda Pop": {"sheet": "w1_c34.png"},
+    "PAST_VILLAGE_BRIDGE:Worker in the gate": {"sheet": "w1_c21.png"},
     "PAST_WELLSPRING_CAVE:Poke Ball by the water": {"sheet": "w1_item_ball.png"},
     "PAST_WELLSPRING_CAVE:Poke Ball in the cave": {"sheet": "w1_item_ball.png"},
     "PAST_WELLSPRING_CAVE:Poke Ball on the ledge": {"sheet": "w1_item_ball.png"},
@@ -2361,6 +2462,22 @@
     "PAST_WELLSPRING_CAVE_B1F:Poke Ball in the deep": {"sheet": "w1_item_ball.png"},
     "PAST_WELLSPRING_CAVE_B1F:Poke Ball in the south": {"sheet": "w1_item_ball.png"},
     "PAST_WELLSPRING_CAVE_B1F:Poke Ball on the north ledge": {"sheet": "w1_item_ball.png"},
+    "PAST_WHITE_FOREST:Backpacker in the Center": {"sheet": "w1_c48.png"},
+    "PAST_WHITE_FOREST:Boy in the house": {"sheet": "w1_c11.png"},
+    "PAST_WHITE_FOREST:Girl by the path": {"sheet": "w1_c16.png"},
+    "PAST_WHITE_FOREST:Girl by the table": {"sheet": "w1_c12.png"},
+    "PAST_WHITE_FOREST:Girl in the forest": {"sheet": "w1_c14.png"},
+    "PAST_WHITE_FOREST:Girl in the house": {"sheet": "w1_c12.png"},
+    "PAST_WHITE_FOREST:Lady by the pond": {"sheet": "w1_c17.png"},
+    "PAST_WHITE_FOREST:Man by the path": {"sheet": "w1_c21.png"},
+    "PAST_WHITE_FOREST:Man by the trees": {"sheet": "w1_c24.png"},
+    "PAST_WHITE_FOREST:Man in the house": {"sheet": "w1_c23.png"},
+    "PAST_WHITE_FOREST:Old man by the trees": {"sheet": "w1_c29.png"},
+    "PAST_WHITE_FOREST:Pok\u00e9mon Center": {"sheet": "w1_c78.png"},
+    "PAST_WHITE_FOREST:Shop": {"sheet": "w1_c79.png"},
+    "PAST_WHITE_FOREST:Woman by the hollow": {"sheet": "w1_c25.png"},
+    "PAST_WHITE_FOREST:Woman in the grass": {"sheet": "w1_c20.png"},
+    "PAST_WHITE_FOREST:Woman in the house": {"sheet": "w1_c26.png"},
     "PINWHEEL_FOREST:Amoonguss in the grotto": {"pokemon": 591},
     "PINWHEEL_FOREST:Beedrill in the grotto": {"pokemon": 15},
     "PINWHEEL_FOREST:Boy in the forest": {"sheet": "b2_c19.png"},
@@ -3441,6 +3558,16 @@
     "WHITE_FOREST:Worker Patten": {"sheet": "b2_c155.png"},
     "WHITE_FOREST:Worker Topher": {"sheet": "b2_c155.png"},
     "WHITE_FOREST:Worker Wiley": {"sheet": "b2_c155.png"},
+    "PAST_UNOVA_ROUTE_14:Backpacker in the gate": {"sheet": "w1_c18.png"},
+    "PAST_UNOVA_ROUTE_14:Gate guard": {"sheet": "w1_c76.png"},
+    "KAMINKO_HOUSE:The Robo Kyogre": {
+      "pokemon": 382,
+      "form": "robo"
+    },
+    "KAMINKO_HOUSE:The Robo Groudon": {
+      "pokemon": 383,
+      "form": "robo"
+    },
     "PLASMA_FRIGATE:Doctor    ": {"sheet": "b2_c50.png"},
     "PLASMA_FRIGATE:Doctor            ": {"sheet": "b2_c50.png"},
     "PLASMA_FRIGATE:Plasma Grunt          ": {"sheet": "b2_c293.png"},
@@ -5352,13 +5479,13 @@
       "sheet": "orre_trainer_cipher_venus.png"
     },
     "CIPHER_COMMAND:CIPHER ADMIN EIN": {
-      "sheet": "orre_trainer_scientist.png"
+      "sheet": "orre_z_ein.png"
     },
     "CIPHER_COMMAND:CIPHER ADMIN MIROR B.": {
       "sheet": "orre_trainer_miror_b.png"
     },
     "CIPHER_COMMAND:CIPHER ADMIN DAKIM": {
-      "sheet": "orre_trainer_blackbelt.png"
+      "sheet": "orre_z_dakim.png"
     },
     "CIPHER_COMMAND:HEALING MACHINE": {
       "sheet": "orre_healing_balls_3.png"
@@ -6785,7 +6912,7 @@
       "sheet": "orre_trainer_cipher_grunt.png"
     },
     "SNAGEM_HIDEOUT:SNAGEM HIDEOUT: GONZAP": {
-      "sheet": "orre_trainer_cipher_grunt.png"
+      "sheet": "orre_z_gonzap.png"
     },
     "XD_CIPHER_KEY_LAIR:SNAG SHADOW POKEMON": {
       "sheet": "orre_trainer_cipher_grunt.png"
@@ -6818,7 +6945,7 @@
       "sheet": "orre_npc_10.png"
     },
     "MT_BATTLE:DAKIM ATTACKS MT. BATTLE": {
-      "sheet": "orre_trainer_cipher_grunt.png"
+      "sheet": "orre_z_dakim.png"
     },
     "MT_BATTLE:SNAG SHADOW POKEMON": {
       "sheet": "orre_trainer_cipher_grunt.png"
@@ -6842,7 +6969,7 @@
       "sheet": "orre_trainer_cipher_grunt.png"
     },
     "SHADOW_PKMN_LAB:SHADOW POKEMON LAB: EIN": {
-      "sheet": "orre_trainer_cipher_grunt.png"
+      "sheet": "orre_z_ein.png"
     },
     "XD_CIPHER_LAB:SNAG SHADOW POKEMON": {
       "sheet": "orre_trainer_cipher_grunt.png"
@@ -18784,7 +18911,7 @@
       "sheet": "orre_trainer_cipher_grunt.png"
     },
     "SNAGEM_HIDEOUT:Snagem Head Gonzap": {
-      "sheet": "orre_trainer_cipher_grunt.png"
+      "sheet": "orre_z_gonzap.png"
     },
     "THE_UNDER:Chaser Gurks": {
       "sheet": "orre_npc_07.png"
@@ -19528,6 +19655,10 @@
     "pt_sis_and_bro.png": "pt_boy2.png"
   },
   "trainers_ORRE": {
+    "name:Cipher Admin Ein": "orre_z_ein.png",
+    "name:Cipher Admin Dakim": "orre_z_dakim.png",
+    "name:Snagem Head Gonzap": "orre_z_gonzap.png",
+    "name:Cipher Nascour": "orre_z_nascour.png",
     "orre_leader_misty.png": "orre_trainer_leader_misty.png",
     "orre_leader_duking.png": "orre_npc_duking.png",
     "orre_leader_blaine_erika.png": "orre_trainer_leader_erika.png",
@@ -20013,5 +20144,10 @@
       "628": "b2_c4712.png",
       "630": "b2_c348.png"
     }
+  },
+  "player_mom": {
+    "_about": "Jordan 11-29: the player's own Mom looks the same in every region (sources/PLAYER'S MOM SPRITE.jpg -> pm_mom.png, 4 x 4, rows down/left/right/up); each AREA:TEXT figure listed here is drawn with it over its own sheet (dungeon._figure_img)",
+    "sheet": "pm_mom.png",
+    "who": ["PALLET_TOWN:Talk to Mom", "VALENCIA_ISLAND:Talk to Mom", "NEW_BARK_TOWN:Visit Mom", "LITTLEROOT_TOWN:Talk to Mom", "LITTLEROOT_TOWN:Mom ", "TWINLEAF_TOWN:Visit Mom", "ASPERTIA_CITY:Mom", "ASPERTIA_CITY:Mom "]
   }
 }

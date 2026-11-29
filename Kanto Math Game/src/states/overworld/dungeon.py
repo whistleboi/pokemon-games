@@ -876,7 +876,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40))
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40))
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -5158,6 +5158,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         (its overworld sprite, else its party icon), or a townsperson; facing its way, at that step (src/dungeon/npc.py)."""
         sm = sprite_map(self.game)
         spec = (sm.get("figures") or {}).get(f"{self.area_key}:{item.get('text')}") or {}
+        _mom = sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
+        if _mom.get("sheet") and f"{self.area_key}:{item.get('text')}" in (_mom.get("who") or ()):
+            spec = dict(spec, sheet=_mom["sheet"])
         if spec.get("item"):
             return self._item_img(spec["item"], 40) or self._sheet_frame("Object ball.png", col=0, height=36)
         if spec.get("pic"):  # (a thing the game stands on its map, drawn from its own picture: an Apricorn tree, SoulSilver's; 11-15)
@@ -5196,7 +5199,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if pid is not None:
             boss = (item.get("boss") or self.area_data.get("area_boss") or {}) if item.get("action") == "BOSS" else {}  # (a shiny boss shiny on the map too: the Red Gyarados, the Giant Volcano's Moltres)
             turns = spec.get("face", item.get("action") != "BOSS")   # (11-18: a Pokemon standing about turns like a person, to you
-            img = self._mon_img(pid, tuple(facing) if turns else (0, 1), boss.get("form"), boss.get("is_shiny"))   #  as you talk; a boss keeps facing out)
+            img = self._mon_img(pid, tuple(facing) if turns else (0, 1), spec.get("form") or boss.get("form"), boss.get("is_shiny"))   # (a look's own form: Kaminko's Robo Groudon/Kyogre, "robo")   #  as you talk; a boss keeps facing out)
             if img is not None:   # (every Pokemon on the maps: its following-Pokemon sheet, Jordan 11-14)
                 return img
             ow = (sm.get("pokemon") or {}).get(str(pid))
@@ -5261,7 +5264,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 name = f"{_who}.png"
         if name == "{rival_character}" and "rival.png" in own:  # (the region's own rival sheet: FireRed's Blue)
             name = "rival.png"
-        sheet = own.get(name) or (sm.get("trainers") or {}).get(name)  # (the class as this region's own game draws it, where we have that: "trainers_SINNOH")
+        sheet = (own.get(f"name:{info.get('name')}") if info.get("name") else None) or own.get(name) or (sm.get("trainers") or {}).get(name)  # (someone with their own sheet by name - Orre's villains, R5 11-29 -, then the class as this region's own game draws it: "trainers_SINNOH")
         if sheet:  # its Pokemon Journeys overworld sprite, looking the way it faces (mid-step: its stepping frame)
             return self._sheet_frame(sheet, tuple(facing), frame=frame)
 

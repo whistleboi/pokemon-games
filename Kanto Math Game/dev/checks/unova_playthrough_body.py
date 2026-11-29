@@ -1957,6 +1957,30 @@ def _the_end():   # (the goal of the job being played: _got(GOAL); the story's o
 if ENDED == "CHAMPION" and os.environ.get("KPT_POST", "1") != "0":
     story.story_flags["move_offer_johto"] = story.story_flags["move_offer_kanto"] = True   # (the title's "where next?" already asked)
     _missions = g.loader.area_data.setdefault("JOURNAL_MISSIONS", [])
+    if os.environ.get("UPT_PAST", "1") != "0":   # (11-26, the Journal's ask: Unova two years ago, after the title - fly to
+        _t0, _b0, _f0 = time.time(), STATE["battles"], len(FIND)   #  today's Nuvema, then the Journal's w1_m1 - w1_m14 by the
+        GOAL = "past_hall_of_fame"                                   #  marker: Juniper's Memory Link to the past's Hall of Fame)
+        TIME_LIMIT = (time.time() - T0) + float(os.environ.get("UPT_PAST_TIME", "3600"))
+        _how = "?"
+        try:
+            if not _got(GOAL):
+                put_at("NUVEMA_TOWN")
+                story.story_flags["visited_NUVEMA_TOWN"] = True
+                _how = play_through()
+            else:
+                _how = "already done"
+        except Exception:
+            crash("two years ago")
+        _forced = [f for f in FIND[_f0:] if f.get("kind") in ("STUCK", "CRASH", "HANG")]
+        _ok = _got(GOAL) and not _forced
+        POST.append({"job": "w1_past", "what": "Two years ago: the Memory Link to the Hall of Fame", "ok": _ok, "how": _how,
+                     "battles": STATE["battles"] - _b0, "s": round(time.time() - _t0), "ended": here(),
+                     "found": [str(f.get("what") or f.get("why") or f.get("kind")) for f in FIND[_f0:]][:4]})
+        if not _ok:
+            FIND.append({"kind": "POST", "mission": "w1_past", "where": here(), "what": f"two years ago: not done ({_how})", "extra": None})
+            shot("POST_w1_past")
+        out(f"  two years ago: Memory Link -> Hall of Fame: {'DONE' if _ok else 'NOT DONE'} ({_how}; {POST[-1]['battles']} battles, "
+            f"{POST[-1]['s']} s, at {here()})")
     for _id, _what, _fly, _steps, _flag in []:   # (Johto's post-title jobs aren't Unova's)
         _t0, _b0, _f0 = time.time(), STATE["battles"], len(FIND)
         _m = {"id": _id, "type": "MAIN", "text": _what, "desc": "After the title: " + _what, "condition": {"required_region": "JOHTO", "flag": ["beat_johto_champion"]},
@@ -2053,7 +2077,7 @@ print(f"==== BY THE MARKER ALONE: {len(_alone)} of {len(PER)} missions | stuck p
       f" | things done not by the marker {sum(p['wander'] for p in PER.values())}")
 print("==== not by the marker alone: " + (", ".join(_not) or "none"))
 never = [m for m in MISSIONS.values() if str(m.get("type")).upper() == "MAIN" and m["id"] not in PER
-         and str(m["id"]).startswith("b2_m")]
+         and str(m["id"]).startswith(("b2_m", "w1_m") if POST else "b2_m")]   # (w1_m: the past, when its leg ran)
 never = [m for m in never if not _not_built(m["id"]) and not _before_save(m["id"])]   # (not built yet; played by an earlier run)
 print("==== MAIN missions the Journal never showed:", [(m["id"], m.get("title") or m.get("text")) for m in never])
 kinds = collections.Counter(f["kind"] for f in FIND)

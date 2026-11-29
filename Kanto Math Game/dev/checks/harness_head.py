@@ -63,3 +63,10 @@ def battle(area, player_id, foe_id):
 _store = story._store()
 story.linked_regions = set(g.loader.area_data.get("REGION_START", {}))
 story.region_stores[story.LINKED] = _store
+
+# Ambush spots (src/world/ambush.py, 11-24) appear by the real clock, so on a busy PC they turn up after fewer frames and a
+# suite's step can walk into a surprise wild battle (the side-by-side flakes, 11-29). Off in every suite; the ambush suite
+# turns them back on (ambush._checks_tick is the real one).
+import src.world.ambush as _ambush_mod
+_ambush_mod._checks_tick = _ambush_mod.tick
+_ambush_mod.tick = lambda ds, rng=None: None
