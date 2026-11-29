@@ -373216,13 +373216,13 @@
      "cccccccccccccccccccc",
      "cccccccccccccccccccc",
      "c.ccc.....c.c.cccccc",
+     "c.....N..........ccc",
      "c................ccc",
-     "c................ccc",
-     "c.ccc.........N....c",
-     "c.ccc....N...N.....c",
+     "c.ccc.N.......N....c",
+     "c.ccc....N.........c",
      "c..................c",
-     "c................1cc",
-     "c...N............ccc",
+     "c....N...........1cc",
+     "c................ccc",
      "ccccccccc1cccccccccc",
      "cccccccccccccccccccc"
     ],
@@ -373241,9 +373241,10 @@
     },
     "parts": true,
     "people": [
+     "The Robo Groudon",
+     "BATTLE CD 49",
      "BATTLE CD 50",
      "Dr. Kaminko",
-     "BATTLE CD 49",
      "MAKAN"
     ],
     "trainer_spots": [],
@@ -373395,21 +373396,7 @@
      },
      "_signs_in_picture": true,
      "_buildings_in_picture": true
-    },
-    "overheads": [
-     {
-      "kind": "picture",
-      "f": "orre_top/kaminko_3.png",
-      "at": [
-       2,
-       2
-      ],
-      "size": [
-       27,
-       17
-      ]
-     }
-    ]
+    }
    },
    {
     "art": [
@@ -373476,6 +373463,7 @@
    "KAMINKO'S HOUSE: CHOBIN": 0,
    "CHOBIN AGAIN": 0,
    "Dr. Kaminko": 1,
+   "The Robo Groudon": 1,
    "MAKAN": 1,
    "BATTLE CD 49": 1,
    "BATTLE CD 50": 1,

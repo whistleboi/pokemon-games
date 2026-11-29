@@ -12540,6 +12540,16 @@
           }
         },
         {
+          "text": "The Robo Groudon",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Kaminko's Robo Groudon: a mechanical Groudon of riveted steel plates, taller than a house.",
+              "It doesn't move. Something inside it ticks."
+            ]
+          }
+        },
+        {
           "text": "The Robo Kyogre",
           "action": "EVENT",
           "event": {
