@@ -377616,7 +377616,7 @@
        "battle": {
         "name": "Byron",
         "class": "BIRD_KEEPER",
-        "sprite": "bird_keeper.png",
+        "sprite": "fr_bird_keeper.png",
         "team": [
          21
         ],
@@ -377650,7 +377650,7 @@
        "battle": {
         "name": "Cameron",
         "class": "BLACK_BELT",
-        "sprite": "blackbelt.png",
+        "sprite": "fr_black_belt.png",
         "team": [
          107
         ],
@@ -377684,7 +377684,7 @@
        "battle": {
         "name": "Mort",
         "class": "TAMER",
-        "sprite": "tamer.png",
+        "sprite": "fr_tamer.png",
         "team": [
          15
         ],
@@ -377757,7 +377757,7 @@
        "battle": {
         "name": "Jessie & James",
         "class": "TEAM_ROCKET",
-        "sprite": "jessie_james.png",
+        "sprite": "oi_rocket_trio.png",
         "team": [
          24,
          110,
@@ -379461,7 +379461,7 @@
        "battle": {
         "name": "Cheryl",
         "class": "TUBER",
-        "sprite": "tuber_f.png",
+        "sprite": "fr_tuber.png",
         "team": [
          86
         ],
@@ -379494,7 +379494,7 @@
        "battle": {
         "name": "Isabelle",
         "class": "SWIMMER",
-        "sprite": "swimmer_f.png",
+        "sprite": "fr_swimmer_f.png",
         "team": [
          72,
          118,
@@ -379531,7 +379531,7 @@
        "battle": {
         "name": "Ed",
         "class": "SWIMMER",
-        "sprite": "swimmer_m.png",
+        "sprite": "fr_swimmer_m.png",
         "team": [
          7
         ],
@@ -382292,7 +382292,7 @@
      "battle": {
       "name": "Noel",
       "class": "POKEMON_RANGER",
-      "sprite": "ranger_m.png",
+      "sprite": "fr_ranger_m.png",
       "team": [
        114
       ],
@@ -382385,7 +382385,7 @@
      "battle": {
       "name": "Emma",
       "class": "POKEMON_RANGER",
-      "sprite": "ranger_f.png",
+      "sprite": "fr_ranger_f.png",
       "team": [
        43,
        69,
@@ -382426,7 +382426,7 @@
      "battle": {
       "name": "Ayami",
       "class": "CRUSH_GIRL",
-      "sprite": "battle_girl.png",
+      "sprite": "fr_crush_girl.png",
       "team": [
        66,
        56
@@ -383717,7 +383717,7 @@
        "battle": {
         "name": "Jessie & James",
         "class": "TEAM_ROCKET",
-        "sprite": "jessie_james.png",
+        "sprite": "oi_rocket_trio.png",
         "team": [
          24,
          110,
@@ -397716,7 +397716,7 @@
        "battle": {
         "name": "Jessie & James",
         "class": "TEAM_ROCKET",
-        "sprite": "jessie_james.png",
+        "sprite": "oi_rocket_trio.png",
         "team": [
          24,
          110,
@@ -401948,7 +401948,7 @@
        "battle": {
         "name": "George",
         "class": "COOLTRAINER",
-        "sprite": "acetrainer_m.png",
+        "sprite": "fr_cooltrainer_m.png",
         "team": [
          102,
          28,
@@ -402011,7 +402011,7 @@
        "battle": {
         "name": "Mary",
         "class": "COOLTRAINER",
-        "sprite": "acetrainer_f.png",
+        "sprite": "fr_cooltrainer_f.png",
         "team": [
          70,
          77,
@@ -403524,7 +403524,7 @@
        "battle": {
         "name": "Jessie & James",
         "class": "TEAM_ROCKET",
-        "sprite": "jessie_james.png",
+        "sprite": "oi_rocket_trio.png",
         "team": [
          24,
          110,
@@ -407487,7 +407487,7 @@
          "battle": {
           "name": "Jessie & James",
           "class": "TEAM_ROCKET",
-          "sprite": "jessie_james.png",
+          "sprite": "oi_rocket_trio.png",
           "team": [
            24,
            110,
@@ -407587,7 +407587,7 @@
          "battle": {
           "name": "Cassidy",
           "class": "TEAM_ROCKET",
-          "sprite": "cassidy.png",
+          "sprite": "oi_cassidy.png",
           "team": [
            20,
            73
@@ -407643,7 +407643,7 @@
          "battle": {
           "name": "Butch",
           "class": "TEAM_ROCKET",
-          "sprite": "butch.png",
+          "sprite": "oi_butch.png",
           "team": [
            91,
            57
@@ -408959,7 +408959,7 @@
      "battle": {
       "name": "Kanae",
       "class": "CRUSH_GIRL",
-      "sprite": "battle_girl.png",
+      "sprite": "fr_crush_girl.png",
       "team": [
        107
       ],
@@ -409008,7 +409008,7 @@
      "battle": {
       "name": "Dora",
       "class": "TUBER",
-      "sprite": "tuber_f.png",
+      "sprite": "fr_tuber.png",
       "team": [
        117
       ],
@@ -409037,7 +409037,7 @@
      "battle": {
       "name": "Eiichiro",
       "class": "BLACK_BELT",
-      "sprite": "blackbelt.png",
+      "sprite": "fr_black_belt.png",
       "team": [
        106
       ],

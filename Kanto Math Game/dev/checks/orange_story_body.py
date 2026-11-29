@@ -189,6 +189,21 @@ check(not _old & set(_seen) and all(os.path.isfile("assets/sprites/trainers/" + 
       f"...{sum(_seen.values())} trainers, {len(_seen)} pictures, all 5.7's (FireRed's fr_ ones or 5.7's own), none of the old stand-ins ({sorted(_old & set(_seen))})")
 _pool = {t.get("sprite") for _a in g.loader.area_data["STORY_PROGRESSION"].values() if _a.get("region") == "ORANGE"
          for t in (_a.get("trainer_pool") or []) if isinstance(t, dict) and not str(t.get("sprite", "{")).startswith("{")}
+_tmo = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_inmaps = set()
+def _bt(o):
+    if isinstance(o, dict):
+        if isinstance(o.get("battle"), dict) and o["battle"].get("sprite"):
+            _inmaps.add(o["battle"]["sprite"])
+        for v in o.values():
+            _bt(v)
+    elif isinstance(o, list):
+        for v in o:
+            _bt(v)
+for _k, _a in g.loader.area_data["STORY_PROGRESSION"].items():
+    if _a.get("region") == "ORANGE" and _k in _tmo:
+        _bt(_tmo[_k])
+check(_inmaps and not _old & _inmaps, f"...and the battles inside the maps too (Gym rooms, Jessie & James's scenes, Butch and Cassidy): {len(_inmaps)} pictures ({sorted(_old & _inmaps)})")
 _walk = [s for s in _pool if not (_own.get(s) or (_ds.get("trainers") or {}).get(s))]
 check(not _walk, f"...and each route trainer ({len(_pool)} pictures) walks on the map as 5.7 draws it, not a shrunk battle picture ({_walk})")
 print(f"##### {fails} failures")
