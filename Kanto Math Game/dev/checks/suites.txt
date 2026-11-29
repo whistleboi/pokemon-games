@@ -213,6 +213,7 @@ orre_shadow_parity     orre     forms
 # kalos
 kalos_tools            kalos    canon,report
 kalos_pilot            kalos    story,start
+kalos_live3d           kalos    live3d
 
 
 

@@ -1,0 +1,28 @@
+{
+ "_about": "Kalos's soundtrack: Pokemon X's own tracks (its sound/bgm_xy_*.aac), converted by kanto_handoff/kalos_map_tools/xmusic.py (src/core/music.py region_track reads this).",
+ "areas": {
+  "VANIVILLE_TOWN": "t_01",
+  "KALOS_ROUTE_1": "t_01",
+  "AQUACORDE_TOWN": "t_02",
+  "KALOS_ROUTE_2": "r_a"
+ },
+ "rooms": {
+  "AQUACORDE_TOWN:potion_shop": "boutique"
+ },
+ "kinds": {
+  "center": "pokecen",
+  "gym": "gym",
+  "gym_lobby": "gym",
+  "lab": "labo",
+  "trainer": "vs_trainer",
+  "wild": "vs_norapoke",
+  "rival": "vs_rival",
+  "final": "vs_shitenno",
+  "champion": "vs_champ",
+  "villain": "vs_flare",
+  "legend": "vs_legend",
+  "evolution": "shinka",
+  "victory": "win1",
+  "victory_wild": "win2"
+ }
+}

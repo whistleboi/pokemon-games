@@ -90,8 +90,17 @@ _mom = [o for o in json.loads(json.dumps(v["rooms"]["home"]["people"])) for o in
 check(_mom and all(o.get("_look") == "sheet:pm_mom.png" for o in _mom), "Mom is the player's Mom of every region (pm_mom.png, Jordan 11-29)")
 
 print("2) the opening, from the title screen's new game")
+flags.pop("kalos_version", None)
 st = region_opening_state(g, "KALOS")
 g.change_state(st)
+from src.states.kalos import KalosVersionState
+check(isinstance(st, KalosVersionState), f"first: Pokemon X or Pokemon Y, as Hoenn's Ruby or Sapphire ({type(st).__name__})")
+if isinstance(st, KalosVersionState):
+    st.choose("Y")
+from src.world import kalos_version as _kv
+check(flags.get("kalos_version") == "Y" and _kv.words(story)["legend"] == "Yveltal"
+      and story.special_condition("world:kalos_story:version_y") and not story.special_condition("world:kalos_story:version_x"),
+      "Pokemon Y picked: Yveltal's story")
 play(lambda: isinstance(g.current_state, _WTS), 1500)
 t = g.current_state
 check(isinstance(t, _WTS) and t.area_key == "VANIVILLE_TOWN" and t.room == "bedroom",
@@ -209,5 +218,15 @@ check(r2.get("trainer_spots") == ["Youngster Austin"]
       and g.loader.area_data["STORY_PROGRESSION"]["KALOS_ROUTE_2"]["trainer_pool"][0]["team"] == [263],
       "Youngster Austin stands where X has him, with X's team (Zigzagoon, Lv. 5)")
 check(r2["exits"].get("^") == "SANTALUNE_FOREST", "Route 2's far end leads on to Santalune Forest")
+_pool = g.loader.area_data["KALOS_ROUTE_2_PERCENTAGES"]
+check("13" in _pool and "10" in _pool, "Route 2's wild Pokemon hold both versions' (Weedle from X, Caterpie from Y: XY_DIFFS.md)")
+check('"' not in "".join(_tm["KALOS_ROUTE_1"]["art"]), "Route 1 has no tall grass (no wild Pokemon in X)")
 
+print("8) X's own music")
+for area, want in (("VANIVILLE_TOWN", "t_01"), ("AQUACORDE_TOWN", "t_02"), ("KALOS_ROUTE_2", "r_a")):
+    story.current_area_key = area; g.walk_town_room = None
+    p = g.music.region_track("town", "KALOS") or ""
+    check(p.replace("\\", "/").endswith("music/kalos/%s.ogg" % want), f"{area} plays X's own {want} ({_os.path.basename(p)})")
+p = g.music.region_track("trainer", "KALOS") or ""
+check(p.endswith("vs_trainer.ogg"), f"a Trainer battle plays X's vs_trainer ({_os.path.basename(p)})")
 print("##### %d failures" % len(fails))
