@@ -442,7 +442,7 @@ def _run_story_event(state, key, check, show):
         if getattr(state, "room", None) and hasattr(state, "player"):   # (back where you stood afterwards: Elm's Lab, HGSS)
             game.walk_town_pos = (state.area_key, tuple(state.player), (0, 1))
             game.walk_town_room = (state.area_key, state.room)
-        elif hasattr(state, "player") and hasattr(state, "area_key") and reg == "UNOVA":   # (outdoors: Bianca's case at the Aspertia Outlook, B2W2)
+        elif hasattr(state, "player") and hasattr(state, "area_key") and reg in ("UNOVA", "KALOS"):   # (outdoors: Bianca's case at the Aspertia Outlook, B2W2; Tierno's at Aquacorde's cafe table, X, 11-29)
             game.walk_town_pos = (state.area_key, tuple(state.player), (0, 1))
             game.walk_town_room = None
         go = lambda: game.change_state(StarterSelectionState(game, starter_ids=ids, region=reg))
