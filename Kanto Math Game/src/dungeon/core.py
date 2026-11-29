@@ -249,6 +249,21 @@ def distances(floor, start):
     return dist
 
 
+def _walk_from_ways(floor, landings):
+    """Every tile you can walk to from where the floor's ways in set you down (landings: beside its stairs, pads and ways
+    out, the side the game puts you on), never across one of them."""
+    todo = [t for t in landings if t not in floor.exits]
+    seen = set(todo)
+    while todo:
+        x, y = todo.pop()
+        for dx, dy in DIRS:
+            n = (x + dx, y + dy)
+            if n not in seen and n not in floor.exits and floor.walkable(*n):
+                seen.add(n)
+                todo.append(n)
+    return seen
+
+
 def on_foot(floor, start):
     """The tiles you can walk to from start without Surf (from out on the sea: the sea too)."""
     wet = floor.tile(*start) in (SURF, WATER)
@@ -634,6 +649,13 @@ class Run:
         for _ in range(self.rng.randint(lo, hi)):  # (a drawn map is one room: away from you is enough)
             self._spawn_wild(floor, None if self.recipe.get("layout") else start_room)
         reach = distances(floor, floor.start)  # (loot lands where you can walk to it from here: never out on the water)
+        if self.recipe.get("layout") and floor.exits:
+            # (a drawn floor: where you can walk from the side its ways in set you down, never through a pad. A floor made
+            #  before you get there - the Journal's marker plans over every floor - starts at a corner that may be out past
+            #  the walls: Relic Cave's inner cave, Citadark's Dome 2F; Orre R6 11-29)
+            lands = [next(((e[0] + dx, e[1] + dy) for dx, dy in beside_order(floor, e) if floor.walkable(e[0] + dx, e[1] + dy)), None)
+                     for e in floor.exits]
+            reach = _walk_from_ways(floor, [t for t in lands if t])
         for item in ([] if indoors else self.loot_for(self.rng)):
             spot = next((s for s in (_free_tile(floor, self.rng) for _ in range(24)) if s in reach
                          and not any((s[0] + dx, s[1] + dy) in floor.exits for dx, dy in DIRS)), None)   # (never beside a ladder or pad: you'd come out on its wrong side, the Pokemon Tower's 5F; 11-17)
