@@ -488,6 +488,11 @@ check(R["stairway"]["exits"].get("^") == "PAST_N_CASTLE" and nc["exits"].get("v"
 NR = nc["rooms"]
 check({"hall2", "hall3", "hall4", "hall5", "throne", "r267", "nroom"} <= set(NR), "the castle's five floors, Anthea's room, N's room, the throne room")
 ppl = lambda r: [c for o in r["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+_hall = [c["text"].strip() for c in ppl(nc)]
+_ldr = [c for c in ppl(nc) if (c.get("condition") or []) == ["w1_castle_sages"]]
+check(_hall.count("Sage") == 6 and {c["text"] for c in _ldr} == {"Lenora", "Burgh", "Elesa", "Clay", "Skyla", "Brycen", "Iris", "Drayden"}
+      and all(c.get("action") == "EVENT" and "battle" not in c["event"] for c in ppl(nc)),
+      "the entrance hall: six Sages, and White's eight Leaders holding them once they burst in - nobody fought, as Black and White")
 zek = [c for c in ppl(NR["throne"]) if c.get("action") == "BOSS"]
 check(zek and zek[0]["boss"]["id"] == 644 and zek[0]["boss"]["level"] == 50, "the Dark Stone wakes as Zekrom (Lv 50), to battle and catch")
 for k in ("w1_n_beaten", "w1_ghetsis_beaten", "past_beat_alder"):
