@@ -348289,7 +348289,7 @@
        "battle": {
         "name": "Super Trainer Nopel",
         "class": "SUPERTRAINER",
-        "sprite": "orre_cool_trainer_m.png",
+        "sprite": "orre_xd_supertrainer.png",
         "team": [
          352,
          184,
@@ -354100,7 +354100,7 @@
        "battle": {
         "name": "Casual Guy Cyle",
         "class": "CASUAL_GUY",
-        "sprite": "orre_chaser_m.png",
+        "sprite": "orre_xd_casual_guy.png",
         "team": [
          276,
          9353
@@ -354249,7 +354249,7 @@
        "battle": {
         "name": "Navigator Berk",
         "class": "NAVIGATOR",
-        "sprite": "orre_sailor.png",
+        "sprite": "orre_xd_navigator.png",
         "team": [
          278,
          270
@@ -356780,7 +356780,7 @@
           {
            "name": "Casual Dude Feper",
            "class": "CASUAL_DUDE",
-           "sprite": "orre_chaser_m.png",
+           "sprite": "orre_xd_casual_dude.png",
            "team": [
             303,
             288,
@@ -357065,7 +357065,7 @@
           {
            "name": "Newscaster Arule",
            "class": "NEWSCASTER",
-           "sprite": "pt_reporter.png",
+           "sprite": "orre_xd_newscaster.png",
            "team": [
             274,
             188,
@@ -357115,7 +357115,7 @@
           {
            "name": "Super Trainer Agoll",
            "class": "SUPERTRAINER",
-           "sprite": "orre_cool_trainer_m.png",
+           "sprite": "orre_xd_supertrainer.png",
            "team": [
             234,
             40,
@@ -357170,7 +357170,7 @@
           {
            "name": "Casual Guy Axon",
            "class": "CASUAL_GUY",
-           "sprite": "orre_chaser_m.png",
+           "sprite": "orre_xd_casual_guy.png",
            "team": [
             214,
             127,
@@ -357269,7 +357269,7 @@
           {
            "name": "Navigator Bestol",
            "class": "NAVIGATOR",
-           "sprite": "orre_sailor.png",
+           "sprite": "orre_xd_navigator.png",
            "team": [
             281,
             368,
@@ -357374,7 +357374,7 @@
           {
            "name": "Curmudgeon Nistil",
            "class": "CURMUDGEON",
-           "sprite": "orre_fun_old_man.png",
+           "sprite": "orre_xd_curmudgeon.png",
            "team": [
             200,
             295,
@@ -357916,7 +357916,7 @@
       ],
       "cast": [
        {
-        "sheet": "trchar007.png",
+        "sheet": "orre_trainer_ace_trainer.png",
         "from": [
          5,
          3
@@ -357948,7 +357948,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_cipher_grunt.png",
+        "sheet": "orre_trainer_ace_trainer.png",
         "from": [
          5,
          3
@@ -358462,7 +358462,7 @@
           {
            "name": "Navigator Lestor",
            "class": "NAVIGATOR",
-           "sprite": "orre_sailor.png",
+           "sprite": "orre_xd_navigator.png",
            "team": [
             234,
             176,
@@ -358534,7 +358534,7 @@
           {
            "name": "Cipher Admin Lovrina",
            "class": "CIPHER_ADMIN",
-           "sprite": "orre_cipher_peon.png",
+           "sprite": "orre_xd_lovrina.png",
            "team": [
             213,
             350,
@@ -358685,7 +358685,7 @@
           {
            "name": "Casual Guy Makel",
            "class": "CASUAL_GUY",
-           "sprite": "orre_chaser_m.png",
+           "sprite": "orre_xd_casual_guy.png",
            "team": [
             87,
             99,
@@ -358826,7 +358826,7 @@
           {
            "name": "Cipher Admin Snattle",
            "class": "CIPHER_ADMIN",
-           "sprite": "orre_cipher_peon.png",
+           "sprite": "orre_xd_snattle.png",
            "team": [
             101,
             94,
@@ -359415,7 +359415,7 @@
           {
            "name": "Robo Groudon Chobin",
            "class": "ROBO_GROUDON",
-           "sprite": "orre_chaser_m.png",
+           "sprite": "orre_xd_chobin.png",
            "team": [
             212,
             122,
@@ -360005,7 +360005,7 @@
           {
            "name": "Cipher Admin Ardos",
            "class": "CIPHER_ADMIN",
-           "sprite": "orre_cipher_peon.png",
+           "sprite": "orre_xd_ardos.png",
            "team": [
             254,
             6,
@@ -360083,7 +360083,7 @@
           {
            "name": "Super Trainer Lest",
            "class": "SUPERTRAINER",
-           "sprite": "orre_cool_trainer_m.png",
+           "sprite": "orre_xd_supertrainer.png",
            "team": [
             6,
             36,
@@ -360299,7 +360299,7 @@
           {
            "name": "Cipher Admin Eldes",
            "class": "CIPHER_ADMIN",
-           "sprite": "orre_cipher_peon.png",
+           "sprite": "orre_xd_eldes.png",
            "team": [
             381,
             380,
@@ -361000,7 +361000,7 @@
          "battle": {
           "name": "Super Trainer Aferd",
           "class": "SUPERTRAINER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_supertrainer.png",
           "team": [
            161
           ],
