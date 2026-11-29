@@ -143,6 +143,7 @@
     "condition": "not:received_starter_kanto",
     "every": true,
     "mark": "kanto_oak_led",
+    "music": "oak",
     "call": [
      "Professor Oak: Hey! Hold on! Don't go out there!"
     ],
