@@ -5026,6 +5026,17 @@ CT_ROOF = route(
     hidden={"10,13": "GHOST_GEM"}, title="Celestial Tower")   # (the Black Fog: CELESTIAL_TOWER's route_menu, as every haunt's, 11-24)
 # (Celestial Tower's floors: Black 2's camera 33 looks along the inside walls, and from it or our live camera the spiral floor
 #  is lost. Jordan 11-24, "3D now": live 3D anyway, the floor fix on ROADMAP_UNOVA; they were drawn top-down before.)
+def _bell_roof(m):
+    """Celestial Tower's roof (11-26, the Journal's PT_FULL): the bell is a sign tile read from below it (walk_town reads a
+    sign_event only on a "!"), and the pocket north of the stairs up from 4F (x 20-23, y 9-13: walled off from the roof) is
+    walled in, so you come up beside the stairs on the roof side."""
+    _put_char(m, 16, 10, "!")
+    m["signs"] = [["It's Celestial Tower's bell."]]
+    _wall(m, 20, 9, 23, 13)
+    return m
+
+
+_bell_roof(CT_ROOF)
 CT_ROOF["sign_events"] = {"16,10": {"text": "The bell", "action": "EVENT", "event": {
     "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through the area..."],
     "flag": "b2_celestial_bell"}}}
@@ -9761,6 +9772,7 @@ def _past_peaks():
         "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through "
                   "the area...", "Skyla: What a beautiful tone! It's a kind sound, and a strong one. I'll be waiting for you at my "
                   "Gym!"], "flag": "w1_ct_bell"}}}
+    _bell_roof(roof)
     out["ct5"] = roof
 
     # Twist Mountain

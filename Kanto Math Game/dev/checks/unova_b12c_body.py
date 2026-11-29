@@ -565,6 +565,12 @@ for k, a_ in SP.items():
     shut += [(k, w) for w in sorted(ways - have)]
 check(not shut, f"every past town's ways out have their travel options (dev: kanto_handoff/unova_check/past_travel.py) ({shut[:4]})")
 
+print("33) Celestial Tower's roof: the bell read from below, the stairs up onto the roof (the Journal's PT_FULL, 11-26)")
+for k in ("CELESTIAL_TOWER_ROOF", "PAST_CELESTIAL_TOWER_ROOF"):
+    rf = tmaps[k]["art"]
+    check(rf[10][16] == "!" and rf[11][16] != "c" and all(rf[y][x] == "c" for y in range(9, 14) for x in range(20, 24)),
+          f"{k}: the bell a sign at (16, 10), read from (16, 11); the dead-end pocket north of the stairs walled")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
