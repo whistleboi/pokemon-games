@@ -86,6 +86,8 @@ v = _tm["VANIVILLE_TOWN"]
 check(set(v.get("rooms", {})) >= {"home", "bedroom", "neighbors", "neighbors_2f", "house_road", "house_road_2f"},
       f"Vaniville's rooms ({sorted(v.get('rooms', {}))})")
 check(g.story_manager.get_region_start("KALOS").get("start_room", [None])[0] == "bedroom", "a new Kalos game wakes you in your bedroom")
+_mom = [o for o in json.loads(json.dumps(v["rooms"]["home"]["people"])) for o in (o if isinstance(o, list) else [o]) if str(o.get("text", "")).startswith("Mom")]
+check(_mom and all(o.get("_look") == "sheet:pm_mom.png" for o in _mom), "Mom is the player's Mom of every region (pm_mom.png, Jordan 11-29)")
 
 print("2) the opening, from the title screen's new game")
 st = region_opening_state(g, "KALOS")

@@ -17,8 +17,9 @@ LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 FACE = {0: "u", 1: "d", 2: "l", 3: "r"}
 
 # X's people models -> their walking sheets (kalos_people.py). 122 and 123 are X's stand-ins it swaps while playing:
-# your rival (Serena for a boy, Calem for a girl) and Mom's Rhyhorn.
-LOOK = {3: "kx_shauna.png", 4: "kx_tierno.png", 5: "kx_trevor.png", 7: "kx_mom.png", 39: "kx_schoolgirl.png",
+# your rival (Serena for a boy, Calem for a girl) and Mom's Rhyhorn. Mom (7) is pm_mom.png, the player's Mom in every
+# region (Jordan 11-29).
+LOOK = {3: "kx_shauna.png", 4: "kx_tierno.png", 5: "kx_trevor.png", 7: "pm_mom.png", 39: "kx_schoolgirl.png",
         40: "kx_lass.png", 41: "kx_schoolboy.png", 42: "kx_teenager.png", 43: "kx_stylist.png", 47: "kx_woman.png",
         56: "kx_pokefan_f.png", 60: "kx_clerk.png", 66: "kx_backpacker.png", 67: "kx_youngster.png", 68: "kx_man.png",
         71: "kx_preschooler.png", 83: "kx_man_1.png", 112: "kx_gardener.png", 123: "mon:111", 4107: "mon:661"}

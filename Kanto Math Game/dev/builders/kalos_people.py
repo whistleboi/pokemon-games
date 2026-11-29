@@ -40,7 +40,7 @@ SHEETS = {
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")
-MISSING = {"mom": ("your mum, Grace (X's model 7)", "woman_1")}
+MISSING = {}   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
 
 
 def main():
