@@ -478,8 +478,41 @@ if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleS
 settle(300)
 check(flags.get("w1_e4_shauntal"), "Shauntal beaten")
 ch = R["champion"]
-check(any(sc.get("flag") == "w1_castle_rose" for sc in ch.get("scenes", [])) and R["stairway"]["barred"][0]["until"]["flag_condition"] == "w1_n_castle_open",
-      "the Champion's room: N, Alder beaten, the castle rises; its gate waits for part 14")
+check(any(sc.get("flag") == "w1_castle_rose" for sc in ch.get("scenes", [])) and R["stairway"]["barred"][0]["until"]["flag_condition"] == "w1_castle_rose",
+      "the Champion's room: N, Alder beaten, the castle rises; its gate opens once it has")
+
+print("28) N's Castle: Zekrom, N, Ghetsis; Alder; the Hall of Fame")
+nc = tmaps["PAST_N_CASTLE"]
+check(R["stairway"]["exits"].get("^") == "PAST_N_CASTLE" and nc["exits"].get("v") == "PAST_POKEMON_LEAGUE",
+      "the stairway behind the throne -> N's Castle, and back")
+NR = nc["rooms"]
+check({"hall2", "hall3", "hall4", "hall5", "throne", "r267", "nroom"} <= set(NR), "the castle's five floors, Anthea's room, N's room, the throne room")
+ppl = lambda r: [c for o in r["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+zek = [c for c in ppl(NR["throne"]) if c.get("action") == "BOSS"]
+check(zek and zek[0]["boss"]["id"] == 644 and zek[0]["boss"]["level"] == 50, "the Dark Stone wakes as Zekrom (Lv 50), to battle and catch")
+for k in ("w1_n_beaten", "w1_ghetsis_beaten", "past_beat_alder"):
+    flags.pop(k, None)
+flags["w1_throne_talked"] = True; flags["w1_zekrom_awakened"] = True
+for who, flag, want in (("N", "w1_n_beaten", 643), ("Ghetsis", "w1_ghetsis_beaten", None)):
+    st = town("PAST_N_CASTLE", (14, 7) if who == "N" else (14, 42), "throne", face=(0, -1))
+    talk(st, who)
+    cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+    t = team_of(cur)
+    check(t and (want is None or t[0][0] == want), f"{who} battles with White's team ({t})")
+    if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+        win(cur)
+    settle(300)
+    check(flags.get(flag), f"{who} beaten")
+st = town("PAST_POKEMON_LEAGUE", (17, 9), "champion", face=(0, -1))
+talk(st, "Alder ")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t and len(t) == 6 and max(lv for _p, lv in t) == 77, f"Alder battles with White's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("past_beat_alder") and R["champion"]["links"].get("16,6") == ["hof", 8, 17]
+      and R["hof"]["scenes"][0]["event"]["travel"] == "NUVEMA_TOWN", "Alder beaten: up to the Hall of Fame, and home to today")
 
 for f_ in fails:
     print("  -", f_)

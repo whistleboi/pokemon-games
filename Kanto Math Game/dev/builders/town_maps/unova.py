@@ -10307,7 +10307,7 @@ PAST_V = _past(_past_victory)
 # 138 and the Champion's room 144: N has just beaten Alder; N's Castle rises (w1_castle_rose) and the stairway 139 climbs to
 # its gate - N's Castle itself (264-278: Reshiram, N with Zekrom, Ghetsis) and Alder's battle after are part 14. White's Elite
 # Four teams (Lv 48: the climax's own levels follow, N 50-52, Ghetsis 52); the Hall of Fame 145 waits for the end.
-OUTSIDE_W1.update({137: 65535, 146: 136, 140: -1, 141: -1, 142: -1, 143: -1, 138: -1, 144: -1, 139: -1})
+OUTSIDE_W1.update({137: 65535, 146: 136, 140: -1, 141: -1, 142: -1, 143: -1, 138: -1, 144: -1, 139: -1, 145: -1})
 _PAST_E4 = [("Shauntal", 140, 228, 15, "w1_c93.png",
              ["Shauntal: \"Eyes brimming with dark flame...\" Oh! That's part of a novel I'm writing. I'm Shauntal of the Elite Four.",
               "Shauntal: The way you and your Pokemon look at each other... There's a story there. Let me read it!"],
@@ -10364,28 +10364,47 @@ def _past_league():
     chamber = room(138, {}, {}, (0, 0), stairs={144: ("^", "ROOM:champion")})
     chamber["title"] = "Pokémon League"
     champ = room(144, {
-        1: _say("Alder", "Alder: I... I lost. I should have been able to show that boy the bond between me and my Pokemon...",
-                condition=["w1_castle_rose"]),
+        1: [_say("Alder", "Alder: I... I lost. I should have been able to show that boy the bond between me and my Pokemon...",
+                 condition=["w1_castle_rose", "not:w1_ghetsis_beaten"]),
+            {"text": "Alder ", "action": "EVENT", "condition": ["w1_ghetsis_beaten", "not:past_beat_alder"], "event": {
+                "lines": ["Alder: So you stopped N, and Ghetsis too. Thank you. ...Now, will you battle me? As a Champion who "
+                          "has seen what you can do, I want to know your strength for myself!"],
+                "battle": _w1(407, name="Alder", sprite="alder.png", **{"class": "CHAMPION"},
+                              dialogue={"player_won": ["Alder: Ha! Wonderful! You're the real thing! Go on, up the walkway: to the "
+                                                       "Hall of Fame!"]}),
+                "flag": "past_beat_alder"}},
+            _say("Alder  ", "Alder: Go on to the Hall of Fame. You've earned it!", condition=["past_beat_alder"])],
         3: _say("Cheren", "Cheren: I'll look after Alder. You go on.", condition=["w1_castle_rose"])},
         {}, (0, 0), stairs={138: ("v", "ROOM:chamber"), 139: ("^", "ROOM:stairway")})
     champ["scenes"] = [{"trigger": "enter", "condition": ["not:w1_castle_rose"], "flag": "w1_castle_rose", "cast": [], "call": [
-        "In the Champion's room, Alder kneels beside his fallen Pokemon. Before him stands N, and the great black dragon Zekrom.",
-        "N: Alder has been defeated. I am the Champion now - and with Zekrom at my side, I will bring forth a world for Pokemon alone!",
-        "N: If you would stop me, you must become a hero too. Come - if your Light Stone answers you, the white dragon will awaken.",
+        "In the Champion's room, Alder kneels beside his fallen Pokemon. Before him stands N, and the great white dragon Reshiram.",
+        "N: Alder has been defeated. I am the Champion now - and with Reshiram at my side, I will bring forth a world for Pokemon alone!",
+        "N: If you would stop me, you must become a hero too. Come - if your Dark Stone answers you, the black dragon will awaken.",
         "The ground shakes! A vast castle bursts up out of the earth, swallowing the League in its walls...",
         "N: My castle. Come to the top, and we will settle this. Truth and ideals - and the future of Pokemon!",
-        "N leapt onto Zekrom's back and flew off into the castle.",
+        "N leapt onto Reshiram's back and flew off into the castle.",
         "Cheren: {player_name}! Are you all right? ...I'll look after Alder. You go on: the stairway behind the throne climbs to "
         "the castle!"]}]
     _r0 = champ["art"][0]   # (the file's door up to the stairway sits a tile west of the 3-wide hall it opens from)
     champ["art"][0] = _r0[:14] + "c^^^" + _r0[18:]
     champ["title"] = "Champion's room"
-    stair = room(139, {}, {}, (0, 0), stairs={144: ("v", "ROOM:champion")})
+    stair = room(139, {}, {}, (0, 0), stairs={144: ("v", "ROOM:champion")}, exits_extra={264: ("^", "PAST_N_CASTLE")})
     stair["barred"] = [{"tiles": [[d["x"], d["y"]] for d in GEO["139"]["doors"] if d["to"] == 264], "look": "unseen",
-                        "until": {"flag_condition": "w1_n_castle_open"},
+                        "until": {"flag_condition": "w1_castle_rose"},
                         "lines": ["N's Castle looms above. Its great doors are shut fast... for now."]}]
     stair["title"] = "Stairway to N's Castle"
-    rooms.update({"plaza": plaza, "chamber": chamber, "champion": champ, "stairway": stair,
+    hof = room(145, {}, {}, (0, 0))
+    hof["title"] = "Hall of Fame"
+    _put_char(hof, 8, 19, "v")
+    hof["exits"] = {"v": "ROOM:champion"}
+    hof["scenes"] = [{"trigger": "enter", "condition": ["past_beat_alder", "not:past_hall_of_fame"], "flag": "past_hall_of_fame",
+                      "cast": [], "call": ["Alder: This is the Hall of Fame. Your team will be recorded here forever!"],
+                      "event": {"scene": "hall_of_fame", "travel": "NUVEMA_TOWN", "land": ["lab", 6, 12],
+                                "lines": ["...The memory fades. Your C-Gear hums, and you're back in Nuvema, today."]}}]
+    champ["links"] = {"16,6": ["hof", 8, 17]}
+    champ["barred"] = [{"tiles": [[16, 6]], "until": {"flag_condition": "past_beat_alder"}, "look": "unseen",
+                        "lines": ["The way to the Hall of Fame is closed."]}]
+    rooms.update({"plaza": plaza, "chamber": chamber, "champion": champ, "stairway": stair, "hof": hof,
                   "center": room(146, {2: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
                                        3: _say("Clerk", "Stock up! Past here there's no turning back till it's over.")},
                                  {}, (18, 47))})
@@ -10402,6 +10421,129 @@ PAST_L = _past(_past_league)
 # (Victory Road two years ago: its summit door up to the League)
 _put_char(PAST_V["vr"], 31, 13, "^")
 PAST_V["vr"]["exits"]["^"] = "PAST_POKEMON_LEAGUE"
+
+
+
+# ---- 12c, part 14 (11-26): two years ago, N's Castle (White's 264-278, questions/UNOVA.md 21: BW's ending). The entrance
+# hall 264 (the Gym Leaders hold off the Sages), and four floors of halls (265, 269, 273, 277) each with its rooms: 266-268
+# (Anthea heals you, Concordia), 270-272 (the lab; a Grunt's Ultra Ball; one back to the League's Center), 274-276 (N's
+# room), and the throne room 278: N calls Reshiram, your Dark Stone wakes as Zekrom (Lv 50, to catch), then N (White's
+# 586: Reshiram's team) and Ghetsis (232). Alder after, in the Champion's room (White's 407), then the Hall of Fame: the end
+# of the memory, home to today.
+OUTSIDE_W1.update({265: 264, **{z: -1 for z in range(266, 279)}})
+
+
+ZEKROM_PAST = {"text": "Zekrom", "action": "BOSS", "color": "RED", "_look": "mon:644",
+               "condition": ["w1_throne_talked", "not:w1_zekrom_awakened"],
+               "boss": {"id": 644, "name": "Zekrom", "level": 50, "victory_flag": "w1_zekrom_awakened",
+                        "lines": ["The Dark Stone flares with light... and wakes as Zekrom!", "Zekrom: Grrrrrraaaaaagh!"]}}
+
+
+def _past_castle():
+    out = {}
+    hall = lambda z, people, ways: room(z, people, {}, None, stairs=ways)
+    grunt = lambda label, line: _say(label, line)
+    rooms = {
+        "hall2": room(265, {}, {}, (43, 4), stairs={266: ("<", "ROOM:r266"), 267: ("^", "ROOM:r267"), 268: (">", "ROOM:r268"),
+                                                    269: ("u", "ROOM:hall3")}),
+        "r266": hall(266, {0: grunt("Grunt", "Our lord N proved that he is stronger than the Champion! Now many Trainers will "
+                                    "follow his orders!"),
+                           1: grunt("Grunt ", "Ha ha! We, Team Plasma, were using the Pokemon we took from others all along!")},
+                     {265: ("v", "ROOM:hall2")}),
+        "r267": hall(267, {0: {"text": "Anthea", "action": "EVENT", "event": {"heal": True, "lines": [
+                                   "Anthea: I am Anthea... Trainer. Before you go to confront my lord N, please take a moment to rest...",
+                                   "...", "Anthea: Ah, good. Both you and your Pokemon regained energy..."]}},
+                           1: _say("Concordia", "Concordia: Our lord N was raised apart from people, among Pokemon that people had "
+                                   "hurt. That is why he trusts only Pokemon...", "Concordia: Please. Show him what people and "
+                                   "Pokemon can be together.")}, {265: ("v", "ROOM:hall2")}),
+        "r268": hall(268, {0: grunt("Grunt", "We had been secretly building this castle for several years, by overworking "
+                                    "Pokemon that we took away."),
+                           1: grunt("Grunt ", "Everything is going perfectly, as Ghetsis of the Seven Sages calculated and "
+                                    "planned."),
+                           2: _pball("Poke Ball in the room", "MAX_POTION", "nc_max_potion", "a Max Potion")},
+                     {265: ("v", "ROOM:hall2")}),
+        "hall3": hall(269, {}, {265: ("v", "ROOM:hall2"), 270: ("<", "ROOM:r270"), 271: ("^", "ROOM:r271"),
+                                272: (">", "ROOM:r272"), 273: ("u", "ROOM:hall4")}),
+        "r270": hall(270, {0: _say("Scientist", "Ha ha! Now we can even infiltrate the Pokemon Storage System inside every "
+                                   "Trainer's PC! If our king wills it, every Pokemon in it will be released!"),
+                           1: _say("Scientist ", "Ah, our young wanderer! Are you surprised? This castle is the hub of Team "
+                                   "Plasma's - no, Ghetsis's - plans.")}, {269: ("v", "ROOM:hall3")}),
+        "r271": hall(271, {0: _gift("Grunt", ["My lord N entrusted some Pokemon to me. I've grown fond of them... Here. Take "
+                                              "this.", "{player_name} received an Ultra Ball!"], "ULTRA_BALL", "w1_nc_ultra_ball",
+                                    ["I wonder if my lord N is right after all..."]),
+                           1: _pball("Poke Ball in the room", "MAX_REVIVE", "nc_max_revive", "a Max Revive")},
+                     {269: ("v", "ROOM:hall3")}),
+        "r272": hall(272, {0: grunt("Grunt", "This Pokemon has become attached to me. But to me, a Pokemon is just a tool..."),
+                           1: _say("Pokemon", "Skreeree..."),
+                           2: {"text": "Grunt by the door", "action": "EVENT", "event": {
+                               "lines": ["Will you go back to the Pokemon League's Pokemon Center? ...Go!"],
+                               "travel": "PAST_POKEMON_LEAGUE", "land": ["center", 6, 12]}}},
+                     {269: ("v", "ROOM:hall3")}),
+        "hall4": hall(273, {}, {269: ("v", "ROOM:hall3"), 274: ("<", "ROOM:nroom"), 275: ("^", "ROOM:r275"),
+                                276: (">", "ROOM:r276"), 277: ("u", "ROOM:hall5")}),
+        "nroom": hall(274, {0: _pball("Poke Ball among the toys", "RARE_CANDY", "nc_rare_candy", "a Rare Candy")},
+                      {273: ("v", "ROOM:hall4")}),
+        "r275": hall(275, {0: grunt("Grunt", "Somewhere far from here, two other teams drew too much attention to themselves. "
+                                    "That's why their plans failed."),
+                           1: _pball("Poke Ball in the room", "FULL_RESTORE", "nc_full_restore", "a Full Restore")},
+                     {273: ("v", "ROOM:hall4")}),
+        "r276": hall(276, {0: grunt("Grunt", "A Trainer who loved Pokemon until yesterday... will release Pokemon today."),
+                           1: grunt("Grunt ", "If we take Pokemon by force, people rebel. But if we manipulate their hearts...")},
+                     {273: ("v", "ROOM:hall4")}),
+        "hall5": hall(277, {}, {273: ("v", "ROOM:hall4"), 278: ("^", "ROOM:throne")}),
+        "throne": room(278, {
+            0: [{"text": "N", "action": "EVENT", "_look": "sheet:w1_c103.png", "condition": ["w1_zekrom_awakened", "not:w1_n_beaten"],
+                 "event": {"lines": ["N: Zekrom has chosen you... Then show me! Show me the depth of your determination!"],
+                           "battle": _w1(586, name="N", sprite="n.png",
+                                         dialogue={"player_won": ["N: ...Your conviction is stronger than mine. Zekrom chose "
+                                                                  "you... and Reshiram and I..."]}),
+                           "flag": "w1_n_beaten"}},
+                _say("N ", "N: Was my formula incorrect?", condition=["w1_n_beaten"], _look="sheet:w1_c103.png")],
+            1: [{"text": "Ghetsis", "action": "EVENT", "condition": ["w1_n_beaten", "not:w1_ghetsis_beaten"], "event": {
+                     "lines": ["Ghetsis: You fool! N was nothing but a puppet - a freak without a human heart! I raised him to be "
+                               "the hero who would let Team Plasma rule Unova!",
+                               "Ghetsis: I will crush you myself! No one can stop me!"],
+                     "battle": _w1(232, name="Ghetsis", dialogue={"player_won": ["Ghetsis: How... how could I lose to some "
+                                                                                 "random Trainer?!"]}),
+                     "flag": "w1_ghetsis_beaten"}},
+                _say("Ghetsis ", "Ghetsis: ...", condition=["w1_ghetsis_beaten"])],
+            2: _say("Alder", "Alder: You've taken shameful advantage of N and his sincere, heartfelt beliefs.",
+                    condition=["w1_ghetsis_beaten"]),
+            },
+            {}, None, stairs={277: ("v", "ROOM:hall5")},
+            extra_people=[(14, 31, ZEKROM_PAST),
+                          (15, 41, _say("Cheren", "Cheren: I'll never forgive you. Using power for your selfish and evil purposes!",
+                                        condition=["w1_ghetsis_beaten"]))]),   # (the file stands Cheren on Ghetsis's tile)
+    }
+    rooms["throne"]["scenes"] = [
+        {"trigger": "enter", "condition": ["not:w1_throne_talked"], "flag": "w1_throne_talked", "cast": [], "call": [
+            "N sits on the throne at the end of the hall.",
+            "N: I have been waiting. Show me the depth of your determination!",
+            "With a roar, the white dragon Reshiram bursts through the wall behind the throne! Its blazing fire dries the "
+            "water lining the hall to nothing.",
+            "Suddenly, the Dark Stone leaps out of your Bag! It floats in the air, drinking in the aura around it...",
+            "N: The Dark Stone... It's Zekrom! It is testing you. Show it what you are!"]}]
+    rooms["hall5"]["scenes"] = [
+        {"trigger": {"zone": [20, 5, 26, 7]}, "condition": ["not:w1_ghetsis_door"], "flag": "w1_ghetsis_door", "cast": [], "call": [
+            "Ghetsis stands before the throne room's doors.",
+            "Ghetsis: Ah, you've come. My ambitions are about to be realized. Let's see if you have what it takes to be the hero!",
+            "Ghetsis: Go on in. Lord N is waiting."]}]
+    titles = {"hall2": "N's Castle 2F", "hall3": "N's Castle 3F", "hall4": "N's Castle 4F", "hall5": "N's Castle 5F",
+              "throne": "Throne Room", "nroom": "N's Room"}
+    for k, r in rooms.items():
+        r["title"] = titles.get(k, "N's Castle")
+    entry = route(264, {}, {}, exits={"v": ("PAST_POKEMON_LEAGUE", [(25, 20)])},
+                  scenes=[{"trigger": "enter", "condition": ["not:w1_castle_sages"], "flag": "w1_castle_sages", "cast": [], "call": [
+                      "Six of the Seven Sages bar the way into N's Castle!",
+                      "Then the Gym Leaders burst in behind you - Cilan, Lenora, Burgh, Elesa, Clay, Skyla, Brycen and Drayden!",
+                      "Burgh: Leave the Sages to us! Go on - stop N!"]}],
+                  rooms=rooms, inside={"43,4": "hall2"}, title="N's Castle (two years ago)")
+    _doors(entry, entry["inside"])
+    out["castle"] = entry
+    return out
+
+
+PAST_N = _past(_past_castle)
 
 # ======================================================================================================== batch 12b (11-25)
 # Black 2's north after the title (walkthrough part 19): Tubeline Bridge (254: from Route 9's gate 349 to Route 8's gate
@@ -10623,4 +10765,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
