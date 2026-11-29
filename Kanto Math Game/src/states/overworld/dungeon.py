@@ -408,6 +408,9 @@ def _upstairs(rooms, floors, names, where):
         f = floors[j]
         art = [list(r) for r in f["art"]]
         links, keep = dict(f.get("links") or {}), dict(f.get("exits") or {})
+        for ch, target in (rooms[name].get("exits") or {}).items():   # (a room up the stairs keeps its own ways out to other areas:
+            if not str(target).startswith(("ROOM:", "OUT:")):       #  past Route 10's last Badge Check Gate, up to Victory Road -
+                keep.setdefault(ch, target)                          #  it was dropped, so no way on; Journal, 11-29)
         for ch, target in (rooms[name].get("exits") or {}).items():
             to = str(target)[5:] if str(target).startswith("ROOM:") else None
             if to not in where:
