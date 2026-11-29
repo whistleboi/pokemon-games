@@ -238,6 +238,22 @@ check(story.story_flags.get("beat_sinnoh_champion") and (story.story_flags.get(f
                                                         or story.current_area_key == "TWINLEAF_TOWN"),
       f"...the title: Cynthia beaten, then on to the Hall of Fame ({type(_v).__name__}, {getattr(_v, 'room', None)}, {story.current_area_key})")
 
+# ---- the Hall of Fame record (11-29, the Region Checklist): into Platinum's hall (C10R0113) with the title just won,
+#      Cynthia's words, the team shown one by one, and the team saved as a Sinnoh record in this save; then home to Twinleaf
+from src.states import hall_of_fame as _HOF
+story.story_flags[f"hall_of_fame_due_{LK}"] = True
+STATE.pop("hof_seen", None)
+_n0 = len(_HOF.records(g))
+_hteam = sorted(p.name for p in story.player_team if p is not None)
+walk_town(LK, "VICTORY_ROAD_SINNOH", room="league_hall", at_=(5, 4))
+_how = go((5, 2), "the Hall of Fame's door")   # (up the hall and in, as a player: the room's scene runs on entering)
+settle()
+_rec = _HOF.records(g)[_n0:]
+check(STATE.get("hof_seen") and len(_rec) == 1 and _rec[0]["region"] == "SINNOH" and sorted(r["species"] for r in _rec[0]["team"]) == _hteam
+      and not story.story_flags.get(f"hall_of_fame_due_{LK}") and story.current_area_key == "TWINLEAF_TOWN",
+      f"Hall of Fame: Cynthia leads the scene, the team is shown and saved as a Sinnoh record "
+      f"({[(r['region'], [m['species'] for m in r['team']]) for r in _rec]} vs {_hteam}), then home ({story.current_area_key})")
+
 print("\n4) after the title: the League rematch (Platinum's rematch teams)")
 story.story_flags["beat_sinnoh_champion"] = True
 story.story_flags.pop(f"hall_of_fame_due_{LK}", None)
