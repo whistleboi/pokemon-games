@@ -77,4 +77,31 @@ if not fails:
     hd = XE.header(rom, 4)
     check(hd["matrix"] == 11 and hd["name_no"] == 6, f"zone 4's header: matrix 11, place name 6 ({hd['matrix']}, {hd['name_no']})")
 
+    # -- content (xcontent, step 0b): names, wild tables, trainers
+    _spec = _u.spec_from_file_location("xcontent", os.path.join(_tools, "xcontent.py"))
+    XC = _u.module_from_spec(_spec); _spec.loader.exec_module(XC)
+    check(XC.text(rom, "species")[1] == "Bulbasaur" and XC.text(rom, "items")[1] == "Master Ball",
+          "the species and item names read from X's text")
+    r2 = XC.wild(rom, 259)
+    names = {s["name"] for s in r2.get("grass", [])}
+    check(byz[259]["name"] == "Route 2" and {"Bunnelby", "Fletchling", "Scatterbug", "Pidgey"} <= names,
+          f"Route 2's grass has Bunnelby, Fletchling, Scatterbug and Pidgey ({sorted(names)})")
+    T = XC.trainers(rom)
+    viola = [t for t in T if t["name"] == "Viola" and t["class_name"] == "Leader"]
+    check(len(viola) == 1 and [(m["name"], m["level"]) for m in viola[0]["team"]] == [("Surskit", 10), ("Vivillon", 12)],
+          f"Leader Viola: Surskit 10, Vivillon 12 ({viola[0]['team'] if viola else None})")
+    check(len(T) > 700 and sum(t["battle"] == "double" for t in T) > 20, f"X's trainers read ({len(T)}, doubles {sum(t['battle'] == 'double' for t in T)})")
+
+    # -- Lumiose's rails (xrails, step 0c): the boulevards are chains of points and lines
+    _spec = _u.spec_from_file_location("xrails", os.path.join(_tools, "xrails.py"))
+    XR = _u.module_from_spec(_spec); _spec.loader.exec_module(XR)
+    for m_, nm in ((128, "South"), (129, "North")):
+        S_ = XR.survey(rom, m_)
+        pts = {p["id"]: (b["block"][0] * 720 + p["pos"][0], b["block"][1] * 720 + p["pos"][2]) for b in S_ for p in b["points"]
+               if p["prev"] != 0xFFFFFFFF and all(v == v for v in p["pos"])}
+        same = all(abs(pts[p["id"]][0] - (b["block"][0] * 720 + p["pos"][0])) < 1 for b in S_ for p in b["points"] if p["id"] in pts)
+        lines = {ln["id"] for b in S_ for ln in b["lines"]}
+        check(len(pts) >= 15 and len(lines) >= 14 and same,
+              f"{nm} Boulevard (matrix {m_}): {len(pts)} rail points and {len(lines)} lines, one world spot each")
+
 print(f"##### {len(fails)} failures")
