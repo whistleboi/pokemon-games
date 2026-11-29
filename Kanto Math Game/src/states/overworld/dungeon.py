@@ -1619,6 +1619,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         m = self._scene_mover(who)
         return self._motion(m) if m is not None else None
 
+    def npc_music(self, kind):
+        """A scene's own music (a music kind: "oak"), or None: this place's own again (src/dungeon/npc.py "music")."""
+        mu = getattr(self.game, "music", None)
+        if mu is None:
+            return
+        if kind:
+            mu.play(kind, force=True)
+        else:
+            mu.for_state(self)
+
     def npc_cue(self):
         """A story scene starts: the alert chime (src/dungeon/npc.py Scenes.start)."""
         snd = getattr(self.game.assets, "alert_sfx", None)
