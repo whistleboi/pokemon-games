@@ -514,6 +514,22 @@ settle(300)
 check(flags.get("past_beat_alder") and R["champion"]["links"].get("16,6") == ["hof", 8, 17]
       and R["hof"]["scenes"][0]["event"]["travel"] == "NUVEMA_TOWN", "Alder beaten: up to the Hall of Fame, and home to today")
 
+print("29) Route 11 to Lacunosa, two years ago")
+op, r11, vb, r12, lac = (tmaps[k] for k in ("PAST_OPELUCID_CITY", "PAST_UNOVA_ROUTE_11", "PAST_VILLAGE_BRIDGE", "PAST_UNOVA_ROUTE_12",
+                                              "PAST_LACUNOSA_TOWN"))
+check(op["rooms"]["gate_e"]["exits"].get(">") == "PAST_UNOVA_ROUTE_11" and set(r11["exits"].values()) == {"PAST_OPELUCID_CITY", "PAST_VILLAGE_BRIDGE"}
+      and vb["rooms"]["gate_w"]["exits"].get("<") == "PAST_UNOVA_ROUTE_11" and vb["rooms"]["gate_e"]["exits"].get(">") == "PAST_UNOVA_ROUTE_12"
+      and set(r12["exits"].values()) == {"PAST_VILLAGE_BRIDGE", "PAST_LACUNOSA_TOWN"} and lac["exits"].get("<") == "PAST_UNOVA_ROUTE_12",
+      "Opelucid's east gate -> Route 11 -> Village Bridge -> Route 12 -> Lacunosa")
+check({"house_1", "bakery", "waders", "house_4", "rest"} <= set(vb["rooms"]), "Village Bridge's houses, the restaurant, the Hip Waders, the rest house")
+day = [c for o in lac["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+night = [c for o in lac["rooms"]["house_ne"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+check(day and all(c.get("condition") == ["not:time:night"] for c in day) and night and all(c.get("condition") == ["time:night"] for c in night),
+      "Lacunosa: its people out by day, indoors by night, as Black and White")
+for k in ("PAST_UNOVA_ROUTE_11", "PAST_VILLAGE_BRIDGE", "PAST_UNOVA_ROUTE_12"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
