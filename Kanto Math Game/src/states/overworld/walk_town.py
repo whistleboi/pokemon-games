@@ -2973,15 +2973,26 @@ class WalkTownState(TownWalkUps, CityState):
         m = rooms.get(room) if room else self.town_map
         rides, switches = {}, {}
         from src.world import story_events
+        flags = self.game.story_manager.story_flags
         for sc in (m or {}).get("scenes") or []:
             trig = sc.get("trigger") if isinstance(sc, dict) else None
             z = (trig.get("zone") if isinstance(trig, dict) else None) or []
-            if len(z) != 4 or z[0] != z[2] or z[1] != z[3] or not sc.get("every"):
+            if len(z) != 4 or z[0] != z[2] or z[1] != z[3]:
                 continue
             tile = (int(z[0]), int(z[1]))
+            to = sc.get("room")
+            if isinstance(to, (list, tuple)) and len(to) == 3 and (sc.get("every") or not sc.get("flag"))                     and (to[0] == room or to[0] in rooms):   # (a scene that ends with you in a room: a cannon, a coaster car, the mine lift -
+                rides.setdefault(tile, []).append((sc.get("condition") or [], (to[0], (int(to[1]), int(to[2])))))   #  BW's Gyms two years ago, 11-29)
+                continue
+            if sc.get("flag") and not sc.get("every") and not sc.get("cast") and not flags.get(sc["flag"]):
+                switches.setdefault(tile, sc["flag"])   # (a one-shot switch: stepping on it sets its flag - Striaton's curtains two years ago)
+                self._guide_oneway = getattr(self, "_guide_oneway", set()) | {sc["flag"]}
+                continue
+            if not sc.get("every"):
+                continue
             you = next((c["you"] for c in sc.get("cast") or [] if isinstance(c, dict) and c.get("you")), None)
             if you:
-                rides.setdefault(tile, []).append((sc.get("condition") or [], tuple(you[-1])))
+                rides.setdefault(tile, []).append((sc.get("condition") or [], (room, tuple(you[-1]))))
             then = str(sc.get("then") or "")
             if then.startswith("event:"):
                 ev = story_events.EVENTS.get(then[6:]) or {}
@@ -3004,6 +3015,15 @@ class WalkTownState(TownWalkUps, CityState):
             if lift:
                 out[tuple(int(v) for v in k.split(","))] = [f for f in lift if f[1] != room and f[1] in rooms]
         return out
+
+    def _bar_met_tog(self, bar, tog):
+        """A bar whose "until" is only flags, with the switches in tog pressed: Striaton's curtains (two years ago, 11-29)."""
+        u = bar.get("until") if isinstance(bar, dict) else None
+        cond = u.get("condition") if isinstance(u, dict) and set(u) == {"condition"} else None
+        if not cond:
+            return False
+        cond = cond if isinstance(cond, (list, tuple)) else [cond]
+        return any(str(c).replace("not:", "") in tog for c in cond) and self._ride_ok(cond, tog)
 
     def _ride_ok(self, cond, tog):
         """A ride's condition as the flags stand with the switches in tog flipped."""
@@ -3045,6 +3065,8 @@ class WalkTownState(TownWalkUps, CityState):
                 out.append((t, to, "pad"))
         for t, floors in self._guide_lifts(room).items():   # (a lift panel: every floor it serves)
             out += [(t, f[1], "lift") for f in floors]
+        for t, lands in self._guide_rides(room)[0].items():   # (a ride to another room: Driftveil's mine lift two years ago)
+            out += [(t, to, "car") for _c, (to, _xy) in lands if to != room]
         return out
 
     def _guide_rooms(self):
@@ -3162,8 +3184,9 @@ class WalkTownState(TownWalkUps, CityState):
         shut, parts = {}, {}   # room -> tiles nobody can stand on now: its people, whatever bars the way
         P = lambda room: parts.get(room) or parts.setdefault(room, self._guide_part(room))
         busy = set(self._people()) | set(self._rot_bars())   # (what bars the way as the story stands this moment: the map's own list is looked at afresh, a gate just opened counts)
+        met = lambda bar: self._bar_met(bar) or bool(tog) and self._bar_met_tog(bar, tog)
         for bar in getattr(self, "_bar_list", []):
-            if not self._bar_met(bar) and self._bar_here(bar):
+            if not met(bar) and self._bar_here(bar):
                 busy.update(tuple(t) for t in bar.get("tiles", []))
         surf, cut, fall = self._has("HM_SURF"), self._has("HM_CUT"), self._has_waterfall()
         climb = self._has("HM_ROCK_CLIMB")
@@ -3175,7 +3198,7 @@ class WalkTownState(TownWalkUps, CityState):
                 m = rooms[room] if room else self.town_map
                 no = {t for t, opt in part["people"].items() if self._shown(opt)}
                 for bar in m.get("barred", []):
-                    if not self._bar_met(bar) and self._bar_here(bar):
+                    if not met(bar) and self._bar_here(bar):
                         no.update(tuple(t) for t in bar.get("tiles", []))
                 shut[room] = no
             return shut[room]
@@ -3265,7 +3288,7 @@ class WalkTownState(TownWalkUps, CityState):
                 if _rd:
                     _land = next((l for c, l in _rd if self._ride_ok(c, tog)), None)
                     if _land is not None:
-                        dest = (room, _land)
+                        dest = _land
                         if dest not in prev:
                             prev[dest] = (cur, (n, "car"))
                             q.append(dest)
@@ -3352,7 +3375,7 @@ class WalkTownState(TownWalkUps, CityState):
                     if T and self._guide_walk(goals, T, at):
                         return self._guide_toward({sw[first_of[(T, at)]]}, "Switch")
                     for f, spot in sw.items():
-                        S2 = (T ^ {f}, spot)
+                        S2 = ((T | {f}) if f in getattr(self, "_guide_oneway", ()) else (T ^ {f}), spot)
                         if S2 not in first_of and spot != at and self._guide_walk({spot}, T, at):
                             first_of[S2] = first_of[(T, at)] or f
                             q2.append(S2)

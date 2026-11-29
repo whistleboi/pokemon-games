@@ -91,7 +91,7 @@ for _i in range(30):   # (follow the marker from the entrance: ride where it say
         break
     _seen.append(_hit[1])
     if _hit[1] == "Ride":
-        co.player = next(l for c, l in _rides[_hit[0]] if co._ride_ok(c, frozenset()))
+        co.player = next(l for c, l in _rides[_hit[0]] if co._ride_ok(c, frozenset()))[1]
     elif _hit[1] == "Switch":
         co.player = _hit[0]
         story.story_flags[_sw[_hit[0]]] = not story.story_flags.get(_sw[_hit[0]])
@@ -99,6 +99,42 @@ for _i in range(30):   # (follow the marker from the entrance: ride where it say
         co.player = _hit[0]
 check(_hit and _hit[1] == "Elesa" and "Switch" in _seen and "Ride" in _seen,
       f"from the entrance, the marker's rides and switches lead to the back room ({_seen}, then {_hit})")
+print("Two years ago: BW's Gyms - rides told as a scene's room, one-shot switch scenes (11-29)")
+def _follow(st, room, goal, who, n=40):
+    """Follow the marker from where st stands: take each Ride, press each Switch, walk to anything else."""
+    seen, hit = [], None
+    for _i in range(n):
+        hit = st._guide_toward({(room, goal)}, who)
+        if not hit or hit[1] == who:
+            break
+        seen.append(hit[1])
+        here = getattr(st, "room", None)
+        rides, sw = st._guide_rides(here)
+        if hit[1] == "Ride":
+            to, xy = next(l for c, l in rides[hit[0]] if st._ride_ok(c, frozenset()))
+            if to != here:
+                st._go(to, "")
+            st.player = xy
+        elif hit[1] == "Switch":
+            st.player = hit[0]
+            story.story_flags[sw[hit[0]]] = True
+            st._guide_parts = {}
+        else:
+            st.player = hit[0]
+    return seen, hit
+for _town, _room, _start, _goal, _who, _want in (("PAST_STRIATON_CITY", "gym", (13, 42), (12, 3), "Cilan", "Switch"),
+                                                ("PAST_MISTRALTON_CITY", "gym", (15, 39), (15, 5), "Skyla", "Ride"),
+                                                ("PAST_NIMBASA_CITY", "gym", (14, 44), (28, 4), "Elesa", "Ride")):
+    _st = walk_town(_town, None, room=_room, play=False)
+    for _f in _st._guide_rides(_room)[1].values():
+        story.story_flags.pop(_f, None)
+    _st._guide_parts = {}
+    _st.player = _start
+    _seen, _hit = _follow(_st, _room, _goal, _who)
+    check(_hit and _hit[1] == _who and _want in _seen, f"{_town} Gym: from the door the marker leads to {_who} ({_seen}, then {_hit})")
+_dv = walk_town("PAST_DRIFTVEIL_CITY", None, room="gym", play=False)
+check(any(to == "mine" and kind == "car" for _t, to, kind in _dv._guide_passages("gym")),
+      "past Driftveil Gym: its lift down to the mine (a scene's room) is a way to the mine room")
 lob = walk_town("DRIFTVEIL_CITY", None, room="gym_lobby", play=False)
 _hit = lob._guide_toward({("gym", (10, 87))}, "Clay")
 check(_hit and _hit[1].startswith("Lift to") and (getattr(lob, "_lift_plan", None) or [None, None])[1] == "gym",
