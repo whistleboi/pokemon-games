@@ -150,15 +150,30 @@ def solve_crates(st, goal_test, limit=200000):
 
 
 def push_all(st, path):
+    """Each push waits for the step before it to finish (no fixed frame count: R6, it failed 2 of 4 runs alongside other
+    suites), and is tried again if it didn't land - a wandering Pokemon or a slow frame can hold the first try up."""
     ok = True
     for b, (dx, dy) in path:
-        st.run.player = (b[0] - dx, b[1] - dy)
-        st.anim = 0
-        st.walk_goal = None
-        st.step(dx, dy)
-        frames(2)
-        play()
-        ok = ok and tuple(st.run.player) == tuple(b) and (b[0] + dx, b[1] + dy) in st._box_spots()
+        for _try in range(5):
+            st = g.current_state   # (a battle on the way builds the map screen anew: push on the one shown now)
+            for _ in range(120):   # (the last step's walk and slide done)
+                if not getattr(st, "anim", 0) and not getattr(st, "_ride", None):
+                    break
+                frames(1)
+            if tuple(st.run.player) == tuple(b) and (b[0] + dx, b[1] + dy) in st._box_spots():
+                break
+            st.run.player = (b[0] - dx, b[1] - dy)
+            st.anim = 0
+            st.walk_goal = None
+            st.step(dx, dy)
+            frames(2)
+            play()
+        st = g.current_state
+        if not (tuple(st.run.player) == tuple(b) and (b[0] + dx, b[1] + dy) in st._box_spots()):
+            f = st.run.floor
+            print("   push failed:", b, (dx, dy), "player", tuple(st.run.player), "crates", sorted(st._box_spots()),
+                  "movers", [(m.kind, m.x, m.y) for m in f.movers], "state", type(g.current_state).__name__)
+            ok = False
     return ok
 
 
@@ -181,6 +196,7 @@ check(walled is None, "the stairs up can't be reached without pushing a crate")
 path = solve_crates(p, lambda r, bx: up in r)
 check(path is not None and len(path) >= 3, f"pushing crates opens the way to the stairs ({len(path or [])} pushes)")
 check(push_all(p, path or []), "each push slides its crate one tile on, and you step after it")
+p = g.current_state
 check(solve_crates(p, lambda r, bx: up in r, limit=1) == [], "the stairs up can be walked to now")
 saved = F.get(f"boxes_{KL}_2")
 check(isinstance(saved, list) and len(saved) == 4, "where the crates stand is kept")
@@ -189,6 +205,8 @@ moon = next(b for b in art["barred"] if "moon" in " ".join(b["lines"]))
 check(not p._until_met(moon["until"]), "the moon door is shut")
 path2 = solve_crates(p, lambda r, bx: sw in bx)
 check(path2 is not None and push_all(p, path2), f"a crate pushed onto the floor switch ({len(path2 or [])} pushes)")
+p = g.current_state
+f = p.run.floor
 check(F.get("xd_lair_moon_door") and p._until_met(moon["until"]), "the switch is down: the moon door opens for good")
 before = sorted(p._box_spots())
 blocked = None
