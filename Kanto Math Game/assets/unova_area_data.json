@@ -24227,6 +24227,7 @@
         ]
       }
     },
+    "PAST_POKEMON_LEAGUE": {"area_type": "town", "route_name": "Pokémon League (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
     "CASTELIA_CITY": {
       "area_type": "town",
       "route_name": "Castelia City",

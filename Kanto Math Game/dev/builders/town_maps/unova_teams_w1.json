@@ -335,6 +335,257 @@
    613
   ]
  },
+ "228": {
+  "b2_id": 228,
+  "class": "ELITE_FOUR",
+  "levels": [
+   48,
+   48,
+   48,
+   50
+  ],
+  "movesets": {
+   "563": [
+    "WILL-O-WISP",
+    "GRASS-KNOT",
+    "PSYCHIC",
+    "SHADOW-BALL"
+   ],
+   "593": [
+    "ENERGY-BALL",
+    "BRINE",
+    "SURF",
+    "SHADOW-BALL"
+   ],
+   "609": [
+    "PAYBACK",
+    "FIRE-BLAST",
+    "PSYCHIC",
+    "SHADOW-BALL"
+   ],
+   "623": [
+    "CURSE",
+    "EARTHQUAKE",
+    "BRICK-BREAK",
+    "SHADOW-PUNCH"
+   ]
+  },
+  "name": "Elite Four Shauntal",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "elite_four.png",
+  "team": [
+   563,
+   593,
+   623,
+   609
+  ]
+ },
+ "229": {
+  "b2_id": 229,
+  "class": "ELITE_FOUR",
+  "levels": [
+   48,
+   48,
+   48,
+   50
+  ],
+  "movesets": {
+   "534": [
+    "HAMMER-ARM",
+    "GRASS-KNOT",
+    "STONE-EDGE",
+    "RETALIATE"
+   ],
+   "538": [
+    "STORM-THROW",
+    "BULLDOZE",
+    "STONE-EDGE",
+    "PAYBACK"
+   ],
+   "539": [
+    "KARATE-CHOP",
+    "GRASS-KNOT",
+    "STONE-EDGE",
+    "RETALIATE"
+   ],
+   "620": [
+    "JUMP-KICK",
+    "U-TURN",
+    "ROCK-SLIDE",
+    "RETALIATE"
+   ]
+  },
+  "name": "Elite Four Marshal",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "elite_four.png",
+  "team": [
+   538,
+   539,
+   534,
+   620
+  ]
+ },
+ "230": {
+  "b2_id": 230,
+  "class": "ELITE_FOUR",
+  "levels": [
+   48,
+   48,
+   48,
+   50
+  ],
+  "movesets": {
+   "510": [
+    "NIGHT-SLASH",
+    "FAKE-OUT",
+    "AERIAL-ACE",
+    "ATTRACT"
+   ],
+   "553": [
+    "CRUNCH",
+    "DRAGON-CLAW",
+    "EARTHQUAKE",
+    "FOUL-PLAY"
+   ],
+   "560": [
+    "CRUNCH",
+    "BRICK-BREAK",
+    "POISON-JAB",
+    "SAND-ATTACK"
+   ],
+   "625": [
+    "NIGHT-SLASH",
+    "X-SCISSOR",
+    "METAL-CLAW",
+    "AERIAL-ACE"
+   ]
+  },
+  "name": "Elite Four Grimsley",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "elite_four.png",
+  "team": [
+   560,
+   510,
+   553,
+   625
+  ]
+ },
+ "231": {
+  "b2_id": 231,
+  "class": "ELITE_FOUR",
+  "levels": [
+   48,
+   48,
+   48,
+   50
+  ],
+  "movesets": {
+   "518": [
+    "PSYCHIC",
+    "SHADOW-BALL",
+    "CHARGE-BEAM",
+    "REFLECT"
+   ],
+   "561": [
+    "PSYCHIC",
+    "SHADOW-BALL",
+    "ICE-BEAM",
+    "AIR-SLASH"
+   ],
+   "576": [
+    "PSYCHIC",
+    "SHADOW-BALL",
+    "THUNDERBOLT",
+    "CALM-MIND"
+   ],
+   "579": [
+    "PSYCHIC",
+    "ENERGY-BALL",
+    "FOCUS-BLAST",
+    "THUNDER"
+   ]
+  },
+  "name": "Elite Four Caitlin",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "elite_four.png",
+  "team": [
+   579,
+   518,
+   561,
+   576
+  ]
+ },
+ "232": {
+  "b2_id": 232,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   52,
+   52,
+   52,
+   52,
+   52,
+   54
+  ],
+  "movesets": {
+   "537": [
+    "MUDDY-WATER",
+    "SLUDGE-WAVE",
+    "EARTHQUAKE",
+    "RAIN-DANCE"
+   ],
+   "563": [
+    "PROTECT",
+    "SHADOW-BALL",
+    "PSYCHIC",
+    "TOXIC"
+   ],
+   "604": [
+    "CRUNCH",
+    "WILD-CHARGE",
+    "FLAMETHROWER",
+    "ACROBATICS"
+   ],
+   "625": [
+    "NIGHT-SLASH",
+    "X-SCISSOR",
+    "STONE-EDGE",
+    "METAL-BURST"
+   ],
+   "626": [
+    "HEAD-CHARGE",
+    "WILD-CHARGE",
+    "EARTHQUAKE",
+    "POISON-JAB"
+   ],
+   "635": [
+    "DRAGON-PULSE",
+    "SURF",
+    "FIRE-BLAST",
+    "FOCUS-BLAST"
+   ]
+  },
+  "name": "Team Plasma Ghetsis",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   563,
+   626,
+   537,
+   625,
+   604,
+   635
+  ]
+ },
  "244": {
   "b2_id": 244,
   "class": "ACE_TRAINER",
@@ -626,6 +877,195 @@
   "team": [
    611,
    611
+  ]
+ },
+ "407": {
+  "b2_id": 407,
+  "class": "CHAMPION",
+  "levels": [
+   75,
+   75,
+   75,
+   75,
+   75,
+   77
+  ],
+  "movesets": {
+   "584": [
+    "BLIZZARD",
+    "FLASH-CANNON",
+    "LIGHT-SCREEN",
+    "ACID-ARMOR"
+   ],
+   "589": [
+    "X-SCISSOR",
+    "IRON-HEAD",
+    "AERIAL-ACE",
+    "GIGA-IMPACT"
+   ],
+   "617": [
+    "FOCUS-BLAST",
+    "BUG-BUZZ",
+    "ME-FIRST",
+    "ENERGY-BALL"
+   ],
+   "621": [
+    "OUTRAGE",
+    "SUPERPOWER",
+    "NIGHT-SLASH",
+    "PAYBACK"
+   ],
+   "626": [
+    "HEAD-CHARGE",
+    "MEGAHORN",
+    "EARTHQUAKE",
+    "STONE-EDGE"
+   ],
+   "637": [
+    "OVERHEAT",
+    "QUIVER-DANCE",
+    "BUG-BUZZ",
+    "HYPER-BEAM"
+   ]
+  },
+  "name": "Champion Alder",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "champion.png",
+  "team": [
+   617,
+   626,
+   621,
+   584,
+   589,
+   637
+  ]
+ },
+ "586": {
+  "b2_id": 586,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   52,
+   50,
+   50,
+   50,
+   50,
+   50
+  ],
+  "movesets": {
+   "565": [
+    "AQUA-JET",
+    "WATERFALL",
+    "STONE-EDGE",
+    "CRUNCH"
+   ],
+   "567": [
+    "DRAGON-CLAW",
+    "ACROBATICS",
+    "STONE-EDGE",
+    "CRUNCH"
+   ],
+   "571": [
+    "NIGHT-SLASH",
+    "FLAMETHROWER",
+    "FOCUS-BLAST",
+    "RETALIATE"
+   ],
+   "584": [
+    "FROST-BREATH",
+    "BLIZZARD",
+    "HAIL",
+    "FLASH-CANNON"
+   ],
+   "601": [
+    "THUNDERBOLT",
+    "FLASH-CANNON",
+    "HYPER-BEAM",
+    "METAL-SOUND"
+   ],
+   "643": [
+    "EXTRASENSORY",
+    "HYPER-BEAM",
+    "REFLECT",
+    "FUSION-FLARE"
+   ]
+  },
+  "name": "Team Plasma N",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   643,
+   565,
+   584,
+   567,
+   571,
+   601
+  ]
+ },
+ "587": {
+  "b2_id": 587,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   52,
+   50,
+   50,
+   50,
+   50,
+   50
+  ],
+  "movesets": {
+   "565": [
+    "AQUA-JET",
+    "WATERFALL",
+    "STONE-EDGE",
+    "CRUNCH"
+   ],
+   "567": [
+    "DRAGON-CLAW",
+    "ACROBATICS",
+    "STONE-EDGE",
+    "CRUNCH"
+   ],
+   "571": [
+    "NIGHT-SLASH",
+    "FLAMETHROWER",
+    "FOCUS-BLAST",
+    "RETALIATE"
+   ],
+   "584": [
+    "FROST-BREATH",
+    "BLIZZARD",
+    "HAIL",
+    "FLASH-CANNON"
+   ],
+   "601": [
+    "THUNDERBOLT",
+    "FLASH-CANNON",
+    "HYPER-BEAM",
+    "METAL-SOUND"
+   ],
+   "644": [
+    "ZEN-HEADBUTT",
+    "GIGA-IMPACT",
+    "LIGHT-SCREEN",
+    "FUSION-BOLT"
+   ]
+  },
+  "name": "Team Plasma N",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   644,
+   565,
+   584,
+   567,
+   571,
+   601
   ]
  },
  "66": {

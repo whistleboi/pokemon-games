@@ -457,6 +457,30 @@ check(all(("c", n) in seen for n in vr["rooms"]) and summit & seen,
 pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_10"]["trainer_pool"]}
 check(SP["PAST_UNOVA_ROUTE_10"].get("wild_tables") and set(r10.get("trainer_spots", [])) == pool, f"Route 10: White's trainers ({len(pool)})")
 
+print("27) the League two years ago: the Elite Four, and N's Castle rising")
+vr, lg = tmaps["PAST_VICTORY_ROAD"], tmaps["PAST_POKEMON_LEAGUE"]
+check(vr["exits"].get("^") == "PAST_POKEMON_LEAGUE" and "PAST_VICTORY_ROAD" in lg["exits"].values(),
+      "Victory Road's summit -> the League's forecourt, and back")
+R = lg["rooms"]
+check({"plaza", "chamber", "champion", "stairway", "center", "shauntal", "grimsley", "caitlin", "marshal"} <= set(R),
+      "the plaza, the four Elite Four rooms, the chamber, the Champion's room, the stairway to the castle")
+check(R["plaza"]["sign_events"]["31,44"]["event"]["requires"] == ["w1_e4_shauntal", "w1_e4_grimsley", "w1_e4_caitlin", "w1_e4_marshal"],
+      "the statue's lift opens once all four are beaten")
+for k in ("w1_e4_shauntal",):
+    flags.pop(k, None)
+st = town("PAST_POKEMON_LEAGUE", (15, 9), "shauntal", face=(0, -1))
+talk(st, "Shauntal")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t and [lv for _p, lv in t] == [48, 48, 48, 50], f"Shauntal battles with White's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("w1_e4_shauntal"), "Shauntal beaten")
+ch = R["champion"]
+check(any(sc.get("flag") == "w1_castle_rose" for sc in ch.get("scenes", [])) and R["stairway"]["barred"][0]["until"]["flag_condition"] == "w1_n_castle_open",
+      "the Champion's room: N, Alder beaten, the castle rises; its gate waits for part 14")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
