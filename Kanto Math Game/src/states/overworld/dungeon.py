@@ -5252,7 +5252,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 name = f"{_who}.png"
         if name == "{rival_character}" and "rival.png" in own:  # (the region's own rival sheet: FireRed's Blue)
             name = "rival.png"
-        sheet = own.get(name) or (sm.get("trainers") or {}).get(name)  # (the class as this region's own game draws it, where we have that: "trainers_SINNOH")
+        sheet = (own.get(f"name:{info.get('name')}") if info.get("name") else None) or own.get(name) or (sm.get("trainers") or {}).get(name)  # (someone with their own sheet by name - Orre's villains, R5 11-29 -, then the class as this region's own game draws it: "trainers_SINNOH")
         if sheet:  # its Pokemon Journeys overworld sprite, looking the way it faces (mid-step: its stepping frame)
             return self._sheet_frame(sheet, tuple(facing), frame=frame)
 
