@@ -135,6 +135,15 @@ for _town, _room, _start, _goal, _who, _want in (("PAST_STRIATON_CITY", "gym", (
 _dv = walk_town("PAST_DRIFTVEIL_CITY", None, room="gym", play=False)
 check(any(to == "mine" and kind == "car" for _t, to, kind in _dv._guide_passages("gym")),
       "past Driftveil Gym: its lift down to the mine (a scene's room) is a way to the mine room")
+from src.states.overworld.dungeon import DungeonState as _DS0
+for _b in ("trio", "basic", "insect", "bolt", "quake", "jet", "freeze", "legend"):
+    story.story_flags["past_badge_" + _b] = True
+story.current_area_key, story.last_area_key = "PAST_UNOVA_ROUTE_10", "PAST_OPELUCID_CITY"
+_r10 = _DS0(g)
+check("PAST_VICTORY_ROAD" in (_r10.run.recipe.get("exit_floors_all") or {}),
+      f"past Route 10: the last Badge Check Gate (a room up the stairs) keeps its way out to Victory Road ({_r10.run.recipe.get('exit_floors_all')})")
+for _b in ("trio", "basic", "insect", "bolt", "quake", "jet", "freeze", "legend"):
+    story.story_flags.pop("past_badge_" + _b, None)
 lob = walk_town("DRIFTVEIL_CITY", None, room="gym_lobby", play=False)
 _hit = lob._guide_toward({("gym", (10, 87))}, "Clay")
 check(_hit and _hit[1].startswith("Lift to") and (getattr(lob, "_lift_plan", None) or [None, None])[1] == "gym",
