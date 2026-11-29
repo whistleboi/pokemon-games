@@ -330,12 +330,23 @@ def _frame_s(t):
     t.draw()
     best = None
     for _ in range(3):
-        _t0 = _time.time()
+        _t0 = _time.perf_counter()
         for _ in range(5):
             t.draw()
-        k = (_time.time() - _t0) / 5
+        k = (_time.perf_counter() - _t0) / 5
         best = k if best is None else min(best, k)
     return best
+def _slow_again(slow, rebuild):
+    """(Checks 11-29) a place over 40 ms is timed twice more a moment later, still the best of three rounds each: it
+    fails only if slow all three times, with its best time shown (a busy evening's spike failed a different fast place
+    each run, even run alone). A place that is really slow is slow every time."""
+    out = []
+    for key in slow:
+        t = rebuild(key)
+        ms = [_frame_s(t) for _ in range(2)]
+        if min(ms) > 0.04:
+            out.append((key, round(min(ms) * 1000)))
+    return out
 for _area, _m in _all.items():
     if not isinstance(_m, dict):
         continue
@@ -353,6 +364,7 @@ for _area, _m in _all.items():
         if _frame_s(t) > 0.04:
             _slow.append((_area, _rn))
 check(not _high, f"nobody in Unova stands up on an awning, a roof or a counter ({_high[:4]})")
+_slow = _slow_again(_slow, lambda k: place(*k))
 check(not _slow, f"every live place draws a frame in under 40 ms ({_slow[:4]})")
 t = place("ASPERTIA_CITY", None, (3, 8))
 check(abs(t._live_height(3, 8) - 9.0) < 0.5 and t._cam_zone(3, 8),
@@ -465,6 +477,11 @@ for _area in ("UNOVA_ROUTE_19", "UNOVA_ROUTE_20", "PLEDGE_GROVE", "FLOCCESY_RANC
 check(not _rflat, f"every Unova route-type place is walked in the live 3D view by the route walker, as in play ({_rflat})")
 check(not _rcut, f"...no drop blocked there cuts off a person or a way out ({_rcut[:4]})")
 check(not _rsky, f"...no sky from their corners (Floccesy Ranch, its own small map, gets its ground laid past its edges) ({_rsky[:4]})")
+def _route_at(a):   # (the route walker, as above)
+    story.current_area_key = a; g.walk_town_pos = g.walk_town_room = None
+    g.change_state(_PS(g)); settle(6)
+    return g.current_state
+_rslow = _slow_again(_rslow, _route_at)
 check(not _rslow, f"...each under 40 ms a frame ({_rslow})")
 story.current_area_key = "CASTELIA_SEWERS"; g.walk_town_pos = g.walk_town_room = None
 g.change_state(_PS(g)); settle(6)
