@@ -435,6 +435,22 @@
       {"mission": "b2_m45", "title": "The Last Road", "say": "The ice over Opelucid has melted. N says the League is waiting, and the only road there runs north past Route 23."},
       {"mission": "b2_m46", "title": "The League at Last", "say": "Past the last cave, the Pokemon League stands at the top of the mountain. Four of Unova's strongest wait inside, one in each tower, in any order you like.", "done": ["b2_e4_shauntal", "b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"]},
       {"mission": "b2_m46", "title": "Down to the Champion", "say": "All four towers are quiet now. Back in the plaza, the statue's plaque points the way down, to the Champion waiting below.", "when": ["b2_e4_shauntal", "b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"]}
+    ]},
+    {"title": "Two Years Ago", "chapters": [
+      {"mission": "w1_m1", "title": "The Memory Link", "say": "Professor Juniper's Memory Link lets your C-Gear remember Unova as it was two years ago, the year it all began."},
+      {"mission": "w1_m2", "title": "Two Years Ago", "say": "Nuvema, the morning Bianca and Cheren set out. Striaton's three brothers run the first Gym."},
+      {"mission": "w1_m3", "title": "The Museum's Gym", "say": "Lenora's Gym is a library inside Nacrene's museum. The answer is on one of the shelves."},
+      {"mission": "w1_m4", "title": "Across the Bridge", "say": "Skyarrow Bridge carries you into Castelia, where Burgh's Gym is all honey and webs."},
+      {"mission": "w1_m5", "title": "The City of Lights", "say": "Nimbasa shines at night. Elesa's runway is in the amusement park."},
+      {"mission": "w1_m6", "title": "The Drawbridge", "say": "The Driftveil Drawbridge is down. Clay is waiting at the bottom of his mine."},
+      {"mission": "w1_m7", "title": "The Bell on the Tower", "say": "Celestial Tower is a memorial on Route 7. Skyla is at the top, beside its bell."},
+      {"mission": "w1_m8", "title": "The Pilot's Gym", "say": "Mistralton's Gym is a hangar full of cannons. Skyla flies there faster than you can walk."},
+      {"mission": "w1_m9", "title": "Through Twist Mountain", "say": "Twist Mountain winds up and down in the cold. Icirrus waits on the far side, with Brycen's icy Gym."},
+      {"mission": "w1_m10", "title": "The Dragon Master", "say": "Opelucid's Gym belongs to Drayden, the Mayor. Eight Badges, then the League."},
+      {"mission": "w1_m11", "title": "The League Two Years Ago", "say": "Victory Road climbs to the Pokemon League. Four of the Elite Four, in any order, then the Champion's room."},
+      {"mission": "w1_m12", "title": "N's Castle", "say": "The ground shook and a castle rose up around the League. N is waiting in his throne room, and the Dark Stone is waking."},
+      {"mission": "w1_m13", "title": "The Man Behind Team Plasma", "say": "N lost. Behind him, Ghetsis steps forward."},
+      {"mission": "w1_m14", "title": "The Champion", "say": "Team Plasma is finished. Alder is back in his room, and the Hall of Fame is right behind him."}
     ]}
   ],
   "ORRE": [
