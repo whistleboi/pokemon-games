@@ -132,10 +132,15 @@ if not fails:
         _kinds = {int(_d["k" + k[1:]]) for k in _keys}
         _key_left = sum(int(((_np.abs(_d["t" + k[1:]][..., :3].astype(int) - XX.KEY).max(-1) <= 24) & (_d["t" + k[1:]][..., 3] > 0)).sum()) for k in _keys)
         _f = _d["bdhc"][..., 0].copy()
+        _cols = all("c" + k[1:] in _d and len(_d["c" + k[1:]]) == len(_d[k]) for k in _keys)
+        _cmin = min(float(_d["c" + k[1:]].min()) for k in _keys if "c" + k[1:] in _d)
+        _cam = [round(float(v), 1) for v in _d["cam"]] if "cam" in _d else None
     G0, have0 = KM.grid(rom, 0, (11, 14, 13, 16))
     op0 = have0 & ((G0 & 0xFF) != 0x21)
     check(len(_keys) >= 40 and _tris >= 20000 and {0, 1, 5} <= _kinds,
           f"Vaniville's scene: X's models with their textures ({len(_keys)} textures, {_tris} triangles, kinds {sorted(_kinds)})")
+    check(_cols and 0.0 <= _cmin < 0.9, f"X's shading: a colour on every corner (X's vertex colours x a soft light; darkest {_cmin:.2f})")
+    check(_cam == [52.0, 22.0, 30.0, 0.0, 0.0, 0.0], f"the scene carries Jordan's camera (52 down, 22 back, 30 view: {_cam})")
     check(_key_left == 0, f"X's magenta key colour is see-through in every texture ({_key_left} pixels left)")
     check(int((op0 & _np.isfinite(_f)).sum()) == int(op0.sum()) > 600,
           f"X's own floor height under every open tile of Vaniville ({int((op0 & _np.isfinite(_f)).sum())}/{int(op0.sum())})")
