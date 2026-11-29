@@ -10298,6 +10298,111 @@ def _past_victory():
 
 PAST_V = _past(_past_victory)
 
+
+
+# ---- 12c, part 13 (11-26): two years ago, the Pokemon League as Black and White have it (questions/UNOVA.md 21): Victory
+# Road's summit door onto the forecourt (136: White's own; the Center 146), the plaza 137 (Black 2's grid: its statue's lift
+# once the four are beaten), the Elite Four's rooms 140-143 (White's own, on rails: the file's stairways come through as
+# gaps, so each climb is laid along the column of its stair trigger - Black 2's rooms are the same single climb), the chamber
+# 138 and the Champion's room 144: N has just beaten Alder; N's Castle rises (w1_castle_rose) and the stairway 139 climbs to
+# its gate - N's Castle itself (264-278: Reshiram, N with Zekrom, Ghetsis) and Alder's battle after are part 14. White's Elite
+# Four teams (Lv 48: the climax's own levels follow, N 50-52, Ghetsis 52); the Hall of Fame 145 waits for the end.
+OUTSIDE_W1.update({137: 65535, 146: 136, 140: -1, 141: -1, 142: -1, 143: -1, 138: -1, 144: -1, 139: -1})
+_PAST_E4 = [("Shauntal", 140, 228, 15, "w1_c93.png",
+             ["Shauntal: \"Eyes brimming with dark flame...\" Oh! That's part of a novel I'm writing. I'm Shauntal of the Elite Four.",
+              "Shauntal: The way you and your Pokemon look at each other... There's a story there. Let me read it!"],
+             ["Shauntal: S-sorry! First, I must apologize to my Pokemon... It's not your fault! This is how battles always go."]),
+            ("Grimsley", 141, 230, 15, "w1_c94.png",
+             ["Grimsley: Man oh man... Challengers coming one right after another today. Well, no matter.",
+              "Grimsley: I am Grimsley of the Elite Four, and I will fulfil my duty."],
+             ["Grimsley: Whether or not luck smiles on you, only results matter. And a loss is a loss."]),
+            ("Caitlin", 143, 231, 11, "w1_c96.png",
+             ["Caitlin: ...You woke me. I am Caitlin of the Elite Four. I won't hold back, so neither should you."],
+             ["Caitlin: You and your Pokemon are wonderful. Like a dream..."]),
+            ("Marshal", 142, 229, 15, "w1_c95.png",
+             ["Marshal: Greetings, challenger. My name is Marshal. I'm training under my mentor, Alder.",
+              "Marshal: My mentor sees your potential as a Trainer. Let me test it!"],
+             ["Marshal: Whew! Well done! As your battles continue, aim for even greater heights!"])]
+_PAST_E4_FLAGS = ["w1_e4_" + n.lower() for n, *_r in _PAST_E4]
+
+
+def _climb(r, col, top, bottom):
+    """An Elite Four room's stairway (its rails don't come through): one tile wide along col, from the top platform down to
+    the floor by the door, every tile of it a deck ("|", the highest surface under it, as Black 2's rooms' _high_walk)."""
+    rows = [list(x) for x in r["art"]]
+    for y in range(top, bottom + 1):
+        if rows[y][col] == "c":
+            rows[y][col] = "."
+    r["art"] = ["".join(x) for x in rows]
+    return _high_walk(r, bottom)
+
+
+def _past_league():
+    out = {}
+    rooms = {}
+    for name, z, tid, col, sheet, intro, won in _PAST_E4:
+        flag = "w1_e4_" + name.lower()
+        r = room(z, {0: [{"text": name, "action": "EVENT", "_look": "sheet:" + sheet, "condition": ["not:" + flag], "event": {
+                              "lines": intro, "battle": _w1(tid, sprite=name.lower() + ".png", dialogue={"player_won": won}), "flag": flag}},
+                         _say(name + " ", "%s: You've beaten me. Go on: the statue in the plaza will carry you onward." % name,
+                              condition=[flag], _look="sheet:" + sheet)]},
+                 {}, (0, 0), stairs={137: ("v", "ROOM:plaza")})
+        tr = sorted(GEO[str(z)]["triggers"], key=lambda t: t["y"])
+        _climb(r, col, tr[0]["y"], tr[-1]["y"])
+        r["title"] = "%s's room" % name
+        rooms[name.lower()] = r
+    plaza = room(137, {}, {}, (31, 45), stairs={140: ("1", "ROOM:shauntal"), 141: ("g", "ROOM:grimsley"),
+                                                143: ("h", "ROOM:caitlin"), 142: ("i", "ROOM:marshal")})
+    plaza["title"] = "Pokémon League"
+    _put_char(plaza, 39, 33, ".")   # (as Black 2's: Caitlin's door a tile past the rail's end)
+    _put_char(plaza, 31, 44, "!")
+    plaza["signs"] = [["A statue of the Pokemon League."]]
+    plaza["sign_events"] = {"31,44": {"text": "Statue", "action": "EVENT", "event": {
+        "requires": _PAST_E4_FLAGS,
+        "fail": ["The plaque reads: 'Overcome the four Elite Four, and the way to the Champion will open.'"],
+        "lift": [["Down to the Champion", "chamber", 31, 84]], "ask": "THE STATUE"}}}
+    chamber = room(138, {}, {}, (0, 0), stairs={144: ("^", "ROOM:champion")})
+    chamber["title"] = "Pokémon League"
+    champ = room(144, {
+        1: _say("Alder", "Alder: I... I lost. I should have been able to show that boy the bond between me and my Pokemon...",
+                condition=["w1_castle_rose"]),
+        3: _say("Cheren", "Cheren: I'll look after Alder. You go on.", condition=["w1_castle_rose"])},
+        {}, (0, 0), stairs={138: ("v", "ROOM:chamber"), 139: ("^", "ROOM:stairway")})
+    champ["scenes"] = [{"trigger": "enter", "condition": ["not:w1_castle_rose"], "flag": "w1_castle_rose", "cast": [], "call": [
+        "In the Champion's room, Alder kneels beside his fallen Pokemon. Before him stands N, and the great black dragon Zekrom.",
+        "N: Alder has been defeated. I am the Champion now - and with Zekrom at my side, I will bring forth a world for Pokemon alone!",
+        "N: If you would stop me, you must become a hero too. Come - if your Light Stone answers you, the white dragon will awaken.",
+        "The ground shakes! A vast castle bursts up out of the earth, swallowing the League in its walls...",
+        "N: My castle. Come to the top, and we will settle this. Truth and ideals - and the future of Pokemon!",
+        "N leapt onto Zekrom's back and flew off into the castle.",
+        "Cheren: {player_name}! Are you all right? ...I'll look after Alder. You go on: the stairway behind the throne climbs to "
+        "the castle!"]}]
+    _r0 = champ["art"][0]   # (the file's door up to the stairway sits a tile west of the 3-wide hall it opens from)
+    champ["art"][0] = _r0[:14] + "c^^^" + _r0[18:]
+    champ["title"] = "Champion's room"
+    stair = room(139, {}, {}, (0, 0), stairs={144: ("v", "ROOM:champion")})
+    stair["barred"] = [{"tiles": [[d["x"], d["y"]] for d in GEO["139"]["doors"] if d["to"] == 264], "look": "unseen",
+                        "until": {"flag_condition": "w1_n_castle_open"},
+                        "lines": ["N's Castle looms above. Its great doors are shut fast... for now."]}]
+    stair["title"] = "Stairway to N's Castle"
+    rooms.update({"plaza": plaza, "chamber": chamber, "champion": champ, "stairway": stair,
+                  "center": room(146, {2: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
+                                       3: _say("Clerk", "Stock up! Past here there's no turning back till it's over.")},
+                                 {}, (18, 47))})
+    rooms["center"]["title"] = "Pokémon Center"
+    lg = town(136, {0: _say("Veteran at the door", "Beyond here is the Pokemon League. Only the strongest Trainers make it this far."),
+                    1: _say("Veteran by the steps", "The Elite Four wait inside, and after them the Champion. Good luck!")},
+              {}, {137: ("house", "plaza"), 146: ("center", "center"), 214: ("gate", None, "PAST_VICTORY_ROAD")}, rooms,
+              title="Pokémon League (two years ago)")
+    out["lg"] = lg
+    return out
+
+
+PAST_L = _past(_past_league)
+# (Victory Road two years ago: its summit door up to the League)
+_put_char(PAST_V["vr"], 31, 13, "^")
+PAST_V["vr"]["exits"]["^"] = "PAST_POKEMON_LEAGUE"
+
 # ======================================================================================================== batch 12b (11-25)
 # Black 2's north after the title (walkthrough part 19): Tubeline Bridge (254: from Route 9's gate 349 to Route 8's gate
 # 347), Route 8 (345: the rock giver, a Hip Wader), the Moor of Icirrus (346), Icirrus City (113: the old Gym 114, the
@@ -10518,4 +10623,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
