@@ -118,4 +118,26 @@ if not fails:
         check(len(D_) >= 25 and len(bld) >= 10 and near == len(bld),
               f"{nm} Boulevard's {len(D_)} doors placed from their rail positions; every building door beside open ground ({near}/{len(bld)})")
 
+    # -- live 3D (xexport3d, step 0d): Vaniville's blocks as a scene, X's own floor under every open tile
+    import tempfile as _tf
+    import contextlib as _cl, io as _io
+    _spec = _u.spec_from_file_location("xexport3d", os.path.join(_tools, "xexport3d.py"))
+    XX = _u.module_from_spec(_spec); _spec.loader.exec_module(XX)
+    with _tf.TemporaryDirectory() as _td, _cl.redirect_stdout(_io.StringIO()):
+        _p = XX.export(rom, "vaniville_check", 0, (11, 14, 13, 16), ring=1, out=_td)
+        import numpy as _np
+        _d = dict(_np.load(_p))   # (read whole and closed: Windows can't delete an open file)
+        _keys = [k for k in _d if k.startswith("v")]
+        _tris = sum(len(_d[k]) for k in _keys) // 3
+        _kinds = {int(_d["k" + k[1:]]) for k in _keys}
+        _key_left = sum(int(((_np.abs(_d["t" + k[1:]][..., :3].astype(int) - XX.KEY).max(-1) <= 24) & (_d["t" + k[1:]][..., 3] > 0)).sum()) for k in _keys)
+        _f = _d["bdhc"][..., 0].copy()
+    G0, have0 = KM.grid(rom, 0, (11, 14, 13, 16))
+    op0 = have0 & ((G0 & 0xFF) != 0x21)
+    check(len(_keys) >= 40 and _tris >= 20000 and {0, 1, 5} <= _kinds,
+          f"Vaniville's scene: X's models with their textures ({len(_keys)} textures, {_tris} triangles, kinds {sorted(_kinds)})")
+    check(_key_left == 0, f"X's magenta key colour is see-through in every texture ({_key_left} pixels left)")
+    check(int((op0 & _np.isfinite(_f)).sum()) == int(op0.sum()) > 600,
+          f"X's own floor height under every open tile of Vaniville ({int((op0 & _np.isfinite(_f)).sum())}/{int(op0.sum())})")
+
 print(f"##### {len(fails)} failures")
