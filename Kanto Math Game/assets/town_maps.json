@@ -351846,7 +351846,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_ace_trainer.png",
+        "sheet": "orre_trainer_chaser_m.png",
         "from": [
          5,
          3
@@ -357916,7 +357916,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_ace_trainer.png",
+        "sheet": "orre_trainer_cooltrainer_m.png",
         "from": [
          5,
          3
@@ -357948,7 +357948,7 @@
       ],
       "cast": [
        {
-        "sheet": "orre_trainer_ace_trainer.png",
+        "sheet": "orre_trainer_cipher_grunt.png",
         "from": [
          5,
          3

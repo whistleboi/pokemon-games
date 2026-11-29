@@ -146,4 +146,18 @@ btns = [i.get("text") for i in getattr(st, "placed", [])]
 check(type(st).__name__ == "DungeonState" and "SNAG AGAIN" in btns and "SNAG SHADOW POKEMON" not in btns,
       f"area cleared: SNAG AGAIN stands on the walked desert for another copy {btns}")
 
+# R5 11-29: a trainer wearing one of Orre's own made battle pictures (orre_xd_*) walks the maps in a sheet - by their name
+# or by that picture in trainers_ORRE - never as a flat copy of the battle picture (the 3D-model pictures had none at first)
+import json as _json
+import re as _re
+_ds = _json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))
+_tor = _ds.get("trainers_ORRE") or {}
+_bare = set()
+for _p in ("assets/orre_area_data.json", "dev/builders/data/orre_trainers.json"):
+    for _n, _sp in _re.findall(r'"name": "([^"]*)"[^{}]*?"sprite": "(orre_xd_[^"]+)"', open(_p, encoding="utf-8").read()):
+        if not (_tor.get(f"name:{_n}") or _tor.get(_sp)):
+            _bare.add((_n, _sp))
+check(not _bare, f"every trainer in a made battle picture has a walking sheet {sorted(_bare)[:6]}")
+check(all(os.path.exists(f"assets/dungeon/characters/{v}") for k, v in _tor.items() if k.startswith("orre_xd_")), "and each sheet is there")
+
 print(f"##### {fails} failures")
