@@ -1496984,7 +1496984,7 @@
    "cccccccccc....................NN.N.........X....c.......cccccccc",
    "ccccccccccccccccccc....X........................c....ccc.ccccccc",
    "ccccccccccccccccccc......................................>cccccc",
-   "ccccccccccccccccccc......................................>cccccc",
+   "ccccccccccccccccccc....................................N.>cccccc",
    "ccccccccccccccccccc......................................>cccccc",
    "ccccccccccccccN...ccccccccccccccccccccccccccccccc........ccccccc",
    "cccccccccccccc..........................................cccccccc",
@@ -1499318,6 +1499318,190 @@
     },
     "_look": "sheet:w1_c14.png"
    },
+   [
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "past_badge_bolt",
+      "not:w1_r5_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}! I got the Bolt Badge too. I've been thinking about what it means to be strong... Battle me and help me find out!"
+      ],
+      "flag": "w1_r5_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "499": "SITRUS_BERRY",
+        "511": "MIRACLE_SEED"
+       },
+       "levels": [
+        24,
+        24,
+        24,
+        26
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        510,
+        511,
+        520,
+        499
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...Still not enough. Being the Champion - is that really what I want?"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "past_badge_bolt",
+      "not:w1_r5_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}! I got the Bolt Badge too. I've been thinking about what it means to be strong... Battle me and help me find out!"
+      ],
+      "flag": "w1_r5_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "502": "SITRUS_BERRY",
+        "513": "CHARCOAL"
+       },
+       "levels": [
+        24,
+        24,
+        24,
+        26
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        510,
+        513,
+        520,
+        502
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...Still not enough. Being the Champion - is that really what I want?"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "past_badge_bolt",
+      "not:w1_r5_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}! I got the Bolt Badge too. I've been thinking about what it means to be strong... Battle me and help me find out!"
+      ],
+      "flag": "w1_r5_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "496": "SITRUS_BERRY",
+        "515": "MYSTIC_WATER"
+       },
+       "levels": [
+        24,
+        24,
+        24,
+        26
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        510,
+        515,
+        520,
+        496
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...Still not enough. Being the Champion - is that really what I want?"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "past_badge_bolt",
+      "not:w1_r5_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}! I got the Bolt Badge too. I've been thinking about what it means to be strong... Battle me and help me find out!"
+      ],
+      "flag": "w1_r5_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "499": "SITRUS_BERRY",
+        "511": "MIRACLE_SEED"
+       },
+       "levels": [
+        24,
+        24,
+        24,
+        26
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        510,
+        511,
+        520,
+        499
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...Still not enough. Being the Champion - is that really what I want?"
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Poke Ball by the trees",
     "action": "EVENT",
@@ -1524745,7 +1524929,7 @@
    "cc.cccccc......ccccc...cccccccccccccccccccccccccc.........cccccocccccccccccccccccccccccccccccccc",
    "<..............ccccc...cccccccccccccccccccccccccc.........cccccocccccccccccccccccccccccccccccccc",
    "<........................................................ccccccccccccccccccccccccccccccccccccccc",
-   "<........................................................coooocccccccccccccccccccccccccccccccccc",
+   "<..N.....................................................coooocccccccccccccccccccccccccccccccccc",
    "<........................................................coccccccccccccccccccccccccccccccccccccc",
    "<.........ccccccc.......ccccccc..........................coccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1531216,6 +1531400,174 @@
     },
     "_look": "sheet:w1_c64.png"
    },
+   [
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "past_badge_quake",
+      "not:w1_drift_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! You got your fifth Badge?! Amazing... W-wait! Battle me before you go!"
+      ],
+      "flag": "w1_drift_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        26,
+        26,
+        26,
+        28
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        507,
+        513,
+        518,
+        502
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: You're so strong... I want to be strong like that, in my own way."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "past_badge_quake",
+      "not:w1_drift_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! You got your fifth Badge?! Amazing... W-wait! Battle me before you go!"
+      ],
+      "flag": "w1_drift_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        26,
+        26,
+        26,
+        28
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        507,
+        515,
+        518,
+        496
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: You're so strong... I want to be strong like that, in my own way."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "past_badge_quake",
+      "not:w1_drift_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! You got your fifth Badge?! Amazing... W-wait! Battle me before you go!"
+      ],
+      "flag": "w1_drift_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        26,
+        26,
+        26,
+        28
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        507,
+        511,
+        518,
+        499
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: You're so strong... I want to be strong like that, in my own way."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "past_badge_quake",
+      "not:w1_drift_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! You got your fifth Badge?! Amazing... W-wait! Battle me before you go!"
+      ],
+      "flag": "w1_drift_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        26,
+        26,
+        26,
+        28
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        507,
+        513,
+        518,
+        502
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: You're so strong... I want to be strong like that, in my own way."
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Boy by the harbour",
     "action": "EVENT",
@@ -1547967,7 +1548319,7 @@
    "cccccc.......ccccccc.....cccccccccccccccccccccccccccccccccc..........cccccccccccc",
    "cccccc....ccccccccccccc..cccccccccccccccccccccccccccccccccc........X.cccccccccccc",
    "cccccc....ccccccccccccc..cccccccccccccccccccccccccc......cccccccc....cccccccccccc",
-   "cccccc....ccccccccccccc..cccccccccccccccccccccccccc......ccccccc<....cccccccccccc",
+   "cccccc.N..ccccccccccccc..cccccccccccccccccccccccccc......ccccccc<....cccccccccccc",
    "cccc..........ccccccccc..ccccccccccccccccccccccccN...ccc.cccccccc....cccccccccccc",
    "cccc..........ccccccccc..ccccccccccccccccccccccccccccccc.............cccccccccccc",
    "cccc..........cccccccc...ccccccccccccccccccccccccccccccc..........ccccccccccccccc",
@@ -1553430,6 +1553782,170 @@
      ]
     }
    },
+   [
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "not:w1_chargestone_n"
+     ],
+     "event": {
+      "lines": [
+       "N: You came. I want to find out what kind of dream you have... and I'll do it by battling you!"
+      ],
+      "flag": "w1_chargestone_n",
+      "battle": {
+       "class": "TEAM_PLASMA",
+       "levels": [
+        28,
+        28,
+        28,
+        28
+       ],
+       "name": "N",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "n.png",
+       "team": [
+        525,
+        597,
+        595,
+        599
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...Your Pokemon say they want to be with you. I don't understand. I need to know more... I'll be waiting, with the legendary Pokemon."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "not:w1_chargestone_n"
+     ],
+     "event": {
+      "lines": [
+       "N: You came. I want to find out what kind of dream you have... and I'll do it by battling you!"
+      ],
+      "flag": "w1_chargestone_n",
+      "battle": {
+       "class": "TEAM_PLASMA",
+       "levels": [
+        28,
+        28,
+        28,
+        28
+       ],
+       "name": "N",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "n.png",
+       "team": [
+        525,
+        597,
+        595,
+        599
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...Your Pokemon say they want to be with you. I don't understand. I need to know more... I'll be waiting, with the legendary Pokemon."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "not:w1_chargestone_n"
+     ],
+     "event": {
+      "lines": [
+       "N: You came. I want to find out what kind of dream you have... and I'll do it by battling you!"
+      ],
+      "flag": "w1_chargestone_n",
+      "battle": {
+       "class": "TEAM_PLASMA",
+       "levels": [
+        28,
+        28,
+        28,
+        28
+       ],
+       "name": "N",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "n.png",
+       "team": [
+        525,
+        597,
+        595,
+        599
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...Your Pokemon say they want to be with you. I don't understand. I need to know more... I'll be waiting, with the legendary Pokemon."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "not:w1_chargestone_n"
+     ],
+     "event": {
+      "lines": [
+       "N: You came. I want to find out what kind of dream you have... and I'll do it by battling you!"
+      ],
+      "flag": "w1_chargestone_n",
+      "battle": {
+       "class": "TEAM_PLASMA",
+       "levels": [
+        28,
+        28,
+        28,
+        28
+       ],
+       "name": "N",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "n.png",
+       "team": [
+        525,
+        597,
+        595,
+        599
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...Your Pokemon say they want to be with you. I don't understand. I need to know more... I'll be waiting, with the legendary Pokemon."
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Poke Ball in the south-east",
     "action": "EVENT",
@@ -1578768,7 +1579284,7 @@
    "cccccccccccc............cccccccc",
    "cccccccccc..............cccccccc",
    "cccccccccc..............cccccccc",
-   "cccccccccc..............cccccccc",
+   "cccccccccc......N.......cccccccc",
    "cccccccccc............cccccccccc",
    "cccccccccc............cccccccccc",
    "cccccccccc..........cccccccccccc",
@@ -1579920,7 +1580436,199 @@
      "not:past_badge_jet"
     ],
     "_look": "sheet:w1_c67.png"
-   }
+   },
+   [
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "past_badge_jet",
+      "not:w1_tm_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We both have the Jet Badge now. I've decided - I'll become the Champion. Battle me!"
+      ],
+      "flag": "w1_tm_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "499": "LEFTOVERS",
+        "510": "SITRUS_BERRY",
+        "512": "MIRACLE_SEED",
+        "521": "SCOPE_LENS"
+       },
+       "levels": [
+        33,
+        33,
+        33,
+        35
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        521,
+        510,
+        512,
+        499
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I see. I have to find my own reason to be strong."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "past_badge_jet",
+      "not:w1_tm_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We both have the Jet Badge now. I've decided - I'll become the Champion. Battle me!"
+      ],
+      "flag": "w1_tm_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "502": "LEFTOVERS",
+        "510": "SITRUS_BERRY",
+        "514": "CHARCOAL",
+        "521": "SCOPE_LENS"
+       },
+       "levels": [
+        33,
+        33,
+        33,
+        35
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        521,
+        510,
+        514,
+        502
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I see. I have to find my own reason to be strong."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "past_badge_jet",
+      "not:w1_tm_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We both have the Jet Badge now. I've decided - I'll become the Champion. Battle me!"
+      ],
+      "flag": "w1_tm_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "496": "LEFTOVERS",
+        "510": "SITRUS_BERRY",
+        "516": "MYSTIC_WATER",
+        "521": "SCOPE_LENS"
+       },
+       "levels": [
+        33,
+        33,
+        33,
+        35
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        521,
+        510,
+        516,
+        496
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I see. I have to find my own reason to be strong."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "past_badge_jet",
+      "not:w1_tm_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We both have the Jet Badge now. I've decided - I'll become the Champion. Battle me!"
+      ],
+      "flag": "w1_tm_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "499": "LEFTOVERS",
+        "510": "SITRUS_BERRY",
+        "512": "MIRACLE_SEED",
+        "521": "SCOPE_LENS"
+       },
+       "levels": [
+        33,
+        33,
+        33,
+        35
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        521,
+        510,
+        512,
+        499
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I see. I have to find my own reason to be strong."
+        ]
+       }
+      }
+     }
+    }
+   ]
   ],
   "trainer_spots": [
    "Hiker Terrell"
@@ -1626513,7 +1627221,7 @@
    "cccccc.ooooooooo.cc...........cc..ooooooo..cc..cc.......cccccccc",
    "ccccccNooooooooo.cccccc.....cc...ccoooooc..cc..cc.......cccccccc",
    "cccccc.ooooooooo.cccccc.....cc...cc.....................cccccccc",
-   "cccccc.coooooooc.cccc..............................ccc..cccccccc",
+   "cccccc.coooooooc.cccc..........N...................ccc..cccccccc",
    "cccccc.........c.cccc...............................cc..cccccccc",
    "cccccccccccc....cc..cccc............................cccccccccccc",
    "cccccccccccccc......cccc...ccvvcc...................cccccccccccc",
@@ -1630847,6 +1631555,178 @@
     },
     "_look": "sheet:w1_item_ball.png"
    },
+   [
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "past_badge_freeze",
+      "not:past_badge_legend",
+      "not:w1_moor_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! I've gotten so much stronger. Battle me, please!"
+      ],
+      "flag": "w1_moor_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        38,
+        38,
+        38,
+        40
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        508,
+        514,
+        518,
+        503
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: You're the best, {player_name}! I've decided - I'll keep going, my own way!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "past_badge_freeze",
+      "not:past_badge_legend",
+      "not:w1_moor_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! I've gotten so much stronger. Battle me, please!"
+      ],
+      "flag": "w1_moor_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        38,
+        38,
+        38,
+        40
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        508,
+        516,
+        518,
+        497
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: You're the best, {player_name}! I've decided - I'll keep going, my own way!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "past_badge_freeze",
+      "not:past_badge_legend",
+      "not:w1_moor_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! I've gotten so much stronger. Battle me, please!"
+      ],
+      "flag": "w1_moor_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        38,
+        38,
+        38,
+        40
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        508,
+        512,
+        518,
+        500
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: You're the best, {player_name}! I've decided - I'll keep going, my own way!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "past_badge_freeze",
+      "not:past_badge_legend",
+      "not:w1_moor_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! I've gotten so much stronger. Battle me, please!"
+      ],
+      "flag": "w1_moor_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        38,
+        38,
+        38,
+        40
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        508,
+        514,
+        518,
+        503
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: You're the best, {player_name}! I've decided - I'll keep going, my own way!"
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Poke Ball in the south",
     "action": "EVENT",

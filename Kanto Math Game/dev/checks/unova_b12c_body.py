@@ -687,6 +687,22 @@ story_fight("PAST_UNOVA_ROUTE_4", (46, 105), None, "Cheren", [(519, 20), (510, 2
 story_fight("PAST_NIMBASA_CITY", (26, 14), "park", "N", [(551, 22), (554, 22), (559, 22), (561, 22)], "w1_nim_n",
             "Nimbasa's amusement park: N after the Ferris wheel")
 
+print("41c) ...Route 5 to the Moor of Icirrus (part 26)")
+flags["past_badge_bolt"] = True
+story_fight("PAST_UNOVA_ROUTE_5", (54, 22), None, "Cheren", [(510, 24), (511, 24), (520, 24), (499, 26)], "w1_r5_cheren",
+            "Route 5: Cheren with the Bolt Badge")
+flags["past_badge_quake"] = True
+story_fight("PAST_DRIFTVEIL_CITY", (4, 21), None, "Bianca", [(507, 26), (513, 26), (518, 26), (502, 28)], "w1_drift_bianca",
+            "Driftveil: Bianca on the way out to Route 6")
+story_fight("PAST_CHARGESTONE_CAVE", (7, 51), None, "N", [(525, 28), (597, 28), (595, 28), (599, 28)], "w1_chargestone_n",
+            "Chargestone Cave: N at the last tunnel")
+flags["past_badge_jet"] = True
+story_fight("PAST_TWIST_MOUNTAIN_ENTRANCE", (16, 24), None, "Cheren", [(521, 33), (510, 33), (512, 33), (499, 35)], "w1_tm_cheren",
+            "outside Twist Mountain: Cheren with the Jet Badge")
+flags["past_badge_freeze"] = True; flags.pop("past_badge_legend", None)
+story_fight("PAST_MOOR_OF_ICIRRUS", (31, 47), None, "Bianca", [(508, 38), (514, 38), (518, 38), (503, 40)], "w1_moor_bianca",
+            "the Moor of Icirrus: Bianca with the Freeze Badge")
+
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
       if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]

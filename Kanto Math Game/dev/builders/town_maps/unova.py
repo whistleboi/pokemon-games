@@ -9425,7 +9425,12 @@ def _past_drift():
         {}, exits={"<": ("PAST_DRIFTVEIL_DRAWBRIDGE", [(9, y) for y in range(15, 18)]), ">": ("PAST_NIMBASA_CITY", [(57, y) for y in range(21, 24)])},
         trainers={0: "Dancer Brian", 1: "Harlequin Paul", 5: "Baker Jenn", 6: "Backpacker Michael", 7: "Artist Horton",
                   9: "Backpacker Lois"},
-        rooms={"trailer": room(330, {}, {}, (45, 18))}, inside={"45,18": "trailer"}, title="Route 5 (two years ago)")
+        rooms={"trailer": room(330, {}, {}, (45, 18))}, inside={"45,18": "trailer"}, title="Route 5 (two years ago)",
+        extra_people=[(55, 22, _story_battle(   # (part 26: BW's Cheren as you leave Nimbasa - White's n10, 58,22, is wall on its grid)
+            "Cheren", (90, 91, 92), "w1_r5_cheren",
+            ["Cheren: {player_name}! I got the Bolt Badge too. I've been thinking about what it means to be strong... "
+             "Battle me and help me find out!"],
+            ["Cheren: ...Still not enough. Being the Champion - is that really what I want?"], cond=["past_badge_bolt"]))])
     _doors(r5, r5["inside"])
     r5["rooms"]["trailer"]["title"] = "Trailer"
     r5["gated_exits"] = {"PAST_DRIFTVEIL_DRAWBRIDGE": ["past_badge_bolt"]}   # (BW: the bridge comes down once Elesa's beaten)
@@ -9496,7 +9501,12 @@ def _past_drift():
                  {}, {98: ("house", "gym"), 99: ("center", "center"), 100: ("house", "house_a"), 101: ("house", "house_b"),
                       102: ("house", "house_c"), 103: ("house", "house_d"), 104: ("house", "house_n"), 105: ("house", "market"),
                       106: ("house", "house_w"), 253: ("gate", None, "PAST_DRIFTVEIL_DRAWBRIDGE")},
-                 rooms, title="Driftveil City (two years ago)")
+                 rooms, title="Driftveil City (two years ago)",
+                 extra_people=[(3, 21, _story_battle(   # (part 26: BW's Bianca stops you on the way out to Route 6)
+                     "Bianca", (491, 492, 493), "w1_drift_bianca",
+                     ["Bianca: {player_name}! You got your fifth Badge?! Amazing... W-wait! Battle me before you go!"],
+                     ["Bianca: You're so strong... I want to be strong like that, in my own way."],
+                     cond=["past_badge_quake"]))])
     _wall(drift, 64, 0, 95, 31)
     for r, t in (("center", "Pokémon Center"), ("house_a", "House"), ("house_b", "House"), ("house_c", "House"),
                  ("house_d", "House"), ("house_n", "House"), ("market", "Driftveil Market"), ("house_w", "House")):
@@ -9615,6 +9625,10 @@ def _past_storm():
     ce["edge_to"] = {"%d,31" % x: [x, 1] for x in (6, 7, 8, 16, 17, 18)}
     out["ce"] = ce
     c1 = route(195, {
+        4: _story_battle("N", 218, "w1_chargestone_n",   # (part 26: BW's N at the end of the last tunnel - White's n4)
+                         ["N: You came. I want to find out what kind of dream you have... and I'll do it by battling you!"],
+                         ["N: ...Your Pokemon say they want to be with you. I don't understand. I need to know more... "
+                          "I'll be waiting, with the legendary Pokemon."]),
         1: _gift("Professor Juniper", ["Professor Juniper: {player_name}! I'm here researching Klink. Oh! Take this, for your "
                                        "Pokedex!", "{player_name} received a Lucky Egg!",
                                        "Professor Juniper: A Pokemon holding a Lucky Egg gets more Exp. Points in battle!"],
@@ -9876,7 +9890,12 @@ def _past_peaks():
     out["ct5"] = roof
 
     # Twist Mountain
-    mouth = route(198, {3: _say("Worker at the mouth", "You are {player_name}, aren't you? Clay told me about you. To go inside "
+    mouth = route(198, {2: _story_battle(   # (part 26: BW's Cheren at the steps up to Twist Mountain - White's n2)
+                            "Cheren", (539, 540, 541), "w1_tm_cheren",
+                            ["Cheren: {player_name}. We both have the Jet Badge now. I've decided - I'll become the Champion. "
+                             "Battle me!"],
+                            ["Cheren: ...I see. I have to find my own reason to be strong."], cond=["past_badge_jet"]),
+                        3: _say("Worker at the mouth", "You are {player_name}, aren't you? Clay told me about you. To go inside "
                                 "Twist Mountain, you need to have a Gym Badge from the Mistralton Gym! The wild Pokemon here are "
                                 "tougher.", condition=["not:past_badge_jet"])},
                   {}, exits={"v": ("PAST_UNOVA_ROUTE_7", [(x, 31) for x in range(12, 20)]), "^": ("PAST_TWIST_MOUNTAIN", [(12, 10)])},
@@ -10123,7 +10142,12 @@ def _past_dragon():
         {}, exits={"v": ("PAST_UNOVA_ROUTE_8", [(29, 49), (30, 49)])},
         trainers={6: "Fisherman Damon", 7: "Pokemon Ranger Harry", 8: "Parasol Lady Mariah", 9: "Pokemon Ranger Chloris"},
         hidden={"17,51": "MAX_ETHER", "42,40": "NUGGET", "38,28": "BIG_MUSHROOM", "20,12": "REVIVE"},
-        title="Moor of Icirrus (two years ago)")
+        title="Moor of Icirrus (two years ago)",
+        extra_people=[(31, 46, _story_battle(   # (part 26: BW's Bianca on the Moor, after the Freeze Badge)
+            "Bianca", (494, 495, 496), "w1_moor_bianca",
+            ["Bianca: {player_name}! I've gotten so much stronger. Battle me, please!"],
+            ["Bianca: You're the best, {player_name}! I've decided - I'll keep going, my own way!"],
+            cond=["past_badge_freeze", "not:past_badge_legend"]))])
     moor["split"] = True
     moor["edge_to"] = {"29,49": [41, 6], "30,49": [42, 6]}
     out["moor"] = moor
