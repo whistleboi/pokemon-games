@@ -466,6 +466,12 @@ def _run_story_event(state, key, check, show):
         for c in ev.get("clear") or []:
             story.story_flags.pop(c, None)
         to = ev.get("travel")
+        if ev.get("flag"):   # (11-26, Unova two years ago: the travel after it swaps the map before a scene's own flag is set -
+            story.story_flags[ev["flag"]] = True   #  so the event sets it: past_hall_of_fame, the Journal's w1_m14)
+        if to and ev.get("land"):   # ([room or None, x, y]: home into a room, as the plain travel event's "land": Nuvema's lab)
+            _room, _lx, _ly = ev["land"]
+            game.walk_town_pos = (to, (int(_lx), int(_ly)), (0, -1))
+            game.walk_town_room = (to, _room) if _room else None
         after = list(lines or [])
         game.change_state(HallOfFameState(game, story.get_current_region(),
                                           lambda said: game.change_state(AreaTransitionState(game, to, initial_message=said + after))
