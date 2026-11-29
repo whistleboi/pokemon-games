@@ -2,6 +2,19 @@
   "UNOVA_OLD_ROD_POOL_PERCENTAGES": {"550": 40, "118": 30, "129": 30},
   "UNOVA_GOOD_ROD_POOL_PERCENTAGES": {"550": 35, "118": 25, "592": 25, "339": 15},
   "UNOVA_SUPER_ROD_POOL_PERCENTAGES": {"550": 25, "592": 25, "594": 15, "119": 15, "223": 10, "90": 10},
+  "PAST_VICTORY_ROAD_PERCENTAGES": {
+    "631": 45,
+    "627": 35,
+    "619": 15,
+    "611": 5
+  },
+  "PAST_UNOVA_ROUTE_10_PERCENTAGES": {
+    "507": 30,
+    "627": 30,
+    "626": 20,
+    "590": 10,
+    "538": 10
+  },
   "PAST_UNOVA_ROUTE_9_PERCENTAGES": {
     "578": 30,
     "572": 20,
@@ -23658,6 +23671,562 @@
       }
     },
     "PAST_OPELUCID_CITY": {"area_type": "town", "route_name": "Opelucid City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [], "explore_options": []},
+    "PAST_UNOVA_ROUTE_10": {
+      "area_type": "wild_route",
+      "route_name": "Route 10 (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_UNOVA_ROUTE_10_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Battle Girl Amy",
+          "class": "BATTLE_GIRL",
+          "sprite": "b2_battle_girl.png",
+          "team": [
+            560,
+            619
+          ],
+          "levels": [
+            39,
+            39
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 158
+        },
+        {
+          "name": "Black Belt Corey",
+          "class": "BLACK_BELT",
+          "sprite": "b2_black_belt.png",
+          "team": [
+            539
+          ],
+          "levels": [
+            40
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 109
+        },
+        {
+          "name": "Hiker Bret",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
+          "team": [
+            533,
+            525
+          ],
+          "levels": [
+            38,
+            38
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 193
+        },
+        {
+          "name": "Ace Trainer Johan",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            611,
+            603,
+            617
+          ],
+          "levels": [
+            39,
+            39,
+            39
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 103
+        },
+        {
+          "name": "Ace Trainer Cheyenne",
+          "class": "ACE_TRAINER",
+          "sprite": "ace_trainer.png",
+          "team": [
+            586,
+            593
+          ],
+          "levels": [
+            40,
+            40
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 99
+        },
+        {
+          "name": "Veteran Chester",
+          "class": "VETERAN",
+          "sprite": "b2_veteran.png",
+          "team": [
+            614,
+            537,
+            589
+          ],
+          "levels": [
+            39,
+            39,
+            40
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 178,
+          "movesets": {
+            "614": [
+              "ICICLE-CRASH",
+              "SLASH",
+              "BRINE",
+              "ROCK-SLIDE"
+            ],
+            "537": [
+              "MUDDY-WATER",
+              "EARTHQUAKE",
+              "VENOSHOCK",
+              "BRICK-BREAK"
+            ],
+            "589": [
+              "IRON-HEAD",
+              "SLASH",
+              "X-SCISSOR",
+              "AERIAL-ACE"
+            ]
+          }
+        },
+        {
+          "name": "Veteran Karla",
+          "class": "VETERAN",
+          "sprite": "b2_veteran.png",
+          "team": [
+            556,
+            594,
+            615
+          ],
+          "levels": [
+            39,
+            39,
+            40
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 179,
+          "movesets": {
+            "556": [
+              "PETAL-DANCE",
+              "AERIAL-ACE",
+              "RETURN",
+              "TOXIC"
+            ],
+            "594": [
+              "DIVE",
+              "AQUA-RING",
+              "PSYCHIC",
+              "SHADOW-BALL"
+            ],
+            "615": [
+              "ICE-BEAM",
+              "FLASH-CANNON",
+              "ICE-SHARD",
+              "HYPER-BEAM"
+            ]
+          }
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              507,
+              0,
+              20,
+              33,
+              33
+            ],
+            [
+              627,
+              0,
+              20,
+              34,
+              34
+            ],
+            [
+              507,
+              0,
+              10,
+              34,
+              34
+            ],
+            [
+              627,
+              0,
+              10,
+              36,
+              36
+            ],
+            [
+              626,
+              0,
+              10,
+              34,
+              34
+            ],
+            [
+              626,
+              0,
+              10,
+              35,
+              35
+            ],
+            [
+              590,
+              0,
+              5,
+              34,
+              34
+            ],
+            [
+              538,
+              0,
+              5,
+              33,
+              33
+            ],
+            [
+              590,
+              0,
+              4,
+              34,
+              34
+            ],
+            [
+              538,
+              0,
+              4,
+              36,
+              36
+            ],
+            [
+              590,
+              0,
+              1,
+              35,
+              35
+            ],
+            [
+              538,
+              0,
+              1,
+              36,
+              36
+            ]
+          ],
+          "dark": [
+            [
+              507,
+              0,
+              20,
+              38,
+              38
+            ],
+            [
+              627,
+              0,
+              20,
+              39,
+              39
+            ],
+            [
+              507,
+              0,
+              10,
+              39,
+              39
+            ],
+            [
+              627,
+              0,
+              10,
+              41,
+              41
+            ],
+            [
+              626,
+              0,
+              10,
+              39,
+              39
+            ],
+            [
+              626,
+              0,
+              10,
+              40,
+              40
+            ],
+            [
+              591,
+              0,
+              5,
+              39,
+              39
+            ],
+            [
+              538,
+              0,
+              5,
+              38,
+              38
+            ],
+            [
+              591,
+              0,
+              4,
+              39,
+              39
+            ],
+            [
+              538,
+              0,
+              4,
+              41,
+              41
+            ],
+            [
+              591,
+              0,
+              1,
+              40,
+              40
+            ],
+            [
+              538,
+              0,
+              1,
+              41,
+              41
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              33,
+              33
+            ],
+            [
+              531,
+              0,
+              20,
+              33,
+              33
+            ],
+            [
+              587,
+              0,
+              10,
+              34,
+              34
+            ],
+            [
+              531,
+              0,
+              10,
+              34,
+              34
+            ],
+            [
+              531,
+              0,
+              10,
+              35,
+              35
+            ],
+            [
+              531,
+              0,
+              10,
+              36,
+              36
+            ],
+            [
+              531,
+              0,
+              5,
+              36,
+              36
+            ],
+            [
+              531,
+              0,
+              5,
+              36,
+              36
+            ],
+            [
+              508,
+              0,
+              4,
+              36,
+              36
+            ],
+            [
+              539,
+              0,
+              4,
+              36,
+              36
+            ],
+            [
+              508,
+              0,
+              1,
+              36,
+              36
+            ],
+            [
+              539,
+              0,
+              1,
+              36,
+              36
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          33,
+          36
+        ]
+      }
+    },
+    "PAST_VICTORY_ROAD": {
+      "area_type": "dungeon",
+      "route_name": "Victory Road (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "cave",
+      "wild_pool_percentages": "PAST_VICTORY_ROAD_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [],
+      "route_menu": [],
+      "backgrounds": {
+        "main": "twist_mountain.png",
+        "battle": "battle_twist_mountain.png"
+      },
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              627,
+              0,
+              20,
+              38,
+              38
+            ],
+            [
+              631,
+              0,
+              20,
+              37,
+              37
+            ],
+            [
+              627,
+              0,
+              10,
+              40,
+              40
+            ],
+            [
+              631,
+              0,
+              10,
+              38,
+              38
+            ],
+            [
+              619,
+              0,
+              10,
+              38,
+              38
+            ],
+            [
+              631,
+              0,
+              10,
+              39,
+              39
+            ],
+            [
+              619,
+              0,
+              5,
+              40,
+              40
+            ],
+            [
+              611,
+              0,
+              5,
+              40,
+              40
+            ],
+            [
+              627,
+              0,
+              4,
+              37,
+              37
+            ],
+            [
+              631,
+              0,
+              4,
+              40,
+              40
+            ],
+            [
+              627,
+              0,
+              1,
+              39,
+              39
+            ],
+            [
+              631,
+              0,
+              1,
+              40,
+              40
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          37,
+          40
+        ]
+      }
+    },
     "CASTELIA_CITY": {
       "area_type": "town",
       "route_name": "Castelia City",
