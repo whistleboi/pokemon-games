@@ -361797,11 +361797,11 @@
      "ccc........c.ccc",
      "c.............cc",
      "cc.............c",
-     "cc.............c",
-     "ccN....c..N....c",
-     "cc............cc",
+     "cc.....N.......c",
+     "ccN....c.......c",
+     "cc.N..........cc",
      "ccc..N..N.....cc",
-     "ccc....N..N..ccc",
+     "ccc....N.....ccc",
      "ccc........ccccc",
      "ccc.cc...ccccccc",
      "cccccc...cc.cccc",
@@ -361818,6 +361818,7 @@
     "links": {},
     "parts": true,
     "people": [
+     "MIROR B. AT THE CAVE",
      "CIPHER STRAGGLER",
      "WANDERER MIROR B.",
      "SNAG SHADOW POKEMON",
@@ -361830,8 +361831,7 @@
        "snack_tray": true,
        "lines": []
       }
-     },
-     "MIROR B. AT THE CAVE"
+     }
     ],
     "trainer_spots": [],
     "roofs": {
@@ -361845,6 +361845,20 @@
      "_signs_in_picture": true,
      "_buildings_in_picture": true
     },
+    "overheads": [
+     {
+      "kind": "picture",
+      "f": "orre_top/cave_poke_spot_1.png",
+      "at": [
+       5,
+       4
+      ],
+      "size": [
+       16,
+       20
+      ]
+     }
+    ],
     "scenes": [
      {
       "trigger": "enter",
@@ -372649,10 +372663,10 @@
     "art": [
      "cccccccccccccccccccc",
      "cccccccccccccccccccc",
-     "c......cccccc.N....c",
-     "c.....NccccXc......c",
+     "c......cccccc......c",
+     "c...N.NccccXc.cc...c",
      "c..................c",
-     "c1....N.....N......c",
+     "c1.........N....N..c",
      "cccccccccccccccccccc"
     ],
     "exits": {},
@@ -372665,10 +372679,10 @@
     },
     "parts": true,
     "people": [
-     "BONSLY'S GRANDFATHER",
-     "BATTLE CIPHER CMDR EXOL",
      "BONSLY'S GIRL",
-     "NETT"
+     "BATTLE CIPHER CMDR EXOL",
+     "NETT",
+     "BONSLY'S GRANDFATHER"
     ],
     "trainer_spots": [
      "Cipher Peon Edlos"
@@ -373153,19 +373167,19 @@
      "..........................",
      "..........................",
      "..........................",
-     ".......cccccccccccc.......",
+     "........................c.",
+     ".............cccc.........",
+     "..........cccccccc...c....",
+     "...c......ccccccc..cccc...",
+     "...c......ccccccc..cccc...",
+     "..........c1ccccc..cccc...",
+     "............NcNcc..cccc...",
      "..........................",
-     "..........ccccccc.........",
-     "..........ccccccc.........",
-     ".......c..c.ccccc.........",
-     "..........c1ccccc.........",
-     "............N.N...........",
-     "..........................",
-     "..........................",
-     "..........................",
-     "..........................",
-     "..........................",
-     "..........................",
+     "...c.............c.cccccc.",
+     "........c...........cc.cc.",
+     "........c.................",
+     "cccccccccc....cccccccccccc",
+     "cccccccccc....cccccccccccc",
      "..........................",
      ".............v............"
     ],
