@@ -199,6 +199,7 @@ orre_b8b               orre     story,batch
 orre_b8c               orre     story,batch
 orre_b8d               orre     story,batch
 orre_gates             orre     story,gates
+orre_floors            orre     maps,walk
 orre_maps              orre     maps
 orre_pilot             orre     story,batch
 orre_playthrough       orre     long,playthrough

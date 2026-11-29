@@ -373280,7 +373280,7 @@
      "c1..ccccccccccc...ccccccccc",
      "c...cccc1..cccc...ccccccccc",
      "c..1cccc.N.cccc1.1cccc..1cc",
-     "cccccccc..1ccccccccccc.N.cc",
+     "cccccccc1.1ccccccccccc.N.cc",
      "cccccccccccccccccccccc1..cc",
      "ccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccc",
@@ -373290,7 +373290,7 @@
      "cc1..ccccc...ccccc..1cccccc",
      "cccccccccc..1cccccccccc1..c",
      "ccccccccccccccccccccccc.N.c",
-     "cccccccccccccccccccccccN..c",
+     "cccccccccccccccccccccccN.1c",
      "ccccccccccccccccccccccccccc"
     ],
     "exits": {},
@@ -373354,6 +373354,16 @@
       2,
       24,
       4
+     ],
+     "25,15": [
+      2,
+      8,
+      5
+     ],
+     "8,5": [
+      2,
+      25,
+      15
      ],
      "1,2": [
       1,
