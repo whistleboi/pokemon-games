@@ -201,6 +201,7 @@ orre_b8d               orre     story,batch
 orre_maps              orre     maps
 orre_pilot             orre     story,batch
 orre_playthrough       orre     long,playthrough
+orre_r6                orre     story,league
 orre_recheck           orre     oneoff
 orre_shadows           orre     forms
 orre_shadow_parity     orre     forms
