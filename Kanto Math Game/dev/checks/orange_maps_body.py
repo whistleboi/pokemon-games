@@ -151,11 +151,63 @@ if "VALENCIA_ISLAND" in BUILT:
     _forms = [s for s in g.loader.area_data.get("ORANGE_VALENCIA_PARK_PERCENTAGES", {}) if int(s) >= 9500]
     check(len(_forms) == 12, f"each Valencia line's lowest stage and the Nidoran middle stages as extras in Valencia Park (Jordan 11-24: 12 of 17; {len(_forms)})")
     check(not any("CROSS" in json.dumps(v) for k, v in _area.items() if k in BUILT), "no rival Cross in the built areas")
+print("2b) Valencia's opening scene, walked into from the airport (Jordan 11-29: it felt like a freeze)")
+if "VALENCIA_ISLAND" in BUILT:
+    from collections import deque as _dq
+    _had, _quick = dict(story.story_flags), getattr(g, "quick_scenes", False)
+    g.quick_scenes = False   # (played at a player's pace: the checks' fast-forward skips the call)
+    story.story_flags["orange_ivy_met"] = True   # (held back while the map opens: Route 49's way in is inside the scene's zone)
+    _t = open_map("VALENCIA_ISLAND", "ORANGE_ROUTE_49")
+    _t.player = (27, 39); _t.anim = 0
+    story.story_flags.pop("orange_ivy_met", None)   # (now, from the airport's path below it, walk up into the town)
+    _mus = lambda: os.path.basename(str(getattr(getattr(g, "music", None), "path", "") or ""))
+    _t.step(0, -1)
+    _sc, _seen, _f, _first, _lead_end, _ivy, _music = _t.scenes, [], 0, None, None, False, set()
+    for _f in range(4000):
+        _c = g.current_state
+        if _sc.playing:
+            _music.add(_mus())
+        _acts = {a.get("sheet"): tuple(a["m"].pos) for a in _sc.actors}
+        if _first is None and "oi_101.png" in _acts and _sc.playing and _sc.playing[3].get("phase") == "talk":
+            _first = _f
+        if "oi_99.png" in _acts and _lead_end is None:
+            _lead_end, _ivy = (_acts.get("oi_101.png"), tuple(_t.player)), True
+        for _box in (getattr(_c, "npc_dialogue", None), getattr(_c, "dialogue_box", None)):
+            if _box is not None and getattr(_box, "visible", False):
+                _l = " ".join(getattr(_box, "text_lines", []) or [])
+                if _l and (not _seen or _seen[-1] != _l):
+                    _seen.append(_l)
+        if getattr(_c, "npc_active", False) and _f % 15 == 0:   # (tapped through at a reader's pace: the words type out first)
+            _c.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        _c.update(); _draw_some(_c)
+        if story.story_flags.get("orange_ivy_met") and not _sc.playing:
+            break
+    _hey = next((i for i, l in enumerate(_seen) if "Aide: Hey" in l), None)
+    _hi = next((i for i, l in enumerate(_seen) if "Aide: Hi!" in l), None)
+    check(_hey is not None and (_hi is None or _hey < _hi), f"...it opens at once with the aide's call, not a blank wait ({_seen[:2]})")
+    check(_first is not None and _first < 200, f"...the aide reaches you and speaks within a few seconds ({_first} frames; was ~900)")
+    check(_lead_end and _lead_end[0] == (4, 12) and _ivy, f"...leads you round the islander to Ivy's beach, Ivy there as you arrive ({_lead_end})")
+    check("oi_302.ogg" in _music, f"...to 5.7's Professor theme, FireRed's song 302 (music.json kinds 'oak') ({sorted(_music)})")
+    for _ in range(30):
+        g.current_state.update()
+    check(_mus() == "oi_314.ogg" and story.story_flags.get("orange_ivy_met"), f"...and Valencia's own song once it's over ({_mus()})")
+    story.story_flags.clear(); story.story_flags.update(_had); g.quick_scenes = _quick
 print("3) Jordan's answers of 11-17 (batches 1-2)")
 cfg = story.get_region_start("ORANGE")
 check(cfg.get("starter_level") == 10, "Ivy's partner starts at Lv 10 (REGION_START starter_level)")
 from src.states.menus import StarterSelectionState as _SSS
 story.story_flags.pop("received_starter_orange", None)
+_r = _SSS(g, starter_ids=cfg["starters"], region="ORANGE"); _r.load_starters()
+check(_r.room and len(_r.ball_rects) == 3 and _r.background is not None, "the partner is picked in Ivy's lab: her room, three closed Poke Balls on her table (Jordan 11-29)")
+_tap = lambda i: _r.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=_r.ball_rects[i].center)])
+_tap(0); _a = (_r.preview_idx, _r.selected_idx)
+_tap(2); _b = (_r.preview_idx, _r.selected_idx)
+_tap(2); _c = (_r.preview_idx, _r.selected_idx, bool(_r.problem_str))
+_r.draw()
+check(_a == (0, -1) and _b == (2, -1) and _c == (2, 2, True),
+      f"...one tap opens a ball to show who's in it, another ball shows that one, the same one again chooses it and starts the math ({_a}, {_b}, {_c})")
+_lab = (_tm["VALENCIA_ISLAND"].get("rooms") or {}).get("lab", {})
+check(any(b.get("look") == "sheet:oi_94.png" for b in _lab.get("barred") or []), "the GS Ball on Ivy's table is drawn as 5.7's GS Ball (sheet 94's first frame), not a little man")
 _s = _SSS(g, starter_ids=cfg["starters"], region="ORANGE"); _s.load_starters(); _s.selected_idx = 0; _s.complete_selection()
 check(story.player_team and story.player_team[0].level == 10, f"...and the partner you take is Lv 10 ({story.player_team[0].level if story.player_team else None})")
 check("ORANGE_ROUTE_52" not in _area and not any("ORANGE_ROUTE_52" in json.dumps(a) for a in _area.values()), "Route 52 is gone, and nothing leads there")

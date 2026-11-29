@@ -327,6 +327,8 @@ class Scenes:
     "look": "you" back to you; the view comes back to you when the scene ends. "zoom": the camera moves in (1.4) or out
     (0.8) as they set off, 1 back (host.npc_zoom: the DS games' scene cameras; back to normal when the scene ends).
     A scene's "call": lines heard before anyone walks in (someone shouting from off the screen: "Hey! Wait!").
+    A scene's "music": a music kind played while it runs ("oak": the region's own "Professor" theme, FireRed's when someone
+    leads you to the professor), the place's own music again when it ends (host.npc_music; Jordan 11-29).
     A scene's "room": [name, x, y]: when it ends you are in that room of the town, standing there (towns only:
     host.npc_room; Oak's Lab, once he has walked you to its door). "mark": a flag set whenever it ends (an "every"
     scene's too, which sets no "flag").
@@ -413,6 +415,11 @@ class Scenes:
                 break
         self.entered = True
 
+    def _music_back(self, s):
+        """The scene had its own music: the place's own again."""
+        if s.get("music") and hasattr(self.host, "npc_music"):
+            self.host.npc_music(None)
+
     def start(self, s, m):
         h = self.host
         h.npc_lock(True)
@@ -420,6 +427,8 @@ class Scenes:
             h.shake(s["shake"] if isinstance(s["shake"], int) and s["shake"] > 1 else 700)
         if s.get("trigger") != "talk" and hasattr(h, "npc_cue"):   # (Jordan, 11-13: a sound as a scene takes over, before anyone walks up)
             h.npc_cue()
+        if s.get("music") and hasattr(h, "npc_music"):   # (Jordan 11-29: the scene's own music while it plays - a music kind,
+            h.npc_music(s["music"])                        #  "oak": the region's "Professor" theme; the place's own when it ends)
         st = {"i": 0, "going": False, "steps": 0, "ci": 0, "phase": "spawn", "spawned": set(), "by": {}}
         if m is not None:
             m.path = []
@@ -618,7 +627,12 @@ class Scenes:
                 st["led"], st["phase"] = True, "out"
                 return False
             x, y, lines = stops[st["li"]]
+            if st["going"] and m.pos != (x, y) and st.get("ltries", 0) < 12:   # (Jordan 11-29: stopped short - someone wandered
+                st["ltries"] = st.get("ltries", 0) + 1                          #  into the way: go round them, not "there" where they stopped)
+                if m.walk((x, y), lambda t: h.npc_passable(t, m) or t == (x, y), beside=False):
+                    return False
             if not st["going"] and m.pos != (x, y):
+                st["ltries"] = 0
                 st["going"] = True
                 if not m.walk((x, y), lambda t: h.npc_passable(t, m) or t == (x, y), beside=False):
                     st["going"], st["li"] = False, st["li"] + 1
@@ -779,6 +793,7 @@ class Scenes:
                     h.npc_flag(s["flag"])
                 h.npc_lock(False)
                 self.playing = None
+                self._music_back(s)
                 return
             if s.get("flag") and not s.get("every"):
                 h.npc_flag(s["flag"])
@@ -786,6 +801,7 @@ class Scenes:
                 h.npc_flag(s["mark"])
             h.npc_lock(False)
             self.playing = None
+            self._music_back(s)
             if s.get("room") and hasattr(h, "npc_room"):   # (and you're inside: Oak's Lab, through the door he went in by)
                 h.npc_room(*s["room"])
         elif stage == "leaving":
@@ -793,3 +809,4 @@ class Scenes:
                 m.gone = True
                 h.npc_lock(False)
                 self.playing = None
+                self._music_back(s)

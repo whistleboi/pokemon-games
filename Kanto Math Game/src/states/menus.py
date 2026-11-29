@@ -748,6 +748,17 @@ class StarterSelectionState(GameState):
             )
         else:
             self.background = None
+        # (Jordan 11-29) A region whose partner waits in the professor's own room ("starter_room": Ivy's lab, Orange):
+        # the room's picture, three closed Poke Balls on the table; tap one to see who is in it, again to choose it.
+        self.room = self.region_cfg.get("starter_room") or None
+        self.preview_idx = -1
+        self.ball_rects, self.ball_img = [], None
+        if self.room:
+            try:
+                self._build_room(self.room)
+            except (pygame.error, FileNotFoundError, KeyError, TypeError, ValueError) as e:
+                print(f"Starter room: {e}")
+                self.room = None
 
         self.player_back_sprite = None
         char_key = getattr(self.game, "player_character", "red")
@@ -768,6 +779,51 @@ class StarterSelectionState(GameState):
         )
 
         threading.Thread(target=self.load_starters, daemon=True).start()
+
+    def _build_room(self, room):
+        """The professor's room as the backdrop: its ground and top pictures (assets/tiles), the professor standing behind
+        the table (a walking sheet's first frame), cropped round the table ("crop": x, y, w, h in the picture's pixels)
+        and blown up to the screen in whole pixels; the Poke Balls' places ("balls": centres, picture pixels)."""
+        tiles = os.path.join(self.game.assets.assets_dir, "tiles")
+        chars = os.path.join(self.game.assets.assets_dir, "dungeon", "characters")
+        pic = pygame.image.load(os.path.join(tiles, *room["ground"].split("/"))).convert_alpha()
+        host = room.get("host")
+        if host:
+            sh = pygame.image.load(os.path.join(chars, host["sheet"])).convert_alpha()
+            fr = sh.subsurface((0, 0, sh.get_width() // 4, sh.get_height() // 4))
+            pic.blit(fr, fr.get_rect(midbottom=tuple(host["at"])))
+        if room.get("top"):
+            pic.blit(pygame.image.load(os.path.join(tiles, *room["top"].split("/"))).convert_alpha(), (0, 0))
+        cx, cy, cw, ch = room["crop"]
+        k = self.game.width / cw
+        self.room_k, self.room_xy = k, (cx, cy)
+        self.background = pygame.transform.scale(pic.subsurface((cx, cy, cw, ch)), (self.game.width, int(ch * k)))
+        bs = pygame.image.load(os.path.join(chars, room.get("ball", "oi_92.png"))).convert_alpha()
+        cell = bs.subsurface((0, 0, bs.get_width() // 4, bs.get_height() // 4))
+        self.ball_img = pygame.transform.scale(cell, (int(cell.get_width() * k), int(cell.get_height() * k)))
+        self.ball_rects = [self.ball_img.get_rect(center=(int((x - cx) * k), int((y - cy) * k))) for x, y in room["balls"]]
+
+    def _room_line(self, p):
+        types = "/".join(str(t).title() for t in (getattr(p, "types", None) or [])) or "?"
+        name = str(getattr(p, "display_name", "") or p.name).title()
+        return [f"{name}, the {types}-type Pokémon!", f"Tap {name}'s Poké Ball again to choose it, or look in another one."]
+
+    def _room_click(self, pos):
+        """A tap in the room: a ball opened to see who's inside, the same one again chosen."""
+        hit = next((i for i, r in enumerate(self.ball_rects) if r.inflate(r.w // 2, r.h // 2).collidepoint(pos)), -1)
+        if hit < 0 or hit >= len(self.starters):
+            return
+        if hit == self.preview_idx:
+            self.dialogue_box.reset("")
+            self.selected_idx = hit
+            self.problem_str, self.correct_ans, self.options = self.generate_math_set()
+            self.update_answer_buttons()
+            return
+        self.preview_idx = hit
+        p = self.starters[hit]
+        if getattr(p, "cry", None):
+            p.cry.play()
+        self.dialogue_box.reset(self._room_line(p))
 
     def start(self):
         pass
@@ -894,7 +950,11 @@ class StarterSelectionState(GameState):
             if buttons_handled:
                 continue
 
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if self.room and event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if self.selected_idx == -1:
+                    self._room_click(event.pos)
+                    continue
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and not self.room:
                 if self.selected_idx == -1:
                     clicked_idx = -1
                     for i, p in enumerate(self.starters):
@@ -1134,6 +1194,24 @@ class StarterSelectionState(GameState):
         if self.feedback_timer > 0:
             self.feedback_timer -= 1
 
+    def _draw_room(self):
+        """The balls on the table; the one opened (or chosen) with its Pokemon out above it, bobbing."""
+        screen = self.game.screen
+        shown = self.selected_idx if self.selected_idx != -1 else self.preview_idx
+        for i, r in enumerate(self.ball_rects):
+            img = self.ball_img
+            if shown != -1 and i != shown:
+                img = img.copy(); img.set_alpha(150)
+            screen.blit(img, r)
+        if 0 <= shown < len(self.starters):
+            p = self.starters[shown]
+            p.image.set_alpha(255)
+            bob = math.sin(pygame.time.get_ticks() * p.bob_speed + p.bob_offset) * p.bob_amount
+            r = self.ball_rects[shown]
+            box = p.image.get_bounding_rect()   # (out of its ball, standing just above it: the picture's empty edges trimmed)
+            img = p.image.subsurface(box) if box.w and box.h else p.image
+            screen.blit(img, img.get_rect(midbottom=(r.centerx, r.top + r.h // 3 + bob)))
+
     def get_pos(self, i):
         return (
             self.game.width * 0.75 + (i - 1) * (self.game.width // 9),
@@ -1142,9 +1220,13 @@ class StarterSelectionState(GameState):
 
     def draw(self):
         if self.background:
+            if self.room:
+                self.game.screen.fill(BLACK)
             self.game.screen.blit(self.background, (0, 0))
         else:
             self.game.screen.fill(BLACK)
+        if self.room and self.starters and not self.selection_complete:
+            self._draw_room()
 
         self.dialogue_box.draw(self.game.screen)
 
@@ -1154,13 +1236,13 @@ class StarterSelectionState(GameState):
         if self.selection_complete:
             return
 
-        if self.player_back_sprite:
+        if self.player_back_sprite and not self.room:
             sprite_rect = self.player_back_sprite.get_rect(
                 midbottom=(self.game.width * 0.25, self.dialogue_box.rect.top)
             )
             self.game.screen.blit(self.player_back_sprite, sprite_rect)
 
-        for i, p in enumerate(self.starters):
+        for i, p in enumerate([] if self.room else self.starters):
             pos = self.get_pos(i)
             if self.selected_idx != -1 and i != self.selected_idx:
                 p.image.set_alpha(100)
