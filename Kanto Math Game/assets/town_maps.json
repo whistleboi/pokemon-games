@@ -867804,11 +867804,11 @@
    "cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc",
-   "cccccccccccc.ccccccc.ccccccccccc",
-   "ccccccccccc..ccccccc..cccccccccc",
-   "cccccccccc...c.....c...ccccccccc",
-   "cccccccccc...c.....c...ccccccccc",
-   "ccccccccc....c.....c....cccccccc",
+   "cccccccccccc.ccccccccccccccccccc",
+   "ccccccccccc..ccc!ccccccccccccccc",
+   "cccccccccc...c.....ccccccccccccc",
+   "cccccccccc...c.....ccccccccccccc",
+   "ccccccccc....c.....ccccccccccccc",
    "ccccccccc....c.....cccvvcccccccc",
    "ccccccccc....c.....ccc..cccccccc",
    "ccccccccc....cc...cccc..cccccccc",
@@ -868955,7 +868955,11 @@
    },
    "_shadows": true
   },
-  "signs": [],
+  "signs": [
+   [
+    "It's Celestial Tower's bell."
+   ]
+  ],
   "people": [],
   "hidden": {
    "10,13": "GHOST_GEM"
@@ -1575138,11 +1575142,11 @@
    "cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc",
-   "cccccccccccc.ccccccc.ccccccccccc",
-   "ccccccccccc..ccccccc..cccccccccc",
-   "cccccccccc...c.....c...ccccccccc",
-   "cccccccccc...c.....c...ccccccccc",
-   "ccccccccc....c.....c....cccccccc",
+   "cccccccccccc.ccccccccccccccccccc",
+   "ccccccccccc..ccc!ccccccccccccccc",
+   "cccccccccc...c.....ccccccccccccc",
+   "cccccccccc...c.....ccccccccccccc",
+   "ccccccccc....c.....ccccccccccccc",
    "ccccccccc....c..N..cccvvcccccccc",
    "ccccccccc....c.....ccc..cccccccc",
    "ccccccccc....cc...cccc..cccccccc",
@@ -1576279,7 +1576283,11 @@
    },
    "_shadows": true
   },
-  "signs": [],
+  "signs": [
+   [
+    "It's Celestial Tower's bell."
+   ]
+  ],
   "people": [
    [
     {
