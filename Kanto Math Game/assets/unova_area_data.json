@@ -64116,7 +64116,12 @@
       "mom_newstart_text": ["unova_mom_newstart_1", "unova_mom_newstart_2", "unova_mom_newstart_3"],
       "mom_home_text": ["unova_mom_home_1", "unova_mom_home_2", "unova_mom_home_3"],
       "dex_extra": [983],
-      "badge_images": [33, 34, 35, 36, 37, 38, 39, 40],
+      "badge_order": ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE", "JET", "LEGEND", "WAVE"],
+      "badge_images": [34, 35, 36, 37, 38, 39, 41, 42],
+      "badge_pages": [{"key": "UNOVA_PAST", "title": "UNOVA - 2 YEARS AGO", "unlock_flag": "unova_past", "color": [96, 96, 104],
+                       "badges": [["TRIO", "past_badge_trio", 33], ["BASIC", "past_badge_basic", 34], ["INSECT", "past_badge_insect", 36],
+                                  ["BOLT", "past_badge_bolt", 37], ["QUAKE", "past_badge_quake", 38], ["JET", "past_badge_jet", 39],
+                                  ["FREEZE", "past_badge_freeze", 40], ["LEGEND", "past_badge_legend", 41]]}],
       "climate": {
         "SPRING": { "RAIN": 30 },
         "SUMMER": { "SUN": 35, "RAIN": 10 },

@@ -14,7 +14,8 @@ class BadgeCaseState(GameState):
     def __init__(self, game, previous_state):
         super().__init__(game)
         self.previous_state = previous_state
-        self.earned_badges = game.story_manager.badges
+        self.earned_badges = dict(game.story_manager.badges)   # (a copy: extra pages add their own lists)
+        self.page_titles = {}   # (an extra page's title: Unova two years ago)
 
         story = game.story_manager
         starts = story.get_region_starts()
@@ -76,6 +77,8 @@ class BadgeCaseState(GameState):
             if region in self.region_maps:
                 continue
             badges = story.get_region_gym_badges(region)
+            order = cfg.get("badge_order") or []   # (the games' order, when the areas' order isn't it: Unova's Humilau)
+            badges = [b for b in order if b in badges] + [b for b in badges if b not in order]
             self.region_maps[region] = {b: i + 1 for i, b in enumerate(badges)}
             numbered = cfg.get("badge_images", [])
             sprites = {}
@@ -88,6 +91,28 @@ class BadgeCaseState(GameState):
                 sprites[i] = (pygame.transform.scale(img, (100, 100)) if img
                               else self._placeholder_badge(badge))
             self.badge_sprites[region] = sprites
+
+        # A region's extra pages ("badge_pages" in its REGION_START): Unova two years ago, open from the first trip back
+        # by the Memory Link and kept into today - each badge earned by its flag, after the region's own page.
+        for region, cfg in starts:
+            for page in cfg.get("badge_pages", []):
+                if not story.story_flags.get(page.get("unlock_flag", "")):
+                    continue
+                key = page["key"]
+                rows = page.get("badges", [])
+                self.region_maps[key] = {name: i for i, (name, _flag, _img) in enumerate(rows, start=1)}
+                self.earned_badges[key] = [name for name, flag, _img in rows if story.story_flags.get(flag)]
+                sprites = {}
+                for i, (name, _flag, img_id) in enumerate(rows, start=1):
+                    path = Utils.get_actual_path(game.assets.badges_dir, f"{img_id}.png")
+                    sprites[i] = (pygame.transform.scale(pygame.image.load(path).convert_alpha(), (100, 100))
+                                  if os.path.exists(path) else self._placeholder_badge(name))
+                self.badge_sprites[key] = sprites
+                self.page_titles[key] = page.get("title", key)
+                if page.get("color"):
+                    self.REGION_COLORS = dict(self.REGION_COLORS, **{key: tuple(page["color"])})
+                at = self.unlocked_regions.index(region) + 1 if region in self.unlocked_regions else len(self.unlocked_regions)
+                self.unlocked_regions.insert(at, key)
 
     def _placeholder_badge(self, badge_name):
         surf = pygame.Surface((100, 100), pygame.SRCALPHA)
@@ -139,6 +164,8 @@ class BadgeCaseState(GameState):
     def _starred(self, region, i):
         """Pocket i's badge won again in the League Redo (src/world/league_redo.py)."""
         from src.world import league_redo
+        if region in self.page_titles:   # (an extra page has no League Redo)
+            return False
         names = [n for n, k in self.region_maps.get(region, {}).items() if k == i]
         return any(league_redo.has_badge(self.game.story_manager, region, n) for n in names)
 
@@ -155,7 +182,7 @@ class BadgeCaseState(GameState):
         f = self.game.assets.fonts
         region = self.unlocked_regions[self.current_page_idx] if self.unlocked_regions else "KANTO"
         accent = self.REGION_COLORS.get(region, theme.ACCENT["journal"])
-        theme.menu_background(screen, accent, f"{region} BADGES", f["button"], title_x=176)
+        theme.menu_background(screen, accent, self.page_titles.get(region, f"{region} BADGES"), f["button"], title_x=176)
 
         badge_map = self.region_maps.get(region, {})
         earned_list = self.earned_badges.get(region, [])
@@ -212,7 +239,8 @@ class BadgeCaseState(GameState):
             line = (f"{self._badge_name(region, i)} - won again in the League Redo!" if starred
                     else f"{self._badge_name(region, i)} - earned!" if earned else f"Badge #{i}: not yet earned.")
         else:
-            line = f"{earned_n} of {count} {region.title()} badges."
+            line = (f"{earned_n} of {count} badges from two years ago." if region in self.page_titles
+                    else f"{earned_n} of {count} {region.title()} badges.")
             if stars:
                 line += f"  League Redo: {stars} of {count}."
         theme.draw_textbox(screen, self.bar_rect)

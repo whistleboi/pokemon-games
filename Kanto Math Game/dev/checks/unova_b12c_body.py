@@ -79,7 +79,7 @@ st = town("PAST_STRIATON_CITY", (12, 5), "gym")
 talk(st, "Chili")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t[:1] == [(631, 65)], f"Snivy first: Chili steps up, with Black 2's team ({t})")
+check(t == [(506, 12), (513, 14)], f"Snivy first: Chili steps up, with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -137,7 +137,7 @@ st = town("PAST_CASTELIA_CITY", (17, 4), "gym")
 talk(st, "Burgh")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(541, 22), (557, 22), (542, 24)], f"Burgh battles with Black 2's team ({t})")
+check(t == [(544, 21), (557, 21), (542, 23)], f"Burgh battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -171,7 +171,7 @@ st = town("PAST_NIMBASA_CITY", (28, 6), "gym")
 talk(st, "Elesa")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(587, 28), (180, 28), (523, 30)], f"Elesa battles with Black 2's team ({t})")
+check(t == [(587, 25), (587, 25), (523, 27)], f"Elesa battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -198,7 +198,7 @@ st = town("PAST_DRIFTVEIL_CITY", (15, 7), "mine")
 talk(st, "Clay")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(552, 31), (28, 31), (530, 33)], f"Clay battles with Black 2's team ({t})")
+check(t == [(552, 29), (536, 29), (530, 31)], f"Clay battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -268,7 +268,7 @@ st = town("PAST_MISTRALTON_CITY", (15, 6), "gym", face=(0, -1))
 talk(st, "Skyla")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(528, 37), (227, 37), (581, 39)], f"Skyla battles with Black 2's team ({t})")
+check(t == [(528, 33), (521, 33), (581, 35)], f"Skyla battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -382,7 +382,7 @@ for k in ("PAST_UNOVA_ROUTE_8", "PAST_MOOR_OF_ICIRRUS", "PAST_UNOVA_ROUTE_9"):
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
 
-print("25) Opelucid and Drayden, two years ago")
+print("25) Opelucid: Drayden at home, Iris leads the Gym (White's Leader), two years ago")
 check(op["rooms"]["gate_w"]["exits"].get("<") == "PAST_UNOVA_ROUTE_9" and {"gym", "center", "drayden", "drayden_2f", "house_w", "house_n"} <= set(op["rooms"]),
       "Opelucid: the Gym, the Center, Drayden's house and the others")
 flags.pop("w1_ope_drayden_met", None); flags.pop("past_badge_legend", None); story.inventory.pop("TM044", None)
@@ -394,10 +394,11 @@ check(flags.get("w1_ope_drayden_met"), "meeting Drayden at his house")
 st = town("PAST_OPELUCID_CITY", (21, 18), face=(0, -1))
 check(not talk(st, "Gym guard"), "the guard's gone: the Gym is open")
 st = town("PAST_OPELUCID_CITY", (27, 4), "gym", face=(0, -1))
-talk(st, "Drayden")
+check(not talk(st, "Drayden"), "no Drayden in the Gym: White's Leader is Iris")
+talk(st, "Iris")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(621, 46), (330, 46), (612, 48)], f"Drayden battles with Black 2's team ({t})")
+check(t == [(611, 41), (621, 41), (612, 43)], f"Iris battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -610,6 +611,38 @@ _zl = [c for o in tmaps["PAST_LOSTLORN_FOREST"]["people"] for c in (o if isinsta
 check(len(_zl) == 3 and {c["condition"][0] for c in _zl} == {"party_has:243", "party_has:244", "party_has:245"}
       and all(c["boss"]["level"] == 25 and "not:w1_ll_zoroark" in c["condition"] for c in _zl),
       "a stranger by the camper when Raikou, Entei or Suicune is with you: a Zoroark, Lv 25, once")
+
+print("40) the Badge Case: a page for the past's badges from the first trip back, kept into today; today's page in B2W2's order")
+from src.states.systems.badge_case import BadgeCaseState
+_keep = {k: flags.get(k) for k in ["unova_past", "unlocked_unova_badges"] + ["past_badge_" + b for b in (
+    "trio", "basic", "insect", "bolt", "quake", "jet", "freeze", "legend")]}
+for k in _keep:
+    flags.pop(k, None)
+flags["unlocked_unova_badges"] = True
+bc = BadgeCaseState(g, g.current_state)
+check("UNOVA_PAST" not in bc.unlocked_regions, "no past page before the first trip back")
+check([bc._badge_name("UNOVA", i) for i in (1, 2, 7, 8)] == ["Basic Badge", "Toxic Badge", "Legend Badge", "Wave Badge"],
+      f"today's page in Black 2's order ({[bc._badge_name('UNOVA', i) for i in range(1, 9)]})")
+flags["unova_past"] = True; flags["past_badge_trio"] = True; flags["past_badge_freeze"] = True
+story.current_area_key = "ASPERTIA_CITY"   # (today: the page stays)
+bc = BadgeCaseState(g, g.current_state)
+check("UNOVA_PAST" in bc.unlocked_regions and bc.unlocked_regions.index("UNOVA_PAST") == bc.unlocked_regions.index("UNOVA") + 1,
+      f"the past page right after today's Unova ({bc.unlocked_regions})")
+check([bc._badge_name("UNOVA_PAST", i) for i in range(1, 9)] == ["Trio Badge", "Basic Badge", "Insect Badge", "Bolt Badge",
+      "Quake Badge", "Jet Badge", "Freeze Badge", "Legend Badge"] and sorted(bc.earned_badges["UNOVA_PAST"]) == ["FREEZE", "TRIO"]
+      and not bc._starred("UNOVA_PAST", 1),
+      f"Black and White's eight, earned by their flags ({[bc._badge_name('UNOVA_PAST', i) for i in range(1, 9)]}, {bc.earned_badges.get('UNOVA_PAST')})")
+bc.current_page_idx = bc.unlocked_regions.index("UNOVA_PAST")
+try:
+    bc.draw(); _drew = True
+except Exception as e_:
+    _drew = repr(e_)
+check(_drew is True, f"the past page draws ({_drew})")
+for k, v in _keep.items():
+    if v is None:
+        flags.pop(k, None)
+    else:
+        flags[k] = v
 
 print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
 shut = []

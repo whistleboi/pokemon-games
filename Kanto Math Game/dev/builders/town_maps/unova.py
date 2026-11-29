@@ -8658,14 +8658,14 @@ def _past_west():
         return {"text": who, "action": "EVENT", "_look": "sheet:" + sheet,
                 "condition": ["world:unova_story:starter:%d" % starter, "not:past_badge_trio"], "event": {
                     "lines": ["%s: Welcome to the Striaton City Gym! I'm %s, and I'll be your opponent!" % (who, who)],
-                    "battle": dict(_b2(tid, sprite="trio_cilan_chili_cress.png",
+                    "battle": dict(_w1(tid, name=who, sprite="trio_cilan_chili_cress.png",
                                        dialogue={"player_won": ["%s: You're the real thing! Take this: the Trio Badge!" % who]}),
                                    **{"class": "GYM_LEADER", "rewards": {"balls": 4, "TM230": 1}}),   # (BW: TM83 Work Up)
                     "flag": "past_badge_trio"}}
 
-    brothers = [brother("Chili", 494, 495, "w1_c179.png"), brother("Cress", 495, 498, "w1_c178.png"),   # (Fire against Snivy,
-                brother("Cilan", 496, 501, "w1_c85.png"),                                               #  Water against Tepig, Grass
-                dict(brother("Cilan", 496, 0, "w1_c85.png"), condition=["not:past_badge_trio"] + ["not:world:unova_story:starter:%d" % n for n in (495, 498, 501)]),       #  against Oshawott; else Cilan)
+    brothers = [brother("Chili", 11, 495, "w1_c179.png"), brother("Cress", 13, 498, "w1_c178.png"),   # (Fire against Snivy,
+                brother("Cilan", 12, 501, "w1_c85.png"),                                               #  Water against Tepig, Grass
+                dict(brother("Cilan", 12, 0, "w1_c85.png"), condition=["not:past_badge_trio"] + ["not:world:unova_story:starter:%d" % n for n in (495, 498, 501)]),       #  against Oshawott; else Cilan)
                 _say("Cilan ", "Cilan: That Trio Badge is a keepsake of our battle. Come back two years on - we'll have a restaurant!",
                      _look="sheet:w1_c85.png", condition=["past_badge_trio"])]
 
@@ -8846,7 +8846,7 @@ def _past_mid():
     office = room(19, {0: [{"text": "Lenora", "action": "EVENT", "condition": ["not:past_badge_basic"], "event": {
                                "lines": ["Lenora: Welcome! The director of the Nacrene Museum and the Nacrene Gym's Leader is me, Lenora!",
                                          "Lenora: Well then, challenger, let me research how you battle with the Pokemon you've raised!"],
-                               "battle": dict(_w1(21, dialogue={"player_won": [
+                               "battle": dict(_w1(21, name="Lenora", sprite="lenora.png", dialogue={"player_won": [
                                    "Lenora: Your fighting style is so enchanting. You're worthy of this Basic Badge!"]}), **{"class": "GYM_LEADER", "rewards": {"balls": 4, "TM257": 1}}),   # (BW: TM67 Retaliate)
                                "flag": "past_badge_basic"}},
                            _say("Lenora ", "Lenora: Some problems you can't solve even if you think about them your whole life. "
@@ -9090,10 +9090,8 @@ def _past_castelia():
         gym = castelia_room(29, {
             9: [{"text": "Burgh", "action": "EVENT", "condition": ["not:past_badge_insect"], "event": {
                     "lines": ["Burgh: My bug Pokemon are scurrying with excitement about getting to battle you. Let's get straight to it!"],
-                    "battle": {"name": "Burgh", "class": "GYM_LEADER", "sprite": "b2_burgh.png", "team": [541, 557, 542],
-                               "levels": [22, 22, 24], "rewards": {"balls": 4, "TM015": 1},   # (BW: TM76 Struggle Bug)
-                               "dialogue": {"player_won": ["Burgh: Losing to you doesn't bug me, you're a-MAZ-ingly strong! "
-                                                           "Here: the Insect Badge!"]}},
+                    "battle": _w1(22, name="Burgh", sprite="burgh.png", rewards={"balls": 4, "TM015": 1}, **{"class": "GYM_LEADER"},   # (BW: TM76 Struggle Bug; Jordan 11-29: BW's own team)
+                               dialogue={"player_won": ["Burgh: Losing to you doesn't bug me, you're a-MAZ-ingly strong! Here: the Insect Badge!"]}),
                     "flag": "past_badge_insect"}},
                 _say("Burgh ", "Burgh: It's the little things that count! Struggle Bug lowers the target's Sp. Atk, you know.",
                      condition=["past_badge_insect"])],
@@ -9248,9 +9246,8 @@ def _past_east():
                     5: [{"text": "Elesa", "action": "EVENT", "condition": ["not:past_badge_bolt"], "event": {
                             "lines": ["Elesa: What you'd like to do and what your Pokemon would like to do... It's amazing when "
                                       "they're aligned. Show me!"],
-                            "battle": {"name": "Elesa", "class": "GYM_LEADER", "sprite": "b2_elesa.png", "team": [587, 180, 523],
-                                       "levels": [28, 28, 30], "rewards": {"balls": 4, "TM048": 1},   # (BW: TM72 Volt Switch)
-                                       "dialogue": {"player_won": ["Elesa: Well, well... That was electrifying. Take the Bolt Badge!"]}},
+                            "battle": _w1(23, name="Elesa", sprite="elesa.png", rewards={"balls": 4, "TM048": 1}, **{"class": "GYM_LEADER"},   # (BW: TM72 Volt Switch; Jordan 11-29: BW's own team)
+                                       dialogue={"player_won": ["Elesa: Well, well... That was electrifying. Take the Bolt Badge!"]}),
                             "flag": "past_badge_bolt"}},
                         _say("Elesa ", "Elesa: You were dazzling. That Bolt Badge suits you.", condition=["past_badge_bolt"])]},
                {}, None, stairs={64: ("v", "ROOM:park")}, scenes=gym_scenes)
@@ -9345,9 +9342,8 @@ def _past_drift():
 
     mine = room(97, {0: [{"text": "Clay", "action": "EVENT", "condition": ["not:past_badge_quake"], "event": {
                              "lines": ["Clay: So ya made it down here, did ya? This here's my mine! Let's see what ya got!"],
-                             "battle": {"name": "Clay", "class": "GYM_LEADER", "sprite": "b2_clay.png", "team": [552, 28, 530],
-                                        "levels": [31, 31, 33], "rewards": {"balls": 4, "TM028": 1},   # (BW: TM78 Bulldoze)
-                                        "dialogue": {"player_won": ["Clay: Ya got me! Here, take this Quake Badge!"]}},
+                             "battle": _w1(24, name="Clay", sprite="clay.png", rewards={"balls": 4, "TM028": 1}, **{"class": "GYM_LEADER"},   # (BW: TM78 Bulldoze; Jordan 11-29: BW's own team)
+                                        dialogue={"player_won": ["Clay: Ya got me! Here, take this Quake Badge!"]}),
                              "flag": "past_badge_quake"}},
                          _say("Clay ", "Clay: That Quake Badge is a keepsake of a fine battle. Now get on!", condition=["past_badge_quake"])]},
                 {}, None,
@@ -9573,9 +9569,8 @@ def _past_storm():
         1: [{"text": "Skyla", "action": "EVENT", "condition": ["w1_ct_bell", "not:past_badge_jet"], "event": {   # (BW: back from the tower)
                 "lines": ["Skyla: Welcome to the Mistralton Gym! I'm Skyla, the Gym Leader. Let's see how high your "
                           "Pokemon can fly!"],
-                "battle": {"name": "Skyla", "class": "GYM_LEADER", "sprite": "b2_skyla.png", "team": [528, 227, 581],
-                           "levels": [37, 37, 39], "rewards": {"balls": 4, "TM014": 1},   # (BW: TM62 Acrobatics)
-                           "dialogue": {"player_won": ["Skyla: You're a fantastic Trainer! Here, the Jet Badge!"]}},
+                "battle": _w1(25, name="Skyla", sprite="skyla.png", rewards={"balls": 4, "TM014": 1}, **{"class": "GYM_LEADER"},   # (BW: TM62 Acrobatics; Jordan 11-29: BW's own team)
+                           dialogue={"player_won": ["Skyla: You're a fantastic Trainer! Here, the Jet Badge!"]}),
                 "flag": "past_badge_jet"}},
             _say("Skyla ", "Skyla: That Jet Badge is proof you soared higher than me. Keep flying!",
                  condition=["past_badge_jet"])]},
@@ -9981,9 +9976,9 @@ PAST_P["tm202"]["exits"]["^"] = "PAST_ICIRRUS_CITY"
 # ---- 12c, part 11 (11-25): two years ago, Icirrus's east edge onto Route 8 (345, its Bridge Gate 347), the Moor of Icirrus
 # (346), Tubeline Bridge (254: BW's bikers, Ghetsis and the Triad are story for later), Route 9 (348, its Bridge Gate 349,
 # Shopping Mall Nine 350 and its stockroom 351 - the appliance boxes change Rotom's form, as Black and White) - all on Black
-# 2's grids, so their joins carry over - and Opelucid City (120: White's own town; 121 Drayden's Gym - White's two dragons,
-# the paths the file's switches open all walkable; the guard says the Leader is at home till you've met Drayden in his
-# house 123 / 124, as BW; Black 2's team for Drayden; the Legend Badge a keepsake and TM044 Dragon Tail, his game's TM;
+# 2's grids, so their joins carry over - and Opelucid City (120: White's own town; 121 the Gym - White's two dragons,
+# the paths the file's switches open all walkable; the guard says the Leader is at home till you've met Drayden and Iris in his
+# house 123 / 124, as BW; White's Leader Iris with her own team (Jordan 11-29); the Legend Badge and TM044 Dragon Tail;
 # 122 the Center, 125 / 126, 127 / 128, 129 / 130 houses, the gates 131 (Route 9), 132 (Route 10) and 133 (Route 11) -
 # the last two closed till those are built). Challenger's Cave (352), Opelucid's building 134: later.
 OUTSIDE_W1.update({347: 345, 349: 348, 350: 348, 351: 348, 121: 120, 122: 120, 123: 120, 124: 120, 125: 120, 126: 120,
@@ -10099,7 +10094,7 @@ def _past_dragon():
         8: _gift("Gym guide", ["Welcome to the Opelucid Gym, the Unova region's strongest and biggest trial! First off, please "
                                "take this Fresh Water."], "FRESH_WATER", "w1_ope_guide",
                  ["The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross "
-                  "over to the head of the second, where Drayden waits!", "Dragon types are weak to Ice-type moves, and to "
+                  "over to the head of the second, where Iris waits!", "Dragon types are weak to Ice-type moves, and to "
                   "Dragon-type moves too!"]),
         9: _say("Veteran by the stairs", "Advancing or retreating is up to you. But if you proceed, prepare yourself! Moving "
                 "forward halfheartedly is disrespectful to your Pokemon!"),
@@ -10113,15 +10108,15 @@ def _past_dragon():
                                             (6, 275, "Veteran Kim", "kim", "Show me your strength, young one!"),
                                             (7, 267, "Ace Trainer Dara", "dara", "Let's see if you can tame a dragon!"))}},
         {}, (21, 16),
-        extra_people=[(27, 3, [{"text": "Drayden", "action": "EVENT", "condition": ["not:past_badge_legend"], "event": {
-                          "lines": ["Drayden: Whenever I have a match against another Trainer, I put my whole being into it. Show "
-                                    "me your strength!"],
-                          "battle": _b2(159, name="Drayden", sprite="drayden.png", rewards={"balls": 4, "TM044": 1}, **{"class": "GYM_LEADER"},
-                                        dialogue={"player_won": ["Drayden: Wonderful. I am grateful we had a chance to meet. "
-                                                                 "Take the Legend Badge, and this TM: TM044 Dragon Tail!"]}),
+        extra_people=[(27, 3, [{"text": "Iris", "action": "EVENT", "_look": "sheet:w1_c92.png", "condition": ["not:past_badge_legend"], "event": {
+                          "lines": ["Iris: Hiya! I'm Iris, the Gym Leader here! Me and my dragons are super strong - let's battle "
+                                    "with everything we've got!"],
+                          "battle": _w1(132, name="Iris", sprite="iris.png", rewards={"balls": 4, "TM044": 1}, **{"class": "GYM_LEADER"},   # (White's Leader, Jordan 11-29; BW: TM82 Dragon Tail)
+                                        dialogue={"player_won": ["Iris: Wow! You and your Pokemon are amazing! Here - the Legend "
+                                                                 "Badge, and this TM: TM044 Dragon Tail!"]}),
                           "flag": "past_badge_legend"}},
-                       _say("Drayden ", "Drayden: The Legend Badge is a keepsake of a fine battle. Go on to the Pokemon League!",
-                            condition=["past_badge_legend"])])])
+                       _say("Iris ", "Iris: That Legend Badge is a keepsake of our battle. Go on to the Pokemon League!",
+                            condition=["past_badge_legend"], _look="sheet:w1_c92.png")])])
     gym["title"] = "Opelucid Gym"
     rooms = {
         "gym": gym,
@@ -10130,10 +10125,10 @@ def _past_dragon():
             0: {"text": "Drayden", "action": "EVENT", "event": {
                 "lines": ["Drayden: What will it accomplish to separate the worlds of people and Pokemon? The way we live now, "
                           "with different beings understanding and forgiving each other, is surely right.",
-                          "Drayden: You've come to challenge the Gym? Then I'll be waiting for you there."],
+                          "Drayden: You've come to challenge the Gym? Iris, the Gym Leader, will be waiting for you there."],
                 "flag": "w1_ope_drayden_met",
-                "done": ["Drayden: I'll be waiting for you at the Gym."]}},
-            1: _say("Iris", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!")},
+                "done": ["Drayden: Iris will be waiting for you at the Gym."]}},
+            1: _say("Iris  ", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!", "Iris: You're here to battle me? Okay! I'll head back to the Gym - come find me!", _look="sheet:w1_c92.png")},
             {}, (34, 31), stairs={124: ("^", "ROOM:drayden_2f")}),
         "drayden_2f": room(124, {
             0: _say("Iris's coach", "I am coaching Iris. But, honestly, she's been stronger than me ever since she came here!"),
