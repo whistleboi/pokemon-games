@@ -1307449,7 +1307449,7 @@
    "cccc.cccccccc...cc......cccccccc",
    "cccc.cccccccc...cc......cccccccc",
    "cccc.cccADAcc...........cccccccc",
-   "cccc....................cccccccc",
+   "cccc....N...............cccccccc",
    "cccc....................cccccccc",
    "cccc...c................cccccccc",
    "cccc.........cccc.......cccccccc",
@@ -1308684,6 +1308684,358 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "past_hall_of_fame",
+      "weekday:sat,sun"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! Welcome home! I've been training the whole time. Battle me!"
+      ],
+      "flag": "w1_nuv_bianca_post",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        65
+       ],
+       "movesets": {
+        "503": [
+         "RETURN",
+         "AQUA-TAIL",
+         "X-SCISSOR",
+         "AERIAL-ACE"
+        ],
+        "508": [
+         "RETURN",
+         "ICE-FANG",
+         "SURF",
+         "WILD-CHARGE"
+        ],
+        "514": [
+         "RETURN",
+         "FLAMETHROWER",
+         "ROCK-SLIDE",
+         "BRICK-BREAK"
+        ],
+        "518": [
+         "RETURN",
+         "YAWN",
+         "DREAM-EATER",
+         "PSYCHIC"
+        ],
+        "609": [
+         "RETURN",
+         "SHADOW-BALL",
+         "PSYCHIC",
+         "OVERHEAT"
+        ],
+        "620": [
+         "RETURN",
+         "DRAIN-PUNCH",
+         "U-TURN",
+         "FAKE-OUT"
+        ]
+       },
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        508,
+        514,
+        518,
+        620,
+        609,
+        503
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: Hehe... I lost. But I'm happy! Come back next weekend, okay?"
+        ]
+       }
+      },
+      "daily": true,
+      "done": [
+       "Bianca: One battle a day! Come back again, okay?"
+      ]
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "past_hall_of_fame",
+      "weekday:sat,sun"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! Welcome home! I've been training the whole time. Battle me!"
+      ],
+      "flag": "w1_nuv_bianca_post",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        65
+       ],
+       "movesets": {
+        "497": [
+         "RETURN",
+         "LEAF-STORM",
+         "DRAGON-TAIL",
+         "COIL"
+        ],
+        "508": [
+         "RETURN",
+         "ICE-FANG",
+         "SURF",
+         "WILD-CHARGE"
+        ],
+        "516": [
+         "RETURN",
+         "SURF",
+         "ROCK-SLIDE",
+         "BRICK-BREAK"
+        ],
+        "518": [
+         "RETURN",
+         "YAWN",
+         "DREAM-EATER",
+         "PSYCHIC"
+        ],
+        "609": [
+         "RETURN",
+         "SHADOW-BALL",
+         "PSYCHIC",
+         "OVERHEAT"
+        ],
+        "620": [
+         "RETURN",
+         "DRAIN-PUNCH",
+         "U-TURN",
+         "FAKE-OUT"
+        ]
+       },
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        508,
+        516,
+        518,
+        620,
+        609,
+        497
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: Hehe... I lost. But I'm happy! Come back next weekend, okay?"
+        ]
+       }
+      },
+      "daily": true,
+      "done": [
+       "Bianca: One battle a day! Come back again, okay?"
+      ]
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "past_hall_of_fame",
+      "weekday:sat,sun"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! Welcome home! I've been training the whole time. Battle me!"
+      ],
+      "flag": "w1_nuv_bianca_post",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        65
+       ],
+       "movesets": {
+        "500": [
+         "RETURN",
+         "FLARE-BLITZ",
+         "BRICK-BREAK",
+         "WILD-CHARGE"
+        ],
+        "508": [
+         "RETURN",
+         "ICE-FANG",
+         "SURF",
+         "WILD-CHARGE"
+        ],
+        "512": [
+         "RETURN",
+         "ENERGY-BALL",
+         "ROCK-SLIDE",
+         "BRICK-BREAK"
+        ],
+        "518": [
+         "RETURN",
+         "YAWN",
+         "DREAM-EATER",
+         "PSYCHIC"
+        ],
+        "609": [
+         "RETURN",
+         "SHADOW-BALL",
+         "PSYCHIC",
+         "OVERHEAT"
+        ],
+        "620": [
+         "RETURN",
+         "DRAIN-PUNCH",
+         "U-TURN",
+         "FAKE-OUT"
+        ]
+       },
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        508,
+        512,
+        518,
+        620,
+        609,
+        500
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: Hehe... I lost. But I'm happy! Come back next weekend, okay?"
+        ]
+       }
+      },
+      "daily": true,
+      "done": [
+       "Bianca: One battle a day! Come back again, okay?"
+      ]
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "past_hall_of_fame",
+      "weekday:sat,sun"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: {player_name}! Welcome home! I've been training the whole time. Battle me!"
+      ],
+      "flag": "w1_nuv_bianca_post",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        65
+       ],
+       "movesets": {
+        "503": [
+         "RETURN",
+         "AQUA-TAIL",
+         "X-SCISSOR",
+         "AERIAL-ACE"
+        ],
+        "508": [
+         "RETURN",
+         "ICE-FANG",
+         "SURF",
+         "WILD-CHARGE"
+        ],
+        "514": [
+         "RETURN",
+         "FLAMETHROWER",
+         "ROCK-SLIDE",
+         "BRICK-BREAK"
+        ],
+        "518": [
+         "RETURN",
+         "YAWN",
+         "DREAM-EATER",
+         "PSYCHIC"
+        ],
+        "609": [
+         "RETURN",
+         "SHADOW-BALL",
+         "PSYCHIC",
+         "OVERHEAT"
+        ],
+        "620": [
+         "RETURN",
+         "DRAIN-PUNCH",
+         "U-TURN",
+         "FAKE-OUT"
+        ]
+       },
+       "name": "Bianca",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "bianca.png",
+       "team": [
+        508,
+        514,
+        518,
+        620,
+        609,
+        503
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: Hehe... I lost. But I'm happy! Come back next weekend, okay?"
+        ]
+       }
+      },
+      "daily": true,
+      "done": [
+       "Bianca: One battle a day! Come back again, okay?"
+      ]
+     }
+    }
+   ],
    {
     "text": "Girl in town",
     "action": "EVENT",
@@ -1496982,7 +1497334,7 @@
    "ccccccccc<...............................cccccccc.......cccccccc",
    "cccccccccc...............................ccccDccc.......cccccccc",
    "cccccccccc....................NN.N.........X....c.......cccccccc",
-   "ccccccccccccccccccc....X........................c....ccc.ccccccc",
+   "ccccccccccccccccccc....X......................N.c....ccc.ccccccc",
    "ccccccccccccccccccc......................................>cccccc",
    "ccccccccccccccccccc....................................N.>cccccc",
    "ccccccccccccccccccc......................................>cccccc",
@@ -1499317,6 +1499669,22 @@
      ]
     },
     "_look": "sheet:w1_c14.png"
+   },
+   {
+    "text": "Cheren by the trailer",
+    "action": "EVENT",
+    "_look": "sheet:w1_c7.png",
+    "condition": [
+     "past_hall_of_fame",
+     "not:w1_cheren_vr"
+    ],
+    "event": {
+     "lines": [
+      "Cheren: {player_name}. I've been thinking about what Alder told me - about what strength is for.",
+      "Cheren: I'm going to test myself on Victory Road. If you want a battle, you'll find me there. Once a day."
+     ],
+     "flag": "w1_cheren_vr"
+    }
    },
    [
     {
@@ -1656486,8 +1656854,8 @@
    "ccccccccccccc\"\"\"\"\"\"\"\"\"\"c.ccccccccccccc...............ccccccccc\"cccccccccccc...............cccccc",
    "ccccccccccccc.\".\"\"\"\"\"\"\"c.....ccccccccc...............ccccccccc\"ccccc............X.....cccccccccc",
    "ccccccccccccc\"...\"\"\"\"\"\"c.....cccccc...............X...................................cccccccccc",
-   "ccccccccccccc.ccc..\"X\"\"ccccc......c........................................X..........cccccccccc",
-   "ccccccccccccc............................X............................._______........cccccccccc",
+   "ccccccccccccc.ccc..\"X\"\"ccccc......c................N.......................X..........cccccccccc",
+   "ccccccccccccc............................X.........N..................._______........cccccccccc",
    "ccccccccccccc........................................ccccccccccccc\"\"\"\"\"\"\"\"\"\"..cccccccccccccccccc",
    "ccccccccccccc........................................ccccccccccccc\"\"\"\"\"\"\"\"\"\"N.cccccccccccccccccc",
    "ccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1659742,6 +1660110,251 @@
     },
     "_look": "sheet:w1_c210.png"
    },
+   [
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "past_badge_legend",
+      "not:w1_r10_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We've both got all eight Badges. Before the League... battle me. I want to know what I've gained on this journey."
+      ],
+      "flag": "w1_r10_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "500": "LEFTOVERS",
+        "510": "SITRUS_BERRY",
+        "512": "MIRACLE_SEED",
+        "521": "SCOPE_LENS"
+       },
+       "levels": [
+        43,
+        43,
+        43,
+        45
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        521,
+        510,
+        512,
+        500
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I see. Being strong isn't everything. I think I understand now."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "past_badge_legend",
+      "not:w1_r10_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We've both got all eight Badges. Before the League... battle me. I want to know what I've gained on this journey."
+      ],
+      "flag": "w1_r10_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "503": "LEFTOVERS",
+        "510": "SITRUS_BERRY",
+        "514": "CHARCOAL",
+        "521": "SCOPE_LENS"
+       },
+       "levels": [
+        43,
+        43,
+        43,
+        45
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        521,
+        510,
+        514,
+        503
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I see. Being strong isn't everything. I think I understand now."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "past_badge_legend",
+      "not:w1_r10_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We've both got all eight Badges. Before the League... battle me. I want to know what I've gained on this journey."
+      ],
+      "flag": "w1_r10_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "497": "LEFTOVERS",
+        "510": "SITRUS_BERRY",
+        "516": "MYSTIC_WATER",
+        "521": "SCOPE_LENS"
+       },
+       "levels": [
+        43,
+        43,
+        43,
+        45
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        521,
+        510,
+        516,
+        497
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I see. Being strong isn't everything. I think I understand now."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "past_badge_legend",
+      "not:w1_r10_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}. We've both got all eight Badges. Before the League... battle me. I want to know what I've gained on this journey."
+      ],
+      "flag": "w1_r10_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "500": "LEFTOVERS",
+        "510": "SITRUS_BERRY",
+        "512": "MIRACLE_SEED",
+        "521": "SCOPE_LENS"
+       },
+       "levels": [
+        43,
+        43,
+        43,
+        45
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 5
+       },
+       "sprite": "cheren.png",
+       "team": [
+        521,
+        510,
+        512,
+        500
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: ...I see. Being strong isn't everything. I think I understand now."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Cheren: Go on. Victory Road is past the Badge Check Gates. I'll be right behind you."
+      ]
+     },
+     "condition": [
+      "w1_r10_cheren"
+     ],
+     "_look": "sheet:w1_c7.png"
+    }
+   ],
+   [
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Bianca: Cheren! {player_name}! Wait for me!"
+      ]
+     },
+     "condition": [
+      "past_badge_legend",
+      "not:w1_r10_cheren"
+     ],
+     "_look": "sheet:w1_c134.png"
+    },
+    {
+     "text": "Bianca ",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "w1_r10_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: That was some battle! Here, let me heal your Pokemon.",
+       "Your Pokemon were fully healed!",
+       "Bianca: And take these too - for the battles ahead!",
+       "{player_name} received 3 Max Revives!"
+      ],
+      "heal": true,
+      "gift_item": {
+       "MAX_REVIVE": 3
+      },
+      "flag": "w1_r10_bianca",
+      "done": [
+       "Bianca: Good luck at the League! We'll cheer for you!"
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball by the east gate",
     "action": "EVENT",
@@ -1686690,7 +1687303,7 @@
     "art": [
      "cccccccccccccccccc",
      "cccccccccccccccccc",
-     "ccccc.......cccccc",
+     "ccccc...N...cccccc",
      "cccc^.......<ccccc",
      "ccccc.......cccccc",
      "cc.............ccc",
@@ -1686991,7 +1687604,388 @@
      },
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:495",
+        "w1_cheren_vr"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"
+        ],
+        "flag": "w1_vr_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "held_items": {
+          "500": "FOCUS_SASH",
+          "510": "SITRUS_BERRY",
+          "512": "MIRACLE_SEED",
+          "521": "SCOPE_LENS",
+          "526": "LEFTOVERS",
+          "612": "DRAGON_GEM"
+         },
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          67
+         ],
+         "movesets": {
+          "500": [
+           "FLARE-BLITZ",
+           "HEAD-SMASH",
+           "BRICK-BREAK",
+           "WILD-CHARGE"
+          ],
+          "510": [
+           "FAKE-OUT",
+           "NIGHT-SLASH",
+           "SHADOW-CLAW",
+           "AERIAL-ACE"
+          ],
+          "512": [
+           "ENERGY-BALL",
+           "BRICK-BREAK",
+           "PAYBACK",
+           "ROCK-SLIDE"
+          ],
+          "521": [
+           "AIR-SLASH",
+           "QUICK-ATTACK",
+           "FACADE",
+           "U-TURN"
+          ],
+          "526": [
+           "STONE-EDGE",
+           "STEALTH-ROCK",
+           "EARTHQUAKE",
+           "GIGA-IMPACT"
+          ],
+          "612": [
+           "OUTRAGE",
+           "ROCK-SLIDE",
+           "X-SCISSOR",
+           "SURF"
+          ]
+         },
+         "name": "Cheren",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "cheren.png",
+         "team": [
+          510,
+          512,
+          521,
+          526,
+          612,
+          500
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."
+          ]
+         }
+        },
+        "daily": true,
+        "done": [
+         "Cheren: Once a day is enough. Come back tomorrow."
+        ]
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:498",
+        "w1_cheren_vr"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"
+        ],
+        "flag": "w1_vr_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "held_items": {
+          "503": "FOCUS_SASH",
+          "510": "SITRUS_BERRY",
+          "514": "CHARCOAL",
+          "521": "SCOPE_LENS",
+          "526": "LEFTOVERS",
+          "612": "DRAGON_GEM"
+         },
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          67
+         ],
+         "movesets": {
+          "503": [
+           "HYDRO-PUMP",
+           "AQUA-JET",
+           "BLIZZARD",
+           "X-SCISSOR"
+          ],
+          "510": [
+           "FAKE-OUT",
+           "NIGHT-SLASH",
+           "SHADOW-CLAW",
+           "AERIAL-ACE"
+          ],
+          "514": [
+           "FLAMETHROWER",
+           "BRICK-BREAK",
+           "PAYBACK",
+           "ROCK-SLIDE"
+          ],
+          "521": [
+           "AIR-SLASH",
+           "QUICK-ATTACK",
+           "FACADE",
+           "U-TURN"
+          ],
+          "526": [
+           "STONE-EDGE",
+           "STEALTH-ROCK",
+           "EARTHQUAKE",
+           "GIGA-IMPACT"
+          ],
+          "612": [
+           "OUTRAGE",
+           "ROCK-SLIDE",
+           "X-SCISSOR",
+           "SURF"
+          ]
+         },
+         "name": "Cheren",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "cheren.png",
+         "team": [
+          510,
+          514,
+          521,
+          526,
+          612,
+          503
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."
+          ]
+         }
+        },
+        "daily": true,
+        "done": [
+         "Cheren: Once a day is enough. Come back tomorrow."
+        ]
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:501",
+        "w1_cheren_vr"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"
+        ],
+        "flag": "w1_vr_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "held_items": {
+          "497": "FOCUS_SASH",
+          "510": "SITRUS_BERRY",
+          "516": "MYSTIC_WATER",
+          "521": "SCOPE_LENS",
+          "526": "LEFTOVERS",
+          "612": "DRAGON_GEM"
+         },
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          67
+         ],
+         "movesets": {
+          "497": [
+           "LEAF-STORM",
+           "COIL",
+           "DRAGON-TAIL",
+           "LEAF-BLADE"
+          ],
+          "510": [
+           "FAKE-OUT",
+           "NIGHT-SLASH",
+           "SHADOW-CLAW",
+           "AERIAL-ACE"
+          ],
+          "516": [
+           "SURF",
+           "BRICK-BREAK",
+           "PAYBACK",
+           "ROCK-SLIDE"
+          ],
+          "521": [
+           "AIR-SLASH",
+           "QUICK-ATTACK",
+           "FACADE",
+           "U-TURN"
+          ],
+          "526": [
+           "STONE-EDGE",
+           "STEALTH-ROCK",
+           "EARTHQUAKE",
+           "GIGA-IMPACT"
+          ],
+          "612": [
+           "OUTRAGE",
+           "ROCK-SLIDE",
+           "X-SCISSOR",
+           "SURF"
+          ]
+         },
+         "name": "Cheren",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "cheren.png",
+         "team": [
+          510,
+          516,
+          521,
+          526,
+          612,
+          497
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."
+          ]
+         }
+        },
+        "daily": true,
+        "done": [
+         "Cheren: Once a day is enough. Come back tomorrow."
+        ]
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "w1_cheren_vr"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"
+        ],
+        "flag": "w1_vr_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "held_items": {
+          "500": "FOCUS_SASH",
+          "510": "SITRUS_BERRY",
+          "512": "MIRACLE_SEED",
+          "521": "SCOPE_LENS",
+          "526": "LEFTOVERS",
+          "612": "DRAGON_GEM"
+         },
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          67
+         ],
+         "movesets": {
+          "500": [
+           "FLARE-BLITZ",
+           "HEAD-SMASH",
+           "BRICK-BREAK",
+           "WILD-CHARGE"
+          ],
+          "510": [
+           "FAKE-OUT",
+           "NIGHT-SLASH",
+           "SHADOW-CLAW",
+           "AERIAL-ACE"
+          ],
+          "512": [
+           "ENERGY-BALL",
+           "BRICK-BREAK",
+           "PAYBACK",
+           "ROCK-SLIDE"
+          ],
+          "521": [
+           "AIR-SLASH",
+           "QUICK-ATTACK",
+           "FACADE",
+           "U-TURN"
+          ],
+          "526": [
+           "STONE-EDGE",
+           "STEALTH-ROCK",
+           "EARTHQUAKE",
+           "GIGA-IMPACT"
+          ],
+          "612": [
+           "OUTRAGE",
+           "ROCK-SLIDE",
+           "X-SCISSOR",
+           "SURF"
+          ]
+         },
+         "name": "Cheren",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "cheren.png",
+         "team": [
+          510,
+          512,
+          521,
+          526,
+          612,
+          500
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."
+          ]
+         }
+        },
+        "daily": true,
+        "done": [
+         "Cheren: Once a day is enough. Come back tomorrow."
+        ]
+       }
+      }
+     ]
+    ],
     "title": "Victory Road",
     "split": true
    }

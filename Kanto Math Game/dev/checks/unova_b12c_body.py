@@ -703,6 +703,39 @@ flags["past_badge_freeze"] = True; flags.pop("past_badge_legend", None)
 story_fight("PAST_MOOR_OF_ICIRRUS", (31, 47), None, "Bianca", [(508, 38), (514, 38), (518, 38), (503, 40)], "w1_moor_bianca",
             "the Moor of Icirrus: Bianca with the Freeze Badge")
 
+print("41d) ...Route 10, and the rematches after the Hall of Fame (part 27)")
+flags["past_badge_legend"] = True; flags.pop("w1_r10_bianca", None); story.inventory.pop("MAX_REVIVE", None)
+story_fight("PAST_UNOVA_ROUTE_10", (50, 22), None, "Cheren", [(521, 43), (510, 43), (512, 43), (500, 45)], "w1_r10_cheren",
+            "Route 10: Cheren before the League")
+st = town("PAST_UNOVA_ROUTE_10", (50, 23), None, face=(0, -1))
+talk(st, "Bianca"); settle(200)
+check(flags.get("w1_r10_bianca") and story.inventory.get("MAX_REVIVE") == 3, "...then Bianca heals you and gives three Max Revives")
+flags["past_hall_of_fame"] = True; flags.pop("w1_cheren_vr", None)
+st = town("PAST_UNOVA_ROUTE_5", (46, 21), None, face=(0, -1))
+talk(st, "Cheren by the trailer"); settle(200)
+check(flags.get("w1_cheren_vr"), "after the Hall of Fame: Cheren by Route 5's trailer, off to Victory Road")
+for k in [k for k in flags if k.startswith("w1_vr_cheren")]:
+    flags.pop(k)
+st = town("PAST_VICTORY_ROAD", (8, 4), "cave228", face=(0, -1))
+talk(st, "Cheren")
+cur = until(BATTLE, 800)
+t = team_of(cur)
+check(t == [(510, 65), (512, 65), (521, 65), (526, 65), (612, 65), (500, 67)],
+      f"Victory Road's top cave: Cheren, Lv 65-67 ({t})")
+if type(cur).__name__ in BATTLE:
+    win(cur)
+settle(300)
+check(any(k.startswith("w1_vr_cheren@") for k in flags), "...today's battle marked by the real clock")
+st = town("PAST_VICTORY_ROAD", (8, 4), "cave228", face=(0, -1))
+talk(st, "Cheren")
+cur = until(BATTLE, 200)
+check(type(cur).__name__ not in BATTLE, "...and only once a day")
+_bn = [c for c in tmaps["PAST_NUVEMA_TOWN"]["people"] for c in (c if isinstance(c, list) else [c])
+       if isinstance(c, dict) and (c.get("event") or {}).get("flag") == "w1_nuv_bianca_post"]
+check(len(_bn) == 4 and all("weekday:sat,sun" in c["condition"] and "past_hall_of_fame" in c["condition"] and c["event"].get("daily")
+                            for c in _bn) and {c["event"]["battle"]["levels"][-1] for c in _bn} == {65},
+      "Nuvema: Bianca on weekends after the Hall of Fame, once a day, Lv 63-65")
+
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
       if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]
