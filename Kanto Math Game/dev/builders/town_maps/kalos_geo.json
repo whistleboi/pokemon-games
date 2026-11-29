@@ -1249,6 +1249,1515 @@
   "triggers": [],
   "edges": {}
  },
+ "53": {
+  "name": "Santalune City",
+  "matrix": 1,
+  "origin": [
+   440,
+   557
+  ],
+  "w": 60,
+  "h": 43,
+  "outdoor": true,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccc",
+   "ccccccccccccccccc.....cccccccccccccccccccccccccc.c.......ccc",
+   "cccccccccccccc.........cccccccccccccccccc.cccccc.........ccc",
+   "cccccccccccccc..c.....ccccccccccccccccccc.cccccc........cccc",
+   "ccccccc....cc.ccc.......cc...cccccccccccc...................",
+   "ccccccc.........................ccccccccc...................",
+   "ccccccc.........................ccccccccc...................",
+   "ccccccc.........................ccccccccc...................",
+   "ccccccc....cc..........................c....................",
+   "ccccccc....ccc.............................................c",
+   "ccccccc....ccc.............................................c",
+   "cc.........ccc.............................................c",
+   "cc.........cccccccccccccccc...................cccccccccccccc",
+   "cc.c.c.c.c.cccccccccccccccc.c.c...........c.c.cccccccccccccc",
+   "cc.........cccccccccccccccc...................cccccccccccccc",
+   "cc...c.c...cccccccccccccccc.c.c...........c.c.cccccccccccccc",
+   "ccc........cccccccccccccccc........ccc........cccccccccccccc",
+   "cccccccccccccc....................ccccc....................c",
+   "cccccccccccccc....................ccccc....................c",
+   "cccccccccccccc....................ccccc....................c",
+   "cccccccccccccc.....................ccc.....................c",
+   "cccccccccccccc.............................................c",
+   "cccccccccccccc.............................................c",
+   "cccccccccccccc.............................................c",
+   "ccccccccccccccccccccccccccccccc...........cccccccccccccccccc",
+   "cccccccccccccc.ccccccccccccccccc.........ccccccccccccccccc.c",
+   "cccccccccccccc.ccccccccccccccccc.........ccccccccccccccccc.c",
+   "cccccccccccccc.ccccccccccccccccc.........ccccccccccccccccc.c",
+   "cccccccccccccc.cccccccccccccccc...........cccccccccccccccc.c",
+   "cccccccccccccc.............................................c",
+   "ccccccccccccccc...........................................cc",
+   "ccccccccccccccc...........................................cc",
+   "ccccccccccccccc...........................................cc",
+   "ccccccccccccccccc............................c.....c....cccc",
+   "ccccccccccccccccc.......................................cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccc"
+  ],
+  "scene": "K53",
+  "scene_at": [
+   0,
+   37
+  ],
+  "doors": [
+   {
+    "x": 49,
+    "y": 30,
+    "w": 1,
+    "h": 1,
+    "to": 54,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 54,
+    "y": 30,
+    "w": 1,
+    "h": 1,
+    "to": 57,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 23,
+    "y": 30,
+    "w": 1,
+    "h": 1,
+    "to": 58,
+    "to_warp": 0,
+    "warp": 2
+   },
+   {
+    "x": 16,
+    "y": 30,
+    "w": 1,
+    "h": 1,
+    "to": 59,
+    "to_warp": 0,
+    "warp": 3
+   },
+   {
+    "x": 15,
+    "y": 18,
+    "w": 1,
+    "h": 1,
+    "to": 60,
+    "to_warp": 0,
+    "warp": 4
+   },
+   {
+    "x": 55,
+    "y": 18,
+    "w": 1,
+    "h": 1,
+    "to": 61,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 36,
+    "y": 9,
+    "w": 1,
+    "h": 1,
+    "to": 62,
+    "to_warp": 0,
+    "warp": 6
+   },
+   {
+    "x": 52,
+    "y": 1,
+    "w": 1,
+    "h": 1,
+    "to": 55,
+    "to_warp": 0,
+    "warp": 7
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 45,
+    "y": 22,
+    "model": 40,
+    "script": 7,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 16,
+    "y": 11,
+    "model": 44,
+    "script": 6,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 24,
+    "y": 22,
+    "model": 44,
+    "script": 5,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 3,
+    "x": 28,
+    "y": 34,
+    "model": 68,
+    "script": 9,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 4,
+    "x": 52,
+    "y": 3,
+    "model": 75,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 21,
+    "y": 5,
+    "model": 154,
+    "script": 3,
+    "flag": 843,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 44,
+    "y": 17,
+    "model": 52,
+    "script": 15,
+    "flag": 0,
+    "move": 53,
+    "dir": 2
+   },
+   {
+    "n": 7,
+    "x": 31,
+    "y": 10,
+    "model": 71,
+    "script": 8,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 43,
+    "y": 30,
+    "w": 2,
+    "h": 1,
+    "script": 10
+   },
+   {
+    "x": 49,
+    "y": 3,
+    "w": 1,
+    "h": 1,
+    "script": 12
+   },
+   {
+    "x": 39,
+    "y": 10,
+    "w": 1,
+    "h": 1,
+    "script": 13
+   },
+   {
+    "x": 46,
+    "y": 18,
+    "w": 1,
+    "h": 1,
+    "script": 14
+   },
+   {
+    "x": 26,
+    "y": 18,
+    "w": 1,
+    "h": 1,
+    "script": 14
+   },
+   {
+    "x": 6,
+    "y": 12,
+    "w": 1,
+    "h": 1,
+    "script": 14
+   },
+   {
+    "x": 24,
+    "y": 6,
+    "w": 2,
+    "h": 1,
+    "script": 11
+   }
+  ],
+  "triggers": [
+   {
+    "x": 17,
+    "y": 5,
+    "w": 4,
+    "h": 1,
+    "script": 2,
+    "var": 16531
+   }
+  ],
+  "edges": {
+   "261": [
+    [
+     17,
+     3
+    ],
+    [
+     18,
+     3
+    ],
+    [
+     19,
+     3
+    ],
+    [
+     20,
+     3
+    ],
+    [
+     21,
+     3
+    ]
+   ],
+   "285": [
+    [
+     59,
+     6
+    ],
+    [
+     59,
+     7
+    ],
+    [
+     59,
+     8
+    ],
+    [
+     59,
+     9
+    ],
+    [
+     59,
+     10
+    ]
+   ],
+   "260": [
+    [
+     46,
+     42
+    ],
+    [
+     47,
+     42
+    ],
+    [
+     48,
+     42
+    ],
+    [
+     49,
+     42
+    ],
+    [
+     50,
+     42
+    ]
+   ]
+  }
+ },
+ "54": {
+  "name": "Santalune City",
+  "matrix": 49,
+  "origin": [
+   11,
+   12
+  ],
+  "w": 19,
+  "h": 19,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccccccccccccc.cc",
+   "ccccccccccccc.cc.cc",
+   "ccccccccccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc.c...ccccc...cccc",
+   "c.......ccc.......c",
+   "c.......c.c.....ccc",
+   "cc...............cc",
+   "cc..............ccc",
+   "cc...............cc",
+   "cc...............cc",
+   "ccccc.cc...cc.c.ccc",
+   "c.....ccccccc.....c",
+   "cc...ccccccccc...cc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K54",
+  "scene_at": [
+   11,
+   12
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 15,
+    "w": 3,
+    "h": 1,
+    "to": 53,
+    "to_warp": 0,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 16,
+    "y": 9,
+    "model": 112,
+    "script": 5,
+    "flag": 0,
+    "move": 13,
+    "dir": 0
+   },
+   {
+    "n": 1,
+    "x": 12,
+    "y": 2,
+    "model": 60,
+    "script": 10114,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 14,
+    "y": 12,
+    "model": 4,
+    "script": 2,
+    "flag": 806,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 9,
+    "y": 10,
+    "model": 59,
+    "script": 2100,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 12,
+    "y": 11,
+    "model": 161,
+    "script": 10390,
+    "flag": 772,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 7,
+    "y": 11,
+    "model": 64,
+    "script": 10400,
+    "flag": 771,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 14,
+    "y": 2,
+    "model": 60,
+    "script": 10121,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 1,
+    "y": 14,
+    "model": 70,
+    "script": 3,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   },
+   {
+    "n": 8,
+    "x": 1,
+    "y": 13,
+    "model": 70,
+    "script": 4,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   },
+   {
+    "n": 9,
+    "x": 4,
+    "y": 10,
+    "model": 47,
+    "script": 6,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 4,
+    "y": 3,
+    "w": 3,
+    "h": 1,
+    "script": 10706
+   }
+  ],
+  "triggers": [],
+  "edges": {}
+ },
+ "55": {
+  "name": "Santalune City",
+  "matrix": 50,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 80,
+  "h": 80,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "ccccccccccccccc.ccc...ccc.cccccccccccccc........................................",
+   "ccccccccccccccc...........cccccccccccccc........................................",
+   "ccccccccccccccc...........cccccccccccccc........................................",
+   "ccccccccccccccc....ccc....cccccccccccccc........................................",
+   "ccccccccccccccc....ccc....cccccccccccccc........................................",
+   "ccccccccccccccc....c.c....cccccccccccccc........................................",
+   "ccccccccccccccc...........cccccccccccccc........................................",
+   "ccccccccccccccc...........cccccccccccccc........................................",
+   "ccccccccccccccc...c...c...cccccccccccccc........................................",
+   "ccccccccccccccc...........cccccccccccccc........................................",
+   "ccccccccccccccc...........cccccccccccccc........................................",
+   "ccccccccccccccccccc...cccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "cccccccccccccccccccccccccccccccccccccccc........................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................",
+   "................................................................................"
+  ],
+  "scene": "K55",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 19,
+    "y": 31,
+    "w": 3,
+    "h": 1,
+    "to": 53,
+    "to_warp": 7,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 19,
+    "y": 27,
+    "model": 61,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 22,
+    "y": 28,
+    "w": 1,
+    "h": 1,
+    "script": 5
+   },
+   {
+    "x": 18,
+    "y": 28,
+    "w": 1,
+    "h": 1,
+    "script": 5
+   },
+   {
+    "x": 20,
+    "y": 24,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 14,
+    "y": 23,
+    "w": 1,
+    "h": 7,
+    "script": 11
+   },
+   {
+    "x": 26,
+    "y": 23,
+    "w": 1,
+    "h": 7,
+    "script": 11
+   },
+   {
+    "x": 19,
+    "y": 19,
+    "w": 3,
+    "h": 1,
+    "script": 11
+   },
+   {
+    "x": 16,
+    "y": 20,
+    "w": 3,
+    "h": 1,
+    "script": 9
+   },
+   {
+    "x": 22,
+    "y": 20,
+    "w": 3,
+    "h": 1,
+    "script": 10
+   }
+  ],
+  "triggers": [
+   {
+    "x": 15,
+    "y": 26,
+    "w": 11,
+    "h": 1,
+    "script": 6,
+    "var": 16610
+   },
+   {
+    "x": 20,
+    "y": 25,
+    "w": 1,
+    "h": 1,
+    "script": 1,
+    "var": 0
+   }
+  ],
+  "edges": {}
+ },
+ "56": {
+  "name": "Santalune City",
+  "matrix": 51,
+  "origin": [
+   4,
+   19
+  ],
+  "w": 33,
+  "h": 61,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccc",
+   "cccccccccccc..ccccc..cccccccccccc",
+   "cccccccccccc..ccccc..cccccccccccc",
+   "cccccccccccc..c...c..cccccccccccc",
+   "cccccccccccc..c...c..cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "ccccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccc....cccccccccccccc",
+   "ccccccccccccccc...ccccccccccccccc",
+   "cccccccccccc.cc...ccccccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccc.........cccccccccccc",
+   "cccccccccccccccc.cccccccccccccccc",
+   "cccccccccccccccc.cccccccccccccccc",
+   "cccccccccccccccc.cccccccccccccccc",
+   "cccccccccccccccc.cccccccccccccccc",
+   "cccccccc.ccccccc.ccccccc.cccccccc",
+   "ccccccc.c.cccccc.cccccccc.ccccccc",
+   "cccccccccc.ccccc.ccccccccc.cccccc",
+   "ccccc.ccccc..........cccccc.ccccc",
+   "cccc.c.ccc.ccccccccccccccc.c.cccc",
+   "ccc.ccc.c.ccccccccccccccc.ccc.ccc",
+   "cc.ccccc.ccccccccccccccc.ccccc.cc",
+   "c.ccccccc.cccccccc..ccc.c.ccccc.c",
+   "c.cccccccc.ccccccccc.c.cccccccc.c",
+   "c.ccc.ccccc.ccccccccc.ccccc.ccc.c",
+   "c.ccc.cccc.ccccccccc.cccccc.ccc.c",
+   "c.ccc.ccc.ccc.ccccc.ccc.ccc.ccc.c",
+   "c.ccc.ccc.cccc.ccc.cccc.ccc.ccc.c",
+   "c.ccc.ccc.ccc.c...c.ccc.ccc.ccc.c",
+   "c.......c...c.........c.........c",
+   "c.ccc.ccc.ccc.c...c.ccc.ccccccc.c",
+   "c.ccc.ccc.cccc.c.c.cccc.ccccccc.c",
+   "c.ccc.ccc.ccc.c...c.ccc.ccccccc.c",
+   "c.ccc.cccc.ccccccccc.cccccccccc.c",
+   "c.ccc.ccccc.cccc.cccc.ccccc.ccc.c",
+   "c.cccc.ccccc.ccc.ccccc.ccc.cccc.c",
+   "ccccccc.c.ccc.......ccc.c.ccccc.c",
+   "cc.ccccc.ccccccc.ccccccc.ccccc.cc",
+   "ccc.ccc.c.cccccc.cccccccc.ccc.ccc",
+   "cccc.ccccc.ccccc.ccccc.ccc.c.cccc",
+   "ccccc.ccccc...........ccccc.ccccc",
+   "cccccc.ccccccccc.ccccccccc.cccccc",
+   "ccccccc.cccccccc.cccccccc.ccccccc",
+   "cccccccc.ccccccc.ccccccc.cccccccc",
+   "ccccccccc...............ccccccccc"
+  ],
+  "scene": "K56",
+  "scene_at": [
+   4,
+   19
+  ],
+  "doors": [],
+  "people": [
+   {
+    "n": 0,
+    "x": 16,
+    "y": 23,
+    "model": 15,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 14,
+    "y": 17,
+    "model": 0,
+    "script": 2000,
+    "flag": 617,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 15,
+    "y": 17,
+    "model": 0,
+    "script": 2000,
+    "flag": 617,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 16,
+    "y": 17,
+    "model": 0,
+    "script": 2000,
+    "flag": 617,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 17,
+    "y": 17,
+    "model": 0,
+    "script": 2000,
+    "flag": 617,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 18,
+    "y": 17,
+    "model": 0,
+    "script": 2000,
+    "flag": 617,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 19,
+    "y": 34,
+    "model": 71,
+    "script": 3048,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 7,
+    "x": 28,
+    "y": 49,
+    "model": 67,
+    "script": 3039,
+    "flag": 0,
+    "move": 0,
+    "dir": 6
+   },
+   {
+    "n": 8,
+    "x": 11,
+    "y": 45,
+    "model": 67,
+    "script": 3040,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 16,
+    "y": 43,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   }
+  ],
+  "triggers": [
+   {
+    "x": 15,
+    "y": 3,
+    "w": 3,
+    "h": 1,
+    "script": 4,
+    "var": 0
+   }
+  ],
+  "edges": {}
+ },
+ "57": {
+  "name": "Santalune City",
+  "matrix": 52,
+  "origin": [
+   7,
+   16
+  ],
+  "w": 20,
+  "h": 10,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccc",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "cccccc........cccccc",
+   "ccccccccc...cccccccc",
+   "cccccccccccccccccccc"
+  ],
+  "scene": "K57",
+  "scene_at": [
+   7,
+   16
+  ],
+  "doors": [
+   {
+    "x": 9,
+    "y": 8,
+    "w": 3,
+    "h": 1,
+    "to": 53,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 6,
+    "y": 2,
+    "model": 124,
+    "script": 9,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 16,
+    "y": 6,
+    "model": 125,
+    "script": 10,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 12,
+    "y": 4,
+    "model": 63,
+    "script": 10709,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 17,
+    "y": 0,
+    "model": 0,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 17,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10707
+   },
+   {
+    "x": 8,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10708
+   },
+   {
+    "x": 9,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10708
+   },
+   {
+    "x": 10,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10708
+   },
+   {
+    "x": 11,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10708
+   },
+   {
+    "x": 12,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10708
+   }
+  ],
+  "triggers": [
+   {
+    "x": 9,
+    "y": 8,
+    "w": 3,
+    "h": 1,
+    "script": 10710,
+    "var": 0
+   },
+   {
+    "x": 6,
+    "y": 6,
+    "w": 8,
+    "h": 1,
+    "script": 10711,
+    "var": 16384
+   },
+   {
+    "x": 5,
+    "y": 1,
+    "w": 1,
+    "h": 6,
+    "script": 2,
+    "var": 0
+   },
+   {
+    "x": 4,
+    "y": 1,
+    "w": 1,
+    "h": 6,
+    "script": 1,
+    "var": 0
+   }
+  ],
+  "edges": {}
+ },
+ "58": {
+  "name": "Santalune City",
+  "matrix": 117,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 13,
+  "h": 11,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccc",
+   "cccc....c.c.c",
+   "cc..........c",
+   "c...........c",
+   "c.......ccc.c",
+   "c.......ccccc",
+   "c.......ccc.c",
+   "c........c..c",
+   "cc..........c",
+   "ccccc...ccccc",
+   "ccccccccccccc"
+  ],
+  "scene": "K58",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 5,
+    "y": 9,
+    "w": 3,
+    "h": 1,
+    "to": 53,
+    "to_warp": 2,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 4,
+    "model": 47,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 7,
+    "y": 2,
+    "model": 56,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {}
+ },
+ "59": {
+  "name": "Santalune City",
+  "matrix": 118,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 11,
+  "h": 12,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccc",
+   "cc........c",
+   "c.........c",
+   "c.........c",
+   "c........cc",
+   "c......cccc",
+   "c......cccc",
+   "c.........c",
+   "c.........c",
+   "c.....c.c.c",
+   "cc...cccccc",
+   "ccccccccccc"
+  ],
+  "scene": "K59",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 2,
+    "y": 10,
+    "w": 3,
+    "h": 1,
+    "to": 53,
+    "to_warp": 3,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 2,
+    "y": 5,
+    "model": 89,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 1,
+    "x": 6,
+    "y": 2,
+    "model": 78,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {}
+ },
+ "60": {
+  "name": "Santalune City",
+  "matrix": 118,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 11,
+  "h": 12,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccc",
+   "cc........c",
+   "c.........c",
+   "c.........c",
+   "c........cc",
+   "c......cccc",
+   "c......cccc",
+   "c.........c",
+   "c.........c",
+   "c.....c.c.c",
+   "cc...cccccc",
+   "ccccccccccc"
+  ],
+  "scene": "K60",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 2,
+    "y": 10,
+    "w": 3,
+    "h": 1,
+    "to": 53,
+    "to_warp": 4,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 7,
+    "y": 3,
+    "model": 112,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 6
+   },
+   {
+    "n": 1,
+    "x": 8,
+    "y": 9,
+    "model": 78,
+    "script": 3,
+    "flag": 0,
+    "move": 53,
+    "dir": 2
+   },
+   {
+    "n": 2,
+    "x": 2,
+    "y": 3,
+    "model": 56,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 7
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {}
+ },
+ "61": {
+  "name": "Santalune City",
+  "matrix": 118,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 11,
+  "h": 12,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccc",
+   "cc........c",
+   "c.........c",
+   "c.........c",
+   "c........cc",
+   "c......cccc",
+   "c......cccc",
+   "c.........c",
+   "c.........c",
+   "c.....c.c.c",
+   "cc...cccccc",
+   "ccccccccccc"
+  ],
+  "scene": "K61",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 2,
+    "y": 10,
+    "w": 3,
+    "h": 1,
+    "to": 53,
+    "to_warp": 5,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 5,
+    "model": 48,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 7,
+    "y": 3,
+    "model": 69,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {}
+ },
+ "62": {
+  "name": "Santalune City",
+  "matrix": 56,
+  "origin": [
+   5,
+   8
+  ],
+  "w": 15,
+  "h": 21,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccc",
+   "c.c...........c",
+   "c.............c",
+   "c.............c",
+   "c..c.c...c.c..c",
+   "c.............c",
+   "c.............c",
+   "c..c.c...c.c..c",
+   "c.............c",
+   "c.............c",
+   "c..c.....c.c..c",
+   "c.............c",
+   "c.............c",
+   "c.............c",
+   "cccccc...cccccc",
+   "c....c...c....c",
+   "c.............c",
+   "c.............c",
+   "c.............c",
+   "cccccc...cccccc",
+   "ccccccccccccccc"
+  ],
+  "scene": "K62",
+  "scene_at": [
+   5,
+   8
+  ],
+  "doors": [
+   {
+    "x": 6,
+    "y": 19,
+    "w": 3,
+    "h": 1,
+    "to": 53,
+    "to_warp": 6,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 12,
+    "y": 9,
+    "model": 45,
+    "script": 6,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 5,
+    "y": 8,
+    "model": 48,
+    "script": 4,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 7,
+    "y": 3,
+    "model": 44,
+    "script": 3,
+    "flag": 0,
+    "move": 47,
+    "dir": 0
+   },
+   {
+    "n": 3,
+    "x": 5,
+    "y": 10,
+    "model": 55,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 4,
+    "x": 1,
+    "y": 6,
+    "model": 78,
+    "script": 5,
+    "flag": 0,
+    "move": 47,
+    "dir": 0
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 3,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 4,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 5,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 6,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 7,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 8,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 9,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 10,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 11,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 1
+   }
+  ],
+  "triggers": [],
+  "edges": {}
+ },
  "258": {
   "name": "Route 1",
   "matrix": 0,
@@ -1495,5 +3004,1365 @@
     ]
    ]
   }
+ },
+ "260": {
+  "name": "Route 3",
+  "matrix": 1,
+  "origin": [
+   484,
+   600
+  ],
+  "w": 33,
+  "h": 38,
+  "outdoor": true,
+  "rows": [
+   "cc.....cccccccc.............ccccc",
+   "cc.....cccccccc..cccccccccccccccc",
+   "cc.....cccccc....cccccccccccccccc",
+   "cc.....cccccc....cc........cccccc",
+   "cc.........................cccccc",
+   "cc.........................cccccc",
+   "cc.........................cccccc",
+   "cc...............cc........cccccc",
+   "cc.....cc........cc\"\"\".....cccccc",
+   "cc\"\"\"\"\"ccccccc...cc\"\"\".....cccccc",
+   "cc\"\"\"\"\"cc........cc\"\"\".....cccccc",
+   "cc\"\"\"\".cc........cc\"\"\"......ccccc",
+   "cc\"\"cccccc.......cc\"\"\"......ccccc",
+   "cc..cccccc.......cc\"\"\"......ccccc",
+   "cc.....c.....cccccc\"\"\"......ccccc",
+   "cc.....c.....cccccc\"\"\"....\"\"\"\"ccc",
+   "cc.....c.....cccccc.......\"\"\"\"ccc",
+   "cc.....cccccccccccc........\"\"\"ccc",
+   "cc\"\"\"\"\"cc....ccccccccc.....\"\"\"ccc",
+   "cc\"\"\"\"\"cc....ccccccccc.........cc",
+   "cc\"\"\"\"\"cc....ccccccccc.........cc",
+   "cc\"\"\"\"\"cc..ccccccccccc.........cc",
+   "cc\"\"\"\"\"cc..ccccccccccc.........cc",
+   "cc\"\"\"\"\"....ccccccccccc.........cc",
+   "ccc\"\"\"\"....ccccccccccc.....c...cc",
+   "cccccccccccccccccccccc.........cc",
+   "ccccccccccccccccccc............cc",
+   "cccccccccccccccooo.............cc",
+   "cccccccccccccccooo.............cc",
+   "cccccccccccooooooo.............cc",
+   "cccccccccccooooooo.............cc",
+   "cccccccccooooooooo.............cc",
+   "cccc.....ooooooooo.............cc",
+   "cccc.....ooooooooo.............cc",
+   "cccc.....ooooooooo.............cc",
+   "cccc....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K260",
+  "scene_at": [
+   4,
+   0
+  ],
+  "doors": [
+   {
+    "x": 22,
+    "y": 35,
+    "w": 5,
+    "h": 1,
+    "to": 286,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 7,
+    "model": 40,
+    "script": 7,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 1,
+    "x": 22,
+    "y": 31,
+    "model": 3,
+    "script": 2,
+    "flag": 826,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 2,
+    "x": 25,
+    "y": 29,
+    "model": 4,
+    "script": 3,
+    "flag": 826,
+    "move": 0,
+    "dir": 6
+   },
+   {
+    "n": 3,
+    "x": 25,
+    "y": 32,
+    "model": 5,
+    "script": 4,
+    "flag": 826,
+    "move": 0,
+    "dir": 4
+   },
+   {
+    "n": 4,
+    "x": 23,
+    "y": 29,
+    "model": 122,
+    "script": 2000,
+    "flag": 825,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 5,
+    "x": 17,
+    "y": 0,
+    "model": 8203,
+    "script": 10002,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 2,
+    "y": 17,
+    "model": 48,
+    "script": 3049,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 11,
+    "x": 21,
+    "y": 17,
+    "model": 42,
+    "script": 3055,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 12,
+    "x": 27,
+    "y": 11,
+    "model": 40,
+    "script": 3057,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 13,
+    "x": 15,
+    "y": 13,
+    "model": 44,
+    "script": 3052,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   }
+  ],
+  "items": [
+   {
+    "n": 6,
+    "x": 11,
+    "y": 19,
+    "model": 8192,
+    "script": 7002,
+    "flag": 1308,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 27,
+    "y": 0,
+    "model": 8192,
+    "script": 7003,
+    "flag": 1309,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 4,
+    "y": 32,
+    "model": 8192,
+    "script": 7004,
+    "flag": 1310,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 27,
+    "y": 24,
+    "w": 1,
+    "h": 1,
+    "script": 6
+   }
+  ],
+  "triggers": [
+   {
+    "x": 16,
+    "y": 4,
+    "w": 1,
+    "h": 3,
+    "script": 5,
+    "var": 16504
+   }
+  ],
+  "edges": {
+   "53": [
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ]
+  }
+ },
+ "261": {
+  "name": "Route 4",
+  "matrix": 1,
+  "origin": [
+   442,
+   439
+  ],
+  "w": 35,
+  "h": 121,
+  "outdoor": true,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc...cccccccccccccccc",
+   "cccccccccccccccc...cccccccccccccccc",
+   "cccccccccccccccc...cccccccccccccccc",
+   "cc........ccc.........ccc........cc",
+   "cc\"\"\"ccc....c.........c....ccc\"\"\"cc",
+   "cc\"\"cc.cccc.c.........c.cccc.cc\"\"cc",
+   "cc\"\"c.....c.c.........c.c.....c\"\"cc",
+   "cc\"\"ccc.ccc.c.........c.ccc.ccc\"\"cc",
+   "cc\"\"\"\"c.....c.........c.....c\"\"\"\"cc",
+   "cc\"cccc.ccccc.........ccccc.cccc\"cc",
+   "cc\"c....c.................c....c\"cc",
+   "cc\"c.cccc.................cccc.c\"cc",
+   "cc\"c....c.................c....c\"cc",
+   "cc\"c.cc.c.................c.cc.c\"cc",
+   "cc\"c.c..c.................c..c.c\"cc",
+   "cc\"c.cccc.................cccc.c\"cc",
+   "cc\"c....c.....c\"\"\"\"\"c.....c....c\"cc",
+   "cc\"c.cc.c.....c\"\"\"\"\"c.....c.cc.c\"cc",
+   "cc\"c....c.....c\"\"\"\"\"c.....c....c\"cc",
+   "cc\"cc.ccc.....c\"\"\"\"\"c.....ccc.cc\"cc",
+   "cc............c\"\"\"\"\"c............cc",
+   "cc............c\"\"\"\"\"c............cc",
+   "cc\"\"\"\"\"\"\".....c\"\"\"\"\"c.....\"\"\"\"\"\"\"cc",
+   "cc\"\"\"\"\"\"\".....c\"\"\"\"\"c.....\"\"\"\"\"\"\"cc",
+   "cc\"\"\"...cc....c\"\".\"\"c....cc...\"\"\"cc",
+   "cc\"\"\"cc.cc....c\"...\"c....cc.cc\"\"\"cc",
+   "cc\"\"\"cc.......c.....c.......cc\"\"\"cc",
+   "cc\"\"\".........c.....c.........\"\"\"cc",
+   "cc\"\"\"...cc....c.ccc.c....cc...\"\"\"cc",
+   "cc\"\"\".........c.....c.........\"\"\"cc",
+   "cc\"\"\"cc.......c.....c.......cc\"\"\"cc",
+   "cc\"\"\"cc.cc....c.....c....cc.cc\"\"\"cc",
+   "cc\"\"\"...cc....ccc.ccc....cc...\"\"\"cc",
+   "cc\"\"\"\"\"\"\".................\"\"\"\"\"\"\"cc",
+   "cc\"\"\"\"\"\"\".................\"\"\"\"\"\"\"cc",
+   "cc...............................cc",
+   "cc...............................cc",
+   "cccccccccc...ccccccccc...cccccccccc",
+   "cc............cc...cc............cc",
+   "cc..\"\".cc.....cc...cc.....cc.\"\"..cc",
+   "cc.\"\"\"\"cc........c........cc\"\"\"\".cc",
+   "cc.\"\"\"\".....................\"\"\"\".cc",
+   "cc..\"\"...........c...........\"\"..cc",
+   "cc...............................cc",
+   "cc..\"\"...........c...........\"\"..cc",
+   "cc.\"\"\"\".....................\"\"\"\".cc",
+   "cc.\"\"\"\"cc.................cc\"\"\"\".cc",
+   "cc..\"\".cc.................cc.\"\"..cc",
+   "cc....ccc.................ccc....cc",
+   "cc...cccc.................cccc...cc",
+   "cc..cccc...................cccc..cc",
+   "cc.cccc.....................cccc.cc",
+   "cccccc.......................cccccc",
+   "ccccc.........................ccccc",
+   "cccc...........................cccc",
+   "cccc..........ccccccc..........cccc",
+   "cccc.........ccccccccc.........cccc",
+   "cccc........ccccccccccc........cccc",
+   "cccc.......ccccccccccccc.......cccc",
+   "cccc.......ccccccccccccc.......cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc.......ccccccccccccc.......cccc",
+   "cccc.......ccccccccccccc.......cccc",
+   "cccc........ccccccccccc........cccc",
+   "cccc..........ccccccc..........cccc",
+   "cccc............ccc............cccc",
+   "cccc...........................cccc",
+   "ccccc.........................ccccc",
+   "cccccc.......................cccccc",
+   "cc.cccc.....................cccc.cc",
+   "cc..cccc...................cccc..cc",
+   "cc...cccc.................cccc...cc",
+   "cc....ccc.................ccc....cc",
+   "cc\"\"\"\"\"\"\".................\"\"\"\"\"\"\"cc",
+   "cc\"\"\"\"\"\"\".................\"\"\"\"\"\"\"cc",
+   "cc\"\"\"ccccccc...........ccccccc\"\"\"cc",
+   "cc\"\"\"c.....c...........c.....c\"\"\"cc",
+   "cc\"cccc.cc.c...........c.cc.cccc\"cc",
+   "cc......c..c...........c..c......cc",
+   "ccc.c.c.cc.ccc.......ccc.cc.c.c.ccc",
+   "ccc.c.c..c...c.......c...c..c.c.ccc",
+   "ccc.c.cc.ccc.c.......c.ccc.cc.c.ccc",
+   "ccc.c....c.c.c.......c.c.c....c.ccc",
+   "ccc.cccccc...c.......c...cccccc.ccc",
+   "ccc........c.c.......c.c........ccc",
+   "ccc.cccccccc.c.......c.cccccccc.ccc",
+   "ccc..........c.......c..........ccc",
+   "ccc.cc.ccccccc.......ccccccc.cc.ccc",
+   "ccccc\".\"\"\"\"\"\"\".......\"\"\"\"\"\"\".\"ccccc",
+   "cc\"\"\"\".\"\"\"\"\"\"\".......\"\"\"\"\"\"\".\"\"\"\"cc",
+   "cc\"....\"\"\"\"\"\"\".......\"\"\"\"\"\"\"....\"cc",
+   "ccc.cccccccccc.......cccccccccc.ccc",
+   "cc.....c.....c.......c.....c.....cc",
+   "ccc.c....ccc.c.......c.ccc....c.ccc",
+   "ccc.c.cccc.c.c.......c.c.cccc.c.ccc",
+   "ccc.c....c.c.c.......c.c.c....c.ccc",
+   "cccccccc.c.c.c.......c.c.c.cccccccc",
+   "cc.......c.ccc.......ccc.c.......cc",
+   "ccc.cccc.c...............c.cccc.ccc",
+   "ccc.c....c.cc.........cc.c....c.ccc",
+   "ccc.c.cccc.c...........c.cccc.c.ccc",
+   "ccc.c.c....c...........c....c.c.ccc",
+   "ccc.c.cccc.c...........c.cccc.c.ccc",
+   "ccccc.c..c.ccc.......ccc.c..c.ccccc",
+   "cc\"\"\".\"\"\"\".\"\"\".......\"\"\".\"\"\"\".\"\"\"cc",
+   "cc\"\"\".\"\"\"\".\"\"\".......\"\"\".\"\"\"\".\"\"\"cc",
+   "cc\"\"\"......\"\"\".......\"\"\"......\"\"\"cc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc"
+  ],
+  "scene": "K261",
+  "scene_at": [
+   2,
+   39
+  ],
+  "doors": [
+   {
+    "x": 16,
+    "y": 1,
+    "w": 3,
+    "h": 1,
+    "to": 70,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 8,
+    "x": 16,
+    "y": 6,
+    "model": 139,
+    "script": 2000,
+    "flag": 653,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 9,
+    "x": 18,
+    "y": 6,
+    "model": 140,
+    "script": 2000,
+    "flag": 653,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 10,
+    "x": 27,
+    "y": 64,
+    "model": 76,
+    "script": 3459,
+    "flag": 0,
+    "move": 51,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 5,
+    "y": 64,
+    "model": 75,
+    "script": 3460,
+    "flag": 0,
+    "move": 50,
+    "dir": 1
+   },
+   {
+    "n": 12,
+    "x": 17,
+    "y": 18,
+    "model": 68,
+    "script": 3067,
+    "flag": 0,
+    "move": 4,
+    "dir": 3
+   },
+   {
+    "n": 13,
+    "x": 25,
+    "y": 40,
+    "model": 69,
+    "script": 3068,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 14,
+    "x": 3,
+    "y": 84,
+    "model": 103,
+    "script": 3070,
+    "flag": 0,
+    "move": 22,
+    "dir": 1
+   },
+   {
+    "n": 15,
+    "x": 27,
+    "y": 16,
+    "model": 103,
+    "script": 3071,
+    "flag": 0,
+    "move": 20,
+    "dir": 0
+   },
+   {
+    "n": 16,
+    "x": 9,
+    "y": 5,
+    "model": 103,
+    "script": 3072,
+    "flag": 0,
+    "move": 7,
+    "dir": 1
+   },
+   {
+    "n": 17,
+    "x": 22,
+    "y": 33,
+    "model": 42,
+    "script": 3056,
+    "flag": 0,
+    "move": 39,
+    "dir": 3
+   },
+   {
+    "n": 18,
+    "x": 13,
+    "y": 33,
+    "model": 40,
+    "script": 3058,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "x": 24,
+    "y": 88,
+    "model": 8192,
+    "script": 7008,
+    "flag": 1314,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 8,
+    "y": 88,
+    "model": 8192,
+    "script": 7009,
+    "flag": 1315,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 22,
+    "y": 102,
+    "model": 8192,
+    "script": 7010,
+    "flag": 1316,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 10,
+    "y": 100,
+    "model": 8192,
+    "script": 7011,
+    "flag": 1317,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 17,
+    "y": 27,
+    "model": 8192,
+    "script": 7012,
+    "flag": 1318,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 2,
+    "y": 5,
+    "model": 8192,
+    "script": 7013,
+    "flag": 1319,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 32,
+    "y": 5,
+    "model": 8192,
+    "script": 7014,
+    "flag": 1320,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 17,
+    "y": 71,
+    "w": 1,
+    "h": 1,
+    "script": 3
+   }
+  ],
+  "triggers": [
+   {
+    "x": 13,
+    "y": 11,
+    "w": 9,
+    "h": 1,
+    "script": 1,
+    "var": 16534
+   },
+   {
+    "x": 13,
+    "y": 11,
+    "w": 9,
+    "h": 1,
+    "script": 2,
+    "var": 16534
+   }
+  ],
+  "edges": {
+   "53": [
+    [
+     15,
+     120
+    ],
+    [
+     16,
+     120
+    ],
+    [
+     17,
+     120
+    ],
+    [
+     18,
+     120
+    ],
+    [
+     19,
+     120
+    ]
+   ]
+  }
+ },
+ "285": {
+  "name": "Route 22",
+  "matrix": 1,
+  "origin": [
+   500,
+   538
+  ],
+  "w": 86,
+  "h": 80,
+  "outdoor": true,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....\"\"\"\"\"\"\"\"\"ccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc..cccc\"\"\"\"\"\"\"ccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc..cccc\"\"\"\"\"\"\"ccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc\"\"\"\"\".................cc...............ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc\"\"\"\"...................................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc\"\"\"\"...................................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc\"\"\"\"...................................ccccccccccccccccccccccccccccccccc",
+   "cccccccc.............................................ccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"\"\"\"\"\"cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"\"\"\"\"\"cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"\"\"\"\"\"cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"\"\"\"\"\"ccccccccccccccccc........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"...\"\"ccccccccccccccccc........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccc........cc...........cccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccc........cc...........cccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccc........cc...........cccccccccccccccccccc",
+   ".............c..............c...............c.....................cccccccccccccccccccc",
+   ".............c..............c...............c.....................cccccccccccccccccccc",
+   ".............c..............c...............c.....................cccccccccccccccccccc",
+   ".............c..............c...............c.....................cccccccccccccccccccc",
+   ".............c..............c...............c.....................cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc........cc...........cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...cc...........cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...cc...........cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.oooooooocccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.oooooooooccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.oooooooooocccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.......cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.\"\"\"\"\"\"\"\"\"\"\"\".....ccccccccc.ooccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.\"\"\"\"\"\"\"\"\"\"\"\".....ccccccccc.ooo.ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.\"\"\"\"\"\"\"\"\"\"\"\".....ccccccccc.ooo....cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.\"\"\"\"\"\"\"\"\"\"\"\".....ccccccccc.ooo....cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccc\"\"\"\"\"\".....ccccccccc.ooo....cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccc\"\"\"\"\"\"\"\"\"\"\"ccccccccc.ooo....cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccc..\"\"\"\"\"\"\"\"\"ccccccccc.ooo.ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccc..\"\"\"\"\"\"\"\"\"ccccccccc.ooo.ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccc..\"\"\"\"\"\"\"\"\"ccccccccc.ooo.ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cccccc..\"\"\"\"\"\"\"\"\"ccccccccc.ooo.ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..................c.........ooocccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.oooooooooocoooooooooo.oooooooooooocccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooooooooooooooooooooo.oooooooooooocccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.oooooooooocoooooooooo.oooooooooooocccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..................c............cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.ccccc...cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cc......cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cc......cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cc..ccccccccccccc......ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cc..cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.cc..cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.....ccccccccccccc..ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo.....c...ccc............ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..cc......ccc.......cc...cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..ccc.............c.cc...cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..ccc..........ccccc.c...cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..ccc.cccccccccccccc.....cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..ccc.ccccccccccccc........cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..ccc.....cccccccc.........cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..ccc.....cccccccc..cc.c...cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..........cccccccc..cc........ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.ooo..............................ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.oco.cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K285",
+  "scene_at": [
+   20,
+   18
+  ],
+  "doors": [
+   {
+    "x": 66,
+    "y": 25,
+    "w": 1,
+    "h": 5,
+    "to": 321,
+    "to_warp": 2,
+    "warp": 0
+   },
+   {
+    "x": 64,
+    "y": 44,
+    "w": 1,
+    "h": 1,
+    "to": 350,
+    "to_warp": 0,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 1,
+    "x": 10,
+    "y": 4,
+    "model": 8203,
+    "script": 10002,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 28,
+    "y": 3,
+    "model": 89,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 45,
+    "y": 24,
+    "model": 78,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 4,
+    "x": 33,
+    "y": 3,
+    "model": 78,
+    "script": 3,
+    "flag": 0,
+    "move": 13,
+    "dir": 0
+   },
+   {
+    "n": 8,
+    "x": 72,
+    "y": 63,
+    "model": 8193,
+    "script": 7197,
+    "flag": 1503,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 77,
+    "y": 75,
+    "model": 8211,
+    "script": 10559,
+    "flag": 767,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 62,
+    "y": 67,
+    "model": 8201,
+    "script": 10004,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 62,
+    "y": 69,
+    "model": 8201,
+    "script": 10004,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 12,
+    "x": 72,
+    "y": 68,
+    "model": 8201,
+    "script": 10004,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 13,
+    "x": 23,
+    "y": 11,
+    "model": 71,
+    "script": 3046,
+    "flag": 0,
+    "move": 10,
+    "dir": 0
+   },
+   {
+    "n": 14,
+    "x": 52,
+    "y": 31,
+    "model": 71,
+    "script": 3047,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 15,
+    "x": 58,
+    "y": 73,
+    "model": 79,
+    "script": 3066,
+    "flag": 0,
+    "move": 7,
+    "dir": 1
+   },
+   {
+    "n": 16,
+    "x": 42,
+    "y": 7,
+    "model": 89,
+    "script": 3059,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 17,
+    "x": 13,
+    "y": 11,
+    "model": 78,
+    "script": 3061,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 18,
+    "x": 41,
+    "y": 15,
+    "model": 48,
+    "script": 3050,
+    "flag": 0,
+    "move": 6,
+    "dir": 0
+   },
+   {
+    "n": 19,
+    "x": 49,
+    "y": 20,
+    "model": 44,
+    "script": 3053,
+    "flag": 0,
+    "move": 4,
+    "dir": 3
+   },
+   {
+    "n": 20,
+    "x": 62,
+    "y": 45,
+    "model": 90,
+    "script": 3065,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [
+   {
+    "n": 5,
+    "x": 24,
+    "y": 25,
+    "model": 8192,
+    "script": 7005,
+    "flag": 1311,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 8,
+    "y": 5,
+    "model": 8192,
+    "script": 7006,
+    "flag": 1312,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 82,
+    "y": 48,
+    "model": 8192,
+    "script": 7007,
+    "flag": 1313,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 76,
+    "y": 72,
+    "w": 3,
+    "h": 3,
+    "script": 10544
+   },
+   {
+    "x": 36,
+    "y": 7,
+    "w": 2,
+    "h": 1,
+    "script": 1
+   },
+   {
+    "x": 7,
+    "y": 24,
+    "w": 1,
+    "h": 1,
+    "script": 4
+   }
+  ],
+  "triggers": [],
+  "edges": {
+   "53": [
+    [
+     0,
+     25
+    ],
+    [
+     0,
+     26
+    ],
+    [
+     0,
+     27
+    ],
+    [
+     0,
+     28
+    ],
+    [
+     0,
+     29
+    ]
+   ]
+  }
+ },
+ "286": {
+  "name": "Santalune Forest",
+  "matrix": 8,
+  "origin": [
+   6,
+   6
+  ],
+  "w": 60,
+  "h": 71,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc......................ccccc",
+   "cccccccccccccccccccccccccccccccc........................cccc",
+   "c.....ccccc..............ccccccc.........................ccc",
+   "c.....cccc................cccccc......ccccccccccccccc.....cc",
+   "c.....cccc................cccccc......cccccccccccccccc.....c",
+   "c.....cccc................ccccc.......ccccccccccccccccc....c",
+   "c.....cccc......ccc.......ccccc.......cccccccccccccccccc...c",
+   "c.....cccc......ccc.......ccccc.......cccccccccccccccccc...c",
+   "c.....cccc.....ccccc......ccccc.......cccccccccccccccccc...c",
+   "c.....cccc.....cccccc.....ccccc\"\"\"....ccccccccccccccccc....c",
+   "c.....cccc.....cccccc.....ccccc\"\"\"\"...cccccccccccccccc.....c",
+   "c.....cccc.....cccccc.....ccccc\"\"\"\"\"\"\"ccccccccccccccc......c",
+   "c.....cccc.....cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\"\"...................c",
+   "c.....cccc.....cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\"\"...................c",
+   "c.....cccc.....cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\"\"...............\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\"\"............\"\"\"\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\".............\"\"\"\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\".cccccc.......\"\"\"\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\".ccccccc.......\"\"\"\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\".cccccccc.......\"\"\"\"\"\"\"c",
+   "c\"\"\"..cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"cccccccc.......\"\"\"\"\"\"\"c",
+   "c\"\"\"..cccc\"\"\"\"\"cccccc..\"\"\"ccccc......cccccccc.......\"\"\"\"\"\"\"c",
+   "c\"\"\"..cccc.....cccccc...\"\"...........cccccccc.......\"\"\"\"\"\"\"c",
+   "c\"\"\"..cccc.....cccccc................cccccccc.......\"\"\"\"...c",
+   "c\"\"\"..cccc.....ccccccc...............cccccccc.......\"\"\"\"...c",
+   "c\"\"\"\".cccc.....cccccccc.............ccccccccc..............c",
+   "c\"\"\"\"\"cccc.....ccccccccc...........cccccccccc..............c",
+   "c\"\"\"\"\"cccc.....cccccccccccccccccccccccccccccc..............c",
+   "c\"\"\"\"\"cccc.....cccccccccccccccccccccccccccccc\"\"\"...........c",
+   "c\"\"\"\"\".........cccccccccccccccccccccccccccccc\"\"\"...........c",
+   "c\"\"\"\"\"..........ccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "c.\"\"\"............cccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "cccccccccccccc.............cccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccc........cccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccc\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccc\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccc.\"\"\"\"\"\"\"\"\"\"ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc\"\"\"...........c",
+   "ccccccc.\"\"\"\"\"\"\"\"\"\"ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc\"\"............c",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\"...........cc",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\"...........cc",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\"......ccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\".....cccccccc",
+   "ccc...\"\"\"\"\"...........................\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"c",
+   "ccc...\"\"\"\"\".........................................\"\"\"\"\"\"\"c",
+   "ccc\"\"\"\"\"\"\"..........................................\"\"\"\"\"\"\"c",
+   "ccc\"\"\"\"\"\"\".......................cccc..............\"\"\"\"\"\"\"\"c",
+   "ccc\"\"\"\"\"\"\"......................ccccc.............\"\"\"\"\"\"\"\"\"c",
+   "ccccccccccccccccccccccccccccc....ccc....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..........cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.......cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K286",
+  "scene_at": [
+   6,
+   6
+  ],
+  "doors": [
+   {
+    "x": 32,
+    "y": 70,
+    "w": 5,
+    "h": 1,
+    "to": 259,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 1,
+    "y": 2,
+    "w": 5,
+    "h": 1,
+    "to": 260,
+    "to_warp": 0,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 15,
+    "y": 60,
+    "model": 41,
+    "script": 14,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 57,
+    "y": 35,
+    "model": 67,
+    "script": 13,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 52,
+    "y": 45,
+    "model": 4,
+    "script": 18,
+    "flag": 611,
+    "move": 0,
+    "dir": 5
+   },
+   {
+    "n": 4,
+    "x": 45,
+    "y": 33,
+    "model": 5,
+    "script": 23,
+    "flag": 612,
+    "move": 0,
+    "dir": 5
+   },
+   {
+    "n": 5,
+    "x": 49,
+    "y": 57,
+    "model": 122,
+    "script": 28,
+    "flag": 609,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 11,
+    "x": 28,
+    "y": 43,
+    "model": 8258,
+    "script": 40,
+    "flag": 1017,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 12,
+    "x": 10,
+    "y": 12,
+    "model": 71,
+    "script": 3045,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 13,
+    "x": 15,
+    "y": 31,
+    "model": 71,
+    "script": 3003,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 14,
+    "x": 44,
+    "y": 13,
+    "model": 67,
+    "script": 3036,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   }
+  ],
+  "items": [
+   {
+    "n": 6,
+    "x": 7,
+    "y": 43,
+    "model": 8192,
+    "script": 7000,
+    "flag": 1306,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 25,
+    "y": 33,
+    "model": 8192,
+    "script": 7001,
+    "flag": 1307,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 40,
+    "y": 59,
+    "model": 8192,
+    "script": 7191,
+    "flag": 1497,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 3,
+    "y": 57,
+    "model": 8192,
+    "script": 7196,
+    "flag": 1502,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 1,
+    "y": 32,
+    "model": 8192,
+    "script": 7195,
+    "flag": 1501,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 34,
+    "y": 62,
+    "w": 1,
+    "h": 1,
+    "script": 15
+   }
+  ],
+  "triggers": [
+   {
+    "x": 45,
+    "y": 24,
+    "w": 14,
+    "h": 1,
+    "script": 6,
+    "var": 16503
+   },
+   {
+    "x": 32,
+    "y": 69,
+    "w": 5,
+    "h": 1,
+    "script": 2,
+    "var": 16399
+   },
+   {
+    "x": 32,
+    "y": 66,
+    "w": 5,
+    "h": 1,
+    "script": 3,
+    "var": 16399
+   },
+   {
+    "x": 1,
+    "y": 4,
+    "w": 5,
+    "h": 1,
+    "script": 1,
+    "var": 16504
+   },
+   {
+    "x": 1,
+    "y": 11,
+    "w": 5,
+    "h": 1,
+    "script": 11,
+    "var": 16502
+   },
+   {
+    "x": 41,
+    "y": 56,
+    "w": 1,
+    "h": 6,
+    "script": 4,
+    "var": 16503
+   },
+   {
+    "x": 45,
+    "y": 55,
+    "w": 7,
+    "h": 1,
+    "script": 5,
+    "var": 16503
+   },
+   {
+    "x": 20,
+    "y": 9,
+    "w": 6,
+    "h": 1,
+    "script": 7,
+    "var": 16503
+   },
+   {
+    "x": 16,
+    "y": 3,
+    "w": 1,
+    "h": 4,
+    "script": 8,
+    "var": 16503
+   },
+   {
+    "x": 10,
+    "y": 26,
+    "w": 5,
+    "h": 1,
+    "script": 9,
+    "var": 16503
+   },
+   {
+    "x": 5,
+    "y": 29,
+    "w": 1,
+    "h": 4,
+    "script": 10,
+    "var": 16503
+   },
+   {
+    "x": 1,
+    "y": 8,
+    "w": 5,
+    "h": 1,
+    "script": 12,
+    "var": 16503
+   }
+  ],
+  "edges": {}
  }
 }
