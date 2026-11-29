@@ -8494,17 +8494,21 @@ def _w1(tid, **over):
 RIVAL_SHEET = {"Cheren": "sheet:w1_c7.png", "Bianca": "sheet:w1_c134.png", "N": "sheet:w1_c103.png"}
 
 
-def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None):
+def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None, daily=None):
     """A story battle two years ago: [one variant per starter (ids: Snivy's, Tepig's, Oshawott's player; one id = everyone),
-    a default, then `after` once it's won]."""
+    a default, then `after` once it's won]. daily: [lines once today's is won] - a rematch once a day by the real clock
+    (the event's "daily" flag: Cheren on Victory Road, Bianca in Nuvema after the Hall of Fame)."""
     ids = list(ids) if isinstance(ids, (list, tuple)) else [ids] * 3
     label = label or who
     look = RIVAL_SHEET.get(who)
 
     def one(tid, condition):
-        return {"text": label, "action": "EVENT", "_look": look, "condition": condition + list(cond) + ["not:" + flag],
-                "event": {"lines": list(intro), "flag": flag,
-                          "battle": _w1(tid, name=who, sprite=who.lower() + ".png", dialogue={"player_won": list(won)})}}
+        ev = {"lines": list(intro), "flag": flag,
+              "battle": _w1(tid, name=who, sprite=who.lower() + ".png", dialogue={"player_won": list(won)})}
+        if daily:
+            ev.update(daily=True, done=list(daily))
+        return {"text": label, "action": "EVENT", "_look": look,
+                "condition": condition + list(cond) + ([] if daily else ["not:" + flag]), "event": ev}
     starters = (495, 498, 501)
     out = [one(t, ["world:unova_story:starter:%d" % s]) for t, s in zip(ids, starters)]
     out.append(one(ids[0], ["not:world:unova_story:starter:%d" % s for s in starters]))
@@ -8566,7 +8570,12 @@ def _past_nuvema():
                           4: _say("Pokemon in the lab", "Skreet! Skreet!")},
                     {}, (9, 4)),
     }
-    m = town(389, {0: _say("Man in town", "The power of science is amazing! Now you can use infrared to do all sorts of things "
+    m = town(389, {3: _story_battle("Bianca", (594, 595, 596), "w1_nuv_bianca_post",   # (part 27: BW's weekend battle - n3)
+                                    ["Bianca: {player_name}! Welcome home! I've been training the whole time. Battle me!"],
+                                    ["Bianca: Hehe... I lost. But I'm happy! Come back next weekend, okay?"],
+                                    cond=["past_hall_of_fame", "weekday:sat,sun"],
+                                    daily=["Bianca: One battle a day! Come back again, okay?"]),
+                   0: _say("Man in town", "The power of science is amazing! Now you can use infrared to do all sorts of things "
                            "in the blink of an eye!"),
                    1: _say("Woman in town", "Do you think traveling with Pokemon changes people?"),
                    2: _say("Girl in town", "I've heard there are lots of Pokemon and people out in the world. Their stories get me "
@@ -9430,7 +9439,12 @@ def _past_drift():
             "Cheren", (90, 91, 92), "w1_r5_cheren",
             ["Cheren: {player_name}! I got the Bolt Badge too. I've been thinking about what it means to be strong... "
              "Battle me and help me find out!"],
-            ["Cheren: ...Still not enough. Being the Champion - is that really what I want?"], cond=["past_badge_bolt"]))])
+            ["Cheren: ...Still not enough. Being the Champion - is that really what I want?"], cond=["past_badge_bolt"])),
+            (46, 20, {"text": "Cheren by the trailer", "action": "EVENT", "_look": RIVAL_SHEET["Cheren"],   # (part 27: BW's "Cheren's training")
+                      "condition": ["past_hall_of_fame", "not:w1_cheren_vr"], "event": {
+                          "lines": ["Cheren: {player_name}. I've been thinking about what Alder told me - about what strength is for.",
+                                    "Cheren: I'm going to test myself on Victory Road. If you want a battle, you'll find me there. "
+                                    "Once a day."], "flag": "w1_cheren_vr"}})])
     _doors(r5, r5["inside"])
     r5["rooms"]["trailer"]["title"] = "Trailer"
     r5["gated_exits"] = {"PAST_DRIFTVEIL_DRAWBRIDGE": ["past_badge_bolt"]}   # (BW: the bridge comes down once Elesa's beaten)
@@ -10363,6 +10377,19 @@ def _past_victory():
     if True:   # (the first gate's way down: out to the route, not to a room before it)
         gates["gate1"]["exits"]["v"] = "OUT:82,11"
     r10 = route(355, {
+        0: _story_battle("Cheren", (588, 589, 590), "w1_r10_cheren",   # (part 27: BW's last rival battle before the League - n0)
+                         ["Cheren: {player_name}. We've both got all eight Badges. Before the League... battle me. I want "
+                          "to know what I've gained on this journey."],
+                         ["Cheren: ...I see. Being strong isn't everything. I think I understand now."],
+                         cond=["past_badge_legend"],
+                         after=["Cheren: Go on. Victory Road is past the Badge Check Gates. I'll be right behind you."]),
+        8: [_say("Bianca", "Bianca: Cheren! {player_name}! Wait for me!", condition=["past_badge_legend", "not:w1_r10_cheren"],
+                 _look=RIVAL_SHEET["Bianca"]),
+            {"text": "Bianca ", "action": "EVENT", "_look": RIVAL_SHEET["Bianca"], "condition": ["w1_r10_cheren"], "event": {
+                "lines": ["Bianca: That was some battle! Here, let me heal your Pokemon.", "Your Pokemon were fully healed!",
+                          "Bianca: And take these too - for the battles ahead!", "{player_name} received 3 Max Revives!"],
+                "heal": True, "gift_item": {"MAX_REVIVE": 3}, "flag": "w1_r10_bianca",
+                "done": ["Bianca: Good luck at the League! We'll cheer for you!"]}}],
         10: _pball("Poke Ball in the north grass", "DAWN_STONE", "r10_dawn_stone", "a Dawn Stone"),
         11: _pball("Poke Ball by the east gate", "FULL_RESTORE", "r10_full_restore", "a Full Restore"),
         13: _pball("Poke Ball on the bridge", "TM172", "r10_tm172", "TM172 Roar"),
@@ -10381,7 +10408,11 @@ def _past_victory():
         215: {0: _pball("Poke Ball in the cave", "MAX_REVIVE", "vr_max_revive", "a Max Revive")},
         216: {}, 217: {}, 218: {}, 219: {}, 220: {0: _pball("Poke Ball up the ledges", "RARE_CANDY", "vr_rare_candy", "a Rare Candy")},
         221: {}, 222: {}, 223: {1: _pball("Poke Ball by the wall", "TM078", "vr_tm078", "TM078 Dragon Claw")},
-        224: {2: _pball("Poke Ball in the corner", "CALCIUM", "vr_calcium", "a Calcium")}, 225: {}, 226: {}, 227: {}, 228: {}}
+        224: {2: _pball("Poke Ball in the corner", "CALCIUM", "vr_calcium", "a Calcium")}, 225: {}, 226: {}, 227: {},
+        228: {0: _story_battle("Cheren", (591, 592, 593), "w1_vr_cheren",   # (part 27: after the Hall of Fame, once a day - n0)
+                               ["Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"],
+                               ["Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."],
+                               cond=["w1_cheren_vr"], daily=["Cheren: Once a day is enough. Come back tomorrow."])}}
     cave_battles = {216: (0, 244, "Ace Trainer Shanta"), 217: (0, 251, "Veteran Tiffany"), 218: (0, 245, "Ace Trainer Cathy"),
                     221: (0, 246, "Ace Trainer Dwayne"), 223: (0, 248, "Black Belt Tyrone"), 224: (0, 249, "Doctor Logan"),
                     226: (0, 247, "Ace Trainer David"), 227: (0, 250, "Veteran Martell")}
