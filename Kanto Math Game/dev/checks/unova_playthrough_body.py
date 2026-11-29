@@ -605,6 +605,18 @@ def t_step(st, p, d, through=False):
         if to in (getattr(st, "room_links", None) or {}):
             return to, True
         return tuple(links[to]), False
+    if grid and getattr(st, "slide_ice", None) and grid[to[1]][to[0]] == "%":
+        cur = to
+        for _ in range(st.w * st.h):
+            if grid[cur[1]][cur[0]] != "%":
+                break
+            nxt = (cur[0] + d[0], cur[1] + d[1])
+            if not (0 <= nxt[0] < st.w and 0 <= nxt[1] < st.h) or not st._open(nxt) or nxt in st.doors or nxt in st.signs:
+                break
+            cur = nxt
+            if cur in st.exits:
+                break
+        return cur, cur in st.exits
     if grid and grid[to[1]][to[0]] in "3456":
         way = {"3": (-1, 0), "4": (1, 0), "5": (0, -1), "6": (0, 1)}
         dd, cur = way[grid[to[1]][to[0]]], to
