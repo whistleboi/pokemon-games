@@ -530,6 +530,17 @@ for k in ("PAST_UNOVA_ROUTE_11", "PAST_VILLAGE_BRIDGE", "PAST_UNOVA_ROUTE_12"):
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
 
+print("30) Route 13, Undella and the bay, two years ago")
+lac, r13, und, bay = (tmaps[k] for k in ("PAST_LACUNOSA_TOWN", "PAST_UNOVA_ROUTE_13", "PAST_UNDELLA_TOWN", "PAST_UNDELLA_BAY"))
+check(lac["exits"].get(">") == "PAST_UNOVA_ROUTE_13" and set(r13["exits"].values()) == {"PAST_LACUNOSA_TOWN", "PAST_UNDELLA_TOWN"}
+      and und["rooms"]["gate"]["exits"].get("^") == "PAST_UNOVA_ROUTE_13" and und["exits"].get(">") == "PAST_UNDELLA_BAY"
+      and bay["exits"] == {"<": "PAST_UNDELLA_TOWN"}, "Lacunosa -> Route 13 -> the Undella Gate -> Undella -> the bay")
+summer = [c for o in und["rooms"]["villa_e"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+check(summer and all(c.get("condition") == ["season:summer"] for c in summer), "Undella's holiday crowd: summer only, as Black and White")
+for k in ("PAST_UNOVA_ROUTE_13", "PAST_UNDELLA_BAY"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
