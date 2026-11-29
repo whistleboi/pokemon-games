@@ -103,5 +103,19 @@ if not fails:
         lines = {ln["id"] for b in S_ for ln in b["lines"]}
         check(len(pts) >= 15 and len(lines) >= 14 and same,
               f"{nm} Boulevard (matrix {m_}): {len(pts)} rail points and {len(lines)} lines, one world spot each")
+        # the strips laid onto tiles (fit 11-29 against X's 3D road: 99.5% of walk cells on road / pavement)
+        G_, cov_ = XR.walk_grid(rom, m_)
+        open_ = int((cov_ & ((G_ & 0xFF) != 0x21)).sum())
+        want = {128: 6732, 129: 8731}[m_]
+        check(abs(open_ - want) <= want // 50, f"{nm} Boulevard's walk grid: about {want} open tiles ({open_})")
+        D_ = XR.doors(rom, m_)
+        bld = [d_ for d_ in D_ if byz[d_["to"]]["matrix"] not in (128, 129, 130, 131) and "Gate" not in byz[d_["to"]]["name"]]
+        near = 0
+        for d_ in bld:
+            x_, y_ = d_["tile"]
+            win = G_[max(0, y_ - 3):y_ + 4, max(0, x_ - 3):x_ + 4]
+            near += bool(((win & 0xFF) != 0x21).any())
+        check(len(D_) >= 25 and len(bld) >= 10 and near == len(bld),
+              f"{nm} Boulevard's {len(D_)} doors placed from their rail positions; every building door beside open ground ({near}/{len(bld)})")
 
 print(f"##### {len(fails)} failures")
