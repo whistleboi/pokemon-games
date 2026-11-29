@@ -352830,7 +352830,7 @@
    "ccccccccccccccccccccccccccccccccccc......c.ccccc.ccc..ccccccccccccccccccc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc......c.ccc........ccccccccccccccccccc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc..N......c.........ccccccccccccccccccc.ccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc.........c.cc......ccccccccccccccccccc.ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc......N..c.cc......ccccccccccccccccccc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.........c.cc..c...ccccccccccccccccccc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc..ccccc..c.........ccccccccccccccccccc.ccccccccccc",
    "ccccccccccccccc........ccccccccc....ccccccc.c....ccc..ccccccccccccccccccc.ccccccccccc",
@@ -352841,9 +352841,9 @@
    "cccccccc..FDFcc........c........ccccccccccccccccccccN........cc....ccc.c.cccccccccccc",
    "cccccccc....ccc.................cccccccccccccccccccc.........cc....cc.N...ccccccccccc",
    "cccccccc.....ccccccc............cccccccccccccccccccc...cccc..cc..N.cc.....ccccccccccc",
-   "cccccccc.......ccccc............ccccccccccccccccccccccccc..........cc....cccccccccccc",
+   "cccccccc.......ccccc......N.....ccccccccccccccccccccccccc..N.......cc....cccccccccccc",
    "cccccccc.......cGDGcc..c........cccHDHccccccccccccccccccc................cccccccccccc",
-   "cccccccc............c..c........cc...........cc........cc...N.........N..cccccccccccc",
+   "cccccccc...N........c..c........cc...........cc........cc...N.........N..cccccccccccc",
    "cccccccc............c..ccccccccccc...N.......cc..ccccc.cc..........cc..cccccccccccccc",
    "cccccccc............c..ccccccccccc.......cccccc..ccccc.ccccc.......cc..cccccccccccccc",
    "ccccccccccccccccccc..............c.......cccccc..cIDIc.cccc.......Ncc.ccccccccccccccc",
@@ -352854,7 +352854,7 @@
    "cccccccccccccccccccc...c..cc.....c......c..............cc.ccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...c.....c.cccc.c...ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...c................ccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc...c................ccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...c........N.......ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...c................ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -352965,6 +352965,62 @@
     }
    },
    {
+    "text": "Cooltrainer Cida",
+    "action": "EVENT",
+    "event": {
+     "stages": [
+      {
+       "flag": "orre_agate_cida",
+       "lines": [
+        "Cooltrainer Cida: My Pokemon are cute, but they fight hard!"
+       ],
+       "battle": {
+        "name": "Cooltrainer Cida",
+        "class": "COOLTRAINER",
+        "sprite": "orre_cool_trainer_f.png",
+        "team": [
+         183,
+         39,
+         175
+        ],
+        "levels": [
+         18,
+         18,
+         18
+        ],
+        "team_moves": [
+         [
+          "CHARM",
+          "BOUNCE"
+         ],
+         [
+          "POUND",
+          "CHARM"
+         ],
+         [
+          "CHARM",
+          "ANCIENT-POWER"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "fit": "+12 (disc ace 10)",
+        "dialogue": {
+         "player_won": [
+          "Cooltrainer Cida: Aww. They tried so hard."
+         ]
+        }
+       }
+      }
+     ],
+     "done": [
+      "Cooltrainer Cida: Aww. They tried so hard."
+     ]
+    }
+   },
+   {
     "text": "Fun Old Man Skof",
     "action": "EVENT",
     "event": {
@@ -353047,6 +353103,175 @@
     "event": {
      "lines": [
       "My Pokemon train their punches by the falls every morning."
+     ]
+    }
+   },
+   {
+    "text": "Matron Belish",
+    "action": "EVENT",
+    "event": {
+     "stages": [
+      {
+       "flag": "orre_agate_belish",
+       "lines": [
+        "Matron Belish: Everyone in Agate loves a battle. Shall we?"
+       ],
+       "battle": {
+        "name": "Matron Belish",
+        "class": "MATRON",
+        "sprite": "orre_matron.png",
+        "team": [
+         262,
+         290
+        ],
+        "levels": [
+         18,
+         18
+        ],
+        "team_moves": [
+         [
+          "BITE",
+          "SAND-ATTACK",
+          "HOWL",
+          "TACKLE"
+         ],
+         [
+          "SAND-ATTACK",
+          "HARDEN",
+          "MUD-SLAP",
+          "FALSE-SWIPE"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "fit": "+5 (disc ace 17)",
+        "dialogue": {
+         "player_won": [
+          "Matron Belish: My, my. Very well done."
+         ]
+        }
+       }
+      }
+     ],
+     "done": [
+      "Matron Belish: My, my. Very well done."
+     ]
+    }
+   },
+   {
+    "text": "Rider Hebon",
+    "action": "EVENT",
+    "event": {
+     "stages": [
+      {
+       "flag": "orre_agate_hebon",
+       "lines": [
+        "Rider Hebon: My bug Pokemon grew up here. Want to see?"
+       ],
+       "battle": {
+        "name": "Rider Hebon",
+        "class": "RIDER",
+        "sprite": "orre_rider.png",
+        "team": [
+         269,
+         267,
+         269
+        ],
+        "levels": [
+         18,
+         18,
+         18
+        ],
+        "team_moves": [
+         [
+          "POISON-STING",
+          "STRING-SHOT",
+          "CONFUSION",
+          "GUST"
+         ],
+         [
+          "POISON-STING",
+          "GUST",
+          "ABSORB",
+          "ABSORB"
+         ],
+         [
+          "GUST",
+          "CONFUSION",
+          "POISON-STING",
+          "MOONLIGHT"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "fit": "+5 (disc ace 17)",
+        "dialogue": {
+         "player_won": [
+          "Rider Hebon: They did their best."
+         ]
+        }
+       }
+      }
+     ],
+     "done": [
+      "Rider Hebon: They did their best."
+     ]
+    }
+   },
+   {
+    "text": "Fun Old Man Clerr",
+    "action": "EVENT",
+    "event": {
+     "stages": [
+      {
+       "flag": "orre_agate_clerr",
+       "lines": [
+        "Fun Old Man Clerr: A young trainer! How about a friendly battle?"
+       ],
+       "battle": {
+        "name": "Fun Old Man Clerr",
+        "class": "FUN_OLD_MAN",
+        "sprite": "orre_fun_old_man.png",
+        "team": [
+         43,
+         66
+        ],
+        "levels": [
+         18,
+         18
+        ],
+        "team_moves": [
+         [
+          "STUN-SPORE",
+          "POISON-POWDER",
+          "SWEET-SCENT",
+          "ABSORB"
+         ],
+         [
+          "LOW-KICK",
+          "LEER",
+          "KNOCK-OFF"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "fit": "+6 (disc ace 16)",
+        "dialogue": {
+         "player_won": [
+          "Fun Old Man Clerr: Ho ho! You're a fine one."
+         ]
+        }
+       }
+      }
+     ],
+     "done": [
+      "Fun Old Man Clerr: Ho ho! You're a fine one."
      ]
     }
    },
@@ -353151,6 +353376,65 @@
     "event": {
      "lines": [
       "My dad's Pokemon are so cool!"
+     ]
+    }
+   },
+   {
+    "text": "Bodybuilder Dosk",
+    "action": "EVENT",
+    "event": {
+     "stages": [
+      {
+       "flag": "orre_agate_dosk",
+       "lines": [
+        "Bodybuilder Dosk: Fresh air makes strong muscles! Let's test them!"
+       ],
+       "battle": {
+        "name": "Bodybuilder Dosk",
+        "class": "BODYBUILDER",
+        "sprite": "orre_bodybuilder.png",
+        "team": [
+         236,
+         88,
+         41
+        ],
+        "levels": [
+         18,
+         19,
+         18
+        ],
+        "team_moves": [
+         [
+          "TACKLE"
+         ],
+         [
+          "SLUDGE",
+          "DISABLE",
+          "HARDEN",
+          "POUND"
+         ],
+         [
+          "ASTONISH",
+          "SUPERSONIC",
+          "POISON-FANG",
+          "MEAN-LOOK"
+         ]
+        ],
+        "double": true,
+        "rewards": {
+         "balls": 0
+        },
+        "fit": "+6 (disc ace 17)",
+        "dialogue": {
+         "player_won": [
+          "Bodybuilder Dosk: Your Pokemon are stronger than my muscles."
+         ]
+        }
+       }
+      }
+     ],
+     "done": [
+      "Bodybuilder Dosk: Your Pokemon are stronger than my muscles."
      ]
     }
    }
@@ -362131,15 +362415,15 @@
      "ccc.Ncccc.........cc",
      "ccccccc..........ccc",
      "cccc.cc..........ccc",
-     "cccc..NN........cccc",
+     "cccc..NN....X...cccc",
      "cccc............cccc",
      "cccc...........ccccc",
-     "cccc..........cccccc",
+     "cccc..X.......cccccc",
      "cccc.........ccccccc",
-     "cc...........ccccccc",
+     "cc........X..ccccccc",
      "c...........cccccccc",
      "c...........cccccccc",
-     "cc.........ccccccccc",
+     "cc...X.....ccccccccc",
      "cc.........ccccccccc",
      "ccc........ccccccccc",
      "ccc........ccccccccc",
@@ -362172,6 +362456,10 @@
      "SNAG SHADOW POKEMON"
     ],
     "trainer_spots": [
+     "Fun Old Man Cron",
+     "Matron Ladi",
+     "Super Trainer Jols",
+     "Cooltrainer Gorps",
      "Cipher Peon Kass",
      "Cipher Peon Doven",
      "Cipher Peon Silton"
@@ -362271,7 +362559,11 @@
    "Ultra Balls": 0,
    "Cipher Peon Doven": 0,
    "Cipher Peon Silton": 0,
-   "Cipher Peon Kass": 0
+   "Cipher Peon Kass": 0,
+   "Cooltrainer Gorps": 0,
+   "Super Trainer Jols": 0,
+   "Matron Ladi": 0,
+   "Fun Old Man Cron": 0
   },
   "theme": "tunnel"
  },
