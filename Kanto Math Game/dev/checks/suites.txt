@@ -138,6 +138,7 @@ hoenn_soaring3d        hoenn    world
 
 # sinnoh
 sinnoh_barry           sinnoh   story
+sinnoh_canon           sinnoh   canon,report
 sinnoh_maps            sinnoh   maps
 sinnoh_gates           sinnoh   story,gates
 sinnoh_live3d          sinnoh   live3d
