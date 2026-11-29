@@ -644,6 +644,36 @@ for k, v in _keep.items():
     else:
         flags[k] = v
 
+print("41) Black and White's story battles two years ago, Nuvema to Route 3 (part 24): White's teams, picked by your partner")
+flags["starter_unova"] = 495   # (Snivy: Cheren brings Tepig, Bianca Oshawott)
+BATTLE = ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState")
+
+
+def story_fight(area, at, room_, who, want, flag, why):
+    flags.pop(flag, None)
+    st = town(area, at, room_, face=(0, -1))
+    ok = talk(st, who)
+    cur = until(BATTLE, 800)
+    t = team_of(cur)
+    check(ok and t == want, f"{why} ({t})")
+    if type(cur).__name__ in BATTLE:
+        win(cur)
+    settle(300)
+    check(flags.get(flag), f"...and won ({flag})")
+
+
+story_fight("PAST_NUVEMA_TOWN", (6, 6), "hero_2f", "Bianca", [(501, 5)], "w1_nuv_bianca", "your room: Bianca's Oshawott, Lv 5")
+story_fight("PAST_NUVEMA_TOWN", (6, 6), "hero_2f", "Cheren", [(498, 5)], "w1_nuv_cheren", "...then Cheren's Tepig, Lv 5")
+story_fight("PAST_ACCUMULA_TOWN", (17, 16), None, "N", [(509, 7)], "w1_acc_n", "Accumula: N and his Purrloin, Lv 7")
+story_fight("PAST_UNOVA_ROUTE_2", (49, 6), None, "Bianca", [(506, 6), (501, 7)], "w1_r2_bianca", "Route 2: Bianca's Lillipup and Oshawott")
+story_fight("PAST_STRIATON_CITY", (9, 4), "school", "Cheren", [(498, 8), (509, 8)], "w1_school_cheren", "the Trainers' School: Cheren, Lv 8")
+story_fight("PAST_UNOVA_ROUTE_3", (53, 20), None, "Cheren", [(498, 14), (509, 12)], "w1_r3_cheren", "Route 3: Cheren by the preschool")
+flags["starter_unova"] = 501
+_c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
+      if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]
+check(_c and _c[0]["event"]["battle"]["team"] == [495], "with Oshawott, Cheren takes Snivy (his pick by your partner)")
+flags["starter_unova"] = 495
+
 print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
 shut = []
 for k, a_ in SP.items():
