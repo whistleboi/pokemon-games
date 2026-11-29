@@ -266417,7 +266417,7 @@
    "<........TTTCJTTTTBBBBEEEE..cccc",
    "<........TTTC.TTTTBBBBEEEE.....>",
    "TT....!..TTTDTTTTTBDBBEDEE.N...>",
-   "TT.........NN..................>",
+   "TT.........N.N.................>",
    "TTTT..........................TT",
    "TTTT........N.................TT",
    "TTTTTT__________TT............TT",
@@ -308828,11 +308828,11 @@
    "cccADAAcccccc==ccccccccccccccccc",
    "ccc....cccccc==ccccccccccccccccc",
    "ccc............ccc...k.......k..",
-   ".kNN...........ccc....k.7.......",
+   ".kNN...........ccc....k.«.......",
    ".......cccc____ccc....ccc.......",
    "k...___cccc....ccc....ccc____...",
    ".......cccc....k....X.ccc.......",
-   "....cccccck....k.7....ccc.......",
+   "....cccccck....k.«....ccc.......",
    "\"\"\".cccccc......ccc____\"\"\"\"\"TTTT",
    "\"\"\".cccccc.X....ccc..\"\"\"\"\"\"\"TTTT",
    "\"\"\"....cccccc___ccc..\"\"\"\"\"\"\"TTTT",
@@ -308933,7 +308933,7 @@
     "text": "Buck",
     "condition": [
      "beat_sinnoh_champion",
-     "not:stark_charon_arrested"
+     "not:r227_buck_patrol"
     ],
     "event": {
      "lines": [
@@ -317918,18 +317918,18 @@
      "ccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccc...ccccc....ccccc...r...r.........cc",
      "ccccccccc...ccccc....ccccc...r...r..rrrrr..cc",
-     "cccc..........,;;;;;;;;,...7.r.7.r.......r.cc",
+     "cccc..........,;;;;;;;;,...».r.».r.......r.cc",
      "cccc...cc___ccccc____ccccc...(...(..rr..r..cc",
-     "ccccc7ccc...ccccc....ccccc...(.N.(.r..r.7..cc",
-     "ccccc7ccc......r.7..N.r.ccc..(...(.r..rrrrrcc",
-     "cc...........7.r.....r..cccrrc__rrcc..ccccccc",
+     "ccccc7ccc...ccccc....ccccc...(.N.(.r..r.«..cc",
+     "ccccc7ccc......r.«..N.r.ccc..(...(.r..rrrrrcc",
+     "cc...........».r.....r..cccrrc__rrcc..ccccccc",
      "ccccc.ccc..ccccc..ccccc..r......rrc....cccccc",
      "ccccc.ccc..ccccc..ccccc..r.r.....rc....cccccc",
-     "cccc.........,;;;;;;,....r.7......c....cccccc",
+     "cccc.........,;;;;;;,....r.«......c....cccccc",
      "ccccccccc..ccccc..cccccrr.rrrr....c....cccccc",
      "ccccccccc.rccccc..ccccc.......r...cc..ccccccc",
      "cc......rr...rrr__rrr___rr...N.r..(...ccccccc",
-     "cc......7.r..7.r..7.r...7.r....r..(...ccccccc",
+     "cc......».r..».r..».r...».r....r..(...ccccccc",
      "ccccc.rrr.r..r.r..r..r..r.ccccc...(...ccccccc",
      "ccccc.rr..r.rr..r....r..r.ccccc...(...ccccccc",
      "ccccc.....r.rr..r...rr..r.........cc..ccccccc",
@@ -337927,7 +337927,7 @@
       "text": "Galactic Grunt",
       "condition": [
        "beat_sinnoh_champion",
-       "not:stark_jupiter_beaten"
+       "not:stark_grunts_overheard"
       ],
       "event": {
        "lines": [
@@ -337957,7 +337957,7 @@
       "text": "Galactic Grunt ",
       "condition": [
        "beat_sinnoh_champion",
-       "not:stark_jupiter_beaten"
+       "not:stark_grunts_overheard"
       ],
       "event": {
        "lines": [
@@ -338678,8 +338678,8 @@
      "ocfc..=..cooooccTTTTTTTTTTcfffco",
      "oc.c..=.~=~~~occTTTTTTTTTTccccco",
      "occcTTc.~=~~~occffffTTccccccoooo",
-     "ooccTTc.n=~~~occffffTTccccccoooo",
-     "ooccccc.~=~~~occccccccccoooooooo",
+     "ooccTTc..=~~~occffffTTccccccoooo",
+     "ooccccc.~n~~~occccccccccoooooooo",
      "ooccTTccccooooc...fff..coorroooo",
      "ooocTTcoooooooccccccccccoorroooo",
      "oooccccooooooooooooooooooooooooo",
