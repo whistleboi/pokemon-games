@@ -2038,6 +2038,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         own = layout[core.CURRENT_FLOOR].get("pool") if layout and core.CURRENT_FLOOR < len(layout) else None
         if not own and not own_kind:   # (a walked floor's own land Pokemon: "floor_pools" {"<floor>": pool} - Dark Cave's two sides)
             own = (area.get("floor_pools") or {}).get(str(core.CURRENT_FLOOR))
+        if not own and not own_kind and getattr(self, "run", None) is not None:   # (Jordan 11-29: one part of the map's grass with its
+            _x, _y = tuple(self.run.player)                                          #  own Pokemon - "area_pools" [{"rect": [x0, y0, x1, y1],
+            own = next((ap.get("pool") for ap in area.get("area_pools") or []       #  "pool"}] on floor 0: Valencia Park's south corner)
+                        if core.CURRENT_FLOOR == int(ap.get("floor", 0))
+                        and ap["rect"][0] <= _x <= ap["rect"][2] and ap["rect"][1] <= _y <= ap["rect"][3]), None)
         if own:  # (this floor's own Pokemon: the seabed's; a floor_pools one all day, as the game's)
             area = {k: v for k, v in dict(area, wild_pool_percentages=own).items() if k not in (
                 "zone_pools", "morning_pool_percentages", "day_pool_percentages", "night_pool_percentages")}
