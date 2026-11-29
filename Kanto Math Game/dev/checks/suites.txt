@@ -1,6 +1,6 @@
 # Every check suite: name, owner (the Dev Map lane that writes and fixes it), tags. Read by run.sh / run_par.sh / run_all.sh
 # (suites_lib.sh). Checks branch, 11-24: kanto_handoff/ROADMAP_CHECKS.md.
-#   owner: main (shared engine, the hub), checks (the Checks branch), systems, journal, kanto (+ Sevii), johto, orange, hoenn, sinnoh, unova, orre
+#   owner: main (shared engine, the hub), checks (the Checks branch), systems, journal, kanto (+ Sevii), johto, orange, hoenn, sinnoh, unova, orre, kalos
 #   tags (comma-separated, no spaces): helpers = joined with sub_helpers_body.py; long = left out of region:/all sets
 #          (name it to run it); quick = in the quick set; topics: maps story gates start look live3d dex canon report
 #          battle items world wild ui saves journal forms sound batch menu oneoff playthrough
@@ -208,6 +208,9 @@ orre_r6                orre     story,league
 orre_recheck           orre     oneoff
 orre_shadows           orre     forms
 orre_shadow_parity     orre     forms
+
+# kalos
+kalos_tools            kalos    canon,report
 
 
 
