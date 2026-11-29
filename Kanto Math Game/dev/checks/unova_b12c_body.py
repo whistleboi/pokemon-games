@@ -403,6 +403,60 @@ if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleS
 settle(300)
 check(flags.get("past_badge_legend") and story.inventory.get("TM044"), "the Legend Badge, a keepsake, and TM044 Dragon Tail")
 
+print("26) Route 10's Badge Check Gates and Victory Road, two years ago")
+op, r10, vr = tmaps["PAST_OPELUCID_CITY"], tmaps["PAST_UNOVA_ROUTE_10"], tmaps["PAST_VICTORY_ROAD"]
+check(op["rooms"]["gate_n"]["exits"].get("^") == "PAST_UNOVA_ROUTE_10" and r10["exits"].get("v") == "PAST_OPELUCID_CITY",
+      "Opelucid's north gate -> Route 10")
+gates = [r10["rooms"]["gate%d" % i] for i in range(1, 10)]
+want = ["past_badge_trio", "past_badge_basic", "past_badge_insect", "past_badge_bolt", "past_badge_quake", "past_badge_jet",
+        "past_badge_freeze", "past_badge_legend"]
+check([g["barred"][0]["until"]["flag_condition"] for g in gates[:8]] == want and gates[8]["exits"].get("^") == "PAST_VICTORY_ROAD",
+      "eight Badge Check Gates, Trio to Legend, then the hall to Victory Road")
+check(vr["exits"].get("v") == "PAST_UNOVA_ROUTE_10" and len(vr["rooms"]) == 14 and len(vr["inside"]) == 17,
+      f"Victory Road: the mountainside and its 14 caves ({len(vr['rooms'])} rooms, {len(vr['inside'])} doors)")
+bad = []
+for name, c in vr["rooms"].items():
+    for L, tgt in c["exits"].items():
+        if tgt.startswith("OUT:") and vr["inside"].get(tgt[4:]) != name:
+            bad.append((name, L, tgt))
+check(not bad, f"every cave's way out leads to its own door on the mountainside ({bad[:3]})")
+# (the whole chain: the mountainside's parts and its caves, walked from Route 10's way in up to the summit door)
+def _parts(art):
+    H, W = len(art), len(art[0]); comp = {}
+    for y in range(H):
+        for x in range(W):
+            if art[y][x] != "c" and (x, y) not in comp:
+                k = len(set(comp.values())); st = [(x, y)]; comp[(x, y)] = k
+                while st:
+                    a_, b_ = st.pop()
+                    for c_, d_ in ((a_ + 1, b_), (a_ - 1, b_), (a_, b_ + 1), (a_, b_ - 1)):
+                        if 0 <= c_ < W and 0 <= d_ < H and art[d_][c_] != "c" and (c_, d_) not in comp:
+                            comp[(c_, d_)] = k; st.append((c_, d_))
+    return comp
+mc = _parts(vr["art"])
+near = lambda comp, t: {comp[(t[0] + a_, t[1] + b_)] for a_, b_ in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)) if (t[0] + a_, t[1] + b_) in comp}
+graph = {}
+def _join(a_, b_):
+    graph.setdefault(a_, set()).add(b_); graph.setdefault(b_, set()).add(a_)
+for d, name in vr["inside"].items():
+    for p in near(mc, tuple(int(v) for v in d.split(","))):
+        _join(("m", p), ("c", name))
+for name, c in vr["rooms"].items():
+    for L, tgt in c["exits"].items():
+        if tgt.startswith("ROOM:"):
+            _join(("c", name), ("c", tgt[5:]))
+start = [("m", p) for x in range(31, 34) for p in near(mc, (x, 73))]
+seen, todo = set(start), list(start)
+while todo:
+    for n_ in graph.get(todo.pop(), ()):
+        if n_ not in seen:
+            seen.add(n_); todo.append(n_)
+summit = {("m", p) for p in near(mc, (31, 14))}
+check(all(("c", n) in seen for n in vr["rooms"]) and summit & seen,
+      f"from Route 10 up through the caves: every cave and the summit reached ({sum(1 for n in vr['rooms'] if ('c', n) in seen)}/14)")
+pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_10"]["trainer_pool"]}
+check(SP["PAST_UNOVA_ROUTE_10"].get("wild_tables") and set(r10.get("trainer_spots", [])) == pool, f"Route 10: White's trainers ({len(pool)})")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
