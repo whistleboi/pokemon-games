@@ -10873,6 +10873,88 @@ for _x in range(11, 53):
 _und["exits"]["v"] = "PAST_UNOVA_ROUTE_14"
 _und["edge_to"].update({"%d,31" % x: [x + 32, 1] for x in range(11, 53)})
 
+
+
+# ---- 12c, part 17 (11-26): two years ago, White Forest (424: White's own forest; its Center 425 and house 426; the folk
+# who move in over time in Black and White - the file's flags - all there) between its two Black Gates: 375 from Route 14 and
+# 379 from Route 15 (378, Black 2's grid: a dead end west, as Black and White - the Bridge Gate 380 to Marvelous Bridge, a
+# Black 2 place, shut; the Poke Transfer Lab 381, the trailer 382 and its Ditto-for-Rotom trade).
+OUTSIDE_W1.update({379: 378, 381: 378, 382: 378, 425: 424, 426: 424})
+
+
+def _past_forest():
+    out = {}
+    gate15 = room(379, {0: _say("Gate guard", "Ahead is White Forest. It's a place where people and nature live in harmony."),
+                        1: _say("Backpacker in the gate", "White Forest is full of trees and Pokemon, and almost no people."),
+                        2: _say("Pokefan in the gate", "People move to White Forest from far away. I can see why!")},
+                  {}, (57, 10), exits_extra={0: (">", "PAST_WHITE_FOREST")})
+    gate15["title"] = "Black Gate"
+    trailer = room(382, {0: {"text": "Scientist in the trailer", "action": "EVENT", "event": {
+        "lines": ["I'll trade you my Rotom for a Ditto. Ditto's so mysterious, isn't it?"],
+        "trade": {"want": 132, "give": 479, "level": 30}, "flag": "w1_r15_trade",
+        "done": ["I am so grateful that you traded Pokemon with me! My research is making progress."]}}}, {}, (15, 15))
+    trailer["title"] = "Trailer"
+    lab = room(381, {0: _say("Scientist at the machine", "Welcome to the Poke Transfer Lab! We study how Pokemon move between "
+                             "regions."),
+                     1: _say("Scientist at the desk", "The machine is still being tuned. It will be marvelous when it works!"),
+                     2: _say("Scientist by the shelves", "Pokemon from far away... I'd love to see them here someday."),
+                     3: _say("Scientist by the window", "Route 15's cliffs keep visitors away, which is good for our research.")},
+               {}, (32, 9))
+    lab["title"] = "Poke Transfer Lab"
+    r15 = route(378, {
+        7: _pball("Poke Ball below the ledge", "UP_GRADE", "r15_up_grade", "an Up-Grade"),
+        8: _pball("Poke Ball up the stairs", "TM045", "r15_tm045", "TM045 Venoshock")},
+        {}, exits={},
+        trainers={2: "Pokemon Ranger Shelly", 3: "Battle Girl Susie", 4: "Pokemon Ranger Keith", 5: "Hiker Kit", 6: "Pokéfan Elliot"},
+        hidden={"23,4": "MAX_REVIVE", "31,25": "ULTRA_BALL"},
+        rooms={"lab": lab, "trailer": trailer, "gate": gate15},
+        inside={"32,9": "lab", "15,15": "trailer", "57,10": "gate", "57,11": "gate", "57,12": "gate"},
+        title="Route 15 (two years ago)")
+    _doors(r15, r15["inside"])
+    for _x, _y in ((44, 21), (52, 24)):   # (the file's boulders, as Black 2's: Strength)
+        _put_char(r15, _x, _y, "b")
+    _put_char(r15, 56, 26, ".")
+    r15["split"] = True
+    out["r15"] = r15
+
+    center = _past_center(425, (43, 36), 4, {1: {"text": "Shop", "action": "SHOP"},
+                                            7: _say("Backpacker in the Center", "Many people have come here from Black City. Maybe "
+                                                    "more will move here someday.")})
+    house = room(426, {1: _say("Boy in the house", "Did you notice the sky's beauty today? Tomorrow will be fine, too!"),
+                       2: _say("Woman in the house", "I need Berries for tomorrow's dinner, so go pick some, OK?"),
+                       3: _say("Girl in the house", "Let's go Berry picking together!"),
+                       4: _say("Girl by the table", "I'll work even harder raising my Pokemon!"),
+                       5: _say("Man in the house", "There are so many things to consider, but that is part of the fun of Triple "
+                               "Battles!")}, {}, (19, 46))
+    house["title"] = "House"
+    wf = town(424, {
+        0: _say("Girl in the forest", "It feels so peaceful here. I love it!"),
+        1: _say("Man by the trees", "When you're surrounded by trees, you feel like your entire being has become one with nature."),
+        2: _say("Lady by the pond", "City life seems like it would be really nerve-racking..."),
+        3: _say("Woman in the grass", "Fresh air! A comfortable breeze. Mmmm... This place has everything."),
+        4: _say("Man by the path", "No surprises, no stress - that is the secret of a good life!"),
+        5: _say("Girl by the path", "Pokemon are the same! They prefer to live in a natural setting, too."),
+        6: _say("Woman by the hollow", "Here, everyone is pleasant and kind to everyone else. I want to work with everyone for the "
+                "sake of this incredible forest!"),
+        7: _say("Old man by the trees", "The force of nature commands our respect. It's what supports all life.")},
+        {}, {425: ("center", "center"), 426: ("house", "house"), 375: ("gate", None, "PAST_UNOVA_ROUTE_14"),
+             379: ("gate", None, "PAST_UNOVA_ROUTE_15")},
+        {"center": center, "house": house}, title="White Forest (two years ago)")
+    wf["rooms"]["center"]["title"] = "Pokémon Center"
+    out["wf"] = wf
+    return out
+
+
+PAST_WF = _past(_past_forest)
+# (Route 14's Black Gate two years ago: on into White Forest)
+_g14 = PAST_SH["r14"]["rooms"]["gate"]
+_d0 = next(d for d in GEO_W1["375"]["doors"] if d["to"] == 0)
+for _k in range(max(1, _d0["w"])):
+    _put_char(_g14, _d0["x"] + _k, _d0["y"], "s")
+_g14["exits"]["s"] = "PAST_WHITE_FOREST"
+_g14["people"] = [_say("Gate guard", "Ahead is White Forest. It's a place where people and nature live in harmony."),
+                  _say("Backpacker in the gate", "They say White Forest is full of trees and Pokemon, and almost no people.")][:len(_g14["people"])]
+
 # ======================================================================================================== batch 12b (11-25)
 # Black 2's north after the title (walkthrough part 19): Tubeline Bridge (254: from Route 9's gate 349 to Route 8's gate
 # 347), Route 8 (345: the rock giver, a Hip Wader), the Moor of Icirrus (346), Icirrus City (113: the old Gym 114, the
@@ -11093,4 +11175,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "PAST_UNOVA_ROUTE_11": PAST_EA["r11"], "PAST_VILLAGE_BRIDGE": PAST_EA["vb"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"], "PAST_LACUNOSA_TOWN": PAST_EA["lac"], "PAST_UNOVA_ROUTE_13": PAST_SO["r13"], "PAST_UNDELLA_TOWN": PAST_SO["und"], "PAST_UNDELLA_BAY": PAST_SO["bay"], "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_ABUNDANT_SHRINE": PAST_SH["shrine"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "PAST_UNOVA_ROUTE_11": PAST_EA["r11"], "PAST_VILLAGE_BRIDGE": PAST_EA["vb"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"], "PAST_LACUNOSA_TOWN": PAST_EA["lac"], "PAST_UNOVA_ROUTE_13": PAST_SO["r13"], "PAST_UNDELLA_TOWN": PAST_SO["und"], "PAST_UNDELLA_BAY": PAST_SO["bay"], "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_ABUNDANT_SHRINE": PAST_SH["shrine"], "PAST_UNOVA_ROUTE_15": PAST_WF["r15"], "PAST_WHITE_FOREST": PAST_WF["wf"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)

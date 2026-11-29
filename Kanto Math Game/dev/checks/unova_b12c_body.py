@@ -552,6 +552,15 @@ for k in ("PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"):
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
 
+print("34) White Forest and Route 15, two years ago")
+r14, r15, wf = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_14", "PAST_UNOVA_ROUTE_15", "PAST_WHITE_FOREST"))
+check(r14["rooms"]["gate"]["exits"].get("s") == "PAST_WHITE_FOREST" and r15["rooms"]["gate"]["exits"].get(">") == "PAST_WHITE_FOREST"
+      and set(wf["exits"].values()) == {"PAST_UNOVA_ROUTE_14", "PAST_UNOVA_ROUTE_15"} and {"center", "house"} <= set(wf["rooms"]),
+      "Route 14's Black Gate -> White Forest (its Center, its house) -> the Black Gate to Route 15")
+check({"lab", "trailer"} <= set(r15["rooms"]) and "PAST_MARVELOUS_BRIDGE" not in str(r15), "Route 15: the Transfer Lab and the trailer; west, a dead end (Marvelous Bridge is Black 2's)")
+pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_15"]["trainer_pool"]}
+check(SP["PAST_UNOVA_ROUTE_15"].get("wild_tables") and set(r15.get("trainer_spots", [])) == pool, f"Route 15: White's trainers ({len(pool)})")
+
 print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
 shut = []
 for k, a_ in SP.items():

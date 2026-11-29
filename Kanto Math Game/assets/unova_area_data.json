@@ -2,6 +2,14 @@
   "UNOVA_OLD_ROD_POOL_PERCENTAGES": {"550": 40, "118": 30, "129": 30},
   "UNOVA_GOOD_ROD_POOL_PERCENTAGES": {"550": 35, "118": 25, "592": 25, "339": 15},
   "UNOVA_SUPER_ROD_POOL_PERCENTAGES": {"550": 25, "592": 25, "594": 15, "119": 15, "223": 10, "90": 10},
+  "PAST_UNOVA_ROUTE_15_PERCENTAGES": {
+    "22": 30,
+    "105": 20,
+    "207": 15,
+    "538": 15,
+    "115": 10,
+    "247": 10
+  },
   "PAST_ABUNDANT_SHRINE_SUPER_ROD_PERCENTAGES": {
     "118": 70,
     "550": 30
@@ -10412,7 +10420,20 @@
       "region": "UNOVA",
       "era": "past",
       "on_enter_event": null,
-      "travel_options": [{"text": "Route 2", "target_area": "PAST_UNOVA_ROUTE_2"}, {"text": "Dreamyard", "target_area": "PAST_DREAMYARD"}, {"text": "Route 3", "target_area": "PAST_UNOVA_ROUTE_3"}],
+      "travel_options": [
+        {
+          "text": "Route 2",
+          "target_area": "PAST_UNOVA_ROUTE_2"
+        },
+        {
+          "text": "Dreamyard",
+          "target_area": "PAST_DREAMYARD"
+        },
+        {
+          "text": "Route 3",
+          "target_area": "PAST_UNOVA_ROUTE_3"
+        }
+      ],
       "explore_options": [],
       "wild_tables": {
         "ALL": {
@@ -12402,7 +12423,20 @@
       "region": "UNOVA",
       "era": "past",
       "on_enter_event": null,
-      "travel_options": [{"text": "Driftveil Drawbridge", "target_area": "PAST_DRIFTVEIL_DRAWBRIDGE"}, {"text": "Route 6", "target_area": "PAST_UNOVA_ROUTE_6"}, {"text": "Cold Storage", "target_area": "PAST_COLD_STORAGE"}],
+      "travel_options": [
+        {
+          "text": "Driftveil Drawbridge",
+          "target_area": "PAST_DRIFTVEIL_DRAWBRIDGE"
+        },
+        {
+          "text": "Route 6",
+          "target_area": "PAST_UNOVA_ROUTE_6"
+        },
+        {
+          "text": "Cold Storage",
+          "target_area": "PAST_COLD_STORAGE"
+        }
+      ],
       "explore_options": [],
       "wild_tables": {
         "ALL": {
@@ -19830,7 +19864,20 @@
       "region": "UNOVA",
       "era": "past",
       "on_enter_event": null,
-      "travel_options": [{"text": "Dragonspiral Tower", "target_area": "PAST_DRAGONSPIRAL_TOWER"}, {"text": "Twist Mountain", "target_area": "PAST_TWIST_MOUNTAIN_NORTH"}, {"text": "Route 8", "target_area": "PAST_UNOVA_ROUTE_8"}],
+      "travel_options": [
+        {
+          "text": "Dragonspiral Tower",
+          "target_area": "PAST_DRAGONSPIRAL_TOWER"
+        },
+        {
+          "text": "Twist Mountain",
+          "target_area": "PAST_TWIST_MOUNTAIN_NORTH"
+        },
+        {
+          "text": "Route 8",
+          "target_area": "PAST_UNOVA_ROUTE_8"
+        }
+      ],
       "explore_options": [],
       "wild_tables": {
         "SPRING": {
@@ -26360,7 +26407,20 @@
       "region": "UNOVA",
       "era": "past",
       "on_enter_event": null,
-      "travel_options": [{"text": "Undella Bay", "target_area": "PAST_UNDELLA_BAY"}, {"text": "Route 13", "target_area": "PAST_UNOVA_ROUTE_13"}, {"text": "Route 14", "target_area": "PAST_UNOVA_ROUTE_14"}],
+      "travel_options": [
+        {
+          "text": "Undella Bay",
+          "target_area": "PAST_UNDELLA_BAY"
+        },
+        {
+          "text": "Route 13",
+          "target_area": "PAST_UNOVA_ROUTE_13"
+        },
+        {
+          "text": "Route 14",
+          "target_area": "PAST_UNOVA_ROUTE_14"
+        }
+      ],
       "explore_options": [],
       "wild_tables": {
         "ALL": {
@@ -28291,6 +28351,381 @@
       },
       "surf_pool_percentages": "PAST_ABUNDANT_SHRINE_SURF_PERCENTAGES"
     },
+    "PAST_UNOVA_ROUTE_15": {
+      "area_type": "wild_route",
+      "route_name": "Route 15 (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "battle_type": "grass",
+      "wild_pool_percentages": "PAST_UNOVA_ROUTE_15_PERCENTAGES",
+      "min_rounds": 1,
+      "trainer_pool": [
+        {
+          "name": "Pokemon Ranger Shelly",
+          "class": "RANGER",
+          "sprite": "ranger.png",
+          "team": [
+            334,
+            460
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 454
+        },
+        {
+          "name": "Battle Girl Susie",
+          "class": "BATTLE_GIRL",
+          "sprite": "b2_battle_girl.png",
+          "team": [
+            307,
+            308,
+            237
+          ],
+          "levels": [
+            64,
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 444
+        },
+        {
+          "name": "Pokemon Ranger Keith",
+          "class": "RANGER",
+          "sprite": "ranger.png",
+          "team": [
+            105,
+            103
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 456
+        },
+        {
+          "name": "Hiker Kit",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
+          "team": [
+            450,
+            207,
+            95
+          ],
+          "levels": [
+            63,
+            63,
+            63
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 459
+        },
+        {
+          "name": "Pokéfan Elliot",
+          "class": "POK_FAN",
+          "sprite": "pok_fan.png",
+          "team": [
+            316,
+            333,
+            363,
+            425
+          ],
+          "levels": [
+            62,
+            62,
+            62,
+            62
+          ],
+          "rewards": {
+            "balls": 5
+          },
+          "b2_id": 429
+        }
+      ],
+      "route_menu": [],
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              105,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              22,
+              0,
+              20,
+              48,
+              48
+            ],
+            [
+              207,
+              0,
+              10,
+              47,
+              47
+            ],
+            [
+              115,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              22,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              538,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              247,
+              0,
+              5,
+              48,
+              48
+            ],
+            [
+              538,
+              0,
+              5,
+              49,
+              49
+            ],
+            [
+              247,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              207,
+              0,
+              4,
+              49,
+              49
+            ],
+            [
+              247,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              207,
+              0,
+              1,
+              49,
+              49
+            ]
+          ],
+          "dark": [
+            [
+              105,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              22,
+              0,
+              20,
+              58,
+              58
+            ],
+            [
+              207,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              115,
+              0,
+              10,
+              59,
+              59
+            ],
+            [
+              22,
+              0,
+              10,
+              60,
+              60
+            ],
+            [
+              538,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              247,
+              0,
+              5,
+              58,
+              58
+            ],
+            [
+              538,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              505,
+              0,
+              4,
+              60,
+              60
+            ],
+            [
+              247,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              505,
+              0,
+              1,
+              60,
+              60
+            ],
+            [
+              247,
+              0,
+              1,
+              59,
+              59
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              531,
+              0,
+              20,
+              47,
+              47
+            ],
+            [
+              587,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              48,
+              48
+            ],
+            [
+              531,
+              0,
+              10,
+              49,
+              49
+            ],
+            [
+              531,
+              0,
+              10,
+              50,
+              50
+            ],
+            [
+              531,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              539,
+              0,
+              5,
+              50,
+              50
+            ],
+            [
+              472,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              248,
+              0,
+              4,
+              50,
+              50
+            ],
+            [
+              472,
+              0,
+              1,
+              50,
+              50
+            ],
+            [
+              248,
+              0,
+              1,
+              50,
+              50
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          47,
+          50
+        ]
+      }
+    },
+    "PAST_WHITE_FOREST": {"area_type": "town", "route_name": "White Forest (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 14", "target_area": "PAST_UNOVA_ROUTE_14"}, {"text": "Route 15", "target_area": "PAST_UNOVA_ROUTE_15"}], "explore_options": []},
     "CASTELIA_CITY": {
       "area_type": "town",
       "route_name": "Castelia City",
