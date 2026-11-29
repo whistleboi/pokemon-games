@@ -8869,7 +8869,33 @@ def _past_mid():
         r3["rooms"][r]["title"] = t
     out["route3"] = r3
 
-    out["ws"] = route(324, {1: _pball("Poke Ball in the cave", "ESCAPE_ROPE", "ws_escape_rope", "an Escape Rope"),
+    # (part 25: BW's Wellspring Cave - one Grunt and his Patrat, then a Double Battle beside Cheren against two more; White's
+    # 294, then 62 + 63, Cheren with his Route 3 team by your partner. Cheren stands at the file's n0, the Grunts n2-5)
+    cheren_tag = _w1(56)
+    tag = _w1(62, name="Team Plasma Grunt", sprite="plasma_grunt.png", battle_options={"double": True,
+              "partner": {"name": "Cheren", "class": "PKMN_TRAINER", "sprite": "cheren.png", "team": cheren_tag["team"],
+                          "levels": cheren_tag["levels"],
+                          "team_choice": {s_: _TEAMS_W1[str(t_)]["team"] for s_, t_ in (("495", 56), ("498", 57), ("501", 58))}},
+              "second_trainer": _w1(63, name="Team Plasma Grunt", sprite="plasma_grunt.png")},
+              dialogue={"player_won": ["Grunt: We were just trying to free the Pokemon from people! ...Retreat!",
+                                       "The Grunts fled deeper into the cave... then out past you, and away."]})
+    ws_story = {
+        4: {"text": "Team Plasma Grunt", "action": "EVENT", "condition": ["not:w1_ws_grunt"], "event": {
+            "lines": ["Grunt: Pokemon should be liberated from foolish people like you! Team Plasma will show you!"],
+            "battle": _w1(294, name="Team Plasma Grunt", sprite="plasma_grunt.png",
+                          dialogue={"player_won": ["Grunt: Hmph! You got lucky... Guys! Get over here!"]}),
+            "flag": "w1_ws_grunt"}},
+        2: {"text": "Team Plasma Grunt ", "action": "EVENT", "condition": ["w1_ws_grunt", "not:w1_ws_plasma"], "event": {
+            "lines": ["Grunt: So, you beat one of us. Two of us, then! Fight us in a Double Battle!",
+                      "Cheren: Then {player_name} and I will battle together. Let's go!"],
+            "battle": tag, "flag": "w1_ws_plasma"}},
+        5: _say("Team Plasma Grunt  ", "Grunt: Don't get in Team Plasma's way!", condition=["not:w1_ws_plasma"]),
+        3: _say("Team Plasma Grunt   ", "Grunt: These Pokemon need to be freed from people!", condition=["not:w1_ws_plasma"]),
+        0: [_say("Cheren", "Cheren: Team Plasma, cornered in here... {player_name}, let's stop them together!",
+                 condition=["not:w1_ws_plasma"], _look=RIVAL_SHEET["Cheren"]),
+            _say("Cheren ", "Cheren: They ran off... Team Plasma says they'll liberate Pokemon, but they just take them. I'll "
+                 "head on to Nacrene.", condition=["w1_ws_plasma"], _look=RIVAL_SHEET["Cheren"])]}
+    out["ws"] = route(324, {**ws_story, 1: _pball("Poke Ball in the cave", "ESCAPE_ROPE", "ws_escape_rope", "an Escape Rope"),
                             6: _pball("Poke Ball by the water", "ELIXIR", "ws_elixir", "an Elixir"),
                             7: _pball("Poke Ball on the ledge", "TM018", "ws_tm018", "TM018 Thief")},
                       {}, exits={"v": ("PAST_UNOVA_ROUTE_3", [(30, 5), (31, 5)]), "b": ("PAST_WELLSPRING_CAVE_B1F", [(27, 23)])},
@@ -8948,7 +8974,14 @@ def _past_mid():
                {}, {17: ("house", "museum"), 20: ("center", "center"), 22: ("house", "house_ne"), 23: ("house", "house_se"),
                     24: ("house", "house_sw"), 25: ("house", "studio"), 26: ("house", "cafe"), 27: ("gate", "gate_e", "PAST_UNOVA_ROUTE_3")},
                rooms, edges={"<": ("PAST_PINWHEEL_FOREST_OUTSIDE", [(0, y) for y in (10, 12, 13, 14, 15)])},
-               hidden={"1,25": "REVIVE", "24,8": "ULTRA_BALL"}, title="Nacrene City (two years ago)")
+               hidden={"1,25": "REVIVE", "24,8": "ULTRA_BALL"}, title="Nacrene City (two years ago)",
+               extra_people=[(34, 7, _story_battle(   # (part 25: BW's N steps out of the museum, the Gym's home, as you come)
+                   "N", 65, "w1_nac_n",
+                   ["N: ...Pokemon and people living together. Is that really happiness for Pokemon? I want to see a world where "
+                    "Pokemon are perfect beings. Let me hear your Pokemon's voices again!"],
+                   ["N: ...I have to become stronger. Strong enough to change the world. I'll awaken the legendary Pokemon - "
+                    "and make it my friend."],
+                   cond=["past_badge_trio", "not:past_badge_basic"]))])
     nac["edge_to"] = {"0,%d" % y: [30, y] for y in (10, 12, 13, 14, 15)}
     for r, t in (("museum", "Nacrene Museum"), ("gym", "Nacrene Gym"), ("office", "Lenora's Office"), ("center", "Pokémon Center"),
                  ("house_ne", "House"), ("house_se", "House"), ("house_sw", "House"), ("studio", "Warehouse Studio"),
@@ -9137,7 +9170,13 @@ def _past_castelia():
                                         extra_people=[(2, 13, PAST_HOME)], title="Pokémon Center")
         rooms["bridge_gate"] = castelia_room(252, CAS_PEOPLE.get(252, {}), {}, title="Bridge Gate")
         rooms["gate_route4"] = castelia_room(51, {0: _say("Woman in the gate", "Route 4 is long! Be careful if you plan to follow it!"),
-                                                  1: _say("Gate guard", "Nimbasa City is at the end of Route 4.")}, {}, title="Castelia Gate")
+                                                  1: _say("Gate guard", "Nimbasa City is at the end of Route 4.")}, {}, title="Castelia Gate",
+                                             extra_people=[(6, 8, _story_battle(   # (part 25: BW's "friendly battle", her Xtransceiver call)
+                                                 "Bianca", (507, 508, 509), "w1_cas_bianca",
+                                                 ["Bianca: {player_name}! You beat Burgh? Me too - well, almost! Let's have a "
+                                                  "friendly battle, okay?"],
+                                                 ["Bianca: Wow... I still lost! I'm going to get stronger, just you wait!"],
+                                                 cond=["past_badge_insect"]))])
         gym = castelia_room(29, {
             9: [{"text": "Burgh", "action": "EVENT", "condition": ["not:past_badge_insect"], "event": {
                     "lines": ["Burgh: My bug Pokemon are scurrying with excitement about getting to battle you. Let's get straight to it!"],
@@ -9202,6 +9241,10 @@ OUTSIDE_W1.update({327: 326, 328: 326, 159: 157, 161: 160, 65: 62, 64: 62, 63: -
 def _past_east():
     out = {}
     r4 = route(326, {
+        11: _story_battle("Cheren", (403, 404, 405), "w1_r4_cheren",   # (part 25: BW's "meet up with Cheren")
+                          ["Cheren: {player_name}. We both have the Insect Badge now... So which of us is really stronger? "
+                           "Let's find out!"],
+                          ["Cheren: ...I lost again. What is it you have that I don't?"], cond=["past_badge_insect"]),
         8: [_say("Worker on the road", "Hey! Trainer! There's a bit of a problem up ahead, you can't pass now. Go challenge the "
                  "Castelia City Gym!", condition=["not:past_badge_insect"]),
             _say("Worker on the road ", "Deep in the desert ahead, at the Desert Resort, there are ruins that have become a little "
@@ -9307,7 +9350,14 @@ def _past_east():
                      1: _say("Clown by the wheel", "Spinning, spinning Ferris wheel! Climbing, climbing Ferris wheel!"),
                      2: _say("Girl in the park", "Look! Look! It's a clown!"),
                      3: _say("Woman in the park", "No matter how old you get, amusement parks are always exciting!"),
-                     8: _pball("Poke Ball by the coaster", "X_ATTACK", "nim_x_attack", "an X Attack")},
+                     8: _pball("Poke Ball by the coaster", "X_ATTACK", "nim_x_attack", "an X Attack"),
+                     4: _story_battle("N", 89, "w1_nim_n",   # (part 25: BW's Ferris wheel - the file's n4)
+                                      ["N: Are you looking for Team Plasma? Let's ride the Ferris wheel - you can see everything "
+                                       "from the top.", "The Ferris wheel climbs slowly over Nimbasa...",
+                                       "N: I'll say it first: I am the king of Team Plasma. Ghetsis asked me to help him save "
+                                       "Pokemon. ...The Grunts are getting away. I'll hold you here. Battle me!"],
+                                      ["N: ...Sorry. I'm not going to lose next time. I have a destiny - to become the hero who "
+                                       "changes the world!"])},
                 {}, (52, 44), stairs={63: ("^", "ROOM:gym")})
     park["title"] = "Amusement Park"
     park["hidden"] = {"60,25": "SUPER_REPEL"}

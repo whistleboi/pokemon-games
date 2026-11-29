@@ -668,6 +668,25 @@ story_fight("PAST_ACCUMULA_TOWN", (17, 16), None, "N", [(509, 7)], "w1_acc_n", "
 story_fight("PAST_UNOVA_ROUTE_2", (49, 6), None, "Bianca", [(506, 6), (501, 7)], "w1_r2_bianca", "Route 2: Bianca's Lillipup and Oshawott")
 story_fight("PAST_STRIATON_CITY", (9, 4), "school", "Cheren", [(498, 8), (509, 8)], "w1_school_cheren", "the Trainers' School: Cheren, Lv 8")
 story_fight("PAST_UNOVA_ROUTE_3", (53, 20), None, "Cheren", [(498, 14), (509, 12)], "w1_r3_cheren", "Route 3: Cheren by the preschool")
+print("41b) ...Wellspring Cave to Nimbasa (part 25)")
+story_fight("PAST_WELLSPRING_CAVE", (19, 6), None, "Team Plasma Grunt", [(504, 12)], "w1_ws_grunt", "Wellspring Cave: a Grunt's Patrat")
+story_fight("PAST_WELLSPRING_CAVE", (19, 6), None, "Team Plasma Grunt", [(504, 12), (504, 12)], "w1_ws_plasma",
+            "...then two Grunts in a Double Battle beside Cheren")
+_ws = [c for c in tmaps["PAST_WELLSPRING_CAVE"]["people"] for c in (c if isinstance(c, list) else [c])
+       if isinstance(c, dict) and (c.get("event") or {}).get("flag") == "w1_ws_plasma"]
+_bo = _ws and _ws[0]["event"]["battle"].get("battle_options") or {}
+check(_bo.get("double") and _bo["partner"]["name"] == "Cheren" and _bo["partner"]["team_choice"]["495"] == [498, 509]
+      and _bo["second_trainer"]["team"] == [504], "Cheren beside you with his Route 3 team (Tepig, with your Snivy)")
+flags["past_badge_trio"] = True; flags.pop("past_badge_basic", None)
+story_fight("PAST_NACRENE_CITY", (33, 8), None, "N", [(519, 13), (535, 13), (532, 13)], "w1_nac_n", "Nacrene: N by the museum")
+flags["past_badge_basic"] = True; flags["past_badge_insect"] = True
+story_fight("PAST_CASTELIA_CITY", (6, 9), "gate_route4", "Bianca", [(507, 18), (513, 18), (517, 18), (502, 20)],
+            "w1_cas_bianca", "the Castelia Gate: Bianca's friendly battle")
+story_fight("PAST_UNOVA_ROUTE_4", (46, 105), None, "Cheren", [(519, 20), (510, 20), (511, 20), (499, 22)], "w1_r4_cheren",
+            "Route 4: Cheren, both with the Insect Badge")
+story_fight("PAST_NIMBASA_CITY", (26, 14), "park", "N", [(551, 22), (554, 22), (559, 22), (561, 22)], "w1_nim_n",
+            "Nimbasa's amusement park: N after the Ferris wheel")
+
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
       if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]
