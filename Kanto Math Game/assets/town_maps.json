@@ -376595,7 +376595,7 @@
       "until": {
        "flag_condition": "got_gs_ball_ivy"
       },
-      "look": "oi_94.png",
+      "look": "sheet:oi_94.png",
       "lines": [
        "An odd Poké Ball with a G and an S carved on it. It won't open."
       ]
