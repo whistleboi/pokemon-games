@@ -561,6 +561,24 @@ check({"lab", "trailer"} <= set(r15["rooms"]) and "PAST_MARVELOUS_BRIDGE" not in
 pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_15"]["trainer_pool"]}
 check(SP["PAST_UNOVA_ROUTE_15"].get("wild_tables") and set(r15.get("trainer_spots", [])) == pool, f"Route 15: White's trainers ({len(pool)})")
 
+print("35) Route 16 and Lostlorn Forest, two years ago")
+nim, r16, ll = (tmaps[k] for k in ("PAST_NIMBASA_CITY", "PAST_UNOVA_ROUTE_16", "PAST_LOSTLORN_FOREST"))
+check(nim["rooms"]["gate_e"]["exits"].get(">") == "PAST_UNOVA_ROUTE_16" and set(r16["exits"].values()) == {"PAST_NIMBASA_CITY", "PAST_LOSTLORN_FOREST"}
+      and ll["exits"] == {"v": "PAST_UNOVA_ROUTE_16"} and "camper" in ll["rooms"], "Nimbasa's east gate -> Route 16 -> Lostlorn Forest (its camper)")
+check(all(not str(v).startswith("PAST_MARVELOUS") for v in r16["rooms"]["bridge_gate"]["exits"].values()),
+      "Route 16's Bridge Gate: Marvelous Bridge (Black 2's) shut")
+pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_16"]["trainer_pool"]}
+check(SP["PAST_UNOVA_ROUTE_16"].get("wild_tables") and set(r16.get("trainer_spots", [])) == pool, f"Route 16: White's trainers ({len(pool)})")
+
+print("36) the past's Hall of Fame sets its flag and lands you in today's lab (the Journal's PT_FULL, 11-26)")
+from src.states.overworld import common as _common
+flags.pop("past_hall_of_fame", None); g.walk_town_pos = g.walk_town_room = None
+_hof_ev = tmaps["PAST_POKEMON_LEAGUE"]["rooms"]["hof"]["scenes"][0]["event"]
+_common._run_story_event(g.current_state, dict(_hof_ev), lambda c: True, lambda l: None)
+check(flags.get("past_hall_of_fame") and g.walk_town_room == ("NUVEMA_TOWN", "lab") and tuple(g.walk_town_pos[1]) == (6, 12),
+      f"the Hall of Fame event: past_hall_of_fame set, home into Nuvema's lab ({flags.get('past_hall_of_fame')}, {g.walk_town_room}, {g.walk_town_pos})")
+settle(200)
+
 print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
 shut = []
 for k, a_ in SP.items():
