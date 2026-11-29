@@ -65,7 +65,9 @@ count() {
     n=$(grep -cE 'FAIL |Traceback|(Syntax|Indentation)Error' "$log")
     # (C2, 11-24) every suite ends "##### N failures": no such line = it stopped early; more failures there than FAIL
     # lines = some were counted without a FAIL line, so the bigger number counts
-    local end; end=$(grep -E '^##### [0-9]+ failures' "$log" | tail -1 | sed -E 's/^##### ([0-9]+).*/\1/')
+    # (11-29: found anywhere in a line - a background thread's print with no newline, e.g. the starter loading, can sit
+    # just before it: slots' "stopped early" in the hub's quick run)
+    local end; end=$(grep -oE '##### [0-9]+ failures' "$log" | tail -1 | sed -E 's/^##### ([0-9]+).*/\1/')
     if [ -z "$end" ]; then n=$((n + 1)); echo "   (no '##### N failures' end line: it stopped early)" >&2
     elif [ "$end" -gt "$n" ]; then n=$end; fi
   fi
