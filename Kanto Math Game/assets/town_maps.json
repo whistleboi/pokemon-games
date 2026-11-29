@@ -373216,13 +373216,13 @@
      "cccccccccccccccccccc",
      "cccccccccccccccccccc",
      "c.ccc.....c.c.cccccc",
+     "c.....N..........ccc",
      "c................ccc",
-     "c................ccc",
-     "c.ccc.........N....c",
-     "c.ccc....N...N.....c",
+     "c.ccc.N.......N....c",
+     "c.ccc....N.........c",
      "c..................c",
-     "c................1cc",
-     "c...N............ccc",
+     "c....N...........1cc",
+     "c................ccc",
      "ccccccccc1cccccccccc",
      "cccccccccccccccccccc"
     ],
@@ -373241,9 +373241,10 @@
     },
     "parts": true,
     "people": [
+     "The Robo Groudon",
+     "BATTLE CD 49",
      "BATTLE CD 50",
      "Dr. Kaminko",
-     "BATTLE CD 49",
      "MAKAN"
     ],
     "trainer_spots": [],
@@ -373280,7 +373281,7 @@
      "c1..ccccccccccc...ccccccccc",
      "c...cccc1..cccc...ccccccccc",
      "c..1cccc.N.cccc1.1cccc..1cc",
-     "cccccccc..1ccccccccccc.N.cc",
+     "cccccccc1.1ccccccccccc.N.cc",
      "cccccccccccccccccccccc1..cc",
      "ccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccc",
@@ -373290,7 +373291,7 @@
      "cc1..ccccc...ccccc..1cccccc",
      "cccccccccc..1cccccccccc1..c",
      "ccccccccccccccccccccccc.N.c",
-     "cccccccccccccccccccccccN..c",
+     "cccccccccccccccccccccccN.1c",
      "ccccccccccccccccccccccccccc"
     ],
     "exits": {},
@@ -373355,6 +373356,16 @@
       24,
       4
      ],
+     "25,15": [
+      2,
+      8,
+      5
+     ],
+     "8,5": [
+      2,
+      25,
+      15
+     ],
      "1,2": [
       1,
       17,
@@ -373385,21 +373396,7 @@
      },
      "_signs_in_picture": true,
      "_buildings_in_picture": true
-    },
-    "overheads": [
-     {
-      "kind": "picture",
-      "f": "orre_top/kaminko_3.png",
-      "at": [
-       2,
-       2
-      ],
-      "size": [
-       27,
-       17
-      ]
-     }
-    ]
+    }
    },
    {
     "art": [
@@ -373466,6 +373463,7 @@
    "KAMINKO'S HOUSE: CHOBIN": 0,
    "CHOBIN AGAIN": 0,
    "Dr. Kaminko": 1,
+   "The Robo Groudon": 1,
    "MAKAN": 1,
    "BATTLE CD 49": 1,
    "BATTLE CD 50": 1,

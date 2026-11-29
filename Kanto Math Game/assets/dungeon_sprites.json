@@ -76,6 +76,14 @@
     ]
   },
   "figures": {
+    "KAMINKO_HOUSE:The Robo Kyogre": {
+      "pokemon": 382,
+      "form": "robo"
+    },
+    "KAMINKO_HOUSE:The Robo Groudon": {
+      "pokemon": 383,
+      "form": "robo"
+    },
     "ABUNDANT_SHRINE:Amoonguss in the grotto": {"pokemon": 591},
     "ABUNDANT_SHRINE:Boy at the ruins": {"sheet": "b2_c11.png"},
     "ABUNDANT_SHRINE:Bronzor in the grotto": {"pokemon": 436},
