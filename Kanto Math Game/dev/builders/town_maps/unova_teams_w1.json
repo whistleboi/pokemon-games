@@ -455,6 +455,27 @@
    613
   ]
  },
+ "218": {
+  "b2_id": 218,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   28,
+   28,
+   28,
+   28
+  ],
+  "name": "Team Plasma N",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   525,
+   597,
+   595,
+   599
+  ]
+ },
  "22": {
   "b2_id": 22,
   "class": "LEADER",
@@ -1149,6 +1170,138 @@
    611
   ]
  },
+ "287": {
+  "b2_id": 287,
+  "class": "TRAINER",
+  "held_items": {
+   "498": "ORAN_BERRY"
+  },
+  "levels": [
+   8,
+   8
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   498,
+   509
+  ]
+ },
+ "288": {
+  "b2_id": 288,
+  "class": "TRAINER",
+  "held_items": {
+   "501": "ORAN_BERRY"
+  },
+  "levels": [
+   8,
+   8
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   501,
+   509
+  ]
+ },
+ "289": {
+  "b2_id": 289,
+  "class": "TRAINER",
+  "held_items": {
+   "495": "ORAN_BERRY"
+  },
+  "levels": [
+   8,
+   8
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   495,
+   509
+  ]
+ },
+ "403": {
+  "b2_id": 403,
+  "class": "TRAINER",
+  "held_items": {
+   "499": "SITRUS_BERRY"
+  },
+  "levels": [
+   20,
+   20,
+   20,
+   22
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   519,
+   510,
+   511,
+   499
+  ]
+ },
+ "404": {
+  "b2_id": 404,
+  "class": "TRAINER",
+  "held_items": {
+   "502": "SITRUS_BERRY"
+  },
+  "levels": [
+   20,
+   20,
+   20,
+   22
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   519,
+   510,
+   513,
+   502
+  ]
+ },
+ "405": {
+  "b2_id": 405,
+  "class": "TRAINER",
+  "held_items": {
+   "496": "SITRUS_BERRY"
+  },
+  "levels": [
+   20,
+   20,
+   20,
+   22
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   519,
+   510,
+   515,
+   496
+  ]
+ },
  "407": {
   "b2_id": 407,
   "class": "CHAMPION",
@@ -1210,6 +1363,432 @@
    584,
    589,
    637
+  ]
+ },
+ "491": {
+  "b2_id": 491,
+  "class": "TRAINER",
+  "levels": [
+   26,
+   26,
+   26,
+   28
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   507,
+   513,
+   518,
+   502
+  ]
+ },
+ "492": {
+  "b2_id": 492,
+  "class": "TRAINER",
+  "levels": [
+   26,
+   26,
+   26,
+   28
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   507,
+   515,
+   518,
+   496
+  ]
+ },
+ "493": {
+  "b2_id": 493,
+  "class": "TRAINER",
+  "levels": [
+   26,
+   26,
+   26,
+   28
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   507,
+   511,
+   518,
+   499
+  ]
+ },
+ "494": {
+  "b2_id": 494,
+  "class": "TRAINER",
+  "levels": [
+   38,
+   38,
+   38,
+   40
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   508,
+   514,
+   518,
+   503
+  ]
+ },
+ "495": {
+  "b2_id": 495,
+  "class": "TRAINER",
+  "levels": [
+   38,
+   38,
+   38,
+   40
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   508,
+   516,
+   518,
+   497
+  ]
+ },
+ "496": {
+  "b2_id": 496,
+  "class": "TRAINER",
+  "levels": [
+   38,
+   38,
+   38,
+   40
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   508,
+   512,
+   518,
+   500
+  ]
+ },
+ "498": {
+  "b2_id": 498,
+  "class": "TRAINER",
+  "levels": [
+   6,
+   7
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   506,
+   501
+  ]
+ },
+ "499": {
+  "b2_id": 499,
+  "class": "TRAINER",
+  "levels": [
+   6,
+   7
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   506,
+   495
+  ]
+ },
+ "500": {
+  "b2_id": 500,
+  "class": "TRAINER",
+  "levels": [
+   6,
+   7
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   506,
+   498
+  ]
+ },
+ "507": {
+  "b2_id": 507,
+  "class": "TRAINER",
+  "levels": [
+   18,
+   18,
+   18,
+   20
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   507,
+   513,
+   517,
+   502
+  ]
+ },
+ "508": {
+  "b2_id": 508,
+  "class": "TRAINER",
+  "levels": [
+   18,
+   18,
+   18,
+   20
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   507,
+   515,
+   517,
+   496
+  ]
+ },
+ "509": {
+  "b2_id": 509,
+  "class": "TRAINER",
+  "levels": [
+   18,
+   18,
+   18,
+   20
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   507,
+   511,
+   517,
+   499
+  ]
+ },
+ "53": {
+  "b2_id": 53,
+  "class": "TRAINER",
+  "levels": [
+   5
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "trainer.png",
+  "team": [
+   498
+  ]
+ },
+ "539": {
+  "b2_id": 539,
+  "class": "TRAINER",
+  "held_items": {
+   "499": "LEFTOVERS",
+   "510": "SITRUS_BERRY",
+   "512": "MIRACLE_SEED",
+   "521": "SCOPE_LENS"
+  },
+  "levels": [
+   33,
+   33,
+   33,
+   35
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   521,
+   510,
+   512,
+   499
+  ]
+ },
+ "54": {
+  "b2_id": 54,
+  "class": "TRAINER",
+  "levels": [
+   5
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "trainer.png",
+  "team": [
+   501
+  ]
+ },
+ "540": {
+  "b2_id": 540,
+  "class": "TRAINER",
+  "held_items": {
+   "502": "LEFTOVERS",
+   "510": "SITRUS_BERRY",
+   "514": "CHARCOAL",
+   "521": "SCOPE_LENS"
+  },
+  "levels": [
+   33,
+   33,
+   33,
+   35
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   521,
+   510,
+   514,
+   502
+  ]
+ },
+ "541": {
+  "b2_id": 541,
+  "class": "TRAINER",
+  "held_items": {
+   "496": "LEFTOVERS",
+   "510": "SITRUS_BERRY",
+   "516": "MYSTIC_WATER",
+   "521": "SCOPE_LENS"
+  },
+  "levels": [
+   33,
+   33,
+   33,
+   35
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   521,
+   510,
+   516,
+   496
+  ]
+ },
+ "55": {
+  "b2_id": 55,
+  "class": "TRAINER",
+  "levels": [
+   5
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "trainer.png",
+  "team": [
+   495
+  ]
+ },
+ "56": {
+  "b2_id": 56,
+  "class": "TRAINER",
+  "held_items": {
+   "498": "ORAN_BERRY"
+  },
+  "levels": [
+   14,
+   12
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   498,
+   509
+  ]
+ },
+ "57": {
+  "b2_id": 57,
+  "class": "TRAINER",
+  "held_items": {
+   "501": "ORAN_BERRY"
+  },
+  "levels": [
+   14,
+   12
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   501,
+   509
+  ]
+ },
+ "58": {
+  "b2_id": 58,
+  "class": "TRAINER",
+  "held_items": {
+   "495": "ORAN_BERRY"
+  },
+  "levels": [
+   14,
+   12
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "trainer.png",
+  "team": [
+   495,
+   509
   ]
  },
  "586": {
@@ -1336,6 +1915,574 @@
    567,
    571,
    601
+  ]
+ },
+ "588": {
+  "b2_id": 588,
+  "class": "TRAINER",
+  "held_items": {
+   "500": "LEFTOVERS",
+   "510": "SITRUS_BERRY",
+   "512": "MIRACLE_SEED",
+   "521": "SCOPE_LENS"
+  },
+  "levels": [
+   43,
+   43,
+   43,
+   45
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   521,
+   510,
+   512,
+   500
+  ]
+ },
+ "589": {
+  "b2_id": 589,
+  "class": "TRAINER",
+  "held_items": {
+   "503": "LEFTOVERS",
+   "510": "SITRUS_BERRY",
+   "514": "CHARCOAL",
+   "521": "SCOPE_LENS"
+  },
+  "levels": [
+   43,
+   43,
+   43,
+   45
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   521,
+   510,
+   514,
+   503
+  ]
+ },
+ "59": {
+  "b2_id": 59,
+  "class": "TRAINER",
+  "levels": [
+   5
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "trainer.png",
+  "team": [
+   501
+  ]
+ },
+ "590": {
+  "b2_id": 590,
+  "class": "TRAINER",
+  "held_items": {
+   "497": "LEFTOVERS",
+   "510": "SITRUS_BERRY",
+   "516": "MYSTIC_WATER",
+   "521": "SCOPE_LENS"
+  },
+  "levels": [
+   43,
+   43,
+   43,
+   45
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   521,
+   510,
+   516,
+   497
+  ]
+ },
+ "591": {
+  "b2_id": 591,
+  "class": "TRAINER",
+  "held_items": {
+   "500": "FOCUS_SASH",
+   "510": "SITRUS_BERRY",
+   "512": "MIRACLE_SEED",
+   "521": "SCOPE_LENS",
+   "526": "LEFTOVERS",
+   "612": "DRAGON_GEM"
+  },
+  "levels": [
+   65,
+   65,
+   65,
+   65,
+   65,
+   67
+  ],
+  "movesets": {
+   "500": [
+    "FLARE-BLITZ",
+    "HEAD-SMASH",
+    "BRICK-BREAK",
+    "WILD-CHARGE"
+   ],
+   "510": [
+    "FAKE-OUT",
+    "NIGHT-SLASH",
+    "SHADOW-CLAW",
+    "AERIAL-ACE"
+   ],
+   "512": [
+    "ENERGY-BALL",
+    "BRICK-BREAK",
+    "PAYBACK",
+    "ROCK-SLIDE"
+   ],
+   "521": [
+    "AIR-SLASH",
+    "QUICK-ATTACK",
+    "FACADE",
+    "U-TURN"
+   ],
+   "526": [
+    "STONE-EDGE",
+    "STEALTH-ROCK",
+    "EARTHQUAKE",
+    "GIGA-IMPACT"
+   ],
+   "612": [
+    "OUTRAGE",
+    "ROCK-SLIDE",
+    "X-SCISSOR",
+    "SURF"
+   ]
+  },
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   510,
+   512,
+   521,
+   526,
+   612,
+   500
+  ]
+ },
+ "592": {
+  "b2_id": 592,
+  "class": "TRAINER",
+  "held_items": {
+   "503": "FOCUS_SASH",
+   "510": "SITRUS_BERRY",
+   "514": "CHARCOAL",
+   "521": "SCOPE_LENS",
+   "526": "LEFTOVERS",
+   "612": "DRAGON_GEM"
+  },
+  "levels": [
+   65,
+   65,
+   65,
+   65,
+   65,
+   67
+  ],
+  "movesets": {
+   "503": [
+    "HYDRO-PUMP",
+    "AQUA-JET",
+    "BLIZZARD",
+    "X-SCISSOR"
+   ],
+   "510": [
+    "FAKE-OUT",
+    "NIGHT-SLASH",
+    "SHADOW-CLAW",
+    "AERIAL-ACE"
+   ],
+   "514": [
+    "FLAMETHROWER",
+    "BRICK-BREAK",
+    "PAYBACK",
+    "ROCK-SLIDE"
+   ],
+   "521": [
+    "AIR-SLASH",
+    "QUICK-ATTACK",
+    "FACADE",
+    "U-TURN"
+   ],
+   "526": [
+    "STONE-EDGE",
+    "STEALTH-ROCK",
+    "EARTHQUAKE",
+    "GIGA-IMPACT"
+   ],
+   "612": [
+    "OUTRAGE",
+    "ROCK-SLIDE",
+    "X-SCISSOR",
+    "SURF"
+   ]
+  },
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   510,
+   514,
+   521,
+   526,
+   612,
+   503
+  ]
+ },
+ "593": {
+  "b2_id": 593,
+  "class": "TRAINER",
+  "held_items": {
+   "497": "FOCUS_SASH",
+   "510": "SITRUS_BERRY",
+   "516": "MYSTIC_WATER",
+   "521": "SCOPE_LENS",
+   "526": "LEFTOVERS",
+   "612": "DRAGON_GEM"
+  },
+  "levels": [
+   65,
+   65,
+   65,
+   65,
+   65,
+   67
+  ],
+  "movesets": {
+   "497": [
+    "LEAF-STORM",
+    "COIL",
+    "DRAGON-TAIL",
+    "LEAF-BLADE"
+   ],
+   "510": [
+    "FAKE-OUT",
+    "NIGHT-SLASH",
+    "SHADOW-CLAW",
+    "AERIAL-ACE"
+   ],
+   "516": [
+    "SURF",
+    "BRICK-BREAK",
+    "PAYBACK",
+    "ROCK-SLIDE"
+   ],
+   "521": [
+    "AIR-SLASH",
+    "QUICK-ATTACK",
+    "FACADE",
+    "U-TURN"
+   ],
+   "526": [
+    "STONE-EDGE",
+    "STEALTH-ROCK",
+    "EARTHQUAKE",
+    "GIGA-IMPACT"
+   ],
+   "612": [
+    "OUTRAGE",
+    "ROCK-SLIDE",
+    "X-SCISSOR",
+    "SURF"
+   ]
+  },
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   510,
+   516,
+   521,
+   526,
+   612,
+   497
+  ]
+ },
+ "594": {
+  "b2_id": 594,
+  "class": "TRAINER",
+  "levels": [
+   63,
+   63,
+   63,
+   63,
+   63,
+   65
+  ],
+  "movesets": {
+   "503": [
+    "RETURN",
+    "AQUA-TAIL",
+    "X-SCISSOR",
+    "AERIAL-ACE"
+   ],
+   "508": [
+    "RETURN",
+    "ICE-FANG",
+    "SURF",
+    "WILD-CHARGE"
+   ],
+   "514": [
+    "RETURN",
+    "FLAMETHROWER",
+    "ROCK-SLIDE",
+    "BRICK-BREAK"
+   ],
+   "518": [
+    "RETURN",
+    "YAWN",
+    "DREAM-EATER",
+    "PSYCHIC"
+   ],
+   "609": [
+    "RETURN",
+    "SHADOW-BALL",
+    "PSYCHIC",
+    "OVERHEAT"
+   ],
+   "620": [
+    "RETURN",
+    "DRAIN-PUNCH",
+    "U-TURN",
+    "FAKE-OUT"
+   ]
+  },
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   508,
+   514,
+   518,
+   620,
+   609,
+   503
+  ]
+ },
+ "595": {
+  "b2_id": 595,
+  "class": "TRAINER",
+  "levels": [
+   63,
+   63,
+   63,
+   63,
+   63,
+   65
+  ],
+  "movesets": {
+   "497": [
+    "RETURN",
+    "LEAF-STORM",
+    "DRAGON-TAIL",
+    "COIL"
+   ],
+   "508": [
+    "RETURN",
+    "ICE-FANG",
+    "SURF",
+    "WILD-CHARGE"
+   ],
+   "516": [
+    "RETURN",
+    "SURF",
+    "ROCK-SLIDE",
+    "BRICK-BREAK"
+   ],
+   "518": [
+    "RETURN",
+    "YAWN",
+    "DREAM-EATER",
+    "PSYCHIC"
+   ],
+   "609": [
+    "RETURN",
+    "SHADOW-BALL",
+    "PSYCHIC",
+    "OVERHEAT"
+   ],
+   "620": [
+    "RETURN",
+    "DRAIN-PUNCH",
+    "U-TURN",
+    "FAKE-OUT"
+   ]
+  },
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   508,
+   516,
+   518,
+   620,
+   609,
+   497
+  ]
+ },
+ "596": {
+  "b2_id": 596,
+  "class": "TRAINER",
+  "levels": [
+   63,
+   63,
+   63,
+   63,
+   63,
+   65
+  ],
+  "movesets": {
+   "500": [
+    "RETURN",
+    "FLARE-BLITZ",
+    "BRICK-BREAK",
+    "WILD-CHARGE"
+   ],
+   "508": [
+    "RETURN",
+    "ICE-FANG",
+    "SURF",
+    "WILD-CHARGE"
+   ],
+   "512": [
+    "RETURN",
+    "ENERGY-BALL",
+    "ROCK-SLIDE",
+    "BRICK-BREAK"
+   ],
+   "518": [
+    "RETURN",
+    "YAWN",
+    "DREAM-EATER",
+    "PSYCHIC"
+   ],
+   "609": [
+    "RETURN",
+    "SHADOW-BALL",
+    "PSYCHIC",
+    "OVERHEAT"
+   ],
+   "620": [
+    "RETURN",
+    "DRAIN-PUNCH",
+    "U-TURN",
+    "FAKE-OUT"
+   ]
+  },
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   508,
+   512,
+   518,
+   620,
+   609,
+   500
+  ]
+ },
+ "60": {
+  "b2_id": 60,
+  "class": "TRAINER",
+  "levels": [
+   5
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "trainer.png",
+  "team": [
+   495
+  ]
+ },
+ "61": {
+  "b2_id": 61,
+  "class": "TRAINER",
+  "levels": [
+   5
+  ],
+  "name": "Pokemon Trainer Bianca",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "trainer.png",
+  "team": [
+   498
+  ]
+ },
+ "64": {
+  "b2_id": 64,
+  "class": "TRAINER",
+  "levels": [
+   7
+  ],
+  "movesets": {
+   "509": [
+    "SCRATCH",
+    "GROWL"
+   ]
+  },
+  "name": "Pokemon Trainer N",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "trainer.png",
+  "team": [
+   509
+  ]
+ },
+ "65": {
+  "b2_id": 65,
+  "class": "TRAINER",
+  "levels": [
+   13,
+   13,
+   13
+  ],
+  "name": "Pokemon Trainer N",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "trainer.png",
+  "team": [
+   519,
+   535,
+   532
   ]
  },
  "66": {
@@ -1487,6 +2634,27 @@
    532
   ]
  },
+ "89": {
+  "b2_id": 89,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   22,
+   22,
+   22,
+   22
+  ],
+  "name": "Team Plasma N",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   551,
+   554,
+   559,
+   561
+  ]
+ },
  "9": {
   "b2_id": 9,
   "class": "WAITER",
@@ -1500,6 +2668,81 @@
   "sprite": "b2_waiter.png",
   "team": [
    506
+  ]
+ },
+ "90": {
+  "b2_id": 90,
+  "class": "TRAINER",
+  "held_items": {
+   "499": "SITRUS_BERRY",
+   "511": "MIRACLE_SEED"
+  },
+  "levels": [
+   24,
+   24,
+   24,
+   26
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   510,
+   511,
+   520,
+   499
+  ]
+ },
+ "91": {
+  "b2_id": 91,
+  "class": "TRAINER",
+  "held_items": {
+   "502": "SITRUS_BERRY",
+   "513": "CHARCOAL"
+  },
+  "levels": [
+   24,
+   24,
+   24,
+   26
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   510,
+   513,
+   520,
+   502
+  ]
+ },
+ "92": {
+  "b2_id": 92,
+  "class": "TRAINER",
+  "held_items": {
+   "496": "SITRUS_BERRY",
+   "515": "MYSTIC_WATER"
+  },
+  "levels": [
+   24,
+   24,
+   24,
+   26
+  ],
+  "name": "Pokemon Trainer Cheren",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   510,
+   515,
+   520,
+   496
   ]
  },
  "97": {

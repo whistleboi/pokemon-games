@@ -1309093,7 +1309093,7 @@
      "cccccccccccc",
      "cccccccccccc",
      "ccccccc..vcc",
-     "c..c.....ccc",
+     "c..c....Nccc",
      "c.........cc",
      "cc....N....c",
      "cc.........c",
@@ -1309283,16 +1309283,329 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Cheren",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Cheren: Would you get a move on and open the gift box already? The Pokemon are just as excited to meet us!"
-       ]
+     [
+      {
+       "text": "Bianca",
+       "action": "EVENT",
+       "_look": "sheet:w1_c134.png",
+       "condition": [
+        "world:unova_story:starter:495",
+        "not:w1_nuv_bianca"
+       ],
+       "event": {
+        "lines": [
+         "Bianca: Hey! Since we have our Pokemon, let's have a battle! ...Cheren won't? Then you and me!"
+        ],
+        "flag": "w1_nuv_bianca",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          5
+         ],
+         "name": "Bianca",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "bianca.png",
+         "team": [
+          501
+         ],
+         "dialogue": {
+          "player_won": [
+           "Bianca: Aww... I lost. But our Pokemon did their best!"
+          ]
+         }
+        }
+       }
       },
-      "_look": "sheet:w1_c7.png"
-     }
+      {
+       "text": "Bianca",
+       "action": "EVENT",
+       "_look": "sheet:w1_c134.png",
+       "condition": [
+        "world:unova_story:starter:498",
+        "not:w1_nuv_bianca"
+       ],
+       "event": {
+        "lines": [
+         "Bianca: Hey! Since we have our Pokemon, let's have a battle! ...Cheren won't? Then you and me!"
+        ],
+        "flag": "w1_nuv_bianca",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          5
+         ],
+         "name": "Bianca",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "bianca.png",
+         "team": [
+          495
+         ],
+         "dialogue": {
+          "player_won": [
+           "Bianca: Aww... I lost. But our Pokemon did their best!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Bianca",
+       "action": "EVENT",
+       "_look": "sheet:w1_c134.png",
+       "condition": [
+        "world:unova_story:starter:501",
+        "not:w1_nuv_bianca"
+       ],
+       "event": {
+        "lines": [
+         "Bianca: Hey! Since we have our Pokemon, let's have a battle! ...Cheren won't? Then you and me!"
+        ],
+        "flag": "w1_nuv_bianca",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          5
+         ],
+         "name": "Bianca",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "bianca.png",
+         "team": [
+          498
+         ],
+         "dialogue": {
+          "player_won": [
+           "Bianca: Aww... I lost. But our Pokemon did their best!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Bianca",
+       "action": "EVENT",
+       "_look": "sheet:w1_c134.png",
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "not:w1_nuv_bianca"
+       ],
+       "event": {
+        "lines": [
+         "Bianca: Hey! Since we have our Pokemon, let's have a battle! ...Cheren won't? Then you and me!"
+        ],
+        "flag": "w1_nuv_bianca",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          5
+         ],
+         "name": "Bianca",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "bianca.png",
+         "team": [
+          501
+         ],
+         "dialogue": {
+          "player_won": [
+           "Bianca: Aww... I lost. But our Pokemon did their best!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Bianca ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Bianca: Our Pokemon battled so hard... Look at your room, though. Ehehe... sorry!"
+        ]
+       },
+       "condition": [
+        "w1_nuv_bianca"
+       ],
+       "_look": "sheet:w1_c134.png"
+      }
+     ],
+     [
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cheren: Would you get a move on and open the gift box already? The Pokemon are just as excited to meet us!"
+        ]
+       },
+       "condition": [
+        "not:w1_nuv_bianca"
+       ],
+       "_look": "sheet:w1_c7.png"
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:495",
+        "w1_nuv_bianca",
+        "not:w1_nuv_cheren"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: ...Fine. Since Bianca insists. I'll show you what a real battle looks like."
+        ],
+        "flag": "w1_nuv_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          5
+         ],
+         "name": "Cheren",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "cheren.png",
+         "team": [
+          498
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: I see... So that's a Pokemon battle. I need to learn more."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:498",
+        "w1_nuv_bianca",
+        "not:w1_nuv_cheren"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: ...Fine. Since Bianca insists. I'll show you what a real battle looks like."
+        ],
+        "flag": "w1_nuv_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          5
+         ],
+         "name": "Cheren",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "cheren.png",
+         "team": [
+          501
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: I see... So that's a Pokemon battle. I need to learn more."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:501",
+        "w1_nuv_bianca",
+        "not:w1_nuv_cheren"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: ...Fine. Since Bianca insists. I'll show you what a real battle looks like."
+        ],
+        "flag": "w1_nuv_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          5
+         ],
+         "name": "Cheren",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "cheren.png",
+         "team": [
+          495
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: I see... So that's a Pokemon battle. I need to learn more."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "w1_nuv_bianca",
+        "not:w1_nuv_cheren"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: ...Fine. Since Bianca insists. I'll show you what a real battle looks like."
+        ],
+        "flag": "w1_nuv_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          5
+         ],
+         "name": "Cheren",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "cheren.png",
+         "team": [
+          498
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: I see... So that's a Pokemon battle. I need to learn more."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheren ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cheren: Let's go to Professor Juniper's lab and thank her."
+        ]
+       },
+       "condition": [
+        "w1_nuv_cheren"
+       ],
+       "_look": "sheet:w1_c7.png"
+      }
+     ]
     ],
     "title": "House 2F"
    },
@@ -1318738,7 +1319051,7 @@
    "cccccccc................cccccccc",
    "cccccccc................cccccccc",
    "cccccccc.................ccccccc",
-   "cccccccc..c..............ccccccc",
+   "cccccccc..c......N.......ccccccc",
    "cccccccc..c..............ccccccc",
    "cccccccccc...............ccccccc",
    "cccccccccc................cFDFc.",
@@ -1319973,6 +1320286,170 @@
     },
     "_look": "sheet:w1_c28.png"
    },
+   [
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "not:w1_acc_n"
+     ],
+     "event": {
+      "lines": [
+       "N: Your Pokemon... It just said something. ...They're saying they want to be free. My name is N. Show me - let me hear your Pokemon's voice!"
+      ],
+      "flag": "w1_acc_n",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        7
+       ],
+       "movesets": {
+        "509": [
+         "SCRATCH",
+         "GROWL"
+        ]
+       },
+       "name": "N",
+       "rewards": {
+        "balls": 2
+       },
+       "sprite": "n.png",
+       "team": [
+        509
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...I've never heard a Pokemon say such things. As long as Pokemon are kept in Poke Balls, they'll never be perfect beings. I have to change the world."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "not:w1_acc_n"
+     ],
+     "event": {
+      "lines": [
+       "N: Your Pokemon... It just said something. ...They're saying they want to be free. My name is N. Show me - let me hear your Pokemon's voice!"
+      ],
+      "flag": "w1_acc_n",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        7
+       ],
+       "movesets": {
+        "509": [
+         "SCRATCH",
+         "GROWL"
+        ]
+       },
+       "name": "N",
+       "rewards": {
+        "balls": 2
+       },
+       "sprite": "n.png",
+       "team": [
+        509
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...I've never heard a Pokemon say such things. As long as Pokemon are kept in Poke Balls, they'll never be perfect beings. I have to change the world."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "not:w1_acc_n"
+     ],
+     "event": {
+      "lines": [
+       "N: Your Pokemon... It just said something. ...They're saying they want to be free. My name is N. Show me - let me hear your Pokemon's voice!"
+      ],
+      "flag": "w1_acc_n",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        7
+       ],
+       "movesets": {
+        "509": [
+         "SCRATCH",
+         "GROWL"
+        ]
+       },
+       "name": "N",
+       "rewards": {
+        "balls": 2
+       },
+       "sprite": "n.png",
+       "team": [
+        509
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...I've never heard a Pokemon say such things. As long as Pokemon are kept in Poke Balls, they'll never be perfect beings. I have to change the world."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "N",
+     "action": "EVENT",
+     "_look": "sheet:w1_c103.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "not:w1_acc_n"
+     ],
+     "event": {
+      "lines": [
+       "N: Your Pokemon... It just said something. ...They're saying they want to be free. My name is N. Show me - let me hear your Pokemon's voice!"
+      ],
+      "flag": "w1_acc_n",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        7
+       ],
+       "movesets": {
+        "509": [
+         "SCRATCH",
+         "GROWL"
+        ]
+       },
+       "name": "N",
+       "rewards": {
+        "balls": 2
+       },
+       "sprite": "n.png",
+       "team": [
+        509
+       ],
+       "dialogue": {
+        "player_won": [
+         "N: ...I've never heard a Pokemon say such things. As long as Pokemon are kept in Poke Balls, they'll never be perfect beings. I have to change the world."
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Girl by the grass",
     "action": "EVENT",
@@ -1323409,7 +1323886,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.N....cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc..........cccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccc",
@@ -1327760,6 +1328237,154 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "not:w1_r2_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: Wait for meee! I caught a Pokemon! Let's battle, okay?"
+      ],
+      "flag": "w1_r2_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        6,
+        7
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 3
+       },
+       "sprite": "bianca.png",
+       "team": [
+        506,
+        501
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: Aww, I lost again! You and your Pokemon are so in sync!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "not:w1_r2_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: Wait for meee! I caught a Pokemon! Let's battle, okay?"
+      ],
+      "flag": "w1_r2_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        6,
+        7
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 3
+       },
+       "sprite": "bianca.png",
+       "team": [
+        506,
+        495
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: Aww, I lost again! You and your Pokemon are so in sync!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "not:w1_r2_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: Wait for meee! I caught a Pokemon! Let's battle, okay?"
+      ],
+      "flag": "w1_r2_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        6,
+        7
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 3
+       },
+       "sprite": "bianca.png",
+       "team": [
+        506,
+        498
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: Aww, I lost again! You and your Pokemon are so in sync!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Bianca",
+     "action": "EVENT",
+     "_look": "sheet:w1_c134.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "not:w1_r2_bianca"
+     ],
+     "event": {
+      "lines": [
+       "Bianca: Wait for meee! I caught a Pokemon! Let's battle, okay?"
+      ],
+      "flag": "w1_r2_bianca",
+      "battle": {
+       "class": "TRAINER",
+       "levels": [
+        6,
+        7
+       ],
+       "name": "Bianca",
+       "rewards": {
+        "balls": 3
+       },
+       "sprite": "bianca.png",
+       "team": [
+        506,
+        501
+       ],
+       "dialogue": {
+        "player_won": [
+         "Bianca: Aww, I lost again! You and your Pokemon are so in sync!"
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Poke Ball on the hill",
     "action": "EVENT",
@@ -1336224,7 +1336849,7 @@
     "art": [
      "ccccccccccccccccc",
      "ccccccccccccccccc",
-     "cc............ccc",
+     "cc.......N....ccc",
      "ccccc.........ccc",
      "cc............ccc",
      "cc.cc.cc.cc...ccc",
@@ -1336600,6 +1337225,179 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:495",
+        "not:w1_school_cheren"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: You came to learn too? Good. Let's see what we've both learned - battle me!"
+        ],
+        "flag": "w1_school_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "held_items": {
+          "498": "ORAN_BERRY"
+         },
+         "levels": [
+          8,
+          8
+         ],
+         "name": "Cheren",
+         "rewards": {
+          "balls": 3
+         },
+         "sprite": "cheren.png",
+         "team": [
+          498,
+          509
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: ...Your Pokemon really trust you. I should study harder."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:498",
+        "not:w1_school_cheren"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: You came to learn too? Good. Let's see what we've both learned - battle me!"
+        ],
+        "flag": "w1_school_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "held_items": {
+          "501": "ORAN_BERRY"
+         },
+         "levels": [
+          8,
+          8
+         ],
+         "name": "Cheren",
+         "rewards": {
+          "balls": 3
+         },
+         "sprite": "cheren.png",
+         "team": [
+          501,
+          509
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: ...Your Pokemon really trust you. I should study harder."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "world:unova_story:starter:501",
+        "not:w1_school_cheren"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: You came to learn too? Good. Let's see what we've both learned - battle me!"
+        ],
+        "flag": "w1_school_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "held_items": {
+          "495": "ORAN_BERRY"
+         },
+         "levels": [
+          8,
+          8
+         ],
+         "name": "Cheren",
+         "rewards": {
+          "balls": 3
+         },
+         "sprite": "cheren.png",
+         "team": [
+          495,
+          509
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: ...Your Pokemon really trust you. I should study harder."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheren",
+       "action": "EVENT",
+       "_look": "sheet:w1_c7.png",
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "not:w1_school_cheren"
+       ],
+       "event": {
+        "lines": [
+         "Cheren: You came to learn too? Good. Let's see what we've both learned - battle me!"
+        ],
+        "flag": "w1_school_cheren",
+        "battle": {
+         "class": "TRAINER",
+         "held_items": {
+          "498": "ORAN_BERRY"
+         },
+         "levels": [
+          8,
+          8
+         ],
+         "name": "Cheren",
+         "rewards": {
+          "balls": 3
+         },
+         "sprite": "cheren.png",
+         "team": [
+          498,
+          509
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cheren: ...Your Pokemon really trust you. I should study harder."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Cheren ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cheren: The Gym Leader uses the type strong against your partner. Prepare for that."
+        ]
+       },
+       "condition": [
+        "w1_school_cheren"
+       ],
+       "_look": "sheet:w1_c7.png"
+      }
+     ],
      {
       "text": "Ace Trainer in class",
       "action": "EVENT",
@@ -1342811,7 +1343609,7 @@
    "cccccccc......cccccccccc______ccccccccc\"\"\"\"\"\"ccccccccccccccccccccccccc.......ccccccccccccccccccc",
    "cccccccc......cccccccccc......ccccccccc\"\"\"\"\"\"\"cccccccccccccccccccccccc.......ccccccccccccccccccc",
    "cccccccc............................................................NN...........ccc....cccccccc",
-   "cccccccc................................................................................cccccccc",
+   "cccccccc..............................................N.................................cccccccc",
    "cccccccc................................................................................cccccccc",
    "cccccccc..............................c.................................................cccccccc",
    "cccccccc..............................ccccc...ccccccccccccccccccccccccccccccc.....cccccccccccccc",
@@ -1349279,6 +1350077,166 @@
     },
     "_look": "sheet:w1_c9.png"
    },
+   [
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:495",
+      "not:w1_r3_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}! I've been battling the preschoolers... Now let's see how strong we've both become!"
+      ],
+      "flag": "w1_r3_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "498": "ORAN_BERRY"
+       },
+       "levels": [
+        14,
+        12
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 3
+       },
+       "sprite": "cheren.png",
+       "team": [
+        498,
+        509
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: You're getting stronger. I'll have to catch up."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:498",
+      "not:w1_r3_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}! I've been battling the preschoolers... Now let's see how strong we've both become!"
+      ],
+      "flag": "w1_r3_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "501": "ORAN_BERRY"
+       },
+       "levels": [
+        14,
+        12
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 3
+       },
+       "sprite": "cheren.png",
+       "team": [
+        501,
+        509
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: You're getting stronger. I'll have to catch up."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "world:unova_story:starter:501",
+      "not:w1_r3_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}! I've been battling the preschoolers... Now let's see how strong we've both become!"
+      ],
+      "flag": "w1_r3_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "495": "ORAN_BERRY"
+       },
+       "levels": [
+        14,
+        12
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 3
+       },
+       "sprite": "cheren.png",
+       "team": [
+        495,
+        509
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: You're getting stronger. I'll have to catch up."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Cheren",
+     "action": "EVENT",
+     "_look": "sheet:w1_c7.png",
+     "condition": [
+      "not:world:unova_story:starter:495",
+      "not:world:unova_story:starter:498",
+      "not:world:unova_story:starter:501",
+      "not:w1_r3_cheren"
+     ],
+     "event": {
+      "lines": [
+       "Cheren: {player_name}! I've been battling the preschoolers... Now let's see how strong we've both become!"
+      ],
+      "flag": "w1_r3_cheren",
+      "battle": {
+       "class": "TRAINER",
+       "held_items": {
+        "498": "ORAN_BERRY"
+       },
+       "levels": [
+        14,
+        12
+       ],
+       "name": "Cheren",
+       "rewards": {
+        "balls": 3
+       },
+       "sprite": "cheren.png",
+       "team": [
+        498,
+        509
+       ],
+       "dialogue": {
+        "player_won": [
+         "Cheren: You're getting stronger. I'll have to catch up."
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Poke Ball on the ledge",
     "action": "EVENT",

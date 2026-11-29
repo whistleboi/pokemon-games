@@ -8477,6 +8477,42 @@ GEO_W1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUTSIDE_W1 = {390: 389, 391: -1, 392: 389, 393: -1, 394: 389, 395: -1, 396: 389}
 
 
+_TEAMS_W1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "unova_teams_w1.json"), encoding="utf-8"))
+
+
+def _w1(tid, **over):
+    """A battle from Pokemon White's own trainer table (unova_trainers.py --white writes unova_teams_w1.json)."""
+    t = {k: v for k, v in _TEAMS_W1[str(tid)].items() if k != "b2_id"}
+    t.update(over)
+    return t
+
+
+# ---- 12c, part 24 (11-29): Black and White's story battles two years ago (Jordan: "BW story scenes", the past). Cheren
+# and Bianca battle you along the way with White's own teams (unova_teams_w1.json); each picks by your first partner as
+# BW does - Cheren the one strong against it, Bianca the one weak to it - and White's ids come in that order: a list
+# (Snivy's, Tepig's, Oshawott's player). N's teams are White's too. Sheets: Cheren w1_c7, Bianca w1_c134, N w1_c103.
+RIVAL_SHEET = {"Cheren": "sheet:w1_c7.png", "Bianca": "sheet:w1_c134.png", "N": "sheet:w1_c103.png"}
+
+
+def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None):
+    """A story battle two years ago: [one variant per starter (ids: Snivy's, Tepig's, Oshawott's player; one id = everyone),
+    a default, then `after` once it's won]."""
+    ids = list(ids) if isinstance(ids, (list, tuple)) else [ids] * 3
+    label = label or who
+    look = RIVAL_SHEET.get(who)
+
+    def one(tid, condition):
+        return {"text": label, "action": "EVENT", "_look": look, "condition": condition + list(cond) + ["not:" + flag],
+                "event": {"lines": list(intro), "flag": flag,
+                          "battle": _w1(tid, name=who, sprite=who.lower() + ".png", dialogue={"player_won": list(won)})}}
+    starters = (495, 498, 501)
+    out = [one(t, ["world:unova_story:starter:%d" % s]) for t, s in zip(ids, starters)]
+    out.append(one(ids[0], ["not:world:unova_story:starter:%d" % s for s in starters]))
+    if after:
+        out.append(_say(label + " ", *after, condition=[flag], _look=look))
+    return out
+
+
 def _past(build):
     """build() with Pokemon White's layout and doors in place of Black 2's (the helpers read the module's GEO / OUTSIDE)."""
     global GEO, OUTSIDE, _OBJ_TAG
@@ -8499,9 +8535,18 @@ def _past_nuvema():
     rooms = {
         "hero": room(390, {0: _say("Mother", "Mom: My child's off on a Pokemon journey today too! I wonder where they'll go, "
                                    "and what kind of Pokemon they'll meet.")}, {}, (14, 12), stairs={391: ("^", "ROOM:hero_2f")}),
-        "hero_2f": room(391, {0: _say("Cheren", "Cheren: Would you get a move on and open the gift box already? The Pokemon are "
-                                      "just as excited to meet us!")},
-                        {}, None, stairs={390: ("v", "ROOM:hero")}),
+        "hero_2f": room(391, {   # (BW's first battles, in your room: Bianca, then Cheren - Lv 5)
+            0: [_say("Cheren", "Cheren: Would you get a move on and open the gift box already? The Pokemon are just as excited "
+                     "to meet us!", condition=["not:w1_nuv_bianca"], _look=RIVAL_SHEET["Cheren"])] +
+               _story_battle("Cheren", (53, 54, 55), "w1_nuv_cheren",
+                             ["Cheren: ...Fine. Since Bianca insists. I'll show you what a real battle looks like."],
+                             ["Cheren: I see... So that's a Pokemon battle. I need to learn more."],
+                             cond=["w1_nuv_bianca"], after=["Cheren: Let's go to Professor Juniper's lab and thank her."])},
+                        {}, None, stairs={390: ("v", "ROOM:hero")},
+                        extra_people=[(8, 3, _story_battle("Bianca", (59, 60, 61), "w1_nuv_bianca",
+                             ["Bianca: Hey! Since we have our Pokemon, let's have a battle! ...Cheren won't? Then you and me!"],
+                             ["Bianca: Aww... I lost. But our Pokemon did their best!"],
+                             after=["Bianca: Our Pokemon battled so hard... Look at your room, though. Ehehe... sorry!"]))]),   # (White's spot for her, 9,2, is wall on its grid)
         "bianca": room(392, {0: _say("Bianca's Dad", "Bianca's Dad: Even if there are many things you want to do, you're only one "
                                      "person. It's frustrating, isn't it?"),
                              1: _say("Bianca's Mom", "Bianca's Mom: Choosing one thing means giving up something else. Of course "
@@ -8548,16 +8593,6 @@ PAST_NUVEMA["landings"] = [[9, 5]]   # (in and out by the Memory Link, in the la
 # Bianca's battles, Fennel's Dream Mist and the Munna).
 OUTSIDE_W1.update({318: 317, 320: 397, 398: 397, 399: 397, 400: -1, 401: 397, 402: -1, 403: 397, 404: -1, 405: 397,
                    7: 6, 8: 6, 9: 6, 10: -1, 11: 6, 12: -1, 13: 6, 14: -1, 15: 6})
-_TEAMS_W1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "unova_teams_w1.json"), encoding="utf-8"))
-
-
-def _w1(tid, **over):
-    """A battle from Pokemon White's own trainer table (unova_trainers.py --white writes unova_teams_w1.json)."""
-    t = {k: v for k, v in _TEAMS_W1[str(tid)].items() if k != "b2_id"}
-    t.update(over)
-    return t
-
-
 PAST_HOME = {"text": "Trainer with a C-Gear", "action": "EVENT", "event": {
     "lines": ["Your C-Gear's Memory Link is still connected. Go back to your own time?",
               "Your C-Gear hums... You're back in Nuvema, today!"], "travel": "NUVEMA_TOWN", "land": ["lab", 6, 12]}}
@@ -8623,7 +8658,12 @@ def _past_west():
                      1: _say("Woman in town", "What's this? You and your Pokemon somehow resemble each other!"),
                      2: _say("Lady in town", "Pokemon do everything they can for people, and people treat them with love."),
                      3: _say("Gentleman in town", "Let me give you the benefit of my experience: you can take six Pokemon with you!"),
-                     28: _say("Girl by the grass", "Some wild Pokemon jump out and attack... but you can make friends with them!")},
+                     28: _say("Girl by the grass", "Some wild Pokemon jump out and attack... but you can make friends with them!"),
+                     11: _story_battle("N", 64, "w1_acc_n",
+                                       ["N: Your Pokemon... It just said something. ...They're saying they want to be free. "
+                                        "My name is N. Show me - let me hear your Pokemon's voice!"],
+                                       ["N: ...I've never heard a Pokemon say such things. As long as Pokemon are kept in Poke "
+                                        "Balls, they'll never be perfect beings. I have to change the world."])},
                {}, {398: ("center", "center"), 399: ("house", "house_w"), 401: ("house", "house_n"), 403: ("house", "house_nw"),
                     405: ("house", "music"), 320: ("gate", "gate_w", "PAST_UNOVA_ROUTE_2")},
                acc_rooms, edges={"v": ("PAST_UNOVA_ROUTE_1", [(x, 31) for x in range(20, 26)])}, title="Accumula Town (two years ago)")
@@ -8643,7 +8683,10 @@ def _past_west():
                      12: _pball("Poke Ball on the hill", "GREAT_BALL", "r2_great_ball", "a Great Ball"),
                      13: _pball("Poke Ball by the gate", "POTION", "r2_potion_2", "a Potion")},
                {}, exits={"^": ("PAST_STRIATON_CITY", [(x, 0) for x in range(48, 54)]), "v": ("PAST_ACCUMULA_TOWN", [(25, y) for y in range(39, 42)])},
-               trainers={3: ("Youngster Jimmy", 1), 4: ("Lass Mali", 1), 5: ("Youngster Roland", 1)}, title="Route 2 (two years ago)")
+               trainers={3: ("Youngster Jimmy", 1), 4: ("Lass Mali", 1), 5: ("Youngster Roland", 1)}, title="Route 2 (two years ago)",
+               extra_people=[(49, 4, _story_battle("Bianca", (498, 499, 500), "w1_r2_bianca",
+                                                   ["Bianca: Wait for meee! I caught a Pokemon! Let's battle, okay?"],
+                                                   ["Bianca: Aww, I lost again! You and your Pokemon are so in sync!"]))])
     _wall(r2, 32, 32, 63, 63)
     _put_char(r2, 14, 46, "b")
     r2["edge_to"] = {"%d,0" % x: [x, 30] for x in range(48, 54)}
@@ -8711,7 +8754,12 @@ def _past_west():
         "school": room(15, {0: _say("Teacher", "This Trainers' School exists for Trainers who want to know more about Pokemon!"),
                             1: _say("Ace Trainer in class", "Some moves can only be taught with TMs, and TMs can be used over and over."),
                             3: _say("Girl in class", "Abilities have all sorts of effects, many of them in battle!"),
-                            4: _say("Boy in class", "You can stop a Pokemon's evolution by pressing B while it's evolving!")},
+                            4: _say("Boy in class", "You can stop a Pokemon's evolution by pressing B while it's evolving!"),
+                            5: _story_battle("Cheren", (287, 288, 289), "w1_school_cheren",
+                                             ["Cheren: You came to learn too? Good. Let's see what we've both learned - battle me!"],
+                                             ["Cheren: ...Your Pokemon really trust you. I should study harder."],
+                                             after=["Cheren: The Gym Leader uses the type strong against your partner. Prepare "
+                                                    "for that."])},
                        {}, (38, 10)),
     }
     st = town(6, {0: _say("Hiker by the fountain", "No matter how often I challenge the Gym Leader, he always uses Pokemon I don't like..."),
@@ -8787,6 +8835,9 @@ def _past_mid():
         2: _say("Kid by the path", "Maybe I could have won if I'd used a Potion at some point?"),
         3: _say("Nursery Aide by the path", "Battling is popular at this Day Care. Go in the playground and you'll be pestered into it!"),
         28: _say("Kid by the preschool", "Sometimes they let us play with Pokemon!"),
+        21: _story_battle("Cheren", (56, 57, 58), "w1_r3_cheren",
+                          ["Cheren: {player_name}! I've been battling the preschoolers... Now let's see how strong we've both become!"],
+                          ["Cheren: You're getting stronger. I'll have to catch up."]),
         17: _pball("Poke Ball in the west grass", "REPEL", "r3_repel", "a Repel"),
         18: _pball("Poke Ball by the pond", "FULL_HEAL", "r3_full_heal", "a Full Heal"),
         19: _pball("Poke Ball by the trees", "GREAT_BALL", "r3_great_ball", "a Great Ball"),
