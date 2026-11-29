@@ -382,9 +382,9 @@ def set_wild(game, pokemon, area_key):
         fixed = _game_levels(game, area_key)
         if fixed:   # (the area's own game's levels for its grass / cave Pokemon: FireRed's Memorial Pillar Hoppip, 6-16)
             pokemon.level = random.randint(*fixed)
-            own = _species_levels(game, area_key, pokemon.id)
-            if own:   # (one Pokemon's own band in that grass: Valencia Park's Valencia Gyarados, Jordan 11-24)
-                pokemon.level = random.randint(*own)
+        own = _species_levels(game, area_key, pokemon.id)
+        if own:   # (one Pokemon's own band there, on land or on the water: Valencia Park's Valencia Gyarados, Jordan 11-24/29)
+            pokemon.level = random.randint(*own)
         pokemon.current_hp = pokemon.get_max_hp()
     return pokemon
 
