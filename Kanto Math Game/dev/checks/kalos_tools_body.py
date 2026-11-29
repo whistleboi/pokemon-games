@@ -92,6 +92,18 @@ if not fails:
           f"Leader Viola: Surskit 10, Vivillon 12 ({viola[0]['team'] if viola else None})")
     check(len(T) > 700 and sum(t["battle"] == "double" for t in T) > 20, f"X's trainers read ({len(T)}, doubles {sum(t['battle'] == 'double' for t in T)})")
 
+    # -- Pokemon Y beside X (step 0e, xycompare.py: only the wild tables differ, 26 places; kalos_check/XY_DIFFS.md)
+    _Y = os.path.join(os.path.dirname(_H), "sources", "kalos", "Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko)",
+                      "Pokemon Y (USA) (En,Ja,Fr,De,Es,It,Ko).cci")
+    check(os.path.exists(_Y), f"Jordan's Y file is in sources/kalos ({_Y})")
+    if os.path.exists(_Y):
+        KM.om._cache.clear(); XC._texts.clear()
+        _ry = KM.Rom(_Y)
+        _y2 = {s_["name"] for s_ in XC.wild(_ry, 259).get("grass", [])}
+        check("Caterpie" in _y2 and "Weedle" not in _y2 and "Weedle" in names,
+              f"Y's Route 2 has Caterpie where X has Weedle (Y: {sorted(_y2)})")
+        KM.om._cache.clear(); XC._texts.clear()   # (back to X for what follows)
+
     # -- Lumiose's rails (xrails, step 0c): the boulevards are chains of points and lines
     _spec = _u.spec_from_file_location("xrails", os.path.join(_tools, "xrails.py"))
     XR = _u.module_from_spec(_spec); _spec.loader.exec_module(XR)
