@@ -532,7 +532,7 @@ for k in ("PAST_UNOVA_ROUTE_11", "PAST_VILLAGE_BRIDGE", "PAST_UNOVA_ROUTE_12"):
 
 print("30) Route 13, Undella and the bay, two years ago")
 lac, r13, und, bay = (tmaps[k] for k in ("PAST_LACUNOSA_TOWN", "PAST_UNOVA_ROUTE_13", "PAST_UNDELLA_TOWN", "PAST_UNDELLA_BAY"))
-check(lac["exits"].get(">") == "PAST_UNOVA_ROUTE_13" and set(r13["exits"].values()) == {"PAST_LACUNOSA_TOWN", "PAST_UNDELLA_TOWN"}
+check(lac["exits"].get(">") == "PAST_UNOVA_ROUTE_13" and set(r13["exits"].values()) >= {"PAST_LACUNOSA_TOWN", "PAST_UNDELLA_TOWN"}
       and und["rooms"]["gate"]["exits"].get("^") == "PAST_UNOVA_ROUTE_13" and und["exits"].get(">") == "PAST_UNDELLA_BAY"
       and bay["exits"] == {"<": "PAST_UNDELLA_TOWN"}, "Lacunosa -> Route 13 -> the Undella Gate -> Undella -> the bay")
 summer = [c for o in und["rooms"]["villa_e"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
@@ -589,6 +589,15 @@ check(_eg and _eg[0]["event"]["gift_egg"] == 636, "Route 18's Ranger: BW's Larve
 for k in ("PAST_UNOVA_ROUTE_17", "PAST_UNOVA_ROUTE_18", "PAST_P2_LABORATORY"):
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("38) Giant Chasm, two years ago")
+r13, gm, gcv, gfo = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_13", "PAST_GIANT_CHASM", "PAST_GIANT_CHASM_CAVE", "PAST_GIANT_CHASM_FOREST"))
+check(r13["exits"].get("^") == "PAST_GIANT_CHASM" and set(gm["exits"].values()) == {"PAST_UNOVA_ROUTE_13", "PAST_GIANT_CHASM_CAVE"}
+      and set(gcv["exits"].values()) == {"PAST_GIANT_CHASM", "PAST_GIANT_CHASM_FOREST"} and gfo["exits"] == {"v": "PAST_GIANT_CHASM_CAVE"},
+      "Route 13's north edge -> the Chasm's mouth -> the cave -> the crater forest")
+check(gfo["art"][21][62] == "c" and gcv["art"][48][23] == "c", "Kyurem's cave and the forest's second state shut: Kyurem is today's")
+check(gfo["art"][47][21] != "c" and gfo["art"][47][22] != "c", "the crater forest's north-west path open (White's grid walls its one row at y 47)")
+check(all(SP[k].get("wild_tables") for k in ("PAST_GIANT_CHASM_CAVE", "PAST_GIANT_CHASM_FOREST")), "White's wild tables in the cave and the forest")
 
 print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
 shut = []
