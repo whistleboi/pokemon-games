@@ -10442,7 +10442,7 @@ PAST_V["vr"]["exits"]["^"] = "PAST_POKEMON_LEAGUE"
 
 
 # ---- 12c, part 14 (11-26): two years ago, N's Castle (White's 264-278, questions/UNOVA.md 21: BW's ending). The entrance
-# hall 264 (the Gym Leaders hold off the Sages), and four floors of halls (265, 269, 273, 277) each with its rooms: 266-268
+# hall 264 (the Gym Leaders hold off the Sages: six Sages and eight Leaders stand as White's file has them, part 21), and four floors of halls (265, 269, 273, 277) each with its rooms: 266-268
 # (Anthea heals you, Concordia), 270-272 (the lab; a Grunt's Ultra Ball; one back to the League's Center), 274-276 (N's
 # room), and the throne room 278: N calls Reshiram, your Dark Stone wakes as Zekrom (Lv 50, to catch), then N (White's
 # 586: Reshiram's team) and Ghetsis (232). Alder after, in the Champion's room (White's 407), then the Hall of Fame: the end
@@ -10549,10 +10549,30 @@ def _past_castle():
               "throne": "Throne Room", "nroom": "N's Room"}
     for k, r in rooms.items():
         r["title"] = titles.get(k, "N's Castle")
-    entry = route(264, {}, {}, exits={"v": ("PAST_POKEMON_LEAGUE", [(25, 20)])},
+    # (the entrance hall as White's file stands it: six Sages in a row (n0-5), and the eight Leaders who burst in (n6-13,
+    # shown once the scene has played: flag 601) - Lenora, Burgh, Elesa, Clay, Skyla, Brycen, Iris and Drayden by their
+    # sheets. As in Black and White nobody here is fought: the Leaders hold the Sages while you climb)
+    sage_lines = {0: ("Sage: Gym Leaders... You cannot stop what Ghetsis has set in motion."),
+             1: ("Sage: Our king N will change this world. Your interference is meaningless."),
+             2: ("Sage: Hmph. You may hold us here, but the castle has already risen."),
+             3: ("Sage: Team Plasma's ideals will spread across all of Unova!"),
+             4: ("Sage: Go, then. Lord N awaits you on his throne."),
+             5: ("Sage: The Seven Sages will not be moved by children and Gym Leaders!")}
+    sages = {n: _say("Sage" + " " * n, line) for n, line in sage_lines.items()}   # (labels kept unique)
+    leaders = [(86, "Lenora", "Lenora: We'll hold these Sages right here. Go on - the castle is yours to climb!"),
+               (87, "Burgh", "Burgh: Leave the Sages to us! Go on - stop N!"),
+               (88, "Elesa", "Elesa: Don't look back. We've got this covered."),
+               (89, "Clay", "Clay: Hmph! These old fellas ain't goin' anywhere. Get movin'!"),
+               (90, "Skyla", "Skyla: Fly on up there and set things right!"),
+               (91, "Brycen", "Brycen: The Sages will not pass us. Your battle lies above."),
+               (92, "Iris", "Iris: Go get N! We'll keep these guys right here!"),
+               (180, "Drayden", "Drayden: Face what lies ahead, Trainer. We will deal with the Sages.")]
+    ldr = [(x, 14, _say(name, line, condition=["w1_castle_sages"], _look="sheet:w1_c%d.png" % c))
+           for x, (c, name, line) in zip((18, 20, 22, 24, 26, 28, 30, 32), leaders)]
+    entry = route(264, sages, {}, exits={"v": ("PAST_POKEMON_LEAGUE", [(25, 20)])}, extra_people=ldr,
                   scenes=[{"trigger": "enter", "condition": ["not:w1_castle_sages"], "flag": "w1_castle_sages", "cast": [], "call": [
                       "Six of the Seven Sages bar the way into N's Castle!",
-                      "Then the Gym Leaders burst in behind you - Cilan, Lenora, Burgh, Elesa, Clay, Skyla, Brycen and Drayden!",
+                      "Then the Gym Leaders burst in behind you - Lenora, Burgh, Elesa, Clay, Skyla, Brycen, Iris and Drayden!",
                       "Burgh: Leave the Sages to us! Go on - stop N!"]}],
                   rooms=rooms, inside={"43,4": "hall2"}, title="N's Castle (two years ago)")
     _doors(entry, entry["inside"])

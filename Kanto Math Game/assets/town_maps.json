@@ -1710865,9 +1710865,9 @@
    "ccccccccccc.cccccccccccccccccccccccccccccccccccccc",
    "ccc......cc.cc...............................ccccc",
    "ccc..........................................ccccc",
-   "cccc.........................................ccccc",
+   "cccc................N.N.N.N.N.N..............ccccc",
    "cccc........................................cccccc",
-   "cccc........................................cccccc",
+   "cccc..............N.N.N.N.N.N.N.N...........cccccc",
    "cc.............................................ccc",
    "cc.............................................ccc",
    "ccc............................................ccc",
@@ -1711997,7 +1711997,172 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Sage",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sage: Gym Leaders... You cannot stop what Ghetsis has set in motion."
+     ]
+    },
+    "_look": "sheet:w1_c192.png"
+   },
+   {
+    "text": "Sage ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sage: Our king N will change this world. Your interference is meaningless."
+     ]
+    },
+    "_look": "sheet:w1_c190.png"
+   },
+   {
+    "text": "Sage  ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sage: Hmph. You may hold us here, but the castle has already risen."
+     ]
+    },
+    "_look": "sheet:w1_c188.png"
+   },
+   {
+    "text": "Sage   ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sage: Team Plasma's ideals will spread across all of Unova!"
+     ]
+    },
+    "_look": "sheet:w1_c101.png"
+   },
+   {
+    "text": "Sage    ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sage: Go, then. Lord N awaits you on his throne."
+     ]
+    },
+    "_look": "sheet:w1_c189.png"
+   },
+   {
+    "text": "Sage     ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sage: The Seven Sages will not be moved by children and Gym Leaders!"
+     ]
+    },
+    "_look": "sheet:w1_c191.png"
+   },
+   {
+    "text": "Lenora",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lenora: We'll hold these Sages right here. Go on - the castle is yours to climb!"
+     ]
+    },
+    "condition": [
+     "w1_castle_sages"
+    ],
+    "_look": "sheet:w1_c86.png"
+   },
+   {
+    "text": "Burgh",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Burgh: Leave the Sages to us! Go on - stop N!"
+     ]
+    },
+    "condition": [
+     "w1_castle_sages"
+    ],
+    "_look": "sheet:w1_c87.png"
+   },
+   {
+    "text": "Elesa",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Elesa: Don't look back. We've got this covered."
+     ]
+    },
+    "condition": [
+     "w1_castle_sages"
+    ],
+    "_look": "sheet:w1_c88.png"
+   },
+   {
+    "text": "Clay",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Clay: Hmph! These old fellas ain't goin' anywhere. Get movin'!"
+     ]
+    },
+    "condition": [
+     "w1_castle_sages"
+    ],
+    "_look": "sheet:w1_c89.png"
+   },
+   {
+    "text": "Skyla",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Skyla: Fly on up there and set things right!"
+     ]
+    },
+    "condition": [
+     "w1_castle_sages"
+    ],
+    "_look": "sheet:w1_c90.png"
+   },
+   {
+    "text": "Brycen",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Brycen: The Sages will not pass us. Your battle lies above."
+     ]
+    },
+    "condition": [
+     "w1_castle_sages"
+    ],
+    "_look": "sheet:w1_c91.png"
+   },
+   {
+    "text": "Iris",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Iris: Go get N! We'll keep these guys right here!"
+     ]
+    },
+    "condition": [
+     "w1_castle_sages"
+    ],
+    "_look": "sheet:w1_c92.png"
+   },
+   {
+    "text": "Drayden",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Drayden: Face what lies ahead, Trainer. We will deal with the Sages."
+     ]
+    },
+    "condition": [
+     "w1_castle_sages"
+    ],
+    "_look": "sheet:w1_c180.png"
+   }
+  ],
   "scenes": [
    {
     "trigger": "enter",
@@ -1712008,7 +1712173,7 @@
     "cast": [],
     "call": [
      "Six of the Seven Sages bar the way into N's Castle!",
-     "Then the Gym Leaders burst in behind you - Cilan, Lenora, Burgh, Elesa, Clay, Skyla, Brycen and Drayden!",
+     "Then the Gym Leaders burst in behind you - Lenora, Burgh, Elesa, Clay, Skyla, Brycen, Iris and Drayden!",
      "Burgh: Leave the Sages to us! Go on - stop N!"
     ]
    }
