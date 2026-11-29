@@ -1792705,7 +1792705,7 @@
    "ccccccccccc.ccccDcc.cccccccccccc",
    "ccccccccccc.........cccccccccccc",
    "ccccccccc...........cccccccccccc",
-   "cccccccccccc.....ccccccccccccccc",
+   "cccccccccccc..N..ccccccccccccccc",
    "cccccccccccc.....ccccccccccccccc",
    "cccccccccccc.....ccccccccccccccc",
    "cccccccccccc...........ccccccccc",
@@ -1794975,6 +1794975,68 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Stranger",
+     "action": "BOSS",
+     "_look": "sheet:w1_c48.png",
+     "condition": [
+      "party_has:243",
+      "not:w1_ll_zoroark"
+     ],
+     "boss": {
+      "id": 571,
+      "name": "Zoroark",
+      "level": 25,
+      "victory_flag": "w1_ll_zoroark",
+      "lines": [
+       "A man stands among the trees, staring hard at your Pokemon...",
+       "Stranger: That Pokemon... It's one of the legendary beasts...!",
+       "The man's outline wavers like a mirage - it was an illusion! A Zoroark leaps out!"
+      ]
+     }
+    },
+    {
+     "text": "Stranger ",
+     "action": "BOSS",
+     "_look": "sheet:w1_c48.png",
+     "condition": [
+      "party_has:244",
+      "not:w1_ll_zoroark"
+     ],
+     "boss": {
+      "id": 571,
+      "name": "Zoroark",
+      "level": 25,
+      "victory_flag": "w1_ll_zoroark",
+      "lines": [
+       "A man stands among the trees, staring hard at your Pokemon...",
+       "Stranger: That Pokemon... It's one of the legendary beasts...!",
+       "The man's outline wavers like a mirage - it was an illusion! A Zoroark leaps out!"
+      ]
+     }
+    },
+    {
+     "text": "Stranger  ",
+     "action": "BOSS",
+     "_look": "sheet:w1_c48.png",
+     "condition": [
+      "party_has:245",
+      "not:w1_ll_zoroark"
+     ],
+     "boss": {
+      "id": 571,
+      "name": "Zoroark",
+      "level": 25,
+      "victory_flag": "w1_ll_zoroark",
+      "lines": [
+       "A man stands among the trees, staring hard at your Pokemon...",
+       "Stranger: That Pokemon... It's one of the legendary beasts...!",
+       "The man's outline wavers like a mirage - it was an illusion! A Zoroark leaps out!"
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball in the stump",
     "action": "EVENT",

@@ -604,6 +604,13 @@ check(gfo["art"][21][62] == "c" and gcv["art"][48][23] == "c", "Kyurem's cave an
 check(gfo["art"][47][21] != "c" and gfo["art"][47][22] != "c", "the crater forest's north-west path open (White's grid walls its one row at y 47)")
 check(all(SP[k].get("wild_tables") for k in ("PAST_GIANT_CHASM_CAVE", "PAST_GIANT_CHASM_FOREST")), "White's wild tables in the cave and the forest")
 
+print("39) Lostlorn's Zoroark (BW's event: a beast with you)")
+_zl = [c for o in tmaps["PAST_LOSTLORN_FOREST"]["people"] for c in (o if isinstance(o, list) else [o])
+       if isinstance(c, dict) and (c.get("boss") or {}).get("id") == 571]
+check(len(_zl) == 3 and {c["condition"][0] for c in _zl} == {"party_has:243", "party_has:244", "party_has:245"}
+      and all(c["boss"]["level"] == 25 and "not:w1_ll_zoroark" in c["condition"] for c in _zl),
+      "a stranger by the camper when Raikou, Entei or Suicune is with you: a Zoroark, Lv 25, once")
+
 print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
 shut = []
 for k, a_ in SP.items():
