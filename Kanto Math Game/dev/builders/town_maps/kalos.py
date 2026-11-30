@@ -1587,8 +1587,9 @@ GEOSENGE = town(
     rooms={
         "center": room(24, {3: {"text": "Nurse", "action": "HEAL"}, 9: {"text": "Shop", "action": "SHOP"},
                             0: _say("Backpacker", "The big stones hardly weather at all. People here say they stand for forever."),
-                            1: _gift("Monsieur", ["Ah, a Trainer! Take this, would you? TM66, Payback."], "TM247", "xy_tm_payback",
-                                     ["Payback hits twice as hard if the foe moves first!"])}, {}),
+                            # (X: TM66 Payback from him - a stand-in till the Journal's "Old Rivals" Feat stops paying TM247,
+                            #  card clean-journal-kalos-payback-feat; then back to _gift(..., "TM247", "xy_tm_payback", ...))
+                            1: _say("Monsieur", "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!")}, {}),
         "hotel": room(25, {2: _say("Hotel owner", "Welcome to Hotel Marine Snow, in Geosenge - the town of stones!"),
                            5: _say("Backpacker", "I came all this way just to see the stones. Worth it!")},
                       {}, links={26: ("^", "ROOM:hotel_2f")}),

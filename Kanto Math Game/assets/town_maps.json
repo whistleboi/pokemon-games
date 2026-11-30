@@ -2205387,14 +2205387,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ah, a Trainer! Take this, would you? TM66, Payback."
-       ],
-       "gift_item": {
-        "TM247": 1
-       },
-       "flag": "xy_tm_payback",
-       "done": [
-        "Payback hits twice as hard if the foe moves first!"
+        "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
        ]
       },
       "_look": "sheet:kx_stylist.png"
