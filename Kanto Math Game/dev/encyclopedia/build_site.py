@@ -26,7 +26,8 @@ REGIONS = [("kanto", "Kanto + Sevii Islands", "FireRed and LeafGreen, with Heart
            ("hoenn", "Hoenn", "Omega Ruby and Alpha Sapphire's story on Emerald's maps, with Ruby, Sapphire and Emerald extras"),
            ("sinnoh", "Sinnoh", "Diamond, Pearl and Platinum on Platinum's maps, with Brilliant Diamond and Shining Pearl's story"),
            ("unova", "Unova", "Black 2 and White 2 on their own maps, with Black and White's places"),
-           ("orre", "Orre", "Colosseum and XD: Gale of Darkness as one journey, on the Orre fan game's maps")]
+           ("orre", "Orre", "Colosseum and XD: Gale of Darkness as one journey, on the Orre fan game's maps"),
+           ("kalos", "Kalos", "X and Y on X's own maps, in live 3D")]
 LATER = []
 IMPORTANT = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION", "RIVAL", "ROCKET_LEADER")
 
@@ -141,7 +142,20 @@ NAV = {"kanto": [("Kanto", "KANTO", "kanto", "Settlements", ["Sevii Islands", "J
        "hoenn": [("Hoenn", "HOENN", "hoenn", "Settlements", [])],
        "sinnoh": [("Sinnoh", "SINNOH", list(range(25, 33)), "Settlements", [])],
        "unova": [("Unova", "UNOVA", list(range(33, 41)), "Settlements", [])],
-       "orre": [("Orre", "ORRE", None, "Settlements", [])]}   # (Sinnoh's badges: REGION_START badge_images
+       "orre": [("Orre", "ORRE", None, "Settlements", [])],
+       "kalos": [("Kalos", "KALOS", [43, 47, 44, 45, 46, 48, 49, 50], "Settlements", [])]}   # (Sinnoh's badges: REGION_START badge_images
+
+
+def starter_place(region):
+    """Where the starter scene plays when REGION_START names no starter_area (Kalos: Aquacorde, the meeting place):
+    the region's place with a scene waiting on not:received_starter_<region>."""
+    want = f"not:received_starter_{region.lower()}"
+    for k in F.region_keys(region.upper()):
+        for sc in (F.MAPS.get(k) or {}).get("scenes") or []:
+            c = sc.get("condition") if isinstance(sc, dict) else None
+            if want in (c if isinstance(c, list) else [c]):
+                return k
+    return None
 
 
 def navboxes(region, places, first_part):
@@ -235,7 +249,7 @@ def build_region(region, title):
         how = (f"Joins you at the start, together with {' and '.join(others)}" if rs.get("partners_join")
                else f"Gift from {prof} at the start: pick one of {({2: "two", 3: "three"}).get(len(sts), len(sts))} (the others are {' and '.join(others)})")
         mons.setdefault(F.base_id(pid), {"wild": [], "used": []}).setdefault("gift", []).append(
-            {"p": rs.get("starter_area") or rs.get("start_area"), "how": how, "lv": str(lv)})
+            {"p": rs.get("starter_area") or starter_place(region) or rs.get("start_area"), "how": how, "lv": str(lv)})
     for k, f in B.FACTS.items():
         w = f["wild"]
         for r in w["land"] + w["water"] + w["trees"] + [dict(r, zone=z["zone"]) for z in w["zones"] for r in z["rows"]]:
@@ -405,7 +419,7 @@ def main(out):
     for name, obj in (("pokedex.json", pd), ("movedex.json", md)):
         with open(os.path.join(out, "data", name), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(obj, fh, ensure_ascii=False, separators=(",", ":"))
-    keep = {"KANTO", "SEVII", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE"} & {k.upper() for k, _t, _s in REGIONS} | {"SEVII"}
+    keep = {"KANTO", "SEVII", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS"} & {k.upper() for k, _t, _s in REGIONS} | {"SEVII"}
     rmaps = {r: v for r, v in M.region_maps(slug).items() if r in keep and v["pts"]}
     with open(os.path.join(out, "data", "regionmaps.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(rmaps, fh, ensure_ascii=False, separators=(",", ":"))

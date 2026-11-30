@@ -49,7 +49,7 @@ PLACES = {"NIMBASA_CITY": [62, 64, 63, 585], "UNOVA_ROUTE_16": [383], "LOSTLORN_
           "UNOVA_ROUTE_14": [374], "ABUNDANT_SHRINE": [376], "UNOVA_ROUTE_15": [378],
           "PINWHEEL_FOREST": [155], "PINWHEEL_FOREST_OUTSIDE": [154], "UNOVA_ROUTE_3": [321], "WELLSPRING_CAVE": [324],
           "WELLSPRING_CAVE_B1F": [325],
-          "DREAMYARD": [152], "DREAMYARD_B1F": [153], "UNOVA_ROUTE_2": [319], "UNOVA_ROUTE_1": [317],
+          "DREAMYARD": [152], "DREAMYARD_B1F": [153], "UNOVA_ROUTE_2": [319], "UNOVA_ROUTE_1": [317], "UNOVA_ROUTE_17": [423], "UNOVA_ROUTE_18": [387], "P2_LABORATORY": [238],
           "UNOVA_ROUTE_8": [345], "MOOR_OF_ICIRRUS": [346], "TUBELINE_BRIDGE": [254]}   # (batch 10a: each version's
           #  people share the zone's trainers; the River Valley's two versions hold different ones)
 EXTRA = {"UNOVA_ROUTE_5": [(339, "unova_version:BLACK_2"), (340, "unova_version:WHITE_2")]}   # (Charles at the drawbridge)
