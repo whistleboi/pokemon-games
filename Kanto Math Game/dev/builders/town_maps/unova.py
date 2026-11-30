@@ -8946,7 +8946,15 @@ def _past_mid():
                             3: _say("Scientist by the meteorite", "Perhaps there's a Pokemon that came from space with this meteorite."),
                             4: _say("Man in the museum", "Rare Pokemon from around the world... Museums are packed with adventure!"),
                             5: _say("Girl in the museum", "The Gym Leader here studies Fossils and ancient artifacts.")},
-                       {}, (36, 5), stairs={18: ("^", "ROOM:gym")}),
+                       {}, (36, 5), stairs={18: ("^", "ROOM:gym")},
+                       scenes=[{"trigger": "enter", "condition": ["past_badge_basic", "not:w1_skull_stolen"],   # (part 29: BW)
+                                "flag": "w1_skull_stolen", "cast": [], "call": [
+                                    "Team Plasma Grunts burst into the museum!",
+                                    "Grunt: We, Team Plasma, are taking the Dragon Skull - to liberate Pokemon! Smoke bombs!",
+                                    "The room fills with smoke... When it clears, the Dragon Skull is gone!",
+                                    "Lenora: The Dragon Skull! They've stolen it! Which way did they go?",
+                                    "Burgh: Hey, Lenora! I saw some odd people in hoods running toward Pinwheel Forest!",
+                                    "Lenora: After them! {player_name}, will you help us?"]}]),
         "gym": gym, "office": office,
         "center": _past_center(20, (29, 21), 0, {2: _say("Lass in the Center", "Audino jumps out of rustling grass, and gives lots of "
                                                          "Exp. Points!"),
@@ -8979,7 +8987,11 @@ def _past_mid():
                     1: _say("Old man on the tracks", "Nacrene is highly fashionable! And if you're a bit ordinary, that's cool here too."),
                     2: _say("Woman by the storehouses", "These old storehouses were abandoned, until young artists made them studios."),
                     3: _say("Girl by the cafe", "That warehouse... They're selling something good inside."),
-                    4: _say("Man by the warehouse", "It's just an old warehouse, but so popular! Makes me rethink what things are worth.")},
+                    4: _say("Man by the warehouse", "It's just an old warehouse, but so popular! Makes me rethink what things are worth."),
+                    6: _say("Burgh", "Burgh: They ran into Pinwheel Forest, west of here! I'll guard the way out to the bridge.",
+                            condition=["w1_skull_stolen", "not:w1_pw_skull"]),
+                    5: _say("Lenora", "Lenora: Team Plasma, in my museum... Please, help us get the Dragon Skull back!",
+                            condition=["w1_skull_stolen", "not:w1_pw_skull"])},
                {}, {17: ("house", "museum"), 20: ("center", "center"), 22: ("house", "house_ne"), 23: ("house", "house_se"),
                     24: ("house", "house_sw"), 25: ("house", "studio"), 26: ("house", "cafe"), 27: ("gate", "gate_e", "PAST_UNOVA_ROUTE_3")},
                rooms, edges={"<": ("PAST_PINWHEEL_FOREST_OUTSIDE", [(0, y) for y in (10, 12, 13, 14, 15)])},
@@ -9016,7 +9028,18 @@ def _past_mid():
     pwo["edge_to"] = {"31,%d" % y: [1, y] for y in (10, 12, 13, 14, 15)}
     out["pwo"] = pwo
 
-    pw = route(155, {0: _say("Runner in the forest", "I run every day! My goal is to be Unova's marathon champion!"),
+    pw = route(155, {   # (part 29: BW's Dragon Skull - the file's Grunts n5, n24, n25, then n26 with the skull; Lenora n4)
+                     5: {"text": "Grunt in the woods", "action": "EVENT", "condition": ['w1_skull_stolen', 'not:w1_pw_g1'], "event": {"lines": ["Grunt: You're chasing us? Team Plasma won't be stopped!"], "flag": 'w1_pw_g1', "battle": _w1(295, name="Team Plasma Grunt", sprite="plasma_grunt.png", dialogue={"player_won": ["Grunt: Gah... The skull's further in!"]})}},
+                     24: {"text": "Grunt by the stream", "action": "EVENT", "condition": ['w1_skull_stolen', 'not:w1_pw_g2'], "event": {"lines": ['Grunt: Get lost, kid! This forest is ours today!'], "flag": 'w1_pw_g2', "battle": _w1(309, name="Team Plasma Grunt", sprite="plasma_grunt.png", dialogue={"player_won": ['Grunt: Hmph... Fine, go on, see if we care.']})}},
+                     25: {"text": "Grunt on the path", "action": "EVENT", "condition": ['w1_skull_stolen', 'not:w1_pw_g3'], "event": {"lines": ['Grunt: The Dragon Skull will help us find the legendary dragon!'], "flag": 'w1_pw_g3', "battle": _w1(296, name="Team Plasma Grunt", sprite="plasma_grunt.png", dialogue={"player_won": ["Grunt: You're tougher than you look..."]})}},
+                     26: {"text": "Grunt with the skull", "action": "EVENT", "condition": ['w1_skull_stolen', 'w1_pw_g1', 'w1_pw_g2', 'w1_pw_g3', 'not:w1_pw_skull'], "event": {"lines": ["Grunt: You won't take the Dragon Skull from me!"], "flag": 'w1_pw_skull', "battle": _w1(297, name="Team Plasma Grunt", sprite="plasma_grunt.png", dialogue={"player_won": ['Grunt: No! ...Fine. Take the skull.', 'You got the Dragon Skull back!', "Gorm: Team Plasma's Sage, Gorm. Hand over that skull, child - or else.", "Burgh: Not so fast! Two Gym Leaders say you're done here.", 'Lenora: Back off, Gorm!', 'Gorm: ...Two Gym Leaders. Very well. Team Plasma - withdraw!', 'Team Plasma fled the forest.']})}},
+                     4: _gift("Lenora", ["Lenora: Thank you! The Dragon Skull is safe, all thanks to you.",
+                                         "Lenora: Please, take this as thanks.", "{player_name} received a Moon Stone!"],
+                              "MOON_STONE", "w1_pw_moon", ["Lenora: Now, on to Castelia - Burgh's Gym is waiting!"],
+                              condition=["w1_pw_skull"]),
+                     3: _say("Burgh", "Burgh: I'm guarding the way out to Skyarrow Bridge. Get that skull back!",
+                             condition=["w1_skull_stolen", "not:w1_pw_skull"]),
+                     0: _say("Runner in the forest", "I run every day! My goal is to be Unova's marathon champion!"),
                      1: _say("Worker in the forest", "The trees cut on this forest road go from Driftveil City out to the world."),
                      2: _say("Scientist in the forest", "Have you heard of phytoncides? They say that's why forests feel good!"),
                      28: _pball("Poke Ball by the stream", "PARALYZE_HEAL", "pw_paralyze_heal", "a Paralyze Heal"),
@@ -9286,6 +9309,8 @@ _pw = PAST_M["pw"]
 _pw["exits"]["^"] = "PAST_SKYARROW_BRIDGE"
 for _x in range(72, 76):
     _put_char(_pw, _x, 23, "^")
+_pw["barred"] = [{"tiles": [[_x, 23] for _x in range(72, 76)], "until": {"flag_condition": "w1_pw_skull"}, "look": "unseen",
+                  "lines": ["Burgh: Hold it! Nobody leaves till Team Plasma gives back the Dragon Skull."]}]   # (part 29: BW)
 
 
 # ---- 12c, part 6 (11-25): two years ago, Route 4 (White's own - BW's road works, north straight to Nimbasa's south gate 90;

@@ -1355480,7 +1355480,7 @@
    "<.......c.........ccccccccc...............................cccccc",
    "ccccccc.ccccc.....c.......................................cccccc",
    "<.........................................................cccccc",
-   "<.......................................................cccccccc",
+   "<..........................N........N...................cccccccc",
    "<.......................................................cccccccc",
    "<.......................................................cccccccc",
    "ccccccccccccccccccccc.....ccccccccccccccccc.....cccccccccccccccc",
@@ -1357954,6 +1357954,34 @@
     }
    ],
    {
+    "text": "Burgh",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Burgh: They ran into Pinwheel Forest, west of here! I'll guard the way out to the bridge."
+     ]
+    },
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_skull"
+    ],
+    "_look": "sheet:w1_c87.png"
+   },
+   {
+    "text": "Lenora",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lenora: Team Plasma, in my museum... Please, help us get the Dragon Skull back!"
+     ]
+    },
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_skull"
+    ],
+    "_look": "sheet:w1_c86.png"
+   },
+   {
     "text": "Woman by the storehouses",
     "action": "EVENT",
     "event": {
@@ -1359015,6 +1359043,25 @@
        ]
       },
       "_look": "sheet:w1_c76.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "past_badge_basic",
+       "not:w1_skull_stolen"
+      ],
+      "flag": "w1_skull_stolen",
+      "cast": [],
+      "call": [
+       "Team Plasma Grunts burst into the museum!",
+       "Grunt: We, Team Plasma, are taking the Dragon Skull - to liberate Pokemon! Smoke bombs!",
+       "The room fills with smoke... When it clears, the Dragon Skull is gone!",
+       "Lenora: The Dragon Skull! They've stolen it! Which way did they go?",
+       "Burgh: Hey, Lenora! I saw some odd people in hoods running toward Pinwheel Forest!",
+       "Lenora: After them! {player_name}, will you help us?"
+      ]
      }
     ],
     "title": "Nacrene Museum"
@@ -1368100,7 +1368147,7 @@
    "cccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccc......ccccccccccccccccccccccccccccccDDccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccc......ccccccccccccccccccccccccccc.cc..cc.cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccc......ccccccccccccccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc...N........ccccccccccccccccccc......ccccccccccccccccccccccccccc........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccc......ccccccccccccccccccccccccccc........c.cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccc......cccccccccccccccccccccccccc.........cccccccccccccccc",
    "cccccccccccccccccccc.ccc.ccccccccccccccccc...........cccccccccccccccccc......cccccccccccccccccccccccccc.........cccccccccccccccc",
@@ -1368108,7 +1368155,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc.cccc.....ccc......N.c..cccc......cccccccccccccccccccccccccc....\"\"...........cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.cccc................c..cccc......ccccccccccccccccccccccc......\"\"\"\"\"\"\".......cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.cccccccc......cccc..c..cccc......ccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccc..cccccccc",
-   "cccccccccccccccccccc.ccc.cccccccccccccccccc.cccccccc......cccc..c.....c......ccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccc..cccccccc",
+   "cccccccccccccccccccc.ccc.ccccccccccccccccccNcccccccc......cccc..c.....c......ccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccc..cccccccc",
    "cccccccccccccccccccccccccccccccccccccNccccc.cccccccccccccccccccc.............ccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccc..cccccccc",
    "cccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccc.............ccccccccccccccccccccccccccccc\"\"\"\"\"\"\"cccc...cccccccc",
    "ccccc.cccccccccccccccccc.\"\"\"\"\"..cccc............ccccccccccccccccccccccc......ccccccccccccccccccccccccccccc\"\"\"\"\"\"........cccccccc",
@@ -1368124,7 +1368171,7 @@
    "cccccccc.\"\"\"\"cccccc..cccc..cccccccccccccc\"\"\"\"\"\".\"\"ooooocccccccccooooooo..oo..oooooooooooooooccccccccc.cccccccccccccccccccccccccc",
    "cccccccc.\"\"\"\"cccccc..cccc..cccccccccccccc\"\"\"\"\"..\"\"cocccccccccooooooooooooooooooooooooooooooooooocccc\"\"cccccccccccccccccccccccccc",
    "cccccccc\"\"..\"...ccc..cccc..cccccccccccccc\"\"\"\"\"..\"\"\".cccccc..oooooooooooooooooooooooooooooooooooocccc\"\"cccccccccccccccccccccccccc",
-   "cccccccc\"\"\"................cccccccccccccc\"\"\"\"\".ccccccccccc..ooocooooooo..oo..ooooooooooooooooooocc\"\"\"|cccccccccccccccccccccccccc",
+   "cccccccc\"\"\"............N...cccccccccccccc\"\"\"\"\".ccccccccccc..ooocooooooo..oo..ooooooooooooooooooocc\"\"\"|cccccccccccccccccccccccccc",
    "ccccccccccccc...ccc..c.....cccccccccccccc\"\"\"\"\".(...cccccc..cooocccccccc..cc..ccc....cooooooooooocc\"\"\"\"...ccccccccccccccccccccccc",
    "cccccccccccccc.cccc...ccccc.ccccccccccccccc\"\"\".(.N.........cccccccccccc..cc..cccccc.........ooooccccccc..ccccccccccccccccccccccc",
    "cccccccccccccc.cccc...ccccccccccccccccccccc\"\"\".(........ccccccccccccccc......cccccc.ccccccc.ooooccc.........cccccccccccccccccccc",
@@ -1368140,12 +1368187,12 @@
    "ccccccccccccccccccc...ccccccccccccccccccccccccc\"\"ccc\"\"cccccc....ccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc......ccccccccccccccccccccccccc\"\"ccc\"\"ccccccccccXXccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"...cccccccccccccccccc\"\"\"\"ccc\"\"ccc\"\"ccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccc\"\"..cccccccccccccccccc\"\"X\"\"\"\"\"\"\"\"\"\"\"ccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc\"\"..cccccccccccccccccc\"\"X\"\"\"\"\"\"\"\"\"\"\"ccccc..............N...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"\"cccc.\"\"\".......Ncccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"\"cccc\"\"\"\"...........\"\"\"\"\".\"\"\"\"\"\"\"\"\"ccccc....c.....cc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"\"cc\"\"\"\"\"\"cccccc\"\"....\"\"\"\"..\"\"\"..\"\"cccccc....cccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\".cc\"\"X...cccccc\"\"\"\"..........\"cc..cccccc....cccccccc...............>ccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccc\"\"\"\"\"...cccccccc\"\"\"\"\"\"\"\"\"\".....ccccccc.cc....cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc\"\"\"\"\"...cccccccc\"\"\"\"\"\"\"\"\"\".N...ccccccc.cc.N..cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"\"\"\"....cccccccc\"\"c\"\"\"\"\"\"....................cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc\"\"c\".........................cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc\"\"c..........\"\"\"\"\"\"..........cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
@@ -1380691,6 +1380738,53 @@
   "signs": [],
   "people": [
    {
+    "text": "Grunt with the skull",
+    "action": "EVENT",
+    "condition": [
+     "w1_skull_stolen",
+     "w1_pw_g1",
+     "w1_pw_g2",
+     "w1_pw_g3",
+     "not:w1_pw_skull"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: You won't take the Dragon Skull from me!"
+     ],
+     "flag": "w1_pw_skull",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       14,
+       14,
+       14
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 4
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       504,
+       504,
+       551
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: No! ...Fine. Take the skull.",
+        "You got the Dragon Skull back!",
+        "Gorm: Team Plasma's Sage, Gorm. Hand over that skull, child - or else.",
+        "Burgh: Not so fast! Two Gym Leaders say you're done here.",
+        "Lenora: Back off, Gorm!",
+        "Gorm: ...Two Gym Leaders. Very well. Team Plasma - withdraw!",
+        "Team Plasma fled the forest."
+       ]
+      }
+     }
+    },
+    "_look": "sheet:w1_c98.png"
+   },
+   {
     "text": "Worker in the forest",
     "action": "EVENT",
     "event": {
@@ -1380714,6 +1380808,28 @@
      "flag": "w1_pw_miracle_seed"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Lenora",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lenora: Thank you! The Dragon Skull is safe, all thanks to you.",
+      "Lenora: Please, take this as thanks.",
+      "{player_name} received a Moon Stone!"
+     ],
+     "gift_item": {
+      "MOON_STONE": 1
+     },
+     "flag": "w1_pw_moon",
+     "done": [
+      "Lenora: Now, on to Castelia - Burgh's Gym is waiting!"
+     ]
+    },
+    "condition": [
+     "w1_pw_skull"
+    ],
+    "_look": "sheet:w1_c86.png"
    },
    {
     "text": "Poke Ball by the stream",
@@ -1380781,6 +1380897,40 @@
     "_look": "sheet:w1_c74.png"
    },
    {
+    "text": "Grunt in the woods",
+    "action": "EVENT",
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_g1"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: You're chasing us? Team Plasma won't be stopped!"
+     ],
+     "flag": "w1_pw_g1",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       16
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       551
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Gah... The skull's further in!"
+       ]
+      }
+     }
+    },
+    "_look": "sheet:w1_c98.png"
+   },
+   {
     "text": "Poke Ball in the south woods",
     "action": "EVENT",
     "flag_condition": "not w1_pw_silver_powder",
@@ -1380826,6 +1380976,20 @@
     "_look": "sheet:w1_item_ball.png"
    },
    {
+    "text": "Burgh",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Burgh: I'm guarding the way out to Skyarrow Bridge. Get that skull back!"
+     ]
+    },
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_skull"
+    ],
+    "_look": "sheet:w1_c87.png"
+   },
+   {
     "text": "Poke Ball by the south path",
     "action": "EVENT",
     "flag_condition": "not w1_pw_super_potion",
@@ -1380839,6 +1381003,74 @@
      "flag": "w1_pw_super_potion"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Grunt on the path",
+    "action": "EVENT",
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_g3"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: The Dragon Skull will help us find the legendary dragon!"
+     ],
+     "flag": "w1_pw_g3",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       16
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       504
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: You're tougher than you look..."
+       ]
+      }
+     }
+    },
+    "_look": "sheet:w1_c99.png"
+   },
+   {
+    "text": "Grunt by the stream",
+    "action": "EVENT",
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_g2"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: Get lost, kid! This forest is ours today!"
+     ],
+     "flag": "w1_pw_g2",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       16
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       509
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Hmph... Fine, go on, see if we care."
+       ]
+      }
+     }
+    },
+    "_look": "sheet:w1_c98.png"
    },
    {
     "text": "Poke Ball in the west woods",
@@ -1382587,7 +1382819,36 @@
    "108,27": "field"
   },
   "title": "Pinwheel Forest (two years ago)",
-  "split": true
+  "split": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      72,
+      23
+     ],
+     [
+      73,
+      23
+     ],
+     [
+      74,
+      23
+     ],
+     [
+      75,
+      23
+     ]
+    ],
+    "until": {
+     "flag_condition": "w1_pw_skull"
+    },
+    "look": "unseen",
+    "lines": [
+     "Burgh: Hold it! Nobody leaves till Team Plasma gives back the Dragon Skull."
+    ]
+   }
+  ]
  },
  "PAST_CASTELIA_CITY": {
   "art": [
@@ -2157729,6 +2157990,4079 @@
    "UNOVA_ROUTE_16": [
     "beat_unova_champion"
    ]
+  }
+ },
+ "VANIVILLE_TOWN": {
+  "art": [
+   "ccccccccccccccccc^^^cccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccc",
+   "cccc....cCDCcccc.....cccADAcccccBDBccccccc",
+   "cccc...........c.....c......cc........cccc",
+   "cccc...........c.....c......cc........cccc",
+   "cccc...........c.....c......cccc......cccc",
+   "ccccccc.N....ccc.....ccc....cccc......cccc",
+   "ccccccc......ccc.....ccc......cc......cccc",
+   "ccccccc......ccc.....ccc....N.cc......cccc",
+   "ccccccc......ccc.....ccc......cc....cccccc",
+   "ccccccc......ccc.....ccc......cc....cccccc",
+   "ccccccccc...cccc.....ccc...ccccc...ccccccc",
+   "ccccccccc...cccc.....cc!...ccccc...!cccccc",
+   "cc............!c.............N..........cc",
+   "cc......................................cc",
+   "cc......................................cc",
+   "cc.........ccccc.....ccccc..............cc",
+   "cc..........cccc.N...cccc...............cc",
+   "ccccccccc....ccc.....ccc....cccccccccccccc",
+   "cccccccccc....cc.....cc....ccccccccccccccc",
+   "ccccccccccc....c.....c....cccccccccccccccc",
+   "cccccccccccc.............ccccccccccccccccc",
+   "ccccccccccccc...........cccccccccccccccccc",
+   "cccccccccccccc.........ccccccccccccccccccc",
+   "ccccccccccccccc.......cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "KALOS_ROUTE_1"
+  },
+  "buildings": {
+   "A": "home",
+   "B": "house",
+   "C": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K0.png",
+    "at": [
+     2,
+     30
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "Serena's House"
+   ],
+   [
+    "Calem's House"
+   ],
+   [
+    "VANIVILLE TOWN",
+    "A town whose flower is about to bloom."
+   ]
+  ],
+  "people": [
+   {
+    "text": "Boy by the hedge",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I reeeally want a Pokemon! Then I could go anywhere I like!"
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png"
+   },
+   {
+    "text": "Rhyhorn",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Rhyhorn: Grr... Groo..."
+     ]
+    },
+    "condition": [
+     "xy_met_neighbors"
+    ],
+    "_look": "mon:111"
+   },
+   {
+    "text": "Girl by the fountain",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Vaniville's pretty nice, right? When I'm older I'm going to visit every town in Kalos!"
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png"
+   },
+   {
+    "text": "Old man by the path",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Kalos has so many towns to see. Vaniville's a fine one to start from, mind."
+     ]
+    },
+    "_look": "sheet:kx_gardener.png"
+   }
+  ],
+  "rooms": {
+   "home": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "c.cccccc......ccc",
+     "c......c......ccc",
+     "c.............ccc",
+     "c..cccN.........c",
+     "c.......ccccccccc",
+     "c..ccc..ccccccccc",
+     "c.......ccccccccc",
+     "cccc....ccccccccc",
+     "ccN.......^^ccccc",
+     "cc..........ccccc",
+     "cccccvvvccccccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,7",
+     "^": "ROOM:bedroom"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K2.png",
+      "at": [
+       21,
+       26
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Fletchling",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Fletchling: Cheerp cheerp!"
+       ]
+      },
+      "_look": "mon:661"
+     },
+     [
+      {
+       "text": "Mom",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mom: Say hello to the neighbours! They're right outside, I bet."
+        ]
+       },
+       "condition": [
+        "not:xy_letter"
+       ],
+       "_look": "sheet:pm_mom.png"
+      },
+      {
+       "text": "Mom ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mom: Our Rhyhorn and I used to race, you know. I want you to feel that close to your Pokemon."
+        ]
+       },
+       "condition": [
+        "xy_letter"
+       ],
+       "_look": "sheet:pm_mom.png"
+      }
+     ]
+    ],
+    "scenes": [
+     {
+      "who": "Mom",
+      "trigger": {
+       "zone": [
+        8,
+        8,
+        12,
+        10
+       ]
+      },
+      "condition": "not:xy_mom_morning",
+      "flag": "xy_mom_morning",
+      "approach": true,
+      "lines": [
+       "Mom: Morning, sleepyhead! That Fletchling of ours got you up, did it?",
+       "Mom: Go on and say hello to the neighbours. New town, new friends!",
+       "Mom: And whatever you do, don't wake Rhyhorn."
+      ]
+     },
+     {
+      "who": "Mom",
+      "trigger": "enter",
+      "condition": [
+       "xy_letter",
+       "not:xy_letter_given"
+      ],
+      "flag": "xy_letter_given",
+      "approach": true,
+      "lines": [
+       "Mom: You're back! What's that you've got? A letter for me, from a... Professor Sycamore?",
+       "Mom: My, what lovely handwriting. Let's see... Oh! He'd like you to travel around Kalos with your Pokemon.",
+       "Mom: Well, I think that's wonderful. Here, take these for the road. A Town Map, and a Potion.",
+       "Mom: Go for broke, that's my motto! Have a wonderful journey."
+      ],
+      "then": "event:xy_mom_gifts"
+     }
+    ]
+   },
+   "bedroom": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "ccccccc...cccccccc",
+     "ccc.............cc",
+     "ccc..c..........cc",
+     "c...............cc",
+     "c........ccccccccc",
+     "ccc......vcccccccc",
+     "cc.......vcccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:home"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K2.png",
+      "at": [
+       0,
+       9
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": "not:xy_woke",
+      "flag": "xy_woke",
+      "cast": [],
+      "call": [
+       "(Cheerp! A Fletchling swoops in and dives at your pillow. You're wide awake now!)"
+      ]
+     }
+    ]
+   },
+   "neighbors": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccc",
+     "ccccc...c..cc.cc",
+     "cc......c......c",
+     "cc........N....c",
+     "c..............c",
+     "cccccccc....cccc",
+     "cccccccc...ccccc",
+     "cccccccc....cccc",
+     "cccc^^cc.....c.c",
+     "cccc...........c",
+     "cccc...........c",
+     "ccccccccvvvccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:33,7",
+     "^": "ROOM:neighbors_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K4.png",
+      "at": [
+       0,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Neighbour",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Welcome to Vaniville! We have a daughter about your age, Serena. I hope you'll be friends."
+        ]
+       },
+       "condition": [
+        "world:kalos_story:male_player"
+       ],
+       "_look": "sheet:kx_woman.png"
+      },
+      {
+       "text": "Neighbour ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Welcome to Vaniville! We have a son about your age, Calem. I hope you'll be friends."
+        ]
+       },
+       "condition": [
+        "world:kalos_story:female_player"
+       ],
+       "_look": "sheet:kx_woman.png"
+      }
+     ]
+    ]
+   },
+   "neighbors_2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccc...cc.c..c",
+     "ccc.........c",
+     "ccc.........c",
+     "c...........c",
+     "cccc......ccc",
+     "cccv.......cc",
+     "cccc.......cc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:neighbors"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K5.png",
+      "at": [
+       0,
+       9
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": []
+   },
+   "house_road": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "c^^cc....c.cc",
+     "c...........c",
+     "c....N......c",
+     "c........cccc",
+     "c.......ccccc",
+     "c.......Ncccc",
+     "cc........c.c",
+     "cc..........c",
+     "ccc.........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:10,7",
+     "^": "ROOM:house_road_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K6.png",
+      "at": [
+       3,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Dad",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "When the time comes, I hope my son gets a Pokemon too. A journey helps you grow up."
+       ]
+      },
+      "_look": "sheet:kx_man.png"
+     },
+     {
+      "text": "Old man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Running Shoes! When I see a pair I can't help humming that old jingle: dash, dash, dash!"
+       ]
+      },
+      "_look": "sheet:kx_gardener.png"
+     }
+    ]
+   },
+   "house_road_2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccccv..c.ccc",
+     "cccccc..c.ccc",
+     "cc......c.ccc",
+     "c.......c...c",
+     "cN.cN...c...c",
+     "cccc........c",
+     "cc..........c",
+     "ccc.c......cc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:house_road"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K7.png",
+      "at": [
+       1,
+       2
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Boy upstairs",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "That Rhyhorn's super-duper big! I wonder how it does in battle!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     },
+     {
+      "text": "Mother upstairs",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My boy adores that Rhyhorn your mother brought along. That's how children come to admire Trainers, isn't it?"
+       ]
+      },
+      "_look": "sheet:kx_schoolboy.png"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "25,6": "home",
+   "33,6": "neighbors",
+   "10,6": "house_road"
+  },
+  "edge_to": {
+   "17,0": [
+    3,
+    29
+   ],
+   "18,0": [
+    4,
+    29
+   ],
+   "19,0": [
+    5,
+    29
+   ]
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      24,
+      9,
+      29,
+      10
+     ]
+    },
+    "condition": [
+     "xy_mom_morning",
+     "not:xy_met_neighbors",
+     "world:kalos_story:male_player"
+    ],
+    "flag": "xy_met_neighbors",
+    "cast": [
+     {
+      "sheet": "kx_serena.png",
+      "from": [
+       25,
+       6
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Serena: Welcome to Vaniville Town! I'm Serena, your neighbour."
+      ]
+     },
+     {
+      "sheet": "kx_shauna.png",
+      "from": [
+       24,
+       10
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Shauna: And I'm Shauna! Great to meet you! Guess what? We came to get you!",
+       "Serena: Professor Sycamore, the famous one, asked for five kids. Us included... and you.",
+       "Serena: Funny that he's heard of you, when you've only just moved here.",
+       "Shauna: We'll wait for you in Aquacorde, the next town north. We're getting Pokemon! Hurry!"
+      ],
+      "leave": [
+       20,
+       0
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "(Roaaaah! Rhyhorn's awake...)",
+       "Mom: Ha ha! Rhyhorn just wanted to see you off. It has known you since you were born!"
+      ],
+      "leave": [
+       20,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      24,
+      9,
+      29,
+      10
+     ]
+    },
+    "condition": [
+     "xy_mom_morning",
+     "not:xy_met_neighbors",
+     "world:kalos_story:female_player"
+    ],
+    "flag": "xy_met_neighbors",
+    "cast": [
+     {
+      "sheet": "kx_calem.png",
+      "from": [
+       25,
+       6
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Calem: Welcome to Vaniville Town! The name's Calem. I live next door."
+      ]
+     },
+     {
+      "sheet": "kx_shauna.png",
+      "from": [
+       24,
+       10
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Shauna: And I'm Shauna! Great to meet you! Guess what? We came to get you!",
+       "Calem: Professor Sycamore, the famous one, asked for five kids. Us included... and you.",
+       "Calem: Funny that he's heard of you, when you've only just moved here.",
+       "Shauna: We'll wait for you in Aquacorde, the next town north. We're getting Pokemon! Hurry!"
+      ],
+      "leave": [
+       20,
+       0
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "(Roaaaah! Rhyhorn's awake...)",
+       "Mom: Ha ha! Rhyhorn just wanted to see you off. It has known you since you were born!"
+      ],
+      "leave": [
+       20,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "KALOS_ROUTE_1": {
+  "art": [
+   "cc.^^^.cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "cc.....cc",
+   "ccc...ccc",
+   "ccc...ccc",
+   "ccc...ccc",
+   "cccvvvccc"
+  ],
+  "exits": {
+   "^": "AQUACORDE_TOWN",
+   "v": "VANIVILLE_TOWN"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K258.png",
+    "at": [
+     16,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "3,0": [
+    19,
+    71
+   ],
+   "4,0": [
+    20,
+    71
+   ],
+   "5,0": [
+    21,
+    71
+   ],
+   "3,29": [
+    17,
+    0
+   ],
+   "4,29": [
+    18,
+    0
+   ],
+   "5,29": [
+    19,
+    0
+   ]
+  }
+ },
+ "AQUACORDE_TOWN": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc^^^cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "cc...............cc...cc..............cc",
+   "cc...............cc...cc..............cc",
+   "cc...............cc...cc..............cc",
+   "cccccccccccc...cccc...cccc...ccccccccccc",
+   "cccccccccccc...cccc...cccc...ccccccccccc",
+   "ccc..............N.....!c..........c.ccc",
+   "ccc..................................ccc",
+   "ccc..................................ccc",
+   "ccc..................................ccc",
+   "ccc..................................ccc",
+   "ccc..ccccccc................ccccccc..ccc",
+   "ccc..cccccc..................cccccc..ccc",
+   "ccc..cccccc..................cccccc..ccc",
+   "ccc..cccccc...............N..cccccc..ccc",
+   "ccc..cccccc..N.....ccc.......cccccc..ccc",
+   "ccc..cccccc.....N.ccccc......DAcccc..ccc",
+   "ccc..cccccc.......ccccc......cccccc..ccc",
+   "ccc..ccccCD........ccc.......cccccc..ccc",
+   "ccc..cccccc..................cccccc..ccc",
+   "ccc..cccccc..................cccccc..ccc",
+   "ccc..cccccc.....!c...........cccccc..ccc",
+   "ccc..cccccc..................DBcccc..ccc",
+   "ccc..cccccc.............N....cccccc..ccc",
+   "ccc..cccccc..................cccccc..ccc",
+   "ccc..cccccc..................cccccc..ccc",
+   "ccc............ccc.....ccc...........ccc",
+   "ccc...........c..c.....c..c..........ccc",
+   "ccccccccccccccc..c.....c..cccccccccccccc",
+   "cccc.............c.....c.............ccc",
+   "cccc...c.c.c.c...c.....c...c.c.c.c...ccc",
+   "cccc....c...c....c.....c....c...c....ccc",
+   "cccc.............c.....c......N......ccc",
+   "cccc......cc.....c.....c.............ccc",
+   "cccc.c.c.c..c....c.....c.c.c.c.c.c.c.ccc",
+   "cccc..c...cc..............c...c...c..ccc",
+   "cccc.................................ccc",
+   "cccc.................................ccc",
+   "cccc.................................ccc",
+   "cccc.................................ccc",
+   "cccc.................................ccc",
+   "cccc.ccccccccccccc.....ccccccccccccc.ccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccccvvvcccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "KALOS_ROUTE_2",
+   "v": "KALOS_ROUTE_1"
+  },
+  "buildings": {
+   "A": "house",
+   "B": "mart",
+   "C": "mart"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K8.png",
+    "at": [
+     0,
+     8
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "AQUACORDE TOWN",
+    "Water and civilization in harmony."
+   ],
+   [
+    "TRAINER TIPS",
+    "Pokemon gain Experience Points and grow stronger by battling."
+   ]
+  ],
+  "people": [
+   {
+    "text": "Old man by the fountain",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "If you see a sign, read it! The photo spot ones are my favourite."
+     ]
+    },
+    "_look": "sheet:kx_gardener.png"
+   },
+   {
+    "text": "Woman on the square",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "My Pokemon and I are going to train really hard!"
+     ]
+    },
+    "_look": "sheet:kx_woman.png"
+   },
+   {
+    "text": "Boy by the river",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Hey, Trainer! Step into tall grass and wild Pokemon jump out. Your partner will battle for you!"
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png"
+   },
+   {
+    "text": "Girl on the bridge",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Do you love Pokemon? Me too! Aren't they great?"
+     ]
+    },
+    "_look": "sheet:kx_schoolgirl.png"
+   },
+   {
+    "text": "Shop helper",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Want to look fashionable? The boutique in Santalune City has all the newest things!"
+     ]
+    },
+    "_look": "sheet:kx_clerk.png"
+   },
+   {
+    "text": "Woman by the cafe",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I play with my Pokemon and pet it every day!"
+     ]
+    },
+    "_look": "sheet:kx_woman.png"
+   }
+  ],
+  "rooms": {
+   "healer": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "cc.......cc",
+     "cc........c",
+     "cc.N......c",
+     "cv........c",
+     "c.......N.c",
+     "c.........c",
+     "cc.N......c",
+     "cc........c",
+     "cc.......cc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:29,40"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K9.png",
+      "at": [
+       5,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Healer",
+      "action": "HEAL",
+      "_look": "sheet:kx_man_1.png"
+     },
+     {
+      "text": "Traveller",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Greetings, young traveller! Have you enough Potions?"
+       ]
+      },
+      "_look": "sheet:kx_pokefan_f.png"
+     },
+     {
+      "text": "Boy by the table",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A person whose Pokemon battle is called a Pokemon Trainer!"
+       ]
+      },
+      "_look": "sheet:kx_youngster.png"
+     }
+    ]
+   },
+   "potion_shop": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "cc!ccccc.cc",
+     "cc........c",
+     "cc..N.....c",
+     "cv........c",
+     "c.......N.c",
+     "c.........c",
+     "cc........c",
+     "cc........c",
+     "cc.N.....cc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:29,46"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K10.png",
+      "at": [
+       5,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Girl by the door",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The Pokemon Center past Santalune Forest heals Pokemon for free!"
+       ]
+      },
+      "_look": "sheet:kx_preschooler.png"
+     },
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Woman by the shelves",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Give Potions to weakened Pokemon!"
+       ]
+      },
+      "_look": "sheet:kx_teenager.png"
+     }
+    ],
+    "signs": [
+     [
+      "The shelves are packed with Potions!"
+     ]
+    ]
+   },
+   "ball_shop": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "cc.cccccccc",
+     "c........cc",
+     "c....N...cc",
+     "c........vc",
+     "c.N.......c",
+     "c.........c",
+     "c........cc",
+     "c......N.cc",
+     "cc.......cc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:10,42"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K11.png",
+      "at": [
+       7,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Girl by the counter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Bags are great! They sort everything you put in them by kind."
+       ]
+      },
+      "_look": "sheet:kx_lass.png"
+     },
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Boy by the door",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Pokemon you catch in a Poke Ball become your friends!"
+       ]
+      },
+      "_look": "sheet:kx_stylist.png"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "29,39": "healer",
+   "29,45": "potion_shop",
+   "10,41": "ball_shop"
+  },
+  "edge_to": {
+   "19,2": [
+    6,
+    51
+   ],
+   "20,2": [
+    7,
+    51
+   ],
+   "21,2": [
+    8,
+    51
+   ],
+   "19,71": [
+    3,
+    0
+   ],
+   "20,71": [
+    4,
+    0
+   ],
+   "21,71": [
+    5,
+    0
+   ]
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      18,
+      57,
+      23,
+      66
+     ]
+    },
+    "condition": [
+     "xy_met_neighbors",
+     "not:received_starter_kalos"
+    ],
+    "flag": "xy_meeting_place",
+    "cast": [
+     {
+      "sheet": "kx_shauna.png",
+      "from": [
+       9,
+       57
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Shauna: Hey, over here! We were just talking about you! Come and sit down.",
+       "Shauna: Everyone, this is our new neighbour! And this is Tierno, he's a dancer.",
+       "Shauna: And Trevor. He gets perfect scores on every test, but he's a little shy.",
+       "Tierno: Nice to meet ya! Hey, can we see the Pokemon now?",
+       "Tierno: The professor sent three. You get to pick first!"
+      ],
+      "then": "event:xy_starter"
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "received_starter_kalos",
+     "not:xy_pokedex_given"
+    ],
+    "flag": "xy_pokedex_given",
+    "cast": [
+     {
+      "sheet": "kx_trevor.png",
+      "from": [
+       11,
+       58
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Shauna: I'll take the one that's weak to yours. And the last one's for our friend!",
+       "Trevor: Um, pardon me... the professor asked me to give you this. A Pokedex!",
+       "Trevor: It records every Pokemon you meet. He hopes we'll all travel Kalos and fill ours in."
+      ],
+      "then": "event:xy_pokedex"
+     },
+     {
+      "sheet": "kx_tierno.png",
+      "from": [
+       10,
+       58
+      ],
+      "to": "player",
+      "lines": [
+       "Tierno: Lighten up, Trevs! Oh, and take this too. A letter from the professor, for your mom.",
+       "Tierno: OK! Errand done. Trevs and I are off to find some Pokemon!"
+      ],
+      "then": "event:xy_letter",
+      "leave": [
+       20,
+       0
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Trevor: In Kalos, the kids the professor chooses carry a Pokedex. But give that letter to your mom first!"
+      ],
+      "leave": [
+       20,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      18,
+      63,
+      23,
+      66
+     ]
+    },
+    "condition": [
+     "xy_pokedex_given",
+     "not:xy_shauna_battle",
+     "not:xy_shauna_battled"
+    ],
+    "flag": "xy_shauna_battle",
+    "cast": [
+     {
+      "sheet": "kx_shauna.png",
+      "from": [
+       9,
+       57
+      ],
+      "to": "player",
+      "lines": [
+       "Shauna: Wait up! You're going to be my first ever opponent!",
+       "Shauna: OK, partner, it's our first battle. Let's win it with style!"
+      ],
+      "then": "event:xy_shauna_battle",
+      "stay": true
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "xy_shauna_battled",
+     "not:xy_aquacorde_done"
+    ],
+    "flag": "xy_aquacorde_done",
+    "cast": [
+     {
+      "sheet": "kx_shauna.png",
+      "from": [
+       9,
+       57
+      ],
+      "to": "player",
+      "heal": true,
+      "lines": [
+       "Shauna: You're amazing! Here, let me fix up your Pokemon.",
+       "Shauna: Say hi to your mom for me! I'm off to battle some wild Pokemon."
+      ],
+      "leave": [
+       20,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "KALOS_ROUTE_2": {
+  "art": [
+   "ccccccccccccccccc",
+   "ccccccccccccccccc",
+   "cccccc^^^^^cccccc",
+   "cccccc.....cccccc",
+   "cccccc.....!.cccc",
+   "ccccccX......cccc",
+   "cccc.........cccc",
+   "cccc.........cccc",
+   "cccc.........cccc",
+   "cccc.........cccc",
+   "cccc.........cccc",
+   "cccc...\"\"\"\"\"\"cccc",
+   "cccc...\"\"\"\"\"\"cccc",
+   "cccc\"\"\"\"\"\"\"\"\"cccc",
+   "cccc\"\"\"\"\"\"\"\"\"cccc",
+   "cccc\"\"\"\"\"\"\"\"\"cccc",
+   "cc.............cc",
+   "cc.............cc",
+   "cc.............cc",
+   "cc.............cc",
+   "cc.............cc",
+   "cc.............cc",
+   "cc.........cccccc",
+   "cc\"\"\"\"\"\"\"\"\"cccccc",
+   "cc\"\"\"\"\"\"\"\"\"cccccc",
+   "cc\"\"\"\"\"\"\"\"\"cccccc",
+   "cc\"\"\"\"\"\"\"\"\"cccccc",
+   "cc\"\"\"\"\"\"\"\"\"cccccc",
+   "ccc\"\"\"\"\"\"\"\"cccccc",
+   "ccc\"\"\"\"\"\"\"\"cccccc",
+   "ccc........cccccc",
+   "ccc........cccccc",
+   "ccc....N...!..ccc",
+   "ccc...........ccc",
+   "ccc...........ccc",
+   "ccc...........ccc",
+   "ccc...........ccc",
+   "ccc...........ccc",
+   "ccc...........ccc",
+   "ccc...........ccc",
+   "ccccc\"\"\"\"\"ccccccc",
+   "ccccc\"\"\"\"\"ccccccc",
+   "ccccc\"\"\"\"\"ccccccc",
+   "ccccc.....ccccccc",
+   "ccccc.....ccccccc",
+   "ccccc.....ccccccc",
+   "cccccc...cccccccc",
+   "cccccc...cccccccc",
+   "cccccc...cccccccc",
+   "cccccc...cccccccc",
+   "cccccc...cccccccc",
+   "ccccccvvvcccccccc"
+  ],
+  "exits": {
+   "v": "AQUACORDE_TOWN",
+   "^": "SANTALUNE_FOREST"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K259.png",
+    "at": [
+     13,
+     38
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "ROUTE 2",
+    "Avance Trail"
+   ],
+   [
+    "SANTALUNE FOREST AHEAD"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Shauna",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Shauna: If I find a cute Pokemon, I'll throw lots of Poke Balls at it! Then we'll be friends!"
+     ]
+    },
+    "condition": [
+     "xy_route2_lesson"
+    ],
+    "_look": "sheet:kx_shauna.png"
+   }
+  ],
+  "edge_to": {
+   "6,51": [
+    19,
+    2
+   ],
+   "7,51": [
+    20,
+    2
+   ],
+   "8,51": [
+    21,
+    2
+   ]
+  },
+  "trainer_spots": [
+   "Youngster Austin"
+  ],
+  "moves": {
+   "6,5": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      3,
+      37,
+      15,
+      38
+     ]
+    },
+    "condition": [
+     "received_starter_kalos",
+     "not:xy_route2_lesson",
+     "world:kalos_story:male_player"
+    ],
+    "flag": "xy_route2_lesson",
+    "cast": [
+     {
+      "sheet": "kx_serena.png",
+      "from": [
+       6,
+       30
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Serena: Oh, hi! Come and learn how to catch Pokemon with me.",
+       "Shauna: Serena's mom and dad are amazing Trainers! That's why she knows so much.",
+       "Serena: My parents have nothing to do with it. Now watch carefully, you two.",
+       "(Serena throws a Poke Ball at a wild Pokemon... and catches it!)",
+       "Serena: Here, I'll share some Poke Balls with you both. Throw one near the Pokemon around here and you'll likely catch it."
+      ],
+      "then": "event:xy_route2_balls",
+      "leave": [
+       8,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      3,
+      37,
+      15,
+      38
+     ]
+    },
+    "condition": [
+     "received_starter_kalos",
+     "not:xy_route2_lesson",
+     "world:kalos_story:female_player"
+    ],
+    "flag": "xy_route2_lesson",
+    "cast": [
+     {
+      "sheet": "kx_calem.png",
+      "from": [
+       6,
+       30
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Calem: Hi. Come and learn how to catch Pokemon with me.",
+       "Shauna: Calem's mom and dad are amazing Trainers! That's why he knows so much.",
+       "Calem: My parents have nothing to do with it. Now watch carefully, you two.",
+       "(Calem throws a Poke Ball at a wild Pokemon... and catches it!)",
+       "Calem: Here, I'll share some Poke Balls with you both. Throw one near the Pokemon around here and you'll likely catch it."
+      ],
+      "then": "event:xy_route2_balls",
+      "leave": [
+       8,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "SANTALUNE_FOREST": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc......................ccccc",
+   "c^^^^^cccccccccccccccccccccccccc........................cccc",
+   "c.....ccccc..............ccccccc.........................ccc",
+   "c.....cccc................cccccc......ccccccccccccccc.....cc",
+   "c.....cccc................cccccc......cccccccccccccccc.....c",
+   "c.....cccc................ccccc.......ccccccccccccccccc....c",
+   "c.....cccc......ccc.......ccccc.......cccccccccccccccccc...c",
+   "c.....cccc......ccc.......ccccc.......cccccccccccccccccc...c",
+   "c.....cccc.....ccccc......ccccc.......cccccccccccccccccc...c",
+   "c.....cccc.....cccccc.....ccccc\"\"\"....ccccccccccccccccc....c",
+   "c.....cccc.....cccccc.....ccccc\"\"\"\"...cccccccccccccccc.....c",
+   "c.....ccccX....cccccc.....ccccc\"\"\"\"\"\"\"ccccccccccccccc......c",
+   "c.....cccc.....cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\"\"....X..............c",
+   "c.....cccc.....cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\"\"...................c",
+   "c.....cccc.....cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\"\"...............\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\"\"............\"\"\"\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\"\".............\"\"\"\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"\".cccccc.......\"\"\"\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\".ccccccc.......\"\"\"\"\"\"\"c",
+   "c.....cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\".cccccccc.......\"\"\"\"\"\"\"c",
+   "c\"\"\"..cccc\"\"\"\"\"cccccc\"\"\"\"\"ccccc\"\"\"\"\"\"cccccccc.......\"\"\"\"\"\"\"c",
+   "c\"\"\"..cccc\"\"\"\"\"cccccc..\"\"\"ccccc......cccccccc.......\"\"\"\"\"\"\"c",
+   "c\"\"\"..cccc.....cccccc...\"\"...........cccccccc.......\"\"\"\"\"\"\"c",
+   "c\"\"\"..cccc.....cccccc................cccccccc.......\"\"\"\"...c",
+   "c\"\"\"..cccc.....ccccccc...............cccccccc.......\"\"\"\"...c",
+   "c\"\"\"\".cccc.....cccccccc.............ccccccccc..............c",
+   "c\"\"\"\"\"cccc.....ccccccccc...........cccccccccc..............c",
+   "c\"\"\"\"\"cccc.....cccccccccccccccccccccccccccccc..............c",
+   "c\"\"\"\"\"cccc.....cccccccccccccccccccccccccccccc\"\"\"...........c",
+   "c\"\"\"\"\".........cccccccccccccccccccccccccccccc\"\"\"...........c",
+   "c\"\"\"\"\".........Xccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "cN\"\"\"............cccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "cccccccccccccc...........N.ccccccccccccccccccN\"\"\"\"\"\".......c",
+   "ccccccccccccccccccc........cccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".....N.c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccc\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "ccccccc\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
+   "cccccccN\"\"\"\"\"\"\"\"\"\"ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc\"\"\"...........c",
+   "ccccccc.\"\"\"\"\"\"\"\"\"\"ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc\"\"............c",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\".....N.....cc",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\"...........cc",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\"......ccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"ccccccccc\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\".....cccccccc",
+   "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\".....cccccccc",
+   "cccN..\"\"\"\"\"...........................\"\"\"\"\"\"\"\"\"..N..\"\"\"\"\"\"\"c",
+   "ccc...\"\"\"\"\".........................................\"\"\"\"\"\"\"c",
+   "ccc\"\"\"\"\"\"\"..............................N...........\"\"\"\"\"\"\"c",
+   "ccc\"\"\"\"\"\"\".....N.................cccc..............\"\"\"\"\"\"\"\"c",
+   "ccc\"\"\"\"\"\"\"......................ccccc.............\"\"\"\"\"\"\"\"\"c",
+   "ccccccccccccccccccccccccccccc....c!c....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..........cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.......cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccvvvvvccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "KALOS_ROUTE_2",
+   "^": "KALOS_ROUTE_3"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K286.png",
+    "at": [
+     6,
+     6
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "SANTALUNE FOREST",
+    "Keep an eye out for dropped items!"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball in the corner",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_forest_5",
+    "event": {
+     "lines": [
+      "You found an Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "xy_ball_forest_5"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball beside the lass",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_forest_2",
+    "event": {
+     "lines": [
+      "You found a Poke Ball!"
+     ],
+     "gift_item": {
+      "balls": 1
+     },
+     "flag": "xy_ball_forest_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Trevor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Trevor: First I'll observe. Then... into the tall grass!"
+     ]
+    },
+    "condition": [
+     "xy_forest_entered",
+     "not:xy_forest_done"
+    ],
+    "_look": "sheet:kx_trevor.png"
+   },
+   {
+    "text": "Youngster in the grass",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Pokemon around here keep jumping out at me! A forest is great for training."
+     ]
+    },
+    "_look": "sheet:kx_youngster.png"
+   },
+   {
+    "text": "Poke Ball deep in the trees",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_forest_1",
+    "event": {
+     "lines": [
+      "You found a Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "xy_ball_forest_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Tierno",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Tierno: The way Pokemon move is incredible! I want to put that spirit into my dancing!"
+     ]
+    },
+    "condition": [
+     "xy_forest_entered",
+     "not:xy_forest_done"
+    ],
+    "_look": "sheet:kx_tierno.png"
+   },
+   {
+    "text": "Poke Ball by the grass",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_forest_4",
+    "event": {
+     "lines": [
+      "You found a Potion!"
+     ],
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "xy_ball_forest_4"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   [
+    {
+     "text": "Rival",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Do you have enough Poke Balls? Here, take one. No need to be shy."
+      ],
+      "gift_item": {
+       "balls": 1
+      },
+      "flag": "xy_forest_ball"
+     },
+     "condition": [
+      "world:kalos_story:male_player",
+      "xy_forest_entered",
+      "not:xy_forest_done",
+      "not:xy_forest_ball"
+     ],
+     "_look": "sheet:kx_serena.png"
+    },
+    {
+     "text": "Rival",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Do you have enough Poke Balls? Here, take one. No need to be shy."
+      ],
+      "gift_item": {
+       "balls": 1
+      },
+      "flag": "xy_forest_ball"
+     },
+     "condition": [
+      "world:kalos_story:female_player",
+      "xy_forest_entered",
+      "not:xy_forest_done",
+      "not:xy_forest_ball"
+     ],
+     "_look": "sheet:kx_calem.png"
+    },
+    {
+     "text": "Rival ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Santalune Forest... a good place to test my skills."
+      ]
+     },
+     "condition": [
+      "world:kalos_story:male_player",
+      "xy_forest_entered",
+      "not:xy_forest_done",
+      "xy_forest_ball"
+     ],
+     "_look": "sheet:kx_serena.png"
+    },
+    {
+     "text": "Rival ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Santalune Forest... a good place to test my skills."
+      ]
+     },
+     "condition": [
+      "world:kalos_story:female_player",
+      "xy_forest_entered",
+      "not:xy_forest_done",
+      "xy_forest_ball"
+     ],
+     "_look": "sheet:kx_calem.png"
+    }
+   ],
+   [
+    {
+     "text": "Poke Ball near the way in",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_forest_mega",
+     "event": {
+      "lines": [
+       "You found the Pinsirite!"
+      ],
+      "gift_item": {
+       "PINSIRITE": 1
+      },
+      "flag": "xy_ball_forest_mega"
+     },
+     "condition": [
+      "world:kalos_story:version_x"
+     ],
+     "_look": "sheet:b2_item_ball.png"
+    },
+    {
+     "text": "Poke Ball near the way in ",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_forest_mega",
+     "event": {
+      "lines": [
+       "You found the Heracronite!"
+      ],
+      "gift_item": {
+       "HERACRONITE": 1
+      },
+      "flag": "xy_ball_forest_mega"
+     },
+     "condition": [
+      "world:kalos_story:version_y"
+     ],
+     "_look": "sheet:b2_item_ball.png"
+    }
+   ],
+   {
+    "text": "Schoolboy by the path",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "If your Pokemon are getting weak, give them a Potion. That's what they're for!"
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png"
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Lass Anna",
+   "Youngster Joey",
+   "Lass Lise"
+  ],
+  "moves": {
+   "10,12": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "15,31": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "44,13": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      32,
+      64,
+      37,
+      67
+     ]
+    },
+    "condition": [
+     "not:xy_forest_entered"
+    ],
+    "flag": "xy_forest_entered",
+    "cast": [
+     {
+      "sheet": "kx_shauna.png",
+      "from": [
+       34,
+       69
+      ],
+      "to": "player",
+      "lines": [
+       "Shauna: Wait up! Let's walk through together. I bet something exciting happens if I stick with you!",
+       "Shauna: Oh, and look what I found! Here, it's for you. A Paralyze Heal!",
+       "Shauna: If your Pokemon get hurt, come and find me. I'll be around!"
+      ],
+      "then": "event:xy_forest_paralyze_heal",
+      "leave": [
+       20,
+       40
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      1,
+      8,
+      6,
+      12
+     ]
+    },
+    "condition": [
+     "xy_forest_entered",
+     "not:xy_forest_done",
+     "world:kalos_story:male_player"
+    ],
+    "flag": "xy_forest_done",
+    "cast": [
+     {
+      "sheet": "kx_serena.png",
+      "from": [
+       3,
+       4
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Serena: So you got here first. Seems my new neighbour has a lot of potential."
+      ]
+     },
+     {
+      "sheet": "kx_tierno.png",
+      "from": [
+       2,
+       4
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Tierno: Pokemon move so well! I want to dance like that!",
+       "Trevor: Tierno... could you think about something besides how Pokemon move, for once?",
+       "Shauna: We're all here! Let's go to Santalune City!"
+      ],
+      "leave": [
+       3,
+       0
+      ]
+     },
+     {
+      "as": 0,
+      "leave": [
+       3,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      1,
+      8,
+      6,
+      12
+     ]
+    },
+    "condition": [
+     "xy_forest_entered",
+     "not:xy_forest_done",
+     "world:kalos_story:female_player"
+    ],
+    "flag": "xy_forest_done",
+    "cast": [
+     {
+      "sheet": "kx_calem.png",
+      "from": [
+       3,
+       4
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Calem: So you're the first to arrive. My new neighbour has a lot of potential."
+      ]
+     },
+     {
+      "sheet": "kx_tierno.png",
+      "from": [
+       2,
+       4
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Tierno: Pokemon move so well! I want to dance like that!",
+       "Trevor: Tierno... could you think about something besides how Pokemon move, for once?",
+       "Shauna: We're all here! Let's go to Santalune City!"
+      ],
+      "leave": [
+       3,
+       0
+      ]
+     },
+     {
+      "as": 0,
+      "leave": [
+       3,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "KALOS_ROUTE_3": {
+  "art": [
+   "cc^^^^^cccccccc............Nccccc",
+   "cc.....cccccccc..cccccccccccccccc",
+   "cc.....cccccc....cccccccccccccccc",
+   "cc.....cccccc....cc........cccccc",
+   "cc.........................cccccc",
+   "cc.........................cccccc",
+   "cc.........................cccccc",
+   "cc.N.............cc........cccccc",
+   "cc.....cc........cc\"\"\".....cccccc",
+   "cc\"\"\"\"\"cc_____...cc\"\"\".....cccccc",
+   "cc\"\"\"\"\"cc........cc\"\"\".....cccccc",
+   "cc\"\"\"\".cc........cc\"\"\".....Xccccc",
+   "cc\"\"cccccc.......cc\"\"\"......ccccc",
+   "cc..cccccc.....X.cc\"\"\"......ccccc",
+   "cc.....(.....cccccc\"\"\"......ccccc",
+   "cc.....(.....cccccc\"\"\"....\"\"\"\"ccc",
+   "cc.....(.....cccccc.......\"\"\"\"ccc",
+   "ccX....cc____cccccc..X.....\"\"\"ccc",
+   "cc\"\"\"\"\"cc....ccccccccc.....\"\"\"ccc",
+   "cc\"\"\"\"\"cc..N.ccccccccc.........cc",
+   "cc\"\"\"\"\"cc....ccccccccc.........cc",
+   "cc\"\"\"\"\"cc..ccccccccccc.........cc",
+   "cc\"\"\"\"\"cc..ccccccccccc.........cc",
+   "cc\"\"\"\"\"....ccccccccccc.........cc",
+   "ccc\"\"\"\"....ccccccccccc.....!...cc",
+   "cccccccccccccccccccccc.........cc",
+   "ccccccccccccccccccc............cc",
+   "cccccccccccccccooo.............cc",
+   "cccccccccccccccooo.............cc",
+   "cccccccccccooooooo.............cc",
+   "cccccccccccooooooo.............cc",
+   "cccccccccooooooooo.............cc",
+   "ccccN....ooooooooo.............cc",
+   "cccc.....ooooooooo.............cc",
+   "cccc.....ooooooooo.............cc",
+   "cccc....ccccccccccccccvvvvvcccccc",
+   "ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "SANTALUNE_CITY",
+   "v": "SANTALUNE_FOREST"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K260.png",
+    "at": [
+     4,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "ROUTE 3",
+    "Ouvert Way"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball by the north exit",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route3_2",
+    "event": {
+     "lines": [
+      "You found a Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "xy_ball_route3_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Girl by the path",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "They say having Pokemon at your side broadens your horizons. What could that mean?"
+     ]
+    },
+    "_look": "sheet:kx_preschooler_f.png"
+   },
+   {
+    "text": "Poke Ball below the ledge",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route3_1",
+    "event": {
+     "lines": [
+      "You found a Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "xy_ball_route3_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball across the pond",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route3_3",
+    "event": {
+     "lines": [
+      "You found a Dawn Stone!"
+     ],
+     "gift_item": {
+      "DAWN_STONE": 1
+     },
+     "flag": "xy_ball_route3_3"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {
+   "2,0": [
+    46,
+    42
+   ],
+   "3,0": [
+    47,
+    42
+   ],
+   "4,0": [
+    48,
+    42
+   ],
+   "5,0": [
+    49,
+    42
+   ],
+   "6,0": [
+    50,
+    42
+   ]
+  },
+  "trainer_spots": [
+   "Preschooler Ella",
+   "Schoolgirl Bridget",
+   "Schoolboy Brighton",
+   "Preschooler Oliver"
+  ],
+  "moves": {
+   "2,17": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "21,17": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "27,11": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "15,13": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "xy_forest_done",
+     "not:xy_route3_rules",
+     "world:kalos_story:male_player"
+    ],
+    "flag": "xy_route3_rules",
+    "cast": [
+     {
+      "sheet": "kx_serena.png",
+      "from": [
+       23,
+       29
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Shauna: What are you all going to do now?",
+       "Trevor: Look for Pokemon, of course! The professor asked us to fill the Pokedex, and different Pokemon live in different places.",
+       "Serena: I'm going to Santalune City's Gym to battle the Gym Leader. That's how Trainers find out how good they really are.",
+       "Shauna: Wow! You sure know a lot!",
+       "Serena: My mom and dad taught me a lot. Here: I wrote down ten tips every Trainer should know. The Adventure Rules!",
+       "Serena: If something puzzles you, look in those."
+      ],
+      "then": "event:xy_adventure_rules",
+      "leave": [
+       4,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "xy_forest_done",
+     "not:xy_route3_rules",
+     "world:kalos_story:female_player"
+    ],
+    "flag": "xy_route3_rules",
+    "cast": [
+     {
+      "sheet": "kx_calem.png",
+      "from": [
+       23,
+       29
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Shauna: What are you all going to do now?",
+       "Trevor: Look for Pokemon, of course! The professor asked us to fill the Pokedex, and different Pokemon live in different places.",
+       "Calem: I'm going to Santalune City's Gym to take on the Gym Leader. That's how Trainers test their strength.",
+       "Shauna: Wow! You sure know a lot!",
+       "Calem: I learned a lot from others. Here: ten tips every Trainer should know. The Adventure Rules.",
+       "Calem: Look in those if you're ever confused."
+      ],
+      "then": "event:xy_adventure_rules",
+      "leave": [
+       4,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "SANTALUNE_CITY": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccIDIcccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccc",
+   "ccccccccccccccccc^^^^^cccccccccccccccccccccccccc.!.......ccc",
+   "cccccccccccccc.........cccccccccccccccccc.cccccc......N..ccc",
+   "cccccccccccccc..c.....ccccccccccccccccccc.cccccc........cccc",
+   "ccccccc....cc.ccc.......!c...cccccccccccc..................>",
+   "ccccccc.........................ccccccccc..................>",
+   "ccccccc.........................ccccccccc..................>",
+   "ccccccc.........................cccHDHccc..................>",
+   "ccccccc....cc..................N.......!...................>",
+   "ccccccc....ccc..N..........................................c",
+   "cccccc!....ccc.............................................c",
+   "cc.........ccc.............................................c",
+   "cc.........cccccccccccccccc...................cccccccccccccc",
+   "cc.c.c.c.c.cccccccccccccccc.c.c...........c.c.cccccccccccccc",
+   "cc.........cccccccccccccccc...................cccccccccccccc",
+   "cc...c.c...cccccccccccccccc.c.c...........c.N.cccccccccccccc",
+   "ccc........cccFDFccccccccc!........ccc........!cccccccGDGccc",
+   "cccccccccccccc....................ccccc....................c",
+   "cccccccccccccc....................ccccc....................c",
+   "cccccccccccccc....................ccccc....................c",
+   "cccccccccccccc..........N..........ccc.......N.............c",
+   "cccccccccccccc.............................................c",
+   "cccccccccccccc.............................................c",
+   "cccccccccccccc.............................................c",
+   "ccccccccccccccccccccccccccccccc...........cccccccccccccccccc",
+   "cccccccccccccc.ccccccccccccccccc.........ccccccccccccccccc.c",
+   "cccccccccccccc.ccccccccccccccccc.........ccccccccccccccccc.c",
+   "cccccccccccccc.ccccccccccccccccc.........ccccccccccccccccc.c",
+   "cccccccccccccc.EDEccccCDCcccccc...........c!ccccADAccBDBcc.c",
+   "cccccccccccccc.............................................c",
+   "ccccccccccccccc...........................................cc",
+   "ccccccccccccccc...........................................cc",
+   "ccccccccccccccc.............N.............................cc",
+   "ccccccccccccccccc............................c.....c....cccc",
+   "ccccccccccccccccc.......................................cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccvvvvvccccccccc"
+  ],
+  "exits": {
+   "^": "KALOS_ROUTE_4",
+   ">": "KALOS_ROUTE_22",
+   "v": "KALOS_ROUTE_3"
+  },
+  "buildings": {
+   "A": "center",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house",
+   "G": "house",
+   "H": "house",
+   "I": "gym"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K53.png",
+    "at": [
+     0,
+     37
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "SANTALUNE CITY POKEMON GYM",
+    "Leader: Viola",
+    "The camerawoman who never lets a single smile escape her focus."
+   ],
+   [
+    "SANTALUNE CITY",
+    "A traditional city."
+   ],
+   [
+    "TRAINERS' SCHOOL",
+    "Brush up on Pokemon basics!"
+   ],
+   [
+    "DRINKS",
+    "Cafe au lait - Chocolat chaud - Limonade"
+   ],
+   [
+    "DRINKS",
+    "Cafe au lait - Chocolat chaud - Limonade"
+   ],
+   [
+    "DRINKS",
+    "Cafe au lait - Chocolat chaud - Limonade"
+   ],
+   [
+    "TRAINER TIPS",
+    "The Pokemon at the top of your list is the first one out in battle!"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Roller Skater Rinka",
+    "action": "EVENT",
+    "_look": "sheet:kx_roller_f.png",
+    "event": {
+     "lines": [
+      "Rinka: Hey, stranger! Isn't zooming round town on Roller Skates the best?",
+      "Rinka: ...Wait, you don't even own a pair? Then beat me in a battle and they're yours!"
+     ],
+     "battle": {
+      "name": "Roller Skater Rinka",
+      "class": "ROLLER_SKATER",
+      "sprite": "orre_roller_boy_kaib.png",
+      "team": [
+       263
+      ],
+      "levels": [
+       7
+      ],
+      "rewards": {
+       "balls": 2,
+       "ROLLER_SKATES": 1
+      },
+      "dialogue": {
+       "player_won": [
+        "Rinka: W-wow! You might be stronger than a Gym Leader! Here: one spiffy pair of Roller Skates, as promised!",
+        "Rinka: They snap right onto your shoes. Off you go: glide!"
+       ]
+      }
+     },
+     "flag": "xy_rinka_skates",
+     "done": [
+      "Rinka: Pokemon or Roller Skates, speed is everything!"
+     ]
+    }
+   },
+   {
+    "text": "Lass by the school",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "What can Trainers do to reward their Pokemon for working hard?"
+     ]
+    },
+    "_look": "sheet:kx_lass.png"
+   },
+   {
+    "text": "Schoolgirl by the cafe",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pokemon sure are mysterious! I learned all kinds of things at the Trainers' School."
+     ]
+    },
+    "_look": "sheet:kx_school_girl_t.png"
+   },
+   {
+    "text": "Man by the Pokemon Center",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Have you peeked into the boutique beside the Pokemon Center? They have lovely hats!"
+     ]
+    },
+    "_look": "sheet:kx_man_2.png"
+   },
+   {
+    "text": "Schoolgirl on the corner",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Master the type matchups, and even strong opponents will be a breeze!"
+     ]
+    },
+    "_look": "sheet:kx_school_girl_t.png"
+   },
+   {
+    "text": "Little girl in the square",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Walking through tall grass is so much fun! All kinds of Pokemon jump out at you!"
+     ]
+    },
+    "_look": "sheet:kx_preschooler_f.png"
+   },
+   {
+    "text": "Poke Fan by the gate",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pokemon love yummy treats just as much as you or me!"
+     ]
+    },
+    "_look": "sheet:kx_pokefan_m.png"
+   }
+  ],
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccccccccccccc.cc",
+     "ccccccccccccN.Nc.cc",
+     "ccccccccccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc.c...ccccc...cccc",
+     "c.......ccc.....N.c",
+     "c...N...cNc.....ccc",
+     "cc...............cc",
+     "cc............N.ccc",
+     "cN...............cc",
+     "cN...............cc",
+     "ccccc.ccvvvcc.c.ccc",
+     "c.....ccccccc.....c",
+     "cc...ccccccccc...cc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:49,31"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K54.png",
+      "at": [
+       11,
+       12
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Gardener at the PC",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Pokemon Centers are great! The lady at the counter heals your Pokemon, and that PC keeps the ones you catch."
+       ]
+      },
+      "_look": "sheet:kx_gardener.png"
+     },
+     {
+      "text": "Woman by the sofa",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Pokemon are easier to catch if you put them to sleep or paralyze them first!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     },
+     {
+      "text": "Tierno",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tierno: Oh, hey! I'm going to teach my Pokemon some sweet new dance moves!"
+       ]
+      },
+      "condition": [
+       "not:has_bug_badge"
+      ],
+      "_look": "sheet:kx_tierno.png"
+     },
+     {
+      "text": "Girl by the window ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I found my Pikachu in Santalune Forest! Pika, pika!"
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png"
+     },
+     {
+      "text": "Girl by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Did you see any Pikachu in Santalune Forest? I really want to be friends with one!"
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png"
+     }
+    ]
+   },
+   "gym_lobby": {
+    "theme": "room",
+    "art": [
+     "ccccc!ccccccc",
+     "c.!cc...!cc.c",
+     "c...........c",
+     "c...........c",
+     "!....ccc....!",
+     "c....ccc....c",
+     "c....c^c....c",
+     "c...........c",
+     "c....N......c",
+     "c...!...!...c",
+     "c...........c",
+     "c...........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:52,2",
+     "^": "ROOM:gym"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K55.png",
+      "at": [
+       14,
+       19
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Gym guide",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Welcome to Santalune City's Gym, future Champ! Your first Gym, huh? Thrilled? Pumped?",
+         "Hop on that pole there and it'll take you up to the Gym Leader.",
+         "Oh, and everyone in this Gym uses Bug-type Pokemon. Got it?"
+        ]
+       },
+       "condition": [
+        "not:has_bug_badge"
+       ],
+       "_look": "sheet:kx_gym_guide.png"
+      },
+      {
+       "text": "Gym guide ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Whoa-ho-ho! Look at that Bug Badge! Nice, future Champ!",
+         "Heal up at the Pokemon Center, then head to the Pokemon Lab in Lumiose City and show the professor!"
+        ]
+       },
+       "condition": [
+        "has_bug_badge"
+       ],
+       "_look": "sheet:kx_gym_guide.png"
+      }
+     ]
+    ],
+    "signs": [
+     [
+      "\"To Be Evolved\"",
+      "Photographer: Viola"
+     ],
+     [
+      "Viola's photographs are on show in the gallery."
+     ],
+     [
+      "\"Nectar's Siren Song\"",
+      "Photographer: Viola"
+     ],
+     [
+      "\"To Be Evolved\"",
+      "Photographer: Viola"
+     ],
+     [
+      "\"To Be Evolved\"",
+      "Photographer: Viola"
+     ],
+     [
+      "SANTALUNE CITY POKEMON GYM",
+      "Gym Leader: Viola"
+     ],
+     [
+      "SANTALUNE CITY POKEMON GYM",
+      "Gym Leader: Viola"
+     ]
+    ]
+   },
+   "gym": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccc",
+     "cccccccccccc..ccccc..cccccccccccc",
+     "cccccccccccc..ccccc..cccccccccccc",
+     "cccccccccccc..c.^.c..cccccccccccc",
+     "cccccccccccc..c...c..cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "ccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.N.ccccccccccccccc",
+     "cccccccccccc.cc...ccccccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccc.........cccccccccccc",
+     "cccccccccccccccc.cccccccccccccccc",
+     "cccccccccccccccc.cccccccccccccccc",
+     "cccccccccccccccc.cccccccccccccccc",
+     "cccccccccccccccc.cccccccccccccccc",
+     "ccccccc...cccccc.ccccccc.cccccccc",
+     "ccccccc.c.cccccc.ccccccc..ccccccc",
+     "ccccccccc...cccc.cccccccc...ccccc",
+     "cccc...cccc........N.cccccc.ccccc",
+     "cccc.c.ccc..cccccccccccccc...cccc",
+     "ccc..c..c..ccccccccccccc...c..ccc",
+     "cc..ccc...ccccccccccccc..cccc..cc",
+     "c..cccccc.cccccccc..ccc...cccc..c",
+     "c.ccccccc...ccccccc..c..ccccccc.c",
+     "c.ccc.ccccc.cccccccc...cccc.ccc.c",
+     "c.ccc.cccc..cccccccc.cccccc.ccc.c",
+     "c.ccc.ccc..cc..ccc...cc.ccc.ccc.c",
+     "c.ccc.ccc.ccc...!...ccc.ccc.ccc.c",
+     "c.ccc.ccc.ccc.c...c.ccc.ccc.ccc.c",
+     "c.......c..Nc.........c.........c",
+     "c.ccc.ccc.ccc.c...c.ccc.ccccccc.c",
+     "c.ccc.ccc.ccc.......ccc.ccccccc.c",
+     "c.ccc.ccc.ccc.c...c.ccc.ccccccc.c",
+     "c.ccc.ccc..cccccccc..cccccccNcc.c",
+     "c.ccc.cccc..cccc.ccc..ccccc..cc.c",
+     "c.ccc..cccc..ccc.cccc..ccc..ccc.c",
+     "cccccc..c.cc........cc..c..cccc.c",
+     "cc.cccc...cccccc.cccccc...cccc..c",
+     "cc..ccc.c.cccccc.cccccccc.ccc..cc",
+     "ccc..cccc..ccccc.ccccc.cc..c..ccc",
+     "cccc..cccc.............ccc...cccc",
+     "ccccc..ccccccccc.ccccccccc.cccccc",
+     "cccccc..cccccccc.cccccccc..cccccc",
+     "ccccccc..ccccccc.ccccccc..ccccccc",
+     "cccccccc........v........cccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:gym_lobby",
+     "v": "ROOM:gym_lobby"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K56.png",
+      "at": [
+       4,
+       19
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Gym",
+       "action": "GYM",
+       "_look": "sheet:kx_viola.png",
+       "condition": [
+        "not:has_bug_badge"
+       ]
+      },
+      {
+       "text": "Viola",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Viola: The world you see through a lens, and the world you see with a Pokemon by your side...",
+         "Viola: The same world can look completely different, depending on your view."
+        ]
+       },
+       "condition": [
+        "has_bug_badge"
+       ],
+       "_look": "sheet:kx_viola.png"
+      }
+     ],
+     {
+      "text": "Lass Charlotte",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lass Charlotte: Caught in the web? Then you're my prey!"
+       ],
+       "battle": {
+        "name": "Lass Charlotte",
+        "class": "LASS",
+        "sprite": "lass.png",
+        "team": [
+         14,
+         415
+        ],
+        "levels": [
+         7,
+         9
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Lass Charlotte: My Bug Pokemon got squashed..."
+         ]
+        },
+        "movesets": {
+         "14": [
+          "HARDEN",
+          "POISON-STING"
+         ],
+         "415": [
+          "GUST"
+         ]
+        }
+       },
+       "flag": "gym_trainer_SANTALUNE_CITY_1",
+       "done": [
+        "Lass Charlotte: My Bug Pokemon got squashed..."
+       ]
+      },
+      "_look": "sheet:kx_lass.png"
+     },
+     {
+      "text": "Youngster Zachary",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Youngster Zachary: Viola's web is tough to get across, and so am I!"
+       ],
+       "battle": {
+        "name": "Youngster Zachary",
+        "class": "YOUNGSTER",
+        "sprite": "youngster.png",
+        "team": [
+         665
+        ],
+        "levels": [
+         10
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Youngster Zachary: You got through me... Viola's waiting at the top."
+         ]
+        },
+        "movesets": {
+         "665": [
+          "HARDEN",
+          "TACKLE"
+         ]
+        }
+       },
+       "flag": "gym_trainer_SANTALUNE_CITY_3",
+       "done": [
+        "Youngster Zachary: You got through me... Viola's waiting at the top."
+       ]
+      },
+      "_look": "sheet:kx_youngster.png"
+     },
+     {
+      "text": "Youngster David",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Youngster David: Bug Pokemon are the coolest! Let me show you!"
+       ],
+       "battle": {
+        "name": "Youngster David",
+        "class": "YOUNGSTER",
+        "sprite": "youngster.png",
+        "team": [
+         165
+        ],
+        "levels": [
+         10
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Youngster David: Aww... I'll catch a stronger Bug next time."
+         ]
+        }
+       },
+       "flag": "gym_trainer_SANTALUNE_CITY_2",
+       "done": [
+        "Youngster David: Aww... I'll catch a stronger Bug next time."
+       ]
+      },
+      "_look": "sheet:kx_youngster.png"
+     }
+    ],
+    "signs": [
+     [
+      "Viola's latest photograph: a Vivillon on the wing."
+     ]
+    ]
+   },
+   "boutique": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "c..................c",
+     "c.....N............c",
+     "c..................c",
+     "c...........N......c",
+     "c..................c",
+     "c...............N..c",
+     "cccccc........cccccc",
+     "cccccccccvvvcccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:54,31"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K57.png",
+      "at": [
+       7,
+       16
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Girl by the hats",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "This shop does hats and accessories. Should I get one with a little something on it? I can't decide..."
+       ]
+      },
+      "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Shop assistant",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome! Our new season's collection is still on its way, I'm afraid.",
+        "Do look around in the meantime!"
+       ]
+      },
+      "_look": "sheet:kx_stylist_1.png"
+     },
+     {
+      "text": "Woman by the mirror",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Every boutique in Kalos stocks something different, you know."
+       ]
+      },
+      "_look": "sheet:kx_beauty.png"
+     }
+    ]
+   },
+   "house_cafe": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc....c.c.c",
+     "cc.....N....c",
+     "c...........c",
+     "c..N....ccc.c",
+     "c.......ccccc",
+     "c.......ccc.c",
+     "c........c..c",
+     "cc..........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:23,31"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K58.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Fan by the table",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "If you love your Pokemon, you'll stay close even when it changes its look.",
+        "You and your partner? Just getting to know each other, I'd say. You'll understand each other much better soon!"
+       ]
+      },
+      "_look": "sheet:kx_pokefan_f.png"
+     },
+     {
+      "text": "Woman in the kitchen",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "When a Pokemon starts evolving and you don't want it to, press B! It gets a surprise and stops."
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     }
+    ]
+   },
+   "house_badges": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "cc........c",
+     "c.....N...c",
+     "c.........c",
+     "c........cc",
+     "c.N....cccc",
+     "c......cccc",
+     "c.........c",
+     "c.........c",
+     "c.....c.c.c",
+     "ccvvvcccccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:16,31"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K59.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Girl by the shelf",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Santalune's Gym Leader is the fantastic photographer Viola!",
+        "I'll have to find some Bug Pokemon if I want my pictures shown in the Gym!"
+       ]
+      },
+      "_look": "sheet:kx_rising_star_f.png"
+     },
+     {
+      "text": "Boy who knows Badges",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "So many great Gym Badges to earn in Kalos!",
+        "With a Bug Badge, Pokemon up to Lv. 30 will obey you without question."
+       ]
+      },
+      "_look": "sheet:kx_rising_star_m.png"
+     }
+    ]
+   },
+   "house_trade": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "cc........c",
+     "c.........c",
+     "c.N....N..c",
+     "c........cc",
+     "c......cccc",
+     "c......cccc",
+     "c.........c",
+     "c.........c",
+     "c.....c.N.c",
+     "ccvvvcccccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:15,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K60.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Fan by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nothing to buy at the shops? Get more Gym Badges! The more you have, the more you can buy!"
+       ]
+      },
+      "_look": "sheet:kx_pokefan_f.png"
+     },
+     {
+      "text": "Trader",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Trading Pokemon makes us acquaintances! How about it? Your Bunnelby for my Farfetch'd?",
+        "Pokemon trade! Off they go, and back they come!"
+       ],
+       "trade": {
+        "want": 659,
+        "give": 83
+       },
+       "flag": "xy_trade_farfetchd",
+       "fail": [
+        "What I'm really looking for is a Bunnelby. If you ever find one, come see me!"
+       ],
+       "done": [
+        "Pokemon and their Trainers are like two hearts beating as one. I'll take great care of your Bunnelby!"
+       ]
+      },
+      "_look": "sheet:kx_gardener.png"
+     },
+     {
+      "text": "Boy by the door",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Traded Pokemon grow fast! But without enough Gym Badges, they might not listen to you."
+       ]
+      },
+      "_look": "sheet:kx_rising_star_f.png"
+     }
+    ]
+   },
+   "house_east": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "cc........c",
+     "c.........c",
+     "c......N..c",
+     "c........cc",
+     "c..N...cccc",
+     "c......cccc",
+     "c.........c",
+     "c.........c",
+     "c.....c.c.c",
+     "ccvvvcccccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:55,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K61.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Grown-up by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm a real grown-up, you see, so I've picked up lots of Great Balls. Here, I'll share one!"
+       ],
+       "gift_item": {
+        "GREAT_BALL": 1
+       },
+       "flag": "xy_great_ball_santalune",
+       "done": [
+        "A Great Ball is just a really great Poke Ball! It makes Pokemon even easier to catch!"
+       ]
+      },
+      "_look": "sheet:kx_pokefan_f.png"
+     },
+     {
+      "text": "Man by the stairs",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I still remember my first adventure: all the way to the next town with my Pokemon. My heart's still racing!"
+       ]
+      },
+      "_look": "sheet:kx_school_boy_t.png"
+     }
+    ]
+   },
+   "school": {
+    "theme": "room",
+    "art": [
+     "ccc!!!!!!!!!ccc",
+     "c.c...........c",
+     "c.............c",
+     "c......N......c",
+     "c..c.c...c.c..c",
+     "c.............c",
+     "cN............c",
+     "c..c.c...c.c..c",
+     "c....N........c",
+     "c...........N.c",
+     "c..c.N...c.c..c",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "cccccc...cccccc",
+     "c....c...c....c",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "ccccccvvvcccccc",
+     "ccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:36,10"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K62.png",
+      "at": [
+       5,
+       8
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Schoolgirl at the board",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Your Pokemon are holding items, right? You know what you're doing!"
+       ]
+      },
+      "_look": "sheet:kx_school_girl_t.png"
+     },
+     {
+      "text": "Girl by the shelf",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Moves have types too! When a Pokemon uses a move of its own type, the move gets stronger!"
+       ]
+      },
+      "_look": "sheet:kx_rising_star_f.png"
+     },
+     {
+      "text": "Schoolboy by the desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Type matchups... Water beats Fire, Fire beats Grass, and Grass beats Water. Right!"
+       ]
+      },
+      "_look": "sheet:kx_school_boy_t.png"
+     },
+     {
+      "text": "Student at the back",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Even when you catch a wild Pokemon, the Pokemon in your team still grow!"
+       ]
+      }
+     },
+     {
+      "text": "Teacher",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Teacher: Oho! A new face! Take these with you on your way: an X Attack, and an X Defense!",
+        "Teacher: They're for battles. Use the right item at the right moment and you can save your partner in a pinch!"
+       ],
+       "gift_item": {
+        "X_ATTACK": 1,
+        "X_DEFENSE": 1
+       },
+       "flag": "xy_school_gift",
+       "done": [
+        "Teacher: Knowing your items is half of every battle!"
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png"
+     }
+    ],
+    "signs": [
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ],
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ],
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ],
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ],
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ],
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ],
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ],
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ],
+     [
+      "The whiteboard explains status problems.",
+      "POISON: loses HP as it battles, even after. Cure it with an Antidote.",
+      "PARALYSIS: slower, and sometimes can't move. Paralyze Heal.",
+      "SLEEP: can't attack until it wakes. Awakening.",
+      "BURN: weaker attacks, loses HP. Burn Heal.  FROZEN: can't move at all. Ice Heal."
+     ]
+    ]
+   }
+  },
+  "inside": {
+   "49,30": "center",
+   "54,30": "boutique",
+   "23,30": "house_cafe",
+   "16,30": "house_badges",
+   "15,18": "house_trade",
+   "55,18": "house_east",
+   "36,9": "school",
+   "52,1": "gym_lobby"
+  },
+  "edge_to": {
+   "17,3": [
+    15,
+    120
+   ],
+   "18,3": [
+    16,
+    120
+   ],
+   "19,3": [
+    17,
+    120
+   ],
+   "20,3": [
+    18,
+    120
+   ],
+   "21,3": [
+    19,
+    120
+   ],
+   "59,6": [
+    0,
+    25
+   ],
+   "59,7": [
+    0,
+    26
+   ],
+   "59,8": [
+    0,
+    27
+   ],
+   "59,9": [
+    0,
+    28
+   ],
+   "59,10": [
+    0,
+    29
+   ],
+   "46,42": [
+    2,
+    0
+   ],
+   "47,42": [
+    3,
+    0
+   ],
+   "48,42": [
+    4,
+    0
+   ],
+   "49,42": [
+    5,
+    0
+   ],
+   "50,42": [
+    6,
+    0
+   ]
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      16,
+      4,
+      22,
+      7
+     ]
+    },
+    "condition": [
+     "has_bug_badge",
+     "not:xy_alexa"
+    ],
+    "flag": "xy_alexa",
+    "cast": [
+     {
+      "sheet": "kx_alexa.png",
+      "from": [
+       21,
+       8
+      ],
+      "to": "player",
+      "lines": [
+       "???: Oh, you're one of the kids Professor Sycamore gave a Pokemon to, aren't you?",
+       "???: And you've a Bug Badge! To beat Viola at your age... you really are something.",
+       "Alexa: I'm Alexa, a journalist. The Gym Leader you just beat, Viola, is my younger sister.",
+       "Alexa: Here's something to celebrate your first Badge. An Exp. Share!",
+       "Alexa: Switch it on (it's in your Options) and your whole team earns Exp. Points, even those who never battle.",
+       "Alexa: I work at the big publishing house in Lumiose City. Drop by if you have a scoop for me!"
+      ],
+      "leave": [
+       20,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "KALOS_ROUTE_4": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc^^^cccccccccccccccc",
+   "cccccccccccccccc...cccccccccccccccc",
+   "cccccccccccccccc...cccccccccccccccc",
+   "cccccccccccccccc...cccccccccccccccc",
+   "ccN......Xccc.........ccc.......Ncc",
+   "cc\"\"\"ccc....c...N.N...c....ccc\"\"\"cc",
+   "cc\"\"cc.cccc.c.........c.cccc.cc\"\"cc",
+   "cc\"\"c.....c.c.........c.c.....c\"\"cc",
+   "cc\"\"ccc.ccc.c.........c.ccc.ccc\"\"cc",
+   "cc\"\"\"\"c.....c.........c.....c\"\"\"\"cc",
+   "cc\"cccc.ccccc.........ccccc.cccc\"cc",
+   "cc\"c....c.................c....c\"cc",
+   "cc\"c.cccc.................cccc.c\"cc",
+   "cc\"c....c.................c....c\"cc",
+   "cc\"c.cc.c.................c.cc.c\"cc",
+   "cc\"c.c..c.................cX.c.c\"cc",
+   "cc\"c.cccc.................cccc.c\"cc",
+   "cc\"c....c.....c\"\"X\"\"c.....c....c\"cc",
+   "cc\"c.cc.c.....c\"\"\"\"\"c.....c.cc.c\"cc",
+   "cc\"c....c.....c\"\"\"\"\"c.....c....c\"cc",
+   "cc\"cc.ccc.....c\"\"\"\"\"c.....ccc.cc\"cc",
+   "cc............c\"\"\"\"\"c............cc",
+   "cc............c\"\"\"\"\"c............cc",
+   "cc\"\"\"\"\"\"\".....c\"\"\"\"\"c.....\"\"\"\"\"\"\"cc",
+   "cc\"\"\"\"\"\"\".....c\"\"\"\"\"c.....\"\"\"\"\"\"\"cc",
+   "cc\"\"\"...cc....c\"\".\"\"c....cc...\"\"\"cc",
+   "cc\"\"\"cc.cc....c\".N.\"c....cc.cc\"\"\"cc",
+   "cc\"\"\"cc.......c.....c.......cc\"\"\"cc",
+   "cc\"\"\".........c.....c.........\"\"\"cc",
+   "cc\"\"\"...cc....c.ccc.c....cc...\"\"\"cc",
+   "cc\"\"\".........c.....c.........\"\"\"cc",
+   "cc\"\"\"cc.......c.....c.......cc\"\"\"cc",
+   "cc\"\"\"cc.cc...Xc.....c.X..cc.cc\"\"\"cc",
+   "cc\"\"\"...cc....ccc.ccc....cc...\"\"\"cc",
+   "cc\"\"\"\"\"\"\".................\"\"\"\"\"\"\"cc",
+   "cc\"\"\"\"\"\"\".................\"\"\"\"\"\"\"cc",
+   "cc...............................cc",
+   "cc...............................cc",
+   "cccccccccc...ccccccccc...cccccccccc",
+   "cc............cc...cc....X.......cc",
+   "cc..\"\".cc.....cc...cc.....cc.\"\"..cc",
+   "cc.\"\"\"\"cc........c........cc\"\"\"\".cc",
+   "cc.\"\"\"\".....................\"\"\"\".cc",
+   "cc..\"\"...........c...........\"\"..cc",
+   "cc...............................cc",
+   "cc..\"\"...........c...........\"\"..cc",
+   "cc.\"\"\"\".....................\"\"\"\".cc",
+   "cc.\"\"\"\"cc.................cc\"\"\"\".cc",
+   "cc..\"\".cc.................cc.\"\"..cc",
+   "cc....ccc.................ccc....cc",
+   "cc...cccc.................cccc...cc",
+   "cc..cccc...................cccc..cc",
+   "cc.cccc.....................cccc.cc",
+   "cccccc.......................cccccc",
+   "ccccc.........................ccccc",
+   "cccc...........................cccc",
+   "cccc..........ccccccc..........cccc",
+   "cccc.........ccccccccc.........cccc",
+   "cccc........ccccccccccc........cccc",
+   "cccc.......ccccccccccccc.......cccc",
+   "cccc.......ccccccccccccc.......cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc.X....ccccccccccccccc..X...cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc......ccccccccccccccc......cccc",
+   "cccc.......ccccccccccccc.......cccc",
+   "cccc.......ccccccccccccc.......cccc",
+   "cccc........ccccccccccc........cccc",
+   "cccc..........ccccccc..........cccc",
+   "cccc............c!c............cccc",
+   "cccc...........................cccc",
+   "ccccc.........................ccccc",
+   "cccccc.......................cccccc",
+   "cc.cccc.....................cccc.cc",
+   "cc..cccc...................cccc..cc",
+   "cc...cccc.................cccc...cc",
+   "cc....ccc.................ccc....cc",
+   "cc\"\"\"\"\"\"\".................\"\"\"\"\"\"\"cc",
+   "cc\"\"\"\"\"\"\".................\"\"\"\"\"\"\"cc",
+   "cc\"\"\"ccccccc...........ccccccc\"\"\"cc",
+   "cc\"\"\"c.....c...........c.....c\"\"\"cc",
+   "cc\"cccc.cc.c...........c.cc.cccc\"cc",
+   "cc.X....c..c...........c..c......cc",
+   "ccc.c.c.cc.ccc.......ccc.cc.c.c.ccc",
+   "ccc.c.c..c...c.......c...c..c.c.ccc",
+   "ccc.c.cc.ccc.c.......c.ccc.cc.c.ccc",
+   "ccc.c...Nc.c.c.......c.cNc....c.ccc",
+   "ccc.cccccc...c.......c...cccccc.ccc",
+   "ccc........c.c.......c.c........ccc",
+   "ccc.cccccccc.c.......c.cccccccc.ccc",
+   "ccc..........c.......c..........ccc",
+   "ccc.cc.ccccccc.......ccccccc.cc.ccc",
+   "ccccc\".\"\"\"\"\"\"\".......\"\"\"\"\"\"\".\"ccccc",
+   "cc\"\"\"\".\"\"\"\"\"\"\".......\"\"\"\"\"\"\".\"\"\"\"cc",
+   "cc\"....\"\"\"\"\"\"\".......\"\"\"\"\"\"\"....\"cc",
+   "ccc.cccccccccc.......cccccccccc.ccc",
+   "cc.....c.....c.......c.....c.....cc",
+   "ccc.c....ccc.c.......c.ccc....c.ccc",
+   "ccc.c.ccccNc.c.......c.c.cccc.c.ccc",
+   "ccc.c....c.c.c.......c.c.c....c.ccc",
+   "cccccccc.c.c.c.......cNc.c.cccccccc",
+   "cc.......c.ccc.......ccc.c.......cc",
+   "ccc.cccc.c...............c.cccc.ccc",
+   "ccc.c....c.cc.........cc.c....c.ccc",
+   "ccc.c.cccc.c...........c.cccc.c.ccc",
+   "ccc.c.c....c...........c....c.c.ccc",
+   "ccc.c.cccc.c...........c.cccc.c.ccc",
+   "ccccc.c..c.ccc.......ccc.c..c.ccccc",
+   "cc\"\"\".\"\"\"\".\"\"\".......\"\"\".\"\"\"\".\"\"\"cc",
+   "cc\"\"\".\"\"\"\".\"\"\".......\"\"\".\"\"\"\".\"\"\"cc",
+   "cc\"\"\"......\"\"\".......\"\"\"......\"\"\"cc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.......cccccccccccccc",
+   "cccccccccccccc.vvvvv.cccccccccccccc"
+  ],
+  "exits": {
+   "v": "SANTALUNE_CITY",
+   "^": "LUMIOSE_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K261.png",
+    "at": [
+     2,
+     39
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "PERLE FOUNTAIN",
+    "Acceptance creates harmony."
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball in the north-west",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route4_6",
+    "event": {
+     "lines": [
+      "You found a Net Ball!"
+     ],
+     "gift_item": {
+      "NET_BALL": 1
+     },
+     "flag": "xy_ball_route4_6"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the north-east",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route4_7",
+    "event": {
+     "lines": [
+      "You found an Ether!"
+     ],
+     "gift_item": {
+      "ETHER": 1
+     },
+     "flag": "xy_ball_route4_7"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Sina",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sina: Lumiose City is just through that gate! Come on!"
+     ]
+    },
+    "condition": [
+     "xy_sina_dexio"
+    ],
+    "_look": "sheet:kx_sina.png"
+   },
+   {
+    "text": "Dexio",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Dexio: The professor is expecting you."
+     ]
+    },
+    "condition": [
+     "xy_sina_dexio"
+    ],
+    "_look": "sheet:kx_dexio.png"
+   },
+   {
+    "text": "Poke Ball in the flowerbed",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route4_5",
+    "event": {
+     "lines": [
+      "You found a Poison Barb!"
+     ],
+     "gift_item": {
+      "POISON_BARB": 1
+     },
+     "flag": "xy_ball_route4_5"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the west maze",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route4_2",
+    "event": {
+     "lines": [
+      "You found a Repel!"
+     ],
+     "gift_item": {
+      "REPEL": 1
+     },
+     "flag": "xy_ball_route4_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the east maze",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route4_1",
+    "event": {
+     "lines": [
+      "You found a Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "xy_ball_route4_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the west maze ",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route4_4",
+    "event": {
+     "lines": [
+      "You found an Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "xy_ball_route4_4"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the east maze ",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route4_3",
+    "event": {
+     "lines": [
+      "You found a Great Ball!"
+     ],
+     "gift_item": {
+      "GREAT_BALL": 1
+     },
+     "flag": "xy_ball_route4_3"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {
+   "15,120": [
+    17,
+    3
+   ],
+   "16,120": [
+    18,
+    3
+   ],
+   "17,120": [
+    19,
+    3
+   ],
+   "18,120": [
+    20,
+    3
+   ],
+   "19,120": [
+    21,
+    3
+   ]
+  },
+  "trainer_spots": [
+   "Gardener Grover",
+   "Gardener Fabian",
+   "Poke Fan Gabe",
+   "Preschooler Mia",
+   "Preschooler Adrian",
+   "Poke Fan Agnes",
+   "Roller Skater Calida",
+   "Roller Skater Roland",
+   "Gardener Wheaton"
+  ],
+  "moves": {
+   "27,64": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "5,64": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "17,18": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "25,40": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "3,84": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "27,16": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "9,5": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "22,33": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "13,33": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      13,
+      11,
+      22,
+      12
+     ]
+    },
+    "condition": [
+     "not:xy_sina_dexio"
+    ],
+    "flag": "xy_sina_dexio",
+    "cast": [
+     {
+      "sheet": "kx_sina.png",
+      "from": [
+       16,
+       6
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "???: Hello there! Have you ever heard of a Pokemon called Flabebe?",
+       "???: It's a Fairy-type Pokemon! Fairy is a new type, only just classified, and it turned the whole type-matchup chart on its head!",
+       "Sina: I'm Sina! It's a beautiful name for a beautiful lady!"
+      ]
+     },
+     {
+      "sheet": "kx_dexio.png",
+      "from": [
+       18,
+       6
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Dexio: I'm Dexio. Two years ago, Professor Sycamore gave me a Pokedex. You could call me a veteran.",
+       "Dexio: We're battling Fairy-type Pokemon against the other types, at the professor's request.",
+       "Dexio: The lab is in Lumiose City, just through this gate. We'll show you the way. Come along!"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "KALOS_ROUTE_22": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..N....N..cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....\"\"\"\"\"\"\"\"\"ccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccN.cccc\"\"\"\"\"\"\"ccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc..cccc\"\"\"\"\"\"\"ccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc\"\"\"\"\".................!c....X..........ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc\"\"\"\"...................................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc\"\"\"\"...................................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc\"\"\"\"...................................ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....X.........X.............................ccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccc\"X\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"\"\"\"\"\"cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"\"\"\"\"\"cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"\"\"\"\"\"cccccccccccc\"\"\"\"\"........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"\"\"\"\"\"ccccccccccccccccc........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccc\"\"...\"\"ccccccccccccccccc....X...ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccc........cc...........cccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccc........cc...........cccccccccccccccccccc",
+   "ccccccc!.....ccccccccccccccccccccccccccccccccN.......cc...........cccccccccccccccccccc",
+   "<............(..........N...(...............(.....................>ccccccccccccccccccc",
+   "<............(..............(...............(.....................>ccccccccccccccccccc",
+   "<............(..............(...............(.....................>ccccccccccccccccccc",
+   "<............(..............(...............(.....................>ccccccccccccccccccc",
+   "<............(..............(...............(.....................>ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc........cc...........cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc..Xcc...........cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...cc...........cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "SANTALUNE_CITY",
+   ">": "LUMIOSE_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K285.png",
+    "at": [
+     20,
+     18
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "ROUTE 22",
+    "Detourner Way"
+   ],
+   [
+    "TRAINER TIPS",
+    "In battle, check your moves' power and accuracy before you choose!"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Rising Star by the trees",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Want to raise a weak Pokemon fast? Put it at the top of your team, then switch it out for a strong one as soon as the battle starts!"
+     ]
+    },
+    "_look": "sheet:kx_rising_star_m.png"
+   },
+   {
+    "text": "Rising Star by the ledge",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "See this little ledge? Jump it for a shortcut!",
+      "But it's one way! Hop over by accident and you'll have to go the long way back."
+     ]
+    },
+    "_look": "sheet:kx_rising_star_f.png"
+   },
+   {
+    "text": "Poke Ball by the west exit",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route22_2",
+    "event": {
+     "lines": [
+      "You found an Elixir!"
+     ],
+     "gift_item": {
+      "ELIXIR": 1
+     },
+     "flag": "xy_ball_route22_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Rising Star by the bank",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I was Grace's biggest fan, the famous Rhyhorn racer! I followed her races all over the world!"
+     ]
+    },
+    "_look": "sheet:kx_rising_star_f.png"
+   },
+   {
+    "text": "Poke Ball between the ledges",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_route22_1",
+    "event": {
+     "lines": [
+      "You found a Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "xy_ball_route22_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {
+   "0,25": [
+    59,
+    6
+   ],
+   "0,26": [
+    59,
+    7
+   ],
+   "0,27": [
+    59,
+    8
+   ],
+   "0,28": [
+    59,
+    9
+   ],
+   "0,29": [
+    59,
+    10
+   ]
+  },
+  "trainer_spots": [
+   "Rising Star Loic",
+   "Rising Star Louise",
+   "Lass Elin",
+   "Schoolboy Rabbie",
+   "Schoolgirl Mackenzie",
+   "Lass Elsa"
+  ],
+  "moves": {
+   "23,11": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "52,31": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "42,7": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "13,11": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "41,15": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "49,20": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   }
   }
  },
  "ALOLA_IKI_TOWN_DECOR": {

@@ -1245,6 +1245,70 @@
    504
   ]
  },
+ "295": {
+  "b2_id": 295,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   16
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   551
+  ]
+ },
+ "296": {
+  "b2_id": 296,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   16
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   504
+  ]
+ },
+ "297": {
+  "b2_id": 297,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   14,
+   14,
+   14
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   504,
+   504,
+   551
+  ]
+ },
+ "309": {
+  "b2_id": 309,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   16
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   509
+  ]
+ },
  "403": {
   "b2_id": 403,
   "class": "TRAINER",

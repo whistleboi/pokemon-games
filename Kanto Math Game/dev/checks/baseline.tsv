@@ -44,6 +44,9 @@ johto_played	28	2026-11-24
 journal_parts	30	2026-11-29
 journal_regions	49	2026-11-24
 journal_rules	140	2026-11-24
+kalos_live3d	19	2026-11-29
+kalos_pilot	34	2026-11-29
+kalos_tools	35	2026-11-29
 kanto_canon	644	2026-11-24
 kanto_events	59	2026-11-24
 kanto_ferry_landing	2	2026-11-24
@@ -136,7 +139,7 @@ unova_b11b	34	2026-11-25
 unova_b11c	14	2026-11-25
 unova_b12a	43	2026-11-25
 unova_b12b	14	2026-11-25
-unova_b12c	212	2026-11-29
+unova_b12c	224	2026-11-29
 unova_b2	62	2026-11-24
 unova_b3a	68	2026-11-24
 unova_b4a	50	2026-11-24
