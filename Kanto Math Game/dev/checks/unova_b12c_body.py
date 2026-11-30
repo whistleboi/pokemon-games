@@ -133,6 +133,30 @@ check({"plaza", "gym_street", "prime_pier", "center", "gym"} <= set(cas["rooms"]
 
 print("10) Burgh and the Insect Badge")
 flags.pop("past_badge_insect", None)
+for k in ("w1_cas_called", "w1_cas_pier", "w1_cas_trio", "w1_cas_munna", "w1_cas_yache"):
+    flags.pop(k, None)
+st = town("PAST_CASTELIA_CITY", (17, 4), "gym")
+check(not talk(st, "Burgh"), "Burgh's out chasing Team Plasma till Bianca's Munna is back (BW; questions/UNOVA.md 24)")
+st = town("PAST_CASTELIA_CITY", (23, 49), "gym_street", face=(0, -1))
+check(talk(st, "Cheren") and flags.get("w1_cas_called"), "Gym Street: Cheren comes out of the Gym, Burgh calls you to Prime Pier")
+st = town("PAST_CASTELIA_CITY", (15, 13), "prime_pier", face=(0, -1))
+check(talk(st, "Bianca") and flags.get("w1_cas_pier"), "Prime Pier: Bianca's Munna stolen, a Grunt runs - after her!")
+st = town("PAST_CASTELIA_CITY", (10, 33), "gym_street", face=(0, -1))
+talk(st, "Team Plasma Grunt")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t == [(551, 17), (551, 17)], f"the Grunt outside the building: two Sandile, Lv 17 (White's 552) ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("w1_cas_trio"), "...beaten")
+story.inventory.pop("YACHE_BERRY", None)
+st = town("PAST_CASTELIA_CITY", (7, 6), "plasma_hideout", face=(0, -1))
+talk(st, "Ghetsis"); settle(200)
+check(flags.get("w1_cas_munna"), "inside: Ghetsis tells the legend, gives the Munna back, Team Plasma withdraws")
+st = town("PAST_CASTELIA_CITY", (7, 6), "plasma_hideout", face=(0, -1))
+talk(st, "Iris"); settle(200)
+check(story.inventory.get("YACHE_BERRY"), "Iris's Yache Berry for helping Bianca")
 st = town("PAST_CASTELIA_CITY", (17, 4), "gym")
 talk(st, "Burgh")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
@@ -735,6 +759,15 @@ _bn = [c for c in tmaps["PAST_NUVEMA_TOWN"]["people"] for c in (c if isinstance(
 check(len(_bn) == 4 and all("weekday:sat,sun" in c["condition"] and "past_hall_of_fame" in c["condition"] and c["event"].get("daily")
                             for c in _bn) and {c["event"]["battle"]["levels"][-1] for c in _bn} == {65},
       "Nuvema: Bianca on weekends after the Hall of Fame, once a day, Lv 63-65")
+
+print("41e) Chargestone Cave: the Shadow Triad (part 28)")
+for k in ("w1_cs_triad", "w1_cs_triad_2"):
+    flags.pop(k, None)
+st = town("PAST_CHARGESTONE_CAVE", (7, 51), None); settle(200)
+check(flags.get("w1_cs_triad"), "the Shadow Triad brings you to N on the way in")
+st = town("PAST_CHARGESTONE_CAVE_B1F", (2, 2), None); settle(200)
+_b1 = tmaps["PAST_CHARGESTONE_CAVE_B1F"].get("scenes") or []
+check(any(sc.get("flag") == "w1_cs_triad_2" for sc in _b1), "...and again below: Team Plasma is waiting")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])

@@ -1393145,9 +1393145,9 @@
      "ccccccccc..............ccccccccc",
      "ccccccccc..............ccccccccc",
      "ccccccccc..............ccccccccc",
-     "ccccccc................ccccccccc",
-     "ccccccc................ccccccccc",
-     "ccccccc................ccccccccc",
+     "cccccc^.N..N...........ccccccccc",
+     "cccccc^..N.............ccccccccc",
+     "cccccc^.N..............ccccccccc",
      "ccccccccc..............ccccccccc",
      "ccccccccc..............ccccccccc",
      "ccccccccc..............ccccccccc",
@@ -1393161,7 +1393161,7 @@
      "ccccccccc.......N.........cccccc",
      "ccccccccc...............cccccccc",
      "ccccccccc...............cccccccc",
-     "ccccccccc................^cccccc",
+     "ccccccccc..............N.<cccccc",
      "ccccccccc...............cccccccc",
      "ccccccccc...............cccccccc",
      "ccccccccc................ccccccc",
@@ -1393176,12 +1393176,13 @@
      "ccccccccc..............c..c.....",
      "ccccccccc..............c........",
      "ccccccccc..............c........",
-     "ccccccccc<<<<<<<<<<<<<<ccccccccc"
+     "ccccccccc>>>>>>>>>>>>>>ccccccccc"
     ],
     "exits": {
      "v": "ROOM:plaza",
-     "^": "ROOM:gym",
-     "<": "ROOM:MAIN"
+     "^": "ROOM:plasma_hideout",
+     "<": "ROOM:gym",
+     ">": "ROOM:MAIN"
     },
     "buildings": {},
     "roofs": {
@@ -1395408,6 +1395409,84 @@
       "_look": "sheet:w1_c52.png"
      },
      {
+      "text": "Grunt by the door",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: This building is off limits! Team Plasma business!"
+       ]
+      },
+      "condition": [
+       "w1_cas_pier",
+       "not:w1_cas_trio"
+      ],
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Burgh by the building",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Burgh: They went in here! Come on - let's get that Munna back!"
+       ]
+      },
+      "condition": [
+       "w1_cas_pier",
+       "not:w1_cas_munna"
+      ],
+      "_look": "sheet:w1_c87.png"
+     },
+     {
+      "text": "Team Plasma Grunt",
+      "action": "EVENT",
+      "condition": [
+       "w1_cas_pier",
+       "not:w1_cas_trio"
+      ],
+      "event": {
+       "lines": [
+        "Grunt: You followed us here? Burgh I can handle... but you? Out of the way!"
+       ],
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         17,
+         17
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 3
+        },
+        "sprite": "plasma_grunt.png",
+        "team": [
+         551,
+         551
+        ],
+        "dialogue": {
+         "player_won": [
+          "Grunt: Ugh... Our Sages are inside. You won't get any further than this!"
+         ]
+        }
+       },
+       "flag": "w1_cas_trio"
+      },
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Grunt on guard",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: Liberating Pokemon is our noble cause!"
+       ]
+      },
+      "condition": [
+       "w1_cas_pier",
+       "not:w1_cas_trio"
+      ],
+      "_look": "sheet:w1_c99.png"
+     },
+     {
       "text": "Person on Gym Street 1",
       "action": "EVENT",
       "event": {
@@ -1395416,6 +1395495,23 @@
        ]
       },
       "_look": "sheet:w1_c32.png"
+     },
+     {
+      "text": "Cheren",
+      "action": "EVENT",
+      "_look": "sheet:w1_c7.png",
+      "condition": [
+       "not:past_badge_insect",
+       "not:w1_cas_called"
+      ],
+      "event": {
+       "lines": [
+        "Cheren: {player_name}. I just won the Insect Badge.",
+        "Burgh: Hey, you there! Are you a challenger? Sorry - Team Plasma's been seen at Prime Pier. Come with me!",
+        "Burgh hurried off toward Prime Pier."
+       ],
+       "flag": "w1_cas_called"
+      }
      },
      {
       "text": "Person on Gym Street 2",
@@ -1406796,8 +1406892,8 @@
      "ccccccccccc..........ccccccccccc",
      "ccccccccccc........c.ccccccccccc",
      "ccccccccccc........c.ccccccccccc",
-     "ccccccccccc........c.ccccccccccc",
-     "ccccccccccc........c.ccccccccccc",
+     "ccccccccccc...N....c.ccccccccccc",
+     "ccccccccccc....NN..c.ccccccccccc",
      "ccccccccccc........c.ccccccccccc",
      "ccccccccccc..........ccccccccccc",
      "ccccccccccc..........ccccccccccc",
@@ -1407937,6 +1408033,52 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Burgh on the pier",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Burgh: Team Plasma took a Pokemon from this girl! I won't let them get away with it!"
+       ]
+      },
+      "condition": [
+       "w1_cas_called",
+       "not:w1_cas_pier"
+      ],
+      "_look": "sheet:w1_c87.png"
+     },
+     {
+      "text": "Bianca",
+      "action": "EVENT",
+      "_look": "sheet:w1_c134.png",
+      "condition": [
+       "w1_cas_called",
+       "not:w1_cas_pier"
+      ],
+      "event": {
+       "lines": [
+        "Bianca: {player_name}! Team Plasma... they took my Munna! Two people in hoods just grabbed it and ran!",
+        "A Plasma Grunt runs back toward the pier - and bolts the moment she sees Burgh!",
+        "Burgh: There! After her! She's heading for the building across from my Gym!",
+        "Iris: I'll stay with Bianca. Go, go!"
+       ],
+       "flag": "w1_cas_pier"
+      }
+     },
+     {
+      "text": "Iris on the pier",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Iris: Hey! I'm Iris! Those Plasma people are so mean - taking Pokemon like that!"
+       ]
+      },
+      "condition": [
+       "w1_cas_called",
+       "not:w1_cas_pier"
+      ],
+      "_look": "sheet:w1_c92.png"
+     },
      {
       "text": "Person on Prime Pier 2",
       "action": "EVENT",
@@ -1410145,6 +1410287,640 @@
      }
     ],
     "title": "Bridge Gate"
+   },
+   "plasma_hideout": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c...c.....ccc.cccc",
+     "c...c.........cccc",
+     "cccccN.N.N....cccc",
+     "ccccc.NNN.....cccc",
+     "c.........ccc.cccc",
+     "c......N......cccc",
+     "c..c..........cccc",
+     "c.....N.NN....cccc",
+     "c..........c..cccc",
+     "c....c...c....cccc",
+     "ccccccvvvccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:gym_street"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "w1_ground/56.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_signs_in_picture": true,
+     "_objects": [
+      {
+       "k": "w1:56_77_0",
+       "at": [
+        2.5,
+        1.5
+       ],
+       "h": 1.5
+      },
+      {
+       "k": "w1:56_2_0",
+       "at": [
+        11.5,
+        2.5
+       ],
+       "h": 0.0
+      },
+      {
+       "k": "w1:56_35_0",
+       "at": [
+        4.5,
+        5.0
+       ],
+       "h": 1.0
+      },
+      {
+       "k": "w1:56_33_49152",
+       "at": [
+        11.5,
+        6.5
+       ],
+       "h": 0.0
+      },
+      {
+       "k": "w1:56_79_0",
+       "at": [
+        3.5,
+        8.5
+       ],
+       "h": 0.0
+      },
+      {
+       "k": "w1:56_74_0",
+       "at": [
+        11.5,
+        10.5
+       ],
+       "h": 0.0
+      },
+      {
+       "k": "w1:56_19_0",
+       "at": [
+        5.5,
+        11.5
+       ],
+       "h": 0.0
+      },
+      {
+       "k": "w1:56_19_0",
+       "at": [
+        9.5,
+        11.5
+       ],
+       "h": 0.0
+      }
+     ],
+     "_models": true,
+     "_cam": {
+      "picture": "w1_ground/56_cam.png",
+      "top": 137,
+      "base": 0.0,
+      "tops": "w1_ground/56_top",
+      "camera": 0,
+      "pitch": 53.22,
+      "lift_k": 0.7476,
+      "zoom": 1.0,
+      "lean_tile": 0.0675,
+      "lift": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.32,
+        0.32,
+        0.32,
+        0.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.65,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.66,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.66,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.66,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.66,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.66,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Team Plasma Grunt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: ..."
+       ]
+      },
+      "condition": [
+       "not:w1_cas_munna"
+      ],
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Team Plasma Grunt ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: I'm only following Lord Ghetsis's orders!"
+       ]
+      },
+      "condition": [
+       "not:w1_cas_munna"
+      ],
+      "_look": "sheet:w1_c98.png"
+     },
+     {
+      "text": "Team Plasma Grunt  ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: This Munna is going to be freed!"
+       ]
+      },
+      "condition": [
+       "not:w1_cas_munna"
+      ],
+      "_look": "sheet:w1_c99.png"
+     },
+     {
+      "text": "Sage Gorm",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gorm: Hmph. A Gym Leader and a child, in Team Plasma's way again."
+       ]
+      },
+      "condition": [
+       "not:w1_cas_munna"
+      ],
+      "_look": "sheet:w1_c188.png"
+     },
+     {
+      "text": "Ghetsis",
+      "action": "EVENT",
+      "condition": [
+       "w1_cas_trio",
+       "not:w1_cas_munna"
+      ],
+      "event": {
+       "lines": [
+        "Ghetsis: Welcome. I am Ghetsis of Team Plasma. Let me tell you a legend...",
+        "Ghetsis: Long ago, twin heroes built Unova with a single dragon. When the brothers quarreled over truth and ideals, the dragon split in two - and their war scarred the land.",
+        "Ghetsis: People who use Pokemon only for themselves... Pokemon must be liberated from them.",
+        "Burgh: Enough! Give back the girl's Munna. Here and now!",
+        "Ghetsis: ...Very well. We are not thieves. Return the Pokemon.",
+        "The Grunt hands back Bianca's Munna.",
+        "Ghetsis: We will meet again. Team Plasma - withdraw!",
+        "Team Plasma vanished in a puff of smoke!",
+        "Bianca: Munna! Oh, Munna... Thank you, everyone!"
+       ],
+       "flag": "w1_cas_munna"
+      },
+      "_look": "sheet:w1_c100.png"
+     },
+     {
+      "text": "Sage Bronius",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Bronius: Lord Ghetsis will speak. Be silent and listen."
+       ]
+      },
+      "condition": [
+       "not:w1_cas_munna"
+      ],
+      "_look": "sheet:w1_c191.png"
+     },
+     {
+      "text": "Smoke Ball on the floor",
+      "action": "EVENT",
+      "flag_condition": "not w1_cas_smoke_ball",
+      "event": {
+       "lines": [
+        "You found a Smoke Ball!"
+       ],
+       "gift_item": {
+        "SMOKE_BALL": 1
+       },
+       "flag": "w1_cas_smoke_ball"
+      },
+      "condition": [
+       "w1_cas_munna"
+      ]
+     },
+     {
+      "text": "Burgh",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Burgh: Thanks for your help. Now - I'll be waiting at my Gym! Let's have a real battle!"
+       ]
+      },
+      "condition": [
+       "w1_cas_trio"
+      ],
+      "_look": "sheet:w1_c87.png"
+     },
+     {
+      "text": "Iris",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Iris: You helped Bianca get her Munna back! Here, a thank-you!",
+        "{player_name} received a Yache Berry!"
+       ],
+       "gift_item": {
+        "YACHE_BERRY": 1
+       },
+       "flag": "w1_cas_yache",
+       "done": [
+        "Iris: Hehe! See you around!"
+       ]
+      },
+      "condition": [
+       "w1_cas_munna"
+      ],
+      "_look": "sheet:w1_c92.png"
+     },
+     {
+      "text": "Bianca",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Bianca: I'm so glad... Munna's safe. I'll get stronger, so this doesn't happen again!"
+       ]
+      },
+      "condition": [
+       "w1_cas_munna"
+      ],
+      "_look": "sheet:w1_c134.png"
+     }
+    ],
+    "title": "Building"
    },
    "gate_route4": {
     "theme": "room",
@@ -1413641,6 +1414417,7 @@
        "text": "Burgh",
        "action": "EVENT",
        "condition": [
+        "w1_cas_munna",
         "not:past_badge_insect"
        ],
        "event": {
@@ -1554418,7 +1555195,25 @@
     52
    ]
   ],
-  "stone_model": "b2:195_110_0"
+  "stone_model": "b2:195_110_0",
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:w1_cs_triad"
+    ],
+    "flag": "w1_cs_triad",
+    "cast": [],
+    "call": [
+     "Three figures in black appear out of nowhere - the Shadow Triad!",
+     "Shadow Triad: Lord N wishes to see you. Come.",
+     "...",
+     "N: In this cave, Team Plasma is waiting to test you. If you want to go on, you'll have to pass them.",
+     "N: ...I'll be waiting further in. Let's see what kind of dream you have.",
+     "N and the Shadow Triad vanished."
+    ]
+   }
+  ]
  },
  "PAST_CHARGESTONE_CAVE_B1F": {
   "art": [
@@ -1557915,7 +1558710,23 @@
     44
    ]
   ],
-  "stone_model": "b2:196_110_0"
+  "stone_model": "b2:196_110_0",
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "w1_cs_triad",
+     "not:w1_cs_triad_2"
+    ],
+    "flag": "w1_cs_triad_2",
+    "cast": [],
+    "call": [
+     "The Shadow Triad appears again!",
+     "Shadow Triad: Team Plasma is waiting for you down here. Lord N's orders: show them your strength.",
+     "The Shadow Triad vanished."
+    ]
+   }
+  ]
  },
  "PAST_CHARGESTONE_CAVE_B2F": {
   "art": [

@@ -1746,6 +1746,23 @@
    495
   ]
  },
+ "552": {
+  "b2_id": 552,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   17,
+   17
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   551,
+   551
+  ]
+ },
  "56": {
   "b2_id": 56,
   "class": "TRAINER",
