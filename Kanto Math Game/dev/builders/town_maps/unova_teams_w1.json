@@ -1684,6 +1684,84 @@
    499
   ]
  },
+ "520": {
+  "b2_id": 520,
+  "class": "THE_RICHES",
+  "levels": [
+   60
+  ],
+  "name": "The Riches Draco",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "the_riches.png",
+  "team": [
+   418
+  ]
+ },
+ "523": {
+  "b2_id": 523,
+  "class": "THE_RICHES",
+  "levels": [
+   64,
+   64,
+   64,
+   64,
+   64
+  ],
+  "name": "The Riches Trish",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "the_riches.png",
+  "team": [
+   461,
+   530,
+   631,
+   416,
+   230
+  ]
+ },
+ "524": {
+  "b2_id": 524,
+  "class": "THE_RICHES",
+  "levels": [
+   62,
+   62,
+   62
+  ],
+  "name": "The Riches Clairdonna",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "the_riches.png",
+  "team": [
+   436,
+   115,
+   623
+  ]
+ },
+ "525": {
+  "b2_id": 525,
+  "class": "THE_RICHES",
+  "levels": [
+   63,
+   63,
+   63,
+   63
+  ],
+  "name": "The Riches Zillion",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "the_riches.png",
+  "team": [
+   213,
+   463,
+   553,
+   186
+  ]
+ },
  "53": {
   "b2_id": 53,
   "class": "TRAINER",
@@ -1795,6 +1873,48 @@
    496
   ]
  },
+ "547": {
+  "b2_id": 547,
+  "class": "THE_RICHES",
+  "levels": [
+   61,
+   61
+  ],
+  "name": "The Riches Susan",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "the_riches.png",
+  "team": [
+   216,
+   428
+  ]
+ },
+ "548": {
+  "b2_id": 548,
+  "class": "THE_RICHES",
+  "levels": [
+   65,
+   65,
+   65,
+   65,
+   65,
+   65
+  ],
+  "name": "The Riches Miles",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "the_riches.png",
+  "team": [
+   232,
+   625,
+   171,
+   465,
+   628,
+   612
+  ]
+ },
  "55": {
   "b2_id": 55,
   "class": "TRAINER",
@@ -1845,6 +1965,69 @@
   "team": [
    498,
    509
+  ]
+ },
+ "567": {
+  "b2_id": 567,
+  "class": "TRAINER",
+  "levels": [
+   75,
+   75,
+   75,
+   75,
+   75,
+   77
+  ],
+  "movesets": {
+   "350": [
+    "HYDRO-PUMP",
+    "BLIZZARD",
+    "BULLDOZE",
+    "DRAGON-TAIL"
+   ],
+   "442": [
+    "SUCKER-PUNCH",
+    "SHADOW-BALL",
+    "WILL-O-WISP",
+    "DOUBLE-TEAM"
+   ],
+   "445": [
+    "DRAGON-RUSH",
+    "CRUNCH",
+    "EARTHQUAKE",
+    "STONE-EDGE"
+   ],
+   "448": [
+    "EXTREMESPEED",
+    "DRAGON-PULSE",
+    "CLOSE-COMBAT",
+    "AURA-SPHERE"
+   ],
+   "604": [
+    "CRUNCH",
+    "WILD-CHARGE",
+    "DRAGON-CLAW",
+    "FLAMETHROWER"
+   ],
+   "628": [
+    "BRAVE-BIRD",
+    "CRUSH-CLAW",
+    "SHADOW-CLAW",
+    "RETALIATE"
+   ]
+  },
+  "name": "Pokemon Trainer Cynthia",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   442,
+   604,
+   350,
+   628,
+   448,
+   445
   ]
  },
  "57": {

@@ -430,6 +430,15 @@ def _run_story_event(state, key, check, show):
             return
         story.money -= cost
         lines.append(f"{getattr(game, 'player_name', 'You')} paid ${cost}.")
+    if ev.get("sell_item"):  # (someone who buys one item off you, again and again: BW's shady man on Route 18 pays $10000 a
+        it = ev["sell_item"]   #  Rare Bone - {"item", "price", "none": lines when you have none}; 11-29, Unova)
+        item, price = it["item"], int(it["price"])
+        if story.inventory.get(item, 0) <= 0:
+            show(_resolve_lines(game, it.get("none") or ["You don't have one."]))
+            return
+        story.inventory[item] -= 1
+        story.money = getattr(story, "money", 0) + price
+        lines.append(f"You handed over the {forms.item_label(item).upper()} and received ${price}!")
     if ev.get("starter"):  # (one of the Poke Balls on Oak's table: the starter screen, then the rival's first battle)
         from src.states.menus import StarterSelectionState
         reg = ev["starter"]

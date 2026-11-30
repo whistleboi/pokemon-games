@@ -10830,7 +10830,7 @@ PAST_N = _past(_past_castle)
 # (368, Black 2's grid) and Lacunosa Town (406-411: Black 2's grid; as Black and White, its people are out by day and indoors
 # by night - the file's day / night flags as "time:night" conditions). Route 13, Undella and the bay are part 15b; Village
 # Bridge's house 260 (BW's moving-in story) and the room under the bridge 262 wait.
-OUTSIDE_W1.update({367: 365, 366: 255, 369: 255, 256: 255, 257: 255, 258: 255, 259: 255, 261: 255,
+OUTSIDE_W1.update({367: 365, 366: 255, 369: 255, 256: 255, 257: 255, 258: 255, 259: 255, 260: 255, 261: 255, 262: 255,
                    407: 406, 408: 406, 409: 406, 410: 406, 411: 406})
 DAY, NIGHT = ["not:time:night"], ["time:night"]
 
@@ -10880,6 +10880,19 @@ def _past_far_east():
         "house_4": room(259, {0: _say("Woman with a Soda Pop", "Soda Pop tastes even better when I drink it on the bridge."),
                               1: _say("Krokorok", "Buuuurp!"),
                               2: _say("Man by the window", "The uneven hills of Route 12 are great for training!")}, {}, (28, 27)),
+        "under": room(262, {}, {}, (77, 46)),   # (part 30: the room under the bridge - nobody in it in White's file)
+        "moving": room(260, {   # (part 30: BW's moving-in house - the man and his Patrat leave; after the Hall of Fame a couple
+            #  looks round (the file's flags 836 / 837))
+            0: _say("Man with his bags", "I will look for a new start! Patrat and I can do it together! Thank you, Village Bridge, "
+                    "for making us who we are... and farewell!", condition=["not:past_hall_of_fame"]),
+            1: _say("Patrat", "Patpat!", condition=["not:past_hall_of_fame"]),
+            2: _say("Patrat ", "Patpat!", condition=["not:past_hall_of_fame"]),
+            3: _say("Patrat  ", "Patpat!", condition=["not:past_hall_of_fame"]),
+            4: _say("Patrat   ", "Patpat!", condition=["not:past_hall_of_fame"]),
+            5: _say("Woman looking round", "Doesn't this house have great atmosphere? And it's on the bridge! We can move in "
+                    "right away?!", condition=["past_hall_of_fame"]),
+            6: _say("Man looking round", "Doesn't this room kind of smell like Patrat? ...I'd prefer a nice big villa in "
+                    "Undella Town!", condition=["past_hall_of_fame"])}, {}, (76, 27)),
         "rest": room(261, {0: {"text": "Woman in the rest house", "action": "EVENT", "event": {"heal": True, "lines": [
                                "Oh, your Pokemon look pretty tired. Don't be shy. Take a nice long rest!", "...",
                                "Both you and your Pokemon are healthy and energetic!"]}}}, {}, (83, 27)),
@@ -10894,7 +10907,7 @@ def _past_far_east():
                        {}, (93, 31), exits_extra={368: (">", "PAST_UNOVA_ROUTE_12")}),
     }
     for r, t in (("house_1", "House"), ("bakery", "Village Bridge Restaurant"), ("waders", "House"), ("house_4", "House"),
-                 ("rest", "Rest House"), ("gate_w", "Bridge Gate"), ("gate_e", "Bridge Gate")):
+                 ("moving", "House"), ("under", "Under the Bridge"), ("rest", "Rest House"), ("gate_w", "Bridge Gate"), ("gate_e", "Bridge Gate")):
         houses[r]["title"] = t
     vb = route(255, {
         0: sandwich("Woman by the restaurant", "I'd like a {0109} sandwich. That's my Pokemon's favorite!"),
@@ -10914,7 +10927,7 @@ def _past_far_east():
         11: _pball("Poke Ball by the river", "ULTRA_BALL", "vb_ultra_ball", "an Ultra Ball")},
         {}, exits={}, trainers={12: "School Kid Serena", 13: "Scientist Shannon"},
         hidden={"32,45": "LEFTOVERS", "83,13": "HP_UP", "85,8": "FULL_RESTORE"},
-        rooms=houses, inside={"14,27": "house_1", "21,27": "bakery", "28,27": "house_4", "68,27": "waders", "83,27": "rest",
+        rooms=houses, inside={"14,27": "house_1", "21,27": "bakery", "28,27": "house_4", "68,27": "waders", "76,27": "moving", "77,46": "under", "83,27": "rest",
                               "2,31": "gate_w", "93,31": "gate_e"},
         title="Village Bridge (two years ago)")
     _doors(vb, vb["inside"])
@@ -10989,7 +11002,7 @@ PAST_EA = _past(_past_far_east)
 # Town (412: White's own; the Center 413, the villas 415 and 416 - as Black and White, the holiday crowd is there in summer
 # only, "season:summer") and Undella Bay (240: White's own, Surf; its swimmers). The bay's beach on Route 13's east edge
 # (118-127, 111-127) has no way into White's bay on our grid: walled. Undella's 414 / 417 and Route 14 south: later.
-OUTSIDE_W1.update({371: 370, 373: 370, 372: 412, 413: 412, 415: 412, 416: 412})
+OUTSIDE_W1.update({371: 370, 373: 370, 372: 412, 413: 412, 414: 412, 415: 412, 416: 412, 417: 412})
 SUMMER = ["season:summer"]
 
 
@@ -11046,6 +11059,57 @@ def _past_south():
         "villa_e": room(416, {0: _say("Rich Boy", "We come here for vacation from faraway Hoenn during the summer!", condition=SUMMER),
                               1: _say("Lady", "Hoenn is a nice place. Do you know a Trainer named Steven? He's reeeally strong!",
                                       condition=SUMMER)}, {}, (32, 11)),
+        # (part 30: the Riches' villa 414 - after the Hall of Fame the family takes turns: Draco, Susan, Clairdonna,
+        #  Zillion, Trish, then Miles, the head of the family; White's own teams. BW lets one more in each day: here each
+        #  steps up once the one before is beaten)
+        "riches": room(414, {}, {}, (12, 11), extra_people=[
+            (x, 12, _story_battle(who, tid, "w1_riches_%d" % k, [hi], [won],
+                                  cond=["past_hall_of_fame"] + (["w1_riches_%d" % (k - 1)] if k else []), after=[after]))
+            for k, (x, who, tid, hi, won, after) in enumerate((
+                (8, "Draco", 520, "Draco: Welcome to the Riches' villa! I'm bored stiff - battle me!",
+                 "Draco: You're awesome! Come back - my family will want a turn!", "Draco: Hey, you're back! My family's waiting."),
+                (10, "Susan", 547, "Susan: How are you? First my little brother, now me. Shall we?",
+                 "Susan: None of the Riches is a match for you... I admire your strength!", "Susan: Please come again."),
+                (12, "Clairdonna", 524, "Clairdonna: Hoho! Welcome! A battle with the young Trainer at last!",
+                 "Clairdonna: Hoho! Pokemon battles with the whole family - what fun!", "Clairdonna: Hoho! Do visit again."),
+                (14, "Zillion", 525, "Zillion: My grandchildren are itching for more battles. My turn!",
+                 "Zillion: Children today are so strong!", "Zillion: Undella is such a relaxing place."),
+                (16, "Trish", 523, "Trish: Today, for sure, I'll show you the real strength of the Riches!",
+                 "Trish: A complete defeat... The Riches wish you every success.", "Trish: Please battle with me again sometime."),
+                (18, "Miles", 548, "Miles: You came! You've beaten my family - now face the head of the Riches!",
+                 "Miles: Sigh... It's still too early to call myself the head of the family.",
+                 "Miles: The Riches have no more challengers for you. Well fought!")))]),
+        # (Caitlin's villa 417: Cynthia after the Hall of Fame - a battle, then once a day in spring, as BW; Caitlin's at home;
+        #  the female Gym Leaders visit in summer, Shauntal in spring - talk only)
+        "caitlin": room(417, {
+            0: [{"text": "Cynthia", "action": "EVENT", "_look": "sheet:w1_c215.png",
+                 "condition": ["past_hall_of_fame", "not:w1_cynthia_beaten"], "event": {
+                     "lines": ["Cynthia: So you're the Trainer who stopped Team Plasma. I'm Cynthia, Champion of Sinnoh.",
+                               "Cynthia: I'd like to see your strength for myself. Shall we?"],
+                     "battle": _w1(567, name="Cynthia", sprite="cynthia.png",
+                                   dialogue={"player_won": ["Cynthia: Wonderful! You and your Pokemon are truly in tune.",
+                                                            "Cynthia: In spring I'm here every day. Come and battle again!"]}),
+                     "flag": "w1_cynthia_beaten"}},
+                {"text": "Cynthia ", "action": "EVENT", "_look": "sheet:w1_c215.png",
+                 "condition": ["w1_cynthia_beaten", "season:spring"], "event": {
+                     "lines": ["Cynthia: Spring by the sea... Shall we battle today too?"], "daily": True, "flag": "w1_cynthia_today",
+                     "battle": _w1(567, name="Cynthia", sprite="cynthia.png",
+                                   dialogue={"player_won": ["Cynthia: Thank you. Let's battle again tomorrow."]}),
+                     "done": ["Cynthia: That was a wonderful battle. Let's do it again tomorrow."]}},
+                _say("Cynthia  ", "Cynthia: Once every few years, the Champions of each region gather to see who's strongest. "
+                     "An interesting idea, don't you agree?", condition=["w1_cynthia_beaten", "not:season:spring"],
+                     _look="sheet:w1_c215.png")],
+            1: _say("Caitlin", "Caitlin: This is my villa. I let Cynthia use it. No matter how hard I try, I cannot defeat her... "
+                    "but now I can reflect on how to improve.", condition=["past_hall_of_fame"]),
+            2: _say("Shauntal", "Shauntal: A Champion from another region, at the seaside... What a scene for a story!",
+                    condition=["past_hall_of_fame", "season:spring"]),
+            3: _say("Iris", "Iris: Cynthia's so cool! I want to be a Champion like her someday!",
+                    condition=["past_hall_of_fame", "season:summer"]),
+            4: _say("Skyla", "Skyla: The sea breeze here is perfect! I could fly all day.", condition=["past_hall_of_fame", "season:summer"]),
+            5: _say("Elesa", "Elesa: A summer villa by the sea... and Cynthia. How dazzling!",
+                    condition=["past_hall_of_fame", "season:summer"]),
+            6: _say("Lenora", "Lenora: I came to talk fossils with Cynthia. She knows so much about ancient myths!",
+                    condition=["past_hall_of_fame", "season:summer"])}, {}, (40, 11)),
     }
     und = town(412, {
         3: _say("Ace Trainer on the beach", "Ah, Cynthia... Why are you so Cynthia...?", condition=SUMMER),
@@ -11056,10 +11120,11 @@ def _past_south():
         6: _say("Girl on the beach", "Yaaaay! Yaaay! Undella Town!!", condition=SUMMER),
         7: _pball("Poke Ball on the cliff", "BIG_NUGGET", "und_big_nugget", "a Big Nugget")},
         {}, {372: ("gate", "gate", "PAST_UNOVA_ROUTE_13"), 413: ("center", "center"), 415: ("house", "villa_w"),
-             416: ("house", "villa_e")},
+             416: ("house", "villa_e"), 414: ("house", "riches"), 417: ("house", "caitlin")},
         rooms, edges={">": ("PAST_UNDELLA_BAY", [(63, y) for y in range(16, 25)])}, title="Undella Town (two years ago)")
     und["edge_to"] = {"63,%d" % y: [1, min(y + 32, 55)] for y in range(16, 25)}
-    for r, t in (("center", "Pokémon Center"), ("villa_w", "Villa"), ("villa_e", "Villa")):
+    for r, t in (("center", "Pokémon Center"), ("villa_w", "Villa"), ("villa_e", "Villa"), ("riches", "The Riches' Villa"),
+                 ("caitlin", "Caitlin's Villa")):
         und["rooms"][r]["title"] = t
     out["und"] = und
 
@@ -11360,6 +11425,9 @@ PAST_LL = _past(_past_lostlorn)
 OUTSIDE_W1.update({388: 387, 239: 238})
 
 
+_W1_CURRENTS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "unova_w1_currents.json"), encoding="utf-8"))
+
+
 def _past_isles():
     out = {}
     W1 = GEO["423"]["rows"]
@@ -11388,12 +11456,22 @@ def _past_isles():
     r17["edge_to"] = {**{"%d,31" % x: [x - 32, 30] for x in toP2_n}, **{"0,%d" % y: [62, y] for y in to18},
                       **{"32,%d" % y: [1, y] for y in toP2_e}}
     r17["split"] = True   # (the sea: Surf)
+    # (part 30: BW's currents, from White's own walk data - kanto_handoff/unova_map_tools/w1_currents.py writes them:
+    # 0x94 east "]", 0x95 west "[", 0x96 north "{", 0x97 south "}")
+    for _k, _c in _W1_CURRENTS.get("423", {}).items():
+        _x, _y = (int(v) for v in _k.split(","))
+        if r17["art"][_y][_x] == ".":
+            _put_char(r17, _x, _y, _c)
     out["r17"] = r17
     house = room(388, {0: {"text": "Pokemon Ranger", "action": "EVENT", "condition": ["not:w1_r18_egg"], "event": {
                            "lines": ["Pokemon Eggs hatch when you carry them with you. Being around healthy Pokemon helps them grow!",
                                      "The sparkle in your eyes... I feel your kindness toward Pokemon! I will entrust the Egg I "
                                      "found to you.", "You received a Pokemon Egg!"],
                            "gift_egg": 636, "flag": "w1_r18_egg"}},
+                       1: {"text": "Shady man", "action": "EVENT", "event": {   # (part 30: BW's Rare Bone buyer - White's n1)
+                           "lines": ["Heh heh... A Rare Bone, is it? I'll take it off your hands. $10000 - no questions asked."],
+                           "sell_item": {"item": "RARE_BONE", "price": 10000, "none": [
+                               "Psst... If you ever find a Rare Bone, bring it to me. I pay $10000 for each one."]}}},
                        2: {"text": "Woman in the house", "action": "EVENT", "event": {"heal": True, "lines": [
                            "Wait! Wait! Aren't your Pokemon a bit tired? Here, don't be shy! Let them rest!", "...",
                            "Your Pokemon are so energetic!"]}}}, {}, (28, 33))
@@ -11403,7 +11481,19 @@ def _past_isles():
         8: _pball("Poke Ball past the boulder", "DRAGON_SCALE", "r18_dragon_scale", "a Dragon Scale"),
         # (10, the Max Elixir at (34, 57): the pocket BW drops you into after its boulder - not on our walk grid: left out)
         11: _pball("Poke Ball in the west grass", "HM_WATERFALL", "r18_hm_waterfall", "HM05 Waterfall"),
-        12: _pball("Poke Ball on the east shore", "HEART_SCALE", "r18_heart_scale", "a Heart Scale")},
+        12: _pball("Poke Ball on the east shore", "HEART_SCALE", "r18_heart_scale", "a Heart Scale"),
+        9: _gift("Rood", [   # (part 30: BW's Sage Rood, hiding here after Ghetsis falls - White's n9, text 419)
+            "Rood: It smells of the sea here. This place has the same ocean smell as where I was born...",
+            "Rood: Ghetsis wandered the lands of this world, collecting knowledge of all kinds while searching for "
+            "like-minded people. From the moment we met, he understood what I desired.",
+            "Rood: My lord N is a kind and excellent person who understands the hearts of Pokemon. But perhaps his "
+            "ability to understand the hearts of people... was the price.",
+            "Rood: Even that was part of the perfection of Ghetsis's plan. I cannot separate his truths from his lies.",
+            "Rood: See this? I received it from Ghetsis, but I no longer need it. I hope you can put it to good use.",
+            "{player_name} received TM275 Double Team!"], "TM275", "w1_rood_tm",
+            ["Rood: Someday, if my lord N comes to understand the feelings of people as well as Pokemon, I would like us "
+             "to gather again. More than anything, I want to see N confront Ghetsis."],
+            condition=["past_hall_of_fame"])},
         {}, exits={">": ("PAST_UNOVA_ROUTE_17", [(63, y) for y in to18])},
         trainers={2: "Backpacker Sam", 3: "Battle Girl Hillary", 4: "Veteran Ray", 5: "Hiker Jeremiah", 6: "Backpacker Kumiko"},
         hidden={"34,39": "CALCIUM", "43,21": "BIG_PEARL", "44,25": "PEARL"},

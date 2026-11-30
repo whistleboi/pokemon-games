@@ -1730237,7 +1730237,7 @@
    "cccc....cccccccc...cccc...ccccc....oooooooooooccoooooooooo.......cccccc..ccccc..cccccccc....cccc",
    "cccc....cccccccc...cccc...ccccc....ooooooooooccccooooooooo.......cccccc..ccccc..cccccccc....cccc",
    "cccc....cccccccc...cccc...cccccc...ooooooooooccccooooooooo......ccccccc..ccccc..cccccccc.ccccccc",
-   "cccc....ccc...D......D......D..ccc.ooooooooccccccccooooooo.....cccc.D..............D..cc....cccc",
+   "cccc....ccc...D......D......D..ccc.ooooooooccccccccooooooo.....cccc.D.......D......D..cc....cccc",
    "cccc....ccc...........................................................................cc....cccc",
    "ccc..........................................................................................ccc",
    "ccc...............................N..........................N...............................ccc",
@@ -1730256,7 +1730256,7 @@
    "cccc..\"...\"\"\"\"\"\"\"\".\"\"\"\"\"\".c.....N.ooooooooo.N....ooooooooooooo......c..cc.........cc...c....cccc",
    "cccc.\"\"..\"\"\"\".....\"\".\"\"\"\"\"......c.ooooooooo..cooocoooooooooooo......c..................c....cccc",
    "cccc..\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"c.....c.oooooooocoocoooooooooooooooo......c..................c....cccc",
-   "cccc\"\"\".\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"c...cococooooooooooooooooooooooooooo......c........c.........c....cccc",
+   "cccc\"\"\".\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"c...cococooooooooooooooooooooooooooo......c........D.........c....cccc",
    "cccc\"\".\"\".\"\"\"..X\"\"..\".\"\"\"\"c...oooooooooooooooooooooooooooooooo.N....c........c.........c....cccc",
    "cccc\"\"\"..\"..\".\"\".\"\"\"\".\"\"\"\"....oooooooooooooooooooooooooooooooo......c........c.........c....cccc",
    "cccc.\".\".\"\"..\"\"\".\"\"\"\".\"\"......ooooooooooooooooooooooooooooooocc.....c........c.........c....cccc",
@@ -1738540,6 +1738540,564 @@
     ],
     "title": "House"
    },
+   "under": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "ccccccccccc",
+     "ccccccccccc",
+     "cc......ccc",
+     "cccc....ccc",
+     "ccccvvvcccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:77,46"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "w1_ground/262.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_signs_in_picture": true,
+     "_objects": [
+      {
+       "k": "w1:262_92_0",
+       "at": [
+        6.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:262_17_0",
+       "at": [
+        8.0,
+        3.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:262_18_49152",
+       "at": [
+        8.5,
+        4.5
+       ],
+       "h": 0.1
+      }
+     ],
+     "_models": true,
+     "_cam": {
+      "picture": "w1_ground/262_cam.png",
+      "top": 59,
+      "base": -0.1,
+      "tops": "w1_ground/262_top",
+      "camera": 0,
+      "pitch": 53.22,
+      "lift_k": 0.7476,
+      "zoom": 1.0,
+      "lean_tile": 0.0675,
+      "lift": [
+       [
+        -0.01,
+        2.32,
+        2.32,
+        2.32,
+        -0.01,
+        -0.01,
+        2.32,
+        2.32,
+        2.32,
+        0.0,
+        0.0
+       ],
+       [
+        2.32,
+        2.12,
+        2.12,
+        2.08,
+        2.32,
+        2.32,
+        2.18,
+        2.18,
+        2.18,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        0.45,
+        0.45,
+        0.45,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        0.57,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        0.45,
+        0.45,
+        0.45,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        -0.42,
+        -0.42,
+        -0.42,
+        -0.42,
+        -0.42,
+        -0.42,
+        -0.42,
+        -0.42,
+        2.32,
+        0.0
+       ],
+       [
+        2.32,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.32,
+        0.0
+       ]
+      ]
+     },
+     "_shadows": true
+    },
+    "people": [],
+    "title": "Under the Bridge"
+   },
+   "moving": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "ccccccc.cccccc",
+     "ccN..N......cc",
+     "cc.c.....N..cc",
+     "c..mN.N..N..cc",
+     "cc.c..N.....cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cccccvvvcccccc"
+    ],
+    "exits": {
+     "v": "OUT:76,27"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "w1_ground/260.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_signs_in_picture": true,
+     "_objects": [
+      {
+       "k": "w1:260_25_0",
+       "at": [
+        2.5,
+        1.5
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:260_18_0",
+       "at": [
+        3.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_11_0",
+       "at": [
+        5.0,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_14_0",
+       "at": [
+        6.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_2_0",
+       "at": [
+        9.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_15_0",
+       "at": [
+        11.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_17_16384",
+       "at": [
+        2.0,
+        3.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_20_0",
+       "at": [
+        1.5,
+        4.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_33_0",
+       "at": [
+        3.5,
+        5.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_25_49152",
+       "at": [
+        12.0,
+        6.0
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:260_11_16384",
+       "at": [
+        1.5,
+        7.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:260_19_0",
+       "at": [
+        1.5,
+        8.5
+       ],
+       "h": 0.1
+      }
+     ],
+     "_models": true,
+     "_cam": {
+      "picture": "w1_ground/260_cam.png",
+      "top": 66,
+      "base": -0.1,
+      "tops": "w1_ground/260_top",
+      "camera": 0,
+      "pitch": 53.22,
+      "lift_k": 0.7476,
+      "zoom": 1.0,
+      "lean_tile": 0.0675,
+      "lift": [
+       [
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Patrat ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Patpat!"
+       ]
+      },
+      "condition": [
+       "not:past_hall_of_fame"
+      ],
+      "_look": "sheet:w1_c128.png"
+     },
+     {
+      "text": "Patrat  ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Patpat!"
+       ]
+      },
+      "condition": [
+       "not:past_hall_of_fame"
+      ],
+      "_look": "sheet:w1_c128.png"
+     },
+     {
+      "text": "Patrat   ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Patpat!"
+       ]
+      },
+      "condition": [
+       "not:past_hall_of_fame"
+      ],
+      "_look": "sheet:w1_c128.png"
+     },
+     {
+      "text": "Patrat",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Patpat!"
+       ]
+      },
+      "condition": [
+       "not:past_hall_of_fame"
+      ],
+      "_look": "sheet:w1_c128.png"
+     },
+     {
+      "text": "Woman looking round",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Doesn't this house have great atmosphere? And it's on the bridge! We can move in right away?!"
+       ]
+      },
+      "condition": [
+       "past_hall_of_fame"
+      ],
+      "_look": "sheet:w1_c162.png"
+     },
+     {
+      "text": "Man looking round",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Doesn't this room kind of smell like Patrat? ...I'd prefer a nice big villa in Undella Town!"
+       ]
+      },
+      "condition": [
+       "past_hall_of_fame"
+      ],
+      "_look": "sheet:w1_c163.png"
+     },
+     {
+      "text": "Man with his bags",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I will look for a new start! Patrat and I can do it together! Thank you, Village Bridge, for making us who we are... and farewell!"
+       ]
+      },
+      "condition": [
+       "not:past_hall_of_fame"
+      ],
+      "_look": "sheet:w1_c22.png"
+     }
+    ],
+    "title": "House"
+   },
    "rest": {
     "theme": "room",
     "art": [
@@ -1739465,6 +1740023,8 @@
    "21,27": "bakery",
    "28,27": "house_4",
    "68,27": "waders",
+   "76,27": "moving",
+   "77,46": "under",
    "83,27": "rest",
    "2,31": "gate_w",
    "93,31": "gate_e"
@@ -1764049,7 +1764609,7 @@
    "cccccccccccccccccccc.ccccccc..ccccc...cccccccccc...ccccccccccccc",
    "cccccccccccccccccccc..cccccc..ccccc...ccccccccc.....cccccccccccc",
    "cccccccccccccccccccc..cccccc..ccccc...ccccccccc.....cccccccccccc",
-   "ccccccccccccccccccc...ccBDBc..cCDCc...ccccccccc.....c.cEDEc.cccc",
+   "cccccccccccBDBccccc...ccCDCc..cEDEc...cFDFccccc.....c.cGDGc.cccc",
    "ccccccccccc..cccccc.c.cN....................................cccc",
    "cc..........................................................cccc",
    "cc..........................................................cccc",
@@ -1764080,7 +1764640,9 @@
    "A": "gate",
    "B": "house",
    "C": "house",
-   "E": "center"
+   "E": "house",
+   "F": "house",
+   "G": "center"
   },
   "roofs": {
    "_picture": {
@@ -1768058,12 +1768620,2515 @@
      }
     ],
     "title": "Villa"
+   },
+   "riches": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cc.ccccccc.ccc.cccccc..ccccccccc",
+     "cc.........ccc.........cc......c",
+     "cc..cc.cc..ccc.........cc..ccccc",
+     "cc..cc.cc..ccc.........c...ccccc",
+     "cc.........ccc...ccc...c...ccccc",
+     "cc..cc.cc..ccc...ccc...........c",
+     "cc..cc.cc..ccc...ccc...........c",
+     "cc.........ccc...ccc....ccccc..c",
+     "cc..cc.cc..ccc...ccc....ccccc..c",
+     "cc..cc.cc...............cc.....c",
+     "cc......N.N.N.N.N.N.....cc.cc..c",
+     "cc..cc.cc......................c",
+     "cc..cc.cc.....................cc",
+     "ccccccccccccccccc...cccccccccccc",
+     "cccccccccccccccc.....ccccccccccc",
+     "cccccccccccccccc.....ccccccccccc",
+     "cccccccccccccccccvvvcccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:12,11"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "w1_ground/414.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_signs_in_picture": true,
+     "_objects": [
+      {
+       "k": "w1:414_79_0",
+       "at": [
+        3.5,
+        2.5
+       ],
+       "h": -2.02
+      },
+      {
+       "k": "w1:414_79_0",
+       "at": [
+        9.5,
+        2.5
+       ],
+       "h": -2.02
+      },
+      {
+       "k": "w1:414_20_0",
+       "at": [
+        15.5,
+        2.5
+       ],
+       "h": -0.02
+      },
+      {
+       "k": "w1:414_12_0",
+       "at": [
+        17.0,
+        2.5
+       ],
+       "h": -0.02
+      },
+      {
+       "k": "w1:414_11_0",
+       "at": [
+        19.0,
+        2.5
+       ],
+       "h": -0.02
+      },
+      {
+       "k": "w1:414_18_0",
+       "at": [
+        20.5,
+        2.5
+       ],
+       "h": -0.02
+      },
+      {
+       "k": "w1:414_2_0",
+       "at": [
+        27.5,
+        2.0
+       ],
+       "h": 1.1
+      },
+      {
+       "k": "w1:414_35_0",
+       "at": [
+        29.5,
+        2.0
+       ],
+       "h": 1.1
+      },
+      {
+       "k": "w1:414_19_0",
+       "at": [
+        24.5,
+        3.5
+       ],
+       "h": -0.02
+      },
+      {
+       "k": "w1:414_20_0",
+       "at": [
+        24.5,
+        4.5
+       ],
+       "h": -0.02
+      },
+      {
+       "k": "w1:414_19_0",
+       "at": [
+        30.5,
+        14.5
+       ],
+       "h": -2.02
+      },
+      {
+       "k": "w1:414_19_0",
+       "at": [
+        16.5,
+        15.5
+       ],
+       "h": -0.02
+      },
+      {
+       "k": "w1:414_19_0",
+       "at": [
+        20.5,
+        15.5
+       ],
+       "h": -0.02
+      }
+     ],
+     "_models": true,
+     "_cam": {
+      "picture": "w1_ground/414_cam.png",
+      "top": 68,
+      "base": -0.1,
+      "tops": "w1_ground/414_top",
+      "camera": 0,
+      "pitch": 53.22,
+      "lift_k": 0.7476,
+      "zoom": 1.0,
+      "lean_tile": 0.0675,
+      "lift": [
+       [
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56,
+        4.56
+       ],
+       [
+        4.56,
+        -1.51,
+        -1.51,
+        -1.51,
+        1.81,
+        1.81,
+        1.81,
+        1.81,
+        1.81,
+        -1.51,
+        -1.51,
+        1.81,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        4.56,
+        0.82,
+        0.82,
+        0.82,
+        0.82,
+        0.82,
+        0.82,
+        0.82,
+        4.56
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        1.81,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        4.56,
+        0.82,
+        0.82,
+        0.82,
+        0.82,
+        0.82,
+        0.82,
+        0.82,
+        4.56
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        1.81,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        4.56
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.02,
+        -1.02,
+        -1.51,
+        -1.02,
+        -1.02,
+        -1.51,
+        -1.51,
+        1.81,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.42,
+        0.49,
+        0.49,
+        0.66,
+        4.56
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.49,
+        0.49,
+        0.49,
+        0.66,
+        4.56
+       ],
+       [
+        4.56,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        1.81,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.49,
+        0.59,
+        0.49,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.42,
+        0.49,
+        0.49,
+        0.66,
+        4.56
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.02,
+        -1.02,
+        -1.51,
+        -1.02,
+        -1.02,
+        -1.51,
+        -1.51,
+        1.81,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.49,
+        0.59,
+        0.49,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        4.56
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        1.81,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.49,
+        0.59,
+        0.49,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        4.56
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        1.81,
+        4.56,
+        4.56,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.49,
+        0.59,
+        0.49,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.44,
+        -0.44,
+        4.56
+       ],
+       [
+        4.56,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.02,
+        -1.02,
+        -1.51,
+        -1.02,
+        -1.02,
+        -1.51,
+        -1.51,
+        -1.3,
+        -0.37,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.49,
+        0.59,
+        0.49,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.76,
+        -0.76,
+        -0.76,
+        -0.76,
+        -1.24,
+        -1.24,
+        4.58
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.11,
+        -0.37,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.76,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        4.58
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.11,
+        -0.37,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.76,
+        -1.51,
+        -0.96,
+        -0.96,
+        -1.51,
+        -1.51,
+        4.58
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.02,
+        -1.02,
+        -1.51,
+        -1.02,
+        -1.02,
+        -1.51,
+        -1.51,
+        -1.11,
+        -0.37,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.44,
+        -1.24,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        4.57
+       ],
+       [
+        4.56,
+        1.81,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.11,
+        -0.37,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.44,
+        -1.24,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        -1.51,
+        4.56
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        -0.01,
+        0.07,
+        -0.01,
+        -0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        0.07,
+        -0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Draco",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:495",
+        "past_hall_of_fame",
+        "not:w1_riches_0"
+       ],
+       "event": {
+        "lines": [
+         "Draco: Welcome to the Riches' villa! I'm bored stiff - battle me!"
+        ],
+        "flag": "w1_riches_0",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          60
+         ],
+         "name": "Draco",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "draco.png",
+         "team": [
+          418
+         ],
+         "dialogue": {
+          "player_won": [
+           "Draco: You're awesome! Come back - my family will want a turn!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Draco",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:498",
+        "past_hall_of_fame",
+        "not:w1_riches_0"
+       ],
+       "event": {
+        "lines": [
+         "Draco: Welcome to the Riches' villa! I'm bored stiff - battle me!"
+        ],
+        "flag": "w1_riches_0",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          60
+         ],
+         "name": "Draco",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "draco.png",
+         "team": [
+          418
+         ],
+         "dialogue": {
+          "player_won": [
+           "Draco: You're awesome! Come back - my family will want a turn!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Draco",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "not:w1_riches_0"
+       ],
+       "event": {
+        "lines": [
+         "Draco: Welcome to the Riches' villa! I'm bored stiff - battle me!"
+        ],
+        "flag": "w1_riches_0",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          60
+         ],
+         "name": "Draco",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "draco.png",
+         "team": [
+          418
+         ],
+         "dialogue": {
+          "player_won": [
+           "Draco: You're awesome! Come back - my family will want a turn!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Draco",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "not:w1_riches_0"
+       ],
+       "event": {
+        "lines": [
+         "Draco: Welcome to the Riches' villa! I'm bored stiff - battle me!"
+        ],
+        "flag": "w1_riches_0",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          60
+         ],
+         "name": "Draco",
+         "rewards": {
+          "balls": 2
+         },
+         "sprite": "draco.png",
+         "team": [
+          418
+         ],
+         "dialogue": {
+          "player_won": [
+           "Draco: You're awesome! Come back - my family will want a turn!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Draco ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Draco: Hey, you're back! My family's waiting."
+        ]
+       },
+       "condition": [
+        "w1_riches_0"
+       ],
+       "_look": null
+      }
+     ],
+     [
+      {
+       "text": "Susan",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:495",
+        "past_hall_of_fame",
+        "w1_riches_0",
+        "not:w1_riches_1"
+       ],
+       "event": {
+        "lines": [
+         "Susan: How are you? First my little brother, now me. Shall we?"
+        ],
+        "flag": "w1_riches_1",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          61,
+          61
+         ],
+         "name": "Susan",
+         "rewards": {
+          "balls": 3
+         },
+         "sprite": "susan.png",
+         "team": [
+          216,
+          428
+         ],
+         "dialogue": {
+          "player_won": [
+           "Susan: None of the Riches is a match for you... I admire your strength!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Susan",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:498",
+        "past_hall_of_fame",
+        "w1_riches_0",
+        "not:w1_riches_1"
+       ],
+       "event": {
+        "lines": [
+         "Susan: How are you? First my little brother, now me. Shall we?"
+        ],
+        "flag": "w1_riches_1",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          61,
+          61
+         ],
+         "name": "Susan",
+         "rewards": {
+          "balls": 3
+         },
+         "sprite": "susan.png",
+         "team": [
+          216,
+          428
+         ],
+         "dialogue": {
+          "player_won": [
+           "Susan: None of the Riches is a match for you... I admire your strength!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Susan",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_0",
+        "not:w1_riches_1"
+       ],
+       "event": {
+        "lines": [
+         "Susan: How are you? First my little brother, now me. Shall we?"
+        ],
+        "flag": "w1_riches_1",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          61,
+          61
+         ],
+         "name": "Susan",
+         "rewards": {
+          "balls": 3
+         },
+         "sprite": "susan.png",
+         "team": [
+          216,
+          428
+         ],
+         "dialogue": {
+          "player_won": [
+           "Susan: None of the Riches is a match for you... I admire your strength!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Susan",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_0",
+        "not:w1_riches_1"
+       ],
+       "event": {
+        "lines": [
+         "Susan: How are you? First my little brother, now me. Shall we?"
+        ],
+        "flag": "w1_riches_1",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          61,
+          61
+         ],
+         "name": "Susan",
+         "rewards": {
+          "balls": 3
+         },
+         "sprite": "susan.png",
+         "team": [
+          216,
+          428
+         ],
+         "dialogue": {
+          "player_won": [
+           "Susan: None of the Riches is a match for you... I admire your strength!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Susan ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Susan: Please come again."
+        ]
+       },
+       "condition": [
+        "w1_riches_1"
+       ],
+       "_look": null
+      }
+     ],
+     [
+      {
+       "text": "Clairdonna",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:495",
+        "past_hall_of_fame",
+        "w1_riches_1",
+        "not:w1_riches_2"
+       ],
+       "event": {
+        "lines": [
+         "Clairdonna: Hoho! Welcome! A battle with the young Trainer at last!"
+        ],
+        "flag": "w1_riches_2",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          62,
+          62,
+          62
+         ],
+         "name": "Clairdonna",
+         "rewards": {
+          "balls": 4
+         },
+         "sprite": "clairdonna.png",
+         "team": [
+          436,
+          115,
+          623
+         ],
+         "dialogue": {
+          "player_won": [
+           "Clairdonna: Hoho! Pokemon battles with the whole family - what fun!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Clairdonna",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:498",
+        "past_hall_of_fame",
+        "w1_riches_1",
+        "not:w1_riches_2"
+       ],
+       "event": {
+        "lines": [
+         "Clairdonna: Hoho! Welcome! A battle with the young Trainer at last!"
+        ],
+        "flag": "w1_riches_2",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          62,
+          62,
+          62
+         ],
+         "name": "Clairdonna",
+         "rewards": {
+          "balls": 4
+         },
+         "sprite": "clairdonna.png",
+         "team": [
+          436,
+          115,
+          623
+         ],
+         "dialogue": {
+          "player_won": [
+           "Clairdonna: Hoho! Pokemon battles with the whole family - what fun!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Clairdonna",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_1",
+        "not:w1_riches_2"
+       ],
+       "event": {
+        "lines": [
+         "Clairdonna: Hoho! Welcome! A battle with the young Trainer at last!"
+        ],
+        "flag": "w1_riches_2",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          62,
+          62,
+          62
+         ],
+         "name": "Clairdonna",
+         "rewards": {
+          "balls": 4
+         },
+         "sprite": "clairdonna.png",
+         "team": [
+          436,
+          115,
+          623
+         ],
+         "dialogue": {
+          "player_won": [
+           "Clairdonna: Hoho! Pokemon battles with the whole family - what fun!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Clairdonna",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_1",
+        "not:w1_riches_2"
+       ],
+       "event": {
+        "lines": [
+         "Clairdonna: Hoho! Welcome! A battle with the young Trainer at last!"
+        ],
+        "flag": "w1_riches_2",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          62,
+          62,
+          62
+         ],
+         "name": "Clairdonna",
+         "rewards": {
+          "balls": 4
+         },
+         "sprite": "clairdonna.png",
+         "team": [
+          436,
+          115,
+          623
+         ],
+         "dialogue": {
+          "player_won": [
+           "Clairdonna: Hoho! Pokemon battles with the whole family - what fun!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Clairdonna ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Clairdonna: Hoho! Do visit again."
+        ]
+       },
+       "condition": [
+        "w1_riches_2"
+       ],
+       "_look": null
+      }
+     ],
+     [
+      {
+       "text": "Zillion",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:495",
+        "past_hall_of_fame",
+        "w1_riches_2",
+        "not:w1_riches_3"
+       ],
+       "event": {
+        "lines": [
+         "Zillion: My grandchildren are itching for more battles. My turn!"
+        ],
+        "flag": "w1_riches_3",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          63,
+          63,
+          63,
+          63
+         ],
+         "name": "Zillion",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "zillion.png",
+         "team": [
+          213,
+          463,
+          553,
+          186
+         ],
+         "dialogue": {
+          "player_won": [
+           "Zillion: Children today are so strong!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Zillion",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:498",
+        "past_hall_of_fame",
+        "w1_riches_2",
+        "not:w1_riches_3"
+       ],
+       "event": {
+        "lines": [
+         "Zillion: My grandchildren are itching for more battles. My turn!"
+        ],
+        "flag": "w1_riches_3",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          63,
+          63,
+          63,
+          63
+         ],
+         "name": "Zillion",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "zillion.png",
+         "team": [
+          213,
+          463,
+          553,
+          186
+         ],
+         "dialogue": {
+          "player_won": [
+           "Zillion: Children today are so strong!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Zillion",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_2",
+        "not:w1_riches_3"
+       ],
+       "event": {
+        "lines": [
+         "Zillion: My grandchildren are itching for more battles. My turn!"
+        ],
+        "flag": "w1_riches_3",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          63,
+          63,
+          63,
+          63
+         ],
+         "name": "Zillion",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "zillion.png",
+         "team": [
+          213,
+          463,
+          553,
+          186
+         ],
+         "dialogue": {
+          "player_won": [
+           "Zillion: Children today are so strong!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Zillion",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_2",
+        "not:w1_riches_3"
+       ],
+       "event": {
+        "lines": [
+         "Zillion: My grandchildren are itching for more battles. My turn!"
+        ],
+        "flag": "w1_riches_3",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          63,
+          63,
+          63,
+          63
+         ],
+         "name": "Zillion",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "zillion.png",
+         "team": [
+          213,
+          463,
+          553,
+          186
+         ],
+         "dialogue": {
+          "player_won": [
+           "Zillion: Children today are so strong!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Zillion ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Zillion: Undella is such a relaxing place."
+        ]
+       },
+       "condition": [
+        "w1_riches_3"
+       ],
+       "_look": null
+      }
+     ],
+     [
+      {
+       "text": "Trish",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:495",
+        "past_hall_of_fame",
+        "w1_riches_3",
+        "not:w1_riches_4"
+       ],
+       "event": {
+        "lines": [
+         "Trish: Today, for sure, I'll show you the real strength of the Riches!"
+        ],
+        "flag": "w1_riches_4",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          64,
+          64,
+          64,
+          64,
+          64
+         ],
+         "name": "Trish",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "trish.png",
+         "team": [
+          461,
+          530,
+          631,
+          416,
+          230
+         ],
+         "dialogue": {
+          "player_won": [
+           "Trish: A complete defeat... The Riches wish you every success."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Trish",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:498",
+        "past_hall_of_fame",
+        "w1_riches_3",
+        "not:w1_riches_4"
+       ],
+       "event": {
+        "lines": [
+         "Trish: Today, for sure, I'll show you the real strength of the Riches!"
+        ],
+        "flag": "w1_riches_4",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          64,
+          64,
+          64,
+          64,
+          64
+         ],
+         "name": "Trish",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "trish.png",
+         "team": [
+          461,
+          530,
+          631,
+          416,
+          230
+         ],
+         "dialogue": {
+          "player_won": [
+           "Trish: A complete defeat... The Riches wish you every success."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Trish",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_3",
+        "not:w1_riches_4"
+       ],
+       "event": {
+        "lines": [
+         "Trish: Today, for sure, I'll show you the real strength of the Riches!"
+        ],
+        "flag": "w1_riches_4",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          64,
+          64,
+          64,
+          64,
+          64
+         ],
+         "name": "Trish",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "trish.png",
+         "team": [
+          461,
+          530,
+          631,
+          416,
+          230
+         ],
+         "dialogue": {
+          "player_won": [
+           "Trish: A complete defeat... The Riches wish you every success."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Trish",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_3",
+        "not:w1_riches_4"
+       ],
+       "event": {
+        "lines": [
+         "Trish: Today, for sure, I'll show you the real strength of the Riches!"
+        ],
+        "flag": "w1_riches_4",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          64,
+          64,
+          64,
+          64,
+          64
+         ],
+         "name": "Trish",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "trish.png",
+         "team": [
+          461,
+          530,
+          631,
+          416,
+          230
+         ],
+         "dialogue": {
+          "player_won": [
+           "Trish: A complete defeat... The Riches wish you every success."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Trish ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Trish: Please battle with me again sometime."
+        ]
+       },
+       "condition": [
+        "w1_riches_4"
+       ],
+       "_look": null
+      }
+     ],
+     [
+      {
+       "text": "Miles",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:495",
+        "past_hall_of_fame",
+        "w1_riches_4",
+        "not:w1_riches_5"
+       ],
+       "event": {
+        "lines": [
+         "Miles: You came! You've beaten my family - now face the head of the Riches!"
+        ],
+        "flag": "w1_riches_5",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          65
+         ],
+         "name": "Miles",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "miles.png",
+         "team": [
+          232,
+          625,
+          171,
+          465,
+          628,
+          612
+         ],
+         "dialogue": {
+          "player_won": [
+           "Miles: Sigh... It's still too early to call myself the head of the family."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Miles",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:498",
+        "past_hall_of_fame",
+        "w1_riches_4",
+        "not:w1_riches_5"
+       ],
+       "event": {
+        "lines": [
+         "Miles: You came! You've beaten my family - now face the head of the Riches!"
+        ],
+        "flag": "w1_riches_5",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          65
+         ],
+         "name": "Miles",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "miles.png",
+         "team": [
+          232,
+          625,
+          171,
+          465,
+          628,
+          612
+         ],
+         "dialogue": {
+          "player_won": [
+           "Miles: Sigh... It's still too early to call myself the head of the family."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Miles",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_4",
+        "not:w1_riches_5"
+       ],
+       "event": {
+        "lines": [
+         "Miles: You came! You've beaten my family - now face the head of the Riches!"
+        ],
+        "flag": "w1_riches_5",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          65
+         ],
+         "name": "Miles",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "miles.png",
+         "team": [
+          232,
+          625,
+          171,
+          465,
+          628,
+          612
+         ],
+         "dialogue": {
+          "player_won": [
+           "Miles: Sigh... It's still too early to call myself the head of the family."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Miles",
+       "action": "EVENT",
+       "_look": null,
+       "condition": [
+        "not:world:unova_story:starter:495",
+        "not:world:unova_story:starter:498",
+        "not:world:unova_story:starter:501",
+        "past_hall_of_fame",
+        "w1_riches_4",
+        "not:w1_riches_5"
+       ],
+       "event": {
+        "lines": [
+         "Miles: You came! You've beaten my family - now face the head of the Riches!"
+        ],
+        "flag": "w1_riches_5",
+        "battle": {
+         "class": "THE_RICHES",
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          65
+         ],
+         "name": "Miles",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "miles.png",
+         "team": [
+          232,
+          625,
+          171,
+          465,
+          628,
+          612
+         ],
+         "dialogue": {
+          "player_won": [
+           "Miles: Sigh... It's still too early to call myself the head of the family."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Miles ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Miles: The Riches have no more challengers for you. Well fought!"
+        ]
+       },
+       "condition": [
+        "w1_riches_5"
+       ],
+       "_look": null
+      }
+     ]
+    ],
+    "title": "The Riches' Villa"
+   },
+   "caitlin": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "ccccccc.cccccc",
+     "cc..........cc",
+     "cc.c.N...N..cc",
+     "c..mN.N.N.N.cc",
+     "cc.c...N....cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cccccvvvcccccc"
+    ],
+    "exits": {
+     "v": "OUT:40,11"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "w1_ground/417.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_signs_in_picture": true,
+     "_objects": [
+      {
+       "k": "w1:417_25_0",
+       "at": [
+        2.5,
+        1.5
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:417_18_0",
+       "at": [
+        3.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_11_0",
+       "at": [
+        5.0,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_14_0",
+       "at": [
+        6.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_2_0",
+       "at": [
+        9.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_15_0",
+       "at": [
+        11.5,
+        2.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_17_16384",
+       "at": [
+        2.0,
+        3.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_20_0",
+       "at": [
+        1.5,
+        4.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_33_0",
+       "at": [
+        3.5,
+        5.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_25_49152",
+       "at": [
+        12.0,
+        6.0
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "w1:417_11_16384",
+       "at": [
+        1.5,
+        7.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "w1:417_19_0",
+       "at": [
+        1.5,
+        8.5
+       ],
+       "h": 0.1
+      }
+     ],
+     "_models": true,
+     "_cam": {
+      "picture": "w1_ground/417_cam.png",
+      "top": 66,
+      "base": -0.1,
+      "tops": "w1_ground/417_top",
+      "camera": 0,
+      "pitch": 53.22,
+      "lift_k": 0.7476,
+      "zoom": 1.0,
+      "lean_tile": 0.0675,
+      "lift": [
+       [
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.07,
+        0.07,
+        0.07,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        2.41,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        -0.01,
+        2.41,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        -0.01,
+        -0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Iris",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Iris: Cynthia's so cool! I want to be a Champion like her someday!"
+       ]
+      },
+      "condition": [
+       "past_hall_of_fame",
+       "season:summer"
+      ],
+      "_look": "sheet:w1_c92.png"
+     },
+     {
+      "text": "Skyla",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Skyla: The sea breeze here is perfect! I could fly all day."
+       ]
+      },
+      "condition": [
+       "past_hall_of_fame",
+       "season:summer"
+      ],
+      "_look": "sheet:w1_c90.png"
+     },
+     {
+      "text": "Shauntal",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Shauntal: A Champion from another region, at the seaside... What a scene for a story!"
+       ]
+      },
+      "condition": [
+       "past_hall_of_fame",
+       "season:spring"
+      ],
+      "_look": "sheet:w1_c93.png"
+     },
+     [
+      {
+       "text": "Cynthia",
+       "action": "EVENT",
+       "_look": "sheet:w1_c215.png",
+       "condition": [
+        "past_hall_of_fame",
+        "not:w1_cynthia_beaten"
+       ],
+       "event": {
+        "lines": [
+         "Cynthia: So you're the Trainer who stopped Team Plasma. I'm Cynthia, Champion of Sinnoh.",
+         "Cynthia: I'd like to see your strength for myself. Shall we?"
+        ],
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          75,
+          75,
+          75,
+          75,
+          75,
+          77
+         ],
+         "movesets": {
+          "350": [
+           "HYDRO-PUMP",
+           "BLIZZARD",
+           "BULLDOZE",
+           "DRAGON-TAIL"
+          ],
+          "442": [
+           "SUCKER-PUNCH",
+           "SHADOW-BALL",
+           "WILL-O-WISP",
+           "DOUBLE-TEAM"
+          ],
+          "445": [
+           "DRAGON-RUSH",
+           "CRUNCH",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "448": [
+           "EXTREMESPEED",
+           "DRAGON-PULSE",
+           "CLOSE-COMBAT",
+           "AURA-SPHERE"
+          ],
+          "604": [
+           "CRUNCH",
+           "WILD-CHARGE",
+           "DRAGON-CLAW",
+           "FLAMETHROWER"
+          ],
+          "628": [
+           "BRAVE-BIRD",
+           "CRUSH-CLAW",
+           "SHADOW-CLAW",
+           "RETALIATE"
+          ]
+         },
+         "name": "Cynthia",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "cynthia.png",
+         "team": [
+          442,
+          604,
+          350,
+          628,
+          448,
+          445
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cynthia: Wonderful! You and your Pokemon are truly in tune.",
+           "Cynthia: In spring I'm here every day. Come and battle again!"
+          ]
+         }
+        },
+        "flag": "w1_cynthia_beaten"
+       }
+      },
+      {
+       "text": "Cynthia ",
+       "action": "EVENT",
+       "_look": "sheet:w1_c215.png",
+       "condition": [
+        "w1_cynthia_beaten",
+        "season:spring"
+       ],
+       "event": {
+        "lines": [
+         "Cynthia: Spring by the sea... Shall we battle today too?"
+        ],
+        "daily": true,
+        "flag": "w1_cynthia_today",
+        "battle": {
+         "class": "TRAINER",
+         "levels": [
+          75,
+          75,
+          75,
+          75,
+          75,
+          77
+         ],
+         "movesets": {
+          "350": [
+           "HYDRO-PUMP",
+           "BLIZZARD",
+           "BULLDOZE",
+           "DRAGON-TAIL"
+          ],
+          "442": [
+           "SUCKER-PUNCH",
+           "SHADOW-BALL",
+           "WILL-O-WISP",
+           "DOUBLE-TEAM"
+          ],
+          "445": [
+           "DRAGON-RUSH",
+           "CRUNCH",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "448": [
+           "EXTREMESPEED",
+           "DRAGON-PULSE",
+           "CLOSE-COMBAT",
+           "AURA-SPHERE"
+          ],
+          "604": [
+           "CRUNCH",
+           "WILD-CHARGE",
+           "DRAGON-CLAW",
+           "FLAMETHROWER"
+          ],
+          "628": [
+           "BRAVE-BIRD",
+           "CRUSH-CLAW",
+           "SHADOW-CLAW",
+           "RETALIATE"
+          ]
+         },
+         "name": "Cynthia",
+         "rewards": {
+          "balls": 5
+         },
+         "sprite": "cynthia.png",
+         "team": [
+          442,
+          604,
+          350,
+          628,
+          448,
+          445
+         ],
+         "dialogue": {
+          "player_won": [
+           "Cynthia: Thank you. Let's battle again tomorrow."
+          ]
+         }
+        },
+        "done": [
+         "Cynthia: That was a wonderful battle. Let's do it again tomorrow."
+        ]
+       }
+      },
+      {
+       "text": "Cynthia  ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cynthia: Once every few years, the Champions of each region gather to see who's strongest. An interesting idea, don't you agree?"
+        ]
+       },
+       "condition": [
+        "w1_cynthia_beaten",
+        "not:season:spring"
+       ],
+       "_look": "sheet:w1_c215.png"
+      }
+     ],
+     {
+      "text": "Lenora",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lenora: I came to talk fossils with Cynthia. She knows so much about ancient myths!"
+       ]
+      },
+      "condition": [
+       "past_hall_of_fame",
+       "season:summer"
+      ],
+      "_look": "sheet:w1_c86.png"
+     },
+     {
+      "text": "Elesa",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Elesa: A summer villa by the sea... and Cynthia. How dazzling!"
+       ]
+      },
+      "condition": [
+       "past_hall_of_fame",
+       "season:summer"
+      ],
+      "_look": "sheet:w1_c88.png"
+     },
+     {
+      "text": "Caitlin",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Caitlin: This is my villa. I let Cynthia use it. No matter how hard I try, I cannot defeat her... but now I can reflect on how to improve."
+       ]
+      },
+      "condition": [
+       "past_hall_of_fame"
+      ],
+      "_look": "sheet:w1_c96.png"
+     }
+    ],
+    "title": "Caitlin's Villa"
    }
   },
   "inside": {
    "48,7": "gate",
+   "12,11": "riches",
    "25,11": "villa_w",
    "32,11": "villa_e",
+   "40,11": "caitlin",
    "56,11": "center"
   },
   "title": "Undella Town (two years ago)",
@@ -1800317,58 +1803382,58 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc.....ooooocccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc.....ooooo>ccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc.....ooooo>ccccccccccccccccccccccccccccccc",
-   "ooo................ccc.....o..oo>ccccccccccccccccccccccccccccccc",
-   "ooo................ccc.....o..oo>ccccccccccccccccccccccccccccccc",
-   "<oo................ccc.....o..oo>ccccccccccccccccccccccccccccccc",
-   "<oooo................c.....o..oo>ccccccccccccccccccccccccccccccc",
-   "<oooo................c.....o..oo>ccccccccccccccccccccccccccccccc",
-   "<oooo................c.....o..oo>ccccccccccccccccccccccccccccccc",
-   "<ooooooo(.....oo(..........o...o>ccccccccccccccccccccccccccccccc",
-   "<ooooooo(.....oo(..........o...o>ccccccccccccccccccccccccccccccc",
-   "<ooooooo(.....oo(.......___o...o>ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc}}}}}ooooocccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc}}}}}ooooo>ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc}}}}}ooooo>ccccccccccccccccccccccccccccccc",
+   "ooo]]]]]]]]]]]]]]]]ccc}}}}}o..oo>ccccccccccccccccccccccccccccccc",
+   "ooo]]]]]]]]]]]]]]]]ccc}}}}}o..oo>ccccccccccccccccccccccccccccccc",
+   "<oo]]]]]]]]]]]]]]]]ccc}}}}}o..oo>ccccccccccccccccccccccccccccccc",
+   "<oooo]]]]]]]]]]]]]]]]c}}}}}o..oo>ccccccccccccccccccccccccccccccc",
+   "<oooo]]]]]]]]]]]]]]]]c}}}}}o..oo>ccccccccccccccccccccccccccccccc",
+   "<oooo]]]]]]]]]]]]]]]]c}}}}}o..oo>ccccccccccccccccccccccccccccccc",
+   "<ooooooo([[[[[oo([[[[[[}}}}o...o>ccccccccccccccccccccccccccccccc",
+   "<ooooooo([[[[[oo([[[[[[[}}}o...o>ccccccccccccccccccccccccccccccc",
+   "<ooooooo([[[[[oo([[[[[[[___o...o>ccccccccccccccccccccccccccccccc",
    "<oooooooccoooooooooooooooooooooo>ccccccccccccccccccccccccccccccc",
    "<oooooooccoooooXooooooocoooooooo>ccccccccccccccccccccccccccccccc",
-   "ooccccccccccccoooooooooc...ooooo>ccccccccccccccccccccccccccccccc",
-   "ccccccccccccccoooooooooo...ccooo>ccccccccccccccccccccccccccccccc",
-   "cccccccccccccc.......coo...ccooo>ccccccccccccccccccccccccccccccc",
-   "<occcccccccccc.......coo........>ccccccccccccccccccccccccccccccc",
-   "<occcccccccccc.......coo........>ccccccccccccccccccccccccccccccc",
-   "<oooo.....cXoooooooooooo........>ccccccccccccccccccccccccccccccc",
-   "<oooo.....coo.....c...c...c...c.>ccccccccccccccccccccccccccccccc",
-   "ooooo.....coo.....c...c...c...c.>ccccccccccccccccccccccccccccccc",
-   "ooooooooooooo.....c...c...c...c.>ccccccccccccccccccccccccccccccc",
+   "ooccccccccccccoooooooooc}}}ooooo>ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccoooooooooo}}}ccooo>ccccccccccccccccccccccccccccccc",
+   "cccccccccccccc]]]]]]]coo}}}ccooo>ccccccccccccccccccccccccccccccc",
+   "<occcccccccccc]]]]]]]coo}}]]]]]]>ccccccccccccccccccccccccccccccc",
+   "<occcccccccccc]]]]]]]coo}]]]]]]]>ccccccccccccccccccccccccccccccc",
+   "<oooo]]]]]cXoooooooooooo]]]]]]]]>ccccccccccccccccccccccccccccccc",
+   "<oooo]]]]]coo]]]]]c]]]c]]]c]]]c]>ccccccccccccccccccccccccccccccc",
+   "ooooo]]]]]coo]]]]]c]]]c]]]c]]]c]>ccccccccccccccccccccccccccccccc",
+   "ooooooooooooo]]]]]c]]]c]]]c]]]c]>ccccccccccccccccccccccccccccccc",
    "ooooccccccccccccccccccccccccoooo>ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccoooo>ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccoooo>^^^^^^^^^^^^^cccc^^^ccccccccccc",
-   "<oooccccccccccccccccccccccccoo.......oooooo...cccc...ccccccccccc",
-   "<oooccccccccccccccccccccccccoo.......oooooo...cccc___ccccccccccc",
-   "<ooocccccccccccccccccccccccoo........oooooo...cccccccccccccccccc",
-   "<ooocccccccccccccccccccccccooooo.....oooocc...cccccccccccccccccc",
-   "<ooocccccccccccccccccccccccoooooo....oocccc...cccc...ccccccccccc",
-   "<oooccccccccc.............cccccco....ooccoo...cccc...ccccccccccc",
-   "<cccccccccccc.............ccccccooooooocooo...cccc...ccccccccccc",
-   "ccccccccccccc.............ccccccoocooccoooo...cccc...ccccccccccc",
-   "ccccccccccccc...ooooooo...cccccccccccccoo..ooocccc...ccccccccccc",
-   "ccccccccccccc...o.....o...ccccccccoccoooo..ooooooo...ccccccccccc",
-   "ccccccccccccc...o.....o...ccccccooo........ooooooo...oocccccc..c",
-   "<o..............o.....o...ccccccooo...N....ooooooooooooo.......v",
-   "<o..............o..N..o...ccccccooooo..ooooooo..oooooooo.......v",
-   "<o..............o.....o...ccccccooooo..ooooooo..oooooooo.......v",
-   "<occooooooooccooo.....o...ccccccoocooooooooo........oooo....c..c",
-   "<occooooooooccooo.....o...ccccccoocooooooooo..........oo..ccc..c",
-   "<ooccoooooooooooooo...o...ccccccooocc..oooooooo.......oo..ccc...",
-   "<oocccccooooooooooooooo.......ooooocc....oooooo.....oooo.ccccccc",
-   "<oocc...oooooccoooooooo.......oooocco.......X.......oooo.ccccccc",
-   "<oocc...oooooccoooooooo.......oooocco...............oooo..cccccc",
-   "<oocc......oo(.....oo(......oooooccccco.............oooooocccccc",
-   "<occc......oX(.....oo(......ooooXccccco.............oooocccccccc",
-   "<occc......oo(.....oo(......oooooccccco..ooooccooooooooocccccccc",
-   "<o(...........................ooocccccooocccoccccccccccccccccccc",
-   "<o(...........................oocccccccccccccccccccccccccccccccc",
-   "<o(...........................oocccccccccccccccccccccccccccccccc",
+   "<oooccccccccccccccccccccccccoo.......oooooo}}}cccc}}}ccccccccccc",
+   "<oooccccccccccccccccccccccccoo.......oooooo}}}cccc___ccccccccccc",
+   "<ooocccccccccccccccccccccccoo........oooooo}}}cccccccccccccccccc",
+   "<ooocccccccccccccccccccccccooooo.....oooocc}}}cccccccccccccccccc",
+   "<ooocccccccccccccccccccccccoooooo....oocccc}}}cccc}}}ccccccccccc",
+   "<oooccccccccc]]]]]]]]]]]]}cccccco....ooccoo}}}cccc}}}ccccccccccc",
+   "<cccccccccccc{]]]]]]]]]]}}ccccccooooooocooo}}}cccc}}}ccccccccccc",
+   "ccccccccccccc{{]]]]]]]]}}}ccccccoocooccoooo}}}cccc}}}ccccccccccc",
+   "ccccccccccccc{{{ooooooo}}}cccccccccccccoo..ooocccc}}}ccccccccccc",
+   "ccccccccccccc{{{o.....o}}}ccccccccoccoooo..ooooooo}}}ccccccccccc",
+   "ccccccccccccc{{{o.....o}}}ccccccooo........ooooooo}}}oocccccc..c",
+   "<o]]]]]]]]]]]{{{o.....o}}}ccccccooo...N....ooooooooooooo.......v",
+   "<o]]]]]]]]]]]]{{o..N..o}}}ccccccooooo..ooooooo..oooooooo.......v",
+   "<o]]]]]]]]]]]]]{o.....o}}}ccccccooooo..ooooooo..oooooooo.......v",
+   "<occooooooooccooo.....o}}}ccccccoocooooooooo........oooo....c..c",
+   "<occooooooooccooo.....o}}}ccccccoocooooooooo..........oo..ccc..c",
+   "<ooccoooooooooooooo...o}}}ccccccooocc..oooooooo.......oo..ccc...",
+   "<oocccccooooooooooooooo}}]]]]]ooooocc....oooooo.....oooo.ccccccc",
+   "<oocc{{{oooooccoooooooo}]]]]]]oooocco.......X.......oooo.ccccccc",
+   "<oocc{{{oooooccoooooooo]]]]]]]oooocco...............oooo..cccccc",
+   "<oocc{{{[[[oo([[[[[oo([[[[[[oooooccccco.............oooooocccccc",
+   "<occc{{[[[[oX([[[[[oo([[[[[[ooooXccccco.............oooocccccccc",
+   "<occc{[[[[[oo([[[[[oo([[[[[[oooooccccco..ooooccooooooooocccccccc",
+   "<o([[[[[[[[[[[[[[[[[[[[[[[[[[[ooocccccooocccoccccccccccccccccccc",
+   "<o([[[[[[[[[[[[[[[[[[[[[[[[[[[oocccccccccccccccccccccccccccccccc",
+   "<o([[[[[[[[[[[[[[[[[[[[[[[[[[[oocccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1805080,7 +1808145,7 @@
    "ccccc......ccccccc\"\"\"\"........\"\"\"\"\"\".cccccccccccccc.........ooo>",
    "ccccc.......cccccc\"\"\"\"\"\"......\"\"\"\"\"cccccccccccccc...........ooo>",
    "ccccco......cccccc\"\"\"\"\"\"......\".\"\"\"cccccccccccccc...........ooo>",
-   "ccccco........cc\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"cccccccccccccc...........ooo>",
+   "ccccco..N.....cc\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"cccccccccccccc...........ooo>",
    "ccccco........cc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccccccc...........ooo>",
    "cccccooooooo..cc.\"\"\"\"cc\"\"\"\"\"\"\"\"\"\"\".cccccccccccccc........oooooo>",
    "ccccccoocooc..cc.\"\"\"\"cc\"\"\"\"\"\"\"\"\"...cccccccccccccc........oooooo>",
@@ -1809415,6 +1812480,31 @@
      "flag": "w1_r18_hm_waterfall"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Rood",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Rood: It smells of the sea here. This place has the same ocean smell as where I was born...",
+      "Rood: Ghetsis wandered the lands of this world, collecting knowledge of all kinds while searching for like-minded people. From the moment we met, he understood what I desired.",
+      "Rood: My lord N is a kind and excellent person who understands the hearts of Pokemon. But perhaps his ability to understand the hearts of people... was the price.",
+      "Rood: Even that was part of the perfection of Ghetsis's plan. I cannot separate his truths from his lies.",
+      "Rood: See this? I received it from Ghetsis, but I no longer need it. I hope you can put it to good use.",
+      "{player_name} received TM275 Double Team!"
+     ],
+     "gift_item": {
+      "TM275": 1
+     },
+     "flag": "w1_rood_tm",
+     "done": [
+      "Rood: Someday, if my lord N comes to understand the feelings of people as well as Pokemon, I would like us to gather again. More than anything, I want to see N confront Ghetsis."
+     ]
+    },
+    "condition": [
+     "past_hall_of_fame"
+    ],
+    "_look": "sheet:w1_c191.png"
    }
   ],
   "trainer_spots": [
@@ -1809648,7 +1812738,7 @@
     "art": [
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
-     "c.ccccc.ccccccccccc",
+     "c.cccccNccccccccccc",
      "c.ccccc.ccccccccccc",
      "c.......ccccccccccc",
      "cc.N...cccccccccccc",
@@ -1810140,6 +1813230,23 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Shady man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Heh heh... A Rare Bone, is it? I'll take it off your hands. $10000 - no questions asked."
+       ],
+       "sell_item": {
+        "item": "RARE_BONE",
+        "price": 10000,
+        "none": [
+         "Psst... If you ever find a Rare Bone, bring it to me. I pay $10000 for each one."
+        ]
+       }
+      },
+      "_look": "sheet:w1_c83.png"
+     },
      {
       "text": "Pokemon Ranger",
       "action": "EVENT",
