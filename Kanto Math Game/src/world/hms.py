@@ -29,7 +29,7 @@ HM_BY_BADGE = {
     "UNOVA": {},   # (11-24, batch 10a: Waterfall is N's gift at Victory Road's entrance now, like the rest)
     # (11-30, Kalos batch 6: Surf and Fly are X's story gifts - Surf from your rival at Shalour's gate after Korrina's
     #  Mega Lucario, Fly from Sycamore in Coumarine's Seaside Station - not the Rumble and Plant Badges)
-    "KALOS": {"BUG": "HM_CUT", "CLIFF": "HM_STRENGTH", "FAIRY": "HM_WATERFALL"},
+    "KALOS": {"CLIFF": "HM_STRENGTH", "FAIRY": "HM_WATERFALL"},   # (X: Cut is the Parfum Palace garden's ball, not the Bug Badge's - 11-30)
 }
 
 # HMs handed out by the story, used only once a badge allows it (HGSS: Elder Li's Flash works after the Zephyr Badge, the

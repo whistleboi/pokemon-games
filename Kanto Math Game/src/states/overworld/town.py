@@ -362,6 +362,11 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
             from src.states.unova import UnovaVersionState
             self.game.change_state(UnovaVersionState(self.game, lambda: CityState(self.game)))
             return
+        from src.world import kalos_version as _kv
+        if _kv.needs_choice(self.game.story_manager):   # (X or Y, the first time you're in Kalos - moved here from another
+            from src.states.kalos import KalosVersionState   #  region too, not only a new game; the encyclopedia's card 11-30)
+            self.game.change_state(KalosVersionState(self.game, lambda: CityState(self.game)))
+            return
         if self.game.story_manager.needs_rival_choice():  # this region's rival, picked and named
             from src.states.menus import RivalSelectionState
             self.game.change_state(RivalSelectionState(
