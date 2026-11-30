@@ -23,6 +23,8 @@ on the Summary and do nothing here yet (IMPLEMENTED lists the ones that work). W
 - end of turn: Speed Boost, Moody, Rain Dish, Ice Body, Dry Skin, Solar Power, Poison Heal, Shed Skin,
   Hydration, Bad Dreams; Magic Guard (no indirect damage); Truant;
 - leaving: Natural Cure, Regenerator; running: Run Away, Shadow Tag / Arena Trap.
+- Legends: Z-A's Mega abilities (11-30): Magic Bounce (Magic Coat's bounce), Innards Out, Mega Sol (move_weather),
+  Stalwart, Piercing Drill (mv_protect), Eelevate, Infiltrator, Protean (once each time it comes in), Fairy Aura.
 """
 import random
 
@@ -55,7 +57,13 @@ INTIMIDATE_PROOF = {"INNERFOCUS", "OBLIVIOUS", "OWNTEMPO", "SCRAPPY"} | set(STAT
 ANNOUNCE = {"PRESSURE": "{n} is exerting its pressure!", "MOLDBREAKER": "{n} breaks the mold!",
             "UNNERVE": "{n} is too nervous to eat Berries!", "TERAVOLT": "{n} is radiating a bursting aura!",
             "TURBOBLAZE": "{n} is radiating a blazing aura!", "AIRLOCK": "The effects of the weather disappeared.",
-            "CLOUDNINE": "The effects of the weather disappeared.", "COMATOSE": "{n} is drowsing!"}
+            "CLOUDNINE": "The effects of the weather disappeared.", "COMATOSE": "{n} is drowsing!",
+            "FAIRYAURA": "{n} is radiating a fairy aura!"}
+# Legends: Z-A's Mega abilities (11-30, from Bulbapedia): Eelevate is Levitate plus Beast Boost; Infiltrator (and
+# Stalwart, Champions 1.3.0) go through substitutes; Infiltrator through screens, Safeguard and Mist too.
+LEVITATING = {"LEVITATE", "EELEVATE"}
+SUB_PIERCING = {"INFILTRATOR", "STALWART"}
+SUB_PIERCING_NOT = {"TRANSFORM", "SKY-DROP"}
 
 SURGE = {"ELECTRICSURGE": "electric", "GRASSYSURGE": "grassy", "MISTYSURGE": "misty", "PSYCHICSURGE": "psychic"}
 
@@ -75,7 +83,8 @@ IMPLEMENTED = (set(SURGE) | set(WEATHER_SETTERS) | set(PINCH) | set(ATE) | set(T
     "STEAMENGINE", "ANGERPOINT", "BERSERK", "POISONTOUCH", "MOXIE", "CHILLINGNEIGH", "GRIMNEIGH",
     "BEASTBOOST", "AFTERMATH", "STENCH", "SERENEGRACE", "SHIELDDUST", "ROCKHEAD", "SKILLLINK", "SPEEDBOOST",
     "MOODY", "RAINDISH", "ICEBODY", "POISONHEAL", "SHEDSKIN", "HYDRATION", "BADDREAMS", "TRUANT",
-    "NATURALCURE", "REGENERATOR", "RUNAWAY", "SHADOWTAG", "ARENATRAP", "MOLDBREAKER", "SYNCHRONIZE"})
+    "NATURALCURE", "REGENERATOR", "RUNAWAY", "SHADOWTAG", "ARENATRAP", "MOLDBREAKER", "SYNCHRONIZE",
+    "MAGICBOUNCE", "INNARDSOUT", "MEGASOL", "STALWART", "PIERCINGDRILL", "EELEVATE", "INFILTRATOR", "PROTEAN"})
 
 
 class AbilityEffects:
@@ -103,6 +112,27 @@ class AbilityEffects:
 
     def _flags(self, name):
         return ablib.move_flags(self.game, name)
+
+    def move_weather(self, attacker):
+        """The weather the attacker's own moves see: Mega Sol's are always in harsh sunlight (Cloud Nine doesn't
+        stop it); the extreme sun stays as it is."""
+        w = self.weather_now()
+        if self.ab(attacker) == "MEGASOL" and w != "HARSH_SUN":
+            return "SUN"
+        return w
+
+    def ability_ignores_sub(self, attacker, name=None):
+        """Infiltrator and Stalwart go straight past a substitute (not Transform or Sky Drop)."""
+        return self.ab(attacker) in SUB_PIERCING and name not in SUB_PIERCING_NOT
+
+    def ability_ignores_guard(self, attacker):
+        """Infiltrator: the target's Reflect, Light Screen, Aurora Veil, Safeguard and Mist don't count."""
+        return self.ab(attacker) == "INFILTRATOR"
+
+    def _mons_out(self):
+        if getattr(self, "is_doubles", False):
+            return [m for s in ("player", "opponent") for m in (self.battlers(s) or []) if m]
+        return [m for m in (self.player_pokemon, self.opponent_pokemon) if m]
 
     # ------------------------------------------------------------------ switching in
     def ability_on_entry(self, mon):
@@ -163,7 +193,7 @@ class AbilityEffects:
             return None
         fa = self.ab(foe)
         if fa == "SHADOWTAG" and self.ab(me) != "SHADOWTAG" or (
-                fa == "ARENATRAP" and "FLYING" not in (me.types or []) and self.ab(me) != "LEVITATE" and self.held(me) != "AIR_BALLOON"):
+                fa == "ARENATRAP" and "FLYING" not in (me.types or []) and self.ab(me) not in LEVITATING and self.held(me) != "AIR_BALLOON"):
             return f"{self._label(foe)}'s {self.ab_name(foe)} prevents escape!"
         return None
 
@@ -200,7 +230,7 @@ class AbilityEffects:
             mult *= 1.1
         if a == "HUSTLE" and d.get("category") == "PHYSICAL":
             mult *= 0.8
-        w = self.weather_now()
+        w = self.move_weather(attacker)   # (Mega Sol: as in sunlight, so no Sand Veil / Snow Cloak)
         if (fa == "SANDVEIL" and w == "SAND") or (fa == "SNOWCLOAK" and w == "SNOW"):
             mult *= 0.8
         if fa == "TANGLEDFEET" and self.vol(defender).get("confused"):
@@ -217,7 +247,7 @@ class AbilityEffects:
         t, name = d.get("type"), d.get("name")
         if fa in ABSORB and ABSORB[fa][0] == t:
             return fa
-        if fa == "LEVITATE" and t == "GROUND" and (d.get("power") or 0) and not self.held_grounded(defender):
+        if fa in LEVITATING and t == "GROUND" and (d.get("power") or 0) and not self.held_grounded(defender):
             return fa
         flags = self._flags(name)
         if (fa == "SOUNDPROOF" and "sound" in flags) or (fa == "BULLETPROOF" and "bomb" in flags):
@@ -294,6 +324,10 @@ class AbilityEffects:
             mult *= 1.3
         if a in TYPE_BOOST and TYPE_BOOST[a][0] == t:
             mult *= TYPE_BOOST[a][1]
+        if t == "FAIRY":   # Fairy Aura: every Fairy move on the field (Aura Break turns it round)
+            out = [self.ab(m) for m in self._mons_out()]
+            if "FAIRYAURA" in out:
+                mult *= 0.75 if "AURABREAK" in out else 5448 / 4096
         mult *= self.held_power_mult(attacker, defender, name, d)  # (a held Mystic Water, a Plate, a Metronome: src/states/battle_items.py)
         if self.vol(attacker).get("flash_fire") and t == "FIRE":
             mult *= 1.5
@@ -453,13 +487,16 @@ class AbilityEffects:
                 f"{'Attack' if stat == 'ATTACK' else 'Sp. Atk'} rose sharply!"]
 
     # ------------------------------------------------------------------ after a hit
-    def ability_after_hit(self, attacker, defender, name, d, damage, knocked_out):
+    def ability_after_hit(self, attacker, defender, name, d, damage, knocked_out, hp_before=None):
         """Contact abilities, Moxie, the stat-on-hit abilities... Returns lines."""
         if not damage or attacker is defender:
             return []
         lines = []
         a, fa = self.ab(attacker), self.ab(defender)
         al, dl = self._label(attacker), self._label(defender)
+        if knocked_out and fa == "INNARDSOUT" and self._hp(attacker) > 0:   # (the HP it had before the hit, back at the attacker)
+            self._adjust_hp(attacker, -max(1, min(hp_before or damage, self._hp(attacker))))
+            lines.append(f"{al} was hurt by {dl}'s Innards Out!")
         contact = "contact" in self._flags(name)
         t = d.get("type")
         # the defender's abilities
@@ -507,12 +544,22 @@ class AbilityEffects:
                 lines += [f"{al}'s {self.ab_name(attacker)}!"] + self.change_stages(attacker, [["ATTACK", 1]])
             elif a == "GRIMNEIGH":
                 lines += [f"{al}'s Grim Neigh!"] + self.change_stages(attacker, [["SPATK", 1]])
-            elif a == "BEASTBOOST":
+            elif a in ("BEASTBOOST", "EELEVATE"):
                 best = max(("ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED"), key=attacker.stat_value)
-                lines += [f"{al}'s Beast Boost!"] + self.change_stages(attacker, [[best, 1]])
+                lines += [f"{al}'s {self.ab_name(attacker)}!"] + self.change_stages(attacker, [[best, 1]])
         return lines
 
     # ------------------------------------------------------------------ before moving
+    def ability_protean(self, mon, d, name):
+        """Protean: once each time it comes in (Gen IX), it turns into the type of the move it's about to use."""
+        t = d.get("type")
+        if self.ab(mon) != "PROTEAN" or not t or t in ("SHADOW", "STELLAR") or name == "STRUGGLE" \
+                or mon.types == [t] or getattr(mon, "_tera_types", None) or self.vol(mon).get("protean"):
+            return []
+        self.vol(mon)["protean"] = True
+        self._set_types(mon, [t])
+        return [f"{self._label(mon)}'s Protean!", f"{self._label(mon)} transformed into the {t.title()} type!"]
+
     def ability_loafs(self, mon):
         """Truant: every other turn it loafs around. Returns the line, or None."""
         if self.ab(mon) != "TRUANT":

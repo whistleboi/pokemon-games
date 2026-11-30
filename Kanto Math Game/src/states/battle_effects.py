@@ -130,7 +130,7 @@ class MoveEffects:
             return True
         if mon and (self.vol(mon).get("magnet_rise") or self.vol(mon).get("telekinesis") or self.held(mon) == "AIR_BALLOON"):
             return False
-        return bool(mon) and "FLYING" not in (mon.types or []) and self.ab(mon) != "LEVITATE"
+        return bool(mon) and "FLYING" not in (mon.types or []) and self.ab(mon) not in ("LEVITATE", "EELEVATE")
 
     def terrain(self):
         t = self.field().get("terrain")
@@ -200,9 +200,10 @@ class MoveEffects:
         label = self._label(mon)
         dropped = False
         if by_foe and any(n < 0 for _, n in changes):
-            if self.side(mon).get("mist"):
+            user = self.__dict__.get("_move_user") or (None, None)   # (a move's user: Infiltrator goes past Mist and substitutes)
+            if self.side(mon).get("mist") and not (user[0] is not None and self.ability_ignores_guard(user[0])):
                 return [f"{label} is protected by the mist!"]
-            if self.vol(mon).get("substitute"):
+            if self.vol(mon).get("substitute") and not (user[0] is not None and self.ability_ignores_sub(*user)):
                 return [f"But it failed!"]
         st = self.stages(mon)
         for stat, n in changes:
@@ -485,14 +486,16 @@ class MoveEffects:
             pct = d.get("healing") or 50
             if name in WEATHER_HEAL:
                 w = getattr(self, "weather", None)
+                if self.ab(attacker) == "MEGASOL":   # (Mega Sol: as in harsh sunlight)
+                    w = "SUN"
                 pct = 66 if w in ("SUN", "HARSH_SUN") else 25 if w else 50
             self._adjust_hp(attacker, max(1, mx * pct // 100))
             return [f"{att_label} regained health!"]
         if meta == "swagger":
-            if fv.get("substitute"):
+            if fv.get("substitute") and not self.ability_ignores_sub(attacker, name):
                 return fail
             lines = self.change_stages(defender, d.get("stat_changes") or [], by_foe=False)
-            if not fv.get("confused") and not self.side(defender).get("safeguard"):
+            if not fv.get("confused") and (not self.side(defender).get("safeguard") or self.ability_ignores_guard(attacker)):
                 fv["confused"] = random.randint(2, 5)
                 lines.append(f"{def_label} became confused!")
             return lines
@@ -505,7 +508,7 @@ class MoveEffects:
                 if name in ("FILLET-AWAY", "CLANGOROUS-SOUL"):
                     self._adjust_hp(attacker, -(self._max_hp(attacker) // (2 if name == "FILLET-AWAY" else 3)))
                 return lines
-            if fv.get("substitute"):
+            if fv.get("substitute") and not self.ability_ignores_sub(attacker, name):
                 return fail
             return self.change_stages(defender, d["stat_changes"], by_foe=True)
         return None
@@ -514,14 +517,14 @@ class MoveEffects:
         """Confusion, infatuation, trapping, Leech Seed, Yawn... (the main statuses are the battle's)."""
         fv = self.vol(defender)
         fail = [] if chance else ["But it failed!"]
-        if fv.get("substitute") and not chance and attacker is not defender:
+        if fv.get("substitute") and not chance and attacker is not defender and not self.ability_ignores_sub(attacker, name):
             return fail
         if ailment == "confusion" and self.terrain_blocks_status(defender, ailment):
             return fail or [f"{def_label} is protected by the misty terrain!"]
         if ailment in ("confusion", "infatuation") and self.ability_status_immune(defender, ailment):
             return fail or [f"{def_label}'s {self.ab_name(defender)} prevents it!"]
         if ailment == "confusion":
-            if fv.get("confused") or self.side(defender).get("safeguard"):
+            if fv.get("confused") or (self.side(defender).get("safeguard") and not self.ability_ignores_guard(attacker)):
                 return [] if chance else [f"{def_label} is already confused!"]
             fv["confused"] = random.randint(2, 5)
             return [f"{def_label} became confused!"]

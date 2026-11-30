@@ -998,9 +998,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if move_type == "SHADOW":   # (XD's Shadow moves: x2 on ordinary Pokemon - the chart - but x0.5 on Shadow ones)
             from src.world import shadow
             effectiveness = shadow.damage_mult(self.game, attacker, defender, move_type)
-        if d_stat == "SPDEF" and self.weather == "SAND" and "ROCK" in types:
+        sol = self.ab(attacker) == "MEGASOL"   # (Mega Sol: its moves see harsh sunlight, not sand or snow)
+        if d_stat == "SPDEF" and self.weather == "SAND" and "ROCK" in types and not sol:
             defense = defense * 3 // 2  # sandstorm: Rock types' Sp. Def x1.5
-        if d_stat == "DEFENSE" and self.weather == "SNOW" and "ICE" in types:
+        if d_stat == "DEFENSE" and self.weather == "SNOW" and "ICE" in types and not sol:
             defense = defense * 3 // 2  # snow: Ice types' Defense x1.5
         crit = None
         roll = None
@@ -1041,7 +1042,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             dmg = max(1, int(dmg * self.ability_final_mult(attacker, defender, cur[0], cur[1], effectiveness,
                                                            self._last_was_crit, self.stab_mult(attacker, move_type) > 1)))
         foe_side = self.side(defender)
-        if dmg and not self._last_was_crit and (foe_side.get("aurora_veil") or foe_side.get(
+        if dmg and not self._last_was_crit and not self.ability_ignores_guard(attacker) and (foe_side.get("aurora_veil") or foe_side.get(
                 "light_screen" if special else "reflect")):
             dmg = max(1, dmg // 2)  # Reflect / Light Screen / Aurora Veil
         if dmg and ((move_type == "ELECTRIC" and self.field().get("mud_sport"))
@@ -1475,7 +1476,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if v.get("no_escape") or v.get("trapped") or v.get("ingrain"):
             return False
         a = self.ab(self.player_pokemon)
-        grounded = "FLYING" not in (foe.types or []) and self.ab(foe) != "LEVITATE" and self.held(foe) != "AIR_BALLOON"
+        grounded = "FLYING" not in (foe.types or []) and self.ab(foe) not in ("LEVITATE", "EELEVATE") and self.held(foe) != "AIR_BALLOON"
         return not (a == "SHADOWTAG" and self.ab(foe) != "SHADOWTAG" or a == "ARENATRAP" and grounded
                     or a == "MAGNETPULL" and "STEEL" in (foe.types or []))
 
@@ -1689,7 +1690,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         """Run one move. Returns (damage dealt, message lines, was_effective_hit). The move's own mechanics are in
         battle_moves.py (MoveMechanics); this records what it did afterwards (mv_end_move)."""
         self._exploding = None
-        dmg, lines, eff = self._run_move(attacker, defender, name, att_label, def_label, defender_max_hp, defender_hp)
+        self._move_user = (attacker, name)   # (for Infiltrator / Stalwart in change_stages: battle_effects.py)
+        try:
+            dmg, lines, eff = self._run_move(attacker, defender, name, att_label, def_label, defender_max_hp, defender_hp)
+        finally:
+            self._move_user = None
         if self._exploding == id(attacker):
             # Self-Destruct, Explosion, Misty Explosion (Gen 5 on): once used, the user faints even if the move
             # missed, hit a Ghost or a Protect. Only Damp (or a move that never started: Taunt, sleep) stops it.
@@ -1703,6 +1708,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         return dmg, lines, eff
 
     def _run_move(self, attacker, defender, name, att_label, def_label, defender_max_hp, defender_hp):
+        self._pierced = None   # (Piercing Drill through a protection this move: battle_moves.mv_protect)
         d = self.ability_move_type(attacker, self.held_move_type(attacker, name, movelib.info(self.game, name)))  # (Pixilate, Normalize...; a Plate for Judgment)
         if name in movelib.WEIGHT_MOVES:  # Low Kick, Grass Knot, Heavy Slam, Heat Crash: power from weight
             if forms.is_dynamax(defender):
@@ -1718,7 +1724,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self.vol(attacker)["last_move"] = name
         d, z_lines = self.z_convert(attacker, name, d)  # the Z-MOVE button: this move's Z-Move
         shown = d.get("_z_name") or name.replace("-", " ")
-        lines = z_lines + [self.game.assets.get_text("used_move", name=att_label, move=shown)]
+        lines = z_lines + self.ability_protean(attacker, d, name) + [self.game.assets.get_text("used_move", name=att_label, move=shown)]
         if name in movelib.EXPLODE:
             self._exploding = id(attacker)
         self._last_was_crit = False  # fixed-damage/charge/status turns never crit
@@ -1805,7 +1811,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                        else int(kind))
             if attacker is self.player_pokemon and getattr(self, "_answer_mode", None) == "weak":
                 dmg = min(dmg, max(1, defender_max_hp * self.WRONG_ANSWER_CAP // 100))  # (see below)
-            dmg, sub_lines = self.absorb_with_substitute(defender, min(dmg, defender_hp), def_label)
+            dmg, sub_lines = (min(dmg, defender_hp), []) if self.ability_ignores_sub(attacker, name) \
+                else self.absorb_with_substitute(defender, min(dmg, defender_hp), def_label)
             if name == "FINAL-GAMBIT":
                 self._adjust_hp(attacker, -self._hp(attacker))
             return dmg, lines + sub_lines, False
@@ -1837,8 +1844,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 lines += bounce
                 att_label, def_label = self._label(attacker), self._label(defender)
             if d.get("ailment") in movelib.STATUSES and d.get("category_meta") == "ailment":
-                if self._status_move_works(d, defender) and not self.vol(defender).get("substitute") \
-                        and not self.side(defender).get("safeguard"):
+                if self._status_move_works(d, defender) and (not self.vol(defender).get("substitute") or self.ability_ignores_sub(attacker, name)) \
+                        and (not self.side(defender).get("safeguard") or self.ability_ignores_guard(attacker)):
                     ailment = "toxic" if name == "TOXIC" else d["ailment"]
                     return 0, lines + [self._inflict(ailment, defender, def_label)] \
                         + self.ability_synchronize(defender, ailment, attacker), False
@@ -1865,6 +1872,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return 0, lines + [f"{def_label}'s Wonder Guard!", f"It doesn't affect {def_label}...",
                                "Only super-effective moves can hit it!"], False
         weather_mult = self.mv_weather_mult(name, self._weather_mult(d["type"], defender))
+        if self.ab(attacker) == "MEGASOL" and self.move_weather(attacker) == "SUN":   # (Mega Sol: always as in harsh sunlight)
+            weather_mult = self.mv_weather_mult(name, {"FIRE": 1.5, "WATER": 0.5}.get(d["type"], 1.0))
         lines += self.mv_before_hit(attacker, defender, name, d, att_label, def_label)  # (Brick Break's screens...)
         powers = d.get("_powers")
         if powers:
@@ -1915,7 +1924,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             # together), so tapping answers at random can't knock anything out in one go.
             damage = min(damage, max(1, defender_max_hp * self.WRONG_ANSWER_CAP // 100))
         damage = self.mv_damage_cap(attacker, defender, name, damage, defender_hp)  # (False Swipe)
-        if damage and attacker is not defender:  # a Substitute takes the hit
+        if damage and attacker is not defender and not self.ability_ignores_sub(attacker, name):  # a Substitute takes the hit (not past Infiltrator)
             damage, sub_lines = self.absorb_with_substitute(defender, damage, def_label)
             lines += sub_lines
         if damage and attacker is not defender:  # Sturdy, Disguise
@@ -1963,7 +1972,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             d = dict(d, ailment="sleep" if _where in ("grass", "forest", "route") else "freeze" if _where in ("snow", "ice") else "paralysis")
         chance = self.ability_effect_chance(attacker, defender, d.get("ailment_chance") or 0)  # Serene Grace...
         if damage and damage < defender_hp and chance and self._can_inflict(d.get("ailment"), defender) \
-                and not self.side(defender).get("safeguard") and random.uniform(0, 100) < chance:
+                and (not self.side(defender).get("safeguard") or self.ability_ignores_guard(attacker)) and random.uniform(0, 100) < chance:
             lines.append(self._inflict(d["ailment"], defender, def_label))
             lines += self.ability_synchronize(defender, d["ailment"], attacker)
         if getattr(defender, "status", None) == "freeze" and (d["type"] == "FIRE" or name in (
@@ -1972,7 +1981,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             lines.append(f"{def_label} thawed out!")
         lines += self.after_hit(name, d, attacker, defender, att_label, def_label, damage, damage < defender_hp)
         lines += self.mv_after_damage(name, d, attacker, defender, att_label, def_label, damage, defender_hp)
-        lines += self.ability_after_hit(attacker, defender, name, d, damage, damage >= defender_hp)
+        lines += self.ability_after_hit(attacker, defender, name, d, damage, damage >= defender_hp, defender_hp)
         if name in movelib.SELF_KO and name not in movelib.EXPLODE and self._hp(attacker) > 0:  # (Explosion's kin: _use_move)
             self._adjust_hp(attacker, -self._hp(attacker))
         return damage, lines, eff > 1.0
