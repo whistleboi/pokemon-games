@@ -2286561,7 +2286561,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccFD......................................ccccccccccccccccccccccccc",
    "<.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................cccccccccccccccccccccccccc",
    "<....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccccccc",
-   "<......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................ccccccccccccccccccccccccc",
+   "<......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...........................................ccccccccccccccccccccccccc",
    "<.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................ccccccccccccccccccccccccc",
    "<............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................cccccccccccccccccccccccc",
    "<...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................................ccccccccccccccccccccccc",
@@ -2286672,6 +2286672,83 @@
      ]
     },
     "_look": "sheet:kx_man_2.png"
+   },
+   {
+    "text": "Grisham",
+    "action": "EVENT",
+    "_look": "sheet:kx_grisham.png",
+    "condition": [
+     "za_mm37_5",
+     "not:za_mm37_6"
+    ],
+    "event": {
+     "lines": [
+      "Grisham: Team Flare Nouveau holds the last street. Griselle - with them!"
+     ],
+     "flag": "za_mm37_6",
+     "battle": {
+      "name": "Rogue Mega Aerodactyl",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       142
+      ],
+      "levels": [
+       77
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Rogue Megas' glow gutters out. On to the next street!)"
+       ]
+      },
+      "mega": 142,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Griselle",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_waiter.png",
+        "team": [
+         668
+        ],
+        "levels": [
+         77
+        ],
+        "mega": 668
+       },
+       "second_trainer": {
+        "name": "Rogue Mega Metagross and Alakazam",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         376,
+         65
+        ],
+        "levels": [
+         77,
+         77
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Rogue Megas' glow gutters out. On to the next street!)"
+         ]
+        },
+        "mega": 376,
+        "is_boss_battle": true
+       }
+      }
+     },
+     "done": [
+      "Grisham: Go - Zygarde's waiting!"
+     ]
+    }
    },
    {
     "text": "Lumi Cab",
@@ -2287280,7 +2287357,7 @@
      "c...c...c.............c",
      "c..ccc..c.............c",
      "c.....N.c..........N..c",
-     "c.......c.............c",
+     "c.......c.N...........c",
      "c...N...c.c...........c",
      "c......cccc...........c",
      "cc.....cc.c...........c",
@@ -2287343,6 +2287420,22 @@
        "xy_lab_done"
       ],
       "_look": "sheet:kx_scientist_m.png"
+     },
+     {
+      "text": "Mable",
+      "action": "EVENT",
+      "_look": "sheet:kx_mable_za.png",
+      "condition": [
+       "za_mm35_emma",
+       "not:za_mm35_mable"
+      ],
+      "event": {
+       "lines": [
+        "Mable: ...Yes, I was Team Flare. A plea deal kept me out of prison, and now the mayor keeps me on a short leash.",
+        "Mable: Grisham? Try the Nouveau Cafe food truck on Vert Street, near Hotel Z. The owner. The waitress is Griselle."
+       ],
+       "flag": "za_mm35_mable"
+      }
      },
      [
       {
@@ -2288855,7 +2288948,7 @@
    "ccccccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccBD........................ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc...........................DEcccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc..........................NDEcccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...........................Ncccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccc..........................Ncccccccccccccccccccccccccccccccccc",
@@ -2288871,7 +2288964,7 @@
    "ccccccccccccccccccccccccccccccc............................ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...........................Ncccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.............................c..lcccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc................................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc......N.........................cccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.................................cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc.................................ccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...............................cccccccccccccccc",
@@ -2288998,6 +2289091,81 @@
       "mega": 323,
       "is_boss_battle": true
      }
+    }
+   },
+   {
+    "text": "Canari",
+    "action": "EVENT",
+    "_look": "sheet:kx_canari.png",
+    "condition": [
+     "za_mm37_2",
+     "not:za_mm37_3"
+    ],
+    "event": {
+     "lines": [
+      "Canari: Up the Racine scaffolding - DYN4MO's live! Blastoise and Steelix in the way!"
+     ],
+     "flag": "za_mm37_3",
+     "battle": {
+      "name": "Rogue Mega Blastoise",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       9
+      ],
+      "levels": [
+       77
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Rogue Megas' glow gutters out. On to the next street!)"
+       ]
+      },
+      "mega": 9,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Canari",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_f.png",
+        "team": [
+         604
+        ],
+        "levels": [
+         77
+        ],
+        "mega": 604
+       },
+       "second_trainer": {
+        "name": "Rogue Mega Steelix",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         208
+        ],
+        "levels": [
+         77
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Rogue Megas' glow gutters out. On to the next street!)"
+         ]
+        },
+        "mega": 208,
+        "is_boss_battle": true
+       }
+      }
+     },
+     "done": [
+      "Canari: Go - Zygarde's waiting!"
+     ]
     }
    },
    {
@@ -2289188,6 +2289356,43 @@
        ]
       },
       "mega": 303,
+      "is_boss_battle": true
+     }
+    }
+   },
+   {
+    "text": "Rogue Mega Tyranitar",
+    "action": "EVENT",
+    "_look": "mon:248",
+    "color": "RED",
+    "condition": [
+     "za_mm31",
+     "not:za_rogue_tyranitar"
+    ],
+    "event": {
+     "lines": [
+      "(The street sinks into quicksand around a pink-glowing Tyranitar. A sandstorm howls off its back.)"
+     ],
+     "flag": "za_rogue_tyranitar",
+     "battle": {
+      "name": "Rogue Mega Tyranitar",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       248
+      ],
+      "levels": [
+       81
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The sand settles. The Tyranitar lies down, quiet.)"
+       ]
+      },
+      "mega": 248,
       "is_boss_battle": true
      }
     }
@@ -2290339,6 +2290544,30 @@
     "event": {
      "gift_item": {
       "VENUSAURITE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_tyranitar",
+     "not:za_got_tyranitar"
+    ],
+    "flag": "za_got_tyranitar",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Tyranitarite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "TYRANITARITE": 1
      }
     }
    }
@@ -2309795,7 +2310024,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc......................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccDc.......................................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...>",
@@ -2310106,6 +2310335,83 @@
     "_look": "sheet:kx_tourist_m.png"
    },
    {
+    "text": "Ivor",
+    "action": "EVENT",
+    "_look": "sheet:kx_ivor.png",
+    "condition": [
+     "za_mm37_1",
+     "not:za_mm37_2"
+    ],
+    "event": {
+     "lines": [
+      "Ivor: The Fist of Justice clears the road! Gwynn's on the left - three of them, all at once!"
+     ],
+     "flag": "za_mm37_2",
+     "battle": {
+      "name": "Rogue Mega Garchomp",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       445
+      ],
+      "levels": [
+       77
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Rogue Megas' glow gutters out. On to the next street!)"
+       ]
+      },
+      "mega": 445,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Ivor",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_black_belt.png",
+        "team": [
+         870
+        ],
+        "levels": [
+         77
+        ],
+        "mega": 870
+       },
+       "second_trainer": {
+        "name": "Rogue Mega Pidgeot and Kangaskhan",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         18,
+         115
+        ],
+        "levels": [
+         77,
+         77
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Rogue Megas' glow gutters out. On to the next street!)"
+         ]
+        },
+        "mega": 18,
+        "is_boss_battle": true
+       }
+      }
+     },
+     "done": [
+      "Ivor: Go - Zygarde's waiting!"
+     ]
+    }
+   },
+   {
     "text": "Rogue Mega Victreebel",
     "action": "EVENT",
     "_look": "mon:71",
@@ -2310278,7 +2310584,7 @@
      "ccccccc.....ccccccc",
      "c............c.c..c",
      "c...........N.....c",
-     "c...N..........N..c",
+     "c...N.......N..N..c",
      "c........N........c",
      "c............ccc..c",
      "cN...........ccc..c",
@@ -2310334,6 +2310640,23 @@
       "condition": [
        "not:za_started"
       ]
+     },
+     {
+      "text": "Jett",
+      "action": "EVENT",
+      "_look": "sheet:kx_jett.png",
+      "condition": [
+       "za_mm31a",
+       "not:za_mm31"
+      ],
+      "event": {
+       "lines": [
+        "Jett: Thank you for the other night - that mob could have turned ugly. Quasartico wants harmony in Lumiose. Truly.",
+        "Jett: The Mega Energy behind the Rogue Megas pours from Prism Tower. Not from us.",
+        "Vinnie: Three new cases came in: a Dragonite, a Tyranitar and a Starmie. Team MZ, they're yours."
+       ],
+       "flag": "za_mm31"
+      }
      },
      {
       "text": "Lass",
@@ -2311583,7 +2311906,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................ccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................ccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...............................cccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccc",
@@ -2311894,6 +2312217,81 @@
     "event": {
      "lines": [
       "Hmm, trying to look stylish, are we? ...Oh my. You actually are!"
+     ]
+    }
+   },
+   {
+    "text": "Lebanne",
+    "action": "EVENT",
+    "_look": "sheet:kx_lebanne.png",
+    "condition": [
+     "za_mm37_3",
+     "not:za_mm37_4"
+    ],
+    "event": {
+     "lines": [
+      "Lebanne: My lady's Zone holds the rest back. Aggron and Salamence are ours."
+     ],
+     "flag": "za_mm37_4",
+     "battle": {
+      "name": "Rogue Mega Aggron",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       306
+      ],
+      "levels": [
+       77
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Rogue Megas' glow gutters out. On to the next street!)"
+       ]
+      },
+      "mega": 306,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Lebanne",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_maid.png",
+        "team": [
+         691
+        ],
+        "levels": [
+         77
+        ],
+        "mega": 691
+       },
+       "second_trainer": {
+        "name": "Rogue Mega Salamence",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         373
+        ],
+        "levels": [
+         77
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Rogue Megas' glow gutters out. On to the next street!)"
+         ]
+        },
+        "mega": 373,
+        "is_boss_battle": true
+       }
+      }
+     },
+     "done": [
+      "Lebanne: Go - Zygarde's waiting!"
      ]
     }
    },
@@ -2313952,24 +2314350,24 @@
      "c.........................................c",
      "c....ccccccccccccccccccccccccccccccccc....c",
      "c....ccccc...c.c..ccccccc..c.c...ccccc....c",
-     "c...cc.............ccccc.............cc...c",
+     "c...cc............Nccccc.............cc...c",
      "c....c.............ccccc.............c....c",
      "c....c....N.......ccccccc............c....c",
      "cc...cc...N........ccccc........c...cc...cc",
      "c....cc...c....cc.ccccccc.cc....c...cc....c",
      "c....cc...c....cc.ccccccc.cc....c...cc....c",
-     "c...cc.........cc.ccccccc.cc.........cc...c",
+     "c...cc......N..cc.ccccccc.ccN........cc...c",
      "c....c.............ccccc.............c....c",
-     "c....ccccccc.ccccccc.N.ccccccc.ccccccc....c",
+     "c....ccccccc.cccccccNN.ccccccc.ccccccc....c",
      "c.........................................c",
      "c.........................................c",
      "c.........................................c",
-     "c.........................................c",
+     "c...................N.....................c",
      "c.........................................c",
      "c....ccccccccccccccccccccccccccccccccc....c",
      "c....ccccc...c.c..ccccccc..c.c...ccccc....c",
      "c...cc.............ccccc.............ccN..c",
-     "c....c.............ccccc.............c....c",
+     "c....c............Nccccc.............c....c",
      "c....c............ccccccc............c....c",
      "cc...cc...c........ccccc........N...cc...cc",
      "c....cc...c....cc.ccccccc.cc....N...cc....c",
@@ -2314004,6 +2314402,20 @@
     },
     "people": [
      {
+      "text": "Lebanne",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lebanne: The tournament hall, Team MZ. Lady Jacinthe's bracket is fixed: three crews' aces, then the lady herself."
+       ]
+      },
+      "_look": "sheet:kx_lebanne.png",
+      "condition": [
+       "za_mm26",
+       "not:za_mm30"
+      ]
+     },
+     {
       "text": "Editor",
       "action": "EVENT",
       "event": {
@@ -2314025,6 +2314437,138 @@
       "_look": "sheet:kx_waitress.png"
      },
      {
+      "text": "Canari",
+      "action": "EVENT",
+      "_look": "sheet:kx_canari.png",
+      "condition": [
+       "za_mm26",
+       "not:za_mm30_canari"
+      ],
+      "event": {
+       "lines": [
+        "Canari: Live from Hotel Richissime! DYN4MO's ace versus Team MZ - chat, are you ready?"
+       ],
+       "flag": "za_mm30_canari",
+       "battle": {
+        "name": "Canari",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_f.png",
+        "team": [
+         695,
+         181,
+         618,
+         604
+        ],
+        "levels": [
+         75,
+         75,
+         75,
+         75
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Canari: Aww, the stream's gonna love this anyway. Go get 'em!"
+         ]
+        },
+        "mega": 604
+       },
+       "done": [
+        "Canari: Next round's the Fist of Justice. Ivor hits hard."
+       ]
+      }
+     },
+     {
+      "text": "Corbeau",
+      "action": "EVENT",
+      "_look": "sheet:kx_corbeau.png",
+      "condition": [
+       "za_mm30_ivor",
+       "not:za_mm30_corbeau"
+      ],
+      "event": {
+       "lines": [
+        "Corbeau: The Rust Syndicate pays its debts and collects its dues. Today you pay."
+       ],
+       "flag": "za_mm30_corbeau",
+       "battle": {
+        "name": "Corbeau",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_gentleman.png",
+        "team": [
+         24,
+         130,
+         407,
+         545
+        ],
+        "levels": [
+         75,
+         75,
+         75,
+         76
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Corbeau: Hm. Consider your account settled."
+         ]
+        },
+        "mega": 545
+       },
+       "done": [
+        "Corbeau: The final's yours. ...What's that noise?"
+       ]
+      }
+     },
+     {
+      "text": "Ivor",
+      "action": "EVENT",
+      "_look": "sheet:kx_ivor.png",
+      "condition": [
+       "za_mm30_canari",
+       "not:za_mm30_ivor"
+      ],
+      "event": {
+       "lines": [
+        "Ivor: The Fist of Justice fights for every Pokemon in this city. Show me your fist!"
+       ],
+       "flag": "za_mm30_ivor",
+       "battle": {
+        "name": "Ivor",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_black_belt.png",
+        "team": [
+         214,
+         308,
+         68,
+         870
+        ],
+        "levels": [
+         75,
+         75,
+         75,
+         75
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Ivor: A strong fist - and a kind one. I accept it."
+         ]
+        },
+        "mega": 870
+       },
+       "done": [
+        "Ivor: Corbeau's next. Watch his Scolipede."
+       ]
+      }
+     },
+     {
       "text": "Bellhop",
       "action": "EVENT",
       "event": {
@@ -2314033,6 +2314577,46 @@
        ]
       },
       "_look": "sheet:kx_man_1.png"
+     },
+     {
+      "text": "Zygarde",
+      "action": "EVENT",
+      "_look": "mon:718",
+      "condition": [
+       "za_mm30_corbeau",
+       "not:za_mm30_zygarde"
+      ],
+      "event": {
+       "lines": [
+        "(Before the final, the doors burst open: Zygarde - and L behind it.)",
+        "(Cells stream in from every corner of the hall and gather. Zygarde grows into its 50% Forme.)",
+        "L: It wants to measure you again. Show it everything."
+       ],
+       "flag": "za_mm30_zygarde",
+       "battle": {
+        "name": "Zygarde",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         718
+        ],
+        "levels": [
+         76
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(Zygarde steadies, satisfied, and slips away with L.)"
+         ]
+        },
+        "is_boss_battle": true
+       },
+       "done": [
+        "L: When the time comes, it will need your Cell."
+       ]
+      }
      },
      {
       "text": "Maid by the window",
@@ -2314044,6 +2314628,52 @@
        ]
       },
       "_look": "sheet:kx_waitress.png"
+     },
+     {
+      "text": "Jacinthe",
+      "action": "EVENT",
+      "_look": "sheet:kx_jacinthe.png",
+      "condition": [
+       "za_mm30_zygarde",
+       "not:za_mm30"
+      ],
+      "event": {
+       "lines": [
+        "Jacinthe: What a commotion. Still - a tournament needs its final. The Society of Battle Connoisseurs awaits you."
+       ],
+       "flag": "za_mm30",
+       "battle": {
+        "name": "Lady Jacinthe",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_lady.png",
+        "team": [
+         703,
+         303,
+         699,
+         282,
+         36
+        ],
+        "levels": [
+         76,
+         76,
+         76,
+         76,
+         76
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Jacinthe: Exquisite. Rank B is yours, and a little something from my collection."
+         ]
+        },
+        "mega": 36
+       },
+       "done": [
+        "Jacinthe: Do call on the Society again. We adore a good battle."
+       ]
+      }
      },
      {
       "text": "Wife",
@@ -2314084,6 +2314714,32 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "za_mm30",
+       "not:za_got_tm_play_rough"
+      ],
+      "flag": "za_got_tm_play_rough",
+      "cast": [],
+      "call": [
+       "(Jacinthe hands you a TM: Play Rough.)"
+      ],
+      "event": {
+       "gift_item": {
+        "TM127": 1
+       }
+      }
      }
     ]
    },
@@ -2315404,16 +2316060,16 @@
    "......................cccccccccccccccccccccccccccccccccccccccc.BD.....N...........................ccccccccccccc.....ccccccccccccc...............................cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccc...............ccccc",
    "........................ccccccccccccccccccccccccccccccccccccc.cc.........cc........................cccccccccccc.....cccccccccccc..................................cccccccccccccccccccccccccccccccccccccccccc...ccccccccccc..............ccccccc",
    "..........................cccccccccccccccccccccccccccccccccccDc.........cc..........................ccccccccccc.....cccccccccccc.........................cc........cccccccccccccccccccccccccccccccccccccccccc...cccccccc..............ccccccccc",
-   "...........................cccccccccccccccccccccccccccccccccc..........cccc.............q............cccccccccc.....ccccccccccc.........................cccc........ccccccccccccccccccccccccccccccccccccccccc...cccccc.............cccccccccccc",
+   "...........................cccccccccccccccccccccccccccccccccc.........Ncccc.............q............cccccccccc.....ccccccccccc.........................cccc........ccccccccccccccccccccccccccccccccccccccccc...cccccc.............cccccccccccc",
    ".............................ccccccccccccccccc......cccccccc.......N.cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
    "...............................cccccccccccccc.......N..cccccN...N...cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
-   "........................c........cccccccccc...........N.cccc.......qccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
+   "........................c........cccccccccc...........N.cccc......Nqccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
    "........................c..........ccccccc..............Nccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
-   "...........................................................c....cccccccccccccc..........................ccccc.c.....c.ccccc..........................cccccccccccc....c....................cccccccccccccccc..............ccccccccccccccccccccccc",
+   "...........................................................c...Ncccccccccccccc..........................ccccc.c.....c.ccccc..........................cccccccccccc....c....................cccccccccccccccc..............ccccccccccccccccccccccc",
    "................................................................ccccccccccccccc.q........................cccc.........ccccc...c.....................cccccccccccccc...c.....................ccccccccccccc..............ccccccccccccccccccccccccc",
    "c...............................................................cccccccccccccccc..........................ccccccccccccccc...........................ccccccccccccc..........................cccccccccc...............ccccccccccccccccccccccccccc",
    "ccc........................................................N.......NNccccccccccc.........................ccccccccccccccccc.........................cccccccccccccc...........................ccccccc.................ccccccccccccccccccccccccccc",
-   "ccccc...................................................................ccccccccc.......................cccccccccccccccccccc......................ccccccccccccccc.........................................cccccc....ccccccccccccccccccccccccccc",
+   "ccccc...................................................................ccccccccc.......................cccccccccccccccccccc......................ccccccccccccccc.....N...N...............................cccccc....ccccccccccccccccccccccccccc",
    "ccccccc...................................................................cccccccc....................ccccccccccccccccccccccc.........c...........ccccccccccccccc......................................cccccccccc....cccccccccccccccccccccccccc",
    "cccccccc....................................................................cccccc..................ccccccccccccccccccccccccccc..................cccccccccccccccc......................................cccccccccc.....ccccccccccccccccccccccccc",
    "cccccccccc.....................................ccccc..........................ccccc................ccccccccccccccccccccccccccccc................cccccccccccccccc.............ccccc..................cccccccccccccc....ccccccccccccccccccccccccc",
@@ -2315638,6 +2316294,54 @@
     "_look": "sheet:kx_worker_2.png"
    },
    {
+    "text": "Grisham",
+    "action": "EVENT",
+    "_look": "sheet:kx_grisham.png",
+    "condition": [
+     "za_mm35_az",
+     "not:za_mm35"
+    ],
+    "event": {
+     "lines": [
+      "Grisham: Team MZ keeps Floette, then. So be it - but you'll earn Rank A from me. Six Pokemon. No mercy."
+     ],
+     "flag": "za_mm35",
+     "battle": {
+      "name": "Grisham",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_gentleman.png",
+      "team": [
+       675,
+       687,
+       668,
+       248,
+       373,
+       6
+      ],
+      "levels": [
+       77,
+       77,
+       77,
+       77,
+       77,
+       78
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Grisham: Rank A. ...Then protect this city, Team MZ. Team Flare Nouveau will be watching."
+       ]
+      },
+      "mega": 6
+     },
+     "done": [
+      "Grisham: Coffee's still on the house."
+     ]
+    }
+   },
+   {
     "text": "Rogue Mega Beedrill",
     "action": "EVENT",
     "_look": "mon:15",
@@ -2315837,6 +2316541,21 @@
     }
    },
    {
+    "text": "Nouveau Cafe",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grisham: One coffee, on the house. You want the truth about this city before you battle me? Then see it.",
+      "Grisham: Meet me at the old Lysandre Cafe. Griselle will let you in - if you get past her."
+     ]
+    },
+    "_look": "sheet:kx_grisham.png",
+    "condition": [
+     "za_mm35_mable",
+     "not:za_mm35"
+    ]
+   },
+   {
     "text": "SBC member",
     "action": "EVENT",
     "_look": "sheet:kx_gentleman.png",
@@ -2315875,6 +2316594,81 @@
      },
      "done": [
       "SBC member: The Zone stands."
+     ]
+    }
+   },
+   {
+    "text": "Lida",
+    "action": "EVENT",
+    "_look": "sheet:kx_lida.png",
+    "condition": [
+     "za_mm37a",
+     "not:za_mm37_1"
+    ],
+    "event": {
+     "lines": [
+      "Lida: Naveen and I have your back - Heracross and Gengar, both Rogue!"
+     ],
+     "flag": "za_mm37_1",
+     "battle": {
+      "name": "Rogue Mega Heracross",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       214
+      ],
+      "levels": [
+       77
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Rogue Megas' glow gutters out. On to the next street!)"
+       ]
+      },
+      "mega": 214,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Lida",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_f.png",
+        "team": [
+         121
+        ],
+        "levels": [
+         77
+        ],
+        "mega": 121
+       },
+       "second_trainer": {
+        "name": "Rogue Mega Gengar",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         94
+        ],
+        "levels": [
+         77
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Rogue Megas' glow gutters out. On to the next street!)"
+         ]
+        },
+        "mega": 94,
+        "is_boss_battle": true
+       }
+      }
+     },
+     "done": [
+      "Lida: Go - Zygarde's waiting!"
      ]
     }
    },
@@ -2315974,6 +2316768,88 @@
      "done": [
       "Naveen: Team MZ's the best."
      ]
+    }
+   },
+   {
+    "text": "Philippe",
+    "action": "EVENT",
+    "_look": "sheet:kx_philippe.png",
+    "condition": [
+     "za_mm31",
+     "not:za_philippe"
+    ],
+    "event": {
+     "lines": [
+      "Rust Grunt: Bleu District's closed, kid.",
+      "Philippe: Let them through - if they can get past me. The Syndicate doesn't hand its business to weaklings."
+     ],
+     "flag": "za_philippe",
+     "battle": {
+      "name": "Philippe",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_veteran_m.png",
+      "team": [
+       208,
+       212,
+       306,
+       227
+      ],
+      "levels": [
+       76,
+       76,
+       76,
+       76
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Philippe: Fine. The Starmie's yours - Lida's already in there."
+       ]
+      },
+      "mega": 227
+     },
+     "done": [
+      "Philippe: Corbeau will hear you did the Syndicate a favour."
+     ]
+    }
+   },
+   {
+    "text": "Rogue Mega Starmie",
+    "action": "EVENT",
+    "_look": "mon:121",
+    "color": "RED",
+    "condition": [
+     "za_philippe",
+     "not:za_rogue_starmie"
+    ],
+    "event": {
+     "lines": [
+      "Lida: There it is - a Starmie gone Rogue. I'll keep the crowd back. Go!"
+     ],
+     "flag": "za_rogue_starmie",
+     "battle": {
+      "name": "Rogue Mega Starmie",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       121
+      ],
+      "levels": [
+       81
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Starmie's core dims to a calm red. Lida: Starmie... you're all right now.)"
+       ]
+      },
+      "mega": 121,
+      "is_boss_battle": true
+     }
     }
    },
    {
@@ -2316115,7 +2316991,7 @@
      "cc.........cc",
      "c....NNNNc.cc",
      "c...........c",
-     "cc.......c.cc",
+     "cc....N..c.cc",
      "cc.........cc",
      "cc.......c.cc",
      "c...N.......c",
@@ -2316246,6 +2317122,52 @@
          ]
         }
        }
+      }
+     },
+     {
+      "text": "Griselle",
+      "action": "EVENT",
+      "_look": "sheet:kx_griselle.png",
+      "condition": [
+       "za_mm35_mable",
+       "not:za_mm35_griselle"
+      ],
+      "event": {
+       "lines": [
+        "Griselle: Team Flare Nouveau's base. Grisham says you may come in. I say prove it."
+       ],
+       "flag": "za_mm35_griselle",
+       "battle": {
+        "name": "Griselle",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_waiter.png",
+        "team": [
+         663,
+         323,
+         142,
+         376,
+         668
+        ],
+        "levels": [
+         76,
+         76,
+         77,
+         77,
+         77
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Griselle: ...Go on, then. The Labs are below. The power's out - switch it on, zone by zone."
+         ]
+        },
+        "mega": 668
+       },
+       "done": [
+        "Griselle: Three key cards, three zones. Then the lift to B3F."
+       ]
       }
      },
      {
@@ -2316861,7 +2317783,7 @@
      "c....!c...ccc",
      "c.....!....cc",
      "c..........cc",
-     "c.....N....cc",
+     "c.....N.N..cc",
      "c.....N.N...c",
      "ccccc.NN....c",
      "cccc...N.c..c",
@@ -2317017,6 +2317939,52 @@
        "_look": "sheet:pt_icpo.png"
       }
      ],
+     {
+      "text": "Emma",
+      "action": "EVENT",
+      "_look": "sheet:kx_emma_za.png",
+      "condition": [
+       "za_mm35a",
+       "not:za_mm35_emma"
+      ],
+      "event": {
+       "lines": [
+        "Emma: Grisham? I know the name. But a detective doesn't hand out answers for free - battle me first."
+       ],
+       "flag": "za_mm35_emma",
+       "battle": {
+        "name": "Emma",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_f.png",
+        "team": [
+         181,
+         303,
+         428,
+         448,
+         687
+        ],
+        "levels": [
+         76,
+         76,
+         76,
+         76,
+         76
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Emma: Grisham founded Team Flare Nouveau, from Team Flare's old trainees. And L... L is Lysandre. He's trying to save Lumiose."
+         ]
+        },
+        "mega": 687
+       },
+       "done": [
+        "Emma: Ask Mable. She was Team Flare too, once."
+       ]
+      }
+     },
      {
       "text": "Emma",
       "action": "EVENT",
@@ -2319746,6 +2320714,48 @@
        "(Corbeau checks into Hotel Z - and leaves a tip of exactly $100,000. Philippe collects it on the spot.)",
        "AZ: Lida, Naveen - Mega Stones and Mega Rings, for you both. Now show this one on the court."
       ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm30",
+       "not:za_mm31a"
+      ],
+      "flag": "za_mm31a",
+      "cast": [],
+      "call": [
+       "AZ: Rank B. Then hear me: Floette's Mega Evolution answers only the strongest Mega user.",
+       "AZ: Vinnie has called for you. Quasartico Inc., on North Boulevard."
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_rogue_dragonite",
+       "za_rogue_tyranitar",
+       "za_rogue_starmie",
+       "not:za_mm35a"
+      ],
+      "flag": "za_mm35a",
+      "cast": [],
+      "call": [
+       "AZ: Your last promotion match is against someone who calls himself Grisham. A false name.",
+       "AZ: Emma at the Looker Bureau may know more."
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm35",
+       "not:za_mm36a"
+      ],
+      "flag": "za_mm36a",
+      "cast": [],
+      "call": [
+       "(The floor shakes. Out of the window, Prism Tower glows pink.)",
+       "AZ: If the tower goes fully Rogue, the whole city follows. Mega Floette must reach its heart.",
+       "AZ: There it can merge with Ange and calm it. Go to Centrico Plaza - both of you."
+      ]
      }
     ]
    },
@@ -2319840,6 +2320850,24 @@
        ]
       },
       "_look": "sheet:kx_tourist_m.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm35_labs",
+       "not:za_mm35_az"
+      ],
+      "flag": "za_mm35_az",
+      "cast": [],
+      "call": [
+       "(On Hotel Z's roof, AZ waits under the night sky.)",
+       "AZ: I built it. Ange - the device inside Prism Tower. It was meant to give life.",
+       "AZ: Now it leaks Mega Energy over the city. That is what drives the Pokemon Rogue.",
+       "AZ: A Trainer must take Mega Floette to Ange to stop it.",
+       "(Your partner, Lida and Naveen stand together: Team MZ won't hand Floette to anyone. You'll beat Grisham instead.)"
+      ]
      }
     ]
    }
@@ -2320356,10 +2321384,10 @@
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccc..................ccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc........................cccccccccccccccccccc..................DCcccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc......................ccccccccccccccccccccc..ccc.......ccc...ccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccc..cccc......cccc..cccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccc..cccc......cccc..cccccccccccccccccccc.N...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccc.ccccc.....ccccc..cccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccc..ccc.......ccc...cccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc.....c........ccccccccccccccccccccccccccc.c.cc........cc...cccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc.....c....N...ccccccccccccccccccccccccccc.c.cc........cc...cccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc..c...............ccccccccccccccccccccccccccccccc.ccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccHD...................DBcccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2320450,6 +2321478,118 @@
      "flag": "xy_trick_drift",
      "done": [
       "Drift-and-dash! Fly like the wind!"
+     ]
+    }
+   },
+   {
+    "text": "Rogue Mega Dragonite",
+    "action": "EVENT",
+    "_look": "mon:149",
+    "color": "RED",
+    "condition": [
+     "za_mm31",
+     "not:za_rogue_dragonite"
+    ],
+    "event": {
+     "lines": [
+      "(A Dragonite circles over the plazas, glowing pink - a Rogue Mega gathering a Hyper Beam. Stop its charge!)"
+     ],
+     "flag": "za_rogue_dragonite",
+     "battle": {
+      "name": "Rogue Mega Dragonite",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       149
+      ],
+      "levels": [
+       81
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Dragonite lands, worn out and calm.)"
+       ]
+      },
+      "mega": 149,
+      "is_boss_battle": true
+     }
+    }
+   },
+   {
+    "text": "Corbeau",
+    "action": "EVENT",
+    "_look": "sheet:kx_corbeau.png",
+    "condition": [
+     "za_mm37_4",
+     "not:za_mm37_5"
+    ],
+    "event": {
+     "lines": [
+      "Corbeau: The Syndicate's ladder goes up to the roofs. Gardevoir and Gallade first."
+     ],
+     "flag": "za_mm37_5",
+     "battle": {
+      "name": "Rogue Mega Gardevoir",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       282
+      ],
+      "levels": [
+       77
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Rogue Megas' glow gutters out. On to the next street!)"
+       ]
+      },
+      "mega": 282,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Corbeau",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_gentleman.png",
+        "team": [
+         545
+        ],
+        "levels": [
+         77
+        ],
+        "mega": 545
+       },
+       "second_trainer": {
+        "name": "Rogue Mega Gallade",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         475
+        ],
+        "levels": [
+         77
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The Rogue Megas' glow gutters out. On to the next street!)"
+         ]
+        },
+        "mega": 475,
+        "is_boss_battle": true
+       }
+      }
+     },
+     "done": [
+      "Corbeau: Go - Zygarde's waiting!"
      ]
     }
    },
@@ -2322008,6 +2323148,30 @@
       "BARBARACITE": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_dragonite",
+     "not:za_got_dragonite"
+    ],
+    "flag": "za_got_dragonite",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Dragoninite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "DRAGONINITE": 1
+     }
+    }
    }
   ]
  },
@@ -2322092,7 +2323256,7 @@
    "ccccccccccccccccc...............................cccccccccccccccccccccc...............................ccccccccccccccccccc",
    "cccccccccccccccccc................................ccccccccccccccccccc.....................c..........ccccccccccccccccccc",
    "cccccccccccccccccc..........c.................ccccccccADAccccccccccccccc.................ccccc......cccccccccccccccccccc",
-   "ccccccccccccccccccc.......cccc................cccc....c..............cccc...c............cccccccc...cccccccccccccccccccc",
+   "ccccccccccccccccccc.......cccc................cccc....c.....NN.......cccc...c............cccccccc...cccccccccccccccccccc",
    "ccccccccccccccccccc.....ccccccc............c..cccc....c..N...........ccc...c............cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...cccccccc.............c..c....N.c...N.N.........c................ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc.ccccccccccc............l.c.......c.......N.........cc............cccccccccccccccccccccccccccccccccc",
@@ -2322176,6 +2323340,360 @@
       "LOOKER_TICKET": 1
      },
      "flag": "xy_looker_ticket_1"
+    }
+   },
+   [
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kx_taunie.png",
+     "condition": [
+      "world:kalos_story:male_player",
+      "world:kalos_story:za_starter:152",
+      "za_mm36a",
+      "not:za_mm36_partner"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Only one of us can take Floette up the tower. Let's settle it the Team MZ way."
+      ],
+      "flag": "za_mm36_partner",
+      "battle": {
+       "name": "Taunie",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_f.png",
+       "team": [
+        678,
+        706,
+        713,
+        310,
+        160,
+        500
+       ],
+       "levels": [
+        77,
+        77,
+        77,
+        78,
+        78,
+        78
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ]
+       },
+       "mega": 500
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kx_taunie.png",
+     "condition": [
+      "world:kalos_story:male_player",
+      "world:kalos_story:za_starter:498",
+      "za_mm36a",
+      "not:za_mm36_partner"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Only one of us can take Floette up the tower. Let's settle it the Team MZ way."
+      ],
+      "flag": "za_mm36_partner",
+      "battle": {
+       "name": "Taunie",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_f.png",
+       "team": [
+        678,
+        706,
+        713,
+        310,
+        154,
+        160
+       ],
+       "levels": [
+        77,
+        77,
+        77,
+        78,
+        78,
+        78
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ]
+       },
+       "mega": 160
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kx_taunie.png",
+     "condition": [
+      "world:kalos_story:male_player",
+      "world:kalos_story:za_starter:158",
+      "za_mm36a",
+      "not:za_mm36_partner"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Only one of us can take Floette up the tower. Let's settle it the Team MZ way."
+      ],
+      "flag": "za_mm36_partner",
+      "battle": {
+       "name": "Taunie",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_f.png",
+       "team": [
+        678,
+        706,
+        713,
+        310,
+        500,
+        154
+       ],
+       "levels": [
+        77,
+        77,
+        77,
+        78,
+        78,
+        78
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ]
+       },
+       "mega": 154
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kx_urbain.png",
+     "condition": [
+      "world:kalos_story:female_player",
+      "world:kalos_story:za_starter:152",
+      "za_mm36a",
+      "not:za_mm36_partner"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Only one of us can take Floette up the tower. Let's settle it the Team MZ way."
+      ],
+      "flag": "za_mm36_partner",
+      "battle": {
+       "name": "Urbain",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_m.png",
+       "team": [
+        678,
+        706,
+        713,
+        310,
+        160,
+        500
+       ],
+       "levels": [
+        77,
+        77,
+        77,
+        78,
+        78,
+        78
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ]
+       },
+       "mega": 500
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kx_urbain.png",
+     "condition": [
+      "world:kalos_story:female_player",
+      "world:kalos_story:za_starter:498",
+      "za_mm36a",
+      "not:za_mm36_partner"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Only one of us can take Floette up the tower. Let's settle it the Team MZ way."
+      ],
+      "flag": "za_mm36_partner",
+      "battle": {
+       "name": "Urbain",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_m.png",
+       "team": [
+        678,
+        706,
+        713,
+        310,
+        154,
+        160
+       ],
+       "levels": [
+        77,
+        77,
+        77,
+        78,
+        78,
+        78
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ]
+       },
+       "mega": 160
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kx_urbain.png",
+     "condition": [
+      "world:kalos_story:female_player",
+      "world:kalos_story:za_starter:158",
+      "za_mm36a",
+      "not:za_mm36_partner"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Only one of us can take Floette up the tower. Let's settle it the Team MZ way."
+      ],
+      "flag": "za_mm36_partner",
+      "battle": {
+       "name": "Urbain",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_m.png",
+       "team": [
+        678,
+        706,
+        713,
+        310,
+        500,
+        154
+       ],
+       "levels": [
+        77,
+        77,
+        77,
+        78,
+        78,
+        78
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ]
+       },
+       "mega": 154
+      },
+      "done": [
+       "..."
+      ]
+     }
+    }
+   ],
+   {
+    "text": "Ange Floette",
+    "action": "EVENT",
+    "_look": "mon:670",
+    "color": "RED",
+    "condition": [
+     "za_mm37_cell",
+     "not:za_mm37"
+    ],
+    "event": {
+     "lines": [
+      "(Ange Floette hangs over Prism Tower, red and blue flowers blazing. Light of Ruin gathers.)",
+      "(Zygarde's shield rises over you. Together, then!)"
+     ],
+     "flag": "za_mm37",
+     "battle": {
+      "name": "Ange Floette",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       670
+      ],
+      "levels": [
+       78
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(One last super-charged Light of Ruin - you grip the Pebble, and it turns into the Zygardite.)"
+       ]
+      },
+      "mega": 670,
+      "is_boss_battle": true,
+      "battle_options": {
+       "double": true,
+       "partner": {
+        "name": "Zygarde",
+        "class": "POKEMON",
+        "sprite": "lysandre.png",
+        "team": [
+         718
+        ],
+        "levels": [
+         80
+        ]
+       }
+      }
+     }
     }
    },
    {
@@ -2322530,6 +2324048,22 @@
       "Gym Leader: Clemont",
       "The inventor lighting up the world."
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm36_partner",
+       "not:za_mm36"
+      ],
+      "flag": "za_mm36",
+      "cast": [],
+      "call": [
+       "(Up in the tower's control room your partner Mega Evolves Floette, and streams the climb to you.)",
+       "(Floette rises into the light at the tower's heart - and merges with Ange.)",
+       "(The pink glow fades. Prism Tower is calm... for now.)"
+      ]
+     }
     ]
    },
    "roof": {
@@ -2324478,6 +2326012,60 @@
     "event": {
      "gift_item": {
       "ALTARIANITE": 1
+     }
+    }
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "za_mm36",
+     "not:za_mm37a"
+    ],
+    "flag": "za_mm37a",
+    "cast": [],
+    "call": [
+     "(Ange fights back: Floette's vines burst from the tower, and it readies Light of Ruin over the city.)",
+     "L: Zygarde is on the Magenta rooftops. Every crew in Lumiose will clear you a way. Go!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "za_mm37_6",
+     "not:za_mm37_cell"
+    ],
+    "flag": "za_mm37_cell",
+    "cast": [],
+    "call": [
+     "L: Ninety-nine Cells. The hundredth has travelled with you since the day you arrived.",
+     "(The Cell slips out of your bag and joins the others. Zygarde rises in its Complete Forme.)",
+     "L: It will fight beside you. Command it well."
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_mm37",
+     "not:za_got_zygardite"
+    ],
+    "flag": "za_got_zygardite",
+    "cast": [],
+    "call": [
+     "(Zygarde Mega Evolves. Nihil Light meets Light of Ruin - and the blast bursts into fireworks over Lumiose.)",
+     "(Your partner slides out of the tower with Floette, safe. Lumiose is saved.)",
+     "(You keep the Zygardite, and find a Max Revive among the rubble.)"
+    ],
+    "event": {
+     "gift_item": {
+      "ZYGARDITE": 1,
+      "MAX_REVIVE": 1
      }
     }
    }
@@ -2336627,7 +2338215,7 @@
      "c.........c",
      "ccccN.Ncccc",
      "c.c.....c.c",
-     "c.........c",
+     "c....N....c",
      "cccc...cccc",
      "c.c.....c.c",
      "c.........c",
@@ -2336683,6 +2338271,68 @@
        ]
       },
       "_look": "sheet:kx_sina.png"
+     },
+     {
+      "text": "Aegislash",
+      "action": "EVENT",
+      "_look": "mon:681",
+      "condition": [
+       "za_card_c",
+       "not:za_aegislash"
+      ],
+      "event": {
+       "lines": [
+        "(Key Card C opens the last door. An Alpha Aegislash and two Honedge stand guard.)"
+       ],
+       "flag": "za_aegislash",
+       "battle": {
+        "name": "Alpha Aegislash",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         681
+        ],
+        "levels": [
+         77
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The blades fall still. Behind them: the elevator key.)"
+         ]
+        },
+        "is_boss_battle": true,
+        "battle_options": {
+         "double": true,
+         "second_trainer": {
+          "name": "Honedge",
+          "class": "POKEMON",
+          "sprite": "b2_clerk_f.png",
+          "team": [
+           679,
+           679
+          ],
+          "levels": [
+           76,
+           76
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "..."
+           ]
+          }
+         }
+        }
+       },
+       "done": [
+        "..."
+       ]
+      }
      }
     ]
    },
@@ -2336694,7 +2338344,7 @@
      "c.c.ccc.c.c",
      "c...ccc...c",
      "c.c.....c.c",
-     "c.........c",
+     "c....N....c",
      "c....c....c",
      "c...ccc...c",
      "cc.......cc",
@@ -2336727,6 +2338377,22 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Power panel",
+      "action": "EVENT",
+      "_look": "sheet:kx_scientist_m.png",
+      "condition": [
+       "za_mm35_griselle",
+       "not:za_card_a"
+      ],
+      "event": {
+       "lines": [
+        "(You switch on the zone's power panel. The lights hum back to life.)",
+        "(On the console: Lab Key Card A.)"
+       ],
+       "flag": "za_card_a"
+      }
+     },
      [
       {
        "text": "Celosia",
@@ -2336927,7 +2338593,7 @@
      "ccc...cccccccccccc",
      "ccc...cccccccccccc",
      "c.......cccccccccc",
-     "ccc...ccNcc.cc.ccc",
+     "ccc..NccNcc.cc.ccc",
      "ccc...cc.cc.cc.ccc",
      "ccc...cc.cc.cc.ccc",
      "c...........N..ccc",
@@ -2336954,6 +2338620,22 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Power panel",
+      "action": "EVENT",
+      "_look": "sheet:kx_scientist_m.png",
+      "condition": [
+       "za_card_b",
+       "not:za_card_c"
+      ],
+      "event": {
+       "lines": [
+        "(You switch on the zone's power panel. The lights hum back to life.)",
+        "(On the console: Lab Key Card C.)"
+       ],
+       "flag": "za_card_c"
+      }
+     },
      {
       "text": "Poke Ball",
       "action": "EVENT",
@@ -2337009,14 +2338691,14 @@
      "ccc..!ccccc",
      "c.........c",
      "c.c....!ccc",
-     "c!........c",
+     "c!...N....c",
      "cc.....!ccc",
      "c.........c",
      "cccc...cccc",
      "c.........c",
      "c!cc...!ccc",
      "c.........c",
-     "c!cc...!ccc",
+     "c!cc.N.!ccc",
      "c.........c",
      "c!cc...!ccc",
      "c.........c",
@@ -2337057,6 +2338739,39 @@
        "flag": "xy_ball_x7187"
       },
       "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Power panel",
+      "action": "EVENT",
+      "_look": "sheet:kx_scientist_m.png",
+      "condition": [
+       "za_card_a",
+       "not:za_card_b"
+      ],
+      "event": {
+       "lines": [
+        "(You switch on the zone's power panel. The lights hum back to life.)",
+        "(On the console: Lab Key Card B.)"
+       ],
+       "flag": "za_card_b"
+      }
+     },
+     {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "condition": [
+       "za_card_b",
+       "not:za_got_dawn_stone"
+      ],
+      "event": {
+       "lines": [
+        "(A Dawn Stone, left among the old reports.)"
+       ],
+       "gift_item": {
+        "DAWN_STONE": 1
+       },
+       "flag": "za_got_dawn_stone"
+      }
      }
     ],
     "signs": [
@@ -2337307,6 +2339022,24 @@
        "_look": "sheet:kx_scientist_m.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_aegislash",
+       "not:za_mm35_labs"
+      ],
+      "flag": "za_mm35_labs",
+      "cast": [],
+      "call": [
+       "Grisham: AZ's machine stood here. The one that ended a war three thousand years ago, and nearly ended Kalos five years ago.",
+       "(Footsteps. L comes in - Lysandre - and Zygarde with him.)",
+       "Lysandre: Five years ago Zygarde shielded everyone from the ultimate weapon. Me too. It was left weak.",
+       "Lysandre: It needs all of its Cells to destroy a device hidden inside Prism Tower.",
+       "Grisham: And for that, someone must carry AZ's Floette to it. Ask your hotel's owner what he built."
+      ]
+     }
     ]
    }
   },

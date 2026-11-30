@@ -562,6 +562,44 @@
       {"mission": "kalos_za39", "title": "Rogue Mega Altaria", "say": "An Altaria wheels over Centrico, pink and wild."},
       {"mission": "kalos_za40", "title": "Rogue Mega Venusaur", "say": "Thorns cover a square on South Boulevard's west side."},
       {"mission": "kalos_za41", "title": "The Jacinthe Zone", "say": "The street outside Hotel Z has turned purple. Jacinthe won't let you go until you come to her tournament."}
+    ]},
+    {"title": "Rank B", "chapters": [
+      {"mission": "kalos_za50", "title": "Rank B: The Tournament", "say": "Lady Jacinthe's crew tournament is on at Hotel Richissime, second floor. DYN4MO's Canari is your first match."},
+      {"mission": "kalos_za51", "title": "The Fist of Justice", "say": "Round two of Jacinthe's tournament: Ivor, leader of the Fist of Justice."},
+      {"mission": "kalos_za52", "title": "The Rust Syndicate", "say": "Round three: Corbeau, boss of the Rust Syndicate, and his Scolipede."},
+      {"mission": "kalos_za53", "title": "Zygarde Returns", "say": "Something has burst into the tournament hall. Zygarde wants another test."},
+      {"mission": "kalos_za54", "title": "Lady Jacinthe", "say": "The final match of the tournament, for Rank B: Lady Jacinthe of the Society of Battle Connoisseurs."}
+    ]},
+    {"title": "The Last Rogue Megas", "chapters": [
+      {"mission": "kalos_za55", "title": "Back to Hotel Z", "say": "Rank B. AZ has something to tell you at Hotel Z."},
+      {"mission": "kalos_za56", "title": "A Summons from Vinnie", "say": "Vinnie wants Team MZ at Quasartico Inc. on North Boulevard."},
+      {"mission": "kalos_za57", "title": "Rogue Mega Dragonite", "say": "A Dragonite is gathering a Hyper Beam over the southern plazas."},
+      {"mission": "kalos_za58", "title": "Rogue Mega Tyranitar", "say": "A Tyranitar has turned a street on South Boulevard's west side into quicksand."},
+      {"mission": "kalos_za59", "title": "The Bleu District Cordon", "say": "The Rust Syndicate has Bleu District shut. Philippe won't let you through without a battle."},
+      {"mission": "kalos_za60", "title": "Rogue Mega Starmie", "say": "Lida is waiting by a Rogue Mega Starmie in Bleu District."}
+    ]},
+    {"title": "The Truth of Ange", "chapters": [
+      {"mission": "kalos_za61", "title": "Rank A: A False Name", "say": "Your last promotion match is against someone called Grisham. AZ is waiting at Hotel Z."},
+      {"mission": "kalos_za62", "title": "Emma Knows", "say": "Emma at the Looker Bureau knows the name Grisham. She wants a battle first."},
+      {"mission": "kalos_za63", "title": "Mable's Past", "say": "Mable was Team Flare once. Ask her about Grisham at the Research Lab, third floor."},
+      {"mission": "kalos_za64", "title": "Nouveau Cafe", "say": "Grisham runs the Nouveau Cafe truck near Hotel Z. He'll meet you at the old Lysandre Cafe, past Griselle."},
+      {"mission": "kalos_za65", "title": "Lysandre Labs", "say": "The Labs under Lysandre Cafe are dark. Switch on three power zones, get past the Aegislash and ride the lift to B3F."},
+      {"mission": "kalos_za66", "title": "AZ's Confession", "say": "AZ is waiting on Hotel Z's roof, up on the second floor."},
+      {"mission": "kalos_za67", "title": "Grisham", "say": "Grisham waits at the Nouveau Cafe truck for your Rank A match. Six Pokémon."}
+    ]},
+    {"title": "Operation Protect Lumiose", "chapters": [
+      {"mission": "kalos_za68", "title": "Prism Tower's Dark Turn", "say": "The ground is shaking and Prism Tower glows pink. Back to Hotel Z."},
+      {"mission": "kalos_za69", "title": "Who Climbs the Tower", "say": "Only one of you can take Floette up Prism Tower. Your partner waits in Centrico Plaza."},
+      {"mission": "kalos_za70", "title": "Floette and Ange", "say": "Your partner is climbing Prism Tower with Floette. Go in after them."},
+      {"mission": "kalos_za71", "title": "Operation Protect Lumiose", "say": "Ange is fighting back. Get to Centrico Plaza and hear L's plan."},
+      {"mission": "kalos_za72", "title": "Team MZ's Street", "say": "Lida and Naveen hold the street by Hotel Z against a Rogue Heracross and Gengar."},
+      {"mission": "kalos_za73", "title": "The Fist of Justice", "say": "Ivor and Gwynn are clearing North Boulevard of three Rogue Megas."},
+      {"mission": "kalos_za74", "title": "DYN4MO's Scaffolding", "say": "Canari waits up the Racine scaffolding on South Boulevard's west side."},
+      {"mission": "kalos_za75", "title": "The Society's Zone", "say": "Lebanne holds North Boulevard's east side with Jacinthe's Zone."},
+      {"mission": "kalos_za76", "title": "The Syndicate's Ladder", "say": "Corbeau's crew has a ladder up to the roofs in the southern plazas."},
+      {"mission": "kalos_za77", "title": "Team Flare Nouveau", "say": "Grisham and Griselle hold the last street on South Boulevard."},
+      {"mission": "kalos_za78", "title": "The Last Cell", "say": "Every street is clear. L and Zygarde are waiting in Centrico Plaza."},
+      {"mission": "kalos_za79", "title": "Ange Floette", "say": "Ange Floette hangs over Prism Tower. Fight it with Zygarde at your side."}
     ]}
   ],
   "ORRE": [
