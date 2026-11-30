@@ -46,7 +46,10 @@
   "DENDEMILLE_GATE_WEST": "gate",
   "DENDEMILLE_TOWN": "t_05",
   "DENDEMILLE_GATE_EAST": "gate",
-  "FROST_CAVERN": "r_e"
+  "FROST_CAVERN": "r_e",
+  "KALOS_ROUTE_17": "r_e",
+  "ANISTAR_GATE_WEST": "gate",
+  "ANISTAR_CITY": "c_07"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "fs",
@@ -93,7 +96,11 @@
   "FROST_CAVERN:1f": "d_04",
   "FROST_CAVERN:2f": "d_04",
   "FROST_CAVERN:3f": "d_04",
-  "FROST_CAVERN:ice_room": "d_04"
+  "FROST_CAVERN:ice_room": "d_04",
+  "ANISTAR_CITY:gym": "gym",
+  "ANISTAR_CITY:gate_south": "gate",
+  "ANISTAR_CITY:center": "pokecen",
+  "ANISTAR_CITY:boutique": "boutique"
  },
  "kinds": {
   "center": "pokecen",
