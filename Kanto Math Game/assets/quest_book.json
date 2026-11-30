@@ -507,6 +507,30 @@
     ]},
     {"title": "The Kalos League", "chapters": [
       {"mission": "kalos_m20", "title": "Champion Diantha", "say": "Eight badges. Victory Road climbs to the Pokémon League, where four of Kalos's strongest wait, and then Champion Diantha."}
+    ]},
+    {"title": "Five Years Later", "chapters": [
+      {"mission": "kalos_za1", "title": "Five Years Later", "say": "A train at Lumiose Station runs to a Lumiose City in the middle of a grand redevelopment."},
+      {"mission": "kalos_za2", "title": "The Bag Thief", "say": "A Pancham ran off with your bag outside the station. Team up with the Trainer who wants you for a hotel advert."},
+      {"mission": "kalos_za3", "title": "Escape the Battle Zone", "say": "Night turns the streets into a Battle Zone. Get to Hotel Z, by Lysandre Cafe."},
+      {"mission": "kalos_za4", "title": "A New Life in Lumiose", "say": "You're on Team MZ now. Battle your partner at Hotel Z, then see Mable at the Research Lab on South Boulevard."}
+    ]},
+    {"title": "Team MZ's Climb", "chapters": [
+      {"mission": "kalos_za5", "title": "Rank Y", "say": "Zach the Driver waits by the taxis on South Boulevard for your first promotion match."},
+      {"mission": "kalos_za6", "title": "In Prism Tower's Shadow", "say": "The Fist of Justice is protesting at Rouge Plaza, and Emma, the Looker Bureau's new head, wants to meet you."},
+      {"mission": "kalos_za7", "title": "Rank X", "say": "Yvon the Office Worker is your promotion match, on Vernal Avenue's side of the plazas."},
+      {"mission": "kalos_za8", "title": "Naveen's Secret", "say": "Lida bets Naveen will tell you why he joined Team MZ, if you beat him at Hotel Z."},
+      {"mission": "kalos_za9", "title": "Rank W", "say": "Xavi, Academie Etoile's top student, is your next promotion match. The school's on North Boulevard."},
+      {"mission": "kalos_za10", "title": "Lida's Bag", "say": "Lida left her bag behind. Take it up to her on Hotel Z's second floor - she'll want a battle."},
+      {"mission": "kalos_za11", "title": "Rank V", "say": "Rintaro the Waiter serves battles at Restaurant Le Nah on South Boulevard. His monkeys all know Protect."}
+    ]},
+    {"title": "The Rogue Megas", "chapters": [
+      {"mission": "kalos_za12", "title": "That Mysterious Pokémon", "say": "A black, four-legged Pokémon waits outside Le Nah. Follow it."},
+      {"mission": "kalos_za13", "title": "Mega Evolution", "say": "Your partner wants a Mega battle at Hotel Z. Then Vinnie at Quasartico Inc., on North Boulevard."},
+      {"mission": "kalos_za14", "title": "Team MZ's Meeting", "say": "Back to Hotel Z for a strategy meeting over croissant curry."},
+      {"mission": "kalos_za15", "title": "Rogue Mega Slowbro", "say": "A Slowbro has Mega Evolved on its own in the southern plazas."},
+      {"mission": "kalos_za16", "title": "Rogue Mega Camerupt", "say": "A Camerupt is erupting in pink fire on South Boulevard's west side."},
+      {"mission": "kalos_za17", "title": "Rogue Mega Victreebel", "say": "A Victreebel is spraying poison over North Boulevard."},
+      {"mission": "kalos_za18", "title": "Zygarde's Test", "say": "Zygarde is waiting outside Hotel Z. It wants to see what you can do."}
     ]}
   ],
   "ORRE": [
