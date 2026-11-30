@@ -78,8 +78,8 @@ class DoublesSlots:
     def redirect_target(self, user, target, d):
         """Follow Me / Rage Powder / Spotlight: in doubles a single-target move goes to the one that called
         attention to itself. With one Pokemon a side the target can't change."""
-        if not self.is_doubles or d.get("target") != "selected-pokemon":
-            return target
+        if not self.is_doubles or d.get("target") != "selected-pokemon" or self.ab(user) == "STALWART":
+            return target   # (Stalwart ignores anything that draws moves in)
         for mon in self.opponents_of(user):
             if self.vol(mon).get("center_of_attention"):
                 return mon
