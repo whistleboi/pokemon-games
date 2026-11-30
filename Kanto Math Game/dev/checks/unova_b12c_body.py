@@ -679,7 +679,7 @@ def story_fight(area, at, room_, who, want, flag, why):
     ok = talk(st, who)
     cur = until(BATTLE, 800)
     t = team_of(cur)
-    check(ok and t == want, f"{why} ({t})")
+    check(ok and (t == want if want is not None else bool(t) and t[0] == (442, 75)), f"{why} ({t})")
     if type(cur).__name__ in BATTLE:
         win(cur)
     settle(300)
@@ -796,6 +796,31 @@ story.inventory.pop("MOON_STONE", None)
 st = town("PAST_PINWHEEL_FOREST", (43, 38), None, face=(0, -1))
 talk(st, "Lenora"); settle(200)
 check(story.inventory.get("MOON_STONE"), "Gorm turned back by Burgh and Lenora; Lenora's Moon Stone")
+
+print("41g) the past's extras (part 30): Route 17's currents, Rood, the Rare Bone buyer, Village Bridge, Undella's villas")
+_r17 = "".join(tmaps["PAST_UNOVA_ROUTE_17"]["art"])
+check(sum(_r17.count(c) for c in "[]{}") == 621 and all(_r17.count(c) for c in "[]{}"),
+      "Route 17: White's 621 current tiles, all four ways (unova_w1_currents.json)")
+flags["past_hall_of_fame"] = True
+story.inventory.pop("TM275", None); flags.pop("w1_rood_tm", None)
+st = town("PAST_UNOVA_ROUTE_18", (8, 55), None, face=(0, -1))
+talk(st, "Rood"); settle(200)
+check(story.inventory.get("TM275"), "Route 18: Rood, after Ghetsis's fall, gives TM275 Double Team (BW's TM32)")
+story.inventory["RARE_BONE"] = 1
+_m0 = story.money
+st = town("PAST_UNOVA_ROUTE_18", (7, 4), "house", face=(0, -1))
+talk(st, "Shady man"); settle(200)
+check(story.inventory.get("RARE_BONE", 0) == 0 and story.money == _m0 + 10000, "the shady man pays $10000 for a Rare Bone")
+_vb = tmaps["PAST_VILLAGE_BRIDGE"]["rooms"]
+check({"moving", "under"} <= set(_vb), "Village Bridge: the moving-in house 260 and the room under the bridge 262")
+for k in range(6):
+    flags.pop("w1_riches_%d" % k, None)
+st = town("PAST_UNDELLA_TOWN", (8, 13), "riches", face=(0, -1))
+check(not talk(st, "Susan"), "the Riches: Susan waits till Draco's beaten")
+story_fight("PAST_UNDELLA_TOWN", (8, 13), "riches", "Draco", [(418, 60)], "w1_riches_0", "the Riches' villa: Draco's Buizel")
+story_fight("PAST_UNDELLA_TOWN", (8, 13), "riches", "Susan", [(216, 61), (428, 61)], "w1_riches_1", "...then Susan")
+flags.pop("w1_cynthia_beaten", None)
+story_fight("PAST_UNDELLA_TOWN", (6, 6), "caitlin", "Cynthia", None, "w1_cynthia_beaten", "Caitlin's villa: Cynthia")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
