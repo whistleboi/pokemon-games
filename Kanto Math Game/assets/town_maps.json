@@ -2316061,7 +2316061,7 @@
    "........................ccccccccccccccccccccccccccccccccccccc.cc.........cc........................cccccccccccc.....cccccccccccc..................................cccccccccccccccccccccccccccccccccccccccccc...ccccccccccc..............ccccccc",
    "..........................cccccccccccccccccccccccccccccccccccDc.........cc..........................ccccccccccc.....cccccccccccc.........................cc........cccccccccccccccccccccccccccccccccccccccccc...cccccccc..............ccccccccc",
    "...........................cccccccccccccccccccccccccccccccccc.........Ncccc.............q............cccccccccc.....ccccccccccc.........................cccc........ccccccccccccccccccccccccccccccccccccccccc...cccccc.............cccccccccccc",
-   ".............................ccccccccccccccccc......cccccccc.......N.cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
+   ".............................ccccccccccccccccc......cccccccc....N..N.cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
    "...............................cccccccccccccc.......N..cccccN...N...cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
    "........................c........cccccccccc...........N.cccc......Nqccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
    "........................c..........ccccccc..............Nccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
@@ -2316341,6 +2316341,308 @@
      ]
     }
    },
+   [
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kx_taunie.png",
+     "condition": [
+      "world:kalos_story:male_player",
+      "world:kalos_story:za_starter:152",
+      "za_mm38",
+      "not:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+      ],
+      "flag": "za_mm39_battle",
+      "battle": {
+       "name": "Taunie",
+       "class": "PKMN_TRAINER",
+       "sprite": "acetrainer_f.png",
+       "team": [
+        678,
+        706,
+        160,
+        310,
+        500,
+        670
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Taunie: ...You really are the best. Hey - there's Emma."
+        ]
+       },
+       "mega": 670
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kx_taunie.png",
+     "condition": [
+      "world:kalos_story:male_player",
+      "world:kalos_story:za_starter:498",
+      "za_mm38",
+      "not:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+      ],
+      "flag": "za_mm39_battle",
+      "battle": {
+       "name": "Taunie",
+       "class": "PKMN_TRAINER",
+       "sprite": "acetrainer_f.png",
+       "team": [
+        678,
+        706,
+        154,
+        310,
+        160,
+        670
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Taunie: ...You really are the best. Hey - there's Emma."
+        ]
+       },
+       "mega": 670
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kx_taunie.png",
+     "condition": [
+      "world:kalos_story:male_player",
+      "world:kalos_story:za_starter:158",
+      "za_mm38",
+      "not:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+      ],
+      "flag": "za_mm39_battle",
+      "battle": {
+       "name": "Taunie",
+       "class": "PKMN_TRAINER",
+       "sprite": "acetrainer_f.png",
+       "team": [
+        678,
+        706,
+        500,
+        310,
+        154,
+        670
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Taunie: ...You really are the best. Hey - there's Emma."
+        ]
+       },
+       "mega": 670
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kx_urbain.png",
+     "condition": [
+      "world:kalos_story:female_player",
+      "world:kalos_story:za_starter:152",
+      "za_mm38",
+      "not:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+      ],
+      "flag": "za_mm39_battle",
+      "battle": {
+       "name": "Urbain",
+       "class": "PKMN_TRAINER",
+       "sprite": "acetrainer_m.png",
+       "team": [
+        678,
+        706,
+        160,
+        310,
+        500,
+        670
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Urbain: ...You really are the best. Hey - there's Emma."
+        ]
+       },
+       "mega": 670
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kx_urbain.png",
+     "condition": [
+      "world:kalos_story:female_player",
+      "world:kalos_story:za_starter:498",
+      "za_mm38",
+      "not:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+      ],
+      "flag": "za_mm39_battle",
+      "battle": {
+       "name": "Urbain",
+       "class": "PKMN_TRAINER",
+       "sprite": "acetrainer_m.png",
+       "team": [
+        678,
+        706,
+        154,
+        310,
+        160,
+        670
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Urbain: ...You really are the best. Hey - there's Emma."
+        ]
+       },
+       "mega": 670
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kx_urbain.png",
+     "condition": [
+      "world:kalos_story:female_player",
+      "world:kalos_story:za_starter:158",
+      "za_mm38",
+      "not:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+      ],
+      "flag": "za_mm39_battle",
+      "battle": {
+       "name": "Urbain",
+       "class": "PKMN_TRAINER",
+       "sprite": "acetrainer_m.png",
+       "team": [
+        678,
+        706,
+        500,
+        310,
+        154,
+        670
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Urbain: ...You really are the best. Hey - there's Emma."
+        ]
+       },
+       "mega": 670
+      },
+      "done": [
+       "..."
+      ]
+     }
+    }
+   ],
    {
     "text": "Rogue Mega Beedrill",
     "action": "EVENT",
@@ -2320756,6 +2321058,21 @@
        "AZ: If the tower goes fully Rogue, the whole city follows. Mega Floette must reach its heart.",
        "AZ: There it can merge with Ange and calm it. Go to Centrico Plaza - both of you."
       ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_got_zygardite",
+       "not:za_mm38a"
+      ],
+      "flag": "za_mm38a",
+      "cast": [],
+      "call": [
+       "(A few days later. Team MZ gather in the lobby, remembering AZ.)",
+       "Lida: Hotel Z stays open. He'd want that.",
+       "Naveen: And I'm redoing the uniforms. Obviously.",
+       "(Your phone buzzes: Jett and Vinnie want you at Prism Tower - about your wish.)"
+      ]
      }
     ]
    },
@@ -2321336,6 +2321653,36 @@
     "event": {
      "gift_item": {
       "AMPHAROSITE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_mm39_battle",
+     "not:za_mm39"
+    ],
+    "flag": "za_mm39",
+    "cast": [],
+    "call": [
+     "Emma: I found who you were both looking for. Your partner was searching for Jett - and Jett for your partner.",
+     "(Jett is your partner's grandmother. She split from their mother long ago, over where the company was going.)",
+     "Jett: I take responsibility for what happened to Lumiose. Will you take over Quasartico?",
+     "(Your partner says yes - and there'll be less time for battles now.)",
+     "(Your partner: \"Take Floette with you. It wants to see the world.\")"
+    ],
+    "event": {
+     "gift_pokemon": 670,
+     "gift_level": 80,
+     "gift_item": {
+      "FLOETTITE": 1
      }
     }
    }
@@ -2323259,7 +2323606,7 @@
    "ccccccccccccccccccc.......cccc................cccc....c.....NN.......cccc...c............cccccccc...cccccccccccccccccccc",
    "ccccccccccccccccccc.....ccccccc............c..cccc....c..N...........ccc...c............cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...cccccccc.............c..c....N.c...N.N.........c................ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc.ccccccccccc............l.c.......c.......N.........cc............cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.ccccccccccc............l.c......Nc.......N.........cc............cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............c.....c..............c...............ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...........l.......c..c...........cc...k..............cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc..........................................k...............cccccccccccccccccccccccccccccccc",
@@ -2323825,6 +2324172,23 @@
      "done": [
       "Vivica: Jacinthe will hear of this."
      ]
+    }
+   },
+   {
+    "text": "Jett",
+    "action": "EVENT",
+    "_look": "sheet:kx_jett.png",
+    "condition": [
+     "za_mm38a",
+     "not:za_mm38"
+    ],
+    "event": {
+     "lines": [
+      "Jett: You reached Rank A. A wish was promised - so, what will it be?",
+      "(You wish for the Z-A Royale to go on.)",
+      "Vinnie: Then the Infinite Royale it is. Everyone is registered - you, Team MZ, all of Lumiose's crews."
+     ],
+     "flag": "za_mm38"
     }
    },
    {

@@ -600,6 +600,11 @@
       {"mission": "kalos_za77", "title": "Team Flare Nouveau", "say": "Grisham and Griselle hold the last street on South Boulevard."},
       {"mission": "kalos_za78", "title": "The Last Cell", "say": "Every street is clear. L and Zygarde are waiting in Centrico Plaza."},
       {"mission": "kalos_za79", "title": "Ange Floette", "say": "Ange Floette hangs over Prism Tower. Fight it with Zygarde at your side."}
+    ]},
+    {"title": "The Future of Lumiose City", "chapters": [
+      {"mission": "kalos_za80", "title": "The Future of Lumiose", "say": "A few days after the battle at Prism Tower, Team MZ gather at Hotel Z."},
+      {"mission": "kalos_za81", "title": "Your Wish", "say": "Rank A earned you a wish. Jett and Vinnie wait at Prism Tower to hear it."},
+      {"mission": "kalos_za82", "title": "The Infinite Royale", "say": "The Royale goes on. Your partner wants one more match outside Hotel Z."}
     ]}
   ],
   "ORRE": [

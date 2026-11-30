@@ -5666,6 +5666,37 @@ _gift_scene(CENTRICO, "za_mm37", "za_got_zygardite",
             {"gift_item": {"ZYGARDITE": 1, "MAX_REVIVE": 1}})
 
 
+# ========================================================== batch 14e: Legends Z-A, Main Missions 38-39 (11-30)
+# After the credits (Serebii's Z-A main mission pages: Bulbapedia's Part 27+ refuse fetching): Team MZ keep Hotel Z
+# open; Jett and Vinnie at Prism Tower settle your Rank A wish - the Royale goes on, the Infinite Royale; your partner's
+# battle (Z-A: after the 15th Reward Match - the Reward Matches themselves are the Royale grind, out of scope), Emma's
+# news (Jett is your partner's grandmother), and your partner gives you Floette. Ends at za_mm39: batch 14d's start
+# (MM40-42, kalos-ahead).
+ZA_FINAL = {152: 154, 498: 500, 158: 160}   # (the starters' last stages: Meganium, Emboar, Feraligatr)
+HOTEL_Z["scenes"].append({"trigger": "enter", "condition": ["za_got_zygardite", "not:za_mm38a"], "flag": "za_mm38a", "cast": [],
+                          "call": ["(A few days later. Team MZ gather in the lobby, remembering AZ.)",
+                                   "Lida: Hotel Z stays open. He'd want that.",
+                                   "Naveen: And I'm redoing the uniforms. Obviously.",
+                                   "(Your phone buzzes: Jett and Vinnie want you at Prism Tower - about your wish.)"]})
+_add_person(CENTRICO, *_street(CENTRICO, _CRT[0] - 2, _CRT[1] + 3), {
+    "text": "Jett", "action": "EVENT", "_look": "sheet:kx_jett.png", "condition": ["za_mm38a", "not:za_mm38"],
+    "event": {"lines": ["Jett: You reached Rank A. A wish was promised - so, what will it be?",
+                        "(You wish for the Z-A Royale to go on.)",
+                        "Vinnie: Then the Infinite Royale it is. Everyone is registered - you, Team MZ, all of Lumiose's crews."],
+              "flag": "za_mm38"}})
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ_OUT[0] + 3, _HZ_OUT[1] + 1), _mz_battle(
+    "za_mm39_battle", ["za_mm38"], ["{mz}: The Infinite Royale's open - and I want my match. Floette and me, at full power!"],
+    "{mz}: ...You really are the best. Hey - there's Emma.",
+    lambda s: [678, 706, ZA_FINAL[ZA_OTHERS[s][0]], 310, ZA_FINAL[ZA_OTHERS[s][1]], 670], [70, 70, 71, 71, 71, 72], mega=670))
+LUMIOSE_PLAZAS.setdefault("scenes", []).append({
+    "trigger": {"zone": [0, 0, 255, 255]}, "condition": ["za_mm39_battle", "not:za_mm39"], "flag": "za_mm39", "cast": [],
+    "call": ["Emma: I found who you were both looking for. Your partner was searching for Jett - and Jett for your partner.",
+             "(Jett is your partner's grandmother. She split from their mother long ago, over where the company was going.)",
+             "Jett: I take responsibility for what happened to Lumiose. Will you take over Quasartico?",
+             "(Your partner says yes - and there'll be less time for battles now.)",
+             "(Your partner: \"Take Floette with you. It wants to see the world.\")"],
+    "event": {"gift_pokemon": 670, "gift_level": ZL(72), "gift_item": {"FLOETTITE": 1}}})
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
