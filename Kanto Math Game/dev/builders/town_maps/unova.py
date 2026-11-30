@@ -8517,6 +8517,26 @@ def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None, d
     return out
 
 
+# ---- 12c, part 31 (11-29): BW's post-game Sage hunt. After the Hall of Fame, Looker (in Mom's clothes - "I still wear my
+# disguise!") asks you to find the six Sages hiding around Unova and gives a Super Rod (Nuvema, your house: White's 390
+# n3, text 429). Each Sage talks (their own zone's text), gives a TM Ghetsis gave them, and goes with Looker: Gorm in the
+# Dreamyard (TM75 Swords Dance, our TM088), Zinzolin in Cold Storage's container (TM01 Hone Claws, TM289), Bronius in
+# Chargestone B2F (TM69 Rock Polish, TM282), Giallo on Route 14 (TM08 Bulk Up, TM064), Ryoku in Relic Castle (TM04 Calm
+# Mind, TM129 - BW's is the deep chamber 181: on B1F till the deeper floors are built), Rood on Route 18 (TM32 Double Team,
+# TM275). Once all six are found, Looker has news of N and a dragon.
+SAGE_FLAGS = ["w1_sage_gorm", "w1_sage_zinzolin", "w1_sage_bronius", "w1_sage_giallo", "w1_sage_ryoku", "w1_rood_tm"]
+LOOKER_OFF = "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I " \
+             "must know! Until we meet again!"
+
+
+def _sage(name, code, lines, ask, answer, tm, flag):
+    """A Sage two years ago, after Looker's ask: their lines, a TM, then Looker takes them along."""
+    return {"text": name, "action": "EVENT", "_look": "sheet:w1_c%d.png" % code, "condition": ["w1_looker_met", "not:" + flag],
+            "event": {"lines": list(lines) + ["Looker: " + ask, "%s: %s" % (name, answer), LOOKER_OFF,
+                                              "Looker went off with %s." % name],
+                      "gift_item": {tm: 1}, "flag": flag}}
+
+
 def _past(build):
     """build() with Pokemon White's layout and doors in place of Black 2's (the helpers read the module's GEO / OUTSIDE)."""
     global GEO, OUTSIDE, _OBJ_TAG
@@ -8538,7 +8558,29 @@ PAST_BACK = {"text": "Professor Juniper", "action": "EVENT", "event": {
 def _past_nuvema():
     rooms = {
         "hero": room(390, {0: _say("Mother", "Mom: My child's off on a Pokemon journey today too! I wonder where they'll go, "
-                                   "and what kind of Pokemon they'll meet.")}, {}, (14, 12), stairs={391: ("^", "ROOM:hero_2f")}),
+                                   "and what kind of Pokemon they'll meet."),
+                           3: [{"text": "Looker", "action": "EVENT", "_look": "sheet:w1_c147.png",   # (part 31: the Sage hunt)
+                                "condition": ["past_hall_of_fame", "not:w1_looker_met"], "event": {"lines": [
+                                    "\"Mom\": Oh! I still wear my disguise! Pardon! Let me introduce myself.",
+                                    "I am a globe-trotting elite of the International Police. My code name... it is Looker!",
+                                    "Looker: Thanks to the Gym Leaders and to you, Team Plasma's castle has fallen, and its members "
+                                    "have gone their separate ways.",
+                                    "Looker: But the ones known as the Seven Sages - still they hide in the Unova region.",
+                                    "Looker: Alder, the Champion of renown, recommended you. Travel Unova and search it up and down "
+                                    "for the Seven Sages!",
+                                    "Looker: Excellent! I thank you! Permit me to give this into your hands!",
+                                    "{player_name} received a Super Rod!",
+                                    "Mom: ...What does a Super Rod have to do with looking for those people?",
+                                    "Looker: What a magnificent question! I admire it. Absolutely nothing!"],
+                                    "gift_item": {"SUPER_ROD": 1}, "flag": "w1_looker_met"}},
+                               {"text": "Looker ", "action": "EVENT", "_look": "sheet:w1_c147.png",
+                                "condition": ["w1_looker_met"] + SAGE_FLAGS, "event": {"lines": [
+                                    "Looker: All six Sages found! A thousand thanks!",
+                                    "Looker: And on a topic I must speak to you: someone far from here has seen a person like N... "
+                                    "and a dragon Pokemon. I go to verify it. We will meet again one day!"]}},
+                               _say("Looker  ", "Looker: The Seven Sages hide all over Unova - the Dreamyard, Cold Storage, "
+                                    "Chargestone Cave, Route 14, Relic Castle, Route 18... Search high and low!",
+                                    condition=["w1_looker_met"], _look="sheet:w1_c147.png")]}, {}, (14, 12), stairs={391: ("^", "ROOM:hero_2f")}),
         "hero_2f": room(391, {   # (BW's first battles, in your room: Bianca, then Cheren - Lv 5)
             0: [_say("Cheren", "Cheren: Would you get a move on and open the gift box already? The Pokemon are just as excited "
                      "to meet us!", condition=["not:w1_nuv_bianca"], _look=RIVAL_SHEET["Cheren"])] +
@@ -8794,7 +8836,14 @@ def _past_west():
         st["rooms"][r]["title"] = t
     out["striaton"] = st
 
-    dy = route(152, {4: _pball("Poke Ball by the fence", "REPEL", "dy_repel", "a Repel"),
+    dy = route(152, {21: _sage("Gorm", 190, [
+                         "Gorm: Boo! Were you surprised? Oh, Trainer-who-destroyed-our-castle, I was quite surprised by you!",
+                         "Gorm: Our plan was to surprise people by making our castle appear with the legendary Pokemon... Now that "
+                         "I've seen your strength of spirit, I wonder if it would have worked at all. Take this with you."],
+                         "Ah... And now, about Team Plasma... I am an officer of the International Police - you must tell me "
+                         "everything!", "Musharna's Dream Mist shows dreams, but they are only illusions. The dreams you make real "
+                         "yourself are the real dreams.", "TM088", "w1_sage_gorm"),
+                     4: _pball("Poke Ball by the fence", "REPEL", "dy_repel", "a Repel"),
                      5: _pball("Poke Ball in the grass", "POTION", "dy_potion", "a Potion"),
                      6: _pball("Poke Ball by the ruins", "PARALYZE_HEAL", "dy_paralyze_heal", "a Paralyze Heal"),
                      14: _pball("Poke Ball in the old factory", "REVIVE", "dy_revive", "a Revive"),
@@ -9401,7 +9450,16 @@ def _past_east():
                              "fall. Run through it, and you fall too!")},
                {}, exits={"v": ("PAST_DESERT_RESORT", [(21, 21)])},
                trainers={0: "Psychic Dua", 1: "Psychic Perry"},
-               rooms={"b1f": room(161, {2: _pball("Poke Ball in the sand", "REVIVE", "rc_revive", "a Revive")}, {}, (20, 3))},
+               rooms={"b1f": room(161, {2: _pball("Poke Ball in the sand", "REVIVE", "rc_revive", "a Revive")}, {}, (20, 3),
+                                  extra_people=[(6, 9, _sage("Ryoku", 189, [
+                                      "Ryoku: I was going to catch the Volcarona that lives in this Relic Castle and present it "
+                                      "to Ghetsis. But the Shadow Triad say Ghetsis has gone somewhere...",
+                                      "Ryoku: The Seven Sages always said we were complete when the seven of us were together. "
+                                      "The dream is over. I no longer need this - Ghetsis gave it to me."],
+                                      "Regarding Team Plasma... I am an officer of the International Police, and you must "
+                                      "satisfy my request for information!", "Understood. But we don't know much about Ghetsis "
+                                      "or our lord N. We haven't even figured out if they are father and son...",
+                                      "TM129", "w1_sage_ryoku"))])},
                inside={"20,3": "b1f", "4,17": "b1f"}, title="Relic Castle (two years ago)")
     rc["rooms"]["b1f"]["title"] = "Relic Castle B1F"
     rc["rooms"]["b1f"]["hidden"] = {"10,10": "ELIXIR"}
@@ -9622,7 +9680,16 @@ OUTSIDE_W1.update({192: 191, 193: 191, 332: 331, 336: 331, 108: 107, 109: 107, 1
 
 def _past_storm():
     out = {}
-    inner = room(193, {15: _pball("Poke Ball in the container", "NEVER_MELT_ICE", "cs_nevermeltice", "a NeverMeltIce")},
+    inner = room(193, {15: _pball("Poke Ball in the container", "NEVER_MELT_ICE", "cs_nevermeltice", "a NeverMeltIce"),
+                       2: _sage("Zinzolin", 192, [
+                           "Zinzolin: So, you returned? You're an odd Trainer. All right - I've time to satisfy your curiosity.",
+                           "Zinzolin: Ghetsis gave me the sensation of being truly alive. Right now I'm shivering. I'm suffering, "
+                           "but I'm alive.",
+                           "Zinzolin: Pokemon and people live by relying on one another... is it necessary to separate them? I "
+                           "have much to think about. Here, take this."],
+                           "Indeed! I am an officer of the International Police, and I demand to hear all you know about Team "
+                           "Plasma!", "It's too cold in here. Give me time to think, and I'll tell you what I know. Take me with "
+                           "you.", "TM289", "w1_sage_zinzolin")},
                  {}, None, stairs={192: ("v", "ROOM:store")})
     inner["title"] = "Cold Storage (the container)"
     store = room(192, {
@@ -9744,7 +9811,14 @@ def _past_storm():
                {}, exits={"^": ("PAST_CHARGESTONE_CAVE", [(39, 5), (9, 42), (47, 50)]), "v": ("PAST_CHARGESTONE_CAVE_B2F", [(27, 8)])},
                trainers={8: "Doctor Wayne"}, hidden={"56,42": "REVIVE", "31,44": "PARALYZE_HEAL"},
                title="Chargestone Cave (two years ago)")
-    c3 = route(197, {0: _pball("Poke Ball in the north", "BRIGHT_POWDER", "cc_bright_powder", "a BrightPowder"),
+    c3 = route(197, {5: _sage("Bronius", 188, [
+                         "Bronius: When I saw you in Castelia, I did not care about your existence. Here, Ghetsis tested you...",
+                         "Bronius: The Pokemon of Team Plasma also fought for their Trainers. It was so obvious that I overlooked "
+                         "it. Thank you for reminding me. Here, take this."],
+                         "On the topic of Team Plasma... I am an officer of the International Police, so you would be wise to "
+                         "share all you know.", "Those who left Team Plasma and treat Pokemon with respect - them, please forgive. "
+                         "Those who won't, even I will never forgive!", "TM282", "w1_sage_bronius"),
+                     0: _pball("Poke Ball in the north", "BRIGHT_POWDER", "cc_bright_powder", "a BrightPowder"),
                      3: _pball("Poke Ball on the lower level", "RARE_CANDY", "cc_rare_candy", "a Rare Candy"),
                      4: _pball("Poke Ball by the west wall", "HYPER_POTION", "cc_hyper_potion_b2", "a Hyper Potion")},
                {}, exits={"^": ("PAST_CHARGESTONE_CAVE_B1F", [(9, 7)])},
@@ -11161,6 +11235,13 @@ def _past_shrine():
                 {}, (19, 56))
     gate["title"] = "Black Gate"
     r14 = route(374, {
+        5: _sage("Giallo", 101, [
+            "Giallo: Greetings to you, strong Trainer who came to Dragonspiral Tower.",
+            "Giallo: If somewhere in this world there is someone who understands you, it feels like they're right beside you, "
+            "however far apart. As N and his Pokemon understand one another, so do you and yours. Take this."],
+            "Regarding Team Plasma... I am an officer of the International Police - you must supply the information I request!",
+            "Indeed, I shall. Team Plasma changed me, but it could not change the world. I look forward to seeing how you lot "
+            "will do.", "TM064", "w1_sage_giallo"),
         6: _pball("Poke Ball up the waterfall", "ULTRA_BALL", "r14_ultra_ball", "an Ultra Ball"),
         7: _pball("Poke Ball past the ledge", "REAPER_CLOTH", "r14_reaper_cloth", "a Reaper Cloth")},
         {}, exits={"^": ("PAST_UNDELLA_TOWN", [(x, 0) for x in range(43, 85)]), "s": ("PAST_ABUNDANT_SHRINE", [(5, 37), (6, 37)])},
@@ -11494,7 +11575,7 @@ def _past_isles():
             "{player_name} received TM275 Double Team!"], "TM275", "w1_rood_tm",
             ["Rood: Someday, if my lord N comes to understand the feelings of people as well as Pokemon, I would like us "
              "to gather again. More than anything, I want to see N confront Ghetsis."],
-            condition=["past_hall_of_fame"])},
+            condition=["w1_looker_met", "not:w1_rood_tm"])},   # (part 31: found in Looker's Sage hunt, then he goes with him)
         {}, exits={">": ("PAST_UNOVA_ROUTE_17", [(63, y) for y in to18])},
         trainers={2: "Backpacker Sam", 3: "Battle Girl Hillary", 4: "Veteran Ray", 5: "Hiker Jeremiah", 6: "Backpacker Kumiko"},
         hidden={"34,39": "CALCIUM", "43,21": "BIG_PEARL", "44,25": "PEARL"},

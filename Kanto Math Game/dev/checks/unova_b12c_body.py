@@ -803,7 +803,7 @@ print("41g) the past's extras (part 30): Route 17's currents, Rood, the Rare Bon
 _r17 = "".join(tmaps["PAST_UNOVA_ROUTE_17"]["art"])
 check(sum(_r17.count(c) for c in "[]{}") == 621 and all(_r17.count(c) for c in "[]{}"),
       "Route 17: White's 621 current tiles, all four ways (unova_w1_currents.json)")
-flags["past_hall_of_fame"] = True
+flags["past_hall_of_fame"] = True; flags["w1_looker_met"] = True   # (Rood is part of Looker's Sage hunt, part 31)
 story.inventory.pop("TM275", None); flags.pop("w1_rood_tm", None)
 st = town("PAST_UNOVA_ROUTE_18", (8, 55), None, face=(0, -1))
 talk(st, "Rood"); settle(200)
@@ -823,6 +823,33 @@ story_fight("PAST_UNDELLA_TOWN", (8, 13), "riches", "Draco", [(418, 60)], "w1_ri
 story_fight("PAST_UNDELLA_TOWN", (8, 13), "riches", "Susan", [(216, 61), (428, 61)], "w1_riches_1", "...then Susan")
 flags.pop("w1_cynthia_beaten", None)
 story_fight("PAST_UNDELLA_TOWN", (6, 6), "caitlin", "Cynthia", None, "w1_cynthia_beaten", "Caitlin's villa: Cynthia")
+
+print("41h) Looker's Sage hunt (part 31): Looker in your house after the Hall of Fame, six Sages, each a TM")
+flags["past_hall_of_fame"] = True
+for k in ("w1_looker_met", "w1_sage_gorm", "w1_sage_zinzolin", "w1_sage_bronius", "w1_sage_giallo", "w1_sage_ryoku", "w1_rood_tm"):
+    flags.pop(k, None)
+story.inventory.pop("SUPER_ROD", None)
+st = town("PAST_DREAMYARD", (54, 53), None)
+check(not talk(st, "Gorm"), "no Sage before Looker asks you")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+talk(st, "Looker"); settle(200)
+check(flags.get("w1_looker_met") and story.inventory.get("SUPER_ROD"), "Looker (in Mom's clothes) asks you to find the Sages; a Super Rod")
+for area, at, rm, who, tm, flag in (("PAST_DREAMYARD", (54, 53), None, "Gorm", "TM088", "w1_sage_gorm"),
+                                    ("PAST_COLD_STORAGE", (4, 9), "inner", "Zinzolin", "TM289", "w1_sage_zinzolin"),
+                                    ("PAST_CHARGESTONE_CAVE_B2F", (15, 49), None, "Bronius", "TM282", "w1_sage_bronius"),
+                                    ("PAST_UNOVA_ROUTE_14", (34, 31), None, "Giallo", "TM064", "w1_sage_giallo"),
+                                    ("PAST_RELIC_CASTLE", (6, 10), "b1f", "Ryoku", "TM129", "w1_sage_ryoku"),
+                                    ("PAST_UNOVA_ROUTE_18", (8, 55), None, "Rood", "TM275", "w1_rood_tm")):
+    story.inventory.pop(tm, None)
+    st = town(area, at, rm, face=(0, -1))
+    ok = talk(st, who); settle(200)
+    check(ok and flags.get(flag) and story.inventory.get(tm), f"{who}: found, a {tm}, and off with Looker")
+    st = town(area, at, rm, face=(0, -1))
+    check(not talk(st, who), f"...{who} gone")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+_lk = [c for c in st.people.values() for c in (c.get("any", [c]) if isinstance(c, dict) else c) if isinstance(c, dict)
+       and str(c.get("text", "")).rstrip() == "Looker" and st._shown(c)]
+check(_lk and "N" in " ".join(_lk[0]["event"]["lines"]), "all six found: Looker has news of N and a dragon")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
