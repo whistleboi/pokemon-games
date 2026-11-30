@@ -124,9 +124,9 @@ for key, ev in story_events.EVENTS.items():
                 continue
             check(story.story_flags.get(flag), f"{key}: win sets {flag}")
             for item in (ev["battle"].get("rewards") or {}):
-                if item.startswith("POKEMON_"):
+                if item.startswith(("POKEMON_", "EGG_")):   # (an Egg joins your team as a gift Pokemon does: Riley's Riolu Egg)
                     after = len(story.player_team) + sum(1 for p in story.pc_pokemon if p)
-                    check(after == team_before + 1, f"{key}: gift Pokemon {item} received")
+                    check(after == team_before + 1, f"{key}: gift {'Egg' if item.startswith('EGG_') else 'Pokemon'} {item} received")
                 elif item != "balls":
                     check(story.inventory.get(item, 0) > 0, f"{key}: reward {item}")
     elif ev.get("scene"):  # a scene that plays itself (Wally's Ralts), then the event finishes
