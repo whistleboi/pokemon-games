@@ -604,7 +604,14 @@
     {"title": "The Future of Lumiose City", "chapters": [
       {"mission": "kalos_za80", "title": "The Future of Lumiose", "say": "A few days after the battle at Prism Tower, Team MZ gather at Hotel Z."},
       {"mission": "kalos_za81", "title": "Your Wish", "say": "Rank A earned you a wish. Jett and Vinnie wait at Prism Tower to hear it."},
-      {"mission": "kalos_za82", "title": "The Infinite Royale", "say": "The Royale goes on. Your partner wants one more match outside Hotel Z."}
+      {"mission": "kalos_za83", "title": "Reward Matches", "say": "The Royale desk by Prism Tower's old site hands out reward matches, one opponent at a time. Win fourteen."},
+      {"mission": "kalos_za82", "title": "The Infinite Royale", "say": "Reward match fifteen is your partner's, outside Hotel Z."}
+    ]},
+    {"title": "Extra Missions", "chapters": [
+      {"mission": "kalos_za84", "title": "The Last Five", "say": "Reward matches sixteen to twenty are still waiting at the Royale desk."},
+      {"mission": "kalos_zaex1", "title": "Shine Bright like a Gemstone", "say": "Mimi at the Looker Bureau senses an unusual psychic energy somewhere in the city."},
+      {"mission": "kalos_zaex2", "title": "Project M", "say": "Something stirs on Lysandre Labs' lowest floor. The old screen there has woken up."},
+      {"mission": "kalos_zaex3", "title": "Raging Lightning", "say": "A boy on the roofs by the station wants to trade. Something strange is about to open there."}
     ]},
     {"title": "The One That Gives, the One That Takes", "chapters": [
       {"mission": "kalos_za90", "title": "L Returns", "say": "A call brings you back to Hotel Z. L is waiting in the lobby with something he's remembered."},
