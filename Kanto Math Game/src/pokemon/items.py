@@ -688,7 +688,12 @@ STORY_TEXT = {
     "TIME_FLUTE": "Vander's flute. Its song can open one Shadow Pokemon's heart at once - it can be played only once.",   # (Colosseum: Mt. Battle, after Dakim)
     "F_DISK": "A disk Dakim dropped at Mt. Battle. It's marked F.",   # (Colosseum: it moves a floating platform in The Under)
     "EIN_FILE_F": "One of Cipher scientist Ein's files: notes on Cipher's admins and their Shadow Pokemon.",
+    "HONOR_OF_KALOS": "A medal shaped like the Kalos region, given to those who saved it from Team Flare.",   # (X: the parade, Kalos batch 12)
     "XY_ELEVATOR_KEY": "The key to the lift in Lysandre Labs, under Lysandre Cafe.",   # (X: from Mable, Kalos batch 10)
+    "TMV_PASS": "A pass for the TMV high-speed train between Lumiose City and Kiloude City.",   # (X: from Sycamore, Kalos batch 13)
+    "VS_RECORDER": "A device that records battles. A thank-you from a fan of the Champion.",   # (X: Kiloude City)
+    "DNA_SPLICERS": "A splicer that fuses Kyurem with Reshiram or Zekrom - and splits them again.",   # (X: Kiloude City)
+    "LOOKER_TICKET": "A ticket Looker hid in Lumiose City, to test his new assistant.",   # (X: the Looker Bureau, Kalos batch 13)
     "ELEVATOR_KEY": "The key to the Pyrite Building's giant lift down to The Under.",   # (Colosseum: lifted off Miror B.'s peon Reath in the jail)
     "POWER_UP_PART": "A part the Kids Grid needs to get their network running again.",
     "R_DISK": "A disk marked R. In The Under's floating platform, it sends the platform right.",

@@ -73,10 +73,15 @@ SHEETS = {
     # batch 8 (11-30): Laverre to Frost Cavern
     "valerie": ("taiga/XY", "trGymLeaderValerie.png"), "mable": ("taiga/XY", "trTeamFlareMable.png"),
     "celosia": ("taiga/XY", "trTeamFlareCelosia.png"), "bryony": ("taiga/XY", "trTeamFlareBryony.png"), "olympia": ("taiga/XY", "trGymLeaderOlympia.png"), "wulfric": ("taiga/XY", "trGymLeaderWulfric.png"),
+    # batch 13 (11-30): the Looker Bureau
+    "emma": ("taiga/XY", "NPCEmma.png"), "essentia": ("taiga/XY", "trEssentia.png"), "xerosic": ("taiga/XY", "trTeamFlareXerosic.png"),
+    "malva": ("taiga/XY", "trEliteFourMalva.png"), "butler": ("taiga/XY", "trButler.png"),
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")
-MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1")}   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
+MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1"), "malva": ("Malva (Elite Four)", "lady"),
+           "drasna": ("Drasna (Elite Four)", "woman"), "siebold": ("Siebold (Elite Four: Zender's sheet won't split)", "gentleman"),
+           "wikstrom": ("Wikstrom (Elite Four: Zender's sheet won't split)", "veteran_m")}   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
 
 
 # Zender1752's DeviantArt sheets (sources/kalos, credited): a big 3 x 4 grid of 48 x 64 cells on flat green (rows up,

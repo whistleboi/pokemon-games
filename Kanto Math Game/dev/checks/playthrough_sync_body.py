@@ -31,6 +31,7 @@ GEN = {   # region: its generator (in kanto_handoff)
     "hoenn": "hoenn_check/make_hplaythrough.py",
     "sinnoh": "sinnoh_check/make_splaythrough.py",
     "unova": "unova_check/make_uplaythrough.py",
+    "kalos": "kalos_check/make_kplaythrough.py",   # (11-30, before batch 12)
 }
 H = _handoff()
 check(H is not None, "kanto_handoff found beside the game folder (the generators live there)")
