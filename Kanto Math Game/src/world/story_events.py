@@ -712,6 +712,8 @@ EVENTS.update({
         "rewards": {"balls": 3}, "dialogue": {"player_won": ["Trevor: There's still so much I don't know..."],
                                               "player_lost": ["Trevor: To put it another way... I won!"]}}},
     "xy_waterfall": {"lines": ["{player_name} received HM05 (Waterfall)!"], "gift_item": {"HM_WATERFALL": 1}, "flag": "xy_waterfall_got"},
+    # (batch 13, 11-30: the post-game)
+    "xy_vs_recorder": {"lines": [], "gift_item": {"VS_RECORDER": 1}, "flag": "xy_vs_recorder_got"},
 })
 
 # Route buttons that already have their own handler in PlayState.

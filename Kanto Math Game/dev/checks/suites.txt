@@ -226,6 +226,7 @@ kalos_b8               kalos    story
 kalos_b9               kalos    story
 kalos_b10              kalos    story
 kalos_b11              kalos    story
+kalos_b13              kalos    story
 
 
 

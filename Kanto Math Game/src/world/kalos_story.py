@@ -15,6 +15,10 @@ def condition(story, arg):
         return (getattr(story, "inventory", {}) or {}).get(arg[5:], 0) > 0
     if arg.startswith("style:"):   # (X's style score at least this much: Lumiose's shops and doors, batch 7c)
         return style(story) >= int(arg[6:])
+    if arg.startswith("starter:"):   # (your first partner's line: the Kanto bird that comes to the Sea Spirit's Den, batch 13)
+        sid = (story.story_flags or {}).get("starter_kalos") or next((p.id for p in (story.player_team or []) if p), None)
+        line = {650: 650, 651: 650, 652: 650, 653: 653, 654: 653, 655: 653, 656: 656, 657: 656, 658: 656}
+        return line.get(int(sid or 0)) == int(arg[8:])
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False
