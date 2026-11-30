@@ -8494,17 +8494,21 @@ def _w1(tid, **over):
 RIVAL_SHEET = {"Cheren": "sheet:w1_c7.png", "Bianca": "sheet:w1_c134.png", "N": "sheet:w1_c103.png"}
 
 
-def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None):
+def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None, daily=None):
     """A story battle two years ago: [one variant per starter (ids: Snivy's, Tepig's, Oshawott's player; one id = everyone),
-    a default, then `after` once it's won]."""
+    a default, then `after` once it's won]. daily: [lines once today's is won] - a rematch once a day by the real clock
+    (the event's "daily" flag: Cheren on Victory Road, Bianca in Nuvema after the Hall of Fame)."""
     ids = list(ids) if isinstance(ids, (list, tuple)) else [ids] * 3
     label = label or who
     look = RIVAL_SHEET.get(who)
 
     def one(tid, condition):
-        return {"text": label, "action": "EVENT", "_look": look, "condition": condition + list(cond) + ["not:" + flag],
-                "event": {"lines": list(intro), "flag": flag,
-                          "battle": _w1(tid, name=who, sprite=who.lower() + ".png", dialogue={"player_won": list(won)})}}
+        ev = {"lines": list(intro), "flag": flag,
+              "battle": _w1(tid, name=who, sprite=who.lower() + ".png", dialogue={"player_won": list(won)})}
+        if daily:
+            ev.update(daily=True, done=list(daily))
+        return {"text": label, "action": "EVENT", "_look": look,
+                "condition": condition + list(cond) + ([] if daily else ["not:" + flag]), "event": ev}
     starters = (495, 498, 501)
     out = [one(t, ["world:unova_story:starter:%d" % s]) for t, s in zip(ids, starters)]
     out.append(one(ids[0], ["not:world:unova_story:starter:%d" % s for s in starters]))
@@ -8566,7 +8570,12 @@ def _past_nuvema():
                           4: _say("Pokemon in the lab", "Skreet! Skreet!")},
                     {}, (9, 4)),
     }
-    m = town(389, {0: _say("Man in town", "The power of science is amazing! Now you can use infrared to do all sorts of things "
+    m = town(389, {3: _story_battle("Bianca", (594, 595, 596), "w1_nuv_bianca_post",   # (part 27: BW's weekend battle - n3)
+                                    ["Bianca: {player_name}! Welcome home! I've been training the whole time. Battle me!"],
+                                    ["Bianca: Hehe... I lost. But I'm happy! Come back next weekend, okay?"],
+                                    cond=["past_hall_of_fame", "weekday:sat,sun"],
+                                    daily=["Bianca: One battle a day! Come back again, okay?"]),
+                   0: _say("Man in town", "The power of science is amazing! Now you can use infrared to do all sorts of things "
                            "in the blink of an eye!"),
                    1: _say("Woman in town", "Do you think traveling with Pokemon changes people?"),
                    2: _say("Girl in town", "I've heard there are lots of Pokemon and people out in the world. Their stories get me "
@@ -9056,11 +9065,43 @@ CAS_PEOPLE = {
          9: _say("Person on the avenue 8", "Next time, I'll do it! Next time, I want to eat a Casteliacone for sure!")},
     30: {0: _say("Person in the plaza 1", 'Hey, Trainer! Show me your paces! Give me a whirl!'),
          3: _say("Person in the plaza 2", 'Landscapes with people... Landscapes with Pokemon... Each has power and beauty, compelling me to draw them both. Oh, my studio is down Mode Street a bit.')},
-    31: {0: _say("Person on Gym Street 1", 'What Gym Leaders test is the strength of the bond between the challenger and his or her Pokemon!'),
+    31: {2: {"text": "Team Plasma Grunt", "action": "EVENT", "condition": ["w1_cas_pier", "not:w1_cas_trio"], "event": {
+             "lines": ["Grunt: You followed us here? Burgh I can handle... but you? Out of the way!"],
+             "battle": _w1(552, name="Team Plasma Grunt", sprite="plasma_grunt.png",
+                           dialogue={"player_won": ["Grunt: Ugh... Our Sages are inside. You won't get any further than this!"]}),
+             "flag": "w1_cas_trio"}},
+         3: _say("Grunt by the door", "Grunt: This building is off limits! Team Plasma business!", condition=["w1_cas_pier", "not:w1_cas_trio"]),
+         4: _say("Grunt on guard", "Grunt: Liberating Pokemon is our noble cause!", condition=["w1_cas_pier", "not:w1_cas_trio"]),
+         5: _say("Burgh by the building", "Burgh: They went in here! Come on - let's get that Munna back!",
+                 condition=["w1_cas_pier", "not:w1_cas_munna"]),
+         0: _say("Person on Gym Street 1", 'What Gym Leaders test is the strength of the bond between the challenger and his or her Pokemon!'),
          1: _say("Person on Gym Street 2", "Before challenging the Gym, you'll want to be sure you have enough Potions."),
          8: _say("Person on Gym Street 3", "Being a Pokemon Trainer doesn't necessarily make someone stronger. But everyone can love their Pokemon and enjoy playing together."),
          9: _say("Person on Gym Street 4", "I have six Poke Balls in my Bag! But, really, what I want is Great Balls and Ultra Balls! You can't buy them at the Poke Mart until you've collected Badges, though."),
          10: _say("Person on Gym Street 5", 'My Pokemon is soooo cute! It always makes me feel better when I come home!')},
+    56: {   # (part 28: Team Plasma's building across from the Gym - White's 56: Ghetsis, Sages Gorm and Bronius, Grunts)
+         0: {"text": "Ghetsis", "action": "EVENT", "condition": ["w1_cas_trio", "not:w1_cas_munna"], "event": {
+             "lines": ["Ghetsis: Welcome. I am Ghetsis of Team Plasma. Let me tell you a legend...",
+                       "Ghetsis: Long ago, twin heroes built Unova with a single dragon. When the brothers quarreled over truth "
+                       "and ideals, the dragon split in two - and their war scarred the land.",
+                       "Ghetsis: People who use Pokemon only for themselves... Pokemon must be liberated from them.",
+                       "Burgh: Enough! Give back the girl's Munna. Here and now!",
+                       "Ghetsis: ...Very well. We are not thieves. Return the Pokemon.",
+                       "The Grunt hands back Bianca's Munna.",
+                       "Ghetsis: We will meet again. Team Plasma - withdraw!",
+                       "Team Plasma vanished in a puff of smoke!",
+                       "Bianca: Munna! Oh, Munna... Thank you, everyone!"], "flag": "w1_cas_munna"}},
+         1: _say("Sage Gorm", "Gorm: Hmph. A Gym Leader and a child, in Team Plasma's way again.", condition=["not:w1_cas_munna"]),
+         2: _say("Sage Bronius", "Bronius: Lord Ghetsis will speak. Be silent and listen.", condition=["not:w1_cas_munna"]),
+         3: _say("Team Plasma Grunt", "Grunt: ...", condition=["not:w1_cas_munna"]),
+         4: _say("Team Plasma Grunt ", "Grunt: I'm only following Lord Ghetsis's orders!", condition=["not:w1_cas_munna"]),
+         5: _say("Team Plasma Grunt  ", "Grunt: This Munna is going to be freed!", condition=["not:w1_cas_munna"]),
+         6: _say("Burgh", "Burgh: Thanks for your help. Now - I'll be waiting at my Gym! Let's have a real battle!",
+                 condition=["w1_cas_trio"]),
+         7: _gift("Iris", ["Iris: You helped Bianca get her Munna back! Here, a thank-you!", "{player_name} received a Yache Berry!"],
+                  "YACHE_BERRY", "w1_cas_yache", ["Iris: Hehe! See you around!"], condition=["w1_cas_munna"]),
+         8: _say("Bianca", "Bianca: I'm so glad... Munna's safe. I'll get stronger, so this doesn't happen again!",
+                 condition=["w1_cas_munna"])},
     32: {0: _say("Person on Route 4 Street 1", 'In Nimbasa City, where I work, I went to see a musical. Have you heard about it? The Pokemon Musical? Pokemon get all dressed up and dance to the music!'),
          1: _say("Person on Route 4 Street 2", 'Pokemon Trainers on Route 4 show combinations with Pokemon even during road construction!')},
     33: {0: _say("Person on Mode Street 1", "We sell Castelia City's famous Casteliacone here! But the owner closes the shop for the winter! Please come again when it gets warm!")},
@@ -9069,7 +9110,16 @@ CAS_PEOPLE = {
          1: _say("Person on Liberty Pier 2", "Aren't Pokemon great? Even if they're fightin' someone bigger than them, up and at 'em they go!"),
          2: _say("Person on Liberty Pier 3", 'Your timing is perfect. The ship is about to leave. Please get aboard ship and wait.')},
     37: {0: _say("Person on Unity Pier 1", 'Both Pokemon and people will meet their destined partner someday! I believe it because my sister who got married said so!')},
-    38: {0: _say("Person on Prime Pier 1", "When someone is getting under your skin and you want to yell at them, scream at the ocean! ...When you're alone, of course."),
+    38: {4: _say("Burgh on the pier", "Burgh: Team Plasma took a Pokemon from this girl! I won't let them get away with it!",
+                 condition=["w1_cas_called", "not:w1_cas_pier"]),
+         2: _say("Iris on the pier", "Iris: Hey! I'm Iris! Those Plasma people are so mean - taking Pokemon like that!",
+                 condition=["w1_cas_called", "not:w1_cas_pier"]),
+         3: {"text": "Bianca", "action": "EVENT", "_look": "sheet:w1_c134.png", "condition": ["w1_cas_called", "not:w1_cas_pier"],
+             "event": {"lines": ["Bianca: {player_name}! Team Plasma... they took my Munna! Two people in hoods just grabbed it and "
+                                 "ran!", "A Plasma Grunt runs back toward the pier - and bolts the moment she sees Burgh!",
+                                 "Burgh: There! After her! She's heading for the building across from my Gym!",
+                                 "Iris: I'll stay with Bianca. Go, go!"], "flag": "w1_cas_pier"}},
+         0: _say("Person on Prime Pier 1", "When someone is getting under your skin and you want to yell at them, scream at the ocean! ...When you're alone, of course."),
          1: _say("Person on Prime Pier 2", 'That black boat... What could it be?')},
     39: {},
     41: {0: _say("Person in the Center 1", "I want to know everyone's favorite kind of Pokemon!"),
@@ -9088,7 +9138,7 @@ CAS_PEOPLE = {
 OUTSIDE_W1.update({251: 249})
 PAST_CAS_ROOMS = {30: "plaza", 31: "gym_street", 32: "route4_street", 33: "mode_street", 34: "castelia_street",
                   35: "narrow_street", 36: "liberty_pier", 37: "unity_pier", 38: "prime_pier", 39: "cruise_dock", 41: "center",
-                  29: "gym", 252: "bridge_gate", 51: "gate_route4"}
+                  29: "gym", 252: "bridge_gate", 51: "gate_route4", 56: "plasma_hideout"}
 PAST_CAS_AREAS = {249: "PAST_SKYARROW_BRIDGE", 326: "PAST_UNOVA_ROUTE_4"}   # (51 / 326: part 6)
 
 
@@ -9169,6 +9219,16 @@ def _past_castelia():
         rooms["center"] = castelia_room(41, {6: {"text": "Pokémon Center", "action": "HEAL"}, **CAS_PEOPLE.get(41, {})}, {},
                                         extra_people=[(2, 13, PAST_HOME)], title="Pokémon Center")
         rooms["bridge_gate"] = castelia_room(252, CAS_PEOPLE.get(252, {}), {}, title="Bridge Gate")
+        rooms["plasma_hideout"] = castelia_room(56, CAS_PEOPLE.get(56, {}), {}, title="Building",
+                                                extra_people=[(7, 7, dict(_pball("Smoke Ball on the floor", "SMOKE_BALL", "cas_smoke_ball",
+                                                                                 "a Smoke Ball"), condition=["w1_cas_munna"]))])
+        rooms["gym_street"] = castelia_room(31, CAS_PEOPLE.get(31, {}), {}, title="Gym Street", extra_people=[
+            (23, 48, {"text": "Cheren", "action": "EVENT", "_look": "sheet:w1_c7.png",   # (part 28: Cheren comes out of the Gym,
+                      "condition": ["not:past_badge_insect", "not:w1_cas_called"], "event": {   #  Burgh right behind - BW)
+                          "lines": ["Cheren: {player_name}. I just won the Insect Badge.",
+                                    "Burgh: Hey, you there! Are you a challenger? Sorry - Team Plasma's been seen at Prime Pier. "
+                                    "Come with me!", "Burgh hurried off toward Prime Pier."],
+                          "flag": "w1_cas_called"}})])
         rooms["gate_route4"] = castelia_room(51, {0: _say("Woman in the gate", "Route 4 is long! Be careful if you plan to follow it!"),
                                                   1: _say("Gate guard", "Nimbasa City is at the end of Route 4.")}, {}, title="Castelia Gate",
                                              extra_people=[(6, 8, _story_battle(   # (part 25: BW's "friendly battle", her Xtransceiver call)
@@ -9178,7 +9238,7 @@ def _past_castelia():
                                                  ["Bianca: Wow... I still lost! I'm going to get stronger, just you wait!"],
                                                  cond=["past_badge_insect"]))])
         gym = castelia_room(29, {
-            9: [{"text": "Burgh", "action": "EVENT", "condition": ["not:past_badge_insect"], "event": {
+            9: [{"text": "Burgh", "action": "EVENT", "condition": ["w1_cas_munna", "not:past_badge_insect"], "event": {
                     "lines": ["Burgh: My bug Pokemon are scurrying with excitement about getting to battle you. Let's get straight to it!"],
                     "battle": _w1(22, name="Burgh", sprite="burgh.png", rewards={"balls": 4, "TM015": 1}, **{"class": "GYM_LEADER"},   # (BW: TM76 Struggle Bug; Jordan 11-29: BW's own team)
                                dialogue={"player_won": ["Burgh: Losing to you doesn't bug me, you're a-MAZ-ingly strong! Here: the Insect Badge!"]}),
@@ -9430,7 +9490,12 @@ def _past_drift():
             "Cheren", (90, 91, 92), "w1_r5_cheren",
             ["Cheren: {player_name}! I got the Bolt Badge too. I've been thinking about what it means to be strong... "
              "Battle me and help me find out!"],
-            ["Cheren: ...Still not enough. Being the Champion - is that really what I want?"], cond=["past_badge_bolt"]))])
+            ["Cheren: ...Still not enough. Being the Champion - is that really what I want?"], cond=["past_badge_bolt"])),
+            (46, 20, {"text": "Cheren by the trailer", "action": "EVENT", "_look": RIVAL_SHEET["Cheren"],   # (part 27: BW's "Cheren's training")
+                      "condition": ["past_hall_of_fame", "not:w1_cheren_vr"], "event": {
+                          "lines": ["Cheren: {player_name}. I've been thinking about what Alder told me - about what strength is for.",
+                                    "Cheren: I'm going to test myself on Victory Road. If you want a battle, you'll find me there. "
+                                    "Once a day."], "flag": "w1_cheren_vr"}})])
     _doors(r5, r5["inside"])
     r5["rooms"]["trailer"]["title"] = "Trailer"
     r5["gated_exits"] = {"PAST_DRIFTVEIL_DRAWBRIDGE": ["past_badge_bolt"]}   # (BW: the bridge comes down once Elesa's beaten)
@@ -9662,6 +9727,20 @@ def _past_storm():
     for m, b2 in ((c1, CHARGE_1F), (c2, CHARGE_B1F), (c3, CHARGE_B2F)):   # (White's stones stand where Black 2's do, the same
         m["stones"] = [list(p) for p in b2["stones"]]                         #  model: White's file has no picture of its own
         m["stone_model"] = b2["stone_model"]                                  #  for it, so Black 2's is used)
+    # (part 28: BW's Shadow Triad - they meet you at the cave's mouth and bring you to N, who warns you and leaves; and
+    # again on the way down: Team Plasma waits below)
+    c1.setdefault("scenes", []).append(
+        {"trigger": "enter", "condition": ["not:w1_cs_triad"], "flag": "w1_cs_triad", "cast": [], "call": [
+            "Three figures in black appear out of nowhere - the Shadow Triad!",
+            "Shadow Triad: Lord N wishes to see you. Come.", "...",
+            "N: In this cave, Team Plasma is waiting to test you. If you want to go on, you'll have to pass them.",
+            "N: ...I'll be waiting further in. Let's see what kind of dream you have.",
+            "N and the Shadow Triad vanished."]})
+    c2.setdefault("scenes", []).append(
+        {"trigger": "enter", "condition": ["w1_cs_triad", "not:w1_cs_triad_2"], "flag": "w1_cs_triad_2", "cast": [], "call": [
+            "The Shadow Triad appears again!",
+            "Shadow Triad: Team Plasma is waiting for you down here. Lord N's orders: show them your strength.",
+            "The Shadow Triad vanished."]})
     out["c1"], out["c2"], out["c3"] = c1, c2, c3
 
     # Skyla's Gym: White's cannons shoot you platform to platform (the entrance, then east, the middle, the west, the north)
@@ -10363,6 +10442,19 @@ def _past_victory():
     if True:   # (the first gate's way down: out to the route, not to a room before it)
         gates["gate1"]["exits"]["v"] = "OUT:82,11"
     r10 = route(355, {
+        0: _story_battle("Cheren", (588, 589, 590), "w1_r10_cheren",   # (part 27: BW's last rival battle before the League - n0)
+                         ["Cheren: {player_name}. We've both got all eight Badges. Before the League... battle me. I want "
+                          "to know what I've gained on this journey."],
+                         ["Cheren: ...I see. Being strong isn't everything. I think I understand now."],
+                         cond=["past_badge_legend"],
+                         after=["Cheren: Go on. Victory Road is past the Badge Check Gates. I'll be right behind you."]),
+        8: [_say("Bianca", "Bianca: Cheren! {player_name}! Wait for me!", condition=["past_badge_legend", "not:w1_r10_cheren"],
+                 _look=RIVAL_SHEET["Bianca"]),
+            {"text": "Bianca ", "action": "EVENT", "_look": RIVAL_SHEET["Bianca"], "condition": ["w1_r10_cheren"], "event": {
+                "lines": ["Bianca: That was some battle! Here, let me heal your Pokemon.", "Your Pokemon were fully healed!",
+                          "Bianca: And take these too - for the battles ahead!", "{player_name} received 3 Max Revives!"],
+                "heal": True, "gift_item": {"MAX_REVIVE": 3}, "flag": "w1_r10_bianca",
+                "done": ["Bianca: Good luck at the League! We'll cheer for you!"]}}],
         10: _pball("Poke Ball in the north grass", "DAWN_STONE", "r10_dawn_stone", "a Dawn Stone"),
         11: _pball("Poke Ball by the east gate", "FULL_RESTORE", "r10_full_restore", "a Full Restore"),
         13: _pball("Poke Ball on the bridge", "TM172", "r10_tm172", "TM172 Roar"),
@@ -10381,7 +10473,11 @@ def _past_victory():
         215: {0: _pball("Poke Ball in the cave", "MAX_REVIVE", "vr_max_revive", "a Max Revive")},
         216: {}, 217: {}, 218: {}, 219: {}, 220: {0: _pball("Poke Ball up the ledges", "RARE_CANDY", "vr_rare_candy", "a Rare Candy")},
         221: {}, 222: {}, 223: {1: _pball("Poke Ball by the wall", "TM078", "vr_tm078", "TM078 Dragon Claw")},
-        224: {2: _pball("Poke Ball in the corner", "CALCIUM", "vr_calcium", "a Calcium")}, 225: {}, 226: {}, 227: {}, 228: {}}
+        224: {2: _pball("Poke Ball in the corner", "CALCIUM", "vr_calcium", "a Calcium")}, 225: {}, 226: {}, 227: {},
+        228: {0: _story_battle("Cheren", (591, 592, 593), "w1_vr_cheren",   # (part 27: after the Hall of Fame, once a day - n0)
+                               ["Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"],
+                               ["Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."],
+                               cond=["w1_cheren_vr"], daily=["Cheren: Once a day is enough. Come back tomorrow."])}}
     cave_battles = {216: (0, 244, "Ace Trainer Shanta"), 217: (0, 251, "Veteran Tiffany"), 218: (0, 245, "Ace Trainer Cathy"),
                     221: (0, 246, "Ace Trainer Dwayne"), 223: (0, 248, "Black Belt Tyrone"), 224: (0, 249, "Doctor Logan"),
                     226: (0, 247, "Ace Trainer David"), 227: (0, 250, "Veteran Martell")}

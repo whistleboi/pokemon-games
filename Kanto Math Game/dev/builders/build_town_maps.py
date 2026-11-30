@@ -40,6 +40,9 @@ def all_maps():
             out = json.load(f)
         CHECKED = set()
     for region in ONLY or REGIONS:
+        if not ONLY and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "town_maps", region + ".py")):
+            print(f"  (no town_maps/{region}.py on this branch yet: {region} skipped)")   # (a region whose maps live on its own branch
+            continue                                                                       #  till it merges: Kalos, 11-29)
         maps = importlib.import_module(f"town_maps.{region}").MAPS
         out.update(maps)
         if ONLY:
