@@ -6170,13 +6170,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if _goal and _goal != self.area_key and (guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
             _trips = {}                        #  past Twist Mountain going back south: its upper floor from the north
             for t_, ts_ in outs.items():         #  part only drops into a pocket. Every way out you can get to, part by
-                for tl in ts_:                   #  part: the next stop is the one with the shortest trip on)
-                    if tl[0] != 0:
-                        continue
-                    if t_ == _goal:
-                        v = 0
+                for tl in ts_:                   #  part: the next stop is the one with the shortest trip on;
+                    if t_ == _goal:                  #  every floor's ways - Route 213's gate room, floor 6, is its
+                        v = 0                        #  only way on to Pastoria: Sinnoh 11-29)
                     elif guide.place_groups(self.game, t_):
-                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]), t_, _goal)
+                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]) if tl[0] == 0 else None, t_, _goal)
                     else:
                         p_ = guide.path_to(self.game, t_, _goal, came=self.area_key)
                         v = len(p_) - 1 if p_ else None
