@@ -2286566,7 +2286566,7 @@
    "<............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................cccccccccccccccccccccccc",
    "<...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................................ccccccccccccccccccccccc",
    "<..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................ccccccccccccccccccccccc",
-   "<....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccccccc",
+   "<....................ccDcccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccccccc",
    "<.......................ccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................ccccccccccccccccccccc",
    "<..........................DBcccccccccccccccccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccc",
    "<.............................cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccccccccccccccccc",
@@ -2286587,7 +2286587,7 @@
    "ccccccccccccccccc................................................................cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccGD....................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc...............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccN..............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc............N.N....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2286822,6 +2286822,43 @@
      ]
     },
     "_look": "sheet:kx_tourist_m.png"
+   },
+   {
+    "text": "Rogue Mega Banette",
+    "action": "EVENT",
+    "_look": "mon:354",
+    "color": "RED",
+    "condition": [
+     "za_mm15_meet",
+     "not:za_rogue_banette"
+    ],
+    "event": {
+     "lines": [
+      "(A Banette splits into pink decoys - a Rogue Mega! Naveen's Ariados points out the real one.)"
+     ],
+     "flag": "za_rogue_banette",
+     "battle": {
+      "name": "Rogue Mega Banette",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       354
+      ],
+      "levels": [
+       76
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The decoys fade; one Banette slumps, calm.)"
+       ]
+      },
+      "mega": 354,
+      "is_boss_battle": true
+     }
+    }
    },
    {
     "text": "Sina",
@@ -2288323,6 +2288360,170 @@
       ]
      }
     ]
+   },
+   "rust": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "c............c.c..c",
+     "c.................c",
+     "c.....N...N...N...c",
+     "c.................c",
+     "c............ccc..c",
+     "cc...........ccc..c",
+     "cc...........ccc..c",
+     "cc................c",
+     "c......c...c......c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:23,50"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K111.png",
+      "at": [
+       0,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Rust Syndicate Grunt",
+      "action": "EVENT",
+      "_look": "sheet:kx_punk_m.png",
+      "condition": [
+       "za_mm19",
+       "not:za_mm20_grunt"
+      ],
+      "event": {
+       "lines": [
+        "Grunt: Team MZ? Your partner owes the Rust Syndicate. Come in - after this."
+       ],
+       "flag": "za_mm20_grunt",
+       "battle": {
+        "name": "Rust Syndicate Grunt",
+        "class": "PUNK",
+        "sprite": "b2_lass.png",
+        "team": [
+         569,
+         305
+        ],
+        "levels": [
+         72,
+         72
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Grunt: Philippe'll see you."
+         ]
+        }
+       },
+       "done": [
+        "Grunt: Philippe does the talking here."
+       ]
+      }
+     },
+     {
+      "text": "Philippe",
+      "action": "EVENT",
+      "_look": "sheet:kx_philippe.png",
+      "condition": [
+       "za_mm20_grunt",
+       "not:za_mm20_philippe"
+      ],
+      "event": {
+       "lines": [
+        "Philippe: Your partner borrowed $100,000 for hotel adverts. With interest it's a million now. You'll work it off."
+       ],
+       "flag": "za_mm20_philippe",
+       "battle": {
+        "name": "Philippe",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_veteran.png",
+        "team": [
+         208,
+         212,
+         227
+        ],
+        "levels": [
+         73,
+         73,
+         73
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Philippe: Strong. Good - you'll need it for the jobs."
+         ]
+        },
+        "mega": 227
+       },
+       "done": [
+        "Philippe: Jobs after your Rogue Megas. Corbeau's patient. Mostly."
+       ]
+      }
+     },
+     {
+      "text": "Corbeau",
+      "action": "EVENT",
+      "_look": "sheet:kx_corbeau.png",
+      "condition": [
+       "za_mm20",
+       "not:za_mm24"
+      ],
+      "event": {
+       "lines": [
+        "Corbeau: The Rust Syndicate's boss. Your Rank C match - and I don't hold back."
+       ],
+       "flag": "za_mm24",
+       "battle": {
+        "name": "Corbeau",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_veteran.png",
+        "team": [
+         24,
+         130,
+         407,
+         545
+        ],
+        "levels": [
+         74,
+         74,
+         74,
+         74
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Corbeau: Ha! Rank C. You earned it."
+         ]
+        },
+        "mega": 545
+       },
+       "done": [
+        "Corbeau: Debts are debts. But you're all right."
+       ]
+      }
+     }
+    ]
    }
   },
   "inside": {
@@ -2288332,7 +2288533,8 @@
    "95,41": "cafe_introversion",
    "23,69": "pr_studio",
    "125,23": "le_nah",
-   "134,10": "back_alley"
+   "134,10": "back_alley",
+   "23,49": "rust"
   },
   "edge_to": {
    "0,42": [
@@ -2288492,6 +2288694,30 @@
      "gift_pokemon": 359,
      "gift_level": 67
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_banette",
+     "not:za_got_banette"
+    ],
+    "flag": "za_got_banette",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Banettite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "BANETTITE": 1
+     }
+    }
    }
   ],
   "barred": [
@@ -2288632,7 +2288858,7 @@
    "ccccccccccccccccccccc...........................DEcccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...........................Ncccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc..........................Ncccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccc",
@@ -2288641,9 +2288867,9 @@
    "cccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.............N............ccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc..........................DCcccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..........................cDccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc............................ccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc............................cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...........................Ncccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.............................c..lcccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc................................cccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.................................cccccccccccccccc",
@@ -2288860,6 +2289086,43 @@
      "fare": 100
     }
    },
+   {
+    "text": "Rogue Mega Venusaur",
+    "action": "EVENT",
+    "_look": "mon:3",
+    "color": "RED",
+    "condition": [
+     "za_mm26_dinner",
+     "not:za_rogue_venusaur"
+    ],
+    "event": {
+     "lines": [
+      "(Thorns cover the square: a Venusaur glows pink - a Rogue Mega!)"
+     ],
+     "flag": "za_rogue_venusaur",
+     "battle": {
+      "name": "Rogue Mega Venusaur",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       3
+      ],
+      "levels": [
+       80
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The thorns wither. The Venusaur rests.)"
+       ]
+      },
+      "mega": 3,
+      "is_boss_battle": true
+     }
+    }
+   },
    [
     {
      "text": "Rival",
@@ -2288891,7 +2289154,44 @@
      ],
      "_look": "sheet:kx_calem.png"
     }
-   ]
+   ],
+   {
+    "text": "Rogue Mega Mawile",
+    "action": "EVENT",
+    "_look": "mon:303",
+    "color": "RED",
+    "condition": [
+     "za_mm20_philippe",
+     "not:za_rogue_mawile"
+    ],
+    "event": {
+     "lines": [
+      "(Up the scaffolding: a Mawile glows pink, lobbing exploding light - a Rogue Mega!)"
+     ],
+     "flag": "za_rogue_mawile",
+     "battle": {
+      "name": "Rogue Mega Mawile",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       303
+      ],
+      "levels": [
+       78
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Mawile's jaws snap shut, calm.)"
+       ]
+      },
+      "mega": 303,
+      "is_boss_battle": true
+     }
+    }
+   }
   ],
   "rooms": {
    "cafe_soleil": {
@@ -2289594,6 +2289894,226 @@
       "_look": "mon:661"
      }
     ]
+   },
+   "racine": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "c............c.c..c",
+     "c.................c",
+     "c..N..N...N...N...c",
+     "c.................c",
+     "c............ccc..c",
+     "cc...........ccc..c",
+     "cc.........N.ccc..c",
+     "cc................c",
+     "c......c...c......c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:58,97"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K91.png",
+      "at": [
+       0,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Racine worker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Racine Construction - we're building half of the new Lumiose."
+       ]
+      },
+      "_look": "sheet:kx_worker_1.png"
+     },
+     {
+      "text": "Canari fan",
+      "action": "EVENT",
+      "_look": "sheet:kx_youngster.png",
+      "condition": [
+       "za_mm14_naveen",
+       "not:za_mm14_fan"
+      ],
+      "event": {
+       "lines": [
+        "Fan: Password? ...Correct! True or false: Canari's Eelektross loves Lumiose Galettes. True! Final round - battle!"
+       ],
+       "flag": "za_mm14_fan",
+       "battle": {
+        "name": "Canari fan",
+        "class": "YOUNGSTER",
+        "sprite": "b2_youngster.png",
+        "team": [
+         694,
+         587,
+         26
+        ],
+        "levels": [
+         69,
+         69,
+         69
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Fan: You really know your Canari."
+         ]
+        }
+       },
+       "done": [
+        "Fan: Canari's upstairs - but the foreman guards her."
+       ]
+      }
+     },
+     {
+      "text": "Tarragon",
+      "action": "EVENT",
+      "_look": "sheet:kx_tarragon.png",
+      "condition": [
+       "za_mm14_fan",
+       "not:za_mm14_tarragon"
+      ],
+      "event": {
+       "lines": [
+        "Tarragon: Racine's foreman, and DYN4MO's muscle. Nobody bothers Canari without getting past me."
+       ],
+       "flag": "za_mm14_tarragon",
+       "battle": {
+        "name": "Tarragon",
+        "class": "WORKER",
+        "sprite": "b2_worker.png",
+        "team": [
+         450,
+         660,
+         530
+        ],
+        "levels": [
+         70,
+         70,
+         70
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Tarragon: Ha! Go on up."
+         ]
+        },
+        "mega": 530
+       },
+       "done": [
+        "Tarragon: Collect Colorful Screws and I'll make you a charm."
+       ]
+      }
+     },
+     {
+      "text": "Canari",
+      "action": "EVENT",
+      "_look": "sheet:kx_canari.png",
+      "condition": [
+       "za_mm14_tarragon",
+       "not:za_mm14"
+      ],
+      "event": {
+       "lines": [
+        "Canari: You beat my fan AND Tarragon? Okay, chat - stream's on. Rank E match, let's GO!"
+       ],
+       "flag": "za_mm14",
+       "battle": {
+        "name": "Canari",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_f.png",
+        "team": [
+         695,
+         181,
+         618,
+         604
+        ],
+        "levels": [
+         70,
+         70,
+         70,
+         70
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Canari: I forgot how fun battling is! Here - a signed plush for your Naveen."
+         ]
+        },
+        "mega": 604
+       },
+       "done": [
+        "Canari: Tell Naveen I said hi!"
+       ]
+      }
+     },
+     {
+      "text": "Canari ",
+      "action": "EVENT",
+      "_look": "sheet:kx_canari.png",
+      "condition": [
+       "za_mm19_josee",
+       "not:za_mm19_canari"
+      ],
+      "event": {
+       "lines": [
+        "Canari: Gwynn? Beat me and I'll give you her riddle!"
+       ],
+       "flag": "za_mm19_canari",
+       "battle": {
+        "name": "Canari",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_f.png",
+        "team": [
+         695,
+         181,
+         618,
+         604
+        ],
+        "levels": [
+         71,
+         72,
+         72,
+         72
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Canari: \"A fountain of a Pokemon that beats Chandelure.\" Water... a Clawitzer! Bleu Plaza's fountain."
+         ]
+        },
+        "mega": 604
+       },
+       "done": [
+        "Canari: The Clawitzer Fountain. Freeze the water and look underneath!"
+       ]
+      }
+     }
+    ]
    }
   },
   "inside": {
@@ -2289601,7 +2290121,8 @@
    "56,95": "salon",
    "48,84": "cafe_soleil",
    "31,67": "shutterbug",
-   "1,30": "office_south"
+   "1,30": "office_south",
+   "58,96": "racine"
   },
   "edge_to": {
    "81,112": [
@@ -2289770,6 +2290291,54 @@
     "event": {
      "gift_item": {
       "CAMERUPTITE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_mawile",
+     "not:za_got_mawile"
+    ],
+    "flag": "za_got_mawile",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Mawilite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "MAWILITE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_venusaur",
+     "not:za_got_venusaur"
+    ],
+    "flag": "za_got_venusaur",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Venusaurite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "VENUSAURITE": 1
      }
     }
    }
@@ -2309217,7 +2309786,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccCD.............................................................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N...........................................................................................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................N.......................N............................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N.......................N............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccc............................................................cccccccccc....ccccccccccccc..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc...........................................................ccccccccccccccccccccccccccccccccc...............................>",
@@ -2309462,6 +2310031,43 @@
      }
     }
    ],
+   {
+    "text": "Rogue Mega Froslass",
+    "action": "EVENT",
+    "_look": "mon:478",
+    "color": "RED",
+    "condition": [
+     "za_mm26_dinner",
+     "not:za_rogue_froslass"
+    ],
+    "event": {
+     "lines": [
+      "(Icicles rain on the street - a Froslass glows pink, a Rogue Mega! Shelter behind the ones that stay.)"
+     ],
+     "flag": "za_rogue_froslass",
+     "battle": {
+      "name": "Rogue Mega Froslass",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       478
+      ],
+      "levels": [
+       80
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Froslass drifts away. Jacinthe's hologram watches.)"
+       ]
+      },
+      "mega": 478,
+      "is_boss_battle": true
+     }
+    }
+   },
    {
     "text": "Gentleman",
     "action": "EVENT",
@@ -2310859,6 +2311465,30 @@
       "VICTREEBELITE": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_froslass",
+     "not:za_got_froslass"
+    ],
+    "flag": "za_got_froslass",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Froslassite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "FROSLASSITE": 1
+     }
+    }
    }
   ]
  },
@@ -2310916,8 +2311546,8 @@
    "ccccccccccccccccccccccccccccccccccccFD....................cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc..................N..ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc..N.................cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccD.....................ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccc",
@@ -2311205,6 +2311835,43 @@
      ]
     },
     "_look": "sheet:kx_woman_1.png"
+   },
+   {
+    "text": "Rogue Mega Hawlucha",
+    "action": "EVENT",
+    "_look": "mon:701",
+    "color": "RED",
+    "condition": [
+     "za_mm15_meet",
+     "not:za_rogue_hawlucha"
+    ],
+    "event": {
+     "lines": [
+      "(A woman who feeds the wild Hawlucha points up: hers has gone Rogue! Lida jumps in. Hit it while it charges!)"
+     ],
+     "flag": "za_rogue_hawlucha",
+     "battle": {
+      "name": "Rogue Mega Hawlucha",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       701
+      ],
+      "levels": [
+       76
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Hawlucha lands softly by the woman.)"
+       ]
+      },
+      "mega": 701,
+      "is_boss_battle": true
+     }
+    }
    },
    {
     "text": "Roller Skater",
@@ -2314277,6 +2314944,22 @@
       },
       "_look": "sheet:kx_beauty.png"
      }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm26_asami",
+       "not:za_mm26_dinner"
+      ],
+      "flag": "za_mm26_dinner",
+      "cast": [],
+      "call": [
+       "Jacinthe: Welcome. Two aces from each crew - DYN4MO, the Fist of Justice, the Rust Syndicate, Team MZ - for my tournament.",
+       "(Vinnie calls: Rogue Megas - a Froslass, an Altaria, a Venusaur. Your partner refuses Jacinthe.)",
+       "Jacinthe: Refuse ME? We shall see."
+      ]
+     }
     ]
    },
    "alley_3": {
@@ -2314352,6 +2315035,130 @@
       "_look": "sheet:kx_blackbelt.png"
      }
     ]
+   },
+   "dojo": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "c............c.c..c",
+     "c.................c",
+     "c.....N...N.......c",
+     "c.................c",
+     "c............ccc..c",
+     "cc...........ccc..c",
+     "cc...........ccc..c",
+     "cc................c",
+     "c......c...c......c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:40,53"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K144.png",
+      "at": [
+       0,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Josee ",
+      "action": "EVENT",
+      "_look": "sheet:kx_josee.png",
+      "condition": [
+       "za_rogue_beedrill",
+       "za_rogue_hawlucha",
+       "za_rogue_banette",
+       "not:za_mm19_josee"
+      ],
+      "event": {
+       "lines": [
+        "Josee: Welcome to the Justice Dojo! Our leader Ivor's out... looking for his sister again."
+       ],
+       "flag": "za_mm19_josee",
+       "battle": {
+        "name": "Josee",
+        "class": "BATTLE_GIRL",
+        "sprite": "b2_battle_girl.png",
+        "team": [
+         67,
+         308
+        ],
+        "levels": [
+         72,
+         72
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Josee: Gwynn handles Ivor's schedule - and she's vanished."
+         ]
+        }
+       },
+       "done": [
+        "Josee: Emma at the Looker Bureau finds people. Ask her."
+       ]
+      }
+     },
+     {
+      "text": "Ivor",
+      "action": "EVENT",
+      "_look": "sheet:kx_ivor.png",
+      "condition": [
+       "za_mm19_gwynn",
+       "not:za_mm19"
+      ],
+      "event": {
+       "lines": [
+        "Ivor: You found Gwynn! The Fist of Justice owes you - and now, our Rank D match!"
+       ],
+       "flag": "za_mm19",
+       "battle": {
+        "name": "Ivor",
+        "class": "BLACK_BELT",
+        "sprite": "b2_black_belt.png",
+        "team": [
+         214,
+         308,
+         68,
+         870
+        ],
+        "levels": [
+         72,
+         73,
+         73,
+         73
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Ivor: Justice... is yours."
+         ]
+        },
+        "mega": 870
+       },
+       "done": [
+        "Ivor: The Wild Zones should set Pokemon free!"
+       ]
+      }
+     }
+    ]
    }
   },
   "inside": {
@@ -2314364,7 +2315171,8 @@
    "33,16": "hotel",
    "9,24": "center",
    "4,2": "museum",
-   "58,130": "alley_3"
+   "58,130": "alley_3",
+   "39,53": "dojo"
   },
   "edge_to": {
    "2,2": [
@@ -2314475,7 +2315283,33 @@
     154,
     10
    ]
-  }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_hawlucha",
+     "not:za_got_hawlucha"
+    ],
+    "flag": "za_got_hawlucha",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Hawluchanite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "HAWLUCHANITE": 1
+     }
+    }
+   }
+  ]
  },
  "LUMIOSE_PLAZAS": {
   "art": [
@@ -2314500,11 +2315334,11 @@
    "cccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccc.........................X...ccccccccccccccccccccccccccc......................ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccc.............................cccccccccccccccccccccccccc........................cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc..................ccccccccccccccc...............................cccccccccccccccGD.....ccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc...................cccccccccccccc...X...........................ccccccccccccccccc.....ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc...................cccccccccccccc...X...........................ccccccccccccccccc....Nccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...................ccccccccccccc...............................ccccccccccccccccc....cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccc.............c..............ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc...Ncccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc..............c.cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc.....DKccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......ccccccccccccN..cccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc......................cccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2314571,14 +2315405,14 @@
    "........................ccccccccccccccccccccccccccccccccccccc.cc.........cc........................cccccccccccc.....cccccccccccc..................................cccccccccccccccccccccccccccccccccccccccccc...ccccccccccc..............ccccccc",
    "..........................cccccccccccccccccccccccccccccccccccDc.........cc..........................ccccccccccc.....cccccccccccc.........................cc........cccccccccccccccccccccccccccccccccccccccccc...cccccccc..............ccccccccc",
    "...........................cccccccccccccccccccccccccccccccccc..........cccc.............q............cccccccccc.....ccccccccccc.........................cccc........ccccccccccccccccccccccccccccccccccccccccc...cccccc.............cccccccccccc",
-   ".............................ccccccccccccccccc......cccccccc.........cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
-   "...............................cccccccccccccc..........cccccN...N...cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
-   "........................c........cccccccccc.............cccc.......qccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
-   "........................c..........ccccccc...............ccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
+   ".............................ccccccccccccccccc......cccccccc.......N.cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
+   "...............................cccccccccccccc.......N..cccccN...N...cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
+   "........................c........cccccccccc...........N.cccc.......qccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
+   "........................c..........ccccccc..............Nccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
    "...........................................................c....cccccccccccccc..........................ccccc.c.....c.ccccc..........................cccccccccccc....c....................cccccccccccccccc..............ccccccccccccccccccccccc",
    "................................................................ccccccccccccccc.q........................cccc.........ccccc...c.....................cccccccccccccc...c.....................ccccccccccccc..............ccccccccccccccccccccccccc",
    "c...............................................................cccccccccccccccc..........................ccccccccccccccc...........................ccccccccccccc..........................cccccccccc...............ccccccccccccccccccccccccccc",
-   "ccc........................................................N.........ccccccccccc.........................ccccccccccccccccc.........................cccccccccccccc...........................ccccccc.................ccccccccccccccccccccccccccc",
+   "ccc........................................................N.......NNccccccccccc.........................ccccccccccccccccc.........................cccccccccccccc...........................ccccccc.................ccccccccccccccccccccccccccc",
    "ccccc...................................................................ccccccccc.......................cccccccccccccccccccc......................ccccccccccccccc.........................................cccccc....ccccccccccccccccccccccccccc",
    "ccccccc...................................................................cccccccc....................ccccccccccccccccccccccc.........c...........ccccccccccccccc......................................cccccccccc....cccccccccccccccccccccccccc",
    "cccccccc....................................................................cccccc..................ccccccccccccccccccccccccccc..................cccccccccccccccc......................................cccccccccc.....ccccccccccccccccccccccccc",
@@ -2314671,6 +2315505,50 @@
   "signs": [],
   "people": [
    {
+    "text": "Gwynn ",
+    "action": "EVENT",
+    "_look": "sheet:kx_gwynn.png",
+    "condition": [
+     "za_mm20_philippe",
+     "not:za_mm23_gwynn"
+    ],
+    "event": {
+     "lines": [
+      "Gwynn: A Rogue Ampharos on a Rouge rooftop? The Holovator's broken. Beat me and I'll fix it."
+     ],
+     "flag": "za_mm23_gwynn",
+     "battle": {
+      "name": "Gwynn",
+      "class": "HEX_MANIAC",
+      "sprite": "b2_lady.png",
+      "team": [
+       354,
+       711,
+       94,
+       609
+      ],
+      "levels": [
+       72,
+       73,
+       73,
+       73
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Gwynn: A Phantump in the lift. Shoo! ...There, it works."
+       ]
+      },
+      "mega": 609
+     },
+     "done": [
+      "Gwynn: The Holovator's yours."
+     ]
+    }
+   },
+   {
     "text": "Josee",
     "action": "EVENT",
     "_look": "sheet:kx_josee.png",
@@ -2314710,6 +2315588,43 @@
     }
    },
    {
+    "text": "Rogue Mega Ampharos",
+    "action": "EVENT",
+    "_look": "mon:181",
+    "color": "RED",
+    "condition": [
+     "za_mm23_gwynn",
+     "not:za_rogue_ampharos"
+    ],
+    "event": {
+     "lines": [
+      "(The Holovator rises to a high Rouge rooftop: an Ampharos crackles pink - a Rogue Mega!)"
+     ],
+     "flag": "za_rogue_ampharos",
+     "battle": {
+      "name": "Rogue Mega Ampharos",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       181
+      ],
+      "levels": [
+       78
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Ampharos's tail light dims to a glow.)"
+       ]
+      },
+      "mega": 181,
+      "is_boss_battle": true
+     }
+    }
+   },
+   {
     "text": "Guard",
     "action": "EVENT",
     "event": {
@@ -2314721,6 +2315636,87 @@
      "not:kalos_power_plant_cleared"
     ],
     "_look": "sheet:kx_worker_2.png"
+   },
+   {
+    "text": "Rogue Mega Beedrill",
+    "action": "EVENT",
+    "_look": "mon:15",
+    "color": "RED",
+    "condition": [
+     "za_mm15_meet",
+     "not:za_rogue_beedrill"
+    ],
+    "event": {
+     "lines": [
+      "(Up the courtyard ladder and across the roof: a Beedrill glows pink in a cloud of Kakuna - a Rogue Mega!)"
+     ],
+     "flag": "za_rogue_beedrill",
+     "battle": {
+      "name": "Rogue Mega Beedrill",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       15
+      ],
+      "levels": [
+       76
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Beedrill buzzes off, calm.)"
+       ]
+      },
+      "mega": 15,
+      "is_boss_battle": true
+     }
+    }
+   },
+   {
+    "text": "Lebanne",
+    "action": "EVENT",
+    "_look": "sheet:kx_lebanne.png",
+    "condition": [
+     "za_mm26_sbc2",
+     "not:za_mm26"
+    ],
+    "event": {
+     "lines": [
+      "Lebanne: I heal my lady's guests between battles. And then I battle them."
+     ],
+     "flag": "za_mm26",
+     "battle": {
+      "name": "Lebanne",
+      "class": "MAID",
+      "sprite": "b2_waitress.png",
+      "team": [
+       715,
+       697,
+       445,
+       691
+      ],
+      "levels": [
+       75,
+       75,
+       75,
+       75
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Lebanne: The Zone lifts. My lady awaits you at Hotel Richissime."
+       ]
+      },
+      "mega": 691
+     },
+     "done": [
+      "Lebanne: Hotel Richissime. The tournament."
+     ]
+    }
    },
    {
     "text": "Zygarde",
@@ -2314802,6 +2315798,87 @@
     }
    },
    {
+    "text": "SBC member ",
+    "action": "EVENT",
+    "_look": "sheet:kx_lady.png",
+    "condition": [
+     "za_mm26_sbc1",
+     "not:za_mm26_sbc2"
+    ],
+    "event": {
+     "lines": [
+      "SBC member: Dragons, darling."
+     ],
+     "flag": "za_mm26_sbc2",
+     "battle": {
+      "name": "SBC member",
+      "class": "LADY",
+      "sprite": "b2_lady.png",
+      "team": [
+       148,
+       372
+      ],
+      "levels": [
+       74,
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "SBC member: Hmph."
+       ]
+      }
+     },
+     "done": [
+      "SBC member: Lebanne is the last of us."
+     ]
+    }
+   },
+   {
+    "text": "SBC member",
+    "action": "EVENT",
+    "_look": "sheet:kx_gentleman.png",
+    "condition": [
+     "za_rogue_froslass",
+     "za_rogue_altaria",
+     "za_rogue_venusaur",
+     "not:za_mm26_sbc1"
+    ],
+    "event": {
+     "lines": [
+      "(Outside Hotel Z the street glows purple: a Jacinthe Zone! Jacinthe's hologram: Come to my tournament.)",
+      "SBC member: Lady Jacinthe insists."
+     ],
+     "flag": "za_mm26_sbc1",
+     "battle": {
+      "name": "SBC member",
+      "class": "GENTLEMAN",
+      "sprite": "gentleman.png",
+      "team": [
+       303,
+       707
+      ],
+      "levels": [
+       74,
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "SBC member: Pardon me."
+       ]
+      }
+     },
+     "done": [
+      "SBC member: The Zone stands."
+     ]
+    }
+   },
+   {
     "text": "Team Flare Grunt",
     "action": "EVENT",
     "event": {
@@ -2314811,6 +2315888,93 @@
      ]
     },
     "_look": "sheet:kx_flare_f.png"
+   },
+   {
+    "text": "Lida ",
+    "action": "EVENT",
+    "_look": "sheet:kx_lida.png",
+    "condition": [
+     "za_mm25_tip",
+     "not:za_mm25_lida"
+    ],
+    "event": {
+     "lines": [
+      "Lida: My Staryu can't Mega Evolve yet. Doesn't matter."
+     ],
+     "flag": "za_mm25_lida",
+     "battle": {
+      "name": "Lida",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_f.png",
+      "team": [
+       693,
+       583,
+       587,
+       120
+      ],
+      "levels": [
+       73,
+       73,
+       73,
+       73
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Lida: Next time, Starmie."
+       ]
+      }
+     },
+     "done": [
+      "Lida: Naveen's next."
+     ]
+    }
+   },
+   {
+    "text": "Naveen  ",
+    "action": "EVENT",
+    "_look": "sheet:kx_naveen.png",
+    "condition": [
+     "za_mm25_lida",
+     "not:za_mm25"
+    ],
+    "event": {
+     "lines": [
+      "Naveen: Mega Scrafty and me - in style!"
+     ],
+     "flag": "za_mm25",
+     "battle": {
+      "name": "Naveen",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_m.png",
+      "team": [
+       168,
+       302,
+       553,
+       560
+      ],
+      "levels": [
+       73,
+       73,
+       74,
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Naveen: Still stylish in defeat."
+       ]
+      },
+      "mega": 560
+     },
+     "done": [
+      "Naveen: Team MZ's the best."
+     ]
+    }
    },
    {
     "text": "Guard ",
@@ -2315698,7 +2316862,7 @@
      "c.....!....cc",
      "c..........cc",
      "c.....N....cc",
-     "c.....N.....c",
+     "c.....N.N...c",
      "ccccc.NN....c",
      "cccc...N.c..c",
      "c....N...cc.c",
@@ -2315889,6 +2317053,20 @@
         "Emma: A black, four-legged Pokemon - tell me if you see it."
        ]
       }
+     },
+     {
+      "text": "Emma ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Emma: Gwynn? City Hall saw her at the fountain; the cafe saw her with Canari. Ask Canari."
+       ]
+      },
+      "condition": [
+       "za_mm19_josee",
+       "not:za_mm19"
+      ],
+      "_look": "sheet:kx_emma_za.png"
      },
      {
       "text": "Essentia",
@@ -2317768,7 +2318946,7 @@
      "c.........N...............c",
      "c...N...........N.........c",
      "c.c.......................c",
-     "cc.c..N...................c",
+     "cc.c..N...........N.......c",
      "c.c.......................c",
      "c.....c..cccvvvccc...c...cc",
      "c....c.c.ccccccccc...c...cc",
@@ -2318379,6 +2319557,47 @@
         "Floette: Flo-ette!"
        ]
       }
+     },
+     {
+      "text": "Naveen ",
+      "action": "EVENT",
+      "_look": "sheet:kx_naveen.png",
+      "condition": [
+       "za_mm10",
+       "not:za_mm14_naveen"
+      ],
+      "event": {
+       "lines": [
+        "Naveen: Canari's your next match - and nobody knows where she is. I do. Beat me and I'll tell you."
+       ],
+       "flag": "za_mm14_naveen",
+       "battle": {
+        "name": "Naveen",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_m.png",
+        "team": [
+         168,
+         302,
+         559
+        ],
+        "levels": [
+         69,
+         69,
+         69
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Naveen: Fine! Her fan quiz is at Racine Construction. The password: \"Let's Go DYN4MO\"."
+         ]
+        }
+       },
+       "done": [
+        "Naveen: \"Let's Go DYN4MO\". And get me an autograph!"
+       ]
+      }
      }
     ],
     "scenes": [
@@ -2318501,6 +2319720,32 @@
         "FERALIGITE": 1
        }
       }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm14",
+       "not:za_mm15_meet"
+      ],
+      "flag": "za_mm15_meet",
+      "cast": [],
+      "call": [
+       "(Naveen hugs the signed plush.) Naveen: Best. Teammate. Ever.",
+       "AZ: More Rogue Megas: a Beedrill above this very hotel, a Hawlucha on the rooftops, a Banette in the streets."
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm24",
+       "not:za_mm25_tip"
+      ],
+      "flag": "za_mm25_tip",
+      "cast": [],
+      "call": [
+       "(Corbeau checks into Hotel Z - and leaves a tip of exactly $100,000. Philippe collects it on the spot.)",
+       "AZ: Lida, Naveen - Mega Stones and Mega Rings, for you both. Now show this one on the court."
+      ]
      }
     ]
    },
@@ -2319017,6 +2320262,54 @@
      "(Your Holo Caster chimes: a Holo Clip from someone who won't give a name.)",
      "???: New Champion... come to the Looker Bureau, by Rouge Plaza. I have a proposal."
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_beedrill",
+     "not:za_got_beedrill"
+    ],
+    "flag": "za_got_beedrill",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Beedrillite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "BEEDRILLITE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_ampharos",
+     "not:za_got_ampharos"
+    ],
+    "flag": "za_got_ampharos",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Ampharosite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "AMPHAROSITE": 1
+     }
+    }
    }
   ]
  },
@@ -2319071,10 +2320364,10 @@
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccHD...................DBcccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc....ccc.......ccc...cccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccc....cccc......cccc..ccccccccccccccccccccccccccccccccccccGD....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccc....cccc......cccc..ccccccccccccccccccccccccccccccccccccGD....cDcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccc...ccccc.....ccccc..ccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccc....cccc......ccc...cccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccc.....cc........cc....cccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccc.....cc........cc....cccccccccccccccccccccccccccccccccccccc..N....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc....X..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccc....................DFcccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2319158,6 +2320451,43 @@
      "done": [
       "Drift-and-dash! Fly like the wind!"
      ]
+    }
+   },
+   {
+    "text": "Rogue Mega Barbaracle",
+    "action": "EVENT",
+    "_look": "mon:689",
+    "color": "RED",
+    "condition": [
+     "za_mm20_philippe",
+     "not:za_rogue_barbaracle"
+    ],
+    "event": {
+     "lines": [
+      "(Down by the Magikarp pond and into the waterways: a Barbaracle, pink and furious - a Rogue Mega!)"
+     ],
+     "flag": "za_rogue_barbaracle",
+     "battle": {
+      "name": "Rogue Mega Barbaracle",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       689
+      ],
+      "levels": [
+       78
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Barbaracle sinks back into the water.)"
+       ]
+      },
+      "mega": 689,
+      "is_boss_battle": true
+     }
     }
    },
    {
@@ -2319249,7 +2320579,7 @@
      "ccc..............c",
      "ccc.....NN.......c",
      "c......ccc......cc",
-     "c......ccc......cc",
+     "c.....Nccc......cc",
      "c......cccN.....cc",
      "g............N...c",
      "c................c",
@@ -2319325,6 +2320655,44 @@
        ]
       },
       "_look": "sheet:kx_waitress.png"
+     },
+     {
+      "text": "Asami",
+      "action": "EVENT",
+      "_look": "sheet:kx_furisode_1.png",
+      "condition": [
+       "za_mm25",
+       "not:za_mm26_asami"
+      ],
+      "event": {
+       "lines": [
+        "(Lebanne, the SBC's maid, invites you to dinner at Hotel Richissime. The suit here costs too much...)",
+        "Asami: Beat me with a Mega Evolved Pokemon and the suit is yours."
+       ],
+       "flag": "za_mm26_asami",
+       "battle": {
+        "name": "Asami",
+        "class": "FURISODE_GIRL",
+        "sprite": "b2_lady.png",
+        "team": [
+         671
+        ],
+        "levels": [
+         74
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Asami: Lovely. The suit is yours."
+         ]
+        }
+       },
+       "done": [
+        "Asami: Wear it to the dinner."
+       ]
+      }
      },
      {
       "text": "Doorman",
@@ -2320154,6 +2321522,153 @@
       }
      }
     ]
+   },
+   "sewers": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..N..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:172,50"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K336.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Gwynn",
+      "action": "EVENT",
+      "_look": "sheet:kx_gwynn.png",
+      "condition": [
+       "za_mm19_canari",
+       "not:za_mm19_gwynn"
+      ],
+      "event": {
+       "lines": [
+        "(Past a locked gate - Ivor punches it open - Chandelure leads you through a fake wall.)",
+        "Gwynn: You found me. I'm hiding from my brother's schedule. ...Fine, battle me."
+       ],
+       "flag": "za_mm19_gwynn",
+       "battle": {
+        "name": "Gwynn",
+        "class": "HEX_MANIAC",
+        "sprite": "b2_lady.png",
+        "team": [
+         354,
+         711,
+         609
+        ],
+        "levels": [
+         72,
+         72,
+         72
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Gwynn: All right. I'll go back."
+         ]
+        },
+        "mega": 609
+       },
+       "done": [
+        "Gwynn: Ivor's waiting at the dojo. Go on."
+       ]
+      }
+     }
+    ]
    }
   },
   "inside": {
@@ -2320163,7 +2321678,8 @@
    "129,75": "stones",
    "129,54": "cafe_woof",
    "166,49": "cafe_cyclone",
-   "109,47": "boutique_guide"
+   "109,47": "boutique_guide",
+   "172,49": "sewers"
   },
   "edge_to": {
    "76,0": [
@@ -2320468,6 +2321984,30 @@
       "SLOWBRONITE": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_barbaracle",
+     "not:za_got_barbaracle"
+    ],
+    "flag": "za_got_barbaracle",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Barbaracite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "BARBARACITE": 1
+     }
+    }
    }
   ]
  },
@@ -2320554,8 +2322094,8 @@
    "cccccccccccccccccc..........c.................ccccccccADAccccccccccccccc.................ccccc......cccccccccccccccccccc",
    "ccccccccccccccccccc.......cccc................cccc....c..............cccc...c............cccccccc...cccccccccccccccccccc",
    "ccccccccccccccccccc.....ccccccc............c..cccc....c..N...........ccc...c............cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc...cccccccc.............c..c......c...............c................ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc.ccccccccccc............l.c.......c.................cc............cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...cccccccc.............c..c....N.c...N.N.........c................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.ccccccccccc............l.c.......c.......N.........cc............cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............c.....c..............c...............ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...........l.......c..c...........cc...k..............cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc..........................................k...............cccccccccccccccccccccccccccccccc",
@@ -2320651,6 +2322191,165 @@
      "not:has_voltage_badge"
     ],
     "_look": "sheet:kx_clemont.png"
+   },
+   {
+    "text": "Rogue Mega Altaria",
+    "action": "EVENT",
+    "_look": "mon:334",
+    "color": "RED",
+    "condition": [
+     "za_mm26_dinner",
+     "not:za_rogue_altaria"
+    ],
+    "event": {
+     "lines": [
+      "(An Altaria wheels above Centrico, pink and wild - a Rogue Mega that never lands!)"
+     ],
+     "flag": "za_rogue_altaria",
+     "battle": {
+      "name": "Rogue Mega Altaria",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       334
+      ],
+      "levels": [
+       80
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Altaria glides down, calm.)"
+       ]
+      },
+      "mega": 334,
+      "is_boss_battle": true
+     }
+    }
+   },
+   {
+    "text": "Connoisseur Francois",
+    "action": "EVENT",
+    "_look": "sheet:kx_gentleman.png",
+    "condition": [
+     "za_rogue_mawile",
+     "za_rogue_barbaracle",
+     "za_rogue_ampharos",
+     "not:za_mm20_francois"
+    ],
+    "event": {
+     "lines": [
+      "(Rust job: chase the Battle Connoisseurs off Centrico's court.) Francois: Children, observe a proper battle."
+     ],
+     "flag": "za_mm20_francois",
+     "battle": {
+      "name": "Connoisseur Francois",
+      "class": "GENTLEMAN",
+      "sprite": "gentleman.png",
+      "team": [
+       444,
+       705
+      ],
+      "levels": [
+       73,
+       73
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Francois: How... unrefined."
+       ]
+      }
+     },
+     "done": [
+      "Francois: We shall lecture elsewhere."
+     ]
+    }
+   },
+   {
+    "text": "Connoisseur Vivica",
+    "action": "EVENT",
+    "_look": "sheet:kx_lady.png",
+    "condition": [
+     "za_mm20_francois",
+     "not:za_mm20_vivica"
+    ],
+    "event": {
+     "lines": [
+      "Vivica: Taste, darling. You have none."
+     ],
+     "flag": "za_mm20_vivica",
+     "battle": {
+      "name": "Connoisseur Vivica",
+      "class": "LADY",
+      "sprite": "b2_lady.png",
+      "team": [
+       683,
+       685
+      ],
+      "levels": [
+       73,
+       73
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Vivica: Hmph!"
+       ]
+      }
+     },
+     "done": [
+      "Vivica: Jacinthe will hear of this."
+     ]
+    }
+   },
+   {
+    "text": "Safety Group Rep",
+    "action": "EVENT",
+    "_look": "sheet:kx_man_2.png",
+    "condition": [
+     "za_mm20_vivica",
+     "not:za_mm20"
+    ],
+    "event": {
+     "lines": [
+      "(A mob blames Quasartico for the wild Pokemon. Your partner gets Jett out; Corbeau stands with you.)",
+      "Rep: The Lumiose Safety Group won't let this stand!"
+     ],
+     "flag": "za_mm20",
+     "battle": {
+      "name": "Safety Group Rep",
+      "class": "OFFICE_WORKER",
+      "sprite": "b2_clerk_m.png",
+      "team": [
+       127,
+       95,
+       362
+      ],
+      "levels": [
+       73,
+       73,
+       73
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The mob breaks up.) Corbeau: L is Lysandre, you know. He helped me when I was small. ...The interest is cleared."
+       ]
+      }
+     },
+     "done": [
+      "Corbeau: Come see me at the office. I want a match."
+     ]
+    }
    }
   ],
   "rooms": {
@@ -2322756,6 +2324455,30 @@
       "HONOR_OF_KALOS": 1
      },
      "travel": "VANIVILLE_TOWN"
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_altaria",
+     "not:za_got_altaria"
+    ],
+    "flag": "za_got_altaria",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Altarianite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "ALTARIANITE": 1
+     }
     }
    }
   ],

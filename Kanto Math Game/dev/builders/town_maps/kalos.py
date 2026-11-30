@@ -5013,6 +5013,12 @@ def _borrow_room(town_map, from_xy, name, rm, skip=0):
     walls = sorted(((abs(x - from_xy[0]) + abs(y - 1 - from_xy[1]), (x, y - 1), (x, y)) for x, y in seen
                     if y > 0 and rows[y - 1][x] == "c" and abs(x - from_xy[0]) + abs(y - from_xy[1]) > 2
                     and all(rows[y - 1][q] == "c" for q in (x - 1, x + 1))))
+    if not walls:   # (a rail boulevard with no building wall above its street here: a wall beside or below it)
+        walls = sorted(((abs(x - from_xy[0]) + abs(y - from_xy[1]), (a, b), (x, y)) for x, y in seen
+                        for a, b, q in ((x - 1, y, ((x - 1, y - 1), (x - 1, y + 1))), (x + 1, y, ((x + 1, y - 1), (x + 1, y + 1))),
+                                        (x, y + 1, ((x - 1, y + 1), (x + 1, y + 1))))
+                        if 0 <= a < w and 0 <= b < h and rows[b][a] == "c" and abs(x - from_xy[0]) + abs(y - from_xy[1]) > 2
+                        and all(0 <= qx < w and 0 <= qy < h and rows[qy][qx] == "c" for qx, qy in q)))
     _d, (dx, dy), out = walls[skip]
     rows[dy][dx] = "D"
     town_map["art"] = ["".join(r) for r in rows]
@@ -5206,6 +5212,189 @@ _add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _HZ[0] - 3, _HZ[1] + 3),
     ["za_mm10_meet"] + [ZA_ROGUE[k] for k in ("slowbro", "camerupt", "victreebel")],
     done=["L: Zygarde has noticed you. Will you protect Lumiose? ...And AZ must face his sins."]), _look="mon:718"))
 
+
+# ========================================================== batch 14b: Legends Z-A, Main Missions 14-26 (11-30)
+# Bulbapedia's Z-A walkthrough Parts 9-19 (kalos_check/ZA_OUTLINE.md), our own words; the same rules as 14a (ZL levels,
+# borrowed rooms, a rank-up = its promotion battle, a Rogue Mega = _rogue). New places: Racine Construction (X's office 91,
+# by the salon on South Blvd. west), the Justice Dojo (X's office 144, North Blvd. east), the Rust Syndicate Office (X's
+# office 111, South Blvd.), the Lumiose Sewers (the Power Plant's lobby 336, a door by Bleu Plaza's fountain). Ends at
+# za_mm26 (the Jacinthe Zone beaten): batch 14c's start (kalos-ahead).
+_HZ_OUT = [int(v) for v in HOTEL_Z["exits"]["v"][4:].split(",")]
+RACINE = room(91, {}, {})
+DOJO = room(144, {}, {})
+RUST = room(111, {}, {})
+SEWERS = room(336, {}, {})
+SEWERS["art"] = [r.replace('"', "c") for r in SEWERS["art"]]   # (the lobby zone's empty quarter: no 3D under it, so live 3D would fall back to the flat picture)
+_borrow_room(LUMIOSE_SOUTH_W, _door_spot(LUMIOSE_SOUTH_W, 64, 124), "racine", RACINE)
+_borrow_room(LUMIOSE_NORTH_E, _door_spot(LUMIOSE_NORTH_E, 66, 120), "dojo", DOJO)
+_borrow_room(LUMIOSE_SOUTH, _door_spot(LUMIOSE_SOUTH, 63, 107), "rust", RUST)
+_borrow_room(LUMIOSE_PLAZAS_S, _door_spot(LUMIOSE_PLAZAS_S, 68, 133), "sewers", SEWERS)
+
+
+def _at(m, base, dx, dy):
+    """The open tile nearest base + (dx, dy) among those reached on foot from base (a street tile below an X door)."""
+    rows = m["art"]
+    seen, todo = {tuple(base)}, [tuple(base)]
+    while todo:
+        x, y = todo.pop(0)
+        for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= b < len(rows) and 0 <= a < len(rows[0]) and (a, b) not in seen and rows[b][a] == "." and abs(a - base[0]) + abs(b - base[1]) < 25:
+                seen.add((a, b))
+                todo.append((a, b))
+    return list(min(seen - {tuple(base)}, key=lambda t: abs(t[0] - base[0] - dx) + abs(t[1] - base[1] - dy)))
+
+
+_add_person(RACINE, 3, 6, _say("Racine worker", "Racine Construction - we're building half of the new Lumiose.", _look="sheet:kx_worker_1.png"))
+
+# ---------------------------------------------------------------------------- MM14: Reaching Rank E (Canari)
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 18, 11), _za_fight(
+    "Naveen ", "kx_naveen.png", ["Naveen: Canari's your next match - and nobody knows where she is. I do. Beat me and I'll tell you."],
+    "za_mm14_naveen", _za_battle("Naveen", "PKMN_TRAINER", "b2_ace_trainer_m.png", [168, 302, 559], [33, 33, 33],
+                                 "Naveen: Fine! Her fan quiz is at Racine Construction. The password: \"Let's Go DYN4MO\"."),
+    ["za_mm10"], done=["Naveen: \"Let's Go DYN4MO\". And get me an autograph!"]))
+_add_person(RACINE, 6, 6, _za_fight(
+    "Canari fan", "kx_youngster.png", ["Fan: Password? ...Correct! True or false: Canari's Eelektross loves Lumiose Galettes. True! Final round - battle!"],
+    "za_mm14_fan", _za_battle("Canari fan", "YOUNGSTER", "b2_youngster.png", [694, 587, 26], [34, 34, 34], "Fan: You really know your Canari."),
+    ["za_mm14_naveen"], done=["Fan: Canari's upstairs - but the foreman guards her."]))
+_add_person(RACINE, 10, 6, _za_fight(
+    "Tarragon", "kx_tarragon.png", ["Tarragon: Racine's foreman, and DYN4MO's muscle. Nobody bothers Canari without getting past me."],
+    "za_mm14_tarragon", _za_battle("Tarragon", "WORKER", "b2_worker.png", [450, 660, 530], [36, 36, 37], "Tarragon: Ha! Go on up.", mega=530),
+    ["za_mm14_fan"], done=["Tarragon: Collect Colorful Screws and I'll make you a charm."]))
+_add_person(RACINE, 14, 6, _za_fight(
+    "Canari", "kx_canari.png", ["Canari: You beat my fan AND Tarragon? Okay, chat - stream's on. Rank E match, let's GO!"],
+    "za_mm14", _za_battle("Canari", "PKMN_TRAINER", "b2_ace_trainer_f.png", [695, 181, 618, 604], [37, 38, 38, 39],
+                          "Canari: I forgot how fun battling is! Here - a signed plush for your Naveen.", mega=604),
+    ["za_mm14_tarragon"], done=["Canari: Tell Naveen I said hi!"]))
+
+# ---------------------------------------------------------------- MM15-18: a job for Team MZ (three Rogue Megas)
+HOTEL_Z["scenes"].append({"trigger": "enter", "condition": ["za_mm14", "not:za_mm15_meet"], "flag": "za_mm15_meet", "cast": [],
+                          "call": ["(Naveen hugs the signed plush.) Naveen: Best. Teammate. Ever.",
+                                   "AZ: More Rogue Megas: a Beedrill above this very hotel, a Hawlucha on the rooftops, a Banette in the streets."]})
+_rogue(LUMIOSE_PLAZAS, (_HZ[0] + 6, _HZ[1] + 2), "beedrill", 15, "Beedrill", 41, "BEEDRILLITE", ["za_mm15_meet"],
+       ["(Up the courtyard ladder and across the roof: a Beedrill glows pink in a cloud of Kakuna - a Rogue Mega!)"],
+       "(The Beedrill buzzes off, calm.)")
+_HAW = _door_spot(LUMIOSE_NORTH_E, 66, 120)
+_rogue(LUMIOSE_NORTH_E, (_HAW[0] + 4, _HAW[1] + 2), "hawlucha", 701, "Hawlucha", 41, "HAWLUCHANITE", ["za_mm15_meet"],
+       ["(A woman who feeds the wild Hawlucha points up: hers has gone Rogue! Lida jumps in. Hit it while it charges!)"],
+       "(The Hawlucha lands softly by the woman.)")
+_BAN = _door_spot(LUMIOSE_SOUTH, 63, 107)
+_rogue(LUMIOSE_SOUTH, (_BAN[0] + 4, _BAN[1] + 2), "banette", 354, "Banette", 41, "BANETTITE", ["za_mm15_meet"],
+       ["(A Banette splits into pink decoys - a Rogue Mega! Naveen's Ariados points out the real one.)"],
+       "(The decoys fade; one Banette slumps, calm.)")
+_ROGUES_15 = [ZA_ROGUE[k] for k in ("beedrill", "hawlucha", "banette")]
+
+# ---------------------------------------------------------- MM19: Reaching Rank D (Ivor, Gwynn, the sewers)
+_add_person(DOJO, 6, 6, _za_fight(
+    "Josee ", "kx_josee.png", ["Josee: Welcome to the Justice Dojo! Our leader Ivor's out... looking for his sister again."], "za_mm19_josee",
+    _za_battle("Josee", "BATTLE_GIRL", "b2_battle_girl.png", [67, 308], [43, 43], "Josee: Gwynn handles Ivor's schedule - and she's vanished."),
+    _ROGUES_15, done=["Josee: Emma at the Looker Bureau finds people. Ask her."]))
+_add_person(BUREAU, *_near_open(BUREAU, 8, 6), _say("Emma ", "Emma: Gwynn? City Hall saw her at the fountain; the cafe saw her with Canari. Ask Canari.",
+                                                    condition=["za_mm19_josee", "not:za_mm19"], _look="sheet:kx_emma_za.png"))
+_add_person(RACINE, 11, 10, _za_fight(
+    "Canari ", "kx_canari.png", ["Canari: Gwynn? Beat me and I'll give you her riddle!"], "za_mm19_canari",
+    _za_battle("Canari", "PKMN_TRAINER", "b2_ace_trainer_f.png", [695, 181, 618, 604], [42, 43, 43, 44],
+               "Canari: \"A fountain of a Pokemon that beats Chandelure.\" Water... a Clawitzer! Bleu Plaza's fountain.", mega=604),
+    ["za_mm19_josee"], done=["Canari: The Clawitzer Fountain. Freeze the water and look underneath!"]))
+_add_person(SEWERS, 12, 20, _za_fight(
+    "Gwynn", "kx_gwynn.png", ["(Past a locked gate - Ivor punches it open - Chandelure leads you through a fake wall.)",
+                              "Gwynn: You found me. I'm hiding from my brother's schedule. ...Fine, battle me."],
+    "za_mm19_gwynn", _za_battle("Gwynn", "HEX_MANIAC", "b2_lady.png", [354, 711, 609], [43, 44, 45], "Gwynn: All right. I'll go back.", mega=609),
+    ["za_mm19_canari"], done=["Gwynn: Ivor's waiting at the dojo. Go on."]))
+_add_person(DOJO, 10, 6, _za_fight(
+    "Ivor", "kx_ivor.png", ["Ivor: You found Gwynn! The Fist of Justice owes you - and now, our Rank D match!"], "za_mm19",
+    _za_battle("Ivor", "BLACK_BELT", "b2_black_belt.png", [214, 308, 68, 870], [45, 46, 46, 47], "Ivor: Justice... is yours.", mega=870),
+    ["za_mm19_gwynn"], done=["Ivor: The Wild Zones should set Pokemon free!"]))
+
+# -------------------------------------------------------- MM20-23: the Rust Syndicate's debt, three Rogue Megas
+_add_person(RUST, 6, 6, _za_fight(
+    "Rust Syndicate Grunt", "kx_punk_m.png", ["Grunt: Team MZ? Your partner owes the Rust Syndicate. Come in - after this."], "za_mm20_grunt",
+    _za_battle("Rust Syndicate Grunt", "PUNK", "b2_lass.png", [569, 305], [44, 44], "Grunt: Philippe'll see you."),
+    ["za_mm19"], done=["Grunt: Philippe does the talking here."]))
+_add_person(RUST, 10, 6, _za_fight(
+    "Philippe", "kx_philippe.png", ["Philippe: Your partner borrowed $100,000 for hotel adverts. With interest it's a million now. You'll work it off."],
+    "za_mm20_philippe", _za_battle("Philippe", "PKMN_TRAINER", "b2_veteran.png", [208, 212, 227], [46, 46, 47],
+                                   "Philippe: Strong. Good - you'll need it for the jobs.", mega=227),
+    ["za_mm20_grunt"], done=["Philippe: Jobs after your Rogue Megas. Corbeau's patient. Mostly."]))
+_MAW = _door_spot(LUMIOSE_SOUTH_W, 64, 124)
+_rogue(LUMIOSE_SOUTH_W, (_MAW[0] + 4, _MAW[1] + 2), "mawile", 303, "Mawile", 48, "MAWILITE", ["za_mm20_philippe"],
+       ["(Up the scaffolding: a Mawile glows pink, lobbing exploding light - a Rogue Mega!)"], "(The Mawile's jaws snap shut, calm.)")
+_BAR = _door_spot(LUMIOSE_PLAZAS_S, 68, 133)
+_rogue(LUMIOSE_PLAZAS_S, (_BAR[0] + 4, _BAR[1] + 2), "barbaracle", 689, "Barbaracle", 48, "BARBARACITE", ["za_mm20_philippe"],
+       ["(Down by the Magikarp pond and into the waterways: a Barbaracle, pink and furious - a Rogue Mega!)"], "(The Barbaracle sinks back into the water.)")
+_add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _BUR, 8, 2), _za_fight(
+    "Gwynn ", "kx_gwynn.png", ["Gwynn: A Rogue Ampharos on a Rouge rooftop? The Holovator's broken. Beat me and I'll fix it."], "za_mm23_gwynn",
+    _za_battle("Gwynn", "HEX_MANIAC", "b2_lady.png", [354, 711, 94, 609], [45, 46, 46, 47], "Gwynn: A Phantump in the lift. Shoo! ...There, it works.", mega=609),
+    ["za_mm20_philippe"], done=["Gwynn: The Holovator's yours."]))
+_rogue(LUMIOSE_PLAZAS, (_BUR[0] + 10, _BUR[1] + 4), "ampharos", 181, "Ampharos", 48, "AMPHAROSITE", ["za_mm23_gwynn"],
+       ["(The Holovator rises to a high Rouge rooftop: an Ampharos crackles pink - a Rogue Mega!)"], "(The Ampharos's tail light dims to a glow.)")
+_ROGUES_21 = [ZA_ROGUE[k] for k in ("mawile", "barbaracle", "ampharos")]
+_CRT = _door_spot(CENTRICO, 69, 77)
+_add_person(CENTRICO, *_at(CENTRICO, _CRT, 3, 2), _za_fight(
+    "Connoisseur Francois", "kx_gentleman.png", ["(Rust job: chase the Battle Connoisseurs off Centrico's court.) Francois: Children, observe a proper battle."],
+    "za_mm20_francois", _za_battle("Connoisseur Francois", "GENTLEMAN", "gentleman.png", [444, 705], [47, 47], "Francois: How... unrefined."),
+    _ROGUES_21, done=["Francois: We shall lecture elsewhere."]))
+_add_person(CENTRICO, *_at(CENTRICO, _CRT, 5, 2), _za_fight(
+    "Connoisseur Vivica", "kx_lady.png", ["Vivica: Taste, darling. You have none."], "za_mm20_vivica",
+    _za_battle("Connoisseur Vivica", "LADY", "b2_lady.png", [683, 685], [48, 48], "Vivica: Hmph!"),
+    ["za_mm20_francois"], done=["Vivica: Jacinthe will hear of this."]))
+_add_person(CENTRICO, *_at(CENTRICO, _CRT, 7, 3), _za_fight(
+    "Safety Group Rep", "kx_man_2.png", ["(A mob blames Quasartico for the wild Pokemon. Your partner gets Jett out; Corbeau stands with you.)",
+                                         "Rep: The Lumiose Safety Group won't let this stand!"], "za_mm20",
+    _za_battle("Safety Group Rep", "OFFICE_WORKER", "b2_clerk_m.png", [127, 95, 362], [47, 48, 48],
+               "(The mob breaks up.) Corbeau: L is Lysandre, you know. He helped me when I was small. ...The interest is cleared."),
+    ["za_mm20_vivica"], done=["Corbeau: Come see me at the office. I want a match."]))
+_add_person(RUST, 14, 6, _za_fight(
+    "Corbeau", "kx_corbeau.png", ["Corbeau: The Rust Syndicate's boss. Your Rank C match - and I don't hold back."], "za_mm24",
+    _za_battle("Corbeau", "PKMN_TRAINER", "b2_veteran.png", [24, 130, 407, 545], [50, 51, 51, 52], "Corbeau: Ha! Rank C. You earned it.", mega=545),
+    ["za_mm20"], done=["Corbeau: Debts are debts. But you're all right."]))
+
+# ------------------------------------------------------- MM25: a showdown on the court (Lida, Naveen)
+HOTEL_Z["scenes"].append({"trigger": "enter", "condition": ["za_mm24", "not:za_mm25_tip"], "flag": "za_mm25_tip", "cast": [],
+                          "call": ["(Corbeau checks into Hotel Z - and leaves a tip of exactly $100,000. Philippe collects it on the spot.)",
+                                   "AZ: Lida, Naveen - Mega Stones and Mega Rings, for you both. Now show this one on the court."]})
+_add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, 6, 5), _za_fight(
+    "Lida ", "kx_lida.png", ["Lida: My Staryu can't Mega Evolve yet. Doesn't matter."], "za_mm25_lida",
+    _za_battle("Lida", "PKMN_TRAINER", "b2_ace_trainer_f.png", [693, 583, 587, 120], [46, 46, 47, 48], "Lida: Next time, Starmie."),
+    ["za_mm25_tip"], done=["Lida: Naveen's next."]))
+_add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, 8, 5), _za_fight(
+    "Naveen  ", "kx_naveen.png", ["Naveen: Mega Scrafty and me - in style!"], "za_mm25",
+    _za_battle("Naveen", "PKMN_TRAINER", "b2_ace_trainer_m.png", [168, 302, 553, 560], [48, 48, 49, 50], "Naveen: Still stylish in defeat.", mega=560),
+    ["za_mm25_lida"], done=["Naveen: Team MZ's the best."]))
+
+# --------------------------------------- MM26-29: the SBC's invitation, three Rogue Megas, the Jacinthe Zone
+_COU = LUMIOSE_PLAZAS_S["rooms"]["couture"]
+_add_person(_COU, *_near_open(_COU, 6, 6), _za_fight(
+    "Asami", "kx_furisode_1.png", ["(Lebanne, the SBC's maid, invites you to dinner at Hotel Richissime. The suit here costs too much...)",
+                                   "Asami: Beat me with a Mega Evolved Pokemon and the suit is yours."], "za_mm26_asami",
+    _za_battle("Asami", "FURISODE_GIRL", "b2_lady.png", [671], [50], "Asami: Lovely. The suit is yours."),
+    ["za_mm25"], done=["Asami: Wear it to the dinner."]))
+_RICH = LUMIOSE_NORTH_E["rooms"]["hotel_5f"]
+_RICH.setdefault("scenes", []).append({"trigger": "enter", "condition": ["za_mm26_asami", "not:za_mm26_dinner"], "flag": "za_mm26_dinner", "cast": [],
+                                        "call": ["Jacinthe: Welcome. Two aces from each crew - DYN4MO, the Fist of Justice, the Rust Syndicate, Team MZ - for my tournament.",
+                                                 "(Vinnie calls: Rogue Megas - a Froslass, an Altaria, a Venusaur. Your partner refuses Jacinthe.)",
+                                                 "Jacinthe: Refuse ME? We shall see."]})
+_rogue(LUMIOSE_NORTH, (_QUA[0] + 6, _QUA[1] + 2), "froslass", 478, "Froslass", 53, "FROSLASSITE", ["za_mm26_dinner"],
+       ["(Icicles rain on the street - a Froslass glows pink, a Rogue Mega! Shelter behind the ones that stay.)"], "(The Froslass drifts away. Jacinthe's hologram watches.)")
+_rogue(CENTRICO, (_CRT[0] - 3, _CRT[1] + 2), "altaria", 334, "Altaria", 53, "ALTARIANITE", ["za_mm26_dinner"],
+       ["(An Altaria wheels above Centrico, pink and wild - a Rogue Mega that never lands!)"], "(The Altaria glides down, calm.)")
+_VEN = _door_spot(LUMIOSE_SOUTH_W, 64, 125)
+_rogue(LUMIOSE_SOUTH_W, (_VEN[0] + 3, _VEN[1] + 2), "venusaur", 3, "Venusaur", 53, "VENUSAURITE", ["za_mm26_dinner"],
+       ["(Thorns cover the square: a Venusaur glows pink - a Rogue Mega!)"], "(The thorns wither. The Venusaur rests.)")
+_ROGUES_27 = [ZA_ROGUE[k] for k in ("froslass", "altaria", "venusaur")]
+_add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -5, 2), _za_fight(
+    "SBC member", "kx_gentleman.png", ["(Outside Hotel Z the street glows purple: a Jacinthe Zone! Jacinthe's hologram: Come to my tournament.)",
+                                       "SBC member: Lady Jacinthe insists."], "za_mm26_sbc1",
+    _za_battle("SBC member", "GENTLEMAN", "gentleman.png", [303, 707], [52, 52], "SBC member: Pardon me."),
+    _ROGUES_27, done=["SBC member: The Zone stands."]))
+_add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -7, 3), _za_fight(
+    "SBC member ", "kx_lady.png", ["SBC member: Dragons, darling."], "za_mm26_sbc2",
+    _za_battle("SBC member", "LADY", "b2_lady.png", [148, 372], [52, 52], "SBC member: Hmph."),
+    ["za_mm26_sbc1"], done=["SBC member: Lebanne is the last of us."]))
+_add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -9, 2), _za_fight(
+    "Lebanne", "kx_lebanne.png", ["Lebanne: I heal my lady's guests between battles. And then I battle them."], "za_mm26",
+    _za_battle("Lebanne", "MAID", "b2_waitress.png", [715, 697, 445, 691], [53, 53, 53, 54],
+               "Lebanne: The Zone lifts. My lady awaits you at Hotel Richissime.", mega=691),
+    ["za_mm26_sbc2"], done=["Lebanne: Hotel Richissime. The tournament."]))
 
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)

@@ -531,6 +531,37 @@
       {"mission": "kalos_za16", "title": "Rogue Mega Camerupt", "say": "A Camerupt is erupting in pink fire on South Boulevard's west side."},
       {"mission": "kalos_za17", "title": "Rogue Mega Victreebel", "say": "A Victreebel is spraying poison over North Boulevard."},
       {"mission": "kalos_za18", "title": "Zygarde's Test", "say": "Zygarde is waiting outside Hotel Z. It wants to see what you can do."}
+    ]},
+    {"title": "Canari and the Rogue Megas", "chapters": [
+      {"mission": "kalos_za19", "title": "Where Is Canari", "say": "Canari is your next promotion match, and nobody knows where she is. Naveen does - if you beat him at Hotel Z."},
+      {"mission": "kalos_za20", "title": "The Fan Quiz", "say": "Canari's fan quiz is at Racine Construction, by the salon on South Boulevard's west side. The password is Let's Go DYN4MO."},
+      {"mission": "kalos_za21", "title": "A Job for Team MZ", "say": "Back to Hotel Z. AZ has news of more Rogue Megas."},
+      {"mission": "kalos_za22", "title": "Rogue Mega Beedrill", "say": "A Beedrill has gone Rogue above Hotel Z."},
+      {"mission": "kalos_za23", "title": "Rogue Mega Hawlucha", "say": "A Hawlucha has gone Rogue on North Boulevard's rooftops."},
+      {"mission": "kalos_za24", "title": "Rogue Mega Banette", "say": "A Banette is splitting into decoys on South Boulevard."}
+    ]},
+    {"title": "The Fist of Justice", "chapters": [
+      {"mission": "kalos_za25", "title": "The Justice Dojo", "say": "The Fist of Justice's dojo is on North Boulevard. Its leader, Ivor, is your next match."},
+      {"mission": "kalos_za26", "title": "Where Is Gwynn", "say": "Ivor's sister Gwynn has vanished. Emma heard she was with Canari - ask Canari at Racine Construction."},
+      {"mission": "kalos_za27", "title": "The Clawitzer Fountain", "say": "A fountain of a Pokémon that beats Chandelure: the Clawitzer Fountain by Bleu Plaza. The sewers lie beneath."},
+      {"mission": "kalos_za28", "title": "Rank D", "say": "Gwynn is found. Ivor waits at the Justice Dojo."}
+    ]},
+    {"title": "The Rust Syndicate", "chapters": [
+      {"mission": "kalos_za29", "title": "The Rust Syndicate", "say": "Your partner owes the Rust Syndicate. Their office is on South Boulevard."},
+      {"mission": "kalos_za30", "title": "Rogue Mega Mawile", "say": "A Mawile has gone Rogue up the scaffolding on South Boulevard's west side."},
+      {"mission": "kalos_za31", "title": "Rogue Mega Barbaracle", "say": "A Barbaracle has gone Rogue in the waterways by Bleu Plaza."},
+      {"mission": "kalos_za32", "title": "The Holovator", "say": "A Rogue Ampharos is up on a Rouge rooftop, and the Holovator is broken. Gwynn can fix it."},
+      {"mission": "kalos_za33", "title": "Rust Jobs", "say": "Work off the debt: chase the Battle Connoisseurs off Centrico's court."},
+      {"mission": "kalos_za34", "title": "Rank C", "say": "Corbeau, the Rust Syndicate's boss, wants a match at his office."}
+    ]},
+    {"title": "The Battle Connoisseurs", "chapters": [
+      {"mission": "kalos_za35", "title": "Showdown on the Court", "say": "Back at Hotel Z, then Lida and Naveen want to battle you on the court outside."},
+      {"mission": "kalos_za36", "title": "A Suit for Dinner", "say": "The SBC has invited you to dinner. Boutique Couture on Vernal Avenue has a suit - for a price."},
+      {"mission": "kalos_za37", "title": "Dinner with Jacinthe", "say": "Lady Jacinthe waits at the top of Hotel Richissime."},
+      {"mission": "kalos_za38", "title": "Rogue Mega Froslass", "say": "Icicles are falling on North Boulevard: a Rogue Froslass."},
+      {"mission": "kalos_za39", "title": "Rogue Mega Altaria", "say": "An Altaria wheels over Centrico, pink and wild."},
+      {"mission": "kalos_za40", "title": "Rogue Mega Venusaur", "say": "Thorns cover a square on South Boulevard's west side."},
+      {"mission": "kalos_za41", "title": "The Jacinthe Zone", "say": "The street outside Hotel Z has turned purple. Jacinthe won't let you go until you come to her tournament."}
     ]}
   ],
   "ORRE": [
