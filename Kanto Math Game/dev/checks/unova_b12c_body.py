@@ -577,8 +577,8 @@ und, r14, ash = (tmaps[k] for k in ("PAST_UNDELLA_TOWN", "PAST_UNOVA_ROUTE_14", 
 check(und["exits"].get("v") == "PAST_UNOVA_ROUTE_14" and set(r14["exits"].values()) == {"PAST_UNDELLA_TOWN", "PAST_ABUNDANT_SHRINE"}
       and ash["exits"] == {"v": "PAST_UNOVA_ROUTE_14"} and "house" in ash["rooms"],
       "Undella's beach -> Route 14 -> the Abundant Shrine (White Forest's gate closed)")
-check(not any(c.get("action") == "BOSS" for o in ash["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)),
-      "no second Landorus: today's shrine has it")
+check(sum(c.get("action") == "BOSS" for o in ash["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)) == 1,
+      "the past's own Landorus (Jordan 11-29: two of each; section 43)")
 for k in ("PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"):
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
@@ -626,7 +626,8 @@ r13, gm, gcv, gfo = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_13", "PAST_GIANT_CHASM
 check(r13["exits"].get("^") == "PAST_GIANT_CHASM" and set(gm["exits"].values()) == {"PAST_UNOVA_ROUTE_13", "PAST_GIANT_CHASM_CAVE"}
       and set(gcv["exits"].values()) == {"PAST_GIANT_CHASM", "PAST_GIANT_CHASM_FOREST"} and gfo["exits"] == {"v": "PAST_GIANT_CHASM_CAVE"},
       "Route 13's north edge -> the Chasm's mouth -> the cave -> the crater forest")
-check(gfo["art"][21][62] == "c" and gcv["art"][48][23] == "c", "Kyurem's cave and the forest's second state shut: Kyurem is today's")
+check(gfo["art"][21][62] != "c" and "kyurem" in gfo["rooms"] and gcv["art"][48][23] == "c",
+      "Kyurem's cave open (part 33: the past's own, shiny); the forest's second state shut")
 check(gfo["art"][47][21] != "c" and gfo["art"][47][22] != "c", "the crater forest's north-west path open (White's grid walls its one row at y 47)")
 check(all(SP[k].get("wild_tables") for k in ("PAST_GIANT_CHASM_CAVE", "PAST_GIANT_CHASM_FOREST")), "White's wild tables in the cave and the forest")
 
@@ -881,6 +882,31 @@ check(_v and _v[0]["boss"]["id"] == 637 and _v[0]["boss"]["level"] == 70 and _v[
 _z = [c for o in tmaps["PAST_N_CASTLE"]["rooms"]["throne"]["people"] for c in (o if isinstance(o, list) else [o])
       if isinstance(c, dict) and c.get("action") == "BOSS"]
 check(_z and _z[0]["boss"].get("is_shiny") and "w1_dark_stone" in _z[0]["condition"], "N's Castle: Zekrom shiny, from your Dark Stone")
+
+print("43) the past's legends, shiny (part 33; Jordan 11-29: two of each): Kyurem, Virizion, Thundurus roaming, Landorus")
+
+
+def _boss(m):
+    return [c for o in m["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict) and c.get("action") == "BOSS"]
+
+
+_ky = _boss(tmaps["PAST_GIANT_CHASM_FOREST"]["rooms"]["kyurem"])
+check(_ky and _ky[0]["boss"]["id"] == 646 and _ky[0]["boss"]["level"] == 75 and _ky[0]["boss"].get("is_shiny"),
+      "Giant Chasm's inner cave: Kyurem, Lv 75, shiny")
+_vz = _boss(tmaps["PAST_PINWHEEL_FOREST"]["rooms"]["field"])
+check(_vz and _vz[0]["boss"]["id"] == 640 and _vz[0]["boss"].get("is_shiny") and "past_hall_of_fame" in _vz[0]["condition"],
+      "the Rumination Field: Virizion, Lv 42, shiny, after the Hall of Fame")
+_th = {k: _boss(tmaps[k]) for k in ("PAST_UNOVA_ROUTE_6", "PAST_UNOVA_ROUTE_7", "PAST_UNOVA_ROUTE_12", "PAST_UNOVA_ROUTE_14",
+                                    "PAST_UNOVA_ROUTE_16")}
+check(all(v and v[0]["boss"]["id"] == 642 and v[0]["boss"].get("is_shiny") for v in _th.values())
+      and sorted(next(c for c in v[0]["condition"] if c.startswith("daily_pick:")) for v in _th.values())
+      == ["daily_pick:thundurus:5:1:%d" % i for i in range(5)], "Thundurus roams: one of five routes a day, shiny")
+flags["past_badge_legend"] = True; flags.pop("w1_thundurus_free", None)
+st = town("PAST_UNOVA_ROUTE_7", (23, 33), None); settle(300)
+check(flags.get("w1_thundurus_free"), "Route 7's storm after the Legend Badge sets Thundurus loose")
+_ld = _boss(tmaps["PAST_ABUNDANT_SHRINE"])
+check(_ld and _ld[0]["boss"]["id"] == 645 and "party_has:642" in _ld[0]["condition"] and _ld[0]["boss"].get("is_shiny"),
+      "the Abundant Shrine: Landorus, Lv 70, shiny, when Thundurus is with you")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
