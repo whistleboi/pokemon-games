@@ -1309077,7 +1309077,7 @@
      "ccc......c..ccc",
      "cc...........cc",
      "cc....Nccc..ccc",
-     "cc.....ccc..ccc",
+     "cc....Nccc..ccc",
      "cc.....ccc..ccc",
      "c............cc",
      "c............cc",
@@ -1309435,7 +1309435,68 @@
        ]
       },
       "_look": "sheet:w1_c147.png"
-     }
+     },
+     [
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "_look": "sheet:w1_c147.png",
+       "condition": [
+        "past_hall_of_fame",
+        "not:w1_looker_met"
+       ],
+       "event": {
+        "lines": [
+         "\"Mom\": Oh! I still wear my disguise! Pardon! Let me introduce myself.",
+         "I am a globe-trotting elite of the International Police. My code name... it is Looker!",
+         "Looker: Thanks to the Gym Leaders and to you, Team Plasma's castle has fallen, and its members have gone their separate ways.",
+         "Looker: But the ones known as the Seven Sages - still they hide in the Unova region.",
+         "Looker: Alder, the Champion of renown, recommended you. Travel Unova and search it up and down for the Seven Sages!",
+         "Looker: Excellent! I thank you! Permit me to give this into your hands!",
+         "{player_name} received a Super Rod!",
+         "Mom: ...What does a Super Rod have to do with looking for those people?",
+         "Looker: What a magnificent question! I admire it. Absolutely nothing!"
+        ],
+        "gift_item": {
+         "SUPER_ROD": 1
+        },
+        "flag": "w1_looker_met"
+       }
+      },
+      {
+       "text": "Looker ",
+       "action": "EVENT",
+       "_look": "sheet:w1_c147.png",
+       "condition": [
+        "w1_looker_met",
+        "w1_sage_gorm",
+        "w1_sage_zinzolin",
+        "w1_sage_bronius",
+        "w1_sage_giallo",
+        "w1_sage_ryoku",
+        "w1_rood_tm"
+       ],
+       "event": {
+        "lines": [
+         "Looker: All six Sages found! A thousand thanks!",
+         "Looker: And on a topic I must speak to you: someone far from here has seen a person like N... and a dragon Pokemon. I go to verify it. We will meet again one day!"
+        ]
+       }
+      },
+      {
+       "text": "Looker  ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Looker: The Seven Sages hide all over Unova - the Dreamyard, Cold Storage, Chargestone Cave, Route 14, Relic Castle, Route 18... Search high and low!"
+        ]
+       },
+       "condition": [
+        "w1_looker_met"
+       ],
+       "_look": "sheet:w1_c147.png"
+      }
+     ]
     ],
     "title": "House"
    },
@@ -1337930,7 +1337991,7 @@
    "cccccccccccccccccccc..........\"\"\"\"\"\"\"\"\"\"\"\"\"c...........ccccccccc",
    "cccccccccccccccccccc...........\"\"\"\"\"\"\"\"\"\"\"\"c...........ccccccccc",
    "cccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"cccc.....cccccccccccc",
-   "cccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\".............cccccccc",
+   "cccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"............Ncccccccc",
    "cccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"..........cccccccccccc",
    "cccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"..........cccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1342302,6 +1342363,29 @@
      "flag": "w1_dy_hyper_potion"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Gorm",
+    "action": "EVENT",
+    "_look": "sheet:w1_c190.png",
+    "condition": [
+     "w1_looker_met",
+     "not:w1_sage_gorm"
+    ],
+    "event": {
+     "lines": [
+      "Gorm: Boo! Were you surprised? Oh, Trainer-who-destroyed-our-castle, I was quite surprised by you!",
+      "Gorm: Our plan was to surprise people by making our castle appear with the legendary Pokemon... Now that I've seen your strength of spirit, I wonder if it would have worked at all. Take this with you.",
+      "Looker: Ah... And now, about Team Plasma... I am an officer of the International Police - you must tell me everything!",
+      "Gorm: Musharna's Dream Mist shows dreams, but they are only illusions. The dreams you make real yourself are the real dreams.",
+      "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I must know! Until we meet again!",
+      "Looker went off with Gorm."
+     ],
+     "gift_item": {
+      "TM088": 1
+     },
+     "flag": "w1_sage_gorm"
+    }
    }
   ],
   "trainer_spots": [
@@ -1485082,7 +1485166,7 @@
      "ccccccccccc_____c......cc",
      "cc.....................cc",
      "cc.....................cc",
-     "cc.....................cc",
+     "cc....N................cc",
      "cc...........N.cccccccccc",
      "cc.............cccccccccc",
      "cc.............cccccccccc",
@@ -1485777,6 +1485861,29 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Ryoku",
+      "action": "EVENT",
+      "_look": "sheet:w1_c189.png",
+      "condition": [
+       "w1_looker_met",
+       "not:w1_sage_ryoku"
+      ],
+      "event": {
+       "lines": [
+        "Ryoku: I was going to catch the Volcarona that lives in this Relic Castle and present it to Ghetsis. But the Shadow Triad say Ghetsis has gone somewhere...",
+        "Ryoku: The Seven Sages always said we were complete when the seven of us were together. The dream is over. I no longer need this - Ghetsis gave it to me.",
+        "Looker: Regarding Team Plasma... I am an officer of the International Police, and you must satisfy my request for information!",
+        "Ryoku: Understood. But we don't know much about Ghetsis or our lord N. We haven't even figured out if they are father and son...",
+        "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I must know! Until we meet again!",
+        "Looker went off with Ryoku."
+       ],
+       "gift_item": {
+        "TM129": 1
+       },
+       "flag": "w1_sage_ryoku"
+      }
+     },
      {
       "text": "Poke Ball in the sand",
       "action": "EVENT",
@@ -1542135,7 +1542242,7 @@
      "ccccccccccccccccccccc",
      "ccccccccccccccccccccc",
      "ccN....cccccccccccccc",
-     "c.......ccccccccccccc",
+     "c...N...ccccccccccccc",
      "c.......ccccccccccccc",
      "c.......ccccccccccccc",
      "c.......ccccccccccccc",
@@ -1542749,6 +1542856,30 @@
        "flag": "w1_cs_nevermeltice"
       },
       "_look": "sheet:w1_item_ball.png"
+     },
+     {
+      "text": "Zinzolin",
+      "action": "EVENT",
+      "_look": "sheet:w1_c192.png",
+      "condition": [
+       "w1_looker_met",
+       "not:w1_sage_zinzolin"
+      ],
+      "event": {
+       "lines": [
+        "Zinzolin: So, you returned? You're an odd Trainer. All right - I've time to satisfy your curiosity.",
+        "Zinzolin: Ghetsis gave me the sensation of being truly alive. Right now I'm shivering. I'm suffering, but I'm alive.",
+        "Zinzolin: Pokemon and people live by relying on one another... is it necessary to separate them? I have much to think about. Here, take this.",
+        "Looker: Indeed! I am an officer of the International Police, and I demand to hear all you know about Team Plasma!",
+        "Zinzolin: It's too cold in here. Give me time to think, and I'll tell you what I know. Take me with you.",
+        "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I must know! Until we meet again!",
+        "Looker went off with Zinzolin."
+       ],
+       "gift_item": {
+        "TM289": 1
+       },
+       "flag": "w1_sage_zinzolin"
+      }
      }
     ],
     "title": "Cold Storage (the container)"
@@ -1559041,7 +1559172,7 @@
    "cccccccccccc............cccccccc",
    "ccccccccccccccc...cccccccccccccc",
    "ccccccccccccccc...cccccccccccccc",
-   "ccccccccccccccc...cccccccccccccc",
+   "ccccccccccccccc.N.cccccccccccccc",
    "cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc",
@@ -1561238,6 +1561369,29 @@
      "flag": "w1_cc_hyper_potion_b2"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Bronius",
+    "action": "EVENT",
+    "_look": "sheet:w1_c188.png",
+    "condition": [
+     "w1_looker_met",
+     "not:w1_sage_bronius"
+    ],
+    "event": {
+     "lines": [
+      "Bronius: When I saw you in Castelia, I did not care about your existence. Here, Ghetsis tested you...",
+      "Bronius: The Pokemon of Team Plasma also fought for their Trainers. It was so obvious that I overlooked it. Thank you for reminding me. Here, take this.",
+      "Looker: On the topic of Team Plasma... I am an officer of the International Police, so you would be wise to share all you know.",
+      "Bronius: Those who left Team Plasma and treat Pokemon with respect - them, please forgive. Those who won't, even I will never forgive!",
+      "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I must know! Until we meet again!",
+      "Looker went off with Bronius."
+     ],
+     "gift_item": {
+      "TM282": 1
+     },
+     "flag": "w1_sage_bronius"
+    }
    }
   ],
   "trainer_spots": [
@@ -1775775,7 +1775929,7 @@
    "................................cccooooooooooooooo$ooooooo$oo...oooooooooooooccccccccccccccccccc",
    "................................cccooooooooooooooo$ooooooo$oo...oooooooooooocccccccccccccccccccc",
    "................................cccoocooocoooccccc$ooooooo$oc...ccccccccccccccccccccccccccccccoc",
-   "................................cc...ooooo...cccccc\"\".....c.....cccccccccccccccccccccccccccccccc",
+   "................................ccN..ooooo...cccccc\"\".....c.....cccccccccccccccccccccccccccccccc",
    "................................cc...ooooo...c\"\"\"\"\"\"\"\"\"\"..c.....cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc................ooooo...c\"\"\"\"\"\"\"\"\"\"\".c.....................................",
    "cccccccccccccccccccoo................ooooo...c\"\"\"\"\"\"\"\"ccccc.....................................",
@@ -1782170,6 +1782324,29 @@
      "flag": "w1_r14_ultra_ball"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Giallo",
+    "action": "EVENT",
+    "_look": "sheet:w1_c101.png",
+    "condition": [
+     "w1_looker_met",
+     "not:w1_sage_giallo"
+    ],
+    "event": {
+     "lines": [
+      "Giallo: Greetings to you, strong Trainer who came to Dragonspiral Tower.",
+      "Giallo: If somewhere in this world there is someone who understands you, it feels like they're right beside you, however far apart. As N and his Pokemon understand one another, so do you and yours. Take this.",
+      "Looker: Regarding Team Plasma... I am an officer of the International Police - you must supply the information I request!",
+      "Giallo: Indeed, I shall. Team Plasma changed me, but it could not change the world. I look forward to seeing how you lot will do.",
+      "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I must know! Until we meet again!",
+      "Looker went off with Giallo."
+     ],
+     "gift_item": {
+      "TM064": 1
+     },
+     "flag": "w1_sage_giallo"
+    }
    },
    {
     "text": "Poke Ball past the ledge",
@@ -1812503,7 +1812680,8 @@
      ]
     },
     "condition": [
-     "past_hall_of_fame"
+     "w1_looker_met",
+     "not:w1_rood_tm"
     ],
     "_look": "sheet:w1_c191.png"
    }
