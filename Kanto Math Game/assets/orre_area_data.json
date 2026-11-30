@@ -4192,7 +4192,7 @@
         {
           "name": "Super Trainer Jols",
           "class": "SUPERTRAINER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_supertrainer.png",
           "team": [
             210,
             341,
@@ -13761,7 +13761,7 @@
             "battle": {
               "name": "Cipher Peon Naps",
               "class": "CIPHER_PEON",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_xd_naps.png",
               "team": [
                 198,
                 111,
