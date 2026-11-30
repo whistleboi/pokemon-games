@@ -9218,7 +9218,10 @@ CAS_PEOPLE = {
     35: {},
     36: {0: _say("Person on Liberty Pier 1", "Hahaha! Strength is not in the size of a body. It's in the size of the heart!"),
          1: _say("Person on Liberty Pier 2", "Aren't Pokemon great? Even if they're fightin' someone bigger than them, up and at 'em they go!"),
-         2: _say("Person on Liberty Pier 3", 'Your timing is perfect. The ship is about to leave. Please get aboard ship and wait.')},
+         2: [{"text": "Liberty Garden sailor", "action": "EVENT", "condition": ["past_hall_of_fame"], "event": {   # (part 35:
+                  "lines": ["Your timing is perfect. The ship to Liberty Garden is about to leave. All aboard!"],      #  BW's Liberty
+                  "travel": "PAST_LIBERTY_GARDEN", "land_floor": [0, 8, 12]}},                                         #  Pass boat)
+             _say("Person on Liberty Pier 3", "A ship to Liberty Garden? Not today, I'm afraid.", condition=["not:past_hall_of_fame"])]},
     37: {0: _say("Person on Unity Pier 1", 'Both Pokemon and people will meet their destined partner someday! I believe it because my sister who got married said so!')},
     38: {4: _say("Burgh on the pier", "Burgh: Team Plasma took a Pokemon from this girl! I won't let them get away with it!",
                  condition=["w1_cas_called", "not:w1_cas_pier"]),
@@ -9250,6 +9253,55 @@ PAST_CAS_ROOMS = {30: "plaza", 31: "gym_street", 32: "route4_street", 33: "mode_
                   35: "narrow_street", 36: "liberty_pier", 37: "unity_pier", 38: "prime_pier", 39: "cruise_dock", 41: "center",
                   29: "gym", 252: "bridge_gate", 51: "gate_route4", 56: "plasma_hideout"}
 PAST_CAS_AREAS = {249: "PAST_SKYARROW_BRIDGE", 326: "PAST_UNOVA_ROUTE_4"}   # (51 / 326: part 6)
+
+
+def _join_exits(m):
+    """Every way out of a room reachable from its first: where White's grid walls a cave's parts apart (BW's heights and
+    steps join them), open the fewest wall tiles from each way out the first one doesn't reach (part 34, Mistralton Cave)."""
+    import collections
+    art = [list(r) for r in m["art"]]
+    h, w = len(art), len(art[0])
+    ex = set(m.get("exits") or {})
+    doors = [(x, y) for y in range(h) for x in range(w) if art[y][x] in ex]
+    walk = set('.N"b')
+
+    def reach(start):
+        seen, q = {start}, collections.deque([start])
+        while q:
+            x, y = q.popleft()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y + dy)
+                if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen and (art[n[1]][n[0]] in walk):
+                    seen.add(n)
+                    q.append(n)
+        return seen
+    if not doors:
+        return
+    for d in doors[1:]:
+        seen = reach(doors[0])
+        if any((d[0] + dx, d[1] + dy) in seen for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            continue
+        cost, prev, q = {d: 0}, {d: None}, collections.deque([d])   # (0-1 search: walls cost one)
+        hit = None
+        while q:
+            x, y = q.popleft()
+            if (x, y) in seen:
+                hit = (x, y)
+                break
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y + dy)
+                if not (1 <= n[0] < w - 1 and 1 <= n[1] < h - 1):
+                    continue
+                c = cost[(x, y)] + (0 if art[n[1]][n[0]] in walk else 1)
+                if c < cost.get(n, 1 << 30):
+                    cost[n], prev[n] = c, (x, y)
+                    (q.appendleft if c == cost[(x, y)] else q.append)(n)
+        t = hit
+        while t and t != d:
+            if art[t[1]][t[0]] not in walk and art[t[1]][t[0]] not in ex:
+                art[t[1]][t[0]] = "."
+            t = prev[t]
+    m["art"] = ["".join(r) for r in art]
 
 
 def _open_honey(m, inside=(1, 1, 47, 45)):
@@ -9442,7 +9494,7 @@ RC_GHETSIS = [{"trigger": "enter", "condition": ["w1_dt_reshiram", "not:w1_rc_gh
     "Alder: Hmmm... It seems my only choice is to return to the League and battle N. But what about the Dark Stone?",
     "Cheren: Alder... Why don't we go outside for now?", "Alder: Yes... It's hard to breathe in here!",
     "Your Xtransceiver rings - Professor Juniper! \"Come to the Nacrene Museum, right away!\""]}]
-RC_OPEN = {163: [(14, 12), (15, 12)], 164: [(7, 2), (16, 19)]}
+RC_OPEN = {162: [(7, 5)], 163: [(14, 12), (15, 12), (12, 7)], 164: [(7, 2), (16, 19)]}   # (also into each stairs pocket BW drops you into through the floor above's quicksand: the Journal's PT_FULL, 11-29)
 RC_GRUNTS = {162: {1: 222, 2: 225}, 163: {2: 223, 3: 226}, 164: {2: 227, 1: 224}}
 VOLCARONA_PAST = {"text": "Volcarona", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c124.png",
                   "condition": ["not:w1_volcarona"],
@@ -9557,12 +9609,14 @@ def _past_east():
                {}, exits={"v": ("PAST_DESERT_RESORT", [(21, 21)])},
                trainers={0: "Psychic Dua", 1: "Psychic Perry"},
                rooms={"b1f": room(161, {2: _pball("Poke Ball in the sand", "REVIVE", "rc_revive", "a Revive")}, {}, (20, 3),
-                                  stairs={162: ("v", "ROOM:r162")},
+                                  stairs={162: ("+", "ROOM:r162")},   # (not "v": the way back up has it)
                                   )},
                inside={"20,3": "b1f", "4,17": "b1f"}, title="Relic Castle (two years ago)")
     rc["rooms"]["b1f"]["title"] = "Relic Castle B1F"
     rc["rooms"]["b1f"]["hidden"] = {"10,10": "ELIXIR"}
     rc["rooms"]["b1f"]["split"] = True   # (two parts, each from its own way down)
+    _put_char(rc["rooms"]["b1f"], 16, 4, ".")   # (into the stairs' pocket from the way you come in: BW drops you there through
+    #  1F's quicksand - the Journal's PT_FULL found no way in, 11-29)
     rc["rooms"]["b1f"]["barred"] = [{"tiles": [[13, 3]], "until": {"flag_condition": "w1_dt_reshiram"}, "look": "unseen",
                                      "lines": ["Sand fills the stairway down. A Worker says he'll clear it... someday."]}]
     # (part 32: the depths. B1F's stairs down (13, 3) open once the sand's cleared - N gone from Dragonspiral)
@@ -9788,7 +9842,7 @@ PAST_D = _past(_past_drift)
 # stones push the same way) and Mistralton City (107: White's own, 108 Skyla's Gym - White's cannons, as pads that shoot
 # you from platform to platform; Black 2's team for Skyla; the Jet Badge a keepsake; 109 the Center, 110-112 houses).
 # Route 7, Mistralton Cave and the airport's cargo run wait for a later part.
-OUTSIDE_W1.update({192: 191, 193: 191, 332: 331, 336: 331, 108: 107, 109: 107, 110: 107, 111: 107, 112: 107})
+OUTSIDE_W1.update({333: 331, 334: -1, 335: -1, 192: 191, 193: 191, 332: 331, 336: 331, 108: 107, 109: 107, 110: 107, 111: 107, 112: 107})
 
 
 def _past_storm():
@@ -9866,6 +9920,34 @@ def _past_storm():
         "Oh, dear! Your Pokemon... Somehow, they don't seem well. You should rest here for a little while.", "...",
         "What's this? Your Pokemon seem to be full of energy!"]}}}, {}, (20, 9))
     rest["title"] = "Rest House"
+    mc1 = room(333, {3: {"text": "Hiker Clarke", "action": "EVENT", "condition": ["not:w1_mc_clarke"], "event": {
+                         "lines": ["Mistralton Cave is a Hiker's dream!"], "battle": _w1(256), "flag": "w1_mc_clarke"}},
+                     4: {"text": "Hiker Hugh", "action": "EVENT", "condition": ["not:w1_mc_hugh"], "event": {
+                         "lines": ["Deep in this cave there's a Pokemon nobody's seen up close!"], "battle": _w1(255),
+                         "flag": "w1_mc_hugh"}},
+                     5: _pball("Poke Ball by the entrance", "MAX_REPEL", "mc_max_repel", "a Max Repel"),
+                     6: _pball("Poke Ball in the north", "HYPER_POTION", "mc_hyper_potion", "a Hyper Potion")},
+               {}, (60, 9), stairs={334: ("^", "ROOM:mc2")})
+    mc2 = room(334, {3: _pball("Poke Ball on the ledge", "TM086", "mc_tm086", "TM086 Rock Slide"),
+                     5: _pball("Poke Ball in the middle", "IRON", "mc_iron", "an Iron"),
+                     4: _pball("Poke Ball in the south", "HARD_STONE", "mc_hard_stone", "a Hard Stone")},
+               {}, None, stairs={333: ("v", "ROOM:mc1"), 335: ("^", "ROOM:guidance")})
+    guidance = room(335, {2: {"text": "Cobalion", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c115.png", "condition": ['past_hall_of_fame', 'not:w1_cobalion'], "boss": {"id": 638, "name": "Cobalion", "level": 42, "victory_flag": "w1_cobalion", "is_shiny": True, "lines": ['A noble Pokemon stands in the chamber - Cobalion!']}},
+                          6: _say("Man in the chamber", "It's not just about bonds between people and Pokemon. Having all "
+                                  "living things appreciate and trust each other would be best."),
+                          4: _pball("Poke Ball in the north-east", "DUSK_STONE", "mc_dusk_stone", "a Dusk Stone"),
+                          5: _pball("Poke Ball in the west", "RARE_CANDY", "mc_rare_candy", "a Rare Candy"),
+                          3: _pball("Poke Ball in the south", "REVIVE", "mc_revive", "a Revive")},
+                    {}, None, stairs={334: ("v", "ROOM:mc2")})
+    for _rm, _z in ((mc1, 333), (mc2, 334), (guidance, 335)):   # (the file's boulders: Strength)
+        for _p in GEO[str(_z)]["people"]:
+            if _p["code"] == 8197:
+                _put_char(_rm, _p["x"], _p["y"], "b")
+        _rm["title"] = "Mistralton Cave"
+    guidance["title"] = "Guidance Chamber"
+    for _rm in (mc1, mc2, guidance):   # (the cave's parts joined where BW's heights and steps join them: White's grid walls
+        _join_exits(_rm)                #  them - the fewest wall tiles from each way out, then from each person, as Burgh's Gym)
+        _open_honey(_rm, (1, 1, len(_rm["art"][0]) - 2, len(_rm["art"]) - 2))
     r6 = route(331, {
         0: _say("Hiker on the path", "Chargestone Cave seems like a complicated maze, but actually it's a straight road."),
         1: _say("Girl by the river", "Pokemon with Dry Skin love Water-type moves and rainy weather. I'm talking about the Ability "
@@ -9883,9 +9965,12 @@ def _past_storm():
         trainers={2: "Pokemon Ranger Shanti", 3: "Scientist Ron", 4: "Pokemon Ranger Richard", 5: "Parasol Lady Tihana",
                   6: "Parasol Lady Nicole", 7: "Scientist William", 8: "Scientist Maria"},
         hidden={"32,10": "TINY_MUSHROOM", "35,10": "BIG_MUSHROOM", "54,9": "TINY_MUSHROOM"},
-        rooms={"lab": lab, "house": rest}, inside={"39,17": "lab", "20,9": "house"}, title="Route 6 (two years ago)")
+        rooms={"lab": lab, "house": rest, "mc1": mc1, "mc2": mc2, "guidance": guidance},
+        inside={"39,17": "lab", "20,9": "house", "60,9": "mc1"}, title="Route 6 (two years ago)")
     _doors(r6, r6["inside"])
     _wall(r6, 0, 32, 31, 63)
+    r6["landings"] = r6.get("landings", []) + [[57, 9]]   # (part 34: Mistralton Cave's ledge, reached by Surf)
+    r6["split"] = True
     r6["edge_to"] = dict({"%d,0" % x: [min(max(x, 6), 8), 30] for x in range(4, 12)},
                          **{"%d,0" % x: [min(max(x, 16), 18), 30] for x in range(16, 22)},
                          **{"63,%d" % y: [1, min(max(y - 31, 19), 23)] for y in range(50, 56)})
@@ -10641,7 +10726,7 @@ PAST_F["ici"]["edge_to"].update({"%d,32" % x: [x - 34, 30] for x in range(48, 54
 # Black and White's own Victory Road (214 the mountainside; its caves 215-228 as its rooms, every door joined to its own
 # partner by the file's warps; the Trial Chamber 229 and the way up to the League (214's top door) wait for part 13 with
 # the League and N's Castle, questions/UNOVA.md 21). Cheren and Bianca on Route 10 and in the caves: story for later.
-OUTSIDE_W1.update({**{z: 355 for z in range(356, 365)}, **{z: 214 for z in range(215, 229)}})
+OUTSIDE_W1.update({**{z: 355 for z in range(356, 365)}, **{z: 214 for z in range(215, 229)}, 229: -1})
 PAST_BADGES = ["past_badge_trio", "past_badge_basic", "past_badge_insect", "past_badge_bolt", "past_badge_quake",
                "past_badge_jet", "past_badge_freeze", "past_badge_legend"]
 PAST_BADGE_NAMES = ["Trio", "Basic", "Insect", "Bolt", "Quake", "Jet", "Freeze", "Legend"]
@@ -10708,6 +10793,7 @@ def _past_victory():
         216: {}, 217: {}, 218: {}, 219: {}, 220: {0: _pball("Poke Ball up the ledges", "RARE_CANDY", "vr_rare_candy", "a Rare Candy")},
         221: {}, 222: {}, 223: {1: _pball("Poke Ball by the wall", "TM078", "vr_tm078", "TM078 Dragon Claw")},
         224: {2: _pball("Poke Ball in the corner", "CALCIUM", "vr_calcium", "a Calcium")}, 225: {}, 226: {}, 227: {},
+        229: {0: {"text": "Terrakion", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c116.png", "condition": ['past_hall_of_fame', 'not:w1_terrakion'], "boss": {"id": 639, "name": "Terrakion", "level": 42, "victory_flag": "w1_terrakion", "is_shiny": True, "lines": ['A stout Pokemon guards the chamber - Terrakion!']}}},   # (part 34: the Trial Chamber off cave 226)
         228: {0: _story_battle("Cheren", (591, 592, 593), "w1_vr_cheren",   # (part 27: after the Hall of Fame, once a day - n0)
                                ["Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"],
                                ["Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."],
@@ -10727,7 +10813,7 @@ def _past_victory():
         outs = [d for d in doors if d["to"] == 214]
         first = _door_of(214, outs[0]["to_warp"]) if outs else None
         letters = iter(["^", "<", ">", "+", "-"])
-        stairs = {d["to"]: (next(letters), "ROOM:cave%d" % d["to"]) for d in doors if 215 <= d["to"] <= 228}
+        stairs = {d["to"]: (next(letters), "ROOM:cave%d" % d["to"]) for d in doors if 215 <= d["to"] <= 229}
         c = room(z, people, {}, (first["x"], first["y"]) if first else None, stairs=stairs)
         for k, d in enumerate(outs[1:]):   # (a second way back out: its own mat, to its own door on the mountainside)
             L = ["w", "u", "n"][k]
@@ -11758,6 +11844,68 @@ def _chasm_land(z, x, y):
 OUTSIDE_W1.update({234: 232})
 
 
+OUTSIDE_W1.update({236: 235, 237: -1})
+
+
+def _past_liberty():
+    """BW's Liberty Garden (White's 235-237): Team Plasma holds the island - three Grunts outside, one in the lighthouse
+    (553-556); the islanders and the police say their piece before and after (w1_lg_cleared once all four are beaten);
+    Victini in the room below the lighthouse - Lv 15, shiny (Jordan 11-29). The sailor takes you back to Castelia."""
+    grunts = [(22, 553, "Grunt by the lighthouse"), (23, 554, "Grunt on the east path"), (24, 555, "Grunt by the stairs")]
+    gflags = ["w1_lg_%d" % tid for tid in (553, 554, 555, 556)]
+    ok = ["w1_lg_cleared"]
+    before = lambda label, line, after: [_say(label, line, condition=["not:w1_lg_cleared"]), _say(label + " ", after, condition=ok)]
+    people = {
+        0: {"text": "Sailor", "action": "EVENT", "event": {
+            "lines": ["Do you want to go back to Castelia City? We're just about to leave - all aboard!"],
+            "travel": "PAST_CASTELIA_CITY", "land": ["liberty_pier", 21, 13]}},
+        1: before("Man on the island", "That Team Plasma... They sure do terrible things!", "The smell of the ocean is so soothing!"),
+        2: before("Little girl", "Waaah! I'm scared!", "You sure took care of those bad guys!"),
+        3: before("Grandpa", "Making my grandchild cry! If they think they can push me around because I'm old... Grrr!",
+                  "Thank you very much for saving my grandchild."),
+        4: _say("Grunt on guard", "Shut your trap! If you stay here quietly, we won't be rough.", condition=["not:w1_lg_cleared"]),
+        5: before("Gentleman", "What do they hope to accomplish by occupying this island? What a sketchy group!",
+                  "If I had known this island's secret earlier... What? No! Nothing!"),
+        6: before("Woman on the island", "What are they doing in this little memorial park? There's nothing here but an old "
+                  "lighthouse...", "Too many people use Pokemon for bad deeds!"),
+        7: before("Police officer", "This officer's Pokemon couldn't stand up to them! That blasted Team Plasma!",
+                  "I'm really glad a strong Trainer like you is around!"),
+        8: _say("Officer by the boat", "My fellow officers rushed here by police boat! Thanks to you, we rounded up these baddies!",
+                condition=ok)}
+    for n, tid, label in grunts:
+        people[n] = {"text": label, "action": "EVENT", "condition": ["not:w1_lg_%d" % tid], "event": {
+            "lines": ["Grunt: Team Plasma is searching this island! Get lost!"],
+            "battle": _w1(tid, name="Team Plasma Grunt", sprite="plasma_grunt.png"), "flag": "w1_lg_%d" % tid,
+            "also_flags": []}}
+    tower = room(236, {1: {"text": "Grunt in the lighthouse", "action": "EVENT", "condition": ["not:w1_lg_556"], "event": {
+                           "lines": ["Grunt: The secret of this lighthouse belongs to Team Plasma!"],
+                           "battle": _w1(556, name="Team Plasma Grunt", sprite="plasma_grunt.png"), "flag": "w1_lg_556"}},
+                       0: {"text": "Officer in the lighthouse", "action": "EVENT", "condition": ok, "event": {"heal": True, "lines": [
+                           "It makes me feel better knowing there's a strong Trainer like you! Let me heal your Pokemon."]}}},
+                 {}, (16, 19), stairs={237: ("^", "ROOM:below")},
+                 scenes=[{"trigger": "enter", "condition": gflags + ["not:w1_lg_cleared"], "flag": "w1_lg_cleared", "cast": [],
+                          "call": ["Police boats pull up to the island! The officers round up Team Plasma."]}])
+    below = room(237, {0: _say("Officer below", "Looks like it's waiting to test your strength. You'd better get ready!",
+                               condition=["not:w1_victini"]),
+                       1: {"text": "Victini", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c125.png",
+                           "condition": ["not:w1_victini"],
+                           "boss": {"id": 494, "name": "Victini", "level": 15, "victory_flag": "w1_victini", "is_shiny": True,
+                                    "lines": ["Something small and bright watches you from the corner... Victini!"]}}},
+                 {}, None, stairs={236: ("v", "ROOM:tower")})
+    tower["title"], below["title"] = "Liberty Garden Lighthouse", "Liberty Garden Lighthouse B1F"
+    lg = route(235, people, {}, exits={}, rooms={"tower": tower, "below": below}, inside={"16,19": "tower"},
+               title="Liberty Garden (two years ago)")
+    _doors(lg, lg["inside"])
+    lg["landings"] = [[8, 12]]   # (by boat from Castelia's Liberty Pier)
+    for _m in (lg, below):   # (the round-up plays wherever you are once all four Grunts are beaten - the last is in the lighthouse)
+        _m.setdefault("scenes", []).append(dict(tower["scenes"][0]))
+    lg["split"] = True
+    return {"lg": lg}
+
+
+PAST_LG = _past(_past_liberty)
+
+
 def _past_chasm():
     out = {}
     foot = [x for x in range(14, 18)]
@@ -11979,4 +12127,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "PAST_UNOVA_ROUTE_11": PAST_EA["r11"], "PAST_VILLAGE_BRIDGE": PAST_EA["vb"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"], "PAST_LACUNOSA_TOWN": PAST_EA["lac"], "PAST_UNOVA_ROUTE_13": PAST_SO["r13"], "PAST_UNDELLA_TOWN": PAST_SO["und"], "PAST_UNDELLA_BAY": PAST_SO["bay"], "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_ABUNDANT_SHRINE": PAST_SH["shrine"], "PAST_UNOVA_ROUTE_15": PAST_WF["r15"], "PAST_WHITE_FOREST": PAST_WF["wf"], "PAST_UNOVA_ROUTE_16": PAST_LL["r16"], "PAST_LOSTLORN_FOREST": PAST_LL["ll"], "PAST_UNOVA_ROUTE_17": PAST_IS["r17"], "PAST_UNOVA_ROUTE_18": PAST_IS["r18"], "PAST_P2_LABORATORY": PAST_IS["p2"], "PAST_GIANT_CHASM": PAST_GC["mouth"], "PAST_GIANT_CHASM_CAVE": PAST_GC["cave"], "PAST_GIANT_CHASM_FOREST": PAST_GC["forest"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "PAST_UNOVA_ROUTE_11": PAST_EA["r11"], "PAST_VILLAGE_BRIDGE": PAST_EA["vb"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"], "PAST_LACUNOSA_TOWN": PAST_EA["lac"], "PAST_UNOVA_ROUTE_13": PAST_SO["r13"], "PAST_UNDELLA_TOWN": PAST_SO["und"], "PAST_UNDELLA_BAY": PAST_SO["bay"], "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_ABUNDANT_SHRINE": PAST_SH["shrine"], "PAST_UNOVA_ROUTE_15": PAST_WF["r15"], "PAST_WHITE_FOREST": PAST_WF["wf"], "PAST_UNOVA_ROUTE_16": PAST_LL["r16"], "PAST_LOSTLORN_FOREST": PAST_LL["ll"], "PAST_UNOVA_ROUTE_17": PAST_IS["r17"], "PAST_UNOVA_ROUTE_18": PAST_IS["r18"], "PAST_P2_LABORATORY": PAST_IS["p2"], "PAST_GIANT_CHASM": PAST_GC["mouth"], "PAST_GIANT_CHASM_CAVE": PAST_GC["cave"], "PAST_GIANT_CHASM_FOREST": PAST_GC["forest"], "PAST_LIBERTY_GARDEN": PAST_LG["lg"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)

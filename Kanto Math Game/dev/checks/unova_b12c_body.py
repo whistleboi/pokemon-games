@@ -438,8 +438,8 @@ want = ["past_badge_trio", "past_badge_basic", "past_badge_insect", "past_badge_
         "past_badge_freeze", "past_badge_legend"]
 check([g["barred"][0]["until"]["flag_condition"] for g in gates[:8]] == want and gates[8]["exits"].get("^") == "PAST_VICTORY_ROAD",
       "eight Badge Check Gates, Trio to Legend, then the hall to Victory Road")
-check(vr["exits"].get("v") == "PAST_UNOVA_ROUTE_10" and len(vr["rooms"]) == 14 and len(vr["inside"]) == 17,
-      f"Victory Road: the mountainside and its 14 caves ({len(vr['rooms'])} rooms, {len(vr['inside'])} doors)")
+check(vr["exits"].get("v") == "PAST_UNOVA_ROUTE_10" and len(vr["rooms"]) == 15 and len(vr["inside"]) == 17,
+      f"Victory Road: the mountainside, its 14 caves and the Trial Chamber ({len(vr['rooms'])} rooms, {len(vr['inside'])} doors)")
 bad = []
 for name, c in vr["rooms"].items():
     for L, tgt in c["exits"].items():
@@ -867,6 +867,48 @@ _rc = tmaps["PAST_RELIC_CASTLE"]["rooms"]
 check({"r%d" % z for z in range(162, 191)} <= set(_rc), "Relic Castle: White's 162-190, B2F to the deepest room and the far way out")
 check(any(b.get("until", {}).get("flag_condition") == "w1_dt_reshiram" for b in _rc["b1f"].get("barred", [])),
       "B1F's stairs down: sand till N has left Dragonspiral")
+import collections as _co
+_b1 = _rc["b1f"]["art"]
+_st = [(x, y) for y in range(len(_b1)) for x in range(len(_b1[0])) if _b1[y][x] == "v"]
+_sn, _q = set(_st), _co.deque(_st)
+while _q:
+    _x, _y = _q.popleft()
+    for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        _n = (_x + _dx, _y + _dy)
+        if 0 <= _n[1] < len(_b1) and 0 <= _n[0] < len(_b1[0]) and _n not in _sn and _b1[_n[1]][_n[0]] in '.N"+':
+            _sn.add(_n); _q.append(_n)
+check(any(_b1[y][x] == "+" for x, y in _sn), "B1F: from the way you come in, on foot to the stairs down (the Journal's PT_FULL, 11-29)")
+
+
+def _doors_joined(m):
+    """[(door, the ways out it can't reach on foot)] - ledges one way (down), as the dungeon walks them."""
+    a, ex = m["art"], m["exits"]
+    H, W = len(a), len(a[0])
+    doors = [(x, y) for y in range(H) for x in range(W) if a[y][x] in ex]
+    out = []
+    for d in doors:
+        seen, q = {d}, _co.deque([d])
+        while q:
+            x, y = q.popleft()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y + dy)
+                if 0 <= n[0] < W and 0 <= n[1] < H and n not in seen and (a[n[1]][n[0]] in '.N"b()' or a[n[1]][n[0]] in ex
+                                                                          or (a[n[1]][n[0]] == "_" and dy == 1)):
+                    seen.add(n); q.append(n)
+        miss = {ex[a[y][x]] for x, y in doors} - {ex[a[y][x]] for x, y in doors if (x, y) in seen}
+        if miss:
+            out.append((d, sorted(miss)))
+    return out
+
+
+_stuck = {k: v for k, v in ((k, _doors_joined(_rc[k])) for k in ["r%d" % z for z in range(162, 191)]) if v}
+check(not _stuck, f"every depth room: each door reaches its others on foot ({list(_stuck.items())[:2]})")
+_seen, _todo = {"b1f"}, ["b1f"]   # (walked by the rooms' own stairs, as the dungeon builds its floors - the Journal's PT_FULL, 11-29)
+while _todo:
+    for _v in _rc[_todo.pop()]["exits"].values():
+        if isinstance(_v, str) and _v.startswith("ROOM:") and _v[5:] not in _seen and _v[5:] in _rc:
+            _seen.add(_v[5:]); _todo.append(_v[5:])
+check({"r165", "r181", "r182", "r190"} <= _seen, f"down B1F's stairs, room by room: B5F, Ryoku's chamber, the deepest room ({len(_seen)} rooms)")
 st = town("PAST_DRAGONSPIRAL_TOWER", (16, 14), "top"); settle(300)
 check(flags.get("w1_dt_reshiram"), "Dragonspiral's top: N wakes Reshiram and flies off; Alder sends you to Relic Castle")
 st = town("PAST_RELIC_CASTLE", (14, 16), "r165"); settle(300)
@@ -907,6 +949,44 @@ check(flags.get("w1_thundurus_free"), "Route 7's storm after the Legend Badge se
 _ld = _boss(tmaps["PAST_ABUNDANT_SHRINE"])
 check(_ld and _ld[0]["boss"]["id"] == 645 and "party_has:642" in _ld[0]["condition"] and _ld[0]["boss"].get("is_shiny"),
       "the Abundant Shrine: Landorus, Lv 70, shiny, when Thundurus is with you")
+
+print("44) Cobalion and Terrakion (part 34): Mistralton Cave's Guidance Chamber, Victory Road's Trial Chamber")
+_r6 = tmaps["PAST_UNOVA_ROUTE_6"]["rooms"]
+check({"mc1", "mc2", "guidance"} <= set(_r6) and _r6["mc1"]["exits"].get("^") == "ROOM:mc2"
+      and "ROOM:guidance" in _r6["mc2"]["exits"].values(), "Route 6 -> Mistralton Cave 1F -> 2F -> the Guidance Chamber")
+_co = _boss(_r6["guidance"])
+check(_co and _co[0]["boss"]["id"] == 638 and _co[0]["boss"]["level"] == 42 and _co[0]["boss"].get("is_shiny"),
+      "the Guidance Chamber: Cobalion, Lv 42, shiny, after the Hall of Fame")
+_vr = tmaps["PAST_VICTORY_ROAD"]["rooms"]
+check("ROOM:cave229" in _vr["cave226"]["exits"].values() and "cave229" in _vr, "Victory Road's cave 226 -> the Trial Chamber")
+_te = _boss(_vr["cave229"])
+check(_te and _te[0]["boss"]["id"] == 639 and _te[0]["boss"]["level"] == 42 and _te[0]["boss"].get("is_shiny"),
+      "the Trial Chamber: Terrakion, Lv 42, shiny, after the Hall of Fame")
+
+print("45) Liberty Garden two years ago (part 35): the boat after the Hall of Fame, Team Plasma, Victini shiny")
+_cp = tmaps["PAST_CASTELIA_CITY"]["rooms"]["liberty_pier"]
+_sl = [c for o in _cp["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)
+       and (c.get("event") or {}).get("travel") == "PAST_LIBERTY_GARDEN"]
+check(_sl and "past_hall_of_fame" in _sl[0]["condition"], "Castelia's Liberty Pier: the boat to Liberty Garden after the Hall of Fame")
+_lg = tmaps["PAST_LIBERTY_GARDEN"]
+check({"tower", "below"} <= set(_lg["rooms"]) and SP["PAST_LIBERTY_GARDEN"].get("era") == "past",
+      "Liberty Garden: the island, the lighthouse, the room below - an area of the past")
+for k in ("w1_lg_553", "w1_lg_554", "w1_lg_555", "w1_lg_556", "w1_lg_cleared"):
+    flags.pop(k, None)
+for who, tid, rm in (("Grunt by the lighthouse", 553, None), ("Grunt on the east path", 554, None), ("Grunt by the stairs", 555, None),
+                     ("Grunt in the lighthouse", 556, "tower")):
+    st = town("PAST_LIBERTY_GARDEN", (8, 12), rm) if rm is None else town("PAST_LIBERTY_GARDEN", (4, 22), rm, face=(0, -1))
+    ok = talk(st, who)
+    cur = until(BATTLE, 800)
+    if type(cur).__name__ in BATTLE:
+        win(cur)
+    settle(300)
+    check(ok and flags.get("w1_lg_%d" % tid), f"{who}: beaten")
+st = town("PAST_LIBERTY_GARDEN", (8, 12), None); settle(300)
+check(flags.get("w1_lg_cleared"), "all four beaten: the police round up Team Plasma")
+_vi = _boss(_lg["rooms"]["below"])
+check(_vi and _vi[0]["boss"]["id"] == 494 and _vi[0]["boss"]["level"] == 15 and _vi[0]["boss"].get("is_shiny"),
+      "below the lighthouse: Victini, Lv 15, shiny")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])

@@ -1069,8 +1069,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if f.walkable(*inn) and inn not in f.exits:
                     self.run.player = inn
                 else:   # (a door inside the map, rock straight in from it: beside it, any open side - Unova 11-24)
-                    near = next(((t[0] + dx, t[1] + dy) for dx, dy in core.DIRS if f.walkable(t[0] + dx, t[1] + dy)
-                                 and (t[0] + dx, t[1] + dy) not in f.exits), None)
+                    near = min(((t[0] + dx, t[1] + dy) for dx, dy in core.DIRS if f.walkable(t[0] + dx, t[1] + dy)
+                                 and (t[0] + dx, t[1] + dy) not in f.exits),   # (the open side nearest the map's own pairing: past
+                               key=lambda n: abs(n[0] - p2[0]) + abs(n[1] - p2[1]), default=None)   #  Twist Mountain's (49, 16), 11-29)
                     if near:
                         self.run.player = near
         _arr = ((self.recipe.get("art") or {}).get("arrive") or {}).get(came) if not at_edge else None

@@ -1155,6 +1155,38 @@
    549
   ]
  },
+ "255": {
+  "b2_id": 255,
+  "class": "HIKER",
+  "levels": [
+   33,
+   33
+  ],
+  "name": "Hiker Hugh",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "hugh.png",
+  "team": [
+   529,
+   533
+  ]
+ },
+ "256": {
+  "b2_id": 256,
+  "class": "HIKER",
+  "levels": [
+   34
+  ],
+  "name": "Hiker Clarke",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_hiker.png",
+  "team": [
+   525
+  ]
+ },
  "265": {
   "b2_id": 265,
   "class": "ACE_TRAINER",
@@ -2045,6 +2077,70 @@
   "team": [
    551,
    551
+  ]
+ },
+ "553": {
+  "b2_id": 553,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   18
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   504
+  ]
+ },
+ "554": {
+  "b2_id": 554,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   17,
+   17
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   551,
+   504
+  ]
+ },
+ "555": {
+  "b2_id": 555,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   18
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   551
+  ]
+ },
+ "556": {
+  "b2_id": 556,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   17,
+   17
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   504,
+   559
   ]
  },
  "56": {
