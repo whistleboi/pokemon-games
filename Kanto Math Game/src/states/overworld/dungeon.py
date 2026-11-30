@@ -6156,16 +6156,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         came = getattr(story, "last_area_key", None)
         _goal = guide.goal_area(self.game)   # (11-29: in or next to a place in parts, the next stop by place can be a dead end -
-        if _goal and _goal != self.area_key and (guide.place_groups(self.game, self.area_key) or guide.place_groups(self.game, hop)):
+        if _goal and _goal != self.area_key and (guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
             _trips = {}                        #  past Twist Mountain going back south: its upper floor from the north
             for t_, ts_ in outs.items():         #  part only drops into a pocket. Every way out you can get to, part by
-                for tl in ts_:                   #  part: the next stop is the one with the shortest trip on)
-                    if tl[0] != 0:
-                        continue
-                    if t_ == _goal:
-                        v = 0
+                for tl in ts_:                   #  part: the next stop is the one with the shortest trip on;
+                    if t_ == _goal:                  #  every floor's ways - Route 213's gate room, floor 6, is its
+                        v = 0                        #  only way on to Pastoria: Sinnoh 11-29)
                     elif guide.place_groups(self.game, t_):
-                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]), t_, _goal)
+                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]) if tl[0] == 0 else None, t_, _goal)
                     else:
                         p_ = guide.path_to(self.game, t_, _goal, came=self.area_key)
                         v = len(p_) - 1 if p_ else None
@@ -6175,12 +6173,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if _trips:                                                                    #  town's trip back in can't tell the part)
                 _bv = min(v for v, _a in _trips.values())
                 _on_hop = [v for tl, (v, a) in _trips.items() if a == hop]
-                if not _on_hop or min(_on_hop) > _bv:
+                _told = all(tl in _trips for tl in outs.get(hop, []) if tl[0] == 0)   # (the next stop's own ways: switch only
+                if _bv != float("inf") and _told and (not _on_hop or min(_on_hop) > _bv):   #  off them when each is told, and
                     hop = min((a for v, a in _trips.values() if v == _bv), key=lambda a: (a == came, a))
         if hop in outs:
             tiles = outs[hop]
             (e_i, e_x, e_y), e_mid = run._guide_entry
-            if came == hop and e_mid == mid:
+            if came == hop and e_mid == mid and guide.place_from(self.game, self.area_key) is None:   # (a place with its one-way
+                #  reach: the look-ahead below tells the way on - the first way in on this mission can be from the other
+                #  way round: past Twist Mountain's middle floor, in from the north going south, then north again; 11-29)
                 far = [t for t in tiles if t[0] != e_i or abs(t[1] - e_x) + abs(t[2] - e_y) > 6]
                 tiles = far or tiles
         else:
@@ -6212,7 +6213,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         path = guide.path_to(self.game, hop, goal, came=self.area_key) if groups and goal and goal != hop else None
         nxt = path[1] if path and len(path) > 1 else None
         _best = None
-        if groups and goal and goal != hop and len(tiles) > 1:   # (part by part: the ways whose landing is the fewest places
+        if groups and guide.place_from(self.game, hop) is not None and goal and goal != hop and len(tiles) > 1:   # (part by part: the ways whose landing is the fewest places
             _near = self._step_route(start, frozenset(), None, reach=True, loose=True) or ()   #  from the goal, of those you can
             _trip = {t: guide.part_trip(self.game, self.area_key, (t[1], t[2]), hop, goal) for t in tiles if t[0] == 0 and t in _near}   # get to -
             _best = min((v for v in _trip.values() if v is not None), default=None)   #  past Twist Mountain's middle
