@@ -10,25 +10,21 @@ g.dungeon_routes = True
 
 
 def to_battle(p, shot_name=None, n=600):
-    """The walk over to where the battle stands (if it moves), then the battle; a picture mid-walk."""
-    walked = 0
-    for _ in range(n):
+    """On to the battle (no walk over since 11-29: everyone is set in place behind its intro). The frames the map
+    ran first (0: the battle at once); a picture of the map just before."""
+    if shot_name:
+        p.draw()
+        pygame.image.save(g.screen, _os.path.join(S, "map_attacks", shot_name))
+    for k in range(n):
         if g.current_state is not p:
-            return walked
-        if p.mode == "OWWALK":
-            walked += 1
-            if shot_name and walked == 8:
-                p.draw()
-                pygame.image.save(g.screen, _os.path.join(S, "map_attacks", shot_name))
+            return k
         p.update()
-    return walked
+    return n
 
 
 def walk_back(p, n=600):
-    for _ in range(n):
-        if p.mode != "OWWALK":
-            break
-        p.update()
+    """(no walk back since 11-29: a frame on the map)"""
+    p.update()
 
 print("1) every type has its sprites, from the game's own move-animation sheets")
 for typ in ma.SPRITES:
@@ -216,20 +212,19 @@ for _try in ("KANTO_ROUTE_1", "KANTO_ROUTE_22", "KANTO_ROUTE_2"):
 check(c is not None, f"an open stretch to test on ({_try} {c})")
 x, y = c
 rocks = [rock(p, (x + dx, y + dy)) for dx in (-2, -1, 1, 2) for dy in (0, 1)]   # (boxed in left and right where they meet)
-b, w = battle_at(p, (x, y), (x, y + 1), "walking_over.png")
+b, w = battle_at(p, (x, y), (x, y + 1), "before_battle.png")
 ov = b.overworld
 check(ov.spot[1] == ov.mine[1] and abs(ov.spot[0] - ov.mine[0]) == 3,
       f"boxed in sideways where they met: the battle stands side by side nearby, two tiles between (foe {ov.spot}, yours {ov.mine})")
-check((w.x, w.y) != (x, y) and getattr(p, "_ow_home", None) and p.walked > 6, f"...everyone walked over to open ground ({p.walked} frames)")
+check((w.x, w.y) != (x, y) and getattr(p, "_ow_home", None) and p.walked == 0, f"...everyone set on open ground at once, no walk ({p.walked} frames)")
 b.overworld.attack(b, {"name": "THUNDERBOLT", "side": "player", "user": b.player_pokemon, "target": b.opponent_pokemon})
 for _ in range(12):
     ov.attacking()
 b.draw()
 pygame.image.save(g.screen, _os.path.join(S, "map_attacks", "moved_side_by_side.png"))
 p._back_from_battle()
-check(p.mode == "OWWALK", "after the battle: you walk back")
-walk_back(p)
-check(tuple(p.run.player) == (x, y + 1) and not getattr(p, "_ow_home", None) and p.mode == "MAP", f"...back where you met ({p.run.player}, {p.mode})")
+check(tuple(p.run.player) == (x, y + 1) and (w not in p.run.floor.movers or (w.x, w.y) == (x, y)) and not getattr(p, "_ow_home", None) and p.mode == "MAP",
+      f"after the battle: straight back where you met, no walk ({p.run.player}, {p.mode})")
 for m in rocks:
     p.run.floor.movers.remove(m)
 g.change_state(p)
@@ -346,7 +341,7 @@ dropped = next((m for m in f.movers if m.kind == "wild"), None)
 check(dropped is not None and abs(dropped.x - spot_tree[0][0]) + abs(dropped.y - spot_tree[0][1]) == 1, "...it lands beside you, on the map")
 while p.dialogue_box.visible:
     p.dialogue_box.advance()
-to_battle(p, "headbutt_walk.png")
+to_battle(p, "headbutt_before.png")
 b = g.current_state
 check(isinstance(b, WildBattleState) and getattr(b, "overworld", None) is not None, "...and the battle is on the map")
 if getattr(b, "overworld", None) is not None:
@@ -359,5 +354,53 @@ if getattr(b, "overworld", None) is not None:
     walk_back(p)
     check(p.mode == "MAP" and tuple(p.run.player) == spot_tree[0], "after it, back by the tree")
 story.battle_style = "TRADITIONAL"
+
+print("7) the map battle's look (Jordan 11-29, his GIF): HP banners up top, see-through boxes, the moves four in a row")
+from src.states.overworld import overworld_battle as _owb
+from src.ui import theme as _theme
+from src.ui.widgets import MoveButton as _MB, MoveInfoPanel as _MIP
+story.battle_style = "OVERWORLD"
+p = kanto(_try)
+ch = mk(6); ch.level = 50; ch.moves = ["FLAMETHROWER", "AIR-SLASH", "DRAGON-CLAW", "BLAST-BURN"]; ch.heal_full()
+story.player_team = [ch]
+b, w = battle_at(p, (x, y), (x + 3, y))
+for _ in range(400):
+    if b.phase == "MENU" and not b.dialogue_box.visible:
+        break
+    if b.dialogue_box.visible:
+        b.dialogue_box.is_finished = True
+        b.dialogue_box.advance()
+    b.update()
+seen = []
+_ban = _owb.OverworldView.banner
+_owb.OverworldView.banner = lambda self, screen, mon, hp, top, mine, row=0: (seen.append((mon.display_name, mine, row)), _ban(self, screen, mon, hp, top, mine, row))[1]
+b.draw()
+_owb.OverworldView.banner = _ban
+pygame.image.save(g.screen, _os.path.join(S, "map_attacks", "look_menu.png"))
+check(("CHARIZARD" in {str(n).upper() for n, m, r in seen if m}) and any(not m for n, m, r in seen), f"a banner for each side, yours at the left ({seen})")
+check(_theme.FLOAT is False, "the see-through boxes only while the battle draws (theme.FLOAT back off)")
+b.open_move_menu()
+cards = [e for e in b.move_buttons if isinstance(e, _owb.MapMoveCard)]
+check(len(cards) == 4 and len({c.rect.y for c in cards}) == 1 and cards[0].rect.x < cards[1].rect.x < cards[2].rect.x,
+      "FIGHT: four move cards in one row")
+check(any(isinstance(e, _owb.MapBackChip) for e in b.move_buttons) and not any(isinstance(e, _MIP) for e in g.ui_manager.elements),
+      "...a small BACK under them, no details box")
+b.draw()
+pygame.image.save(g.screen, _os.path.join(S, "map_attacks", "look_moves.png"))
+cards[0].callback()
+check(b.chosen_move == "FLAMETHROWER" and b.math_ui.visible, "a card picks its move: on to the math question")
+b.draw()
+pygame.image.save(g.screen, _os.path.join(S, "map_attacks", "look_math.png"))
+g.change_state(p)
+p._back_from_battle()
+story.battle_style = "TRADITIONAL"
+from src.states.battle import WildBattleState as _WBS
+cb = _WBS(g, mk(16), "KANTO_ROUTE_1")
+g.change_state(cb)
+cb.phase = "MENU"
+cb.open_move_menu()
+check(all(type(e) is _MB for e in cb.move_buttons if isinstance(e, _MB)) and any(isinstance(e, _MIP) for e in g.ui_manager.elements),
+      "the classic battle keeps its own FIGHT menu")
+g.change_state(p)
 
 print(f"##### {fails} failures")
