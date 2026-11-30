@@ -5,6 +5,8 @@
 #   bash dev/checks/run.sh region:unova                 a region's set: every suite its lane owns + its walk (no long ones)
 #   bash dev/checks/run.sh quick                        the quick set: short suites that open the whole game
 #   bash dev/checks/run.sh tag:battle                   every suite with a tag (dev/checks/suites.txt)
+#   bash dev/checks/run.sh patch:unova:CASTELIA_CITY    a patch: the region's playthrough from the save before that area to
+#                                                       just past it (the saves come from its full run; Checks 11-29)
 #   bash dev/checks/run.sh -v hoenn_maps                -v: the whole output, not just the failures
 #   bash dev/checks/run.sh list region:unova            print what a set holds, run nothing;  run.sh lint: suites.txt vs the files
 #   bash dev/checks/run.sh baseline region:unova        save each suite's checks made (its last 0-fail run) in baseline.tsv
@@ -33,7 +35,7 @@ done
 for t in "${names[@]}"; do
   why=$(_gone "$t") && { echo "== $t: taken out ($why)"; continue; }
   exists "$t" || { echo "== $t: no such suite (dev/checks/${t}_body.py)"; total=$((total + 1)); continue; }
-  mkdir -p "$RUN"; f=$RUN/check_${t/:/_}.py; L=$RUN/${t/:/_}.log
+  mkdir -p "$RUN"; f=$RUN/check_$(fname "$t").py; L=$RUN/$(fname "$t").log
   build "$t" "$f"
   s=$SECONDS
   if [ "${t#walk:}" != "$t" ]; then timeout 900 python "$f" $O > "$L" 2>&1; else timeout 1500 python "$f" $O > "$L" 2>&1; fi   # (scratch stays $O: the playthroughs keep their saves there)
@@ -45,7 +47,7 @@ for t in "${names[@]}"; do
   echo "== $t: $n fails ($((SECONDS - s)) s, $k checks)"
   cat "$RUN/note.txt" 2>/dev/null; base_warn "$t" "$k"
   if [ $VERBOSE = 1 ]; then grep -v '^Sync: ' "$L"; else grep -E 'FAIL |Traceback|(Syntax|Indentation)Error' -B3 -A3 "$L" | grep -vE '^--$|##### 0 fail' | head -40; fi
-  cp "$L" "$O/run_${t/:/_}.log"   # (the whole output, where it always was)
+  cp "$L" "$O/run_$(fname "$t").log"   # (the whole output, where it always was)
 done
 rm -rf "$RUN"
 echo "##### $total fails in all"
