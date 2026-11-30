@@ -234,12 +234,12 @@ def part_trip(game, here, tile, hop, goal, limit=40):
     in parts (11-29, past Twist Mountain: its floors are pockets, and two ways out of the middle floor's bottom pocket
     both go to Twist Mountain - one back to where you came in, one on round to the far side; place by place they look
     the same). Where the table has a place's one-way reach, from the way in you landed by (going back south, a ledge
-    drops you into a pocket whose only way out is back up). None: the landing can't be told, or no way."""
+    drops you into a pocket whose only way out is back up). None: the landing can't be told; inf: no way on from it."""
 
     def node(frm_area, t, n):
         """The states you can be in, in n, come in from frm_area by its way out at t."""
-        if not place_groups(game, n):
-            return [(n, None)]
+        if not place_groups(game, n) or place_from(game, n) is None:   # (an entry built before its one-way reach, 11-29: as one
+            return [(n, None)]                                           #  place - its old groups miss ledges; Sinnoh's Route 213)
         got = _landing(game, frm_area, t, n) if t else None
         if got is not None:
             return [(n, ("x", got[:3]) if place_from(game, n) else ("p", got[3]))]
@@ -266,7 +266,7 @@ def part_trip(game, here, tile, hop, goal, limit=40):
                 if s not in prev:
                     prev[s] = prev[cur] + 1
                     q.append(s)
-    return None
+    return float("inf")   # (no way on from that landing: a dead end, told apart from None - can't be told)
 
 
 def map_parts(game, area_key):
