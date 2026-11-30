@@ -3219,7 +3219,7 @@ class WalkTownState(TownWalkUps, CityState):
             if room is None and came.startswith("OUT:"):
                 x, y = (int(v) for v in came[4:].split(","))
                 return (x, y + 1) if free(None, (x, y + 1)) else (x, y - 1) if free(None, (x, y - 1)) else None
-            mats = sorted(t for t, target in part["exits"].items() if target == came)
+            mats = [t for t, target in part["exits"].items() if target == came]   # (in the map's own order, as _go takes the middle one: sorted, Castelia's Unity Pier ring of steps landed you north of it - you come out east; 11-29)
             if not mats:
                 return None
             t = mats[len(mats) // 2]

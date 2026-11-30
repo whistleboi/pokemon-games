@@ -5,7 +5,7 @@
 # marker plans, people and Strength boulders don't count), once, here; the game only reads assets/journal_parts.json.
 #   cat dev/checks/harness_head.py dev/builders/journal_parts_body.py > dev/checks/out/jparts.py
 #   python dev/checks/out/jparts.py dev/checks/out [AREA ...]       (no areas: every walked place; rerun when maps change)
-import json, itertools, time
+import json, itertools, time, copy
 from src.states.overworld.dungeon import DungeonState
 from src.states.overworld.walk_town import custom
 from src.world import guide, hms
@@ -25,7 +25,9 @@ base_flags, base_inv = dict(story.story_flags), dict(story.inventory)
 saved = {k: getattr(g, k, None) for k in ("arrive_edge", "arrive_floor", "walk_town_pos", "walk_town_room")}
 
 
-def groups(area, kit):
+def groups(area, kit, open_bars=False):
+    """open_bars: every story bar on the place's floors taken away (its gates, doors and people that stand aside later), so
+    what stays in parts is split by its own walls (11-29: Twist Mountain's floors, split the same with every HM and none)."""
     story.story_flags.clear(); story.story_flags.update(base_flags)
     story.inventory.clear(); story.inventory.update(base_inv)
     for h in kit:
@@ -35,6 +37,12 @@ def groups(area, kit):
     story.current_area_key = area
     st = DungeonState(g)
     run = st.run
+    if open_bars:
+        art = copy.deepcopy(run.recipe.get("art") or {})
+        for plan in (art.get("floors") or [art]):
+            if isinstance(plan, dict):
+                plan["barred"] = []
+        run.recipe = dict(run.recipe, art=art)
     outs = {}
     for i in range(run.n_floors):
         for (x, y), t in run.made(i).exits.items():
@@ -64,7 +72,14 @@ for area in areas:
         continue
     rel = [h for h in HMS if every != none and groups(area, [x for x in HMS if x != h])[1] != every]
     if not rel:   # (a place split the same with every HM and none: a story gate the new game sees shut - Route 23's badge
-        continue  #  checks - or a door inside: left whole, so the planner never avoids a way the story opens; 11-24)
+        #           checks - or a door inside: left whole, so the planner never avoids a way the story opens; 11-24.
+        #           Unless it stays split with every bar open too: then its own walls split it, and that goes in the table
+        #           with no HMs - past Twist Mountain's floors, whose bottom pocket can't reach the north side; 11-29)
+        _, walls = groups(area, HMS, open_bars=True)
+        if len(walls) > 1:   # (with the bars open: coarser than with them, so it never shuts a way the story opens)
+            out[area] = {"hms": [], "sets": {"": [sorted([*n, outs[n]] for n in gr) for gr in sorted(walls, key=lambda s: sorted(s))]}}
+            print(f"   {area}: {len(outs)} ways out, in parts by its walls (no HM changes it)")
+        continue
     sets = {}
     for n in range(len(rel) + 1):
         for kit in itertools.combinations(rel, n):
