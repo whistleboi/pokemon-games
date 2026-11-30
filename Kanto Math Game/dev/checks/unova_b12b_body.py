@@ -36,7 +36,7 @@ check(r8["rooms"]["gate"]["exits"].get(">") == "TUBELINE_BRIDGE" and set(r8["exi
       "Route 8: its gate to the bridge; Icirrus, the Moor")
 check(set(moor["exits"].values()) == {"UNOVA_ROUTE_8"}, "the Moor of Icirrus: back to Route 8")
 check(r8["edge_to"].get("16,31") == [50, 33] and ic["edge_to"].get("50,32") == [16, 30], "Route 8's south road and Icirrus meet tile for tile")
-check({"DRAGONSPIRAL_TOWER", "UNOVA_ROUTE_8", "TWIST_MOUNTAIN"} <= set(ic["exits"].values())
+check({"DRAGONSPIRAL_TOWER", "UNOVA_ROUTE_8", "TWIST_MOUNTAIN_NORTH"} <= set(ic["exits"].values())   # (13b: its north level, 202)
       and {"gym", "center", "aha", "fan_club"} <= set(ic["rooms"]), "Icirrus: the tower, Route 8, Twist Mountain; the old Gym, Center, Aha's, the Fan Club")
 check({"grounds", "f1", "f2", "f3", "f4", "f5", "f6", "top"} <= set(dt["rooms"]), "Dragonspiral Tower: the grounds and seven floors")
 for k in ("UNOVA_ROUTE_8", "MOOR_OF_ICIRRUS"):
