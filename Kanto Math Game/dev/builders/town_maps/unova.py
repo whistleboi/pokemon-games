@@ -3171,7 +3171,8 @@ NIMBASA_PARK = nimbasa_room(64, {
              "flag": "b2_nimbasa_gym_out", "approach": True,
              "lines": ["Oh, are you a challenger? I'm sorry, the Gym Leader is out right now...",
                        "She should be in the roller coaster building by the park's entrance."]},
-            {"who": "Gym guide outside", "trigger": {"zone": [70, 10, 72, 11]}, "condition": ["not:b2_elesa_coaster"], "every": True,
+            {"who": "Gym guide outside", "trigger": {"zone": [70, 11, 72, 11]}, "condition": ["not:b2_elesa_coaster"], "every": True,   # (row 11
+             #  only: the door (71, 10) is reached only past the guide at (71, 11) - Kanto's push-trap scan, 11-29)
              "lines": ["The Gym Leader is out right now. Try the roller coaster building!"], "push": [0, 1]}])
 NIMBASA_PARK["rooms_note"] = "the park is a separate map (zone 64), as Castelia's streets"
 
