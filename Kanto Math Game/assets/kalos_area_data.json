@@ -544,8 +544,7 @@
           "action": "SHOP"
         }
       ],
-      "next_area": "LUMIOSE_CITY",
-        "on_enter_event": {"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [36, 135, 359, 334, 655], "team_choice": {"650": [36, 135, 359, 334, 655], "653": [36, 136, 359, 334, 658], "656": [36, 134, 359, 334, 652]}, "levels": [66, 68, 68, 68, 68], "is_boss_battle": true, "rewards": {"balls": 8}, "by_character": {"calem": {"team": [678, 36, 135, 359, 334, 655], "team_choice": {"650": [678, 36, 135, 359, 334, 655], "653": [678, 36, 136, 359, 334, 658], "656": [678, 36, 134, 359, 334, 652]}, "levels": [66, 68, 68, 68, 68, 70]}}, "dialogue": {"intro": ["{rival_name}: Champion! I've been waiting for you here. One more battle, for real this time!"], "player_won": ["{rival_name}: You really are the Champion."], "player_lost": ["{rival_name}: Keep at it, {player_name}."]}}, "condition": "beat_kalos_champion", "flag_check": "defeated_rival_kiloude"}
+      "next_area": "LUMIOSE_CITY"
     },
     "KALOS_ROUTE_20": {
       "area_type": "wild_route",
@@ -806,6 +805,9 @@
       ],
       "next_area": "KALOS_ROUTE_14"
     },
+    "UNKNOWN_DUNGEON": {"area_type": "dungeon", "route_name": "Unknown Dungeon", "region": "KALOS", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "area_boss": {"id": 150, "name": "Mewtwo", "level": 70, "victory_flag": "xy_mewtwo"}, "route_menu": [{"text": "MEWTWO", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Leave", "action": "EXIT", "target_area": "POKEMON_VILLAGE", "condition": "can_exit", "color": "RED"}]},
+    "TERMINUS_DEPTHS": {"area_type": "dungeon", "route_name": "Terminus Cave (depths)", "region": "KALOS", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "area_boss": {"id": 718, "name": "Zygarde", "level": 70, "victory_flag": "xy_zygarde"}, "route_menu": [{"text": "ZYGARDE", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Leave", "action": "EXIT", "target_area": "TERMINUS_CAVE", "condition": "can_exit", "color": "RED"}]},
+    "XEROSIC_HIDEOUT": {"area_type": "town", "route_name": "Lysandre Cafe (hidden floor)", "region": "KALOS", "has_gym": false, "trainer_pool": [{"name": "Scientist Justus", "class": "SCIENTIST", "sprite": "scientist.png", "team": [89], "levels": [62], "rewards": {"balls": 3}}, {"name": "Scientist Ernst", "class": "SCIENTIST", "sprite": "scientist.png", "team": [110, 695], "levels": [61, 59], "rewards": {"balls": 3}}, {"name": "Lumiose Gang Member Eris", "class": "LUMIOSE_GANG", "sprite": "biker.png", "team": [675, 626], "levels": [60, 60], "rewards": {"balls": 3}}, {"name": "Lumiose Gang Member Sedna", "class": "LUMIOSE_GANG", "sprite": "biker.png", "team": [630], "levels": [62], "rewards": {"balls": 3}}], "travel_options": [{"text": "Lysandre Labs", "target_area": "LYSANDRE_LABS"}]},
     "DENDEMILLE_GATE_WEST": {"area_type": "town", "route_name": "Dendemille Gate (Route 15)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Route 15", "target_area": "KALOS_ROUTE_15"}, {"text": "Dendemille Town", "target_area": "DENDEMILLE_TOWN"}]},
     "DENDEMILLE_GATE_EAST": {"area_type": "town", "route_name": "Dendemille Gate (Route 17)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Dendemille Town", "target_area": "DENDEMILLE_TOWN"}, {"text": "Route 17", "target_area": "KALOS_ROUTE_17"}]},
     "ANISTAR_GATE_WEST": {"area_type": "town", "route_name": "Anistar Gate (Route 17)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Route 17", "target_area": "KALOS_ROUTE_17"}, {"text": "Anistar City", "target_area": "ANISTAR_CITY"}]},

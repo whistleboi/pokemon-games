@@ -2286527,7 +2286527,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................jcccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccD...................jcccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................ccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................jcc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cc",
@@ -2287876,6 +2287876,316 @@
       }
      ]
     ]
+   },
+   "back_alley": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "c..........N.......c",
+     "c..........N.......c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc....N.ccccccc",
+     "ccccccc......ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccN..ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc..Nccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccN..ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc..Nccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccvvvccccccc"
+    ],
+    "exits": {
+     "v": "OUT:134,11"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K152.png",
+      "at": [
+       10,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Suspicious Lady",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_sting_2",
+       "not:xy_looker_sting_3"
+      ],
+      "event": {
+       "lines": [
+        "???: My, my. A battle, darling?"
+       ],
+       "flag": "xy_looker_sting_3",
+       "battle": {
+        "name": "Suspicious Lady",
+        "class": "PKMN_TRAINER",
+        "sprite": "beauty.png",
+        "team": [
+         53
+        ],
+        "levels": [
+         60
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "???: ...Essentia! (The suit's wearer leaps up - Mimi runs to her. Looker steps in, and she strikes him down and flees.)"
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_beauty_t.png"
+     },
+     {
+      "text": "Emma",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Emma: ...This is our home. Mine and Mimi's."
+       ]
+      },
+      "condition": [
+       "xy_looker_2"
+      ],
+      "_look": "sheet:kx_emma.png"
+     },
+     {
+      "text": "Looker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Looker: Mimi is hiding in one of North Boulevard's alleys, assistant!"
+       ]
+      },
+      "condition": [
+       "xy_looker_3",
+       "not:xy_looker_mimi"
+      ],
+      "_look": "sheet:pt_icpo.png"
+     },
+     {
+      "text": "Schoolboy Macon",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_2",
+       "not:xy_looker_kid_3"
+      ],
+      "event": {
+       "lines": [
+        "Schoolboy Macon: This is our secret base! No grown-ups' helpers allowed!"
+       ],
+       "flag": "xy_looker_kid_3",
+       "battle": {
+        "name": "Schoolboy Macon",
+        "class": "SCHOOL_KID",
+        "sprite": "school_kid_m.png",
+        "team": [
+         442
+        ],
+        "levels": [
+         56
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Schoolboy Macon: Aww... go on, then."
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_school_boy_t.png"
+     },
+     {
+      "text": "Schoolgirl Callie",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_2",
+       "not:xy_looker_kid_4"
+      ],
+      "event": {
+       "lines": [
+        "Schoolgirl Callie: This is our secret base! No grown-ups' helpers allowed!"
+       ],
+       "flag": "xy_looker_kid_4",
+       "battle": {
+        "name": "Schoolgirl Callie",
+        "class": "SCHOOL_KID",
+        "sprite": "school_kid_f.png",
+        "team": [
+         78,
+         99,
+         542
+        ],
+        "levels": [
+         53,
+         53,
+         53
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Schoolgirl Callie: Aww... go on, then."
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_school_girl_t.png"
+     },
+     {
+      "text": "Preschooler Lily",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_2",
+       "not:xy_looker_kid_1"
+      ],
+      "event": {
+       "lines": [
+        "Preschooler Lily: This is our secret base! No grown-ups' helpers allowed!"
+       ],
+       "flag": "xy_looker_kid_1",
+       "battle": {
+        "name": "Preschooler Lily",
+        "class": "PRESCHOOLER",
+        "sprite": "preschooler_f.png",
+        "team": [
+         174
+        ],
+        "levels": [
+         55
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Preschooler Lily: Aww... go on, then."
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_preschooler_f.png"
+     },
+     {
+      "text": "Preschooler Natalie",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_2",
+       "not:xy_looker_kid_0"
+      ],
+      "event": {
+       "lines": [
+        "Preschooler Natalie: This is our secret base! No grown-ups' helpers allowed!"
+       ],
+       "flag": "xy_looker_kid_0",
+       "battle": {
+        "name": "Preschooler Natalie",
+        "class": "PRESCHOOLER",
+        "sprite": "preschooler_f.png",
+        "team": [
+         220,
+         438
+        ],
+        "levels": [
+         53,
+         53
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Preschooler Natalie: Aww... go on, then."
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_preschooler_f.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        10,
+        1,
+        18,
+        8
+       ]
+      },
+      "condition": [
+       "xy_looker_kid_0",
+       "xy_looker_kid_1",
+       "xy_looker_kid_4",
+       "xy_looker_kid_3",
+       "not:xy_looker_3"
+      ],
+      "flag": "xy_looker_3",
+      "cast": [
+       {
+        "person": "Emma",
+        "lines": [
+         "Looker: Well done, assistant! ...And who is this? A girl living here, with an Espurr?",
+         "Emma: I'm Emma. This is Mimi. We live here.",
+         "Looker: Then live at the Bureau, as my assistant! ...Ah, Mimi is afraid of grown-ups. She has run off!",
+         "Emma: If it makes Mimi upset, I can't. Sorry.",
+         "Looker: Assistant - befriend Mimi! She is hiding in one of North Boulevard's alleys."
+        ]
+       }
+      ]
+     }
+    ]
    }
   },
   "inside": {
@@ -2287884,7 +2288194,8 @@
    "103,59": "transport",
    "95,41": "cafe_introversion",
    "23,69": "pr_studio",
-   "125,23": "le_nah"
+   "125,23": "le_nah",
+   "134,10": "back_alley"
   },
   "edge_to": {
    "0,42": [
@@ -2304973,7 +2305284,7 @@
    "ccooooooooo....ooooooooooooooooooooooocoooooooooooo...ccccccccccccc...oooooooooooooooooooooooooooooooocc",
    "ccoooooo........ooooooooooooooooooooooooooooooooooo...ccccccccccccc...ooooooocoooooooooooooooooooooooocc",
    "ccoooooo........oooooooooooooooooooocoooooooooooooo...ccccccccccccc...oooooooooooooooooooooooooooooooocc",
-   "ccoooooo........ooooooooooooooooooooooooooooooooooo...ccccccccccccc...oooooooooooooooooooooooooooooooocc",
+   "ccoooooo........ooooooooooooooooooooooooooooooooooo...ccccccncccccc...oooooooooooooooooooooooooooooooocc",
    "ccoooooo........oooooooooooooooooooooccoooooooooooo...................oooooooooccooooooooooooooooooooocc",
    "ccoooooo........oooooooooooooooooooooccoooooooooooo...................oooooooooccooooooooooooooooooooocc",
    "ccoooooo........ooooooooooooooooooooooooooooooooooo...................oooooooooooooooooooooooooooooooocc",
@@ -2305109,7 +2305420,8 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccvvvvvcc"
   ],
   "exits": {
-   "v": "KALOS_ROUTE_12"
+   "v": "KALOS_ROUTE_12",
+   "n": "SEA_SPIRITS_DEN"
   },
   "roofs": {
    "_picture": {
@@ -2308693,7 +2309005,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc...N...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc.....................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.....................................Dccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccED................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2308739,7 +2309051,7 @@
    "ccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.......................Dcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc....................N..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2309584,12 +2309896,248 @@
       "_look": "sheet:kx_man_2.png"
      }
     ]
+   },
+   "alley_1": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "c..................c",
+     "c..........N.......c",
+     "c..................c",
+     "cN.................c",
+     "c.........N........c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccvvvccccccc"
+    ],
+    "exits": {
+     "v": "OUT:38,96"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K153.png",
+      "at": [
+       10,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Emma",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Emma: Mimi..."
+       ]
+      },
+      "condition": [
+       "xy_looker_3",
+       "not:xy_looker_mimi"
+      ],
+      "_look": "sheet:kx_emma.png"
+     },
+     {
+      "text": "Mimi",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_3",
+       "not:xy_looker_mimi"
+      ],
+      "event": {
+       "lines": [
+        "(Mimi looks at you warily. You... dance!)",
+        "Mimi: Myaow! (Mimi's eyes sparkle. It dances along!)",
+        "Emma: Mimi! ...You made friends with her. Then I'll be Looker's assistant - and Mimi and I will live at the Bureau!"
+       ],
+       "flag": "xy_looker_mimi",
+       "also_flags": [
+        "xy_looker_4"
+       ]
+      },
+      "_look": "mon:677"
+     },
+     {
+      "text": "Suspicious Child",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_sting_1",
+       "not:xy_looker_sting_2"
+      ],
+      "event": {
+       "lines": [
+        "???: Wanna battle with me?"
+       ],
+       "flag": "xy_looker_sting_2",
+       "battle": {
+        "name": "Suspicious Child",
+        "class": "PKMN_TRAINER",
+        "sprite": "lass.png",
+        "team": [
+         547,
+         303,
+         210
+        ],
+        "levels": [
+         57,
+         57,
+         57
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "???: (The disguise falls away - a suit! It runs for South Boulevard.)"
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_fairy_tale_girl.png"
+     }
+    ]
+   },
+   "alley_2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "c.........N........c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccvvvccccccc"
+    ],
+    "exits": {
+     "v": "OUT:85,50"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K154.png",
+      "at": [
+       10,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Suspicious Woman",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_6",
+       "not:xy_looker_sting_1"
+      ],
+      "event": {
+       "lines": [
+        "???: You look strong. Battle me."
+       ],
+       "flag": "xy_looker_sting_1",
+       "battle": {
+        "name": "Suspicious Woman",
+        "class": "PKMN_TRAINER",
+        "sprite": "beauty.png",
+        "team": [
+         593,
+         637
+        ],
+        "levels": [
+         58,
+         60
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "???: (She sheds a disguise - a robotic suit - and lunges for your Poke Balls! Looker leaps out; she flees.)"
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_veteran_f.png"
+     }
+    ]
    }
   },
   "inside": {
    "76,31": "office2",
    "45,51": "office1",
-   "53,73": "cafe_triste"
+   "53,73": "cafe_triste",
+   "38,94": "alley_1",
+   "85,48": "alley_2"
   },
   "edge_to": {
    "186,28": [
@@ -2309869,7 +2310417,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccD....................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
@@ -2310269,7 +2310817,7 @@
      "c..........................................................cccc",
      "c.............cccc...........ccccc...........cccc...cccc...cccc",
      "c......ccccc...................c...........................cccc",
-     "cc......gccc...........ccc...N.c.N...ccc.....................cc",
+     "cc......gccc...........ccc...NNc.N...ccc.....................cc",
      "cc......cccc.....N.....ccc...........ccc.............N.......Nc",
      "cc......ccccccc...ccc..ccc.....N.....ccc..ccc....ccc.........cc",
      "cccccccccccccccccccccccccc...N.......cccccccccccccccccccccccccc",
@@ -2310340,6 +2310888,25 @@
        ]
       },
       "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "xy_looker_1",
+       "not:xy_looker_ticket_3"
+      ],
+      "event": {
+       "lines": [
+        "You found a Looker Ticket! (among the art)"
+       ],
+       "gift_item": {
+        "LOOKER_TICKET": 1
+       },
+       "flag": "xy_looker_ticket_3"
+      }
      },
      {
       "text": "Receptionist (entrance)",
@@ -2310632,15 +2311199,15 @@
      "c.c.....................c.......c.......c.......c.......c...Nc",
      "c.c..........................................................c",
      "c............................................................c",
-     "c............................................................c",
+     "c..............................N.............................c",
      "c.............cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.......ccc...cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "c.............cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "c........N....cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.c.......N...cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.c...........cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c...ccc.....N.c.......................................N......c",
      "c............................................................c",
-     "c............................................................c",
+     "c.........................N...N...N..........................c",
      "c.......................c.......c.......c.......c.......c....c",
      "c....................................................N......Nc",
      "c.c........................NN...................N.........N..c",
@@ -2310712,6 +2311279,45 @@
       "_look": "sheet:kx_backpacker.png"
      },
      {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "xy_looker_1",
+       "not:xy_looker_ticket_4"
+      ],
+      "event": {
+       "lines": [
+        "You found a Looker Ticket! (in the station)"
+       ],
+       "gift_item": {
+        "LOOKER_TICKET": 1
+       },
+       "flag": "xy_looker_ticket_4"
+      }
+     },
+     {
+      "text": "TMV pass scanner",
+      "action": "EVENT",
+      "condition": [
+       "world:kalos_story:item:TMV_PASS"
+      ],
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "world": "kalos_story",
+       "cab": [
+        [
+         "Kiloude City (TMV)",
+         "KILOUDE_CITY",
+         5,
+         42
+        ]
+       ],
+       "free": true
+      }
+     },
+     {
       "text": "Ace Trainer",
       "action": "EVENT",
       "event": {
@@ -2310726,9 +2311332,16 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "So, {player_name}, how was your parade?",
-        "I called you here to hand you a pass to Kiloude City, down in southern Kalos, a perfect spot to hone your skills.",
-        "Scan it at the orange machine over there to ride the TMV high-speed rail. Have a wonderful trip!"
+        "Sycamore: So, {player_name}, how was your parade?",
+        "Sycamore: I called you here to hand you a pass to Kiloude City, down in southern Kalos - a perfect place to hone your skills.",
+        "Sycamore: Scan it at the orange machine to ride the TMV high-speed rail. Have a wonderful trip!"
+       ],
+       "gift_item": {
+        "TMV_PASS": 1
+       },
+       "flag": "xy_tmv_pass",
+       "done": [
+        "Sycamore: Kiloude City awaits! Have a wonderful trip!"
        ]
       },
       "condition": [
@@ -2310745,6 +2311358,123 @@
        ]
       },
       "_look": "sheet:kx_punk_f.png"
+     },
+     {
+      "text": "Gang Member Eris",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_5",
+       "not:xy_looker_gang_1"
+      ],
+      "event": {
+       "lines": [
+        "Gang Member Eris: Emma ditched us for that detective! Beat us, and you get the tourist's Pokemon back."
+       ],
+       "flag": "xy_looker_gang_1",
+       "battle": {
+        "name": "Lumiose Gang Member Eris",
+        "class": "LUMIOSE_GANG",
+        "sprite": "biker.png",
+        "team": [
+         675,
+         626
+        ],
+        "levels": [
+         56,
+         56
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Gang Member Eris: ...Fine. Emma's right - we'll give 'em back, and go straight."
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_punk_f.png"
+     },
+     {
+      "text": "Gang Member Sedna",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_5",
+       "xy_looker_gang_1",
+       "not:xy_looker_gang_2"
+      ],
+      "event": {
+       "lines": [
+        "Gang Member Sedna: Emma ditched us for that detective! Beat us, and you get the tourist's Pokemon back."
+       ],
+       "flag": "xy_looker_gang_2",
+       "battle": {
+        "name": "Lumiose Gang Member Sedna",
+        "class": "LUMIOSE_GANG",
+        "sprite": "biker.png",
+        "team": [
+         630
+        ],
+        "levels": [
+         58
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Gang Member Sedna: ...Fine. Emma's right - we'll give 'em back, and go straight."
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_punk_f.png"
+     },
+     {
+      "text": "Gang Member Nix",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_5",
+       "xy_looker_gang_2",
+       "not:xy_looker_gang_3"
+      ],
+      "event": {
+       "lines": [
+        "Gang Member Nix: Emma ditched us for that detective! Beat us, and you get the tourist's Pokemon back."
+       ],
+       "flag": "xy_looker_gang_3",
+       "battle": {
+        "name": "Lumiose Gang Member Nix",
+        "class": "LUMIOSE_GANG",
+        "sprite": "biker.png",
+        "team": [
+         621,
+         553
+        ],
+        "levels": [
+         56,
+         56
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Gang Member Nix: ...Fine. Emma's right - we'll give 'em back, and go straight."
+         ]
+        }
+       },
+       "done": [
+        "..."
+       ]
+      },
+      "_look": "sheet:kx_punk_m.png"
      },
      {
       "text": "Traveler by the gate",
@@ -2311245,7 +2311975,7 @@
      "cc.......c.Nc",
      "cc.N........c",
      "cc......Nc.cc",
-     "c..........cc",
+     "c.....N....cc",
      "c...N....c.cc",
      "c...........c",
      "c...c......Nc",
@@ -2311316,6 +2312046,25 @@
        ]
       },
       "_look": "sheet:kx_waitress.png"
+     },
+     {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "xy_looker_1",
+       "not:xy_looker_ticket_2"
+      ],
+      "event": {
+       "lines": [
+        "You found a Looker Ticket! (in the cafe where people rest)"
+       ],
+       "gift_item": {
+        "LOOKER_TICKET": 1
+       },
+       "flag": "xy_looker_ticket_2"
+      }
      },
      {
       "text": "Film buff",
@@ -2311637,7 +2312386,7 @@
      "ccc...cc.....ccN......cc.....cc...ccc",
      "cccc.....................N.......cccc",
      "c...................................c",
-     "c.........N.........................c",
+     "c.........N.......N.................c",
      "c...c...c..c...c.....c...c..c...c...c",
      "c...c...c..c...c.....c...c..c...c...c",
      "c...c...c..c...c.....c...c..c...c...c",
@@ -2311785,6 +2312534,25 @@
        ]
       },
       "_look": "sheet:kx_punk_f.png"
+     },
+     {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "xy_looker_1",
+       "not:xy_looker_ticket_5"
+      ],
+      "event": {
+       "lines": [
+        "You found a Looker Ticket! (in the hotel lobby)"
+       ],
+       "gift_item": {
+        "LOOKER_TICKET": 1
+       },
+       "flag": "xy_looker_ticket_5"
+      }
      },
      {
       "text": "Beauty",
@@ -2312461,7 +2313229,7 @@
      "c.......N.......ccccc.........N.....cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c...ccc.........ccccc.........ccc..Ncccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c......c..c.....ccccc.....c..c......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
-     "c...cc.c..cc..ccccccccc..cc..c.cc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+     "c...cc.c.Ncc..ccccccccc..cc..c.cc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c...cc.c..c...ccccccccc...c..c.cc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.........cc..ccccccccc..cc.........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c....N....c.....ccccc.....c.........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
@@ -2312594,6 +2313362,51 @@
        ]
       },
       "_look": "sheet:kx_waitress.png"
+     },
+     {
+      "text": "Malva",
+      "action": "EVENT",
+      "condition": [
+       "xy_looker_chalmers",
+       "not:xy_looker_malva"
+      ],
+      "event": {
+       "lines": [
+        "Malva: So you're the Champion. Before I tell you why you're here - battle me."
+       ],
+       "flag": "xy_looker_malva",
+       "battle": {
+        "name": "Malva",
+        "class": "ELITE_FOUR",
+        "sprite": "malva.png",
+        "team": [
+         668
+        ],
+        "levels": [
+         63
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Malva: Essentia really is Emma. Xerosic made the suit."
+         ]
+        },
+        "movesets": {
+         "668": [
+          "HYPER-VOICE",
+          "FLAMETHROWER",
+          "WILD-CHARGE",
+          "NOBLE-ROAR"
+         ]
+        }
+       },
+       "done": [
+        "Malva: Make Xerosic disappear - for Team Flare's name, and for Emma. He's under Lysandre Cafe. Prepare well, or face death."
+       ]
+      },
+      "_look": "sheet:kx_malva.png"
      },
      {
       "text": "Special guest",
@@ -2312757,6 +2313570,80 @@
       "_look": "sheet:kx_beauty.png"
      }
     ]
+   },
+   "alley_3": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "c..................c",
+     "c..........N.......c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "c..................c",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "ccccccc......ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccccvvvccccccc"
+    ],
+    "exits": {
+     "v": "OUT:58,132"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K155.png",
+      "at": [
+       10,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Black Belt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Black Belt: My Poke Balls - stolen, just now! The thief ran off toward South Boulevard!"
+       ]
+      },
+      "condition": [
+       "xy_looker_sting_2",
+       "not:xy_looker_sting_3"
+      ],
+      "_look": "sheet:kx_blackbelt.png"
+     }
+    ]
    }
   },
   "inside": {
@@ -2312768,7 +2313655,8 @@
    "51,71": "cafe_ultimo",
    "33,16": "hotel",
    "9,24": "center",
-   "4,2": "museum"
+   "4,2": "museum",
+   "58,130": "alley_3"
   },
   "edge_to": {
    "2,2": [
@@ -2313979,18 +2314867,18 @@
     "theme": "room",
     "art": [
      "ccccccccccccc",
-     "cccc.N....ccc",
-     "c.....c...ccc",
-     "c.........Ncc",
+     "cccc......ccc",
+     "c....!c...ccc",
+     "c.....!....cc",
      "c..........cc",
      "c.....N....cc",
      "c...........c",
      "ccccc.NN....c",
      "cccc...N.c..c",
      "c....N...cc.c",
-     "c......N.c..c",
-     "c.c.cNN.....c",
-     "c...c.....N.c",
+     "c........c..c",
+     "c.c.c.......c",
+     "c...c.......c",
      "cccccvvvccccc",
      "ccccccccccccc"
     ],
@@ -2314012,137 +2314900,288 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Lumiose Gang boss",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Oi, {player_name}! How're you doing?",
-        "Mr. Looker helped us a lot, so the Lumiose Gang is helping out here to repay him."
-       ]
+     [
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "condition": [
+        "beat_kalos_champion",
+        "not:xy_looker_1"
+       ],
+       "event": {
+        "lines": [
+         "Looker: Ah, the new Champion - the hero who stopped Team Flare! I am a detective. My name is... Looker.",
+         "Looker: Become my assistant! But a rookie must prove themself: five Looker Tickets are hidden around Lumiose.",
+         "Looker: My notebook on the desk has hints. A sparkle marks each one: Prism Tower, a cafe, the museum, the station, the hotel."
+        ],
+        "flag": "xy_looker_1"
+       },
+       "_look": "sheet:pt_icpo.png"
       },
-      "condition": [
-       "beat_kalos_champion"
-      ],
-      "_look": "sheet:kx_punk_m.png"
-     },
-     {
-      "text": "Lumiose Gang cook",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hi! People say I'm the cute one in the gang!",
-        "I'm a great cook, so I keep everyone fed!"
-       ]
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Looker: Five Looker Tickets, assistant: Prism Tower, a cafe, the museum, the station, the hotel. A sparkle marks each."
+        ]
+       },
+       "condition": [
+        "xy_looker_1",
+        {
+         "any": [
+          "not:xy_looker_ticket_1",
+          "not:xy_looker_ticket_2",
+          "not:xy_looker_ticket_3",
+          "not:xy_looker_ticket_4",
+          "not:xy_looker_ticket_5"
+         ]
+        }
+       ],
+       "_look": "sheet:pt_icpo.png"
       },
-      "condition": [
-       "beat_kalos_champion"
-      ],
-      "_look": "sheet:kx_punk_f.png"
-     },
-     {
-      "text": "Neighbor",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "This shop sat empty for ages, but someone finally signed a lease.",
-        "I bet the new tenant will be moving in any day."
-       ]
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_ticket_1",
+        "xy_looker_ticket_2",
+        "xy_looker_ticket_3",
+        "xy_looker_ticket_4",
+        "xy_looker_ticket_5",
+        "not:xy_looker_2"
+       ],
+       "event": {
+        "lines": [
+         "Looker: All five Looker Tickets! Splendid work, assistant!",
+         "Looker: Your next case: children playing in the back alley off South Boulevard, by Restaurant Le Nah, instead of studying.",
+         "Looker: Their parents are worried. Investigate!"
+        ],
+        "flag": "xy_looker_2"
+       },
+       "_look": "sheet:pt_icpo.png"
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Looker: The back alley off South Boulevard, by Restaurant Le Nah. Investigate!"
+        ]
+       },
+       "condition": [
+        "xy_looker_2",
+        "not:xy_looker_3"
+       ],
+       "_look": "sheet:pt_icpo.png"
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_4",
+        "not:xy_looker_5"
+       ],
+       "event": {
+        "lines": [
+         "(A woman comes in, speaking a language Looker can't follow. He dashes off to make her some tea.)",
+         "(Mimi's psychic power lets you hear Emma's and the woman's thoughts: her Pokemon were stolen in Lumiose Station.)",
+         "Emma: It must be the Lumiose Gang... Looker's run off after them - and he has no Pokemon of his own! Please help him!"
+        ],
+        "flag": "xy_looker_5"
+       },
+       "_look": "sheet:pt_icpo.png"
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_gang_3",
+        "not:xy_looker_6"
+       ],
+       "event": {
+        "lines": [
+         "Looker: Emma keeps running off on her own... I am worried.",
+         "(Your Holo Caster chimes: someone broke into the Lumiose Museum and defaced a painting. And Poke Balls are being stolen in the alleys - after a battle.)",
+         "Looker: A sting! You battle the thief in an alley; I hide, and seize them when they try to steal. North Boulevard's alleys, both, then South Boulevard's."
+        ],
+        "flag": "xy_looker_6"
+       },
+       "_look": "sheet:pt_icpo.png"
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_sting_3",
+        "not:xy_looker_7"
+       ],
+       "event": {
+        "lines": [
+         "Looker: The thief, Essentia... it IS Emma, in a suit. Mimi knew her. And she hurt me protecting Mimi.",
+         "Looker: Take the day off, assistant. I am going to the hospital... (He isn't. He means to seek help from an unpleasant source.)",
+         "(Later, Emma calls you back. Looker's gone, and a butler has come to the Bureau.)"
+        ],
+        "flag": "xy_looker_7"
+       },
+       "_look": "sheet:pt_icpo.png"
       }
-     },
+     ],
      {
-      "text": "Emma",
+      "text": "Essentia",
       "action": "EVENT",
-      "event": {
-       "lines": [
-        "Oh, {player_name}! I just wrapped up a job.",
-        "With the Expansion Suit and the Pokemon Xerosic gave me, I can handle any request. Want to battle?",
-        "That was fun! Looker and the others were right - you really are the Champion!"
-       ]
-      },
       "condition": [
-       "beat_kalos_champion"
-      ]
-     },
-     {
-      "text": "Visitor",
-      "action": "EVENT",
+       "xy_looker_8",
+       "not:xy_essentia_rematch"
+      ],
       "event": {
        "lines": [
-        "Heard there's a new office opening here. Wonder what kind of work they do."
+        "Emma: Oh, {player_name}! I just finished a job. With the suit and Xerosic's Pokemon, I can handle any request!",
+        "Emma: How about a battle? Here I come!"
+       ],
+       "flag": "xy_essentia_rematch",
+       "battle": {
+        "name": "Essentia",
+        "class": "PKMN_TRAINER",
+        "sprite": "scientist.png",
+        "team": [
+         169,
+         687
+        ],
+        "levels": [
+         73,
+         75
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Emma: Hehehe... That was great! You really are a Champion!"
+         ]
+        }
+       },
+       "done": [
+        "Emma: Hehehe... I'll beat you next time!"
        ]
       },
-      "_look": "sheet:kx_tourist_m.png"
+      "_look": "sheet:kx_essentia.png"
      },
      {
-      "text": "Espurr",
+      "text": "Butler",
       "action": "EVENT",
+      "condition": [
+       "xy_looker_7",
+       "not:xy_looker_chalmers"
+      ],
       "event": {
        "lines": [
-        "Mew-mew?"
+        "Chalmers: I have a request for you - but first, allow me to verify your strength."
+       ],
+       "flag": "xy_looker_chalmers",
+       "battle": {
+        "name": "Butler Chalmers",
+        "class": "BUTLER",
+        "sprite": "gentleman.png",
+        "team": [
+         628
+        ],
+        "levels": [
+         62
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Chalmers: Formerly of Team Flare. My mistress awaits you in Hotel Richissime's Royal Suite. Go at once."
+         ]
+        }
+       },
+       "done": [
+        "Chalmers: Hotel Richissime, 5F - the Royal Suite. She is impatient."
        ]
+      },
+      "_look": "sheet:kx_butler.png"
+     },
+     [
+      {
+       "text": "Mimi",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_xerosic",
+        "not:xy_looker_8"
+       ],
+       "event": {
+        "lines": [
+         "(Mimi brings a letter from Looker.)",
+         "Looker: \"I am a member of the International Police. The case is closed - I must leave Kalos.",
+         "I leave you my codename, 'Looker'. Emma, Mimi: I bought this building. Live here, rent-free.\"",
+         "(Emma runs out to find him, Mimi behind her. At Lysandre Cafe, Xerosic and Looker wait.)",
+         "Xerosic: I concede. Emma - the Expansion Suit, without its remote control. And my Pokemon. Keep the peace.",
+         "Looker: Emma is the head of the Looker Bureau now. Farewell, assistant!"
+        ],
+        "flag": "xy_looker_8"
+       },
+       "_look": "mon:677"
+      },
+      {
+       "text": "Mimi",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mimi: Myaow!"
+        ]
+       },
+       "condition": [
+        "xy_looker_mimi",
+        {
+         "any": [
+          "not:xy_looker_xerosic",
+          "xy_looker_8"
+         ]
+        }
+       ],
+       "_look": "mon:677"
       }
-     },
-     {
-      "text": "Notebook on the desk",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "The notebook has nothing written in it."
-       ]
+     ],
+     [
+      {
+       "text": "Emma",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Emma: Looker... the International Police? He bought the whole building for us. Mimi and I live here now."
+        ]
+       },
+       "condition": [
+        "xy_looker_8"
+       ],
+       "_look": "sheet:kx_emma.png"
+      },
+      {
+       "text": "Emma",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Emma: Mimi and I live here now, thanks to Looker."
+        ]
+       },
+       "condition": [
+        "xy_looker_mimi",
+        "not:xy_looker_8"
+       ],
+       "_look": "sheet:kx_emma.png"
       }
-     },
-     {
-      "text": "Framed photo",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "A photo of a man and a bluish-purple Pokemon.",
-        "Later: Looker, you, Emma, Mimi and Xerosic, all lined up side by side."
-       ]
-      },
-      "condition": [
-       "beat_kalos_champion"
-      ],
-      "_look": "sheet:kx_woman.png"
-     },
-     {
-      "text": "Lumiose Gang lookout",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "We're keeping an eye on the place for Mr. Looker. No funny business!"
-       ]
-      },
-      "condition": [
-       "beat_kalos_champion"
-      ],
-      "_look": "sheet:kx_punk_m.png"
-     },
-     {
-      "text": "Man by the door",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "This place has been busy lately. Something's going on in here."
-       ]
-      },
-      "_look": "sheet:kx_man_1.png"
-     },
-     {
-      "text": "Lumiose Gang bookkeeper",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hi! They call me the charming one in the gang!",
-        "I'm good with numbers, so I handle all the money and accounts!"
-       ]
-      },
-      "condition": [
-       "beat_kalos_champion"
-      ],
-      "_look": "sheet:kx_punk_f.png"
-     }
+     ]
+    ],
+    "signs": [
+     [
+      "Looker and a bluish-purple Pokemon are in the photo."
+     ],
+     [
+      "It's a blank notebook."
+     ]
     ]
    },
    "ball_boutique": {
@@ -2316256,6 +2317295,21 @@
      ]
     ]
    }
+  ],
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "beat_kalos_champion",
+     "not:xy_looker_0"
+    ],
+    "flag": "xy_looker_0",
+    "cast": [],
+    "call": [
+     "(Your Holo Caster chimes: a Holo Clip from someone who won't give a name.)",
+     "???: New Champion... come to the Looker Bureau, by Rouge Plaza. I have a proposal."
+    ]
+   }
   ]
  },
  "LUMIOSE_PLAZAS_SOUTH": {
@@ -2317667,7 +2318721,7 @@
    "cccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccc...............kccccccccccccccccccccccc",
    "cccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccc",
    "ccccccccccccccccccccckk......k........ccccccccccccccccccccccccccccccccccccccccccc......................ccccccccccccccccc",
-   "cccccccccccccccccc.k..................ccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccc",
+   "cccccccccccccccccc.k.................Nccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccc",
    "cccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccED.........................ccccccccccccccc",
    "cccccccccccccc..................cc....ccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccc",
    "cccccccccccccc..................c.....cccccccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccc",
@@ -2317753,6 +2318807,25 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Something sparkling",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "condition": [
+     "xy_looker_1",
+     "not:xy_looker_ticket_1"
+    ],
+    "event": {
+     "lines": [
+      "You found a Looker Ticket! (by Prism Tower)"
+     ],
+     "gift_item": {
+      "LOOKER_TICKET": 1
+     },
+     "flag": "xy_looker_ticket_1"
+    }
+   },
    {
     "text": "Clemont",
     "action": "EVENT",
@@ -2321945,14 +2323018,14 @@
       "_look": "sheet:kx_woman_1.png"
      },
      {
-      "text": "Meowth",
+      "text": "Espurr",
       "action": "EVENT",
       "event": {
        "lines": [
         "Myaaawn..."
        ]
       },
-      "_look": "mon:52"
+      "_look": "mon:677"
      },
      {
       "text": "Litleo",
@@ -2331895,7 +2332968,7 @@
    "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccN..cccccccccccccccccccccccc",
    "cccccccccccccccccccccccAD..cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
@@ -2331983,6 +2333056,27 @@
      "not:xy_labs_lysandre"
     ],
     "_look": "sheet:kx_lysandre.png"
+   },
+   {
+    "text": "Malva",
+    "action": "EVENT",
+    "_look": "sheet:kx_malva.png",
+    "condition": [
+     "xy_looker_malva",
+     "not:xy_looker_xerosic"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "free": true,
+     "cab": [
+      [
+       "The hidden floor (Malva's password)",
+       "XEROSIC_HIDEOUT",
+       25,
+       6
+      ]
+     ]
+    }
    }
   ],
   "rooms": {
@@ -2333465,6 +2334559,52 @@
         "level": 50,
         "victory_flag": "xy_legend_caught"
        }
+      },
+      {
+       "text": "Xerneas ",
+       "action": "BOSS",
+       "color": "RED",
+       "_look": "mon:716",
+       "condition": [
+        "world:kalos_story:version_y",
+        "beat_kalos_champion",
+        "xy_legend_caught",
+        {
+         "any": [
+          "not:xy_other_legend",
+          "legend_back:xy_other_legend"
+         ]
+        }
+       ],
+       "boss": {
+        "id": 716,
+        "name": "Xerneas",
+        "level": 50,
+        "victory_flag": "xy_other_legend"
+       }
+      },
+      {
+       "text": "Yveltal ",
+       "action": "BOSS",
+       "color": "RED",
+       "_look": "mon:717",
+       "condition": [
+        "world:kalos_story:version_x",
+        "beat_kalos_champion",
+        "xy_legend_caught",
+        {
+         "any": [
+          "not:xy_other_legend",
+          "legend_back:xy_other_legend"
+         ]
+        }
+       ],
+       "boss": {
+        "id": 717,
+        "name": "Yveltal",
+        "level": 50,
+        "victory_flag": "xy_other_legend"
+       }
       }
      ],
      [
@@ -2334719,7 +2335859,7 @@
      "ccccccccccccccv.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccc......ccccccccccc.cccccccccccccccccccccccc...............ccc",
      "ccccccccccccccccc.....cccccccccc.cccccccccccccccccccccccc...............ccc",
-     "ccccccccccccccccc.....cccccccccc.ccccccccccccccccccccccccN..............ccc",
+     "ccccccccccccccccc.....cccccccccc.cccccccccccccccccccccccnN..............ccc",
      "ccccccccccccccccc.....cccccccccc.cccccccccccccccccccccccc..........cc...ccc",
      "ccccccccccccccccc.....cccccccccc.cccccccccccccccccccccccc..........cc...ccc",
      "ccccccccccccccccc.....cccccccccc.cccccccccccccccccccccccc..........cc....cc",
@@ -2334775,7 +2335915,8 @@
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:22,3"
+     "v": "OUT:22,3",
+     "n": "TERMINUS_DEPTHS"
     },
     "buildings": {},
     "roofs": {
@@ -2335038,7 +2336179,24 @@
        ]
       ]
      }
-    }
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        56,
+        5
+       ]
+      ],
+      "until": {
+       "flag_condition": "beat_kalos_champion"
+      },
+      "look": "unseen",
+      "lines": [
+       "Ace Trainer: It must be dangerous to go further ahead, unless you're as strong as the Champion."
+      ]
+     }
+    ]
    },
    "b1f": {
     "theme": "room",
@@ -2336106,14 +2337264,14 @@
       "_look": "sheet:kx_artist_f.png"
      },
      {
-      "text": "Meowth",
+      "text": "Espurr",
       "action": "EVENT",
       "event": {
        "lines": [
         "Hee-hee-hee!"
        ]
       },
-      "_look": "mon:52"
+      "_look": "mon:677"
      }
     ]
    }
@@ -2339968,8 +2341126,8 @@
    "c\"\"\"\"\"\"\"...ooo.cccccccccccccccccccccccccccccccccccccccccccccccc",
    "c\"\"\"\"\"\"\"...ooo.cccccccccccccccccccccccccccccccccccccccccccccccc",
    "c\"\"\"\"\"ccccc...ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "c\"\"\"\"\"c....ooo........ccccccccccccccccccccccccccccccccccccccccc",
-   "c\"\"\"\"\"c....ooo........cccccccc..N..)......\"\"\"\"\"cccccccccccccccc",
+   "c\"\"\"\"\"c....ooo........cccccccccc^cccccccccccccccccccccccccccccc",
+   "c\"\"\"\"\"c....ooo........cccccccc.....)......\"\"\"\"\"cccccccccccccccc",
    "c\"\"\"\"\"c....ooo........cccccccc.....)......\"\"\"\"\"\"\"\"\"\"\"cccccccccc",
    "c..\"\"\"c....ooo.....................).........\"\"\"\"\"\"\"\"cccccccccc",
    "cN.\"\"\"c....ooo.cccc................ccc........\"\"\"\"\"\"\"\"\"\"\"cccccc",
@@ -2340013,7 +2341171,8 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
-   ">": "KALOS_ROUTE_20"
+   ">": "KALOS_ROUTE_20",
+   "^": "UNKNOWN_DUNGEON"
   },
   "roofs": {
    "_picture": {
@@ -2340031,16 +2341190,6 @@
   "signs": [],
   "people": [
    {
-    "text": "Guard",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "This is the Unknown Dungeon! Terrifyingly strong Pokemon live in here. Only Champions may enter!"
-     ]
-    },
-    "_look": "sheet:kx_waitress.png"
-   },
-   {
     "text": "Poke Ball by the western waterfall",
     "action": "EVENT",
     "no_tag": true,
@@ -2340056,14 +2341205,14 @@
     }
    },
    {
-    "text": "Meowth",
+    "text": "Espurr",
     "action": "EVENT",
     "event": {
      "lines": [
-      "Meowth: Mya myaow!"
+      "Espurr: Mya myaow!"
      ]
     },
-    "_look": "mon:52"
+    "_look": "mon:677"
    },
    {
     "text": "Poke Ball in the yellow flowers",
@@ -2340180,37 +2341329,37 @@
    },
    [
     {
-     "text": "Meowth",
+     "text": "Espurr",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Oh! The Pokemon has something in its mouth... Meowth gave you a Chople Berry!"
+       "Oh! The Pokemon has something in its mouth... Espurr gave you a Chople Berry!"
       ],
       "gift_item": {
        "CHOPLE_BERRY": 1
       },
       "flag": "xy_village_chople",
       "done": [
-       "Meowth: Mya myaow!"
+       "Espurr: Mya myaow!"
       ]
      },
      "condition": [
       "xy_wulfric_met"
      ],
-     "_look": "mon:52"
+     "_look": "mon:677"
     },
     {
-     "text": "Meowth",
+     "text": "Espurr",
      "action": "EVENT",
      "event": {
       "lines": [
-       "Meowth: Mya... (It hides from you.)"
+       "Espurr: Mya... (It hides from you.)"
       ]
      },
      "condition": [
       "not:xy_wulfric_met"
      ],
-     "_look": "mon:52"
+     "_look": "mon:677"
     }
    ]
   ],
@@ -2344157,6 +2345306,24 @@
        22
       ]
      }
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      32,
+      8
+     ]
+    ],
+    "until": {
+     "flag_condition": "beat_kalos_champion"
+    },
+    "look": "sheet:kx_waitress.png",
+    "lines": [
+     "This is the Unknown Dungeon! Terrifyingly strong Pokemon live in here.",
+     "Only recognised Champions of the Pokemon League may enter!"
     ]
    }
   ]
@@ -2348510,6 +2349677,2036 @@
    "11,1": "walk_up"
   },
   "edge_to": {}
+ },
+ "KILOUDE_CITY": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccc...cccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc..........N....ccccccccccccccc",
+   "ccccccccccccccccccccccccccccc...............ccccccccccccccc",
+   "ccccccccccccccccccccccccccN....................cccccccccccc",
+   "cccccccccccccccccccccccccc.....ccccccccccc.....cccccccccccc",
+   "cccccccccccccccccccccccccc.....ccccccccccc.....cccccccccccc",
+   "ccccccccccccccccccccccccccc....ccccccccccc....ccccccccccccc",
+   "ccccccccccccccccccccccccccc....ccccccccccc....ccccccccccccc",
+   "ccccccccccccccccccccccccccc....ccccccccccc....ccccccccccccc",
+   "cccccccccccccccccccccccccc.....................cccccccccccc",
+   "cccccccccccccccccccccccccc.....................cccccccccccc",
+   "ccccccccccccccccccccccccccccc...............ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccFDFccGDGccccc.............cccccccccccccccc",
+   "cccccccccccccccc........................................!.c",
+   "cccccccccccccccc..........................................c",
+   "cccccccccccccccc..........................................c",
+   "cccccccccccccccc.............ccccccccccccccc..............c",
+   "cccccccccccccccc.............ccccccccccccccc..............c",
+   "cccccccccccccccc...N......ccccccccccccccccccccc......N....c",
+   "cccccccccccccccc..........ccccccccccccccccccccc...........c",
+   "cccccccccccccccccccc......ccccccccccccccccccccc...........c",
+   "cccccccccccccccccccc......ccccccccccccccccccccc...........c",
+   "cccccccccccccccccccc......ccccccccccccccccccccc......cccccc",
+   "cccccccccccccccccccc......ccccccccccccccccccccc......cccccc",
+   "cccccccccccccccccccc.....ccccccccccccccccccccccc.....c.Nccc",
+   "cccccccccccccccccccc...cccccccccccccccccccccccccc...cc..ccc",
+   "ccccccccccccccEDEccc...cccccc!cccccccccccc!cccccc...c...ccc",
+   "ccccccccccccc..........................................cccc",
+   "ccccccccccccc..........................................cccc",
+   "ccccccccccccc...........................................ccc",
+   "ccccccccccccc...........N...........................c...ccc",
+   "ccccccccccccccccccc.................................ccccccc",
+   "cccccccccccccccccccc...cccccccccc.......ccccccccc...ccccccc",
+   "cccccccccccccccccccc...cccccccccc.......ccccccccc...ccccccc",
+   "ccccccccccccccccccc.....ccccccccccc...ccccccccccc...ccccccc",
+   "cccCDCccccccccccccc.....ccccccccccc...ccccccccccc...ccccccc",
+   "c.......N.ccccccccc.....cccccccccc.....cccccccccc...ccccccc",
+   "c.!.......ccccccccc.....cccccccccc.....cccccccc.....ccccccc",
+   "c.........cccccBDBc.....ccADAccccc.....ccccHDHc.c...ccccccc",
+   "c................................N..................ccccccc",
+   "c...................................................ccccccc",
+   "c...................................................ccccccc",
+   "c...................................................ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {
+   "A": "center",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house",
+   "G": "house",
+   "H": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K233.png",
+    "at": [
+     14,
+     3
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "FRIEND SAFARI",
+    "Friend codes bring new surprises!"
+   ],
+   [
+    "KILOUDE CITY",
+    "A kind, sweet, and exquisite city."
+   ],
+   [
+    "BATTLE MAISON",
+    "Run by four fabulous sisters."
+   ],
+   [
+    "KILOUDE STATION"
+   ]
+  ],
+  "people": [
+   [
+    {
+     "text": "Rival",
+     "action": "EVENT",
+     "_look": "sheet:kx_serena.png",
+     "event": {
+      "flag": "xy_kiloude_rival_battled",
+      "battle": {
+       "name": "{rival_name}",
+       "class": "RIVAL",
+       "sprite": "{rival_character}",
+       "team": [
+        678,
+        135,
+        334,
+        36,
+        359,
+        655
+       ],
+       "levels": [
+        66,
+        66,
+        67,
+        68,
+        68,
+        70
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "team_choice": {
+        "650": [
+         678,
+         135,
+         334,
+         36,
+         359,
+         655
+        ],
+        "653": [
+         678,
+         136,
+         334,
+         36,
+         359,
+         658
+        ],
+        "656": [
+         678,
+         134,
+         334,
+         36,
+         359,
+         652
+        ]
+       },
+       "movesets": {
+        "678": [
+         "PSYCHIC",
+         "FAKE-OUT",
+         "DISARMING-VOICE",
+         "SHADOW-BALL"
+        ],
+        "135": [
+         "THUNDER",
+         "DOUBLE-KICK",
+         "QUICK-ATTACK"
+        ],
+        "136": [
+         "FIRE-BLAST",
+         "BITE",
+         "QUICK-ATTACK"
+        ],
+        "134": [
+         "HYDRO-PUMP",
+         "AURORA-BEAM",
+         "QUICK-ATTACK"
+        ],
+        "334": [
+         "DRAGON-PULSE",
+         "DAZZLING-GLEAM",
+         "CONFIDE"
+        ],
+        "36": [
+         "MOONBLAST",
+         "METEOR-MASH",
+         "FOCUS-BLAST",
+         "SING"
+        ],
+        "359": [
+         "SLASH",
+         "SWORDS-DANCE",
+         "QUICK-ATTACK",
+         "NIGHT-SLASH"
+        ],
+        "655": [
+         "PSYCHIC",
+         "FIRE-BLAST",
+         "SHADOW-BALL"
+        ],
+        "658": [
+         "HYDRO-PUMP",
+         "DARK-PULSE",
+         "ICE-BEAM"
+        ],
+        "652": [
+         "WOOD-HAMMER",
+         "BRICK-BREAK",
+         "BODY-SLAM"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "{rival_name}: When we set out, I thought being different from everyone mattered. It doesn't, does it?"
+        ],
+        "player_lost": [
+         "{rival_name}: My new partner surprised you, didn't it?"
+        ]
+       }
+      },
+      "lines": [
+       "{rival_name}: {player_name}! Battle with me! My new partner can do something that'll really surprise you!"
+      ],
+      "done": [
+       "{rival_name}: Let's battle again sometime!"
+      ]
+     },
+     "condition": [
+      "world:kalos_story:male_player",
+      "beat_kalos_champion",
+      "not:xy_kiloude_rival_battled"
+     ]
+    },
+    {
+     "text": "Rival",
+     "action": "EVENT",
+     "_look": "sheet:kx_calem.png",
+     "event": {
+      "flag": "xy_kiloude_rival_battled",
+      "battle": {
+       "name": "{rival_name}",
+       "class": "RIVAL",
+       "sprite": "{rival_character}",
+       "team": [
+        678,
+        135,
+        334,
+        36,
+        359,
+        655
+       ],
+       "levels": [
+        66,
+        66,
+        67,
+        68,
+        68,
+        70
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 6
+       },
+       "team_choice": {
+        "650": [
+         678,
+         135,
+         334,
+         36,
+         359,
+         655
+        ],
+        "653": [
+         678,
+         136,
+         334,
+         36,
+         359,
+         658
+        ],
+        "656": [
+         678,
+         134,
+         334,
+         36,
+         359,
+         652
+        ]
+       },
+       "movesets": {
+        "678": [
+         "PSYCHIC",
+         "FAKE-OUT",
+         "DISARMING-VOICE",
+         "SHADOW-BALL"
+        ],
+        "135": [
+         "THUNDER",
+         "DOUBLE-KICK",
+         "QUICK-ATTACK"
+        ],
+        "136": [
+         "FIRE-BLAST",
+         "BITE",
+         "QUICK-ATTACK"
+        ],
+        "134": [
+         "HYDRO-PUMP",
+         "AURORA-BEAM",
+         "QUICK-ATTACK"
+        ],
+        "334": [
+         "DRAGON-PULSE",
+         "DAZZLING-GLEAM",
+         "CONFIDE"
+        ],
+        "36": [
+         "MOONBLAST",
+         "METEOR-MASH",
+         "FOCUS-BLAST",
+         "SING"
+        ],
+        "359": [
+         "SLASH",
+         "SWORDS-DANCE",
+         "QUICK-ATTACK",
+         "NIGHT-SLASH"
+        ],
+        "655": [
+         "PSYCHIC",
+         "FIRE-BLAST",
+         "SHADOW-BALL"
+        ],
+        "658": [
+         "HYDRO-PUMP",
+         "DARK-PULSE",
+         "ICE-BEAM"
+        ],
+        "652": [
+         "WOOD-HAMMER",
+         "BRICK-BREAK",
+         "BODY-SLAM"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "{rival_name}: When we set out, I thought being different from everyone mattered. It doesn't, does it?"
+        ],
+        "player_lost": [
+         "{rival_name}: My new partner surprised you, didn't it?"
+        ]
+       }
+      },
+      "lines": [
+       "{rival_name}: {player_name}! Battle with me! My new partner can do something that'll really surprise you!"
+      ],
+      "done": [
+       "{rival_name}: Let's battle again sometime!"
+      ]
+     },
+     "condition": [
+      "world:kalos_story:female_player",
+      "beat_kalos_champion",
+      "not:xy_kiloude_rival_battled"
+     ]
+    },
+    {
+     "text": "Rival",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "{rival_name}: This is for you! I found two Absolite - I wanted to share one with you.",
+       "{rival_name}: Oh, and a message from Professor Sycamore: he may have unravelled part of the Mega Ring's secret.",
+       "{rival_name}: He'll be waiting by the sundial in Anistar City."
+      ],
+      "gift_item": {
+       "ABSOLITE": 1
+      },
+      "flag": "xy_absolite",
+      "done": [
+       "{rival_name}: The professor's waiting at Anistar's sundial!"
+      ]
+     },
+     "condition": [
+      "world:kalos_story:male_player",
+      "xy_kiloude_rival_battled"
+     ],
+     "_look": "sheet:kx_serena.png"
+    },
+    {
+     "text": "Rival",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "{rival_name}: This is for you! I found two Absolite - I wanted to share one with you.",
+       "{rival_name}: Oh, and a message from Professor Sycamore: he may have unravelled part of the Mega Ring's secret.",
+       "{rival_name}: He'll be waiting by the sundial in Anistar City."
+      ],
+      "gift_item": {
+       "ABSOLITE": 1
+      },
+      "flag": "xy_absolite",
+      "done": [
+       "{rival_name}: The professor's waiting at Anistar's sundial!"
+      ]
+     },
+     "condition": [
+      "world:kalos_story:female_player",
+      "xy_kiloude_rival_battled"
+     ],
+     "_look": "sheet:kx_calem.png"
+    }
+   ],
+   {
+    "text": "Artist",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I need inspiration - a girl in pastel lace, or a boy in a vividly coloured hat! ...Right now I'm having the best slump."
+     ]
+    },
+    "_look": "sheet:kx_artist_f.png"
+   },
+   {
+    "text": "Rising Star",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The more battles I have, the more I want to try... I need more hours in the day!"
+     ]
+    },
+    "_look": "sheet:kx_rising_star_f.png"
+   },
+   {
+    "text": "Ace Trainer",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Friend Safari is odd. Different Pokemon show up in mine and my friend's."
+     ]
+    },
+    "_look": "sheet:kx_ace_m.png"
+   },
+   {
+    "text": "Poke Ball east of the Battle Maison",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_kiloude_1",
+    "event": {
+     "lines": [
+      "You found a Nugget!"
+     ],
+     "gift_item": {
+      "NUGGET": 1
+     },
+     "flag": "xy_ball_kiloude_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Ace Trainer",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "In the Battle Maison, you can team up with friends for a Multi Battle!"
+     ]
+    },
+    "_look": "sheet:kx_ace_f.png"
+   },
+   {
+    "text": "Monsieur",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Use the Vs. Recorder to record your battles - with friends, or in the special facilities!"
+     ]
+    },
+    "_look": "sheet:kx_woman_1.png"
+   },
+   {
+    "text": "Ace Trainer",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I came to the Battle Maison to pile up Battle Points and trade them for items!"
+     ]
+    },
+    "_look": "sheet:kx_ace_f.png"
+   }
+  ],
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccccccccccccc.cc",
+     "ccccccccccccN.Nc.cc",
+     "ccccccccccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc.c...ccccc...cccc",
+     "c..N....ccc.......c",
+     "c.......cNc....Nccc",
+     "cc...............cc",
+     "cc..............ccc",
+     "cc.N.............cc",
+     "cc...............cc",
+     "ccccc.ccvvvcc.c.ccc",
+     "c.....ccccccc.....c",
+     "cc...ccccccccc...cc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:27,45"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K234.png",
+      "at": [
+       11,
+       12
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "The Judge",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm the Judge. I can tell how much potential your Pokemon has - and where they shine."
+       ]
+      },
+      "_look": "sheet:kx_ace_m.png"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     },
+     {
+      "text": "Veteran",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Isn't it nice how you can take on the Battle Maison at your own pace?"
+       ]
+      },
+      "_look": "sheet:kx_veteran_f.png"
+     },
+     {
+      "text": "Pokemon Breeder",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Pokemon in the Friend Safari are known for uncommon Abilities."
+       ]
+      },
+      "_look": "sheet:kx_breeder_m.png"
+     }
+    ]
+   },
+   "house_petal": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "c..........cccccccc",
+     "c..........cccccccc",
+     "c..cccccccccccccccc",
+     "c..cc.c....ccccc..c",
+     "c..c....Nc.cc.....c",
+     "c..........c......c",
+     "c...ccc...........c",
+     "c.................c",
+     "c.............c.c.c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:16,45"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K235.png",
+      "at": [
+       2,
+       2
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Hex Maniac",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm really a superstar, but my look needs pizzazz! Maybe Petal Blizzard... Show me one sometime!"
+       ]
+      },
+      "_look": "sheet:kx_hex_maniac.png"
+     }
+    ]
+   },
+   "station": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc...c...cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc...c...cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc...c...cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc...c...cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "cccccc...c...cccccc",
+     "cccccc...!...cccccc",
+     "cccccc.......cccccc",
+     "cccccc.......cccccc",
+     "c.................c",
+     "c.................c",
+     "c..........N......c",
+     "c..N.......!cc!cc.c",
+     "c.................c",
+     "cc...............cc",
+     "cc...........N...cc",
+     "cc...............cc",
+     "cc...............cc",
+     "cc...............cc",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:4,42"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K236.png",
+      "at": [
+       12,
+       18
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "TMV pass scanner",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "world": "kalos_story",
+       "free": true,
+       "cab": [
+        [
+         "Lumiose City (TMV)",
+         "LUMIOSE_NORTH_EAST",
+         77,
+         147
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Schoolgirl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "You have a Pokedex! Quiz: royal ladies once carried a Spritzee instead of what?",
+        "Perfume! You're correct! This is the prize!"
+       ],
+       "gift_item": {
+        "MAX_REVIVE": 1
+       },
+       "flag": "xy_kiloude_quiz",
+       "done": [
+        "I'm expanding my world by imagining all sorts of things from my Pokedex!"
+       ]
+      },
+      "_look": "sheet:kx_school_girl_t.png"
+     },
+     {
+      "text": "Gentleman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The TMV runs on electricity. We owe it to the Kalos Power Plant!"
+       ]
+      }
+     }
+    ],
+    "signs": [
+     [
+      "It's a TMV ticket dispenser."
+     ],
+     [
+      "It's a TMV pass scanner."
+     ],
+     [
+      "It's a TMV timetable."
+     ]
+    ]
+   },
+   "house_anton": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "c..........cccccccc",
+     "c..........cccccccc",
+     "c..cccccccccccccccc",
+     "c..cc.c....ccccc..c",
+     "c..c.....c.cc.....c",
+     "c......N...c......c",
+     "c...ccc...........c",
+     "c.................c",
+     "c.............c.c.c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:15,33"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K237.png",
+      "at": [
+       2,
+       2
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Ace Trainer Anton",
+      "action": "EVENT",
+      "_look": "sheet:kx_ace_m.png",
+      "event": {
+       "lines": [
+        "Anton: You look like you know a lot! Ground moves can't hit Levitate... unless you pass it an Iron Ball,",
+        "Anton: or use Smack Down, or Gravity, or Gastro Acid, or a Mold Breaker. Now I'm ready for any of it!",
+        "Anton: Well? Do you dare battle my invincible Pokemon with Levitate?"
+       ],
+       "flag": "xy_anton_battled",
+       "done": [
+        "Anton: In real battles, things never go quite as smoothly as you expect..."
+       ],
+       "battle": {
+        "name": "Ace Trainer Anton",
+        "class": "ACE_TRAINER",
+        "sprite": "acetrainer_m.png",
+        "team": [
+         110,
+         437,
+         604
+        ],
+        "levels": [
+         65,
+         65,
+         66
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "movesets": {
+         "110": [
+          "SLUDGE-BOMB",
+          "DARK-PULSE",
+          "SHADOW-BALL",
+          "PROTECT"
+         ],
+         "437": [
+          "GRAVITY",
+          "IMPRISON",
+          "PSYCHIC",
+          "GRASS-KNOT"
+         ],
+         "604": [
+          "GASTRO-ACID",
+          "THUNDERBOLT",
+          "FLAMETHROWER",
+          "FLASH-CANNON"
+         ]
+        },
+        "dialogue": {
+         "player_won": [
+          "Anton: Or maybe you're just that strong."
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "house_skydrop": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "c..........cccccccc",
+     "c....N.....cccccccc",
+     "c..cccccccccccccccc",
+     "c..cc.c....ccccc..c",
+     "c..c....Nc.ccN....c",
+     "c..........c......c",
+     "c...ccc...........c",
+     "c.................c",
+     "c.............c.N.c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K238.png",
+      "at": [
+       2,
+       2
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Espurr",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nowah!"
+       ]
+      },
+      "_look": "mon:677"
+     },
+     {
+      "text": "Pokemon Ranger",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Take an opponent's good moves and make them your own. Here - Sky Drop!"
+       ],
+       "gift_item": {
+        "TM278": 1
+       },
+       "flag": "xy_tm_sky_drop",
+       "done": [
+        "Sky Drop carries the target up one turn and drops it the next."
+       ]
+      },
+      "_look": "sheet:kx_ranger_f.png"
+     },
+     {
+      "text": "Beauty",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I've got tons of friends for the Friend Safari! Me, myself, I..."
+       ]
+      },
+      "_look": "sheet:kx_beauty_t.png"
+     },
+     {
+      "text": "Rising Star",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Did you eat at a restaurant in Lumiose? Eating means taking energy to live from another living thing."
+       ]
+      },
+      "_look": "sheet:kx_rising_star_f.png"
+     }
+    ]
+   },
+   "house_punks": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "c..........cccccccc",
+     "c......N...cccccccc",
+     "c..cccccccccccccccc",
+     "c..cc.c....ccccc..c",
+     "c..c.....c.cc.....c",
+     "c..........c..N...c",
+     "c...ccc...........c",
+     "c.................c",
+     "c.............c.c.c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:23,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K239.png",
+      "at": [
+       2,
+       2
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Team Flare Grunt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "You're--?! Our secret HQ went up in flares because of you!",
+        "In the end, I think the world'd be pretty dull if everyone was all the same."
+       ]
+      },
+      "_look": "sheet:kx_flare_m.png"
+     },
+     [
+      {
+       "text": "Punk Girl",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "That's Kyurem! Then, take these... DNA Splicers!"
+        ],
+        "gift_item": {
+         "DNA_SPLICERS": 1
+        },
+        "flag": "xy_dna_splicers",
+        "done": [
+         "Kyurem can fuse with Reshiram or Zekrom using those!"
+        ]
+       },
+       "condition": [
+        "party_has:646"
+       ],
+       "_look": "sheet:kx_punk_f.png"
+      },
+      {
+       "text": "Punk Girl",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "The Pokemon Kyurem... doesn't anyone have it?"
+        ]
+       },
+       "condition": [
+        "not:party_has:646",
+        "not:xy_dna_splicers"
+       ],
+       "_look": "sheet:kx_punk_f.png"
+      }
+     ]
+    ]
+   },
+   "house_cannon": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "cccccc.cc..cccccccc",
+     "c........N.cccccccc",
+     "c..........cccccccc",
+     "c..cccccccccccccccc",
+     "c..cc.c....ccccc..c",
+     "c..c.....c.ccN....c",
+     "c..........c......c",
+     "c..Nccc.N.........c",
+     "c.................c",
+     "c.............c.c.c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:44,45"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K240.png",
+      "at": [
+       2,
+       2
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Preschooler",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Take this! Flash Cannon! I can't use this TM, so I'll give it to you."
+       ],
+       "gift_item": {
+        "TM093": 1
+       },
+       "flag": "xy_tm_flash_cannon",
+       "done": [
+        "Flash Cannon! Pew pew!"
+       ]
+      },
+      "_look": "sheet:kx_preschooler_f.png"
+     },
+     {
+      "text": "Beauty",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tonight I'll put all my skill into a Cinnabar-style hamburger steak."
+       ]
+      },
+      "_look": "sheet:kx_beauty_t.png"
+     },
+     {
+      "text": "Scientist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "How's your Pokedex? You might want the Poke Radar from Professor Sycamore's lab."
+       ]
+      },
+      "_look": "sheet:kx_scientist_f.png"
+     },
+     {
+      "text": "Litleo",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Goooff."
+       ]
+      },
+      "_look": "mon:667"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "27,44": "center",
+   "16,44": "house_petal",
+   "4,41": "station",
+   "15,32": "house_anton",
+   "18,18": "house_skydrop",
+   "23,18": "house_punks",
+   "44,44": "house_cannon"
+  },
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "beat_kalos_champion",
+     "not:xy_vs_recorder"
+    ],
+    "flag": "xy_vs_recorder",
+    "cast": [
+     {
+      "person": "Monsieur",
+      "lines": [
+       "Monsieur: You wouldn't happen to be {player_name}, would you? I saw you in the parade!",
+       "Monsieur: I'm so grateful to you for stopping Team Flare! Please take this small token of my thanks.",
+       "{player_name} received the Vs. Recorder!"
+      ],
+      "then": "event:xy_vs_recorder"
+     }
+    ]
+   }
+  ],
+  "landings": [
+   [
+    5,
+    42
+   ]
+  ]
+ },
+ "UNKNOWN_DUNGEON": {
+  "art": [
+   "ccccccccccccccccc",
+   "ccccc.ccc...ccccc",
+   "cccc..cc.....cccc",
+   "cc...........cccc",
+   "cc............ccc",
+   "c............c..c",
+   "c..c....N.......c",
+   "c...............c",
+   "c...............c",
+   "c...............c",
+   "c...............c",
+   "ccc............cc",
+   "ccc.........ccccc",
+   "cccc.c......ccccc",
+   "cccc........ccccc",
+   "cccccc.....cccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccccvcccccccc"
+  ],
+  "exits": {
+   "v": "POKEMON_VILLAGE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K319.png",
+    "at": [
+     11,
+     8
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Something sparkling",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "You found Mewtwonite X!"
+      ],
+      "gift_item": {
+       "MEWTWONITE_X": 1
+      },
+      "flag": "xy_mewtwonite",
+      "done": [
+       "Nothing else here."
+      ]
+     },
+     "condition": [
+      "world:kalos_story:version_x",
+      "xy_mewtwo"
+     ]
+    },
+    {
+     "text": "Something sparkling",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "You found Mewtwonite Y!"
+      ],
+      "gift_item": {
+       "MEWTWONITE_Y": 1
+      },
+      "flag": "xy_mewtwonite",
+      "done": [
+       "Nothing else here."
+      ]
+     },
+     "condition": [
+      "world:kalos_story:version_y",
+      "xy_mewtwo"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {},
+  "boss_spot": [
+   8,
+   8
+  ]
+ },
+ "TERMINUS_DEPTHS": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c.....N......ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc",
+   "c............cccccccccccccccccccccccccccccccccccccc.....cccccccccccccccc",
+   "c...........cccccccccccccccccccccccccccccccccccccc.......ccccccccccccccc",
+   "cc.........ccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccc",
+   "cccc.....ccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccc",
+   "cccc.....ccccccccccccccccccccccccccccccccccccccccc........cccccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccccccccccccc......cccccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccccccccccccc......cccccccccccccc",
+   "ccccc......ccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccc",
+   "ccccc.......ccccccccccccccccccccccccccccccccccccccc......ccccccccccccccc",
+   "cccccc.......ccccccccccccccccccccccccccccccccccccc......cccccccccccccccc",
+   "ccccccc.......ccccccccccccccccccccccccccccccccccc......ccccccccccccccccc",
+   "cccccccc.................ccccccccccccccccccccccc.......ccccccccccccccccc",
+   "ccccccccc.................ccccccccccccccccccccc.......cccccccccccccccccc",
+   "cccccccccc.................ccccccc.....ccccccc.......ccccccccccccccccccc",
+   "ccccccccccc.................ccccc.......ccccc.......cccccccccccccccccccc",
+   "ccccccccccccc................ccc.........ccc.......ccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.......cc.........cc.......cccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.......c.........c.......ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc......c.........c......cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.....c..c...c..c.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc....c..c...c..c....cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc....cccc...cccc....cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...................cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc....................ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.....ccc.....ccc......cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.....cccc.....cccc......ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc......cccc.....cccc.......cccccccccccc...ccccccc",
+   "ccccccccccccccccccccccc......ccccc.....ccccc.......cccccccccc.....cccccc",
+   "ccccccccccccccccccc.........cccccc.....cccccc........ccccc.........ccccc",
+   "cccccccccccccccccc..........cccccc.....ccccccc........ccc...........cccc",
+   "ccccccccccccccccc..........cccccc......cccccccc.......................cc",
+   "cccccccccccccccc..........ccccccc......ccccccccc.......................c",
+   "ccccccccccccccc.......ccccccccccc.....ccccccccccc................N.....c",
+   "ccccccccccccccc......cccccccccccc.....cccccccccccccc.......cc.........cc",
+   "ccccccccccccccc.....ccccccccccccc.....cccccccccccccccc...ccccc.......ccc",
+   "ccccccccccccccc....ccccccccccccccc.....ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.....ccccccccccccccc.....ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc......ccccccccccccccc.....ccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.......cccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccccc........cccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "cccccccccc.........cccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccc........cccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccc........cccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccc........ccccccccccccccccc.....ccccccccccccccccccccccccccccccccc",
+   "ccccccccc....N...ccccccccccccccccc.....ccccccccccccccccccccccccccccccccc",
+   "ccccccccc........cccccccccccccccc.......cccccccccccccccccccccccccccccccc",
+   "cccccccccc......cccccccccccccccc.........ccccccccccccccccccccccccccccccc",
+   "ccccccccccc....cccccccccccccccc...........cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc........vcccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "TERMINUS_CAVE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K346.png",
+    "at": [
+     6,
+     10
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball in the northwest tunnel",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_tc_11",
+    "event": {
+     "lines": [
+      "You found a Griseous Orb!"
+     ],
+     "gift_item": {
+      "GRISEOUS_ORB": 1
+     },
+     "flag": "xy_ball_tc_11"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the southeast tunnel",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_tc_13",
+    "event": {
+     "lines": [
+      "You found a Lustrous Orb!"
+     ],
+     "gift_item": {
+      "LUSTROUS_ORB": 1
+     },
+     "flag": "xy_ball_tc_13"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the southwest tunnel",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_tc_12",
+    "event": {
+     "lines": [
+      "You found an Adamant Orb!"
+     ],
+     "gift_item": {
+      "ADAMANT_ORB": 1
+     },
+     "flag": "xy_ball_tc_12"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {},
+  "boss_spot": [
+   36,
+   22
+  ]
+ },
+ "SEA_SPIRITS_DEN": {
+  "art": [
+   "ccccccccccccccccccc",
+   "ccc..ccc........ccc",
+   "ccc.............ccc",
+   "c...............ccc",
+   "ccc...............c",
+   "ccc...............c",
+   "ccc...............c",
+   "ccc...............c",
+   "ccc.......N.......c",
+   "ccc...............c",
+   "ccc.............ccc",
+   "ccc..c..........ccc",
+   "cccc............ccc",
+   "ccccccccccvcccccccc"
+  ],
+  "exits": {
+   "v": "AZURE_BAY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K351.png",
+    "at": [
+     8,
+     9
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Articuno",
+     "action": "BOSS",
+     "color": "RED",
+     "_look": "mon:144",
+     "condition": [
+      "beat_kalos_champion",
+      "world:kalos_story:starter:650",
+      {
+       "any": [
+        "not:xy_kanto_bird",
+        "legend_back:xy_kanto_bird"
+       ]
+      }
+     ],
+     "boss": {
+      "id": 144,
+      "name": "Articuno",
+      "level": 70,
+      "victory_flag": "xy_kanto_bird"
+     }
+    },
+    {
+     "text": "Zapdos",
+     "action": "BOSS",
+     "color": "RED",
+     "_look": "mon:145",
+     "condition": [
+      "beat_kalos_champion",
+      "world:kalos_story:starter:653",
+      {
+       "any": [
+        "not:xy_kanto_bird",
+        "legend_back:xy_kanto_bird"
+       ]
+      }
+     ],
+     "boss": {
+      "id": 145,
+      "name": "Zapdos",
+      "level": 70,
+      "victory_flag": "xy_kanto_bird"
+     }
+    },
+    {
+     "text": "Moltres",
+     "action": "BOSS",
+     "color": "RED",
+     "_look": "mon:146",
+     "condition": [
+      "beat_kalos_champion",
+      "world:kalos_story:starter:656",
+      {
+       "any": [
+        "not:xy_kanto_bird",
+        "legend_back:xy_kanto_bird"
+       ]
+      }
+     ],
+     "boss": {
+      "id": 146,
+      "name": "Moltres",
+      "level": 70,
+      "victory_flag": "xy_kanto_bird"
+     }
+    }
+   ]
+  ],
+  "edge_to": {}
+ },
+ "XEROSIC_HIDEOUT": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c.......ccccccccccccccccccccccccccccccccccc.......c",
+   "c.1...1.ccccccccccccccccccccccccccccccccccc.1.....c",
+   "c.......cccc...ccccccccc.D.ccccccccc...cccc....X..c",
+   "cccc.cccc..................c....c.........cccc.cccc",
+   "c.......c......ccccccc.c.1.c....c.................c",
+   "c.......c.....Xc......Nc..Nc..............c.......c",
+   "c.1.....c......c...ccc.ccccc....c.........c.....1.c",
+   "c.......c..........c.......c....c....X....c.......c",
+   "ccccccccc.....cc...c.......c.ccccccc.cc.c.ccccccccc",
+   "ccccccccc.....c....c....................c.ccccccccc",
+   "ccccccccc.ccccc.cccc...c.ccc.ccccccc.cc.c.ccccccccc",
+   "ccccccccc.c...c....c...c.....c........c.c.ccccccccc",
+   "ccccccccc.c.1.c....c...c.....c........c.c.ccccccccc",
+   "ccccccccc.c...c........c.....c........c.c.ccccccccc",
+   "ccccccccc.c...c.........................c.ccccccccc",
+   "cccccccc..ccccc..c.ccccccccccc.cccccccccc..cccccccc",
+   "cccccccc.........c.c...........c...........cccccccc",
+   "cccccccc.........c.c......Xccccc...........cccccccc",
+   "ccccccccc.cccccccc.c.......c.....cccccccc.ccccccccc",
+   "ccccccccc.c................c.1...c......c.ccccccccc",
+   "ccccccccc.c........c.......c.....c.1....c.ccccccccc",
+   "ccccccccc.c....1...c...ccccccccccc......c.ccccccccc",
+   "ccccccccc.c........c.1.ccccc.....c......c.ccccccccc",
+   "ccccccccc.c........c...ccccc.....c........ccccccccc",
+   "ccccccccc.ccc.ccc..cccccccccc.c..c.cc.ccc.ccccccccc",
+   "ccccccccc...c...c.............c..c....c...ccccccccc",
+   "ccccccccc...c...c...c.......1.c..c....c.1.ccccccccc",
+   "ccccccccc...c.......c.........c.......c...ccccccccc",
+   "ccccccccc.1.c...c...c.........c.......c...ccccccccc",
+   "ccccccccc...c...c......c...c..c..c........ccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {
+   "A": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K102.png",
+    "at": [
+     5,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Lift",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "event": {
+     "world": "kalos_story",
+     "free": true,
+     "cab": [
+      [
+       "Lysandre Labs",
+       "LYSANDRE_LABS",
+       24,
+       36
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Scientist Sonia",
+    "action": "EVENT",
+    "condition": [
+     "not:xy_looker_sonia"
+    ],
+    "event": {
+     "lines": [
+      "Sonia: Visitors? Through Xerosic's private lift?"
+     ],
+     "flag": "xy_looker_sonia",
+     "battle": {
+      "name": "Scientist Sonia",
+      "class": "SCIENTIST",
+      "sprite": "scientist.png",
+      "team": [
+       605,
+       601
+      ],
+      "levels": [
+       60,
+       60
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Sonia: Statistically unlikely..."
+       ]
+      }
+     },
+     "done": [
+      "..."
+     ]
+    },
+    "_look": "sheet:kx_scientist_f.png"
+   }
+  ],
+  "rooms": {
+   "back_room": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "ccc.....ccc",
+     "ccc..!ccccc",
+     "c.........c",
+     "c.c....!ccc",
+     "c...N.....c",
+     "cc...N.!ccc",
+     "c.........c",
+     "cccc...cccc",
+     "c.........c",
+     "ccc!..Ncc!c",
+     "c...N.....c",
+     "cccc.N.cc!c",
+     "c.........c",
+     "cccc...cccc",
+     "c.........c",
+     "c.........c",
+     "ccccvvvcccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K103.png",
+      "at": [
+       1,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Xerosic",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Xerosic: The suit's glitches are curious... Essentia, attack!"
+       ]
+      },
+      "condition": [
+       "xy_looker_xerosic_met",
+       "not:xy_looker_xerosic"
+      ],
+      "_look": "sheet:kx_xerosic.png"
+     },
+     [
+      {
+       "text": "Essentia",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_xerosic_met",
+        "not:xy_essentia_1"
+       ],
+       "event": {
+        "lines": [
+         "Essentia: ..."
+        ],
+        "flag": "xy_essentia_1",
+        "battle": {
+         "name": "Essentia",
+         "class": "PKMN_TRAINER",
+         "sprite": "scientist.png",
+         "team": [
+          593,
+          637
+         ],
+         "levels": [
+          64,
+          66
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Xerosic: She can't tire in the suit. Again!"
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       },
+       "_look": "sheet:kx_essentia.png"
+      },
+      {
+       "text": "Essentia",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_xerosic_met",
+        "xy_essentia_1",
+        "not:xy_essentia_2"
+       ],
+       "event": {
+        "lines": [
+         "Essentia: ..."
+        ],
+        "flag": "xy_essentia_2",
+        "battle": {
+         "name": "Essentia",
+         "class": "PKMN_TRAINER",
+         "sprite": "scientist.png",
+         "team": [
+          547,
+          303,
+          210
+         ],
+         "levels": [
+          63,
+          63,
+          63
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Xerosic: Again!"
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       },
+       "_look": "sheet:kx_essentia.png"
+      },
+      {
+       "text": "Essentia",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_xerosic_met",
+        "xy_essentia_2",
+        "not:xy_essentia_3"
+       ],
+       "event": {
+        "lines": [
+         "Essentia: ..."
+        ],
+        "flag": "xy_essentia_3",
+        "battle": {
+         "name": "Essentia",
+         "class": "PKMN_TRAINER",
+         "sprite": "scientist.png",
+         "team": [
+          53
+         ],
+         "levels": [
+          66
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "(Looker and Mimi burst in. Mimi breaks Xerosic's hold - the suit sputters.)"
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       },
+       "_look": "sheet:kx_essentia.png"
+      },
+      {
+       "text": "Essentia",
+       "action": "EVENT",
+       "condition": [
+        "xy_looker_xerosic_met",
+        "xy_essentia_3",
+        "not:xy_essentia_4"
+       ],
+       "event": {
+        "lines": [
+         "Essentia: ..."
+        ],
+        "flag": "xy_essentia_4",
+        "battle": {
+         "name": "Essentia",
+         "class": "PKMN_TRAINER",
+         "sprite": "scientist.png",
+         "team": [
+          169,
+          687
+         ],
+         "levels": [
+          68,
+          70
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "(Xerosic turns the remote control off. Emma wakes, remembering nothing.)"
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       },
+       "_look": "sheet:kx_essentia.png"
+      }
+     ],
+     {
+      "text": "Mimi",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Mimi: Myaow!"
+       ]
+      },
+      "condition": [
+       "xy_essentia_3"
+      ],
+      "_look": "mon:677"
+     },
+     [
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "condition": [
+        "xy_essentia_4",
+        "not:xy_looker_xerosic"
+       ],
+       "event": {
+        "lines": [
+         "Xerosic: The testing is over, Emma. Your part-time job has come to an end.",
+         "Looker: Emma, get ready - the three of us are going to dinner. ...You too, Doctor. Then I arrest you.",
+         "Xerosic: I alone am responsible for Essentia's crimes. I will not resist."
+        ],
+        "flag": "xy_looker_xerosic"
+       },
+       "_look": "sheet:pt_icpo.png"
+      }
+     ],
+     {
+      "text": "Gang Member Nix",
+      "action": "EVENT",
+      "_look": "sheet:kx_punk_m.png",
+      "condition": [
+       "xy_looker_notes",
+       "not:xy_looker_xerosic"
+      ],
+      "event": {
+       "lines": [
+        "(A bell rings: Nix's shift is over. As you head for the door - Xerosic.)",
+        "Xerosic: You're the one who interfered with my trials. Then be my next test subject! Essentia!"
+       ],
+       "flag": "xy_looker_xerosic_met"
+      }
+     }
+    ],
+    "signs": [
+     [
+      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+     ],
+     [
+      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+     ],
+     [
+      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+     ],
+     [
+      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+     ],
+     [
+      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+     ],
+     [
+      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+     ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:xy_looker_notes"
+      ],
+      "flag": "xy_looker_notes",
+      "cast": [],
+      "call": [
+       "(Stolen Poke Balls lie everywhere. Bookcases full of Xerosic's notes line the walls.)",
+       "(Emma answered his ad for part-time work. He tested the suit by having Essentia break into the museum...)"
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "25,3": "back_room"
+  },
+  "edge_to": {},
+  "links": {
+   "15,22": [
+    0,
+    2,
+    7
+   ],
+   "2,7": [
+    0,
+    15,
+    22
+   ],
+   "2,2": [
+    0,
+    10,
+    29
+   ],
+   "10,29": [
+    0,
+    2,
+    2
+   ],
+   "6,2": [
+    0,
+    28,
+    27
+   ],
+   "28,27": [
+    0,
+    6,
+    2
+   ],
+   "35,21": [
+    0,
+    12,
+    13
+   ],
+   "12,13": [
+    0,
+    35,
+    21
+   ],
+   "40,27": [
+    0,
+    29,
+    20
+   ],
+   "29,20": [
+    0,
+    40,
+    27
+   ],
+   "21,23": [
+    0,
+    48,
+    7
+   ],
+   "48,7": [
+    0,
+    21,
+    23
+   ],
+   "44,2": [
+    0,
+    25,
+    5
+   ],
+   "25,5": [
+    0,
+    44,
+    2
+   ]
+  },
+  "trainer_spots": [
+   "Scientist Justus",
+   "Scientist Ernst",
+   "Lumiose Gang Member Sedna",
+   "Lumiose Gang Member Eris"
+  ],
+  "moves": {
+   "47,3": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "14,6": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "26,18": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "37,8": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   }
+  },
+  "landings": [
+   [
+    25,
+    6
+   ]
+  ]
  },
  "ALOLA_IKI_TOWN_DECOR": {
   "art": [

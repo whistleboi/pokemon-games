@@ -70,7 +70,12 @@
   "KALOS_ROUTE_21": "r_f",
   "KALOS_LEAGUE_GATE": "d_champroad",
   "VICTORY_ROAD_KALOS": "d_champroad",
-  "KALOS_POKEMON_LEAGUE": "pokemon_league"
+  "KALOS_POKEMON_LEAGUE": "pokemon_league",
+  "KILOUDE_CITY": "c_09",
+  "UNKNOWN_DUNGEON": "d_08",
+  "TERMINUS_DEPTHS": "d_08",
+  "SEA_SPIRITS_DEN": "d_08",
+  "XEROSIC_HIDEOUT": "ajito"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "fs",
@@ -156,7 +161,8 @@
   "SNOWBELLE_CITY:gate_east": "gate",
   "SNOWBELLE_CITY:center": "pokecen",
   "SNOWBELLE_CITY:boutique": "boutique",
-  "KALOS_POKEMON_LEAGUE:hof": "silence"
+  "KALOS_POKEMON_LEAGUE:hof": "silence",
+  "KILOUDE_CITY:center": "pokecen"
  },
  "kinds": {
   "center": "pokecen",
