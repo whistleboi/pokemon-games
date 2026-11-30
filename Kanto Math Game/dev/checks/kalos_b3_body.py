@@ -146,7 +146,7 @@ check(type(st).__name__ == "DungeonState", "Connecting Cave is walked")
 shot("08_cave")
 
 print("8) X's music")
-for area, want in (("CAMPHRIER_TOWN", "t_03"), ("KALOS_ROUTE_7", "r_b")):
+for area, want in (("CAMPHRIER_TOWN", "t_03"), ("KALOS_ROUTE_7", "r_c")):
     story.current_area_key = area; g.walk_town_room = None
     p = g.music.region_track("town", "KALOS") or ""
     check(p.replace("\\", "/").endswith("music/kalos/%s.ogg" % want), f"{area} plays X's own {want}")

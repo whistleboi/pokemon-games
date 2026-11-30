@@ -65,13 +65,13 @@ EVENTS = {
         "rewards": {"balls": 0},
         "dialogue": {"player_won": ["Shauna: Wow, you're amazing! That was so much fun!"],
                      "player_lost": ["Shauna: Pretty good, right? We did it, partner!"]}}},
-    "xy_mom_gifts": {"lines": ["{player_name} received a Town Map!", "{player_name} received a Potion!"],
+    "xy_mom_gifts": {"lines": ["{player_name} received a Potion!"],
                      "gift_item": {"POTION": 1}, "flag": "xy_mom_gifts"},   # (yours you already have: every region's Town Map, from the start)
     "xy_forest_paralyze_heal": {"lines": ["{player_name} received a Paralyze Heal!"], "gift_item": {"PARALYZE_HEAL": 1},
                                 "flag": "xy_forest_paralyze_heal"},
     "xy_adventure_rules": {"lines": ["{player_name} received the Adventure Rules!"], "gift_item": {"ADVENTURE_RULES": 1},
                            "flag": "xy_adventure_rules"},
-    "xy_dexio_tm": {"lines": ["{player_name} received TM27 (Return)!"], "gift_item": {"TM274": 1}, "flag": "xy_dexio_tm_got"},
+    "xy_dexio_tm": {"lines": ["{player_name} received TM274 (Return)!"], "gift_item": {"TM274": 1}, "flag": "xy_dexio_tm_got"},
     "xy_sycamore_battle": {"flag": "xy_sycamore_battled", "battle": {   # (X's trainer 327: the Kanto three, Lv. 10)
         "name": "Professor Sycamore", "class": "PROFESSOR", "sprite": "scientist.png", "team": [1, 4, 7], "levels": [10, 10, 10],
         "movesets": {"1": ["TACKLE", "GROWL", "LEECH-SEED", "VINE-WHIP"], "4": ["SCRATCH", "GROWL", "EMBER", "SMOKESCREEN"],
@@ -86,7 +86,7 @@ EVENTS = {
     "xy_r5_honey": {"lines": ["{player_name} received 3 Honey!"], "gift_item": {"HONEY": 3}, "flag": "xy_r5_honey_got"},
     "xy_palace_fee": {"lines": ["{player_name} paid the entrance fee."], "pay": 1000, "flag": "xy_palace_paid",
                       "fail": ["Gatekeeper: You don't even have $1,000? ...Just act natural and walk in like you belong."]},
-    "xy_poke_flute": {"lines": ["{player_name} received the Poke Flute!", "Butler: And please, take this as well. TM17, Protect.",
+    "xy_poke_flute": {"lines": ["{player_name} received the Poke Flute!", "Butler: And please, take this as well. TM007, Protect.",
                                 "{player_name} received TM17 (Protect)!"], "gift_item": {"POKE_FLUTE": 1, "TM007": 1},
                       "flag": "xy_poke_flute_got"},
     "xy_berry_fields": {"lines": ["{player_name} received 5 Oran Berries, 5 Pecha Berries and the Sprinklotad!"],
@@ -130,6 +130,36 @@ EVENTS = {
     "xy_mega_ring": {"lines": ["{player_name} received the Mega Ring!", "{player_name} received Lucario, holding the Lucarionite!"],
                      "gift_item": {"MEGA_RING": 1}, "gift_pokemon": 448, "gift_level": 32, "gift_held": "LUCARIONITE",
                      "flag": "xy_mega_ring_got"},
+    # (batch 6, 11-30: Route 12 to the Power Plant; X's trainers 184-186 / 578-580 at Coumarine)
+    "xy_surf": {"lines": ["{player_name} received HM03 (Surf)!"], "gift_item": {"HM_SURF": 1}, "flag": "xy_surf_got"},
+    "xy_fly": {"lines": ["{player_name} received HM02 (Fly)!"], "gift_item": {"HM_FLY": 1}, "flag": "xy_fly_got"},
+    "xy_mountain_dex": {"lines": ["The Mountain Kalos Pokedex was added to {player_name}'s Pokedex!"], "flag": "xy_mountain_dex_got"},
+    # ---------------- Kalos batch 10 (X's Team Flare end): Lysandre in his Labs (X 303), at the Secret HQ (525), the last battle (526)
+    "xy_labs_lysandre": {"flag": "xy_labs_lysandre", "battle": {
+        "name": "Lysandre", "class": "FLARE_BOSS", "sprite": "lysandre.png", "team": [619, 198, 668, 130], "levels": [45, 45, 47, 49],
+        "is_boss_battle": True, "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["Lysandre: Your convictions, and your Pokemon's, please me. Ha!"]}}},
+    "xy_hq_lysandre": {"flag": "xy_hq_lysandre", "battle": {
+        "name": "Lysandre", "class": "FLARE_BOSS", "sprite": "lysandre.png", "team": [620, 430, 668, 130], "levels": [47, 47, 49, 51],
+        "is_boss_battle": True, "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["Lysandre: As strong as ever... But it's too late! Go down to the lowest floor and see for yourself!"]}}},
+    "xy_hq_final": {"flag": "geosenge_flare_cleared", "battle": {
+        "name": "Team Flare Boss Lysandre", "class": "FLARE_BOSS", "sprite": "lysandre.png", "team": [620, 430, 668, 130],
+        "levels": [49, 49, 51, 53], "mega": 130, "is_boss_battle": True, "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Lysandre: My dream... a world for the chosen... it ends here.",
+                                    "Lysandre: But the weapon has one blast left!"]}},
+        "lines": ["(The weapon fires into the sky - and the blast crashes down on the weapon itself!)",
+                  "(The Secret HQ shakes apart. You, your rival and Shauna run for the surface!)"],
+        "travel": "GEOSENGE_TOWN"},
+    "xy_kings_rock": {"lines": ["{player_name} received a King's Rock!"], "gift_item": {"KINGS_ROCK": 1}, "flag": "xy_kings_rock_got"},   # (Lysandre Cafe, after the Voltage Badge: X's batch 7)
+    "xy_coumarine_rival": {"flag": "xy_coumarine_rival_battled", "battle": {
+        "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 359, 654], "levels": [31, 31, 33],
+        "team_choice": {"650": [678, 359, 654], "653": [678, 359, 657], "656": [678, 359, 651]},
+        "movesets": {"678": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "359": ["SLASH", "BITE", "QUICK-ATTACK"],
+                     "654": ["PSYBEAM", "FIRE-SPIN"], "657": ["WATER-PULSE", "QUICK-ATTACK"], "651": ["NEEDLE-ARM", "BITE"]},
+        "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["{rival_name}: We set off from Vaniville at the same time... What's so different about us? Good luck with Ramos."],
+                     "player_lost": ["{rival_name}: So that's Mega Evolution's power. I'll keep studying!"]}}},
     "xy_route2_balls": {"lines": ["{player_name} received 10 Poke Balls!"], "gift_item": {"balls": 10}, "flag": "xy_route2_balls"},
     # ---------------- Unova (Black 2 / White 2's opening in Aspertia, Jordan 11-19; the scenes: dev/builders/town_maps/unova.py)
     "b2_bianca_starter": {"starter": "UNOVA"},
@@ -608,6 +638,81 @@ EVENTS = {
                    "team": [510, 454, 560, 877, 861],
                    "dialogue": {"player_won": ["Marnie: You're strong. Go on, the Finals are waitin'."]}}},
 }
+
+# Kalos batch 8 (11-30, its own block: built a batch ahead of Lumiose's batch 7): Route 14 to Frost Cavern; the scenes are in
+# dev/builders/town_maps/kalos.py. X's trainers: your rival 332-334 / 584-586 (Route 14), Celosia 348 + Bryony 350 with
+# your rival beside you (the Poke Ball Factory), the president's gift.
+_XY_RIVAL_MOVES = {"678": ["PSYCHIC", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "359": ["SLASH", "SWORDS-DANCE", "QUICK-ATTACK", "BITE"],
+                   "655": ["PSYBEAM", "MYSTICAL-FIRE"], "658": ["QUICK-ATTACK", "WATER-SHURIKEN"], "652": ["SEED-BOMB", "BITE"]}
+EVENTS.update({
+    "xy_r14_rival": {"flag": "xy_r14_rival_battled", "battle": {
+        "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 359, 655], "levels": [35, 35, 37],
+        "team_choice": {"650": [678, 359, 655], "653": [678, 359, 658], "656": [678, 359, 652]}, "movesets": _XY_RIVAL_MOVES,
+        "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["{rival_name}: You're really something... I'll keep at it with my Pokemon."],
+                     "player_lost": ["{rival_name}: My partner's fully evolved now. Did you see?"]}}},
+    "xy_factory_bosses": {"flag": "pokeball_factory_cleared",
+                          "lines": ["Celosia: So lame! That's just embarrassing from an Admin! This pair of scientists will clean up after you.",
+                                    "Bryony: Let's take this one on two versus one. We must improve our chances of winning.",
+                                    "{rival_name}: Sorry I'm late! Can you help me fight them, neighbour?"],
+                          "done": ["Celosia: Enough already!"], "battle": {
+        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [310], "levels": [41],
+        "movesets": {"310": ["SPARK", "THUNDER-FANG", "BITE", "ODOR-SLEUTH"]}, "rewards": {"balls": 6}, "is_boss_battle": True,
+        "battle_options": {"double": True,
+                           "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "serena.png", "team": [678, 359, 655],
+                                       "levels": [37, 39, 39], "movesets": _XY_RIVAL_MOVES,
+                                       "team_choice": {"650": [678, 359, 655], "653": [678, 359, 658], "656": [678, 359, 652]}},
+                           "second_trainer": {"name": "Team Flare Bryony", "class": "FLARE_ADMIN", "sprite": "bryony.png",
+                                              "team": [510], "levels": [41],
+                                              "movesets": {"510": ["HONE-CLAWS", "ASSURANCE", "SLASH", "TAUNT"]}}},
+        "dialogue": {"player_won": ["Celosia: So lame! What a shame! We got beat!",
+                                    "Bryony: Enough already. We have the Poke Balls, Great Balls and Ultra Balls. Let's go."],
+                     "player_lost": ["Bryony: Just as the numbers said."]}}},
+    "xy_factory_gift": {"lines": ["President: You saved us! Thank you so much! You're astounding Trainers for being so young.",
+                                  "President: I'll give you a Master Ball or a Big Nugget... Oh, as a bonus, take the other one too!",
+                                  "{player_name} received a Master Ball!", "{player_name} received a Big Nugget!"],
+                        "gift_item": {"MASTER_BALL": 1, "BIG_NUGGET": 1}, "flag": "xy_factory_gift_got"},
+    # (batch 9, 11-30: Anistar; your rival before the Gym, X's trainers 335-337 / 587-589)
+    "xy_repeat_balls": {"lines": ["{player_name} received 10 Repeat Balls!"], "gift_item": {"REPEAT_BALL": 10}, "flag": "xy_repeat_balls_got"},
+    "xy_anistar_rival": {"flag": "xy_anistar_rival_battled", "battle": {
+        "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 135, 359, 655], "levels": [44, 44, 44, 46],
+        "team_choice": {"650": [678, 135, 359, 655], "653": [678, 136, 359, 658], "656": [678, 134, 359, 652]},
+        "movesets": {"678": ["PSYCHIC", "FAKE-OUT", "DISARMING-VOICE", "SHADOW-BALL"], "359": ["SLASH", "SWORDS-DANCE", "QUICK-ATTACK", "NIGHT-SLASH"],
+                     "135": ["DISCHARGE", "DOUBLE-KICK", "QUICK-ATTACK"], "136": ["LAVA-PLUME", "BITE", "QUICK-ATTACK"],
+                     "134": ["MUDDY-WATER", "AURORA-BEAM", "QUICK-ATTACK"], "655": ["FLAMETHROWER", "PSYCHIC"],
+                     "658": ["WATER-SHURIKEN", "DARK-PULSE"], "652": ["SEED-BOMB", "BRICK-BREAK"]},
+        "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["{rival_name}: You're strong. I never guessed my neighbour would be the one to beat!"],
+                     "player_lost": ["{rival_name}: See? My Pokemon have grown too!"]}}},
+    "xy_anistar_heal": {"lines": ["{rival_name} healed your Pokemon!"], "heal": True, "flag": "xy_anistar_heal_got"},
+    # (batch 11, 11-30: Couriway's Sycamore (X 328), the three friends on Route 19's bridge (X 321-325))
+    "xy_couriway_sycamore": {"flag": "xy_couriway_sycamore_battled", "battle": {
+        "name": "Professor Sycamore", "class": "PKMN_PROF", "sprite": "scientist.png", "team": [3, 6, 9], "levels": [50, 50, 50],
+        "rewards": {"balls": 4}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Sycamore: The strength you've found is simply marvellous! You truly love and trust your Pokemon!",
+                                    "Sycamore: A treasure of mine is hidden in this town - find it if you like! I have preparations to make..."],
+                     "player_lost": ["Sycamore: Ah ha ha! Even a professor can surprise you now and then!"]}}},
+    "xy_r19_shauna": {"flag": "xy_r19_shauna_battled", "battle": {
+        "name": "Pokemon Trainer Shauna", "class": "PKMN_TRAINER", "sprite": "shauna.png", "team": [301, 706, 658], "levels": [49, 49, 51],
+        "team_choice": {"650": [301, 706, 658], "653": [301, 706, 652], "656": [301, 706, 655]},
+        "movesets": {"301": ["CHARM", "PLAY-ROUGH", "FEINT-ATTACK", "RETURN"], "706": ["DRAGON-PULSE", "SLUDGE-WAVE", "BODY-SLAM", "EARTHQUAKE"],
+                     "658": ["WATER-SHURIKEN", "EXTRASENSORY", "DOUBLE-TEAM"], "652": ["BRICK-BREAK", "SEED-BOMB", "SPIKY-SHIELD"],
+                     "655": ["PSYCHIC", "MYSTICAL-FIRE", "CALM-MIND"]},
+        "rewards": {"balls": 3}, "dialogue": {"player_won": ["Shauna: You're amazing, {player_name}! Just like always!"],
+                                              "player_lost": ["Shauna: We did it, partner!"]}}},
+    "xy_r19_tierno": {"flag": "xy_r19_tierno_battled", "battle": {
+        "name": "Pokemon Trainer Tierno", "class": "PKMN_TRAINER", "sprite": "tierno.png", "team": [663, 407, 342], "levels": [48, 49, 52],
+        "movesets": {"663": ["SWORDS-DANCE", "ACROBATICS", "QUICK-ATTACK"], "407": ["PETAL-DANCE"], "342": ["SWORDS-DANCE", "CRABHAMMER", "NIGHT-SLASH"]},
+        "rewards": {"balls": 3}, "dialogue": {"player_won": ["Tierno: That was the best dance battle ever!"],
+                                              "player_lost": ["Tierno: My dance team's in perfect step!"]}}},
+    "xy_r19_trevor": {"flag": "xy_r19_trevor_battled", "battle": {
+        "name": "Pokemon Trainer Trevor", "class": "PKMN_TRAINER", "sprite": "trevor.png", "team": [26, 142, 671], "levels": [49, 49, 51],
+        "movesets": {"26": ["THUNDERBOLT", "QUICK-ATTACK", "NUZZLE", "SLAM"], "142": ["CRUNCH", "ANCIENT-POWER", "SKY-DROP", "SUPERSONIC"],
+                     "671": ["MOONBLAST", "ENERGY-BALL", "CONFIDE", "MISTY-TERRAIN"]},
+        "rewards": {"balls": 3}, "dialogue": {"player_won": ["Trevor: There's still so much I don't know..."],
+                                              "player_lost": ["Trevor: To put it another way... I won!"]}}},
+    "xy_waterfall": {"lines": ["{player_name} received HM05 (Waterfall)!"], "gift_item": {"HM_WATERFALL": 1}, "flag": "xy_waterfall_got"},
+})
 
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",

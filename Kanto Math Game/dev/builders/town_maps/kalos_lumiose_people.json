@@ -1,0 +1,2798 @@
+{
+ "_about": "Lumiose's rooms (batch 7, 11-30): who stands where (X's person n per zone) and what they say, in our own words from X's lines; kalos.py lumiose_room() reads it, specials wired there.",
+ "rooms": {
+  "76": {
+   "0": {
+    "who": "Schoolgirl",
+    "lines": [
+     "Did you hear about the quiz at the Lumiose Gym?",
+     "Bonnie's picks for the answers are just perfect!"
+    ]
+   },
+   "1": {
+    "who": "Gentleman",
+    "lines": [
+     "Lumiose, the City of Light, with Prism Tower as its badge!",
+     "Still, its glow doesn't fall equally on every Trainer who comes here..."
+    ]
+   },
+   "2": {
+    "who": "Nurse Joy",
+    "lines": [
+     "Welcome! Shall I restore your Pokemon to full health?"
+    ],
+    "special": "nurse"
+   },
+   "3": {
+    "who": "Trainer taking a break",
+    "lines": [
+     "Lumiose is so big, I stop in here just to catch my breath.",
+     "A quick rest and my team's ready for the next street!"
+    ]
+   },
+   "7": {
+    "who": "Man by the counter",
+    "lines": [
+     "Want to know everything about Lumiose City?",
+     "Ask Alexa over at Lumiose Press. Nobody knows this city better!"
+    ]
+   },
+   "8": {
+    "who": "Clerk",
+    "lines": [
+     "Welcome! What can I get for you today?"
+    ],
+    "special": "mart"
+   },
+   "9": {
+    "who": "Clerk on the right",
+    "lines": [
+     "Hello! Take a look at our special goods."
+    ],
+    "special": "mart"
+   },
+   "10": {
+    "who": "Ace Trainer",
+    "lines": [
+     "Ooh, is that a Holo Caster you've got?",
+     "Lysandre's lab came up with those, right?"
+    ]
+   }
+  },
+  "104": {
+   "0": {
+    "who": "Lass",
+    "lines": [
+     "Whoa, the paintings zoom right up close and then drift far away!"
+    ]
+   },
+   "1": {
+    "who": "Artist by the bench",
+    "lines": [
+     "The light in this hall is perfect for studying brushwork.",
+     "I could sit here and sketch all day."
+    ]
+   },
+   "2": {
+    "who": "Artist sketching",
+    "lines": [
+     "I'm copying the masters' strokes to learn from them.",
+     "Don't peek, it's not finished yet!"
+    ]
+   },
+   "3": {
+    "who": "Receptionist (entrance)",
+    "lines": [
+     "Welcome to the Lumiose Museum! Anyone can view the art for free. Come on in?",
+     "We also rent audio guides that explain each piece in detail, for $200. Check the box beside a painting to hear it.",
+     "Stylish visitors get the audio guide on the house! Please, enjoy yourself."
+    ],
+    "special": "audio guide $200 (free entry; free guide for stylish players)"
+   },
+   "4": {
+    "who": "Receptionist (exit)",
+    "lines": [
+     "The way out is through this desk on the left.",
+     "Just a moment! Please hand back your audio guide before you go. Still leaving?",
+     "Thanks so much for visiting!"
+    ]
+   },
+   "5": {
+    "who": "Curator",
+    "lines": [
+     "I'm a conservateur de musee... a curator, that is.",
+     "I plan the exhibits and gather new works for the collection.",
+     "Doesn't 'Curator' sound like it could be a Pokemon's name?"
+    ]
+   },
+   "7": {
+    "who": "Tourist",
+    "lines": [
+     "So lovely..."
+    ]
+   },
+   "8": {
+    "who": "Man by the painting",
+    "lines": [
+     "How embarrassing..."
+    ]
+   },
+   "9": {
+    "who": "Ace Trainer",
+    "lines": [
+     "Hmm... you've got the scent of somebody new to Kalos. Just moved here? Then this is yours!",
+     "Dragon Tail hits the foe and flings it out of the battle.",
+     "My partner picked it up in the Village of Dragons. Use it well!"
+    ],
+    "special": "gift: TM82 Dragon Tail"
+   },
+   "10": {
+    "who": "Tourist by the far wall",
+    "lines": [
+     "They say there's no wrong way to enjoy art."
+    ]
+   }
+  },
+  "105": {
+   "0": {
+    "who": "Artist",
+    "lines": [
+     "People don't last forever...",
+     "but the things they make stay behind them."
+    ]
+   },
+   "1": {
+    "who": "Gardener from Kanto",
+    "lines": [
+     "I'll soak up every painting so I can boast about-- er, describe them to him later."
+    ]
+   },
+   "2": {
+    "who": "Man from Kanto",
+    "lines": [
+     "What a pity. Looking at the art was the part he was most looking forward to."
+    ]
+   },
+   "3": {
+    "who": "Ace Trainer from Kanto",
+    "lines": [
+     "Our group came all the way from Kanto to gather information.",
+     "But one of us has a stomachache and has been stuck in the restroom ever since."
+    ]
+   }
+  },
+  "106": {
+   "0": {
+    "who": "Man",
+    "lines": [
+     "Describing a painting in words is like munching the menu instead of the dinner."
+    ]
+   },
+   "1": {
+    "who": "Artist by the sea painting",
+    "lines": [
+     "Wow... so this is how the sea looks through the painter's eyes."
+    ]
+   },
+   "2": {
+    "who": "Youngster",
+    "lines": [
+     "Whoa! Amazing! I can't say why, but it's AMAZING!"
+    ]
+   },
+   "3": {
+    "who": "Rising Star",
+    "lines": [
+     "The Battle Subway of Unova! Such an energetic place!"
+    ]
+   },
+   "4": {
+    "who": "Woman admiring the castle",
+    "lines": [
+     "Every time I visit, I notice something new in these paintings."
+    ]
+   },
+   "5": {
+    "who": "Woman beside her",
+    "lines": [
+     "Shh, let's not rush. I want to look a little longer."
+    ]
+   },
+   "6": {
+    "who": "Espurr",
+    "lines": [
+     "De-gahh! (it sounds delighted)"
+    ]
+   },
+   "7": {
+    "who": "Twin",
+    "lines": [
+     "Look, the picture I made is hanging here too!"
+    ]
+   }
+  },
+  "109": {
+   "0": {
+    "who": "Rail fan",
+    "lines": [
+     "Cameras and railways were invented at about the same time.",
+     "So train lovers like me have been snapping photos of these beauties from day one!"
+    ]
+   },
+   "1": {
+    "who": "Schoolboy",
+    "lines": [
+     "It ought to be somewhere around here... right?"
+    ]
+   },
+   "2": {
+    "who": "Preschooler",
+    "lines": [
+     "The fastest train in the world can go 310 miles an hour! Can you believe it?"
+    ]
+   },
+   "3": {
+    "who": "Professor Sycamore",
+    "lines": [
+     "So, {player_name}, how was your parade?",
+     "I called you here to hand you a pass to Kiloude City, down in southern Kalos, a perfect spot to hone your skills.",
+     "Scan it at the orange machine over there to ride the TMV high-speed rail. Have a wonderful trip!"
+    ],
+    "special": "gift: TMV Pass (Kiloude City)",
+    "post_game": true
+   },
+   "4": {
+    "who": "Punk girl",
+    "lines": [
+     "What are you staring at? We're just waiting on the platform."
+    ]
+   },
+   "5": {
+    "who": "Punk girl by the gate",
+    "lines": [
+     "Ugh, these trains take forever. Not like anything's running anyway."
+    ]
+   },
+   "6": {
+    "who": "Punk guy",
+    "lines": [
+     "Keep moving, kid. Nothing to see here."
+    ]
+   },
+   "7": {
+    "who": "Station attendant",
+    "lines": [
+     "Sorry, the high-speed TMV isn't running yet.",
+     "Please check back another time!"
+    ],
+    "special": "station: trains not running"
+   },
+   "8": {
+    "who": "Traveler by the gate",
+    "lines": [
+     "I came all this way and the trains are still stopped..."
+    ]
+   },
+   "9": {
+    "who": "Sina",
+    "lines": [
+     "Hold it right there! Ha ha, sorry, we always seem to startle you.",
+     "Central, Coastal, Mountain... Kalos has more Pokemon than those three Pokedexes hold!",
+     "So we'll power up your Pokedex: the National Pokedex is now on its menu. Treasure your time with your Pokemon!"
+    ],
+    "special": "post-game: National Pokedex",
+    "post_game": true
+   },
+   "10": {
+    "who": "Dexio",
+    "lines": [
+     "The professor forgot to give you something last time, so we brought it.",
+     "Your Pokedex now has the National Pokedex. Just tap it to have a look.",
+     "Keep cherishing the time with your Pokemon. You fought hard for it."
+    ],
+    "special": "post-game: National Pokedex",
+    "post_game": true
+   },
+   "11": {
+    "who": "Tourist by the timetable",
+    "lines": [
+     "Looking up train times online is so much simpler. Even timetables evolve, I suppose.",
+     "Still, I loved gazing at that giant wall of numbers and dreaming of every place I could go..."
+    ]
+   },
+   "12": {
+    "who": "Man from Unova",
+    "lines": [
+     "These trains are nothing like the subways back home in Unova!"
+    ]
+   },
+   "13": {
+    "who": "Ace Trainer",
+    "lines": [
+     "The TMV is so fast... and so bumpy... Ugh..."
+    ]
+   }
+  },
+  "110": {
+   "0": {
+    "who": "Trainer in the lobby",
+    "lines": [
+     "Never give up! I finally made it to Super Rank!"
+    ],
+    "post_game": true
+   },
+   "1": {
+    "who": "Ace Trainer",
+    "lines": [
+     "You'd need to be tougher than the Champion to take a Battle Test, you know!",
+     "...Which means you should do just fine!"
+    ],
+    "post_game": true
+   },
+   "2": {
+    "who": "Receptionist",
+    "lines": [
+     "I'll rate your battling skill with a Battle Test: five Trainers in a row, all at Lv. 50.",
+     "Bring three different Pokemon for Singles or four for Doubles, each with a different held item.",
+     "You'll earn BP and prizes based on your rank. Good luck!"
+    ],
+    "special": "battle institute (post-game)",
+    "post_game": true
+   }
+  },
+  "111": {
+   "0": {
+    "who": "Scientist",
+    "lines": [
+     "Ah, if only my theory could be proven...",
+     "If only you had a Pokemon with Aroma Veil, Flower Veil, or Sweet Veil to show me...",
+     "Two Abilities chosen well together can do wonders in Double Battles!"
+    ],
+    "special": "show: Aroma Veil / Flower Veil / Sweet Veil -> STAR_PIECE"
+   },
+   "1": {
+    "who": "Punk girl",
+    "lines": [
+     "My Pangoro is the only one in the whole world who understands me..."
+    ]
+   },
+   "2": {
+    "who": "Waitress",
+    "lines": [
+     "Just having my Pokemon next to me makes me feel totally complete.",
+     "A world with no Pokemon? No way. I can't even picture it."
+    ]
+   },
+   "3": {
+    "who": "Pangoro",
+    "lines": [
+     "Gowf!"
+    ]
+   },
+   "4": {
+    "who": "Receptionist",
+    "lines": [
+     "Pokemon start to resent Trainers who let them faint in battle again and again..."
+    ]
+   }
+  },
+  "112": {
+   "0": {
+    "who": "Furfrou by the stairs",
+    "lines": [
+     "Ouaf..."
+    ]
+   },
+   "1": {
+    "who": "Furfrou by the table",
+    "lines": [
+     "Fouaf fouaf!"
+    ]
+   },
+   "2": {
+    "who": "Woman",
+    "lines": [
+     "This floor is for people who couldn't find a seat at any cafe."
+    ]
+   },
+   "3": {
+    "who": "Waitress",
+    "lines": [
+     "Everyone wants the sunny terrace seats at a cafe.",
+     "But when I'm stuck indoors, I just have my Ludicolo use Sunny Day!"
+    ]
+   },
+   "4": {
+    "who": "Pokefan",
+    "lines": [
+     "Oh well, c'est la vie! At least my Pokemon are here with me.",
+     "That's how life goes, n'est-ce pas?"
+    ]
+   },
+   "5": {
+    "who": "Man by the window",
+    "lines": [
+     "Here in Kalos they call muggy weather 'heavy'! Isn't that clever?"
+    ]
+   },
+   "6": {
+    "who": "Man by the plant",
+    "lines": [
+     "I adore watching the brave pompiers... firefighters, you'd say.",
+     "First to arrive every time, and when their Pokemon fire off Water Gun... Ooh-la-la!"
+    ]
+   },
+   "7": {
+    "who": "Cafe waitress",
+    "lines": [
+     "Welcome to the office cafe!",
+     "Is everyone here working, or goofing off? Nobody can tell.",
+     "Please, savor the mystery!"
+    ]
+   }
+  },
+  "113": {
+   "0": {
+    "who": "Gardener",
+    "lines": [
+     "Anybody can become beautiful, you know...",
+     "so long as they're in Lumiose City!"
+    ]
+   },
+   "1": {
+    "who": "Little girl",
+    "lines": [
+     "Look at you! That style! That outfit! I'm speechless!",
+     "Someone like you could really show off with this Prism Scale!"
+    ],
+    "special": "gift: PRISM_SCALE"
+   },
+   "2": {
+    "who": "Fashionista",
+    "lines": [
+     "A true grown-up wears their clothes with flair.",
+     "You look like your clothes are wearing you."
+    ]
+   },
+   "3": {
+    "who": "Collector of outfits",
+    "lines": [
+     "I always buy my favorite clothes in sets of two or three!",
+     "Like my two white coats that match Professor Sycamore's...",
+     "except one is two millimeters longer than the other!"
+    ]
+   },
+   "4": {
+    "who": "Pokefan",
+    "lines": [
+     "The hot trend right now? Dressing up as Pokemon!",
+     "Nothing beats a Magnemite or Magmortar costume... oh, or Sliggoo!",
+     "How could cheap words ever capture how charming Pokemon are?"
+    ]
+   }
+  },
+  "114": {
+   "0": {
+    "who": "Teenager",
+    "lines": [
+     "Hey, Trainer! My Clauncher has 100 Attack! Got anything stronger?",
+     "Whoa, if you do, that's one off-the-scale Pokemon. You're something else!"
+    ]
+   },
+   "1": {
+    "who": "Lass",
+    "lines": [
+     "Shh, I'm on the PSS right now!"
+    ]
+   },
+   "2": {
+    "who": "Receptionist",
+    "lines": [
+     "I just moved here from the deep countryside of Unova.",
+     "I'm so lost in this city. I'm not even sure what this building does!"
+    ]
+   },
+   "3": {
+    "who": "Maid",
+    "lines": [
+     "Excuse me... would you know where the Riches live?",
+     "I'm searching for young Master Miles."
+    ]
+   },
+   "4": {
+    "who": "Woman",
+    "lines": [
+     "Sitting here stroking my dear Spewpa is all I need in this life."
+    ]
+   }
+  },
+  "115": {
+   "0": {
+    "who": "Ghost girl",
+    "lines": [
+     "...No. You aren't the one..."
+    ],
+    "special": "ghost girl"
+   }
+  },
+  "116": {
+   "0": {
+    "who": "Sensei",
+    "lines": [
+     "Nobody is turned away here! This is the Fighting Dojo!",
+     "Thank you for dropping by. Please, look around!"
+    ]
+   },
+   "1": {
+    "who": "Battle Girl by the door",
+    "lines": [
+     "Our poor sensei came all the way from Kanto to open a dojo, and this was all he could afford.",
+     "Now the only way he gets students is by calling it a dance studio!"
+    ]
+   },
+   "2": {
+    "who": "Battle Girl",
+    "lines": [
+     "Hey! Here, this is for you!",
+     "A Protein raises a Pokemon's base Attack.",
+     "Winning battles also builds up base stats like Attack and Speed!"
+    ],
+    "special": "gift: PROTEIN"
+   },
+   "3": {
+    "who": "Roller Skater",
+    "lines": [
+     "To take on Korrina, I'll have to learn how to fight first!"
+    ]
+   },
+   "4": {
+    "who": "Dancer",
+    "lines": [
+     "Karate dancing is a blast! Spin and punch, twirl and block!"
+    ]
+   },
+   "5": {
+    "who": "Waitress",
+    "lines": [
+     "This belt is what we wear for karate dancing. Give it to one of your Pokemon.",
+     "It makes super-effective moves hit even harder. Neat, right?"
+    ],
+    "special": "gift: EXPERT_BELT"
+   }
+  },
+  "120": {
+   "0": {
+    "who": "Film buff",
+    "lines": [
+     "Nothing beats real film!"
+    ]
+   },
+   "1": {
+    "who": "PR Studio staffer (backgrounds)",
+    "lines": [
+     "For a great Trainer PR Video, think about what's behind you!",
+     "The background can change the whole impression you give."
+    ]
+   },
+   "2": {
+    "who": "Rising Star",
+    "lines": [
+     "I believe controlling your own image matters a lot.",
+     "You're the one person you can always trust to show your best side!"
+    ]
+   },
+   "3": {
+    "who": "Waitress by the counter",
+    "lines": [
+     "Want a great Trainer PR Video? Pick the right music!",
+     "The very same video can feel sweet or spooky just by swapping the soundtrack!"
+    ]
+   },
+   "4": {
+    "who": "PR Studio staffer (camera)",
+    "lines": [
+     "For a great Trainer PR Video, you've gotta love the camera, baby!",
+     "Even just standing still looks good if you use the camera smartly.",
+     "Come see the newest tricks at the studio sometime. We'll be waiting!"
+    ]
+   },
+   "5": {
+    "who": "Copywriter",
+    "lines": [
+     "Ah, what a dazzling aura you give off! In a few words, I'd sum you up with a phrase... or perhaps another!",
+     "I'll grant you the rights to my brilliant line. Use it in a Trainer PR Video!",
+     "Lucky you, basking in my inspiration! My genius flows as easily as breathing."
+    ],
+    "special": "PR phrases"
+   },
+   "7": {
+    "who": "Waitress",
+    "lines": [
+     "Welcome! Folks from the PR Video Studio are here today!",
+     "To think someone as amazing as you lives right here! Lumiose really is one of a kind!"
+    ]
+   }
+  },
+  "121": {
+   "0": {
+    "who": "Gardener",
+    "lines": [
+     "Battles are best when you enjoy them!",
+     "And if I lose and get frustrated, I'll listen to what everyone else has to say."
+    ]
+   },
+   "1": {
+    "who": "Diggersby",
+    "lines": [
+     "Digdig."
+    ]
+   },
+   "2": {
+    "who": "Lucario",
+    "lines": [
+     "Lucaaa!"
+    ]
+   },
+   "3": {
+    "who": "Black Belt (combos)",
+    "lines": [
+     "Moves, Abilities and items that look like they only hurt you can actually help",
+     "when you pair them with the right things."
+    ]
+   },
+   "4": {
+    "who": "Black Belt (contact)",
+    "lines": [
+     "Some Abilities kick in when their Pokemon is hit directly.",
+     "So if you attack without thinking, your own Pokemon could get hurt!"
+    ]
+   },
+   "5": {
+    "who": "Black Belt (switch-ins)",
+    "lines": [
+     "Some Abilities trigger the moment a Pokemon enters battle.",
+     "Then the order you send Pokemon out matters. Sometimes going in after the foe is better!"
+    ]
+   },
+   "6": {
+    "who": "Black Belt (priority)",
+    "lines": [
+     "Some moves let you strike first no matter how slow your Pokemon is."
+    ]
+   },
+   "7": {
+    "who": "Black Belt by the wall",
+    "lines": [
+     "Our master agreed to teach us as a special favor!"
+    ]
+   },
+   "8": {
+    "who": "Battle Girl",
+    "lines": [
+     "This is where fighters who want to master Pokemon battles come together."
+    ]
+   },
+   "9": {
+    "who": "Joker",
+    "lines": [
+     "What do martial artists drink at parties?",
+     "Lots and lots of punch..."
+    ]
+   }
+  },
+  "129": {
+   "0": {
+    "who": "Scientist",
+    "lines": [
+     "Pokemon can grow stronger by training in a virtual world. Amazing!",
+     "S.T. is one incredible toy. That Clemont is a true genius for building it!"
+    ]
+   },
+   "1": {
+    "who": "Black Belt",
+    "lines": [
+     "It's not only Pokemon who train here. I'm working out too!"
+    ]
+   },
+   "2": {
+    "who": "Rising Star",
+    "lines": [
+     "Mutter mutter... one bag raises a base stat a little but fast; another raises it a lot but slowly...",
+     "Maybe I'll use a training bag to boost my Pokemon when I keep losing...",
+     "So the shots you can fire in Super Training depend on the Pokemon, huh?"
+    ]
+   },
+   "3": {
+    "who": "Breeder",
+    "lines": [
+     "Your Pokemon look a little flabby. Battling is fine, but it can't match S.T.!",
+     "That Pokemon of yours! How did it get SO muscular?! Please, put this on its muscles for me!",
+     "Such fine, bulky Pokemon. I could admire that one of yours all day."
+    ],
+    "special": "gift: Training Ribbon for a fully super-trained Pokemon"
+   },
+   "4": {
+    "who": "Little girl",
+    "lines": [
+     "Hi! Want me to read you a really long, really hard book?",
+     "'Super Training and Fitness': two identical Rattata, one trained in S.T. for a week, came out stronger and faster. The end!",
+     "No? But I can read such a long, tough book!"
+    ]
+   },
+   "5": {
+    "who": "Gentleman",
+    "lines": [
+     "We train body and soul to love Pokemon even more!",
+     "Welcome to Cafe Ultimo, home base for S.T. fanatics!"
+    ]
+   },
+   "8": {
+    "who": "Gardener",
+    "lines": [
+     "What?! Press the L Button and your Pokemon puts up a barrier?! And you can't throw another right away?!",
+     "Wait, moving closer makes your shots hit more easily, but you're harder to dodge with?!",
+     "Hold the stylus down after shooting to charge a stronger shot... but charge too long and it fizzles?!"
+    ]
+   },
+   "9": {
+    "who": "Grumbler",
+    "lines": [
+     "Hey, stranger, got a minute? You won't believe the day I've had...",
+     "My Machoke beat up its training bag, then another bag showed up, and now it won't quit until that one's done too!",
+     "Want something exciting, gloomy or cheerful? ...Leaving already? Wet blanket..."
+    ]
+   }
+  },
+  "135": {
+   "0": {
+    "who": "Guest by the elevator",
+    "lines": [
+     "Here we go! The special rooms are really something, you know?",
+     "Ha ha, great! Let's get this show moving!"
+    ]
+   },
+   "1": {
+    "who": "Guest on the phone",
+    "lines": [
+     "Yeah, it's me. I'm at Hotel Richissime...",
+     "Quit whining! Just grab a taxi and get over here already!"
+    ]
+   },
+   "2": {
+    "who": "Bellhop",
+    "lines": [
+     "Rich, rich, Richissime! Rich-rich, Richissime!"
+    ]
+   },
+   "3": {
+    "who": "Cook by the kitchen",
+    "lines": [
+     "This here's the kitchen, see?",
+     "I might just wash the dishes, but I'll be watching you like a Watchog!"
+    ]
+   },
+   "4": {
+    "who": "Escort",
+    "lines": [
+     "Right this way, please."
+    ]
+   },
+   "5": {
+    "who": "Cleaner",
+    "lines": [
+     "Heh heh... this is the Room That Won't Open.",
+     "I jammed the door shut with a mop, you see..."
+    ]
+   },
+   "6": {
+    "who": "Guide",
+    "lines": [
+     "Allow me to lead the way. Please follow me.",
+     "When you're guiding someone, every moment counts."
+    ]
+   },
+   "7": {
+    "who": "Front desk",
+    "lines": [
+     "Welcome to Hotel Richissime, the finest service in the city. A night's stay is $100,000.",
+     "Then please relax and refresh yourself and your Pokemon. You both look wonderfully rested!",
+     "Our manager has asked us to show you to a very special room, {player_name}."
+    ],
+    "special": "front desk: stay the night for $100,000"
+   },
+   "9": {
+    "who": "Mr. Bonding",
+    "lines": [
+     "Hello! I'm Mr. Bonding, and I share the power of connecting with others.",
+     "Take this O-Power, Bargain Power. It'll make shopping a little cheaper!"
+    ],
+    "special": "Mr. Bonding (O-Powers)"
+   },
+   "10": {
+    "who": "Beauty",
+    "lines": [
+     "I stay here every single week just to see Esse, the lovely concierge!"
+    ]
+   },
+   "11": {
+    "who": "Hotel staff",
+    "lines": [
+     "Looking for work? We have part-time jobs here at the Richissime!",
+     "Room service, making beds, or lost and found. Which would you like to try?"
+    ],
+    "special": "part-time jobs"
+   },
+   "12": {
+    "who": "Woman",
+    "lines": [
+     "I wonder whether the inside of a Poke Ball is as soft and comfy as this hotel..."
+    ]
+   },
+   "13": {
+    "who": "Maid",
+    "lines": [
+     "I'd lose my own head if it weren't attached! I have to write down everything!"
+    ]
+   }
+  },
+  "136": {
+   "0": {
+    "who": "Cleaner",
+    "lines": [
+     "Everyone walks this hallway, so we'd better scrub it extra well!"
+    ]
+   },
+   "1": {
+    "who": "Maid",
+    "lines": [
+     "Aww, how sweet! Are you new around here?"
+    ]
+   },
+   "2": {
+    "who": "Maid by the window",
+    "lines": [
+     "A flower makes people happy just by blooming.",
+     "I want to make Pokemon and people happy just by being around."
+    ]
+   },
+   "3": {
+    "who": "Wife",
+    "lines": [
+     "Our 40th anniversary is ruby, and the 45th is sapphire."
+    ]
+   },
+   "4": {
+    "who": "Husband",
+    "lines": [
+     "We had our first date at the Oceanic Museum."
+    ]
+   },
+   "5": {
+    "who": "Writer",
+    "lines": [
+     "I'm staying at the fancy Richissime, and I'm stuck in my room working. What a letdown!"
+    ]
+   },
+   "6": {
+    "who": "Bellhop",
+    "lines": [
+     "Welcome to this floor. Let me know if you need anything."
+    ]
+   },
+   "7": {
+    "who": "Hotel staff",
+    "lines": [
+     "The elevator's just here whenever you're ready."
+    ]
+   },
+   "8": {
+    "who": "Editor",
+    "lines": [
+     "You're not leaving until that script is done!",
+     "If this were an Ability, it'd be Shadow Tag, Arena Trap, or Magnet Pull."
+    ]
+   }
+  },
+  "137": {
+   "0": {
+    "who": "Furfrou",
+    "lines": [
+     "Fouaf fouaf!"
+    ]
+   },
+   "1": {
+    "who": "Cleaner carrying the table",
+    "lines": [
+     "We need to move this table to where there isn't one."
+    ]
+   },
+   "2": {
+    "who": "Cleaner at the other end",
+    "lines": [
+     "Huff... huff... I'm beat...",
+     "I wish I could use Slack Off to recover!"
+    ]
+   },
+   "3": {
+    "who": "Hotel staff by the Furfrou",
+    "lines": [
+     "Hey! If you're going to run across the spot I just cleaned,",
+     "let me make your paws all sparkly first!"
+    ]
+   },
+   "4": {
+    "who": "Guest",
+    "lines": [
+     "Oh! You must be that hotel helper everybody's talking about!"
+    ]
+   },
+   "5": {
+    "who": "Bellhop",
+    "lines": [
+     "This floor's corridors are long. Mind your step!"
+    ]
+   },
+   "7": {
+    "who": "Maid",
+    "lines": [
+     "The scent of flowers lifts my mood.",
+     "It's like the move Aromatherapy!"
+    ]
+   },
+   "8": {
+    "who": "Maid by the stairs",
+    "lines": [
+     "Why's this hallway so long?",
+     "So we can say 'so long'! Get it? Ha ha..."
+    ]
+   },
+   "9": {
+    "who": "Maid in the hall",
+    "lines": [
+     "What an enormous hallway!",
+     "If they ever need to, the hotel can put guests up right here."
+    ]
+   },
+   "10": {
+    "who": "Fletchling",
+    "lines": [
+     "Chi-chi-chim."
+    ]
+   },
+   "11": {
+    "who": "Old worker",
+    "lines": [
+     "Richissime...",
+     "I'll keep working here until I figure out what that word means..."
+    ]
+   },
+   "12": {
+    "who": "Maid by the beds",
+    "lines": [
+     "I always sleep so well in a hotel bed."
+    ]
+   },
+   "13": {
+    "who": "Man",
+    "lines": [
+     "Pokemon can fly, so people ought to be able to fly too!"
+    ]
+   },
+   "14": {
+    "who": "Man beside him",
+    "lines": [
+     "To know how Pokemon feel, I want to soar through the sky with them!"
+    ]
+   },
+   "15": {
+    "who": "Youngster",
+    "lines": [
+     "THIS FLOOR IS SO SLICK AND SHINY!",
+     "I WANNA SLIDE ON IT!"
+    ]
+   }
+  },
+  "138": {
+   "0": {
+    "who": "Bellhop by the vase",
+    "lines": [
+     "Look how this vase shines!",
+     "If I do say so myself, that's quality work."
+    ]
+   },
+   "1": {
+    "who": "Chef",
+    "lines": [
+     "Food must be fresh!",
+     "Leave it all to me!"
+    ]
+   },
+   "2": {
+    "who": "Furfrou",
+    "lines": [
+     "Fouaf fouaf!"
+    ]
+   },
+   "3": {
+    "who": "Furfrou by the bath",
+    "lines": [
+     "Ouaf-ouaf-fouaf!"
+    ]
+   },
+   "4": {
+    "who": "Gentleman",
+    "lines": [
+     "As long as you live, you'll be in someone's way now and then.",
+     "That's true for everyone, so don't let it get you down."
+    ]
+   },
+   "5": {
+    "who": "Cleaner carrying the table",
+    "lines": [
+     "Our chef cooks everything as if he trained at a sushi bar.",
+     "He's no ordinary chef..."
+    ]
+   },
+   "6": {
+    "who": "Gentleman by the Furfrou",
+    "lines": [
+     "Sometimes I imagine...",
+     "what if every guest in this hotel were a Furfrou instead of a person?"
+    ]
+   },
+   "7": {
+    "who": "Cleaner",
+    "lines": [
+     "Our special move is double-team cleaning!"
+    ]
+   },
+   "8": {
+    "who": "Cleaner beside her",
+    "lines": [
+     "This stain just won't come out!",
+     "We'll have to attack it together!"
+    ]
+   },
+   "10": {
+    "who": "Maid sweeping",
+    "lines": [
+     "I clean this square room by going around in circles!",
+     "So I'm... cutting corners!"
+    ]
+   },
+   "11": {
+    "who": "Maid by the window",
+    "lines": [
+     "Oh, if only someone, someday, would give me a Lovely Kiss..."
+    ]
+   },
+   "12": {
+    "who": "Maid by the vase",
+    "lines": [
+     "Aaaah!",
+     "It's not broken! It's NOT!"
+    ]
+   },
+   "13": {
+    "who": "Maid in the band",
+    "lines": [
+     "We maids have started a band!"
+    ]
+   },
+   "14": {
+    "who": "Drummer maid",
+    "lines": [
+     "I get my drumming ideas from Belly Drum and Beat Up."
+    ]
+   },
+   "15": {
+    "who": "Maid with big plans",
+    "lines": [
+     "We'll spread the word about our band with a Trainer PR Video!"
+    ]
+   },
+   "16": {
+    "who": "Bellhop",
+    "lines": [
+     "Need the elevator? It's right this way."
+    ]
+   },
+   "17": {
+    "who": "Marill",
+    "lines": [
+     "Rrrrrill..."
+    ]
+   },
+   "18": {
+    "who": "Guest",
+    "lines": [
+     "Isn't it nice that the Richissime doesn't lock its doors?",
+     "Somehow this hotel feels so freeing."
+    ]
+   },
+   "19": {
+    "who": "Hex Maniac",
+    "lines": [
+     "...",
+     "...Don't talk to me...",
+     "...or I won't hear the elevator..."
+    ]
+   },
+   "20": {
+    "who": "Lonely tourist",
+    "lines": [
+     "Oh, my darling, where did you go?",
+     "Leaving poor Marill and me all by ourselves..."
+    ]
+   },
+   "21": {
+    "who": "Maid by the flowers",
+    "lines": [
+     "Gulp!",
+     "I-I wasn't sipping from the vase! You didn't see a thing!"
+    ]
+   }
+  },
+  "139": {
+   "0": {
+    "who": "Artist",
+    "lines": [
+     "Wait... that smell... Argh, Furfrou!",
+     "You marked your territory in a place like THIS?!"
+    ]
+   },
+   "1": {
+    "who": "Rounds singer",
+    "lines": [
+     "Every time we start the Perish Song, though, everybody tries to stop us..."
+    ]
+   },
+   "2": {
+    "who": "Rounds bassist",
+    "lines": [
+     "Our big hit is the Perish Song!"
+    ]
+   },
+   "3": {
+    "who": "Rounds leader",
+    "lines": [
+     "Some of the other guys on staff and I started a band: the Rounds!"
+    ]
+   },
+   "4": {
+    "who": "Beauty",
+    "lines": [
+     "I'll work hard so one day I can afford a room like this!"
+    ]
+   },
+   "5": {
+    "who": "Gentleman",
+    "lines": [
+     "A guest over there gave me this...",
+     "I'd truly love to see a scene like that someday."
+    ]
+   },
+   "6": {
+    "who": "Gentleman by the column",
+    "lines": [
+     "'Slack' is related to words like 'lax' and 'languish.' Language is fun, isn't it?",
+     "Just a bit of trivia from a slacker like me!"
+    ]
+   },
+   "7": {
+    "who": "Gentleman in the hall",
+    "lines": [
+     "Lots of people have been complimenting how you make the beds."
+    ]
+   },
+   "8": {
+    "who": "Maid",
+    "lines": [
+     "What a stunning room!",
+     "It's just like Resort Gorgeous!"
+    ]
+   },
+   "9": {
+    "who": "Maid by the pillar",
+    "lines": [
+     "You can really feel the squeeze between two columns like these!"
+    ]
+   },
+   "10": {
+    "who": "Maid in the corner",
+    "lines": [
+     "Perfect hotel service goes so smoothly that you never even notice it!"
+    ]
+   },
+   "11": {
+    "who": "Maid by the glass",
+    "lines": [
+     "I'll polish this glass until you can see your face in it like a mirror!"
+    ]
+   },
+   "12": {
+    "who": "Gardener",
+    "lines": [
+     "One day I'll propose right here, with this gorgeous night view behind us..."
+    ]
+   },
+   "13": {
+    "who": "Bellhop",
+    "lines": [
+     "Welcome to the top floor. Enjoy the view."
+    ]
+   },
+   "14": {
+    "who": "Furfrou",
+    "lines": [
+     "Fouaf?"
+    ]
+   },
+   "15": {
+    "who": "Special guest",
+    "lines": [
+     "The Richissime's top floor is my favorite place in Lumiose."
+    ]
+   },
+   "16": {
+    "who": "Beauty by the pillar",
+    "lines": [
+     "Oh, this pillar...",
+     "It's SO thick!"
+    ]
+   },
+   "17": {
+    "who": "Hotel staff",
+    "lines": [
+     "The elevator will take you back down whenever you like."
+    ]
+   },
+   "18": {
+    "who": "Singing girl",
+    "lines": [
+     "La-la-la-laaa! It echoes so nicely in the bathroom, I can't help singing!",
+     "How about you? Will you sing too?",
+     "If we sang Echoed Voice together, we'd be unstoppable!"
+    ],
+    "special": "gift: TM49 Echoed Voice (girl in the bathroom)"
+   },
+   "19": {
+    "who": "Maid watering plants",
+    "lines": [
+     "A pro gives the plants water exactly when they need it."
+    ]
+   }
+  },
+  "149": {
+   "0": {
+    "who": "Photographer",
+    "lines": [
+     "That's it, looking great!",
+     "What a fantastic smile!"
+    ]
+   },
+   "1": {
+    "who": "Director",
+    "lines": [
+     "Ugh, this third-rate model! Does she not understand 'natural'?",
+     "She's stealing focus from Mamoswine's charm!"
+    ]
+   },
+   "2": {
+    "who": "Mamoswine",
+    "lines": [
+     "Swy-y-y. Swyy-y-y-y swy-y."
+    ]
+   },
+   "3": {
+    "who": "Staffer",
+    "lines": [
+     "I hear it's a photo shoot for the makeup brand Mamoswinelline."
+    ]
+   },
+   "4": {
+    "who": "Mamoswine's owner",
+    "lines": [
+     "My sweet Mamoswine is in huge demand for shows and media these days!",
+     "You might call it a super Pokemodel."
+    ]
+   },
+   "5": {
+    "who": "Location scout",
+    "lines": [
+     "Just having one of Lumiose's buildings in the shot makes a great picture.",
+     "It's so handy for commercial shoots."
+    ]
+   },
+   "6": {
+    "who": "Model",
+    "lines": [
+     "Ugh, leave me alone...",
+     "We're in the middle of a shoot here..."
+    ]
+   },
+   "7": {
+    "who": "Fan",
+    "lines": [
+     "Eek! It's THE Mamoswine!",
+     "I can't believe I get to watch it work in person! That's big-city Lumiose for you!"
+    ]
+   },
+   "8": {
+    "who": "Assistant",
+    "lines": [
+     "Sorry, but we're in the middle of shooting right now."
+    ]
+   }
+  },
+  "87": {
+   "0": {
+    "who": "Night worker",
+    "lines": [
+     "The stars shine at night...",
+     "so I don't work during the day."
+    ]
+   },
+   "1": {
+    "who": "Night loafer",
+    "lines": [
+     "People rest at night, so I just laze around at night.",
+     "Resting so we can give it our all! That's really important!"
+    ]
+   },
+   "2": {
+    "who": "Jumpy office worker",
+    "lines": [
+     "Aah! Don't talk to me out of nowhere!",
+     "My heart's racing so hard I might fall for you!",
+     "W-what? I have NOT fallen for you."
+    ]
+   },
+   "3": {
+    "who": "Garbage collector",
+    "lines": [
+     "So much trash today too... OK, OK, OK...",
+     "Oh, hello. I'm a garbage collector. I empty the bins all across Kalos.",
+     "OK, OK, time for me to head home. Let me through, please. OK, OK."
+    ]
+   },
+   "4": {
+    "who": "Woman taking notes",
+    "lines": [
+     "Vernal is spelled V-e-r-n-a-l, and Estival is E-s-t-i-v-a-l, correct?",
+     "Good, I was right! I'm recording Lumiose City's facilities, but spelling isn't my strength.",
+     "Huh? Did I get them wrong?"
+    ]
+   }
+  },
+  "151": {
+   "0": {
+    "who": "Lost backpacker",
+    "lines": [
+     "Cities are mazes! I keep getting lost in this one!"
+    ]
+   },
+   "1": {
+    "who": "Fletchling",
+    "lines": [
+     "Twee-twee."
+    ]
+   },
+   "2": {
+    "who": "Fletchling by the window",
+    "lines": [
+     "Twee-twee."
+    ]
+   },
+   "3": {
+    "who": "Cafe owner",
+    "lines": [
+     "Hmph... every other cafe is packed with tourists, and all I've got are cobwebs in the corners!",
+     "You're an even bigger deal in Lumiose than I heard!",
+     "Heh heh... I told everyone you're a regular, and now this place is packed."
+    ]
+   },
+   "4": {
+    "who": "Tourist",
+    "lines": [
+     "I signed up for this tour alone...",
+     "but I might finish it as half of a couple."
+    ]
+   },
+   "5": {
+    "who": "Romantic",
+    "lines": [
+     "Walking Lumiose's streets makes you feel like the star of a love story.",
+     "Even being asked for directions can feel like a meeting fate arranged..."
+    ]
+   },
+   "6": {
+    "who": "Tourist with a PR video",
+    "lines": [
+     "I made a Trainer PR Video to remember my trip.",
+     "This masterpiece will stir the hearts and livers of gentlemen everywhere!"
+    ]
+   },
+   "7": {
+    "who": "Waitress",
+    "lines": [
+     "Hey, you! Quit standing there daydreaming! Order something or get lost!",
+     "Oh! I know you! You're why we're getting more customers lately.",
+     "Have our house croque-monsieur as thanks!"
+    ],
+    "special": "gift: croque-monsieur (once you're famous in Lumiose)"
+   }
+  },
+  "145": {
+   "0": {
+    "who": "Fletchling",
+    "lines": [
+     "Chi-chi, chi-cha, chi-chu!"
+    ]
+   },
+   "1": {
+    "who": "Fletchling by the door",
+    "lines": [
+     "Chi-chi, chi-cha, chi-chu!"
+    ]
+   },
+   "2": {
+    "who": "Office worker",
+    "lines": [
+     "When days drift by with no purpose, we can feel so hollow",
+     "that even the blue sky is hard to bear.",
+     "I wonder if Pokemon ever feel that way too."
+    ]
+   },
+   "3": {
+    "who": "Rising Star",
+    "lines": [
+     "I want my Pokemon to learn moves fast,",
+     "so I'm raising them without letting them evolve."
+    ]
+   },
+   "4": {
+    "who": "Waitress",
+    "lines": [
+     "I love Pokemon that battle and evolve!",
+     "And I adore the ones that haven't evolved yet, too!"
+    ]
+   },
+   "5": {
+    "who": "Woman",
+    "lines": [
+     "Pokemon are warm, the warmth of life itself...",
+     "Hug one and you'll feel it... yes, even if it's Grimer or Swampert."
+    ]
+   }
+  },
+  "92": {
+   "0": {
+    "who": "Scientist",
+    "lines": [
+     "Oh, Espurr! Please quit playing tricks with your psychic powers!"
+    ]
+   },
+   "1": {
+    "who": "Punk",
+    "lines": [
+     "Catch a Pokemon and your own Pokemon earn experience too!",
+     "Everybody wins!"
+    ]
+   },
+   "2": {
+    "who": "Espurr",
+    "lines": [
+     "Meo ho ho!"
+    ]
+   },
+   "3": {
+    "who": "Researcher (Quick Ball)",
+    "lines": [
+     "I personally recommend the Quick Ball!",
+     "When a Pokemon you really want shows up, throw a Quick Ball right at the start!"
+    ]
+   },
+   "4": {
+    "who": "Researcher (Timer Ball)",
+    "lines": [
+     "My pick is the Timer Ball!",
+     "It's great for catching strong Pokemon that keep healing themselves."
+    ]
+   },
+   "5": {
+    "who": "Pokefan",
+    "lines": [
+     "Inventing the Poke Ball truly brought people and Pokemon closer!"
+    ]
+   },
+   "6": {
+    "who": "Pokefan by the desk",
+    "lines": [
+     "Your Pokemon is so very charming!"
+    ]
+   }
+  },
+  "89": {
+   "0": {
+    "who": "Doorman",
+    "lines": [
+     "Good day! Let me take a look at you...",
+     "Splendid, you have real style! Step right in.",
+     "Hmm, not quite stylish enough yet, I'm afraid. Explore Lumiose a bit more and come back."
+    ],
+    "special": "boutique: stylish only"
+   },
+   "1": {
+    "who": "Fashion lover",
+    "lines": [
+     "The best clothes let you sense the person who designed them."
+    ]
+   },
+   "2": {
+    "who": "Fitting room attendant",
+    "lines": [
+     "The fitting room is free whenever you'd like to try something on."
+    ]
+   },
+   "3": {
+    "who": "Whispering shopper",
+    "lines": [
+     "Psst... between us, I hear there's a coupon out there that gets you a special discount..."
+    ]
+   },
+   "4": {
+    "who": "Cool shopper",
+    "lines": [
+     "I want my life to be cool, so my outfits have to be cool too."
+    ]
+   },
+   "10": {
+    "who": "Sales clerk",
+    "lines": [
+     "Every season of the year, we stock the newest pieces.",
+     "Please, take your time and enjoy shopping!"
+    ]
+   },
+   "11": {
+    "who": "Undecided shopper",
+    "lines": [
+     "Eeny, meeny... this one? No, that one! La la la!"
+    ]
+   }
+  },
+  "90": {
+   "0": {
+    "who": "Gardener",
+    "lines": [
+     "These are my fancy clothes, so I came to pick up something I can wear every day."
+    ]
+   },
+   "1": {
+    "who": "Student",
+    "lines": [
+     "This brand is my favorite. The fabric is so soft against my skin!"
+    ]
+   },
+   "2": {
+    "who": "Boutique clerk",
+    "lines": [
+     "Welcome to Boutique Couture. Please, see anything you like?"
+    ],
+    "special": "shop: Boutique Couture clothes"
+   },
+   "3": {
+    "who": "Puzzled shopper",
+    "lines": [
+     "I'm after underpants. The things they call 'pants' here...",
+     "...aren't quite the pants I had in mind."
+    ]
+   },
+   "4": {
+    "who": "Stockroom helper",
+    "lines": [
+     "New arrivals come in all the time. Do check back!"
+    ]
+   },
+   "10": {
+    "who": "Style adviser",
+    "lines": [
+     "A tip: straight-cut pants make your legs look longer."
+    ]
+   }
+  },
+  "117": {
+   "0": {
+    "who": "Furfrou",
+    "lines": [
+     "Bouaf? Fou-bouaf!"
+    ]
+   },
+   "1": {
+    "who": "Waiting Furfrou",
+    "lines": [
+     "Ouaf-ouaf-fouaf!"
+    ]
+   },
+   "2": {
+    "who": "Furfrou's partner",
+    "lines": [
+     "Guess what! My Furfur and I are perfectly in sync!",
+     "We wake up, eat, and go to sleep at exactly the same times!"
+    ]
+   },
+   "3": {
+    "who": "Stylist",
+    "lines": [
+     "Bienvenue! For $500 I can give your Furfrou any trim you like: Heart, Star, Diamond and more.",
+     "Snip, snippity-snip... Voila! Your Furfrou was a perfect little model!",
+     "Only Furfrou, please, and no Eggs - they have no fur to cut! Come back for a new look anytime."
+    ],
+    "special": "Furfrou grooming"
+   },
+   "4": {
+    "who": "Receptionist",
+    "lines": [
+     "A trim lasts about five days before it grows out.",
+     "Furfrou fur grows back so fast!"
+    ]
+   },
+   "5": {
+    "who": "Owner",
+    "lines": [
+     "I am the owner and head stylist, darling. Shall I tell you how long your Furfrou has kept its trim?",
+     "Ooh, {} days and still gorgeous! Magnifique!",
+     "Not even one day yet? Such a pity... A bientot!"
+    ],
+    "special": "Furfrou trim check"
+   }
+  },
+  "118": {
+   "0": {
+    "who": "Scientist",
+    "lines": [
+     "What is it about Eerie Impulse that makes it so eerie, I wonder?",
+     "Your {} knows Eerie Impulse? Please, let me see it just once!",
+     "So it's the wave's frequency that drops Sp. Atk! Thank you - please take this."
+    ],
+    "special": "gift: REVIVE for seeing a Pokemon that knows Eerie Impulse"
+   },
+   "1": {
+    "who": "Espurr",
+    "lines": [
+     "Mew-phoo!"
+    ]
+   },
+   "2": {
+    "who": "Marill",
+    "lines": [
+     "Pu-puppu!"
+    ]
+   },
+   "3": {
+    "who": "Trevor's sister",
+    "lines": [
+     "Our parents went off to travel the world and train their Pokemon, leaving us here.",
+     "That's why my little brother Trevor always dreamed of exploring Kalos with his own Pokedex."
+    ],
+    "special": "Trevor's sister"
+   }
+  },
+  "119": {
+   "0": {
+    "who": "Determined player",
+    "lines": [
+     "I've been training hard to win the Loto-ID!",
+     "What? You say you can't train for a lottery?"
+    ]
+   },
+   "1": {
+    "who": "Loto-ID clerk",
+    "lines": [
+     "Step right up and try your luck! One draw a day, every day!",
+     "Match the digits of your Pokemon's ID - prizes run from Moomoo Milk all the way to a Master Ball!"
+    ],
+    "special": "Loto-ID draw"
+   },
+   "2": {
+    "who": "People watcher",
+    "lines": [
+     "I like sitting here watching everyone's faces go from hope to joy to despair."
+    ]
+   },
+   "3": {
+    "who": "Visitor from Azure Bay",
+    "lines": [
+     "I came all the way in from Azure Bay just to play the Loto-ID today!"
+    ]
+   },
+   "4": {
+    "who": "Clever player",
+    "lines": [
+     "Trade lots of Pokemon and you'll have lots of different IDs.",
+     "More IDs means better odds at the Loto-ID! Smart, huh?"
+    ]
+   }
+  },
+  "122": {
+   "0": {
+    "who": "Juice master",
+    "lines": [
+     "Silly girl! You're not here to befriend the Berries!",
+     "You're here to crush them to a pulp!"
+    ]
+   },
+   "1": {
+    "who": "Espurr",
+    "lines": [
+     "Myraaawwwr!"
+    ]
+   },
+   "2": {
+    "who": "Regular customer",
+    "lines": [
+     "Only a chosen few learn the secrets of Berry Juice.",
+     "A master who is strict with his students is showing he thinks they're worthy."
+    ]
+   },
+   "3": {
+    "who": "Drink seller",
+    "lines": [
+     "Thirsty? I've got ready-made drinks for you and your Pokemon!"
+    ],
+    "special": "juice: drinks"
+   },
+   "4": {
+    "who": "Old lady",
+    "lines": [
+     "Share a Berry Juice with your Pokemon and you'll both feel full of energy!",
+     "My husband was bouncing around like a teenager last night!"
+    ]
+   },
+   "5": {
+    "who": "Berry blender",
+    "lines": [
+     "Bring me two Berries and I'll blend them into a juice just for your Pokemon."
+    ],
+    "special": "juice: blend two Berries"
+   },
+   "6": {
+    "who": "Apprentice",
+    "lines": [
+     "Hnnngh! Squeeeeze! Take that! And that!"
+    ]
+   }
+  },
+  "123": {
+   "0": {
+    "who": "Hearty customer",
+    "lines": [
+     "I mix my Energy Powder into rice and gulp it all down!",
+     "Just thinking about it gets me pumped!"
+    ]
+   },
+   "1": {
+    "who": "Espurr",
+    "lines": [
+     "Raaawr!"
+    ]
+   },
+   "3": {
+    "who": "Herb adviser",
+    "lines": [
+     "Tell me what you need and I'll name the right remedy: Energy Powder or Root for HP, Heal Powder for status...",
+     "...and Revival Herb to wake a fainted Pokemon!",
+     "Mind you, herbs are bitter, so Pokemon aren't fond of them. Ask me anytime!"
+    ]
+   },
+   "4": {
+    "who": "Herbalist",
+    "lines": [
+     "Welcome to the Herboriste! Natural remedies, freshly prepared.",
+     "And for such a stylish customer, I have some special recommendations!"
+    ],
+    "special": "shop: herbal medicine (Herboriste)"
+   },
+   "5": {
+    "who": "Worried Trainer",
+    "lines": [
+     "I fed my Pokemon herbal medicine over and over...",
+     "...and now I think they can't stand me."
+    ]
+   }
+  },
+  "126": {
+   "3": {
+    "who": "Chatty diner",
+    "lines": [
+     "I keep telling you, one of the Elite Four is a world-famous chef!",
+     "They say he treats Gym Leaders Grant and Valerie to dinner sometimes!",
+     "Will you stop eating for one second and listen?!"
+    ]
+   },
+   "4": {
+    "who": "Apologetic diner",
+    "lines": [
+     "Clink... clatter... Oops, pardon me.",
+     "I'm here for the food, but you came to battle, didn't you?"
+    ]
+   },
+   "5": {
+    "who": "Hungry diner",
+    "lines": [
+     "Munch munch! Gulp! Wow! This is the tastiest thing I've ever eaten!"
+    ]
+   },
+   "6": {
+    "who": "Disappointed diner",
+    "lines": [
+     "My salad is all limp... Are the ingredients here a bit old?"
+    ]
+   },
+   "8": {
+    "who": "Furfrou",
+    "lines": [
+     "Grrrr..."
+    ]
+   },
+   "9": {
+    "who": "Host",
+    "lines": [
+     "Welcome to Restaurant Le Yeah. A table is $15,000, battles included.",
+     "Our courses are served as Double Battles. Shall I seat you?"
+    ],
+    "special": "restaurant host: fee + double battles"
+   },
+   "11": {
+    "who": "Refined diner",
+    "lines": [
+     "Wonderful food, polished service, and the battles are impressive too.",
+     "That's what I expect from a classy establishment."
+    ]
+   },
+   "12": {
+    "who": "Businesswoman",
+    "lines": [
+     "A few things are pricey, but that's what makes it feel classy.",
+     "Ideal for ladies like us who give our all at work, at dinner, and in battle."
+    ]
+   },
+   "13": {
+    "who": "Burned diner",
+    "lines": [
+     "Ow ow ow! That soup is boiling hot!",
+     "I think I scorched my tongue!"
+    ]
+   }
+  },
+  "127": {
+   "0": {
+    "who": "Lumiose Gang cook",
+    "lines": [
+     "Hi! People say I'm the cute one in the gang!",
+     "I'm a great cook, so I keep everyone fed!"
+    ],
+    "post_game": true
+   },
+   "1": {
+    "who": "Lumiose Gang bookkeeper",
+    "lines": [
+     "Hi! They call me the charming one in the gang!",
+     "I'm good with numbers, so I handle all the money and accounts!"
+    ],
+    "post_game": true
+   },
+   "2": {
+    "who": "Lumiose Gang boss",
+    "lines": [
+     "Oi, {player_name}! How're you doing?",
+     "Mr. Looker helped us a lot, so the Lumiose Gang is helping out here to repay him."
+    ],
+    "post_game": true
+   },
+   "3": {
+    "who": "Man by the door",
+    "lines": [
+     "This place has been busy lately. Something's going on in here."
+    ]
+   },
+   "4": {
+    "who": "Emma",
+    "lines": [
+     "Oh, {player_name}! I just wrapped up a job.",
+     "With the Expansion Suit and the Pokemon Xerosic gave me, I can handle any request. Want to battle?",
+     "That was fun! Looker and the others were right - you really are the Champion!"
+    ],
+    "special": "Emma / vacant storefront (post-game): battle",
+    "post_game": true
+   },
+   "5": {
+    "who": "Notebook on the desk",
+    "lines": [
+     "The notebook has nothing written in it."
+    ]
+   },
+   "6": {
+    "who": "Espurr",
+    "lines": [
+     "Mew-mew?"
+    ]
+   },
+   "7": {
+    "who": "Neighbor",
+    "lines": [
+     "This shop sat empty for ages, but someone finally signed a lease.",
+     "I bet the new tenant will be moving in any day."
+    ]
+   },
+   "8": {
+    "who": "Lumiose Gang lookout",
+    "lines": [
+     "We're keeping an eye on the place for Mr. Looker. No funny business!"
+    ],
+    "post_game": true
+   },
+   "9": {
+    "who": "Framed photo",
+    "lines": [
+     "A photo of a man and a bluish-purple Pokemon.",
+     "Later: Looker, you, Emma, Mimi and Xerosic, all lined up side by side."
+    ],
+    "post_game": true
+   },
+   "10": {
+    "who": "Visitor",
+    "lines": [
+     "Heard there's a new office opening here. Wonder what kind of work they do."
+    ]
+   }
+  },
+  "128": {
+   "0": {
+    "who": "Laid-back Trainer",
+    "lines": [
+     "I gave my Jigglypuff a Moon Stone and it turned into this Wigglytuff.",
+     "Seriously awesome, man."
+    ]
+   },
+   "1": {
+    "who": "Kid",
+    "lines": [
+     "Dad, look! It isn't a Metapod anymore!"
+    ]
+   },
+   "2": {
+    "who": "Punny lady",
+    "lines": [
+     "Ore, ore, ore... ores I simply adore!",
+     "...That was the joke. You may laugh now."
+    ]
+   },
+   "3": {
+    "who": "Stone dealer",
+    "lines": [
+     "Well I never! The famous {player_name}! I have the perfect stone for you - it gives your {} amazing power!",
+     "For a star like you, a special price: just ${}. Shall I wrap it up?",
+     "I warm and squeeze each stone in my own hands - makes them stronger, I'm sure! Clink-clink!"
+    ],
+    "special": "shop: evolution stones / Mega Stones (Stone Emporium)"
+   },
+   "4": {
+    "who": "Stone clerk",
+    "lines": [
+     "Welcome to the Stone Emporium! The more stylish you are, the better our prices."
+    ],
+    "special": "shop: evolution stones / Mega Stones (Stone Emporium)"
+   },
+   "5": {
+    "who": "Dealer's wife",
+    "lines": [
+     "My husband tried every job under the sun and never stuck with one.",
+     "Now he earns a living finding stones - he shines like a Shiny Stone to me!"
+    ]
+   }
+  },
+  "130": {
+   "0": {
+    "who": "Curious gardener",
+    "lines": [
+     "Why am I here? To see how the fancy folks live!",
+     "You can practically taste the wealth in the air!"
+    ]
+   },
+   "1": {
+    "who": "Furfrou",
+    "lines": [
+     "Whine..."
+    ]
+   },
+   "2": {
+    "who": "Devoted owner",
+    "lines": [
+     "Every morning when I leave home, I kiss each of my 101 Furfrou good-bye."
+    ]
+   },
+   "3": {
+    "who": "Cafe founder",
+    "lines": [
+     "Furfrou fans opened this cafe for Furfrou fans and their beloved Furfrou!"
+    ]
+   },
+   "4": {
+    "who": "Inseparable owner",
+    "lines": [
+     "I've never been more than 218 seconds away from my darling since it was born!",
+     "We are part of each other."
+    ]
+   },
+   "5": {
+    "who": "Pharaoh fan",
+    "lines": [
+     "Yes! My Furfrou wears the prized Pharaoh Trim!",
+     "It proves I'm a top-tier customer!"
+    ]
+   },
+   "6": {
+    "who": "Trim judge",
+    "lines": [
+     "Confident in how long your Furfrou's trim has lasted? Then let me judge!",
+     "Gasp! You're a true pro... Here, take this.",
+     "Hmph, nothing special. Keep that trim for {} days and then impress me!"
+    ],
+    "special": "gift: judges how long your Furfrou has kept its trim"
+   },
+   "10": {
+    "who": "Natural fan",
+    "lines": [
+     "Honestly, I like Furfrou best with no trim at all."
+    ]
+   },
+   "11": {
+    "who": "Furfroumer",
+    "lines": [
+     "Can you feel it? Furfrou love from all over Kalos, gathered here!",
+     "We are Furfrou fans! Furfroumers, for short!"
+    ]
+   }
+  },
+  "131": {
+   "0": {
+    "who": "Gardener",
+    "lines": [
+     "I wonder if some Poke Balls are comfier to live in than others."
+    ]
+   },
+   "1": {
+    "who": "Youngster",
+    "lines": [
+     "A round ball can roll off in any direction..."
+    ]
+   },
+   "2": {
+    "who": "Round-things girl",
+    "lines": [
+     "Round things are lovely - they go on forever without an end. Do you like them too?",
+     "I knew it! Round from every side, like Voltorb - perfect beauty. This is for you.",
+     "If not... you're terribly square."
+    ]
+   },
+   "3": {
+    "who": "Espurr",
+    "lines": [
+     "Hmmeo!"
+    ]
+   },
+   "4": {
+    "who": "Poke Ball clerk",
+    "lines": [
+     "Welcome! Every kind of Poke Ball, all in one shop."
+    ],
+    "special": "shop: Poke Balls"
+   },
+   "5": {
+    "who": "Stylish clerk",
+    "lines": [
+     "I love changing outfits - surely Pokemon would like to try out different Poke Balls too!"
+    ],
+    "special": "shop: Poke Balls (stylish customers)"
+   },
+   "6": {
+    "who": "Ace Trainer",
+    "lines": [
+     "If a Poke Ball misses its catch, you can't throw that ball again..."
+    ]
+   }
+  },
+  "132": {
+   "0": {
+    "who": "Pikachu fan",
+    "lines": [
+     "Ever poked a Pikachu's cheek?",
+     "Totally electrifying, right?!",
+     "If you haven't, it'll give you a real jolt!"
+    ]
+   },
+   "1": {
+    "who": "Gardener",
+    "lines": [
+     "I thought I was looking after my Pokemon, but maybe they're looking after me."
+    ]
+   },
+   "2": {
+    "who": "Cafe Pokemon",
+    "lines": [
+     "Pmmpha!"
+    ]
+   },
+   "3": {
+    "who": "Espurr",
+    "lines": [
+     "Myaow myaow?"
+    ]
+   },
+   "4": {
+    "who": "Marill",
+    "lines": [
+     "Rrrrrrill!"
+    ]
+   },
+   "5": {
+    "who": "Treat expert",
+    "lines": [
+     "If you're treating your Pokemon, make it a Deluxe Poke Puff at the very least!"
+    ]
+   },
+   "6": {
+    "who": "Little girl",
+    "lines": [
+     "When my Pokemon smiles at me, I smile back!",
+     "Then it gets super happy... and then I get even happier!"
+    ]
+   },
+   "7": {
+    "who": "Gloomy Trainer",
+    "lines": [
+     "Sigh... my Pokemon barely reacts when I pet it...",
+     "I guess Pokemon really do take after their Trainers..."
+    ]
+   },
+   "8": {
+    "who": "Rising Star",
+    "lines": [
+     "Play with your Pokemon a lot and they may show you new moves!",
+     "Feeling them like you more each day - what could be better?"
+    ]
+   },
+   "11": {
+    "who": "Twin (unevolved fan)",
+    "lines": [
+     "Ooh! For a cute, sweet partner, it has to be an unevolved Pokemon!",
+     "They're so eager and full of energy!"
+    ]
+   },
+   "12": {
+    "who": "Twin (evolved fan)",
+    "lines": [
+     "Ahh! For a Pokemon to cuddle, it has to be an evolved one!",
+     "That cool, grown-up attitude is the best!"
+    ]
+   }
+  },
+  "133": {
+   "0": {
+    "who": "Lord Baird III",
+    "lines": [
+     "Need inspiration? I am Lord Baird III, the celebrated poet. Shall I read you a poem?",
+     "(He recites a poem about you, your partner and your true nature.) That one was inspired by you.",
+     "Thank you for the tip - now I can keep writing. Come back when your heart feels heavy."
+    ],
+    "special": "Cafe Cyclone tip jar: poet"
+   },
+   "1": {
+    "who": "Disguise artist",
+    "lines": [
+     "Hola! I can turn into a celebrity in a flash. Want to see?",
+     "Ta-da! Spitting image, right?",
+     "Gracias for the tip! New clothes for me!"
+    ],
+    "special": "Cafe Cyclone tip jar: disguise act"
+   },
+   "2": {
+    "who": "Poor Furfrou",
+    "lines": [
+     "Ouaf, ouaf... (A sign and a coin bank hang from its neck.)",
+     "The sign says: 'I'm a poor Furfrou. I dream of a proper grooming. Please help me...'",
+     "Fouaf-fouaf! (It wags happily at your tip.)"
+    ],
+    "special": "Cafe Cyclone tip jar: poor Furfrou wants a grooming"
+   },
+   "3": {
+    "who": "Weeping Black Belt",
+    "lines": [
+     "Sniff... sniffle... I never knew words could be so beautiful..."
+    ]
+   },
+   "4": {
+    "who": "Cafe owner",
+    "lines": [
+     "I own this cafe. When people feel good, they tip.",
+     "A tip is a kindness to someone else."
+    ]
+   },
+   "5": {
+    "who": "Greeter",
+    "lines": [
+     "Welcome to Cafe Cyclone!",
+     "A generous tip would be most appreciated!"
+    ]
+   },
+   "6": {
+    "who": "Curious waitress",
+    "lines": [
+     "Is that person over there putting on a costume?"
+    ]
+   },
+   "7": {
+    "who": "Kind gentleman",
+    "lines": [
+     "I've got a heart, of course! So I'm giving a tip to the Furfrou."
+    ]
+   },
+   "9": {
+    "who": "Poetry fan",
+    "lines": [
+     "Lord Baird's poems pierce your heart over and over..."
+    ]
+   },
+   "10": {
+    "who": "Look-alike in costume",
+    "lines": [
+     "Cafe Cyclone's famous look-alike show!",
+     "Enjoy it, but please - I can't talk while people are watching me."
+    ]
+   },
+   "11": {
+    "who": "Soothed listener",
+    "lines": [
+     "Even a withered heart comes back to life with a little poetry..."
+    ]
+   }
+  },
+  "134": {
+   "0": {
+    "who": "Pumpkaboo",
+    "lines": [
+     "Pumpka, pumpka!"
+    ]
+   },
+   "1": {
+    "who": "Office Pokemon",
+    "lines": [
+     "Mnnntoo...?"
+    ]
+   },
+   "2": {
+    "who": "Move researcher",
+    "lines": [
+     "Some moves hit every Pokemon on the field except the one using them."
+    ]
+   },
+   "3": {
+    "who": "Alexa",
+    "lines": [
+     "Remember me? Alexa, the journalist! Is that Exp. Share coming in handy?",
+     "Lumiose is my home turf - I know every shop and every alley Espurr. Which district interests you?",
+     "South, North, the four Avenues or Centrico Plaza - I'll tell you what's there and show you the way!"
+    ],
+    "special": "Alexa: Lumiose guide"
+   },
+   "4": {
+    "who": "Editor in chief",
+    "lines": [
+     "Whoa! You're traveling with Volcanion?! I've searched for it for 15 years!",
+     "Since it trusts you, I'll let you read my top-secret notes: its steam power, the fog sightings...",
+     "...and the southern legend that it built a nation. Take good care of each other!"
+    ],
+    "special": "Volcanion memo (only with Volcanion)",
+    "post_game": true
+   },
+   "5": {
+    "who": "Magazine writer",
+    "lines": [
+     "Twister, Air Cutter, Swift - they can hit several foes at once, and there are more like them.",
+     "Maybe I'll write a feature on those moves for the magazine."
+    ]
+   },
+   "6": {
+    "who": "Pokemon Ranger",
+    "lines": [
+     "I traveled through lots of regions collecting Pokemon info,",
+     "and these Pokemon are the friends I met on the way."
+    ]
+   },
+   "7": {
+    "who": "Office worker",
+    "lines": [
+     "Our editor in chief left a note on her desk and has been away a long time.",
+     "The note says she's chasing a Mythical Pokemon deep in the mountains.",
+     "I've never even met her. What could she be like?"
+    ]
+   }
+  },
+  "140": {
+   "1": {
+    "who": "Quiet diner",
+    "lines": [
+     "(He chews slowly and silently, savoring every bite.)"
+    ]
+   },
+   "2": {
+    "who": "Fletchling",
+    "lines": [
+     "Cheerp!"
+    ]
+   },
+   "4": {
+    "who": "Chef",
+    "lines": [
+     "A diner's face tells me, more honestly than anything, how well I've cooked."
+    ]
+   },
+   "5": {
+    "who": "Elegant diner",
+    "lines": [
+     "As expected of a three-star restaurant.",
+     "Everything here is refined and exactly as it should be."
+    ]
+   },
+   "6": {
+    "who": "Battle gourmet",
+    "lines": [
+     "Five courses of battles: Doubles, Triples and Rotations!",
+     "Here, both the food and the battles arrive one course at a time."
+    ]
+   },
+   "8": {
+    "who": "Head waitress",
+    "lines": [
+     "Our guests are a very exclusive crowd.",
+     "But you knew that already, didn't you?"
+    ]
+   },
+   "9": {
+    "who": "Regretful diner",
+    "lines": [
+     "I missed my moment to taste the finest dish while it was at its peak..."
+    ]
+   },
+   "10": {
+    "who": "Observant beauty",
+    "lines": [
+     "See him chewing so slowly and quietly? Such polished manners.",
+     "Could he be a famous food critic?"
+    ]
+   },
+   "11": {
+    "who": "Nervous diner",
+    "lines": [
+     "I'm s-so nervous in here that I can't taste anything..."
+    ]
+   },
+   "12": {
+    "who": "Messy eater",
+    "lines": [
+     "Munch! Chomp! Gulp! Slurp!"
+    ]
+   },
+   "14": {
+    "who": "Romantic diner",
+    "lines": [
+     "My girlfriend's smile and my Pokemon's smile? Three stars, easily.",
+     "Heh. That line deserved three stars too, right?"
+    ]
+   },
+   "15": {
+    "who": "Blissful diner",
+    "lines": [
+     "Sooo delicious! This is heaven!"
+    ]
+   },
+   "16": {
+    "who": "Maitre d'",
+    "lines": [
+     "Welcome to Restaurant Le Wow. Three stars, and only for the Champion of Kalos.",
+     "Right this way, please."
+    ],
+    "special": "restaurant (post-game, Champion only)",
+    "post_game": true
+   },
+   "18": {
+    "who": "Waiter",
+    "lines": [
+     "Looking for the restroom? Please, allow me to show you the way.",
+     "Leaving us already? Then let me escort you to the door.",
+     "Just let me know whenever you're ready."
+    ]
+   },
+   "19": {
+    "who": "Amused companion",
+    "lines": [
+     "My partner eats just like a Pokemon, doesn't he?"
+    ]
+   }
+  },
+  "143": {
+   "0": {
+    "who": "Confident punk",
+    "lines": [
+     "Never doubt yourself because of what others say, or what's in fashion!"
+    ]
+   },
+   "1": {
+    "who": "Youngster in shorts",
+    "lines": [
+     "Fashion is all about knowing yourself.",
+     "That's why I wear shorts!"
+    ]
+   },
+   "2": {
+    "who": "Fletchling",
+    "lines": [
+     "Chi-chi-chiirp!"
+    ]
+   },
+   "3": {
+    "who": "Foodie",
+    "lines": [
+     "Any body can be a fashionable body!",
+     "So I enjoy fashion AND food!"
+    ]
+   },
+   "4": {
+    "who": "Matching Trainer",
+    "lines": [
+     "I always want to dress like my Pokemon,",
+     "so I own several of the same outfit."
+    ]
+   },
+   "5": {
+    "who": "Boutique guide",
+    "lines": [
+     "Don't you want to know what every boutique sells? Pick a city!",
+     "Santalune for hats, Lumiose for classy shirts and fedoras, Laverre for elegant coats...",
+     "...Cyllage for street style, Anistar for easy basics, Snowbelle for sporty colors!"
+    ],
+    "special": "boutique guide: what each city's boutique sells"
+   },
+   "6": {
+    "who": "Fashion planner",
+    "lines": [
+     "I've been working on accent colors and balancing my top and bottom.",
+     "Black top, gray bottom - then red shoes, right? Or a bright bag for a spark!"
+    ]
+   }
+  },
+  "146": {
+   "1": {
+    "who": "Owner",
+    "lines": [
+     "Wait just a moment! Bobby, let this child in - this is the Champion, a VIP in Lumiose!",
+     "From now on, come and go as you like. We'll still charge you, of course.",
+     "Thank you for your patronage."
+    ],
+    "special": "restaurant (post-game, Champion only)",
+    "post_game": true
+   },
+   "2": {
+    "who": "Delighted diner",
+    "lines": [
+     "Mmm, spices and rice in perfect harmony...",
+     "It's a celebration in my mouth!"
+    ]
+   },
+   "3": {
+    "who": "Happy diner",
+    "lines": [
+     "Ooh... the food here is so yummy!"
+    ]
+   },
+   "4": {
+    "who": "Chairman",
+    "lines": [
+     "Tell me, as company president...",
+     "Don't you find the staff's battle moves a little rough?"
+    ]
+   },
+   "5": {
+    "who": "Company president",
+    "lines": [
+     "You may be right, Chairman...",
+     "They're tough, but that's all part of it."
+    ]
+   },
+   "6": {
+    "who": "Satisfied diner",
+    "lines": [
+     "Everything is just perfect!"
+    ]
+   },
+   "7": {
+    "who": "Sushi lover",
+    "lines": [
+     "Listen, kid... this sushi stuff is the greatest."
+    ]
+   },
+   "8": {
+    "who": "Gourmand",
+    "lines": [
+     "Amazing food and wonderful servers!",
+     "For a gourmet like me, this is heaven!"
+    ]
+   },
+   "9": {
+    "who": "Dancer (first)",
+    "lines": [
+     "Enjoy Sushi High Roller's famous rolling dance show!"
+    ]
+   },
+   "10": {
+    "who": "Dancer (second)",
+    "lines": [
+     "Dancing and sushi! Let's roll!"
+    ]
+   },
+   "11": {
+    "who": "Dancer (third)",
+    "lines": [
+     "Roll on by and have some sushi sometime."
+    ]
+   },
+   "12": {
+    "who": "Dancer (fourth)",
+    "lines": [
+     "I hear the owner's family runs a sushi shop too,",
+     "where the sushi goes around and around on a belt."
+    ]
+   },
+   "18": {
+    "who": "Fletchling",
+    "lines": [
+     "Twee-twee-tweet!"
+    ]
+   },
+   "19": {
+    "who": "Bobby the bouncer",
+    "lines": [
+     "Hold it! VIPs only in here! No rookies allowed!",
+     "Beat it before I toss you out. Get famous first, then come back!",
+     "(After you're Champion:) Why, sir...? Yes sir! ...Hey, rookie, how's it going?"
+    ]
+   }
+  },
+  "147": {
+   "0": {
+    "who": "Waitress",
+    "lines": [
+     "So many people working behind the counter at this cafe..."
+    ]
+   },
+   "1": {
+    "who": "Aspiring manager",
+    "lines": [
+     "I'd love to work with a good-looking manager."
+    ]
+   },
+   "2": {
+    "who": "Owner",
+    "lines": [
+     "I'm the owner. I'm testing who has what it takes to run this cafe.",
+     "With this many hopefuls, it's not easy..."
+    ]
+   },
+   "3": {
+    "who": "Cafe hopper",
+    "lines": [
+     "Well, now. Have you been to every cafe in Lumiose too?"
+    ]
+   },
+   "4": {
+    "who": "Barista hopeful (first)",
+    "lines": [
+     "Welcome! How are you?",
+     "I'll give you a good deal, so please come back!"
+    ]
+   },
+   "5": {
+    "who": "Barista hopeful (second)",
+    "lines": [
+     "Good day. Please, relax as long as you like..."
+    ]
+   },
+   "6": {
+    "who": "Barista hopeful (third)",
+    "lines": [
+     "I want to run this cafe too,",
+     "because it's where wonderful people like you, {player_name}, stop by!"
+    ]
+   },
+   "7": {
+    "who": "Barista hopeful (fourth)",
+    "lines": [
+     "I left my office job to run a cafe."
+    ]
+   },
+   "8": {
+    "who": "Taste tester",
+    "lines": [
+     "I'm trying everyone's cafe creme to find the tastiest one."
+    ]
+   }
+  },
+  "148": {
+   "0": {
+    "who": "Thoughtful waitress",
+    "lines": [
+     "People in Kalos take plenty of vacations.",
+     "We worked hard to build a society where we can."
+    ]
+   },
+   "1": {
+    "who": "Espurr",
+    "lines": [
+     "Myaoww?"
+    ]
+   },
+   "2": {
+    "who": "Marill",
+    "lines": [
+     "Nma!"
+    ]
+   },
+   "3": {
+    "who": "Furfrou",
+    "lines": [
+     "Hee hee!"
+    ]
+   },
+   "4": {
+    "who": "Playful Marill",
+    "lines": [
+     "Whoosh!"
+    ]
+   },
+   "5": {
+    "who": "Hesitant gentleman",
+    "lines": [
+     "Um... well... picturing what Pokemon might be thinking...",
+     "...even roughly... that's fine, I think."
+    ]
+   },
+   "6": {
+    "who": "Pondering Trainer",
+    "lines": [
+     "Pokemon let out of their balls live lives of their own.",
+     "But what about Pokemon who spend their whole lives with Trainers? Can they too?"
+    ]
+   },
+   "7": {
+    "who": "Furfrou's partner",
+    "lines": [
+     "If my Furfrou is happy being with me, that's all I could ask for!"
+    ]
+   },
+   "8": {
+    "who": "Bright idea lady",
+    "lines": [
+     "I know how to get closer to Pokemon!",
+     "We climb into Poke Balls too! Brilliant, right?"
+    ]
+   },
+   "12": {
+    "who": "Greeter",
+    "lines": [
+     "Welcome to Cafe Kizuna, where people and Pokemon grow closer."
+    ]
+   }
+  },
+  "150": {
+   "0": {
+    "who": "Lucario",
+    "lines": [
+     "Grrroundrrrut."
+    ]
+   },
+   "1": {
+    "who": "Rising Star",
+    "lines": [
+     "I want to be a gorgeous genius just like Korrina!",
+     "I'll be pretty and cute, and everyone will make a fuss over me!"
+    ]
+   },
+   "2": {
+    "who": "Rumor fan",
+    "lines": [
+     "Word is a legendary skater called 'the Dancing Whirlwind'",
+     "hangs around the Lost Hotel on Route 15..."
+    ]
+   },
+   "4": {
+    "who": "Cafe founder",
+    "lines": [
+     "This cafe exists to make roller skating even more popular!"
+    ]
+   },
+   "5": {
+    "who": "Trick coach",
+    "lines": [
+     "Ask me about Roller Skate tricks! Skaters around Lumiose may teach you their favorites.",
+     "There's the parallel swizzle, where you sway your hips to move, and even the backflip!",
+     "Chain tricks together for a combo - they say you'll hear a whoosh when you nail one."
+    ]
+   },
+   "6": {
+    "who": "Skater",
+    "lines": [
+     "Your trick skills are... off the charts! You're a true trick master!",
+     "Then I'll teach you the 360 - a full spin in midair!",
+     "Jump off a small ledge while spinning the Circle Pad either way. You've got this!"
+    ],
+    "special": "teaches Roller Skate trick: The 360"
+   }
+  },
+  "359": {
+   "0": {
+    "who": "Center regular",
+    "lines": [
+     "The Pokemon Center is always busy at this time of day."
+    ]
+   },
+   "1": {
+    "who": "Traveler",
+    "lines": [
+     "Lumiose is so big - I'm glad there's a Center right in the middle of it."
+    ]
+   },
+   "2": {
+    "who": "Clerk",
+    "lines": [
+     "Welcome! What would you like today?"
+    ],
+    "special": "mart"
+   },
+   "3": {
+    "who": "Backpacker",
+    "lines": [
+     "I hear Lysandre runs a cafe right above his research lab."
+    ]
+   },
+   "4": {
+    "who": "Breeder",
+    "lines": [
+     "Ever heard of Team Plasma?",
+     "They were in the news over in Unova a while ago..."
+    ]
+   },
+   "5": {
+    "who": "Schoolgirl",
+    "lines": [
+     "Gym Leader Clemont is a famous inventor among people who follow that sort of thing!",
+     "Even if a lot of his inventions don't actually work..."
+    ]
+   },
+   "6": {
+    "who": "Nurse Joy",
+    "lines": [
+     "Welcome to the Pokemon Center! Shall I restore your Pokemon to full health?"
+    ],
+    "special": "nurse"
+   },
+   "10": {
+    "who": "Chatty lady",
+    "lines": [
+     "Professor Oak's grandson came to Kalos to study.",
+     "He learned 'Bonjour' just fine, but always left with 'Smell ya later!'"
+    ]
+   }
+  }
+ }
+}

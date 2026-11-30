@@ -220,6 +220,12 @@ kalos_b2               kalos    story
 kalos_b3               kalos    story
 kalos_b4               kalos    story
 kalos_b5               kalos    story
+kalos_b6               kalos    story
+kalos_b7               kalos    story
+kalos_b8               kalos    story
+kalos_b9               kalos    story
+kalos_b10              kalos    story
+kalos_b11              kalos    story
 
 
 

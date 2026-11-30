@@ -57,6 +57,22 @@ SHEETS = {
     "flare_f": ("taiga/XY", "trTeamFlareGrunt_F.png"), "fisher": ("taiga/XY", "trFisher.png"),
     "swimmer_f": ("taiga/XY", "trSwimmer_F_walking.png"), "swimmer_m": ("taiga/XY", "trSwimmer_M_walking.png"),
     "blackbelt": ("taiga/XY", "trBlackbelt.png"), "beauty_t": ("taiga/XY", "trBeauty.png"), "tourist_m": ("taiga/XY", "trTouristM.png"),
+    # 11-30 (step 0f: every X person model matched to its trainer class, roadmap): batch 6 and the classes X uses later
+    "ramos": ("taiga/XY", "trGymLeaderRamos.png"), "ranger_m": ("taiga/XY", "trRanger_M.png"),
+    "ranger_f": ("taiga/XY", "trRanger_F.png"), "aliana": ("taiga/XY", "trTeamFlareAliana.png"),
+    "flare_admin_m": ("taiga/XY", "trTeamFlareAdmin_M.png"), "flare_admin_f": ("taiga/XY", "trTeamFlareAdmin_F.png"),
+    "az": ("taiga/XY", "trAZ.png"), "worker_1": ("taiga/XY", "trWorker_1.png"), "worker_2": ("taiga/XY", "trWorker_2.png"),
+    "breeder_m": ("taiga/XY", "trPokemonbreederM.png"), "breeder_f": ("taiga/XY", "trPokemonBreederF.png"),
+    "hiker": ("taiga/XY", "trHiker.png"), "battle_girl": ("taiga/XY", "trBattleGirl.png"),
+    "veteran_m": ("taiga/XY", "trVeteranM.png"), "veteran_f": ("taiga/XY", "trVeteranF.png"),
+    "hex_maniac": ("taiga/XY", "trHexmaniac.png"), "psychic": ("taiga/XY", "trPsychic.png"), "twins": ("taiga/XY", "trTwins.png"),
+    "artist_m": ("taiga/XY", "trARTIST.png"), "artist_f": ("taiga/XY", "trArtist_F.png"),
+    "fairy_tale_girl": ("taiga/XY", "trFairytalegirl.png"), "furisode_1": ("taiga/XY", "trFurisodeGirl_Blossom.png"),
+    "furisode_2": ("taiga/XY", "trFurisodeGirl_Kali.png"), "furisode_3": ("taiga/XY", "trFurisodeGirl_Katherine.png"),
+    "furisode_4": ("taiga/XY", "trFurisodeGirl_Linnea.png"),
+    # batch 8 (11-30): Laverre to Frost Cavern
+    "valerie": ("taiga/XY", "trGymLeaderValerie.png"), "mable": ("taiga/XY", "trTeamFlareMable.png"),
+    "celosia": ("taiga/XY", "trTeamFlareCelosia.png"), "bryony": ("taiga/XY", "trTeamFlareBryony.png"), "olympia": ("taiga/XY", "trGymLeaderOlympia.png"), "wulfric": ("taiga/XY", "trGymLeaderWulfric.png"),
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")
@@ -65,7 +81,9 @@ MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1")}   # (
 
 # Zender1752's DeviantArt sheets (sources/kalos, credited): a big 3 x 4 grid of 48 x 64 cells on flat green (rows up,
 # down, left, right; columns step, stand, step), saved as JPEG - keyed out, scaled to our ~44 px figures, laid out as ours.
-ZENDER = {"sycamore": "pokemon_xy_prof_sycamore_overworld_sprite_by_zender1752_dataxs3-fullview.jpg"}
+ZENDER = {"sycamore": "pokemon_xy_prof_sycamore_overworld_sprite_by_zender1752_dataxs3-fullview.jpg",
+          "clemont": "pokemon_xy_clemont_citron_overworld_sprite_by_zender1752_dacmr0u-fullview.jpg",   # (batch 7)
+          "bonnie": "pokemon_xy_bonnie_eureka_overworld_sprite_by_zender1752_dacmr0w-fullview.jpg"}
 
 
 def _zender(path, out):

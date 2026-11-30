@@ -165,7 +165,7 @@ for colour in ("red", "yellow"):
     check(got and got <= want, f"Route 4's {colour} flowers give the {colour} table's Pokemon ({sorted(got)} of {sorted(want)})")
 
 print("8) X's music")
-for area, want in (("SANTALUNE_FOREST", "d_01"), ("SANTALUNE_CITY", "c_01"), ("KALOS_ROUTE_4", "r_b"), ("KALOS_ROUTE_3", "r_a")):
+for area, want in (("SANTALUNE_FOREST", "d_01"), ("SANTALUNE_CITY", "c_01"), ("KALOS_ROUTE_4", "r_c"), ("KALOS_ROUTE_3", "r_b")):
     story.current_area_key = area; g.walk_town_room = None
     p = g.music.region_track("town", "KALOS") or ""
     check(p.replace("\\", "/").endswith("music/kalos/%s.ogg" % want), f"{area} plays X's own {want}")

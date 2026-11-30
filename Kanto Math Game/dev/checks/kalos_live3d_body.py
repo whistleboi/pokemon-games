@@ -21,7 +21,7 @@ said = []
 BATTLES = ("TrainerIntroState", "TrainerBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 story.starting_region = "KALOS"; story.badges["KALOS"] = []
-story.story_flags.update({"xy_woke": True, "xy_mom_morning": True, "xy_met_neighbors": True})
+story.story_flags.update({"xy_labs_hello": True, "xy_labs_lysandre": True, "xy_labs_key_told": True, "xy_hq_lobby": True, "xy_hq_lysandre": True, "xy_hq_shauna": True, "xy_hq_lure": True, "kalos_version": "X", "xy_woke": True, "xy_mom_morning": True, "xy_met_neighbors": True})
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 from src.dungeon import live3d as _l3
 check(_l3.available(g), "the live view can draw here (OpenGL)")
@@ -50,7 +50,7 @@ for key in sorted(KALOS):
     if m.get("rooms") is not None or "trainer_spots" not in m and key.endswith("_TOWN"):
         st = town(key, _start(m))
         live = st._live() if hasattr(st, "_live") else None
-        ring = key in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST")   # (11-29: X's rail boulevards - the ring camera round Prism Tower)
+        ring = key in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST")   # (11-29: X's rail boulevards - the ring camera round Prism Tower)
         want = [50.0, 24.0, 30.0] if ring else [52.0, 22.0, 30.0]
         check(live is not None and list(live[0].cam)[:3] == want and (len(live[0].cam) == 8) == ring,
               f"{key}: live from X's own scene, " + ("the ring-road camera round Prism Tower" if ring else "Jordan's camera"))
