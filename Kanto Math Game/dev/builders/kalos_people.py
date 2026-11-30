@@ -57,6 +57,19 @@ SHEETS = {
     "flare_f": ("taiga/XY", "trTeamFlareGrunt_F.png"), "fisher": ("taiga/XY", "trFisher.png"),
     "swimmer_f": ("taiga/XY", "trSwimmer_F_walking.png"), "swimmer_m": ("taiga/XY", "trSwimmer_M_walking.png"),
     "blackbelt": ("taiga/XY", "trBlackbelt.png"), "beauty_t": ("taiga/XY", "trBeauty.png"), "tourist_m": ("taiga/XY", "trTouristM.png"),
+    # 11-30 (step 0f: every X person model matched to its trainer class, roadmap): batch 6 and the classes X uses later
+    "ramos": ("taiga/XY", "trGymLeaderRamos.png"), "ranger_m": ("taiga/XY", "trRanger_M.png"),
+    "ranger_f": ("taiga/XY", "trRanger_F.png"), "aliana": ("taiga/XY", "trTeamFlareAliana.png"),
+    "flare_admin_m": ("taiga/XY", "trTeamFlareAdmin_M.png"), "flare_admin_f": ("taiga/XY", "trTeamFlareAdmin_F.png"),
+    "az": ("taiga/XY", "trAZ.png"), "worker_1": ("taiga/XY", "trWorker_1.png"), "worker_2": ("taiga/XY", "trWorker_2.png"),
+    "breeder_m": ("taiga/XY", "trPokemonbreederM.png"), "breeder_f": ("taiga/XY", "trPokemonBreederF.png"),
+    "hiker": ("taiga/XY", "trHiker.png"), "battle_girl": ("taiga/XY", "trBattleGirl.png"),
+    "veteran_m": ("taiga/XY", "trVeteranM.png"), "veteran_f": ("taiga/XY", "trVeteranF.png"),
+    "hex_maniac": ("taiga/XY", "trHexmaniac.png"), "psychic": ("taiga/XY", "trPsychic.png"), "twins": ("taiga/XY", "trTwins.png"),
+    "artist_m": ("taiga/XY", "trARTIST.png"), "artist_f": ("taiga/XY", "trArtist_F.png"),
+    "fairy_tale_girl": ("taiga/XY", "trFairytalegirl.png"), "furisode_1": ("taiga/XY", "trFurisodeGirl_Blossom.png"),
+    "furisode_2": ("taiga/XY", "trFurisodeGirl_Kali.png"), "furisode_3": ("taiga/XY", "trFurisodeGirl_Katherine.png"),
+    "furisode_4": ("taiga/XY", "trFurisodeGirl_Linnea.png"),
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")

@@ -2280118,7 +2280118,7 @@
       "Kalos has so many towns to see. Vaniville's a fine one to start from, mind."
      ]
     },
-    "_look": "sheet:kx_gardener.png"
+    "_look": "sheet:kx_hiker.png"
    }
   ],
   "rooms": {
@@ -2280430,7 +2280430,7 @@
         "Running Shoes! When I see a pair I can't help humming that old jingle: dash, dash, dash!"
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:kx_hiker.png"
      }
     ]
    },
@@ -2280826,7 +2280826,7 @@
       "If you see a sign, read it! The photo spot ones are my favourite."
      ]
     },
-    "_look": "sheet:kx_gardener.png"
+    "_look": "sheet:kx_hiker.png"
    },
    {
     "text": "Woman on the square",
@@ -2280916,7 +2280916,7 @@
      {
       "text": "Healer",
       "action": "HEAL",
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:kx_artist_m.png"
      },
      {
       "text": "Traveller",
@@ -2280926,7 +2280926,7 @@
         "Greetings, young traveller! Have you enough Potions?"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      },
      {
       "text": "Boy by the table",
@@ -2281551,10 +2281551,10 @@
     "flag_condition": "not xy_ball_forest_5",
     "event": {
      "lines": [
-      "You found an Antidote!"
+      "You found a Potion!"
      ],
      "gift_item": {
-      "ANTIDOTE": 1
+      "POTION": 1
      },
      "flag": "xy_ball_forest_5"
     },
@@ -2281637,10 +2281637,10 @@
     "flag_condition": "not xy_ball_forest_4",
     "event": {
      "lines": [
-      "You found a Potion!"
+      "You found an Antidote!"
      ],
      "gift_item": {
-      "POTION": 1
+      "ANTIDOTE": 1
      },
      "flag": "xy_ball_forest_4"
     },
@@ -2282447,7 +2282447,7 @@
         "Pokemon Centers are great! The lady at the counter heals your Pokemon, and that PC keeps the ones you catch."
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:kx_hiker.png"
      },
      {
       "text": "Woman by the sofa",
@@ -2282485,7 +2282485,7 @@
         "I found my Pikachu in Santalune Forest! Pika, pika!"
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png"
+      "_look": "sheet:kx_twins.png"
      },
      {
       "text": "Girl by the window",
@@ -2282495,7 +2282495,7 @@
         "Did you see any Pikachu in Santalune Forest? I really want to be friends with one!"
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png"
+      "_look": "sheet:kx_twins.png"
      }
     ]
    },
@@ -2282936,7 +2282936,7 @@
         "You and your partner? Just getting to know each other, I'd say. You'll understand each other much better soon!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      },
      {
       "text": "Woman in the kitchen",
@@ -2283050,7 +2283050,7 @@
         "Nothing to buy at the shops? Get more Gym Badges! The more you have, the more you can buy!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      },
      {
       "text": "Trader",
@@ -2283072,7 +2283072,7 @@
         "Pokemon and their Trainers are like two hearts beating as one. I'll take great care of your Bunnelby!"
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:kx_hiker.png"
      },
      {
       "text": "Boy by the door",
@@ -2283659,10 +2283659,10 @@
     "flag_condition": "not xy_ball_route4_2",
     "event": {
      "lines": [
-      "You found a Repel!"
+      "You found an Antidote!"
      ],
      "gift_item": {
-      "REPEL": 1
+      "ANTIDOTE": 1
      },
      "flag": "xy_ball_route4_2"
     },
@@ -2283675,10 +2283675,10 @@
     "flag_condition": "not xy_ball_route4_1",
     "event": {
      "lines": [
-      "You found a Super Potion!"
+      "You found a Great Ball!"
      ],
      "gift_item": {
-      "SUPER_POTION": 1
+      "GREAT_BALL": 1
      },
      "flag": "xy_ball_route4_1"
     },
@@ -2283691,10 +2283691,10 @@
     "flag_condition": "not xy_ball_route4_4",
     "event": {
      "lines": [
-      "You found an Antidote!"
+      "You found a Repel!"
      ],
      "gift_item": {
-      "ANTIDOTE": 1
+      "REPEL": 1
      },
      "flag": "xy_ball_route4_4"
     },
@@ -2283707,10 +2283707,10 @@
     "flag_condition": "not xy_ball_route4_3",
     "event": {
      "lines": [
-      "You found a Great Ball!"
+      "You found a Super Potion!"
      ],
      "gift_item": {
-      "GREAT_BALL": 1
+      "SUPER_POTION": 1
      },
      "flag": "xy_ball_route4_3"
     },
@@ -2287288,7 +2287288,7 @@
         "Trading Pokemon with someone you've never met... it's wonderful..."
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:kx_hiker.png"
      },
      {
       "text": "Quiet man",
@@ -2287386,7 +2287386,7 @@
         "Ten seconds of pure me. That's what a PR video is!"
        ]
       },
-      "_look": "sheet:kx_man.png"
+      "_look": "sheet:kx_psychic.png"
      },
      {
       "text": "Gardener by the set",
@@ -2287396,7 +2287396,7 @@
         "I hope my video gets seen by lots of people!"
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:kx_hiker.png"
      },
      {
       "text": "Stylist",
@@ -2288189,7 +2288189,7 @@
         "I'm hopeless at photography... but I love getting my picture taken!"
        ]
       },
-      "_look": "sheet:kx_beauty_t.png"
+      "_look": "sheet:kx_ranger_m.png"
      },
      {
       "text": "Gentleman",
@@ -2288317,7 +2288317,7 @@
         "Pokemon raised by people grow stronger than wild ones."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      },
      {
       "text": "Receptionist",
@@ -2288466,7 +2288466,7 @@
       "Lost in Lumiose? Pop into a shop and get your bearings!"
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png"
+    "_look": "sheet:kx_beauty_t.png"
    },
    {
     "text": "Gate guard",
@@ -2288549,7 +2288549,7 @@
    "ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc........ccccc........cccccccccccc\"\"\"\"\"\"\"\"ccccc.......\"\"\"\"\"\"\"c.\"\"\"\"\"\"\"\"\"................ccccc",
    "ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc........ccccc........cccccccccccc\"\"\"\"\"\"\"\"ccccc.......\"\"\"\"\"\"\"c.\"\"\"\"\"\"\"\"\"ccccccccccccccccccccc",
    "ccccccccc\"\"\"\"\"cccccc\"\"ccccc........ccccc........cccccccccccc........ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"c.\"\"\"\"\"\"\"\"\"ccccccccccccccccccccc",
-   "ccccccccc\"\"\"\"\"c....c\"\"ccccc....X...c............cccccccccccc............c\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccc",
+   "ccccccccc\"\"\"\"\"c...Nc\"\"ccccc....X...c............cccccccccccc............c\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccc",
    "ccccccccc\"\"\"\"\"c....c\"\"ccccc........c..........cccccccccccccc............c\"\"\"\"\"\"\"cccccc\"cccccccccccccccccccccccccccccccc",
    "ccccccccc\"\"\"\"\"c....c\"\"ccccc...................cccccccccccccc.............\"\"\"\"\"\"\"cccccc\"cccccccccccccccccccccccccccccccc",
    "cccccccccc\"\"\"\"c....c\"\"ccccc...................cccccccccccccc.............\"\"\"\"\"\"\"cccccc\"cccccccccccccccccccccccccccccccc",
@@ -2288638,10 +2288638,10 @@
     "flag_condition": "not xy_ball_r5_2",
     "event": {
      "lines": [
-      "You found TM01 (Hone Claws)!"
+      "You found a Super Potion!"
      ],
      "gift_item": {
-      "TM289": 1
+      "SUPER_POTION": 1
      },
      "flag": "xy_ball_r5_2"
     },
@@ -2288664,16 +2288664,31 @@
     "_look": "sheet:b2_item_ball.png"
    },
    {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_x7018",
+    "event": {
+     "lines": [
+      "You found TM01 (Hone Claws)!"
+     ],
+     "gift_item": {
+      "TM289": 1
+     },
+     "flag": "xy_ball_x7018"
+    }
+   },
+   {
     "text": "Poke Ball by the flowers",
     "action": "EVENT",
     "no_tag": true,
     "flag_condition": "not xy_ball_r5_3",
     "event": {
      "lines": [
-      "You found an X Attack!"
+      "You found a Great Ball!"
      ],
      "gift_item": {
-      "X_ATTACK": 1
+      "GREAT_BALL": 1
      },
      "flag": "xy_ball_r5_3"
     },
@@ -2288686,10 +2288701,10 @@
     "flag_condition": "not xy_ball_r5_4",
     "event": {
      "lines": [
-      "You found a Great Ball!"
+      "You found an X Attack!"
      ],
      "gift_item": {
-      "GREAT_BALL": 1
+      "X_ATTACK": 1
      },
      "flag": "xy_ball_r5_4"
     },
@@ -2288702,10 +2288717,10 @@
     "flag_condition": "not xy_ball_r5_5",
     "event": {
      "lines": [
-      "You found a Super Potion!"
+      "You found a Sharp Beak!"
      ],
      "gift_item": {
-      "SUPER_POTION": 1
+      "SHARP_BEAK": 1
      },
      "flag": "xy_ball_r5_5"
     },
@@ -2290512,7 +2290527,7 @@
       "Come all this way and not visit Shabboneau Castle?! It's free to go in!"
      ]
     },
-    "_look": "sheet:kx_man_1.png"
+    "_look": "sheet:kx_artist_m.png"
    },
    {
     "text": "Woman by the well",
@@ -2290522,7 +2290537,7 @@
       "Shabboneau Castle must look different to you than to me. We're different people, after all."
      ]
     },
-    "_look": "sheet:kx_woman.png"
+    "_look": "sheet:kx_artist_f.png"
    },
    {
     "text": "Poke Ball south-west",
@@ -2290640,7 +2290655,7 @@
        ],
        "name_rater": true
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:kx_artist_m.png"
      },
      {
       "text": "Nurse",
@@ -2291305,7 +2291320,7 @@
    "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"\"\"\"\"..\"\"\"\".\"\"\"\"cc",
    "ccccccX.............\"\"\"\"__\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
    "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.....X.ccccc\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
-   "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
+   "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......cccNc\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
    "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
    "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
    "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"cccccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
@@ -2291378,10 +2291393,10 @@
     "flag_condition": "not xy_ball_r6_2",
     "event": {
      "lines": [
-      "You found TM09 (Venoshock)!"
+      "You found an Antidote!"
      ],
      "gift_item": {
-      "TM045": 1
+      "ANTIDOTE": 1
      },
      "flag": "xy_ball_r6_2"
     },
@@ -2291394,10 +2291409,10 @@
     "flag_condition": "not xy_ball_r6_6",
     "event": {
      "lines": [
-      "You found an Ultra Ball!"
+      "You found a Super Repel!"
      ],
      "gift_item": {
-      "ULTRA_BALL": 1
+      "SUPER_REPEL": 1
      },
      "flag": "xy_ball_r6_6"
     },
@@ -2291410,10 +2291425,10 @@
     "flag_condition": "not xy_ball_r6_3",
     "event": {
      "lines": [
-      "You found an Antidote!"
+      "You found an X Speed!"
      ],
      "gift_item": {
-      "ANTIDOTE": 1
+      "X_SPEED": 1
      },
      "flag": "xy_ball_r6_3"
     },
@@ -2291426,14 +2291441,29 @@
     "flag_condition": "not xy_ball_r6_4",
     "event": {
      "lines": [
-      "You found an X Speed!"
+      "You found a Paralyze Heal!"
      ],
      "gift_item": {
-      "X_SPEED": 1
+      "PARALYZE_HEAL": 1
      },
      "flag": "xy_ball_r6_4"
     },
     "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_x7025",
+    "event": {
+     "lines": [
+      "You found TM09 (Venoshock)!"
+     ],
+     "gift_item": {
+      "TM045": 1
+     },
+     "flag": "xy_ball_x7025"
+    }
    },
    {
     "text": "Poke Ball by the grass",
@@ -2291442,10 +2291472,10 @@
     "flag_condition": "not xy_ball_r6_7",
     "event": {
      "lines": [
-      "You found a Paralyze Heal!"
+      "You found an Ultra Ball!"
      ],
      "gift_item": {
-      "PARALYZE_HEAL": 1
+      "ULTRA_BALL": 1
      },
      "flag": "xy_ball_r6_7"
     },
@@ -2291670,10 +2291700,10 @@
     "flag_condition": "not xy_ball_palace_1",
     "event": {
      "lines": [
-      "You found a Guard Spec.!"
+      "You found an Ether!"
      ],
      "gift_item": {
-      "GUARD_SPEC": 1
+      "ETHER": 1
      },
      "flag": "xy_ball_palace_1"
     },
@@ -2291820,7 +2291850,7 @@
         "This palace was built by a king who wished to show his power to all."
        ]
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:kx_artist_m.png"
      },
      {
       "text": "Guide ",
@@ -2291830,7 +2291860,7 @@
         "Kings of old held Pokemon battles in these halls."
        ]
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:kx_artist_m.png"
      }
     ],
     "scenes": [
@@ -2292019,7 +2292049,7 @@
         "Pokemon just waited here calmly? Pokemon are so funny!"
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png"
+      "_look": "sheet:kx_twins.png"
      },
      {
       "text": "Poke Fan",
@@ -2292272,7 +2292302,7 @@
         "These chairs are absolutely chairrific!"
        ]
       },
-      "_look": "sheet:kx_woman.png"
+      "_look": "sheet:kx_artist_f.png"
      },
      {
       "text": "Woman by the mirrors",
@@ -2292282,7 +2292312,7 @@
         "The hallway mirrors make it look like there are two balconies!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_breeder_m.png"
      }
     ]
    },
@@ -2292405,7 +2292435,7 @@
     "art": [
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccc.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccccccc.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc",
+     "cccNc.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccccccc.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc",
      "cc.......................................ccccc.......................................cc",
      "ccc......................................ccccc......................................ccc",
      "cc...ccc.................................ccccc.................................ccc...cc",
@@ -2292469,7 +2292499,7 @@
      "cc.......c.c.cc..cc.ccc.ccc.cc..cc.c.c...........cc.........ccccccc.........cc.......cc",
      "ccc......c.c.cc.ccc.ccc.ccc.ccc.cc.c.c...........ccc........ccccccc........ccc......ccc",
      "cc.......c.c.c..cc...cc.cc...cc..c.c.c...........ccccccc....ccccccc....ccccccc.......cc",
-     "ccc......c.c.c.ccc...........ccc.c.c.c...........cccccc......ccccc......cccccc......ccc",
+     "ccc......c.c.c.ccc.........N.ccc.c.c.c...........cccccc......ccccc......cccccc......ccc",
      "cc.......c.....ccc...cc.cc...ccc.....c...........ccccc........ccc........ccccc.......cc",
      "ccc......ccc.c..ccc.ccc.ccc.ccc..c.ccc...........ccccc........ccc........ccccc......ccc",
      "cc.......ccc.cc.ccc..cc.cc..ccc.cc.ccc...........ccccc...................ccccc.......cc",
@@ -2292549,16 +2292579,32 @@
     },
     "people": [
      {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_x7063",
+      "event": {
+       "lines": [
+        "You found a Guard Spec.!"
+       ],
+       "gift_item": {
+        "GUARD_SPEC": 1
+       },
+       "flag": "xy_ball_x7063"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
       "text": "Poke Ball in the east",
       "action": "EVENT",
       "no_tag": true,
       "flag_condition": "not xy_ball_palace_4",
       "event": {
        "lines": [
-        "You found an Antidote!"
+        "You found a Revive!"
        ],
        "gift_item": {
-        "ANTIDOTE": 1
+        "REVIVE": 1
        },
        "flag": "xy_ball_palace_4"
       },
@@ -2292603,22 +2292649,6 @@
       "_look": "sheet:kx_gardener.png"
      },
      {
-      "text": "Poke Ball in the maze",
-      "action": "EVENT",
-      "no_tag": true,
-      "flag_condition": "not xy_ball_palace_cut",
-      "event": {
-       "lines": [
-        "You found HM01 (Cut)!"
-       ],
-       "gift_item": {
-        "HM_CUT": 1
-       },
-       "flag": "xy_ball_palace_cut"
-      },
-      "_look": "sheet:b2_item_ball.png"
-     },
-     {
       "text": "Poke Ball in the maze ",
       "action": "EVENT",
       "no_tag": true,
@@ -2292633,6 +2292663,37 @@
        "flag": "xy_ball_palace_3"
       },
       "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Poke Ball by the hedges",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_palace_5",
+      "event": {
+       "lines": [
+        "You found an Antidote!"
+       ],
+       "gift_item": {
+        "ANTIDOTE": 1
+       },
+       "flag": "xy_ball_palace_5"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Poke Ball in the maze",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_palace_cut",
+      "event": {
+       "lines": [
+        "You found HM01 (Cut)!"
+       ],
+       "gift_item": {
+        "HM_CUT": 1
+       },
+       "flag": "xy_ball_palace_cut"
+      }
      },
      {
       "text": "Gardener ",
@@ -2292833,7 +2292894,7 @@
       "Snorlax used to eat our Berries all day... then sleep right on the bridge."
      ]
     },
-    "_look": "sheet:kx_woman_1.png"
+    "_look": "sheet:kx_breeder_m.png"
    },
    {
     "text": "Poke Ball near the cave",
@@ -2292842,10 +2292903,10 @@
     "flag_condition": "not xy_ball_r7_4",
     "event": {
      "lines": [
-      "You found a Tiny Mushroom!"
+      "You found a Silver Powder!"
      ],
      "gift_item": {
-      "TINY_MUSHROOM": 1
+      "SILVER_POWDER": 1
      },
      "flag": "xy_ball_r7_4"
     },
@@ -2292858,10 +2292919,10 @@
     "flag_condition": "not xy_ball_r7_2",
     "event": {
      "lines": [
-      "You found a Tiny Mushroom!"
+      "You found a PP Up!"
      ],
      "gift_item": {
-      "TINY_MUSHROOM": 1
+      "PP_UP": 1
      },
      "flag": "xy_ball_r7_2"
     },
@@ -2292890,10 +2292951,10 @@
     "flag_condition": "not xy_ball_r7_3",
     "event": {
      "lines": [
-      "You found a PP Up!"
+      "You found a Tiny Mushroom!"
      ],
      "gift_item": {
-      "PP_UP": 1
+      "TINY_MUSHROOM": 1
      },
      "flag": "xy_ball_r7_3"
     },
@@ -2294688,12 +2294749,12 @@
         "Leave two Pokemon here and sometimes we find an Egg!"
        ]
       },
-      "_look": "sheet:kx_woman.png"
+      "_look": "sheet:kx_breeder_f.png"
      },
      {
       "text": "Day Care lady",
       "action": "DAYCARE",
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_breeder_m.png"
      },
      {
       "text": "Tierno",
@@ -2294735,7 +2294796,7 @@
      "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
-     "c.....................................ccccccccccccccccccc",
+     "cN....................................ccccccccccccccccccc",
      "c.....................................ccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2294776,7 +2294837,24 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_x7203",
+      "event": {
+       "lines": [
+        "You found a Miracle Seed!"
+       ],
+       "gift_item": {
+        "MIRACLE_SEED": 1
+       },
+       "flag": "xy_ball_x7203"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     }
+    ],
     "scenes": [
      {
       "trigger": "enter",
@@ -2295257,7 +2295335,7 @@
       "Your Pokemon are so full of energy!"
      ]
     },
-    "_look": "sheet:kx_gardener.png"
+    "_look": "sheet:kx_hiker.png"
    },
    {
     "text": "Backpacker",
@@ -2295317,7 +2295395,7 @@
    "ccooooooooooooooooooooooooooooooo..ccccccc......cccccccccccc.......cccccccccccc",
    "ccooo.....ooooooccccccccooooooooo..ccccccc.......ccccccccccccc.....cccccccccccc",
    "ccooo.....ooooooccccccccooooooooo..ccccccc.......ccccccccccccc....ccc........cc",
-   "ccooo.....ooooooccccccccooooooooo..cccc...........cccccccccccc...............cc",
+   "ccooo..N..ooooooccccccccooooooooo..cccc...........cccccccccccc...............cc",
    "ccooo.....ooooooccccccccooooooooo..cccc...........cccccccccccc...............>c",
    "ccooo.....oooooocccccccccccoooooo................ccccccccccccc...............cc",
    "ccoooooooooooooocccccccccccoooooo................ccccccccccc.\"\"\"\"\"\"cc........cc",
@@ -2295446,6 +2295524,21 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_x7038",
+    "event": {
+     "lines": [
+      "You found TM19 (Roost)!"
+     ],
+     "gift_item": {
+      "TM268": 1
+     },
+     "flag": "xy_ball_x7038"
+    }
+   },
    {
     "text": "Poke Ball on the cliff",
     "action": "EVENT",
@@ -2296430,7 +2296523,7 @@
         "I'm very particular about speed! Show me a really fast Pokemon some time."
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png"
+      "_look": "sheet:kx_twins.png"
      },
      {
       "text": "Ace Trainer",
@@ -2296519,7 +2296612,7 @@
         "Nature Power turns into a different move depending on where you battle."
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      }
     ]
    },
@@ -2296697,7 +2296790,7 @@
       "Riding Rhyhorn... it takes a bit of practice!"
      ]
     },
-    "_look": "sheet:kx_pokefan_f.png"
+    "_look": "sheet:kx_beauty_t.png"
    }
   ],
   "signs": [],
@@ -2296766,7 +2296859,7 @@
      ],
      "heal": true
     },
-    "_look": "sheet:kx_backpacker.png"
+    "_look": "sheet:kx_ranger_f.png"
    },
    {
     "text": "Hiker by the cave",
@@ -2296776,7 +2296869,7 @@
       "It's easy to get lost inside this cave. Take it one step at a time."
      ]
     },
-    "_look": "sheet:kx_gardener.png"
+    "_look": "sheet:kx_hiker.png"
    },
    {
     "text": "Poke Ball on a ledge",
@@ -2296844,10 +2296937,10 @@
     "flag_condition": "not xy_ball_r9_4",
     "event": {
      "lines": [
-      "You found a Hard Stone!"
+      "You found a Dusk Ball!"
      ],
      "gift_item": {
-      "HARD_STONE": 1
+      "DUSK_BALL": 1
      },
      "flag": "xy_ball_r9_4"
     },
@@ -2296859,7 +2296952,7 @@
  "GLITTERING_CAVE": {
   "art": [
    "ccccccccccccccccccccccccccccccccccccccccDc",
-   "ccccccccccccc.......cccccccccccccccccccc.c",
+   "cccccccccccccN......cccccccccccccccccccc.c",
    "ccccccccccccccccccc.cccccccccccccccccccc.c",
    "ccccccccccccccccccc.cccccccccccccccccccc.c",
    "ccccccccccccccccccc.cccccccccccccccccccc.c",
@@ -2296950,16 +2297043,31 @@
   "signs": [],
   "people": [
    {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_x7044",
+    "event": {
+     "lines": [
+      "You found TM65 (Shadow Claw)!"
+     ],
+     "gift_item": {
+      "TM061": 1
+     },
+     "flag": "xy_ball_x7044"
+    }
+   },
+   {
     "text": "Poke Ball by the first turning",
     "action": "EVENT",
     "no_tag": true,
     "flag_condition": "not xy_ball_glitter_1",
     "event": {
      "lines": [
-      "You found the Kangaskhanite!"
+      "You found a Hard Stone!"
      ],
      "gift_item": {
-      "KANGASKHANITE": 1
+      "HARD_STONE": 1
      },
      "flag": "xy_ball_glitter_1"
     },
@@ -2297131,10 +2297239,10 @@
       "flag_condition": "not xy_ball_glitter_2",
       "event": {
        "lines": [
-        "You found TM65 (Shadow Claw)!"
+        "You found an Escape Rope!"
        ],
        "gift_item": {
-        "TM061": 1
+        "ESCAPE_ROPE": 1
        },
        "flag": "xy_ball_glitter_2"
       },
@@ -2297445,10 +2297553,10 @@
     "flag_condition": "not xy_ball_cyllage_3",
     "event": {
      "lines": [
-      "You found an X Speed!"
+      "You found a Super Potion!"
      ],
      "gift_item": {
-      "X_SPEED": 1
+      "SUPER_POTION": 1
      },
      "flag": "xy_ball_cyllage_3"
     },
@@ -2297670,7 +2297778,7 @@
         "Hiker Craig: You're a natural climber."
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:kx_hiker.png"
      },
      [
       {
@@ -2297765,7 +2297873,7 @@
         "Hiker Bernard: Rock bottom..."
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:kx_hiker.png"
      },
      {
       "text": "Gym guide",
@@ -2297844,7 +2297952,7 @@
         "It just seems wrong to throw away a gift, doesn't it?"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      }
     ]
    },
@@ -2298292,7 +2298400,7 @@
         "Some Pokemon evolve when they're traded holding an item!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      }
     ]
    },
@@ -2298338,7 +2298446,7 @@
         "Pokemon could live without us. We couldn't live as we do without them."
        ]
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:kx_artist_m.png"
      },
      {
       "text": "Child",
@@ -2298518,7 +2298626,7 @@
    "ccc.ccc...ccc...ccc...ccc..ccccccccccccccccccccccccc",
    "ccc.ccc...ccc...cccc..ccc..ccccccccccccccccccccccccc",
    "ccc.................c......ccccccccccccccccccccccccc",
-   "ccc...........N.....c......ccccccccc..c...........cc",
+   "ccc...........N.....c......ccccccccc..c..........Ncc",
    "ccc..................c.....cccccccc...............cc",
    "cc..ccc...ccc...ccc...ccc\".ccccc\"\"...c.....ccccccccc",
    "cc..ccc...ccc...ccc...ccc\"\"ccccc\"c......c...cccccccc",
@@ -2298593,10 +2298701,10 @@
     "flag_condition": "not xy_ball_r10_3",
     "event": {
      "lines": [
-      "You found TM73 (Thunder Wave)!"
+      "You found a Thunder Stone!"
      ],
      "gift_item": {
-      "TM082": 1
+      "THUNDER_STONE": 1
      },
      "flag": "xy_ball_r10_3"
     },
@@ -2298619,10 +2298727,10 @@
     "flag_condition": "not xy_ball_r10_2",
     "event": {
      "lines": [
-      "You found a Thunder Stone!"
+      "You found an X Accuracy!"
      ],
      "gift_item": {
-      "THUNDER_STONE": 1
+      "X_ACCURACY": 1
      },
      "flag": "xy_ball_r10_2"
     },
@@ -2298637,6 +2298745,21 @@
      ]
     },
     "_look": "sheet:kx_backpacker.png"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_x7045",
+    "event": {
+     "lines": [
+      "You found TM73 (Thunder Wave)!"
+     ],
+     "gift_item": {
+      "TM082": 1
+     },
+     "flag": "xy_ball_x7045"
+    }
    },
    {
     "text": "Poke Ball in the southern field",
@@ -2299211,7 +2299334,8 @@
      "lines": [
       "Shalour City is past Route 11 and Reflection Cave. Its tower is famous!"
      ]
-    }
+    },
+    "_look": "sheet:kx_worker_1.png"
    },
    {
     "text": "Team Flare Grunt",
@@ -2299259,7 +2299383,7 @@
     "flag_condition": "not xy_ball_geosenge_2",
     "event": {
      "lines": [
-      "You found Soft Sand!"
+      "You found a Soft Sand!"
      ],
      "gift_item": {
       "SOFT_SAND": 1
@@ -2299401,7 +2299525,7 @@
         "I came all this way just to see the stones. Worth it!"
        ]
       },
-      "_look": "sheet:kx_backpacker.png"
+      "_look": "sheet:kx_ranger_f.png"
      }
     ]
    },
@@ -2299501,7 +2299625,7 @@
         "The town's history goes back to ancient times. Nobody knows all of it."
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_breeder_m.png"
      },
      {
       "text": "Scientist",
@@ -2299621,7 +2299745,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc^cccccccccccccccccccccccccccccc",
    "ccccc.......(....ccccccccccc.......\"\"ccccccccccccccccccccccc",
-   "ccccc.c.....(....c.\"\"\"ccccc......\"\"\"\"ccccccccccccccccccccccc",
+   "ccccc.c.....(.N..c.\"\"\"ccccc......\"\"\"\"ccccccccccccccccccccccc",
    "c...........(....c.\"\"\"..c......N.\"\"\".ccccccccccccccccccccccc",
    "<...........(....cc\"\"...cc.....c.\"\"\".ccccccccccccccccccccccc",
    "c...........ccccccc\".\"\"\"cc.......\"\"\"\"ccccccccccccccccccccccc",
@@ -2299663,6 +2299787,21 @@
   "signs": [],
   "people": [
    {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_x7049",
+    "event": {
+     "lines": [
+      "You found TM69 (Rock Polish)!"
+     ],
+     "gift_item": {
+      "TM282": 1
+     },
+     "flag": "xy_ball_x7049"
+    }
+   },
+   {
     "text": "Backpacker",
     "action": "EVENT",
     "event": {
@@ -2299680,7 +2299819,7 @@
       "Reflection Cave's walls shine like mirrors. Don't get lost looking at yourself!"
      ]
     },
-    "_look": "sheet:kx_gardener.png"
+    "_look": "sheet:kx_hiker.png"
    },
    {
     "text": "Poke Ball at the foot of the stairs",
@@ -2300036,7 +2300175,7 @@
         "Check how your Pokemon are doing before you go any deeper."
        ]
       },
-      "_look": "sheet:kx_woman.png"
+      "_look": "sheet:kx_breeder_f.png"
      },
      {
       "text": "Poke Ball on the middle hill",
@@ -2300640,7 +2300779,7 @@
       "world:kalos_story:item:INTRIGUING_STONE",
       "xy_tower_rival_battled"
      ],
-     "_look": "sheet:kx_gardener.png"
+     "_look": "sheet:kx_hiker.png"
     },
     {
      "text": "Hiker",
@@ -2300654,7 +2300793,7 @@
       "not:world:kalos_story:item:INTRIGUING_STONE",
       "not:xy_sun_stone"
      ],
-     "_look": "sheet:kx_gardener.png"
+     "_look": "sheet:kx_hiker.png"
     },
     {
      "text": "Hiker",
@@ -2300668,7 +2300807,7 @@
       "world:kalos_story:item:INTRIGUING_STONE",
       "not:xy_tower_rival_battled"
      ],
-     "_look": "sheet:kx_gardener.png"
+     "_look": "sheet:kx_hiker.png"
     },
     {
      "text": "Hiker",
@@ -2300681,7 +2300820,7 @@
      "condition": [
       "xy_sun_stone"
      ],
-     "_look": "sheet:kx_gardener.png"
+     "_look": "sheet:kx_hiker.png"
     }
    ],
    {
@@ -2300747,7 +2300886,7 @@
         "Welcome. Route 12 is just outside."
        ]
       },
-      "_look": "sheet:kx_woman.png"
+      "_look": "sheet:kx_breeder_f.png"
      }
     ],
     "scenes": [
@@ -2301264,7 +2301403,8 @@
        "lines": [
         "Battles aren't the only thing. I'm the best at eating, for one!"
        ]
-      }
+      },
+      "_look": "sheet:kx_battle_girl.png"
      }
     ]
    },
@@ -2301372,7 +2301512,8 @@
        "lines": [
         "I wish I could Fly to the Berry fields every day."
        ]
-      }
+      },
+      "_look": "sheet:kx_battle_girl.png"
      },
      {
       "text": "Psychic",
@@ -2301382,7 +2301523,7 @@
         "Got a Sitrus Berry? I'd swap you a Leppa Berry for it. ...Another time, then."
        ]
       },
-      "_look": "sheet:kx_man.png"
+      "_look": "sheet:kx_psychic.png"
      }
     ]
    },
@@ -2301438,7 +2301579,7 @@
         "I want to see every single move a Pokemon can learn..."
        ]
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:kx_artist_m.png"
      }
     ]
    },
@@ -2301731,7 +2301872,7 @@
         "Long ago, a Trainer and a Lucario found two strange stones here..."
        ]
       },
-      "_look": "sheet:kx_woman.png"
+      "_look": "sheet:kx_artist_f.png"
      }
     ]
    },
@@ -2301847,7 +2301988,7 @@
         "From up here you can see all of Shalour!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      },
      {
       "text": "Ace Trainer",
@@ -2302263,7 +2302404,7 @@
       "gift_level": 30,
       "flag": "xy_lapras_got"
      },
-     "_look": "sheet:kx_man_1.png"
+     "_look": "sheet:kx_artist_m.png"
     },
     {
      "text": "Pokemon Breeder",
@@ -2302276,7 +2302417,7 @@
      "condition": [
       "xy_lapras_got"
      ],
-     "_look": "sheet:kx_man_1.png"
+     "_look": "sheet:kx_artist_m.png"
     }
    ],
    {
@@ -2302290,7 +2302431,7 @@
     "condition": [
      "not:xy_korrina_mega_battled"
     ],
-    "_look": "sheet:kx_woman_1.png"
+    "_look": "sheet:kx_breeder_m.png"
    },
    {
     "text": "Skiddo",
@@ -2302325,7 +2302466,7 @@
     "flag_condition": "not xy_ball_r12_4",
     "event": {
      "lines": [
-      "You found Leftovers!"
+      "You found a Leftovers!"
      ],
      "gift_item": {
       "LEFTOVERS": 1
@@ -2302884,7 +2303025,7 @@
         "You can't pick things up off the ground while riding a Skiddo. It'd be rude!"
        ]
       },
-      "_look": "sheet:kx_gardener.png"
+      "_look": "sheet:kx_hiker.png"
      },
      {
       "text": "Girl",
@@ -2303213,7 +2303354,7 @@
      "condition": [
       "world:kalos_story:item:MEGA_RING"
      ],
-     "_look": "sheet:kx_man_1.png"
+     "_look": "sheet:kx_artist_m.png"
     },
     {
      "text": "Old man",
@@ -2303226,7 +2303367,7 @@
      "condition": [
       "not:world:kalos_story:item:MEGA_RING"
      ],
-     "_look": "sheet:kx_man_1.png"
+     "_look": "sheet:kx_artist_m.png"
     }
    ],
    {
@@ -2303381,7 +2303522,7 @@
       "Come back another day - I'll have a new question!"
      ]
     },
-    "_look": "sheet:kx_ace_f.png"
+    "_look": "sheet:kx_veteran_f.png"
    },
    {
     "text": "Man on the square",
@@ -2303391,7 +2303532,7 @@
       "When I was a child, I saw a Trainer with a great Ampharos out on Azure Bay..."
      ]
     },
-    "_look": "sheet:kx_man_1.png"
+    "_look": "sheet:kx_artist_m.png"
    },
    {
     "text": "Woman by the hotel",
@@ -2303439,7 +2303580,7 @@
       "What's going on at the Kalos Power Plant? Lumiose City is getting less power than usual."
      ]
     },
-    "_look": "sheet:kx_man_2.png"
+    "_look": "sheet:kx_worker_1.png"
    },
    {
     "text": "Woman by the station",
@@ -2303449,7 +2303590,7 @@
       "The Power Plant on Route 13 is the pride of Kalos!"
      ]
     },
-    "_look": "sheet:kx_woman_1.png"
+    "_look": "sheet:kx_worker_2.png"
    }
   ],
   "rooms": {
@@ -2303544,7 +2303685,7 @@
         "Monorails are cool! You can see really far from the window!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      }
     ],
     "scenes": [
@@ -2303656,7 +2303797,7 @@
         "Which is cooler: Pokemon or monorails? I say both!"
        ]
       },
-      "_look": "sheet:kx_schoolgirl.png"
+      "_look": "sheet:kx_twins.png"
      },
      {
       "text": "Girl",
@@ -2303773,7 +2303914,7 @@
         "The legends say Kalos's Legendary Pokemon is in a deep, deep sleep."
        ]
       },
-      "_look": "sheet:kx_man_2.png"
+      "_look": "sheet:kx_worker_1.png"
      },
      {
       "text": "Tierno",
@@ -2303813,7 +2303954,7 @@
         "I met my Helioptile near the Power Plant on Route 13!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_worker_2.png"
      }
     ],
     "signs": [
@@ -2304010,7 +2304151,7 @@
         "Pokemon from a Trainer in another country are a little easier to raise!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_breeder_m.png"
      },
      {
       "text": "Ace Trainer",
@@ -2304209,7 +2304350,7 @@
      {
       "text": "Pokemon Ranger Brooke",
       "action": "EVENT",
-      "_look": "sheet:kx_ace_f.png",
+      "_look": "sheet:kx_ranger_f.png",
       "event": {
        "lines": [
         "Pokemon Ranger Brooke: The tree is our home - and our battlefield!"
@@ -2304244,7 +2304385,7 @@
      {
       "text": "Pokemon Ranger Maurice",
       "action": "EVENT",
-      "_look": "sheet:kx_ace_m.png",
+      "_look": "sheet:kx_ranger_m.png",
       "event": {
        "lines": [
         "Pokemon Ranger Maurice: Ramos is just above. Not so fast!"
@@ -2304282,7 +2304423,7 @@
       {
        "text": "Gym",
        "action": "GYM",
-       "_look": "sheet:kx_gardener.png",
+       "_look": "sheet:kx_ramos.png",
        "condition": [
         "not:has_plant_badge"
        ]
@@ -2304298,13 +2304439,13 @@
        "condition": [
         "has_plant_badge"
        ],
-       "_look": "sheet:kx_gardener.png"
+       "_look": "sheet:kx_ramos.png"
       }
      ],
      {
       "text": "Pokemon Ranger Twiggy",
       "action": "EVENT",
-      "_look": "sheet:kx_ace_f.png",
+      "_look": "sheet:kx_ranger_f.png",
       "event": {
        "lines": [
         "Pokemon Ranger Twiggy: You'll have to get past me first!"
@@ -2304339,7 +2304480,7 @@
      {
       "text": "Pokemon Ranger Chaise",
       "action": "EVENT",
-      "_look": "sheet:kx_ace_m.png",
+      "_look": "sheet:kx_ranger_m.png",
       "event": {
        "lines": [
         "Pokemon Ranger Chaise: Swing by, will you?"
@@ -2304433,7 +2304574,7 @@
         "Pokemon dream when they're tucked in with Game Sync. Amazing!"
        ]
       },
-      "_look": "sheet:kx_pokefan_f.png"
+      "_look": "sheet:kx_beauty_t.png"
      },
      {
       "text": "Lass",
@@ -2305172,7 +2305313,7 @@
       "Pokemon around here pop out at you. Maybe the Power Plant's electricity does something to them..."
      ]
     },
-    "_look": "sheet:kx_man_2.png"
+    "_look": "sheet:kx_worker_1.png"
    },
    {
     "text": "Poke Ball in the northwest",
@@ -2305285,7 +2305426,7 @@
      "condition": [
       "not:kalos_power_plant_cleared"
      ],
-     "_look": "sheet:kx_man_2.png"
+     "_look": "sheet:kx_worker_1.png"
     },
     {
      "text": "Worker",
@@ -2305298,7 +2305439,7 @@
      "condition": [
       "kalos_power_plant_cleared"
      ],
-     "_look": "sheet:kx_man_2.png"
+     "_look": "sheet:kx_worker_1.png"
     }
    ],
    {
@@ -2306016,7 +2306157,7 @@
          "Team Flare Admin: We already have enough energy for the device anyway..."
         ]
        },
-       "_look": "sheet:kx_flare_m.png",
+       "_look": "sheet:kx_flare_admin_m.png",
        "condition": [
         "not:xy_plant_admin_battled"
        ]
@@ -2306091,7 +2306232,7 @@
          "Aliana: Au revoir!"
         ]
        },
-       "_look": "sheet:kx_scientist_f.png",
+       "_look": "sheet:kx_aliana.png",
        "condition": [
         "not:kalos_power_plant_cleared"
        ]
@@ -2306252,7 +2306393,7 @@
         "I'm not stuck! A pleasantly cool breeze just drifts through here."
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_worker_2.png"
      },
      {
       "text": "Man in a suit",
@@ -2306272,7 +2306413,7 @@
         "Whaddya mean you're here to rescue us? You're just a kid..."
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_worker_2.png"
      },
      [
       {
@@ -2306286,7 +2306427,7 @@
        "condition": [
         "not:kalos_power_plant_cleared"
        ],
-       "_look": "sheet:kx_woman_1.png"
+       "_look": "sheet:kx_worker_2.png"
       },
       {
        "text": "Worker",
@@ -2306306,7 +2306447,7 @@
        "condition": [
         "kalos_power_plant_cleared"
        ],
-       "_look": "sheet:kx_woman_1.png"
+       "_look": "sheet:kx_worker_2.png"
       }
      ]
     ]

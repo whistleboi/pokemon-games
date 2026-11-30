@@ -133,6 +133,6 @@ for area, at, room, want in (("COUMARINE_CITY", (33, 33), None, "c_05"), ("COUMA
     p = g.music.region_track("town", "KALOS") or ""
     check(p.replace("\\", "/").endswith("music/kalos/%s.ogg" % want), f"{area}{':' + room if room else ''} plays X's own {want}")
 mj = json.load(open("assets/music/kalos/music.json", encoding="utf-8"))
-check(mj["areas"].get("KALOS_POWER_PLANT") == "d_04" and mj["areas"].get("KALOS_ROUTE_13") == "r_c", "the Power Plant's own d_04; Route 13's r_c")
+check(mj["areas"].get("KALOS_POWER_PLANT") == "d_05" and mj["areas"].get("KALOS_ROUTE_13") == "r_d", "the Power Plant's own d_05; Route 13's r_d (X's map-track table)")
 
 print(f"##### {len(fails)} failures")

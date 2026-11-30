@@ -12,6 +12,15 @@ import json
 import os
 
 GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_geo.json"), encoding="utf-8"))
+# X's item balls: person script -> what it holds (11-30: X's own table, kalos_map_tools/xscript.py export). Every ball
+# placed below takes its contents from here, whatever its entry says; X's balls an entry leaves out are placed too (on
+# an open tile), but for those in NO_BALL.
+BALLS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_balls.json"), encoding="utf-8"))["balls"]
+NO_BALL = {(285, 7), (285, 8),            # (Route 22 past the river: shut till Surf)
+           (334, 7),                      # (Connecting Cave's TM40, up past its Strength boulder)
+           (157, 12), (157, 13),          # (Cyllage's X Defense and X Sp. Atk, on ledges our grid doesn't reach)
+           (272, 7), (272, 10), (272, 12)}   # (Route 13's Smooth Rock, Sun Stone, Flame Plate: past grind rails, Rock Smash)
+# ((zone, person n): a ball X has that our map can't reach yet)
 
 LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 FACE = {0: "u", 1: "d", 2: "l", 3: "r"}
@@ -23,6 +32,15 @@ LOOK = {3: "kx_shauna.png", 4: "kx_tierno.png", 5: "kx_trevor.png", 7: "pm_mom.p
         40: "kx_lass.png", 41: "kx_schoolboy.png", 42: "kx_teenager.png", 43: "kx_stylist.png", 47: "kx_woman.png",
         56: "kx_pokefan_f.png", 60: "kx_clerk.png", 66: "kx_backpacker.png", 67: "kx_youngster.png", 68: "kx_man.png",
         71: "kx_preschooler.png", 83: "kx_man_1.png", 112: "kx_gardener.png", 123: "mon:111", 4107: "mon:661"}
+# X's models whose trainer class X's own trainers name (11-30, step 0f: every person model X uses, matched by the class of
+# the trainers standing in it; kalos_check/PEOPLE_LOOKS.md): these win over the batches' guesses in LOOK below.
+CLASS_LOOK = {56: "kx_beauty_t.png", 70: "kx_twins.png", 74: "kx_battle_girl.png", 80: "kx_veteran_f.png",
+              91: "kx_veteran_m.png", 83: "kx_artist_m.png", 84: "kx_artist_f.png", 86: "kx_breeder_m.png",
+              87: "kx_breeder_f.png", 88: "kx_psychic.png", 92: "kx_ranger_m.png", 93: "kx_ranger_f.png",
+              97: "kx_worker_1.png", 98: "kx_worker_2.png", 99: "kx_hex_maniac.png", 100: "kx_fairy_tale_girl.png",
+              104: "kx_furisode_1.png", 105: "kx_furisode_2.png", 106: "kx_furisode_3.png", 107: "kx_furisode_4.png",
+              112: "kx_hiker.png", 113: "kx_blackbelt.png", 18: "kx_ramos.png", 24: "kx_aliana.png",
+              32: "kx_flare_admin_m.png", 25: "kx_flare_admin_f.png", 33: "kx_az.png", 8: "kx_dexio.png", 9: "kx_sina.png"}
 BOY, GIRL = "world:kalos_story:male_player", "world:kalos_story:female_player"
 
 
@@ -63,11 +81,19 @@ def _place(g, people, signs, extra_people=()):
     spots = []
     for p in g["people"] + g["items"]:
         opt = people.get(p["n"])
+        ball = BALLS.get(str(p["script"]))
+        if ball and opt is None and (int(g["scene"][1:]), p["n"]) not in NO_BALL and 0 <= p["x"] < w and 0 <= p["y"] < h                 and rows[p["y"]][p["x"]] != "c":   # (one an entry left out)
+            flag = "xy_ball_x%d" % p["script"]
+            opt = {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not " + flag,
+                   "event": {"lines": [], "gift_item": {}, "flag": flag}}
+        if ball and isinstance(opt, dict) and str(opt.get("event", {}).get("flag", "")).startswith("xy_ball_"):
+            opt = dict(opt, event=dict(opt["event"], gift_item={ball["item"]: ball["count"]},
+                                       lines=["You found %s!" % ball["name"]]))
         if opt is None or not (0 <= p["x"] < w and 0 <= p["y"] < h):
             continue
         opts = [dict(o) for o in opt] if isinstance(opt, list) else [dict(opt)]
         for o in opts:
-            look = LOOK.get(p["model"])
+            look = CLASS_LOOK.get(p["model"]) or LOOK.get(p["model"])
             if look and "_look" not in o:
                 o["_look"] = look if look.startswith("mon:") else "sheet:" + look
         spots.append((p["y"], p["x"], opts if isinstance(opt, list) else opts[0]))
@@ -1186,9 +1212,10 @@ PALACE = town(
         "garden": room(302, {0: _say("Gardener", "The hedges are trimmed every single day."),
                              4: _say("Gardener ", "Those hedges make a maze. Easy to get lost!"),
                              13: _say("Beauty", "I could stroll these gardens all day."),
-                             8: _ball("Poke Ball in the maze", "HM_CUT", "xy_ball_palace_cut", name="HM01 (Cut)"),
-                             6: _ball("Poke Ball in the maze ", "SUPER_POTION", "xy_ball_palace_3", name="a Super Potion"),
-                             7: _ball("Poke Ball in the east", "ANTIDOTE", "xy_ball_palace_4", name="an Antidote")},
+                             10: _ball("Poke Ball in the maze", "HM_CUT", "xy_ball_palace_cut", name="HM01 (Cut)"),
+                             8: _ball("Poke Ball in the maze ", "SUPER_POTION", "xy_ball_palace_3", name="a Super Potion"),
+                             6: _ball("Poke Ball by the hedges", "ANTIDOTE", "xy_ball_palace_5", name="an Antidote"),
+                             7: _ball("Poke Ball in the east", "REVIVE", "xy_ball_palace_4", name="a Revive")},
                         {}, links={288: ("v", "ROOM:hall")}, extra_people=[(23, 36, FURFROU)]),
     },
     scenes=[PALACE_GATE],
@@ -1807,7 +1834,7 @@ def _gym_trainer6(n, name, team, levels, intro, won, girl=False):
     """A Coumarine Gym Pokemon Ranger (its flag counts toward the Gym, as Santalune's)."""
     b = {"name": name, "class": "POKEMON_RANGER", "sprite": "pt_ranger_f.png" if girl else "pt_ranger_m.png", "team": team,
          "levels": levels, "rewards": {"balls": 2}, "dialogue": {"player_won": [won]}}
-    return {"text": name, "action": "EVENT", "_look": "sheet:" + ("kx_ace_f.png" if girl else "kx_ace_m.png"),
+    return {"text": name, "action": "EVENT", "_look": "sheet:" + ("kx_ranger_f.png" if girl else "kx_ranger_m.png"),
             "event": {"lines": [intro], "battle": b, "flag": "gym_trainer_COUMARINE_CITY_%d" % n, "done": [won]}}
 
 
@@ -1910,9 +1937,9 @@ COUMARINE_GATE = _door_tiles(
          {}, links={188: ("^", "ROOM:hillcrest")}, scenes=[MOUNTAIN_DEX]),
     189, 272, "v", "KALOS_ROUTE_13")
 COUMARINE_GYM = room(
-    191, {1: [{"text": "Gym", "action": "GYM", "_look": "sheet:kx_gardener.png", "condition": ["not:has_plant_badge"]},
+    191, {1: [{"text": "Gym", "action": "GYM", "_look": "sheet:kx_ramos.png", "condition": ["not:has_plant_badge"]},
               _say("Ramos", "Ramos: A frail blade o' grass can break through concrete. I can't help admirin' that strength.",
-                   condition=["has_plant_badge"], _look="sheet:kx_gardener.png")],
+                   condition=["has_plant_badge"], _look="sheet:kx_ramos.png")],
           0: _say("Gym guide", "Ramos's Gym is all about Grass! See a vine, grab it and swing on up - Rangers wait on the way.")},
     {}, links={188: ("v", "ROOM:hillcrest")},
     extra_people=[(66, 73, _gym_trainer6(1, "Pokemon Ranger Chaise", [512], [32], "Pokemon Ranger Chaise: Swing by, will you?",
@@ -2073,11 +2100,11 @@ DEFENDERS = {"lines": ["Masked man: Oh my! You chased off that mysterious bunch 
                        "{player_name} received 2 Full Restores!"],
              "heal": True, "gift_item": {"FULL_RESTORE": 2}, "flag": "xy_defenders",
              "done": ["Masked woman: Thanks to you, the power is back on in Lumiose. Au revoir!"]}
-PLANT_HALL = room(337, {0: [{"text": "Team Flare Admin", "action": "EVENT", "event": PLANT_ADMIN, "_look": "sheet:kx_flare_m.png",
+PLANT_HALL = room(337, {0: [{"text": "Team Flare Admin", "action": "EVENT", "event": PLANT_ADMIN, "_look": "sheet:kx_flare_admin_m.png",
                              "condition": ["not:xy_plant_admin_battled"]},
                             {"text": "Masked man", "action": "EVENT", "event": DEFENDERS, "_look": "sheet:kx_dexio.png",
                              "condition": ["kalos_power_plant_cleared"]}],
-                        4: [{"text": "Aliana", "action": "EVENT", "event": PLANT_ALIANA, "_look": "sheet:kx_scientist_f.png",
+                        4: [{"text": "Aliana", "action": "EVENT", "event": PLANT_ALIANA, "_look": "sheet:kx_aliana.png",
                              "condition": ["not:kalos_power_plant_cleared"]},
                             _say("Masked woman", "Masked woman: We mysterious people leave before being left. Au revoir!",
                                  condition=["kalos_power_plant_cleared"], _look="sheet:kx_sina.png")]},

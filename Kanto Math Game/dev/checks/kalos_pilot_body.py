@@ -223,7 +223,7 @@ check("13" in _pool and "10" in _pool, "Route 2's wild Pokemon hold both version
 check('"' not in "".join(_tm["KALOS_ROUTE_1"]["art"]), "Route 1 has no tall grass (no wild Pokemon in X)")
 
 print("8) X's own music")
-for area, want in (("VANIVILLE_TOWN", "t_01"), ("AQUACORDE_TOWN", "t_02"), ("KALOS_ROUTE_2", "r_a")):
+for area, want in (("VANIVILLE_TOWN", "t_01"), ("AQUACORDE_TOWN", "t_02"), ("KALOS_ROUTE_2", "r_b"), ("KALOS_ROUTE_1", "r_a")):
     story.current_area_key = area; g.walk_town_room = None
     p = g.music.region_track("town", "KALOS") or ""
     check(p.replace("\\", "/").endswith("music/kalos/%s.ogg" % want), f"{area} plays X's own {want} ({_os.path.basename(p)})")
