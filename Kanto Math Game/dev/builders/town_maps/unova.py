@@ -9255,6 +9255,51 @@ PAST_CAS_ROOMS = {30: "plaza", 31: "gym_street", 32: "route4_street", 33: "mode_
 PAST_CAS_AREAS = {249: "PAST_SKYARROW_BRIDGE", 326: "PAST_UNOVA_ROUTE_4"}   # (51 / 326: part 6)
 
 
+def _reach_item(m, x, y):
+    """An item White's grid walls into a pocket BW reaches by a drop, a ledge or a boulder: open the fewest wall tiles ("c")
+    from it to the ground its map's ways in reach - walking, Surf and ledges count (part 37: Giant Chasm, Routes 13 / 18)."""
+    import collections
+    art = [list(r) for r in m["art"]]
+    h, w = len(art), len(art[0])
+    ex = set(m.get("exits") or {})
+    walk = set('.N"bo~_()[]{}%') | ex
+    start = [(i, j) for j in range(h) for i in range(w) if art[j][i] in ex] + [tuple(t) for t in m.get("landings", [])]
+    seen, q = set(start), collections.deque(start)
+    while q:
+        i, j = q.popleft()
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (i + di, j + dj)
+            if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen and art[n[1]][n[0]] in walk:
+                seen.add(n)
+                q.append(n)
+    if any((x + di, y + dj) in seen for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+        return 0
+    cost, prev, q, hit = {(x, y): 0}, {(x, y): None}, collections.deque([(x, y)]), None
+    while q:
+        i, j = q.popleft()
+        if (i, j) in seen:
+            hit = (i, j)
+            break
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (i + di, j + dj)
+            if not (1 <= n[0] < w - 1 and 1 <= n[1] < h - 1):
+                continue
+            c = cost[(i, j)] + (1 if art[n[1]][n[0]] == "c" else 0)
+            if art[n[1]][n[0]] not in walk and art[n[1]][n[0]] != "c":
+                continue
+            if c < cost.get(n, 1 << 30):
+                cost[n], prev[n] = c, (i, j)
+                (q.appendleft if c == cost[(i, j)] else q.append)(n)
+    opened, t = 0, hit
+    while t and t != (x, y):
+        if art[t[1]][t[0]] == "c":
+            art[t[1]][t[0]] = "."
+            opened += 1
+        t = prev[t]
+    m["art"] = ["".join(r) for r in art]
+    return opened
+
+
 def _join_exits(m):
     """Every way out of a room reachable from its first: where White's grid walls a cave's parts apart (BW's heights and
     steps join them), open the fewest wall tiles from each way out the first one doesn't reach (part 34, Mistralton Cave)."""
@@ -11316,7 +11361,7 @@ def _past_south():
         17: _pball("Poke Ball by the stairs", "MAX_ETHER", "r13_max_ether", "a Max Ether"),
         18: _pball("Poke Ball on the cliff", "RAZOR_CLAW", "r13_razor_claw", "a Razor Claw"),
         19: _pball("Poke Ball on the beach", "DEEP_SEA_SCALE", "r13_deep_sea_scale", "a DeepSeaScale"),
-        # (20, TM120 Psychic at (52, 85): a pocket of the cliff our grid joins to nothing - its way in is off the walk data: left out)
+        20: _pball("Poke Ball on the cliff", "TM120", "r13_tm120", "TM120 Psychic"),   # (in a pocket: part 37's _reach_item)
         21: _pball("Poke Ball up north", "PRISM_SCALE", "r13_prism_scale", "a Prism Scale"),
         28: _pball("Poke Ball by the gate", "ELECTIRIZER", "r13_electirizer", "an Electirizer")},
         {}, exits={"<": ("PAST_LACUNOSA_TOWN", [(32, y) for y in range(14, 20)]), "v": ("PAST_UNDELLA_TOWN", [(112, 127), (113, 127), (114, 127)])},
@@ -11335,6 +11380,7 @@ def _past_south():
         _wall(r13, *box)
     r13["edge_to"] = {"32,%d" % y: [30, y] for y in range(14, 20)}
     r13["rooms"]["house_w"]["title"] = r13["rooms"]["house_s"]["title"] = "House"
+    _reach_item(r13, 52, 85)
     out["r13"] = r13
 
     gate = room(372, {0: _say("Gate receptionist", "I'm one of the gate receptionists. Our assigned places change daily. Can you "
@@ -11357,7 +11403,11 @@ def _past_south():
         # (part 30: the Riches' villa 414 - after the Hall of Fame the family takes turns: Draco, Susan, Clairdonna,
         #  Zillion, Trish, then Miles, the head of the family; White's own teams. BW lets one more in each day: here each
         #  steps up once the one before is beaten)
-        "riches": room(414, {}, {}, (12, 11), extra_people=[
+        "riches": room(414, {0: {"text": "Riches' father", "action": "EVENT", "event": {   # (part 37: BW's item maniac)
+            "lines": ["Ah, a Trainer! I collect relics. If you find any Relic Gold, I'll buy it from you - generously!"],
+            "sell_item": {"item": "RELIC_GOLD", "price": 20000, "none": [
+                "No Relic Gold today? Pity. Old treasures turn up in the strangest places, you know."]}}}},
+            {}, (12, 11), extra_people=[
             (x, 12, _story_battle(who, tid, "w1_riches_%d" % k, [hi], [won],
                                   cond=["past_hall_of_fame"] + (["w1_riches_%d" % (k - 1)] if k else []), after=[after]))
             for k, (x, who, tid, hi, won, after) in enumerate((
@@ -11781,7 +11831,7 @@ def _past_isles():
     r18 = route(387, {
         7: _pball("Poke Ball on the cliff top", "TM295", "r18_tm295", "TM295 Telekinesis"),
         8: _pball("Poke Ball past the boulder", "DRAGON_SCALE", "r18_dragon_scale", "a Dragon Scale"),
-        # (10, the Max Elixir at (34, 57): the pocket BW drops you into after its boulder - not on our walk grid: left out)
+        10: _pball("Poke Ball south of the shack", "MAX_ELIXIR", "r18_max_elixir", "a Max Elixir"),   # (part 37's _reach_item)
         11: _pball("Poke Ball in the west grass", "HM_WATERFALL", "r18_hm_waterfall", "HM05 Waterfall"),
         12: _pball("Poke Ball on the east shore", "HEART_SCALE", "r18_heart_scale", "a Heart Scale"),
         9: _gift("Rood", [   # (part 30: BW's Sage Rood, hiding here after Ghetsis falls - White's n9, text 419)
@@ -11806,6 +11856,7 @@ def _past_isles():
             _put_char(r18, p["x"], p["y"], "b")
     r18["edge_to"] = {"63,%d" % y: [1, y] for y in to18}
     r18["split"] = True
+    _reach_item(r18, 34, 57)
     out["r18"] = r18
     lab = room(239, {1: _pball("Poke Ball by the machines", "DUBIOUS_DISC", "p2_dubious_disc", "a Dubious Disc")}, {}, (21, 7))
     lab["title"] = "P2 Laboratory"
@@ -11913,9 +11964,11 @@ def _past_chasm():
                   title="Giant Chasm (two years ago)")
     mouth["edge_to"] = {**{"%d,31" % x: [x + 32, 1] for x in foot}, "12,24": _chasm_land(231, 23, 62)}
     out["mouth"] = mouth
-    # (the file's three balls here - Star Pieces at 13,7 and 9,52, a Comet Shard at 39,7 - sit in pockets walled off on
-    # White's grid: left out, like Route 13's TM120)
-    cave = route(231, {},
+    # (the file's three balls - Star Pieces at 13,7 and 9,52, a Comet Shard at 39,7 - sit in pockets walled off on White's
+    # grid: part 37 opens the fewest wall tiles to each, _reach_item)
+    cave = route(231, {4: _pball("Poke Ball by the boulders", "STAR_PIECE", "gc_star_piece", "a Star Piece"),
+                       5: _pball("Poke Ball in the north-west", "STAR_PIECE", "gc_star_piece_2", "a Star Piece"),
+                       6: _pball("Poke Ball in the north-east", "COMET_SHARD", "gc_comet_shard", "a Comet Shard")},
         {}, exits={"v": ("PAST_GIANT_CHASM", [(23, 62)]), "^": ("PAST_GIANT_CHASM_FOREST", [(23, 50)])},
         hidden={"15,58": "BIG_MUSHROOM", "2,7": "TINY_MUSHROOM", "24,5": "TINY_MUSHROOM"},
         title="Giant Chasm (two years ago)")
@@ -11923,6 +11976,8 @@ def _past_chasm():
         if p["n"] in (0, 1, 2, 3):
             _put_char(cave, p["x"], p["y"], "b")
     _put_char(cave, 23, 48, "c")   # (the door to 233, the forest's other state: the one way on is 232's)
+    for _x, _y in ((13, 7), (39, 7), (9, 52)):
+        _reach_item(cave, _x, _y)
     cave["edge_to"] = {"23,62": _chasm_land(230, 12, 24), "23,50": _chasm_land(232, 26, 79)}
     cave["split"] = True
     out["cave"] = cave

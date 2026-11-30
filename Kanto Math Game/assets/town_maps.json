@@ -1767947,9 +1767947,9 @@
    "cccccccccccccccccccccccccccccccccccccccc.......................oooooo...\"\"\"\"\"\"\"\"...oooo...oocccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.......................oooooo.\"\"\"\"\"\"\"\"\"\"\"..ooo....oocccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.......................oooooo.\"\"\"\"\"\"\"\"\"\"\"\".ooo....oooocccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......oooooo.\"\"\"\"\"\"\"\"\"\"\"\".ooo..X.oooocccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.cccc......oooooo.\"\"\"\"\"\"\"\"\"\"\"\".ooo..X.oooocccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc........c......oooooo.\"\"\"\"\"\"\"\"\"\"\"\".ooooooooooccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc........c..N...oooooo.\"\"\"\"\"\"\"\"\"\"\"\".ooooooooooccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc....N...c..N...oooooo.\"\"\"\"\"\"\"\"\"\"\"\".ooooooooooccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc........c......oooooo.\"\"\"\"\"\"\"\"\"\"...ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc....ccccc......oooooo.\"\"\"\"\"\"\"\".....ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc....c.......ooooooooo.\"\"\"\"\"\"\"\".coooccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1784812,6 +1784812,21 @@
     "_look": "sheet:w1_c83.png"
    },
    {
+    "text": "Poke Ball on the cliff",
+    "action": "EVENT",
+    "flag_condition": "not w1_r13_tm120",
+    "event": {
+     "lines": [
+      "You found TM120 Psychic!"
+     ],
+     "gift_item": {
+      "TM120": 1
+     },
+     "flag": "w1_r13_tm120"
+    },
+    "_look": "sheet:w1_item_ball.png"
+   },
+   {
     "text": "Parasol Lady on the beach",
     "action": "EVENT",
     "event": {
@@ -1790129,7 +1790144,7 @@
      "cccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc",
      "cc.ccccccc.ccc.cccccc..ccccccccc",
-     "cc.........ccc.........cc......c",
+     "cc....N....ccc.........cc......c",
      "cc..cc.cc..ccc.........cc..ccccc",
      "cc..cc.cc..ccc.........c...ccccc",
      "cc.........ccc...ccc...c...ccccc",
@@ -1790964,6 +1790979,23 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Riches' father",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Ah, a Trainer! I collect relics. If you find any Relic Gold, I'll buy it from you - generously!"
+       ],
+       "sell_item": {
+        "item": "RELIC_GOLD",
+        "price": 20000,
+        "none": [
+         "No Relic Gold today? Pity. Old treasures turn up in the strangest places, you know."
+        ]
+       }
+      },
+      "_look": "sheet:w1_c46.png"
+     },
      [
       {
        "text": "Draco",
@@ -1829727,15 +1829759,15 @@
    "ccccc\"c.....cccccccccccc...cccccc......ccc....cccc.......c..ooo>",
    "ccccc\"c.....cccccccccccc...ccccccccccccccccccccccc.......c..ooo>",
    "ccccc\"c.....ccccccccccccb..ccccccccccccccccccccccc..c....c..ooo>",
-   "cccccNc.....ccccccccccccccccccccccccccccccccccc..ccccc...c..ooo>",
-   "ccccccc.....cccccc\"\"\"\"..ccccc\"\"\"\"\"\"\".cccccccccccccc.........ooo>",
+   "cccccNc.....cccccccccccccc.cccccccccccccccccccc..ccccc...c..ooo>",
+   "ccccccc.....cccccc\"\"\"\"..cc.cc\"\"\"\"\"\"\".cccccccccccccc.........ooo>",
    "ccccc......ccccccc\"\"\"\"........\"\"\"\"\"\".cccccccccccccc.........ooo>",
    "ccccc.......cccccc\"\"\"\"\"\"......\"\"\"\"\"cccccccccccccc...........ooo>",
    "ccccco......cccccc\"\"\"\"\"\"......\".\"\"\"cccccccccccccc...........ooo>",
    "ccccco..N.....cc\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"cccccccccccccc...........ooo>",
    "ccccco........cc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccccccc...........ooo>",
    "cccccooooooo..cc.\"\"\"\"cc\"\"\"\"\"\"\"\"\"\"\".cccccccccccccc........oooooo>",
-   "ccccccoocooc..cc.\"\"\"\"cc\"\"\"\"\"\"\"\"\"...cccccccccccccc........oooooo>",
+   "ccccccoocooc..cc.\"\"\"\"cc\"\"\"\"\"\"\"\"\"..Ncccccccccccccc........oooooo>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.......ooooooc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccooccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccoccccccccccccc",
@@ -1834093,6 +1834125,21 @@
      "not:w1_rood_tm"
     ],
     "_look": "sheet:w1_c191.png"
+   },
+   {
+    "text": "Poke Ball south of the shack",
+    "action": "EVENT",
+    "flag_condition": "not w1_r18_max_elixir",
+    "event": {
+     "lines": [
+      "You found a Max Elixir!"
+     ],
+     "gift_item": {
+      "MAX_ELIXIR": 1
+     },
+     "flag": "w1_r18_max_elixir"
+    },
+    "_look": "sheet:w1_item_ball.png"
    }
   ],
   "trainer_spots": [
@@ -1837965,9 +1838012,9 @@
    "cccc..........................................................cc",
    "ccc..ccccccc..cccccccccc.ccccc.............ccccccccccc........cc",
    "cc...cccccccb.ccccccccc..ccccc....cccccb.ccccccccccccc.cccc...cc",
-   "cc...cccccccccccccccccc.cccccc....cccccccccccccccccccc.cccc...cc",
-   "cc.....ccccccccccccccccccccccccccccccccccccccccccccccc..ccc...cc",
-   "ccc..ccccccc..ccccccccccccccccccccccccc..ccccccccccccc...cc...cc",
+   "cc...cccccccc.ccccccccc.cccccc....ccccc.cccccccccccccc.cccc...cc",
+   "cc.....cccccc.ccccccccccccccccccccccccc.cccccccccccccc..ccc...cc",
+   "ccc..ccccccc.NcccccccccccccccccccccccccN.ccccccccccccc...cc...cc",
    "cc...ccccccccccccccccccccccccccccccccccccccccccccccccc...cc...cc",
    "cc...ccccccccccccccccccccccccccccccccccccccccccccccccccoccc___cc",
    "cc...ccccccccccccccccccccccccccccccccccccccccccccccccccoccc...cc",
@@ -1838012,10 +1838059,10 @@
    "cccc.cccccccccccccccccccccccccccccccccccccccccccccc.ccc..ccc..cc",
    "cccc.cccccccccccccccccc^ccccccccccccccccccccccccccc.ccc..ccc..cc",
    "cccc.cccccccccccccccc...............................ccc..ccc..cc",
-   "cccc.cccc.ccccccccccc............cccccccccccccccccccccccc.....cc",
+   "cccc.ccccNccccccccccc............cccccccccccccccccccccccc.....cc",
    "cccc.cccc.ccc.ccccccc............ccccccccccccccccccccccccb....cc",
    "cccc.cccc.ccc...cccccccccccccccc................cccc.....cccc.cc",
-   "cccc...cc.ccc...cccccccccccccccc...cccccccccccc.cccc.cccccccc.cc",
+   "cccc......ccc...cccccccccccccccc...cccccccccccc.cccc.cccccccc.cc",
    "cc...b.cc.ccc...cccccccccccccccc...cccccccccccc.cccc.cccccccc.cc",
    "cc...cccccccc.c.cccccccccccccccc...cccccccccccc.cccc.cccccccc.cc",
    "cc...cccccccc.cccccccccccccccccc___cccccccc.ccc......cccccccc.cc",
@@ -1842280,7 +1842327,53 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Poke Ball in the north-west",
+    "action": "EVENT",
+    "flag_condition": "not w1_gc_star_piece_2",
+    "event": {
+     "lines": [
+      "You found a Star Piece!"
+     ],
+     "gift_item": {
+      "STAR_PIECE": 1
+     },
+     "flag": "w1_gc_star_piece_2"
+    },
+    "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the north-east",
+    "action": "EVENT",
+    "flag_condition": "not w1_gc_comet_shard",
+    "event": {
+     "lines": [
+      "You found a Comet Shard!"
+     ],
+     "gift_item": {
+      "COMET_SHARD": 1
+     },
+     "flag": "w1_gc_comet_shard"
+    },
+    "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Poke Ball by the boulders",
+    "action": "EVENT",
+    "flag_condition": "not w1_gc_star_piece",
+    "event": {
+     "lines": [
+      "You found a Star Piece!"
+     ],
+     "gift_item": {
+      "STAR_PIECE": 1
+     },
+     "flag": "w1_gc_star_piece"
+    },
+    "_look": "sheet:w1_item_ball.png"
+   }
+  ],
   "hidden": {
    "15,58": "BIG_MUSHROOM",
    "2,7": "TINY_MUSHROOM",

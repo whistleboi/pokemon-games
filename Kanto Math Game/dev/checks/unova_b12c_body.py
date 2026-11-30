@@ -988,6 +988,26 @@ _vi = _boss(_lg["rooms"]["below"])
 check(_vi and _vi[0]["boss"]["id"] == 494 and _vi[0]["boss"]["level"] == 15 and _vi[0]["boss"].get("is_shiny"),
       "below the lighthouse: Victini, Lv 15, shiny")
 
+print("46) the past's last extras (part 37): the pocketed balls reached, the Riches' father buys Relic Gold")
+
+
+def _balls(m):
+    return {(c.get("event") or {}).get("flag") or c.get("flag") for o in m["people"] for c in (o if isinstance(o, list) else [o])
+            if isinstance(c, dict)}
+
+
+_pk = {"PAST_GIANT_CHASM_CAVE": {"w1_gc_star_piece", "w1_gc_star_piece_2", "w1_gc_comet_shard"},
+       "PAST_UNOVA_ROUTE_13": {"w1_r13_tm120"}, "PAST_UNOVA_ROUTE_18": {"w1_r18_max_elixir"}}
+check(all(v <= _balls(tmaps[k]) for k, v in _pk.items()),
+      f"Giant Chasm's three balls, Route 13's TM120, Route 18's Max Elixir - placed, and the map build reaches each "
+      f"({ {k: sorted(v - _balls(tmaps[k])) for k, v in _pk.items()} })")
+flags["past_hall_of_fame"] = True
+story.inventory["RELIC_GOLD"] = 1
+_m0 = story.money
+st = town("PAST_UNDELLA_TOWN", (6, 4), "riches", face=(0, -1))
+talk(st, "Riches' father"); settle(200)
+check(story.inventory.get("RELIC_GOLD", 0) == 0 and story.money == _m0 + 20000, "the Riches' father buys Relic Gold")
+
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
       if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]
