@@ -6186,7 +6186,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if _trips:                                                                    #  town's trip back in can't tell the part)
                 _bv = min(v for v, _a in _trips.values())
                 _on_hop = [v for tl, (v, a) in _trips.items() if a == hop]
-                if not _on_hop or min(_on_hop) > _bv:
+                _told = all(tl in _trips for tl in outs.get(hop, []) if tl[0] == 0)   # (the next stop's own ways: switch only
+                if _bv != float("inf") and _told and (not _on_hop or min(_on_hop) > _bv):   #  off them when each is told, and
                     hop = min((a for v, a in _trips.values() if v == _bv), key=lambda a: (a == came, a))
         if hop in outs:
             tiles = outs[hop]

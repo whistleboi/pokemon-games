@@ -1851,7 +1851,7 @@ def play_through():
                 _gr = [(tg_, tl_) for tg_, tl_ in _stretches(_ex) if tg_ == to_area]
                 _mine = next(((tg_, tl_) for tg_, tl_ in _gr if tile in tl_), None)
                 _other = [tl_ for tg_, tl_ in _gr if _mine and tl_ is not _mine[1] and (L, ("X", tg_, tl_[0])) not in BACK]
-                if _mine and (L, ("X", _mine[0], _mine[1][0])) in BACK and _other and _nearest(st, _other[0], flood(st)):
+                if _mine and (L, ("X", _mine[0], _mine[1][0])) in BACK and _other and _nearest(st, _other[0], flood(st))                         and guide.place_groups(g, to_area) is None:
                     gap(f"the marker ('{label}' at {tile}) points back out the way you came in, though another way out of here also goes to {to_area}")
                     TRIED[key] += 1
                     do("words", _nearest(st, _other[0], flood(st))[0], f"the other way out to {to_area} (the marker pointed back the way you came)", label)
