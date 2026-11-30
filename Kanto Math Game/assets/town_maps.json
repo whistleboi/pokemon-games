@@ -437,7 +437,6 @@
       {
        "text": "Show Oak your Pokedex",
        "action": "EVENT",
-       "color": "GOLD",
        "event": {
         "requires": [
          "caught_range:1-251"
@@ -460,7 +459,7 @@
         ]
        },
        "flag_condition": "not got_shiny_charm",
-       "condition": "received_starter_kanto"
+       "condition": "received_pokedex_kanto"
       }
      ],
      {
@@ -601,9 +600,9 @@
       "who": "Talk to Professor Oak",
       "trigger": {
        "zone": [
-        1,
+        4,
         11,
-        11,
+        8,
         11
        ]
       },
@@ -1155,14 +1154,13 @@
     "trigger": {
      "zone": [
       20,
-      11,
+      10,
       22,
-      11
+      10
      ]
     },
     "condition": "not:received_pokedex_kanto",
     "every": true,
-    "approach": true,
     "push": [
      0,
      1
