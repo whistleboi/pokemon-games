@@ -9218,7 +9218,10 @@ CAS_PEOPLE = {
     35: {},
     36: {0: _say("Person on Liberty Pier 1", "Hahaha! Strength is not in the size of a body. It's in the size of the heart!"),
          1: _say("Person on Liberty Pier 2", "Aren't Pokemon great? Even if they're fightin' someone bigger than them, up and at 'em they go!"),
-         2: _say("Person on Liberty Pier 3", 'Your timing is perfect. The ship is about to leave. Please get aboard ship and wait.')},
+         2: [{"text": "Liberty Garden sailor", "action": "EVENT", "condition": ["past_hall_of_fame"], "event": {   # (part 35:
+                  "lines": ["Your timing is perfect. The ship to Liberty Garden is about to leave. All aboard!"],      #  BW's Liberty
+                  "travel": "PAST_LIBERTY_GARDEN", "land_floor": [0, 8, 12]}},                                         #  Pass boat)
+             _say("Person on Liberty Pier 3", "A ship to Liberty Garden? Not today, I'm afraid.", condition=["not:past_hall_of_fame"])]},
     37: {0: _say("Person on Unity Pier 1", 'Both Pokemon and people will meet their destined partner someday! I believe it because my sister who got married said so!')},
     38: {4: _say("Burgh on the pier", "Burgh: Team Plasma took a Pokemon from this girl! I won't let them get away with it!",
                  condition=["w1_cas_called", "not:w1_cas_pier"]),
@@ -11839,6 +11842,68 @@ def _chasm_land(z, x, y):
 OUTSIDE_W1.update({234: 232})
 
 
+OUTSIDE_W1.update({236: 235, 237: -1})
+
+
+def _past_liberty():
+    """BW's Liberty Garden (White's 235-237): Team Plasma holds the island - three Grunts outside, one in the lighthouse
+    (553-556); the islanders and the police say their piece before and after (w1_lg_cleared once all four are beaten);
+    Victini in the room below the lighthouse - Lv 15, shiny (Jordan 11-29). The sailor takes you back to Castelia."""
+    grunts = [(22, 553, "Grunt by the lighthouse"), (23, 554, "Grunt on the east path"), (24, 555, "Grunt by the stairs")]
+    gflags = ["w1_lg_%d" % tid for tid in (553, 554, 555, 556)]
+    ok = ["w1_lg_cleared"]
+    before = lambda label, line, after: [_say(label, line, condition=["not:w1_lg_cleared"]), _say(label + " ", after, condition=ok)]
+    people = {
+        0: {"text": "Sailor", "action": "EVENT", "event": {
+            "lines": ["Do you want to go back to Castelia City? We're just about to leave - all aboard!"],
+            "travel": "PAST_CASTELIA_CITY", "land": ["liberty_pier", 21, 13]}},
+        1: before("Man on the island", "That Team Plasma... They sure do terrible things!", "The smell of the ocean is so soothing!"),
+        2: before("Little girl", "Waaah! I'm scared!", "You sure took care of those bad guys!"),
+        3: before("Grandpa", "Making my grandchild cry! If they think they can push me around because I'm old... Grrr!",
+                  "Thank you very much for saving my grandchild."),
+        4: _say("Grunt on guard", "Shut your trap! If you stay here quietly, we won't be rough.", condition=["not:w1_lg_cleared"]),
+        5: before("Gentleman", "What do they hope to accomplish by occupying this island? What a sketchy group!",
+                  "If I had known this island's secret earlier... What? No! Nothing!"),
+        6: before("Woman on the island", "What are they doing in this little memorial park? There's nothing here but an old "
+                  "lighthouse...", "Too many people use Pokemon for bad deeds!"),
+        7: before("Police officer", "This officer's Pokemon couldn't stand up to them! That blasted Team Plasma!",
+                  "I'm really glad a strong Trainer like you is around!"),
+        8: _say("Officer by the boat", "My fellow officers rushed here by police boat! Thanks to you, we rounded up these baddies!",
+                condition=ok)}
+    for n, tid, label in grunts:
+        people[n] = {"text": label, "action": "EVENT", "condition": ["not:w1_lg_%d" % tid], "event": {
+            "lines": ["Grunt: Team Plasma is searching this island! Get lost!"],
+            "battle": _w1(tid, name="Team Plasma Grunt", sprite="plasma_grunt.png"), "flag": "w1_lg_%d" % tid,
+            "also_flags": []}}
+    tower = room(236, {1: {"text": "Grunt in the lighthouse", "action": "EVENT", "condition": ["not:w1_lg_556"], "event": {
+                           "lines": ["Grunt: The secret of this lighthouse belongs to Team Plasma!"],
+                           "battle": _w1(556, name="Team Plasma Grunt", sprite="plasma_grunt.png"), "flag": "w1_lg_556"}},
+                       0: {"text": "Officer in the lighthouse", "action": "EVENT", "condition": ok, "event": {"heal": True, "lines": [
+                           "It makes me feel better knowing there's a strong Trainer like you! Let me heal your Pokemon."]}}},
+                 {}, (16, 19), stairs={237: ("^", "ROOM:below")},
+                 scenes=[{"trigger": "enter", "condition": gflags + ["not:w1_lg_cleared"], "flag": "w1_lg_cleared", "cast": [],
+                          "call": ["Police boats pull up to the island! The officers round up Team Plasma."]}])
+    below = room(237, {0: _say("Officer below", "Looks like it's waiting to test your strength. You'd better get ready!",
+                               condition=["not:w1_victini"]),
+                       1: {"text": "Victini", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c125.png",
+                           "condition": ["not:w1_victini"],
+                           "boss": {"id": 494, "name": "Victini", "level": 15, "victory_flag": "w1_victini", "is_shiny": True,
+                                    "lines": ["Something small and bright watches you from the corner... Victini!"]}}},
+                 {}, None, stairs={236: ("v", "ROOM:tower")})
+    tower["title"], below["title"] = "Liberty Garden Lighthouse", "Liberty Garden Lighthouse B1F"
+    lg = route(235, people, {}, exits={}, rooms={"tower": tower, "below": below}, inside={"16,19": "tower"},
+               title="Liberty Garden (two years ago)")
+    _doors(lg, lg["inside"])
+    lg["landings"] = [[8, 12]]   # (by boat from Castelia's Liberty Pier)
+    for _m in (lg, below):   # (the round-up plays wherever you are once all four Grunts are beaten - the last is in the lighthouse)
+        _m.setdefault("scenes", []).append(dict(tower["scenes"][0]))
+    lg["split"] = True
+    return {"lg": lg}
+
+
+PAST_LG = _past(_past_liberty)
+
+
 def _past_chasm():
     out = {}
     foot = [x for x in range(14, 18)]
@@ -12060,4 +12125,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "PAST_UNOVA_ROUTE_11": PAST_EA["r11"], "PAST_VILLAGE_BRIDGE": PAST_EA["vb"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"], "PAST_LACUNOSA_TOWN": PAST_EA["lac"], "PAST_UNOVA_ROUTE_13": PAST_SO["r13"], "PAST_UNDELLA_TOWN": PAST_SO["und"], "PAST_UNDELLA_BAY": PAST_SO["bay"], "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_ABUNDANT_SHRINE": PAST_SH["shrine"], "PAST_UNOVA_ROUTE_15": PAST_WF["r15"], "PAST_WHITE_FOREST": PAST_WF["wf"], "PAST_UNOVA_ROUTE_16": PAST_LL["r16"], "PAST_LOSTLORN_FOREST": PAST_LL["ll"], "PAST_UNOVA_ROUTE_17": PAST_IS["r17"], "PAST_UNOVA_ROUTE_18": PAST_IS["r18"], "PAST_P2_LABORATORY": PAST_IS["p2"], "PAST_GIANT_CHASM": PAST_GC["mouth"], "PAST_GIANT_CHASM_CAVE": PAST_GC["cave"], "PAST_GIANT_CHASM_FOREST": PAST_GC["forest"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "PAST_UNOVA_ROUTE_11": PAST_EA["r11"], "PAST_VILLAGE_BRIDGE": PAST_EA["vb"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"], "PAST_LACUNOSA_TOWN": PAST_EA["lac"], "PAST_UNOVA_ROUTE_13": PAST_SO["r13"], "PAST_UNDELLA_TOWN": PAST_SO["und"], "PAST_UNDELLA_BAY": PAST_SO["bay"], "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_ABUNDANT_SHRINE": PAST_SH["shrine"], "PAST_UNOVA_ROUTE_15": PAST_WF["r15"], "PAST_WHITE_FOREST": PAST_WF["wf"], "PAST_UNOVA_ROUTE_16": PAST_LL["r16"], "PAST_LOSTLORN_FOREST": PAST_LL["ll"], "PAST_UNOVA_ROUTE_17": PAST_IS["r17"], "PAST_UNOVA_ROUTE_18": PAST_IS["r18"], "PAST_P2_LABORATORY": PAST_IS["p2"], "PAST_GIANT_CHASM": PAST_GC["mouth"], "PAST_GIANT_CHASM_CAVE": PAST_GC["cave"], "PAST_GIANT_CHASM_FOREST": PAST_GC["forest"], "PAST_LIBERTY_GARDEN": PAST_LG["lg"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
