@@ -1355480,7 +1355480,7 @@
    "<.......c.........ccccccccc...............................cccccc",
    "ccccccc.ccccc.....c.......................................cccccc",
    "<.........................................................cccccc",
-   "<.......................................................cccccccc",
+   "<..........................N........N...................cccccccc",
    "<.......................................................cccccccc",
    "<.......................................................cccccccc",
    "ccccccccccccccccccccc.....ccccccccccccccccc.....cccccccccccccccc",
@@ -1357954,6 +1357954,34 @@
     }
    ],
    {
+    "text": "Burgh",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Burgh: They ran into Pinwheel Forest, west of here! I'll guard the way out to the bridge."
+     ]
+    },
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_skull"
+    ],
+    "_look": "sheet:w1_c87.png"
+   },
+   {
+    "text": "Lenora",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lenora: Team Plasma, in my museum... Please, help us get the Dragon Skull back!"
+     ]
+    },
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_skull"
+    ],
+    "_look": "sheet:w1_c86.png"
+   },
+   {
     "text": "Woman by the storehouses",
     "action": "EVENT",
     "event": {
@@ -1359015,6 +1359043,25 @@
        ]
       },
       "_look": "sheet:w1_c76.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "past_badge_basic",
+       "not:w1_skull_stolen"
+      ],
+      "flag": "w1_skull_stolen",
+      "cast": [],
+      "call": [
+       "Team Plasma Grunts burst into the museum!",
+       "Grunt: We, Team Plasma, are taking the Dragon Skull - to liberate Pokemon! Smoke bombs!",
+       "The room fills with smoke... When it clears, the Dragon Skull is gone!",
+       "Lenora: The Dragon Skull! They've stolen it! Which way did they go?",
+       "Burgh: Hey, Lenora! I saw some odd people in hoods running toward Pinwheel Forest!",
+       "Lenora: After them! {player_name}, will you help us?"
+      ]
      }
     ],
     "title": "Nacrene Museum"
@@ -1368100,7 +1368147,7 @@
    "cccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccc......ccccccccccccccccccccccccccccccDDccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccc......ccccccccccccccccccccccccccc.cc..cc.cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccc......ccccccccccccccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc...N........ccccccccccccccccccc......ccccccccccccccccccccccccccc........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccc......ccccccccccccccccccccccccccc........c.cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccc......cccccccccccccccccccccccccc.........cccccccccccccccc",
    "cccccccccccccccccccc.ccc.ccccccccccccccccc...........cccccccccccccccccc......cccccccccccccccccccccccccc.........cccccccccccccccc",
@@ -1368108,7 +1368155,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccc.cccc.....ccc......N.c..cccc......cccccccccccccccccccccccccc....\"\"...........cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.cccc................c..cccc......ccccccccccccccccccccccc......\"\"\"\"\"\"\".......cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.cccccccc......cccc..c..cccc......ccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccc..cccccccc",
-   "cccccccccccccccccccc.ccc.cccccccccccccccccc.cccccccc......cccc..c.....c......ccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccc..cccccccc",
+   "cccccccccccccccccccc.ccc.ccccccccccccccccccNcccccccc......cccc..c.....c......ccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccc..cccccccc",
    "cccccccccccccccccccccccccccccccccccccNccccc.cccccccccccccccccccc.............ccccccccccccccccccccccccccccc\"\"\"\"\"\"cccccc..cccccccc",
    "cccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccc.............ccccccccccccccccccccccccccccc\"\"\"\"\"\"\"cccc...cccccccc",
    "ccccc.cccccccccccccccccc.\"\"\"\"\"..cccc............ccccccccccccccccccccccc......ccccccccccccccccccccccccccccc\"\"\"\"\"\"........cccccccc",
@@ -1368124,7 +1368171,7 @@
    "cccccccc.\"\"\"\"cccccc..cccc..cccccccccccccc\"\"\"\"\"\".\"\"ooooocccccccccooooooo..oo..oooooooooooooooccccccccc.cccccccccccccccccccccccccc",
    "cccccccc.\"\"\"\"cccccc..cccc..cccccccccccccc\"\"\"\"\"..\"\"cocccccccccooooooooooooooooooooooooooooooooooocccc\"\"cccccccccccccccccccccccccc",
    "cccccccc\"\"..\"...ccc..cccc..cccccccccccccc\"\"\"\"\"..\"\"\".cccccc..oooooooooooooooooooooooooooooooooooocccc\"\"cccccccccccccccccccccccccc",
-   "cccccccc\"\"\"................cccccccccccccc\"\"\"\"\".ccccccccccc..ooocooooooo..oo..ooooooooooooooooooocc\"\"\"|cccccccccccccccccccccccccc",
+   "cccccccc\"\"\"............N...cccccccccccccc\"\"\"\"\".ccccccccccc..ooocooooooo..oo..ooooooooooooooooooocc\"\"\"|cccccccccccccccccccccccccc",
    "ccccccccccccc...ccc..c.....cccccccccccccc\"\"\"\"\".(...cccccc..cooocccccccc..cc..ccc....cooooooooooocc\"\"\"\"...ccccccccccccccccccccccc",
    "cccccccccccccc.cccc...ccccc.ccccccccccccccc\"\"\".(.N.........cccccccccccc..cc..cccccc.........ooooccccccc..ccccccccccccccccccccccc",
    "cccccccccccccc.cccc...ccccccccccccccccccccc\"\"\".(........ccccccccccccccc......cccccc.ccccccc.ooooccc.........cccccccccccccccccccc",
@@ -1368140,12 +1368187,12 @@
    "ccccccccccccccccccc...ccccccccccccccccccccccccc\"\"ccc\"\"cccccc....ccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc......ccccccccccccccccccccccccc\"\"ccc\"\"ccccccccccXXccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"...cccccccccccccccccc\"\"\"\"ccc\"\"ccc\"\"ccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccc\"\"..cccccccccccccccccc\"\"X\"\"\"\"\"\"\"\"\"\"\"ccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc\"\"..cccccccccccccccccc\"\"X\"\"\"\"\"\"\"\"\"\"\"ccccc..............N...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"\"cccc.\"\"\".......Ncccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"\"cccc\"\"\"\"...........\"\"\"\"\".\"\"\"\"\"\"\"\"\"ccccc....c.....cc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"\"cc\"\"\"\"\"\"cccccc\"\"....\"\"\"\"..\"\"\"..\"\"cccccc....cccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\".cc\"\"X...cccccc\"\"\"\"..........\"cc..cccccc....cccccccc...............>ccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccc\"\"\"\"\"...cccccccc\"\"\"\"\"\"\"\"\"\".....ccccccc.cc....cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc\"\"\"\"\"...cccccccc\"\"\"\"\"\"\"\"\"\".N...ccccccc.cc.N..cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc\"\"\"\"....cccccccc\"\"c\"\"\"\"\"\"....................cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc\"\"c\".........................cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc\"\"c..........\"\"\"\"\"\"..........cccccccc...............>.cccccccccccccccccccccccccccccccccccccccc",
@@ -1380691,6 +1380738,53 @@
   "signs": [],
   "people": [
    {
+    "text": "Grunt with the skull",
+    "action": "EVENT",
+    "condition": [
+     "w1_skull_stolen",
+     "w1_pw_g1",
+     "w1_pw_g2",
+     "w1_pw_g3",
+     "not:w1_pw_skull"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: You won't take the Dragon Skull from me!"
+     ],
+     "flag": "w1_pw_skull",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       14,
+       14,
+       14
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 4
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       504,
+       504,
+       551
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: No! ...Fine. Take the skull.",
+        "You got the Dragon Skull back!",
+        "Gorm: Team Plasma's Sage, Gorm. Hand over that skull, child - or else.",
+        "Burgh: Not so fast! Two Gym Leaders say you're done here.",
+        "Lenora: Back off, Gorm!",
+        "Gorm: ...Two Gym Leaders. Very well. Team Plasma - withdraw!",
+        "Team Plasma fled the forest."
+       ]
+      }
+     }
+    },
+    "_look": "sheet:w1_c98.png"
+   },
+   {
     "text": "Worker in the forest",
     "action": "EVENT",
     "event": {
@@ -1380714,6 +1380808,28 @@
      "flag": "w1_pw_miracle_seed"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Lenora",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lenora: Thank you! The Dragon Skull is safe, all thanks to you.",
+      "Lenora: Please, take this as thanks.",
+      "{player_name} received a Moon Stone!"
+     ],
+     "gift_item": {
+      "MOON_STONE": 1
+     },
+     "flag": "w1_pw_moon",
+     "done": [
+      "Lenora: Now, on to Castelia - Burgh's Gym is waiting!"
+     ]
+    },
+    "condition": [
+     "w1_pw_skull"
+    ],
+    "_look": "sheet:w1_c86.png"
    },
    {
     "text": "Poke Ball by the stream",
@@ -1380781,6 +1380897,40 @@
     "_look": "sheet:w1_c74.png"
    },
    {
+    "text": "Grunt in the woods",
+    "action": "EVENT",
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_g1"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: You're chasing us? Team Plasma won't be stopped!"
+     ],
+     "flag": "w1_pw_g1",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       16
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       551
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Gah... The skull's further in!"
+       ]
+      }
+     }
+    },
+    "_look": "sheet:w1_c98.png"
+   },
+   {
     "text": "Poke Ball in the south woods",
     "action": "EVENT",
     "flag_condition": "not w1_pw_silver_powder",
@@ -1380826,6 +1380976,20 @@
     "_look": "sheet:w1_item_ball.png"
    },
    {
+    "text": "Burgh",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Burgh: I'm guarding the way out to Skyarrow Bridge. Get that skull back!"
+     ]
+    },
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_skull"
+    ],
+    "_look": "sheet:w1_c87.png"
+   },
+   {
     "text": "Poke Ball by the south path",
     "action": "EVENT",
     "flag_condition": "not w1_pw_super_potion",
@@ -1380839,6 +1381003,74 @@
      "flag": "w1_pw_super_potion"
     },
     "_look": "sheet:w1_item_ball.png"
+   },
+   {
+    "text": "Grunt on the path",
+    "action": "EVENT",
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_g3"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: The Dragon Skull will help us find the legendary dragon!"
+     ],
+     "flag": "w1_pw_g3",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       16
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       504
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: You're tougher than you look..."
+       ]
+      }
+     }
+    },
+    "_look": "sheet:w1_c99.png"
+   },
+   {
+    "text": "Grunt by the stream",
+    "action": "EVENT",
+    "condition": [
+     "w1_skull_stolen",
+     "not:w1_pw_g2"
+    ],
+    "event": {
+     "lines": [
+      "Grunt: Get lost, kid! This forest is ours today!"
+     ],
+     "flag": "w1_pw_g2",
+     "battle": {
+      "class": "TEAM_PLASMA",
+      "levels": [
+       16
+      ],
+      "name": "Team Plasma Grunt",
+      "rewards": {
+       "balls": 2
+      },
+      "sprite": "plasma_grunt.png",
+      "team": [
+       509
+      ],
+      "dialogue": {
+       "player_won": [
+        "Grunt: Hmph... Fine, go on, see if we care."
+       ]
+      }
+     }
+    },
+    "_look": "sheet:w1_c98.png"
    },
    {
     "text": "Poke Ball in the west woods",
@@ -1382587,7 +1382819,36 @@
    "108,27": "field"
   },
   "title": "Pinwheel Forest (two years ago)",
-  "split": true
+  "split": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      72,
+      23
+     ],
+     [
+      73,
+      23
+     ],
+     [
+      74,
+      23
+     ],
+     [
+      75,
+      23
+     ]
+    ],
+    "until": {
+     "flag_condition": "w1_pw_skull"
+    },
+    "look": "unseen",
+    "lines": [
+     "Burgh: Hold it! Nobody leaves till Team Plasma gives back the Dragon Skull."
+    ]
+   }
+  ]
  },
  "PAST_CASTELIA_CITY": {
   "art": [

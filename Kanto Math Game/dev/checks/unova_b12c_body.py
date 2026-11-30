@@ -769,6 +769,34 @@ st = town("PAST_CHARGESTONE_CAVE_B1F", (2, 2), None); settle(200)
 _b1 = tmaps["PAST_CHARGESTONE_CAVE_B1F"].get("scenes") or []
 check(any(sc.get("flag") == "w1_cs_triad_2" for sc in _b1), "...and again below: Team Plasma is waiting")
 
+print("41f) the Dragon Skull: Nacrene's museum and Pinwheel Forest (part 29)")
+for k in ("w1_skull_stolen", "w1_pw_g1", "w1_pw_g2", "w1_pw_g3", "w1_pw_skull", "w1_pw_moon"):
+    flags.pop(k, None)
+flags["past_badge_basic"] = True
+st = town("PAST_NACRENE_CITY", (36, 6), "museum"); settle(200)
+check(flags.get("w1_skull_stolen"), "the museum: Team Plasma takes the Dragon Skull once you have the Basic Badge")
+_pwm = tmaps["PAST_PINWHEEL_FOREST"]
+check(any(b.get("until", {}).get("flag_condition") == "w1_pw_skull" for b in _pwm.get("barred", [])),
+      "Pinwheel Forest's way out to Skyarrow Bridge barred till the skull is back")
+st = town("PAST_PINWHEEL_FOREST", (43, 30), None, face=(0, -1))
+check(not talk(st, "Grunt with the skull"), "the Grunt with the skull waits till the other three are beaten")
+for flag, who, want in (("w1_pw_g1", "Grunt in the woods", [(551, 16)]), ("w1_pw_g2", "Grunt by the stream", [(509, 16)]),
+                        ("w1_pw_g3", "Grunt on the path", [(504, 16)]),
+                        ("w1_pw_skull", "Grunt with the skull", [(504, 14), (504, 14), (551, 14)])):
+    st = town("PAST_PINWHEEL_FOREST", (43, 30), None, face=(0, -1))
+    ok = talk(st, who)
+    cur = until(BATTLE, 800)
+    t = team_of(cur)
+    check(ok and t == want, f"a Pinwheel Grunt ({flag}): {t}")
+    if type(cur).__name__ in BATTLE:
+        win(cur)
+    settle(300)
+    check(flags.get(flag), f"...beaten ({flag})")
+story.inventory.pop("MOON_STONE", None)
+st = town("PAST_PINWHEEL_FOREST", (43, 38), None, face=(0, -1))
+talk(st, "Lenora"); settle(200)
+check(story.inventory.get("MOON_STONE"), "Gorm turned back by Burgh and Lenora; Lenora's Moon Stone")
+
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
       if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]
