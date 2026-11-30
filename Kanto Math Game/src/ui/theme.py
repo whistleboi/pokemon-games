@@ -121,6 +121,8 @@ def draw_textbox(surface, rect, radius=14, flush=False):
     yellow line along the top, two corners cut. flush (a battle's box, Sinnoh 11-24): set right
     against the field above it - no shadow, no dark band over the inner line, which runs along the top."""
     rect = pygame.Rect(rect)
+    if FLOAT:   # (a battle on the map: the box floats over it, see-through)
+        return float_panel(surface, rect)
     c = _cut(radius)
     if not flush:
         _shadow(surface, rect, radius)
@@ -132,6 +134,51 @@ def draw_textbox(surface, rect, radius=14, flush=False):
     pygame.draw.polygon(surface, TEXTBOX_FRAME, pts, 3)
     if rect.w > 120 and rect.h > 40:
         pygame.draw.line(surface, TEXTBOX_ACCENT, (rect.x + 3, rect.y + 2), (rect.x + min(rect.w // 3, 260), rect.y + 2), 3)
+
+
+FLOAT = False   # set while a battle on the map (OVERWORLD style) draws its boxes: src/states/overworld/overworld_battle.py
+
+
+def float_panel(surface, rect, inset=(14, 8, 14, 10)):
+    """The map battle's box (Jordan 11-29, his GIF): floating a little in from the screen's edges, the map showing
+    through its dark body, a light line inside a dark frame. inset: (left, top, right, bottom) px."""
+    r = pygame.Rect(rect)
+    r = pygame.Rect(r.x + inset[0], r.y + inset[1], r.w - inset[0] - inset[2], r.h - inset[1] - inset[3])
+    body = pygame.Surface(r.size, pygame.SRCALPHA)
+    body.fill((22, 24, 34, 205))
+    surface.blit(body, r)
+    pygame.draw.rect(surface, (14, 14, 20), r, 3)
+    pygame.draw.rect(surface, (150, 156, 176), r.inflate(-6, -6), 2)
+    return r
+
+
+def arrow_pts(rect, tip=None):
+    """An arrow-ended card's outline (the map battle's cards): both short ends pointed, tip px deep."""
+    r = pygame.Rect(rect)
+    tip = min(18, r.h // 3) if tip is None else tip
+    return [(r.x + tip, r.y), (r.right - tip, r.y), (r.right, r.centery), (r.right - tip, r.bottom),
+            (r.x + tip, r.bottom), (r.x, r.centery)]
+
+
+def float_card(surface, rect, color, hover=False, fill=None):
+    """A card in the map battle's look: dark, the map faintly through it, outlined in its colour (white when you're on
+    it, with corner marks), a light line inside. fill: a solid colour instead (a right / wrong answer)."""
+    r = pygame.Rect(rect)
+    color = tuple(color)[:3]
+    pts = arrow_pts(r)
+    alpha_poly(surface, (0, 0, 0), [(x + 3, y + 3) for x, y in pts], 110)
+    if fill:
+        pygame.draw.polygon(surface, fill, pts)
+    else:
+        alpha_poly(surface, mix((20, 22, 30), color, 0.35 if hover else 0.08), pts, 235)
+    pygame.draw.polygon(surface, color, pts, 3)
+    pygame.draw.polygon(surface, mix(color, (255, 255, 255), 0.55), arrow_pts(r.inflate(-12, -10), max(4, min(18, r.h // 3) - 5)), 1)
+    if hover:
+        m, n = 6, 14
+        for cx, cy, sx, sy in ((r.x - m, r.y - m, 1, 1), (r.right + m, r.y - m, -1, 1),
+                               (r.x - m, r.bottom + m, 1, -1), (r.right + m, r.bottom + m, -1, -1)):
+            pygame.draw.lines(surface, (255, 255, 255), False, [(cx, cy + sy * n), (cx, cy), (cx + sx * n, cy)], 3)
+    return pts
 
 
 def adapt(color, shadow):
@@ -229,6 +276,13 @@ def command_button(surface, rect, label, font, color, hover=False, small=None, s
     rect = pygame.Rect(rect)
     from src.utils import Utils
     color = tuple(color)[:3]
+    if FLOAT:   # (a battle on the map: its arrow-ended cards)
+        float_card(surface, rect, color, hover)
+        cy = rect.centery - (8 if sub and small else 0)
+        Utils.draw_text_outline(surface, label, font, (255, 255, 255), rect.centerx, cy, outline_color=(16, 16, 20), thickness=2)
+        if sub and small:
+            Utils.draw_text_outline(surface, sub, small, TEXT_DIM, rect.centerx, rect.bottom - 16, outline_color=(16, 16, 20), thickness=1)
+        return
     c = max(4, min(12, rect.h // 4))
     wide = rect.w >= 200 and rect.h >= 44
     pts = chamfer(rect, c)

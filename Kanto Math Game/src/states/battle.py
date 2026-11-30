@@ -343,6 +343,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self._move_backdrop = Backdrop(box)  # the white text box behind the moves
         self.game.ui_manager.add_element(self._move_backdrop)
         chart = TypeAdvantage(self.game.loader.area_data.get("TYPE_CHART", {}))
+        on_map = getattr(self, "overworld", None) is not None   # (a battle on the map: its moves in a row, Jordan 11-29)
+        if on_map:
+            from src.states.overworld import overworld_battle as _owb
+            map_cards, map_back = _owb.move_rects(box)
         own_types = {t.upper() for t in self.player_pokemon.types}
         for i, name in enumerate(names[:4]):
             shown_name = self.mv_alias(self.player_pokemon, name)  # (Mimic: the move it copied)
@@ -369,7 +373,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             have = None if name == movelib.STRUGGLE or self.starter_battle else (
                 pplib.left(self.game, self.player_pokemon, name), pplib.max_pp(self.game, self.player_pokemon, name))
             pick = (lambda n=name: self.choose_move(n)) if not have or have[0] > 0 else (lambda n=name: self._no_pp(n))
-            btn = MoveButton((x, y, bw, bh), shown_name.replace("-", " "), font, small,
+            btn = (_owb.MapMoveCard if on_map else MoveButton)(map_cards[i] if on_map else (x, y, bw, bh), shown_name.replace("-", " "), font, small,
                              pick, mtype or "???",
                              self.TYPE_COLORS.get(mtype, (120, 120, 120)), detail, effect,
                              stab=bool(power and mtype) and mtype.upper() in own_types, pp=have)
@@ -377,6 +381,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         from src.ui.panels import CommandButton
         from src.ui.widgets import MoveInfoPanel
         MoveButton.keyboard = self.game.keyboard
+        if on_map:   # (no details box on the map: the cards and a small BACK)
+            self.move_buttons.append(_owb.MapBackChip(map_back, small, self.close_move_menu))
+            for btn in self.move_buttons:
+                self.game.ui_manager.add_element(btn)
+            return
         info_h = box.height - pad * 2 - 4 - 52 - gap
         info = MoveInfoPanel((box.right - pad - back_w, box.y + pad, back_w, info_h), list(self.move_buttons),
                              font, small)
@@ -2635,7 +2644,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.overworld.draw(screen, self)
             if getattr(self, "raid_allies", None):
                 self._draw_raid_allies(screen)
-            self.game.ui_manager.draw(screen)
+            self.overworld.draw_ui(screen)   # (its boxes floating over the map)
             return
 
         is_summoning_enemy = (self.phase == "ENEMY_SUMMON" and self.enemy_summon_anim is not None)
@@ -3618,7 +3627,7 @@ class WildBattleState(TrainerBattleState):
         if getattr(self, "overworld", None) is not None:  # Options > BATTLE STYLE: OVERWORLD (on the map)
             self._ow_hide, self._ow_ko = hide_opponent, show_ko
             self.overworld.draw(screen, self)
-            self.game.ui_manager.draw(screen)
+            self.overworld.draw_ui(screen)   # (its boxes floating over the map)
             self._draw_catch_extras(screen, catching_now)
             return
 

@@ -341,12 +341,11 @@ class MathAnswerGrid(UIElement):
             hover = fill is None and r.collidepoint(mouse)
             # (the 11-21 look: charcoal answer plates with cut corners, big white digits; the right
             # answer fills green, a wrong pick red)
-            pts = theme.chamfer(r, 14)
-            theme.alpha_poly(surface, (0, 0, 0), theme.chamfer(r.move(4, 5), 14), 120)
-            pygame.draw.polygon(surface, fill or ((62, 62, 74) if hover else (44, 44, 52)), pts)
-            pygame.draw.line(surface, (255, 255, 255) if fill else (84, 84, 98), (r.x + 14, r.y + 3), (r.right - 15, r.y + 3), 2)
-            pygame.draw.polygon(surface, (255, 255, 255) if hover else theme.TEXTBOX_ACCENT if not fill else theme.shade(fill, 0.5),
-                                pts, 3)
+            if theme.FLOAT:   # (a battle on the map: its arrow-ended cards)
+                theme.float_card(surface, r, (255, 255, 255) if hover else (150, 196, 255) if not fill else theme.shade(fill, 0.5),
+                                 hover, fill=fill)
+            else:
+                self._plate(surface, r, fill, hover)
             color = WHITE if fill else theme.TEXT
             text = self.button_texts[i]
             font = self.font
@@ -359,6 +358,17 @@ class MathAnswerGrid(UIElement):
                 Utils.draw_text_outline(surface, text, font, WHITE, r.centerx, r.centery, outline_color=fill, thickness=2)
             else:
                 theme.shadow_text(surface, text, font, r.centerx, r.centery, align="center")
+
+    @staticmethod
+    def _plate(surface, r, fill, hover):
+        """An answer's plate (the 11-21 look): charcoal with cut corners; the right answer green, a wrong pick red."""
+        from src.ui import theme
+        pts = theme.chamfer(r, 14)
+        theme.alpha_poly(surface, (0, 0, 0), theme.chamfer(r.move(4, 5), 14), 120)
+        pygame.draw.polygon(surface, fill or ((62, 62, 74) if hover else (44, 44, 52)), pts)
+        pygame.draw.line(surface, (255, 255, 255) if fill else (84, 84, 98), (r.x + 14, r.y + 3), (r.right - 15, r.y + 3), 2)
+        pygame.draw.polygon(surface, (255, 255, 255) if hover else theme.TEXTBOX_ACCENT if not fill else theme.shade(fill, 0.5),
+                            pts, 3)
 
 
 # [REF-0048: Math Battle UI with Integrated Answer Grid and Problem Display]
@@ -411,9 +421,12 @@ class MathBattleUI(UIElement):
         from src.ui import theme
         theme.draw_textbox(surface, self.rect)
         card = self.question_rect.inflate(-28, -36)
-        pygame.draw.polygon(surface, (22, 22, 28), theme.chamfer(card, 14, tl=False))
-        pygame.draw.polygon(surface, theme.TEXTBOX_ACCENT, theme.chamfer(card, 14, tl=False), 3)
-        theme.slashes(surface, card.x + 12, card.y + 10, 12, theme.TEXTBOX_ACCENT)
+        if theme.FLOAT:   # (a battle on the map: its arrow-ended card)
+            theme.float_card(surface, card, (240, 196, 60))
+        else:
+            pygame.draw.polygon(surface, (22, 22, 28), theme.chamfer(card, 14, tl=False))
+            pygame.draw.polygon(surface, theme.TEXTBOX_ACCENT, theme.chamfer(card, 14, tl=False), 3)
+            theme.slashes(surface, card.x + 12, card.y + 10, 12, theme.TEXTBOX_ACCENT)
         if self.feedback:
             self._draw_feedback(surface, card)
             return
