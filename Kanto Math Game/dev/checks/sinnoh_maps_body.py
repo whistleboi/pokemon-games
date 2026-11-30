@@ -564,10 +564,10 @@ r = route("LOST_TOWER", "SINNOH_ROUTE_209")
 r._warp(4, 1, 1); frames(r, 3)
 check(_fog1 and not r.run.fog and _tm["TURNBACK_CAVE"].get("fog") == "defog", "Lost Tower: thick fog until you have Defog (Turnback Cave the same)")
 story.inventory["BICYCLE"] = 0
-r = route("SINNOH_ROUTE_228", "SINNOH_ROUTE_226")
+r = route("SINNOH_ROUTE_228", "SINNOH_ROUTE_229")   # (from 226 you come in through its gate, 11-29)
 _bb = [t for t, v in r.run.floor.decor.items() if str(v).startswith("barrier:")]
 story.inventory["BICYCLE"] = 1
-r = route("SINNOH_ROUTE_228", "SINNOH_ROUTE_226")
+r = route("SINNOH_ROUTE_228", "SINNOH_ROUTE_229")   # (from 226 you come in through its gate, 11-29)
 check(len(_bb) >= 8 and not any(str(v).startswith("barrier:") for v in r.run.floor.decor.values()),
       f"Route 228: its narrow log bridges are barred at each end until you have the Bicycle ({len(_bb)} ends)")
 _fur = {k: sum(row.count(c) for f in _tm[k]["floors"] for row in f["art"] for c in "myz") for k in ("TEAM_GALACTIC_HQ", "OLD_CHATEAU", "ETERNA_GALACTIC_BUILDING", "FUEGO_IRONWORKS")}
@@ -627,6 +627,34 @@ check(len(r.zones) == 6 and _zi == [0, 1, 2, 3, 4, 5] and [r._zone_name(i) for i
 check(_tm["GREAT_MARSH"].get("theme") == "marsh" and sum(row.count("9") for row in _gm) > 500 and sum(row.count('"') for row in _gm) > 800,
       "Great Marsh: wet reeds for its tall grass, and deep mud that slows you")
 r.draw()
+# (Platinum's Quick Tram, s_clean_marsh_trams.py / src/dungeon/tram.py: read a board, pick an area, ride the rail)
+from src.states.systems.pick_list import PickListState as _PLS
+story.story_flags.pop("tram_GREAT_MARSH", None)
+for _i in range(300):
+    if r._ready():
+        break
+    if r.dialogue_box.visible:
+        r.dialogue_box.advance()
+    frames(r)
+def _tram_to(area, at):
+    r.run.player = at; frames(r, 2)
+    r.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_UP, mod=0, unicode="")]); frames(r, 2)
+    _pl = g.current_state
+    if not isinstance(_pl, _PLS):
+        return None, None
+    _names = [c[0] for c in _pl.choices]
+    _pl.pick(next(v for n, v in _pl.choices if n == area)); frames(r, 2)
+    for _i in range(700):
+        frames(r)
+        if not getattr(r, "_ride", None):
+            break
+    return _names, (r.run.player, story.story_flags.get("tram_GREAT_MARSH"))
+_m1, _a4 = _tram_to("Area 4", (30, 7))
+_m2, _a5 = _tram_to("Area 5", (37, 49))
+_m3, _a3 = _tram_to("Area 3", (30, 7))   # (the tram waits at Areas 5 and 6 now: called up the rail first)
+check(_m1 == ["Area 3", "Area 4", "Area 5", "Area 6", "Exit"] and _a4 == ((37, 49), 1) and _m2 == ["Area 1", "Area 2", "Area 5", "Area 6", "Exit"]
+      and _a5 == ((30, 75), 2) and _a3 == ((30, 49), 1),
+      f"Great Marsh: the Quick Tram - a board lists the other areas, it rides the rail and leaves you on that area's side, and comes to you when it's away ({_m1}, {_a4}, {_a5}, {_a3})")
 
 # ---- the opening, played: walk into Lake Verity with no Pokemon, pick a starter, drive off the Starly, home to Twinleaf
 from src.states.menus import StarterSelectionState as _SSS
@@ -1133,7 +1161,7 @@ for _k in ("sinnoh_dawn_warehouse_call", "sinnoh_warehouse_guards_beaten", "sinn
     story.story_flags.pop(_k, None)
 story.inventory.pop("STORAGE_KEY", None); story.inventory.pop("HM_FLY", None)
 story.badges["SINNOH"] = ["COAL", "FOREST", "COBBLE"]
-t = town("VEILSTONE_CITY", "SINNOH_ROUTE_215"); frames(t, 3)
+t = town("VEILSTONE_CITY", "SINNOH_ROUTE_214"); frames(t, 3)   # (from 215 you come in through its gate, 11-29)
 _shut = (25, 20) in t.barred
 t.player = t.anim_from = (12, 37); t.anim = 0; t.walk_goal = None   # (out of the Gym with the Cobble Badge)
 _drive(t, 600, lambda: story.story_flags.get("sinnoh_dawn_warehouse_call") and not t._busy())
@@ -1164,7 +1192,7 @@ story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(
 # ---- S4 (11-24, Jordan "Add it"): Platinum's scene before the Veilstone Gym - Dawn, then Crasher Wake out of the Gym
 _sv = dict(story.story_flags); _badges = list(story.badges.get("SINNOH", []))
 story.story_flags.pop("sinnoh_veilstone_wake_scene", None); story.badges["SINNOH"] = ["COAL", "FOREST"]
-t = town("VEILSTONE_CITY", "SINNOH_ROUTE_215"); frames(t, 3)
+t = town("VEILSTONE_CITY", "SINNOH_ROUTE_214"); frames(t, 3)   # (from 215 you come in through its gate, 11-29)
 
 t.player = t.anim_from = (11, 40); t.anim = 0; t.walk_goal = None
 _heard = []
@@ -1683,6 +1711,84 @@ check(_cm is not None and _walks and _bye and story.story_flags.get("walk_cynthi
       f"Distortion World: Cynthia joins you on 1F and goes on alone on B2F, as in Platinum ({_cm is not None}, {_walks}, {_bye})")
 for _k in [k for k in story.story_flags if k.startswith("walk_cynthia")]:
     story.story_flags.pop(_k)
+# (Platinum's walls and ceiling, s_clean_dw_gravity.py: on them the view turns and you walk them the right way up)
+import math as _m
+from src.dungeon import gravity as _gv
+_gr = {i: _dw["floors"][i].get("gravity") or {} for i in range(9)}
+check([sorted(set(_gr[i].values())) for i in range(1, 5)] == [["west"], ["west"], ["west"], ["ceiling", "east"]] and not any(_gr[i] for i in (0, 5, 6, 7, 8))
+      and _gr[4].get("44,17") == "east" and _gr[4].get("53,23") == "ceiling" and sum(row.count("o") for row in _dw["floors"][4]["art"]) > 40,
+      f"Distortion World: Platinum's walls on B1F-B4F and B4F's ceiling with its water ({[len(_gr[i]) for i in range(9)]})")
+r = route("DISTORTION_WORLD", "SPEAR_PILLAR")
+r._grav_snap = True
+r.run.jump_floor(4, (43, 17)); frames(r, 3)
+_k0 = r._grav_q()
+r.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RIGHT, mod=0, unicode="")]); frames(r, 30)
+_on, _q1, _d1 = r.run.player, r._grav_q(), r._grav_deg
+r.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_UP, mod=0, unicode="")]); frames(r, 30)   # (up the screen: up the wall, east on the map)
+_up = r.run.player
+r.run.player = (52, 23); frames(r, 3)
+r.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_UP, mod=0, unicode="")]); frames(r, 30)
+_ce, _q2 = r.run.player, r._grav_q()
+_v = r._view(); _sd = int(_m.ceil(_m.hypot(_v.w, _v.h))) + 2
+r._view_override = pygame.Rect(0, 0, _sd, _sd)
+_ox, _oy = r._origin(); r._view_override = None
+def _scr(t):
+    from src.states.overworld.dungeon import TILE as _T
+    _p = _gv.spin_point((_ox + t[0] * _T + _T / 2, _oy + t[1] * _T + _T / 2), (_sd // 2, _sd // 2), r._grav_deg)
+    return (round(_p[0] - _sd // 2 + _v.centerx), round(_p[1] - _sd // 2 + _v.centery))
+_taps = [t for t in [(53, 23), (55, 26), (50, 23)] if r._tile_at(_scr(t)) != t]
+check(_k0 == 0 and _on == (44, 17) and _q1 == 1 and abs(_d1 - 90) < 1 and _up == (45, 17) and _ce == (53, 23) and _q2 == 2 and not _taps,
+      f"Distortion World B4F: onto the east wall the view turns a quarter, up the screen climbs it, the ceiling turns it upside down, taps land true ({_on}, {_q1}, {_d1}, {_up}, {_ce}, {_q2}, {_taps})")
+_hw, _hs = story.inventory.pop("HM_WATERFALL", None), story.inventory.get("HM_SURF")
+story.inventory["HM_SURF"] = 1
+r.run.jump_floor(4, (55, 39)); frames(r, 3)
+r.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RIGHT, mod=0, unicode="")]); frames(r, 30)   # (right on the upside-down screen: west, into the falls)
+_shut = (r.run.index, r.run.player)
+_drive(r, 200, lambda: not r.dialogue_box.visible)
+story.inventory["HM_WATERFALL"] = 1
+_bw = list(story.badges.get("SINNOH", []))
+story.badges["SINNOH"] = ["COAL", "FOREST", "COBBLE", "FEN", "RELIC", "MINE", "ICICLE", "BEACON"]   # (Waterfall wants the Beacon Badge, as Platinum)
+r.run.jump_floor(4, (55, 39)); frames(r, 3)   # (back with Waterfall: the falls open)
+r.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RIGHT, mod=0, unicode="")]); frames(r, 60)
+_down = (r.run.index, r.run.player, r._on_surf())
+story.badges["SINNOH"] = _bw
+for _k, _v in (("HM_WATERFALL", _hw), ("HM_SURF", _hs)):
+    if _v is None:
+        story.inventory.pop(_k, None)
+    else:
+        story.inventory[_k] = _v
+check(_shut == (4, (55, 39)) and _down[0] == 5 and _down[2] and abs(_down[1][0] - 38) <= 1 and _down[1][1] == 29,
+      f"Distortion World B4F: the ceiling's waterfall needs Waterfall, then rides you down into B5F's pool, as Platinum's cascade ({_shut}, {_down})")
+r._grav_snap = False
+# (the gatehouses S1-S8 left out, s_clean_gates_left.py: in from the far side you're inside the gate, as Platinum)
+from src.dungeon import core as _gcore
+_gin = []
+for _a, _c, _wet in (("SINNOH_ROUTE_218", "JUBILIFE_CITY", None), ("SINNOH_ROUTE_218", "CANALAVE_CITY", None),
+                     ("SINNOH_ROUTE_222", "SUNYSHORE_CITY", False), ("SINNOH_ROUTE_228", "SINNOH_ROUTE_226", None)):
+    _gcore.ENTRANCE_WATER = _wet
+    r = route(_a, _c)
+    _gin.append(r._floor_name(r.run.index))
+_gcore.ENTRANCE_WATER = True
+r = route("SINNOH_ROUTE_222", "SUNYSHORE_CITY")
+_sea = (r.run.index, r.run.player)
+_gcore.ENTRANCE_WATER = None
+for _a, _c in (("VEILSTONE_CITY", "SINNOH_ROUTE_215"), ("FIGHT_AREA", "SINNOH_ROUTE_225")):
+    _gin.append(getattr(town(_a, _c), "room", None))
+_rod0 = story.inventory.pop("OLD_ROD", None)
+story.story_flags.pop("got_old_rod_sinnoh_route_218", None)
+r = route("SINNOH_ROUTE_218", "JUBILIFE_CITY")
+_fm = next((m for m in r.run.floor.movers if m.kind == "figure" and str((m.payload or {}).get("text")) == "Fisherman"), None)
+if _fm is not None:
+    r.run.player = (_fm.x, _fm.y + 1) if r.run.floor.walkable(_fm.x, _fm.y + 1) else (_fm.x + 1, _fm.y)
+    r._use_figure(_fm)
+    _drive(r, 300, lambda: not r.dialogue_box.visible)
+_rod = story.inventory.get("OLD_ROD", 0)
+if _rod0 is None:
+    story.inventory.pop("OLD_ROD", None)
+else:
+    story.inventory["OLD_ROD"] = _rod0
+check(_gin == ["Route 218 Gate", "Route 218 Gate", "Route 222 Gate", "Route 228 Gate", "gate_215", "gate_225"] and _sea[0] == 0 and _rod == 1,
+      f"Platinum's last gatehouses: in from Jubilife, Canalave, Sunyshore (on foot; by sea the corner), Route 226, 215 and 225 you're inside the gate; Route 218's fisherman gives the Old Rod ({_gin}, {_sea}, {_rod})")
 # (Platinum's lake trio boulders, s_s5_distortion.py: pushed off B5F they fall to B6F; a wrong pit sends one back, the right one holds it)
 for _k in [k for k in story.story_flags if k.startswith(("dw_", "boxes_DISTORTION_WORLD"))]:
     story.story_flags.pop(_k)
@@ -2139,6 +2245,71 @@ _rc = {str((m.payload or {}).get("text")) for m in r.run.floor.movers if m.kind 
 check(_inm and _lady and "EFFORT" in _ef.ribbons and "RARE CANDY" in _rc,
       f"Sunyshore Market walked in from its door, the Effort Ribbon for a hard-worked Pokemon; a Rare Candy in the Solaceon Ruins' last room ({_inm}, {_lady}, {_ef.ribbons}, {sorted(_rc)})")
 story.story_flags.clear(); story.story_flags.update(_sv); story.player_team = _team
+
+# ---- 11-29 (Jordan, questions Q8: "Build both"; s_clean_parcel.py): Platinum's opening errand - Barry's mom at home after
+#      the Pokedex gives you his Parcel; at Jubilife's Trainers' School Barry takes it and gives you a Town Map
+_sv, _iv = dict(story.story_flags), dict(story.inventory)
+for _k in ("sinnoh_got_parcel", "sinnoh_parcel_delivered"):
+    story.story_flags.pop(_k, None)
+story.inventory.pop("PARCEL", None); story.inventory.pop("TOWN_MAP", None)
+story.story_flags["received_pokedex_sinnoh"] = True
+t = town("TWINLEAF_TOWN", "SINNOH_ROUTE_201"); frames(t, 3)
+t._go("home", None); _drive(t, 100, lambda: not t._busy())
+_mom = _talk_to(t, "Barry's mom")
+_got = story.inventory.get("PARCEL", 0) == 1 and story.story_flags.get("sinnoh_got_parcel")
+t = town("JUBILIFE_CITY", "SINNOH_ROUTE_202"); frames(t, 3)
+t._go("house_0701", None); _drive(t, 100, lambda: not t._busy())
+_maps0 = story.inventory.get("TOWN_MAP", 0)
+_by = _talk_to(t, "Barry")
+_gave = not story.inventory.get("PARCEL") and story.inventory.get("TOWN_MAP", 0) == _maps0 + 1 and story.story_flags.get("sinnoh_parcel_delivered")
+t = town("JUBILIFE_CITY", "SINNOH_ROUTE_202"); frames(t, 3)
+t._go("house_0701", None); _drive(t, 100, lambda: not t._busy())
+_gone = not any(str(o.get("text")) == "Barry" and t._shown(o) for o in t.people.values())
+check(_mom and _got and _by and _gave and _gone,
+      f"Twinleaf: after the Pokedex Barry's mom gives you his Parcel; at the Trainers' School he takes it, gives you a Town Map and goes ({_mom}, {bool(_got)}, {_by}, {bool(_gave)}, {_gone})")
+story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
+
+# ---- 11-29 (Jordan, questions Q8: "Build both next"; s_clean_mansion.py, src/world/pokemon_mansion.py): Route 212's
+#      Pokemon Mansion - in from the Trophy Garden you're in its hall; Mr. Backlot's Pokemon of the day joins the garden's
+#      grass (a tenth each, never twice in a row); the maids' exact-turn challenge
+from src.world import pokemon_mansion as _pmn
+_sv = dict(story.story_flags)
+for _k in (_pmn.SLOTS, _pmn.DAY, _pmn.SWEPT_DAY, _pmn.TARGET, _pmn.TARGET_DAY):
+    story.story_flags.pop(_k, None)
+r = route("SINNOH_ROUTE_212", "TROPHY_GARDEN")
+_hall = r._floor_name(r.run.index)
+_names = [r._floor_name(i) for i in range(r.run.n_floors)]
+_new1 = _pmn.add_new(story); _new2 = _pmn.add_new(story)
+_pool = _pmn.adjust(g, {"25": 45, "172": 45, "315": 10}, "TROPHY_GARDEN")
+_shares = [round(_pool[str(s)] / sum(_pool.values()), 2) for s in _pmn.slots(story)]
+story.story_flags[_pmn.TARGET], story.story_flags[_pmn.TARGET_DAY] = 7, _pmn._today()
+_info = {"n": 0, "turns": 0}
+_step = None
+for _n, _bt in enumerate((1, 1, 2, 1, 2)):
+    _info = {"n": _n, "turns": sum((1, 1, 2, 1, 2)[:_n]), "battle_turns": _bt}
+    _step = _pmn.after_battle(g, _info, True)
+_prodigy = callable(_step)
+story.story_flags.pop(_pmn.SWEPT_DAY, None)
+_miss = _pmn.after_battle(g, {"n": 4, "turns": 6, "battle_turns": 3}, True)
+check(_hall == "Pokemon Mansion" and {"maids' rooms", "mansion office"} <= {str(n).lower() for n in _names}
+      and _new1 != _new2 and _pmn.slots(story) == [_new2, _new1] and _shares == [0.1, 0.1] and _prodigy and isinstance(_miss, list),
+      f"Pokemon Mansion: in from the Trophy Garden you're in its hall; Mr. Backlot's two Pokemon of the day are a tenth of the garden each; the maids' exact turns win a prodigy's battle, a miss doesn't ({_hall}, {_names}, {_pmn.slots(story)}, {_shares}, {_prodigy}, {type(_miss).__name__})")
+story.story_flags.clear(); story.story_flags.update(_sv)
+
+# ---- 11-29 (Jordan, questions Q8; s_clean_snow.py, src/dungeon/snow.py): deep snow's three depths - you sink 12, 14 or 16
+#      of 32 in Platinum's deep, deeper and deepest snow
+from src.dungeon import snow as _sn
+_sd = __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))["SINNOH_ROUTE_217"].get("snow_depth") or {}
+_img = pygame.Surface((32, 64))
+_h = [(_sn.sink(_img, d).get_height()) for d in (1, 2, 3)]
+r = route("SINNOH_ROUTE_217", "SINNOH_ROUTE_216")
+_deep3 = next(((int(k.split(",")[0]), int(k.split(",")[1])) for k, v in _sd.items() if v == 3), None)
+_live = None
+if _deep3:
+    r.run.player = _deep3; frames(r, 2)
+    _live = r._snow(_img).get_height()
+check(sorted(set(_sd.values())) == [2, 3] and len(_sd) > 500 and _h == [40, 36, 32] and _live == 32,
+      f"Deep snow: Route 217's deeper and deepest tiles from Platinum ({len(_sd)}); you sink 12/14/16 of 32, 16 on its deepest ({_h}, {_deep3}, {_live})")
 
 g.walk_towns = False
 print(f"##### {fails} failures")

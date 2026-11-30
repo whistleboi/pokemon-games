@@ -585,13 +585,7 @@ def _run_story_event(state, key, check, show):
             ev = dict(ev, gift_egg=_sp)
     if ev.get("gift_egg"):  # an Egg to hatch on your travels (Lavaridge's old woman: Wynaut, as in the games)
         from src.pokemon import breeding
-        from src.pokemon.data import Pokemon
-        egg = Pokemon(game.loader.fetch_specific(int(ev["gift_egg"])), game.assets, size_mult=2.5)
-        egg.level, egg.xp = 1, 0
-        egg.caught_region = story.get_current_region()
-        egg.moves, egg.move_pool = [], []
-        breeding.make_unhatched(game, egg)
-        story.player_team.append(egg)
+        breeding.gift_egg(game, ev["gift_egg"])
         lines.append(f"{game.player_name} received an Egg!")
     gift = story_events.gift_for_starter(ev.get("gift_pokemon"), _region_starter_id(game))
     if gift:

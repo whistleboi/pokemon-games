@@ -356,7 +356,7 @@ EVENTS = {
         "requires": ["walk_riley_met"],
         "fail": ["Galactic Grunts are guarding the passage. Somebody stronger should come along..."],
         "flag": "riley_iron_island_cleared",
-        "battle": _t(GRUNT_G, team=[41, 228, 42], levels=[34, 34, 34], rewards={"POKEMON_447": 1},
+        "battle": _t(GRUNT_G, team=[41, 228, 42], levels=[34, 34, 34], rewards={"EGG_447": 1},   # (Platinum: Riley gives you a Riolu Egg)
                      battle_options={"double": True, "heal_after": True,
                                      "partner": {"name": "Riley", "class": "PKMN_TRAINER", "sprite": "riley.png",
                                                  "team": [448], "levels": [41]},

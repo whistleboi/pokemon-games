@@ -49,7 +49,7 @@ PILOT["VEILSTONE_CITY"] = tuple(_TM["VEILSTONE_CITY"].get("rooms") or {})
 # S4 (11-24, the rest): Pastoria and Celestic with every room (the Observatory Gate, the Combee house, the ruins), the routes
 # between them, Valor Lakefront, Maniac Tunnel and the Galactic Warehouse (the Great Marsh's six zones
 # don't join for export yet: flat for now, ROADMAP_SINNOH)
-FLAT |= {("PASTORIA_CITY", "gym")}   # (its walkways' heights follow the water: one scene per water level still to make, as Eterna's clock)
+   # (Pastoria's Gym: live since 11-29, one scene per water level - s_clean_pastoria_3d.py, pexport3d C06GYM0101_w0-w2)
 for _k in ("PASTORIA_CITY", "CELESTIC_TOWN"):
     PILOT[_k] = tuple(n for n in (_TM[_k].get("rooms") or {}) if (_k, n) not in FLAT)
 KNOWN_JUMPS[("VALOR_LAKEFRONT", 0)] = ({((20, 34), (21, 34))}, "the little pond's two water tiles read at two heights from Platinum's plates; surfing")
@@ -258,6 +258,34 @@ for k, v in _had.items():
         story.story_flags.pop(k, None)
     else:
         story.story_flags[k] = v
+
+print("4b2) S4: Pastoria Gym's water, live at each of its three levels (Platinum's water floor r04_w and its walk plate)")
+from src.world import pastoria_gym as _pg
+_hadw = story.story_flags.get(_pg.FLAG)
+for k, lvl in enumerate(("low", "mid", "high")):
+    story.story_flags[_pg.FLAG] = lvl
+    _pg._look(story)
+    t = town("PASTORIA_CITY", "gym")
+    if getattr(t, "room", None) != "gym":
+        check(False, f"Pastoria Gym, water {lvl}: the Gym could not be entered by the check"); continue
+    lv = t._live()
+    from src.dungeon import art as _art
+    pic = _art._version_file(_TM["PASTORIA_CITY"]["rooms"]["gym"]["roofs"]["_picture"]) or ""
+    check(bool(lv) and pic.endswith(f"_w{k}.png"), f"Pastoria Gym, water {lvl}: live, on its own scene ({pic})")
+    if not lv:
+        continue
+    sc = lv[0]
+    opens = {(x, y) for y in range(t.h) for x in range(t.w) if t._open((x, y))}
+    _plate = [(x, y) for x, y in opens if 1 <= x <= 25 and 2 <= y <= 39]
+    check(not sc.holes([(x, int(round(sc.wz(x, y)))) for x, y in opens]) and _plate and all(sc.surfaces(x, y) == [2.0 * k] for x, y in _plate),
+          f"Pastoria Gym, water {lvl}: floor under every tile you can walk, the walkways at the water's height {2 * k} ({len(opens)}, {len(_plate)})")
+    settle(2)
+    pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_live3d_pastoria_w{k}.png")
+if _hadw is None:
+    story.story_flags.pop(_pg.FLAG, None)
+else:
+    story.story_flags[_pg.FLAG] = _hadw
+_pg._look(story)
 
 print("4c) S6: Sunyshore Gym's walkways, live in each room's four states (Platinum's own gear props, turned)")
 _had = story.story_flags.get("sunyshore_gym_gears")

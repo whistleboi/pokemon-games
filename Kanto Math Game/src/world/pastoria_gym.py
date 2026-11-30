@@ -18,7 +18,19 @@ def level(story):
     return v if v in LEVELS else "mid"
 
 
+LOOK = {"low": "pastoria_gym_water_low", "high": "pastoria_gym_water_high"}   # (the room's live 3D scene, one per level: its picture's "when" flags; the middle is its first)
+
+
+def _look(story):
+    """The scene flags follow the level (one at a time; none for the middle) - pexport3d.py's C06GYM0101_w0 / w1 / w2."""
+    lv = level(story)
+    for k, f in LOOK.items():
+        if (k == lv) != bool(story.story_flags.get(f)):
+            story.story_flags[f] = k == lv
+
+
 def condition(story, arg):
+    _look(story)
     what, _, lv = str(arg).partition(":")
     if what == "is":
         return level(story) == lv
@@ -44,5 +56,6 @@ def event(state, ev, lines, show):
     if level(story) == lv:
         return
     story.story_flags[FLAG] = lv
+    _look(story)
     _reopen(state)
     show(["You pressed the button.", SAY[lv]])

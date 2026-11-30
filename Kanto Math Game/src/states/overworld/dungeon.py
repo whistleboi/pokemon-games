@@ -443,7 +443,7 @@ def with_rooms(m):
         return m
     floors = [dict(f) for f in m["floors"]] if m.get("floors") else [
         {k: m[k] for k in ("art", "exits", "signs", "people", "trainer_spots", "links", "overheads", "parts", "boss_spot", "inside", "stops",
-                           "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights") if k in m}]   # (the map's own floor keeps everything of its own: who's in the way, how people move)
+                           "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights", "snow_depth", "tram", "gravity") if k in m}]   # (the map's own floor keeps everything of its own: who's in the way, how people move)
     n0 = len(floors)
     names = list(m.get("floor_names") or [""] * n0)
     where, doors = {}, {}
@@ -2372,6 +2372,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._push_stone(int(str(self.run.floor.decor[to]).split(":")[1]), dx, dy)
         if self._board_platform(to):   # (a moving platform's track ahead of you: it carries you across: Citadark's volcano, 11-21)
             return
+        if self._here_art().get("tram"):   # (a tram stop's board: where to? then the ride - Platinum's Great Marsh, src/dungeon/tram.py)
+            from src.dungeon import tram as _tram
+            if _tram.board(self, to):
+                return
         hopped = False
         if str(self.run.floor.decor.get(to, "")) == f"ledge:{dx},{dy}":  # (a ledge, from its high side: hop over it)
             over = (to[0] + dx, to[1] + dy)
@@ -3601,9 +3605,62 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         v = self._view()
         return int(v.centerx - cx) + shake_dx(self), int(v.centery - cy)
 
+    def _snow(self, img):
+        """Your figure in deep snow, sunk to Platinum's depth there (src/dungeon/snow.py; the floor's "snow_depth")."""
+        if img is None:
+            return img
+        _m = self.run.recipe.get("art") or {}
+        try:
+            _g = (_m["floors"][self.run.index]["art"] if _m.get("floors") else _m.get("art")) or []
+            spec = self._here_art()
+        except Exception:
+            return img
+        from src.dungeon import snow as _snow
+        return _snow.sink(img, _snow.depth_at(_g, spec, tuple(self.run.player)))
+
+    def _grav_q(self):
+        """Quarter turns of the view where you stand: a wall or a ceiling (the floor's "gravity", src/dungeon/gravity.py)."""
+        try:
+            art = self._here_art()
+        except Exception:
+            return 0
+        if not art.get("gravity"):
+            return 0
+        from src.dungeon import gravity as _gv
+        return _gv.quarters_at(art, self.run.player)
+
+    def _grav_turn(self):
+        """The view's turn now, in degrees (turning smoothly as you step on or off a wall)."""
+        q = self._grav_q()
+        if not q and not getattr(self, "_grav_deg", 0.0):
+            return 0.0
+        from src.dungeon import gravity as _gv
+        return _gv.tick(self, q)
+
+    def _grav_way(self, way):
+        """An arrow pressed on the screen -> the way to walk on the map (the view turned on a wall: up is up on screen)."""
+        q = self._grav_q()
+        if not q or not way:
+            return way
+        from src.dungeon import gravity as _gv
+        return _gv.screen_way(way, q)
+
     def _tile_at(self, pos):
         if self._dl_live():   # (the live camera: the tile under the finger, on the ground where you stand)
             return self._dl_tile_at(pos)
+        deg = getattr(self, "_grav_deg", 0.0)
+        if abs(deg) > 0.5:   # (the view turned on a wall: the point in the unturned picture first)
+            from src.dungeon import gravity as _gv
+            v = self._view()
+            side = int(math.ceil(math.hypot(v.w, v.h))) + 2
+            px, py = _gv.spin_point(pos, v.center, -deg)
+            self._view_override = pygame.Rect(0, 0, side, side)
+            try:
+                ox, oy = self._origin()
+            finally:
+                self._view_override = None
+            ox -= shake_dx(self)
+            return int((px - v.centerx + side // 2 - ox) // TILE), int((py - v.centery + side // 2 - oy) // TILE)
         z = getattr(self, "zoom", 1.0)
         if abs(z - 1.0) > 0.01:   # (zoomed: the point in the map's own picture first)
             v = self._view()
@@ -3653,7 +3710,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if e.type == pygame.KEYDOWN:
             if e.key in self.KEYS:
                 self.walk_goal = None
-                self.step(*self.KEYS[e.key])
+                self.step(*self._grav_way(self.KEYS[e.key]))
             elif e.key in (pygame.K_PERIOD, pygame.K_z):
                 self.wait_turn()
             elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
@@ -3719,8 +3776,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if way:
             self.walk_goal = None
             if self.mode == "MAP":
-                self.step(*way)
+                hold = getattr(self, "_grav_hold", None)   # (a key held on as the view turns keeps its way till it's let go)
+                if hold is None or hold[0] != way:
+                    hold = self._grav_hold = (way, self._grav_way(way))
+                self.step(*hold[1])
             return
+        self._grav_hold = None
         at = held_pointer() if getattr(self, "_map_press", False) else None
         if at is None:
             self._map_press = False
@@ -4186,6 +4247,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _ride_step(self):
         r = self._ride
+        if r["kind"] == "tram":   # (the Great Marsh's Quick Tram: src/dungeon/tram.py)
+            from src.dungeon import tram as _tram
+            return _tram.step(self, r)
         if not r["path"]:
             self._ride = None
             if r["kind"] == "platform":
@@ -4217,6 +4281,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._draw_platforms(screen, at)
         r = getattr(self, "_ride", None)
         t = pygame.time.get_ticks()
+        if self._here_art().get("tram"):   # (the Quick Tram on its rail: src/dungeon/tram.py)
+            from src.dungeon import tram as _tram
+            _tram.draw(self, screen, at)
         for hk in self._rides("hooks"):
             col = self.HOOK_COLOURS.get(hk.get("colour"), (200, 200, 200))
             for pad in (hk["a"], hk["b"]):
@@ -5330,7 +5397,29 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self._floor_index != self.run.index or self._floor_surf is None:
             self._render_floor()
         z = getattr(self, "zoom", 1.0)
-        if abs(z - 1.0) > 0.01 and not self._backdrop and not self._dl_live():   # (the camera in closer or further: drawn smaller, scaled into the frame; the live camera has its own distance)
+        deg = self._grav_turn()
+        if abs(deg) > 0.5 and not self._backdrop and not self._dl_live():   # (on a wall or a ceiling: the whole view turned, you upright - src/dungeon/gravity.py)
+            from src.dungeon import gravity as _gv
+            side = int(math.ceil(math.hypot(view.w, view.h))) + 2
+            big = pygame.Rect(0, 0, side, side)
+            off = pygame.Surface(big.size)
+            self._view_override, self._grav_draw = big, deg
+            try:
+                self._cam_tick()
+                at0 = self._draw_world(off, big, fonts)
+            finally:
+                self._view_override, self._grav_draw = None, 0.0
+            turned = pygame.transform.rotate(off, deg)
+            screen.set_clip(view)
+            screen.blit(turned, turned.get_rect(center=view.center))
+            screen.set_clip(None)
+            c_off, c_view = big.center, view.center
+
+            def at(x, y):
+                r = at0(x, y)
+                px, py = _gv.spin_point(r.center, c_off, deg)
+                return pygame.Rect(0, 0, r.w, r.h).move(round(px - c_off[0] + c_view[0] - r.w / 2), round(py - c_off[1] + c_view[1] - r.h / 2))
+        elif abs(z - 1.0) > 0.01 and not self._backdrop and not self._dl_live():   # (the camera in closer or further: drawn smaller, scaled into the frame; the live camera has its own distance)
             small = pygame.Rect(0, 0, max(1, round(view.w / z)), max(1, round(view.h / z)))
             off = pygame.Surface(small.size)
             self._view_override = small
@@ -5703,7 +5792,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.hop = False
         if stones and self.anim == 0:  # (on a stone, balanced on the back wheel: a little bounce)
             pr.y -= int(abs(math.sin(pygame.time.get_ticks() / 140)) * 5)
-        me = self._player_img()
+        _gdeg = getattr(self, "_grav_draw", 0.0)
+        if _gdeg:   # (the view turned on a wall: you face the way you go on the screen)
+            from src.dungeon import gravity as _gv
+            _face0 = self.facing
+            self.facing = _gv.rot(self.facing, round(_gdeg / 90.0))
+            try:
+                me = self._player_img()
+            finally:
+                self.facing = _face0
+        else:
+            me = self._player_img()
+        me = self._snow(me)   # (deep snow: you sink in it, src/dungeon/snow.py)
         drawn = []  # (bottom, image, rect): the lower one in front
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _mine = len(drawn)   # (from here: you and your Pokemon, drawn again over the top layer while you're up on a bridge)
@@ -5805,6 +5905,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 img2 = self._sheet_frame(wk["with"], way2, frame=int(j * 2) % 4 if (wk["i"] < len(wk["path"]) - 1 or wk.get("leaving")) and j > 0 else 0)
                 drawn.append((y2, img2, img2.get_rect(midbottom=(int(x2), int(y2) - 2))))
         _extra = c3.buildings_drawn(ox, oy, view) if c3 else []   # (the buildings, the trees and lamp posts: in depth order with you)
+        if _gdeg:   # (you and those with you stay upright on the turned screen: turned back the other way about your tile)
+            _ups = []
+            for _b, img, rect in drawn:
+                _up = pygame.transform.rotate(img, -_gdeg)
+                _tc = (rect.centerx, rect.bottom - TILE // 2)   # (the tile they stand on; their feet at its foot on the screen)
+                _o = _gv.spin_point((rect.centerx, rect.centery), _tc, -_gdeg)
+                _ups.append((_b, _up, _up.get_rect(center=(round(_o[0]), round(_o[1])))))
+            drawn[:] = _ups
         for _b, img, rect in sorted(drawn + _extra, key=lambda t: t[0]):
             if _shadow is not None and id(rect) in _feet:
                 screen.blit(_shadow, _shadow.get_rect(center=_feet[id(rect)]))
@@ -5856,7 +5964,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     screen.blit(fog, r)
 
         self._draw_cave_light(screen, at(*self.run.player).center)
-        for pill, tag in signs:  # where the ways out go
+        for pill, tag in ([] if getattr(self, "_grav_draw", 0.0) else signs):  # where the ways out go (not while the view is turned on a wall: they'd read sideways)
             pygame.draw.rect(screen, (30, 36, 58), pill, border_radius=8)
             screen.blit(tag, tag.get_rect(center=pill.center))
         if self.run.explore:  # (a first visit: what you haven't seen yet)
