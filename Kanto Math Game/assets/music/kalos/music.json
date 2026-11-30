@@ -36,7 +36,17 @@
   "AZURE_BAY": "r_d",
   "COUMARINE_CITY": "c_05",
   "KALOS_ROUTE_13": "r_d",
-  "KALOS_POWER_PLANT": "d_05"
+  "KALOS_POWER_PLANT": "d_05",
+  "KALOS_ROUTE_14": "d_03",
+  "LAVERRE_CITY": "c_06",
+  "POKEBALL_FACTORY": "d_05",
+  "KALOS_ROUTE_15": "r_e",
+  "LOST_HOTEL": "d_03",
+  "KALOS_ROUTE_16": "r_e",
+  "DENDEMILLE_GATE_WEST": "gate",
+  "DENDEMILLE_TOWN": "t_05",
+  "DENDEMILLE_GATE_EAST": "gate",
+  "FROST_CAVERN": "r_e"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "fs",
@@ -70,7 +80,20 @@
   "SHALOUR_CITY:tower_top": "m_tower",
   "COUMARINE_CITY:center": "pokecen",
   "COUMARINE_CITY:gym": "gym",
-  "COUMARINE_CITY:gate": "gate"
+  "COUMARINE_CITY:gate": "gate",
+  "KALOS_ROUTE_14:scary_house": "silence",
+  "LAVERRE_CITY:gym": "gym",
+  "LAVERRE_CITY:gym_r": "gym",
+  "LAVERRE_CITY:gym_l": "gym",
+  "LAVERRE_CITY:gym_top": "gym",
+  "LAVERRE_CITY:gate": "gate",
+  "LAVERRE_CITY:center": "pokecen",
+  "LAVERRE_CITY:boutique": "boutique",
+  "DENDEMILLE_TOWN:center": "pokecen",
+  "FROST_CAVERN:1f": "d_04",
+  "FROST_CAVERN:2f": "d_04",
+  "FROST_CAVERN:3f": "d_04",
+  "FROST_CAVERN:ice_room": "d_04"
  },
  "kinds": {
   "center": "pokecen",

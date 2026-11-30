@@ -621,6 +621,41 @@ EVENTS = {
                    "dialogue": {"player_won": ["Marnie: You're strong. Go on, the Finals are waitin'."]}}},
 }
 
+# Kalos batch 8 (11-30, its own block: built a batch ahead of Lumiose's batch 7): Route 14 to Frost Cavern; the scenes are in
+# dev/builders/town_maps/kalos.py. X's trainers: your rival 332-334 / 584-586 (Route 14), Celosia 348 + Bryony 350 with
+# your rival beside you (the Poke Ball Factory), the president's gift.
+_XY_RIVAL_MOVES = {"678": ["PSYCHIC", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "359": ["SLASH", "SWORDS-DANCE", "QUICK-ATTACK", "BITE"],
+                   "655": ["PSYBEAM", "MYSTICAL-FIRE"], "658": ["QUICK-ATTACK", "WATER-SHURIKEN"], "652": ["SEED-BOMB", "BITE"]}
+EVENTS.update({
+    "xy_r14_rival": {"flag": "xy_r14_rival_battled", "battle": {
+        "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 359, 655], "levels": [35, 35, 37],
+        "team_choice": {"650": [678, 359, 655], "653": [678, 359, 658], "656": [678, 359, 652]}, "movesets": _XY_RIVAL_MOVES,
+        "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["{rival_name}: You're really something... I'll keep at it with my Pokemon."],
+                     "player_lost": ["{rival_name}: My partner's fully evolved now. Did you see?"]}}},
+    "xy_factory_bosses": {"flag": "pokeball_factory_cleared",
+                          "lines": ["Celosia: So lame! That's just embarrassing from an Admin! This pair of scientists will clean up after you.",
+                                    "Bryony: Let's take this one on two versus one. We must improve our chances of winning.",
+                                    "{rival_name}: Sorry I'm late! Can you help me fight them, neighbour?"],
+                          "done": ["Celosia: Enough already!"], "battle": {
+        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [310], "levels": [41],
+        "movesets": {"310": ["SPARK", "THUNDER-FANG", "BITE", "ODOR-SLEUTH"]}, "rewards": {"balls": 6}, "is_boss_battle": True,
+        "battle_options": {"double": True,
+                           "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "serena.png", "team": [678, 359, 655],
+                                       "levels": [37, 39, 39], "movesets": _XY_RIVAL_MOVES,
+                                       "team_choice": {"650": [678, 359, 655], "653": [678, 359, 658], "656": [678, 359, 652]}},
+                           "second_trainer": {"name": "Team Flare Bryony", "class": "FLARE_ADMIN", "sprite": "bryony.png",
+                                              "team": [510], "levels": [41],
+                                              "movesets": {"510": ["HONE-CLAWS", "ASSURANCE", "SLASH", "TAUNT"]}}},
+        "dialogue": {"player_won": ["Celosia: So lame! What a shame! We got beat!",
+                                    "Bryony: Enough already. We have the Poke Balls, Great Balls and Ultra Balls. Let's go."],
+                     "player_lost": ["Bryony: Just as the numbers said."]}}},
+    "xy_factory_gift": {"lines": ["President: You saved us! Thank you so much! You're astounding Trainers for being so young.",
+                                  "President: I'll give you a Master Ball or a Big Nugget... Oh, as a bonus, take the other one too!",
+                                  "{player_name} received a Master Ball!", "{player_name} received a Big Nugget!"],
+                        "gift_item": {"MASTER_BALL": 1, "BIG_NUGGET": 1}, "flag": "xy_factory_gift_got"},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",
