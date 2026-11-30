@@ -927,6 +927,31 @@ _te = _boss(_vr["cave229"])
 check(_te and _te[0]["boss"]["id"] == 639 and _te[0]["boss"]["level"] == 42 and _te[0]["boss"].get("is_shiny"),
       "the Trial Chamber: Terrakion, Lv 42, shiny, after the Hall of Fame")
 
+print("45) Liberty Garden two years ago (part 35): the boat after the Hall of Fame, Team Plasma, Victini shiny")
+_cp = tmaps["PAST_CASTELIA_CITY"]["rooms"]["liberty_pier"]
+_sl = [c for o in _cp["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)
+       and (c.get("event") or {}).get("travel") == "PAST_LIBERTY_GARDEN"]
+check(_sl and "past_hall_of_fame" in _sl[0]["condition"], "Castelia's Liberty Pier: the boat to Liberty Garden after the Hall of Fame")
+_lg = tmaps["PAST_LIBERTY_GARDEN"]
+check({"tower", "below"} <= set(_lg["rooms"]) and SP["PAST_LIBERTY_GARDEN"].get("era") == "past",
+      "Liberty Garden: the island, the lighthouse, the room below - an area of the past")
+for k in ("w1_lg_553", "w1_lg_554", "w1_lg_555", "w1_lg_556", "w1_lg_cleared"):
+    flags.pop(k, None)
+for who, tid, rm in (("Grunt by the lighthouse", 553, None), ("Grunt on the east path", 554, None), ("Grunt by the stairs", 555, None),
+                     ("Grunt in the lighthouse", 556, "tower")):
+    st = town("PAST_LIBERTY_GARDEN", (8, 12), rm) if rm is None else town("PAST_LIBERTY_GARDEN", (4, 22), rm, face=(0, -1))
+    ok = talk(st, who)
+    cur = until(BATTLE, 800)
+    if type(cur).__name__ in BATTLE:
+        win(cur)
+    settle(300)
+    check(ok and flags.get("w1_lg_%d" % tid), f"{who}: beaten")
+st = town("PAST_LIBERTY_GARDEN", (8, 12), None); settle(300)
+check(flags.get("w1_lg_cleared"), "all four beaten: the police round up Team Plasma")
+_vi = _boss(_lg["rooms"]["below"])
+check(_vi and _vi[0]["boss"]["id"] == 494 and _vi[0]["boss"]["level"] == 15 and _vi[0]["boss"].get("is_shiny"),
+      "below the lighthouse: Victini, Lv 15, shiny")
+
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
       if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]
