@@ -5702,7 +5702,7 @@ HOTEL_Z["scenes"].append({"trigger": "enter", "condition": [ZA_14D, "not:za_mm40
 
 # --------------------------------------------------------------------------- Main Mission 40: The One That Gives (MM40)
 _add_person(_LAB3, *_near_open(_LAB3, 14, 6), {
-    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable_za.png", "condition": ["za_mm40a", "not:za_mm40_mable"],
+    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable.png", "condition": ["za_mm40a", "not:za_mm40_mable"],
     "event": {"lines": ["Mable: The one that gives... Xerneas. Team Flare kept it for years, and I helped. I'd like to set that right.",
                         "Mable: Three Alpha Pokemon are acting oddly near my Wild Zone markers: a Steelix, a Gallade and a Pangoro. Calm them for me."],
               "flag": "za_mm40_mable"}})
@@ -5715,7 +5715,7 @@ for _m, _at, _pid, _nm in ZA_ALPHA:
         _za_battle("Alpha " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [75], "(The %s settles, and the strange light fades.)" % _nm,
                    is_boss_battle=True), ["za_mm40_mable"]), _look="mon:%d" % _pid, color="RED"))
 _add_person(_LAB3, *_near_open(_LAB3, 16, 8), {
-    "text": "Mable ", "action": "EVENT", "_look": "sheet:kx_mable_za.png",
+    "text": "Mable ", "action": "EVENT", "_look": "sheet:kx_mable.png",
     "condition": ["za_alpha_steelix", "za_alpha_gallade", "za_alpha_pangoro", "not:za_mm40_report"],
     "event": {"lines": ["Mable: Calm, all three. And the readings point to one place now: Xerneas, out on North Boulevard's east side.",
                         "Mable: Catch it. Keep it safe this time."], "flag": "za_mm40_report"}})
@@ -5746,7 +5746,7 @@ _za_after(LUMIOSE_PLAZAS, ZA_LEGEND["yveltal"], "za_mm41",
 
 # -------------------------------------------------------------- Main Mission 42: To Keep the World in Balance (MM42)
 _add_person(HOTEL_Z, *_near_open(HOTEL_Z, 20, 6), _za_fight(
-    "L", "kx_lysandre.png", ["L: Xerneas and Yveltal. Both are needed, and both are dangerous in excess.",
+    "L", "kx_l_za.png", ["L: Xerneas and Yveltal. Both are needed, and both are dangerous in excess.",
                              "L: I tried to give too much, and then to take too much. Zygarde helped me find the balance.",
                              "L: Show me the balance you have found."], "za_mm42_l",
     _za_battle("L", "PKMN_TRAINER", "lysandre.png", [668, 671, 302, 715, 569, 130], [78, 78, 78, 79, 79, 80], mega=130,
