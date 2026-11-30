@@ -9494,7 +9494,7 @@ RC_GHETSIS = [{"trigger": "enter", "condition": ["w1_dt_reshiram", "not:w1_rc_gh
     "Alder: Hmmm... It seems my only choice is to return to the League and battle N. But what about the Dark Stone?",
     "Cheren: Alder... Why don't we go outside for now?", "Alder: Yes... It's hard to breathe in here!",
     "Your Xtransceiver rings - Professor Juniper! \"Come to the Nacrene Museum, right away!\""]}]
-RC_OPEN = {163: [(14, 12), (15, 12)], 164: [(7, 2), (16, 19)]}
+RC_OPEN = {162: [(7, 5)], 163: [(14, 12), (15, 12), (12, 7)], 164: [(7, 2), (16, 19)]}   # (also into each stairs pocket BW drops you into through the floor above's quicksand: the Journal's PT_FULL, 11-29)
 RC_GRUNTS = {162: {1: 222, 2: 225}, 163: {2: 223, 3: 226}, 164: {2: 227, 1: 224}}
 VOLCARONA_PAST = {"text": "Volcarona", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c124.png",
                   "condition": ["not:w1_volcarona"],
@@ -9615,6 +9615,8 @@ def _past_east():
     rc["rooms"]["b1f"]["title"] = "Relic Castle B1F"
     rc["rooms"]["b1f"]["hidden"] = {"10,10": "ELIXIR"}
     rc["rooms"]["b1f"]["split"] = True   # (two parts, each from its own way down)
+    _put_char(rc["rooms"]["b1f"], 16, 4, ".")   # (into the stairs' pocket from the way you come in: BW drops you there through
+    #  1F's quicksand - the Journal's PT_FULL found no way in, 11-29)
     rc["rooms"]["b1f"]["barred"] = [{"tiles": [[13, 3]], "until": {"flag_condition": "w1_dt_reshiram"}, "look": "unseen",
                                      "lines": ["Sand fills the stairway down. A Worker says he'll clear it... someday."]}]
     # (part 32: the depths. B1F's stairs down (13, 3) open once the sand's cleared - N gone from Dragonspiral)

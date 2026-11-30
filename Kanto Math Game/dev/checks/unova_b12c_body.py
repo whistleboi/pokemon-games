@@ -867,6 +867,42 @@ _rc = tmaps["PAST_RELIC_CASTLE"]["rooms"]
 check({"r%d" % z for z in range(162, 191)} <= set(_rc), "Relic Castle: White's 162-190, B2F to the deepest room and the far way out")
 check(any(b.get("until", {}).get("flag_condition") == "w1_dt_reshiram" for b in _rc["b1f"].get("barred", [])),
       "B1F's stairs down: sand till N has left Dragonspiral")
+import collections as _co
+_b1 = _rc["b1f"]["art"]
+_st = [(x, y) for y in range(len(_b1)) for x in range(len(_b1[0])) if _b1[y][x] == "v"]
+_sn, _q = set(_st), _co.deque(_st)
+while _q:
+    _x, _y = _q.popleft()
+    for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        _n = (_x + _dx, _y + _dy)
+        if 0 <= _n[1] < len(_b1) and 0 <= _n[0] < len(_b1[0]) and _n not in _sn and _b1[_n[1]][_n[0]] in '.N"+':
+            _sn.add(_n); _q.append(_n)
+check(any(_b1[y][x] == "+" for x, y in _sn), "B1F: from the way you come in, on foot to the stairs down (the Journal's PT_FULL, 11-29)")
+
+
+def _doors_joined(m):
+    """[(door, the ways out it can't reach on foot)] - ledges one way (down), as the dungeon walks them."""
+    a, ex = m["art"], m["exits"]
+    H, W = len(a), len(a[0])
+    doors = [(x, y) for y in range(H) for x in range(W) if a[y][x] in ex]
+    out = []
+    for d in doors:
+        seen, q = {d}, _co.deque([d])
+        while q:
+            x, y = q.popleft()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y + dy)
+                if 0 <= n[0] < W and 0 <= n[1] < H and n not in seen and (a[n[1]][n[0]] in '.N"b()' or a[n[1]][n[0]] in ex
+                                                                          or (a[n[1]][n[0]] == "_" and dy == 1)):
+                    seen.add(n); q.append(n)
+        miss = {ex[a[y][x]] for x, y in doors} - {ex[a[y][x]] for x, y in doors if (x, y) in seen}
+        if miss:
+            out.append((d, sorted(miss)))
+    return out
+
+
+_stuck = {k: v for k, v in ((k, _doors_joined(_rc[k])) for k in ["r%d" % z for z in range(162, 191)]) if v}
+check(not _stuck, f"every depth room: each door reaches its others on foot ({list(_stuck.items())[:2]})")
 _seen, _todo = {"b1f"}, ["b1f"]   # (walked by the rooms' own stairs, as the dungeon builds its floors - the Journal's PT_FULL, 11-29)
 while _todo:
     for _v in _rc[_todo.pop()]["exits"].values():
