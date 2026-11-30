@@ -9036,7 +9036,8 @@ def _past_mid():
                      4: _gift("Lenora", ["Lenora: Thank you! The Dragon Skull is safe, all thanks to you.",
                                          "Lenora: Please, take this as thanks.", "{player_name} received a Moon Stone!"],
                               "MOON_STONE", "w1_pw_moon", ["Lenora: Now, on to Castelia - Burgh's Gym is waiting!"],
-                              condition=["w1_pw_skull"]),
+                              condition=["w1_pw_skull", "not:w1_pw_moon"]),   # (she leaves once it's given, as BW: her spot
+                     #  is the one-tile way back south - the Journal's PT_FULL stuck there, 11-29)
                      3: _say("Burgh", "Burgh: I'm guarding the way out to Skyarrow Bridge. Get that skull back!",
                              condition=["w1_skull_stolen", "not:w1_pw_skull"]),
                      0: _say("Runner in the forest", "I run every day! My goal is to be Unova's marathon champion!"),

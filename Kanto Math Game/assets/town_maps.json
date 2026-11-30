@@ -1380827,7 +1380827,8 @@
      ]
     },
     "condition": [
-     "w1_pw_skull"
+     "w1_pw_skull",
+     "not:w1_pw_moon"
     ],
     "_look": "sheet:w1_c86.png"
    },

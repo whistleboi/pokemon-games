@@ -796,6 +796,8 @@ story.inventory.pop("MOON_STONE", None)
 st = town("PAST_PINWHEEL_FOREST", (43, 38), None, face=(0, -1))
 talk(st, "Lenora"); settle(200)
 check(story.inventory.get("MOON_STONE"), "Gorm turned back by Burgh and Lenora; Lenora's Moon Stone")
+st = town("PAST_PINWHEEL_FOREST", (43, 36), None, face=(0, 1))
+check(not talk(st, "Lenora"), "...and she leaves: her spot is the one-tile way back south (the Journal's PT_FULL, 11-29)")
 
 print("41g) the past's extras (part 30): Route 17's currents, Rood, the Rare Bone buyer, Village Bridge, Undella's villas")
 _r17 = "".join(tmaps["PAST_UNOVA_ROUTE_17"]["art"])
