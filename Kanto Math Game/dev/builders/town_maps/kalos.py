@@ -5131,12 +5131,41 @@ _add_person(LUMIOSE_SOUTH["rooms"]["le_nah"], *_near_open(LUMIOSE_SOUTH["rooms"]
 
 # ----------------------------------------------------------- Main Mission 9: Chase That Mysterious Pokemon! (MM09)
 _NAH = _door_spot(LUMIOSE_SOUTH, 63, 141)
-_add_person(LUMIOSE_SOUTH, *_near_open(LUMIOSE_SOUTH, _NAH[0] + 2, _NAH[1] + 2), {
-    "text": "Zygarde", "action": "EVENT", "_look": "mon:718", "condition": ["za_mm08", "not:za_mm09_chase"],
-    "event": {"lines": ["(A black, four-legged Pokemon waits by Le Nah. It runs - you follow - and it whisks you onto a rooftop.)",
-                        "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down with a Mega Ring for you...)",
-                        "(The Rogue Mega battles come with the new Mega forms - their part of Lumiose's story waits till then.)"],
-              "flag": "za_mm09_chase"}})
+# The Rogue Megas (the Z-A Megas are in main, 77fd4304a): a wild Pokemon Mega Evolved on its own, fought as one of our
+# boss battles - Z-A's level lifted (ZL) and 5 more, as the walkthrough's "only Mega power hurts it" stand-in (ZA_OUTLINE
+# section 6); its Mega Stone is yours after (a whole-map scene: a battle sets only its flag).
+ROGUE_UP = 5
+
+
+def _rogue(m, at, key, pid, name, zlv, stone, cond, lines, won, gift=None):
+    flag = ZA_ROGUE.setdefault(key, "za_rogue_" + key)
+    b = _za_battle("Rogue Mega " + name, "POKEMON", "b2_clerk_f.png", [pid], [zlv + int(ROGUE_UP / 0.3)], won,
+                   mega=pid, is_boss_battle=True)
+    _add_person(m, *_near_open(m, *at), {"text": "Rogue Mega " + name, "action": "EVENT", "_look": "mon:%d" % pid, "color": "RED",
+                                         "condition": list(cond) + ["not:" + flag],
+                                         "event": {"lines": list(lines), "flag": flag, "battle": b}})
+    ev = {"gift_item": {stone: 1}}
+    if gift:
+        ev.update(gift)
+    m.setdefault("scenes", []).append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": [flag, "not:za_got_" + key],
+                                       "flag": "za_got_" + key, "cast": [],
+                                       "call": ["(The pink glow fades. Something glitters where it stood: the %s!)" % forms_label(stone)],
+                                       "event": ev})
+
+
+def forms_label(stone):
+    return stone.replace("_", " ").title()
+
+
+_rogue(LUMIOSE_SOUTH, (_NAH[0] + 2, _NAH[1] + 2), "absol", 359, "Absol", 28, "ABSOLITE", ["za_mm08"],
+       ["(A black, four-legged Pokemon waits by Le Nah. It runs - you follow - and it whisks you onto a rooftop.)",
+        "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down with a Mega Ring...)",
+        "(Your own Pokemon will have to do. Here it comes!)"],
+       "(The Absol calms. Emma: wild Pokemon are Mega Evolving on their own - and it hurts them.)",
+       gift={"gift_pokemon": 359, "gift_level": ZL(28)})
+for _o in LUMIOSE_SOUTH["people"]:
+    if isinstance(_o, dict) and _o.get("text") == "Rogue Mega Absol":
+        _o["text"], _o["_look"] = "Zygarde", "mon:718"   # (Zygarde leads you to it: the person by Le Nah is Zygarde)
 
 # ------------------------------------------------------- Main Mission 10: The Secrets of Mega Evolution (MM10)
 _QUA = _door_spot(LUMIOSE_NORTH, 65, 114)
@@ -5146,7 +5175,7 @@ _add_person(LUMIOSE_NORTH, *_near_open(LUMIOSE_NORTH, _QUA[0] + 2, _QUA[1] + 1),
                                           ["za_mm10a"]), _look="mon:702")))
 QUASARTICO = room(114, {0: _za_fight("Vinnie", "kx_vinnie.png", ["Vinnie: Jett's secretary. Rogue Megas are my department - so let's see if you can handle a Mega."],
                                      "za_vinnie", _za_battle("Vinnie", "PKMN_TRAINER", "b2_clerk_f.png", [229, 319, 427, 780], [30, 30, 30, 32],
-                                                             "Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."),
+                                                             mega=780, won="Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."),
                                      ["za_dedenne"], done=["Vinnie: The Mega Shard shop at reception is open to Team MZ now."])}, {})
 LUMIOSE_NORTH["rooms"]["office2"]["people"] = [dict(o, condition=list(o.get("condition") or []) + ["not:" + ZA_GO])
                                                if isinstance(o, dict) else o for o in LUMIOSE_NORTH["rooms"]["office2"]["people"]]
@@ -5154,7 +5183,22 @@ _add_person(LUMIOSE_NORTH["rooms"]["office2"], *_near_open(LUMIOSE_NORTH["rooms"
 HOTEL_Z["scenes"].append({"trigger": "enter", "condition": ["za_vinnie", "not:za_mm10_meet"], "flag": "za_mm10_meet", "cast": [],
                           "call": ["(Strategy meeting over croissant curry. Naveen unfurls a Team MZ flag he sewed himself.)",
                                    "AZ: Three Rogue Megas have been seen: a Slowbro, a Camerupt and a Victreebel.",
-                                   "(Those battles come with the new Mega forms - Team MZ will be ready.)"]})
+                                   "(Your partner, Lida and Naveen split the three between you.)",
+                                   "AZ: And this - a Mega Stone for the partner you chose on your first day. Use it well."]})
+for _s, _stone in ((152, "MEGANIUMITE"), (498, "EMBOARITE"), (158, "FERALIGITE")):
+    HOTEL_Z["scenes"].append({"trigger": {"zone": [0, 0, 255, 255]}, "flag": "za_got_starter_stone", "cast": [],
+                              "call": ["(AZ presses a Mega Stone into your hand.)"],
+                              "condition": ["za_mm10_meet", "world:kalos_story:za_starter:%d" % _s, "not:za_got_starter_stone"],
+                              "event": {"gift_item": {_stone: 1}}})
+_rogue(LUMIOSE_PLAZAS_S, (100, 60), "slowbro", 80, "Slowbro", 34, "SLOWBRONITE", ["za_mm10_meet"],
+       ["(A Slowbro glows pink in the street - a Rogue Mega, its shell like a fortress. Special attacks, then!)"],
+       "(The Slowbro yawns, calm again.)")
+_rogue(LUMIOSE_SOUTH_W, (40, 70), "camerupt", 323, "Camerupt", 34, "CAMERUPTITE", ["za_mm10_meet"],
+       ["(Up the scaffolding, a Camerupt erupts in pink fire - a Rogue Mega! Lida's right behind you.)"],
+       "(The Camerupt settles, smoke curling from its humps.)")
+_rogue(LUMIOSE_NORTH, (90, 60), "victreebel", 71, "Victreebel", 34, "VICTREEBELITE", ["za_mm10_meet"],
+       ["(A Victreebel sprays poison over the square - a Rogue Mega! Naveen covers your back.)"],
+       "(The Victreebel droops, drained of the pink glow.)")
 _add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _HZ[0] - 3, _HZ[1] + 3), dict(_za_fight(
     "Zygarde", "kx_clerk.png", ["(Zygarde waits outside Hotel Z. It wants to test you.)"], "za_mm10",
     _za_battle("Zygarde", "POKEMON", "b2_clerk_f.png", [718], [33],

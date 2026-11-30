@@ -2286628,17 +2286628,39 @@
     "text": "Zygarde",
     "action": "EVENT",
     "_look": "mon:718",
+    "color": "RED",
     "condition": [
      "za_mm08",
-     "not:za_mm09_chase"
+     "not:za_rogue_absol"
     ],
     "event": {
      "lines": [
       "(A black, four-legged Pokemon waits by Le Nah. It runs - you follow - and it whisks you onto a rooftop.)",
-      "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down with a Mega Ring for you...)",
-      "(The Rogue Mega battles come with the new Mega forms - their part of Lumiose's story waits till then.)"
+      "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down with a Mega Ring...)",
+      "(Your own Pokemon will have to do. Here it comes!)"
      ],
-     "flag": "za_mm09_chase"
+     "flag": "za_rogue_absol",
+     "battle": {
+      "name": "Rogue Mega Absol",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       359
+      ],
+      "levels": [
+       72
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Absol calms. Emma: wild Pokemon are Mega Evolving on their own - and it hurts them.)"
+       ]
+      },
+      "mega": 359,
+      "is_boss_battle": true
+     }
     }
    },
    {
@@ -2288444,6 +2288466,32 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_absol",
+     "not:za_got_absol"
+    ],
+    "flag": "za_got_absol",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Absolite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "ABSOLITE": 1
+     },
+     "gift_pokemon": 359,
+     "gift_level": 67
+    }
    }
   ],
   "barred": [
@@ -2288567,7 +2288615,7 @@
    "ccccccccccc....................DFccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.....................Ncccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2288687,6 +2288735,43 @@
      "lines": [
       "Huh? Have you been to the cafe already?"
      ]
+    }
+   },
+   {
+    "text": "Rogue Mega Camerupt",
+    "action": "EVENT",
+    "_look": "mon:323",
+    "color": "RED",
+    "condition": [
+     "za_mm10_meet",
+     "not:za_rogue_camerupt"
+    ],
+    "event": {
+     "lines": [
+      "(Up the scaffolding, a Camerupt erupts in pink fire - a Rogue Mega! Lida's right behind you.)"
+     ],
+     "flag": "za_rogue_camerupt",
+     "battle": {
+      "name": "Rogue Mega Camerupt",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       323
+      ],
+      "levels": [
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Camerupt settles, smoke curling from its humps.)"
+       ]
+      },
+      "mega": 323,
+      "is_boss_battle": true
+     }
     }
    },
    {
@@ -2289661,6 +2289746,32 @@
       39
      ]
     ]
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_camerupt",
+     "not:za_got_camerupt"
+    ],
+    "flag": "za_got_camerupt",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Cameruptite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "CAMERUPTITE": 1
+     }
+    }
    }
   ]
  },
@@ -2309118,7 +2309229,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccDc........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccDc.......................................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc...N...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc.....................................Dccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2309389,6 +2309500,43 @@
     "_look": "sheet:kx_tourist_m.png"
    },
    {
+    "text": "Rogue Mega Victreebel",
+    "action": "EVENT",
+    "_look": "mon:71",
+    "color": "RED",
+    "condition": [
+     "za_mm10_meet",
+     "not:za_rogue_victreebel"
+    ],
+    "event": {
+     "lines": [
+      "(A Victreebel sprays poison over the square - a Rogue Mega! Naveen covers your back.)"
+     ],
+     "flag": "za_rogue_victreebel",
+     "battle": {
+      "name": "Rogue Mega Victreebel",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       71
+      ],
+      "levels": [
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Victreebel droops, drained of the pink glow.)"
+       ]
+      },
+      "mega": 71,
+      "is_boss_battle": true
+     }
+    }
+   },
+   {
     "text": "Woman",
     "action": "EVENT",
     "event": {
@@ -2309630,7 +2309778,8 @@
          "player_won": [
           "Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."
          ]
-        }
+        },
+        "mega": 780
        },
        "done": [
         "Vinnie: The Mega Shard shop at reception is open to Team MZ now."
@@ -2310686,6 +2310835,30 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_victreebel",
+     "not:za_got_victreebel"
+    ],
+    "flag": "za_got_victreebel",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Victreebelite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "VICTREEBELITE": 1
+     }
+    }
    }
   ]
  },
@@ -2318250,8 +2318423,84 @@
       "call": [
        "(Strategy meeting over croissant curry. Naveen unfurls a Team MZ flag he sewed himself.)",
        "AZ: Three Rogue Megas have been seen: a Slowbro, a Camerupt and a Victreebel.",
-       "(Those battles come with the new Mega forms - Team MZ will be ready.)"
+       "(Your partner, Lida and Naveen split the three between you.)",
+       "AZ: And this - a Mega Stone for the partner you chose on your first day. Use it well."
       ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "flag": "za_got_starter_stone",
+      "cast": [],
+      "call": [
+       "(AZ presses a Mega Stone into your hand.)"
+      ],
+      "condition": [
+       "za_mm10_meet",
+       "world:kalos_story:za_starter:152",
+       "not:za_got_starter_stone"
+      ],
+      "event": {
+       "gift_item": {
+        "MEGANIUMITE": 1
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "flag": "za_got_starter_stone",
+      "cast": [],
+      "call": [
+       "(AZ presses a Mega Stone into your hand.)"
+      ],
+      "condition": [
+       "za_mm10_meet",
+       "world:kalos_story:za_starter:498",
+       "not:za_got_starter_stone"
+      ],
+      "event": {
+       "gift_item": {
+        "EMBOARITE": 1
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "flag": "za_got_starter_stone",
+      "cast": [],
+      "call": [
+       "(AZ presses a Mega Stone into your hand.)"
+      ],
+      "condition": [
+       "za_mm10_meet",
+       "world:kalos_story:za_starter:158",
+       "not:za_got_starter_stone"
+      ],
+      "event": {
+       "gift_item": {
+        "FERALIGITE": 1
+       }
+      }
      }
     ]
    },
@@ -2318833,7 +2319082,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc........................cccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccc...ccccccccccccccccc...ccc....N..cccc..ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccc..Nccccccccccccccccc...ccc....N..cccc..ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccc...ccccccccccccccccc...cccc......cccc...ccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...X...ccccccccccccccccccccccccc...ccccccccccccccccc..ccccc.....ccccc...ccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc...cccccccccccccccccg.gccc.......ccc.g..cccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2318909,6 +2319158,43 @@
      "done": [
       "Drift-and-dash! Fly like the wind!"
      ]
+    }
+   },
+   {
+    "text": "Rogue Mega Slowbro",
+    "action": "EVENT",
+    "_look": "mon:80",
+    "color": "RED",
+    "condition": [
+     "za_mm10_meet",
+     "not:za_rogue_slowbro"
+    ],
+    "event": {
+     "lines": [
+      "(A Slowbro glows pink in the street - a Rogue Mega, its shell like a fortress. Special attacks, then!)"
+     ],
+     "flag": "za_rogue_slowbro",
+     "battle": {
+      "name": "Rogue Mega Slowbro",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       80
+      ],
+      "levels": [
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Slowbro yawns, calm again.)"
+       ]
+      },
+      "mega": 80,
+      "is_boss_battle": true
+     }
     }
    },
    {
@@ -2320156,6 +2320442,32 @@
       0
      ]
     ]
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_rogue_slowbro",
+     "not:za_got_slowbro"
+    ],
+    "flag": "za_got_slowbro",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Slowbronite!)"
+    ],
+    "event": {
+     "gift_item": {
+      "SLOWBRONITE": 1
+     }
+    }
    }
   ]
  },
