@@ -9606,7 +9606,7 @@ def _past_east():
                {}, exits={"v": ("PAST_DESERT_RESORT", [(21, 21)])},
                trainers={0: "Psychic Dua", 1: "Psychic Perry"},
                rooms={"b1f": room(161, {2: _pball("Poke Ball in the sand", "REVIVE", "rc_revive", "a Revive")}, {}, (20, 3),
-                                  stairs={162: ("v", "ROOM:r162")},
+                                  stairs={162: ("+", "ROOM:r162")},   # (not "v": the way back up has it)
                                   )},
                inside={"20,3": "b1f", "4,17": "b1f"}, title="Relic Castle (two years ago)")
     rc["rooms"]["b1f"]["title"] = "Relic Castle B1F"
