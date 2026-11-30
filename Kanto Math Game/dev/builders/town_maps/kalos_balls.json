@@ -94,7 +94,7 @@
   "7018": {
    "item": "TM289",
    "count": 1,
-   "name": "TM01 (Hone Claws)"
+   "name": "TM289 (Hone Claws)"
   },
   "7019": {
    "item": "X_ATTACK",
@@ -129,7 +129,7 @@
   "7025": {
    "item": "TM045",
    "count": 1,
-   "name": "TM09 (Venoshock)"
+   "name": "TM045 (Venoshock)"
   },
   "7026": {
    "item": "AWAKENING",
@@ -169,7 +169,7 @@
   "7033": {
    "item": "TM027",
    "count": 1,
-   "name": "TM40 (Aerial Ace)"
+   "name": "TM027 (Aerial Ace)"
   },
   "7034": {
    "item": "HP_UP",
@@ -194,7 +194,7 @@
   "7038": {
    "item": "TM268",
    "count": 1,
-   "name": "TM19 (Roost)"
+   "name": "TM268 (Roost)"
   },
   "7039": {
    "item": "X_DEFENSE",
@@ -224,12 +224,12 @@
   "7044": {
    "item": "TM061",
    "count": 1,
-   "name": "TM65 (Shadow Claw)"
+   "name": "TM061 (Shadow Claw)"
   },
   "7045": {
    "item": "TM082",
    "count": 1,
-   "name": "TM73 (Thunder Wave)"
+   "name": "TM082 (Thunder Wave)"
   },
   "7046": {
    "item": "MIND_PLATE",
@@ -249,7 +249,7 @@
   "7049": {
    "item": "TM282",
    "count": 1,
-   "name": "TM69 (Rock Polish)"
+   "name": "TM282 (Rock Polish)"
   },
   "7050": {
    "item": "HYPER_POTION",
@@ -299,7 +299,7 @@
   "7059": {
    "item": "TM180",
    "count": 1,
-   "name": "TM74 (Gyro Ball)"
+   "name": "TM180 (Gyro Ball)"
   },
   "7060": {
    "item": "SACHET",
@@ -334,7 +334,7 @@
   "7066": {
    "item": "TM105",
    "count": 1,
-   "name": "TM81 (X-Scissor)"
+   "name": "TM105 (X Scissor)"
   },
   "7067": {
    "item": "DIVE_BALL",
@@ -364,7 +364,7 @@
   "7072": {
    "item": "TM023",
    "count": 1,
-   "name": "TM57 (Charge Beam)"
+   "name": "TM023 (Charge Beam)"
   },
   "7073": {
    "item": "FLAME_PLATE",
@@ -409,7 +409,7 @@
   "7081": {
    "item": "TM107",
    "count": 1,
-   "name": "TM61 (Will-O-Wisp)"
+   "name": "TM107 (Will O Wisp)"
   },
   "7082": {
    "item": "MAX_REVIVE",
@@ -479,7 +479,7 @@
   "7095": {
    "item": "TM094",
    "count": 1,
-   "name": "TM97 (Dark Pulse)"
+   "name": "TM094 (Dark Pulse)"
   },
   "7096": {
    "item": "RARE_CANDY",
@@ -514,7 +514,7 @@
   "7102": {
    "item": "TM030",
    "count": 1,
-   "name": "TM95 (Snarl)"
+   "name": "TM030 (Snarl)"
   },
   "7103": {
    "item": "DREAD_PLATE",
@@ -534,7 +534,7 @@
   "7106": {
    "item": "TM150",
    "count": 1,
-   "name": "TM71 (Stone Edge)"
+   "name": "TM150 (Stone Edge)"
   },
   "7107": {
    "item": "HYPER_POTION",
@@ -559,7 +559,7 @@
   "7111": {
    "item": "TM284",
    "count": 1,
-   "name": "TM79 (Frost Breath)"
+   "name": "TM284 (Frost Breath)"
   },
   "7112": {
    "item": "ETHER",
@@ -659,7 +659,7 @@
   "7131": {
    "item": "TM114",
    "count": 1,
-   "name": "TM30 (Shadow Ball)"
+   "name": "TM114 (Shadow Ball)"
   },
   "7132": {
    "item": "GRISEOUS_ORB",
@@ -674,7 +674,7 @@
   "7134": {
    "item": "TM058",
    "count": 1,
-   "name": "TM31 (Brick Break)"
+   "name": "TM058 (Brick Break)"
   },
   "7135": {
    "item": "MAX_REVIVE",
@@ -704,7 +704,7 @@
   "7140": {
    "item": "TM148",
    "count": 1,
-   "name": "TM36 (Sludge Bomb)"
+   "name": "TM148 (Sludge Bomb)"
   },
   "7141": {
    "item": "PARALYZE_HEAL",
@@ -729,7 +729,7 @@
   "7145": {
    "item": "TM119",
    "count": 1,
-   "name": "TM53 (Energy Ball)"
+   "name": "TM119 (Energy Ball)"
   },
   "7146": {
    "item": "MAX_ETHER",
@@ -749,7 +749,7 @@
   "7149": {
    "item": "TM120",
    "count": 1,
-   "name": "TM29 (Psychic)"
+   "name": "TM120 (Psychic)"
   },
   "7150": {
    "item": "INSECT_PLATE",
@@ -764,7 +764,7 @@
   "7152": {
    "item": "TM168",
    "count": 1,
-   "name": "TM22 (Solar Beam)"
+   "name": "TM168 (Solar Beam)"
   },
   "7153": {
    "item": "RARE_CANDY",
@@ -784,7 +784,7 @@
   "7156": {
    "item": "TM054",
    "count": 1,
-   "name": "TM03 (Psyshock)"
+   "name": "TM054 (Psyshock)"
   },
   "7157": {
    "item": "RARE_CANDY",
@@ -824,7 +824,7 @@
   "7164": {
    "item": "TM078",
    "count": 1,
-   "name": "TM02 (Dragon Claw)"
+   "name": "TM078 (Dragon Claw)"
   },
   "7165": {
    "item": "X_ATTACK",
@@ -884,7 +884,7 @@
   "7176": {
    "item": "TM086",
    "count": 1,
-   "name": "TM80 (Rock Slide)"
+   "name": "TM086 (Rock Slide)"
   },
   "7177": {
    "item": "FULL_RESTORE",
@@ -989,7 +989,7 @@
   "7197": {
    "item": "TM149",
    "count": 1,
-   "name": "TM26 (Earthquake)"
+   "name": "TM149 (Earthquake)"
   },
   "7198": {
    "item": "STAR_PIECE",

@@ -2280229,7 +2280229,7 @@
       "lines": [
        "Mom: You're back! What's that you've got? A letter for me, from a... Professor Sycamore?",
        "Mom: My, what lovely handwriting. Let's see... Oh! He'd like you to travel around Kalos with your Pokemon.",
-       "Mom: Well, I think that's wonderful. Here, take these for the road. A Town Map, and a Potion.",
+       "Mom: Well, I think that's wonderful. Here, take these for the road. And a Potion. You've got your Town Map already, of course!",
        "Mom: Go for broke, that's my motto! Have a wonderful journey."
       ],
       "then": "event:xy_mom_gifts"
@@ -2280474,7 +2280474,7 @@
         "That Rhyhorn's super-duper big! I wonder how it does in battle!"
        ]
       },
-      "_look": "sheet:kx_woman.png"
+      "_look": "sheet:kx_schoolboy.png"
      },
      {
       "text": "Mother upstairs",
@@ -2280484,7 +2280484,7 @@
         "My boy adores that Rhyhorn your mother brought along. That's how children come to admire Trainers, isn't it?"
        ]
       },
-      "_look": "sheet:kx_schoolboy.png"
+      "_look": "sheet:kx_woman.png"
      }
     ]
    }
@@ -2282302,7 +2282302,7 @@
      "battle": {
       "name": "Roller Skater Rinka",
       "class": "ROLLER_SKATER",
-      "sprite": "orre_roller_boy_kaib.png",
+      "sprite": "triathlete_f.png",
       "team": [
        263
       ],
@@ -2282485,7 +2282485,7 @@
         "I found my Pikachu in Santalune Forest! Pika, pika!"
        ]
       },
-      "_look": "sheet:kx_twins.png"
+      "_look": "sheet:kx_lass.png"
      },
      {
       "text": "Girl by the window",
@@ -2283082,7 +2283082,7 @@
         "Traded Pokemon grow fast! But without enough Gym Badges, they might not listen to you."
        ]
       },
-      "_look": "sheet:kx_rising_star_f.png"
+      "_look": "sheet:kx_schoolboy.png"
      }
     ]
    },
@@ -2283417,7 +2283417,7 @@
        "???: Oh, you're one of the kids Professor Sycamore gave a Pokemon to, aren't you?",
        "???: And you've a Bug Badge! To beat Viola at your age... you really are something.",
        "Alexa: I'm Alexa, a journalist. The Gym Leader you just beat, Viola, is my younger sister.",
-       "Alexa: Here's something to celebrate your first Badge. An Exp. Share!",
+       "Alexa: Here's something to celebrate your first Badge!",
        "Alexa: Switch it on (it's in your Options) and your whole team earns Exp. Points, even those who never battle.",
        "Alexa: I work at the big publishing house in Lumiose City. Drop by if you have a scoop for me!"
       ],
@@ -2286398,7 +2286398,7 @@
       "stay": true,
       "lines": [
        "Dexio: So, how are you and your partner getting along? ...I can tell. You're close already.",
-       "Dexio: Then this is for you: TM27, Return. The stronger your bond, the stronger the move."
+       "Dexio: Then this is for you: TM274, Return. The stronger your bond, the stronger the move."
       ],
       "then": "event:xy_dexio_tm"
      }
@@ -2287086,7 +2287086,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The professor asked me to give you this: TM54, False Swipe!",
+        "The professor asked me to give you this: TM057, False Swipe!",
         "It leaves a Pokemon with 1 HP instead of knocking it out. Great for catching!"
        ],
        "gift_item": {
@@ -2287146,7 +2287146,18 @@
          "Sycamore: Fantastic! You're here! Thank you for coming all the way from Vaniville Town.",
          "Sycamore: I'm Professor Sycamore! How is your journey going? Met lots of Pokemon? Let me see your Pokedex...",
          "Sycamore: Well now, you DO have a certain je ne sais quoi! I have a good feeling about you.",
-         "Sycamore: When I heard the Rhyhorn racer Grace and her family were moving to Vaniville, I thought: you should have a Pokemon and travel Kalos too!",
+         "Sycamore: When I heard the Rhyhorn racer Grace and her family were moving to Vaniville, I thought: you should have a Pokemon and travel Kalos too!"
+        ]
+       },
+       {
+        "sheet": "kx_shauna.png",
+        "from": [
+         18,
+         12
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
          "Shauna: Hi, Professor! Sorry to keep you waiting!"
         ]
        },
@@ -2287182,7 +2287193,18 @@
          "Sycamore: Fantastic! You're here! Thank you for coming all the way from Vaniville Town.",
          "Sycamore: I'm Professor Sycamore! How is your journey going? Met lots of Pokemon? Let me see your Pokedex...",
          "Sycamore: Well now, you DO have a certain je ne sais quoi! I have a good feeling about you.",
-         "Sycamore: When I heard the Rhyhorn racer Grace and her family were moving to Vaniville, I thought: you should have a Pokemon and travel Kalos too!",
+         "Sycamore: When I heard the Rhyhorn racer Grace and her family were moving to Vaniville, I thought: you should have a Pokemon and travel Kalos too!"
+        ]
+       },
+       {
+        "sheet": "kx_shauna.png",
+        "from": [
+         18,
+         12
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
          "Shauna: Hi, Professor! Sorry to keep you waiting!"
         ]
        },
@@ -2289352,7 +2289374,7 @@
     "flag_condition": "not xy_ball_x7018",
     "event": {
      "lines": [
-      "You found TM01 (Hone Claws)!"
+      "You found TM289 (Hone Claws)!"
      ],
      "gift_item": {
       "TM289": 1
@@ -2292139,7 +2292161,7 @@
     "flag_condition": "not xy_ball_x7025",
     "event": {
      "lines": [
-      "You found TM09 (Venoshock)!"
+      "You found TM045 (Venoshock)!"
      ],
      "gift_item": {
       "TM045": 1
@@ -2293331,7 +2293353,7 @@
       "_look": "sheet:kx_gardener.png"
      },
      {
-      "text": "Poke Ball in the maze ",
+      "text": "Poke Ball at the maze's edge",
       "action": "EVENT",
       "no_tag": true,
       "flag_condition": "not xy_ball_palace_3",
@@ -2295431,7 +2295453,7 @@
         "Leave two Pokemon here and sometimes we find an Egg!"
        ]
       },
-      "_look": "sheet:kx_breeder_f.png"
+      "_look": "sheet:kx_man_1.png"
      },
      {
       "text": "Day Care lady",
@@ -2295783,7 +2295805,7 @@
         "Such a lovely chateau, isn't it?"
        ]
       },
-      "_look": "sheet:kx_gentleman.png"
+      "_look": "sheet:kx_lady.png"
      }
     ]
    },
@@ -2296024,7 +2296046,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "Heading to Ambrette Town? Go back out to Route 7 and take the other entrance."
+      "Heading to Ambrette Town? Keep on through the cave - it comes out on Route 8."
      ]
     },
     "_look": "sheet:kx_backpacker.png"
@@ -2296213,7 +2296235,7 @@
     "flag_condition": "not xy_ball_x7038",
     "event": {
      "lines": [
-      "You found TM19 (Roost)!"
+      "You found TM268 (Roost)!"
      ],
      "gift_item": {
       "TM268": 1
@@ -2297731,7 +2297753,7 @@
     "flag_condition": "not xy_ball_x7044",
     "event": {
      "lines": [
-      "You found TM65 (Shadow Claw)!"
+      "You found TM061 (Shadow Claw)!"
      ],
      "gift_item": {
       "TM061": 1
@@ -2299435,7 +2299457,7 @@
     "flag_condition": "not xy_ball_x7045",
     "event": {
      "lines": [
-      "You found TM73 (Thunder Wave)!"
+      "You found TM082 (Thunder Wave)!"
      ],
      "gift_item": {
       "TM082": 1
@@ -2300475,7 +2300497,7 @@
     "flag_condition": "not xy_ball_x7049",
     "event": {
      "lines": [
-      "You found TM69 (Rock Polish)!"
+      "You found TM282 (Rock Polish)!"
      ],
      "gift_item": {
       "TM282": 1
@@ -2304075,7 +2304097,7 @@
     "flag_condition": "not xy_ball_azure_6",
     "event": {
      "lines": [
-      "You found TM81 (X-Scissor)!"
+      "You found TM105 (X Scissor)!"
      ],
      "gift_item": {
       "TM105": 1
@@ -2306005,7 +2306027,7 @@
     "flag_condition": "not xy_ball_r13_1",
     "event": {
      "lines": [
-      "You found TM57 (Charge Beam)!"
+      "You found TM023 (Charge Beam)!"
      ],
      "gift_item": {
       "TM023": 1
@@ -2318780,7 +2318802,7 @@
     "flag_condition": "not xy_ball_r14_1",
     "event": {
      "lines": [
-      "You found TM61 (Will-O-Wisp)!"
+      "You found TM107 (Will O Wisp)!"
      ],
      "gift_item": {
       "TM107": 1
@@ -2322014,7 +2322036,7 @@
     "flag_condition": "not xy_ball_r15_6",
     "event": {
      "lines": [
-      "You found TM97 (Dark Pulse)!"
+      "You found TM094 (Dark Pulse)!"
      ],
      "gift_item": {
       "TM094": 1
@@ -2322556,7 +2322578,7 @@
     "flag_condition": "not xy_ball_hotel_1",
     "event": {
      "lines": [
-      "You found TM95 (Snarl)!"
+      "You found TM030 (Snarl)!"
      ],
      "gift_item": {
       "TM030": 1
@@ -2325215,7 +2325237,7 @@
     "flag_condition": "not xy_ball_fc_4",
     "event": {
      "lines": [
-      "You found TM71 (Stone Edge)!"
+      "You found TM150 (Stone Edge)!"
      ],
      "gift_item": {
       "TM150": 1
@@ -2325756,7 +2325778,7 @@
       "flag_condition": "not xy_ball_fc_9",
       "event": {
        "lines": [
-        "You found TM79 (Frost Breath)!"
+        "You found TM284 (Frost Breath)!"
        ],
        "gift_item": {
         "TM284": 1

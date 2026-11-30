@@ -155,8 +155,8 @@
     ],
     "kalos_starter_picks": [
       "{rival_name}: Then I'll take {rival_pick}. It has the edge on yours, just so you know!",
-      "Tierno: And {friend_pick} is for {friend_name}, who's waiting for us in Aquacorde Town.",
-      "Tierno: The Professor sent Pokédexes too. See you in Aquacorde!"
+      "Tierno: And {friend_pick} is for {friend_name}. Here you go!",
+      "Tierno: The Professor sent Pokédexes too - one each!"
     ],
     "kalos_mom_newstart_1": ["Mom: Vaniville is so charming! I already love our little house.", "Mom: If you send home prize money, I'll start a flower garden out back."],
     "kalos_mom_newstart_2": ["Mom: Lumiose City has a café on every corner. Bring me a pastry someday!", "Mom: And remember to rest. Even champions need naps."],
@@ -862,7 +862,7 @@
       "region": "KALOS",
       "backgrounds": { "main": "santalune_city.png", "gym": ["santalune_gym.png", "santalune_gym_leader.png"] },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Viola", "class": "GYM_LEADER", "sprite": "viola.png", "team": [283, 666], "levels": [10, 12], "dialogue": {"intro": ["Viola: My lens is focused on you! A battle is just like photography — timing is everything!"], "player_won": ["Viola: Wonderful! You've earned the Bug Badge! Here, take this TM — Struggle Bug!"], "player_lost": ["Viola: The shot wasn't quite right. Come back when your timing improves!"]}, "rewards": {"balls": 5, "TM285": 1}, "is_boss_battle": true, "badge_reward": "BUG", "movesets": {"283": ["QUICK-ATTACK", "BUBBLE", "WATER-SPORT"], "666": ["HARDEN", "INFESTATION", "TACKLE"]}}, "requirements": {"badges": 0, "fail_text": "Viola is in the gym — challenge her when you're ready!"}},
+      "gym": {"trainers": [], "leader": {"name": "Viola", "class": "GYM_LEADER", "sprite": "viola.png", "team": [283, 666], "levels": [10, 12], "dialogue": {"intro": ["Viola: My lens is focused on you! A battle is just like photography — timing is everything!"], "player_won": ["Viola: Wonderful! You've earned the Bug Badge! Here, take this TM - Infestation!"], "player_lost": ["Viola: The shot wasn't quite right. Come back when your timing improves!"]}, "rewards": {"balls": 5, "TM285": 1}, "is_boss_battle": true, "badge_reward": "BUG", "movesets": {"283": ["QUICK-ATTACK", "BUBBLE", "WATER-SPORT"], "666": ["HARDEN", "INFESTATION", "TACKLE"]}}, "requirements": {"badges": 0, "fail_text": "Viola is in the gym — challenge her when you're ready!"}},
       "travel_options": [
         { "text": "Route 2 / Santalune Forest", "target_area": "SANTALUNE_FOREST" },
         { "text": "Route 3", "target_area": "KALOS_ROUTE_3" },
@@ -890,25 +890,7 @@
     "LUMIOSE_GATE_R16": {"area_type": "town", "route_name": "Lumiose Gate (Route 16)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_NORTH_EAST"}, {"text": "Route 16", "target_area": "KALOS_ROUTE_16", "condition": "has_fairy_badge"}]},
     "LUMIOSE_GATE_WEST": {"area_type": "town", "route_name": "Lumiose Gate (Route 5)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_SOUTH_WEST"}, {"text": "Route 5", "target_area": "KALOS_ROUTE_5"}]},
     "LUMIOSE_CITY": {"area_type": "town", "route_name": "Lumiose City", "region": "KALOS", "backgrounds": {"main": "lumiose_city.png", "lab": "sycamore_lab.png", "gym": "lumiose_gym.png"}, "has_gym": false, "travel_options": [{"text": "Route 4 (to Santalune)", "target_area": "KALOS_ROUTE_4"}, {"text": "South Boulevard (west)", "target_area": "LUMIOSE_SOUTH_WEST"}, {"text": "Lumiose Gate (Route 4)", "target_area": "LUMIOSE_GATE_SOUTH"}, {"text": "North Boulevard (east)", "target_area": "LUMIOSE_NORTH_EAST"}, {"text": "Vernal Avenue", "target_area": "LUMIOSE_PLAZAS_SOUTH"}, {"text": "Route 5 (to Camphrier)", "target_area": "KALOS_ROUTE_5"}, {"text": "Route 13 (to Laverre)", "target_area": "KALOS_ROUTE_13", "condition": "has_plant_badge"}, {"text": "Hyperspace Lumiose", "target_area": "HYPERSPACE_LUMIOSE", "condition": "caught_range:720-720", "color": "GOLD"}, {"text": "Route 14 (south)", "target_area": "KALOS_ROUTE_14", "condition": "has_voltage_badge"}, {"text": "Route 22", "target_area": "KALOS_ROUTE_22"}, {"text": "Kiloude City", "target_area": "KILOUDE_CITY", "condition": "beat_kalos_champion"}, {"text": "Lysandre Caf\u00e9", "target_area": "KALOS_FLARE_CAFE", "condition": "has_psychic_badge"}, {"text": "Vert District", "target_area": "LUMIOSE_VERT_DISTRICT"}, {"text": "Rouge District", "target_area": "LUMIOSE_ROUGE_DISTRICT"}, {"text": "Magenta District", "target_area": "LUMIOSE_MAGENTA_DISTRICT"}, {"text": "Bleu District", "target_area": "LUMIOSE_BLEU_DISTRICT"}, {"text": "Hibernal District", "target_area": "LUMIOSE_HIBERNAL_DISTRICT"}, {"text": "Route 16", "target_area": "KALOS_ROUTE_16", "condition": ["has_fairy_badge", "pokeball_factory_cleared"]}], "explore_options": [{"text": "Diantha at Cafe Soleil", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_gardevoirite", "event": {"lines": ["Diantha: A Ralts' best friend is this stone. Take good care of it!", "You found the GARDEVOIRITE!"], "gift_item": {"GARDEVOIRITE": 1}, "flag": "got_gardevoirite"}}, {"text": "Jaune Sector 3", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_cameruptite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the CAMERUPTITE!"], "gift_item": {"CAMERUPTITE": 1}, "flag": "got_cameruptite"}}, {"text": "Centrico Plaza", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_zygardite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the ZYGARDITE!"], "gift_item": {"ZYGARDITE": 1}, "flag": "got_zygardite"}}, {"text": "Siblings of the Sky", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_latiasite", "event": {"lines": ["A girl: Two stones fell from the sky! Take one... no, take both!", "You found the LATIASITE!"], "gift_item": {"LATIASITE": 1}, "flag": "got_latiasite"}}, {"text": "Siblings of the Sky (2)", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_latiosite", "event": {"lines": ["A girl: And here's the other one!", "You found the LATIOSITE!"], "gift_item": {"LATIOSITE": 1}, "flag": "got_latiosite"}}, {"text": "Z-A Battle Club", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_battle_club_stones", "condition": "has_voltage_badge", "event": {"lines": ["Battle Club host: You've climbed our ranks! Our prize stones are yours.", "You received the SCEPTILITE!", "You received the BLAZIKENITE!", "You received the SWAMPERTITE!", "You received the CHESNAUGHTITE!", "You received the DELPHOXITE!", "You received the GRENINJITE!"], "gift_item": {"SCEPTILITE": 1, "BLAZIKENITE": 1, "SWAMPERTITE": 1, "CHESNAUGHTITE": 1, "DELPHOXITE": 1, "GRENINJITE": 1}, "flag": "got_battle_club_stones"}}, {"text": "Stone Emporium", "action": "SHOP", "stock": ["VENUSAURITE", "CHARIZARDITE_X", "CHARIZARDITE_Y", "BLASTOISINITE"]}, {"text": "Quasartico Inc.", "action": "SHOP", "stock": ["CLEFABLITE", "CHANDELURITE", "DRAGALGITE", "DRAMPANITE", "EELEKTROSSITE", "EXCADRITE", "FALINKSITE", "MALAMARITE", "PYROARITE", "SCOLIPITE", "SCRAFTINITE", "SKARMORITE", "FLOETTITE", "PIDGEOTITE", "GLALITITE", "SABLENITE", "SHARPEDONITE", "SALAMENCITE", "METAGROSSITE", "LOPUNNITE", "GALLADITE", "AUDINITE", "DIANCITE"]}, {"text": "Vernal Avenue Shop", "action": "SHOP", "stock": ["EMBOARITE", "FERALIGITE", "MEGANIUMITE", "STEELIXITE"]}, {"text": "Pok\u00e9mon Center", "action": "HEAL"}, {"text": "Pok\u00e9mon-Amie", "action": "AMIE"}, {"text": "Department Store", "action": "SHOP"}, {"text": "Visit Professor Sycamore", "action": "NPC", "target": "kalos_sycamore_intro", "flag_condition": "not met_sycamore", "victory_flag": "met_sycamore"}, {"text": "Choose Starter Pok\u00e9mon", "action": "NPC", "target": "kalos_sycamore_starters", "condition": "no_kalos_starter", "flag_condition": "not got_kalos_starter"}, {"text": "Sycamore's Kanto Pokemon", "action": "EVENT", "color": "GOLD", "condition": "has_bug_badge", "flag_condition": "not got_kalos_kanto_starter", "event": {"lines": ["Professor Sycamore: These Pokemon come from Kanto, far away.", "Your partner and this one should get along. Take good care of it!"], "gift_pokemon": {"650": 1, "653": 4, "656": 7, "default": 1}, "flag": "got_kalos_kanto_starter"}}, {"text": "Challenge Gym", "action": "GYM"}, {"text": "Lysandre Caf\u00e9", "action": "NPC", "target": "kalos_lysandre_intro", "flag_condition": "not met_lysandre", "victory_flag": "met_lysandre"}], "next_area": "KALOS_ROUTE_5", "department_store": true},
-    "CAMPHRIER_TOWN": {
-      "area_type": "town",
-      "route_name": "Camphrier Town",
-      "region": "KALOS",
-      "backgrounds": { "main": "camphrier_town.png" },
-      "has_gym": false,
-      "travel_options": [
-        { "text": "Route 5 (to Lumiose)", "target_area": "KALOS_ROUTE_5" },
-        { "text": "Route 6 / Parfum Palace", "target_area": "PARFUM_PALACE" },
-        { "text": "Route 7 (to Connecting Cave)", "target_area": "KALOS_ROUTE_7", "condition": "visited_PARFUM_PALACE" },
-        { "text": "Route 6", "target_area": "KALOS_ROUTE_6" }
-      ],
-      "explore_options": [
-        { "text": "Pokémon Center", "action": "HEAL" },
-        { "text": "Pokémon-Amie", "action": "AMIE" },
-        { "text": "Shop", "action": "SHOP" }
-      ],
-      "next_area": "KALOS_ROUTE_7"
-    },
+    "CAMPHRIER_TOWN": {"area_type": "town", "route_name": "Camphrier Town", "region": "KALOS", "backgrounds": {"main": "camphrier_town.png"}, "has_gym": false, "travel_options": [{"text": "Route 5 (to Lumiose)", "target_area": "KALOS_ROUTE_5"}, {"text": "Parfum Palace", "target_area": "PARFUM_PALACE"}, {"text": "Route 7 (to Connecting Cave)", "target_area": "KALOS_ROUTE_7", "condition": "visited_PARFUM_PALACE"}, {"text": "Route 6", "target_area": "KALOS_ROUTE_6"}], "explore_options": [{"text": "Pok\u00e9mon Center", "action": "HEAL"}, {"text": "Pok\u00e9mon-Amie", "action": "AMIE"}, {"text": "Shop", "action": "SHOP"}], "next_area": "KALOS_ROUTE_7"},
     "AMBRETTE_TOWN": {
       "area_type": "town",
       "route_name": "Ambrette Town",
@@ -1261,49 +1243,8 @@
       ],
       "area_boss": { "id": 719, "name": "Diancie", "victory_flag": "REFLECTION_CAVE_boss_defeated" }
     },
-    "TOWER_OF_MASTERY": {
-      "area_type": "dungeon",
-      "route_name": "Tower of Mastery",
-      "region": "KALOS",
-      "battle_type": "indoor",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "route_menu": [{"text": "KORRINA", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_lucarionite", "event": {"lines": ["Korrina: You beat me fair and square! This Mega Stone is yours.", "You found the LUCARIONITE!"], "gift_item": {"LUCARIONITE": 1}, "flag": "got_lucarionite"}}, 
-        {
-          "text": "Receive Mega Ring",
-          "action": "NPC",
-          "target": "kalos_korrina_mega",
-          "victory_flag": "got_mega_ring",
-          "condition": "has_rumble_badge",
-          "flag_condition": "not got_mega_ring",
-          "color": "GOLD"
-        },
-        { "text": "Shalour City", "action": "EXIT", "target_area": "SHALOUR_CITY", "condition": "can_exit", "color": "RED" }
-      ],
-        "on_enter_event": {"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 654, 359], "team_choice": {"650": [678, 654, 359], "653": [678, 657, 359], "656": [678, 651, 359]}, "levels": [28, 30, 28], "is_boss_battle": true, "rewards": {"balls": 8}, "by_character": {"calem": {"team": [678, 654, 359], "team_choice": {"650": [678, 654, 359], "653": [678, 657, 359], "656": [678, 651, 359]}, "levels": [28, 30, 28]}}, "dialogue": {"intro": ["{rival_name}: So you made it to the Tower of Mastery too. Let's see whose bond is stronger!"], "player_won": ["{rival_name}: Your Pokémon really trust you."], "player_lost": ["{rival_name}: Keep at it, {player_name}."]}}, "condition": ["has_cliff_badge", "not:has_rumble_badge"], "flag_check": "defeated_rival_mastery"}
-    },
-    "CONNECTING_CAVE": {
-      "area_type": "dungeon",
-      "route_name": "Connecting Cave",
-      "region": "KALOS",
-      "battle_type": "cave",
-      "wild_pool_percentages": "KALOS_CONNECTING_CAVE_PERCENTAGES",
-      "wild_tables": {"ALL": {"grass": [[293, 0, 10, 13, 13], [293, 0, 10, 14, 14], [293, 0, 10, 15, 15], [307, 0, 10, 13, 13], [307, 0, 10, 14, 14], [307, 0, 10, 15, 15], [41, 0, 10, 13, 13], [41, 0, 10, 14, 14], [41, 0, 10, 15, 15], [610, 0, 5, 13, 13], [610, 0, 4, 14, 14], [610, 0, 1, 15, 15]]}},
-      "horde_pool_percentages": "CONNECTING_CAVE_HORDES",
-      "horde_rate": 0.1,
-      "horde_levels": [7, 8],
-      "min_rounds": 2,
-      "trainer_pool": [
-        {"name": "Pokemon Breeder Mercy", "class": "BREEDER", "sprite": "pt_breeder_f.png", "team": [580, 667, 43, 25], "levels": [12, 12, 12, 12], "rewards": {"balls": 2}}
-      ],
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "Route 7 (west)", "action": "EXIT", "target_area": "KALOS_ROUTE_7", "condition": "can_exit", "color": "RED"},
-        {"text": "Route 8 (east to Ambrette)", "action": "EXIT", "target_area": "KALOS_ROUTE_8", "condition": "can_exit", "color": "RED"},
-        {"text": "CYLLAGE CITY", "action": "EXIT", "target": "CYLLAGE_CITY", "condition": "can_exit", "color": "RED"}
-      ]
-    },
+    "TOWER_OF_MASTERY": {"area_type": "dungeon", "route_name": "Tower of Mastery", "region": "KALOS", "battle_type": "indoor", "wild_pool_percentages": null, "min_rounds": 0, "route_menu": [{"text": "KORRINA", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_lucarionite", "event": {"lines": ["Korrina: You beat me fair and square! This Mega Stone is yours.", "You found the LUCARIONITE!"], "gift_item": {"LUCARIONITE": 1}, "flag": "got_lucarionite"}}, {"text": "Receive Mega Ring", "action": "NPC", "target": "kalos_korrina_mega", "victory_flag": "got_mega_ring", "condition": "has_rumble_badge", "flag_condition": "not got_mega_ring", "color": "GOLD"}, {"text": "Shalour City", "action": "EXIT", "target_area": "SHALOUR_CITY", "condition": "can_exit", "color": "RED"}], "on_enter_event": null},
+    "CONNECTING_CAVE": {"area_type": "dungeon", "route_name": "Connecting Cave", "region": "KALOS", "battle_type": "cave", "wild_pool_percentages": "KALOS_CONNECTING_CAVE_PERCENTAGES", "wild_tables": {"ALL": {"grass": [[293, 0, 10, 13, 13], [293, 0, 10, 14, 14], [293, 0, 10, 15, 15], [307, 0, 10, 13, 13], [307, 0, 10, 14, 14], [307, 0, 10, 15, 15], [41, 0, 10, 13, 13], [41, 0, 10, 14, 14], [41, 0, 10, 15, 15], [610, 0, 5, 13, 13], [610, 0, 4, 14, 14], [610, 0, 1, 15, 15]]}}, "horde_pool_percentages": "CONNECTING_CAVE_HORDES", "horde_rate": 0.1, "horde_levels": [7, 8], "min_rounds": 2, "trainer_pool": [{"name": "Pokemon Breeder Mercy", "class": "BREEDER", "sprite": "pt_breeder_f.png", "team": [580, 667, 43, 25], "levels": [12, 12, 12, 12], "rewards": {"balls": 2}}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 7", "action": "EXIT", "target_area": "KALOS_ROUTE_7", "condition": "can_exit", "color": "RED"}, {"text": "Route 8 (to Ambrette)", "action": "EXIT", "target_area": "KALOS_ROUTE_8", "condition": "can_exit", "color": "RED"}, {"text": "CYLLAGE CITY", "action": "EXIT", "target": "CYLLAGE_CITY", "condition": "can_exit", "color": "RED"}]},
     "GEOSENGE_FLARE_HQ": {
       "area_type": "dungeon",
       "route_name": "Team Flare Secret HQ",
@@ -1481,31 +1422,7 @@
         {"text": "Route 21", "action": "EXIT", "target_area": "KALOS_ROUTE_21", "condition": "can_exit", "color": "RED"}
       ]
     },
-    "KALOS_ROUTE_1": {
-      "area_type": "wild_route",
-      "route_name": "Route 1",
-      "region": "KALOS",
-      "battle_type": "grass",
-      "wild_pool_percentages": "KALOS_ROUTE_1_PERCENTAGES",
-      "min_rounds": 2,
-      "trainer_pool": [
-        {
-          "name": "Youngster Joey",
-          "class": "YOUNGSTER",
-          "sprite": "youngster.png",
-          "team": [659],
-          "rewards": { "balls": 2 }
-        }
-      ],
-      "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Vaniville Town", "action": "EXIT", "target_area": "VANIVILLE_TOWN", "condition": "can_exit", "color": "RED" },
-        { "text": "Aquacorde Town", "action": "EXIT", "target_area": "AQUACORDE_TOWN", "condition": "can_exit", "color": "RED" }
-      ],
-      "next_area": "AQUACORDE_TOWN"
-    },
+    "KALOS_ROUTE_1": {"area_type": "wild_route", "route_name": "Route 1", "region": "KALOS", "battle_type": "grass", "wild_pool_percentages": "KALOS_ROUTE_1_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"}, {"text": "Vaniville Town", "action": "EXIT", "target_area": "VANIVILLE_TOWN", "condition": "can_exit", "color": "RED"}, {"text": "Aquacorde Town", "action": "EXIT", "target_area": "AQUACORDE_TOWN", "condition": "can_exit", "color": "RED"}], "next_area": "AQUACORDE_TOWN"},
     "KALOS_ROUTE_2": {
       "area_type": "wild_route",
       "route_name": "Route 2",
@@ -1559,7 +1476,7 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Roller Skater Roland", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [16], "levels": [10], "rewards": {"balls": 2}},
-        {"name": "Roller Skater Calida", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [661], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Roller Skater Calida", "class": "ROLLER_SKATER", "sprite": "triathlete_f.png", "team": [661], "levels": [10], "rewards": {"balls": 2}},
         {"name": "Poke Fan Gabe", "class": "POKEFAN", "sprite": "pokefan_m.png", "team": [172, 25], "levels": [7, 9], "rewards": {"balls": 2}},
         {"name": "Poke Fan Agnes", "class": "POKEFAN", "sprite": "pokefan_f.png", "team": [412, 412, 412], "levels": [7, 7, 7], "rewards": {"balls": 2}, "movesets": {"412": ["TACKLE", "PROTECT"]}},
         {"name": "Gardener Wheaton", "class": "GARDENER", "sprite": "gentleman.png", "team": [341], "levels": [10], "rewards": {"balls": 2}, "movesets": {"341": ["BUBBLE", "VICE-GRIP", "MUD-SPORT"]}},
@@ -1577,37 +1494,7 @@
       ],
       "next_area": "LUMIOSE_CITY"
     },
-    "KALOS_ROUTE_5": {
-      "area_type": "wild_route",
-      "route_name": "Route 5",
-      "region": "KALOS",
-      "battle_type": "grass",
-      "wild_pool_percentages": "KALOS_ROUTE_5_PERCENTAGES",
-      "wild_tables": {"ALL": {"grass": [[659, 0, 10, 8, 8], [659, 0, 10, 9, 9], [659, 0, 10, 10, 10], [676, 0, 10, 8, 8], [676, 0, 10, 9, 9], [674, 0, 10, 10, 10], [672, 0, 10, 10, 10], [84, 0, 10, 10, 10], [316, 0, 10, 10, 10], [63, 0, 5, 10, 10], [311, 0, 2.0, 9, 9], [312, 0, 2.0, 9, 9], [311, 0, 0.5, 10, 10], [312, 0, 0.5, 10, 10]], "purple": [[672, 0, 10, 8, 8], [672, 0, 10, 9, 9], [672, 0, 10, 10, 10], [674, 0, 10, 8, 8], [674, 0, 10, 9, 9], [676, 0, 10, 10, 10], [659, 0, 10, 10, 10], [84, 0, 10, 10, 10], [316, 0, 10, 10, 10], [63, 0, 5, 10, 10], [311, 0, 2.0, 9, 9], [312, 0, 2.0, 9, 9], [311, 0, 0.5, 10, 10], [312, 0, 0.5, 10, 10]]}},
-      "horde_pool_percentages": "KALOS_ROUTE_5_HORDES",
-      "horde_rate": 0.1,
-      "horde_levels": [5, 6],
-      "min_rounds": 2,
-      "trainer_pool": [
-        {"name": "Backpacker Heike", "class": "BACKPACKER", "sprite": "hiker.png", "team": [161], "levels": [12], "rewards": {"balls": 2}},
-        {"name": "Twins Faith & Joy", "double": true, "class": "TWINS", "sprite": "twins.png", "team": [312, 311], "levels": [11, 11], "rewards": {"balls": 2}},
-        {"name": "Rising Star Hamish", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [64], "levels": [13], "rewards": {"balls": 2}},
-        {"name": "Rising Star Tyson", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [399, 43], "levels": [12, 10], "rewards": {"balls": 2}},
-        {"name": "Roller Skater Florin", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [84], "levels": [12], "rewards": {"balls": 2}},
-        {"name": "Roller Skater Winnie", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [659, 672], "levels": [9, 11], "rewards": {"balls": 2}},
-        {"name": "Youngster Keita", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [511], "levels": [12], "rewards": {"balls": 2}},
-        {"name": "Youngster Anthony", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [318, 674], "levels": [10, 10], "rewards": {"balls": 2}}
-      ],
-      "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Lumiose City", "action": "EXIT", "target_area": "LUMIOSE_CITY", "condition": "can_exit", "color": "RED" },
-        { "text": "Camphrier Town", "action": "EXIT", "target_area": "CAMPHRIER_TOWN", "condition": "can_exit", "color": "RED" }
-      ],
-      "next_area": "CAMPHRIER_TOWN",
-        "on_enter_event": {"type": "trainer_battle", "trainer": {"name": "Tierno", "class": "PKMN_TRAINER", "sprite": "tierno.png", "team": [341], "levels": [12], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"intro": ["Tierno: Let's dance... I mean battle!"], "player_won": ["Tierno: Your moves are so smooth!"]}}, "condition": ["has_bug_badge", "not:has_cliff_badge"], "flag_check": "defeated_tierno_route5"}
-    },
+    "KALOS_ROUTE_5": {"area_type": "wild_route", "route_name": "Route 5", "region": "KALOS", "battle_type": "grass", "wild_pool_percentages": "KALOS_ROUTE_5_PERCENTAGES", "wild_tables": {"ALL": {"grass": [[659, 0, 10, 8, 8], [659, 0, 10, 9, 9], [659, 0, 10, 10, 10], [676, 0, 10, 8, 8], [676, 0, 10, 9, 9], [674, 0, 10, 10, 10], [672, 0, 10, 10, 10], [84, 0, 10, 10, 10], [316, 0, 10, 10, 10], [63, 0, 5, 10, 10], [311, 0, 2.0, 9, 9], [312, 0, 2.0, 9, 9], [311, 0, 0.5, 10, 10], [312, 0, 0.5, 10, 10]], "purple": [[672, 0, 10, 8, 8], [672, 0, 10, 9, 9], [672, 0, 10, 10, 10], [674, 0, 10, 8, 8], [674, 0, 10, 9, 9], [676, 0, 10, 10, 10], [659, 0, 10, 10, 10], [84, 0, 10, 10, 10], [316, 0, 10, 10, 10], [63, 0, 5, 10, 10], [311, 0, 2.0, 9, 9], [312, 0, 2.0, 9, 9], [311, 0, 0.5, 10, 10], [312, 0, 0.5, 10, 10]]}}, "horde_pool_percentages": "KALOS_ROUTE_5_HORDES", "horde_rate": 0.1, "horde_levels": [5, 6], "min_rounds": 2, "trainer_pool": [{"name": "Backpacker Heike", "class": "BACKPACKER", "sprite": "hiker.png", "team": [161], "levels": [12], "rewards": {"balls": 2}}, {"name": "Twins Faith & Joy", "double": true, "class": "TWINS", "sprite": "twins.png", "team": [312, 311], "levels": [11, 11], "rewards": {"balls": 2}}, {"name": "Rising Star Hamish", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [64], "levels": [13], "rewards": {"balls": 2}}, {"name": "Rising Star Tyson", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [399, 43], "levels": [12, 10], "rewards": {"balls": 2}}, {"name": "Roller Skater Florin", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [84], "levels": [12], "rewards": {"balls": 2}}, {"name": "Roller Skater Winnie", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [659, 672], "levels": [9, 11], "rewards": {"balls": 2}}, {"name": "Youngster Keita", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [511], "levels": [12], "rewards": {"balls": 2}}, {"name": "Youngster Anthony", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [318, 674], "levels": [10, 10], "rewards": {"balls": 2}}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"}, {"text": "Lumiose City", "action": "EXIT", "target_area": "LUMIOSE_CITY", "condition": "can_exit", "color": "RED"}, {"text": "Camphrier Town", "action": "EXIT", "target_area": "CAMPHRIER_TOWN", "condition": "can_exit", "color": "RED"}], "next_area": "CAMPHRIER_TOWN", "on_enter_event": null},
     "KALOS_ROUTE_6": {
       "area_type": "wild_route",
       "route_name": "Route 6",
@@ -1638,39 +1525,7 @@
       ],
       "next_area": "PARFUM_PALACE"
     },
-    "KALOS_ROUTE_7": {
-      "area_type": "wild_route",
-      "route_name": "Route 7",
-      "region": "KALOS",
-      "battle_type": "grass",
-      "wild_pool_percentages": "KALOS_ROUTE_7_PERCENTAGES",
-      "wild_tables": {"ALL": {"grass": [[453, 0, 10, 12, 12], [453, 0, 10, 13, 13], [453, 0, 10, 14, 14], [313, 0, 10, 13, 13], [314, 0, 10, 13, 13], [684, 0, 5.0, 14, 14], [682, 0, 5.0, 14, 14], [235, 0, 10, 14, 14], [580, 0, 10, 14, 14], [315, 0, 10, 14, 14], [453, 0, 5, 14, 14], [669, 2, 4, 13, 13], [669, 4, 1, 14, 14]], "yellow": [[669, 1, 10, 12, 12], [669, 1, 10, 13, 13], [669, 1, 10, 14, 14], [313, 0, 10, 13, 13], [314, 0, 10, 13, 13], [684, 0, 5.0, 14, 14], [682, 0, 5.0, 14, 14], [235, 0, 10, 14, 14], [580, 0, 10, 14, 14], [315, 0, 10, 14, 14], [453, 0, 5, 14, 14], [669, 2, 4, 13, 13], [669, 4, 1, 14, 14]], "purple": [[669, 3, 10, 12, 12], [669, 3, 10, 13, 13], [669, 3, 10, 14, 14], [313, 0, 10, 13, 13], [314, 0, 10, 13, 13], [684, 0, 5.0, 14, 14], [682, 0, 5.0, 14, 14], [235, 0, 10, 14, 14], [580, 0, 10, 14, 14], [315, 0, 10, 14, 14], [453, 0, 5, 14, 14], [669, 2, 4, 13, 13], [669, 4, 1, 14, 14]]}},
-      "horde_pool_percentages": "KALOS_ROUTE_7_HORDES",
-      "horde_rate": 0.1,
-      "horde_levels": [7, 8],
-      "min_rounds": 2,
-      "trainer_pool": [
-        {"name": "Artist Pierre", "class": "ARTIST", "sprite": "gentleman.png", "team": [235], "levels": [16], "rewards": {"balls": 2}},
-        {"name": "Artist Georgia", "class": "ARTIST", "sprite": "beauty.png", "team": [235], "levels": [16], "rewards": {"balls": 2}},
-        {"name": "Artist Family Mona & Paolo", "double": true, "class": "ARTIST", "sprite": "gentleman.png", "team": [235, 235], "levels": [16, 16], "rewards": {"balls": 2}}
-      ],
-      "area_boss": {"id": 143, "name": "Snorlax", "level": 15, "victory_flag": "route7_boss_defeated"},
-      "route_menu": [{"text": "WAKE SNORLAX", "action": "BOSS", "condition": "boss_available_with_flute", "color": "GOLD"}, {"text": "MAWILITE", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_mawilite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the MAWILITE!"], "gift_item": {"MAWILITE": 1}, "flag": "got_mawilite"}}, 
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN" },
-        { "text": "POKéMON DAY CARE", "action": "DAYCARE", "color": "ORANGE" },
-        { "text": "Camphrier Town", "action": "EXIT", "target_area": "CAMPHRIER_TOWN", "condition": "can_exit", "color": "RED" },
-        { "text": "Connecting Cave", "action": "EXIT", "target_area": "CONNECTING_CAVE", "condition": "can_exit", "color": "RED" },
-        { "text": "Route 6", "action": "EXIT", "target_area": "KALOS_ROUTE_6", "condition": "can_exit", "color": "RED" },
-        {"text": "Battle Chateau", "action": "EXIT", "target_area": "BATTLE_CHATEAU", "condition": "can_exit", "color": "RED"}
-      ],
-      "next_area": "CONNECTING_CAVE",
-        "on_enter_event": [
-          {"type": "trainer_battle", "trainer": {"name": "Tierno", "class": "PKMN_TRAINER", "sprite": "tierno.png", "team": [341], "levels": [14], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"intro": ["Tierno: Rematch! My Corphish has new moves!"], "player_won": ["Tierno: Still the best dancer around!"]}}, "condition": ["has_bug_badge", "not:has_cliff_badge"], "flag_check": "defeated_tierno_route7"},
-          {"type": "trainer_battle", "trainer": {"name": "Trevor", "class": "PKMN_TRAINER", "sprite": "trevor.png", "team": [25], "levels": [16], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"intro": ["Trevor: Um... could we battle? For my Pokédex research?"], "player_won": ["Trevor: I learned a lot. Thank you!"]}}, "condition": ["has_bug_badge", "not:has_cliff_badge"], "flag_check": "defeated_trevor_route7"}
-        ]
-    },
+    "KALOS_ROUTE_7": {"area_type": "wild_route", "route_name": "Route 7", "region": "KALOS", "battle_type": "grass", "wild_pool_percentages": "KALOS_ROUTE_7_PERCENTAGES", "wild_tables": {"ALL": {"grass": [[453, 0, 10, 12, 12], [453, 0, 10, 13, 13], [453, 0, 10, 14, 14], [313, 0, 10, 13, 13], [314, 0, 10, 13, 13], [684, 0, 5.0, 14, 14], [682, 0, 5.0, 14, 14], [235, 0, 10, 14, 14], [580, 0, 10, 14, 14], [315, 0, 10, 14, 14], [453, 0, 5, 14, 14], [669, 2, 4, 13, 13], [669, 4, 1, 14, 14]], "yellow": [[669, 1, 10, 12, 12], [669, 1, 10, 13, 13], [669, 1, 10, 14, 14], [313, 0, 10, 13, 13], [314, 0, 10, 13, 13], [684, 0, 5.0, 14, 14], [682, 0, 5.0, 14, 14], [235, 0, 10, 14, 14], [580, 0, 10, 14, 14], [315, 0, 10, 14, 14], [453, 0, 5, 14, 14], [669, 2, 4, 13, 13], [669, 4, 1, 14, 14]], "purple": [[669, 3, 10, 12, 12], [669, 3, 10, 13, 13], [669, 3, 10, 14, 14], [313, 0, 10, 13, 13], [314, 0, 10, 13, 13], [684, 0, 5.0, 14, 14], [682, 0, 5.0, 14, 14], [235, 0, 10, 14, 14], [580, 0, 10, 14, 14], [315, 0, 10, 14, 14], [453, 0, 5, 14, 14], [669, 2, 4, 13, 13], [669, 4, 1, 14, 14]]}}, "horde_pool_percentages": "KALOS_ROUTE_7_HORDES", "horde_rate": 0.1, "horde_levels": [7, 8], "min_rounds": 2, "trainer_pool": [{"name": "Artist Pierre", "class": "ARTIST", "sprite": "gentleman.png", "team": [235], "levels": [16], "rewards": {"balls": 2}}, {"name": "Artist Georgia", "class": "ARTIST", "sprite": "beauty.png", "team": [235], "levels": [16], "rewards": {"balls": 2}}, {"name": "Artist Family Mona & Paolo", "double": true, "class": "ARTIST", "sprite": "gentleman.png", "team": [235, 235], "levels": [16, 16], "rewards": {"balls": 2}}], "area_boss": {"id": 143, "name": "Snorlax", "level": 15, "victory_flag": "route7_boss_defeated"}, "route_menu": [{"text": "WAKE SNORLAX", "action": "BOSS", "condition": "boss_available_with_flute", "color": "GOLD"}, {"text": "MAWILITE", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_mawilite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the MAWILITE!"], "gift_item": {"MAWILITE": 1}, "flag": "got_mawilite"}}, {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"}, {"text": "POK\u00e9MON DAY CARE", "action": "DAYCARE", "color": "ORANGE"}, {"text": "Camphrier Town", "action": "EXIT", "target_area": "CAMPHRIER_TOWN", "condition": "can_exit", "color": "RED"}, {"text": "Connecting Cave", "action": "EXIT", "target_area": "CONNECTING_CAVE", "condition": "can_exit", "color": "RED"}, {"text": "Route 6", "action": "EXIT", "target_area": "KALOS_ROUTE_6", "condition": "can_exit", "color": "RED"}, {"text": "Battle Chateau", "action": "EXIT", "target_area": "BATTLE_CHATEAU", "condition": "can_exit", "color": "RED"}], "next_area": "CONNECTING_CAVE", "on_enter_event": null},
     "KALOS_ROUTE_8": {
       "area_type": "wild_route",
       "route_name": "Route 8",
@@ -1813,7 +1668,7 @@
       "next_area": "COUMARINE_CITY"
     },
     "KALOS_ROUTE_13": {"area_type": "wild_route", "route_name": "Route 13", "region": "KALOS", "battle_type": "field", "wild_pool_percentages": "KALOS_ROUTE_13_PERCENTAGES", "wild_tables": {"ALL": {"rough": [[51, 0, 10, 26, 26], [51, 0, 10, 27, 27], [51, 0, 10, 27, 27], [51, 0, 10, 28, 28], [328, 0, 10, 26, 26], [328, 0, 10, 27, 27], [328, 0, 10, 27, 27], [328, 0, 10, 28, 28], [443, 0, 10, 26, 26], [443, 0, 5, 27, 27], [443, 0, 4, 27, 27], [443, 0, 1, 28, 28]], "rock_smash": [[75, 0, 50, 26, 26], [218, 0, 30, 26, 26], [75, 0, 15, 27, 27], [218, 0, 4, 28, 28], [75, 0, 1, 28, 28]], "grass": [[51, 0, 10, 26, 26], [51, 0, 10, 27, 27], [51, 0, 10, 27, 27], [51, 0, 10, 28, 28], [328, 0, 10, 26, 26], [328, 0, 10, 27, 27], [328, 0, 10, 27, 27], [328, 0, 10, 28, 28], [443, 0, 10, 26, 26], [443, 0, 5, 27, 27], [443, 0, 4, 27, 27], [443, 0, 1, 28, 28]]}}, "min_rounds": 2, "trainer_pool": [{"name": "Ace Trainer Cordelia", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [695, 700], "rewards": {"balls": 3}}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"}, {"text": "Coumarine City", "action": "EXIT", "target_area": "COUMARINE_CITY", "condition": "can_exit", "color": "RED"}, {"text": "Lumiose City", "action": "EXIT", "target_area": "LUMIOSE_GATE_R13", "condition": "can_exit", "color": "RED"}, {"text": "Kalos Power Plant", "action": "EXIT", "target_area": "KALOS_POWER_PLANT", "condition": ["can_exit", "has_plant_badge"], "color": "RED"}], "next_area": "LUMIOSE_CITY"},
-    "KALOS_ROUTE_14": {"area_type": "wild_route", "route_name": "Route 14", "region": "KALOS", "battle_type": "grass", "wild_pool_percentages": "KALOS_ROUTE_14_PERCENTAGES", "wild_tables": {"ALL": {"grass": [[451, 0, 10, 30, 30], [451, 0, 10, 31, 31], [70, 0, 10, 31, 31], [70, 0, 10, 32, 32], [195, 0, 10, 30, 30], [704, 0, 10, 30, 30], [588, 0, 10, 30, 30], [616, 0, 10, 30, 30], [455, 0, 10, 30, 30], [93, 0, 5, 31, 31], [455, 0, 4, 31, 31], [455, 0, 1, 32, 32]], "rough": [[195, 0, 10, 30, 30], [195, 0, 10, 31, 31], [195, 0, 10, 32, 32], [704, 0, 10, 31, 31], [704, 0, 10, 32, 32], [618, 0, 10, 31, 31], [618, 0, 10, 32, 32], [588, 0, 10, 30, 30], [616, 0, 10, 30, 30], [93, 0, 5, 31, 31], [455, 0, 4, 31, 31], [455, 0, 1, 32, 32]], "surf": [[195, 0, 50, 30, 30], [618, 0, 30, 30, 30], [704, 0, 15, 31, 31], [618, 0, 4, 31, 31], [618, 0, 1, 32, 32]]}}, "horde_pool_percentages": "KALOS_ROUTE_14_HORDES", "horde_rate": 0.1, "horde_levels": [16, 17], "min_rounds": 2, "trainer_pool": [{"name": "Fairy Tale Girl Imogen", "class": "FAIRY_TALE_GIRL", "sprite": "lass.png", "team": [670, 685], "levels": [33, 35], "rewards": {"balls": 2}}, {"name": "Hex Maniac Anina", "class": "HEX_MANIAC", "sprite": "hex_maniac.png", "team": [607, 93], "levels": [34, 34], "rewards": {"balls": 2}}, {"name": "Pokemon Ranger Reed", "class": "PKMN_RANGER", "sprite": "ranger_m.png", "team": [61, 294, 611], "levels": [35, 34, 36], "rewards": {"balls": 2}}, {"name": "Pokemon Ranger Nash", "class": "PKMN_RANGER", "sprite": "ranger_m.png", "team": [704], "levels": [38], "rewards": {"balls": 2}}, {"name": "Pokemon Ranger Melina", "class": "PKMN_RANGER", "sprite": "ranger_f.png", "team": [24, 668], "levels": [35, 37], "rewards": {"balls": 2}}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"}, {"text": "Lumiose City", "action": "EXIT", "target_area": "LUMIOSE_GATE_R14", "condition": "can_exit", "color": "RED"}, {"text": "Laverre City", "action": "EXIT", "target_area": "LAVERRE_CITY", "condition": "can_exit", "color": "RED"}], "next_area": "LAVERRE_CITY", "on_enter_event": {"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [359, 655], "team_choice": {"650": [359, 655], "653": [359, 658], "656": [359, 652]}, "levels": [35, 35], "is_boss_battle": true, "rewards": {"balls": 8}, "by_character": {"calem": {"team": [678, 359, 655], "team_choice": {"650": [678, 359, 655], "653": [678, 359, 658], "656": [678, 359, 652]}, "levels": [35, 35, 37]}}, "dialogue": {"intro": ["{rival_name}: My partner just evolved! Let me show you!"], "player_won": ["{rival_name}: ...I'll keep training."], "player_lost": ["{rival_name}: Keep at it, {player_name}."]}}, "condition": ["has_voltage_badge", "not:has_fairy_badge"], "flag_check": "defeated_rival_route14"}},
+    "KALOS_ROUTE_14": {"area_type": "wild_route", "route_name": "Route 14", "region": "KALOS", "battle_type": "grass", "wild_pool_percentages": "KALOS_ROUTE_14_PERCENTAGES", "wild_tables": {"ALL": {"grass": [[451, 0, 10, 30, 30], [451, 0, 10, 31, 31], [70, 0, 10, 31, 31], [70, 0, 10, 32, 32], [195, 0, 10, 30, 30], [704, 0, 10, 30, 30], [588, 0, 10, 30, 30], [616, 0, 10, 30, 30], [455, 0, 10, 30, 30], [93, 0, 5, 31, 31], [455, 0, 4, 31, 31], [455, 0, 1, 32, 32]], "rough": [[195, 0, 10, 30, 30], [195, 0, 10, 31, 31], [195, 0, 10, 32, 32], [704, 0, 10, 31, 31], [704, 0, 10, 32, 32], [618, 0, 10, 31, 31], [618, 0, 10, 32, 32], [588, 0, 10, 30, 30], [616, 0, 10, 30, 30], [93, 0, 5, 31, 31], [455, 0, 4, 31, 31], [455, 0, 1, 32, 32]], "surf": [[195, 0, 50, 30, 30], [618, 0, 30, 30, 30], [704, 0, 15, 31, 31], [618, 0, 4, 31, 31], [618, 0, 1, 32, 32]]}}, "horde_pool_percentages": "KALOS_ROUTE_14_HORDES", "horde_rate": 0.1, "horde_levels": [16, 17], "min_rounds": 2, "trainer_pool": [{"name": "Fairy Tale Girl Imogen", "class": "FAIRY_TALE_GIRL", "sprite": "lass.png", "team": [670, 685], "levels": [33, 35], "rewards": {"balls": 2}}, {"name": "Hex Maniac Anina", "class": "HEX_MANIAC", "sprite": "hex_maniac.png", "team": [607, 93], "levels": [34, 34], "rewards": {"balls": 2}}, {"name": "Pokemon Ranger Reed", "class": "PKMN_RANGER", "sprite": "ranger_m.png", "team": [61, 294, 611], "levels": [35, 34, 36], "rewards": {"balls": 2}}, {"name": "Pokemon Ranger Nash", "class": "PKMN_RANGER", "sprite": "ranger_m.png", "team": [704], "levels": [38], "rewards": {"balls": 2}}, {"name": "Pokemon Ranger Melina", "class": "PKMN_RANGER", "sprite": "ranger_f.png", "team": [24, 668], "levels": [35, 37], "rewards": {"balls": 2}}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"}, {"text": "Lumiose City", "action": "EXIT", "target_area": "LUMIOSE_GATE_R14", "condition": "can_exit", "color": "RED"}, {"text": "Laverre City", "action": "EXIT", "target_area": "LAVERRE_CITY", "condition": "can_exit", "color": "RED"}], "next_area": "LAVERRE_CITY", "on_enter_event": null},
     "KALOS_ROUTE_15": {
       "area_type": "wild_route",
       "route_name": "Route 15",
