@@ -5806,6 +5806,101 @@ for _p in HQ["rooms"]["chamber"]["people"]:
             _o["event"] = {"world": "kalos_story", "lines": ["(%s stirs, and its eyes open.)" % _b["name"]],
                            "legend": {"id": _b["id"], "name": _b["name"], "level": _b["level"], "victory_flag": _b["victory_flag"]}}
 
+# ======================================================================== batch 14f: Legends Z-A's side missions (11-30)
+# Only those with a content reason (Jordan, questions/KALOS.md: a Mega Stone, a legend or Mythical, a key item or a TM-style
+# unlock): ten that give a TM and one that gives the Galarica Cuff and Wreath - kanto_handoff/kalos_check/ZA_SIDE_LIST.md
+# (Bulbapedia's side mission pages, 11-30; our own words). Bulbapedia names no spots or unlock points: each opens with the
+# main mission at its level band and stands on a street by the kind of place it names. Z-A's TMs given as ours, by move.
+_SM_GO = {"lv30": "za_mm10", "lv36": "za_mm14", "lv45": "za_mm19", "lv50": "za_mm24", "lv55": "za_mm26"}
+
+
+def _sm(no, text, sheet, lines, team, lvls, won, tm, cond, name=None, cls="PKMN_TRAINER", sprite="b2_ace_trainer_f.png", done=None, **kw):
+    """One side mission's battle: its flag za_sm<no>, and its TM (or items) handed over by its own whole-map scene."""
+    flag = "za_sm%03d" % no
+    return _za_fight(text, sheet, lines, flag, _za_battle(name or text, cls, sprite, team, lvls, won, **kw), cond,
+                     done=done or ["(Side Mission %03d complete.)" % no])
+
+
+def _sm_reward(m, no, gift, lines):
+    _gift_scene(m, "za_sm%03d" % no, "za_sm%03d_got" % no, lines, {"gift_item": dict(gift)})
+
+
+def _course(no, stages, tm, cond):
+    """Rintaro's Full Course of Battles at Le Nah: the Gourmets one after another (Z-A's no-healing rule isn't built -
+    each is its own battle). One table, its options in order; the last sets za_sm<no>."""
+    out, prev = [], list(cond)
+    for i, (who, team, lv) in enumerate(stages):
+        flag = "za_sm%03d" % no if i == len(stages) - 1 else "za_sm%03d_%d" % (no, i + 1)
+        out.append(_za_fight("Full Course %s" % ("*" * {29: 1, 60: 2, 94: 3}[no]), "kx_man.png",
+                             ["Rintaro: Full Course of Battles, course %d of %d - %s, at your table." % (i + 1, len(stages), who)],
+                             flag, _za_battle(who, "GOURMET", "b2_waiter.png", team, [lv] * len(team),
+                                              "%s: My compliments to the Trainer." % who,
+                                              **({"mega": 248} if 248 in team else {})),
+                             prev, done=["Rintaro: The full course, finished. Bravo."]))
+        prev = list(cond) + [flag]
+    return out
+
+
+# ---------------------------------------------------------------------- Lv. 30-34 (after Zygarde's test, MM10)
+_sm26 = _street(LUMIOSE_SOUTH, _TAXI[0] + 12, _TAXI[1] + 4)
+_add_person(LUMIOSE_SOUTH, *_sm26, _sm(
+    26, "Armie", "kx_man_2.png", ["Armie: Burn, Litleo, burn! My Fire team never cools down. Want to feel the heat?"],
+    [667, 229, 322], [30, 30, 30], "Armie: Burned out... Here, keep the fire going with this.", "TM107", [_SM_GO["lv30"]]))
+_sm_reward(LUMIOSE_SOUTH, 26, {"TM107": 1, "FIRE_STONE": 1}, ["(Armie hands you TM Will-O-Wisp and a Fire Stone.)"])
+_LENAH = LUMIOSE_SOUTH["rooms"]["le_nah"]
+_add_person(_LENAH, *_near_open(_LENAH, 6, 20), _course(29, [("Gourmet Audrey", [511, 672], 30), ("Gourmet Thomas", [515, 318], 30),
+                                                            ("Gourmet Thierry", [513, 667], 30)], "TM103", [_SM_GO["lv30"]]))
+_sm_reward(_LENAH, 29, {"TM103": 1}, ["Rintaro: One Star, cleared. Your reward: TM Substitute."])
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ[0] - 8, _HZ[1] + 5), _sm(
+    34, "Psychic", "kx_psychic.png", ["Psychic: Light Screen and Reflect - my walls stand firm. Can you break them?"],
+    [666, 64], [34, 34], "Psychic: My walls... crumbled. Take this - build your own.", "TM074", [_SM_GO["lv30"]], sprite="b2_ace_trainer_m.png"))
+_sm_reward(LUMIOSE_PLAZAS, 34, {"TM074": 1}, ["(You receive TM Reflect.)"])
+
+# ---------------------------------------------------------------------- Lv. 36-45 (Rank E, MM14 / Rank D, MM19)
+_add_person(LUMIOSE_SOUTH_W, *_street(LUMIOSE_SOUTH_W, 50, 120), _sm(
+    41, "Hiker", "kx_hiker.png", ["Hiker: Watch your step - this court's full of traps, and I set them."],
+    [95, 323, 569], [36, 36, 37], "Hiker: Sprung my own trap. Here - spikes of your own.", "TM090", [_SM_GO["lv36"]], sprite="b2_veteran_m.png"))
+_sm_reward(LUMIOSE_SOUTH_W, 41, {"TM090": 1}, ["(You receive TM Spikes.)"])
+_add_person(LUMIOSE_NORTH, *_street(LUMIOSE_NORTH, 120, 60), _sm(
+    46, "Bird Keeper", "kx_backpacker.png", ["Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."],
+    [16, 17, 18], [42, 42, 43], "Bird Keeper: Grounded. You've earned your wings - here.", "TM097", [_SM_GO["lv45"]], sprite="b2_ace_trainer_m.png"))
+_sm_reward(LUMIOSE_NORTH, 46, {"TM097": 1}, ["(You receive TM Fly.)"])
+_add_person(_LENAH, *_near_open(_LENAH, 12, 20), _course(60, [("Gourmet Talia", [18, 334, 663], 45), ("Gourmet Georges", [95, 689, 306], 45),
+                                                             ("Gourmet Michelle", [315, 71, 460], 45), ("Gourmet Adeline", [225, 713, 362], 45),
+                                                             ("Gourmet Yannick", [65, 80, 475], 45)], "TM314", [_SM_GO["lv45"], "za_sm029"]))
+_sm_reward(_LENAH, 60, {"TM314": 1}, ["Rintaro: Two Stars, cleared. Your reward: TM Whirlwind."])
+
+# ---------------------------------------------------------------------- Lv. 50-54 (Rank C, MM24)
+_add_person(LUMIOSE_PLAZAS_S, *_street(LUMIOSE_PLAZAS_S, 60, 40), _sm(
+    75, "Girl", "kx_schoolgirl.png", ["Girl: Have you seen Pokemon from Galar? Mine are a little unusual."],
+    [2023, 2030], [50, 50], "Girl: You know your stuff. These are for a Galarian Slowpoke - the Cuff and the Wreath.", None,
+    [_SM_GO["lv50"]], sprite="b2_ace_trainer_f.png"))
+_sm_reward(LUMIOSE_PLAZAS_S, 75, {"GALARICA_CUFF": 1, "GALARICA_WREATH": 1}, ["(You receive the Galarica Cuff and the Galarica Wreath.)"])
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ[0] + 12, _HZ[1] - 4), _sm(
+    79, "Fairy Fan", "kx_woman.png", ["Fairy Fan: My Clefairy only know Metronome. Anything can happen - shall we?"],
+    [35, 35, 36], [51, 51, 52], "Fairy Fan: Fate swung your way. Take the move itself.", "TM080", [_SM_GO["lv50"]],
+    movesets={"35": ["METRONOME"], "36": ["METRONOME"]}))
+_sm_reward(LUMIOSE_PLAZAS, 79, {"TM080": 1}, ["(You receive TM Metronome.)"])
+_add_person(LUMIOSE_SOUTH, *_street(LUMIOSE_SOUTH, _TAXI[0] + 3, _TAXI[1] + 3), _sm(
+    88, "Novice Cabbie", "kx_woman_1.png",
+    ["Cabbie: Taxi? I only know the way to Magenta's Pokemon Center... Hop in.",
+     "(A wobbly ride later, you're at Magenta's Center. The cabbie wants to battle - to settle her nerves.)"],
+    [587, 530, 428], [53, 53, 54], "Cabbie: Faster next time, I promise. Take this - for speed.", "TM004", [_SM_GO["lv50"]], cls="DRIVER"))
+_sm_reward(LUMIOSE_SOUTH, 88, {"TM004": 1}, ["(You receive TM Agility.)"])
+
+# ---------------------------------------------------------------------- Lv. 55-57 (Rank B, after the SBC's invitation, MM26)
+_add_person(_LENAH, *_near_open(_LENAH, 18, 20), _course(94, [
+    ("Gourmet", [71, 545, 569], 55), ("Gourmet", [323, 663, 668], 55), ("Gourmet", [703, 36, 282], 55),
+    ("Gourmet", [713, 302, 715], 55), ("Gourmet", [115, 94, 208], 55), ("Gourmet", [212, 448, 681], 55),
+    ("Gourmet", [142, 121, 478], 55), ("Gourmet", [24, 673, 407], 55), ("Gourmet", [130, 691, 149], 55),
+    ("Gourmet", [780, 227, 248], 55)], "TM181", [_SM_GO["lv55"], "za_sm060"]))
+_sm_reward(_LENAH, 94, {"TM181": 1}, ["Rintaro: Three Stars. Magnifique. Your reward: TM Knock Off."])
+_add_person(CENTRICO, *_street(CENTRICO, 50, 80), _sm(
+    96, "Artist", "kx_artist_f.png", ["Artist: Battle is art - and art is an explosion. Let us create."],
+    [703, 93, 95, 584, 569, 711], [57] * 6, "Artist: A masterpiece. Take this, and make your own.", "TM237", [_SM_GO["lv55"]]))
+_sm_reward(CENTRICO, 96, {"TM237": 1}, ["(You receive TM Self-Destruct.)"])
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
