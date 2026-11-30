@@ -73,7 +73,7 @@ r23 = tmaps["UNOVA_ROUTE_23"]
 check(set(r23["exits"].values()) >= {"VICTORY_ROAD_UNOVA", "GIANT_CHASM"}, "Route 23: from the Giant Chasm to Victory Road")
 check(len(r23["trainer_spots"]) == 12 and sum(r.count("b") for r in r23["art"]) == 6, "Route 23: twelve trainers, the six boulders")
 check({"healer", "old_man", "grotto"} <= set(r23["rooms"]), "Route 23: the healer's house, the old man's, the Hidden Grotto")
-fakes = [c for c in opts(r23) if c.get("action") == "BOSS"]
+fakes = [c for c in opts(r23) if c.get("action") == "BOSS" and "Poke Ball" in str(c.get("text"))]   # (13c: Azelf roams here too)
 check(len(fakes) == 3 and all(c["boss"]["id"] == 591 and c["boss"]["level"] == 56 for c in fakes), "three fake items: Amoonguss Lv 56")
 vro = tmaps["VICTORY_ROAD_UNOVA"]
 check(vro["exits"].get("^") == "VICTORY_ROAD_CAVE_1F" and "center" in vro["rooms"], "Victory Road's entrance: the caves and the Center")
