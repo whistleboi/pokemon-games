@@ -530,6 +530,7 @@ story.story_flags.clear(); story.story_flags.update(_sv12)
 
 print("13) swarms (src/world/swarms.py): Platinum's 22, one a day once you have the National Pokedex; Sandgem's news")
 from src.world import swarms as _sw
+from src.world import seasons as _sw_seasons
 from src.states.overworld.route_encounters import RouteEncounters as _RS13
 _sv13 = dict(story.story_flags)
 story.story_flags.pop("unlocked_national_dex", None)
@@ -538,6 +539,11 @@ story.story_flags["unlocked_national_dex"] = True
 _t1, _t2 = _sw.today(story, "SINNOH"), _sw.today(story, "SINNOH")
 _days = {_sw.today(story, "SINNOH", day="2026-12-%02d" % d)[0] for d in range(1, 29)}
 check(_t1 == _t2 and _t1[0] in _sw.SWARMS["SINNOH"] and len(_days) >= 8, f"one swarm a day, the same all day ({_t1}); {len(_days)} different places over 28 days")
+_today13, _seas13 = _sw.today, _sw_seasons.adjust_pool   # (11-29: a fixed day with a grass swarm, and no weather on the
+_fix13 = next("2026-12-%02d" % d for d in range(1, 29) if _sw.kind_today(story, "SINNOH", day="2026-12-%02d" % d) == "grass")
+_sw.today = lambda st, r, day=None: _today13(st, r, day or _fix13)   #  share: the real date's rain doubled Route 226's Krabby)
+_sw_seasons.adjust_pool = lambda game, pool, key: pool
+_t1 = _sw.today(story, "SINNOH")
 _area, _sp = _t1
 story.current_area_key = _area
 _rs = _RS13.__new__(_RS13); _rs.game = g; _rs.area_data = _AD[_area]
@@ -549,13 +555,14 @@ story.current_area_key = _other
 _rs.area_data = _AD[_other]
 _pool2 = _rs._get_wild_pool(_AD[_other])
 check(0.35 <= _share <= 0.45 and str(_sw.SWARMS["SINNOH"][_other]) not in _pool2,
-      f"{_area}: {_sp} is {_share:.0%} of the grass today; {_other} has no swarm Pokemon today")
+      f"{_area}: {_sp} is {_share:.0%} of the grass on {_fix13}; {_other} has no swarm Pokemon that day")
 _kid = next(q for q in _tm["SANDGEM_TOWN"]["rooms"]["assistant"]["people"] if isinstance(q, dict) and q.get("text") == "Little sibling")
 _said13 = []
 from src.states.overworld.common import _run_story_event as _rse13
 _rse13(p, _kid["event"], lambda c: True, lambda l, **k: _said13.extend(l))
 _nm13 = str(g.loader.fetch_specific(int(_sp))["name"]).replace("-", " ").title()
 check(any(_nm13 in l and _sw.place_name(_area) in l for l in _said13), f"Sandgem: the little sibling saw it on the news ({_said13[:1]})")
+_sw.today, _sw_seasons.adjust_pool = _today13, _seas13
 story.story_flags.clear(); story.story_flags.update(_sv13)
 
 print("14) the Poke Radar (src/world/poke_radar.py): Rowan's gift after the National Pokedex; shaking grass, chains")

@@ -347982,7 +347982,17 @@
      },
      "Gate attendant"
     ],
-    "title": "Gate"
+    "title": "Gate",
+    "land": {
+     "48,52": [
+      48,
+      50
+     ],
+     "49,52": [
+      49,
+      50
+     ]
+    }
    },
    "stower": {
     "theme": "room",
