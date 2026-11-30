@@ -1155,6 +1155,38 @@
    549
   ]
  },
+ "255": {
+  "b2_id": 255,
+  "class": "HIKER",
+  "levels": [
+   33,
+   33
+  ],
+  "name": "Hiker Hugh",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "hugh.png",
+  "team": [
+   529,
+   533
+  ]
+ },
+ "256": {
+  "b2_id": 256,
+  "class": "HIKER",
+  "levels": [
+   34
+  ],
+  "name": "Hiker Clarke",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_hiker.png",
+  "team": [
+   525
+  ]
+ },
  "265": {
   "b2_id": 265,
   "class": "ACE_TRAINER",

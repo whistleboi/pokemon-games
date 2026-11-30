@@ -438,8 +438,8 @@ want = ["past_badge_trio", "past_badge_basic", "past_badge_insect", "past_badge_
         "past_badge_freeze", "past_badge_legend"]
 check([g["barred"][0]["until"]["flag_condition"] for g in gates[:8]] == want and gates[8]["exits"].get("^") == "PAST_VICTORY_ROAD",
       "eight Badge Check Gates, Trio to Legend, then the hall to Victory Road")
-check(vr["exits"].get("v") == "PAST_UNOVA_ROUTE_10" and len(vr["rooms"]) == 14 and len(vr["inside"]) == 17,
-      f"Victory Road: the mountainside and its 14 caves ({len(vr['rooms'])} rooms, {len(vr['inside'])} doors)")
+check(vr["exits"].get("v") == "PAST_UNOVA_ROUTE_10" and len(vr["rooms"]) == 15 and len(vr["inside"]) == 17,
+      f"Victory Road: the mountainside, its 14 caves and the Trial Chamber ({len(vr['rooms'])} rooms, {len(vr['inside'])} doors)")
 bad = []
 for name, c in vr["rooms"].items():
     for L, tgt in c["exits"].items():
@@ -907,6 +907,19 @@ check(flags.get("w1_thundurus_free"), "Route 7's storm after the Legend Badge se
 _ld = _boss(tmaps["PAST_ABUNDANT_SHRINE"])
 check(_ld and _ld[0]["boss"]["id"] == 645 and "party_has:642" in _ld[0]["condition"] and _ld[0]["boss"].get("is_shiny"),
       "the Abundant Shrine: Landorus, Lv 70, shiny, when Thundurus is with you")
+
+print("44) Cobalion and Terrakion (part 34): Mistralton Cave's Guidance Chamber, Victory Road's Trial Chamber")
+_r6 = tmaps["PAST_UNOVA_ROUTE_6"]["rooms"]
+check({"mc1", "mc2", "guidance"} <= set(_r6) and _r6["mc1"]["exits"].get("^") == "ROOM:mc2"
+      and "ROOM:guidance" in _r6["mc2"]["exits"].values(), "Route 6 -> Mistralton Cave 1F -> 2F -> the Guidance Chamber")
+_co = _boss(_r6["guidance"])
+check(_co and _co[0]["boss"]["id"] == 638 and _co[0]["boss"]["level"] == 42 and _co[0]["boss"].get("is_shiny"),
+      "the Guidance Chamber: Cobalion, Lv 42, shiny, after the Hall of Fame")
+_vr = tmaps["PAST_VICTORY_ROAD"]["rooms"]
+check("ROOM:cave229" in _vr["cave226"]["exits"].values() and "cave229" in _vr, "Victory Road's cave 226 -> the Trial Chamber")
+_te = _boss(_vr["cave229"])
+check(_te and _te[0]["boss"]["id"] == 639 and _te[0]["boss"]["level"] == 42 and _te[0]["boss"].get("is_shiny"),
+      "the Trial Chamber: Terrakion, Lv 42, shiny, after the Hall of Fame")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
