@@ -718,7 +718,7 @@ ROUTE_4 = route(
           6: _ball("Poke Ball in the north-west", "NET_BALL", "xy_ball_route4_6", name="a Net Ball"),
           7: _ball("Poke Ball in the north-east", "ETHER", "xy_ball_route4_7", name="an Ether")},
     {3: ["PERLE FOUNTAIN", "Acceptance creates harmony."]},
-    edges={53: "SANTALUNE_CITY"}, exits={"^": ("LUMIOSE_CITY", [(x, 1) for x in range(16, 19)])},
+    edges={53: "SANTALUNE_CITY"}, exits={"^": ("LUMIOSE_GATE_SOUTH", [(x, 1) for x in range(16, 19)])},
     trainers={10: ("Roller Skater Roland", 3), 11: ("Roller Skater Calida", 3), 12: ("Poke Fan Gabe", 3),
               13: ("Poke Fan Agnes", 3), 14: ("Gardener Wheaton", 3), 15: ("Gardener Fabian", 3),
               16: ("Gardener Grover", 3), 17: ("Preschooler Adrian", 3), 18: ("Preschooler Mia", 3)},
@@ -739,6 +739,246 @@ ROUTE_22 = _wall_from(route(
     trainers={13: ("Lass Elin", 3), 14: ("Lass Elsa", 3), 16: ("Rising Star Loic", 3), 17: ("Rising Star Louise", 3),
               18: ("Schoolboy Rabbie", 3), 19: ("Schoolgirl Mackenzie", 3)}), 35)
 
+# ====================================================================================================== batch 2 (11-29)
+# Lumiose City, first visit (X's south side: a blackout keeps the north and the avenues shut). As X splits it (Jordan
+# 11-29): South Boulevard's two zones from X's rails (63: from Route 4's gate round to the Lab and the Center; 64: the west
+# side, Cafe Soleil, round to Route 5's gate), each a walked town; the gates are places of their own. The avenues' and
+# North Boulevard's mouths are left shut (the blackout), as X has them on a first visit; Vernal Avenue and the rest of the
+# plaza grid come with batch 7, with the north.
+LOOK.update({6: "kx_sycamore.png", 10: "kx_diantha.png", 23: "kx_lysandre.png", 53: "kx_backpacker.png",
+             62: "kx_clerk.png", 95: "kx_scientist_f.png", 96: "kx_scientist_m.png", 119: "kx_mr_bonding.png",
+             49: "kx_waitress.png", 114: "kx_gentleman.png", 58: "kx_punk_f.png", 65: "kx_stylist_1.png",
+             85: "kx_tourist_m.png", 101: "kx_man_1.png", 102: "kx_beauty.png", 166: "kx_woman.png", 88: "kx_man.png",
+             92: "kx_beauty_t.png"})
+OUTSIDE.update({75: 63, 83: 63, 86: 63, 88: 63, 107: 63, 141: 63, 124: 64, 125: 64, 142: 64, 91: 64, 144: 64})
+LAB_DONE = ["xy_lab_done"]
+
+
+def gate(z, people, exits, scenes=None):
+    """A gate building as its own place (X's gates hold story: Dexio's TM, Mr. Bonding): the room's tiles, its two ways
+    out ({char: (area, [(x, y)...])}) straight onto the places either side."""
+    g = _geo(z)
+    rows, ppl, sg = _place(g, people, {})
+    out = {}
+    for ch, (target, tiles) in exits.items():
+        for x, y in tiles:
+            rows[y][x] = ch
+        out[ch] = target
+    m = {"theme": "room", "art": ["".join(r) for r in rows], "exits": out, "buildings": {}, "roofs": _picture(g),
+         "people": ppl, "signs": sg, "rooms": {}, "inside": {}, "edge_to": {}}
+    if scenes:
+        m["scenes"] = scenes
+    return m
+
+
+# ------------------------------------------------------------------------------------------- the gate from Route 4 (70)
+GATE_SOUTH = gate(
+    70, {0: _say("Backpacker", "Lumiose is the biggest city in Kalos... and there's still so much of it I haven't seen."),
+         1: _say("Gate guard", "Welcome to Lumiose City, the City of Light!"),
+         2: _say("Sina", "Sina: Right through this gate and you're in Lumiose! Go on!", condition=["xy_dexio_tm"]),
+         3: _say("Dexio", "Dexio: The lab is on South Boulevard. Sina will show you.", condition=["xy_dexio_tm"])},
+    {"^": ("LUMIOSE_CITY", [(x, 0) for x in range(4, 7)]), "v": ("KALOS_ROUTE_4", [(x, 15) for x in range(4, 7)])},
+    scenes=[{"trigger": "enter", "condition": ["xy_sina_dexio", "not:xy_dexio_tm"], "flag": "xy_dexio_tm",
+             "cast": [{"sheet": "kx_dexio.png", "from": [6, 5], "to": "player", "stay": True,
+                       "lines": ["Dexio: So, how are you and your partner getting along? ...I can tell. You're close already.",
+                                 "Dexio: Then this is for you: TM27, Return. The stronger your bond, the stronger the move."],
+                       "then": "event:xy_dexio_tm"}]}])
+
+# ----------------------------------------------------------------------------------- South Boulevard, east half (63)
+LAB = room(83, {6: _say("Receptionist", "Welcome to the Sycamore Pokemon Laboratory. The professor researches Pokemon Evolution."),
+                0: _say("Assistant by the shelves", "The professor has taught so many people about Pokemon!"),
+                7: _say("Dexio", "Dexio: The professor is on the third floor. Hop in the lift!", condition=["not:xy_lab_done"])},
+           {}, stairs={(9, 1): ("g", "ROOM:lab_3f"), (13, 1): ("h", "ROOM:lab_2f")},
+           scenes=[{"trigger": "enter", "condition": LAB_DONE + ["not:xy_met_lysandre", cond], "flag": "xy_met_lysandre",
+                    "cast": [{"sheet": "kx_lysandre.png", "from": [4, 9], "to": "player",
+                              "lines": ["???: Ah, and here is one of them now... You have a Pokedex from the professor.",
+                                        "???: How wonderful. You are one of the chosen ones.",
+                                        "Lysandre: I am Lysandre. I've learned all I can about Pokemon, to help build a brighter future.",
+                                        "Lysandre: Professor Sycamore has taught me so much. This world must become a better place...",
+                                        "Lysandre: ...and those chosen to make it so must work tirelessly. My wish? A more beautiful world.",
+                                        "Lysandre: I'll be off. Give the professor my best."], "leave": [11, 12]},
+                             {"sheet": "kx_sina.png", "from": [5, 10], "leave": [10, 12],
+                              "lines": ["Sina: ...I wonder what kind of beautiful world Lysandre wants."]},
+                             {"sheet": sheet, "from": [10, 4], "to": "player", "leave": [12, 12],
+                              "lines": ["%s: There's something I want to talk to you about. I'll wait for you at Cafe Soleil, neighbour!" % who]}]}
+                   for cond, sheet, who in ((BOY, "kx_serena.png", "Serena"), (GIRL, "kx_calem.png", "Calem"))])
+LAB_2F = room(84, {1: _gift("Scientist by the plants", ["Being with Pokemon all the time is how you become good friends. Please use these!"],
+                            "LUXURY_BALL", "xy_lab_luxury",
+                            ["A Pokemon caught in a Luxury Ball becomes friendly more quickly."], count=5),
+                   0: _say("Researcher", "The professor studies Evolution and change. They say he learned a lot from Professor Rowan in Sinnoh."),
+                   2: _say("Inventor", "I'm developing a tool for my research. It's hard work! Please be patient."),
+                   3: _say("Researcher by the desk", "Some Pokemon look different depending on whether they're male or female."),
+                   4: _say("Boy by the machine", "Every Pokemon has an Ability. Some work in battle, some out in the field."),
+                   5: _say("Girl by the window", "Battling in perfect step with my favourite Pokemon gives me chills!")},
+              {}, stairs={(9, 1): ("g", "ROOM:lab_3f"), (13, 1): ("h", "ROOM:lab")})
+SYCAMORE_HELLO = [
+    "Sycamore: Fantastic! You're here! Thank you for coming all the way from Vaniville Town.",
+    "Sycamore: I'm Professor Sycamore! How is your journey going? Met lots of Pokemon? Let me see your Pokedex...",
+    "Sycamore: Well now, you DO have a certain je ne sais quoi! I have a good feeling about you.",
+    "Sycamore: When I heard the Rhyhorn racer Grace and her family were moving to Vaniville, I thought: you should have a Pokemon and travel Kalos too!",
+    "Shauna: Hi, Professor! Sorry to keep you waiting!",
+]
+LAB_3F_SCENES = [
+    {"trigger": "enter", "condition": ["not:xy_sycamore_battled", BOY], "flag": "xy_sycamore_hello",
+     "cast": [{"person": "Sycamore", "lines": SYCAMORE_HELLO},
+              {"sheet": "kx_serena.png", "from": [19, 12], "to": "player", "stay": True,
+               "lines": ["Serena: Sorry to have kept you waiting.",
+                         "Sycamore: Fantastic! Now, let's all have a Pokemon battle! And your opponent... shall be me!",
+                         "Shauna: A battle in the lab?! Why do YOU get to battle the professor?",
+                         "Sycamore: Just so you know, I'm not that tough!"],
+               "then": "event:xy_sycamore_battle"}]},
+    {"trigger": "enter", "condition": ["not:xy_sycamore_battled", GIRL], "flag": "xy_sycamore_hello",
+     "cast": [{"person": "Sycamore", "lines": SYCAMORE_HELLO},
+              {"sheet": "kx_calem.png", "from": [19, 12], "to": "player", "stay": True,
+               "lines": ["Calem: Sorry to have kept you waiting.",
+                         "Sycamore: Fantastic! Now, let's all have a Pokemon battle! And your opponent... shall be me!",
+                         "Shauna: A battle in the lab?! Why do YOU get to battle the professor?",
+                         "Sycamore: Just so you know, I'm not that tough!"],
+               "then": "event:xy_sycamore_battle"}]},
+    {"trigger": "enter", "condition": ["xy_sycamore_battled", "not:xy_kanto_starter"], "who": "Sycamore",
+     "lines": ["Sycamore: I think I've about figured you out! It'd be fantastic if you took another Pokemon along.",
+               "Sycamore: Bulbasaur, Charmander and Squirtle, from the Kanto region. Pick one! One that complements your team, perhaps."],
+     "then": "event:xy_kanto_starter"},
+    {"trigger": {"zone": [0, 0, 23, 14]}, "condition": ["xy_kanto_starter", "not:xy_lab_done"], "flag": "xy_lab_done",
+     "cast": [{"sheet": "kx_tierno.png", "from": [10, 3], "to": "player", "stay": True,
+               "lines": ["Tierno: Hi, Professor Sycamore! Huh, everyone's already here.",
+                         "Sycamore: Wonderful! Now that we're all here, a few words.",
+                         "Sycamore: Be the best Trainer you can be - and have fun travelling with your Pokemon!",
+                         "Sycamore: And help me solve the Kalos region's greatest mystery: Mega Evolution, a new kind of Evolution that happens in battle.",
+                         "Trevor: Mega Evolution? And the Pokedex?",
+                         "Sycamore: Trevor, my lad, if that's what being the best means to you, go out there and complete it!",
+                         "Sycamore: If you're looking into Mega Evolution, try Camphrier Town. A town with a lot of history - you might find a hint there.",
+                         "Sycamore: Out there you'll meet Pokemon and people with all sorts of ways of living. Accept them, and think about what really matters."],
+               "leave": [10, 1]},
+              {"sheet": "kx_trevor.png", "from": [11, 3], "to": "player", "leave": [12, 1],
+               "lines": ["Trevor: Oh! Uh... I'll complete the Pokedex, then!"]}]},
+]
+LAB_3F = room(85, {4: [_say("Sycamore", "Sycamore: Fantastic! Make yourself at home.", condition=["not:xy_lab_done"]),
+                       _say("Sycamore ", "Sycamore: Mega Evolution is waiting to be understood. Camphrier Town might hold a hint!",
+                            condition=LAB_DONE)],
+                   0: _gift("Scientist by the desk", ["The professor asked me to give you this: TM54, False Swipe!",
+                                                      "It leaves a Pokemon with 1 HP instead of knocking it out. Great for catching!"],
+                            "TM057", "xy_false_swipe", ["False Swipe never knocks a Pokemon out. Handy, isn't it?"],
+                            condition=LAB_DONE)},
+              {}, stairs={(9, 1): ("g", "ROOM:lab_2f"), (13, 1): ("h", "ROOM:lab")}, scenes=LAB_3F_SCENES)
+LUMIOSE_SCENES = [
+    {"trigger": "enter", "condition": ["xy_dexio_tm", "not:xy_lumiose_arrived"], "flag": "xy_lumiose_arrived",
+     "cast": [{"sheet": "kx_sina.png", "from": [130, 62], "to": "player",
+               "lines": ["Sina: Welcome to Lumiose, the City of Light! The professor's lab is along South Boulevard. Follow me that way!",
+                         "Sina: I'll wait in front of the lab for you!"], "leave": [47, 72]}]},
+]
+LUMIOSE_SOUTH = town(
+    63, {11: _say("Tourist", "Pokemon Centers look the same everywhere... but Lumiose's somehow looks so fashionable!"),
+         10: _say("Man by the restaurant", "Over here! You can enjoy battles and food at this restaurant!")},
+    {},
+    {75: ("center", "center"), 83: ("lab", "lab"), 86: ("house", "transport"), 88: ("house", "cafe_introversion"),
+     107: ("house", "pr_studio"), 141: ("house", "le_nah"), 70: ("gate", None, "LUMIOSE_GATE_SOUTH")},
+    rooms={
+        "center": room(75, {4: {"text": "Nurse", "action": "HEAL"}, 10: {"text": "Shop", "action": "SHOP"},
+                            11: {"text": "Shop ", "action": "SHOP"},
+                            0: _say("Backpacker by the window", "So many moves! Pokemon learn new ones as they level up - I always try them straight away!"),
+                            2: _say("Lass by the sofa", "With the Exp. Share on, your whole team gets Exp. Points, even those that never battle!")},
+                       {}),
+        "lab": LAB, "lab_2f": LAB_2F, "lab_3f": LAB_3F,
+        "transport": room(86, {4: _say("Clerk", "Welcome to the Lumiose Transportation Office!",
+                                       "The Gogoat Shuttle, the Lumi Cabs and the TMV are all stopped by the blackout, I'm afraid."),
+                               3: _say("Woman by the map", "Lumiose is so big... the cabs make it easy to get around. When they're running!")},
+                          {}),
+        "cafe_introversion": room(88, {1: _say("Quiet man", "This is a cafe for shy people who still love to talk to others."),
+                                       0: _say("Man by the wall", "Trading Pokemon with someone you've never met... it's wonderful..."),
+                                       5: _say("Woman at the table", "A Pokemon from someone I passed by came and played with mine once!")},
+                                  {}),
+        "pr_studio": room(107, {0: _say("Studio clerk", "Welcome to the PR Video Studio! We make promotional videos for Trainers.",
+                                        "Our cameras are being serviced right now - come back another time!"),
+                                1: _say("Gardener by the set", "I hope my video gets seen by lots of people!"),
+                                2: _say("Man on the set", "Ten seconds of pure me. That's what a PR video is!"),
+                                6: _say("Stylist", "You'd look great on camera, you know!"),
+                                7: _say("Woman by the door", "Making my own video! It's a dream come true!")},
+                           {}),
+        "le_nah": room(141, {2: _say("Gentleman at the table", "We're enjoying the flavours and the atmosphere. And looking good doing it."),
+                             8: _say("Waiter", "So what if we've only one star? We'll be the best one-star restaurant there is!"),
+                             9: _say("Diner", "The heart of a Double Battle is the bond between two Pokemon.")},
+                        {}),
+    },
+    edges={64: "LUMIOSE_SOUTH_WEST"},
+    scenes=LUMIOSE_SCENES,
+    extra_people=[(45, 72, _say("Sina", "Sina: This is the Sycamore Pokemon Lab! In you go!", condition=["xy_lumiose_arrived", "not:xy_lab_done"], _look="sheet:kx_sina.png")),
+                  (47, 72, _say("Dexio", "Dexio: The professor can't wait to meet you.", condition=["xy_lumiose_arrived", "not:xy_lab_done"], _look="sheet:kx_dexio.png")),
+                  (57, 54, _say("Guard", "I'm sorry. There's a blackout - you can't go any farther until it's fixed.", _look="sheet:kx_man.png"))],
+)
+
+# ----------------------------------------------------------------------------------- South Boulevard, west half (64)
+CAFE_SOLEIL_CAST = lambda rival, sheet: [   # noqa: E731
+    {"sheet": "kx_lysandre.png", "from": [8, 2], "stay": True,
+     "lines": ["%s: Oh, it's Lysandre... and is that Diantha? Lysandre heads Lysandre Labs - they made the Holo Caster." % rival,
+               "%s: And Diantha's one of the most famous movie stars in the world!" % rival,
+               "Lysandre: You were wonderful as a young girl in your first film. Wouldn't you rather stay young and beautiful forever?"]},
+    {"sheet": "kx_diantha.png", "from": [6, 3], "stay": True,
+     "lines": ["Diantha: What a strange question. Why would I want to play the same roles forever?",
+               "Diantha: Everything changes. I want to change too - I look forward to new roles as I grow older.",
+               "Lysandre: Everything beautiful should stay that way forever. I can't bear to watch the world grow uglier.",
+               "Lysandre: ...Oh. Hello. This is Diantha: she gives her life to making others happy. If only everyone were like her.",
+               "Lysandre: If you'll excuse me."]},
+    {"as": 0, "leave": [6, 12]},
+    {"as": 1, "lines": ["Diantha: And who are you two? ...A Trainer myself, in my free time. I look forward to battling you someday!"],
+     "leave": [6, 13]},
+    {"sheet": sheet, "from": [7, 9], "to": "player",
+     "lines": ["%s: Oh, right! I wanted to ask you something, neighbour." % rival,
+               "%s: How about a competition - you and me - to see who ends up stronger? Just so you know, I won't lose." % rival],
+     "leave": [6, 13]},
+]
+CAFE_SOLEIL = room(125, {6: _say("Woman by the window", "This cafe is Diantha's favourite! I come every day hoping to see her..."),
+                         2: _say("Man with the espresso", "The only thing that matters about espresso is whether it's delicious."),
+                         5: _say("Waitress", "Lysandre's gathering young people to help society, I hear.")},
+                   {},
+                   scenes=[{"trigger": "enter", "condition": ["xy_met_lysandre", "not:xy_cafe_soleil", BOY], "flag": "xy_cafe_soleil",
+                            "cast": CAFE_SOLEIL_CAST("Serena", "kx_serena.png")},
+                           {"trigger": "enter", "condition": ["xy_met_lysandre", "not:xy_cafe_soleil", GIRL], "flag": "xy_cafe_soleil",
+                            "cast": CAFE_SOLEIL_CAST("Calem", "kx_calem.png")}])
+LUMIOSE_SOUTH_W = town(
+    64, {5: _say("Boy on the corner", "Huh? Have you been to the cafe already?")},
+    {},
+    {125: ("house", "cafe_soleil"), 124: ("house", "salon"), 142: ("house", "shutterbug"), 91: ("house", "office_west"),
+     144: ("house", "office_south"), 71: ("gate", None, "LUMIOSE_GATE_WEST")},
+    rooms={
+        "cafe_soleil": CAFE_SOLEIL,
+        "salon": room(124, {0: _say("Stylist", "Welcome to Coiffure Clips! We're fully booked today, I'm afraid - do come back!"),
+                            1: _say("Customer", "They do the perfect cut here. I come every month.")},
+                      {}),
+        "shutterbug": room(142, {0: _say("Photographer", "Our customers love taking photos - and having theirs taken!"),
+                                 1: _say("Boy with a camera", "Long lens or short? Long, of course! You can zoom right in on far-off things."),
+                                 2: _say("Gentleman", "Focal length decides what's in focus. Photography is a science!"),
+                                 7: _say("Girl by the window", "I'm hopeless at photography... but I love getting my picture taken!")},
+                            {}),
+        "office_west": room(91, {0: _say("Receptionist", "The lift takes you up to the floor where they study how to catch Pokemon."),
+                                 1: _say("Gardener in the lobby", "Give a Pokemon a Miracle Seed to hold, and its Grass-type moves get stronger.")},
+                            {}),
+        "office_south": room(144, {0: _gift("Receptionist", ["Hello. How are you and your Pokemon? Here, take this. A Quick Claw!"],
+                                            "QUICK_CLAW", "xy_quick_claw", ["Even Pokemon of one species each have their own strengths."]),
+                                   2: _say("Roller Skater", "There are other cool skaters around Lumiose. Talk to them - you'll love skating even more!"),
+                                   5: _say("Woman by the PC", "Pokemon raised by people grow stronger than wild ones.")},
+                              {}),
+    },
+    edges={63: "LUMIOSE_CITY"},
+    extra_people=[(42, 94, _rival("Rival", "This way - Cafe Soleil! Come on in.", condition=["xy_met_lysandre", "not:xy_cafe_soleil"])),
+                  (10, 4, _say("Guard", "I'm sorry. There's a blackout - you can't go any farther until it's fixed.", _look="sheet:kx_man.png"))],
+)
+
+# ------------------------------------------------------------------------------------------- the gate to Route 5 (71)
+GATE_WEST = gate(
+    71, {0: _say("Gate guard", "Through here is Route 5, Versant Road. It leads to Parfum Palace and Camphrier Town."),
+         2: _say("Man by the door", "Sometimes it's nice to take the long way round. You never know what you'll find."),
+         3: _say("Woman by the window", "Lost in Lumiose? Pop into a shop and get your bearings!")},
+    {">": ("LUMIOSE_SOUTH_WEST", [(15, y) for y in range(4, 7)]), "<": ("KALOS_ROUTE_5", [(0, y) for y in range(4, 7)])},
+    scenes=[{"trigger": "enter", "condition": ["not:xy_mr_bonding"], "flag": "xy_mr_bonding",
+             "cast": [{"sheet": "kx_mr_bonding.png", "from": [7, 4], "to": "player",
+                       "lines": ["???: Hey! Nice to meet you, friend! They call me Mr. Bonding.",
+                                 "Mr. Bonding: Pokemon and people grow strong together. Bonds are a power all their own!",
+                                 "Mr. Bonding: Well then, I do believe I'll take my leave. Hope to see you around!"],
+                       "leave": [15, 5]}]}])
+
 MAPS = {"VANIVILLE_TOWN": VANIVILLE, "KALOS_ROUTE_1": ROUTE_1, "AQUACORDE_TOWN": AQUACORDE, "KALOS_ROUTE_2": ROUTE_2}
 MAPS.update({"SANTALUNE_FOREST": SANTALUNE_FOREST, "KALOS_ROUTE_3": ROUTE_3, "SANTALUNE_CITY": SANTALUNE,
              "KALOS_ROUTE_4": ROUTE_4, "KALOS_ROUTE_22": ROUTE_22})
+MAPS.update({"LUMIOSE_GATE_SOUTH": GATE_SOUTH, "LUMIOSE_CITY": LUMIOSE_SOUTH, "LUMIOSE_SOUTH_WEST": LUMIOSE_SOUTH_W,
+             "LUMIOSE_GATE_WEST": GATE_WEST})

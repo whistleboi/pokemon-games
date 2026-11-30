@@ -71,6 +71,14 @@ EVENTS = {
                                 "flag": "xy_forest_paralyze_heal"},
     "xy_adventure_rules": {"lines": ["{player_name} received the Adventure Rules!"], "gift_item": {"ADVENTURE_RULES": 1},
                            "flag": "xy_adventure_rules"},
+    "xy_dexio_tm": {"lines": ["{player_name} received TM27 (Return)!"], "gift_item": {"TM274": 1}, "flag": "xy_dexio_tm_got"},
+    "xy_sycamore_battle": {"flag": "xy_sycamore_battled", "battle": {   # (X's trainer 327: the Kanto three, Lv. 10)
+        "name": "Professor Sycamore", "class": "PROFESSOR", "sprite": "scientist.png", "team": [1, 4, 7], "levels": [10, 10, 10],
+        "movesets": {"1": ["TACKLE", "GROWL", "LEECH-SEED", "VINE-WHIP"], "4": ["SCRATCH", "GROWL", "EMBER", "SMOKESCREEN"],
+                     "7": ["TACKLE", "TAIL-WHIP", "WATER-GUN", "WITHDRAW"]}, "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Sycamore: Fantastic! You and your partner make a great team!"],
+                     "player_lost": ["Sycamore: Not bad at all! You'll only get stronger."]}}},
+    "xy_kanto_starter": {"world": "kalos_story", "kanto_starter": True},   # (Sycamore's second Pokemon and its Mega Stone)
     "xy_route2_balls": {"lines": ["{player_name} received 10 Poke Balls!"], "gift_item": {"balls": 10}, "flag": "xy_route2_balls"},
     # ---------------- Unova (Black 2 / White 2's opening in Aspertia, Jordan 11-19; the scenes: dev/builders/town_maps/unova.py)
     "b2_bianca_starter": {"starter": "UNOVA"},

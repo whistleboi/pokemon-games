@@ -2161539,7 +2161539,7 @@
   ],
   "exits": {
    "v": "SANTALUNE_CITY",
-   "^": "LUMIOSE_CITY"
+   "^": "LUMIOSE_GATE_SOUTH"
   },
   "roofs": {
    "_picture": {
@@ -2164270,6 +2164270,2240 @@
     "s": 3
    }
   }
+ },
+ "LUMIOSE_GATE_SOUTH": {
+  "theme": "room",
+  "art": [
+   "cccc^^^cccc",
+   "c.........c",
+   "cc........c",
+   "cc........c",
+   "cc........c",
+   "c...N.N...c",
+   "c.........c",
+   "c.......N.c",
+   "cc........c",
+   "c.........c",
+   "cc........c",
+   "c.N.......c",
+   "c.........c",
+   "c.........c",
+   "cc.......cc",
+   "ccccvvvcccc",
+   "ccccccccccc"
+  ],
+  "exits": {
+   "^": "LUMIOSE_CITY",
+   "v": "KALOS_ROUTE_4"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K70.png",
+    "at": [
+     4,
+     5
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "people": [
+   {
+    "text": "Sina",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sina: Right through this gate and you're in Lumiose! Go on!"
+     ]
+    },
+    "condition": [
+     "xy_dexio_tm"
+    ],
+    "_look": "sheet:kx_sina.png"
+   },
+   {
+    "text": "Dexio",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Dexio: The lab is on South Boulevard. Sina will show you."
+     ]
+    },
+    "condition": [
+     "xy_dexio_tm"
+    ],
+    "_look": "sheet:kx_dexio.png"
+   },
+   {
+    "text": "Gate guard",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Welcome to Lumiose City, the City of Light!"
+     ]
+    },
+    "_look": "sheet:kx_clerk.png"
+   },
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lumiose is the biggest city in Kalos... and there's still so much of it I haven't seen."
+     ]
+    },
+    "_look": "sheet:kx_backpacker.png"
+   }
+  ],
+  "signs": [],
+  "rooms": {},
+  "inside": {},
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "xy_sina_dexio",
+     "not:xy_dexio_tm"
+    ],
+    "flag": "xy_dexio_tm",
+    "cast": [
+     {
+      "sheet": "kx_dexio.png",
+      "from": [
+       6,
+       5
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Dexio: So, how are you and your partner getting along? ...I can tell. You're close already.",
+       "Dexio: Then this is for you: TM27, Return. The stronger your bond, the stronger the move."
+      ],
+      "then": "event:xy_dexio_tm"
+     }
+    ]
+   }
+  ]
+ },
+ "LUMIOSE_CITY": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.....................ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccHD.......................cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.....ccc..................cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc..................ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........c..................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................N...........cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccFD......................................ccccccccccccccccccccccccc",
+   "<.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................cccccccccccccccccccccccccc",
+   "<....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccccccc",
+   "<......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................ccccccccccccccccccccccccc",
+   "<.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................ccccccccccccccccccccccccc",
+   "<............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................cccccccccccccccccccccccc",
+   "<...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................................ccccccccccccccccccccccc",
+   "<..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................ccccccccccccccccccccccc",
+   "<....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccccccc",
+   "<.......................ccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................ccccccccccccccccccccc",
+   "<..........................DBcccccccccccccccccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccc",
+   "<.............................cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccccccccccccccccc",
+   "<................................ccc........................cccccccc.................................................c......................ccccccccccccccccccc",
+   "<........................................................N.........................................................ccc.......................cccccccccccccccccc",
+   "<...............................................................................................................ccccccc......................cccccccccccccccccc",
+   "<............................................................................................................ccccccccccc......................ccccccccccccccccc",
+   "<..........................................................................................................ccccccccccccc.......................cccccccccccccccc",
+   "<.......................................................................................................ccccccccccccccccc......................cccccccccccccccc",
+   "<.....................................................................................................EDEccccccccccccccccc...................cccccccccccccccccc",
+   "<..................................................................................................ccccccccccccccccccccccc..................ccccccccccccccccccc",
+   "..............................N..................................................................cccccccccccccccccccccccccc...............ccccccccccccccccccccc",
+   "cc............................................................................................cccccccccccccccccccccccccccccc.............cccccccccccccccccccccc",
+   "ccccc.......................................................................................cccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccc",
+   "ccccccc..................................................................................cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccc",
+   "cccccccccc............................................................................cccccccccccccccccccccccccccccccccccccccc......DAccccccccccccccccccccccccc",
+   "cccccccccccccc......................................................................cccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc................................................................cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccGD....................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc............N.N....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccCDCccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "LUMIOSE_SOUTH_WEST",
+   "A": "LUMIOSE_GATE_SOUTH"
+  },
+  "buildings": {
+   "A": "gate",
+   "B": "center",
+   "C": "lab",
+   "E": "house",
+   "F": "house",
+   "G": "house",
+   "H": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K63.png",
+    "at": [
+     10,
+     32
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Man by the restaurant",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Over here! You can enjoy battles and food at this restaurant!"
+     ]
+    },
+    "_look": "sheet:kx_man_2.png"
+   },
+   {
+    "text": "Guard",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I'm sorry. There's a blackout - you can't go any farther until it's fixed."
+     ]
+    },
+    "_look": "sheet:kx_man.png"
+   },
+   {
+    "text": "Tourist",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pokemon Centers look the same everywhere... but Lumiose's somehow looks so fashionable!"
+     ]
+    },
+    "_look": "sheet:kx_tourist_m.png"
+   },
+   {
+    "text": "Sina",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sina: This is the Sycamore Pokemon Lab! In you go!"
+     ]
+    },
+    "condition": [
+     "xy_lumiose_arrived",
+     "not:xy_lab_done"
+    ],
+    "_look": "sheet:kx_sina.png"
+   },
+   {
+    "text": "Dexio",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Dexio: The professor can't wait to meet you."
+     ]
+    },
+    "condition": [
+     "xy_lumiose_arrived",
+     "not:xy_lab_done"
+    ],
+    "_look": "sheet:kx_dexio.png"
+   }
+  ],
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccccccccccccc.cc",
+     "ccccccccccccN.Nc.cc",
+     "ccccccccccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc.c...ccccc...cccc",
+     "c.......ccc.......c",
+     "c.......cNc.....ccc",
+     "cc...............cc",
+     "cc..............ccc",
+     "cc...............cc",
+     "cc..N...........Ncc",
+     "ccccc.ccvvvcc.c.ccc",
+     "c.....ccccccc.....c",
+     "cc...ccccccccc...cc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:27,52"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K75.png",
+      "at": [
+       11,
+       12
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     },
+     {
+      "text": "Backpacker by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "So many moves! Pokemon learn new ones as they level up - I always try them straight away!"
+       ]
+      },
+      "_look": "sheet:kx_backpacker.png"
+     },
+     {
+      "text": "Lass by the sofa",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "With the Exp. Share on, your whole team gets Exp. Points, even those that never battle!"
+       ]
+      },
+      "_look": "sheet:kx_lass.png"
+     }
+    ]
+   },
+   "lab": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccgccchcccccccccccccccccccccccccc",
+     "ccccccccc.ccc.cccccccccccccccccccccccccc",
+     "ccccccccc.....cccccccccccccccccccccccccc",
+     "c................c...ccccccccccccccccc.c",
+     "c................c...ccccccccccccccccc.c",
+     "c....N...........c...ccccccccccccccccc.c",
+     "c..................N..cccccccccccccccc.c",
+     "c.....................cccccccccccccccccc",
+     "cc...............c...ccccccccccccccccc.c",
+     "cc....N..........c...ccccccccccccccccc.c",
+     "cc...............c...ccccccccccccccccc.c",
+     "c........c...c........cccccccccccccccc.c",
+     "ccccccccccvvvccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:46,75",
+     "g": "ROOM:lab_3f",
+     "h": "ROOM:lab_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K83.png",
+      "at": [
+       0,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome to the Sycamore Pokemon Laboratory. The professor researches Pokemon Evolution."
+       ]
+      },
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Assistant by the shelves",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The professor has taught so many people about Pokemon!"
+       ]
+      },
+      "_look": "sheet:kx_school_boy_t.png"
+     },
+     {
+      "text": "Dexio",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Dexio: The professor is on the third floor. Hop in the lift!"
+       ]
+      },
+      "condition": [
+       "not:xy_lab_done"
+      ],
+      "_look": "sheet:kx_dexio.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_lab_done",
+       "not:xy_met_lysandre",
+       "world:kalos_story:male_player"
+      ],
+      "flag": "xy_met_lysandre",
+      "cast": [
+       {
+        "sheet": "kx_lysandre.png",
+        "from": [
+         4,
+         9
+        ],
+        "to": "player",
+        "lines": [
+         "???: Ah, and here is one of them now... You have a Pokedex from the professor.",
+         "???: How wonderful. You are one of the chosen ones.",
+         "Lysandre: I am Lysandre. I've learned all I can about Pokemon, to help build a brighter future.",
+         "Lysandre: Professor Sycamore has taught me so much. This world must become a better place...",
+         "Lysandre: ...and those chosen to make it so must work tirelessly. My wish? A more beautiful world.",
+         "Lysandre: I'll be off. Give the professor my best."
+        ],
+        "leave": [
+         11,
+         12
+        ]
+       },
+       {
+        "sheet": "kx_sina.png",
+        "from": [
+         5,
+         10
+        ],
+        "leave": [
+         10,
+         12
+        ],
+        "lines": [
+         "Sina: ...I wonder what kind of beautiful world Lysandre wants."
+        ]
+       },
+       {
+        "sheet": "kx_serena.png",
+        "from": [
+         10,
+         4
+        ],
+        "to": "player",
+        "leave": [
+         12,
+         12
+        ],
+        "lines": [
+         "Serena: There's something I want to talk to you about. I'll wait for you at Cafe Soleil, neighbour!"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_lab_done",
+       "not:xy_met_lysandre",
+       "world:kalos_story:female_player"
+      ],
+      "flag": "xy_met_lysandre",
+      "cast": [
+       {
+        "sheet": "kx_lysandre.png",
+        "from": [
+         4,
+         9
+        ],
+        "to": "player",
+        "lines": [
+         "???: Ah, and here is one of them now... You have a Pokedex from the professor.",
+         "???: How wonderful. You are one of the chosen ones.",
+         "Lysandre: I am Lysandre. I've learned all I can about Pokemon, to help build a brighter future.",
+         "Lysandre: Professor Sycamore has taught me so much. This world must become a better place...",
+         "Lysandre: ...and those chosen to make it so must work tirelessly. My wish? A more beautiful world.",
+         "Lysandre: I'll be off. Give the professor my best."
+        ],
+        "leave": [
+         11,
+         12
+        ]
+       },
+       {
+        "sheet": "kx_sina.png",
+        "from": [
+         5,
+         10
+        ],
+        "leave": [
+         10,
+         12
+        ],
+        "lines": [
+         "Sina: ...I wonder what kind of beautiful world Lysandre wants."
+        ]
+       },
+       {
+        "sheet": "kx_calem.png",
+        "from": [
+         10,
+         4
+        ],
+        "to": "player",
+        "leave": [
+         12,
+         12
+        ],
+        "lines": [
+         "Calem: There's something I want to talk to you about. I'll wait for you at Cafe Soleil, neighbour!"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lab_2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccc",
+     "cccccccccgccchccccccccc",
+     "ccccccccc.ccc.ccccccccc",
+     "ccccccccc.....ccccccccc",
+     "cc...ccc.......cccccccc",
+     "c..N.ccc..........Ncccc",
+     "cc...ccc...........cccc",
+     "c......N..............c",
+     "cc.............cccccccc",
+     "c...............cc...cc",
+     "cc..................ccc",
+     "ccc..Nc..N......N....cc",
+     "cc...ccc.........ccc.cc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "g": "ROOM:lab_3f",
+     "h": "ROOM:lab"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K84.png",
+      "at": [
+       0,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Scientist by the plants",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Being with Pokemon all the time is how you become good friends. Please use these!"
+       ],
+       "gift_item": {
+        "LUXURY_BALL": 5
+       },
+       "flag": "xy_lab_luxury",
+       "done": [
+        "A Pokemon caught in a Luxury Ball becomes friendly more quickly."
+       ]
+      },
+      "_look": "sheet:kx_scientist_f.png"
+     },
+     {
+      "text": "Researcher",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The professor studies Evolution and change. They say he learned a lot from Professor Rowan in Sinnoh."
+       ]
+      },
+      "_look": "sheet:kx_scientist_f.png"
+     },
+     {
+      "text": "Researcher by the desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Some Pokemon look different depending on whether they're male or female."
+       ]
+      },
+      "_look": "sheet:kx_scientist_m.png"
+     },
+     {
+      "text": "Inventor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm developing a tool for my research. It's hard work! Please be patient."
+       ]
+      },
+      "_look": "sheet:kx_scientist_m.png"
+     },
+     {
+      "text": "Boy by the machine",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Every Pokemon has an Ability. Some work in battle, some out in the field."
+       ]
+      },
+      "_look": "sheet:kx_school_boy_t.png"
+     },
+     {
+      "text": "Girl by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Battling in perfect step with my favourite Pokemon gives me chills!"
+       ]
+      },
+      "_look": "sheet:kx_school_girl_t.png"
+     }
+    ]
+   },
+   "lab_3f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccc",
+     "cccccccccgccchccccccccc",
+     "ccccccccc.ccc.ccccccccc",
+     "ccccccccc.....ccccccccc",
+     "c...c...c.............c",
+     "c..ccc..c.............c",
+     "c.......c..........N..c",
+     "c.......c.............c",
+     "c...N...c.c...........c",
+     "c......cccc...........c",
+     "cc.....cc.c...........c",
+     "c..............ccc...cc",
+     "cc..............c....cc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "g": "ROOM:lab_2f",
+     "h": "ROOM:lab"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K85.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Scientist by the desk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The professor asked me to give you this: TM54, False Swipe!",
+        "It leaves a Pokemon with 1 HP instead of knocking it out. Great for catching!"
+       ],
+       "gift_item": {
+        "TM057": 1
+       },
+       "flag": "xy_false_swipe",
+       "done": [
+        "False Swipe never knocks a Pokemon out. Handy, isn't it?"
+       ]
+      },
+      "condition": [
+       "xy_lab_done"
+      ],
+      "_look": "sheet:kx_scientist_m.png"
+     },
+     [
+      {
+       "text": "Sycamore",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sycamore: Fantastic! Make yourself at home."
+        ]
+       },
+       "condition": [
+        "not:xy_lab_done"
+       ],
+       "_look": "sheet:kx_sycamore.png"
+      },
+      {
+       "text": "Sycamore ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sycamore: Mega Evolution is waiting to be understood. Camphrier Town might hold a hint!"
+        ]
+       },
+       "condition": [
+        "xy_lab_done"
+       ],
+       "_look": "sheet:kx_sycamore.png"
+      }
+     ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:xy_sycamore_battled",
+       "world:kalos_story:male_player"
+      ],
+      "flag": "xy_sycamore_hello",
+      "cast": [
+       {
+        "person": "Sycamore",
+        "lines": [
+         "Sycamore: Fantastic! You're here! Thank you for coming all the way from Vaniville Town.",
+         "Sycamore: I'm Professor Sycamore! How is your journey going? Met lots of Pokemon? Let me see your Pokedex...",
+         "Sycamore: Well now, you DO have a certain je ne sais quoi! I have a good feeling about you.",
+         "Sycamore: When I heard the Rhyhorn racer Grace and her family were moving to Vaniville, I thought: you should have a Pokemon and travel Kalos too!",
+         "Shauna: Hi, Professor! Sorry to keep you waiting!"
+        ]
+       },
+       {
+        "sheet": "kx_serena.png",
+        "from": [
+         19,
+         12
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Serena: Sorry to have kept you waiting.",
+         "Sycamore: Fantastic! Now, let's all have a Pokemon battle! And your opponent... shall be me!",
+         "Shauna: A battle in the lab?! Why do YOU get to battle the professor?",
+         "Sycamore: Just so you know, I'm not that tough!"
+        ],
+        "then": "event:xy_sycamore_battle"
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:xy_sycamore_battled",
+       "world:kalos_story:female_player"
+      ],
+      "flag": "xy_sycamore_hello",
+      "cast": [
+       {
+        "person": "Sycamore",
+        "lines": [
+         "Sycamore: Fantastic! You're here! Thank you for coming all the way from Vaniville Town.",
+         "Sycamore: I'm Professor Sycamore! How is your journey going? Met lots of Pokemon? Let me see your Pokedex...",
+         "Sycamore: Well now, you DO have a certain je ne sais quoi! I have a good feeling about you.",
+         "Sycamore: When I heard the Rhyhorn racer Grace and her family were moving to Vaniville, I thought: you should have a Pokemon and travel Kalos too!",
+         "Shauna: Hi, Professor! Sorry to keep you waiting!"
+        ]
+       },
+       {
+        "sheet": "kx_calem.png",
+        "from": [
+         19,
+         12
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Calem: Sorry to have kept you waiting.",
+         "Sycamore: Fantastic! Now, let's all have a Pokemon battle! And your opponent... shall be me!",
+         "Shauna: A battle in the lab?! Why do YOU get to battle the professor?",
+         "Sycamore: Just so you know, I'm not that tough!"
+        ],
+        "then": "event:xy_sycamore_battle"
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_sycamore_battled",
+       "not:xy_kanto_starter"
+      ],
+      "who": "Sycamore",
+      "lines": [
+       "Sycamore: I think I've about figured you out! It'd be fantastic if you took another Pokemon along.",
+       "Sycamore: Bulbasaur, Charmander and Squirtle, from the Kanto region. Pick one! One that complements your team, perhaps."
+      ],
+      "then": "event:xy_kanto_starter"
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        23,
+        14
+       ]
+      },
+      "condition": [
+       "xy_kanto_starter",
+       "not:xy_lab_done"
+      ],
+      "flag": "xy_lab_done",
+      "cast": [
+       {
+        "sheet": "kx_tierno.png",
+        "from": [
+         10,
+         3
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Tierno: Hi, Professor Sycamore! Huh, everyone's already here.",
+         "Sycamore: Wonderful! Now that we're all here, a few words.",
+         "Sycamore: Be the best Trainer you can be - and have fun travelling with your Pokemon!",
+         "Sycamore: And help me solve the Kalos region's greatest mystery: Mega Evolution, a new kind of Evolution that happens in battle.",
+         "Trevor: Mega Evolution? And the Pokedex?",
+         "Sycamore: Trevor, my lad, if that's what being the best means to you, go out there and complete it!",
+         "Sycamore: If you're looking into Mega Evolution, try Camphrier Town. A town with a lot of history - you might find a hint there.",
+         "Sycamore: Out there you'll meet Pokemon and people with all sorts of ways of living. Accept them, and think about what really matters."
+        ],
+        "leave": [
+         10,
+         1
+        ]
+       },
+       {
+        "sheet": "kx_trevor.png",
+        "from": [
+         11,
+         3
+        ],
+        "to": "player",
+        "leave": [
+         12,
+         1
+        ],
+        "lines": [
+         "Trevor: Oh! Uh... I'll complete the Pokedex, then!"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "transport": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "c............c.c..c",
+     "c.................c",
+     "c...N..........N..c",
+     "c.................c",
+     "c............ccc..c",
+     "cc...........ccc..c",
+     "cc...........ccc..c",
+     "cc................c",
+     "c......c...c......c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:103,60"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K86.png",
+      "at": [
+       0,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome to the Lumiose Transportation Office!",
+        "The Gogoat Shuttle, the Lumi Cabs and the TMV are all stopped by the blackout, I'm afraid."
+       ]
+      },
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Woman by the map",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lumiose is so big... the cabs make it easy to get around. When they're running!"
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png"
+     }
+    ]
+   },
+   "cafe_introversion": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccc......Nccc",
+     "c........c.cc",
+     "cc.........cc",
+     "cc.....N.c.cc",
+     "cc..........c",
+     "cc.......c.cc",
+     "c..........cc",
+     "c...N....c.cc",
+     "c...........c",
+     "c...c......cc",
+     "cc......c...c",
+     "c.c.c....c.cc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:95,42"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K88.png",
+      "at": [
+       1,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Man by the wall",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Trading Pokemon with someone you've never met... it's wonderful..."
+       ]
+      },
+      "_look": "sheet:kx_gardener.png"
+     },
+     {
+      "text": "Quiet man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "This is a cafe for shy people who still love to talk to others."
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Woman at the table",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Pokemon from someone I passed by came and played with mine once!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     }
+    ]
+   },
+   "pr_studio": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccc",
+     "cccccccc.ccccc.cccccccc",
+     "cccccccc.......cccccccc",
+     "ccccccc.....c....cccccc",
+     "ccccccc.c......c.cccccc",
+     "ccccccc.c......c.cccccc",
+     "ccccccc..........cccccc",
+     "cccccccc.........cccccc",
+     "ccccccc....c.....cccccc",
+     "cccccc.....c.....cccccc",
+     "ccccccc..........cccccc",
+     "cccccccc.........cccccc",
+     "ccccccc....N...cccccccc",
+     "ccccccc........cccccccc",
+     "cccccccc.......cccccccc",
+     "ccccccc........cccccccc",
+     "cccccc...........cccccc",
+     "cccccc...........cccccc",
+     "cccccc...........cccccc",
+     "ccccccccc.....ccccccccc",
+     "ccccccccc.....ccccccccc",
+     "ccccccccc.....ccccccccc",
+     "cccccc...........cccccc",
+     "cc...................cc",
+     "c........N..........N.c",
+     "c.N...................c",
+     "c...............c....cc",
+     "c...............c....cc",
+     "c...............c....cc",
+     "c....N................c",
+     "c.....................c",
+     "ccccccccccvvvcccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:23,70"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K107.png",
+      "at": [
+       6,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Studio clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome to the PR Video Studio! We make promotional videos for Trainers.",
+        "Our cameras are being serviced right now - come back another time!"
+       ]
+      },
+      "_look": "sheet:kx_punk_f.png"
+     },
+     {
+      "text": "Man on the set",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Ten seconds of pure me. That's what a PR video is!"
+       ]
+      },
+      "_look": "sheet:kx_man.png"
+     },
+     {
+      "text": "Gardener by the set",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I hope my video gets seen by lots of people!"
+       ]
+      },
+      "_look": "sheet:kx_gardener.png"
+     },
+     {
+      "text": "Stylist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "You'd look great on camera, you know!"
+       ]
+      },
+      "_look": "sheet:kx_stylist_1.png"
+     },
+     {
+      "text": "Woman by the door",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Making my own video! It's a dream come true!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     }
+    ]
+   },
+   "le_nah": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc..N..ccccccccc",
+     "ccccccccccccc.....ccccccccc",
+     "ccccccccccccc.....ccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "ccccccccccccc...ccccccccccc",
+     "c........c................c",
+     "c..ccc...c.........c.c.c..c",
+     "c.ccccc..c........ccccccc.c",
+     "c..ccc...c........ccccccc.c",
+     "c........c.........c.c.c..c",
+     "c...cccccc....c...........c",
+     "c.......N....ccc..........c",
+     "c............ccc....ccc...c",
+     "cccccc.......ccc...ccccc..c",
+     "c.............c.....ccc...c",
+     "c...ccc...................c",
+     "c..ccccc..................c",
+     "c...ccc...................c",
+     "c...................ccc...c",
+     "c..................ccccc..c",
+     "c.........cccccc....ccc...c",
+     "c...ccc...c..N............c",
+     "c..ccccc..c...............c",
+     "c...ccc...c...............c",
+     "c.........c...............c",
+     "ccccccccccc.....ccccccccccc",
+     "ccccccccccc.....ccccccccccc",
+     "ccccccccccccvvvcccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:125,24"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K141.png",
+      "at": [
+       4,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Gentleman at the table",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "We're enjoying the flavours and the atmosphere. And looking good doing it."
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Diner",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The heart of a Double Battle is the bond between two Pokemon."
+       ]
+      }
+     },
+     {
+      "text": "Waiter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "So what if we've only one star? We'll be the best one-star restaurant there is!"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "inside": {
+   "27,51": "center",
+   "46,74": "lab",
+   "103,59": "transport",
+   "95,41": "cafe_introversion",
+   "23,69": "pr_studio",
+   "125,23": "le_nah"
+  },
+  "edge_to": {
+   "0,42": [
+    81,
+    112
+   ],
+   "0,43": [
+    81,
+    113
+   ],
+   "0,44": [
+    81,
+    114
+   ],
+   "0,45": [
+    81,
+    115
+   ],
+   "0,46": [
+    81,
+    116
+   ],
+   "0,47": [
+    81,
+    117
+   ],
+   "0,48": [
+    81,
+    118
+   ],
+   "0,49": [
+    81,
+    119
+   ],
+   "0,50": [
+    81,
+    120
+   ],
+   "0,51": [
+    81,
+    121
+   ],
+   "0,52": [
+    81,
+    122
+   ],
+   "0,53": [
+    81,
+    123
+   ],
+   "0,54": [
+    81,
+    124
+   ],
+   "0,55": [
+    81,
+    125
+   ],
+   "0,56": [
+    81,
+    126
+   ],
+   "0,57": [
+    81,
+    127
+   ],
+   "0,58": [
+    81,
+    128
+   ],
+   "0,59": [
+    81,
+    129
+   ],
+   "0,60": [
+    81,
+    130
+   ]
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "xy_dexio_tm",
+     "not:xy_lumiose_arrived"
+    ],
+    "flag": "xy_lumiose_arrived",
+    "cast": [
+     {
+      "sheet": "kx_sina.png",
+      "from": [
+       130,
+       62
+      ],
+      "to": "player",
+      "lines": [
+       "Sina: Welcome to Lumiose, the City of Light! The professor's lab is along South Boulevard. Follow me that way!",
+       "Sina: I'll wait in front of the lab for you!"
+      ],
+      "leave": [
+       47,
+       72
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "LUMIOSE_SOUTH_WEST": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc........N.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..c...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "GD.........c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.............c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.........N...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc....................DFccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccBD........................ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc...........................DEcccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc............................cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc.............N............ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..........................DCcccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc............................ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc............................cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.............................c..ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc................................cccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc.................................cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc.................................ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...............................cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc...............................cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc................................ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc................................cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.................................cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...................................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....................................>cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....................................>cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....................................>cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...................................>cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....................................>cc",
+   "cccccccccccccccccccccccccccccccccccccccccccc.....................................>cc",
+   "cccccccccccccccccccccccccccccccccccccccccccc.....................................>cc",
+   "ccccccccccccccccccccccccccccccccccccccccccc......................................>cc",
+   "cccccccccccccccccccccccccccccccccccccccccc.......................................>cc",
+   "ccccccccccccccccccccccccccccccccccccccccc........................................>cc",
+   "ccccccccccccccccccccccccccccccccccccccccc........................................>cc",
+   "cccccccccccccccccccccccccccccccccccccccc.........................................>cc",
+   "ccccccccccccccccccccccccccccccccccccccc.......................cc.................>cc",
+   "cccccccccccccccccccccccccccccccccccccc.......................cccccc..............>cc",
+   "cccccccccccccccccccccccccccccccccccccc.......................cccccccc............>cc",
+   "cccccccccccccccccccccccccccccccccccccc..............ccc.....cccccccccccc.........>cc",
+   "ccccccccccccccccccccccccccccccccccccccc............ccc.....ccccccccccccccc.......>cc",
+   "cccccccccccccccccccccccccccccccccccccccc...........ccc.....cccccccccccccccccc....>cc",
+   "ccccccccccccccccccccccccccccccccccccccccc...........c.....ccccccccccccccccccccc..>cc",
+   "cccccccccccccccccccccccccccccccccccccccccAD..............ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   ">": "LUMIOSE_CITY",
+   "A": "LUMIOSE_GATE_WEST"
+  },
+  "buildings": {
+   "A": "gate",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house",
+   "G": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K64.png",
+    "at": [
+     8,
+     2
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Guard",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I'm sorry. There's a blackout - you can't go any farther until it's fixed."
+     ]
+    },
+    "_look": "sheet:kx_man.png"
+   },
+   {
+    "text": "Boy on the corner",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Huh? Have you been to the cafe already?"
+     ]
+    }
+   },
+   [
+    {
+     "text": "Rival",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "This way - Cafe Soleil! Come on in."
+      ]
+     },
+     "condition": [
+      "world:kalos_story:male_player",
+      "xy_met_lysandre",
+      "not:xy_cafe_soleil"
+     ],
+     "_look": "sheet:kx_serena.png"
+    },
+    {
+     "text": "Rival",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "This way - Cafe Soleil! Come on in."
+      ]
+     },
+     "condition": [
+      "world:kalos_story:female_player",
+      "xy_met_lysandre",
+      "not:xy_cafe_soleil"
+     ],
+     "_look": "sheet:kx_calem.png"
+    }
+   ]
+  ],
+  "rooms": {
+   "cafe_soleil": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccc.......ccc",
+     "c........c.cc",
+     "cc.........cc",
+     "cc.......c.cc",
+     "cc..........c",
+     "cc.N.....c.Nc",
+     "c..........cc",
+     "c........c.cc",
+     "c...........c",
+     "c...c......Nc",
+     "cc......c...c",
+     "c.c.c....c.cc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:48,85"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K125.png",
+      "at": [
+       1,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Woman by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "This cafe is Diantha's favourite! I come every day hoping to see her..."
+       ]
+      },
+      "_look": "sheet:kx_beauty.png"
+     },
+     {
+      "text": "Waitress",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lysandre's gathering young people to help society, I hear."
+       ]
+      }
+     },
+     {
+      "text": "Man with the espresso",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The only thing that matters about espresso is whether it's delicious."
+       ]
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_met_lysandre",
+       "not:xy_cafe_soleil",
+       "world:kalos_story:male_player"
+      ],
+      "flag": "xy_cafe_soleil",
+      "cast": [
+       {
+        "sheet": "kx_lysandre.png",
+        "from": [
+         8,
+         2
+        ],
+        "stay": true,
+        "lines": [
+         "Serena: Oh, it's Lysandre... and is that Diantha? Lysandre heads Lysandre Labs - they made the Holo Caster.",
+         "Serena: And Diantha's one of the most famous movie stars in the world!",
+         "Lysandre: You were wonderful as a young girl in your first film. Wouldn't you rather stay young and beautiful forever?"
+        ]
+       },
+       {
+        "sheet": "kx_diantha.png",
+        "from": [
+         6,
+         3
+        ],
+        "stay": true,
+        "lines": [
+         "Diantha: What a strange question. Why would I want to play the same roles forever?",
+         "Diantha: Everything changes. I want to change too - I look forward to new roles as I grow older.",
+         "Lysandre: Everything beautiful should stay that way forever. I can't bear to watch the world grow uglier.",
+         "Lysandre: ...Oh. Hello. This is Diantha: she gives her life to making others happy. If only everyone were like her.",
+         "Lysandre: If you'll excuse me."
+        ]
+       },
+       {
+        "as": 0,
+        "leave": [
+         6,
+         12
+        ]
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Diantha: And who are you two? ...A Trainer myself, in my free time. I look forward to battling you someday!"
+        ],
+        "leave": [
+         6,
+         13
+        ]
+       },
+       {
+        "sheet": "kx_serena.png",
+        "from": [
+         7,
+         9
+        ],
+        "to": "player",
+        "lines": [
+         "Serena: Oh, right! I wanted to ask you something, neighbour.",
+         "Serena: How about a competition - you and me - to see who ends up stronger? Just so you know, I won't lose."
+        ],
+        "leave": [
+         6,
+         13
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_met_lysandre",
+       "not:xy_cafe_soleil",
+       "world:kalos_story:female_player"
+      ],
+      "flag": "xy_cafe_soleil",
+      "cast": [
+       {
+        "sheet": "kx_lysandre.png",
+        "from": [
+         8,
+         2
+        ],
+        "stay": true,
+        "lines": [
+         "Calem: Oh, it's Lysandre... and is that Diantha? Lysandre heads Lysandre Labs - they made the Holo Caster.",
+         "Calem: And Diantha's one of the most famous movie stars in the world!",
+         "Lysandre: You were wonderful as a young girl in your first film. Wouldn't you rather stay young and beautiful forever?"
+        ]
+       },
+       {
+        "sheet": "kx_diantha.png",
+        "from": [
+         6,
+         3
+        ],
+        "stay": true,
+        "lines": [
+         "Diantha: What a strange question. Why would I want to play the same roles forever?",
+         "Diantha: Everything changes. I want to change too - I look forward to new roles as I grow older.",
+         "Lysandre: Everything beautiful should stay that way forever. I can't bear to watch the world grow uglier.",
+         "Lysandre: ...Oh. Hello. This is Diantha: she gives her life to making others happy. If only everyone were like her.",
+         "Lysandre: If you'll excuse me."
+        ]
+       },
+       {
+        "as": 0,
+        "leave": [
+         6,
+         12
+        ]
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Diantha: And who are you two? ...A Trainer myself, in my free time. I look forward to battling you someday!"
+        ],
+        "leave": [
+         6,
+         13
+        ]
+       },
+       {
+        "sheet": "kx_calem.png",
+        "from": [
+         7,
+         9
+        ],
+        "to": "player",
+        "lines": [
+         "Calem: Oh, right! I wanted to ask you something, neighbour.",
+         "Calem: How about a competition - you and me - to see who ends up stronger? Just so you know, I won't lose."
+        ],
+        "leave": [
+         6,
+         13
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "salon": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c",
+     "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+     "cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c",
+     "cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c",
+     "cccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c",
+     "cccccccc.....N.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc",
+     "c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+     "c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+     "c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+     "c..N...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccc",
+     "c.....cc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc.........c",
+     "c.....c..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c..........c",
+     "c.....c..cccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c..cccc....c",
+     "ccvvvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:56,96"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K124.png",
+      "at": [
+       5,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Stylist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome to Coiffure Clips! We're fully booked today, I'm afraid - do come back!"
+       ]
+      },
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Customer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "They do the perfect cut here. I come every month."
+       ]
+      },
+      "_look": "sheet:kx_stylist_1.png"
+     }
+    ]
+   },
+   "shutterbug": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccc..N....ccc",
+     "c........c.cc",
+     "cc.........cc",
+     "cc.N.....c.cc",
+     "cc..........c",
+     "cc.......c.cc",
+     "c..........cc",
+     "c...N....c.cc",
+     "c.......N...c",
+     "c...c......cc",
+     "cc......c...c",
+     "c.c.c....c.cc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:31,68"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K142.png",
+      "at": [
+       1,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Photographer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Our customers love taking photos - and having theirs taken!"
+       ]
+      },
+      "_look": "sheet:kx_backpacker.png"
+     },
+     {
+      "text": "Boy with a camera",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Long lens or short? Long, of course! You can zoom right in on far-off things."
+       ]
+      },
+      "_look": "sheet:kx_school_boy_t.png"
+     },
+     {
+      "text": "Girl by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm hopeless at photography... but I love getting my picture taken!"
+       ]
+      },
+      "_look": "sheet:kx_beauty_t.png"
+     },
+     {
+      "text": "Gentleman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Focal length decides what's in focus. Photography is a science!"
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ]
+   },
+   "office_west": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "c............c.c..c",
+     "c.................c",
+     "c...N.............c",
+     "c.................c",
+     "c............ccc..c",
+     "cc..........Nccc..c",
+     "cc...........ccc..c",
+     "cc................c",
+     "c......c...c......c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:20,84"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K91.png",
+      "at": [
+       0,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The lift takes you up to the floor where they study how to catch Pokemon."
+       ]
+      },
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Gardener in the lobby",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Give a Pokemon a Miracle Seed to hold, and its Grass-type moves get stronger."
+       ]
+      },
+      "_look": "sheet:kx_gardener.png"
+     }
+    ]
+   },
+   "office_south": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "ccccccc.....ccccccc",
+     "c......N.....c.c..c",
+     "c...............N.c",
+     "c...N.............c",
+     "c.................c",
+     "c............ccc..c",
+     "cc...........ccc..c",
+     "cc...........ccc..c",
+     "cc................c",
+     "c......c...c......c",
+     "ccccccccvvvcccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:1,31"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K144.png",
+      "at": [
+       0,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Roller Skater",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "There are other cool skaters around Lumiose. Talk to them - you'll love skating even more!"
+       ]
+      },
+      "_look": "sheet:kx_roller_f.png"
+     },
+     {
+      "text": "Woman by the PC",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Pokemon raised by people grow stronger than wild ones."
+       ]
+      },
+      "_look": "sheet:kx_pokefan_f.png"
+     },
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hello. How are you and your Pokemon? Here, take this. A Quick Claw!"
+       ],
+       "gift_item": {
+        "QUICK_CLAW": 1
+       },
+       "flag": "xy_quick_claw",
+       "done": [
+        "Even Pokemon of one species each have their own strengths."
+       ]
+      },
+      "_look": "sheet:kx_clerk.png"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "20,83": "office_west",
+   "56,95": "salon",
+   "48,84": "cafe_soleil",
+   "31,67": "shutterbug",
+   "1,30": "office_south"
+  },
+  "edge_to": {
+   "81,112": [
+    0,
+    42
+   ],
+   "81,113": [
+    0,
+    43
+   ],
+   "81,114": [
+    0,
+    44
+   ],
+   "81,115": [
+    0,
+    45
+   ],
+   "81,116": [
+    0,
+    46
+   ],
+   "81,117": [
+    0,
+    47
+   ],
+   "81,118": [
+    0,
+    48
+   ],
+   "81,119": [
+    0,
+    49
+   ],
+   "81,120": [
+    0,
+    50
+   ],
+   "81,121": [
+    0,
+    51
+   ],
+   "81,122": [
+    0,
+    52
+   ],
+   "81,123": [
+    0,
+    53
+   ],
+   "81,124": [
+    0,
+    54
+   ],
+   "81,125": [
+    0,
+    55
+   ],
+   "81,126": [
+    0,
+    56
+   ],
+   "81,127": [
+    0,
+    57
+   ],
+   "81,128": [
+    0,
+    58
+   ],
+   "81,129": [
+    0,
+    59
+   ],
+   "81,130": [
+    0,
+    60
+   ]
+  }
+ },
+ "LUMIOSE_GATE_WEST": {
+  "theme": "room",
+  "art": [
+   "cccccccccccccccc",
+   "c.ccc.........cc",
+   "cN......N......c",
+   "c..............c",
+   "<..............>",
+   "<..............>",
+   "<..............>",
+   "c..............c",
+   "c.....N...c.c..c",
+   "cccccccccccccccc"
+  ],
+  "exits": {
+   ">": "LUMIOSE_SOUTH_WEST",
+   "<": "KALOS_ROUTE_5"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K71.png",
+    "at": [
+     4,
+     3
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "people": [
+   {
+    "text": "Woman by the window",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lost in Lumiose? Pop into a shop and get your bearings!"
+     ]
+    },
+    "_look": "sheet:kx_pokefan_f.png"
+   },
+   {
+    "text": "Gate guard",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Through here is Route 5, Versant Road. It leads to Parfum Palace and Camphrier Town."
+     ]
+    },
+    "_look": "sheet:kx_clerk.png"
+   },
+   {
+    "text": "Man by the door",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sometimes it's nice to take the long way round. You never know what you'll find."
+     ]
+    },
+    "_look": "sheet:kx_man_2.png"
+   }
+  ],
+  "signs": [],
+  "rooms": {},
+  "inside": {},
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:xy_mr_bonding"
+    ],
+    "flag": "xy_mr_bonding",
+    "cast": [
+     {
+      "sheet": "kx_mr_bonding.png",
+      "from": [
+       7,
+       4
+      ],
+      "to": "player",
+      "lines": [
+       "???: Hey! Nice to meet you, friend! They call me Mr. Bonding.",
+       "Mr. Bonding: Pokemon and people grow strong together. Bonds are a power all their own!",
+       "Mr. Bonding: Well then, I do believe I'll take my leave. Hope to see you around!"
+      ],
+      "leave": [
+       15,
+       5
+      ]
+     }
+    ]
+   }
+  ]
  },
  "ALOLA_IKI_TOWN_DECOR": {
   "art": [

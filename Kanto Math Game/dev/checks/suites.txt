@@ -215,6 +215,7 @@ kalos_tools            kalos    canon,report
 kalos_pilot            kalos    story,start
 kalos_live3d           kalos    live3d
 kalos_b1               kalos    story
+kalos_b2               kalos    story
 
 
 

@@ -3,7 +3,7 @@ saved in pokemon-games/sources/kalos into assets/dungeon/characters as kx_<name>
 64 px cells (rows down, left, right, up), an adult about 48 px tall.
 
 Sources (credited in CREDITS.md): Taiga's Trainer Collection (X/Y) 1.0 (Eevee Expo resource 1125; sources/kalos/taiga/XY),
-wergan's DeviantArt "Kalos" gallery (sources/kalos/wergan). A person X uses but no source has yet is listed in MISSING
+wergan's DeviantArt "Kalos" gallery (sources/kalos/wergan), Zender1752's DeviantArt sheets (ZENDER). A person X uses but no source has yet is listed in MISSING
 (and stands in the game as the sheet named there till one is found).
 
     python dev/builders/kalos_people.py
@@ -47,10 +47,59 @@ SHEETS = {
     "ace_m": ("taiga/XY", "trAceTrainer_M.png"), "beauty": ("taiga/XY", "NPCBeauty.png"),
     "school_boy_t": ("taiga/XY", "trSchoolBoy.png"), "school_girl_t": ("taiga/XY", "trSchoolGirl.png"),
     "stylist_1": ("taiga/XY", "NPCStylist_1.png"), "mr_bonding": ("taiga/XY", "NPCMrBonding.png"),
+    # batch 2 (11-29): Lumiose
+    "lysandre": ("taiga/XY", "trTeamFlareLysandre.png"), "diantha": ("taiga/XY", "trChampionDiantha.png"),
+    "scientist_f": ("taiga/XY", "trScientist_F.png"), "scientist_m": ("taiga/XY", "trScientist_M.png"),
+    "gentleman": ("taiga/XY", "trGentleman.png"), "waitress": ("taiga/XY", "trWaitress.png"),
+    "punk_f": ("taiga/XY", "trPunkF.png"), "beauty_t": ("taiga/XY", "trBeauty.png"), "tourist_m": ("taiga/XY", "trTouristM.png"),
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")
 MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1")}   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
+
+
+# Zender1752's DeviantArt sheets (sources/kalos, credited): a big 3 x 4 grid of 48 x 64 cells on flat green (rows up,
+# down, left, right; columns step, stand, step), saved as JPEG - keyed out, scaled to our ~44 px figures, laid out as ours.
+ZENDER = {"sycamore": "pokemon_xy_prof_sycamore_overworld_sprite_by_zender1752_dataxs3-fullview.jpg"}
+
+
+def _zender(path, out):
+    import pygame
+    im = pygame.image.load(path)
+    w, h = im.get_size()
+    is_bg = lambda c: int(c[1]) > int(c[0]) + 14 and int(c[1]) > int(c[2]) + 14   # noqa: E731  (any of the sheet's greens: cells and grid lines)
+    lines = lambda n, at: [i for i in range(n) if sum(not is_bg(at(i, j)) for j in range(0, (h if n == w else w), 2)) == 0]   # noqa: E731
+    gap_x = lines(w, lambda i, j: im.get_at((i, j)))
+    big_x0 = max(x for x in gap_x if x < w // 2) + 1      # (the big grid starts right of the gap after the small one)
+    xs = [x for x in range(big_x0, w) if is_bg(im.get_at((x, h // 2))) and all(is_bg(im.get_at((x, y))) for y in range(0, h, 3))]
+    cols, start = [], big_x0
+    for x in xs + [w]:
+        if x - start >= 30:
+            cols.append((start, x))
+        start = x + 1
+    ys = [y for y in range(h) if all(is_bg(im.get_at((x, y))) for x in range(big_x0, w, 3))]
+    rows, start = [], 0
+    for y in ys + [h]:
+        if y - start >= 30:
+            rows.append((start, y))
+        start = y + 1
+    sheet = pygame.Surface((256, 256), pygame.SRCALPHA)
+    order = {0: 3, 1: 0, 2: 1, 3: 2}          # (their rows up, down, left, right -> ours down, left, right, up)
+    for r, (y0, y1) in enumerate(rows[:4]):
+        for k, c in enumerate((1, 0, 1, 2)):  # (ours: stand, step, stand, step)
+            x0, x1 = cols[c]
+            cell = pygame.Surface((x1 - x0, y1 - y0), pygame.SRCALPHA)
+            for yy in range(y1 - y0):
+                for xx in range(x1 - x0):
+                    px = im.get_at((x0 + xx, y0 + yy))
+                    if not is_bg(px):
+                        cell.set_at((xx, yy), (px[0], px[1], px[2], 255))
+            bb = cell.get_bounding_rect()
+            fig = cell.subsurface(bb)
+            k_ = 44.0 / max(1, bb.h)
+            fig = pygame.transform.scale(fig, (max(1, round(bb.w * k_)), 44))
+            sheet.blit(fig, (k * 64 + (64 - fig.get_width()) // 2, order[r] * 64 + 56 - 44))
+    pygame.image.save(sheet, out)
 
 
 def main():
@@ -58,6 +107,8 @@ def main():
     out = os.path.join(GAME, "assets", "dungeon", "characters")
     for name, (folder, f) in SHEETS.items():
         shutil.copyfile(os.path.join(src, folder, f), os.path.join(out, "kx_%s.png" % name))
+    for name, f in ZENDER.items():
+        _zender(os.path.join(src, f), os.path.join(out, "kx_%s.png" % name))
     for name, (_who, stand_in) in MISSING.items():
         shutil.copyfile(os.path.join(out, "kx_%s.png" % stand_in), os.path.join(out, "kx_%s.png" % name))
     print("wrote %d sheets (%d stand-ins: %s)" % (len(SHEETS) + len(MISSING), len(MISSING), ", ".join(w for w, _ in MISSING.values())))

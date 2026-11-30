@@ -43,8 +43,8 @@ check(_tm["KALOS_ROUTE_2"]["exits"].get("^") == "SANTALUNE_FOREST" and _tm["SANT
 check(_tm["KALOS_ROUTE_3"]["exits"] == {"^": "SANTALUNE_CITY", "v": "SANTALUNE_FOREST"}, "Route 3 -> Santalune City")
 check(set(_tm["SANTALUNE_CITY"]["exits"].values()) == {"KALOS_ROUTE_3", "KALOS_ROUTE_4", "KALOS_ROUTE_22"},
       "Santalune's three ways out: Routes 3, 4 and 22")
-check(_tm["KALOS_ROUTE_4"]["exits"].get("^") == "LUMIOSE_CITY" and "LUMIOSE_CITY" in _tm["KALOS_ROUTE_22"]["exits"].values(),
-      "Routes 4 and 22 end at Lumiose's gates (Lumiose: batch 2)")
+check(_tm["KALOS_ROUTE_4"]["exits"].get("^") == "LUMIOSE_GATE_SOUTH" and "LUMIOSE_CITY" in _tm["KALOS_ROUTE_22"]["exits"].values(),
+      "Routes 4 and 22 end at Lumiose's gates (Route 4: X's gate building, batch 2)")
 r22 = _tm["KALOS_ROUTE_22"]["art"]
 check(all(set(r) == {"c"} for r in r22[35:]), "Route 22 past the river is shut till Surf")
 check(sum(r.count("(") for r in r22) == 15, "Route 22's three low ledges (X's ledge tags), hopped west only")

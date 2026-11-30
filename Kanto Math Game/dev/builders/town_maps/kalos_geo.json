@@ -2778,6 +2778,4545 @@
   "edges": {},
   "patches": {}
  },
+ "63": {
+  "name": "Lumiose City",
+  "matrix": 128,
+  "origin": [
+   90,
+   152
+  ],
+  "w": 159,
+  "h": 76,
+  "outdoor": true,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.....................ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.....ccc..................cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc..................ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........c..................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................................ccccccccccccccccccccccccc",
+   "..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................cccccccccccccccccccccccccc",
+   ".....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccccccc",
+   ".......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................ccccccccccccccccccccccccc",
+   "..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................ccccccccccccccccccccccccc",
+   ".............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................cccccccccccccccccccccccc",
+   "................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................................ccccccccccccccccccccccc",
+   "...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................ccccccccccccccccccccccc",
+   ".....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccccccc",
+   "........................ccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................ccccccccccccccccccccc",
+   "...........................cccccccccccccccccccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccc",
+   "..............................cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccccccccccccccccc",
+   ".................................ccc........................cccccccc.................................................c......................ccccccccccccccccccc",
+   "...................................................................................................................ccc.......................cccccccccccccccccc",
+   "................................................................................................................ccccccc......................cccccccccccccccccc",
+   ".............................................................................................................ccccccccccc......................ccccccccccccccccc",
+   "...........................................................................................................ccccccccccccc.......................cccccccccccccccc",
+   "........................................................................................................ccccccccccccccccc......................cccccccccccccccc",
+   "......................................................................................................cccccccccccccccccccc...................cccccccccccccccccc",
+   "...................................................................................................ccccccccccccccccccccccc..................ccccccccccccccccccc",
+   ".................................................................................................cccccccccccccccccccccccccc...............ccccccccccccccccccccc",
+   "cc............................................................................................cccccccccccccccccccccccccccccc.............cccccccccccccccccccccc",
+   "ccccc.......................................................................................cccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccc",
+   "ccccccc..................................................................................cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccc",
+   "cccccccccc............................................................................cccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccc",
+   "cccccccccccccc......................................................................cccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc................................................................cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc....................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K63",
+  "scene_at": [
+   10,
+   32
+  ],
+  "doors": [
+   {
+    "x": 132,
+    "y": 65,
+    "w": 1,
+    "h": 1,
+    "to": 70,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 27,
+    "y": 51,
+    "w": 1,
+    "h": 1,
+    "to": 75,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 46,
+    "y": 74,
+    "w": 1,
+    "h": 1,
+    "to": 83,
+    "to_warp": 0,
+    "warp": 2
+   },
+   {
+    "x": 103,
+    "y": 59,
+    "w": 1,
+    "h": 1,
+    "to": 86,
+    "to_warp": 0,
+    "warp": 3
+   },
+   {
+    "x": 95,
+    "y": 41,
+    "w": 1,
+    "h": 1,
+    "to": 88,
+    "to_warp": 0,
+    "warp": 4
+   },
+   {
+    "x": 23,
+    "y": 69,
+    "w": 1,
+    "h": 1,
+    "to": 107,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 125,
+    "y": 23,
+    "w": 1,
+    "h": 1,
+    "to": 141,
+    "to_warp": 0,
+    "warp": 6
+   },
+   {
+    "x": 134,
+    "y": 10,
+    "w": 1,
+    "h": 1,
+    "to": 152,
+    "to_warp": 0,
+    "warp": 7
+   },
+   {
+    "x": 156,
+    "y": 12,
+    "w": 1,
+    "h": 1,
+    "to": 66,
+    "to_warp": 9,
+    "warp": 8
+   },
+   {
+    "x": 154,
+    "y": 10,
+    "w": 1,
+    "h": 1,
+    "to": 66,
+    "to_warp": 10,
+    "warp": 9
+   },
+   {
+    "x": 142,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "to": 66,
+    "to_warp": 11,
+    "warp": 10
+   },
+   {
+    "x": 111,
+    "y": 32,
+    "w": 1,
+    "h": 1,
+    "to": 68,
+    "to_warp": 9,
+    "warp": 11
+   },
+   {
+    "x": 56,
+    "y": 53,
+    "w": 1,
+    "h": 1,
+    "to": 68,
+    "to_warp": 10,
+    "warp": 12
+   },
+   {
+    "x": 43,
+    "y": 53,
+    "w": 1,
+    "h": 1,
+    "to": 68,
+    "to_warp": 11,
+    "warp": 13
+   },
+   {
+    "x": 38,
+    "y": 53,
+    "w": 1,
+    "h": 1,
+    "to": 68,
+    "to_warp": 12,
+    "warp": 14
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 142,
+    "y": 16,
+    "model": 8254,
+    "script": 28,
+    "flag": 1012,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 141,
+    "y": 17,
+    "model": 8254,
+    "script": 28,
+    "flag": 1012,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 75,
+    "y": 27,
+    "model": 4106,
+    "script": 14,
+    "flag": 0,
+    "move": 37,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 30,
+    "y": 30,
+    "model": 3,
+    "script": 7,
+    "flag": 664,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 49,
+    "y": 33,
+    "model": 4,
+    "script": 2000,
+    "flag": 894,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 6,
+    "x": 46,
+    "y": 33,
+    "model": 5,
+    "script": 2000,
+    "flag": 895,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 7,
+    "x": 66,
+    "y": 32,
+    "model": 153,
+    "script": 12,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 118,
+    "y": 0,
+    "model": 139,
+    "script": 3,
+    "flag": 662,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 117,
+    "y": 0,
+    "model": 140,
+    "script": 5,
+    "flag": 663,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 129,
+    "y": 33,
+    "model": 52,
+    "script": 13,
+    "flag": 0,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 11,
+    "x": 30,
+    "y": 61,
+    "model": 85,
+    "script": 15,
+    "flag": 0,
+    "move": 0,
+    "dir": 5
+   },
+   {
+    "n": 12,
+    "x": 151,
+    "y": 7,
+    "model": 98,
+    "script": 2000,
+    "flag": 1027,
+    "move": 0,
+    "dir": 0
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {
+   "64": [
+    [
+     0,
+     42
+    ],
+    [
+     0,
+     43
+    ],
+    [
+     0,
+     44
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     0,
+     46
+    ],
+    [
+     0,
+     47
+    ],
+    [
+     0,
+     48
+    ],
+    [
+     0,
+     49
+    ],
+    [
+     0,
+     50
+    ],
+    [
+     0,
+     51
+    ],
+    [
+     0,
+     52
+    ],
+    [
+     0,
+     53
+    ],
+    [
+     0,
+     54
+    ],
+    [
+     0,
+     55
+    ],
+    [
+     0,
+     56
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ]
+   ]
+  },
+  "patches": {}
+ },
+ "64": {
+  "name": "Lumiose City",
+  "matrix": 128,
+  "origin": [
+   8,
+   82
+  ],
+  "w": 84,
+  "h": 140,
+  "outdoor": true,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..c...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.............c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc............................cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..........................cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc............................ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc............................cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.............................c..ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc................................cccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc.................................cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc.................................ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc...............................cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc...............................cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc................................ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc................................cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.................................cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...................................ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....................................cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....................................cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....................................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....................................cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....................................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccc......................................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccc......................................cc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.......................................cc",
+   "cccccccccccccccccccccccccccccccccccccccccc........................................cc",
+   "ccccccccccccccccccccccccccccccccccccccccc.........................................cc",
+   "ccccccccccccccccccccccccccccccccccccccccc.........................................cc",
+   "cccccccccccccccccccccccccccccccccccccccc..........................................cc",
+   "ccccccccccccccccccccccccccccccccccccccc.......................cc..................cc",
+   "cccccccccccccccccccccccccccccccccccccc.......................cccccc...............cc",
+   "cccccccccccccccccccccccccccccccccccccc.......................cccccccc.............cc",
+   "cccccccccccccccccccccccccccccccccccccc..............ccc.....cccccccccccc..........cc",
+   "ccccccccccccccccccccccccccccccccccccccc............ccc.....ccccccccccccccc........cc",
+   "cccccccccccccccccccccccccccccccccccccccc...........ccc.....cccccccccccccccccc.....cc",
+   "ccccccccccccccccccccccccccccccccccccccccc...........c.....ccccccccccccccccccccc...cc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K64",
+  "scene_at": [
+   8,
+   2
+  ],
+  "doors": [
+   {
+    "x": 42,
+    "y": 131,
+    "w": 1,
+    "h": 1,
+    "to": 71,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 20,
+    "y": 83,
+    "w": 1,
+    "h": 1,
+    "to": 91,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 56,
+    "y": 95,
+    "w": 1,
+    "h": 1,
+    "to": 124,
+    "to_warp": 0,
+    "warp": 2
+   },
+   {
+    "x": 48,
+    "y": 84,
+    "w": 1,
+    "h": 1,
+    "to": 125,
+    "to_warp": 0,
+    "warp": 3
+   },
+   {
+    "x": 31,
+    "y": 67,
+    "w": 1,
+    "h": 1,
+    "to": 142,
+    "to_warp": 0,
+    "warp": 4
+   },
+   {
+    "x": 1,
+    "y": 30,
+    "w": 1,
+    "h": 1,
+    "to": 144,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 18,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "to": 65,
+    "to_warp": 9,
+    "warp": 6
+   },
+   {
+    "x": 6,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "to": 65,
+    "to_warp": 10,
+    "warp": 7
+   },
+   {
+    "x": 2,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "to": 65,
+    "to_warp": 11,
+    "warp": 8
+   },
+   {
+    "x": 65,
+    "y": 99,
+    "w": 1,
+    "h": 1,
+    "to": 68,
+    "to_warp": 13,
+    "warp": 9
+   },
+   {
+    "x": 28,
+    "y": 57,
+    "w": 1,
+    "h": 1,
+    "to": 68,
+    "to_warp": 14,
+    "warp": 10
+   },
+   {
+    "x": 23,
+    "y": 43,
+    "w": 1,
+    "h": 1,
+    "to": 68,
+    "to_warp": 15,
+    "warp": 11
+   },
+   {
+    "x": 21,
+    "y": 39,
+    "w": 1,
+    "h": 1,
+    "to": 68,
+    "to_warp": 16,
+    "warp": 12
+   }
+  ],
+  "people": [
+   {
+    "n": 3,
+    "x": 41,
+    "y": 8,
+    "model": 4100,
+    "script": 2000,
+    "flag": 875,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 77,
+    "y": 85,
+    "model": 5,
+    "script": 2000,
+    "flag": 929,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 5,
+    "x": 17,
+    "y": 58,
+    "model": 153,
+    "script": 7,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 6,
+    "x": 42,
+    "y": 94,
+    "model": 122,
+    "script": 2000,
+    "flag": 665,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 7,
+    "x": 10,
+    "y": 0,
+    "model": 98,
+    "script": 2000,
+    "flag": 1028,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {
+   "63": [
+    [
+     81,
+     112
+    ],
+    [
+     81,
+     113
+    ],
+    [
+     81,
+     114
+    ],
+    [
+     81,
+     115
+    ],
+    [
+     81,
+     116
+    ],
+    [
+     81,
+     117
+    ],
+    [
+     81,
+     118
+    ],
+    [
+     81,
+     119
+    ],
+    [
+     81,
+     120
+    ],
+    [
+     81,
+     121
+    ],
+    [
+     81,
+     122
+    ],
+    [
+     81,
+     123
+    ],
+    [
+     81,
+     124
+    ],
+    [
+     81,
+     125
+    ],
+    [
+     81,
+     126
+    ],
+    [
+     81,
+     127
+    ],
+    [
+     81,
+     128
+    ],
+    [
+     81,
+     129
+    ],
+    [
+     81,
+     130
+    ]
+   ]
+  },
+  "patches": {}
+ },
+ "67": {
+  "name": "Lumiose City",
+  "matrix": 130,
+  "origin": [
+   30,
+   8
+  ],
+  "w": 235,
+  "h": 152,
+  "outdoor": true,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc..ccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccc.c.ccccccccccccccccccccccccccc...ccccccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccc.c..c.ccccccccccccccccccccccccccc...ccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccc....c..c.ccccccccccccccccccccccccccc...cccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.c.c..c..ccccccccccccccccccccccccccccccccccccccc..ccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c..ccccccccccccccccccccccccccccccccccccccccc.....cccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c..cccccccccccccccccccccccccccccccccccccccccccc......ccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.c....cccccccccccccccccccccccccccccccccccccccccccccc.........cccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccc....c......cccccccccccccccccccccccccccccccccccccccccccccc...........cccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccc.......cccc....cccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc............cccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc...........cccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.........cccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc......cccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.....cccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc..cccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccc...cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.cccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc......ccccccc........................ccccccccccccccccccc...cccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc......ccccccc.c.......................cccccccccccccccccc...cccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc......cccccc.........................cccccccccccccccccc...cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.....ccccc.cc........................ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc",
+   "cccccccccccccccccccccccc......cccc...c........................cccccccccccccccc...cccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc",
+   "ccccccccccccccccccccccccc.....ccc.cc.c........................cccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc",
+   "cccccccccccccccccccccccccc....ccc...ccc........................ccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc",
+   "ccccccccccccccccccccccccccc...cc.ccccccc........................cccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc",
+   "cccccccccccccccccccccccccccc..cc...ccccc..................cc....cccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc",
+   "cccccccccccccccccccccccccccc..c.ccccccccc.................ccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc",
+   "cccccccccccccccccccccccccccccccc..cccccccc.................cc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc",
+   "cccccccccccccccccccccccccccccc..ccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc",
+   "ccccccccccccccccccccccccccccccc..cccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc...cccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.ccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...cccccccccccccc..........cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...ccccccccccccccccc.....cccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc..........ccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccc.cccccccccccc...........cccccccccccccccccccccccccccccccccccccccc......cccccccccc...cccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccccccccc..........ccccccc....cccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc................cccccccccccccccccccccc..ccccccccccccc..............ccc....ccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc....cccccccccccccccccccccccccccc.................ccccccccccccccccccccc...ccccccccccccccc.............cc....ccccccccccccccccccccccccccccccccccccccccccc.....c...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccc...cccccccccccccccc.cccc..c....cccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccc...ccccccccccccccccccccccccc...ccc.c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccc.ccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccc...cccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccc.......cccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............c...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc...cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc......cc.......cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc..........c..cccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccc...c...........ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.......c..cccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.....c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...c..ccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc....c.....cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc..ccccccccccccccccccccccc....cccc..ccccccccccccccccc.cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccc.....cccccccccccccccccccc...ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc...cccccccccccccccccccccccc.cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccc...cccccccccccccccccccccccc.cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccc....cccccccccccccccccccccccc.cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccc....cccccccccccccccccccccccc.cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccc....cccccccccccccccccccccccc.cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccc............cccc....ccccccccccccccccccccccc..cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccc.........cccc....cccccccccccccccccccccccc..cccccccc",
+   "ccccccccccccccccccccccccccccccc..cccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccc......cccc.....ccccccccccccccccccccccc..cccccccc",
+   "ccccccccccccccccccccccccccccccc..cccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c....ccccccccccccccccccccccccccc...cccc........cccccccccccccccccccc..cccccccc",
+   "ccccccccccccccccccccccccccccccc..cccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc...ccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..cccccccccc..cccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccc...cccccccccccccccccccccccccccccccc.........cccccccccccccccccccc.ccccccccc",
+   "ccccccccccccccccccccccccccccccc..ccccccccccc.cccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc....cccccccccccccccccccccccccccccccc........ccccccccccccccccccccc.ccccccccc",
+   "ccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccc.c..cccccccccccccccccccccccccccccccccccc...cccccccccccccccccccc..ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc.c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccc.c..............cccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccc..c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccc.c..............ccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccc"
+  ],
+  "scene": "K67",
+  "scene_at": [
+   30,
+   8
+  ],
+  "doors": [
+   {
+    "x": 62,
+    "y": 114,
+    "w": 1,
+    "h": 1,
+    "to": 359,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 60,
+    "y": 88,
+    "w": 1,
+    "h": 1,
+    "to": 93,
+    "to_warp": 1,
+    "warp": 1
+   },
+   {
+    "x": 198,
+    "y": 95,
+    "w": 1,
+    "h": 1,
+    "to": 118,
+    "to_warp": 0,
+    "warp": 2
+   },
+   {
+    "x": 80,
+    "y": 69,
+    "w": 1,
+    "h": 1,
+    "to": 122,
+    "to_warp": 0,
+    "warp": 3
+   },
+   {
+    "x": 72,
+    "y": 57,
+    "w": 1,
+    "h": 1,
+    "to": 126,
+    "to_warp": 0,
+    "warp": 4
+   },
+   {
+    "x": 107,
+    "y": 20,
+    "w": 1,
+    "h": 1,
+    "to": 127,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 64,
+    "y": 45,
+    "w": 1,
+    "h": 1,
+    "to": 131,
+    "to_warp": 0,
+    "warp": 6
+   },
+   {
+    "x": 51,
+    "y": 62,
+    "w": 1,
+    "h": 1,
+    "to": 132,
+    "to_warp": 0,
+    "warp": 7
+   },
+   {
+    "x": 142,
+    "y": 64,
+    "w": 1,
+    "h": 1,
+    "to": 140,
+    "to_warp": 0,
+    "warp": 8
+   },
+   {
+    "x": 111,
+    "y": 24,
+    "w": 1,
+    "h": 1,
+    "to": 146,
+    "to_warp": 0,
+    "warp": 9
+   },
+   {
+    "x": 37,
+    "y": 144,
+    "w": 1,
+    "h": 1,
+    "to": 147,
+    "to_warp": 0,
+    "warp": 10
+   },
+   {
+    "x": 163,
+    "y": 68,
+    "w": 1,
+    "h": 1,
+    "to": 148,
+    "to_warp": 0,
+    "warp": 11
+   },
+   {
+    "x": 23,
+    "y": 151,
+    "w": 1,
+    "h": 1,
+    "to": 150,
+    "to_warp": 0,
+    "warp": 12
+   },
+   {
+    "x": 15,
+    "y": 86,
+    "w": 1,
+    "h": 1,
+    "to": 65,
+    "to_warp": 13,
+    "warp": 14
+   },
+   {
+    "x": 40,
+    "y": 44,
+    "w": 1,
+    "h": 1,
+    "to": 65,
+    "to_warp": 14,
+    "warp": 15
+   },
+   {
+    "x": 41,
+    "y": 42,
+    "w": 1,
+    "h": 1,
+    "to": 65,
+    "to_warp": 15,
+    "warp": 16
+   },
+   {
+    "x": 54,
+    "y": 34,
+    "w": 1,
+    "h": 1,
+    "to": 65,
+    "to_warp": 16,
+    "warp": 17
+   },
+   {
+    "x": 108,
+    "y": 1,
+    "w": 1,
+    "h": 1,
+    "to": 65,
+    "to_warp": 17,
+    "warp": 18
+   },
+   {
+    "x": 161,
+    "y": 38,
+    "w": 1,
+    "h": 1,
+    "to": 66,
+    "to_warp": 12,
+    "warp": 19
+   },
+   {
+    "x": 162,
+    "y": 40,
+    "w": 1,
+    "h": 1,
+    "to": 66,
+    "to_warp": 13,
+    "warp": 20
+   },
+   {
+    "x": 175,
+    "y": 48,
+    "w": 1,
+    "h": 1,
+    "to": 66,
+    "to_warp": 14,
+    "warp": 21
+   },
+   {
+    "x": 200,
+    "y": 75,
+    "w": 1,
+    "h": 1,
+    "to": 66,
+    "to_warp": 15,
+    "warp": 22
+   },
+   {
+    "x": 206,
+    "y": 143,
+    "w": 1,
+    "h": 1,
+    "to": 66,
+    "to_warp": 16,
+    "warp": 23
+   },
+   {
+    "x": 61,
+    "y": 133,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 8,
+    "warp": 24
+   },
+   {
+    "x": 64,
+    "y": 132,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 8,
+    "warp": 25
+   },
+   {
+    "x": 53,
+    "y": 136,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 8,
+    "warp": 26
+   },
+   {
+    "x": 61,
+    "y": 106,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 12,
+    "warp": 27
+   },
+   {
+    "x": 72,
+    "y": 109,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 12,
+    "warp": 28
+   },
+   {
+    "x": 59,
+    "y": 105,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 12,
+    "warp": 29
+   },
+   {
+    "x": 65,
+    "y": 95,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 15,
+    "warp": 30
+   },
+   {
+    "x": 74,
+    "y": 98,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 15,
+    "warp": 31
+   },
+   {
+    "x": 63,
+    "y": 94,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 15,
+    "warp": 32
+   },
+   {
+    "x": 76,
+    "y": 97,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 20,
+    "warp": 33
+   },
+   {
+    "x": 84,
+    "y": 91,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 20,
+    "warp": 34
+   },
+   {
+    "x": 84,
+    "y": 92,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 20,
+    "warp": 35
+   },
+   {
+    "x": 108,
+    "y": 86,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 23,
+    "warp": 36
+   },
+   {
+    "x": 110,
+    "y": 86,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 23,
+    "warp": 37
+   },
+   {
+    "x": 109,
+    "y": 86,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 23,
+    "warp": 38
+   },
+   {
+    "x": 127,
+    "y": 87,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 28,
+    "warp": 39
+   },
+   {
+    "x": 135,
+    "y": 92,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 28,
+    "warp": 40
+   },
+   {
+    "x": 135,
+    "y": 92,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 28,
+    "warp": 41
+   },
+   {
+    "x": 143,
+    "y": 108,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 31,
+    "warp": 42
+   },
+   {
+    "x": 152,
+    "y": 105,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 31,
+    "warp": 43
+   },
+   {
+    "x": 153,
+    "y": 105,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 31,
+    "warp": 44
+   },
+   {
+    "x": 162,
+    "y": 134,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 34,
+    "warp": 45
+   },
+   {
+    "x": 160,
+    "y": 134,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 34,
+    "warp": 46
+   },
+   {
+    "x": 161,
+    "y": 134,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 34,
+    "warp": 47
+   },
+   {
+    "x": 158,
+    "y": 133,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 37,
+    "warp": 48
+   },
+   {
+    "x": 156,
+    "y": 132,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 37,
+    "warp": 49
+   },
+   {
+    "x": 157,
+    "y": 133,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 37,
+    "warp": 50
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 55,
+    "y": 99,
+    "model": 27,
+    "script": 2,
+    "flag": 1033,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 63,
+    "y": 21,
+    "model": 57,
+    "script": 36,
+    "flag": 940,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 149,
+    "y": 18,
+    "model": 113,
+    "script": 37,
+    "flag": 942,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 199,
+    "y": 60,
+    "model": 56,
+    "script": 38,
+    "flag": 943,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 4,
+    "x": 84,
+    "y": 113,
+    "model": 98,
+    "script": 3,
+    "flag": 1029,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 5,
+    "x": 78,
+    "y": 127,
+    "model": 98,
+    "script": 4,
+    "flag": 1029,
+    "move": 0,
+    "dir": 0
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 103,
+    "y": 47,
+    "w": 10,
+    "h": 7,
+    "script": 13,
+    "var": 0
+   },
+   {
+    "x": 168,
+    "y": 116,
+    "w": 8,
+    "h": 7,
+    "script": 19,
+    "var": 0
+   }
+  ],
+  "edges": {
+   "68": [
+    [
+     66,
+     151
+    ],
+    [
+     67,
+     151
+    ],
+    [
+     82,
+     151
+    ],
+    [
+     84,
+     151
+    ],
+    [
+     85,
+     151
+    ],
+    [
+     86,
+     151
+    ],
+    [
+     87,
+     151
+    ],
+    [
+     88,
+     151
+    ],
+    [
+     89,
+     151
+    ],
+    [
+     90,
+     151
+    ],
+    [
+     91,
+     151
+    ],
+    [
+     92,
+     151
+    ],
+    [
+     93,
+     151
+    ],
+    [
+     94,
+     151
+    ],
+    [
+     95,
+     151
+    ],
+    [
+     96,
+     151
+    ],
+    [
+     97,
+     151
+    ],
+    [
+     129,
+     151
+    ],
+    [
+     130,
+     151
+    ],
+    [
+     131,
+     151
+    ],
+    [
+     132,
+     151
+    ],
+    [
+     166,
+     151
+    ],
+    [
+     223,
+     151
+    ],
+    [
+     224,
+     151
+    ]
+   ]
+  },
+  "patches": {}
+ },
+ "68": {
+  "name": "Lumiose City",
+  "matrix": 130,
+  "origin": [
+   20,
+   160
+  ],
+  "w": 237,
+  "h": 92,
+  "outdoor": true,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccc.c..............ccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccc.c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccc.c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccc..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccc.....cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc...ccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccc..ccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccc..........cccccccccccccccccccccccccccccccc...ccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc...cc......................cccccccc..........cccccccccccccccccccccccccccccc....ccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc............................ccccccc..........cccccccccccccccccccccccccccccc....ccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc..............................ccccccc..........cccccccccccccccccccccccccccccc...cccc....cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc..............................cccccccc..........cccccccccccccccccccccccccccc....cccc....ccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..ccccccccccccccccccccccccccccccc.................................ccccccc..........cccccccccccccccccccccccccccc....ccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..cccccccccccccccccccccccccccccccc................................ccccccc...........ccccccccccccccccccccccccccc...cccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..cccccccccccccccccccccccc...ccccc.................................ccccccc........cccccccccccccccccccccccccccc....cccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..cccccccccccccccccccccc.....ccccc.................................ccccccc.....ccccccccccccccccccccccccccccccc....cccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..ccccccccccccccccccc.........ccccc................................cccccccc..ccccccccccccccccccccccccccccccccc...ccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..cccccccccccccccccc..........ccccc.................................ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..cccccccccccccccccc..........cccccc................................ccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccc...ccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..cccccccccccccccccc...........ccccc................................ccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccc...ccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc..ccccccccccccccccccc..........ccccc..............................cccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc...cccccccccccccccccc...........ccccc...........................cccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc...ccccccccccccccccccc..........ccccc........................ccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc...ccccccccccccccccccc..........ccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.ccccccccccccccccccccc...........ccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.cccccccccccccccccccccc..........ccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc..........cccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc...........ccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..........ccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...........ccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc....c.........c....ccccccccccccccccccccccccccccccccccccccccccc....c....cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccc....c.....ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccc..c................cccccccccccccccccccccccccccccccccccccccccccc...cc.....cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...............cccccccccccccccccccccccccccccccccccccccccccc...ccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccc...cccc....ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc....c........cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.ccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.ccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccc.................c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c..ccccccccccccccccccccccccccccccccc....c.........c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccc........c..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccc.........c.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccc....c.........c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.c.ccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.cccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K68",
+  "scene_at": [
+   20,
+   0
+  ],
+  "doors": [
+   {
+    "x": 109,
+    "y": 35,
+    "w": 1,
+    "h": 1,
+    "to": 89,
+    "to_warp": 1,
+    "warp": 0
+   },
+   {
+    "x": 129,
+    "y": 47,
+    "w": 1,
+    "h": 1,
+    "to": 117,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 129,
+    "y": 39,
+    "w": 1,
+    "h": 1,
+    "to": 123,
+    "to_warp": 0,
+    "warp": 3
+   },
+   {
+    "x": 129,
+    "y": 75,
+    "w": 1,
+    "h": 1,
+    "to": 128,
+    "to_warp": 0,
+    "warp": 4
+   },
+   {
+    "x": 129,
+    "y": 54,
+    "w": 1,
+    "h": 1,
+    "to": 130,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 166,
+    "y": 49,
+    "w": 1,
+    "h": 1,
+    "to": 133,
+    "to_warp": 0,
+    "warp": 6
+   },
+   {
+    "x": 109,
+    "y": 47,
+    "w": 1,
+    "h": 1,
+    "to": 143,
+    "to_warp": 0,
+    "warp": 8
+   },
+   {
+    "x": 187,
+    "y": 75,
+    "w": 1,
+    "h": 1,
+    "to": 63,
+    "to_warp": 11,
+    "warp": 9
+   },
+   {
+    "x": 110,
+    "y": 63,
+    "w": 1,
+    "h": 1,
+    "to": 63,
+    "to_warp": 12,
+    "warp": 10
+   },
+   {
+    "x": 112,
+    "y": 63,
+    "w": 1,
+    "h": 1,
+    "to": 63,
+    "to_warp": 13,
+    "warp": 11
+   },
+   {
+    "x": 127,
+    "y": 63,
+    "w": 1,
+    "h": 1,
+    "to": 63,
+    "to_warp": 14,
+    "warp": 12
+   },
+   {
+    "x": 52,
+    "y": 72,
+    "w": 1,
+    "h": 1,
+    "to": 64,
+    "to_warp": 9,
+    "warp": 13
+   },
+   {
+    "x": 16,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "to": 64,
+    "to_warp": 10,
+    "warp": 14
+   },
+   {
+    "x": 14,
+    "y": 5,
+    "w": 1,
+    "h": 1,
+    "to": 64,
+    "to_warp": 11,
+    "warp": 15
+   },
+   {
+    "x": 15,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "to": 64,
+    "to_warp": 12,
+    "warp": 16
+   },
+   {
+    "x": 139,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 40,
+    "warp": 18
+   },
+   {
+    "x": 110,
+    "y": 7,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 46,
+    "warp": 21
+   },
+   {
+    "x": 120,
+    "y": 7,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 46,
+    "warp": 22
+   },
+   {
+    "x": 119,
+    "y": 7,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 46,
+    "warp": 23
+   },
+   {
+    "x": 99,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "to": 69,
+    "to_warp": 49,
+    "warp": 25
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 169,
+    "y": 29,
+    "model": 76,
+    "script": 11,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 91,
+    "y": 70,
+    "model": 94,
+    "script": 24,
+    "flag": 936,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 3,
+    "x": 20,
+    "y": 33,
+    "model": 114,
+    "script": 26,
+    "flag": 938,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 4,
+    "x": 89,
+    "y": 11,
+    "model": 72,
+    "script": 28,
+    "flag": 939,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 5,
+    "x": 172,
+    "y": 53,
+    "model": 58,
+    "script": 29,
+    "flag": 941,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 7,
+    "x": 219,
+    "y": 60,
+    "model": 56,
+    "script": 27,
+    "flag": 945,
+    "move": 0,
+    "dir": 5
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 79,
+    "y": 21,
+    "w": 9,
+    "h": 9,
+    "script": 7,
+    "var": 0
+   },
+   {
+    "x": 149,
+    "y": 25,
+    "w": 8,
+    "h": 9,
+    "script": 8,
+    "var": 0
+   }
+  ],
+  "edges": {
+   "67": [
+    [
+     76,
+     0
+    ],
+    [
+     77,
+     0
+    ],
+    [
+     92,
+     0
+    ],
+    [
+     94,
+     0
+    ],
+    [
+     95,
+     0
+    ],
+    [
+     96,
+     0
+    ],
+    [
+     97,
+     0
+    ],
+    [
+     98,
+     0
+    ],
+    [
+     99,
+     0
+    ],
+    [
+     100,
+     0
+    ],
+    [
+     101,
+     0
+    ],
+    [
+     102,
+     0
+    ],
+    [
+     103,
+     0
+    ],
+    [
+     104,
+     0
+    ],
+    [
+     105,
+     0
+    ],
+    [
+     106,
+     0
+    ],
+    [
+     107,
+     0
+    ],
+    [
+     139,
+     0
+    ],
+    [
+     140,
+     0
+    ],
+    [
+     141,
+     0
+    ],
+    [
+     142,
+     0
+    ],
+    [
+     176,
+     0
+    ],
+    [
+     233,
+     0
+    ],
+    [
+     234,
+     0
+    ]
+   ]
+  },
+  "patches": {}
+ },
+ "69": {
+  "name": "Lumiose City",
+  "matrix": 131,
+  "origin": [
+   37,
+   35
+  ],
+  "w": 45,
+  "h": 46,
+  "outdoor": true,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....ccccccccccccccccccccc",
+   "cccccccccccccccc...........c..c.ccccccccccccc",
+   "ccccccccccccc..............c.....cccccccccccc",
+   "ccccccccccc................c.......cccccccccc",
+   "ccccccccc..................c........ccccccccc",
+   "ccccccc....................c.........cccccccc",
+   "cccccc.....................c..........ccccccc",
+   "cccccc.....................c..........ccccccc",
+   "cccccc.....................c..........ccccccc",
+   "ccccc......................c...........cccccc",
+   "cccc.............c.........cc..........cccccc",
+   "cccc............cc.........ccc..........ccccc",
+   "cccc..........cccc.........ccc............ccc",
+   "ccc..........ccccc.........cccc...........ccc",
+   "cc..........cccccc.........ccccc..........ccc",
+   "cc.........ccccccc.........cccccc.........ccc",
+   "cc........................................ccc",
+   "cc........................................ccc",
+   "cc........................................ccc",
+   "cc...................cc...................ccc",
+   "ccc..................cc....................cc",
+   "ccc........................................cc",
+   "cc.........................................cc",
+   "cc.........................................cc",
+   "cc.........................................cc",
+   "cc.........ccccccc.........cccccc.........ccc",
+   "cc..........cccccc.........cccccc.........ccc",
+   "cc...........ccccc.........cccccc.........ccc",
+   "ccc..........ccccc.........ccccc.........cccc",
+   "ccc...........cccc.........ccc...........cccc",
+   "cccc...........ccc.........cc...........ccccc",
+   "cccc............cc.........c............ccccc",
+   "ccccc...................................ccccc",
+   "ccccc.................................ccccccc",
+   "ccccccc..............................cccccccc",
+   "ccccccc..............................cccccccc",
+   "ccccccc..............................cccccccc",
+   "cccccccc............................ccccccccc",
+   "cccccccccccc....................ccccccccccccc",
+   "cccccccccccccc.................cccccccccccccc",
+   "ccccccccccccccc...............ccccccccccccccc",
+   "cccccccccccccccc.............cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K69",
+  "scene_at": [
+   37,
+   35
+  ],
+  "doors": [],
+  "people": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "70": {
+  "name": "Lumiose Gate",
+  "matrix": 124,
+  "origin": [
+   4,
+   5
+  ],
+  "w": 11,
+  "h": 17,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccc",
+   "c.........c",
+   "cc........c",
+   "cc........c",
+   "cc........c",
+   "c.........c",
+   "c.........c",
+   "c.........c",
+   "cc........c",
+   "c.........c",
+   "cc........c",
+   "c.........c",
+   "c.........c",
+   "c.........c",
+   "cc.......cc",
+   "cccc...cccc",
+   "ccccccccccc"
+  ],
+  "scene": "K70",
+  "scene_at": [
+   4,
+   5
+  ],
+  "doors": [
+   {
+    "x": 4,
+    "y": 0,
+    "w": 3,
+    "h": 1,
+    "to": 63,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 4,
+    "y": 15,
+    "w": 3,
+    "h": 1,
+    "to": 261,
+    "to_warp": 0,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 2,
+    "y": 11,
+    "model": 53,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 1,
+    "x": 8,
+    "y": 7,
+    "model": 62,
+    "script": 6,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 2,
+    "x": 4,
+    "y": 5,
+    "model": 139,
+    "script": 3,
+    "flag": 661,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 6,
+    "y": 5,
+    "model": 140,
+    "script": 4,
+    "flag": 661,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 2,
+    "y": 9,
+    "w": 5,
+    "h": 1,
+    "script": 2,
+    "var": 16541
+   },
+   {
+    "x": 4,
+    "y": 1,
+    "w": 3,
+    "h": 1,
+    "script": 1,
+    "var": 16541
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "71": {
+  "name": "Lumiose Gate",
+  "matrix": 125,
+  "origin": [
+   4,
+   3
+  ],
+  "w": 16,
+  "h": 10,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccc",
+   "c.ccc.........cc",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c.........c.c..c",
+   "cccccccccccccccc"
+  ],
+  "scene": "K71",
+  "scene_at": [
+   4,
+   3
+  ],
+  "doors": [
+   {
+    "x": 15,
+    "y": 4,
+    "w": 1,
+    "h": 3,
+    "to": 64,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 0,
+    "y": 4,
+    "w": 1,
+    "h": 3,
+    "to": 262,
+    "to_warp": 0,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 8,
+    "y": 2,
+    "model": 62,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 7,
+    "y": 4,
+    "model": 119,
+    "script": 2000,
+    "flag": 822,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 6,
+    "y": 8,
+    "model": 52,
+    "script": 3,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   },
+   {
+    "n": 3,
+    "x": 1,
+    "y": 2,
+    "model": 56,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 7
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 11,
+    "y": 4,
+    "w": 1,
+    "h": 5,
+    "script": 1,
+    "var": 16595
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "75": {
+  "name": "Lumiose City",
+  "matrix": 49,
+  "origin": [
+   11,
+   12
+  ],
+  "w": 19,
+  "h": 19,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccccccccccccc.cc",
+   "ccccccccccccc.cc.cc",
+   "ccccccccccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc.c...ccccc...cccc",
+   "c.......ccc.......c",
+   "c.......c.c.....ccc",
+   "cc...............cc",
+   "cc..............ccc",
+   "cc...............cc",
+   "cc...............cc",
+   "ccccc.cc...cc.c.ccc",
+   "c.....ccccccc.....c",
+   "cc...ccccccccc...cc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K75",
+  "scene_at": [
+   11,
+   12
+  ],
+  "doors": [
+   {
+    "x": 9,
+    "y": 15,
+    "w": 1,
+    "h": 1,
+    "to": 63,
+    "to_warp": 1,
+    "warp": 0
+   },
+   {
+    "x": 8,
+    "y": 15,
+    "w": 1,
+    "h": 1,
+    "to": 63,
+    "to_warp": 1,
+    "warp": 1
+   },
+   {
+    "x": 10,
+    "y": 15,
+    "w": 1,
+    "h": 1,
+    "to": 63,
+    "to_warp": 1,
+    "warp": 2
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 4,
+    "y": 14,
+    "model": 53,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 5
+   },
+   {
+    "n": 1,
+    "x": 15,
+    "y": 11,
+    "model": 101,
+    "script": 10113,
+    "flag": 0,
+    "move": 0,
+    "dir": 6
+   },
+   {
+    "n": 2,
+    "x": 16,
+    "y": 14,
+    "model": 71,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 1,
+    "y": 11,
+    "model": 89,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 4,
+    "x": 9,
+    "y": 10,
+    "model": 59,
+    "script": 2100,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 12,
+    "y": 11,
+    "model": 161,
+    "script": 10390,
+    "flag": 772,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 7,
+    "y": 11,
+    "model": 64,
+    "script": 10400,
+    "flag": 771,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 12,
+    "y": 2,
+    "model": 60,
+    "script": 10114,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 14,
+    "y": 2,
+    "model": 60,
+    "script": 10121,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 4,
+    "y": 3,
+    "w": 3,
+    "h": 1,
+    "script": 10706
+   }
+  ],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "83": {
+  "name": "Lumiose City",
+  "matrix": 132,
+  "origin": [
+   0,
+   1
+  ],
+  "w": 40,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc.ccc.cccccccccccccccccccccccccc",
+   "ccccccccc.ccc.cccccccccccccccccccccccccc",
+   "ccccccccc.....cccccccccccccccccccccccccc",
+   "c................c...ccccccccccccccccc.c",
+   "c................c...ccccccccccccccccc.c",
+   "c................c...ccccccccccccccccc.c",
+   "c.....................cccccccccccccccc.c",
+   "c.....................cccccccccccccccccc",
+   "cc...............c...ccccccccccccccccc.c",
+   "cc...............c...ccccccccccccccccc.c",
+   "cc...............c...ccccccccccccccccc.c",
+   "c........c...c........cccccccccccccccc.c",
+   "cccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K83",
+  "scene_at": [
+   0,
+   1
+  ],
+  "doors": [
+   {
+    "x": 10,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 63,
+    "to_warp": 2,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 19,
+    "y": 7,
+    "model": 48,
+    "script": 8,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 1,
+    "x": 4,
+    "y": 9,
+    "model": 23,
+    "script": 2000,
+    "flag": 667,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 2,
+    "x": 12,
+    "y": 5,
+    "model": 3,
+    "script": 2000,
+    "flag": 890,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 10,
+    "y": 4,
+    "model": 4,
+    "script": 5,
+    "flag": 891,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 11,
+    "y": 4,
+    "model": 5,
+    "script": 6,
+    "flag": 892,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 10,
+    "y": 6,
+    "model": 122,
+    "script": 2000,
+    "flag": 666,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 5,
+    "y": 6,
+    "model": 62,
+    "script": 7,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 6,
+    "y": 10,
+    "model": 140,
+    "script": 3,
+    "flag": 669,
+    "move": 0,
+    "dir": 4
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 10,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "script": 10202
+   },
+   {
+    "x": 11,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "script": 10203
+   }
+  ],
+  "triggers": [
+   {
+    "x": 11,
+    "y": 3,
+    "w": 1,
+    "h": 1,
+    "script": 10203,
+    "var": 0
+   },
+   {
+    "x": 10,
+    "y": 11,
+    "w": 3,
+    "h": 1,
+    "script": 4,
+    "var": 16539
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "84": {
+  "name": "Lumiose City",
+  "matrix": 133,
+  "origin": [
+   0,
+   1
+  ],
+  "w": 23,
+  "h": 14,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccc",
+   "ccccccccc.ccc.ccccccccc",
+   "ccccccccc.ccc.ccccccccc",
+   "ccccccccc.....ccccccccc",
+   "cc...ccc.......cccccccc",
+   "c....ccc...........cccc",
+   "cc...ccc...........cccc",
+   "c.....................c",
+   "cc.............cccccccc",
+   "c...............cc...cc",
+   "cc..................ccc",
+   "ccc...c..............cc",
+   "cc...ccc.........ccc.cc",
+   "ccccccccccccccccccccccc"
+  ],
+  "scene": "K84",
+  "scene_at": [
+   0,
+   1
+  ],
+  "doors": [],
+  "people": [
+   {
+    "n": 0,
+    "x": 18,
+    "y": 5,
+    "model": 95,
+    "script": 1,
+    "flag": 0,
+    "move": 13,
+    "dir": 0
+   },
+   {
+    "n": 1,
+    "x": 3,
+    "y": 5,
+    "model": 95,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 6
+   },
+   {
+    "n": 2,
+    "x": 5,
+    "y": 11,
+    "model": 96,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 7,
+    "y": 7,
+    "model": 96,
+    "script": 4,
+    "flag": 0,
+    "move": 13,
+    "dir": 0
+   },
+   {
+    "n": 4,
+    "x": 9,
+    "y": 11,
+    "model": 48,
+    "script": 6,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 16,
+    "y": 11,
+    "model": 44,
+    "script": 7,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 6,
+    "x": 20,
+    "y": 10,
+    "model": 78,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 10,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "script": 10204
+   },
+   {
+    "x": 11,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "script": 10205
+   },
+   {
+    "x": 15,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "script": 8
+   },
+   {
+    "x": 16,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "script": 8
+   },
+   {
+    "x": 17,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "script": 8
+   },
+   {
+    "x": 18,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "script": 8
+   },
+   {
+    "x": 16,
+    "y": 9,
+    "w": 2,
+    "h": 1,
+    "script": 10315
+   },
+   {
+    "x": 17,
+    "y": 12,
+    "w": 3,
+    "h": 1,
+    "script": 10315
+   }
+  ],
+  "triggers": [
+   {
+    "x": 11,
+    "y": 3,
+    "w": 1,
+    "h": 1,
+    "script": 10205,
+    "var": 0
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "85": {
+  "name": "Lumiose City",
+  "matrix": 134,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 23,
+  "h": 14,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccc",
+   "ccccccccc.ccc.ccccccccc",
+   "ccccccccc.ccc.ccccccccc",
+   "ccccccccc.....ccccccccc",
+   "c...c...c.............c",
+   "c..ccc..c.............c",
+   "c.......c.............c",
+   "c.......c.............c",
+   "c.......c.c...........c",
+   "c......cccc...........c",
+   "cc.....cc.c...........c",
+   "c..............ccc...cc",
+   "cc..............c....cc",
+   "ccccccccccccccccccccccc"
+  ],
+  "scene": "K85",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [],
+  "people": [
+   {
+    "n": 0,
+    "x": 19,
+    "y": 6,
+    "model": 96,
+    "script": 8,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 1,
+    "x": 20,
+    "y": 12,
+    "model": 3,
+    "script": 5,
+    "flag": 930,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 2,
+    "x": 20,
+    "y": 1,
+    "model": 4,
+    "script": 6,
+    "flag": 1030,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 3,
+    "x": 21,
+    "y": 1,
+    "model": 5,
+    "script": 7,
+    "flag": 1030,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 4,
+    "x": 4,
+    "y": 8,
+    "model": 6,
+    "script": 3,
+    "flag": 1062,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 19,
+    "y": 12,
+    "model": 122,
+    "script": 4,
+    "flag": 930,
+    "move": 0,
+    "dir": 0
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 10,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "script": 10206
+   },
+   {
+    "x": 11,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "script": 10207
+   }
+  ],
+  "triggers": [
+   {
+    "x": 2,
+    "y": 10,
+    "w": 5,
+    "h": 1,
+    "script": 2,
+    "var": 16597
+   },
+   {
+    "x": 11,
+    "y": 3,
+    "w": 1,
+    "h": 1,
+    "script": 10207,
+    "var": 0
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "86": {
+  "name": "Lumiose City",
+  "matrix": 135,
+  "origin": [
+   0,
+   3
+  ],
+  "w": 19,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "ccccccc.....ccccccc",
+   "ccccccc.....ccccccc",
+   "ccccccc.....ccccccc",
+   "c............c.c..c",
+   "c.................c",
+   "c.................c",
+   "c.................c",
+   "c............ccc..c",
+   "cc...........ccc..c",
+   "cc...........ccc..c",
+   "cc................c",
+   "c......c...c......c",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K86",
+  "scene_at": [
+   0,
+   3
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 63,
+    "to_warp": 3,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 2,
+    "y": 10,
+    "model": 49,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 1,
+    "x": 2,
+    "y": 11,
+    "model": 4113,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 4,
+    "y": 11,
+    "model": 4113,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 15,
+    "y": 6,
+    "model": 55,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 4
+   },
+   {
+    "n": 4,
+    "x": 4,
+    "y": 6,
+    "model": 62,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 8,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10208
+   },
+   {
+    "x": 9,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10209
+   }
+  ],
+  "triggers": [
+   {
+    "x": 9,
+    "y": 1,
+    "w": 1,
+    "h": 1,
+    "script": 10209,
+    "var": 0
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "88": {
+  "name": "Lumiose City",
+  "matrix": 213,
+  "origin": [
+   1,
+   0
+  ],
+  "w": 13,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccc",
+   "ccc.......ccc",
+   "c........c.cc",
+   "cc.........cc",
+   "cc.......c.cc",
+   "cc..........c",
+   "cc.......c.cc",
+   "c..........cc",
+   "c........c.cc",
+   "c...........c",
+   "c...c......cc",
+   "cc......c...c",
+   "c.c.c....c.cc",
+   "ccccc...ccccc",
+   "ccccccccccccc"
+  ],
+  "scene": "K88",
+  "scene_at": [
+   1,
+   0
+  ],
+  "doors": [
+   {
+    "x": 5,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 63,
+    "to_warp": 4,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 9,
+    "y": 1,
+    "model": 112,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 5
+   },
+   {
+    "n": 1,
+    "x": 7,
+    "y": 4,
+    "model": 114,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 6
+   },
+   {
+    "n": 2,
+    "x": 5,
+    "y": 1,
+    "model": 119,
+    "script": 8,
+    "flag": 917,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 11,
+    "y": 6,
+    "model": 54,
+    "script": 7,
+    "flag": 922,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 4,
+    "x": 8,
+    "y": 11,
+    "model": 49,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 5,
+    "x": 4,
+    "y": 8,
+    "model": 166,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 6,
+    "x": 2,
+    "y": 12,
+    "model": 69,
+    "script": 6,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 7,
+    "x": 10,
+    "y": 6,
+    "model": 8260,
+    "script": 2000,
+    "flag": 922,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 9,
+    "y": 11,
+    "model": 8260,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 9,
+    "y": 12,
+    "model": 47,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "91": {
+  "name": "Lumiose City",
+  "matrix": 135,
+  "origin": [
+   0,
+   3
+  ],
+  "w": 19,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "ccccccc.....ccccccc",
+   "ccccccc.....ccccccc",
+   "ccccccc.....ccccccc",
+   "c............c.c..c",
+   "c.................c",
+   "c.................c",
+   "c.................c",
+   "c............ccc..c",
+   "cc...........ccc..c",
+   "cc...........ccc..c",
+   "cc................c",
+   "c......c...c......c",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K91",
+  "scene_at": [
+   0,
+   3
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 64,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 4,
+    "y": 6,
+    "model": 62,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 12,
+    "y": 9,
+    "model": 103,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 1,
+    "y": 10,
+    "model": 78,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 8,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10212
+   },
+   {
+    "x": 9,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10213
+   }
+  ],
+  "triggers": [
+   {
+    "x": 9,
+    "y": 1,
+    "w": 1,
+    "h": 1,
+    "script": 10213,
+    "var": 0
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "107": {
+  "name": "Lumiose City",
+  "matrix": 143,
+  "origin": [
+   6,
+   1
+  ],
+  "w": 23,
+  "h": 33,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccc",
+   "cccccccc.ccccc.cccccccc",
+   "cccccccc.......cccccccc",
+   "ccccccc.....c....cccccc",
+   "ccccccc.c......c.cccccc",
+   "ccccccc.c......c.cccccc",
+   "ccccccc..........cccccc",
+   "cccccccc.........cccccc",
+   "ccccccc....c.....cccccc",
+   "cccccc.....c.....cccccc",
+   "ccccccc..........cccccc",
+   "cccccccc.........cccccc",
+   "ccccccc........cccccccc",
+   "ccccccc........cccccccc",
+   "cccccccc.......cccccccc",
+   "ccccccc........cccccccc",
+   "cccccc...........cccccc",
+   "cccccc...........cccccc",
+   "cccccc...........cccccc",
+   "ccccccccc.....ccccccccc",
+   "ccccccccc.....ccccccccc",
+   "ccccccccc.....ccccccccc",
+   "cccccc...........cccccc",
+   "cc...................cc",
+   "c.....................c",
+   "c.....................c",
+   "c...............c....cc",
+   "c...............c....cc",
+   "c...............c....cc",
+   "c.....................c",
+   "c.....................c",
+   "cccccccccc...cccccccccc",
+   "ccccccccccccccccccccccc"
+  ],
+  "scene": "K107",
+  "scene_at": [
+   6,
+   1
+  ],
+  "doors": [
+   {
+    "x": 10,
+    "y": 31,
+    "w": 3,
+    "h": 1,
+    "to": 63,
+    "to_warp": 5,
+    "warp": 0
+   },
+   {
+    "x": 0,
+    "y": 26,
+    "w": 1,
+    "h": 3,
+    "to": 108,
+    "to_warp": 0,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 11,
+    "y": 12,
+    "model": 58,
+    "script": 9,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 20,
+    "y": 24,
+    "model": 112,
+    "script": 8,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 2,
+    "x": 9,
+    "y": 24,
+    "model": 88,
+    "script": 6,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 14,
+    "y": 20,
+    "model": 62,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 4,
+    "x": 3,
+    "y": 22,
+    "model": 0,
+    "script": 10712,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 8,
+    "y": 20,
+    "model": 60,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 6,
+    "x": 2,
+    "y": 25,
+    "model": 63,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 5,
+    "y": 29,
+    "model": 47,
+    "script": 7,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "124": {
+  "name": "Lumiose City",
+  "matrix": 151,
+  "origin": [
+   5,
+   4
+  ],
+  "w": 98,
+  "h": 16,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c",
+   "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+   "cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c",
+   "cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c",
+   "cccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c",
+   "cccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc",
+   "c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+   "c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+   "c................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+   "c..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccc",
+   "c.....cc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc.........c",
+   "c.....c..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c..........c",
+   "c.....c..cccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c..cccc....c",
+   "cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K124",
+  "scene_at": [
+   5,
+   4
+  ],
+  "doors": [
+   {
+    "x": 2,
+    "y": 14,
+    "w": 3,
+    "h": 1,
+    "to": 64,
+    "to_warp": 2,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 13,
+    "y": 6,
+    "model": 60,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 1,
+    "x": 3,
+    "y": 10,
+    "model": 65,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 15,
+    "y": 6,
+    "model": 47,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 1,
+    "y": 12,
+    "w": 5,
+    "h": 1,
+    "script": 3,
+    "var": 16384
+   },
+   {
+    "x": 2,
+    "y": 14,
+    "w": 3,
+    "h": 1,
+    "script": 6,
+    "var": 0
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "125": {
+  "name": "Lumiose City",
+  "matrix": 127,
+  "origin": [
+   1,
+   0
+  ],
+  "w": 13,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccc",
+   "ccc.......ccc",
+   "c........c.cc",
+   "cc.........cc",
+   "cc.......c.cc",
+   "cc..........c",
+   "cc.......c.cc",
+   "c..........cc",
+   "c........c.cc",
+   "c...........c",
+   "c...c......cc",
+   "cc......c...c",
+   "c.c.c....c.cc",
+   "ccccc...ccccc",
+   "ccccccccccccc"
+  ],
+  "scene": "K125",
+  "scene_at": [
+   1,
+   0
+  ],
+  "doors": [
+   {
+    "x": 5,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 64,
+    "to_warp": 3,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 6,
+    "y": 3,
+    "model": 10,
+    "script": 9,
+    "flag": 671,
+    "move": 0,
+    "dir": 5
+   },
+   {
+    "n": 1,
+    "x": 8,
+    "y": 2,
+    "model": 23,
+    "script": 2000,
+    "flag": 670,
+    "move": 0,
+    "dir": 6
+   },
+   {
+    "n": 2,
+    "x": 11,
+    "y": 10,
+    "model": 168,
+    "script": 6,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 9,
+    "y": 12,
+    "model": 169,
+    "script": 8,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 4,
+    "x": 7,
+    "y": 9,
+    "model": 122,
+    "script": 2,
+    "flag": 893,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 5,
+    "x": 11,
+    "y": 6,
+    "model": 54,
+    "script": 7,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 6,
+    "x": 3,
+    "y": 6,
+    "model": 102,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 7,
+    "x": 1,
+    "y": 11,
+    "model": 49,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 8,
+    "x": 10,
+    "y": 6,
+    "model": 8260,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 11,
+    "y": 11,
+    "model": 8260,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 2,
+    "y": 11,
+    "model": 8261,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 10,
+    "y": 4,
+    "model": 8261,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 12,
+    "x": 11,
+    "y": 4,
+    "model": 169,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "141": {
+  "name": "Lumiose City",
+  "matrix": 187,
+  "origin": [
+   4,
+   0
+  ],
+  "w": 27,
+  "h": 40,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc.....ccccccccc",
+   "ccccccccccccc.....ccccccccc",
+   "ccccccccccccc.....ccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "ccccccccccccc...ccccccccccc",
+   "c........c................c",
+   "c..ccc...c.........c.c.c..c",
+   "c.ccccc..c........ccccccc.c",
+   "c..ccc...c........ccccccc.c",
+   "c........c.........c.c.c..c",
+   "c...cccccc....c...........c",
+   "c............ccc..........c",
+   "c............ccc....ccc...c",
+   "cccccc.......ccc...ccccc..c",
+   "c.............c.....ccc...c",
+   "c...ccc...................c",
+   "c..ccccc..................c",
+   "c...ccc...................c",
+   "c...................ccc...c",
+   "c..................ccccc..c",
+   "c.........cccccc....ccc...c",
+   "c...ccc...c...............c",
+   "c..ccccc..c...............c",
+   "c...ccc...c...............c",
+   "c.........c...............c",
+   "ccccccccccc.....ccccccccccc",
+   "ccccccccccc.....ccccccccccc",
+   "cccccccccccc...cccccccccccc"
+  ],
+  "scene": "K141",
+  "scene_at": [
+   4,
+   0
+  ],
+  "doors": [
+   {
+    "x": 12,
+    "y": 39,
+    "w": 3,
+    "h": 1,
+    "to": 63,
+    "to_warp": 6,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 2,
+    "x": 15,
+    "y": 3,
+    "model": 114,
+    "script": 11,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 19,
+    "y": 31,
+    "model": 49,
+    "script": 3,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   },
+   {
+    "n": 4,
+    "x": 23,
+    "y": 31,
+    "model": 49,
+    "script": 4,
+    "flag": 0,
+    "move": 53,
+    "dir": 2
+   },
+   {
+    "n": 5,
+    "x": 19,
+    "y": 25,
+    "model": 49,
+    "script": 6,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   },
+   {
+    "n": 6,
+    "x": 7,
+    "y": 34,
+    "model": 51,
+    "script": 7,
+    "flag": 0,
+    "move": 53,
+    "dir": 2
+   },
+   {
+    "n": 7,
+    "x": 3,
+    "y": 34,
+    "model": 52,
+    "script": 8,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   },
+   {
+    "n": 8,
+    "x": 13,
+    "y": 33,
+    "model": 72,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 8,
+    "y": 23,
+    "model": 73,
+    "script": 10,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 23,
+    "y": 25,
+    "model": 47,
+    "script": 5,
+    "flag": 0,
+    "move": 53,
+    "dir": 2
+   },
+   {
+    "n": 11,
+    "x": 3,
+    "y": 28,
+    "model": 47,
+    "script": 9,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 15,
+    "y": 35,
+    "w": 1,
+    "h": 2,
+    "script": 1,
+    "var": 16399
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "142": {
+  "name": "Lumiose City",
+  "matrix": 127,
+  "origin": [
+   1,
+   0
+  ],
+  "w": 13,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccc",
+   "ccc.......ccc",
+   "c........c.cc",
+   "cc.........cc",
+   "cc.......c.cc",
+   "cc..........c",
+   "cc.......c.cc",
+   "c..........cc",
+   "c........c.cc",
+   "c...........c",
+   "c...c......cc",
+   "cc......c...c",
+   "c.c.c....c.cc",
+   "ccccc...ccccc",
+   "ccccccccccccc"
+  ],
+  "scene": "K142",
+  "scene_at": [
+   1,
+   0
+  ],
+  "doors": [
+   {
+    "x": 5,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 64,
+    "to_warp": 4,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 5,
+    "y": 1,
+    "model": 53,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 1,
+    "x": 3,
+    "y": 4,
+    "model": 48,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 8,
+    "y": 9,
+    "model": 114,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 8,
+    "y": 11,
+    "model": 78,
+    "script": 4,
+    "flag": 923,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 4,
+    "x": 4,
+    "y": 10,
+    "model": 46,
+    "script": 6,
+    "flag": 923,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 4,
+    "y": 11,
+    "model": 8260,
+    "script": 2000,
+    "flag": 923,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 9,
+    "y": 11,
+    "model": 8260,
+    "script": 2000,
+    "flag": 923,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 4,
+    "y": 8,
+    "model": 92,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 4
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "144": {
+  "name": "Lumiose City",
+  "matrix": 135,
+  "origin": [
+   0,
+   3
+  ],
+  "w": 19,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "ccccccc.....ccccccc",
+   "ccccccc.....ccccccc",
+   "ccccccc.....ccccccc",
+   "c............c.c..c",
+   "c.................c",
+   "c.................c",
+   "c.................c",
+   "c............ccc..c",
+   "cc...........ccc..c",
+   "cc...........ccc..c",
+   "cc................c",
+   "c......c...c......c",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K144",
+  "scene_at": [
+   0,
+   3
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 64,
+    "to_warp": 5,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 4,
+    "y": 6,
+    "model": 62,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 14,
+    "y": 11,
+    "model": 49,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 2,
+    "x": 7,
+    "y": 4,
+    "model": 75,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 7
+   },
+   {
+    "n": 3,
+    "x": 2,
+    "y": 11,
+    "model": 78,
+    "script": 5,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 4,
+    "x": 1,
+    "y": 11,
+    "model": 78,
+    "script": 6,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 5,
+    "x": 16,
+    "y": 5,
+    "model": 56,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 8,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10228
+   },
+   {
+    "x": 9,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 10229
+   }
+  ],
+  "triggers": [
+   {
+    "x": 9,
+    "y": 1,
+    "w": 1,
+    "h": 1,
+    "script": 10229,
+    "var": 0
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "152": {
+  "name": "Lumiose City",
+  "matrix": 220,
+  "origin": [
+   10,
+   1
+  ],
+  "w": 20,
+  "h": 36,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccc",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "c..................c",
+   "ccccccc......ccccccc",
+   "ccccccc......ccccccc",
+   "ccccccc......ccccccc",
+   "ccccccc......ccccccc",
+   "ccccccc......ccccccc",
+   "ccccccc......ccccccc",
+   "ccccccc......ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccc...ccccccc",
+   "cccccccccccccccccccc"
+  ],
+  "scene": "K152",
+  "scene_at": [
+   10,
+   1
+  ],
+  "doors": [
+   {
+    "x": 10,
+    "y": 35,
+    "w": 3,
+    "h": 1,
+    "to": 63,
+    "to_warp": 7,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 12,
+    "y": 28,
+    "model": 40,
+    "script": 9736,
+    "flag": 972,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 10,
+    "y": 25,
+    "model": 40,
+    "script": 9738,
+    "flag": 972,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 7,
+    "y": 6,
+    "model": 157,
+    "script": 9746,
+    "flag": 974,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 3,
+    "x": 10,
+    "y": 19,
+    "model": 48,
+    "script": 9742,
+    "flag": 972,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 4,
+    "x": 12,
+    "y": 22,
+    "model": 44,
+    "script": 9740,
+    "flag": 972,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 5,
+    "x": 11,
+    "y": 2,
+    "model": 158,
+    "script": 2000,
+    "flag": 999,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 11,
+    "y": 1,
+    "model": 56,
+    "script": 9807,
+    "flag": 998,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 18,
+    "y": 8,
+    "model": 4109,
+    "script": 2000,
+    "flag": 975,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 11,
+    "y": 14,
+    "model": 38,
+    "script": 9745,
+    "flag": 973,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 10,
+    "y": 16,
+    "w": 3,
+    "h": 1,
+    "script": 9744,
+    "var": 16648
+   },
+   {
+    "x": 10,
+    "y": 28,
+    "w": 2,
+    "h": 1,
+    "script": 9737,
+    "var": 16648
+   },
+   {
+    "x": 11,
+    "y": 25,
+    "w": 2,
+    "h": 1,
+    "script": 9739,
+    "var": 16648
+   },
+   {
+    "x": 10,
+    "y": 22,
+    "w": 2,
+    "h": 1,
+    "script": 9741,
+    "var": 16648
+   },
+   {
+    "x": 11,
+    "y": 19,
+    "w": 2,
+    "h": 1,
+    "script": 9743,
+    "var": 16648
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
  "258": {
   "name": "Route 1",
   "matrix": 0,
