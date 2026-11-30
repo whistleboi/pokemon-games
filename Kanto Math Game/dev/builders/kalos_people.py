@@ -72,7 +72,7 @@ SHEETS = {
     "furisode_4": ("taiga/XY", "trFurisodeGirl_Linnea.png"),
     # batch 8 (11-30): Laverre to Frost Cavern
     "valerie": ("taiga/XY", "trGymLeaderValerie.png"), "mable": ("taiga/XY", "trTeamFlareMable.png"),
-    "celosia": ("taiga/XY", "trTeamFlareCelosia.png"), "bryony": ("taiga/XY", "trTeamFlareBryony.png"),
+    "celosia": ("taiga/XY", "trTeamFlareCelosia.png"), "bryony": ("taiga/XY", "trTeamFlareBryony.png"), "olympia": ("taiga/XY", "trGymLeaderOlympia.png"),
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")

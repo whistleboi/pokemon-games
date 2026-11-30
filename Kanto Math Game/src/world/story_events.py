@@ -655,6 +655,19 @@ EVENTS.update({
                                   "President: I'll give you a Master Ball or a Big Nugget... Oh, as a bonus, take the other one too!",
                                   "{player_name} received a Master Ball!", "{player_name} received a Big Nugget!"],
                         "gift_item": {"MASTER_BALL": 1, "BIG_NUGGET": 1}, "flag": "xy_factory_gift_got"},
+    # (batch 9, 11-30: Anistar; your rival before the Gym, X's trainers 335-337 / 587-589)
+    "xy_repeat_balls": {"lines": ["{player_name} received 10 Repeat Balls!"], "gift_item": {"REPEAT_BALL": 10}, "flag": "xy_repeat_balls_got"},
+    "xy_anistar_rival": {"flag": "xy_anistar_rival_battled", "battle": {
+        "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 135, 359, 655], "levels": [44, 44, 44, 46],
+        "team_choice": {"650": [678, 135, 359, 655], "653": [678, 136, 359, 658], "656": [678, 134, 359, 652]},
+        "movesets": {"678": ["PSYCHIC", "FAKE-OUT", "DISARMING-VOICE", "SHADOW-BALL"], "359": ["SLASH", "SWORDS-DANCE", "QUICK-ATTACK", "NIGHT-SLASH"],
+                     "135": ["DISCHARGE", "DOUBLE-KICK", "QUICK-ATTACK"], "136": ["LAVA-PLUME", "BITE", "QUICK-ATTACK"],
+                     "134": ["MUDDY-WATER", "AURORA-BEAM", "QUICK-ATTACK"], "655": ["FLAMETHROWER", "PSYCHIC"],
+                     "658": ["WATER-SHURIKEN", "DARK-PULSE"], "652": ["SEED-BOMB", "BRICK-BREAK"]},
+        "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["{rival_name}: You're strong. I never guessed my neighbour would be the one to beat!"],
+                     "player_lost": ["{rival_name}: See? My Pokemon have grown too!"]}}},
+    "xy_anistar_heal": {"lines": ["{rival_name} healed your Pokemon!"], "heal": True, "flag": "xy_anistar_heal_got"},
 })
 
 # Route buttons that already have their own handler in PlayState.
