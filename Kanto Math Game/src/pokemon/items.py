@@ -137,6 +137,7 @@ HELD = {"MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: i
         "FULL_INCENSE": {"price": 9600, "text": "Held: its holder always moves last."},   # (HGSS: Mt. Mortar; effect not built yet)
         "PURE_INCENSE": {"price": 9600, "text": "Give it to your lead Pokemon to hold: fewer wild Pokemon come near."},   # (HGSS: Mt. Silver, N16)
         "EXPERT_BELT": {"price": 4000, "text": "Held: its holder's super-effective moves hit harder."},   # (HGSS: Mt. Silver; effect not built yet)
+        "PRISM_SCALE": {"price": 500, "text": "A mysterious scale that shines in many colours. (Traded holding it, a Feebas evolves.)"},   # (X: Lumiose, office 3 4F)
         "DESTINY_KNOT": {"price": 200, "text": "Held: if its holder falls in love, the foe does too. At the Day Care, it passes on more of a parent's strengths."},   # (HGSS: Route 26; effect not built yet)
         "BLACK_BELT": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fighting-type moves hit harder."},   # (HGSS: Wesley, Lake of Rage)
         "CHOICE_SPECS": {"price": 4000, "text": "Held: Sp. Atk goes up by half, but its holder can only use the first move it picks."},   # (HGSS: Lake of Rage; effect not built yet)
