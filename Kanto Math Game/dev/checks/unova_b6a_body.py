@@ -188,8 +188,8 @@ ds = walked("MISTRALTON_CAVE", (2, 6))
 check(getattr(ds, "recipe", {}).get("dark_radius") or getattr(ds, "recipe", {}).get("fog"),
       "in the dark the cave shows only a small light round you (main 11-24: dark_radius; was fog)")
 check(tmaps["MISTRALTON_CAVE"]["art"][17][5] == "b", "1F: the boulder waits on the hole south")
-check(tmaps["MISTRALTON_CAVE"]["exits"].get(">") == "CLAY_TUNNEL" and tmaps["MISTRALTON_CAVE"]["barred"][0]["until"]["flag_condition"] == "beat_unova_champion",
-      "Clay Tunnel's door: shut (still being dug) till the Champion")
+check(tmaps["MISTRALTON_CAVE"]["exits"].get(">") == "CLAY_TUNNEL_WEST" and tmaps["MISTRALTON_CAVE"]["barred"][0]["until"]["flag_condition"] == "beat_unova_champion",
+      "Clay Tunnel's door: shut (still being dug) till the Champion (13b: its west part, Black 2's 507)")
 gc = tmaps["GUIDANCE_CHAMBER"]
 cob = next((c for o in gc["people"] for c in _opts(o) if isinstance(c, dict) and c.get("action") == "BOSS"), None)
 check(cob and cob["boss"]["id"] == 638 and cob["boss"]["level"] == 45 and "beat_unova_champion" in cob["condition"],
