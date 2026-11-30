@@ -63,12 +63,12 @@ def step(state, t):
         return
 
 
-def _img(state, name, size):
+def _img(state, name, size, folder=("characters", "orre_garden")):
     k = (name, size)
     if k not in _IMG:
         try:
             _IMG[k] = pygame.transform.scale(pygame.image.load(os.path.join(
-                state.game.assets.assets_dir, "dungeon", "characters", "orre_garden", name)).convert_alpha(), (size, size))
+                state.game.assets.assets_dir, "dungeon", *folder, name)).convert_alpha(), (size, size))
         except (pygame.error, FileNotFoundError):
             _IMG[k] = None
     return _IMG[k]
@@ -90,10 +90,14 @@ def draw(state, screen, at, fonts):
                 img = _img(state, "bloom.png", r.w)
                 if img is not None:
                     screen.blit(img, r)
-            else:
-                bed = r.inflate(-r.w // 6, -r.h // 6)
-                pygame.draw.rect(screen, (120, 82, 50), bed, border_radius=max(2, r.w // 8))
-                pygame.draw.rect(screen, (86, 56, 34), bed, 2, border_radius=max(2, r.w // 8))
+            else:   # (a bed of tilled soil: Essentials' soft-soil mound, the berry patches' own - R5, 11-29)
+                img = _img(state, "_wet.png", r.w, ("berries",))
+                if img is not None:
+                    screen.blit(img, r)
+                else:
+                    bed = r.inflate(-r.w // 6, -r.h // 6)
+                    pygame.draw.rect(screen, (120, 82, 50), bed, border_radius=max(2, r.w // 8))
+                    pygame.draw.rect(screen, (86, 56, 34), bed, 2, border_radius=max(2, r.w // 8))
             if font is not None and not done:
                 theme.shadow_text(screen, str(n), font, r.centerx, r.centery, align="center")
         if font is not None and gd.get("label"):
