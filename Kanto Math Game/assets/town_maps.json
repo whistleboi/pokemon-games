@@ -426023,6 +426023,48 @@
     ],
     "scenes": [
      {
+      "trigger": "enter",
+      "condition": [
+       "b2_hall_of_fame",
+       "not:b2_home_again"
+      ],
+      "flag": "b2_home_again",
+      "cast": [
+       {
+        "sheet": "b2_c104.png",
+        "from": [
+         5,
+         9
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Mom: {player_name}! Welcome home, Champion! We have a visitor.",
+         "Cedric Juniper: Ah, the new Champion! I'm Cedric Juniper, the Professor's father. Let me see your Pokedex...",
+         "Cedric Juniper: There! I've upgraded it. Now it can record Pokemon from all over the world: the National Pokedex!",
+         "Cedric Juniper: Keep up the good work! I'm off to do some research of my own."
+        ],
+        "leave": [
+         5,
+         10
+        ]
+       }
+      ],
+      "event": {
+       "lines": [
+        "Your Pokedex was upgraded to the National Pokedex!",
+        "Mom: You've done so well! Here, take these. Champion or not, you'll need them out there.",
+        "You received 2 Max Revives!"
+       ],
+       "gift_item": {
+        "MAX_REVIVE": 2
+       },
+       "also_flags": [
+        "unlocked_national_dex"
+       ]
+      }
+     },
+     {
       "who": "Mom",
       "trigger": {
        "zone": [
@@ -459856,7 +459898,25 @@
   "boss_spot": [
    15,
    14
-  ]
+  ],
+  "sign_events": {
+   "15,12": {
+    "text": "The cut rock",
+    "action": "EVENT",
+    "condition": [
+     "party_has:647"
+    ],
+    "event": {
+     "lines": [
+      "Three sharp marks are cut deep into the rock.",
+      "Keldeo stares at the marks... and slashes with all its might!"
+     ],
+     "teach": {
+      "647": "SECRET-SWORD"
+     }
+    }
+   }
+  }
  },
  "VIRBANK_CITY": {
   "art": [
@@ -1156642,6 +1156702,11 @@
       "event": {
        "scene": "hall_of_fame",
        "travel": "ASPERTIA_CITY",
+       "land": [
+        "home",
+        2,
+        2
+       ],
        "lines": [
         "...The new Champion headed for home."
        ]
@@ -1264614,6 +1264679,7 @@
       "text": "Man in the gate",
       "action": "EVENT",
       "event": {
+       "swarm_news": "UNOVA",
        "lines": [
         "Are you checking the electric bulletin boards? News about mass outbreaks of Pokemon is really hot right now!"
        ]
@@ -1300570,6 +1300636,7 @@
       "text": "Gate guard",
       "action": "EVENT",
       "event": {
+       "swarm_news": "UNOVA",
        "lines": [
         "Good afternoon! The electric bulletin board shows mass outbreaks too. Be sure to check it!"
        ]
@@ -2294205,7 +2294272,7 @@
     "flag": "b2_lake_trio_out",
     "cast": [
      {
-      "sheet": "b2_c105.png",
+      "sheet": "b2_juniper.png",
       "from": [
        18,
        20

@@ -2102,7 +2102,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         kind = getattr(self, "_phenom_kind", None) or ("surf" if on_water else self._patch_kind() or
                                                        ("dark" if getattr(self, "_wild_spot", None) in self._dark_tiles() else "grass"))
         place = {"wild_tables": self._floor_tables()} if self._floor_tables() else self.area_data   # (a room's own: Relic Castle's Baltoy rooms)
-        got = _wt.pick(place, kind, rng) or (_wt.pick(place, "grass", rng) if kind in ("dark", "rustle", "yellow", "purple", "red", "rough") else None)
+        from src.world import swarms as _swarms   # (today's mass outbreak, in the grass: B2W2's, 11-29)
+        sw = None if self._floor_tables() else _swarms.pick_wild(self.game, self.area_key, kind, rng)
+        got = (sw if sw and sw[1] else (sw[0], (_wt.pick(place, "grass", rng) or (0, 5))[1]) if sw else None)             or _wt.pick(place, kind, rng) or (_wt.pick(place, "grass", rng) if kind in ("dark", "rustle", "yellow", "purple", "red", "rough") else None)
         if got is None:
             return None
         pid, level = got

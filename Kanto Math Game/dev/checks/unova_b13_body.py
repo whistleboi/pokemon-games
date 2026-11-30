@@ -170,6 +170,34 @@ check(len(_co) == 2 and _co[0]["event"]["battle"]["rewards"].get("MASTER_BALL") 
       and max(m_.get("level", 0) for m_ in _co[0]["event"]["battle"].get("team_details", [{"level": 74}])) >= 72,
       "Colress in the Control Room: Lv 72-74, the Master Ball, then once a day")
 
+print("9) roadmap: no menu-era figures on today's walked maps; Pledge Grove's Keldeo")
+_walked = [k for k, a in SP.items() if k in tmaps and a.get("region") == "UNOVA" and not k.startswith("PAST_")]
+_left = [(k, o.get("text")) for k in _walked for o in SP[k].get("route_menu") or []
+         if o.get("action") in ("NPC", "EVENT") or (o.get("action") == "BOSS" and o.get("condition") == "beat_alder")]
+check(not _left, f"no menu-era NPC / EVENT buttons or never-shown bosses on today's walked places ({_left[:4]})")
+_kb = next(o for o in SP["PLEDGE_GROVE"]["route_menu"] if o.get("action") == "BOSS")
+check({"MISTRALTON_CAVE_boss_defeated", "b2_r22_terrakion", "b2_r11_virizion"} <= set(_kb["condition"]) and _kb["boss"]["level"] == 15,
+      "Keldeo in Pledge Grove once the three Swords of Justice are met (Lv 15)")
+check(tmaps["PLEDGE_GROVE"]["sign_events"]["15,12"]["event"]["teach"] == {"647": "SECRET-SWORD"},
+      "the cut rock teaches Keldeo Secret Sword (B2W2)")
+
+print("10) roadmap: home after the Hall of Fame (the National Pokedex); Black 2's mass outbreaks")
+_hs = [c for c in tmaps["ASPERTIA_CITY"]["rooms"]["home"].get("scenes", []) if c.get("flag") == "b2_home_again"]
+check(_hs and "unlocked_national_dex" in _hs[0]["event"]["also_flags"] and _hs[0]["event"]["gift_item"] == {"MAX_REVIVE": 2},
+      "home again: Cedric Juniper's National Pokedex, Mom's two Max Revives")
+import random as _rnd
+from src.world import swarms as _sw
+flags.pop("unlocked_national_dex", None)
+check(_sw.today(story, "UNOVA") is None, "no outbreaks before the National Pokedex")
+flags["unlocked_national_dex"] = True
+_t = _sw.today(story, "UNOVA")
+check(_t and _t[0] in tmaps and len(_sw.SWARMS["UNOVA"]) == 23, f"23 outbreaks; today's: {_t}")
+_got = [_sw.pick_wild(g, _t[0], "grass", _rnd.Random(i)) for i in range(200)]
+_hit = [x for x in _got if x]
+check(50 < len(_hit) < 110 and all(x[0] == _t[1] and 40 <= x[1] <= 55 for x in _hit),
+      f"on that place 40% of grass meetings are the outbreak, Lv 40-55 ({len(_hit)} of 200)")
+check(_sw.news(g, "UNOVA")[0].startswith("The electric bulletin board says"), "told on the gates' electric bulletin boards")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
