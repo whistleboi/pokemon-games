@@ -308,3 +308,4 @@ alias shadows orre_shadows
 alias shadow_parity orre_shadow_parity
 alias recheck_orre orre_recheck
 alias unovab10a unova_b10a
+alola_pilot            alola    story,start

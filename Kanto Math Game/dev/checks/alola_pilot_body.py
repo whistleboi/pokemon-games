@@ -1,0 +1,51 @@
+# Alola's walkable pilot (11-30, being built): Ultra Moon's own walk area and 3D scenes (alola_geo.json, assets/sm_3d).
+# So far: Iki Town walks, drawn live by Ultra Moon's own models with Jordan's camera (questions/ALOLA.md 12).
+# Screenshots: dev/checks/out/alola_*.png. Glue after harness_head.py:
+#   bash dev/checks/run.sh alola_pilot
+import json
+import os as _os
+from src.states.overworld.walk_town import WalkTownState as _WTS
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
+
+fails = []
+said = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+g.dungeon_routes = True; g.walk_towns = True
+story.starting_region = "ALOLA"
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
+
+print("1) the maps: Ultra Moon's own walk area, drawn by its own 3D scenes")
+for key in ("IKI_TOWN",):
+    m = _tm.get(key) or {}
+    pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
+    check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key
+          and _os.path.exists("assets/sm_3d/A_%s.npz" % key),
+          f"{key}: world {_geo[key]['world']}, {_geo[key]['w']} x {_geo[key]['h']}, its scene {pic}")
+from src.dungeon import live3d as _l3
+_sc = _l3.scene_of(g, "sm_ground/A_IKI_TOWN.png", at=(0, 0))
+check(_sc is not None and list(_sc.cam)[:3] == [52.0, 22.0, 30.0], "Iki Town draws from Ultra Moon's own 3D scene, with Jordan's camera A")
+_open = sum(r.count(".") + r.count('"') for r in _tm["IKI_TOWN"]["art"])
+check(_open > 1500, f"Iki Town's walk area from the game's floor and walls ({_open} open tiles)")
+
+print("2) walking Iki Town")
+t = town("IKI_TOWN", (48, 48), face=(0, -1))
+check(isinstance(t, _WTS) and t.area_key == "IKI_TOWN" and t.own_map, f"in Iki Town on its own map ({type(t).__name__})")
+if isinstance(t, _WTS):
+    start = tuple(t.player)
+    for _ in range(6):
+        t.step(0, -1); settle(20)
+    check(tuple(t.player) != start, f"you walk north from the Route 1 gate ({start} -> {tuple(t.player)})")
+    t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_01_iki_town.png")
+    t.player = (34, 28); t.anim = 0; settle(10); t.draw()
+    pygame.image.save(pygame.display.get_surface(), f"{S}/alola_02_iki_plaza.png")
+
+print(f"\n##### {len(fails)} failures")
