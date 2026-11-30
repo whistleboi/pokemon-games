@@ -8545,6 +8545,16 @@ def _add_person(m, x, y, opt):
     m["people"].insert(k, opt)
 
 
+def _add_sign(m, x, y, lines, event=None):
+    """A sign stood on a built map in reading order (its lines in m["signs"]); with event, reading it runs that route
+    option instead ("sign_events": a way into the ruins, part 38)."""
+    k = sum(r.count("!") for r in m["art"][:y]) + m["art"][y][:x].count("!")
+    m["art"][y] = m["art"][y][:x] + "!" + m["art"][y][x + 1:]
+    m.setdefault("signs", []).insert(k, list(lines))
+    if event:
+        m.setdefault("sign_events", {})["%d,%d" % (x, y)] = event
+
+
 THUNDURUS_ROUTES = [("PAST_UNOVA_ROUTE_6", 32, 23), ("PAST_UNOVA_ROUTE_7", 23, 32), ("PAST_UNOVA_ROUTE_12", 32, 16),
                     ("PAST_UNOVA_ROUTE_14", 56, 35), ("PAST_UNOVA_ROUTE_16", 29, 13)]   # (open ground in reach of each route's ways in)
 
@@ -9749,6 +9759,15 @@ def _past_east():
 
 
 PAST_E = _past(_past_east)
+# (part 38: the desert's own way into Relic Castle's far end, White's 158 door (27, 31) -> 190: in at its door (9, 15), on the
+#  floor the dungeon gives room r190 - with_rooms, the game's own numbering)
+import copy as _copy
+from src.states.overworld.dungeon import with_rooms as _with_rooms
+_R190 = _with_rooms(_copy.deepcopy(PAST_E["rc"]))["room_floors"]["r190"]
+_add_sign(PAST_E["desert"], 27, 31, ["A crumbling way down into the ruins."],
+          {"text": "Way into the ruins", "action": "EVENT", "event": {
+              "lines": ["A crumbling way down into the ruins... You climb inside."],
+              "travel": "PAST_RELIC_CASTLE", "land_floor": [_R190, 9, 14]}})
 
 
 # ---- 12c, part 7 (11-25): two years ago, Nimbasa's west gate (91) -> Route 5 (329, the trailer 330; its grid Black 2's own,

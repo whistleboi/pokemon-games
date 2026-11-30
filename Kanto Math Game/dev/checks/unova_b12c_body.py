@@ -1008,6 +1008,14 @@ st = town("PAST_UNDELLA_TOWN", (6, 4), "riches", face=(0, -1))
 talk(st, "Riches' father"); settle(200)
 check(story.inventory.get("RELIC_GOLD", 0) == 0 and story.money == _m0 + 20000, "the Riches' father buys Relic Gold")
 
+print("47) the desert's own way into Relic Castle's far end (part 38)")
+from src.states.overworld.dungeon import with_rooms as _wr
+_ds = tmaps["PAST_DESERT_RESORT"].get("sign_events", {}).get("27,31") or {}
+_rf = _wr(json.loads(json.dumps(tmaps["PAST_RELIC_CASTLE"])))
+_fl = _ds.get("event", {}).get("land_floor") or [None, 0, 0]
+check(_ds.get("event", {}).get("travel") == "PAST_RELIC_CASTLE" and _fl[0] == _rf["room_floors"].get("r190")
+      and _rf["floors"][_fl[0]]["art"][_fl[2]][_fl[1]] in '."', f"the desert's door (27, 31): into the far room 190, floor {_fl[0]}")
+
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
       if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]
