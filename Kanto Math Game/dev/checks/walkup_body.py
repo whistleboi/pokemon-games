@@ -392,7 +392,24 @@ for _ in range(400):
 check(p.mode == "MAP" and not walkers(p) and not p._sw, "back on the map, nobody left")
 
 print("7) No swarm: a Chansey met there on another day is just one wild Pokemon")
-swarms.datetime = _dt
+_off = next(_dt.date(2026, 1, 1) + _dt.timedelta(days=i) for i in range(400)
+            if swarms.today(story, "KANTO", (_dt.date(2026, 1, 1) + _dt.timedelta(days=i)).isoformat())[0] != "KANTO_ROUTE_13")
+
+
+class _OffDate(_dt.date):
+    @classmethod
+    def today(cls):
+        return _off
+
+
+class _OffDT:
+    date = _OffDate
+    datetime = _dt.datetime
+    timedelta = _dt.timedelta
+
+
+swarms.datetime = _OffDT   # (a fixed day whose swarm is elsewhere, not the real clock: 11-30 is itself a Route 13 day)
+check(swarms.today(story, "KANTO")[0] != "KANTO_ROUTE_13", f"on {_off} Route 13 has no swarm")
 p, me = swarm_route()
 m, d = chansey_beside(p, me)
 p.step(*d)
