@@ -47,6 +47,8 @@ def event(state, ev, lines, show):
             return fn(state, ev, lines, show)
     if ev.get("za_starter"):
         return _za_starter(state, ev, lines, show)
+    if ev.get("legend"):
+        return _legend(state, ev, lines)
     if not ev.get("kanto_starter"):
         return False
     from src.states.systems.pick_list import PickListState
@@ -76,6 +78,30 @@ def event(state, ev, lines, show):
 
 
 ZA = {152: "Chikorita", 498: "Tepig", 158: "Totodile"}
+
+
+def _legend(state, ev, lines):
+    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag"}}: a legendary met on a walked Lumiose map
+    (Legends: Z-A's Xerneas, Yveltal, Zygarde; batch 14d) - a wild boss battle you can catch it in, as a route's BOSS button
+    gives (a beaten, uncaught one is back the next day: legend_back), then back to the map. Towns have no BOSS button."""
+    from src.pokemon.data import Pokemon
+    from src.states.battle import WildBattleState
+    from src.states.overworld.common import _say_then
+    b, game = ev["legend"], state.game
+    raw = game.loader.fetch_specific(int(b["id"]))
+    raw["name"] = raw["display_name"] = b.get("name") or raw.get("name")
+    mon = Pokemon(raw, game.assets, size_mult=2.0)
+    mon.level = int(b["level"])
+    mon.current_hp = mon.get_max_hp()
+
+    def go():
+        battle = WildBattleState(game, mon, getattr(state, "area_key", None) or game.story_manager.current_area_key,
+                                 is_boss_battle=True)
+        battle.victory_flag = b["victory_flag"]
+        battle.back_to_town = True
+        game.change_state(battle)
+    _say_then(state, list(lines or []), go)
+    return True
 
 
 def _za_starter(state, ev, lines, show):

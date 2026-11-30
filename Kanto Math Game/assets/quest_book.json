@@ -600,6 +600,20 @@
       {"mission": "kalos_za77", "title": "Team Flare Nouveau", "say": "Grisham and Griselle hold the last street on South Boulevard."},
       {"mission": "kalos_za78", "title": "The Last Cell", "say": "Every street is clear. L and Zygarde are waiting in Centrico Plaza."},
       {"mission": "kalos_za79", "title": "Ange Floette", "say": "Ange Floette hangs over Prism Tower. Fight it with Zygarde at your side."}
+    ]},
+    {"title": "The One That Gives, the One That Takes", "chapters": [
+      {"mission": "kalos_za90", "title": "L Returns", "say": "A call brings you back to Hotel Z. L is waiting in the lobby with something he's remembered."},
+      {"mission": "kalos_za91", "title": "The One That Gives", "say": "Mable knows about the one that gives. Find her at the Research Lab, third floor."},
+      {"mission": "kalos_za92", "title": "Alpha Steelix", "say": "An Alpha Steelix is acting oddly on South Boulevard. Calm it down."},
+      {"mission": "kalos_za93", "title": "Alpha Gallade", "say": "An Alpha Gallade is acting oddly on North Boulevard. Calm it down."},
+      {"mission": "kalos_za94", "title": "Alpha Pangoro", "say": "An Alpha Pangoro is acting oddly on South Boulevard's west side. Calm it down."},
+      {"mission": "kalos_za95", "title": "Mable's Readings", "say": "All three Alphas are calm. Tell Mable at the Research Lab."},
+      {"mission": "kalos_za96", "title": "Xerneas", "say": "Xerneas is out on North Boulevard's east side. Catch it, and keep it safe."},
+      {"mission": "kalos_za97", "title": "The One That Takes", "say": "Grisham, by the Nouveau Cafe truck, says Vinnie has been tracking something in the sky. Go to Quasartico Inc."},
+      {"mission": "kalos_za98", "title": "The Simulator", "say": "Vinnie's battle simulator has three Rogue Megas ready: Victreebel, Hawlucha and Tyranitar."},
+      {"mission": "kalos_za99", "title": "Galerie de la Lune", "say": "Yveltal is heading for the roof of the Galerie de la Lune, in Rouge."},
+      {"mission": "kalos_za100", "title": "To Keep the World in Balance", "say": "Xerneas and Yveltal are both safe. L is waiting at Hotel Z."},
+      {"mission": "kalos_za101", "title": "Zygarde", "say": "Zygarde is waiting at the top of Prism Tower."}
     ]}
   ],
   "ORRE": [
