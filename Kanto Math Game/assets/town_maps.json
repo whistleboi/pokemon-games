@@ -459856,7 +459856,25 @@
   "boss_spot": [
    15,
    14
-  ]
+  ],
+  "sign_events": {
+   "15,12": {
+    "text": "The cut rock",
+    "action": "EVENT",
+    "condition": [
+     "party_has:647"
+    ],
+    "event": {
+     "lines": [
+      "Three sharp marks are cut deep into the rock.",
+      "Keldeo stares at the marks... and slashes with all its might!"
+     ],
+     "teach": {
+      "647": "SECRET-SWORD"
+     }
+    }
+   }
+  }
  },
  "VIRBANK_CITY": {
   "art": [

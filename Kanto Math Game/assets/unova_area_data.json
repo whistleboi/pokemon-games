@@ -38219,35 +38219,6 @@
       },
       "route_menu": [
         {
-          "text": "SEEK LATIAS",
-          "action": "BOSS",
-          "condition": "beat_alder",
-          "flag_condition": "not dreamyard_latias",
-          "boss": {
-            "id": 380,
-            "name": "Latias",
-            "victory_flag": "dreamyard_latias",
-            "lines": [
-              "Latias appears!"
-            ]
-          }
-        },
-        {
-          "text": "SEEK LATIOS",
-          "action": "BOSS",
-          "condition": "beat_alder",
-          "flag_condition": "not dreamyard_latios",
-          "boss": {
-            "id": 381,
-            "level": 68,
-            "name": "Latios",
-            "victory_flag": "dreamyard_latios",
-            "lines": [
-              "Latios appears!"
-            ]
-          }
-        },
-        {
           "text": "Striaton City",
           "action": "EXIT",
           "target_area": "STRIATON_CITY",
@@ -47954,11 +47925,6 @@
           "action": "TRAINER",
           "condition": "has_trainers",
           "flag_condition": "not plasma_dragonspiral_cleared"
-        },
-        {
-          "text": "Encounter Zekrom (post-story)",
-          "action": "BOSS",
-          "condition": "boss_not_defeated"
         },
         {
           "text": "TOWER SUMMIT",
@@ -69635,11 +69601,17 @@
             {
               "text": "SEEK KELDEO",
               "action": "BOSS",
-              "condition": "beat_alder",
+              "condition": [
+                "beat_unova_champion",
+                "MISTRALTON_CAVE_boss_defeated",
+                "b2_r22_terrakion",
+                "b2_r11_virizion"
+              ],
               "flag_condition": "not pledge_grove_keldeo",
               "boss": {
                 "id": 647,
                 "name": "Keldeo",
+                "level": 15,
                 "victory_flag": "pledge_grove_keldeo",
                 "lines": [
                   "A small Pokémon stands proudly in the grove: Keldeo, the Colt Pokémon!"

@@ -949,6 +949,11 @@ PLEDGE_GROVE = route(
     exits={"v": ("FLOCCESY_TOWN", [(15, 55), (16, 55)])},
     boss_spot=[15, 14],
 )
+# (13c, B2W2: bring Keldeo to the cut rock and it learns Secret Sword; Keldeo itself waits here once the three Swords of Justice
+#  are met - Cobalion, Terrakion, Virizion - its route_menu BOSS at the boss spot, Lv 15 as its event)
+PLEDGE_GROVE["sign_events"] = {"15,12": {"text": "The cut rock", "action": "EVENT", "condition": ["party_has:647"], "event": {
+    "lines": ["Three sharp marks are cut deep into the rock.", "Keldeo stares at the marks... and slashes with all its might!"],
+    "teach": {"647": "SECRET-SWORD"}}}}
 
 # ------------------------------------------------------------------------------------------------- Aspertia Gym (489)
 # Cheren's Gym: the yard behind the Trainers' School (in by its back door, 9, 1). Two trainers first, then Cheren.
