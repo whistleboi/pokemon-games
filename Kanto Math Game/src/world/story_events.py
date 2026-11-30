@@ -147,10 +147,18 @@ EVENTS = {
         "name": "Team Flare Boss Lysandre", "class": "FLARE_BOSS", "sprite": "lysandre.png", "team": [620, 430, 668, 130],
         "levels": [49, 49, 51, 53], "mega": 130, "is_boss_battle": True, "rewards": {"balls": 6},
         "dialogue": {"player_won": ["Lysandre: My dream... a world for the chosen... it ends here.",
-                                    "Lysandre: But the weapon has one blast left!"]}},
-        "lines": ["(The weapon fires into the sky - and the blast crashes down on the weapon itself!)",
-                  "(The Secret HQ shakes apart. You, your rival and Shauna run for the surface!)"],
-        "travel": "GEOSENGE_TOWN"},
+                                    "Lysandre: But the weapon has one blast left!"]}},},   # (after it: the chamber's scene - the last blast, out to Geosenge: kalos.py CHAMBER_SCENES)
+    # ---------------- Kalos batch 12: your rival on Victory Road (X's 593-595 / 341-343), AZ at the parade (X's 602)
+    "xy_vr_rival": {"flag": "xy_vr_rival", "battle": {
+        "name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [678, 135, 334, 359, 655],
+        "levels": [57, 57, 58, 59, 61], "team_choice": {"650": [678, 135, 334, 359, 655], "653": [678, 136, 334, 359, 658],
+                                                        "656": [678, 134, 334, 359, 652]},
+        "is_boss_battle": True, "rewards": {"balls": 4, "MAX_REVIVE": 2},
+        "dialogue": {"player_won": ["{rival_name}: Now I get it. You and your Pokemon think and feel as one. Take these - and go become Champion!"]}}},
+    "xy_az_battle": {"flag": "xy_az_battled", "battle": {
+        "name": "AZ", "class": "PKMN_TRAINER", "sprite": "az.png", "team": [324, 561, 623], "levels": [60, 60, 60],
+        "is_boss_battle": True, "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["AZ: ...So this is what a Trainer is. I feel free - free of the sorrow, and of the man who built the weapon."]}},},   # (after it: Centrico's scene - the Floette, the medal, home: kalos.py PARADE)
     "xy_kings_rock": {"lines": ["{player_name} received a King's Rock!"], "gift_item": {"KINGS_ROCK": 1}, "flag": "xy_kings_rock_got"},   # (Lysandre Cafe, after the Voltage Badge: X's batch 7)
     "xy_coumarine_rival": {"flag": "xy_coumarine_rival_battled", "battle": {
         "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 359, 654], "levels": [31, 31, 33],

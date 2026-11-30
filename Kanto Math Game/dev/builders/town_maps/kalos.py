@@ -2846,17 +2846,6 @@ _restaurant(_PLAZA_ROOMS["sushi"], "Owner", "sushi", 500000, ("BIG_NUGGET", 5),
             [("Sushi Chef Ryo", "WAITER", "b2_waiter.png", [130, 319], 65), ("Waitress Mai", "WAITRESS", "b2_waitress.png", [350, 593], 66),
              ("Sushi Chef Ken", "WAITER", "b2_waiter.png", [134, 693], 67)], champion=True)
 
-# (Open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
-#  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
-for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
-                                 encoding="utf-8"))["holes"].items():
-    _area, _, _room = _k.partition(":")
-    _m = MAPS[_area] if not _room else MAPS[_area]["rooms"][_room]
-    _rows = [list(r) for r in _m["art"]]
-    for _x, _y in _tiles:
-        if _rows[_y][_x] in '."':
-            _rows[_y][_x] = "c"
-    _m["art"] = ["".join(r) for r in _rows]
 # ====================================================================================================== batch 8 (11-30)
 # Route 14 (the swamp, your rival's battle at the Lumiose gate, the Scary House), Laverre City (Valerie's doll-house Gym,
 # the Fan Club), the Poke Ball Factory (Team Flare: the Admin, Celosia and Bryony beside your rival), Route 15, the Lost
@@ -3917,6 +3906,11 @@ CHAMBER_SCENES = [{"trigger": "enter", "condition": ["xy_hq_unlocked", "not:xy_h
                    "call": ["Lysandre: So THIS is the mighty legend? It needs help from a human?",
                             "Lysandre: For me, victory is using the weapon. I'll take its power back - and this time I too shall Mega Evolve!"],
                    "then": "event:xy_hq_final"}]
+CHAMBER_SCENES.append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": [HQ_DONE, "not:xy_hq_escape"], "flag": "xy_hq_escape", "cast": [],
+                       "call": ["Lysandre: The weapon has one blast left!",
+                                "(The weapon fires into the sky - and the blast crashes down on the weapon itself!)",
+                                "(The Secret HQ shakes apart. You, your rival and Shauna run for the surface!)"],
+                       "event": {"travel": "GEOSENGE_TOWN"}})
 HQ_ADMINS = {2: ("Team Flare Admin", [454], 50), 3: ("Team Flare Admin ", [262], 50), 4: ("Team Flare Admin  ", [229], 50),
              5: ("Team Flare Admin   ", [42], 50), 6: ("Team Flare Admin    ", [560], 50), 7: ("Team Flare Admin     ", [510], 50)}
 
@@ -4306,3 +4300,249 @@ POKEMON_VILLAGE = route(
 
 MAPS.update({"KALOS_ROUTE_18": ROUTE_18, "TERMINUS_CAVE": TERMINUS_CAVE, "COURIWAY_TOWN": COURIWAY, "KALOS_ROUTE_19": ROUTE_19,
              "SNOWBELLE_CITY": SNOWBELLE, "KALOS_ROUTE_20": ROUTE_20, "POKEMON_VILLAGE": POKEMON_VILLAGE})
+
+
+# ====================================================================================== batch 12: to the League (11-30)
+# Zones (X): Route 21 283 (+ 284 the Draco Meteor tutor's house), the League gate 321 (Ace Trainer Robbie's badge check;
+# its west door is Route 22's), Victory Road 320 (the way in) and its caves 322-328 (route rooms), Route 22's south side
+# (open now: Surf) and the Chamber of Emptiness 350; the Pokemon League 243 (the forecourt) with 244 the Center, 245 the
+# castle's walk up, 246 the great hall, 247-250 the four chambers' halls and 251-254 the chambers (Malva, Siebold,
+# Wikstrom, Drasna: any order), 255 / 256 the Radiant Chamber (Diantha), 257 the Hall of Fame; then X's parade in
+# Lumiose: the Honor of Kalos and AZ's battle (his Floette comes back). X's trainers: xpools.py POOLS["12"].
+CHAMP = "beat_kalos_champion"
+NO_BALL.add((326, 1))   # (Victory Road's cave 5: a ball on a ledge its slopes reach - not walked yet)
+E4 = [("Malva", 251, 247, "kx_malva.png", [668, 324, 609, 663], [63, 63, 63, 65],
+       {"668": ["HYPER-VOICE", "FLAMETHROWER", "WILD-CHARGE", "NOBLE-ROAR"], "324": ["CURSE", "EARTHQUAKE", "STONE-EDGE", "FLAME-WHEEL"],
+        "609": ["FLAMETHROWER", "SHADOW-BALL", "CONFUSE-RAY", "CONFIDE"], "663": ["BRAVE-BIRD", "QUICK-ATTACK", "FLARE-BLITZ", "FLAIL"]},
+       ["Malva: The hero who brought down big, bad Team Flare. This should be a walk in the park for you, then.",
+        "Malva: My flames will reduce your hopes to ash. Come."], "Malva: ...I lost. Even I won't deny it."),
+      ("Siebold", 252, 248, "kx_siebold.png", [693, 130, 121, 689], [63, 63, 63, 65],
+       {"693": ["WATER-PULSE", "AURA-SPHERE", "DARK-PULSE", "DRAGON-PULSE"], "130": ["WATERFALL", "EARTHQUAKE", "ICE-FANG", "DRAGON-DANCE"],
+        "121": ["SURF", "PSYCHIC", "LIGHT-SCREEN", "THUNDERBOLT"], "689": ["RAZOR-SHELL", "CROSS-CHOP", "STONE-EDGE", "X-SCISSOR"]},
+       ["Siebold: A chef and a Trainer both craft something from what they're given.",
+        "Siebold: Let me serve you a battle you'll never forget."], "Siebold: A feast for the eyes. Thank you."),
+      ("Wikstrom", 253, 249, "kx_wikstrom.png", [707, 476, 212, 681], [63, 63, 63, 65],
+       {"707": ["DAZZLING-GLEAM", "FLASH-CANNON", "SPIKES", "SWAGGER"], "476": ["EARTH-POWER", "POWER-GEM", "FLASH-CANNON", "SANDSTORM"],
+        "212": ["BULLET-PUNCH", "X-SCISSOR", "NIGHT-SLASH", "IRON-HEAD"], "681": ["KINGS-SHIELD", "SACRED-SWORD", "IRON-HEAD", "SHADOW-CLAW"]},
+       ["Wikstrom: Well met, challenger! I am Wikstrom of the Elite Four, the knight in steel!",
+        "Wikstrom: Let us cross swords - my Pokemon and yours!"], "Wikstrom: Glorious! Your bond is the truest steel."),
+      ("Drasna", 254, 250, "kx_drasna.png", [691, 621, 334, 715], [63, 63, 63, 65],
+       {"691": ["SURF", "THUNDERBOLT", "DRAGON-PULSE", "SLUDGE-BOMB"], "621": ["REVENGE", "RETALIATE", "DRAGON-CLAW", "CHIP-AWAY"],
+        "334": ["COTTON-GUARD", "SING", "MOONBLAST", "DRAGON-PULSE"], "715": ["AIR-SLASH", "SUPER-FANG", "FLAMETHROWER", "DRAGON-PULSE"]},
+       ["Drasna: Oh, dear me! A challenger! I'm Drasna of the Elite Four, and my Dragon Pokemon are so excited!"],
+       "Drasna: Oh, my! You're simply marvellous!")]
+E4_FLAGS = ["xy_e4_" + n.lower() for n, *_r in E4]
+
+
+def _e4(name, z, hall_z, sheet, team, levels, moves, intro, won):
+    flag = "xy_e4_" + name.lower()
+    ch = room(z, {0: [{"text": name, "action": "EVENT", "_look": "sheet:" + sheet, "condition": ["not:" + CHAMP, "not:" + flag],
+                       "event": {"lines": intro, "flag": flag,
+                                 "battle": {"name": "Elite Four " + name, "class": "ELITE_FOUR", "sprite": name.lower() + ".png",
+                                            "team": team, "levels": levels, "movesets": moves, "is_boss_battle": True,
+                                            "rewards": {"balls": 6}, "dialogue": {"player_won": [won]}}}},
+                      _say(name + " ", "%s: Go on - the others, and the Champion, await." % name, condition=[flag], _look="sheet:" + sheet)]},
+              {}, links={hall_z: ("v", "ROOM:" + name.lower() + "_hall")})
+    hall = room(hall_z, {}, {}, links={246: ("v", "ROOM:hall"), z: ("^", "ROOM:" + name.lower())})
+    return ch, hall
+
+
+OUTSIDE.update({244: 243, 245: 243})
+LEAGUE_ROOMS7 = {}
+for _e in E4:
+    LEAGUE_ROOMS7[_e[0].lower()], LEAGUE_ROOMS7[_e[0].lower() + "_hall"] = _e4(*_e)
+DIANTHA_FIRST = {"name": "Champion Diantha", "class": "CHAMPION", "sprite": "diantha.png", "team": [701, 697, 699, 711, 706, 282],
+                 "levels": [64, 65, 65, 65, 66, 68], "mega": 282, "is_boss_battle": True, "rewards": {"balls": 10},
+                 "movesets": {"701": ["FLYING-PRESS", "X-SCISSOR", "POISON-JAB", "SWORDS-DANCE"],
+                              "697": ["HEAD-SMASH", "EARTHQUAKE", "CRUNCH", "DRAGON-CLAW"],
+                              "699": ["BLIZZARD", "THUNDER", "REFLECT", "LIGHT-SCREEN"],
+                              "711": ["TRICK-OR-TREAT", "SHADOW-SNEAK", "PHANTOM-FORCE", "SEED-BOMB"],
+                              "706": ["MUDDY-WATER", "FIRE-BLAST", "DRAGON-PULSE", "FOCUS-BLAST"],
+                              "282": ["MOONBLAST", "PSYCHIC", "SHADOW-BALL", "THUNDERBOLT"]},
+                 "dialogue": {"player_won": ["Diantha: Witnessing the noble spirits of you and your Pokemon in battle has really touched my heart...",
+                                             "Diantha: Now I see why the professor wanted Lumiose ready for a new Champion. Come - the Hall of Fame awaits."]}}
+LEAGUE_ROOMS7["radiant_hall"] = room(255, {}, {}, links={246: ("v", "ROOM:hall"), 256: ("^", "ROOM:radiant")})
+LEAGUE_ROOMS7["radiant"] = room(256, {0: [{"text": "Diantha", "action": "EVENT", "_look": "sheet:kx_diantha.png", "condition": ["not:" + CHAMP],
+                                           "event": {"lines": ["Diantha: Ah, you've made it! Welcome. I so enjoyed our talk at Cafe Soleil.",
+                                                               "Diantha: Now let me see what you and your Pokemon can do - as the Champion of Kalos!"],
+                                                     "battle": DIANTHA_FIRST, "flag": CHAMP}},
+                                          _say("Diantha ", "Diantha: The Hall of Fame is up the lift behind me. After you, Champion!",
+                                               condition=[CHAMP], _look="sheet:kx_diantha.png")]},
+                                  {}, links={255: ("v", "ROOM:radiant_hall")})
+_rr = LEAGUE_ROOMS7["radiant"]
+HOF_DUE = "hall_of_fame_due_KALOS_POKEMON_LEAGUE"   # (the move-region call waits on it: X's ending - the Hall of Fame, the
+_rr["scenes"] = [{"trigger": "enter", "condition": ["not:" + CHAMP, "not:" + HOF_DUE], "flag": HOF_DUE, "cast": [],   # parade, AZ,
+                  "call": ["(A great chamber full of light. Long curtains drift in the breeze.)"]}]   # home - plays out first)
+_rows = [list(r) for r in _rr["art"]]
+_hx, _hy = 19, 12   # (the lift behind Diantha, up to the Hall of Fame: open once she's beaten)
+_rows[_hy][_hx] = "g"
+_rr["art"] = ["".join(r) for r in _rows]
+_rr["exits"]["g"] = "ROOM:hof"
+_rr["barred"] = [{"tiles": [[_hx, _hy]], "flag": CHAMP, "look": "unseen", "lines": ["Diantha stands before the lift."]}]
+LEAGUE_ROOMS7["hof"] = room(257, {0: _say("Diantha", "Diantha: Your team will be recorded here forever.", _look="sheet:kx_diantha.png")}, {})
+_hr = LEAGUE_ROOMS7["hof"]
+_rows = [list(r) for r in _hr["art"]]
+_by = max(y for y, r in enumerate(_rows) if "." in r)
+_bx = sorted(x for x, c in enumerate(_rows[_by]) if c == ".")[len([c for c in _rows[_by] if c == "."]) // 2]
+_rows[_by][_bx] = "v"   # (the way back down to Diantha's chamber)
+_hr["art"] = ["".join(r) for r in _rows]
+_hr["exits"]["v"] = "ROOM:radiant"
+_hr["scenes"] = [{"trigger": "enter", "condition": [CHAMP, "not:xy_hall_of_fame"], "flag": "xy_hall_of_fame", "cast": [],
+                  "call": ["Diantha: Here we are. This grand chamber is the Kalos region's Hall of Fame.",
+                           "Diantha: Your love for your Pokemon, and how they gave everything for you - we'll record it all, right here."],
+                  "event": {"scene": "hall_of_fame", "travel": "LUMIOSE_CENTRICO", "lines": ["A few days later... Lumiose City holds a parade."]}}]
+LEAGUE_ROOMS7["hall"] = room(246, {0: _say("Malva", "Malva: Welcome to the Pokemon League. Beat the four of us, and the Champion will see you.",
+                                           condition=["not:xy_e4_malva"], _look="sheet:kx_lady.png")},
+                             {}, links={247: ("1", "ROOM:malva_hall"), 248: ("j", "ROOM:siebold_hall"),
+                                        249: ("k", "ROOM:wikstrom_hall"), 250: ("l", "ROOM:drasna_hall"), 255: ("q", "ROOM:radiant_hall")})
+LEAGUE_ROOMS7["hall"]["barred"] = [{"tiles": [[d["x"], d["y"]] for d in GEO["246"]["doors"] if d["to"] == 255],
+                                    "until": {"condition": E4_FLAGS}, "look": "unseen",
+                                    "lines": ["The great door is shut. Beat all four of the Elite Four first."]}]
+LEAGUE_ROOMS7["walk_up"] = room(245, {0: _say("Guard", "The Elite Four specialise in Fire, Water, Steel and Dragon. Take them in any order."),
+                                      1: _say("Guard ", "One more step and there's no turning back till you've beaten them all. Ready?")}, {})
+_wr = LEAGUE_ROOMS7["walk_up"]
+_top = min(y for y, r in enumerate(_wr["art"]) if "." in r[25:40])   # (the walkway's top - not the stray bit of floor top right)
+_rows = [list(r) for r in _wr["art"]]
+for _x, _c in enumerate(_rows[_top]):
+    if _c == "." and 25 <= _x < 40:
+        _rows[_top][_x] = "^"   # (the walk's top: into the great hall)
+_wr["art"] = ["".join(r) for r in _rows]
+_wr["exits"]["^"] = "ROOM:hall"
+_hl = LEAGUE_ROOMS7["hall"]
+_bot = max(y for y, r in enumerate(_hl["art"]) if "." in r)
+_rows = [list(r) for r in _hl["art"]]
+for _x, _c in enumerate(_rows[_bot]):
+    if _c == ".":
+        _rows[_bot][_x] = "v"
+_hl["art"] = ["".join(r) for r in _rows]
+_hl["exits"]["v"] = "ROOM:walk_up"
+LEAGUE_ROOMS7["center"] = room(244, {1: {"text": "Nurse", "action": "HEAL"}, 7: {"text": "Shop", "action": "SHOP"},
+                                     0: _say("Ace Trainer", "From here there's no turning back. Stock up!"),
+                                     8: _say("Rising Star", "Diantha's a movie star AND the Champion. Can you believe it?"),
+                                     9: _say("Veteran", "The Elite Four don't hold back. Neither should you.")}, {})
+LEAGUE7 = town(243, {0: _say("Backpacker", "So this is the Pokemon League... the castle at the end of Victory Road.")}, {},
+               {244: ("center", "center"), 245: ("house", "walk_up"), 328: ("gate", None, "VICTORY_ROAD_KALOS")}, LEAGUE_ROOMS7)
+
+# ------------------------------------------------------------------------------------------------ the parade, AZ
+PARADE = [{"trigger": "enter", "condition": ["xy_hall_of_fame", "not:xy_parade"], "flag": "xy_parade",
+           "cast": [{"sheet": "kx_sycamore.png", "from": [55, 79], "to": "player", "stay": True,
+                     "lines": ["(Crowds fill Centrico Plaza to cheer the five defenders of Kalos - and its new Champion.)",
+                               "Sycamore: For saving Kalos from Team Flare, please accept the Honor of Kalos!"]},
+                    {"sheet": "kx_az.png", "from": [40, 70], "to": "player",
+                     "lines": ["AZ: ...Wait. You, who stopped the weapon. Battle me. I want to know what a Trainer is."],
+                     "then": "event:xy_az_battle"}]}]
+PARADE.append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": ["xy_az_battled", "not:xy_floette"], "flag": "xy_floette", "cast": [],
+               "call": ["AZ: ...So this is what a Trainer is. I feel free - of the sorrow, and of the man who built the weapon.",
+                        "(Something drifts down from the sky... a Floette. AZ's Floette!)",
+                        "Sycamore: It was waiting all this time for AZ to become the man it once knew.",
+                        "(AZ falls to his knees as his Floette comes home. A Fletchling chirps overhead.)",
+                        "{player_name} received the Honor of Kalos!"],
+               "event": {"gift_item": {"HONOR_OF_KALOS": 1}, "travel": "VANIVILLE_TOWN"}})
+CENTRICO.setdefault("scenes", []).extend(PARADE)
+VANIVILLE.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["xy_az_battled", HOF_DUE], "flag": "xy_home_champion", "cast": [],
+     "call": ["(Home in Vaniville Town at last. Mom has been watching the news all week.)"],
+     "event": {"clear": [HOF_DUE]}})
+
+# --------------------------------------------------------------------------------- Route 21, the League gate, Route 22
+OUTSIDE.update({284: 283, 322: 320, 350: 285})
+ROUTE_21 = route(
+    283, {21: _say("Veteran", "Dernière Way. The last road before Victory Road.")},
+    {}, exits={">": ("SNOWBELLE_CITY", [(74, 47)]), "^": ("KALOS_LEAGUE_GATE", [(26, 29)])},
+    trainers={16: ("Ace Trainer Evan", 3), 17: ("Ace Trainer Mireille", 3), 18: ("Veteran Louis", 3), 19: ("Veteran Trisha", 3),
+              20: ("Ace Duo Elina & Sean", 3)},
+    rooms={"tutor": room(284, {0: _say("Woman", "My husband teaches only the strongest Dragon moves."),
+                               1: {"text": "Black Belt", "action": "EVENT",
+                                   "event": {"lines": ["Your Dragon-type Pokemon... let me teach it the ultimate Dragon move: Draco Meteor!"],
+                                             "tutor": {"move": "DRACO-METEOR"}}}}, {})},
+    inside={})
+_door(ROUTE_21, 62, 7, "tutor")
+SNOWBELLE["rooms"]["gate_west"] = _door_tiles(SNOWBELLE["rooms"]["gate_west"], 223, 283, "<", "KALOS_ROUTE_21")
+
+ROBBIE = {"text": "Ace Trainer Robbie", "action": "EVENT", "_look": "sheet:kx_ace_m.png", "condition": ["not:xy_robbie"],
+          "event": {"requires": ["has_iceberg_badge"], "fail": ["Robbie: Only Trainers with all eight Gym Badges may enter Victory Road."],
+                    "lines": ["Robbie: Your total number of Badges is... one, two, three... eight! Then let me test your abilities."],
+                    "flag": "xy_robbie", "battle": {"name": "Ace Trainer Robbie", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png",
+                                                    "team": [703, 26, 230], "levels": [56, 56, 57], "rewards": {"balls": 4},
+                                                    "dialogue": {"player_won": ["Robbie: Fantastic! May your road be filled with joy and success."]}}}}
+LEAGUE_GATE = gate(321, {0: [ROBBIE, _say("Ace Trainer Robbie", "Robbie: Victory Road is yours to take. Fantastic!", condition=["xy_robbie"],
+                                          _look="sheet:kx_ace_m.png")],
+                         1: _say("Veteran", "Victory Road tests everything you've learned on your journey.")},
+                   {"^": ("VICTORY_ROAD_KALOS", [(10, 10)]), ">": ("KALOS_ROUTE_21", [(26, 62)]), "<": ("KALOS_ROUTE_22", [(0, 62)])})
+LEAGUE_GATE["barred"] = [{"tiles": [[10, 10]], "flag": "xy_robbie", "look": "unseen",
+                          "lines": ["Robbie: Show me your Badges first!"]}]
+
+# Victory Road's caves (route rooms; each of X's warps to another cave is a way there)
+VR_ROOMS = {322: "c1", 323: "c2", 324: "c3", 325: "c4", 326: "c5", 327: "c6", 328: "c7"}
+VR_CH = {320: "v", 322: "g", 323: "h", 324: "i", 325: "j", 326: "k", 327: "l", 328: "q"}
+RIVAL_VR = [{"trigger": {"zone": [37, 11, 39, 11]}, "condition": ["not:xy_vr_rival", cond], "flag": "xy_vr_rival_seen",
+             "cast": [{"sheet": sheet, "from": [29, 8], "to": "player", "stay": True,
+                       "lines": ["%s: {player_name}. Since Geosenge I've been thinking about what kind of Trainer I want to be." % who,
+                                 "%s: I don't want to just win. I want to see how you and your Pokemon think and feel. Battle me!" % who],
+                       "then": "event:xy_vr_rival"}]}
+            for cond, sheet, who in ((BOY, "kx_serena.png", "Serena"), (GIRL, "kx_calem.png", "Calem"))]
+
+
+def _vr_room(z, trainers, people=None, scenes=None):
+    links = {}
+    for d in GEO[str(z)]["doors"]:
+        if d["to"] in VR_ROOMS and d["to"] != z:
+            links[d["to"]] = (VR_CH[d["to"]], "ROOM:" + VR_ROOMS[d["to"]])
+        elif d["to"] == 243:
+            links[243] = ("n", "KALOS_POKEMON_LEAGUE")
+    rm = room(z, people or {}, {}, links=links, scenes=scenes)
+    return _room_trainers(rm, z, trainers) if trainers else rm
+
+
+VICTORY_ROAD = route(
+    320, {}, {}, exits={"v": ("KALOS_LEAGUE_GATE", [(4, 38)])},
+    rooms={"c1": _vr_room(322, {6: ("Ace Trainer Alanza", 3), 5: ("Ace Trainer Bence", 3), 7: ("Black Belt Markus", 3),
+                                4: ("Battle Girl Veronique", 3)}),
+           "c2": _vr_room(323, {4: ("Backpacker Farid", 3)}),
+           "c3": _vr_room(324, {9: ("Battle Girl Sigrid", 3), 10: ("Psychic William", 3), 11: ("Black Belt Ander", 3),
+                                12: ("Brains & Brawn Arman & Hugo", 3)}),
+           "c4": _vr_room(325, {13: ("Fairy Tale Girl Corinne", 3), 14: ("Hex Maniac Raziah", 3)},
+                          {0: {"text": "Pokemon Ranger", "action": "EVENT", "_look": "sheet:kx_ranger_f.png",
+                               "event": {"lines": ["You look tired. Let me heal your Pokemon!"], "heal": True}}}, RIVAL_VR),
+           "c5": _vr_room(326, {7: ("Pokemon Ranger Ralf", 3), 8: ("Pokemon Ranger Petra", 3), 9: ("Veteran Gerard", 3),
+                                10: ("Veteran Inga", 3)}),
+           "c6": _vr_room(327, {6: ("Artist Vincent", 3), 7: ("Hiker Corwin", 3), 8: ("Ace Trainer Michele", 3)}),
+           "c7": _vr_room(328, {0: ("Veteran Timeo", 3), 1: ("Veteran Gilles", 3), 2: ("Veteran Catrina", 3)})})
+_door(VICTORY_ROAD, 4, 0, "c1")
+_cave_floors(VICTORY_ROAD, "VICTORY_ROAD_KALOS", list(VR_ROOMS.values()))
+for _rn in VR_ROOMS.values():   # (X's caves come in parts, each reached by its own warp from another cave)
+    VICTORY_ROAD["rooms"][_rn]["parts"] = True
+LEAGUE_ROOMS7["radiant_hall"]["parts"] = True
+
+# Route 22's south side (open now: Surf), the Chamber of Emptiness, the two Ace Trainers past the river; its east door is
+# the League gate's (batch 1 built the north side only, walled from row 35)
+NO_BALL.discard((285, 7))   # (Route 22's 8th stays: past the waterfall)
+ROUTE_22 = route(
+    285, {2: _say("Rising Star by the trees", "Want to raise a weak Pokemon fast? Put it at the top of your team, then switch it out for a strong one as soon as the battle starts!"),
+          3: _say("Rising Star by the bank", "I was Grace's biggest fan, the famous Rhyhorn racer! I followed her races all over the world!"),
+          4: _say("Rising Star by the ledge", "See this little ledge? Jump it for a shortcut!",
+                  "But it's one way! Hop over by accident and you'll have to go the long way back."),
+          5: _ball("Poke Ball between the ledges", "SUPER_POTION", "xy_ball_route22_1", name="a Super Potion"),
+          6: _ball("Poke Ball by the west exit", "ELIXIR", "xy_ball_route22_2", name="an Elixir")},
+    {1: ["ROUTE 22", "Detourner Way"], 4: ["TRAINER TIPS", "In battle, check your moves' power and accuracy before you choose!"]},
+    edges={53: "SANTALUNE_CITY"}, exits={">": ("KALOS_LEAGUE_GATE", [(66, y) for y in range(25, 30)])},
+    trainers={13: ("Lass Elin", 3), 14: ("Lass Elsa", 3), 16: ("Rising Star Loic", 3), 17: ("Rising Star Louise", 3),
+              18: ("Schoolboy Rabbie", 3), 19: ("Schoolgirl Mackenzie", 3), 15: ("Ace Trainer Hilde", 3)},   # (Adelbert: past the
+    # waterfall X has him by - left out till Waterfall's ways are walked)
+    rooms={"chamber": room(350, {}, {})})
+_door(ROUTE_22, 64, 44, "chamber")
+MAPS.update({"KALOS_ROUTE_22": ROUTE_22, "KALOS_ROUTE_21": ROUTE_21, "KALOS_LEAGUE_GATE": LEAGUE_GATE, "VICTORY_ROAD_KALOS": VICTORY_ROAD,
+             "KALOS_POKEMON_LEAGUE": LEAGUE7})
+
+
+# (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
+#  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
+for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
+                                 encoding="utf-8"))["holes"].items():
+    _area, _, _room = _k.partition(":")
+    _m = MAPS[_area] if not _room else MAPS[_area]["rooms"][_room]
+    _rows = [list(r) for r in _m["art"]]
+    for _x, _y in _tiles:
+        if _rows[_y][_x] in '."':
+            _rows[_y][_x] = "c"
+    _m["art"] = ["".join(r) for r in _rows]

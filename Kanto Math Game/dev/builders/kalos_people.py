@@ -76,7 +76,9 @@ SHEETS = {
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")
-MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1")}   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
+MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1"), "malva": ("Malva (Elite Four)", "lady"),
+           "drasna": ("Drasna (Elite Four)", "woman"), "siebold": ("Siebold (Elite Four: Zender's sheet won't split)", "gentleman"),
+           "wikstrom": ("Wikstrom (Elite Four: Zender's sheet won't split)", "veteran_m")}   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
 
 
 # Zender1752's DeviantArt sheets (sources/kalos, credited): a big 3 x 4 grid of 48 x 64 cells on flat green (rows up,

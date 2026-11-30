@@ -125,7 +125,7 @@ check(any(c["boss"]["id"] == 716 and "world:kalos_story:version_x" in c["conditi
 shot("05_chamber")
 from src.world import story_events
 fin = story_events.EVENTS["xy_hq_final"]
-check(fin["battle"]["mega"] == 130 and fin["battle"]["levels"][-1] == 53 and fin["flag"] == "geosenge_flare_cleared" and fin.get("travel") == "GEOSENGE_TOWN",
+check(fin["battle"]["mega"] == 130 and fin["battle"]["levels"][-1] == 53 and fin["flag"] == "geosenge_flare_cleared",
       "Lysandre's last battle: Mega Gyarados Lv. 53; the weapon's last blast; out to Geosenge")
 
 print("6) the crater, AZ")
