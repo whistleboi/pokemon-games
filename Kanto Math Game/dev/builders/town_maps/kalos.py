@@ -3669,7 +3669,7 @@ def _flare(name, team, levels, won, **kw):
     return b
 
 
-def _pads(m, z):
+def _warp_pads(m, z):
     """X's warp panels (a zone's warps to itself) as warp pads ("1"): each to its partner by X's warp number."""
     g = GEO[str(z)]
     rows = [list(r) for r in m["art"]]
@@ -3796,7 +3796,7 @@ LABS = town(
                                  condition=[LABS_DONE], _look="sheet:kx_scientist_m.png")]}, {}),
     },
 )
-_pads(LABS, 96)
+_warp_pads(LABS, 96)
 _town_trainers(LABS, 96, {5: "Team Flare Grunt (labs 1)", 6: "Team Flare Grunt (labs 2)", 7: "Team Flare Grunt (labs 3)",
                           8: "Team Flare Grunt (labs 4)", 9: "Team Flare Grunt (labs 5)", 10: "Team Flare Grunt (labs 6)",
                           11: "Team Flare Grunt (labs 7)", 12: "Team Flare Grunt (labs 8)"})
@@ -3956,3 +3956,353 @@ HQ.setdefault("barred", []).append({"tiles": [[d["x"], d["y"]] for d in GEO["339
                                     "flag": "xy_hq_lysandre", "look": "unseen", "lines": ["Lysandre stands in the way."]})
 OUTSIDE.update({340: 339})
 MAPS.update({"LYSANDRE_LABS": LABS, "GEOSENGE_FLARE_HQ": HQ})
+# ===================================================================================================== batch 11 (11-30)
+# Route 18 (the Inverse Battle house, the old mine), Terminus Cave's open part, Couriway Town (Sycamore's battle by the
+# falls), Route 19 (Shauna, Tierno and Trevor on the bridge: HM05 Waterfall), Snowbelle City (Wulfric's rotating Gym),
+# Route 20 (the Winding Woods' looping paths) and the Pokemon Village (Wulfric). X's grids, people, doors and trainers;
+# the order of events from Bulbapedia's X and Y walkthrough Parts 12 and 13, X's own lines in our words.
+# Built a batch ahead of batch 10 (Team Flare's end): B10_DONE, the Journal's own flag for it, opens Route 18's road.
+B10_DONE = "geosenge_flare_cleared"
+NO_BALL.update({(279, 5),     # (Route 18's PP Up: north of the tracks, on a ledge X's grid doesn't join)
+                (344, 9),     # (Terminus Cave's Star Piece: a shaft cut off on the walk grid)
+                (281, 7),     # (Route 19's Max Revive: past the stepping stones)
+                (222, 2)})    # (Snowbelle's Full Restore: in the ice by the pond, cut off on the walk grid)
+LOOK.update({22: "kx_wulfric.png", 4098: "mon:718"})
+OUTSIDE.update({280: 279, 347: 279, 348: 279, 344: 343, 345: 344, 39: 38, 40: 38, 41: 38, 42: 41, 43: 38, 44: 38,
+                223: 222, 224: 222, 225: 222, 226: 222, 227: 222, 228: 222, 229: 222, 230: 222, 231: 222, 232: 222})
+_FRIENDS = ((BOY, "Serena"), (GIRL, "Calem"))
+
+
+def _ledge_gaps(m):
+    """Terminus Cave: X joins its mine's pieces by ledge tiles (tag 0x73) - one-tile walls between two floors, which the
+    walk grid keeps shut. Opened both ways (walked, not hopped)."""
+    rows = [list(r) for r in m["art"]]
+    h, w = len(rows), len(rows[0])
+    for y in range(h):
+        for x in range(w):
+            if rows[y][x] == "c" and ((0 < x < w - 1 and rows[y][x - 1] == "." and rows[y][x + 1] == ".") or
+                                      (0 < y < h - 1 and rows[y - 1][x] == "." and rows[y + 1][x] == ".")):
+                rows[y][x] = "+"
+    m["art"] = ["".join(r).replace("+", ".") for r in rows]
+    return m
+
+
+def _self_pads(m, z):
+    """A place whose warps lead back into itself (the Winding Woods: 29 of them): each warp's tiles a pad ("1", links
+    {"x,y": [0, x, y]}) onto the tile in front of its partner warp."""
+    g = _geo(z)
+    rows = [list(r) for r in m["art"]]
+    links = dict(m.get("links") or {})
+    for d in g["doors"]:
+        if d["to"] != z:
+            continue
+        p = next(e for e in g["doors"] if e["warp"] == d["to_warp"])
+        land = _inward(g, p)
+        for k in range(max(1, d["w"])):
+            for j in range(max(1, d["h"])):
+                rows[d["y"] + j][d["x"] + k] = "1"
+                links["%d,%d" % (d["x"] + k, d["y"] + j)] = [0, land[0], land[1]]
+    m.update(art=["".join(r) for r in rows], links=links)
+    return m
+
+
+def _gym_trainer11(n, name, team, levels, intro, won, girl=False):
+    """A Snowbelle Gym Ace Trainer (its flag counts toward the Gym, as Santalune's)."""
+    b = {"name": name, "class": "ACE_TRAINER", "sprite": "acetrainer_f.png" if girl else "acetrainer_m.png", "team": team,
+         "levels": levels, "rewards": {"balls": 2}, "dialogue": {"player_won": [won]}}
+    return {"text": name, "action": "EVENT", "event": {"lines": [intro], "battle": b,
+                                                       "flag": "gym_trainer_SNOWBELLE_CITY_%d" % n, "done": [won]}}
+
+
+# ----------------------------------------------------------------------------------------------- Anistar's south gate
+# (batch 9's gate to Route 18: its far door opens now; X's workers keep the road shut, torn up by Durant, till Team
+#  Flare is stopped)
+_AGS = _door_tiles(ANISTAR["rooms"]["gate_south"], 213, 279, "<", "KALOS_ROUTE_18")
+_AGS["barred"] = [{"tiles": [[4, 14], [5, 14], [6, 14]], "until": {"flag_condition": B10_DONE},
+                   "lines": ["Worker: Stop! The road up ahead was all torn up by Durant, and we're still trying to fix it."]}]
+
+# ----------------------------------------------------------------------------------------------------------- Route 18
+# Zone 279 (Vallee Etroite Way): south from Anistar's gate past the old mine to Couriway (the edge into zone 38); 280 the
+# Inverse Battle house, 347 / 348 two of the mine's side tunnels (route rooms), 343 the mine's mouth: Terminus Cave.
+ROUTE_18 = _open(route(
+    279, {18: _say("Worker", "Roads of rock, roads of steel! Here we walk, happy we feel!"),
+          4: _ball("Poke Ball by the old cart track", "HYPER_POTION", "xy_ball_r18_1", name="a Hyper Potion"),
+          6: _ball("Poke Ball by the southern rocks", "MAX_ETHER", "xy_ball_r18_3", name="a Max Ether"),
+          7: _ball("Poke Ball near the mine", "X_DEFENSE", "xy_ball_r18_4", name="an X Defense")},
+    {3: ["ROUTE 18", "Vallee Etroite Way"], 4: ["It's an abandoned mining cart."],
+     2: ["TRAINER TIPS", "Grassy Terrain powers up Grass-type moves - for Pokemon touching the ground."]},
+    edges={38: "COURIWAY_TOWN"},
+    exits={"^": ("ANISTAR_CITY", [(x, 1) for x in range(3, 6)]), "e": ("TERMINUS_CAVE", [(x, 22) for x in range(50, 53)])},
+    trainers={13: ("Battle Girl Justine", 3), 14: ("Hiker Orestes", 3), 15: ("Black Belt Yanis", 3), 16: ("Lass Sara", 3),
+              17: ("Youngster Jayden", 3)},
+    rooms={"inverse": room(280, {0: _say("Psychic Inver", "Inver: My Inverse Battles turn type matchups upside down! Fire beats Water, Dragon hits Fairy...",
+                                         "Come back once I've got the battle set up - one Inverse Battle a day!"),
+                                 1: _say("Hex Maniac", "Let me tell you about my brother's mysterious power! He can reverse Pokemon type matchups!")}, {}),
+           "tunnel_w": room(347, {0: _ball("Poke Ball in the side tunnel", "DRAGON_SCALE", "xy_ball_r18_5", name="a Dragon Scale")}, {}),
+           "tunnel_e": room(348, {0: _ball("Poke Ball in the side tunnel", "TM058", "xy_ball_r18_6", name="TM31 (Brick Break)")}, {})},
+    inside={"44,20": "inverse", "47,33": "tunnel_w", "60,39": "tunnel_e"}),
+    [(x, y) for x in range(27, 34) for y in range(23, 26) if (x, y) != (28, 24)], ";")   # (Justine stands on the bridge)
+for _rn in ("tunnel_w", "tunnel_e"):   # (X's filler round the tunnels: the tall-grass code, no floor - shut)
+    ROUTE_18["rooms"][_rn]["art"] = [r.replace('"', "c") for r in ROUTE_18["rooms"][_rn]["art"]]
+for _x, _y in ((44, 20), (47, 33), (60, 39)):
+    ROUTE_18["art"][_y] = ROUTE_18["art"][_y][:_x] + "D" + ROUTE_18["art"][_y][_x + 1:]
+# (X's bridge over the gorge, rows 23-25: a deck (";") on the walk grid's gap. X's 0-2 Rock Smash rocks, 3 a Cut tree, 8 a
+#  Berry tree, 10-12 the old mine carts, 9 a Sky Trainer's spot: not on Kalos's maps yet)
+
+# ------------------------------------------------------------------------------------------------------ Terminus Cave
+# 343 the mine's mouth (the route), 344 1F, 345 B1F (route rooms); X's pieces joined by its ledges (_ledge_gaps). The
+# deepest chamber (346: Zygarde, the three orbs) stays shut behind X's Ace Trainer till you're Champion - post-game.
+TC_1F = _room_trainers(_pads(_ledge_gaps(room(344, {
+    17: _say("Ace Trainer", "It must be dangerous to go further ahead, unless you're as strong as the Champion."),
+    8: _ball("Poke Ball in the northeast shaft", "REAPER_CLOTH", "xy_ball_tc_1", name="a Reaper Cloth"),
+    10: _ball("Poke Ball in the southwest shaft", "HEAT_ROCK", "xy_ball_tc_3", name="a Heat Rock"),
+    11: _ball("Poke Ball by the old tracks", "ESCAPE_ROPE", "xy_ball_tc_4", name="an Escape Rope")}, {})), 344, {345: "b1f"}),
+    344, {18: ("Hiker Aaron", 3), 19: ("Hiker Bergin", 3), 20: ("Worker Dimitri", 3), 21: ("Worker Narek", 3), 22: ("Worker Yusif", 3)})
+TC_B1F = _room_trainers(_pads(_ledge_gaps(room(345, {
+    12: _ball("Poke Ball in the middle of B1F", "TM114", "xy_ball_tc_5", name="TM30 (Shadow Ball)"),
+    8: _ball("Poke Ball in the north", "ELIXIR", "xy_ball_tc_6", name="an Elixir"),
+    9: _ball("Poke Ball in the northwest", "X_ATTACK", "xy_ball_tc_7", name="an X Attack"),
+    10: _ball("Poke Ball in the east", "FULL_HEAL", "xy_ball_tc_8", name="a Full Heal"),
+    11: _ball("Poke Ball in the south", "IRON_PLATE", "xy_ball_tc_9", name="the Iron Plate"),
+    13: _ball("Poke Ball in the far west", "DUSK_STONE", "xy_ball_tc_10", name="a Dusk Stone")}, {})), 345, {344: "1f"}),
+    345, {18: ("Battle Girl Andrea", 3), 19: ("Battle Girl Hailey", 3), 20: ("Black Belt Ricardo", 3), 21: ("Black Belt Gunnar", 3),
+          22: ("Rangers Fern & Lee", 3)})
+TERMINUS_CAVE = _ledge_gaps(route(
+    343, {}, {}, exits={"v": ("KALOS_ROUTE_18", [(x, 22) for x in range(4, 7)])},
+    rooms={"1f": TC_1F, "b1f": TC_B1F}, inside={"22,2": "1f"}))
+TERMINUS_CAVE["art"][2] = TERMINUS_CAVE["art"][2][:22] + "D" + TERMINUS_CAVE["art"][2][23:]
+_cave_floors(TERMINUS_CAVE, "TERMINUS_CAVE", ["1f", "b1f"])
+# (X's Rock Smash rocks and Strength boulders lie all through it: not on Kalos's maps yet)
+
+# ----------------------------------------------------------------------------------------------------- Couriway Town
+# Zone 38: the town by the great falls; 39 the gate to Route 19 (a room, its far door Route 19), 40 the Pokemon Center,
+# 41 the hotel (42 upstairs: Mr. Bonding), 43 the Nuzzle girl's house, 44 the starter quiz house.
+SYC_COURIWAY = {"trigger": {"zone": [18, 40, 20, 40]}, "condition": [B10_DONE, "not:xy_couriway_sycamore_battled"],
+                "flag": "xy_couriway_sycamore",
+                "cast": [{"sheet": "kx_sycamore.png", "from": [18, 36], "to": "player", "stay": True,
+                          "lines": ["Sycamore: Hello... I have to apologise to you about Lysandre. I'm very sorry for the trouble he caused.",
+                                    "Sycamore: And thank you. By stopping Team Flare, you saved every Pokemon and person - and Lysandre too.",
+                                    "Sycamore: I always knew he wanted a beautiful world. I wish I'd talked with him while there was time.",
+                                    "Sycamore: Well, enough of that. {player_name}! Take everything you learned and hit me with your very best shot!"],
+                          "then": "event:xy_couriway_sycamore"}]}
+COURIWAY_GATE = _door_tiles(room(39, {0: _say("Woman", "People who pass through this gate... I love to imagine what kinds of Trainers they are."),
+                                      1: _say("Lady", "I let my dearest Furfrou lead the way, and we walked here all the way from Coumarine! My feet!"),
+                                      2: _say("Furfrou", "Fouaf.")}, {}),
+                            39, 281, "<", "KALOS_ROUTE_19")
+COURIWAY = town(
+    38, {7: _gift("Madame", ["I have two of the TM for U-turn. Here, I'll share one with you."], "TM060", "xy_tm_uturn",
+                  ["That man is always changing his mind... Well, one U-turn deserves another."]),
+         5: _say("Fresh Water seller", "How about Couriway Town's famous Fresh Water? Only a pro can taste the difference!"),
+         8: _say("Hex Maniac", "Abilities that stop Pokemon fleeing don't work on Ghost types! Tee hee hee!"),
+         9: _say("Hex Maniac", "In Dendemille Town, you can make Pokemon remember moves they once knew..."),
+         10: _say("Ace Trainer", "Powerful moves have fewer PP. Accomplished Trainers use PP Up on them."),
+         11: _say("Ace Trainer", "I really like the story of the Magikarp that climbed the waterfall."),
+         2: _ball("Poke Ball below the falls", "TM086", "xy_ball_couriway_1", name="TM80 (Rock Slide)"),
+         3: _ball("Poke Ball by the bridge", "MAX_POTION", "xy_ball_couriway_2", name="a Max Potion"),
+         4: _ball("Poke Ball by the station", "RARE_CANDY", "xy_ball_couriway_3", name="a Rare Candy")},
+    {9: ["COURIWAY TOWN", "A town connecting differences."], 2: ["COURIWAY STATION"],
+     10: ["TRAINER TIPS", "Pokemon drawn to you by Honey or Sweet Scent appear in hordes!"]},
+    {39: ("gate", "gate"), 40: ("center", "center"), 41: ("house", "hotel"), 43: ("house", "house_nuzzle"), 44: ("house", "house_quiz")},
+    rooms={
+        "gate": COURIWAY_GATE,
+        "center": room(40, {2: {"text": "Nurse", "action": "HEAL"}, 8: {"text": "Shop", "action": "SHOP"},
+                            0: _say("Scientist", "A device that lets you become a Pokemon... would anyone want that?"),
+                            1: _say("Stylist", "Changing your hairstyle is like a Forme change for people!")}, {}),
+        "hotel": room(41, {2: _say("Receptionist", "Hello, and welcome to the Couriway Hotel."),
+                           1: _gift("Schoolgirl", ["You have a Pokedex! Pokemon quiz: what does little Clauncher shoot when its gas explodes?",
+                                                   "Water! Correct answer! Here's your prize!"], "TM188", "xy_tm_scald",
+                                    ["Imagining the Pokemon in the Pokedex makes your world bigger and bigger!"]),
+                           0: _say("Tourist", "I've heard that a thousand years ago, Kalos was mostly forest."),
+                           3: _say("Waitress", "I hear there's a waterfall somewhere that flows backward!"),
+                           4: _say("Tourist", "When I say \"waterfall\", what comes to mind first? Everyone says something different!")},
+                     {}, links={42: ("^", "ROOM:hotel_2f")}),
+        "hotel_2f": room(42, {1: _say("Mr. Bonding", "Mr. Bonding: Hello once more! Quiet steps, fewer meetings. Stealth Power is yours!"),
+                              0: _say("Gentleman", "The falls sound so soothing from up here."),
+                              2: _say("Tourist", "On Fridays, a lady up here gives your lead Pokemon a Relax Ribbon.")},
+                         {}, links={41: ("v", "ROOM:hotel")}),
+        "house_nuzzle": room(43, {2: _say("Waitress", "I want to be loved! Do you have a Pokemon that uses Nuzzle? Show me one sometime!"),
+                                  0: _say("Schoolgirl", "I love the Ability Warrior on TV! I wish I had a Pokemon's Ability. Protean!"),
+                                  1: _say("Woman", "I wish I were a Pokemon. Then I could live every day with him...")}, {}),
+        "house_quiz": room(44, {3: _say("Beauty", "Which Pokemon was your first partner? I have a quiz about it... another time!"),
+                                0: _say("Artist", "Mimic lets you use the last move your opponent used. Mimics learn by copying, right?"),
+                                1: _say("Artist", "Have you visited the art museum in Lumiose City?"),
+                                2: _say("Meowth", "Hee-hee-hee!")}, {}),
+    },
+    edges={279: "KALOS_ROUTE_18"},
+    scenes=[SYC_COURIWAY],
+)
+# (X's 0 is a hiker passing through and 1 Sycamore's stand-in (the scene's); 6 a post-game Mega Stone. The Fresh Water
+#  sales, the Nuzzle girl's Revive and the starter quiz's item need checks we don't have: lines only)
+
+# ----------------------------------------------------------------------------------------------------------- Route 19
+# Zone 281 (Grande Vallee Way): from Couriway's gate down the valley and over the long bridge to Snowbelle's gate. On
+# the bridge, Shauna, Tierno and Trevor battle you one after another (X's trainers 321-325), and Shauna gives HM05 Waterfall.
+_R19 = {"zone": [36, 47, 36, 49]}
+R19_SCENES = [{"trigger": _R19, "condition": [B10_DONE, "not:xy_r19_shauna_battled"], "flag": "xy_r19_shauna",
+               "cast": [{"sheet": "kx_shauna.png", "from": [21, 54], "to": "player", "stay": True,
+                         "lines": ["Shauna: {player_name}! Hey, do you know what's about to happen?",
+                                   "Shauna: That's right! We're going to battle! We ARE Pokemon Trainers, after all!"],
+                         "then": "event:xy_r19_shauna"}]},
+              {"trigger": _R19, "condition": ["xy_r19_shauna_battled", "not:xy_r19_tierno_battled"], "flag": "xy_r19_tierno",
+               "cast": [{"sheet": "kx_tierno.png", "from": [21, 51], "to": "player", "stay": True,
+                         "lines": ["Shauna: That reminded me of our first battle, in Aquacorde Town!",
+                                   "Tierno: {player_name}! Can we have a battle too? If you hadn't been at Geosenge, I wouldn't be dancing now.",
+                                   "Tierno: So I want to get to know you better - through a battle!"],
+                         "then": "event:xy_r19_tierno"}]},
+              {"trigger": _R19, "condition": ["xy_r19_tierno_battled", "not:xy_r19_trevor_battled"], "flag": "xy_r19_trevor",
+               "cast": [{"sheet": "kx_trevor.png", "from": [18, 51], "to": "player", "stay": True,
+                         "lines": ["Trevor: I think I'll follow the crowd and be your opponent too. Not the Pokedex this time - a battle!"],
+                         "then": "event:xy_r19_trevor"}]}] + [
+              {"trigger": _R19, "condition": ["xy_r19_trevor_battled", "not:xy_waterfall", cond], "flag": "xy_waterfall",
+               "cast": [{"sheet": "kx_shauna.png", "from": [21, 54], "to": "player",
+                         "lines": ["Trevor: There's still so much I don't know... Do I just not have what it takes?",
+                                   "Shauna: Wow, Trevor, you're so much bolder than before! ...Speaking of which, where's %s?" % who,
+                                   "Tierno: Off training with the Mega Evolution guru. Friends are friends, even apart.",
+                                   "Shauna: I'm so glad I went on a journey. I made great friends. {player_name}... this is from all of us.",
+                                   "Shauna: Even without the Snowbelle Gym's Badge, you can use Waterfall! I've gotta go - see you!"],
+                         "then": "event:xy_waterfall", "leave": [49, 12]}]}
+              for cond, who in _FRIENDS]
+ROUTE_19 = _open(route(
+    281, {3: _ball("Poke Ball among the stepping stones", "PP_UP", "xy_ball_r19_1", name="a PP Up"),
+          4: _ball("Poke Ball up the valley", "TM148", "xy_ball_r19_2", name="TM36 (Sludge Bomb)"),
+          5: _ball("Poke Ball at the valley's top", "TOXIC_PLATE", "xy_ball_r19_3", name="the Toxic Plate"),
+          6: _ball("Poke Ball in the basin's south", "RARE_BONE", "xy_ball_r19_4", name="a Rare Bone"),
+          8: _ball("Poke Ball near the Couriway gate", "HP_UP", "xy_ball_r19_6", name="an HP Up")},
+    {2: ["ROUTE 19", "Grande Vallee Way"], 3: ["TRAINER TIPS", "Misty Terrain halves Dragon-type damage - for Pokemon touching the ground!"]},
+    exits={"<": ("SNOWBELLE_CITY", [(0, y) for y in range(55, 58)]), "^": ("COURIWAY_TOWN", [(x, 11) for x in range(49, 52)])},
+    trainers={12: ("Fairy Tale Girl Lovelyn", 3), 13: ("Hex Maniac Josette", 3), 14: ("Pokemon Ranger Shinobu", 3),
+              15: ("Pokemon Ranger Clementine", 3), 16: ("Pokemon Ranger Ambre", 3), 17: ("Swimmer Coral", 3),
+              18: ("Rangers Ivy & Orrick", 3)},
+    scenes=R19_SCENES), [(23, y) for y in range(47, 50)])
+_open(ROUTE_19, [(x, y) for x in range(33, 37) for y in range(47, 50)], ";")   # (the long bridge's deck over the gorge,
+#  where the friends wait: the walk grid leaves it a gap)
+# (the one-tile gap at the bridge's west end, opened. X's 9 a Berry tree, 10 a Strength boulder, 11 a Sky Trainer)
+
+# ---------------------------------------------------------------------------------------------------- Snowbelle City
+# Zone 222: the city of everlasting winter; 223 the gate to Route 21 (batch 12), 224 the gate from Route 19 (its far door
+# Route 19), 225 the Pokemon Center, 226 Wulfric's Gym, 227 the boutique, 228 the ultimate-move tutor, 229 the trade house,
+# 230 the Mat Block house, 231 the pianist, 232 Lysandre's old friend; south (zone 282), the Winding Woods.
+SNOWBELLE_GYM = room(
+    226, {1: [{"text": "Gym", "action": "GYM", "_look": "sheet:kx_wulfric.png", "condition": ["not:has_iceberg_badge"]},
+              _say("Wulfric", "Wulfric: Being rigid makes you tough - and fragile too. Better to be flexible, you know?",
+                   condition=["has_iceberg_badge"], _look="sheet:kx_wulfric.png")],
+          0: _say("Gym guide", "What's the dice, chunk of ice? This Gym's all Ice types! Step on a trainer's button and the floor turns."),
+          4: _gym_trainer11(1, "Ace Trainer Imelda", [215, 91], [54, 55], "Ace Trainer Imelda: Feeling the chill yet?",
+                            "Ace Trainer Imelda: Frozen solid...", girl=True),
+          2: _gym_trainer11(2, "Ace Trainer Viktor", [225, 473], [54, 55], "Ace Trainer Viktor: The ice turns - and so do battles!",
+                            "Ace Trainer Viktor: You melted me."),
+          5: _gym_trainer11(3, "Ace Trainer Shannon", [615, 221, 124], [52, 53, 54], "Ace Trainer Shannon: Wulfric's waiting. You'll have to get past me!",
+                            "Ace Trainer Shannon: Thawed out...", girl=True),
+          3: _gym_trainer11(4, "Ace Trainer Theo", [614, 584], [54, 55], "Ace Trainer Theo: Last stop before the Leader!",
+                            "Ace Trainer Theo: Go on, he's all yours.")},
+    {6: ["SNOWBELLE CITY POKEMON GYM", "Leader: Wulfric", "Certified Trainers:"]})
+# (X's Gym turns its floor in three rings, each with a trainer's button; walked here on X's grid as it lies)
+SNOWBELLE = town(
+    222, {1: [_say("Gym guide", "What's new, little blue? Hate to disappoint, but the Gym Leader's out right now...",
+                   "He said he was off to the Winding Woods, if you feel like searching.", condition=["not:xy_wulfric_met"])],
+          4: _say("Abomasnow", "Abomasnow: Bhroaroo!"), 5: _say("Abomasnow", "Abomasnow: Whooo whooon!"),
+          6: _say("Veteran", "Wulfric often wanders off toward the Winding Woods... I wonder what he's up to."),
+          7: _say("Veteran", "The best part of battles is all the tactics - brute force, or a careful build-up. So many options!"),
+          8: _say("Veteran", "Hail, traveller. What sights have you seen with your Pokemon?"),
+          9: _say("Veteran", "I've a kid about your age who just set out from Vaniville Town. I hope they're having fun."),
+          10: _say("Veteran", "Thanks to the cold air from the Gym, no one in town needs air conditioning!"),
+          11: _say("Veteran", "Lysandre... if he'd said he wanted to save everyone in Kalos, surely people would have helped."),
+          12: _say("Veteran", "However many of us there are, people and Pokemon will be fine in this world!"),
+          },
+    {15: ["SNOWBELLE CITY", "The city of everlasting winter."],
+     13: ["ADVANCED TIPS", "Eevee has great potential. Try places, times of day and Evolution stones!"]},
+    {223: ("gate", "gate_west"), 224: ("gate", "gate_east"), 226: ("gym", "gym"), 225: ("center", "center"),
+     227: ("house", "boutique"), 228: ("house", "house_tutor"), 229: ("house", "house_trade"), 230: ("house", "house_matblock"),
+     231: ("house", "house_piano"), 232: ("house", "house_bulkup"), 282: ("gate", None, "KALOS_ROUTE_20")},
+    rooms={
+        "gym": SNOWBELLE_GYM,
+        "gate_west": room(223, {1: _say("Clerk", "Head down Route 21 to reach Victory Road."),
+                                0: _say("Rising Star", "All you have to worry about is what your Pokemon can do."),
+                                2: _say("Veteran", "My Pokemon's nickname is Sepultura!")}, {}),
+        "gate_east": _door_tiles(room(224, {3: _say("Clerk", "Welcome to Snowbelle City."),
+                                            0: _say("Rising Star", "Kids need to play outdoors more! It's not good to stay inside all the time!"),
+                                            1: _say("Veteran", "My Bergmite was a present from my grandma when I was born!"),
+                                            2: _say("Veteran", "I only ever remember the battles I lose... Every defeat makes you stronger!")}, {}),
+                                 224, 281, ">", "KALOS_ROUTE_19"),
+        "center": room(225, {2: {"text": "Nurse", "action": "HEAL"}, 8: {"text": "Shop", "action": "SHOP"},
+                             9: {"text": "Shop ", "action": "SHOP"},
+                             1: _say("Mr. Bonding", "Mr. Bonding: Hello once more! Bonds keep you going. PP Restoring Power is yours!"),
+                             13: _say("Beauty", "Don't get lost down the Pokemon path! The big tree marks the way!"),
+                             0: _say("Punk", "I'm all about Ice types. Super chill. Then again, I get why some folks like Fire types. Pretty hot."),
+                             11: _say("Woman", "Have you heard of the Gracidea flower? In Sinnoh, people give bouquets of them to say thank you.")}, {}),
+        "boutique": room(227, {8: _say("Clerk", "Welcome! Put together an outfit you love!"),
+                               0: _say("Lady", "I'm buying clothes I can wear to work and on my days off!"),
+                               1: _say("Gentleman", "Just shoes - that's my style! Who needs socks anyway?")}, {}),
+        "house_tutor": room(228, {0: {"text": "Move tutor", "action": "EVENT", "event": {
+                                      "lines": ["I teach the ultimate moves of Fire, Grass and Water to the Pokemon that trust their Trainers most."],
+                                      "tutor": {"choices": ["FRENZY-PLANT", "BLAST-BURN", "HYDRO-CANNON"], "min_friend": 255}}},
+                                  1: _say("Tutor's wife", "My husband can teach ultimate moves - the blazing Fire types, the restless Water types, the Grass types...")}, {}),
+        "house_trade": room(229, {3: _say("Woman", "I'd love a Jigglypuff! I'd trade my Bisharp for one... another time, maybe."),
+                                  0: _say("Gentleman", "When Pokemon get frozen, they can't do anything. But it's hard to freeze one!"),
+                                  1: _say("Twins", "We're well known for using Synchronize!"),
+                                  2: _say("Twins", "We have the same personality!")}, {}),
+        "house_matblock": room(230, {2: _say("Beauty", "Can your Pokemon use Mat Block? Show me one sometime!"),
+                                     0: _say("Waitress", "As long as I'm with Pokemon, I have fun wherever I am."),
+                                     1: _say("Marill", "Hmmmmn.")}, {}),
+        "house_piano": room(231, {2: _say("Ace Trainer", "Standing here reminds me of a cold region far away... Will you listen to my song? ...Thank you."),
+                                  0: _say("Preschooler", "Pokemon don't freeze in harsh sunlight!"),
+                                  1: _say("Litleo", "Gragraaaow!")}, {}),
+        "house_bulkup": room(232, {2: _gift("Veteran", ["You! Try! This!"], "TM064", "xy_tm_bulk_up",
+                                            ["Bulk Up! Bulks up! The body! To raise! Attack! And Defense!"]),
+                                   0: _say("Battle Girl", "Lysandre was my old friend. He wanted to help people in need... until he decided people were the problem."),
+                                   3: _say("Veteran", "I don't have Thick Fat, but it weakens Fire and Ice moves. I told you I don't have it!")}, {}),
+    },
+    scenes=[],
+)
+# (X's 0 is a hiker passing through; its Gracidea needs a Shaymin with you, the Bisharp trade and Mat Block need checks we
+#  don't have: lines only)
+
+# ----------------------------------------------------------------------------------------------------------- Route 20
+# Zone 282 (Winding Woods): south from Snowbelle; X's paths loop back on themselves through 29 warps into the zone itself
+# (_self_pads, each to its own partner), to the Pokemon Village's gate at the far west.
+ROUTE_20 = _self_pads(route(
+    282, {2: _ball("Poke Ball in the red flowers", "PROTEIN", "xy_ball_r20_1", name="a Protein"),
+          3: _ball("Poke Ball in the dead end", "TM119", "xy_ball_r20_2", name="TM53 (Energy Ball)"),
+          4: _ball("Poke Ball up the stairway", "X_ACCURACY", "xy_ball_r20_3", name="an X Accuracy"),
+          5: _ball("Poke Ball in the southern dead end", "MEADOW_PLATE", "xy_ball_r20_4", name="the Meadow Plate"),
+          6: _ball("Poke Ball by the Berry tree", "PARALYZE_HEAL", "xy_ball_r20_5", name="a Paralyze Heal")},
+    {1: ["ROUTE 20", "Winding Woods"], 2: ["ADVANCED TIPS", "You can check your Pokemon's moves right from the PC Box!"],
+     3: ["The surface is covered with moss. Touching it feels good somehow."]},
+    exits={">": ("SNOWBELLE_CITY", [(113, y) for y in range(6, 11)]), "<": ("POKEMON_VILLAGE", [(3, y) for y in range(92, 97)])},
+    trainers={8: ("Poke Fan Corey", 3), 9: ("Poke Fan Roisin", 3), 10: ("Fairy Tale Girl Wynne", 3), 11: ("Twins Nana & Nina", 3),
+              13: ("Hex Maniac Desdemona", 3)}), 282)
+# (X's 0 / 1 Cut trees and 7 a Berry tree: not on Kalos's maps yet)
+
+# ---------------------------------------------------------------------------------------------------- Pokemon Village
+# Zone 318: the hidden village of runaway Pokemon. Wulfric is checking on them when you arrive; the Unknown Dungeon
+# (319, Mewtwo) is for Champions only - post-game.
+WULFRIC_MEET = {"trigger": {"zone": [58, 21, 58, 23]}, "condition": ["not:xy_wulfric_met"], "flag": "xy_wulfric_met",
+                "cast": [{"sheet": "kx_wulfric.png", "from": [56, 22], "to": "player", "stay": True,
+                          "lines": ["Wulfric: You know what this place is? Welcome to the Pokemon Village. It's a secret, y'know?",
+                                    "Wulfric: Most Pokemon here ran away from bad Trainers. It's a shame how many don't care for their Pokemon.",
+                                    "Wulfric: Hmm... your Pokemon sure think highly of you. Hey! You can all come out now - this one's all right!",
+                                    "Wulfric: The name's Wulfric. I'm usually over at the Gym in Snowbelle. You came all this way to find me?",
+                                    "Wulfric: You have seven Badges already. I'll be waiting for you back at the Gym, then.",
+                                    "Wulfric: But spend some time with the Pokemon here before you come by."],
+                          "leave": [62, 22]}]}
+POKEMON_VILLAGE = route(
+    318, {5: [_gift("Meowth", ["Oh! The Pokemon has something in its mouth... Meowth gave you a Chople Berry!"], "CHOPLE_BERRY",
+                    "xy_village_chople", ["Meowth: Mya myaow!"], condition=["xy_wulfric_met"]),
+              _say("Meowth", "Meowth: Mya... (It hides from you.)", condition=["not:xy_wulfric_met"])],
+          2: [_gift("Fletchling", ["Oh! The Pokemon has something in its mouth... Fletchling gave you a Pretty Wing!"], "PRETTY_WING",
+                    "xy_village_wing", ["Fletchling: Chi-chiirp!"], condition=["xy_wulfric_met"]),
+              _say("Fletchling", "Fletchling: Chiirp... (It hides from you.)", condition=["not:xy_wulfric_met"])],
+          0: _say("Furfrou", "Furfrou: Bouaf!"), 1: _say("Furfrou", "Furfrou: Fouaf!"), 4: _say("Meowth", "Meowth: Mya myaow!"),
+          3: _say("Snorlax", "A Snorlax lies deep in slumber. Looks like it's having some good dreams!"),
+          16: _say("Guard", "This is the Unknown Dungeon! Terrifyingly strong Pokemon live in here. Only Champions may enter!"),
+          14: _ball("Poke Ball by the western waterfall", "TM120", "xy_ball_village_1", name="TM29 (Psychic)"),
+          11: _ball("Poke Ball east of the river", "MAX_ETHER", "xy_ball_village_2", name="a Max Ether"),
+          12: _ball("Poke Ball in the yellow flowers", "FULL_RESTORE", "xy_ball_village_3", name="a Full Restore"),
+          13: _ball("Poke Ball atop the waterfall", "PIXIE_PLATE", "xy_ball_village_4", name="the Pixie Plate")},
+    {},
+    exits={">": ("KALOS_ROUTE_20", [(62, y) for y in range(21, 24)])},
+    scenes=[WULFRIC_MEET])
+# (X's 6-10 are Cut trees and 15 Wulfric's stand-in (the scene's); its five signs are shared scripts not read)
+
+MAPS.update({"KALOS_ROUTE_18": ROUTE_18, "TERMINUS_CAVE": TERMINUS_CAVE, "COURIWAY_TOWN": COURIWAY, "KALOS_ROUTE_19": ROUTE_19,
+             "SNOWBELLE_CITY": SNOWBELLE, "KALOS_ROUTE_20": ROUTE_20, "POKEMON_VILLAGE": POKEMON_VILLAGE})

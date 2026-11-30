@@ -164,7 +164,8 @@
   },
   "KALOS_ROUTE_22_PERCENTAGES": {"54": 42, "667": 10, "184": 8, "659": 7, "298": 7, "83": 7, "400": 7, "399": 3, "206": 3, "447": 3, "660": 3},
   "KALOS_ROUTE_21_PERCENTAGES": { "419": 18, "271": 13, "217": 9, "327": 9, "334": 8, "123": 5, "333": 23, "270": 5, "418": 5, "216": 5 },
-  "KALOS_ROUTE_20_PERCENTAGES": { "591": 3, "164": 3, "575": 3, "39": 2, "709": 2, "571": 2, "185": 2, "590": 6, "60": 12, "61": 12, "132": 4, "271": 5, "354": 7, "569": 7, "163": 5, "174": 5, "353": 5, "570": 5, "574": 5, "438": 5 },
+  "KALOS_ROUTE_20_PERCENTAGES": {"591": 25, "164": 20, "575": 20, "39": 15, "709": 15, "571": 5},
+  "KALOS_ROUTE_20_HORDES": {"590+590+590+590+590": 60, "709+709+709+709+709": 35, "709+709+709+185+709": 5},
   "AZURE_BAY_PERCENTAGES": {"72": 28, "557": 22, "79": 13, "441": 12, "688": 11, "686": 5, "458": 5, "102": 3, "131": 1},
   "AZURE_BAY_HORDES": {"278+278+278+278+278": 60, "79+79+79+79+79": 35, "102+102+102+102+102": 5},
   "STORY_PROGRESSION": {
@@ -552,66 +553,17 @@
       "region": "KALOS",
       "battle_type": "forest",
       "wild_pool_percentages": "KALOS_ROUTE_20_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[164, 0, 10, 48, 48], [164, 0, 10, 49, 49], [164, 0, 10, 50, 50], [39, 0, 10, 48, 48], [39, 0, 10, 49, 49], [709, 0, 10, 50, 50], [575, 0, 10, 50, 50], [591, 0, 10, 48, 48], [591, 0, 10, 49, 49], [591, 0, 5, 50, 50], [571, 0, 4, 48, 48], [571, 0, 1, 50, 50]], "red": [[575, 0, 10, 48, 48], [575, 0, 10, 49, 49], [575, 0, 10, 50, 50], [709, 0, 10, 48, 48], [709, 0, 10, 49, 49], [39, 0, 10, 50, 50], [164, 0, 10, 50, 50], [591, 0, 10, 48, 48], [591, 0, 10, 49, 49], [591, 0, 5, 50, 50], [571, 0, 4, 48, 48], [571, 0, 1, 50, 50]]}},
+      "horde_pool_percentages": "KALOS_ROUTE_20_HORDES",
+      "horde_rate": 0.1,
+      "horde_levels": [25, 25],
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "battle_options": {"double": true}, "name": "Twins Nana & Nina",
-          "class": "TWINS",
-          "sprite": "twins.png",
-          "team": [
-            683,
-            685
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Poke Fan Roisin",
-          "class": "POKEFAN",
-          "sprite": "pokefan_f.png",
-          "team": [
-            209,
-            210
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Fairy Tale Girl Wynne",
-          "class": "LASS",
-          "sprite": "lass.png",
-          "team": [
-            707,
-            184
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Poke Fan Corey",
-          "class": "POKEFAN",
-          "sprite": "pokefan_f.png",
-          "team": [
-            702
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Hex Maniac Desdemona",
-          "class": "CHANNELER",
-          "sprite": "channeler.png",
-          "team": [
-            709
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        }
+        {"name": "Poke Fan Corey", "class": "POKEFAN", "sprite": "pokefan_m.png", "team": [702], "levels": [54], "rewards": {"balls": 2}},
+        {"name": "Poke Fan Roisin", "class": "POKEFAN", "sprite": "pokefan_f.png", "team": [209, 210], "levels": [51, 53], "rewards": {"balls": 2}},
+        {"name": "Fairy Tale Girl Wynne", "class": "FAIRY_TALE_GIRL", "sprite": "lass.png", "team": [707, 184], "levels": [52, 52], "rewards": {"balls": 2}},
+        {"name": "Twins Nana & Nina", "double": true, "class": "TWINS", "sprite": "twins.png", "team": [685, 683], "levels": [53, 53], "rewards": {"balls": 2}},
+        {"name": "Hex Maniac Desdemona", "class": "HEX_MANIAC", "sprite": "hex_maniac.png", "team": [709], "levels": [54], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {
@@ -1066,7 +1018,7 @@
       "region": "KALOS",
       "backgrounds": { "main": "snowbelle_city.png", "gym": "snowbelle_gym.png" },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Wulfric", "class": "GYM_LEADER", "sprite": "wulfric.png", "team": [460, 713, 615], "levels": [56, 59, 55], "dialogue": {"intro": ["Wulfric: Brrr-illiant! You made it! The cold has a way of weeding out the weak!", "Come then — let's see if you burn hot enough to melt my Ice-types!"], "player_won": ["Wulfric: Ha! You were burning bright! Take the Iceberg Badge — and head to Victory Road!"], "player_lost": ["Wulfric: Too cold for you! Train harder and return when you're fired up enough!"]}, "rewards": {"balls": 5, "TM046": 1}, "is_boss_battle": true, "badge_reward": "ICEBERG", "movesets": {"460": ["ICE-BEAM", "ICE-SHARD", "ENERGY-BALL"], "713": ["AVALANCHE", "CRUNCH", "CURSE", "GYRO-BALL"], "615": ["ICE-BEAM", "CONFUSE-RAY", "FLASH-CANNON", "HAIL"]}}, "requirements": {"badges": 7, "fail_text": "Wulfric waits inside. Earn the Psychic Badge first."}},
+      "gym": {"trainers": [], "leader": {"name": "Wulfric", "class": "GYM_LEADER", "sprite": "wulfric.png", "team": [460, 615, 713], "levels": [56, 55, 59], "dialogue": {"intro": ["Wulfric: Brrr-illiant! You made it! The cold has a way of weeding out the weak!", "Come then \u2014 let's see if you burn hot enough to melt my Ice-types!"], "player_won": ["Wulfric: Ha! You were burning bright! Take the Iceberg Badge \u2014 and head to Victory Road!"], "player_lost": ["Wulfric: Too cold for you! Train harder and return when you're fired up enough!"]}, "rewards": {"balls": 5, "TM135": 1}, "is_boss_battle": true, "badge_reward": "ICEBERG", "movesets": {"460": ["ICE-BEAM", "ICE-SHARD", "ENERGY-BALL"], "615": ["ICE-BEAM", "CONFUSE-RAY", "FLASH-CANNON", "HAIL"], "713": ["AVALANCHE", "CRUNCH", "CURSE", "GYRO-BALL"]}}, "requirements": {"badges": 7, "fail_text": "The Gym Leader's out - off to the Winding Woods, they say.", "flags": ["xy_wulfric_met"]}},
       "travel_options": [
         { "text": "Route 19 (to Couriway)", "target_area": "KALOS_ROUTE_19" },
         { "text": "Route 20 / Pokémon Village", "target_area": "POKEMON_VILLAGE", "condition": "beat_kalos_champion" },
@@ -1300,6 +1252,10 @@
       "region": "KALOS",
       "battle_type": "grass",
       "wild_pool_percentages": "KALOS_POKEMON_VILLAGE_PERCENTAGES",
+      "wild_tables": {"ALL": {"yellow": [[575, 0, 10, 48, 48], [575, 0, 10, 49, 49], [575, 0, 10, 50, 50], [132, 0, 10, 48, 48], [132, 0, 10, 49, 49], [39, 0, 10, 50, 50], [164, 0, 10, 50, 50], [591, 0, 10, 49, 49], [591, 0, 10, 50, 50], [571, 0, 5, 48, 48], [571, 0, 4, 49, 49], [571, 0, 1, 50, 50]], "purple": [[164, 0, 10, 48, 48], [164, 0, 10, 49, 49], [164, 0, 10, 50, 50], [39, 0, 10, 48, 48], [39, 0, 10, 49, 49], [132, 0, 10, 50, 50], [575, 0, 10, 50, 50], [591, 0, 10, 49, 49], [591, 0, 10, 50, 50], [571, 0, 5, 48, 48], [571, 0, 4, 49, 49], [571, 0, 1, 50, 50]], "surf": [[271, 0, 50, 48, 48], [61, 0, 30, 48, 48], [271, 0, 15, 49, 49], [61, 0, 4, 50, 50], [271, 0, 1, 50, 50]]}},
+      "horde_pool_percentages": "POKEMON_VILLAGE_HORDES",
+      "horde_rate": 0.1,
+      "horde_levels": [25, 25],
       "min_rounds": 2,
       "route_menu": [{"text": "MEWTWONITE X", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_mewtwonite_x", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the MEWTWONITE X!"], "gift_item": {"MEWTWONITE_X": 1}, "flag": "got_mewtwonite_x"}}, {"text": "MEWTWONITE Y", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_mewtwonite_y", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the MEWTWONITE Y!"], "gift_item": {"MEWTWONITE_Y": 1}, "flag": "got_mewtwonite_y"}}, 
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1318,16 +1274,22 @@
       "region": "KALOS",
       "battle_type": "cave",
       "wild_pool_percentages": "KALOS_TERMINUS_CAVE_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[305, 0, 5.0, 45, 45], [247, 0, 5.0, 45, 45], [305, 0, 5.0, 46, 46], [247, 0, 5.0, 46, 46], [28, 0, 10, 45, 45], [28, 0, 10, 46, 46], [632, 0, 10, 44, 44], [632, 0, 10, 44, 44], [632, 0, 10, 45, 45], [632, 0, 10, 46, 46], [75, 0, 10, 44, 44], [75, 0, 5, 45, 45], [75, 0, 4, 46, 46], [75, 0, 1, 46, 46]], "rock_smash": [[75, 0, 50, 44, 44], [75, 0, 30, 45, 45], [75, 0, 15, 46, 46], [213, 0, 4, 44, 44], [213, 0, 1, 46, 46]]}},
+      "horde_pool_percentages": "TERMINUS_CAVE_HORDES",
+      "horde_rate": 0.1,
+      "horde_levels": [23, 24],
       "min_rounds": 3,
       "trainer_pool": [
-        {
-          "name": "Battle Girl Hailey",
-          "class": "BLACKBELT",
-          "sprite": "battle_girl.png",
-          "is_boss_battle": true,
-          "team": [701, 689],
-          "rewards": { "balls": 5 }
-        }
+        {"name": "Hiker Aaron", "class": "HIKER", "sprite": "hiker.png", "team": [112], "levels": [50], "rewards": {"balls": 2}},
+        {"name": "Hiker Bergin", "class": "HIKER", "sprite": "hiker.png", "team": [525, 208], "levels": [48, 48], "rewards": {"balls": 2}},
+        {"name": "Worker Dimitri", "class": "WORKER", "sprite": "b2_worker.png", "team": [224], "levels": [50], "rewards": {"balls": 2}},
+        {"name": "Worker Narek", "class": "WORKER", "sprite": "b2_worker.png", "team": [75, 75, 76], "levels": [46, 47, 48], "rewards": {"balls": 2}},
+        {"name": "Worker Yusif", "class": "WORKER", "sprite": "b2_worker.png", "team": [476], "levels": [50], "rewards": {"balls": 2}},
+        {"name": "Battle Girl Andrea", "class": "BATTLE_GIRL", "sprite": "battle_girl.png", "team": [538, 534], "levels": [49, 50], "movesets": {"538": ["BODY-SLAM", "BULLDOZE", "STORM-THROW", "ROCK-SLIDE"], "534": ["STONE-EDGE", "HAMMER-ARM", "POISON-JAB", "RETALIATE"]}, "rewards": {"balls": 2}},
+        {"name": "Battle Girl Hailey", "class": "BATTLE_GIRL", "sprite": "battle_girl.png", "team": [308, 701], "levels": [48, 51], "movesets": {"308": ["FORCE-PALM", "ZEN-HEADBUTT"], "701": ["STEEL-WING", "U-TURN", "FLYING-PRESS", "RETALIATE"]}, "rewards": {"balls": 2}},
+        {"name": "Black Belt Ricardo", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [297], "levels": [52], "movesets": {"297": ["FAKE-OUT", "EARTHQUAKE", "SMACK-DOWN", "FORCE-PALM"]}, "rewards": {"balls": 2}},
+        {"name": "Black Belt Gunnar", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [454, 539], "levels": [49, 50], "movesets": {"454": ["SLUDGE-BOMB", "FOCUS-BLAST", "SHADOW-BALL", "DARK-PULSE"], "539": ["RETALIATE", "CLOSE-COMBAT", "COUNTER", "POISON-JAB"]}, "rewards": {"balls": 2}},
+        {"name": "Rangers Fern & Lee", "double": true, "class": "PKMN_RANGER", "sprite": "ranger_m.png", "team": [34, 31], "levels": [51, 51], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1672,16 +1634,17 @@
       "region": "KALOS",
       "battle_type": "cave",
       "wild_pool_percentages": "KALOS_ROUTE_18_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[533, 0, 10, 44, 44], [533, 0, 10, 45, 45], [533, 0, 10, 46, 46], [324, 0, 10, 44, 44], [324, 0, 10, 45, 45], [28, 0, 10, 46, 46], [305, 0, 5.0, 46, 46], [247, 0, 5.0, 46, 46], [632, 0, 10, 44, 44], [75, 0, 10, 45, 45], [75, 0, 5, 46, 46], [631, 0, 4, 45, 45], [631, 0, 1, 46, 46]], "red": [[305, 0, 5.0, 44, 44], [247, 0, 5.0, 44, 44], [305, 0, 5.0, 45, 45], [247, 0, 5.0, 45, 45], [305, 0, 5.0, 46, 46], [247, 0, 5.0, 46, 46], [28, 0, 10, 44, 44], [28, 0, 10, 45, 45], [324, 0, 10, 46, 46], [533, 0, 10, 46, 46], [632, 0, 10, 44, 44], [75, 0, 10, 45, 45], [75, 0, 5, 46, 46], [631, 0, 4, 45, 45], [631, 0, 1, 46, 46]], "rock_smash": [[75, 0, 50, 44, 44], [75, 0, 30, 45, 45], [75, 0, 15, 46, 46], [213, 0, 4, 44, 44], [213, 0, 1, 46, 46]]}},
+      "horde_pool_percentages": "KALOS_ROUTE_18_HORDES",
+      "horde_rate": 0.1,
+      "horde_levels": [23, 24],
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Veteran Pierre",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "is_boss_battle": true,
-          "team": [706, 715],
-          "rewards": { "balls": 5 }
-        }
+        {"name": "Battle Girl Justine", "class": "BATTLE_GIRL", "sprite": "battle_girl.png", "team": [620], "levels": [52], "movesets": {"620": ["AURA-SPHERE", "GRASS-KNOT", "FAKE-OUT", "BOUNCE"]}, "rewards": {"balls": 2}},
+        {"name": "Hiker Orestes", "class": "HIKER", "sprite": "hiker.png", "team": [618], "levels": [50], "rewards": {"balls": 2}},
+        {"name": "Black Belt Yanis", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [539, 675], "levels": [49, 50], "movesets": {"539": ["LOW-SWEEP", "ROCK-SLIDE", "POISON-JAB", "EARTHQUAKE"], "675": ["POWER-UP-PUNCH"]}, "rewards": {"balls": 2}},
+        {"name": "Lass Sara", "class": "LASS", "sprite": "lass.png", "team": [210, 702], "levels": [48, 48], "rewards": {"balls": 2}},
+        {"name": "Youngster Jayden", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [545, 127], "levels": [48, 48], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1706,16 +1669,19 @@
       "region": "KALOS",
       "battle_type": "grass",
       "wild_pool_percentages": "KALOS_ROUTE_19_PERCENTAGES",
+      "wild_tables": {"ALL": {"yellow": [[195, 0, 10, 46, 46], [195, 0, 10, 47, 47], [195, 0, 10, 48, 48], [705, 0, 10, 46, 46], [705, 0, 10, 47, 47], [70, 0, 10, 48, 48], [452, 0, 10, 48, 48], [588, 0, 10, 47, 47], [616, 0, 10, 47, 47], [93, 0, 5, 47, 47], [455, 0, 4, 46, 46], [455, 0, 1, 48, 48]], "purple": [[452, 0, 10, 46, 46], [452, 0, 10, 47, 47], [452, 0, 10, 48, 48], [70, 0, 10, 46, 46], [70, 0, 10, 47, 47], [705, 0, 10, 48, 48], [195, 0, 10, 48, 48], [588, 0, 10, 47, 47], [616, 0, 10, 47, 47], [93, 0, 5, 47, 47], [455, 0, 4, 46, 46], [455, 0, 1, 48, 48]], "rough": [[195, 0, 10, 46, 46], [195, 0, 10, 47, 47], [195, 0, 10, 48, 48], [705, 0, 10, 47, 47], [705, 0, 10, 48, 48], [618, 0, 10, 47, 47], [618, 0, 10, 48, 48], [588, 0, 10, 47, 47], [616, 0, 10, 47, 47], [93, 0, 5, 47, 47], [455, 0, 4, 46, 46], [455, 0, 1, 48, 48]], "surf": [[195, 0, 50, 46, 46], [618, 0, 30, 46, 46], [705, 0, 15, 47, 47], [618, 0, 4, 48, 48], [705, 0, 1, 48, 48]], "grass": [[195, 0, 10, 46, 46], [195, 0, 10, 47, 47], [195, 0, 10, 48, 48], [705, 0, 10, 47, 47], [705, 0, 10, 48, 48], [618, 0, 10, 47, 47], [618, 0, 10, 48, 48], [588, 0, 10, 47, 47], [616, 0, 10, 47, 47], [93, 0, 5, 47, 47], [455, 0, 4, 46, 46], [455, 0, 1, 48, 48]]}},
+      "horde_pool_percentages": "KALOS_ROUTE_19_HORDES",
+      "horde_rate": 0.1,
+      "horde_levels": [24, 25],
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Veteran Ines",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "is_boss_battle": true,
-          "team": [700, 706, 715],
-          "rewards": { "balls": 5 }
-        }
+        {"name": "Fairy Tale Girl Lovelyn", "class": "FAIRY_TALE_GIRL", "sprite": "lass.png", "team": [122, 683, 184], "levels": [49, 49, 49], "rewards": {"balls": 2}},
+        {"name": "Hex Maniac Josette", "class": "HEX_MANIAC", "sprite": "hex_maniac.png", "team": [710, 710], "levels": [50, 50], "rewards": {"balls": 2}},
+        {"name": "Pokemon Ranger Shinobu", "class": "PKMN_RANGER", "sprite": "ranger_m.png", "team": [335, 614], "levels": [51, 51], "rewards": {"balls": 2}},
+        {"name": "Pokemon Ranger Clementine", "class": "PKMN_RANGER", "sprite": "ranger_f.png", "team": [594], "levels": [54], "rewards": {"balls": 2}},
+        {"name": "Pokemon Ranger Ambre", "class": "PKMN_RANGER", "sprite": "ranger_f.png", "team": [587, 326], "levels": [51, 51], "rewards": {"balls": 2}},
+        {"name": "Swimmer Coral", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [618], "levels": [52], "rewards": {"balls": 2}},
+        {"name": "Rangers Ivy & Orrick", "double": true, "class": "PKMN_RANGER", "sprite": "ranger_m.png", "team": [128, 241], "levels": [53, 53], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1724,12 +1690,7 @@
         { "text": "Couriway Town", "action": "EXIT", "target_area": "COURIWAY_TOWN", "condition": "can_exit", "color": "RED" },
         { "text": "Snowbelle City", "action": "EXIT", "target_area": "SNOWBELLE_CITY", "condition": "can_exit", "color": "RED" }
       ],
-      "next_area": "SNOWBELLE_CITY",
-        "on_enter_event": [
-          {"type": "trainer_battle", "trainer": {"name": "{friend_name}", "class": "PKMN_TRAINER", "sprite": "{friend_character}", "team": [301, 706, 658], "levels": [49, 49, 51], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"intro": ["{friend_name}: We came to cheer you on! But first... battle!"], "player_won": ["{friend_name}: You're amazing!"]}, "team_choice": {"650": [301, 706, 658], "653": [301, 706, 652], "656": [301, 706, 655]}}, "condition": ["has_psychic_badge", "not:has_iceberg_badge"], "flag_check": "defeated_shauna_route19"},
-          {"type": "trainer_battle", "trainer": {"name": "Tierno", "class": "PKMN_TRAINER", "sprite": "tierno.png", "team": [663, 407, 342], "levels": [48, 49, 52], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"intro": ["Tierno: My team's grooving! Battle!"], "player_won": ["Tierno: You've got the best rhythm in Kalos!"]}}, "condition": ["has_psychic_badge", "not:has_iceberg_badge"], "flag_check": "defeated_tierno_route19"},
-          {"type": "trainer_battle", "trainer": {"name": "Trevor", "class": "PKMN_TRAINER", "sprite": "trevor.png", "team": [26, 142], "levels": [49, 49], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"intro": ["Trevor: I've been training too! Please, one battle!"], "player_won": ["Trevor: You're incredible."]}}, "condition": ["has_psychic_badge", "not:has_iceberg_badge"], "flag_check": "defeated_trevor_route19"}
-        ]
+      "next_area": "SNOWBELLE_CITY"
     },
     "FLARE_HQ_INNER_CHAMBER": {
       "area_type": "dungeon",
@@ -1827,8 +1788,10 @@
   "KALOS_ROUTE_16_PERCENTAGES": {"710": 30, "271": 16, "590": 15, "419": 14, "708": 8, "707": 7, "70": 5, "451": 5},
   "KALOS_ROUTE_16_HORDES": {"198+198+198+198+198": 60, "590+590+590+590+590": 35, "707+707+707+707+707": 5},
   "KALOS_ROUTE_17_PERCENTAGES": {"225": 40, "459": 30, "215": 29, "460": 1},
-  "KALOS_ROUTE_18_PERCENTAGES": { "703": 3, "706": 3, "714": 3, "715": 3, "28": 4, "74": 7, "75": 16, "213": 2, "247": 5, "305": 5, "324": 4, "533": 5, "631": 3, "632": 19, "271": 8, "419": 5, "532": 5 },
-  "KALOS_ROUTE_19_PERCENTAGES": { "700": 5, "701": 4, "704": 4, "705": 3, "650": 2, "653": 2, "656": 2, "24": 2, "70": 13, "93": 3, "195": 18, "207": 5, "452": 6, "455": 3, "588": 5, "616": 4, "618": 6, "194": 4, "1": 3, "4": 3, "7": 3 },
+  "KALOS_ROUTE_18_PERCENTAGES": {"75": 42, "533": 13, "324": 10, "28": 10, "305": 7, "247": 7, "632": 7, "631": 3, "213": 2},
+  "KALOS_ROUTE_18_HORDES": {"74+74+74+74+74": 60, "632+632+632+632+632": 35, "632+632+632+631+632": 5},
+  "KALOS_ROUTE_19_PERCENTAGES": {"195": 30, "705": 17, "618": 15, "452": 8, "588": 8, "616": 8, "70": 6, "93": 4, "455": 4},
+  "KALOS_ROUTE_19_HORDES": {"70+70+70+70+70": 60, "207+207+207+207+207": 35, "24+24+24+24+24": 5},
   "KALOS_SANTALUNE_FOREST_PERCENTAGES": {"664": 20, "13": 15, "10": 15, "661": 10, "511": 10, "513": 10, "515": 10, "25": 6, "14": 2, "11": 2},
   "KALOS_GLITTERING_CAVE_PERCENTAGES": {"66": 30, "104": 20, "111": 10, "95": 10, "338": 10, "337": 10, "115": 5, "303": 5},
   "KALOS_REFLECTION_CAVE_PERCENTAGES": {"122": 20, "577": 20, "524": 20, "433": 15, "703": 10, "202": 10, "302": 5},
@@ -1838,8 +1801,10 @@
   "KALOS_LOST_HOTEL_PERCENTAGES": {"82": 20, "624": 20, "607": 20, "101": 20, "707": 20},
   "KALOS_FROST_CAVERN_PERCENTAGES": {"61": 33, "419": 17, "221": 10, "712": 10, "614": 10, "124": 10, "93": 9, "615": 1},
   "FROST_CAVERN_HORDES": {"582+582+582+582+582": 60, "613+613+613+613+613": 35, "238+238+238+238+238": 5},
-  "KALOS_POKEMON_VILLAGE_PERCENTAGES": { "150": 5, "670": 20, "706": 30, "711": 25, "715": 20 },
-  "KALOS_TERMINUS_CAVE_PERCENTAGES": { "718": 2, "703": 5, "706": 5, "714": 4, "715": 4, "28": 4, "74": 4, "75": 20, "168": 13, "213": 2, "246": 2, "247": 4, "304": 2, "305": 4, "632": 17, "27": 4, "167": 4 },
+  "KALOS_POKEMON_VILLAGE_PERCENTAGES": {"271": 22, "575": 13, "164": 13, "591": 13, "61": 11, "132": 10, "39": 10, "571": 7},
+  "POKEMON_VILLAGE_HORDES": {"590+590+590+590+590": 60, "60+60+60+60+60": 35, "271+271+271+271+271": 5},
+  "KALOS_TERMINUS_CAVE_PERCENTAGES": {"75": 58, "632": 20, "28": 10, "305": 5, "247": 5, "213": 2},
+  "TERMINUS_CAVE_HORDES": {"632+632+632+632+632": 60, "74+74+74+74+74": 35, "304+304+304+304+304": 2, "246+246+246+246+246": 2},
   "KALOS_VICTORY_ROAD_PERCENTAGES": { "701": 3, "704": 2, "706": 2, "714": 2, "715": 2, "61": 17, "74": 6, "75": 20, "93": 2, "108": 2, "168": 3, "213": 2, "419": 6, "533": 2, "621": 2, "634": 2, "22": 7, "227": 2, "271": 5, "635": 2, "21": 4, "633": 5 },
   "REGION_START": {
     "KALOS": {

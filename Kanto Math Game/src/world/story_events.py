@@ -685,6 +685,33 @@ EVENTS.update({
         "dialogue": {"player_won": ["{rival_name}: You're strong. I never guessed my neighbour would be the one to beat!"],
                      "player_lost": ["{rival_name}: See? My Pokemon have grown too!"]}}},
     "xy_anistar_heal": {"lines": ["{rival_name} healed your Pokemon!"], "heal": True, "flag": "xy_anistar_heal_got"},
+    # (batch 11, 11-30: Couriway's Sycamore (X 328), the three friends on Route 19's bridge (X 321-325))
+    "xy_couriway_sycamore": {"flag": "xy_couriway_sycamore_battled", "battle": {
+        "name": "Professor Sycamore", "class": "PKMN_PROF", "sprite": "scientist.png", "team": [3, 6, 9], "levels": [50, 50, 50],
+        "rewards": {"balls": 4}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Sycamore: The strength you've found is simply marvellous! You truly love and trust your Pokemon!",
+                                    "Sycamore: A treasure of mine is hidden in this town - find it if you like! I have preparations to make..."],
+                     "player_lost": ["Sycamore: Ah ha ha! Even a professor can surprise you now and then!"]}}},
+    "xy_r19_shauna": {"flag": "xy_r19_shauna_battled", "battle": {
+        "name": "Pokemon Trainer Shauna", "class": "PKMN_TRAINER", "sprite": "shauna.png", "team": [301, 706, 658], "levels": [49, 49, 51],
+        "team_choice": {"650": [301, 706, 658], "653": [301, 706, 652], "656": [301, 706, 655]},
+        "movesets": {"301": ["CHARM", "PLAY-ROUGH", "FEINT-ATTACK", "RETURN"], "706": ["DRAGON-PULSE", "SLUDGE-WAVE", "BODY-SLAM", "EARTHQUAKE"],
+                     "658": ["WATER-SHURIKEN", "EXTRASENSORY", "DOUBLE-TEAM"], "652": ["BRICK-BREAK", "SEED-BOMB", "SPIKY-SHIELD"],
+                     "655": ["PSYCHIC", "MYSTICAL-FIRE", "CALM-MIND"]},
+        "rewards": {"balls": 3}, "dialogue": {"player_won": ["Shauna: You're amazing, {player_name}! Just like always!"],
+                                              "player_lost": ["Shauna: We did it, partner!"]}}},
+    "xy_r19_tierno": {"flag": "xy_r19_tierno_battled", "battle": {
+        "name": "Pokemon Trainer Tierno", "class": "PKMN_TRAINER", "sprite": "tierno.png", "team": [663, 407, 342], "levels": [48, 49, 52],
+        "movesets": {"663": ["SWORDS-DANCE", "ACROBATICS", "QUICK-ATTACK"], "407": ["PETAL-DANCE"], "342": ["SWORDS-DANCE", "CRABHAMMER", "NIGHT-SLASH"]},
+        "rewards": {"balls": 3}, "dialogue": {"player_won": ["Tierno: That was the best dance battle ever!"],
+                                              "player_lost": ["Tierno: My dance team's in perfect step!"]}}},
+    "xy_r19_trevor": {"flag": "xy_r19_trevor_battled", "battle": {
+        "name": "Pokemon Trainer Trevor", "class": "PKMN_TRAINER", "sprite": "trevor.png", "team": [26, 142, 671], "levels": [49, 49, 51],
+        "movesets": {"26": ["THUNDERBOLT", "QUICK-ATTACK", "NUZZLE", "SLAM"], "142": ["CRUNCH", "ANCIENT-POWER", "SKY-DROP", "SUPERSONIC"],
+                     "671": ["MOONBLAST", "ENERGY-BALL", "CONFIDE", "MISTY-TERRAIN"]},
+        "rewards": {"balls": 3}, "dialogue": {"player_won": ["Trevor: There's still so much I don't know..."],
+                                              "player_lost": ["Trevor: To put it another way... I won!"]}}},
+    "xy_waterfall": {"lines": ["{player_name} received HM05 (Waterfall)!"], "gift_item": {"HM_WATERFALL": 1}, "flag": "xy_waterfall_got"},
 })
 
 # Route buttons that already have their own handler in PlayState.
