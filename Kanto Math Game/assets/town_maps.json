@@ -2205221,6 +2205221,7 @@
     "s": 3
    }
   },
+  "split": true,
   "landings": [
    [
     54,
@@ -2205826,6 +2205827,7 @@
     ]
    }
   ],
+  "split": true,
   "landings": [
    [
     76,
@@ -2207142,7 +2207144,97 @@
        }
       ]
      }
-    ]
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        66,
+        0,
+        10,
+        15,
+        15
+       ],
+       [
+        66,
+        0,
+        10,
+        16,
+        16
+       ],
+       [
+        66,
+        0,
+        10,
+        17,
+        17
+       ],
+       [
+        111,
+        0,
+        10,
+        17,
+        17
+       ],
+       [
+        95,
+        0,
+        10,
+        17,
+        17
+       ],
+       [
+        104,
+        0,
+        10,
+        15,
+        15
+       ],
+       [
+        104,
+        0,
+        10,
+        16,
+        16
+       ],
+       [
+        338,
+        0,
+        10,
+        17,
+        17
+       ],
+       [
+        337,
+        0,
+        10,
+        17,
+        17
+       ],
+       [
+        115,
+        0,
+        5,
+        17,
+        17
+       ],
+       [
+        303,
+        0,
+        4,
+        15,
+        15
+       ],
+       [
+        303,
+        0,
+        1,
+        16,
+        16
+       ]
+      ]
+     }
+    }
    }
   },
   "inside": {
@@ -2207153,7 +2207245,7 @@
   "art": [
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2207235,6 +2207327,7 @@
    "ccccccccccccooooooooooooooooooooooooooooooooooooooovvvvvvv..cccccccccccccccccccccccccccc"
   ],
   "exits": {
+   "^": "KALOS_ROUTE_10",
    "v": "KALOS_ROUTE_8"
   },
   "buildings": {
@@ -2208211,6 +2208304,18 @@
    "79,69": "gym"
   },
   "edge_to": {
+   "32,2": [
+    40,
+    101
+   ],
+   "33,2": [
+    41,
+    101
+   ],
+   "34,2": [
+    42,
+    101
+   ],
    "51,81": [
     41,
     0
@@ -2298907,5 +2299012,3498 @@
    ]
   ],
   "split": true
+ },
+ "KALOS_ROUTE_10": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc^^^^cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc....cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc....cccccccccccccccccccccccccccccccccccc",
+   "cccc\"\"\"\"\"\"\"...........cccccccccccccccccccccccccccccc",
+   "ccccccc\"\"\"ccc...ccc..ccccccccccccccccccccccccccccccc",
+   "cccc\"\"\"\"\"\"\"...........cccccccccccccccccccccccccccccc",
+   "cccc\"\"\"\"\"\"\"\"..........cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"...........cccccccccccccccccccccccccccccc",
+   "cc\"\"ccc\"\"\"ccc...ccc...cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"....X....cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\".....\"\"\".......ccccccccccccccccccccccccccccccc",
+   "cc\"\"\".......\"\"......\"\"cccccccccccccccccccccccccccccc",
+   "cc\"\"ccc..Xccc\"\"\"ccc\"\"\"cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"ccc...ccc\"\"\"ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\"..............\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\"cN..............\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\".c..............\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"ccc\"\"\"ccc\"\"\"ccc...ccc\"\"ccccccccccccccccccccccccc",
+   "ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"X...\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "ccc\"\"\"\".N\"c\"\"\"\"\"\"\"....\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"ccc.\"\"ccc\"\"\"ccc...ccc\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\"\".\"cc\"\"\"\"\"\"\"\"...\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\"\".c....\"\"\"\"\"\"...\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"..c...\"\"\"\"\".....\"\"ccccccccccccccccccccccccccc",
+   "cc\"\"ccc.X.ccc\"\"\"ccc...cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\".....\"\"\"\".......\"cccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\".....\"\"\"\"\"...N..\"cccccccccccccccccccccccccccc",
+   "cc\"\"\"\"c.....\"\"\"\"\"\"......cccccccccccccccccccccccccccc",
+   "cc\"\"ccc\"..ccc\"\".ccc...cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"...............\"\"ccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"..............\"\"\"ccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"............\"\"\"\"ccccccccccccccccccccccccccc",
+   "cc\"\"ccc\"\"\"ccc...ccc.\"\"cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"ccc\"\"\"ccc\"..ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"....\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccccccccccccccc",
+   "ccN\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\".ccccccccccccccccccccccccc",
+   "cc.\"ccc\"..ccc...ccc\"\"\"ccc\".ccccccccccccccccccccccccc",
+   "cc.\"\"\"\"..............\"\"\"\"\".ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"...............\"\"...ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\".............\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc.\"ccc...ccc...ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "cc........\"\"\"...\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc..ccc...ccc\"\"\"ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "ccc.......\"\"\"\"\"\"\"\"c\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc.......\"\"\"\"\"\"\"\"\"cc\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc.ccc...ccc\"\"\"ccc\"\"cccc\"\"ccccccccccccccccccccccccc",
+   "ccc.ccc...ccc\"\"\"ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "ccc.......................\"ccccccccccccccccccccccccc",
+   "ccc........................ccccccccccccccccccccccccc",
+   "ccc........................ccccccccccccccccccccccccc",
+   "ccc.ccc...ccc...ccc...ccc..ccccccccccccccccccccccccc",
+   "ccc.ccc...ccc...cccc..ccc..ccccccccccccccccccccccccc",
+   "ccc.................c......ccccccccccccccccccccccccc",
+   "ccc...........N.....c......ccccccccc..c...........cc",
+   "ccc..................c.....cccccccc...............cc",
+   "cc..ccc...ccc...ccc...ccc\".ccccc\"\"...c.....ccccccccc",
+   "cc..ccc...ccc...ccc...ccc\"\"ccccc\"c......c...cccccccc",
+   "cc\"...................\"\"\"\"\"ccccc\"\"........c.cccccccc",
+   "cc\"\"..................\"\"\"\".ccccc\"\"c...c....ccccccccc",
+   "cc\"\"\"\"................\"\"\"\"Nccccccc\".........cccccccc",
+   "cccccccccccc.....ccccccccccccccccc\"cc\"\"\"\"...cccccccc",
+   "ccccccccccccc...cccccccccccccccccc\"\"\"\"\"\"\"\"..cccccccc",
+   "ccccccccccccc...cccccccccccccccccc\"\"\"\"\"\"\"\"..cccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccc\"\"..cccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccc\"\"..cccccccc",
+   "ccccccccccccc........\"\"\"\"\"\"\"....cccccccccc..cccccccc",
+   "ccccccccccccc.......\"\"\"\"\"\"\"\"\"...cccccccccc..cccccccc",
+   "ccccccccccccc....cc.\"\"\"\"\"\"\"\"\".....\"\"\"\"............cc",
+   "ccccccccccccc.....................\"\"\"\"............cc",
+   "ccccccccccccc......................\"\"\"\"...cccccc..cc",
+   "ccccccccccccc..X................X...\"\"\"...cccccc..cc",
+   "ccccccccccccc........................\"\"\"\"\"cccccc..cc",
+   "ccccccccccccc.........................\"\"\"\"cccccc..cc",
+   "ccccccccccccccc........................\"\"\".ccccccccc",
+   "ccccccccccccccc.........................\"\".ccccccccc",
+   "ccccccccccccccccccccccccccccccccc..........ccccccccc",
+   "ccccccccccccccccccccccccccccccccc.............cccccc",
+   "ccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccc.........c.cccccc",
+   "ccccccccccccccccccccccccccccccccccc.c.c.......cccccc",
+   "ccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccc..c........cccccc",
+   "ccccccccccccccccccccccccccccccccccc.c.........cccccc",
+   "ccccccccccccccccccccccccccccccccccc.........c.cccccc",
+   "cccccccccccccccccccccccccccccccccccccc........cccccc",
+   "ccccccccccccccccccccccccccccccccccccc.........cccccc",
+   "cccccccccccccccccccccccccccccccccccccc.......ccccccc",
+   "cccccccccccccccccccccccccccccccccccccc........cccccc",
+   "cccccccccccccccccccccccccccccccccccccc..vvv..ccccccc"
+  ],
+  "exits": {
+   "v": "CYLLAGE_CITY",
+   "^": "GEOSENGE_TOWN"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K268.png",
+    "at": [
+     22,
+     18
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Woman by the stones",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Nobody knows who lined these stones up, or why. You can almost feel them humming."
+     ]
+    },
+    "_look": "sheet:kx_woman.png"
+   },
+   {
+    "text": "Poke Ball past the boulders",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r10_3",
+    "event": {
+     "lines": [
+      "You found TM73 (Thunder Wave)!"
+     ],
+     "gift_item": {
+      "TM082": 1
+     },
+     "flag": "xy_ball_r10_3"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Schoolboy",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "People and Pokemon long ago must have been amazing to raise stones like these."
+     ]
+    },
+    "_look": "sheet:kx_schoolboy.png"
+   },
+   {
+    "text": "Poke Ball in the middle field",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r10_2",
+    "event": {
+     "lines": [
+      "You found a Thunder Stone!"
+     ],
+     "gift_item": {
+      "THUNDER_STONE": 1
+     },
+     "flag": "xy_ball_r10_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "There are more and more of these big stones the closer you get to Geosenge Town!"
+     ]
+    },
+    "_look": "sheet:kx_backpacker.png"
+   },
+   {
+    "text": "Poke Ball in the southern field",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r10_1",
+    "event": {
+     "lines": [
+      "You found the Mind Plate!"
+     ],
+     "gift_item": {
+      "MIND_PLATE": 1
+     },
+     "flag": "xy_ball_r10_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {
+   "40,101": [
+    32,
+    2
+   ],
+   "41,101": [
+    33,
+    2
+   ],
+   "42,101": [
+    34,
+    2
+   ]
+  },
+  "wild_patches": {
+   "yellow": [
+    [
+     32,
+     66
+    ],
+    [
+     33,
+     66
+    ],
+    [
+     32,
+     67
+    ],
+    [
+     32,
+     68
+    ],
+    [
+     33,
+     68
+    ],
+    [
+     32,
+     69
+    ],
+    [
+     33,
+     69
+    ],
+    [
+     34,
+     70
+    ],
+    [
+     34,
+     71
+    ],
+    [
+     37,
+     71
+    ],
+    [
+     38,
+     71
+    ],
+    [
+     39,
+     71
+    ],
+    [
+     40,
+     71
+    ],
+    [
+     34,
+     72
+    ],
+    [
+     35,
+     72
+    ],
+    [
+     36,
+     72
+    ],
+    [
+     37,
+     72
+    ],
+    [
+     38,
+     72
+    ],
+    [
+     39,
+     72
+    ],
+    [
+     40,
+     72
+    ],
+    [
+     41,
+     72
+    ],
+    [
+     34,
+     73
+    ],
+    [
+     35,
+     73
+    ],
+    [
+     36,
+     73
+    ],
+    [
+     37,
+     73
+    ],
+    [
+     38,
+     73
+    ],
+    [
+     39,
+     73
+    ],
+    [
+     40,
+     73
+    ],
+    [
+     41,
+     73
+    ],
+    [
+     40,
+     74
+    ],
+    [
+     41,
+     74
+    ],
+    [
+     40,
+     75
+    ],
+    [
+     41,
+     75
+    ],
+    [
+     21,
+     76
+    ],
+    [
+     22,
+     76
+    ],
+    [
+     23,
+     76
+    ],
+    [
+     24,
+     76
+    ],
+    [
+     25,
+     76
+    ],
+    [
+     26,
+     76
+    ],
+    [
+     27,
+     76
+    ],
+    [
+     20,
+     77
+    ],
+    [
+     21,
+     77
+    ],
+    [
+     22,
+     77
+    ],
+    [
+     23,
+     77
+    ],
+    [
+     24,
+     77
+    ],
+    [
+     25,
+     77
+    ],
+    [
+     26,
+     77
+    ],
+    [
+     27,
+     77
+    ],
+    [
+     28,
+     77
+    ],
+    [
+     20,
+     78
+    ],
+    [
+     21,
+     78
+    ],
+    [
+     22,
+     78
+    ],
+    [
+     23,
+     78
+    ],
+    [
+     24,
+     78
+    ],
+    [
+     25,
+     78
+    ],
+    [
+     26,
+     78
+    ],
+    [
+     27,
+     78
+    ],
+    [
+     28,
+     78
+    ],
+    [
+     34,
+     78
+    ],
+    [
+     35,
+     78
+    ],
+    [
+     36,
+     78
+    ],
+    [
+     37,
+     78
+    ],
+    [
+     34,
+     79
+    ],
+    [
+     35,
+     79
+    ],
+    [
+     36,
+     79
+    ],
+    [
+     37,
+     79
+    ],
+    [
+     35,
+     80
+    ],
+    [
+     36,
+     80
+    ],
+    [
+     37,
+     80
+    ],
+    [
+     38,
+     80
+    ],
+    [
+     36,
+     81
+    ],
+    [
+     37,
+     81
+    ],
+    [
+     38,
+     81
+    ],
+    [
+     37,
+     82
+    ],
+    [
+     38,
+     82
+    ],
+    [
+     39,
+     82
+    ],
+    [
+     40,
+     82
+    ],
+    [
+     41,
+     82
+    ],
+    [
+     38,
+     83
+    ],
+    [
+     39,
+     83
+    ],
+    [
+     40,
+     83
+    ],
+    [
+     41,
+     83
+    ],
+    [
+     39,
+     84
+    ],
+    [
+     40,
+     84
+    ],
+    [
+     41,
+     84
+    ],
+    [
+     40,
+     85
+    ],
+    [
+     41,
+     85
+    ]
+   ]
+  },
+  "trainer_spots": [
+   "Tourist Tomoko",
+   "Team Flare Grunt (menhirs)",
+   "Team Flare Grunt (stones)",
+   "Psychic Sayid",
+   "Tourist Fumiko",
+   "Psychic Robert"
+  ],
+  "moves": {
+   "8,29": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "32,81": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "9,13": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "18,22": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "15,81": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "17,10": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   }
+  }
+ },
+ "GEOSENGE_TOWN": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c.....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc.....cccccccccccc.c..c....c..c.ccccccccccccccccc",
+   "cccccccccc.....cccccccc.c................c.cccccccccccccc",
+   "ccccccccccc.....cccc.c......................c.ccccccccccc",
+   "cccccccccccc....ccc............................cccccccccc",
+   "ccccccccccccc.....................................ccccccc",
+   "cccccccccccccc....................................c.ccccc",
+   "ccccccccccccc...........ccccc........................cccc",
+   "cccccccccccccc..........ccccccccccccccc.............ccccc",
+   "cccccccccccc............ccccc..........cc.............ccc",
+   "cccccccccccc...........ccGDGc............cc...........ccc",
+   "cccccccccccc.........cc....................cc.........ccc",
+   "ccccccccccc.........c........................c.........cc",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "cccccccccc......cccc..........................cccc......c",
+   "cccccccccc......cccc..........................cccc......c",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "cccccccccc.........c...........ccc............c.........c",
+   "cccccccccc.........c...........ccc............c.........c",
+   "ccccccccccc........c...........ccc............c........cc",
+   "cccccccccc.........c..........................c.........c",
+   "cccccccccc.........c..........................c.........c",
+   "ccccccccccc........c.........ccc..ccc.........c........cc",
+   "cccccccccc.........c.........ccc..ccc.........c.........c",
+   "cccccccccc......cccc.........ccc..ccc.........cccc......c",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "cccccccccc......cccc...............c..........cccc......c",
+   "cccccccccc......cccc..........................cccc......c",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "cccccccccc.........c..........................c.........c",
+   "cccccccccc.........c..........................c.........c",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "ccccccccccccc..cc...c........................c...cc..cccc",
+   "cccccccccccc........c........................c........ccc",
+   "ccccccccccc..........ccc.............cccccccc.Nc.......cc",
+   "cccccccccc..............ccccc..........................cc",
+   "cccccccccc..........N..................................DB",
+   "ccccccccccc............................................cc",
+   "cccccccccc.............................................cc",
+   "cccccccccc.............................................cc",
+   "ccccccccccc............................................cc",
+   "cccccccccc....ccccc....c.c..............................c",
+   "cccccccccc....ccccc.............N.......................c",
+   "ccccccccccc...ccccc..N.c.c.............................cc",
+   "cccccccccc....cFDFc.....................................c",
+   "cccccccccc...........................cccccccccccccccccccc",
+   "ccccccccccc..........................cN................cc",
+   "cccccccccc...........................c..................c",
+   "cccccccccc...........................c..........c.......c",
+   "ccccccccccc..........................ccccccc...........cc",
+   "cccccccccc............ccccccc........ccccccc............c",
+   "cccccccccc..ccccccccc.ccccccc........ccccccc.......c....c",
+   "ccccccccccc.c.......c.ccccccc........ccccccc...........cc",
+   "cccccccccc..c.......c.ccccccc........ccccccc............c",
+   "cccccccccc..c.......ccccCDCcc........ccEDEccccccccccc...c",
+   "ccccccccccc.c..........................................cc",
+   "cccccccccc..c...........................................c",
+   "cccccccccccNccccccccc..................................cc",
+   "ccccccccccccc........................................cccc",
+   "ccccccccccccc..c..c..c..c..c..ADAccc..c..c..c..c..c..cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "cccccccccccccccccccccccccc\"\"\"ccc...ccc..ccccccccccccccccc",
+   "ccccccccccccccccccccccc\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "ccccccccccccccccccccccc\"\"\"\"\"\"\"\"..........cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"ccc\"\"\"ccc...ccc...cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\".........cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\".....\"\"\".......ccccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\".......\"\"......\"\"cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"ccc...ccc\"\"\"ccc\"\"\"cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccc",
+   "ccccccccccccccccccccc\"\"ccc...ccc\"\"\"ccc\"\"\"ccc\"\"ccccccccccc",
+   "cccccccccccccccccccccc\"\"\"..............\"\"\"\"\"\"\"ccccccccccc",
+   "cccccccccccccccccccccc\"\"\"c...............\"\"\"\"\"ccccccccccc",
+   "cccccccccccccccccccccc\"\"\".c..............\"\"\"\"\"ccccccccccc",
+   "cccccccccccccccccccccc\"ccc\"\"\"ccc\"\"\"cc....ccc\"\"ccccccccccc"
+  ],
+  "exits": {
+   "A": "KALOS_ROUTE_10",
+   "B": "KALOS_ROUTE_11"
+  },
+  "buildings": {
+   "A": "gate",
+   "B": "gate",
+   "C": "center",
+   "E": "house",
+   "F": "house",
+   "G": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K21.png",
+    "at": [
+     3,
+     18
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Geosenge's stones are older than anyone can remember. People come from all over Kalos to see them."
+     ]
+    },
+    "_look": "sheet:kx_backpacker.png"
+   },
+   {
+    "text": "Man",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Shalour City is past Route 11 and Reflection Cave. Its tower is famous!"
+     ]
+    }
+   },
+   {
+    "text": "Team Flare Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Team Flare Grunt: These stones... so this is the place! I'd better hurry!"
+     ]
+    },
+    "condition": [
+     "not:xy_korrina_geosenge"
+    ],
+    "_look": "sheet:kx_flare_m.png"
+   },
+   {
+    "text": "Woman",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "They say the stones once held some terrible power. I'd rather not find out."
+     ]
+    },
+    "_look": "sheet:kx_woman.png"
+   },
+   {
+    "text": "Poke Ball behind the hotel",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_geosenge_1",
+    "event": {
+     "lines": [
+      "You found a Timer Ball!"
+     ],
+     "gift_item": {
+      "TIMER_BALL": 1
+     },
+     "flag": "xy_ball_geosenge_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the southwest corner",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_geosenge_2",
+    "event": {
+     "lines": [
+      "You found Soft Sand!"
+     ],
+     "gift_item": {
+      "SOFT_SAND": 1
+     },
+     "flag": "xy_ball_geosenge_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccccccccccccc.cc",
+     "cccccccccccccNcc.cc",
+     "ccccccccccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc.c...ccccc...cccc",
+     "c..N....ccc.......c",
+     "c.......cNc.....ccc",
+     "cc...............cc",
+     "cc..............ccc",
+     "cc.............N.cc",
+     "cc...............cc",
+     "ccccc.ccvvvcc.c.ccc",
+     "c.....ccccccc.....c",
+     "cc...ccccccccc...cc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,76"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K24.png",
+      "at": [
+       11,
+       12
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Backpacker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The big stones hardly weather at all. People here say they stand for forever."
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     },
+     {
+      "text": "Monsieur",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
+       ]
+      },
+      "_look": "sheet:kx_stylist.png"
+     }
+    ]
+   },
+   "hotel": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccc..cccccccccccccccccccc",
+     "c^^^c...ccccccccccccccccccc",
+     "c...c...ccccccccccccccccccc",
+     "c.......ccccccccccccccccccc",
+     "c........................cc",
+     "c............N............c",
+     "c.........................c",
+     "c...N.....................c",
+     "c.........................c",
+     "c.c.......................c",
+     "cc.c......................c",
+     "c.c.......................c",
+     "c.....c..cccvvvccc...c...cc",
+     "c....c.c.ccccccccc...c...cc",
+     "cc....c..ccccccccc...c...cc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:40,76",
+     "^": "ROOM:hotel_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K25.png",
+      "at": [
+       3,
+       7
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Hotel owner",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome to Hotel Marine Snow, in Geosenge - the town of stones!"
+       ]
+      },
+      "_look": "sheet:kx_pokefan_m.png"
+     },
+     {
+      "text": "Backpacker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I came all this way just to see the stones. Worth it!"
+       ]
+      },
+      "_look": "sheet:kx_backpacker.png"
+     }
+    ]
+   },
+   "hotel_2f": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "c......ccccccccccccccccccc",
+     "c.......cccccccccccccccccc",
+     "c.......cccccccccccccccccc",
+     "c...c....................c",
+     "cvvvc....................c",
+     "ccccc....................c",
+     "ccccc...ccccc...ccc...cccc",
+     "ccccc...ccccc...ccc...cccc",
+     "c........c.......c.......c",
+     "c........c.......c.......c",
+     "c........c.......c.......c",
+     "cccc.....c.......c....N..c",
+     "cccc.....cccc....c....cccc",
+     "cc.......cccc....c....cccc",
+     "cccc.....cc....ccccc....cc",
+     "cccc.....ccccccccccccccccc",
+     "cc....c.cccccccccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hotel"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K26.png",
+      "at": [
+       3,
+       7
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Mr. Bonding",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Mr. Bonding: Hello again! Every journey makes the bond stronger. Speed Power is yours!"
+       ]
+      },
+      "_look": "sheet:kx_mr_bonding.png"
+     }
+    ]
+   },
+   "house_stone": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccc.c.....ccc",
+     "cccc.c..c...cc",
+     "c....c.ccc..cc",
+     "cccc.c.ccc..cc",
+     "cccc.c.cccN..c",
+     "c..N.c..c....c",
+     "c............c",
+     "c............c",
+     "c............c",
+     "ccccc...cccccc",
+     "cccccvvvcccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:16,66"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K27.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Researcher",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The town's history goes back to ancient times. Nobody knows all of it."
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png"
+     },
+     {
+      "text": "Scientist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Pokemon holding an Everstone won't evolve. I've plenty - have one!"
+       ],
+       "gift_item": {
+        "EVERSTONE": 1
+       },
+       "flag": "xy_everstone",
+       "done": [
+        "Stones and Pokemon... connected somehow, don't you think?"
+       ]
+      },
+      "_look": "sheet:kx_scientist_m.png"
+     }
+    ]
+   },
+   "house_old": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccc.c....Nccc",
+     "cccc.c..c...cc",
+     "c....c.ccc..cc",
+     "cccc.c.ccc..cc",
+     "cccc.c.ccc...c",
+     "c....c..c....c",
+     "c............c",
+     "c............c",
+     "c............c",
+     "ccccc...cccccc",
+     "cccccvvvcccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:26,31"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K28.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Old man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Someone wandering for three thousand years, looking for a Pokemon... I've heard tales like that."
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "25,75": "center",
+   "40,75": "hotel",
+   "16,65": "house_stone",
+   "26,30": "house_old"
+  },
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      44,
+      54,
+      56,
+      62
+     ]
+    },
+    "condition": [
+     "not:xy_korrina_geosenge"
+    ],
+    "flag": "xy_korrina_geosenge",
+    "cast": [
+     {
+      "sheet": "kx_korrina.png",
+      "from": [
+       46,
+       58
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Korrina: Hey! Wait up! You're the Trainer who's been collecting Badges, right?",
+       "Korrina: Then let's see what you've got - me and my two Lucario, right here!"
+      ],
+      "then": "event:xy_korrina_geosenge"
+     }
+    ]
+   }
+  ]
+ },
+ "KALOS_ROUTE_11": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc........c",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc........c",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc........c",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc^cccccccccccccccccccccccccccccc",
+   "ccccc.......(....ccccccccccc.......\"\"ccccccccccccccccccccccc",
+   "ccccc.c.....(....c.\"\"\"ccccc......\"\"\"\"ccccccccccccccccccccccc",
+   "c...........(....c.\"\"\"..c......N.\"\"\".ccccccccccccccccccccccc",
+   "<...........(....cc\"\"...cc.....c.\"\"\".ccccccccccccccccccccccc",
+   "c...........ccccccc\".\"\"\"cc.......\"\"\"\"ccccccccccccccccccccccc",
+   "c............cccccc\".\"\"\"\"c.X....\"\"\"\"\"ccccccccccccccccccccccc",
+   "c............cccccc\"\".\"\"\"c......\"\"\"\".ccccccccccccccccccccccc",
+   "ccccc........cccccc\"\"\".\"\"c......\"\"\"\".ccccccccccccccc...ccccc",
+   "ccccc.........ccccc\"\"\".\"\"c......\"\"\".cccccccccccccccc...ccccc",
+   "ccccc.N.......ccccc\"\"\"...ccc...cc\"\"\"cccccccccccccccc...ccccc",
+   "ccccc............ccccccc........c\"\"\"cccccccccccccccc....cccc",
+   "ccccc.......X....cc.\"\"\"ccccc....c\"\"\"ccccccccccccccc.....cccc",
+   "ccccc...............\"\"\"\"\".c.....c\"\".....................cccc",
+   "ccccc...............\"\"\"\"\"\"c.....c\"....................cccccc",
+   "ccccc...............\"\"\"\"\"\"c.....c.....................cccccc",
+   "ccccc............c.\"\"\"X.\"\"c.....c.cccccccccccccccccccccccccc",
+   "cccccccccccccccccc.\"\"\"..\"\"c.....cNcccccccccccccccccccccccccc",
+   "cccccccccccccccccc.\"\"...........cccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.\"\"...........cccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.\"\"..........ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "GEOSENGE_TOWN",
+   "^": "REFLECTION_CAVE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K269.png",
+    "at": [
+     39,
+     6
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "These crystals glow with their own light. Pretty, huh?"
+     ]
+    },
+    "_look": "sheet:kx_backpacker.png"
+   },
+   {
+    "text": "Hiker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Reflection Cave's walls shine like mirrors. Don't get lost looking at yourself!"
+     ]
+    },
+    "_look": "sheet:kx_gardener.png"
+   },
+   {
+    "text": "Poke Ball at the foot of the stairs",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r11_1",
+    "event": {
+     "lines": [
+      "You found a Hyper Potion!"
+     ],
+     "gift_item": {
+      "HYPER_POTION": 1
+     },
+     "flag": "xy_ball_r11_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Brains & Brawn Frank & Sly",
+   "Psychic Emanuel",
+   "Battle Girl Gerardine"
+  ],
+  "moves": {
+   "22,23": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "12,19": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "27,13": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      26,
+      16,
+      33,
+      20
+     ]
+    },
+    "condition": [
+     "not:xy_holo_clip"
+    ],
+    "flag": "xy_holo_clip",
+    "cast": [],
+    "call": [
+     "(Your Holo Caster chimes: a Holo Clip from Professor Sycamore!)",
+     "Sycamore: Shalour City is just past Reflection Cave! The Mega Evolution guru lives there - do go and see him!"
+    ]
+   }
+  ]
+ },
+ "REFLECTION_CAVE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......cccccccccccccccccccccccccccccccc",
+   "cccccccccccc........cccccccccccccccccccccccccccccccc",
+   "cccccccccccc.N......cccccccccccccccccccccccccccccccc",
+   "cccccccccccc........cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccc.....X..cccccc...............Ncccccccccccccccccc",
+   "ccc.........cccccc....cccccccccccccccccccccccccccccc",
+   "ccc....................ccccccccccccccccccccccccccccc",
+   "ccc....................ccccccccccccccccccccc>ccccccc",
+   "ccc....................ccccccccccccc............cccc",
+   "ccc...cccccc...........cccccccc.cccc.............ccc",
+   "ccc...ccccccccccccc....cccccccc.cccc.............ccc",
+   "ccc...ccccccccccccc....cccccccc.ccccN..cccc...X..ccc",
+   "ccc...ccccccccccccc...............(....cccc......ccc",
+   "ccc...ccccccccccccc...............(....cccc......ccc",
+   "ccc...ccccccccccccc...............(....cccc......ccc",
+   "ccc...ccccccccccccc...............(....cccc........c",
+   "ccc...ccccccccccccc....cccccccccccccccccccc..ccccccc",
+   "ccc...ccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "cc.....cccccccccccc....ccccccccccccccccccc...ccccccc",
+   "c.......ccccccccccc....ccccccccccccccccccc...ccccccc",
+   "c.......ccccccccccc....ccccccccccccccccccc...ccccccc",
+   "c.......ccccccccccc....ccccccccccccccccccc...ccccccc",
+   "cccc<cccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc.....ccccccccc..X..ccc....ccccccc",
+   "ccccccccccccccccccc.X....cccccccc............ccccccc",
+   "ccccccccccccccccccc.......ccccccc............ccccccc",
+   "ccccccccccccccccccc...........ccc..........ccccccccc",
+   "ccccccccccccccccccc........................ccccccccc",
+   "ccccccccccccccccccc...cccccc.......ccc....cccccccccc",
+   "ccccccccccccccccccc...cc...ccccccccccc....Dccccccccc",
+   "ccccccccccccccccccc...c..............c....cccccccccc",
+   "ccccccccccccccccccc...ccc.cccc......cccccccccccccccc",
+   "ccccccccccccccccccc.......c.Ncccccc.cccccccccccccccc",
+   "ccccccccccccccccccc.......c.........cccccccccccccccc",
+   "ccccccccccccccccccc.......c.........cccccccccccccccc",
+   "ccccccccccccccccccccccccc.cc........cccccccccccccccc",
+   "ccccccccccccccccccccccccc..cccccccc.cccccccccccccccc",
+   "ccccccccccccccccccccccccc.........cccccccccccccccccc",
+   "ccccccccccccccccccccccccc.........cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "KALOS_ROUTE_11",
+   ">": "SHALOUR_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K305.png",
+    "at": [
+     6,
+     7
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball up the northern branch",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_refl_1",
+    "event": {
+     "lines": [
+      "You found a Nest Ball!"
+     ],
+     "gift_item": {
+      "NEST_BALL": 1
+     },
+     "flag": "xy_ball_refl_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball along the thin path",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_refl_2",
+    "event": {
+     "lines": [
+      "You found a Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "xy_ball_refl_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Scientist",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Three Pokemon from far-off Unova can change their form... if you have the Reveal Glass."
+     ]
+    },
+    "_look": "sheet:kx_scientist_m.png"
+   },
+   {
+    "text": "Poke Ball on the southern hill",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_refl_3",
+    "event": {
+     "lines": [
+      "You found a Moon Stone!"
+     ],
+     "gift_item": {
+      "MOON_STONE": 1
+     },
+     "flag": "xy_ball_refl_3"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Backpacker Lane",
+   "Hiker Dunstan",
+   "Ace Trainer Monique",
+   "Battle Girl Hedvig"
+  ],
+  "moves": {
+   "9,20": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "20,46": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "46,27": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "35,45": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  },
+  "rooms": {
+   "b1f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc.........ccc.......X.........Ncc",
+     "cccccccccccc.N.cc.c.........................ccccccc",
+     "cccccccccc................................ccccccccc",
+     "cccccccccv................................ccccccccc",
+     "cccccccccc................................ccccccccc",
+     "ccccccccccccccccccc....Xccccccccccccccc...ccccccccc",
+     "cccccccccccc............ccccccccccccccc...ccccccccc",
+     "cccccccccccc............ccccccccccccccc...ccccccccc",
+     "cccccccccccc............ccccccccccccccc...ccccccccc",
+     "ccccccccccccccccc.......ccccccccccc..........X....c",
+     "cccccccccc...........ccccccccccccccc..............c",
+     "ccccccc..............cccccccccccccc.............ccc",
+     "cccccc^..............ccccccccccccccccccc........ccc",
+     "ccccccc..............cccccccccccccccccccccccc...ccc",
+     "ccccccccc............cccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccccc..cccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccccc..ccccccccccccccccccccccc....ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccc....ccc",
+     "ccccccccccccccccccc..cc.........cccccccccccc....ccc",
+     "ccccccccccccccccccc..ccccccc..c.cccccccccccc....ccc",
+     "ccccccccccccccccccc..ccccccc..c.cccccccccccc....ccc",
+     "cccc...cccccccccccc..cc.......c.cccccccccccc....ccc",
+     "ccc..N..cccccccc.....ccN......c.cccccccccccc....ccc",
+     "c....................cccccccc.c.cccccccccccc....ccc",
+     "v....................cccccccccc.cccccccccccc....ccc",
+     "c...............................cccccccccccc....ccc",
+     "ccccc...ccccccc.................cccccccccccc....ccc",
+     "cccc....ccccccc.................ccccccccccccc...ccc",
+     "ccccccccccccccccccc..Xccccccccccccccccccccccc...ccc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc...Xcc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+     "ccccccccccccccccccc................cNc...cccc....cc",
+     "ccccccccccccccccccc.N.....cccccc...c.c...........cc",
+     "ccccccccccccccccccc.......c..........c...........cc",
+     "ccccccccccccccccccccccccccc..ccccccccc..........ccc",
+     "ccccccccccccccccccccccccccc.....X.......ccccccccccc",
+     "ccccccccccccccccccccccccccc.............ccccccccccc",
+     "cccccccccccccccccccccccccccccc..........ccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:42,52",
+     "^": "ROOM:b2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K306.png",
+      "at": [
+       9,
+       10
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball in the northeast corner",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_refl_6",
+      "event": {
+       "lines": [
+        "You found a Hyper Potion!"
+       ],
+       "gift_item": {
+        "HYPER_POTION": 1
+       },
+       "flag": "xy_ball_refl_6"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Poke Ball in the northwest corner",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_refl_7",
+      "event": {
+       "lines": [
+        "You found an Iron!"
+       ],
+       "gift_item": {
+        "IRON": 1
+       },
+       "flag": "xy_ball_refl_7"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Pokemon Breeder",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Check how your Pokemon are doing before you go any deeper."
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     },
+     {
+      "text": "Poke Ball on the middle hill",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_refl_4",
+      "event": {
+       "lines": [
+        "You found a Black Belt!"
+       ],
+       "gift_item": {
+        "BLACK_BELT": 1
+       },
+       "flag": "xy_ball_refl_4"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Poke Ball on the southern hill",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_refl_5",
+      "event": {
+       "lines": [
+        "You found an Escape Rope!"
+       ],
+       "gift_item": {
+        "ESCAPE_ROPE": 1
+       },
+       "flag": "xy_ball_refl_5"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Tierno",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tierno: Hey! It's dark down here, huh? Flash lights the way - take TM70!"
+       ],
+       "gift_item": {
+        "TM291": 1
+       },
+       "flag": "xy_flash",
+       "done": [
+        "Tierno: Flash makes your foe miss more, too. Nice, right?"
+       ]
+      },
+      "_look": "sheet:kx_tierno.png"
+     }
+    ],
+    "trainer_spots": [
+     "Honeymooners Yuu & Ami",
+     "Ace Trainer Emil",
+     "Tourist Haruto",
+     "Tourist Monami",
+     "Psychic Franz",
+     "Black Belt Igor"
+    ],
+    "moves": {
+     "23,6": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     },
+     "48,43": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "32,52": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     },
+     "45,10": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "21,35": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     },
+     "38,1": {
+      "m": "face",
+      "d": "u",
+      "s": 3
+     }
+    },
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        122,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        122,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        577,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        577,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        524,
+        0,
+        10,
+        21,
+        21
+       ],
+       [
+        524,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        703,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        433,
+        0,
+        10,
+        21,
+        21
+       ],
+       [
+        202,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        433,
+        0,
+        5,
+        22,
+        22
+       ],
+       [
+        302,
+        0,
+        4,
+        22,
+        22
+       ],
+       [
+        302,
+        0,
+        1,
+        23,
+        23
+       ]
+      ]
+     }
+    }
+   },
+   "b2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc..........................cc",
+     "ccccccccc...................cccc...cc",
+     "ccccccccc...................c......cc",
+     "ccccccccccccccccccccccccc...c......cc",
+     "ccccccccccccccccccccccccc...c...ccccc",
+     "ccccccccccccccccccccccccc...c.......c",
+     "ccccccccccccccccccccccccc...c.......c",
+     "ccccccccccccccccccccccccc...c.......c",
+     "ccccccccccccccccccccccccc...ccccc...c",
+     "ccccccccccccccccccccccccc...ccccc...c",
+     "ccccccccccccccccccccccccc...cccccN..c",
+     "ccccccccccccccccccccccccc...ccccccccc",
+     "ccccccccccccccccccccccccc..........cc",
+     "ccccccccccccccccccccccccc..........cc",
+     "ccccccccccccccccccccccccc.........ccc",
+     "ccccccccccccccccccccccccc...ccccccccc",
+     "ccccccccccccccccccccccccc...ccccccccc",
+     "ccccccccccccccccccccccccc...ccccccccc",
+     "cc........ccccccccccccccc...ccccccccc",
+     "c..........cccccccccccccc...ccccccccc",
+     "c...........ccccccccccccc...ccccccccc",
+     "c...........ccccccccccccc...ccccccccc",
+     "c...........ccccccccccccc...ccccccccc",
+     "ccccc...ccccccccccccccccc...ccccccccc",
+     "ccccc...cccccc........c........cccccc",
+     "ccccc...ccccc.........c..........cccc",
+     "ccccc...ccccc.........c..........vccc",
+     "ccccc...ccccccc.......c..........cccc",
+     "ccccc.................c........cccccc",
+     "ccccc...............ccccccccccccccccc",
+     "ccccc...............ccccccccccccccccc",
+     "ccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:b1f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K307.png",
+      "at": [
+       24,
+       22
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball over the hill",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_refl_8",
+      "event": {
+       "lines": [
+        "You found the Earth Plate!"
+       ],
+       "gift_item": {
+        "EARTH_PLATE": 1
+       },
+       "flag": "xy_ball_refl_8"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     }
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        122,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        122,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        577,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        577,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        524,
+        0,
+        10,
+        21,
+        21
+       ],
+       [
+        524,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        703,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        433,
+        0,
+        10,
+        21,
+        21
+       ],
+       [
+        202,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        433,
+        0,
+        5,
+        22,
+        22
+       ],
+       [
+        302,
+        0,
+        4,
+        22,
+        22
+       ],
+       [
+        302,
+        0,
+        1,
+        23,
+        23
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "inside": {
+   "42,51": "b1f"
+  }
+ },
+ "SHALOUR_CITY": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccIDIcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc......c.cccc..cNccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccc.................N..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccoo.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccoooco..................cocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccooooooooo.......ooo..oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccooooooooo.......ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccooooooooo.......ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccoooo........ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccoooo........ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccoooo........ooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccoooo.........oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccooooo........oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccooooo........oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccooooo........oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccooooo.........ooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccooooo.........ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccoooo..........ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccooo..............ooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccc.................ooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccc.................ooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc...............Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccADAccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccc.cccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc.............ccccc..ccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc......c...c..cGDGc..ccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc.c......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc.c......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc.c......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc....................cc....ccc.........ccc....ccc........cHDHcccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc....................cc....ccccccccccccccc....ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc....ccccccccccccccc....ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc....ccccccccccccccc....ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc....cccccccccccccccc...cccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc.......................cccccc......ccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc.......................cccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc.......................cccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc.......................cccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...cccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc....cccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc....cccccccccccccccccc...N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc....cccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccCDCccEDEc.c....cc.ccBDBccccFDFc....c.cc...cc......c.ccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc..........................c................cc........ccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc.................cccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.....N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccJDJcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\""
+  ],
+  "exits": {
+   "J": "REFLECTION_CAVE"
+  },
+  "buildings": {
+   "A": "gym",
+   "B": "center",
+   "C": "house",
+   "E": "house",
+   "F": "house",
+   "G": "house",
+   "H": "house",
+   "I": "house",
+   "J": "gate"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K172.png",
+    "at": [
+     4,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball by the tower wall",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_shalour_1",
+    "event": {
+     "lines": [
+      "You found a Max Ether!"
+     ],
+     "gift_item": {
+      "MAX_ETHER": 1
+     },
+     "flag": "xy_ball_shalour_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Trevor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Trevor: Let's compare Pokedexes! ...Hmm, you've seen a lot. I'll catch up - I won't give up!"
+     ]
+    },
+    "condition": [
+     "not:xy_guru_met"
+    ],
+    "_look": "sheet:kx_trevor.png"
+   },
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The beach is the best place to watch the tide come in."
+     ]
+    },
+    "_look": "sheet:kx_backpacker.png"
+   },
+   [
+    {
+     "text": "Hiker",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "An Intriguing Stone? Would you swap it for my Sun Stone? ...Thanks!"
+      ],
+      "gift_item": {
+       "SUN_STONE": 1
+      },
+      "flag": "xy_sun_stone",
+      "done": [
+       "A stone for a stone. Fair's fair!"
+      ]
+     },
+     "condition": [
+      "world:kalos_story:item:INTRIGUING_STONE",
+      "xy_tower_rival_battled"
+     ],
+     "_look": "sheet:kx_gardener.png"
+    },
+    {
+     "text": "Hiker",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "I collect odd stones. Find any, come and see me!"
+      ]
+     },
+     "condition": [
+      "not:world:kalos_story:item:INTRIGUING_STONE",
+      "not:xy_sun_stone"
+     ],
+     "_look": "sheet:kx_gardener.png"
+    },
+    {
+     "text": "Hiker",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "That Intriguing Stone of yours... show it to the guru first, then come back!"
+      ]
+     },
+     "condition": [
+      "world:kalos_story:item:INTRIGUING_STONE",
+      "not:xy_tower_rival_battled"
+     ],
+     "_look": "sheet:kx_gardener.png"
+    },
+    {
+     "text": "Hiker",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "A stone for a stone. Fair's fair!"
+      ]
+     },
+     "condition": [
+      "xy_sun_stone"
+     ],
+     "_look": "sheet:kx_gardener.png"
+    }
+   ],
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The Tower of Mastery holds the secret of Mega Evolution, they say."
+     ]
+    },
+    "_look": "sheet:kx_backpacker.png"
+   }
+  ],
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccccccccccccc.cc",
+     "ccccccccccccN.Nc.cc",
+     "ccccccccccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc.c...ccccc...cccc",
+     "cN......ccc.......c",
+     "c.......cNc.....ccc",
+     "cc...............cc",
+     "cc..............ccc",
+     "cc...............cc",
+     "cc...........N...cc",
+     "ccccc.ccvvvcc.c.ccc",
+     "c.....ccccccc.....c",
+     "cc...ccccccccc...cc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:44,135"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K174.png",
+      "at": [
+       11,
+       12
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Mr. Bonding",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Mr. Bonding: Hello once more! Bonds grow with every step. Critical Power is yours!"
+       ]
+      },
+      "_look": "sheet:kx_mr_bonding.png"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     },
+     {
+      "text": "Backpacker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A shining stone was found here long ago, and the tower was built to guard it."
+       ]
+      },
+      "_look": "sheet:kx_punk_m.png"
+     }
+    ]
+   },
+   "gym": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc....................cccccccccccccccccccccccccccc",
+     "ccccccccccccccc................................ccccccccccccccccc",
+     "cccccccccccccc..................................cccccccccccccccc",
+     "ccccccccccccc......(.......................(.....ccccccccccccccc",
+     "cccccccccccc.......(.......................(......cccccccccccccc",
+     "ccccccccccc........(.......................(.......ccccccccccccc",
+     "cccccccccc..........................................cccccccccccc",
+     "ccccccccc............................................ccccccccccc",
+     "cccccccc.............c...c..ccccccc......ccc..........cccccccccc",
+     "ccccccc...........ccccc....ccccccccc....ccccc..........ccccccccc",
+     "cccccc...........cccccc....ccccccccc....cccccc..........cccccccc",
+     "ccccc...........ccccccc....ccccccccc....ccccccc..........ccccccc",
+     "cccc...........cccccccc....ccccccccc....cccccccc..........cccccc",
+     "ccc...........cccccccc.....ccccccccc.....cccccccc..........ccccc",
+     "cc...........cccccccc.....ccccccccccc.....cccccccc..........cccc",
+     "cc..........cccccccc.....ccccccccccccc.....cccccccc..........ccc",
+     "c.......................ccccccccccccccc.......................cc",
+     "c......................ccccccccccccccccc......................cc",
+     "c.....................ccccccccccccccccccc.....................cc",
+     "c.............N......ccccccccccccccccccccc....................cc",
+     "c___....ccccccccccccccccccccc.....ccccccccccccccccccccc....ccccc",
+     "c.......cccccccccccccccccccc.......cccccccccccccccccccc.......cc",
+     "c.......ccccccccccccccccccc.........ccccccccccccccccccc.......cc",
+     "c.......cccccccccccccccccc.....N.....cccccccccccccccccc.......cc",
+     "c........cccccccccccccccc.............cccccccccccccccc........cc",
+     "c.....................................cccccccccccccccc........cc",
+     "c........cccccccccccccccc.............cccccccccccccccc.........c",
+     "c.......cccccccccccccccccc...........cccccccccccccccccc........c",
+     "c.......ccccccccccccccccccc.........ccccccccccccccccccc........c",
+     "c....___cccccccccccccccccccc.......ccccccccccccccccccccccc.....c",
+     "c.......ccccccccccccccccccccc.....ccccccccccccccccccccc.......cc",
+     "c........ccccccccccccccccccccc...ccccccccccccccccccccc........cc",
+     "c....................ccccccccccccccccccccc....................cc",
+     "c.....................ccccccccccccccccccc........N............cc",
+     "c.....................ccccccccccccccccccc.....................cc",
+     "cc...........c....c...ccccccccccccccccccc...c....c...........ccc",
+     "ccc...................ccccccccccccccccccc....................ccc",
+     "cccc..................ccccccccccccccccccc....................ccc",
+     "ccccc.........N.......ccccccccccccccccccc.................c..ccc",
+     "cccccc................ccccccccccccccccccc.................c..ccc",
+     "ccccccc...........c...ccccccccccccccccccc...c.............c..ccc",
+     "cccccccc...............ccccccccccccccccc...............c..c..ccc",
+     "ccccccccc...............ccccccccccccccc...............cc..c..ccc",
+     "cccccccccc.......................N...................ccc..c..ccc",
+     "ccccccccccc.............)...........................cccc..c..ccc",
+     "cccccccccccc............)..........................ccccc..c..ccc",
+     "ccccccccccccc.....................................cccccc__c__ccc",
+     "cccccccccccccc........................)..........ccccccc.....ccc",
+     "ccccccccccccccc.......................).........cccccccc.....ccc",
+     "cccccccccccccccc......................)........ccccccccc.....ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N.....cc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccvvvcccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:6,112"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K175.png",
+      "at": [
+       9,
+       14
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Roller Skater Rolanda",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Roller Skater Rolanda: Roll with the punches!"
+       ],
+       "battle": {
+        "name": "Roller Skater Rolanda",
+        "class": "ROLLER_SKATER",
+        "sprite": "rollerskater.png",
+        "team": [
+         539,
+         297
+        ],
+        "levels": [
+         27,
+         29
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Roller Skater Rolanda: Knocked flat!"
+         ]
+        }
+       },
+       "flag": "gym_trainer_SHALOUR_CITY_2",
+       "done": [
+        "Roller Skater Rolanda: Knocked flat!"
+       ]
+      },
+      "_look": "sheet:kx_roller_f.png"
+     },
+     [
+      {
+       "text": "Gym",
+       "action": "GYM",
+       "_look": "sheet:kx_korrina.png",
+       "condition": [
+        "not:has_rumble_badge"
+       ]
+      },
+      {
+       "text": "Korrina",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Korrina: Meet me at the top of the Tower of Mastery!"
+        ]
+       },
+       "condition": [
+        "has_rumble_badge"
+       ],
+       "_look": "sheet:kx_korrina.png"
+      }
+     ],
+     {
+      "text": "Roller Skater Shun",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Roller Skater Shun: Can you keep up with me?"
+       ],
+       "battle": {
+        "name": "Roller Skater Shun",
+        "class": "ROLLER_SKATER",
+        "sprite": "rollerskater.png",
+        "team": [
+         674,
+         538,
+         67
+        ],
+        "levels": [
+         27,
+         27,
+         27
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Roller Skater Shun: Wiped out!"
+         ]
+        }
+       },
+       "flag": "gym_trainer_SHALOUR_CITY_1",
+       "done": [
+        "Roller Skater Shun: Wiped out!"
+       ]
+      },
+      "_look": "sheet:kx_roller_m.png"
+     },
+     {
+      "text": "Roller Skater Dash",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Roller Skater Dash: Nobody's faster on wheels!"
+       ],
+       "battle": {
+        "name": "Roller Skater Dash",
+        "class": "ROLLER_SKATER",
+        "sprite": "rollerskater.png",
+        "team": [
+         214
+        ],
+        "levels": [
+         30
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Roller Skater Dash: Too fast for me..."
+         ]
+        }
+       },
+       "flag": "gym_trainer_SHALOUR_CITY_3",
+       "done": [
+        "Roller Skater Dash: Too fast for me..."
+       ]
+      },
+      "_look": "sheet:kx_roller_m.png"
+     },
+     {
+      "text": "Roller Skater Kate",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Roller Skater Kate: Spin, skate, strike!"
+       ],
+       "battle": {
+        "name": "Roller Skater Kate",
+        "class": "ROLLER_SKATER",
+        "sprite": "rollerskater.png",
+        "team": [
+         307,
+         619
+        ],
+        "levels": [
+         28,
+         28
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Roller Skater Kate: I'm spun out!"
+         ]
+        }
+       },
+       "flag": "gym_trainer_SHALOUR_CITY_4",
+       "done": [
+        "Roller Skater Kate: I'm spun out!"
+       ]
+      },
+      "_look": "sheet:kx_roller_f.png"
+     },
+     {
+      "text": "Gym guide",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome to Shalour Gym! Beat each roller skater and a rail rises toward Korrina!"
+       ]
+      },
+      "_look": "sheet:kx_gym_guide.png"
+     }
+    ]
+   },
+   "house_far": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "c..c.ccc......ccc",
+     "c......c.......cc",
+     "c......c.....N.cc",
+     "c..........c...cc",
+     "c..ccc.....c....c",
+     "c.ccccc.N..c....c",
+     "c..ccc.....c..ccc",
+     "c..........c..ccc",
+     "c..........c..ccc",
+     "ccccccccvvvcccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:24,135"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K176.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "My luggage is stuck somewhere far away. A Flying- or Psychic-type could fetch it..."
+       ]
+      },
+      "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Rising Star",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Pokemon that's grown a lot since you met it - now that's something."
+       ]
+      },
+      "_look": "sheet:kx_rising_star_m.png"
+     }
+    ]
+   },
+   "house_bell": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "c..c.ccc......ccc",
+     "c......c.......cc",
+     "c......c.......cc",
+     "c..........c...cc",
+     "c..ccc..N..c....c",
+     "c.ccccc....c....c",
+     "c..ccc.....c..ccc",
+     "c...N......c..ccc",
+     "c..........c..ccc",
+     "ccccccccvvvcccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:29,135"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K177.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Madame",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Oh my! Your Pokemon looks so happy. Take this Soothe Bell!"
+       ],
+       "gift_item": {
+        "SOOTHE_BELL": 1
+       },
+       "flag": "xy_soothe_bell",
+       "done": [
+        "A Pokemon holding a Soothe Bell grows friendly faster."
+       ]
+      },
+      "_look": "sheet:kx_waitress.png"
+     },
+     {
+      "text": "Battle Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Battles aren't the only thing. I'm the best at eating, for one!"
+       ]
+      }
+     }
+    ]
+   },
+   "house_dex": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "c..c.ccc......ccc",
+     "c......c.......cc",
+     "c..N...cN......cc",
+     "c..........c...cc",
+     "c..ccc.....c....c",
+     "c.ccccc....c....c",
+     "c..ccc.....c..ccc",
+     "c..........c..ccc",
+     "c..........c..ccc",
+     "ccccccccvvvcccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:51,135"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K178.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Black Belt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Train hard, eat well, sleep well. That's all there is to it!"
+       ]
+      },
+      "_look": "sheet:kx_blackbelt.png"
+     },
+     {
+      "text": "Scientist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A Coastal Kalos Pokedex! Let me see... Splendid. Take this Eviolite!"
+       ],
+       "gift_item": {
+        "EVIOLITE": 1
+       },
+       "flag": "xy_eviolite",
+       "done": [
+        "An Eviolite toughens a Pokemon that can still evolve."
+       ]
+      },
+      "_look": "sheet:kx_scientist_f.png"
+     }
+    ]
+   },
+   "house_berry": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "c..c.ccc......ccc",
+     "c......c.....N.cc",
+     "c......c.......cc",
+     "c..........c...cc",
+     "c..ccc.....c....c",
+     "c.cccccN...c....c",
+     "c..ccc.....c..ccc",
+     "c..........c..ccc",
+     "c..........c..ccc",
+     "ccccccccvvvcccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:17,115"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K179.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Battle Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I wish I could Fly to the Berry fields every day."
+       ]
+      }
+     },
+     {
+      "text": "Psychic",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Got a Sitrus Berry? I'd swap you a Leppa Berry for it. ...Another time, then."
+       ]
+      },
+      "_look": "sheet:kx_man.png"
+     }
+    ]
+   },
+   "house_moves": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "c..c.ccc......ccc",
+     "c......c.....N.cc",
+     "c......c.......cc",
+     "c..........c...cc",
+     "c..ccc.....c....c",
+     "c.ccccc....c....c",
+     "c..ccc..N..c..ccc",
+     "c..........c..ccc",
+     "c..........c..ccc",
+     "ccccccccvvvcccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:60,119"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K180.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Punk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "All the time you spend with your Pokemon - it all counts for something!"
+       ]
+      },
+      "_look": "sheet:kx_punk_f.png"
+     },
+     {
+      "text": "Man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I want to see every single move a Pokemon can learn..."
+       ]
+      },
+      "_look": "sheet:kx_man_1.png"
+     }
+    ]
+   },
+   "tower": {
+    "theme": "room",
+    "art": [
+     "cccc......cccccccccccccccccccc......cccc",
+     "cccc....ccccccccccccccccccccccccc...cccc",
+     "cccc....ccccccccccccccccccccccccc...cccc",
+     "cccc....cccccccc...^^^Ncccccccccc...cccc",
+     "cccc....cccccc..........ccccccccc...cccc",
+     "cccc....cccc............ccccccccc...cccc",
+     "cccc....ccc.............ccccccccc...cccc",
+     "cccc....cc.............cccccccccc...cccc",
+     "cccc....cc................ccccccc...cccc",
+     "cccc....c...........N......cccccc...cccc",
+     "cccc....c.........ccccc.....ccccc...cccc",
+     "cccc.............ccccccc.....cccc...cccc",
+     "cccc............ccccccccc...........cccc",
+     "cccc...........ccccccccccc..........cccc",
+     "ccc............ccccccccccc..........cccc",
+     "ccc............ccccccccccc..........cccc",
+     "ccc............ccccccccccc..........cccc",
+     "ccc............ccccccccccc..........cccc",
+     "ccc.......N.....ccccccccc...........cccc",
+     "ccc..............ccccccc............cccc",
+     "ccc.....c.........ccgcc.........c...cccc",
+     "ccc.....c.......................c...cccc",
+     "ccc.....cc.....................cc...cccc",
+     "ccc.....cc.....................cc...cccc",
+     "ccc.....ccc...................ccc...cccc",
+     "ccc.....cccc.................cccc...cccc",
+     "ccc.....cccccc.............cccccc...cccc",
+     "ccc.....cccccccc...h.i...cccccccc...cccc",
+     "ccc......ccccccccc.....cccccccccc...cccc",
+     "cccc......cccccccc.....cccccccccc...cccc",
+     "ccccc.....c...cccc.....ccccccc......cccc",
+     "ccccc...........cc.....ccccc........cccc",
+     "ccccccc................cc...........cccc",
+     "ccccccccc........................ccccccc",
+     "cccccccccccc......vvvvv.......cccccccccc",
+     "ccccccccccccccc............ccccccccccccc",
+     "ccccccccccccccc..........ccccccccccccccc",
+     "ccccccccccccccc..........ccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:34,59",
+     "^": "ROOM:tower_5f",
+     "g": "ROOM:guru",
+     "h": "ROOM:tower_2f",
+     "i": "ROOM:tower_4f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K181.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Black Belt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "This Lucario statue has stood here since ancient times."
+       ]
+      },
+      "_look": "sheet:kx_blackbelt.png"
+     },
+     {
+      "text": "Korrina",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Korrina: Beat me at my Gym first - then come back, and we'll talk Mega Rings!"
+       ]
+      },
+      "condition": [
+       "xy_tower_rival_battled",
+       "not:has_rumble_badge"
+      ],
+      "_look": "sheet:kx_korrina.png"
+     },
+     {
+      "text": "Guru",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Guru: Korrina waits for you at the very top of the tower. Go on up!"
+       ]
+      },
+      "condition": [
+       "has_rumble_badge",
+       "not:xy_mega_ring"
+      ],
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ]
+   },
+   "guru": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc..ccccccc",
+     "cccc..ccccccc",
+     "c...........c",
+     "c...........c",
+     "c..c........c",
+     "c.ccc..N....c",
+     "c.ccc.......c",
+     "c.ccc.......c",
+     "c..c........c",
+     "c...........c",
+     "c...........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:tower"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K186.png",
+      "at": [
+       3,
+       5
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Guru",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Guru: Mega Evolution is a bond between Trainer and Pokemon. Never forget it."
+       ]
+      },
+      "condition": [
+       "xy_tower_rival_battled"
+      ],
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:xy_tower_rival_battled",
+       "world:kalos_story:male_player"
+      ],
+      "flag": "xy_guru_met",
+      "cast": [
+       {
+        "sheet": "kx_gentleman.png",
+        "from": [
+         7,
+         6
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Guru: So you are the one who found the Intriguing Stone. Hmm... I'm sorry, it's an ordinary rock.",
+         "Korrina: Grandpa here is the Mega Evolution guru - and I'm his successor!"
+        ]
+       },
+       {
+        "sheet": "kx_serena.png",
+        "from": [
+         6,
+         11
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Serena: There you are! Shauna and I came as fast as we could.",
+         "Guru: Mega Evolution needs two things: a Mega Stone, and a Mega Ring. I have one Mega Ring to give.",
+         "(Tierno, Shauna and Trevor all shake their heads. That leaves you and Serena.)",
+         "Serena: Then let's settle it the Trainer way. A battle!"
+        ],
+        "then": "event:xy_tower_rival"
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:xy_tower_rival_battled",
+       "world:kalos_story:female_player"
+      ],
+      "flag": "xy_guru_met",
+      "cast": [
+       {
+        "sheet": "kx_gentleman.png",
+        "from": [
+         7,
+         6
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Guru: So you are the one who found the Intriguing Stone. Hmm... I'm sorry, it's an ordinary rock.",
+         "Korrina: Grandpa here is the Mega Evolution guru - and I'm his successor!"
+        ]
+       },
+       {
+        "sheet": "kx_calem.png",
+        "from": [
+         6,
+         11
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Calem: There you are! Shauna and I came as fast as we could.",
+         "Guru: Mega Evolution needs two things: a Mega Stone, and a Mega Ring. I have one Mega Ring to give.",
+         "(Tierno, Shauna and Trevor all shake their heads. That leaves you and Calem.)",
+         "Calem: Then let's settle it the Trainer way. A battle!"
+        ],
+        "then": "event:xy_tower_rival"
+       }
+      ]
+     }
+    ]
+   },
+   "tower_2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc..ccccccc",
+     "cccc..ccccccc",
+     "c...........c",
+     "c....N......c",
+     "c..c........c",
+     "c.ccc.......c",
+     "c.ccc...N...c",
+     "c.ccc.......c",
+     "c..c........c",
+     "c...........c",
+     "c...........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:tower"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K183.png",
+      "at": [
+       3,
+       5
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Roller Skater",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Want to know a secret? The guru's real name is Gurkinn!"
+       ]
+      },
+      "_look": "sheet:kx_roller_f.png"
+     },
+     {
+      "text": "Man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Long ago, a Trainer and a Lucario found two strange stones here..."
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     }
+    ]
+   },
+   "tower_5f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc^.ccccccc",
+     "cccc..ccccccc",
+     "c...........c",
+     "c...........c",
+     "c..c.N..N...c",
+     "c.ccc.......c",
+     "c.ccc.......c",
+     "c.ccc...N...c",
+     "c..c........c",
+     "c...........c",
+     "c...........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:tower",
+     "^": "ROOM:tower_top"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K184.png",
+      "at": [
+       3,
+       5
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Lucario",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lucario: Luccaaar!"
+       ]
+      },
+      "_look": "mon:448"
+     },
+     {
+      "text": "Backpacker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The guru's family has guarded Mega Evolution for generations."
+       ]
+      },
+      "_look": "sheet:kx_punk_m.png"
+     },
+     {
+      "text": "Woman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Professor Sycamore studied here once, to learn about Mega Evolution."
+       ]
+      }
+     }
+    ]
+   },
+   "tower_4f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc..ccccccc",
+     "cccc..ccccccc",
+     "c...........c",
+     "c....N......c",
+     "c..c........c",
+     "c.ccc.......c",
+     "c.ccc..N....c",
+     "c.ccc.......c",
+     "c..c........c",
+     "c...........c",
+     "c...........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:tower"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K185.png",
+      "at": [
+       3,
+       5
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "From up here you can see all of Shalour!"
+       ]
+      },
+      "_look": "sheet:kx_pokefan_f.png"
+     },
+     {
+      "text": "Ace Trainer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "You climbed all this way! Here, take TM47, Low Sweep."
+       ],
+       "gift_item": {
+        "TM039": 1
+       },
+       "flag": "xy_low_sweep",
+       "done": [
+        "Low Sweep lowers the foe's Speed, too."
+       ]
+      },
+      "_look": "sheet:kx_ace_m.png"
+     }
+    ]
+   },
+   "tower_top": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccc",
+     "c.....cccccccccc",
+     "c.......cccccccc",
+     "c.........cccccc",
+     "c..........ccccc",
+     "c...........cccc",
+     "c............ccc",
+     "c............ccc",
+     "c.............cc",
+     "c.............cc",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "v..........N...c",
+     "c...........N..c",
+     "c..........N...c",
+     "c..............c",
+     "c..............c",
+     "c..............c",
+     "c.............cc",
+     "c.............cc",
+     "c............ccc",
+     "c............ccc",
+     "c...........cccc",
+     "c..........ccccc",
+     "c.........cccccc",
+     "c.......cccccccc",
+     "c.....cccccccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:tower_5f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K182.png",
+      "at": [
+       19,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Lucario",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lucario: Gwaar!"
+       ]
+      },
+      "_look": "mon:448"
+     },
+     {
+      "text": "Korrina",
+      "action": "EVENT",
+      "event": {
+       "flag": "xy_korrina_mega_battled",
+       "battle": {
+        "name": "Successor Korrina",
+        "class": "GYM_LEADER",
+        "sprite": "korrina.png",
+        "team": [
+         448
+        ],
+        "levels": [
+         32
+        ],
+        "mega": 448,
+        "movesets": {
+         "448": [
+          "SWORDS-DANCE",
+          "POWER-UP-PUNCH",
+          "METAL-SOUND",
+          "BONE-RUSH"
+         ]
+        },
+        "is_boss_battle": true,
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Korrina: Your bond with Lucario is the real thing! Take good care of each other!"
+         ],
+         "player_lost": [
+          "Korrina: Mega Evolution is all about the bond. Keep at it!"
+         ]
+        }
+       },
+       "lines": [
+        "Korrina: Ready? Mega Evolution against Mega Evolution!"
+       ],
+       "done": [
+        "Korrina: Your Lucario looks happy with you. I knew it would!"
+       ]
+      },
+      "condition": [
+       "has_rumble_badge"
+      ],
+      "_look": "sheet:kx_korrina.png"
+     },
+     {
+      "text": "Lucario",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lucario: Gwaar!"
+       ]
+      },
+      "_look": "mon:448"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "has_rumble_badge",
+       "not:xy_mega_ring"
+      ],
+      "flag": "xy_mega_ring",
+      "cast": [
+       {
+        "person": "Korrina",
+        "lines": [
+         "Korrina: You made it to the top! This is where the Mega Ring has always been handed on.",
+         "Korrina: Here - your very own Mega Ring! A Pokemon holding its Mega Stone will answer it in battle.",
+         "Korrina: Huh? One of my Lucario wants to go with you! ...Okay, then. It's yours - Lucarionite and all!",
+         "Korrina: Now, Mega Evolution against Mega Evolution! Talk to me when you're ready!"
+        ],
+        "then": "event:xy_mega_ring"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "6,111": "gym",
+   "44,134": "center",
+   "24,134": "house_far",
+   "29,134": "house_bell",
+   "51,134": "house_dex",
+   "17,114": "house_berry",
+   "60,118": "house_moves",
+   "34,58": "tower"
+  },
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      30,
+      109,
+      41,
+      113
+     ]
+    },
+    "condition": [
+     "not:xy_intriguing_stone"
+    ],
+    "flag": "xy_intriguing_stone",
+    "cast": [
+     {
+      "sheet": "kx_tierno.png",
+      "from": [
+       40,
+       105
+      ],
+      "to": "player",
+      "lines": [
+       "Tierno: Hey! A wandering stone collector gave me this for showing off my dance moves!",
+       "Tierno: It's an Intriguing Stone. Maybe it's a Mega Stone? You have it!",
+       "Tierno: The Mega Evolution guru's in the Tower of Mastery, north of here. Let's go!"
+      ],
+      "then": "event:xy_intriguing_stone",
+      "leave": [
+       36,
+       60
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

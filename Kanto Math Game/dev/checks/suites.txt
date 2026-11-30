@@ -219,6 +219,7 @@ kalos_b1               kalos    story
 kalos_b2               kalos    story
 kalos_b3               kalos    story
 kalos_b4               kalos    story
+kalos_b5               kalos    story
 
 
 

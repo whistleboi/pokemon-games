@@ -1287,7 +1287,7 @@ CONNECTING_CAVE = route(
     {},
     exits={">": ("KALOS_ROUTE_7", [(55, 17), (34, 38)]), "<": ("KALOS_ROUTE_8", [(3, 38)]), "^": ("CYLLAGE_CITY", [(0, 3)])},
     trainers={6: ("Pokemon Breeder Mercy", 3)},
-    landings=[(54, 17), (33, 37)])   # (X's cave is two halves joined only past a Strength boulder: the upper one, to Cyllage, has its
+    split=True, landings=[(54, 17), (33, 37)])   # (X's cave is two halves joined only past a Strength boulder: the upper one, to Cyllage, has its
 #  own mouth onto Route 7 - in by it, a half of its own)
 
 # ====================================================================================================== batch 4 (11-29)
@@ -1321,7 +1321,7 @@ ROUTE_8 = route(
     exits={">": ("CONNECTING_CAVE", [(77, 13)]), "v": ("AMBRETTE_TOWN", [(45, y) for y in range(117, 120)])},   # (the Aquarium's back door)
     trainers={16: ("Fisherman Wharton", 3), 17: ("Fisherman Shad", 3), 18: ("Rising Star Rhys", 3), 19: ("Rising Star Paulette", 3),
               20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3)},
-    landings=[(76, 13), (44, 1)],   # (two halves, as X: the upper one from Connecting Cave down to Ambrette's east side,
+    split=True, landings=[(76, 13), (44, 1)],   # (two halves, as X: the upper one from Connecting Cave down to Ambrette's east side,
     #  the lower one from Ambrette's west side up to Cyllage)
     scenes=[{"trigger": {"zone": [58, 16, 70, 24]}, "condition": ["not:xy_coastal_dex"], "flag": "xy_coastal_dex",
              "cast": [{"sheet": "kx_sina.png", "from": [63, 19], "to": "player", "stay": True,
@@ -1516,9 +1516,265 @@ CYLLAGE = town(
                                          ["A Charti Berry weakens a super-effective Rock-type move!"]),
                                 0: _say("Old man", "Pokemon could live without us. We couldn't live as we do without them.")}, {}),
     },
-    edges={266: "KALOS_ROUTE_8"},   # (Route 10, north: batch 5)
+    edges={266: "KALOS_ROUTE_8", 268: "KALOS_ROUTE_10"},
     scenes=[GRANT_SCENE],
 )
+
+
+# ====================================================================================================== batch 5 (11-29)
+# Route 10 (the menhirs, Team Flare), Geosenge Town (Korrina's Lucario pair), Route 11 (Sycamore's Holo Clip), Reflection
+# Cave (Tierno's Flash), Shalour City (the Intriguing Stone), the Tower of Mastery (the guru, your rival's battle for the
+# Mega Ring), Korrina's roller Gym, and the Mega Ring and Lucario on the tower's balcony. Story from Bulbapedia's X and Y
+# walkthrough, part 6; balls where its area pages put them; X's own people, doors and trainers.
+LOOK.update({4105: "mon:448", 53: "kx_backpacker.png", 151: "kx_gentleman.png", 17: "kx_korrina.png"})
+OUTSIDE.update({24: 21, 25: 21, 26: 25, 27: 21, 28: 21, 306: 305, 307: 306, 174: 172, 175: 172, 176: 172, 177: 172,
+                178: 172, 179: 172, 180: 172, 181: 172, 182: 181, 183: 181, 184: 181, 185: 181, 186: 181})
+
+
+def _gym_trainer5(n, name, team, levels, intro, won):
+    """A Shalour Gym roller skater (its flag counts toward the Gym, as Santalune's): each one beaten raises a rail."""
+    b = {"name": name, "class": "ROLLER_SKATER", "sprite": "rollerskater.png", "team": team, "levels": levels,
+         "rewards": {"balls": 2}, "dialogue": {"player_won": [won]}}
+    return {"text": name, "action": "EVENT", "event": {"lines": [intro], "battle": b,
+                                                       "flag": "gym_trainer_SHALOUR_CITY_%d" % n, "done": [won]}}
+
+
+def _room_trainers(rm, z, trainers):
+    """A route room's own trainers (a cave's lower floor), standing where X has them, as route() does for the map itself."""
+    g = _geo(z)
+    rows = [list(r) for r in rm["art"]]
+    spots, moves = [], {}
+    for p in g["people"]:
+        t = trainers.get(p["n"])
+        if t:
+            rows[p["y"]][p["x"]] = "X"
+            spots.append((p["y"], p["x"], t[0]))
+            moves["%d,%d" % (p["x"], p["y"])] = {"m": "face", "d": FACE.get(p["dir"], "d"), "s": max(1, int(t[1]))}
+    rm.update(art=["".join(r) for r in rows], trainer_spots=[n for _y, _x, n in sorted(spots)], moves=moves)
+    return rm
+
+
+# ---------------------------------------------------------------------------------------------------------- Route 10
+ROUTE_10 = route(
+    268, {0: _say("Backpacker", "There are more and more of these big stones the closer you get to Geosenge Town!"),
+          1: _say("Schoolboy", "People and Pokemon long ago must have been amazing to raise stones like these."),
+          16: _say("Woman by the stones", "Nobody knows who lined these stones up, or why. You can almost feel them humming."),
+          6: _ball("Poke Ball in the southern field", "MIND_PLATE", "xy_ball_r10_1", name="the Mind Plate"),
+          7: _ball("Poke Ball in the middle field", "THUNDER_STONE", "xy_ball_r10_2", name="a Thunder Stone"),
+          8: _ball("Poke Ball past the boulders", "TM082", "xy_ball_r10_3", name="TM73 (Thunder Wave)")},
+    {},
+    edges={157: "CYLLAGE_CITY"}, exits={"^": ("GEOSENGE_TOWN", [(x, 1) for x in range(12, 16)])},
+    trainers={10: ("Psychic Sayid", 3), 11: ("Psychic Robert", 3), 12: ("Team Flare Grunt (menhirs)", 3),
+              13: ("Team Flare Grunt (stones)", 3), 14: ("Tourist Fumiko", 3), 15: ("Tourist Tomoko", 3)})
+
+# --------------------------------------------------------------------------------------------------- Geosenge Town
+KORRINA_GEOSENGE = {"trigger": {"zone": [44, 54, 56, 62]}, "condition": ["not:xy_korrina_geosenge"], "flag": "xy_korrina_geosenge",
+                    "cast": [{"sheet": "kx_korrina.png", "from": [46, 58], "to": "player", "stay": True,
+                              "lines": ["Korrina: Hey! Wait up! You're the Trainer who's been collecting Badges, right?",
+                                        "Korrina: Then let's see what you've got - me and my two Lucario, right here!"],
+                              "then": "event:xy_korrina_geosenge"}]}
+GEOSENGE = town(
+    21, {7: _say("Team Flare Grunt", "Team Flare Grunt: These stones... so this is the place! I'd better hurry!",
+                 condition=["not:xy_korrina_geosenge"]),
+         4: _say("Backpacker", "Geosenge's stones are older than anyone can remember. People come from all over Kalos to see them."),
+         27: _say("Woman", "They say the stones once held some terrible power. I'd rather not find out."),
+         28: _say("Man", "Shalour City is past Route 11 and Reflection Cave. Its tower is famous!"),
+         22: _ball("Poke Ball behind the hotel", "TIMER_BALL", "xy_ball_geosenge_1", name="a Timer Ball"),
+         23: _ball("Poke Ball in the southwest corner", "SOFT_SAND", "xy_ball_geosenge_2", name="Soft Sand")},
+    {},
+    {24: ("center", "center"), 25: ("house", "hotel"), 27: ("house", "house_stone"), 28: ("house", "house_old"),
+     268: ("gate", None, "KALOS_ROUTE_10"), 269: ("gate", None, "KALOS_ROUTE_11")},
+    rooms={
+        "center": room(24, {3: {"text": "Nurse", "action": "HEAL"}, 9: {"text": "Shop", "action": "SHOP"},
+                            0: _say("Backpacker", "The big stones hardly weather at all. People here say they stand for forever."),
+                            # (X: TM66 Payback from him - a stand-in till the Journal's "Old Rivals" Feat stops paying TM247,
+                            #  card clean-journal-kalos-payback-feat; then back to _gift(..., "TM247", "xy_tm_payback", ...))
+                            1: _say("Monsieur", "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!")}, {}),
+        "hotel": room(25, {2: _say("Hotel owner", "Welcome to Hotel Marine Snow, in Geosenge - the town of stones!"),
+                           5: _say("Backpacker", "I came all this way just to see the stones. Worth it!")},
+                      {}, links={26: ("^", "ROOM:hotel_2f")}),
+        "hotel_2f": room(26, {1: _say("Mr. Bonding", "Mr. Bonding: Hello again! Every journey makes the bond stronger. Speed Power is yours!")},
+                         {}, links={25: ("v", "ROOM:hotel")}),
+        "house_stone": room(27, {0: _gift("Scientist", ["A Pokemon holding an Everstone won't evolve. I've plenty - have one!"],
+                                          "EVERSTONE", "xy_everstone", ["Stones and Pokemon... connected somehow, don't you think?"]),
+                                 1: _say("Researcher", "The town's history goes back to ancient times. Nobody knows all of it.")}, {}),
+        "house_old": room(28, {0: _say("Old man", "Someone wandering for three thousand years, looking for a Pokemon... I've heard tales like that.")}, {}),
+    },
+    scenes=[KORRINA_GEOSENGE],
+)
+
+# ---------------------------------------------------------------------------------------------------------- Route 11
+ROUTE_11 = route(
+    269, {0: _say("Backpacker", "These crystals glow with their own light. Pretty, huh?"),
+          1: _say("Hiker", "Reflection Cave's walls shine like mirrors. Don't get lost looking at yourself!"),
+          4: _ball("Poke Ball at the foot of the stairs", "HYPER_POTION", "xy_ball_r11_1", name="a Hyper Potion")},
+    {},
+    exits={"<": ("GEOSENGE_TOWN", [(0, 11)]), "^": ("REFLECTION_CAVE", [(29, 7)])},
+    trainers={7: ("Battle Girl Gerardine", 3), 8: ("Psychic Emanuel", 3), 9: ("Brains & Brawn Frank & Sly", 3)},
+    scenes=[{"trigger": {"zone": [26, 16, 33, 20]}, "condition": ["not:xy_holo_clip"], "flag": "xy_holo_clip", "cast": [],
+             "call": ["(Your Holo Caster chimes: a Holo Clip from Professor Sycamore!)",
+                       "Sycamore: Shalour City is just past Reflection Cave! The Mega Evolution guru lives there - do go and see him!"]}])
+
+# -------------------------------------------------------------------------------------------------- Reflection Cave
+# (1F is the route; B1F and B2F are its rooms. B1F's second stairs up and B2F's hidden tunnel (TM74, and the Alakazite
+#  after the League) wait for the cave's own pass.)
+# (The tower: X's hall (181) holds the statue and the ramp; its side floors are 2F (183) and 4F (185), the top floor 5F
+#  (184) opens north onto the balcony (182), where Bulbapedia's walkthrough has Korrina.)
+REFL_B1F = _room_trainers(
+    room(306, {1: _gift("Tierno", ["Tierno: Hey! It's dark down here, huh? Flash lights the way - take TM70!"],
+                        "TM291", "xy_flash", ["Tierno: Flash makes your foe miss more, too. Nice, right?"]),
+               0: _say("Pokemon Breeder", "Check how your Pokemon are doing before you go any deeper."),
+               4: _ball("Poke Ball on the middle hill", "BLACK_BELT", "xy_ball_refl_4", name="a Black Belt"),
+               5: _ball("Poke Ball on the southern hill", "ESCAPE_ROPE", "xy_ball_refl_5", name="an Escape Rope"),
+               2: _ball("Poke Ball in the northeast corner", "HYPER_POTION", "xy_ball_refl_6", name="a Hyper Potion"),
+               7: _ball("Poke Ball in the northwest corner", "IRON", "xy_ball_refl_7", name="an Iron")},
+         {}, links={307: ("^", "ROOM:b2f")}),
+    306, {15: ("Ace Trainer Emil", 3), 16: ("Psychic Franz", 3), 17: ("Black Belt Igor", 3), 18: ("Tourist Haruto", 3),
+          19: ("Tourist Monami", 3), 20: ("Honeymooners Yuu & Ami", 3)})
+REFLECTION = route(
+    305, {0: _say("Scientist", "Three Pokemon from far-off Unova can change their form... if you have the Reveal Glass."),
+          3: _ball("Poke Ball up the northern branch", "NEST_BALL", "xy_ball_refl_1", name="a Nest Ball"),
+          1: _ball("Poke Ball along the thin path", "REVIVE", "xy_ball_refl_2", name="a Revive"),
+          5: _ball("Poke Ball on the southern hill", "MOON_STONE", "xy_ball_refl_3", name="a Moon Stone")},
+    {},
+    exits={"<": ("KALOS_ROUTE_11", [(4, 38)]), ">": ("SHALOUR_CITY", [(44, 23)])},
+    trainers={13: ("Backpacker Lane", 3), 14: ("Battle Girl Hedvig", 3), 15: ("Hiker Dunstan", 3), 16: ("Ace Trainer Monique", 3)},
+    rooms={"b1f": REFL_B1F,
+           "b2f": room(307, {3: _ball("Poke Ball over the hill", "EARTH_PLATE", "xy_ball_refl_8", name="the Earth Plate")},
+                       {}, links={306: ("v", "ROOM:b1f")})},
+    inside={"42,51": "b1f"})
+REFLECTION["art"][51] = REFLECTION["art"][51][:42] + "D" + REFLECTION["art"][51][43:]
+
+# ----------------------------------------------------------------------------------------------------- Shalour City
+INTRIGUING = {"trigger": {"zone": [30, 109, 41, 113]}, "condition": ["not:xy_intriguing_stone"], "flag": "xy_intriguing_stone",
+              "cast": [{"sheet": "kx_tierno.png", "from": [40, 105], "to": "player",
+                        "lines": ["Tierno: Hey! A wandering stone collector gave me this for showing off my dance moves!",
+                                  "Tierno: It's an Intriguing Stone. Maybe it's a Mega Stone? You have it!",
+                                  "Tierno: The Mega Evolution guru's in the Tower of Mastery, north of here. Let's go!"],
+                        "then": "event:xy_intriguing_stone", "leave": [36, 60]}]}
+TOWER_GURU = [{"trigger": "enter", "condition": ["not:xy_tower_rival_battled", cond], "flag": "xy_guru_met",
+               "cast": [{"sheet": "kx_gentleman.png", "from": [7, 6], "to": "player", "stay": True,
+                         "lines": ["Guru: So you are the one who found the Intriguing Stone. Hmm... I'm sorry, it's an ordinary rock.",
+                                   "Korrina: Grandpa here is the Mega Evolution guru - and I'm his successor!"]},
+                        {"sheet": sheet, "from": [6, 11], "to": "player", "stay": True,
+                         "lines": ["%s: There you are! Shauna and I came as fast as we could." % who,
+                                   "Guru: Mega Evolution needs two things: a Mega Stone, and a Mega Ring. I have one Mega Ring to give.",
+                                   "(Tierno, Shauna and Trevor all shake their heads. That leaves you and %s.)" % who,
+                                   "%s: Then let's settle it the Trainer way. A battle!" % who],
+                         "then": "event:xy_tower_rival"}]}
+              for cond, sheet, who in ((BOY, "kx_serena.png", "Serena"), (GIRL, "kx_calem.png", "Calem"))]
+BALCONY = {"trigger": "enter", "condition": ["has_rumble_badge", "not:xy_mega_ring"], "flag": "xy_mega_ring",
+           "cast": [{"person": "Korrina",
+                     "lines": ["Korrina: You made it to the top! This is where the Mega Ring has always been handed on.",
+                               "Korrina: Here - your very own Mega Ring! A Pokemon holding its Mega Stone will answer it in battle.",
+                               "Korrina: Huh? One of my Lucario wants to go with you! ...Okay, then. It's yours - Lucarionite and all!",
+                               "Korrina: Now, Mega Evolution against Mega Evolution! Talk to me when you're ready!"],
+                     "then": "event:xy_mega_ring"}]}
+KORRINA_MEGA = {"flag": "xy_korrina_mega_battled", "battle": {   # (X's trainer 188: Successor Korrina, Mega Lucario)
+    "name": "Successor Korrina", "class": "GYM_LEADER", "sprite": "korrina.png", "team": [448], "levels": [32], "mega": 448,
+    "movesets": {"448": ["SWORDS-DANCE", "POWER-UP-PUNCH", "METAL-SOUND", "BONE-RUSH"]}, "is_boss_battle": True,
+    "rewards": {"balls": 3},
+    "dialogue": {"player_won": ["Korrina: Your bond with Lucario is the real thing! Take good care of each other!"],
+                 "player_lost": ["Korrina: Mega Evolution is all about the bond. Keep at it!"]}},
+    "lines": ["Korrina: Ready? Mega Evolution against Mega Evolution!"],
+    "done": ["Korrina: Your Lucario looks happy with you. I knew it would!"]}
+SHALOUR = town(
+    172, {0: _say("Backpacker", "The Tower of Mastery holds the secret of Mega Evolution, they say."),
+          3: _say("Backpacker", "The beach is the best place to watch the tide come in."),
+          5: _say("Trevor", "Trevor: Let's compare Pokedexes! ...Hmm, you've seen a lot. I'll catch up - I won't give up!",
+                  condition=["not:xy_guru_met"]),
+          11: [_gift("Hiker", ["An Intriguing Stone? Would you swap it for my Sun Stone? ...Thanks!"], "SUN_STONE", "xy_sun_stone",
+                     ["A stone for a stone. Fair's fair!"], condition=["world:kalos_story:item:INTRIGUING_STONE", "xy_tower_rival_battled"]),
+               _say("Hiker", "I collect odd stones. Find any, come and see me!",
+                    condition=["not:world:kalos_story:item:INTRIGUING_STONE", "not:xy_sun_stone"]),
+               _say("Hiker", "That Intriguing Stone of yours... show it to the guru first, then come back!",
+                    condition=["world:kalos_story:item:INTRIGUING_STONE", "not:xy_tower_rival_battled"]),
+               _say("Hiker", "A stone for a stone. Fair's fair!", condition=["xy_sun_stone"])],
+          9: _ball("Poke Ball by the tower wall", "MAX_ETHER", "xy_ball_shalour_1", name="a Max Ether")},
+    {},
+    {174: ("center", "center"), 175: ("gym", "gym"), 176: ("house", "house_far"), 177: ("house", "house_bell"),
+     178: ("house", "house_dex"), 179: ("house", "house_berry"), 180: ("house", "house_moves"), 181: ("house", "tower"),
+     305: ("gate", None, "REFLECTION_CAVE")},   # (the gate to Route 12, 173: batch 6)
+    rooms={
+        "center": room(174, {4: {"text": "Nurse", "action": "HEAL"}, 10: {"text": "Shop", "action": "SHOP"},
+                             11: {"text": "Shop ", "action": "SHOP"},
+                             3: _say("Mr. Bonding", "Mr. Bonding: Hello once more! Bonds grow with every step. Critical Power is yours!"),
+                             0: _say("Backpacker", "A shining stone was found here long ago, and the tower was built to guard it.")}, {}),
+        "gym": room(175, {1: [{"text": "Gym", "action": "GYM", "_look": "sheet:kx_korrina.png", "condition": ["not:has_rumble_badge"]},
+                              _say("Korrina", "Korrina: Meet me at the top of the Tower of Mastery!", condition=["has_rumble_badge"])],
+                          0: _say("Gym guide", "Welcome to Shalour Gym! Beat each roller skater and a rail rises toward Korrina!"),
+                          8: _gym_trainer5(1, "Roller Skater Shun", [674, 538, 67], [27, 27, 27],
+                                           "Roller Skater Shun: Can you keep up with me?", "Roller Skater Shun: Wiped out!"),
+                          9: _gym_trainer5(2, "Roller Skater Rolanda", [539, 297], [27, 29],
+                                           "Roller Skater Rolanda: Roll with the punches!", "Roller Skater Rolanda: Knocked flat!"),
+                          10: _gym_trainer5(3, "Roller Skater Dash", [214], [30],
+                                            "Roller Skater Dash: Nobody's faster on wheels!", "Roller Skater Dash: Too fast for me..."),
+                          11: _gym_trainer5(4, "Roller Skater Kate", [307, 619], [28, 28],
+                                            "Roller Skater Kate: Spin, skate, strike!", "Roller Skater Kate: I'm spun out!")}, {}),
+        "house_far": room(176, {1: _say("Girl", "My luggage is stuck somewhere far away. A Flying- or Psychic-type could fetch it..."),
+                                2: _say("Rising Star", "A Pokemon that's grown a lot since you met it - now that's something.")}, {}),
+        "house_bell": room(177, {3: _gift("Madame", ["Oh my! Your Pokemon looks so happy. Take this Soothe Bell!"], "SOOTHE_BELL",
+                                          "xy_soothe_bell", ["A Pokemon holding a Soothe Bell grows friendly faster."]),
+                                 1: _say("Battle Girl", "Battles aren't the only thing. I'm the best at eating, for one!")}, {}),
+        "house_dex": room(178, {0: _gift("Scientist", ["A Coastal Kalos Pokedex! Let me see... Splendid. Take this Eviolite!"],
+                                         "EVIOLITE", "xy_eviolite", ["An Eviolite toughens a Pokemon that can still evolve."]),
+                                1: _say("Black Belt", "Train hard, eat well, sleep well. That's all there is to it!")}, {}),
+        "house_berry": room(179, {0: _say("Psychic", "Got a Sitrus Berry? I'd swap you a Leppa Berry for it. ...Another time, then."),
+                                  1: _say("Battle Girl", "I wish I could Fly to the Berry fields every day.")}, {}),
+        "house_moves": room(180, {0: _say("Man", "I want to see every single move a Pokemon can learn..."),
+                                  1: _say("Punk", "All the time you spend with your Pokemon - it all counts for something!")}, {}),
+        "tower": room(181, {6: _say("Black Belt", "This Lucario statue has stood here since ancient times."),
+                            5: _say("Guru", "Guru: Korrina waits for you at the very top of the tower. Go on up!",
+                                    condition=["has_rumble_badge", "not:xy_mega_ring"]),
+                            4: _say("Korrina", "Korrina: Beat me at my Gym first - then come back, and we'll talk Mega Rings!",
+                                    condition=["xy_tower_rival_battled", "not:has_rumble_badge"])},
+                      {}, box=(0, 0, 40, 38), links={186: ("g", "ROOM:guru"), 184: ("^", "ROOM:tower_5f")},
+                      stairs={(19, 27): ("h", "ROOM:tower_2f"), (21, 27): ("i", "ROOM:tower_4f")}),
+        "guru": room(186, {3: _say("Guru", "Guru: Mega Evolution is a bond between Trainer and Pokemon. Never forget it.",
+                                   condition=["xy_tower_rival_battled"])},
+                     {}, links={181: ("v", "ROOM:tower")}, scenes=TOWER_GURU),
+        "tower_2f": room(183, {1: _say("Roller Skater", "Want to know a secret? The guru's real name is Gurkinn!"),
+                               0: _say("Man", "Long ago, a Trainer and a Lucario found two strange stones here...")}, {},
+                         links={181: ("v", "ROOM:tower")}),
+        "tower_5f": room(184, {0: _say("Backpacker", "The guru's family has guarded Mega Evolution for generations."),
+                               1: _say("Woman", "Professor Sycamore studied here once, to learn about Mega Evolution."),
+                               2: _say("Lucario", "Lucario: Luccaaar!")}, {},
+                         links={181: ("v", "ROOM:tower")}, stairs={(4, 1): ("^", "ROOM:tower_top")}),
+        "tower_4f": room(185, {0: _gift("Ace Trainer", ["You climbed all this way! Here, take TM47, Low Sweep."], "TM039",
+                                        "xy_low_sweep", ["Low Sweep lowers the foe's Speed, too."]),
+                               1: _say("Poke Fan", "From up here you can see all of Shalour!")}, {},
+                         links={181: ("v", "ROOM:tower")}),
+        "tower_top": room(182, {2: {"text": "Korrina", "action": "EVENT", "event": KORRINA_MEGA, "condition": ["has_rumble_badge"]},
+                                0: _say("Lucario", "Lucario: Gwaar!"), 1: _say("Lucario", "Lucario: Gwaar!")},
+                          {}, links={181: ("v", "ROOM:tower_5f")}, scenes=[BALCONY]),
+    },
+    scenes=[INTRIGUING],
+)
+
+
+# (Korrina stands on the Gym's middle floor; X's rails reach it from the ring once the four skaters are beaten - here
+#  one rail row from the west ring, and Korrina's battle still waits on all four, as Santalune's and Cyllage's do)
+_GYM5 = SHALOUR["rooms"]["gym"]
+_GYM5["art"][26] = _GYM5["art"][26][:9] + "." * 16 + _GYM5["art"][26][25:]
+_HALL = SHALOUR["rooms"]["tower"]   # (three tiles at the crop's edge over gaps in X's floor mesh: shut, as live3d's covers() asks)
+for _x, _y in ((10, 0), (10, 29), (10, 30)):
+    _HALL["art"][_y] = _HALL["art"][_y][:_x] + "c" + _HALL["art"][_y][_x + 1:]
+
+
+def _cave_floors(m, area, names):
+    """A cave's lower floors (its rooms) keep the cave's wild Pokemon: X gives each cave one table for every floor; rooms
+    are otherwise free of wild Pokemon (dungeon.py's with_rooms). From the area's wild_tables (xwild.py)."""
+    import json as _json
+    import os as _os
+    p = _os.path.join(_os.path.dirname(__file__), "..", "..", "..", "assets", "kalos_area_data.json")
+    wt = _json.load(open(p, encoding="utf-8"))["STORY_PROGRESSION"].get(area, {}).get("wild_tables")
+    for n in names if wt else ():
+        m["rooms"][n]["wild_tables"] = wt
+    return m
+
+
+_cave_floors(GLITTERING, "GLITTERING_CAVE", ["b1f"])
+_cave_floors(REFLECTION, "REFLECTION_CAVE", ["b1f", "b2f"])
 
 MAPS = {"VANIVILLE_TOWN": VANIVILLE, "KALOS_ROUTE_1": ROUTE_1, "AQUACORDE_TOWN": AQUACORDE, "KALOS_ROUTE_2": ROUTE_2}
 MAPS.update({"SANTALUNE_FOREST": SANTALUNE_FOREST, "KALOS_ROUTE_3": ROUTE_3, "SANTALUNE_CITY": SANTALUNE,
@@ -1529,3 +1785,5 @@ MAPS.update({"KALOS_ROUTE_5": ROUTE_5, "CAMPHRIER_TOWN": CAMPHRIER, "KALOS_ROUTE
              "KALOS_ROUTE_7": ROUTE_7, "BATTLE_CHATEAU": CHATEAU, "CONNECTING_CAVE": CONNECTING_CAVE})
 MAPS.update({"KALOS_ROUTE_8": ROUTE_8, "AMBRETTE_TOWN": AMBRETTE, "AMBRETTE_GATE": GATE_AMBRETTE, "KALOS_ROUTE_9": ROUTE_9,
              "GLITTERING_CAVE": GLITTERING, "CYLLAGE_CITY": CYLLAGE})
+MAPS.update({"KALOS_ROUTE_10": ROUTE_10, "GEOSENGE_TOWN": GEOSENGE, "KALOS_ROUTE_11": ROUTE_11, "REFLECTION_CAVE": REFLECTION,
+             "SHALOUR_CITY": SHALOUR})
