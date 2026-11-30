@@ -181,6 +181,23 @@ check({"MISTRALTON_CAVE_boss_defeated", "b2_r22_terrakion", "b2_r11_virizion"} <
 check(tmaps["PLEDGE_GROVE"]["sign_events"]["15,12"]["event"]["teach"] == {"647": "SECRET-SWORD"},
       "the cut rock teaches Keldeo Secret Sword (B2W2)")
 
+print("10) roadmap: home after the Hall of Fame (the National Pokedex); Black 2's mass outbreaks")
+_hs = [c for c in tmaps["ASPERTIA_CITY"]["rooms"]["home"].get("scenes", []) if c.get("flag") == "b2_home_again"]
+check(_hs and "unlocked_national_dex" in _hs[0]["event"]["also_flags"] and _hs[0]["event"]["gift_item"] == {"MAX_REVIVE": 2},
+      "home again: Cedric Juniper's National Pokedex, Mom's two Max Revives")
+import random as _rnd
+from src.world import swarms as _sw
+flags.pop("unlocked_national_dex", None)
+check(_sw.today(story, "UNOVA") is None, "no outbreaks before the National Pokedex")
+flags["unlocked_national_dex"] = True
+_t = _sw.today(story, "UNOVA")
+check(_t and _t[0] in tmaps and len(_sw.SWARMS["UNOVA"]) == 23, f"23 outbreaks; today's: {_t}")
+_got = [_sw.pick_wild(g, _t[0], "grass", _rnd.Random(i)) for i in range(200)]
+_hit = [x for x in _got if x]
+check(50 < len(_hit) < 110 and all(x[0] == _t[1] and 40 <= x[1] <= 55 for x in _hit),
+      f"on that place 40% of grass meetings are the outbreak, Lv 40-55 ({len(_hit)} of 200)")
+check(_sw.news(g, "UNOVA")[0].startswith("The electric bulletin board says"), "told on the gates' electric bulletin boards")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

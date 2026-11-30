@@ -263,6 +263,16 @@ JUNIPER_STARTERS = [
     _say("Professor Juniper ", "Professor Juniper: All three Unova partners, with one Trainer! I can't wait to see what you do next.",
          condition=["b2_juniper_starters"], _look="sheet:b2_juniper.png")]
 HOME_SCENES = [
+    # (13c, B2W2 "Home Again": after the Hall of Fame, Cedric Juniper calls - the National Pokedex - and Mom's two Max Revives)
+    {"trigger": "enter", "condition": ["b2_hall_of_fame", "not:b2_home_again"], "flag": "b2_home_again",
+     "cast": [{"sheet": "b2_c104.png", "from": [5, 9], "to": "player", "stay": True, "lines": [
+         "Mom: {player_name}! Welcome home, Champion! We have a visitor.",
+         "Cedric Juniper: Ah, the new Champion! I'm Cedric Juniper, the Professor's father. Let me see your Pokedex...",
+         "Cedric Juniper: There! I've upgraded it. Now it can record Pokemon from all over the world: the National Pokedex!",
+         "Cedric Juniper: Keep up the good work! I'm off to do some research of my own."], "leave": [5, 10]}],
+     "event": {"lines": ["Your Pokedex was upgraded to the National Pokedex!",
+                         "Mom: You've done so well! Here, take these. Champion or not, you'll need them out there.",
+                         "You received 2 Max Revives!"], "gift_item": {"MAX_REVIVE": 2}, "also_flags": ["unlocked_national_dex"]}},
     {"who": "Mom", "trigger": {"zone": [1, 7, 9, 9]}, "condition": "not:b2_mom_talk", "flag": "b2_mom_talk", "approach": True,
      "lines": ["Mom: Off out, {player_name}? Wait, you'll want to hear this first!",
                "Mom: Professor Juniper called. We go way back, she and I. She asked if you'd like a Pokemon of your own.",
@@ -7286,7 +7296,7 @@ _put_char(LEAGUE_HOF, 8, 19, "v")   # (the way back down to the temple, after th
 LEAGUE_HOF["exits"] = {"v": "ROOM:temple"}
 LEAGUE_HOF["scenes"] = [{"trigger": "enter", "condition": ["beat_unova_champion", "not:b2_hall_of_fame"], "flag": "b2_hall_of_fame",
                          "cast": [], "call": ["Iris: This is the Hall of Fame. Your team will be recorded here forever!"],
-                         "event": {"scene": "hall_of_fame", "travel": "ASPERTIA_CITY",
+                         "event": {"scene": "hall_of_fame", "travel": "ASPERTIA_CITY", "land": ["home", 2, 2],   # (13c: down from your room)
                                    "lines": ["...The new Champion headed for home."]}}]
 LEAGUE_CENTER = room(146, {0: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
                            2: _say("Clerk ", "Stock up! Past here there's no turning back till it's over."),
@@ -8043,8 +8053,9 @@ NACRENE_ROOMS = {
         6: _say("Waitress by the kitchen", "This cafe has a special on Wednesdays and Saturdays!")},
         {}, (16, 8)),
     "gate_e": room(27, {0: _say("Gate guard", "Well, how many gates do you think there are in the Unova region?"),
-                        1: _say("Man in the gate", "Are you checking the electric bulletin boards? News about mass outbreaks of "
-                                "Pokemon is really hot right now!"),
+                        1: dict(_say("Man in the gate", "Are you checking the electric bulletin boards? News about mass outbreaks of "
+                                     "Pokemon is really hot right now!"), event={"swarm_news": "UNOVA", "lines": [   # (13c: today's outbreak)
+                            "Are you checking the electric bulletin boards? News about mass outbreaks of Pokemon is really hot right now!"]}),
                         2: _say("Lass in the gate", "My friend's friend says Pokemon Eggs are sometimes found at the Day Care on Route 3!"),
                         3: {"text": "Pokemon Breeder", "action": "EVENT", "event": {
                             "lines": ["Um... Excuse me... Trainer? This Pokemon Egg was found at the Day Care. Would you raise it?",
@@ -8333,7 +8344,8 @@ _put_char(ROUTE_2, 14, 46, "b")   # (the Strength boulder in front of the Calciu
 ROUTE_2["edge_to"] = {"%d,0" % x: [x, 30] for x in range(48, 54)}
 
 ACC_ROOMS = {
-    "gate_w": room(320, {0: _say("Gate guard", "Good afternoon! The electric bulletin board shows mass outbreaks too. Be sure to check it!"),
+    "gate_w": room(320, {0: {"text": "Gate guard", "action": "EVENT", "event": {"swarm_news": "UNOVA", "lines": [   # (13c)
+                             "Good afternoon! The electric bulletin board shows mass outbreaks too. Be sure to check it!"]}},
                          1: _say("Woman in the gate", "I love imagining what letter will show next on the electric bulletin board!")},
                    {}, (0, 7), exits_extra={319: ("<", "UNOVA_ROUTE_2")}),
     "center": room(398, {2: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
@@ -12676,7 +12688,7 @@ def _cave_of_being():
               {}, exits=exits, title="Cave of Being")
     m["edge_to"] = {"18,30": [9, 54]}
     trio = [(2, 17, 7, 480, "Uxie", "Kyouuuun!"), (3, 9, 16, 481, "Mesprit", "Kyauun!"), (1, 27, 18, 482, "Azelf", "Kyuuun!")]
-    cast = [{"sheet": "b2_c105.png", "from": [18, 20], "to": "player", "stay": True, "lines": [
+    cast = [{"sheet": "b2_juniper.png", "from": [18, 20], "to": "player", "stay": True, "lines": [
         "Professor Juniper: Why, if it isn't {player_name}! That's someone with a Pokedex for you, noticing a place like this!",
         "Professor Juniper: Still...this space... It's hard to put into words, but it feels full of something...",
         "A mysterious presence can be felt!"]}]

@@ -33,11 +33,21 @@ SWARMS = {
     # (Hoenn's National Pokedex comes then too); half the grass encounters are the outbreak's (Emerald's 50%).
     "HOENN": {"HOENN_ROUTE_102": 273, "HOENN_ROUTE_114": 274, "HOENN_ROUTE_116": 300, "HOENN_ROUTE_117": 273,
               "HOENN_ROUTE_120": 273},
+    # Unova (11-29, region/unova): Black 2 and White 2's mass outbreaks after the National Pokedex, told on the gates'
+    # electric bulletin boards (Bulbapedia "Mass outbreak", Gen V: 23 outbreaks, both games, 40% of grass encounters).
+    # A place with two outbreak species takes a second key "AREA|2" (each is its own day's pick).
+    "UNOVA": {"UNOVA_ROUTE_15": 22, "ABUNDANT_SHRINE": 79, "UNOVA_ROUTE_1": 83, "UNOVA_ROUTE_12": 84, "DREAMYARD": 97,
+              "UNOVA_ROUTE_20": 122, "UNOVA_ROUTE_20|2": 185, "UNOVA_ROUTE_7": 162, "UNOVA_ROUTE_22": 166,
+              "UNOVA_ROUTE_22|2": 168, "UNOVA_ROUTE_5": 177, "UNOVA_ROUTE_18": 187, "UNOVA_ROUTE_8": 195,
+              "UNOVA_ROUTE_16": 204, "UNOVA_ROUTE_13": 277, "UNOVA_ROUTE_11": 284, "UNOVA_ROUTE_6": 311,
+              "UNOVA_ROUTE_6|2": 312, "UNOVA_ROUTE_3": 313, "UNOVA_ROUTE_3|2": 314, "UNOVA_ROUTE_9": 317,
+              "REVERSAL_MOUNTAIN": 332, "DESERT_RESORT": 450},
 }
 FROM_START = {"KANTO"}   # (regions whose swarms don't wait for the National Pokedex: Jordan 11-23 for Kanto)
 PLACE = {"VALLEY_WINDWORKS": "the Valley Windworks", "ETERNA_FOREST": "Eterna Forest"}
 SHARE = 0.4   # (Platinum: the swarm takes the grass table's two 20% slots)
 SHARE_BY = {"HOENN": 0.5}   # (Emerald: half the encounters while an outbreak is on)
+LEVELS = {"UNOVA": (40, 55)}   # (B2W2: every outbreak Lv 40-55, its own levels - the place's table keeps the rest)
 
 
 def place_name(area):
@@ -54,8 +64,8 @@ def today(story, region, day=None):
     if not table or (str(region or "").upper() not in FROM_START and not story.story_flags.get("unlocked_national_dex")):
         return None
     day = day or datetime.date.today().isoformat()
-    area = random.Random(f"swarm@{str(region).upper()}@{day}").choice(sorted(table))
-    return area, _entry(table[area])[1]
+    key = random.Random(f"swarm@{str(region).upper()}@{day}").choice(sorted(table))
+    return key.split("|")[0], _entry(table[key])[1]   # ("AREA|2": a place's second outbreak species, Unova)
 
 
 def _entry(e):
@@ -65,7 +75,10 @@ def _entry(e):
 def kind_today(story, region, day=None):
     """How today's swarm is met: "grass", "surf", "fish" (any rod), "good_rod" or "super_rod" (None: no swarm)."""
     sw = today(story, region, day)
-    return _entry(SWARMS[str(region).upper()][sw[0]])[0] if sw else None
+    if not sw:
+        return None
+    table = SWARMS[str(region).upper()]
+    return _entry(next(v for k, v in table.items() if k.split("|")[0] == sw[0] and _entry(v)[1] == sw[1]))[0]
 
 
 def adjust(game, pool, area_key, kind="grass"):
@@ -94,5 +107,23 @@ def news(game, region="SINNOH"):
     if not sw:
         return None
     name = str((game.loader.fetch_specific(int(sw[1])) or {}).get("name", "")).replace("-", " ").title()
+    if str(region).upper() == "UNOVA":   # (B2W2: the gates' electric bulletin boards)
+        return [f"The electric bulletin board says: a mass outbreak of {name} at {place_name(sw[0])}!",
+                "If you hurry, you might catch one before it's over!"]
     return [f"The TV news said there's a huge swarm of {name} at {place_name(sw[0])} today!",
             "Hurry, before it's over! It'd be great for your Pokedex!"]
+
+
+def pick_wild(game, area_key, kind, rng):
+    """For a place walked on its game's own slots ("wild_tables": B2W2's): today's swarm Pokemon (species, level) in
+    SHARE of its grass meetings, else None (dungeon.py _from_wild_tables asks before its own slots; 11-29, Unova)."""
+    story = game.story_manager
+    region = story.area_region(area_key) if hasattr(story, "area_region") else story.get_current_region()
+    sw = today(story, region)
+    if not sw or sw[0] != area_key or kind != "grass" or kind_today(story, region) != "grass":
+        return None
+    from src.world import regional_forms
+    if not regional_forms.species_allowed(game, int(sw[1])) or rng.random() >= SHARE_BY.get(str(region).upper(), SHARE):
+        return None
+    lo, hi = LEVELS.get(str(region).upper(), (0, 0))
+    return int(sw[1]), (rng.randint(lo, hi) if hi else None)
