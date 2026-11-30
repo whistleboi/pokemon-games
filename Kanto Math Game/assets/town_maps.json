@@ -227303,8 +227303,8 @@
    "TTTTTTTTTTTTTTeeeeaaaaaaaNaaaaacccckeeeeeeeeeeeeeeeeeeekccccTTTT",
    "LLLLLL....eeeeeeeeaaaaaaNaaaaaacccckkkkkkkkkkkkkkkeeekkkccccTTTT",
    "LLLLLL....eeeeaaaaaaaaaaaNaaaaaccccccccccccccccccc===cccccccTTTT",
-   "LLLLLLD...eeeeaaaaaaaaaccccccccccccccccccccccccccc===cccccccTTTT",
-   "LLLLLLD...eeeeaaaaaaaaacTTeMMMMMcccccccccccccccccc===cccccccTTTT",
+   "LLLLLD....eeeeaaaaaaaaaccccccccccccccccccccccccccc===cccccccTTTT",
+   "LLLLLD....eeeeaaaaaaaaacTTeMMMMMcccccccccccccccccc===cccccccTTTT",
    "LLLLLL....eeeeaaaaaaaaacTTeMMMMMeeeeeeOOOTTTTPPPcc===cccccccTTTT",
    "TTTTTT....eeeeeeeeaaaaacTTeMMMMMeeeeeeOOOTTTTPPPcaaaaaee....TTTT",
    "TTTTTTTTTTTTeeeeeeaaaaacTTeMMMMMeeeeeeODOYeejDPPcaaaaaee....TTTT",
@@ -236339,7 +236339,7 @@
      "cccccccccccc"
     ],
     "exits": {
-     "v": "OUT:6,22",
+     "v": "OUT:5,22",
      "n": "SINNOH_ROUTE_215"
     },
     "buildings": {},
@@ -236375,7 +236375,17 @@
       }
      }
     ],
-    "title": "Route 215 Gate"
+    "title": "Route 215 Gate",
+    "land": {
+     "5,22": [
+      6,
+      21
+     ],
+     "5,23": [
+      6,
+      22
+     ]
+    }
    }
   },
   "inside": {
@@ -236388,8 +236398,8 @@
    "24,47": "house_0501",
    "39,26": "house_0601",
    "45,26": "house_0701",
-   "6,22": "gate_215",
-   "6,23": "gate_215"
+   "5,22": "gate_215",
+   "5,23": "gate_215"
   },
   "hidden": {
    "16,16": "CALCIUM",
@@ -289621,7 +289631,7 @@
      "cccccccccccccccccccccccccccccccccncccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccz..z.....z..zcccccccccccccccccc",
      "ccccccccccccccccccccccccccc.............cccccccccccccccccc",
-     "ccccc.ccccccc.ccccccc.ccccc....c...c....cccccccc.ccccccccc",
+     "ccccc1ccccccc1ccccccc1ccccc....c...c....cccccccc1ccccccccc",
      "c........z.......z.......z.....j..Nj.....zN......N.......c",
      "cN......................................................Nc",
      "c........................................................c",
@@ -289745,7 +289755,7 @@
      "c.......c..N....c.......c",
      "c.......c.......c...N...c",
      "c.......c.......c.......c",
-     "c......mc......mc......mc",
+     "c...1..mc...1..mc...1..mc",
      "ccccccccccccccccccccccccc"
     ],
     "exits": {},
@@ -289858,7 +289868,8 @@
     ],
     "hidden": {
      "23,8": "PROTEIN"
-    }
+    },
+    "parts": true
    },
    "mansion_office": {
     "theme": "room",
@@ -289872,7 +289883,7 @@
      "cc....mmm....cc",
      "cc....NN.....cc",
      "c.............c",
-     "c.............c",
+     "c......1......c",
      "ccccccccccccccc"
     ],
     "exits": {},
@@ -303735,12 +303746,12 @@
    "TTTTTTTTTT..eee.oooooTTTTTTTTXoorrooooo|||ooooooTTTTTTTTTTTTTTTT",
    "BBBBBB......eee..TTTTTATTTTTT.oorrooooo|||ooooooTTTTTTTTTTTTTTTT",
    "BBBBBB.eeNeeeee.XTTTTTA....TT.rrrrrrrr....ooooooTTTTTTTTTTTTTTTT",
-   "BBBBBBDeeNeeeee..........\"\"TT.rrrrrrrr....oooooo........TTTTTTTT",
-   "BBBBBBDeNeeeeee\"\"\"\"\"\"\"\"\"\"\"\"TT.ooooooooo...;;;;;;.eeeee..TTTTTTTT",
+   "BBBBBD.eeNeeeee..........\"\"TT.rrrrrrrr....oooooo........TTTTTTTT",
+   "BBBBBD.eNeeeeee\"\"\"\"\"\"\"\"\"\"\"\"TT.ooooooooo...;;;;;;.eeeee..TTTTTTTT",
    "BBBBBB.NeNeeeee\"\"\"\"\"\"\"\"\"\"\"\"TT.ooooooooo...;;;;;;.eeeeee...CCCCCC",
    "TTTTTT...N.....\"\"\"\"\"\"\"\"\"\"\"\"TTXooooooooo...;;;;;;.eeeeeeee.CCCCCC",
-   "TTTTTTTTTTTTTT.\"\"\"\"\"\"\"\"\"\"\"\"TT.ooooooooo...oooooo.eeeeeeeeDCCCCCC",
-   "TTTTTTTTTTTTTT.\"\"\"\"\"\"\"\"\"\"\"\"TTNoooooooooooooooooo.....eeeeDCCCCCC",
+   "TTTTTTTTTTTTTT.\"\"\"\"\"\"\"\"\"\"\"\"TT.ooooooooo...oooooo.eeeeeeee.DCCCCC",
+   "TTTTTTTTTTTTTT.\"\"\"\"\"\"\"\"\"\"\"\"TTNoooooooooooooooooo.....eeee.DCCCCC",
    "TTTTTTTTTTTTTT\"\"\"\"\"\"\"\"\"\"TTTTooooooooooooooooooooTTTT..eee.CCCCCC",
    "TTTTTTTTTTTTTT\"\"\"\"\"\"\"\"\"\"TTTTrrrrrrrrrrrrrrrrrrrrTTTT......TTTTTT",
    "TTTTTTTTTTTTTT\"\"\"\"\"\"\"\"\"\"TToorrrrrrrrrrrrrrrrrrrrTTTTTTTTTTTTTTTT",
@@ -304698,7 +304709,7 @@
      "cccccccccccc"
     ],
     "exits": {
-     "v": "OUT:57,22",
+     "v": "OUT:58,22",
      "n": "JUBILIFE_CITY"
     },
     "buildings": {},
@@ -304751,7 +304762,17 @@
       }
      }
     ],
-    "title": "Route 218 Gate"
+    "title": "Route 218 Gate",
+    "land": {
+     "58,22": [
+      57,
+      22
+     ],
+     "58,23": [
+      57,
+      23
+     ]
+    }
    },
    "gate_canalave": {
     "theme": "room",
@@ -304770,7 +304791,7 @@
      "cccccccccccc"
     ],
     "exits": {
-     "v": "OUT:6,18",
+     "v": "OUT:5,18",
      "n": "CANALAVE_CITY"
     },
     "buildings": {},
@@ -304805,14 +304826,24 @@
       }
      }
     ],
-    "title": "Route 218 Gate"
+    "title": "Route 218 Gate",
+    "land": {
+     "5,18": [
+      6,
+      18
+     ],
+     "5,19": [
+      6,
+      19
+     ]
+    }
    }
   },
   "inside": {
-   "57,22": "gate_jubilife",
-   "57,23": "gate_jubilife",
-   "6,18": "gate_canalave",
-   "6,19": "gate_canalave"
+   "58,22": "gate_jubilife",
+   "58,23": "gate_jubilife",
+   "5,18": "gate_canalave",
+   "5,19": "gate_canalave"
   }
  },
  "SINNOH_ROUTE_219": {
@@ -307125,8 +307156,8 @@
    "<...\"\"\"\"\"\"\"....====..=sssssskksssssssssssssssssssssssssssssssssssssss=eeeeeeeeeee=eeeeee..TTTTTT",
    "<==================..csssssssssssssssssssssssssssssXkksssssssssssssssckkkkkkkkkkkckkkeee..EEEEEE",
    "<==================..csssXsssssssXsssssssssssssssssskksssssssssssssssc\"\"\"\"\"\"\"\"\"\".c\".keeeeeEEEEEE",
-   "<==================..coooooooooooooooooosXssssXssssssssssssssssssssssc\"\"\"N\"\"\"\"\"\"\"c\"\"keeeeDEEEEEE",
-   "<=================...cooooooooooooooooooooooooooooooooooossssssssNsssc\"\"\"\"\"\"\"\"\"\"\"c\"\"keeeeDEEEEEE",
+   "<==================..coooooooooooooooooosXssssXssssssssssssssssssssssc\"\"\"N\"\"\"\"\"\"\"c\"\"keeee.DEEEEE",
+   "<=================...cooooooooooooooooooooooooooooooooooossssssssNsssc\"\"\"\"\"\"\"\"\"\"\"c\"\"keeee.DEEEEE",
    "<....................coooooooooooooooooooooooooooooooooooooooooooooo0c.\"\"\"\"\"\".\"\"\"c\"\"keeeeeEEEEEE",
    "<....................coooooooooooooooooooooooooooooooooooooooooooooosc\"\"\"\"\"\"\"\"\"\"\"c.\"kkkkkkTTTTTT",
    "ccccccccccccccccccccccrroooooooooooooooooooooooooooooooooooooooooooosccccc===ccccc\".\"\"\".\".TTTTTT",
@@ -308379,7 +308410,7 @@
      "cccccccccccc"
     ],
     "exits": {
-     "v": "OUT:89,22",
+     "v": "OUT:90,22",
      "n": "SUNYSHORE_CITY"
     },
     "buildings": {},
@@ -308424,14 +308455,24 @@
       }
      }
     ],
-    "title": "Route 222 Gate"
+    "title": "Route 222 Gate",
+    "land": {
+     "90,22": [
+      89,
+      22
+     ],
+     "90,23": [
+      89,
+      23
+     ]
+    }
    }
   },
   "inside": {
    "65,16": "house_0201",
    "59,16": "house_0101",
-   "89,22": "gate_sunyshore",
-   "89,23": "gate_sunyshore"
+   "90,22": "gate_sunyshore",
+   "90,23": "gate_sunyshore"
   },
   "berry_soil": [
    [
@@ -310881,8 +310922,8 @@
    "ccccccsssssssssccsccccssss|sXscc",
    "AAAAAAsssssssssccsccccccss|ssscc",
    "AAAAAAsssssssssccscccccccs|ssscc",
-   "AAAAAADssssssssccscccccccs|ssscc",
-   "AAAAAADssssssssccscccccccs|ssscc",
+   "AAAAAD.ssssssssccscccccccs|ssscc",
+   "AAAAAD.ssssssssccscccccccs|ssscc",
    "AAAAAAsssssssssccssscccccs|ssscc",
    "AAAAAAsssssssssccsNssccccc|c7ccc",
    "ccccccsssssssssccssssccccc|c7ccc",
@@ -311728,7 +311769,7 @@
      "cccccccccccc"
     ],
     "exits": {
-     "v": "OUT:6,9",
+     "v": "OUT:5,9",
      "n": "SINNOH_ROUTE_226"
     },
     "buildings": {},
@@ -311772,14 +311813,24 @@
       }
      }
     ],
-    "title": "Route 228 Gate"
+    "title": "Route 228 Gate",
+    "land": {
+     "5,9": [
+      6,
+      9
+     ],
+     "5,10": [
+      6,
+      10
+     ]
+    }
    }
   },
   "inside": {
    "21,35": "house_0201",
    "7,65": "house_0301",
-   "6,9": "gate_226",
-   "6,10": "gate_226"
+   "5,9": "gate_226",
+   "5,10": "gate_226"
   },
   "berry_soil": [
    [
