@@ -477,9 +477,9 @@
    "name": "the Stone Plate"
   },
   "7095": {
-   "item": "TM288",
+   "item": "TM094",
    "count": 1,
-   "name": "TM97 (Confide)"
+   "name": "TM97 (Dark Pulse)"
   },
   "7096": {
    "item": "RARE_CANDY",
@@ -512,9 +512,9 @@
    "name": "a Twisted Spoon"
   },
   "7102": {
-   "item": "TM293",
+   "item": "TM030",
    "count": 1,
-   "name": "TM95 (Power-Up Punch)"
+   "name": "TM95 (Snarl)"
   },
   "7103": {
    "item": "DREAD_PLATE",
