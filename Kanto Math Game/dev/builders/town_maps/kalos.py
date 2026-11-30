@@ -5085,7 +5085,7 @@ _add_person(HOTEL_Z, *_near_open(HOTEL_Z, 10, 8), _mz_battle(
                  "{mz}: Wow. Okay - Vinnie at Quasartico wants us. Let's go!",
                  lambda s: [ZA_MID[ZA_OTHERS[s][0]], ZA_MID[ZA_OTHERS[s][1]], 310], [25, 25, 26], mega=310))
 _add_person(LUMIOSE_SOUTH["rooms"]["lab_3f"], *_near_open(LUMIOSE_SOUTH["rooms"]["lab_3f"], 6, 6), {
-    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable_za.png", "condition": ["za_mm03b", "not:za_mm03"],
+    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable.png", "condition": ["za_mm03b", "not:za_mm03"],
     "event": {"lines": ["Mable: So you're AZ's new Trainer. I direct this Lab now - Pokedex research, the Wild Zones, all of it.",
                         "Mable: Help me with the research, and I'll help you. Fill your Pokedex; come and show me."],
               "flag": "za_mm03"}})
@@ -5101,7 +5101,7 @@ _add_person(LUMIOSE_SOUTH, *_near_open(LUMIOSE_SOUTH, _TAXI[0] + 5, _TAXI[1] + 2
 # ---------------------------------------------- Main Mission 5: The City in the Shadow of the Prism Tower (MM05)
 _BUR = _door_spot(LUMIOSE_PLAZAS, 67, 127)
 _add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _BUR[0] + 4, _BUR[1] + 2), _za_fight(
-    "Josee", "kx_josee.png", ["Josee: The Fist of Justice says: free the Pokemon from the Wild Zones! Are you with Quasartico?!"],
+    "Josee", "kx_battle_girl.png", ["Josee: The Fist of Justice says: free the Pokemon from the Wild Zones! Are you with Quasartico?!"],
     "za_josee", _za_battle("Josee", "BATTLE_GIRL", "b2_battle_girl.png", [66, 307], [10, 11], "Josee: Ivor will hear of this!"),
     ["za_mm04"], done=["Josee: Our leader Ivor will set this city straight."]))
 _add_person(BUREAU, *_near_open(BUREAU, 6, 6), _za_fight(
@@ -5285,7 +5285,7 @@ _ROGUES_15 = [ZA_ROGUE[k] for k in ("beedrill", "hawlucha", "banette")]
 
 # ---------------------------------------------------------- MM19: Reaching Rank D (Ivor, Gwynn, the sewers)
 _add_person(DOJO, 6, 6, _za_fight(
-    "Josee ", "kx_josee.png", ["Josee: Welcome to the Justice Dojo! Our leader Ivor's out... looking for his sister again."], "za_mm19_josee",
+    "Josee ", "kx_battle_girl.png", ["Josee: Welcome to the Justice Dojo! Our leader Ivor's out... looking for his sister again."], "za_mm19_josee",
     _za_battle("Josee", "BATTLE_GIRL", "b2_battle_girl.png", [67, 308], [43, 43], "Josee: Gwynn handles Ivor's schedule - and she's vanished."),
     _ROGUES_15, done=["Josee: Emma at the Looker Bureau finds people. Ask her."]))
 _add_person(BUREAU, *_near_open(BUREAU, 8, 6), _say("Emma ", "Emma: Gwynn? City Hall saw her at the fountain; the cafe saw her with Canari. Ask Canari.",
@@ -5534,7 +5534,7 @@ _add_person(BUREAU, *_near_open(BUREAU, 8, 6), _za_fight(
     ["za_mm35a"], done=["Emma: Ask Mable. She was Team Flare too, once."]))
 _LAB3 = LUMIOSE_SOUTH["rooms"]["lab_3f"]
 _add_person(_LAB3, *_near_open(_LAB3, 10, 8), {
-    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable_za.png", "condition": ["za_mm35_emma", "not:za_mm35_mable"],
+    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable.png", "condition": ["za_mm35_emma", "not:za_mm35_mable"],
     "event": {"lines": ["Mable: ...Yes, I was Team Flare. A plea deal kept me out of prison, and now the mayor keeps me on a short leash.",
                         "Mable: Grisham? Try the Nouveau Cafe food truck on Vert Street, near Hotel Z. The owner. The waitress is Griselle."],
               "flag": "za_mm35_mable"}})

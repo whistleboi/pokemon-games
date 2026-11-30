@@ -2287387,7 +2287387,7 @@
      {
       "text": "Mable",
       "action": "EVENT",
-      "_look": "sheet:kx_mable_za.png",
+      "_look": "sheet:kx_mable.png",
       "condition": [
        "za_mm03b",
        "not:za_mm03"
@@ -2287424,7 +2287424,7 @@
      {
       "text": "Mable",
       "action": "EVENT",
-      "_look": "sheet:kx_mable_za.png",
+      "_look": "sheet:kx_mable.png",
       "condition": [
        "za_mm35_emma",
        "not:za_mm35_mable"
@@ -2315732,7 +2315732,7 @@
      {
       "text": "Josee ",
       "action": "EVENT",
-      "_look": "sheet:kx_josee.png",
+      "_look": "sheet:kx_battle_girl.png",
       "condition": [
        "za_rogue_beedrill",
        "za_rogue_hawlucha",
@@ -2316207,7 +2316207,7 @@
    {
     "text": "Josee",
     "action": "EVENT",
-    "_look": "sheet:kx_josee.png",
+    "_look": "sheet:kx_battle_girl.png",
     "condition": [
      "za_mm04",
      "not:za_josee"

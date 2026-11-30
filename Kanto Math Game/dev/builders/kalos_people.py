@@ -136,9 +136,10 @@ def _zender(path, out):
 # right, up). Names by (row, column) of the big sheet; the ones marked ? are best guesses till Jordan names them.
 ZA_SHEET = "pokemon_legends_za_characters_3_by_zender1752_dkzqeog-fullview.jpg"
 ZA_CAST = {"taunie": (0, 2), "urbain": (0, 3), "lida": (0, 4), "naveen": (0, 5), "az_za": (0, 6),
-           "josee": (1, 0), "vinnie": (1, 1), "jett": (1, 2), "canari": (1, 3), "tarragon": (1, 4), "ivor": (1, 5),
-           "gwynn": (1, 6), "philippe": (2, 0), "emma_za": (2, 1), "jacinthe": (2, 2), "lebanne": (2, 3),
-           "grisham": (2, 4), "griselle": (2, 5), "mable_za": (2, 6)}   # (? josee, vinnie, jett, philippe, grisham, mable_za)
+           "emma_za": (1, 0), "jett": (1, 1), "vinnie": (1, 2), "canari": (1, 3), "tarragon": (1, 4), "ivor": (1, 5),
+           "gwynn": (1, 6), "philippe": (2, 0), "jacinthe": (2, 2), "lebanne": (2, 3),
+           "griselle": (2, 4), "grisham": (2, 5), "l_za": (2, 6)}   # (named by Jordan 11-30; (2, 1) is Corbeau, who has his own
+# walking sheet below. Josee and Z-A's Mable have none here: Josee stands as kx_battle_girl, Mable as X's kx_mable)
 
 
 def _za_cast(src, out):
