@@ -11,7 +11,7 @@ import sys
 
 import facts as F
 
-MART_REGIONS = ("KANTO", "JOHTO", "HOENN", "SINNOH", "UNOVA", "ORRE")
+MART_REGIONS = ("KANTO", "JOHTO", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS")
 
 
 def _src(*parts):
