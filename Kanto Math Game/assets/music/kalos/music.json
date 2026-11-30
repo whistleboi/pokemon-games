@@ -9,14 +9,27 @@
   "KALOS_ROUTE_3": "r_a",
   "SANTALUNE_CITY": "c_01",
   "KALOS_ROUTE_4": "r_b",
-  "KALOS_ROUTE_22": "r_b"
+  "KALOS_ROUTE_22": "r_b",
+  "LUMIOSE_CITY": "c_02",
+  "LUMIOSE_SOUTH_WEST": "c_02",
+  "LUMIOSE_GATE_SOUTH": "gate",
+  "LUMIOSE_GATE_WEST": "gate",
+  "KALOS_ROUTE_5": "r_b",
+  "CAMPHRIER_TOWN": "t_03",
+  "KALOS_ROUTE_6": "r_b",
+  "KALOS_ROUTE_7": "r_b"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "boutique",
   "SANTALUNE_CITY:boutique": "boutique",
   "SANTALUNE_CITY:center": "pokecen",
   "SANTALUNE_CITY:gym_lobby": "gym",
-  "SANTALUNE_CITY:gym": "gym"
+  "SANTALUNE_CITY:gym": "gym",
+  "LUMIOSE_CITY:center": "pokecen",
+  "LUMIOSE_CITY:lab": "labo",
+  "LUMIOSE_CITY:lab_2f": "labo",
+  "LUMIOSE_CITY:lab_3f": "labo",
+  "CAMPHRIER_TOWN:center": "pokecen"
  },
  "kinds": {
   "center": "pokecen",

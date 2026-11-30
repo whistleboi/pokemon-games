@@ -255,6 +255,16 @@ def contest_entry(state):
          callback=lambda: game.change_state(AreaTransitionState(game, "BUG_CONTEST")))
 
 
+def skating(game):
+    """Roller Skates on (Kalos, Jordan 11-29: X / Y's Roller Skates as faster walking): Rinka's gift in Santalune; every
+    step in Kalos then goes at running speed, Shift or not."""
+    try:
+        sm = game.story_manager
+        return sm.get_current_region() == "KALOS" and sm.inventory.get("ROLLER_SKATES", 0) > 0
+    except Exception:
+        return False
+
+
 def running():
     """Shift held down (Jordan, 11-14: hold Shift while moving to run; no shoes needed): each step takes half the time."""
     try:
@@ -2067,6 +2077,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         art = (getattr(getattr(self, "run", None), "recipe", None) or getattr(self, "recipe", None) or {}).get("art") or {}
         return {tuple(t) for t in (art.get("dark_grass") or [])}
 
+    def _patch_kind(self):
+        """The wild table of the patch you stand in, if the map names one ("wild_patches": {kind: [[x, y], ...]}): X / Y's
+        flower patches, each colour its own Pokemon (Kalos, Jordan 11-29); else None."""
+        art = (getattr(getattr(self, "run", None), "recipe", None) or getattr(self, "recipe", None) or {}).get("art") or {}
+        spot = getattr(self, "_wild_spot", None)
+        for kind, tiles in (art.get("wild_patches") or {}).items():
+            if spot is not None and list(spot) in tiles:
+                return kind
+        return None
+
     def _floor_tables(self):
         """This floor's own "wild_tables" (a room of the map with its own wild Pokemon), else None."""
         layout = self.recipe.get("layout") if isinstance(getattr(self, "recipe", None), dict) else None
@@ -2078,10 +2098,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         grass its dark grass slots, at a phenomenon its own (rustling grass, rippling water), else the tall grass's."""
         from src.world import wild_tables as _wt
         on_water = core.CURRENT_TILE in (core.SURF, getattr(core, "WATER", None))
-        kind = getattr(self, "_phenom_kind", None) or ("surf" if on_water else
-                                                       "dark" if getattr(self, "_wild_spot", None) in self._dark_tiles() else "grass")
+        kind = getattr(self, "_phenom_kind", None) or ("surf" if on_water else self._patch_kind() or
+                                                       ("dark" if getattr(self, "_wild_spot", None) in self._dark_tiles() else "grass"))
         place = {"wild_tables": self._floor_tables()} if self._floor_tables() else self.area_data   # (a room's own: Relic Castle's Baltoy rooms)
-        got = _wt.pick(place, kind, rng) or (_wt.pick(place, "grass", rng) if kind in ("dark", "rustle") else None)
+        got = _wt.pick(place, kind, rng) or (_wt.pick(place, "grass", rng) if kind in ("dark", "rustle", "yellow", "purple", "red", "rough") else None)
         if got is None:
             return None
         pid, level = got
@@ -2247,6 +2267,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         rows = self._here_art().get("downhill")
         x, y = t or self.run.player
         return bool(rows) and rows[0] <= y <= rows[1] and self.run.floor.tile(x, y) != core.SURF
+
+    def _may_skate(self):
+        """On Roller Skates: on foot, as running is, Shift or not."""
+        if not hasattr(self, "run") or getattr(self, "hop", None) or getattr(self, "sliding", None) or getattr(self, "_scene_lock", False):
+            return False
+        try:
+            return not (self.run.floor.tile(*self.run.player) == core.SURF or self._cycling())
+        except Exception:
+            return False
 
     def _may_run(self):
         """Running (Shift held), on foot only: not surfing, riding, hopping, sliding on ice, or following someone in a scene."""
@@ -4673,7 +4702,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.banner > 0:
             self.banner -= 1
         if self.anim > 0:
-            self.anim = max(0, self.anim - (2 if self._may_run() else 1))
+            self.anim = max(0, self.anim - (2 if self._may_run() or (skating(self.game) and self._may_skate()) else 1))
         if getattr(self, "_walker", None):
             self._walker_step()
             return
@@ -6136,6 +6165,28 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not outs:
             return None
         came = getattr(story, "last_area_key", None)
+        _goal = guide.goal_area(self.game)   # (11-29: in or next to a place in parts, the next stop by place can be a dead end -
+        if _goal and _goal != self.area_key and (guide.place_groups(self.game, self.area_key) or guide.place_groups(self.game, hop)):
+            _trips = {}                        #  past Twist Mountain going back south: its upper floor from the north
+            for t_, ts_ in outs.items():         #  part only drops into a pocket. Every way out you can get to, part by
+                for tl in ts_:                   #  part: the next stop is the one with the shortest trip on)
+                    if tl[0] != 0:
+                        continue
+                    if t_ == _goal:
+                        v = 0
+                    elif guide.place_groups(self.game, t_):
+                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]), t_, _goal)
+                    else:
+                        p_ = guide.path_to(self.game, t_, _goal, came=self.area_key)
+                        v = len(p_) - 1 if p_ else None
+                    if v is not None:
+                        _trips[tl] = (v, t_)
+            _trips = {tl: va for tl, va in _trips.items() if va[1] != came} or _trips   # (not back out where you came in: a
+            if _trips:                                                                    #  town's trip back in can't tell the part)
+                _bv = min(v for v, _a in _trips.values())
+                _on_hop = [v for tl, (v, a) in _trips.items() if a == hop]
+                if not _on_hop or min(_on_hop) > _bv:
+                    hop = min((a for v, a in _trips.values() if v == _bv), key=lambda a: (a == came, a))
         if hop in outs:
             tiles = outs[hop]
             (e_i, e_x, e_y), e_mid = run._guide_entry
@@ -6170,15 +6221,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         goal = guide.goal_area(self.game)              #  Hoenn's Routes 129-131, two seas each; 11-24)
         path = guide.path_to(self.game, hop, goal, came=self.area_key) if groups and goal and goal != hop else None
         nxt = path[1] if path and len(path) > 1 else None
-        _good = guide.good_ways(self.game, self.area_key, [(x, y) for f_, x, y in tiles if f_ == 0], hop, nxt) if nxt else None
-        if _good:
-            tiles = [t for t in tiles if t[0] != 0 or (t[1], t[2]) in _good]
+        _best = None
         if groups and goal and goal != hop and len(tiles) > 1:   # (part by part: the ways whose landing is the fewest places
             _near = self._step_route(start, frozenset(), None, reach=True, loose=True) or ()   #  from the goal, of those you can
             _trip = {t: guide.part_trip(self.game, self.area_key, (t[1], t[2]), hop, goal) for t in tiles if t[0] == 0 and t in _near}   # get to -
             _best = min((v for v in _trip.values() if v is not None), default=None)   #  past Twist Mountain's middle
             if _best is not None:                                                     #  pocket, its two ways down; 11-29)
                 tiles = [t for t in tiles if _trip.get(t) == _best or (t not in _trip and t[0] != 0 and t in _near)]
+        _good = guide.good_ways(self.game, self.area_key, [(x, y) for f_, x, y in tiles if f_ == 0], hop, nxt) if nxt and _best is None else None
+        if _good:   # (place by place, when part by part can't be told)
+            tiles = [t for t in tiles if t[0] != 0 or (t[1], t[2]) in _good]
         return self._guide_route(start, frozenset(tiles), self._exit_label(hop))
 
     def _guide_route(self, start, goals, label):

@@ -194,6 +194,14 @@ class RouteLive:
                 _got = _art_s._model(self._stone_model(int(str(what).split(":")[1])) or "")
                 if _got:
                     put(_got[0], x, y)
+        _boss = self._boss_spot() if hasattr(self, "_boss_spot") else None   # (the route's Pokemon asleep across the way: Route 7's
+        _boss_prop = None                                                    #  Snorlax - Kalos 11-29: the game's own field model when
+        if _boss:                                                            #  there is one, b2_3d/prop_xy_<id>.npz, else as the flat map)
+            _pid = (self.area_data.get("area_boss") or {}).get("id")
+            from src.dungeon import live3d as _l3b
+            _boss_prop = _l3b.prop(self.game, "xy_%s" % _pid) if _pid and str((getattr(self, "_dl_key", None) or (None, None, ""))[2]).startswith("xy_ground/") else None
+            if _boss_prop is None:
+                put(self._boss_sprite(_pid) if _pid else None, _boss[0], _boss[1])
         for (x, y), key in f.items.items():   # (an item lying about)
             if (x, y) in f.seen:
                 put(self._item_img(key) or self._ball_img(), x, y)
@@ -256,6 +264,7 @@ class RouteLive:
             put(self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way), ax + (bx - ax) * k, ay + (by - ay) * k)
         put(me, mfx, mfy, hop)
         screen.fill((0, 0, 0), view)
+        sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []
         screen.blit(sc.render(size, cam, sprites, shadows=shadows if getattr(self, "shadows", False) else (), you=me), view.topleft)
 
         def at(x, y):

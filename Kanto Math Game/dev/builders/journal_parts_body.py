@@ -48,15 +48,22 @@ def groups(area, kit, open_bars=False):
         for (x, y), t in run.made(i).exits.items():
             if isinstance(t, str) and t in prog and t != area:
                 outs[(i, x, y)] = t
-    got, seen = [], set()
-    for node in sorted(outs):
+    got, seen, frm = [], set(), {}
+    for node in sorted(outs):   # (from each way in, the ways out you can walk to: one way over ledges - 11-29, past Twist
+        reach = st._step_route(node, frozenset(), None, reach=True, loose=True)   #  Mountain going back south looped in
+        frm[node] = sorted(n for n in outs if n in reach and n != node)            #  a pocket a ledge drops you into)
         if node in seen:
             continue
-        reach = st._step_route(node, frozenset(), None, reach=True, loose=True)
         grp = frozenset(n for n in outs if n in reach or n == node)
         seen |= grp
         got.append(grp)
+    groups.last_from = frm
     return outs, frozenset(got)
+
+
+def _from(outs, frm):
+    """{"floor,x,y": [[floor, x, y, area], ...]}: from each way in, the ways out you can walk to."""
+    return {"%d,%d,%d" % n: [[*m, outs[m]] for m in ms] for n, ms in sorted(frm.items())}
 
 
 out, t0, done = {}, time.time(), 0
@@ -71,13 +78,15 @@ for area in areas:
     if len(every) <= 1 and len(none) <= 1:
         continue
     rel = [h for h in HMS if every != none and groups(area, [x for x in HMS if x != h])[1] != every]
+    frm_all = {}
     if not rel:   # (a place split the same with every HM and none: a story gate the new game sees shut - Route 23's badge
         #           checks - or a door inside: left whole, so the planner never avoids a way the story opens; 11-24.
         #           Unless it stays split with every bar open too: then its own walls split it, and that goes in the table
         #           with no HMs - past Twist Mountain's floors, whose bottom pocket can't reach the north side; 11-29)
         _, walls = groups(area, HMS, open_bars=True)
         if len(walls) > 1:   # (with the bars open: coarser than with them, so it never shuts a way the story opens)
-            out[area] = {"hms": [], "sets": {"": [sorted([*n, outs[n]] for n in gr) for gr in sorted(walls, key=lambda s: sorted(s))]}}
+            out[area] = {"hms": [], "sets": {"": [sorted([*n, outs[n]] for n in gr) for gr in sorted(walls, key=lambda s: sorted(s))]},
+                         "from": {"": _from(outs, groups.last_from)}}
             print(f"   {area}: {len(outs)} ways out, in parts by its walls (no HM changes it)")
         continue
     sets = {}
@@ -86,8 +95,9 @@ for area in areas:
             _, grp = groups(area, list(kit) + [x for x in HMS if x not in rel])   # (the HMs that don't change it: held)
             if len(grp) > 1:
                 sets[",".join(sorted(kit))] = [sorted([*n, outs[n]] for n in gr) for gr in sorted(grp, key=lambda s: sorted(s))]
+                frm_all[",".join(sorted(kit))] = _from(outs, groups.last_from)
     if sets:
-        out[area] = {"hms": rel, "sets": sets}
+        out[area] = {"hms": rel, "sets": sets, "from": frm_all}
         print(f"   {area}: {len(outs)} ways out, HMs that change it {rel}, {len(sets)} kits in parts")
 story.story_flags.clear(); story.story_flags.update(base_flags)
 story.inventory.clear(); story.inventory.update(base_inv)

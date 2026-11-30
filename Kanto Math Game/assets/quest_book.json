@@ -461,13 +461,18 @@
       {"mission": "kalos_m2b", "title": "A Catching Lesson", "say": "On Route 2, {rival_name} has a Poké Ball out and a lesson in mind."}
     ]},
     {"title": "The Bug Badge", "chapters": [
-      {"mission": "kalos_m3", "title": "Through the Forest", "say": "Past Santalune Forest stands Santalune City. Viola photographs Bug Pokémon there, and her Gym is a web of glass."}
+      {"mission": "kalos_m2c", "title": "Santalune Forest", "say": "Route 2 runs into Santalune Forest. Shauna, Tierno and Trevor are somewhere among the trees."},
+      {"mission": "kalos_m3", "title": "Through the Forest", "say": "Past Santalune Forest stands Santalune City. Viola photographs Bug Pokémon there, and her Gym is a great web strung over the treetops."}
     ]},
     {"title": "The City of Light", "chapters": [
-      {"mission": "kalos_m4", "title": "Professor Sycamore", "say": "Route 4's flower beds lead to Lumiose, the biggest city in Kalos. Somewhere among its boulevards, Professor Sycamore is expecting you."}
+      {"mission": "kalos_m4", "title": "Professor Sycamore", "say": "Route 4's flower beds lead to Lumiose, the biggest city in Kalos. Somewhere among its boulevards, Professor Sycamore is expecting you."},
+      {"mission": "kalos_m4a", "title": "Café Soleil", "say": "{rival_name} wants a word, away from the Holo Caster. Café Soleil is round the west side of South Boulevard."}
     ]},
     {"title": "The Cliff Badge", "chapters": [
-      {"mission": "kalos_m5", "title": "Parfum Palace", "say": "West through Camphrier, past Shabboneau Castle, the road ends at the gates of Parfum Palace, the grandest house in Kalos."},
+      {"mission": "kalos_m5", "title": "Shabboneau Castle", "say": "Route 5 slopes down to Camphrier, an old town with an empty castle. Shauna has gone to look for clues about Mega Evolution."},
+      {"mission": "kalos_m5a", "title": "The Sleeping Snorlax", "say": "The castle's caretaker was called away to Route 7. Something enormous is asleep on the bridge."},
+      {"mission": "kalos_m5b", "title": "Parfum Palace", "say": "Only the Poké Flute will wake Snorlax, and the owner of Parfum Palace has it. The palace waits at the top of Route 6."},
+      {"mission": "kalos_m5c", "title": "Wake Snorlax", "say": "Poké Flute in hand, back to the bridge. Snorlax will wake up grumpy."},
       {"mission": "kalos_m6", "title": "Glittering Cave", "say": "In Ambrette, people in red suits were seen heading for Glittering Cave. Whatever Team Flare wants is inside."},
       {"mission": "kalos_m7", "title": "A Wall to Climb", "say": "Cyllage City sits between the cliffs and the sea. Grant's Gym is a climbing wall, and he waits at the top."}
     ]},

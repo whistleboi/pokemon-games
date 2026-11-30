@@ -43,8 +43,8 @@ check(_tm["KALOS_ROUTE_2"]["exits"].get("^") == "SANTALUNE_FOREST" and _tm["SANT
 check(_tm["KALOS_ROUTE_3"]["exits"] == {"^": "SANTALUNE_CITY", "v": "SANTALUNE_FOREST"}, "Route 3 -> Santalune City")
 check(set(_tm["SANTALUNE_CITY"]["exits"].values()) == {"KALOS_ROUTE_3", "KALOS_ROUTE_4", "KALOS_ROUTE_22"},
       "Santalune's three ways out: Routes 3, 4 and 22")
-check(_tm["KALOS_ROUTE_4"]["exits"].get("^") == "LUMIOSE_CITY" and "LUMIOSE_CITY" in _tm["KALOS_ROUTE_22"]["exits"].values(),
-      "Routes 4 and 22 end at Lumiose's gates (Lumiose: batch 2)")
+check(_tm["KALOS_ROUTE_4"]["exits"].get("^") == "LUMIOSE_GATE_SOUTH" and "LUMIOSE_CITY" in _tm["KALOS_ROUTE_22"]["exits"].values(),
+      "Routes 4 and 22 end at Lumiose's gates (Route 4: X's gate building, batch 2)")
 r22 = _tm["KALOS_ROUTE_22"]["art"]
 check(all(set(r) == {"c"} for r in r22[35:]), "Route 22 past the river is shut till Surf")
 check(sum(r.count("(") for r in r22) == 15, "Route 22's three low ledges (X's ledge tags), hopped west only")
@@ -88,6 +88,10 @@ check(ok and type(cur).__name__ in BATTLES and team_of(cur) == [(263, 7)], f"Rin
 if type(cur).__name__ in BATTLES:
     win(cur)
 check(story.inventory.get("ROLLER_SKATES", 0) == 1, "Rinka gives you the Roller Skates")
+from src.states.overworld import dungeon as _dn
+st = town("SANTALUNE_CITY", (30, 24))
+check(_dn.skating(g) and st._may_skate() and "ROLLER_SKATES" in g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"],
+      "with the Roller Skates on, every step in Kalos goes at running speed (a key item)")
 st = town("SANTALUNE_CITY", (5, 12), room="school")
 talk(st, "Teacher")
 check(story.inventory.get("X_ATTACK", 0) >= 1 and story.inventory.get("X_DEFENSE", 0) >= 1, "the Trainers' School teacher gives an X Attack and an X Defense")
@@ -141,7 +145,26 @@ settle(600)
 check(flags.get("xy_sina_dexio") and any("Dexio" in s for s in said), f"Sina and Dexio wait at Lumiose's gate ({said[:1]})")
 shot("07_route4")
 
-print("7) X's music")
+print("7) wild Pokemon: X and Y's own slots; each flower colour its own")
+import random as _r
+_wt4 = AREAS["KALOS_ROUTE_4"].get("wild_tables", {}).get("ALL", {})
+_p4 = _tm["KALOS_ROUTE_4"].get("wild_patches") or {}
+check(set(_wt4) == {"yellow", "red"} and len(_p4.get("yellow", [])) == 314 and len(_p4.get("red", [])) == 134,
+      f"Route 4: X's yellow and red flower patches, each with its own table ({sorted(_wt4)}, {[(k, len(v)) for k, v in _p4.items()]})")
+_r2 = {s_[0] for s_ in AREAS["KALOS_ROUTE_2"]["wild_tables"]["ALL"]["grass"]}
+check({13, 10} <= _r2, "Route 2's grass holds Weedle (X) and Caterpie (Y) in one table")
+for colour in ("red", "yellow"):
+    st = walked("KALOS_ROUTE_4", tuple(_p4[colour][0]))
+    got = set()
+    for i in range(40):
+        st._wild_spot = tuple(_p4[colour][i % len(_p4[colour])])
+        p_ = st._from_wild_tables(_r.Random(i))
+        if p_ is not None:
+            got.add(int(p_.id))
+    want = {s_[0] for s_ in _wt4[colour]}
+    check(got and got <= want, f"Route 4's {colour} flowers give the {colour} table's Pokemon ({sorted(got)} of {sorted(want)})")
+
+print("8) X's music")
 for area, want in (("SANTALUNE_FOREST", "d_01"), ("SANTALUNE_CITY", "c_01"), ("KALOS_ROUTE_4", "r_b"), ("KALOS_ROUTE_3", "r_a")):
     story.current_area_key = area; g.walk_town_room = None
     p = g.music.region_track("town", "KALOS") or ""
