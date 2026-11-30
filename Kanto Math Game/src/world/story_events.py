@@ -134,6 +134,23 @@ EVENTS = {
     "xy_surf": {"lines": ["{player_name} received HM03 (Surf)!"], "gift_item": {"HM_SURF": 1}, "flag": "xy_surf_got"},
     "xy_fly": {"lines": ["{player_name} received HM02 (Fly)!"], "gift_item": {"HM_FLY": 1}, "flag": "xy_fly_got"},
     "xy_mountain_dex": {"lines": ["The Mountain Kalos Pokedex was added to {player_name}'s Pokedex!"], "flag": "xy_mountain_dex_got"},
+    # ---------------- Kalos batch 10 (X's Team Flare end): Lysandre in his Labs (X 303), at the Secret HQ (525), the last battle (526)
+    "xy_labs_lysandre": {"flag": "xy_labs_lysandre", "battle": {
+        "name": "Lysandre", "class": "FLARE_BOSS", "sprite": "lysandre.png", "team": [619, 198, 668, 130], "levels": [45, 45, 47, 49],
+        "is_boss_battle": True, "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["Lysandre: Your convictions, and your Pokemon's, please me. Ha!"]}}},
+    "xy_hq_lysandre": {"flag": "xy_hq_lysandre", "battle": {
+        "name": "Lysandre", "class": "FLARE_BOSS", "sprite": "lysandre.png", "team": [620, 430, 668, 130], "levels": [47, 47, 49, 51],
+        "is_boss_battle": True, "rewards": {"balls": 4},
+        "dialogue": {"player_won": ["Lysandre: As strong as ever... But it's too late! Go down to the lowest floor and see for yourself!"]}}},
+    "xy_hq_final": {"flag": "geosenge_flare_cleared", "battle": {
+        "name": "Team Flare Boss Lysandre", "class": "FLARE_BOSS", "sprite": "lysandre.png", "team": [620, 430, 668, 130],
+        "levels": [49, 49, 51, 53], "mega": 130, "is_boss_battle": True, "rewards": {"balls": 6},
+        "dialogue": {"player_won": ["Lysandre: My dream... a world for the chosen... it ends here.",
+                                    "Lysandre: But the weapon has one blast left!"]}},
+        "lines": ["(The weapon fires into the sky - and the blast crashes down on the weapon itself!)",
+                  "(The Secret HQ shakes apart. You, your rival and Shauna run for the surface!)"],
+        "travel": "GEOSENGE_TOWN"},
     "xy_kings_rock": {"lines": ["{player_name} received a King's Rock!"], "gift_item": {"KINGS_ROCK": 1}, "flag": "xy_kings_rock_got"},   # (Lysandre Cafe, after the Voltage Badge: X's batch 7)
     "xy_coumarine_rival": {"flag": "xy_coumarine_rival_battled", "battle": {
         "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 359, 654], "levels": [31, 31, 33],

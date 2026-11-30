@@ -21,7 +21,7 @@ said = []
 BATTLES = ("TrainerIntroState", "TrainerBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 story.starting_region = "KALOS"; story.badges["KALOS"] = []
-story.story_flags.update({"xy_woke": True, "xy_mom_morning": True, "xy_met_neighbors": True})
+story.story_flags.update({"xy_labs_hello": True, "xy_labs_lysandre": True, "xy_labs_key_told": True, "xy_hq_lobby": True, "xy_hq_lysandre": True, "xy_hq_shauna": True, "xy_hq_lure": True, "kalos_version": "X", "xy_woke": True, "xy_mom_morning": True, "xy_met_neighbors": True})
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 from src.dungeon import live3d as _l3
 check(_l3.available(g), "the live view can draw here (OpenGL)")

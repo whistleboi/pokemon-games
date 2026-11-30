@@ -207,33 +207,7 @@
       ],
       "next_area": "KALOS_ROUTE_13"
     },
-    "LYSANDRE_LABS": {
-      "area_type": "dungeon",
-      "route_name": "Lysandre Labs",
-      "region": "KALOS",
-      "battle_type": "indoor",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [
-        {"name": "Team Flare Grunt", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [317], "rewards": {"balls": 3}},
-        {"name": "Team Flare Grunt", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [317, 510], "rewards": {"balls": 4}},
-        {"name": "Team Flare Grunt", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [510, 262], "rewards": {"balls": 4}},
-        {"name": "Team Flare Grunt", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [229, 454], "rewards": {"balls": 4}},
-        {"name": "Team Flare Grunt", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [310, 560], "rewards": {"balls": 4}},
-        {"name": "Team Flare Grunt", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [262, 454], "rewards": {"balls": 4}},
-        {"name": "Team Flare Aliana", "class": "FLARE_ADMIN", "sprite": "scientist.png", "team": [262, 621], "levels": [46, 48], "is_boss_battle": true, "rewards": {"balls": 5}},
-        {"name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "scientist.png", "team": [310, 452], "levels": [46, 48], "is_boss_battle": true, "rewards": {"balls": 5}},
-        {"name": "Team Flare Bryony", "class": "FLARE_ADMIN", "sprite": "bryony.png", "team": [510, 625], "levels": [46, 48], "is_boss_battle": true, "rewards": {"balls": 5}},
-        {"name": "Team Flare Mable", "class": "FLARE_ADMIN", "sprite": "mable.png", "team": [229, 461], "levels": [46, 48], "is_boss_battle": true, "rewards": {"balls": 5}},
-        {"name": "Team Flare Xerosic", "class": "FLARE_ADMIN", "sprite": "xerosic.png", "team": [169, 687], "levels": [46, 48], "is_boss_battle": true, "rewards": {"balls": 5}},
-        {"name": "Team Flare Lysandre", "class": "FLARE_ADMIN", "sprite": "lysandre.png", "team": [619, 130, 668, 198], "rewards": {"balls": 10}, "is_boss_battle": true, "victory_flag": "lysandre_labs_cleared"}
-      ],
-      "route_menu": [
-        {"text": "INFILTRATE THE LABS", "action": "GALACTIC_GAUNTLET", "flag_condition": "not lysandre_labs_cleared", "color": "GOLD"},
-        {"text": "LYSANDRE CAFE", "action": "EXIT", "condition": "can_exit", "color": "RED", "target": "KALOS_FLARE_CAFE"}
-      ],
-      "next_area": "LUMIOSE_CITY"
-    },
+    "LYSANDRE_LABS": {"area_type": "town", "route_name": "Lysandre Labs", "region": "KALOS", "trainer_pool": [{"name": "Team Flare Grunt (labs 1)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [510, 262], "levels": [44, 44], "rewards": {"balls": 3}}, {"name": "Team Flare Grunt (labs 2)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [317, 510], "levels": [45, 43], "rewards": {"balls": 3}}, {"name": "Team Flare Grunt (labs 3)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [42], "levels": [46], "rewards": {"balls": 3}}, {"name": "Team Flare Grunt (labs 4)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [262, 454], "levels": [43, 45], "rewards": {"balls": 3}}, {"name": "Team Flare Grunt (labs 5)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [317], "levels": [46], "rewards": {"balls": 3}}, {"name": "Team Flare Grunt (labs 6)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [229, 454], "levels": [44, 44], "rewards": {"balls": 3}}, {"name": "Team Flare Grunt (labs 7)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [310, 560], "levels": [43, 45], "rewards": {"balls": 3}}, {"name": "Team Flare Grunt (labs 8)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [454, 510], "levels": [44, 44], "rewards": {"balls": 3}}], "has_gym": false, "travel_options": [{"text": "Lysandre Cafe", "target_area": "LUMIOSE_PLAZAS"}]},
     "BATTLE_CHATEAU": {
       "area_type": "town",
       "route_name": "Battle Chateau",
@@ -882,7 +856,7 @@
     "LUMIOSE_SOUTH_WEST": {"area_type": "town", "route_name": "Lumiose City", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "South Boulevard", "target_area": "LUMIOSE_CITY"}, {"text": "Route 5", "target_area": "LUMIOSE_GATE_WEST"}, {"text": "North Boulevard", "target_area": "LUMIOSE_NORTH"}, {"text": "Estival Avenue", "target_area": "LUMIOSE_PLAZAS_SOUTH"}], "explore_options": [{"text": "Shop", "action": "SHOP"}]},
     "LUMIOSE_NORTH": {"area_type": "town", "route_name": "North Boulevard", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "North Boulevard (east)", "target_area": "LUMIOSE_NORTH_EAST"}, {"text": "South Boulevard (west)", "target_area": "LUMIOSE_SOUTH_WEST"}, {"text": "Rouge Plaza", "target_area": "LUMIOSE_PLAZAS"}, {"text": "Route 13 gate", "target_area": "LUMIOSE_GATE_R13"}, {"text": "Route 14 gate", "target_area": "LUMIOSE_GATE_R14"}]},
     "LUMIOSE_NORTH_EAST": {"area_type": "town", "route_name": "North Boulevard", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "North Boulevard (west)", "target_area": "LUMIOSE_NORTH"}, {"text": "South Boulevard", "target_area": "LUMIOSE_CITY"}, {"text": "Hibernal Avenue", "target_area": "LUMIOSE_PLAZAS"}, {"text": "Route 16 gate", "target_area": "LUMIOSE_GATE_R16"}]},
-    "LUMIOSE_PLAZAS": {"area_type": "town", "route_name": "Lumiose City (plazas)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "North Boulevard", "target_area": "LUMIOSE_NORTH"}, {"text": "North Boulevard (east)", "target_area": "LUMIOSE_NORTH_EAST"}, {"text": "Vernal Avenue", "target_area": "LUMIOSE_PLAZAS_SOUTH"}, {"text": "Centrico Plaza", "target_area": "LUMIOSE_CENTRICO"}], "trainer_pool": [{"name": "Punk Guy Faust", "class": "ROUGHNECK", "sprite": "roughneck.png", "team": [93], "levels": [30], "rewards": {"balls": 2}}, {"name": "Black Belt Killian", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [67], "levels": [30], "rewards": {"balls": 2}}, {"name": "Beauty Anais", "class": "BEAUTY", "sprite": "beauty.png", "team": [117], "levels": [34], "rewards": {"balls": 2, "ELIXIR": 1}}]},
+    "LUMIOSE_PLAZAS": {"area_type": "town", "route_name": "Lumiose City (plazas)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "North Boulevard", "target_area": "LUMIOSE_NORTH"}, {"text": "North Boulevard (east)", "target_area": "LUMIOSE_NORTH_EAST"}, {"text": "Vernal Avenue", "target_area": "LUMIOSE_PLAZAS_SOUTH"}, {"text": "Centrico Plaza", "target_area": "LUMIOSE_CENTRICO"}, {"text": "Lysandre Labs", "target_area": "LYSANDRE_LABS", "condition": "xy_cafe_grunt_2"}], "trainer_pool": [{"name": "Punk Guy Faust", "class": "ROUGHNECK", "sprite": "roughneck.png", "team": [93], "levels": [30], "rewards": {"balls": 2}}, {"name": "Black Belt Killian", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [67], "levels": [30], "rewards": {"balls": 2}}, {"name": "Beauty Anais", "class": "BEAUTY", "sprite": "beauty.png", "team": [117], "levels": [34], "rewards": {"balls": 2, "ELIXIR": 1}}]},
     "LUMIOSE_PLAZAS_SOUTH": {"area_type": "town", "route_name": "Lumiose City (plazas)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "South Boulevard", "target_area": "LUMIOSE_CITY"}, {"text": "South Boulevard (west)", "target_area": "LUMIOSE_SOUTH_WEST"}, {"text": "Rouge Plaza", "target_area": "LUMIOSE_PLAZAS"}, {"text": "North Boulevard (east)", "target_area": "LUMIOSE_NORTH_EAST"}, {"text": "Centrico Plaza", "target_area": "LUMIOSE_CENTRICO"}], "trainer_pool": [{"name": "Chef Kamaboko", "class": "WAITER", "sprite": "b2_waiter.png", "team": [17], "levels": [30], "rewards": {"balls": 2}}, {"name": "Waitress Paget", "class": "WAITRESS", "sprite": "b2_waitress.png", "team": [281], "levels": [30], "rewards": {"balls": 2}}, {"name": "Garcon Jacopo", "class": "WAITER", "sprite": "b2_waiter.png", "team": [444], "levels": [30], "rewards": {"balls": 2}}, {"name": "Owner Toro", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [660], "levels": [30], "rewards": {"balls": 2}}, {"name": "Punk Girl Lillian", "class": "ROUGHNECK", "sprite": "roughneck.png", "team": [552], "levels": [30], "rewards": {"balls": 2}}, {"name": "Beauty Cassandra", "class": "BEAUTY", "sprite": "beauty.png", "team": [315], "levels": [34], "rewards": {"balls": 2, "NUGGET": 1}}, {"name": "Beauty Aimee", "class": "BEAUTY", "sprite": "beauty.png", "team": [662], "levels": [34], "rewards": {"balls": 2, "DESTINY_KNOT": 1}}]},
     "LUMIOSE_CENTRICO": {"area_type": "town", "route_name": "Centrico Plaza", "region": "KALOS", "has_gym": true, "backgrounds": {"main": "lumiose_city.png", "gym": "lumiose_gym.png"}, "gym": {"trainers": [], "leader": {"name": "Clemont", "class": "GYM_LEADER", "sprite": "clemont.png", "team": [587, 82, 695], "levels": [35, 35, 37], "dialogue": {"intro": ["Clemont: Science is amazing! But so is battling! The future is now, {player_name}!"], "player_won": ["Clemont: Incredible! My calculations were off! You've earned the Voltage Badge!"], "player_lost": ["Clemont: The science checks out \u2014 you need more training. Come back!"]}, "rewards": {"balls": 5, "TM126": 1}, "is_boss_battle": true, "badge_reward": "VOLTAGE", "movesets": {"587": ["VOLT-SWITCH", "QUICK-ATTACK", "AERIAL-ACE"], "82": ["THUNDERBOLT", "ELECTRIC-TERRAIN", "MIRROR-SHOT"], "695": ["THUNDERBOLT", "QUICK-ATTACK", "GRASS-KNOT"]}}, "requirements": {"badges": 4, "flags": ["kalos_power_plant_cleared", "xy_tower_lit"], "fail_text": "Prism Tower is dark! Drive Team Flare out of the Power Plant on Route 13 first."}}, "travel_options": [{"text": "Rouge Plaza", "target_area": "LUMIOSE_PLAZAS"}, {"text": "Vernal Avenue", "target_area": "LUMIOSE_PLAZAS_SOUTH"}]},
     "LUMIOSE_GATE_R13": {"area_type": "town", "route_name": "Lumiose Gate (Route 13)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_NORTH"}, {"text": "Route 13", "target_area": "KALOS_ROUTE_13"}]},
@@ -1245,37 +1219,7 @@
     },
     "TOWER_OF_MASTERY": {"area_type": "dungeon", "route_name": "Tower of Mastery", "region": "KALOS", "battle_type": "indoor", "wild_pool_percentages": null, "min_rounds": 0, "route_menu": [{"text": "KORRINA", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_lucarionite", "event": {"lines": ["Korrina: You beat me fair and square! This Mega Stone is yours.", "You found the LUCARIONITE!"], "gift_item": {"LUCARIONITE": 1}, "flag": "got_lucarionite"}}, {"text": "Receive Mega Ring", "action": "NPC", "target": "kalos_korrina_mega", "victory_flag": "got_mega_ring", "condition": "has_rumble_badge", "flag_condition": "not got_mega_ring", "color": "GOLD"}, {"text": "Shalour City", "action": "EXIT", "target_area": "SHALOUR_CITY", "condition": "can_exit", "color": "RED"}], "on_enter_event": null},
     "CONNECTING_CAVE": {"area_type": "dungeon", "route_name": "Connecting Cave", "region": "KALOS", "battle_type": "cave", "wild_pool_percentages": "KALOS_CONNECTING_CAVE_PERCENTAGES", "wild_tables": {"ALL": {"grass": [[293, 0, 10, 13, 13], [293, 0, 10, 14, 14], [293, 0, 10, 15, 15], [307, 0, 10, 13, 13], [307, 0, 10, 14, 14], [307, 0, 10, 15, 15], [41, 0, 10, 13, 13], [41, 0, 10, 14, 14], [41, 0, 10, 15, 15], [610, 0, 5, 13, 13], [610, 0, 4, 14, 14], [610, 0, 1, 15, 15]]}}, "horde_pool_percentages": "CONNECTING_CAVE_HORDES", "horde_rate": 0.1, "horde_levels": [7, 8], "min_rounds": 2, "trainer_pool": [{"name": "Pokemon Breeder Mercy", "class": "BREEDER", "sprite": "pt_breeder_f.png", "team": [580, 667, 43, 25], "levels": [12, 12, 12, 12], "rewards": {"balls": 2}}], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 7", "action": "EXIT", "target_area": "KALOS_ROUTE_7", "condition": "can_exit", "color": "RED"}, {"text": "Route 8 (to Ambrette)", "action": "EXIT", "target_area": "KALOS_ROUTE_8", "condition": "can_exit", "color": "RED"}, {"text": "CYLLAGE CITY", "action": "EXIT", "target": "CYLLAGE_CITY", "condition": "can_exit", "color": "RED"}]},
-    "GEOSENGE_FLARE_HQ": {
-      "area_type": "dungeon",
-      "route_name": "Team Flare Secret HQ",
-      "region": "KALOS",
-      "battle_type": "indoor",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [
-        {"name": "Team Flare Admin", "class": "FLARE", "sprite": "flare_admin.png", "is_boss_battle": true, "team": [454], "rewards": {"balls": 8}, "dialogue": {"intro": ["You dare intrude on Lord Lysandre's plan?!"], "player_won": ["The beautiful world... slipping away..."], "player_lost": ["Beauty and power are one!"]}, "levels": [50]},
-        {"name": "Lysandre", "class": "RIVAL", "sprite": "lysandre.png", "is_boss_battle": true, "team": [620, 668, 430, 130], "rewards": {"balls": 15}, "victory_flag": "geosenge_flare_cleared", "dialogue": {"intro": ["Lysandre: The world is finite. What exists must be preserved — by eliminating excess."], "player_won": ["Lysandre: ...A worthy beauty. I underestimated what you and your Pokémon represent."], "player_lost": ["Lysandre: This is the only logical conclusion. A beautiful world cannot sustain everyone."]}, "movesets": {"668": ["HYPER-VOICE", "FIRE-BLAST", "DARK-PULSE"]}, "levels": [49, 51, 49, 53]}
-      ],
-      "route_menu": [
-        {
-          "text": "BATTLE TEAM FLARE",
-          "action": "TRAINER",
-          "condition": "has_trainers",
-          "color": "GOLD",
-          "flag_condition": "not geosenge_flare_cleared"
-        },
-        {
-          "text": "Encounter Xerneas",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD",
-          "flag_condition": "not xerneas_encountered"
-        },
-        { "text": "INNER CHAMBER", "action": "EXIT", "target_area": "FLARE_HQ_INNER_CHAMBER", "condition": "boss_defeated", "color": "GOLD" },
-        { "text": "Geosenge Town", "action": "EXIT", "target_area": "GEOSENGE_TOWN", "condition": "can_exit", "color": "RED" }
-      ],
-      "area_boss": { "id": 716, "level": 50, "name": "Xerneas", "victory_flag": "xerneas_encountered" }
-    },
+    "GEOSENGE_FLARE_HQ": {"area_type": "town", "route_name": "Team Flare Secret HQ", "region": "KALOS", "trainer_pool": [], "area_boss": {"id": 716, "level": 50, "name": "Xerneas", "victory_flag": "xerneas_encountered"}, "has_gym": false, "travel_options": [{"text": "Geosenge Town", "target_area": "GEOSENGE_TOWN"}]},
     "POKEBALL_FACTORY": {
       "area_type": "dungeon",
       "route_name": "Poké Ball Factory",

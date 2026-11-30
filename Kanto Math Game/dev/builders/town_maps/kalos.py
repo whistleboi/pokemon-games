@@ -3646,3 +3646,313 @@ ANISTAR = town(
 #  the Mega Ring's power-up - post-game. The Comet Shard in the lonely man's house and lending him a Pokemon: not built.)
 
 MAPS.update({"KALOS_ROUTE_17": ROUTE_17, "ANISTAR_GATE_WEST": ANISTAR_GATE_WEST, "ANISTAR_CITY": ANISTAR})
+
+
+# ==================================================================================== batch 10: Team Flare's end (11-30)
+# Jordan 11-30 (questions/KALOS.md 17-19): Lysandre Labs' spin + warp panels as X; a ruined Geosenge story map; your
+# version's legend. Zones (X): Lysandre Cafe 93's china cabinet -> Labs B1F 96 (the warp maze: its 14 self-warps are
+# warp pads, paired by X's warp numbers; 34 spin panels, kalos_import SPIN) with rooms 97 (the Defenders), 98 (Celosia,
+# Bryony), 99 (Mable: the Elevator Key), 100 (the break room), 101 (the reports); the lift (a menu, as X's) to 94 (AZ's
+# hallway) and 95 (B3F: Xerosic and the two buttons). Geosenge 22 (the weapon risen: a story map of Geosenge's while
+# lysandre_labs_cleared and not geosenge_flare_cleared) and 23 (the crater, after). The Secret HQ: 339 the lobby (an area of
+# its own, GEOSENGE_FLARE_HQ), 340 the hall, 341 the legend's chamber (rooms). Trainers: X's (xcontent.trainers), teams
+# by person script - 3000.
+LABS_DONE, HQ_DONE = "lysandre_labs_cleared", "geosenge_flare_cleared"
+GRUNT_F = {"class": "FLARE_GRUNT", "sprite": "flare_grunt.png"}
+
+
+def _flare(name, team, levels, won, **kw):
+    b = dict(GRUNT_F, name=name, team=team, levels=levels, rewards={"balls": 3}, dialogue={"player_won": [won]})
+    if "class_" in kw:
+        b["class"] = kw.pop("class_")
+    b.update(kw)
+    return b
+
+
+def _pads(m, z):
+    """X's warp panels (a zone's warps to itself) as warp pads ("1"): each to its partner by X's warp number."""
+    g = GEO[str(z)]
+    rows = [list(r) for r in m["art"]]
+    by = {d["warp"]: d for d in g["doors"] if d["to"] == z}
+    m.setdefault("links", {})
+    for d in by.values():
+        p = by.get(d["to_warp"])
+        if p:
+            rows[d["y"]][d["x"]] = "1"
+            m["links"]["%d,%d" % (d["x"], d["y"])] = [0, p["x"], p["y"]]
+    m["art"] = ["".join(r) for r in rows]
+
+
+def _town_trainers(m, z, names, sight=3):
+    """X's trainers standing where X has them on a town map or room: {person n: name in the area's trainer_pool}."""
+    rows = [list(r) for r in m["art"]]
+    spots, moves = [], dict(m.get("moves") or {})
+    for p in GEO[str(z)]["people"]:
+        if p["n"] in names:
+            rows[p["y"]][p["x"]] = "X"
+            spots.append((p["y"], p["x"], names[p["n"]]))
+            moves["%d,%d" % (p["x"], p["y"])] = {"m": "face", "d": FACE.get(p["dir"], "d"), "s": sight}
+    m["art"] = ["".join(r) for r in rows]
+    m["trainer_spots"] = [n for _y, _x, n in sorted(spots)]
+    m["moves"] = moves
+    return m
+
+
+# ------------------------------------------------------------------------------ Lysandre Cafe: the grunts, the cabinet
+CAFE7 = LUMIOSE_PLAZAS["rooms"]["lysandre_cafe"]
+CAFE_GRUNTS = [{"text": "Team Flare Grunt", "action": "EVENT", "_look": "sheet:kx_flare_m.png",
+                "condition": ["xy_lysandre_broadcast", "not:xy_cafe_grunt_1"],
+                "event": {"lines": ["Team Flare Grunt: Our boss's lab? Never heard of it. Now get lost!"], "flag": "xy_cafe_grunt_1",
+                          "battle": _flare("Team Flare Grunt", [560], [46], "Grunt: Tch... There's a secret door in here, sure. Not that you'll find it.")}},
+               {"text": "Team Flare Grunt ", "action": "EVENT", "_look": "sheet:kx_flare_f.png",
+                "condition": ["xy_cafe_grunt_1", "not:xy_cafe_grunt_2"],
+                "event": {"lines": ["Team Flare Grunt: You beat him? Fine - but you'll never guess the password!"], "flag": "xy_cafe_grunt_2",
+                          "battle": _flare("Team Flare Grunt ", [510], [46], "Grunt: Ugh... The password's \"open sesame\". Happy now?")}}]
+_add_person(CAFE7, 6, 4, CAFE_GRUNTS[0])
+_add_person(CAFE7, 8, 4, CAFE_GRUNTS[1])
+_rows = [list(r) for r in CAFE7["art"]]
+_rows[1][6] = "g"   # (X's door behind the china cabinet: to the Labs, once you say the password)
+CAFE7["art"] = ["".join(r) for r in _rows]
+CAFE7["exits"]["g"] = "LYSANDRE_LABS"
+CAFE7["barred"] = [{"tiles": [[6, 1]], "flag": "xy_cafe_grunt_2", "look": "unseen",
+                    "lines": ["A fine china cabinet stands against the wall. It doesn't budge."]}]
+
+# ---------------------------------------------------------------------------------------------- Lysandre Labs, B1F (96)
+LIFT_LABS = [["B1F", None, 25, 27], ["The hallway", "hall", 35, 5], ["B3F", "b3", 13, 29]]
+LABS_SCENE = [{"trigger": "enter", "condition": ["not:xy_labs_lysandre"], "flag": "xy_labs_hello", "cast": [{"person": "Lysandre",
+               "lines": ["Lysandre: Welcome. You are here to stop me. But I ask you to wait.",
+                         "Lysandre: I tried to save people - the world - with this lab's profits. It changed nothing.",
+                         "Lysandre: The world will soon reach the point of no return. Only the chosen will have a ticket to tomorrow.",
+                         "Lysandre: Show me your convictions!"], "then": "event:xy_labs_lysandre"}]},
+              {"trigger": "enter", "condition": ["xy_labs_lysandre", "not:xy_labs_key_told"], "flag": "xy_labs_key_told",
+               "cast": [], "call": ["Lysandre: Stop the weapon if you must - but you'll have to search the whole lab.",
+                                    "Lysandre: The Elevator Key? One of Team Flare's scientists has it."]}]
+OUTSIDE.update({97: 96, 98: 96, 99: 96, 100: 96, 101: 96})
+LABS = town(
+    96, {0: _say("Lysandre", "Lysandre: ...", condition=["not:xy_labs_lysandre"], _look="sheet:kx_lysandre.png"),
+         4: _say("Aliana", "Aliana: Ah ha ha! The little Trainer from the Power Plant! I don't have the key - but which warp panel is it? Which one?",
+                 _look="sheet:kx_aliana.png")},
+    {}, {93: ("gate", None, "LUMIOSE_PLAZAS"), 97: ("house", "defenders"), 98: ("house", "lab_ne"), 99: ("house", "mable"),
+         100: ("house", "rest"), 101: ("house", "reports")},
+    rooms={
+        "defenders": room(97, {0: _say("Masked man", "No sign of him here either... We're looking for a really tall man. Team Flare is after him too."),
+                               1: _gift("Masked woman", ["We came at a certain professor's request, to stop Team Flare. Don't do anything reckless!",
+                                                          "Here - take these with you."], "REVIVE", "xy_defenders_revives",
+                                        ["The professor is using every friend he has to stop Team Flare's plan."], count=3)}, {}),
+        "lab_ne": room(98, {0: [{"text": "Celosia", "action": "EVENT", "_look": "sheet:kx_celosia.png", "condition": ["not:xy_celosia_labs"],
+                                 "event": {"lines": ["Celosia: I've seen this kid somewhere before... Obviously not Team Flare. Let's get them!"],
+                                           "flag": "xy_celosia_labs", "battle": _flare("Celosia", [310, 452], [46, 48],
+                                                                                       "Celosia: Oh! What a brute!", class_="FLARE_ADMIN")}},
+                                _say("Celosia", "Celosia: The stones on Route 10 are graves - of the Pokemon the weapon killed 3,000 years ago.",
+                                     condition=["xy_celosia_labs"], _look="sheet:kx_celosia.png")],
+                            1: [{"text": "Bryony", "action": "EVENT", "_look": "sheet:kx_bryony.png", "condition": ["xy_celosia_labs", "not:xy_bryony_labs"],
+                                 "event": {"lines": ["Bryony: Look at poor Celosia! My turn!"], "flag": "xy_bryony_labs",
+                                           "battle": _flare("Bryony", [510, 625], [46, 48],
+                                                            "Bryony: A child beat us both? You and your Pokemon were utterly in sync...", class_="FLARE_ADMIN")}},
+                                _say("Bryony", "Bryony: We used the Power Plant's electricity to ready the weapon. When it fires, those stones drink the Pokemon's energy.",
+                                     condition=["xy_bryony_labs"], _look="sheet:kx_bryony.png")]}, {}),
+        "mable": room(99, {0: [{"text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable.png", "condition": ["not:xy_mable_labs"],
+                                "event": {"lines": ["Mable: Oh-ho? The kid from Frost Cavern - on your lonesome? Your Pokemon don't count, then?",
+                                                    "Mable: We know all about you Trainers through the Holo Caster. Let's see your bond!"],
+                                          "flag": "xy_mable_labs",
+                                          "battle": _flare("Mable", [229, 461], [46, 48], "Mable: Ding-ding-ding! To the victor, the spoils: the Elevator Key!",
+                                                           class_="FLARE_ADMIN", rewards={"balls": 3, "XY_ELEVATOR_KEY": 1})}},
+                               _say("Mable", "Mable: The legend's power... to give life to all around it. Even we can't explain it.",
+                                    condition=["xy_mable_labs"], _look="sheet:kx_mable.png")]}, {}),
+        "rest": room(100, {0: {"text": "Bed", "action": "EVENT", "no_tag": True,
+                               "event": {"lines": ["The bed looks so comfortable... You and your Pokemon took a nap and feel refreshed!"], "heal": True}},
+                           1: _gift("Team Flare Grunt", ["Taking off the suit so it won't wrinkle, eh? Here - think you can use this TM?"],
+                                    "TM087", "xy_labs_taunt", ["Taunt leaves the foe only moves that hurt!"], _look="sheet:kx_flare_m.png")}, {}),
+        "reports": room(101, {}, {1: ["A report on the desk: \"As a young man I travelled Kalos helping those with nothing...",
+                                      "...but they came to take my help for granted, demanding more and more. This world cannot keep growing forever.\""],
+                                  2: ["Research notes: \"People and Pokemon working side by side made many things... and the world filled up.\""],
+                                  3: ["Research notes: \"The king's name was AZ. He was both the beginning and the end.\""],
+                                  4: ["Research notes: \"Full of sorrow, AZ built the ultimate weapon.\""],
+                                  5: ["Research notes: \"The king's younger brother told his heirs where the weapon lay, and died.\""],
+                                  6: ["Research notes: \"When AZ vanished, he took the weapon's key with him.\""],
+                                  7: ["Research notes: \"AZ's younger brother led those who wanted to seize Kalos.\""],
+                                  8: ["Research notes: \"The king was proud of the technology that made Kalos rich - and used it for war.\""],
+                                  9: ["Research notes: \"The war grew so ugly that the king...\" The rest is torn away."],
+                                  10: ["Research notes: \"The mountains never meet, but people meet people.\""]}),
+        "hall": room(94, {0: _say("AZ", "AZ: Get the key back. It must not be used. Everything will vanish again.", _look="sheet:kx_az.png"),
+                          1: _say("Lysandre", "Lysandre: It's finally time. Follow me to my chambers.", condition=["not:xy_labs_az"],
+                                  _look="sheet:kx_lysandre.png")}, {},
+                     scenes=[{"trigger": {"zone": [8, 3, 12, 9]}, "condition": ["not:xy_labs_az"], "flag": "xy_labs_az", "cast": [],
+                              "call": ["AZ: Listen, you who will face Lysandre.",
+                                       "AZ: Take the key back. Do you want to know unending pain... like mine?",
+                                       "Lysandre: That is AZ. He shares a name with a king of 3,000 years ago - and he wore the weapon's key round his neck.",
+                                       "Lysandre: Come down to B3F. Your choice there will decide everything."]}]),
+        "b3": room(95, {0: _say("Lysandre", "Lysandre: Whether we use the weapon or leave it buried rests with you, chosen one.",
+                                condition=["not:" + LABS_DONE], _look="sheet:kx_lysandre.png"),
+                        1: [{"text": "Xerosic", "action": "EVENT", "_look": "sheet:kx_scientist_m.png", "condition": ["not:xy_xerosic_labs"],
+                             "event": {"lines": ["Xerosic: Oh ho ho! The one I've heard so much about! I must do a little research on you!"],
+                                       "flag": "xy_xerosic_labs",
+                                       "battle": _flare("Xerosic", [169, 687], [46, 48], "Xerosic: Wonderful! Amazing! Such skill and bravery!",
+                                                        class_="FLARE_ADMIN", is_boss_battle=True)}},
+                            {"text": "Xerosic ", "action": "EVENT", "_look": "sheet:kx_scientist_m.png",
+                             "condition": ["xy_xerosic_labs", "not:" + LABS_DONE],
+                             "event": {"world": "kalos_story", "buttons": True}},
+                            _say("Xerosic  ", "Xerosic: The poisonous flower has bloomed in Geosenge Town! Oh ho ho!",
+                                 condition=[LABS_DONE], _look="sheet:kx_scientist_m.png")]}, {}),
+    },
+)
+_pads(LABS, 96)
+_town_trainers(LABS, 96, {5: "Team Flare Grunt (labs 1)", 6: "Team Flare Grunt (labs 2)", 7: "Team Flare Grunt (labs 3)",
+                          8: "Team Flare Grunt (labs 4)", 9: "Team Flare Grunt (labs 5)", 10: "Team Flare Grunt (labs 6)",
+                          11: "Team Flare Grunt (labs 7)", 12: "Team Flare Grunt (labs 8)"})
+LABS["scenes"] = LABS_SCENE
+def _add_sign(m, x, y, lines, event=None):
+    """A sign more on a built map ("!" at (x, y), its lines slotted in reading order); event: what reading it does."""
+    sg = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "!")
+    i = sum(1 for t in sg if t < (y, x))
+    rows = [list(r) for r in m["art"]]
+    rows[y][x] = "!"
+    m["art"] = ["".join(r) for r in rows]
+    m.setdefault("signs", []).insert(i, lines)
+    if event:
+        m.setdefault("sign_events", {})["%d,%d" % (x, y)] = event
+
+
+_add_sign(LABS, 25, 26, ["A lift. It needs a key."],   # (X's lift: a menu of floors, once you have the Elevator Key - no figure stands here)
+          {"text": "Elevator", "action": "EVENT", "event": {"requires": ["world:kalos_story:item:XY_ELEVATOR_KEY"],
+                                                           "fail": ["It won't move without the Elevator Key."],
+                                                           "lines": ["You used the Elevator Key."], "lift": LIFT_LABS}})
+for _rn, _x, _y in (("hall", 36, 5), ("b3", 13, 30)):   # (the lift back down: B1F's lift menu picks the floor)
+    _rows = [list(r) for r in LABS["rooms"][_rn]["art"]]
+    _rows[_y][_x] = "h"
+    LABS["rooms"][_rn]["art"] = ["".join(r) for r in _rows]
+    LABS["rooms"][_rn]["exits"]["h"] = "OUT:25,25"
+
+# ------------------------------------------------------------------------- Geosenge: the weapon risen (22), the crater (23)
+def _geosenge_alt(z, people, scenes):
+    """Geosenge as X redraws it: zone z's grid cut to today's frame (one row taller in X), today's doors (the Center,
+    the hotel and the houses still stand), today's rooms."""
+    k = "%d_geo21" % z
+    g = dict(GEO[str(z)])
+    g["rows"] = g["rows"][1:]
+    g.update(h=g["h"] - 1, origin=[g["origin"][0], g["origin"][1] + 1], scene_at=[g["scene_at"][0], g["scene_at"][1] + 1],
+             doors=GEO["21"]["doors"], people=[], items=[], signs=[], triggers=[], edges={})
+    GEO[k] = g
+    m = town(k, {}, {}, {24: ("center", "center"), 25: ("house", "hotel"), 27: ("house", "house_stone"), 28: ("house", "house_old"),
+                         268: ("gate", None, "KALOS_ROUTE_10"), 269: ("gate", None, "KALOS_ROUTE_11")},
+             rooms=GEOSENGE["rooms"], scenes=scenes, extra_people=people)
+    return m
+
+
+HQ_GRUNT = {"text": "Team Flare Grunt", "action": "EVENT", "_look": "sheet:kx_flare_m.png", "condition": ["not:xy_hq_door_grunt"],
+            "event": {"lines": ["Team Flare Grunt: The flower has bloomed! Nobody gets into our base!"], "flag": "xy_hq_door_grunt",
+                      "battle": _flare("Team Flare Grunt", [560], [48], "Grunt: No... The base... Lysandre...")}}
+RIVAL_HQ = [{"trigger": {"zone": [1, 6, 4, 9]}, "condition": ["xy_hq_door_grunt", "not:xy_hq_rival", cond], "flag": "xy_hq_rival",
+             "cast": [{"sheet": sheet, "from": [6, 20], "to": "player", "stay": True,
+                       "lines": ["%s: {player_name}! Team Flare's base is up there, isn't it? I'm coming with you." % who,
+                                 "%s: Whatever they're planning, we stop it - together." % who]}]}
+            for cond, sheet, who in ((BOY, "kx_serena.png", "Serena"), (GIRL, "kx_calem.png", "Calem"))]
+GEOSENGE_RUINED = _geosenge_alt(22, [(2, 5, HQ_GRUNT)], RIVAL_HQ)
+_rows = [list(r) for r in GEOSENGE_RUINED["art"]]
+for _x in (1, 2, 3):   # (the stair path at the northwest corner, open now: up to Team Flare's Secret HQ)
+    _rows[0][_x] = "^"
+GEOSENGE_RUINED["art"] = ["".join(r) for r in _rows]
+GEOSENGE_RUINED["exits"]["^"] = "GEOSENGE_FLARE_HQ"
+GEOSENGE_RUINED["barred"] = [{"tiles": [[1, 0], [2, 0], [3, 0]], "flag": "xy_hq_door_grunt", "look": "unseen",
+                              "lines": ["A Team Flare Grunt blocks the stairs."]}]
+AZ_CRATER = [{"trigger": "enter", "condition": [HQ_DONE, "not:xy_az_crater"], "flag": "xy_az_crater",
+              "cast": [{"sheet": "kx_az.png", "from": [30, 60], "to": "player",
+                        "lines": ["AZ: ...The weapon is gone. Long ago, I was a king.",
+                                  "AZ: I had a Pokemon I loved. A war took it from me, and I built a machine to bring it back to life.",
+                                  "AZ: It came back... but when it learned what I'd turned the machine into, it left me.",
+                                  "AZ: The machine became the ultimate weapon. I ended the war - and have wandered ever since. 3,000 years...",
+                                  "(A Holo Clip from Professor Sycamore: he wants to meet you in Couriway Town.)"],
+                        "leave": [30, 101]}]}]
+GEOSENGE_CRATER = _geosenge_alt(23, [], AZ_CRATER)
+GEOSENGE["story_maps"] = [{"when": [LABS_DONE, "not:" + HQ_DONE], "map": GEOSENGE_RUINED},
+                          {"when": [HQ_DONE], "map": GEOSENGE_CRATER}]
+
+# ------------------------------------------------------------------------------------------- Team Flare's Secret HQ
+LOBBY_SCENE = [{"trigger": "enter", "condition": ["not:xy_hq_lysandre", cond], "flag": "xy_hq_lobby",
+                "cast": [{"person": "Lysandre",
+                          "lines": ["Lysandre: The ultimate weapon has bloomed. As we speak it drinks the legendary Pokemon's energy.",
+                                    "%s: We won't let you use it!" % who,
+                                    "Lysandre: Resources are limited, yet people and Pokemon keep multiplying. Tell me - the Mega Ring. Did you share it?",
+                                    "%s: That's different! We competed for it..." % who,
+                                    "Lysandre: When there is one of something, it can't be shared. It is fought over. Pokemon too...",
+                                    "Lysandre: Enough. I will not stop the weapon. I'll keep you busy for just a moment..."],
+                          "then": "event:xy_hq_lysandre"}]}
+               for cond, who in ((BOY, "Serena"), (GIRL, "Calem"))]
+RIVAL_PARTNER = {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [678, 135, 359, 655],
+                 "levels": [45, 46, 46, 49], "team_choice": {"650": [678, 135, 359, 655], "653": [678, 136, 359, 658],
+                                                             "656": [678, 134, 359, 652]}}   # (X's Serena 590-592 / Calem 338-340)
+
+
+def _hq_pair(n, a, b, flag, after):
+    """A tag battle in the hall: you and your rival against two of X's (a, b: name, team, levels)."""
+    first = _flare(a[0], a[1], a[2], after, class_="FLARE_ADMIN")
+    first["battle_options"] = {"double": True, "partner": RIVAL_PARTNER,
+                               "second_trainer": dict(GRUNT_F, name=b[0], team=b[1], levels=b[2])}
+    return {"text": a[0], "action": "EVENT", "_look": "sheet:kx_flare_admin_m.png", "condition": ["xy_hq_shauna", "not:" + flag],
+            "event": {"lines": ["%s: You won't get one step farther! Team Flare moves on to the next level!" % a[0]],
+                      "flag": flag, "battle": first}}
+
+
+HALL_SCENES = [{"trigger": "enter", "condition": ["xy_hq_lysandre", "not:xy_hq_shauna"], "flag": "xy_hq_shauna",
+                "cast": [{"sheet": "kx_shauna.png", "from": [70, 10], "to": "player", "stay": True,
+                          "lines": ["Shauna: {player_name}! Wait for me!", "Shauna: I know I'll just slow you down... but friends should stick together!",
+                                    "(Your rival agrees: it's safer for her to come along than to go back alone.)", "Shauna: Thank you! Let's go!"]}]},
+               {"trigger": {"zone": [38, 24, 42, 28]}, "condition": ["xy_hq_shauna", "not:xy_hq_unlocked"], "flag": "xy_hq_unlocked",
+                "cast": [], "call": ["(An electronic lock seals the door.)",
+                                     "Shauna: This might help! Clemont gave me a device for when you're stuck on a puzzle!",
+                                     "Shauna: Ta-da! The lock's open! ...Oh, and the device broke.",
+                                     "(Your rival: \"The legendary Pokemon is inside. Let's save it together!\")"]}]
+LEGEND = {"X": (716, "Xerneas", "a great tree"), "Y": (717, "Yveltal", "a dark cocoon")}
+LEGEND_BOSS = [{"text": name, "action": "BOSS", "color": "RED", "_look": "mon:%d" % pid,
+                "condition": ["world:kalos_story:version_%s" % v.lower()] + ["xy_hq_admin_%d" % n for n in range(2, 8)] + [
+                              {"any": ["not:xy_legend_caught", "legend_back:xy_legend_caught"]}],
+                "boss": {"id": pid, "name": name, "level": 50, "victory_flag": "xy_legend_caught"}}
+               for v, (pid, name, _what) in LEGEND.items()]
+CHAMBER_SCENES = [{"trigger": "enter", "condition": ["xy_hq_unlocked", "not:xy_hq_lure"], "flag": "xy_hq_lure", "cast": [],
+                   "call": ["Team Flare Admin: The weapon has 99 percent of the legend's energy. Take these runts out!",
+                            "Shauna: Nooo! I hate being chased!",
+                            "(Your rival: \"{player_name}, take care of things here - I'll protect Shauna!\")"]},
+                  {"trigger": "enter", "condition": ["xy_legend_caught", "not:legend_back:xy_legend_caught", "not:" + HQ_DONE],
+                   "flag": "xy_hq_final_seen", "cast": [],
+                   "call": ["Lysandre: So THIS is the mighty legend? It needs help from a human?",
+                            "Lysandre: For me, victory is using the weapon. I'll take its power back - and this time I too shall Mega Evolve!"],
+                   "then": "event:xy_hq_final"}]
+HQ_ADMINS = {2: ("Team Flare Admin", [454], 50), 3: ("Team Flare Admin ", [262], 50), 4: ("Team Flare Admin  ", [229], 50),
+             5: ("Team Flare Admin   ", [42], 50), 6: ("Team Flare Admin    ", [560], 50), 7: ("Team Flare Admin     ", [510], 50)}
+
+
+def _chamber():
+    people = {}
+    for n, (name, team, lv) in HQ_ADMINS.items():
+        flag = "xy_hq_admin_%d" % n
+        people[n] = [{"text": name, "action": "EVENT", "_look": "sheet:kx_flare_admin_%s.png" % ("m" if n < 5 else "f"),
+                      "condition": ["not:" + flag],
+                      "event": {"lines": ["%s: So you really think you can beat us?" % name.rstrip()], "flag": flag,
+                                "also_flags": [],
+                                "battle": _flare(name, team, [lv], "Admin: Contact Lysandre! Call for reinforcements!", class_="FLARE_ADMIN")}}]
+    rm = room(341, people, {}, links={340: ("h", "ROOM:hall")}, scenes=CHAMBER_SCENES,
+              extra_people=[(5, 9, LEGEND_BOSS)])   # (X's legend hangs over the chamber's end: here, a step closer)
+    rows = [list(r) for r in rm["art"]]
+    rows[10][5] = "."
+    rm["art"] = ["".join(r) for r in rows]
+    return rm
+
+
+HQ = town(
+    339, {3: _say("Lysandre", "Lysandre: ...", condition=["not:xy_hq_lysandre"], _look="sheet:kx_lysandre.png")},
+    {}, {340: ("house", "hall"), 342: ("gate", None, "GEOSENGE_TOWN")},
+    rooms={"hall": room(340, {0: _hq_pair(0, ("Team Flare Admin", [510, 310], [47, 48]), ("Team Flare Grunt", [560], [48]),
+                                          "xy_hq_pair_1", "Admin: Ugh... We worried about the future, and Lysandre showed us a certain one..."),
+                              1: _hq_pair(1, ("Team Flare Admin ", [262, 229], [47, 48]), ("Team Flare Grunt ", [510], [48]),
+                                          "xy_hq_pair_2", "Admin: Five million to join Team Flare... wasted?"),
+                              2: _hq_pair(2, ("Team Flare Admin  ", [560], [50]), ("Team Flare Grunt  ", [262], [48]),
+                                          "xy_hq_pair_3", "Grunt: Who's got that flair? ...Not us, apparently.")},
+                              {}, links={341: ("g", "ROOM:chamber")}, scenes=HALL_SCENES),
+           "chamber": _chamber()},
+    scenes=LOBBY_SCENE)
+HQ["rooms"]["hall"]["barred"] = [{"tiles": [[d["x"], d["y"]] for d in GEO["340"]["doors"] if d["to"] == 341], "flag": "xy_hq_unlocked",
+                                  "look": "unseen", "lines": ["An electronic lock seals the door."]}]
+HQ.setdefault("barred", []).append({"tiles": [[d["x"], d["y"]] for d in GEO["339"]["doors"] if d["to"] == 340],
+                                    "flag": "xy_hq_lysandre", "look": "unseen", "lines": ["Lysandre stands in the way."]})
+OUTSIDE.update({340: 339})
+MAPS.update({"LYSANDRE_LABS": LABS, "GEOSENGE_FLARE_HQ": HQ})

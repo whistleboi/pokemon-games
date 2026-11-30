@@ -2300436,6 +2300436,1054 @@
      }
     ]
    }
+  ],
+  "story_maps": [
+   {
+    "when": [
+     "lysandre_labs_cleared",
+     "not:geosenge_flare_cleared"
+    ],
+    "map": {
+     "art": [
+      "c^^^ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c.N.ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c.....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "cc.....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "cccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccc.....ccccccccccccccccccccccccccccccccccccccccccccccc",
+      "cccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+      "cccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccc.....cccccccccccc.c..c....c..c.ccccccccccccccccc",
+      "cccccccccc.....cccccccc.c................c.cccccccccccccc",
+      "ccccccccccc.....cccc.c.......c..............c.ccccccccccc",
+      "cccccccccccc....ccc............................cccccccccc",
+      "ccccccccccccc........................c............ccccccc",
+      "cccccccccccccc.........................c..........c.ccccc",
+      "ccccccccccccc...........cccccccccccc....c............cccc",
+      "cccccccccccccc..........cccccccccccc.....c.cc.......ccccc",
+      "cccccccccccc.........c.ccccccccccccc.........c........ccc",
+      "cccccccccccc............cGDGccccccccc..........c......ccc",
+      "cccccccccccc...ccc..........ccccccccc.................ccc",
+      "ccccccccccc...ccccc........c.cccccccc.........ccccc....cc",
+      "ccccccccccc..cccccc.........cccccccccc.........ccccc...cc",
+      "ccccccccccc..cccccc........cccccccccccc........cccccc..cc",
+      "cccccccccc...cccccc........cccccccccccc........cccccc...c",
+      "cccccccccc...ccccc........cccccccccccccc.......ccccc....c",
+      "ccccccccccc..cccc.........cccccccccccccc.......ccccc...cc",
+      "cccccccccc......c.........cccccccccccccc.......c..c.....c",
+      "cccccccccc................cccccccccccccc............c...c",
+      "ccccccccccc...c..c........cccccccccccccc........c......cc",
+      "cccccccccc........c.......cccccccccccccc................c",
+      "cccccccccc................cccccccccccccc................c",
+      "ccccccccccc...............cccccccccccccc.........ccc...cc",
+      "cccccccccc...cccc.........cccccccccccccc........ccccc...c",
+      "cccccccccc..ccccc..........cccccccccccc.........ccccc...c",
+      "ccccccccccc.cccccc.........cccccccccccc........cccccc..cc",
+      "cccccccccc..cccccc..........cccccccccc.........cccccc...c",
+      "cccccccccc..cccccc............cccccc............ccccc...c",
+      "ccccccccccc.ccccc................................cc....cc",
+      "cccccccccc....cc........................................c",
+      "cccccccccc........c..............................c......c",
+      "ccccccccccc....................................c.......cc",
+      "ccccccccccccc....c............................c......cccc",
+      "cccccccccccc.c....................................c.c.ccc",
+      "ccccccccccc.......c............................c.......cc",
+      "cccccccccc...........c.....cc.........c..c.c.c.........cc",
+      "cccccccccc.........c......c............................DB",
+      "ccccccccccc...........c.c..............................cc",
+      "cccccccccc.............................................cc",
+      "cccccccccc.............................................cc",
+      "ccccccccccc............................................cc",
+      "cccccccccc....ccccc....c.c..............................c",
+      "cccccccccc....ccccc.....................................c",
+      "ccccccccccc...ccccc....c.c.............................cc",
+      "cccccccccc....cFDFc.....................................c",
+      "cccccccccc...........................cccccccccccccccccccc",
+      "ccccccccccc..........................c.................cc",
+      "cccccccccc...........................c..................c",
+      "cccccccccc...........................c..........c.......c",
+      "ccccccccccc..........................c.................cc",
+      "cccccccccc............ccccccc........ccccccc............c",
+      "cccccccccc..ccccccccc.ccccccc........ccccccc.......c....c",
+      "ccccccccccc.c.......c.ccccccc........ccccccc...........cc",
+      "cccccccccc..c.......c.ccccccc........ccccccc............c",
+      "cccccccccc..c.......ccccCDCcc........ccEDEccccccccccc...c",
+      "ccccccccccc.c..........................................cc",
+      "cccccccccc..c...........................................c",
+      "ccccccccccc.ccccccccc..................................cc",
+      "ccccccccccccc........................................cccc",
+      "ccccccccccccc..c..c..c..c..c..ADAccc..c..c..c..c..c..cccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "cccccccccccccccccccccc\"cccccccccccccccccccccccccccccccccc",
+      "cccccccccccccccccccccc\"cccccccccccccccccccccccccccccccccc",
+      "cccccccccccccccccccccc\"cccccccccccccccccccccccccccccccccc",
+      "cccccccccccccccccccccc\"cccccccccccccccccccccccccccccccccc"
+     ],
+     "exits": {
+      "A": "KALOS_ROUTE_10",
+      "B": "KALOS_ROUTE_11",
+      "^": "GEOSENGE_FLARE_HQ"
+     },
+     "buildings": {
+      "A": "gate",
+      "B": "gate",
+      "C": "center",
+      "E": "house",
+      "F": "house",
+      "G": "house"
+     },
+     "roofs": {
+      "_picture": {
+       "f": "xy_ground/K22.png",
+       "at": [
+        3,
+        18
+       ],
+       "px": 32
+      },
+      "_buildings_in_picture": true,
+      "_signs_in_picture": true,
+      "_shadows": true
+     },
+     "signs": [],
+     "people": [
+      {
+       "text": "Team Flare Grunt",
+       "action": "EVENT",
+       "_look": "sheet:kx_flare_m.png",
+       "condition": [
+        "not:xy_hq_door_grunt"
+       ],
+       "event": {
+        "lines": [
+         "Team Flare Grunt: The flower has bloomed! Nobody gets into our base!"
+        ],
+        "flag": "xy_hq_door_grunt",
+        "battle": {
+         "class": "FLARE_GRUNT",
+         "sprite": "flare_grunt.png",
+         "name": "Team Flare Grunt",
+         "team": [
+          560
+         ],
+         "levels": [
+          48
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Grunt: No... The base... Lysandre..."
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "rooms": {
+      "center": {
+       "theme": "room",
+       "art": [
+        "ccccccccccccccccccc",
+        "cccccccccccccccc.cc",
+        "cccccccccccccNcc.cc",
+        "ccccccccccc......cc",
+        "cc......ccc......cc",
+        "cc......ccc......cc",
+        "cc......ccc......cc",
+        "cc......ccc......cc",
+        "cc.c...ccccc...cccc",
+        "c..N....ccc.......c",
+        "c.......cNc.....ccc",
+        "cc...............cc",
+        "cc..............ccc",
+        "cc.............N.cc",
+        "cc...............cc",
+        "ccccc.ccvvvcc.c.ccc",
+        "c.....ccccccc.....c",
+        "cc...ccccccccc...cc",
+        "ccccccccccccccccccc"
+       ],
+       "exits": {
+        "v": "OUT:25,76"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K24.png",
+         "at": [
+          11,
+          12
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Shop",
+         "action": "SHOP",
+         "_look": "sheet:kx_clerk.png"
+        },
+        {
+         "text": "Backpacker",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "The big stones hardly weather at all. People here say they stand for forever."
+          ]
+         },
+         "_look": "sheet:kx_woman_1.png"
+        },
+        {
+         "text": "Nurse",
+         "action": "HEAL",
+         "_look": "sheet:kx_nurse.png"
+        },
+        {
+         "text": "Monsieur",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
+          ]
+         },
+         "_look": "sheet:kx_stylist.png"
+        }
+       ]
+      },
+      "hotel": {
+       "theme": "room",
+       "art": [
+        "ccccccccccccccccccccccccccc",
+        "ccccc..cccccccccccccccccccc",
+        "c^^^c...ccccccccccccccccccc",
+        "c...c...ccccccccccccccccccc",
+        "c.......ccccccccccccccccccc",
+        "c........................cc",
+        "c............N............c",
+        "c.........................c",
+        "c...N.....................c",
+        "c.........................c",
+        "c.c.......................c",
+        "cc.c......................c",
+        "c.c.......................c",
+        "c.....c..cccvvvccc...c...cc",
+        "c....c.c.ccccccccc...c...cc",
+        "cc....c..ccccccccc...c...cc",
+        "ccccccccccccccccccccccccccc"
+       ],
+       "exits": {
+        "v": "OUT:40,76",
+        "^": "ROOM:hotel_2f"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K25.png",
+         "at": [
+          3,
+          7
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Hotel owner",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Welcome to Hotel Marine Snow, in Geosenge - the town of stones!"
+          ]
+         },
+         "_look": "sheet:kx_pokefan_m.png"
+        },
+        {
+         "text": "Backpacker",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "I came all this way just to see the stones. Worth it!"
+          ]
+         },
+         "_look": "sheet:kx_ranger_f.png"
+        }
+       ]
+      },
+      "hotel_2f": {
+       "theme": "room",
+       "art": [
+        "cccccccccccccccccccccccccc",
+        "c......ccccccccccccccccccc",
+        "c.......cccccccccccccccccc",
+        "c.......cccccccccccccccccc",
+        "c...c....................c",
+        "cvvvc....................c",
+        "ccccc....................c",
+        "ccccc...ccccc...ccc...cccc",
+        "ccccc...ccccc...ccc...cccc",
+        "c........c.......c.......c",
+        "c........c.......c.......c",
+        "c........c.......c.......c",
+        "cccc.....c.......c....N..c",
+        "cccc.....cccc....c....cccc",
+        "cc.......cccc....c....cccc",
+        "cccc.....cc....ccccc....cc",
+        "cccc.....ccccccccccccccccc",
+        "cc....c.cccccccccccccccccc",
+        "cccccccccccccccccccccccccc"
+       ],
+       "exits": {
+        "v": "ROOM:hotel"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K26.png",
+         "at": [
+          3,
+          7
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Mr. Bonding",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Mr. Bonding: Hello again! Every journey makes the bond stronger. Speed Power is yours!"
+          ]
+         },
+         "_look": "sheet:kx_mr_bonding.png"
+        }
+       ]
+      },
+      "house_stone": {
+       "theme": "room",
+       "art": [
+        "cccccccccccccc",
+        "cccc.c.....ccc",
+        "cccc.c..c...cc",
+        "c....c.ccc..cc",
+        "cccc.c.ccc..cc",
+        "cccc.c.cccN..c",
+        "c..N.c..c....c",
+        "c............c",
+        "c............c",
+        "c............c",
+        "ccccc...cccccc",
+        "cccccvvvcccccc",
+        "cccccccccccccc"
+       ],
+       "exits": {
+        "v": "OUT:16,66"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K27.png",
+         "at": [
+          4,
+          3
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Researcher",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "The town's history goes back to ancient times. Nobody knows all of it."
+          ]
+         },
+         "_look": "sheet:kx_breeder_m.png"
+        },
+        {
+         "text": "Scientist",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "A Pokemon holding an Everstone won't evolve. I've plenty - have one!"
+          ],
+          "gift_item": {
+           "EVERSTONE": 1
+          },
+          "flag": "xy_everstone",
+          "done": [
+           "Stones and Pokemon... connected somehow, don't you think?"
+          ]
+         },
+         "_look": "sheet:kx_scientist_m.png"
+        }
+       ]
+      },
+      "house_old": {
+       "theme": "room",
+       "art": [
+        "cccccccccccccc",
+        "cccc.c....Nccc",
+        "cccc.c..c...cc",
+        "c....c.ccc..cc",
+        "cccc.c.ccc..cc",
+        "cccc.c.ccc...c",
+        "c....c..c....c",
+        "c............c",
+        "c............c",
+        "c............c",
+        "ccccc...cccccc",
+        "cccccvvvcccccc",
+        "cccccccccccccc"
+       ],
+       "exits": {
+        "v": "OUT:26,31"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K28.png",
+         "at": [
+          4,
+          3
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Old man",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Someone wandering for three thousand years, looking for a Pokemon... I've heard tales like that."
+          ]
+         },
+         "_look": "sheet:kx_gentleman.png"
+        }
+       ]
+      }
+     },
+     "inside": {
+      "25,75": "center",
+      "40,75": "hotel",
+      "16,65": "house_stone",
+      "26,30": "house_old"
+     },
+     "edge_to": {},
+     "scenes": [
+      {
+       "trigger": {
+        "zone": [
+         1,
+         6,
+         4,
+         9
+        ]
+       },
+       "condition": [
+        "xy_hq_door_grunt",
+        "not:xy_hq_rival",
+        "world:kalos_story:male_player"
+       ],
+       "flag": "xy_hq_rival",
+       "cast": [
+        {
+         "sheet": "kx_serena.png",
+         "from": [
+          6,
+          20
+         ],
+         "to": "player",
+         "stay": true,
+         "lines": [
+          "Serena: {player_name}! Team Flare's base is up there, isn't it? I'm coming with you.",
+          "Serena: Whatever they're planning, we stop it - together."
+         ]
+        }
+       ]
+      },
+      {
+       "trigger": {
+        "zone": [
+         1,
+         6,
+         4,
+         9
+        ]
+       },
+       "condition": [
+        "xy_hq_door_grunt",
+        "not:xy_hq_rival",
+        "world:kalos_story:female_player"
+       ],
+       "flag": "xy_hq_rival",
+       "cast": [
+        {
+         "sheet": "kx_calem.png",
+         "from": [
+          6,
+          20
+         ],
+         "to": "player",
+         "stay": true,
+         "lines": [
+          "Calem: {player_name}! Team Flare's base is up there, isn't it? I'm coming with you.",
+          "Calem: Whatever they're planning, we stop it - together."
+         ]
+        }
+       ]
+      }
+     ],
+     "barred": [
+      {
+       "tiles": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         3,
+         0
+        ]
+       ],
+       "flag": "xy_hq_door_grunt",
+       "look": "unseen",
+       "lines": [
+        "A Team Flare Grunt blocks the stairs."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "when": [
+     "geosenge_flare_cleared"
+    ],
+    "map": {
+     "art": [
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "c.....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "cc.....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "cccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccc.....ccccccccccccccccccccccccccccccccccccccccccccccc",
+      "cccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+      "cccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccc.....cccccccccccc.c..c....c..c.ccccccccccccccccc",
+      "cccccccccc.....cccccccc.c.........c......c.cccccccccccccc",
+      "ccccccccccc.....cccc.c..........c...........c.ccccccccccc",
+      "cccccccccccc....ccc..........c.......c.........cccccccccc",
+      "ccccccccccccc..................c...c......c.......ccccccc",
+      "cccccccccccccc................c.........c..c..c...c.ccccc",
+      "ccccccccccccc.......c...ccccc........................cccc",
+      "cccccccccccccc..........ccccc...............c.......ccccc",
+      "cccccccccccc..........c.ccccc..................c......ccc",
+      "cccccccccccc............cGDGc.........................ccc",
+      "cccccccccccc...ccc.............ccccc..................ccc",
+      "ccccccccccc...ccccc.........cccccccccc.........cccc....cc",
+      "ccccccccccc..cccccc.......cccccccccccccc.......ccccc...cc",
+      "ccccccccccc..cccccc......cccccccccccccccc......cccccc..cc",
+      "cccccccccc...cccccc.....cccccccccccccccccc.....cccccc...c",
+      "cccccccccc...ccccc.....cccccccccccccccccccc....ccccc....c",
+      "ccccccccccc..cccc.....ccccccccccccccccccccc....ccccc...cc",
+      "cccccccccc....c.c.....cccccccccccccccccccccc......c.....c",
+      "cccccccccc............cccccccccccccccccccccc.........c..c",
+      "ccccccccccc.c.........cccccccccccccccccccccc.......c...cc",
+      "cccccccccc......c.....cccccccccccccccccccccc............c",
+      "cccccccccc............cccccccccccccccccccccc............c",
+      "ccccccccccc...........cccccccccccccccccccccc.....ccc...cc",
+      "cccccccccc...cccc.....cccccccccccccccccccccc....ccccc...c",
+      "cccccccccc..ccccc.....cccccccccccccccccccccc....ccccc...c",
+      "ccccccccccc.cccccc....cccccccccccccccccccccc...cccccc..cc",
+      "cccccccccc..cccccc.....cccccccccccccccccccc....cccccc...c",
+      "cccccccccc..cccccc.....cccccccccccccccccccc.....ccccc...c",
+      "ccccccccccc.ccccc.......cccccccccccccccccc.......cc....cc",
+      "cccccccccc....cc.........cccccccccccccccc...............c",
+      "cccccccccc....c..c.........cccccccccccc.............c...c",
+      "ccccccccccc.......c..........cccccccc............c.....cc",
+      "ccccccccccccc........................................cccc",
+      "cccccccccccc.c..................................c.c.c.ccc",
+      "ccccccccccc.......c............................c.......cc",
+      "cccccccccc.....c....c......cc.........c...c.c..........cc",
+      "cccccccccc...............c.............................DB",
+      "ccccccccccc..........c.................................cc",
+      "cccccccccc.............................................cc",
+      "cccccccccc.............c...............................cc",
+      "ccccccccccc............................................cc",
+      "cccccccccc....ccccc....c.c..............................c",
+      "cccccccccc....ccccc.....................................c",
+      "ccccccccccc...ccccc....c.c.............................cc",
+      "cccccccccc....cFDFc.....................................c",
+      "cccccccccc...........................cccccccccccccccccccc",
+      "ccccccccccc..........................c.................cc",
+      "cccccccccc...........................c..................c",
+      "cccccccccc...........................c..........c.......c",
+      "ccccccccccc..........................c.................cc",
+      "cccccccccc............ccccccc........ccccccc............c",
+      "cccccccccc..ccccccccc.ccccccc........ccccccc.......c....c",
+      "ccccccccccc.c.......c.ccccccc........ccccccc...........cc",
+      "cccccccccc..c.......c.ccccccc........ccccccc............c",
+      "cccccccccc..c.......ccccCDCcc........ccEDEccccccccccc...c",
+      "ccccccccccc.c..........................................cc",
+      "cccccccccc..c...........................................c",
+      "ccccccccccc.ccccccccc..................................cc",
+      "ccccccccccccc........................................cccc",
+      "ccccccccccccc..c..c..c..c..c..ADAccc..c..c..c..c..c..cccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "ccccccccccccccccccccc\"\"cccccccccccccccccccccccccccccccccc",
+      "cccccccccccccccccccccc\"cccccccccccccccccccccccccccccccccc",
+      "cccccccccccccccccccccc\"cccccccccccccccccccccccccccccccccc",
+      "cccccccccccccccccccccc\"cccccccccccccccccccccccccccccccccc",
+      "cccccccccccccccccccccc\"cccccccccccccccccccccccccccccccccc"
+     ],
+     "exits": {
+      "A": "KALOS_ROUTE_10",
+      "B": "KALOS_ROUTE_11"
+     },
+     "buildings": {
+      "A": "gate",
+      "B": "gate",
+      "C": "center",
+      "E": "house",
+      "F": "house",
+      "G": "house"
+     },
+     "roofs": {
+      "_picture": {
+       "f": "xy_ground/K23.png",
+       "at": [
+        3,
+        18
+       ],
+       "px": 32
+      },
+      "_buildings_in_picture": true,
+      "_signs_in_picture": true,
+      "_shadows": true
+     },
+     "signs": [],
+     "people": [],
+     "rooms": {
+      "center": {
+       "theme": "room",
+       "art": [
+        "ccccccccccccccccccc",
+        "cccccccccccccccc.cc",
+        "cccccccccccccNcc.cc",
+        "ccccccccccc......cc",
+        "cc......ccc......cc",
+        "cc......ccc......cc",
+        "cc......ccc......cc",
+        "cc......ccc......cc",
+        "cc.c...ccccc...cccc",
+        "c..N....ccc.......c",
+        "c.......cNc.....ccc",
+        "cc...............cc",
+        "cc..............ccc",
+        "cc.............N.cc",
+        "cc...............cc",
+        "ccccc.ccvvvcc.c.ccc",
+        "c.....ccccccc.....c",
+        "cc...ccccccccc...cc",
+        "ccccccccccccccccccc"
+       ],
+       "exits": {
+        "v": "OUT:25,76"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K24.png",
+         "at": [
+          11,
+          12
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Shop",
+         "action": "SHOP",
+         "_look": "sheet:kx_clerk.png"
+        },
+        {
+         "text": "Backpacker",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "The big stones hardly weather at all. People here say they stand for forever."
+          ]
+         },
+         "_look": "sheet:kx_woman_1.png"
+        },
+        {
+         "text": "Nurse",
+         "action": "HEAL",
+         "_look": "sheet:kx_nurse.png"
+        },
+        {
+         "text": "Monsieur",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
+          ]
+         },
+         "_look": "sheet:kx_stylist.png"
+        }
+       ]
+      },
+      "hotel": {
+       "theme": "room",
+       "art": [
+        "ccccccccccccccccccccccccccc",
+        "ccccc..cccccccccccccccccccc",
+        "c^^^c...ccccccccccccccccccc",
+        "c...c...ccccccccccccccccccc",
+        "c.......ccccccccccccccccccc",
+        "c........................cc",
+        "c............N............c",
+        "c.........................c",
+        "c...N.....................c",
+        "c.........................c",
+        "c.c.......................c",
+        "cc.c......................c",
+        "c.c.......................c",
+        "c.....c..cccvvvccc...c...cc",
+        "c....c.c.ccccccccc...c...cc",
+        "cc....c..ccccccccc...c...cc",
+        "ccccccccccccccccccccccccccc"
+       ],
+       "exits": {
+        "v": "OUT:40,76",
+        "^": "ROOM:hotel_2f"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K25.png",
+         "at": [
+          3,
+          7
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Hotel owner",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Welcome to Hotel Marine Snow, in Geosenge - the town of stones!"
+          ]
+         },
+         "_look": "sheet:kx_pokefan_m.png"
+        },
+        {
+         "text": "Backpacker",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "I came all this way just to see the stones. Worth it!"
+          ]
+         },
+         "_look": "sheet:kx_ranger_f.png"
+        }
+       ]
+      },
+      "hotel_2f": {
+       "theme": "room",
+       "art": [
+        "cccccccccccccccccccccccccc",
+        "c......ccccccccccccccccccc",
+        "c.......cccccccccccccccccc",
+        "c.......cccccccccccccccccc",
+        "c...c....................c",
+        "cvvvc....................c",
+        "ccccc....................c",
+        "ccccc...ccccc...ccc...cccc",
+        "ccccc...ccccc...ccc...cccc",
+        "c........c.......c.......c",
+        "c........c.......c.......c",
+        "c........c.......c.......c",
+        "cccc.....c.......c....N..c",
+        "cccc.....cccc....c....cccc",
+        "cc.......cccc....c....cccc",
+        "cccc.....cc....ccccc....cc",
+        "cccc.....ccccccccccccccccc",
+        "cc....c.cccccccccccccccccc",
+        "cccccccccccccccccccccccccc"
+       ],
+       "exits": {
+        "v": "ROOM:hotel"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K26.png",
+         "at": [
+          3,
+          7
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Mr. Bonding",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Mr. Bonding: Hello again! Every journey makes the bond stronger. Speed Power is yours!"
+          ]
+         },
+         "_look": "sheet:kx_mr_bonding.png"
+        }
+       ]
+      },
+      "house_stone": {
+       "theme": "room",
+       "art": [
+        "cccccccccccccc",
+        "cccc.c.....ccc",
+        "cccc.c..c...cc",
+        "c....c.ccc..cc",
+        "cccc.c.ccc..cc",
+        "cccc.c.cccN..c",
+        "c..N.c..c....c",
+        "c............c",
+        "c............c",
+        "c............c",
+        "ccccc...cccccc",
+        "cccccvvvcccccc",
+        "cccccccccccccc"
+       ],
+       "exits": {
+        "v": "OUT:16,66"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K27.png",
+         "at": [
+          4,
+          3
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Researcher",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "The town's history goes back to ancient times. Nobody knows all of it."
+          ]
+         },
+         "_look": "sheet:kx_breeder_m.png"
+        },
+        {
+         "text": "Scientist",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "A Pokemon holding an Everstone won't evolve. I've plenty - have one!"
+          ],
+          "gift_item": {
+           "EVERSTONE": 1
+          },
+          "flag": "xy_everstone",
+          "done": [
+           "Stones and Pokemon... connected somehow, don't you think?"
+          ]
+         },
+         "_look": "sheet:kx_scientist_m.png"
+        }
+       ]
+      },
+      "house_old": {
+       "theme": "room",
+       "art": [
+        "cccccccccccccc",
+        "cccc.c....Nccc",
+        "cccc.c..c...cc",
+        "c....c.ccc..cc",
+        "cccc.c.ccc..cc",
+        "cccc.c.ccc...c",
+        "c....c..c....c",
+        "c............c",
+        "c............c",
+        "c............c",
+        "ccccc...cccccc",
+        "cccccvvvcccccc",
+        "cccccccccccccc"
+       ],
+       "exits": {
+        "v": "OUT:26,31"
+       },
+       "buildings": {},
+       "roofs": {
+        "_picture": {
+         "f": "xy_ground/K28.png",
+         "at": [
+          4,
+          3
+         ],
+         "px": 32
+        },
+        "_buildings_in_picture": true,
+        "_signs_in_picture": true,
+        "_shadows": true
+       },
+       "people": [
+        {
+         "text": "Old man",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Someone wandering for three thousand years, looking for a Pokemon... I've heard tales like that."
+          ]
+         },
+         "_look": "sheet:kx_gentleman.png"
+        }
+       ]
+      }
+     },
+     "inside": {
+      "25,75": "center",
+      "40,75": "hotel",
+      "16,65": "house_stone",
+      "26,30": "house_old"
+     },
+     "edge_to": {},
+     "scenes": [
+      {
+       "trigger": "enter",
+       "condition": [
+        "geosenge_flare_cleared",
+        "not:xy_az_crater"
+       ],
+       "flag": "xy_az_crater",
+       "cast": [
+        {
+         "sheet": "kx_az.png",
+         "from": [
+          30,
+          60
+         ],
+         "to": "player",
+         "lines": [
+          "AZ: ...The weapon is gone. Long ago, I was a king.",
+          "AZ: I had a Pokemon I loved. A war took it from me, and I built a machine to bring it back to life.",
+          "AZ: It came back... but when it learned what I'd turned the machine into, it left me.",
+          "AZ: The machine became the ultimate weapon. I ended the war - and have wandered ever since. 3,000 years...",
+          "(A Holo Clip from Professor Sycamore: he wants to meet you in Couriway Town.)"
+         ],
+         "leave": [
+          30,
+          101
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
   ]
  },
  "KALOS_ROUTE_11": {
@@ -2312075,10 +2313123,10 @@
     "theme": "room",
     "art": [
      "ccccccccccccc",
-     "ccc....c..ccc",
+     "ccc...gc..ccc",
      "cc.....N.c.cc",
      "cc.........cc",
-     "c....N.N.c.cc",
+     "c....NNNNc.cc",
      "c...........c",
      "cc.......c.cc",
      "cc.........cc",
@@ -2312091,7 +2313139,8 @@
      "ccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:64,89"
+     "v": "OUT:64,89",
+     "g": "LYSANDRE_LABS"
     },
     "buildings": {},
     "roofs": {
@@ -2312132,6 +2313181,40 @@
       "_look": "sheet:kx_sycamore.png"
      },
      {
+      "text": "Team Flare Grunt",
+      "action": "EVENT",
+      "_look": "sheet:kx_flare_m.png",
+      "condition": [
+       "xy_lysandre_broadcast",
+       "not:xy_cafe_grunt_1"
+      ],
+      "event": {
+       "lines": [
+        "Team Flare Grunt: Our boss's lab? Never heard of it. Now get lost!"
+       ],
+       "flag": "xy_cafe_grunt_1",
+       "battle": {
+        "class": "FLARE_GRUNT",
+        "sprite": "flare_grunt.png",
+        "name": "Team Flare Grunt",
+        "team": [
+         560
+        ],
+        "levels": [
+         46
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Grunt: Tch... There's a secret door in here, sure. Not that you'll find it."
+         ]
+        }
+       }
+      }
+     },
+     {
       "text": "Lysandre",
       "action": "EVENT",
       "event": {
@@ -2312143,6 +2313226,40 @@
        "has_voltage_badge"
       ],
       "_look": "sheet:kx_lysandre.png"
+     },
+     {
+      "text": "Team Flare Grunt ",
+      "action": "EVENT",
+      "_look": "sheet:kx_flare_f.png",
+      "condition": [
+       "xy_cafe_grunt_1",
+       "not:xy_cafe_grunt_2"
+      ],
+      "event": {
+       "lines": [
+        "Team Flare Grunt: You beat him? Fine - but you'll never guess the password!"
+       ],
+       "flag": "xy_cafe_grunt_2",
+       "battle": {
+        "class": "FLARE_GRUNT",
+        "sprite": "flare_grunt.png",
+        "name": "Team Flare Grunt ",
+        "team": [
+         510
+        ],
+        "levels": [
+         46
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Grunt: Ugh... The password's \"open sesame\". Happy now?"
+         ]
+        }
+       }
+      }
      },
      {
       "text": "Gentleman",
@@ -2312190,6 +2313307,21 @@
         ],
         "then": "event:xy_kings_rock"
        }
+      ]
+     }
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        6,
+        1
+       ]
+      ],
+      "flag": "xy_cafe_grunt_2",
+      "look": "unseen",
+      "lines": [
+       "A fine china cabinet stands against the wall. It doesn't budge."
       ]
      }
     ]
@@ -2330523,6 +2331655,1932 @@
        43
       ]
      }
+    ]
+   }
+  ]
+ },
+ "LYSANDRE_LABS": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c.......ccccccccccccccccccccccccccccccccccc.......c",
+   "c.1...1.ccccBDBcccccccccGDGcccccccccCDCcccc.1.....c",
+   "c.......cccc...ccccccccc...ccccccccc...cccc.....X.c",
+   "ccccNcccc.............3....c....c.........cccc.cccc",
+   "c.......c......ccccccc.c.1.c....c.........3.......c",
+   "c.......c..X...c......3c...c....4.........c.......c",
+   "c.1.....c......c...ccc.ccccc....c.........c.N...1.c",
+   "c.......c......4...c.......c4...c.......X.c.......c",
+   "ccccccccc.....cc...c.......c.ccccccc6cc.c6ccccccccc",
+   "ccccccccc4....c....c...X...4...........6c.ccccccccc",
+   "ccccccccc.ccccc6cccc...c6ccc.ccccccc.cc.c.ccccccccc",
+   "ccccccccc.c...c....c...c.....c.6..3...c.c.ccccccccc",
+   "ccccccccc.c.1.c....c...c.....c........c.c.ccccccccc",
+   "ccccccccc.c...c........c.....c........c.c.ccccccccc",
+   "ccccccccc.c.N.c..X....5.3...5..3..5....3c.ccccccccc",
+   "cccccccc..ccccc..c.ccccccccccc.cccccccccc..cccccccc",
+   "ccccccFD.........c.c...........cX..........DEcccccc",
+   "cccccccc.........c.c.......ccccc...........cccccccc",
+   "ccccccccc.cccccccc.c.......c.....cccccccc.ccccccccc",
+   "ccccccccc.c..4....6........c.1...c......c.ccccccccc",
+   "ccccccccc.c........c.......c.....c.1....c.ccccccccc",
+   "ccccccccc.c....1...c...ccccccccccc......c.ccccccccc",
+   "ccccccccc.c........c.1.ccccc.....c......c.ccccccccc",
+   "ccccccccc.c...X....c...ccccc.....c.......3ccccccccc",
+   "ccccccccc5ccc5ccc..cccccccccc6c..c6cc6ccc.ccccccccc",
+   "ccccccccc...c...c...3....!....c..c....c...ccccccccc",
+   "ccccccccc...c...c...c....N..1.c..c....c.1.ccccccccc",
+   "ccccccccc...c...3...c.........c.......c...ccccccccc",
+   "ccccccccc.1.c...c...c.........c.......cX..ccccccccc",
+   "ccccccccc...c...c...4..c...c..c..c4......5ccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccAD..cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "A": "LUMIOSE_PLAZAS"
+  },
+  "buildings": {
+   "A": "gate",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house",
+   "G": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K96.png",
+    "at": [
+     5,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "A lift. It needs a key."
+   ]
+  ],
+  "people": [
+   {
+    "text": "Aliana",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Aliana: Ah ha ha! The little Trainer from the Power Plant! I don't have the key - but which warp panel is it? Which one?"
+     ]
+    },
+    "_look": "sheet:kx_aliana.png"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_x7185",
+    "event": {
+     "lines": [
+      "You found a Black Glasses!"
+     ],
+     "gift_item": {
+      "BLACK_GLASSES": 1
+     },
+     "flag": "xy_ball_x7185"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_x7184",
+    "event": {
+     "lines": [
+      "You found a Hyper Potion!"
+     ],
+     "gift_item": {
+      "HYPER_POTION": 1
+     },
+     "flag": "xy_ball_x7184"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Lysandre",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lysandre: ..."
+     ]
+    },
+    "condition": [
+     "not:xy_labs_lysandre"
+    ],
+    "_look": "sheet:kx_lysandre.png"
+   }
+  ],
+  "rooms": {
+   "defenders": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "ccc.....ccc",
+     "ccc..c..ccc",
+     "c...ccc...c",
+     "ccc.....ccc",
+     "c.........c",
+     "c.........c",
+     "ccccN.Ncccc",
+     "c.c.....c.c",
+     "c.........c",
+     "cccc...cccc",
+     "c.c.....c.c",
+     "c.........c",
+     "cccc...cccc",
+     "c.c.....c.c",
+     "c.........c",
+     "c.........c",
+     "ccccvvvcccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:13,3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K97.png",
+      "at": [
+       1,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Masked woman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "We came at a certain professor's request, to stop Team Flare. Don't do anything reckless!",
+        "Here - take these with you."
+       ],
+       "gift_item": {
+        "REVIVE": 3
+       },
+       "flag": "xy_defenders_revives",
+       "done": [
+        "The professor is using every friend he has to stop Team Flare's plan."
+       ]
+      },
+      "_look": "sheet:kx_dexio.png"
+     },
+     {
+      "text": "Masked man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "No sign of him here either... We're looking for a really tall man. Team Flare is after him too."
+       ]
+      },
+      "_look": "sheet:kx_sina.png"
+     }
+    ]
+   },
+   "lab_ne": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "ccc.ccc.ccc",
+     "c.c.ccc.c.c",
+     "c...ccc...c",
+     "c.c.....c.c",
+     "c.........c",
+     "c....c....c",
+     "c...ccc...c",
+     "cc.......cc",
+     "ccc.N.N.ccc",
+     "cc.......cc",
+     "cc.......cc",
+     "ccc.....ccc",
+     "cc.......cc",
+     "cc.......cc",
+     "ccc.....ccc",
+     "cc.......cc",
+     "ccccvvvcccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:37,3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K98.png",
+      "at": [
+       1,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Celosia",
+       "action": "EVENT",
+       "_look": "sheet:kx_celosia.png",
+       "condition": [
+        "not:xy_celosia_labs"
+       ],
+       "event": {
+        "lines": [
+         "Celosia: I've seen this kid somewhere before... Obviously not Team Flare. Let's get them!"
+        ],
+        "flag": "xy_celosia_labs",
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Celosia",
+         "team": [
+          310,
+          452
+         ],
+         "levels": [
+          46,
+          48
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Celosia: Oh! What a brute!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Celosia",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Celosia: The stones on Route 10 are graves - of the Pokemon the weapon killed 3,000 years ago."
+        ]
+       },
+       "condition": [
+        "xy_celosia_labs"
+       ],
+       "_look": "sheet:kx_celosia.png"
+      }
+     ],
+     [
+      {
+       "text": "Bryony",
+       "action": "EVENT",
+       "_look": "sheet:kx_bryony.png",
+       "condition": [
+        "xy_celosia_labs",
+        "not:xy_bryony_labs"
+       ],
+       "event": {
+        "lines": [
+         "Bryony: Look at poor Celosia! My turn!"
+        ],
+        "flag": "xy_bryony_labs",
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Bryony",
+         "team": [
+          510,
+          625
+         ],
+         "levels": [
+          46,
+          48
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Bryony: A child beat us both? You and your Pokemon were utterly in sync..."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Bryony",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Bryony: We used the Power Plant's electricity to ready the weapon. When it fires, those stones drink the Pokemon's energy."
+        ]
+       },
+       "condition": [
+        "xy_bryony_labs"
+       ],
+       "_look": "sheet:kx_bryony.png"
+      }
+     ]
+    ]
+   },
+   "mable": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccc...ccc",
+     "cccccccccc...c...c",
+     "cccccccccc..ccc..c",
+     "cccccccccc.......c",
+     "cccc.cc.cc.......c",
+     "ccc.cc.ccccc.N.ccc",
+     "ccc..c..cccc...ccc",
+     "ccc..............c",
+     "cv.............ccc",
+     "c................c",
+     "c..............ccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:43,18"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K99.png",
+      "at": [
+       0,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Mable",
+       "action": "EVENT",
+       "_look": "sheet:kx_mable.png",
+       "condition": [
+        "not:xy_mable_labs"
+       ],
+       "event": {
+        "lines": [
+         "Mable: Oh-ho? The kid from Frost Cavern - on your lonesome? Your Pokemon don't count, then?",
+         "Mable: We know all about you Trainers through the Holo Caster. Let's see your bond!"
+        ],
+        "flag": "xy_mable_labs",
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Mable",
+         "team": [
+          229,
+          461
+         ],
+         "levels": [
+          46,
+          48
+         ],
+         "rewards": {
+          "balls": 3,
+          "XY_ELEVATOR_KEY": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Mable: Ding-ding-ding! To the victor, the spoils: the Elevator Key!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Mable",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mable: The legend's power... to give life to all around it. Even we can't explain it."
+        ]
+       },
+       "condition": [
+        "xy_mable_labs"
+       ],
+       "_look": "sheet:kx_mable.png"
+      }
+     ]
+    ]
+   },
+   "rest": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "ccc...cccccccccccc",
+     "ccc...cccccccccccc",
+     "ccc...cccccccccccc",
+     "c.......cccccccccc",
+     "ccc...ccNcc.cc.ccc",
+     "ccc...cc.cc.cc.ccc",
+     "ccc...cc.cc.cc.ccc",
+     "c...........N..ccc",
+     "c.c.............vc",
+     "c...N............c",
+     "cc...............c",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:7,18"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K100.png",
+      "at": [
+       2,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_x7186",
+      "event": {
+       "lines": [
+        "You found a Revive!"
+       ],
+       "gift_item": {
+        "REVIVE": 1
+       },
+       "flag": "xy_ball_x7186"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Team Flare Grunt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Taking off the suit so it won't wrinkle, eh? Here - think you can use this TM?"
+       ],
+       "gift_item": {
+        "TM087": 1
+       },
+       "flag": "xy_labs_taunt",
+       "done": [
+        "Taunt leaves the foe only moves that hurt!"
+       ]
+      },
+      "_look": "sheet:kx_flare_m.png"
+     },
+     {
+      "text": "Bed",
+      "action": "EVENT",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "The bed looks so comfortable... You and your Pokemon took a nap and feel refreshed!"
+       ],
+       "heal": true
+      },
+      "_look": "sheet:kx_flare_f.png"
+     }
+    ]
+   },
+   "reports": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "cccN....ccc",
+     "ccc..!ccccc",
+     "c.........c",
+     "c.c....!ccc",
+     "c!........c",
+     "cc.....!ccc",
+     "c.........c",
+     "cccc...cccc",
+     "c.........c",
+     "c!cc...!ccc",
+     "c.........c",
+     "c!cc...!ccc",
+     "c.........c",
+     "c!cc...!ccc",
+     "c.........c",
+     "c.........c",
+     "ccccvvvcccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:25,3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K101.png",
+      "at": [
+       1,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_x7187",
+      "event": {
+       "lines": [
+        "You found a Rare Candy!"
+       ],
+       "gift_item": {
+        "RARE_CANDY": 1
+       },
+       "flag": "xy_ball_x7187"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     }
+    ],
+    "signs": [
+     [
+      "Research notes: \"People and Pokemon working side by side made many things... and the world filled up.\""
+     ],
+     [
+      "Research notes: \"The king's name was AZ. He was both the beginning and the end.\""
+     ],
+     [
+      "A report on the desk: \"As a young man I travelled Kalos helping those with nothing...",
+      "...but they came to take my help for granted, demanding more and more. This world cannot keep growing forever.\""
+     ],
+     [
+      "Research notes: \"Full of sorrow, AZ built the ultimate weapon.\""
+     ],
+     [
+      "Research notes: \"The king's younger brother told his heirs where the weapon lay, and died.\""
+     ],
+     [
+      "Research notes: \"When AZ vanished, he took the weapon's key with him.\""
+     ],
+     [
+      "Research notes: \"AZ's younger brother led those who wanted to seize Kalos.\""
+     ],
+     [
+      "Research notes: \"The king was proud of the technology that made Kalos rich - and used it for war.\""
+     ],
+     [
+      "Research notes: \"The war grew so ugly that the king...\" The rest is torn away."
+     ],
+     [
+      "Research notes: \"The mountains never meet, but people meet people.\""
+     ]
+    ]
+   },
+   "hall": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....ccccccccccccccccccccccccccccccc",
+     "cccc..N..ccccccccccccccccccccccccccccccc",
+     "cccc.....ccccccccccccccccccccccccccccccc",
+     "cccc.....ccccccccccccccccccccccccccccccc",
+     "c...........cccccccccccccccccccccc..h..c",
+     "c...........cccccccccccccccccccccc.....c",
+     "c....N.................................c",
+     "c......................................c",
+     "c......................................c",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "h": "OUT:25,25"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K94.png",
+      "at": [
+       0,
+       1
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "AZ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "AZ: Get the key back. It must not be used. Everything will vanish again."
+       ]
+      },
+      "_look": "sheet:kx_az.png"
+     },
+     {
+      "text": "Lysandre",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lysandre: It's finally time. Follow me to my chambers."
+       ]
+      },
+      "condition": [
+       "not:xy_labs_az"
+      ],
+      "_look": "sheet:kx_lysandre.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        8,
+        3,
+        12,
+        9
+       ]
+      },
+      "condition": [
+       "not:xy_labs_az"
+      ],
+      "flag": "xy_labs_az",
+      "cast": [],
+      "call": [
+       "AZ: Listen, you who will face Lysandre.",
+       "AZ: Take the key back. Do you want to know unending pain... like mine?",
+       "Lysandre: That is AZ. He shares a name with a king of 3,000 years ago - and he wore the weapon's key round his neck.",
+       "Lysandre: Come down to B3F. Your choice there will decide everything."
+      ]
+     }
+    ]
+   },
+   "b3": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "ccccc.....ccccccc",
+     "c.ccc.....ccc.ccc",
+     "c.ccc.....ccc.ccc",
+     "c.ccc.....ccc.ccc",
+     "c.............ccc",
+     "c.............ccc",
+     "c.....N.N.....ccc",
+     "c.............ccc",
+     "c.............ccc",
+     "cccc.......cccccc",
+     "cccc.......cccccc",
+     "c.............ccc",
+     "cccc.......cccccc",
+     "cccc.......cccccc",
+     "c.............ccc",
+     "cccc.......cccccc",
+     "cccc.......cccccc",
+     "c.............ccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "cccccc...cccccccc",
+     "c............h..c",
+     "c...............c",
+     "c...............c",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "h": "OUT:25,25"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K95.png",
+      "at": [
+       0,
+       2
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Lysandre",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lysandre: Whether we use the weapon or leave it buried rests with you, chosen one."
+       ]
+      },
+      "condition": [
+       "not:lysandre_labs_cleared"
+      ],
+      "_look": "sheet:kx_lysandre.png"
+     },
+     [
+      {
+       "text": "Xerosic",
+       "action": "EVENT",
+       "_look": "sheet:kx_scientist_m.png",
+       "condition": [
+        "not:xy_xerosic_labs"
+       ],
+       "event": {
+        "lines": [
+         "Xerosic: Oh ho ho! The one I've heard so much about! I must do a little research on you!"
+        ],
+        "flag": "xy_xerosic_labs",
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Xerosic",
+         "team": [
+          169,
+          687
+         ],
+         "levels": [
+          46,
+          48
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Xerosic: Wonderful! Amazing! Such skill and bravery!"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Xerosic ",
+       "action": "EVENT",
+       "_look": "sheet:kx_scientist_m.png",
+       "condition": [
+        "xy_xerosic_labs",
+        "not:lysandre_labs_cleared"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "buttons": true
+       }
+      },
+      {
+       "text": "Xerosic  ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Xerosic: The poisonous flower has bloomed in Geosenge Town! Oh ho ho!"
+        ]
+       },
+       "condition": [
+        "lysandre_labs_cleared"
+       ],
+       "_look": "sheet:kx_scientist_m.png"
+      }
+     ]
+    ]
+   }
+  },
+  "inside": {
+   "13,2": "defenders",
+   "37,2": "lab_ne",
+   "43,17": "mable",
+   "7,17": "rest",
+   "25,2": "reports"
+  },
+  "edge_to": {},
+  "links": {
+   "15,22": [
+    0,
+    2,
+    7
+   ],
+   "2,7": [
+    0,
+    15,
+    22
+   ],
+   "2,2": [
+    0,
+    10,
+    29
+   ],
+   "10,29": [
+    0,
+    2,
+    2
+   ],
+   "6,2": [
+    0,
+    28,
+    27
+   ],
+   "28,27": [
+    0,
+    6,
+    2
+   ],
+   "35,21": [
+    0,
+    12,
+    13
+   ],
+   "12,13": [
+    0,
+    35,
+    21
+   ],
+   "40,27": [
+    0,
+    29,
+    20
+   ],
+   "29,20": [
+    0,
+    40,
+    27
+   ],
+   "21,23": [
+    0,
+    48,
+    7
+   ],
+   "48,7": [
+    0,
+    21,
+    23
+   ],
+   "44,2": [
+    0,
+    25,
+    5
+   ],
+   "25,5": [
+    0,
+    44,
+    2
+   ]
+  },
+  "trainer_spots": [
+   "Team Flare Grunt (labs 4)",
+   "Team Flare Grunt (labs 2)",
+   "Team Flare Grunt (labs 7)",
+   "Team Flare Grunt (labs 6)",
+   "Team Flare Grunt (labs 1)",
+   "Team Flare Grunt (labs 8)",
+   "Team Flare Grunt (labs 5)",
+   "Team Flare Grunt (labs 3)"
+  ],
+  "moves": {
+   "17,15": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "11,6": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "39,29": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "48,3": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "14,24": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "23,10": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "40,8": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "32,17": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:xy_labs_lysandre"
+    ],
+    "flag": "xy_labs_hello",
+    "cast": [
+     {
+      "person": "Lysandre",
+      "lines": [
+       "Lysandre: Welcome. You are here to stop me. But I ask you to wait.",
+       "Lysandre: I tried to save people - the world - with this lab's profits. It changed nothing.",
+       "Lysandre: The world will soon reach the point of no return. Only the chosen will have a ticket to tomorrow.",
+       "Lysandre: Show me your convictions!"
+      ],
+      "then": "event:xy_labs_lysandre"
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "xy_labs_lysandre",
+     "not:xy_labs_key_told"
+    ],
+    "flag": "xy_labs_key_told",
+    "cast": [],
+    "call": [
+     "Lysandre: Stop the weapon if you must - but you'll have to search the whole lab.",
+     "Lysandre: The Elevator Key? One of Team Flare's scientists has it."
+    ]
+   }
+  ],
+  "sign_events": {
+   "25,26": {
+    "text": "Elevator",
+    "action": "EVENT",
+    "event": {
+     "requires": [
+      "world:kalos_story:item:XY_ELEVATOR_KEY"
+     ],
+     "fail": [
+      "It won't move without the Elevator Key."
+     ],
+     "lines": [
+      "You used the Elevator Key."
+     ],
+     "lift": [
+      [
+       "B1F",
+       null,
+       25,
+       27
+      ],
+      [
+       "The hallway",
+       "hall",
+       35,
+       5
+      ],
+      [
+       "B3F",
+       "b3",
+       13,
+       29
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "GEOSENGE_FLARE_HQ": {
+  "art": [
+   "ccccccccccccccccccccccccc",
+   "c...ccccccccccccccccc...c",
+   "c...ccccccccccccccccc...c",
+   "c....ccccccccccccccc....c",
+   "c.....ccccccccccccc.....c",
+   "c.......ccccccccc.......c",
+   "c.......................c",
+   "c.......................c",
+   "D...........N...........c",
+   "c.......................c",
+   "c.......................c",
+   "c.......................c",
+   "c.......................c",
+   "cccccccccc.....cccccccccc",
+   "cccccccccc.....cccccccccc",
+   "c.......................c",
+   "c.......................c",
+   "c.......................c",
+   "c.....ccc.......ccc.....c",
+   "c.....ccc.......ccc.....c",
+   "c.......................c",
+   "c.......................c",
+   "c..cccccc.......cccccc..c",
+   "c...c..c.........c..c...c",
+   "c.......................c",
+   "c.......................c",
+   "c.....ccc.......ccc.....c",
+   "c......c.........c......c",
+   "c.......................c",
+   "c.......................c",
+   "c..cccccc.......cccccc..c",
+   "c...c..c.........c..c...c",
+   "c.......................c",
+   "c.......................c",
+   "c.....ccc.......ccc.....c",
+   "c......c.........c......c",
+   "c.......................c",
+   "c.......................c",
+   "c.......................c",
+   "ccccccccccc...ccccccccccc",
+   "ccccccccccBD..ccccccccccc",
+   "ccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "B": "GEOSENGE_TOWN"
+  },
+  "buildings": {
+   "A": "house",
+   "B": "gate"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K339.png",
+    "at": [
+     28,
+     31
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Lysandre",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lysandre: ..."
+     ]
+    },
+    "condition": [
+     "not:xy_hq_lysandre"
+    ],
+    "_look": "sheet:kx_lysandre.png"
+   }
+  ],
+  "rooms": {
+   "hall": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.......cccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.......cccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.......cccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.......cccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc...cccccccc.......ccccccccccccccccccccccc.................c",
+     "ccccccccccccccc...cccccccc.......ccccccccccccccccccccccc.................c",
+     "ccccccccccccccc...cccccccc..N....ccccccccccccccccccccccc.................c",
+     "ccccccccccccccc...cccccccc.......ccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccc.......ccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccc.......ccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccc.......ccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccc.......ccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccc.......ccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccc.......ccccccccccccc",
+     "ccccccccccccccc...cccccccccc...ccccccccccccccccccccccc.N.....ccccccccccccc",
+     "ccccccccccccccc...cccccccccc.................................ccccccccccccc",
+     "ccccccccccccccc...cccccccccc.................................ccccccccccccc",
+     "ccccccccccccccc...cccccccccc.................................ccccccccccccc",
+     "ccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc.......ccccccccccccccccccccccgggccccccccccccccccccccccccccccccc",
+     "ccccccccccc.......ccccccccccccccccccc.........cccccccccccccccccccccccccccc",
+     "ccccccccccc...N...ccccccccccccccccccc.........cccccccccccccccccccccccccccc",
+     "ccccccccccc.......ccccccccccccccccccc.........cccccccccccccccccccccccccccc",
+     "c.................ccccccccccccccccccc.........cccccccccccccccccccccccccccc",
+     "c.................ccccccccccccccccccc.........cccccccccccccccccccccccccccc",
+     "c.................cccccccc....................cccccccccccccccccccccccccccc",
+     "c...cccccccccccccccccccccc....................cccccccccccccccccccccccccccc",
+     "c...cccccccccccccccccccccc....................cccccccccccccccccccccccccccc",
+     "c...cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "c...cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "c...cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "c...cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "c...cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "c............................ccccccccccccccccccccccccccccccccccccccccccccc",
+     "c............................ccccccccccccccccccccccccccccccccccccccccccccc",
+     "c............................ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "g": "ROOM:chamber"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K340.png",
+      "at": [
+       6,
+       20
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Team Flare Admin ",
+      "action": "EVENT",
+      "_look": "sheet:kx_flare_admin_m.png",
+      "condition": [
+       "xy_hq_shauna",
+       "not:xy_hq_pair_2"
+      ],
+      "event": {
+       "lines": [
+        "Team Flare Admin : You won't get one step farther! Team Flare moves on to the next level!"
+       ],
+       "flag": "xy_hq_pair_2",
+       "battle": {
+        "class": "FLARE_ADMIN",
+        "sprite": "flare_grunt.png",
+        "name": "Team Flare Admin ",
+        "team": [
+         262,
+         229
+        ],
+        "levels": [
+         47,
+         48
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Admin: Five million to join Team Flare... wasted?"
+         ]
+        },
+        "battle_options": {
+         "double": true,
+         "partner": {
+          "name": "{rival_name}",
+          "class": "PKMN_TRAINER",
+          "sprite": "{rival_character}",
+          "team": [
+           678,
+           135,
+           359,
+           655
+          ],
+          "levels": [
+           45,
+           46,
+           46,
+           49
+          ],
+          "team_choice": {
+           "650": [
+            678,
+            135,
+            359,
+            655
+           ],
+           "653": [
+            678,
+            136,
+            359,
+            658
+           ],
+           "656": [
+            678,
+            134,
+            359,
+            652
+           ]
+          }
+         },
+         "second_trainer": {
+          "class": "FLARE_GRUNT",
+          "sprite": "flare_grunt.png",
+          "name": "Team Flare Grunt ",
+          "team": [
+           510
+          ],
+          "levels": [
+           48
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "text": "Team Flare Admin",
+      "action": "EVENT",
+      "_look": "sheet:kx_flare_admin_m.png",
+      "condition": [
+       "xy_hq_shauna",
+       "not:xy_hq_pair_1"
+      ],
+      "event": {
+       "lines": [
+        "Team Flare Admin: You won't get one step farther! Team Flare moves on to the next level!"
+       ],
+       "flag": "xy_hq_pair_1",
+       "battle": {
+        "class": "FLARE_ADMIN",
+        "sprite": "flare_grunt.png",
+        "name": "Team Flare Admin",
+        "team": [
+         510,
+         310
+        ],
+        "levels": [
+         47,
+         48
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Admin: Ugh... We worried about the future, and Lysandre showed us a certain one..."
+         ]
+        },
+        "battle_options": {
+         "double": true,
+         "partner": {
+          "name": "{rival_name}",
+          "class": "PKMN_TRAINER",
+          "sprite": "{rival_character}",
+          "team": [
+           678,
+           135,
+           359,
+           655
+          ],
+          "levels": [
+           45,
+           46,
+           46,
+           49
+          ],
+          "team_choice": {
+           "650": [
+            678,
+            135,
+            359,
+            655
+           ],
+           "653": [
+            678,
+            136,
+            359,
+            658
+           ],
+           "656": [
+            678,
+            134,
+            359,
+            652
+           ]
+          }
+         },
+         "second_trainer": {
+          "class": "FLARE_GRUNT",
+          "sprite": "flare_grunt.png",
+          "name": "Team Flare Grunt",
+          "team": [
+           560
+          ],
+          "levels": [
+           48
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "text": "Team Flare Admin  ",
+      "action": "EVENT",
+      "_look": "sheet:kx_flare_admin_m.png",
+      "condition": [
+       "xy_hq_shauna",
+       "not:xy_hq_pair_3"
+      ],
+      "event": {
+       "lines": [
+        "Team Flare Admin  : You won't get one step farther! Team Flare moves on to the next level!"
+       ],
+       "flag": "xy_hq_pair_3",
+       "battle": {
+        "class": "FLARE_ADMIN",
+        "sprite": "flare_grunt.png",
+        "name": "Team Flare Admin  ",
+        "team": [
+         560
+        ],
+        "levels": [
+         50
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Grunt: Who's got that flair? ...Not us, apparently."
+         ]
+        },
+        "battle_options": {
+         "double": true,
+         "partner": {
+          "name": "{rival_name}",
+          "class": "PKMN_TRAINER",
+          "sprite": "{rival_character}",
+          "team": [
+           678,
+           135,
+           359,
+           655
+          ],
+          "levels": [
+           45,
+           46,
+           46,
+           49
+          ],
+          "team_choice": {
+           "650": [
+            678,
+            135,
+            359,
+            655
+           ],
+           "653": [
+            678,
+            136,
+            359,
+            658
+           ],
+           "656": [
+            678,
+            134,
+            359,
+            652
+           ]
+          }
+         },
+         "second_trainer": {
+          "class": "FLARE_GRUNT",
+          "sprite": "flare_grunt.png",
+          "name": "Team Flare Grunt  ",
+          "team": [
+           262
+          ],
+          "levels": [
+           48
+          ]
+         }
+        }
+       }
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_hq_lysandre",
+       "not:xy_hq_shauna"
+      ],
+      "flag": "xy_hq_shauna",
+      "cast": [
+       {
+        "sheet": "kx_shauna.png",
+        "from": [
+         70,
+         10
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Shauna: {player_name}! Wait for me!",
+         "Shauna: I know I'll just slow you down... but friends should stick together!",
+         "(Your rival agrees: it's safer for her to come along than to go back alone.)",
+         "Shauna: Thank you! Let's go!"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        38,
+        24,
+        42,
+        28
+       ]
+      },
+      "condition": [
+       "xy_hq_shauna",
+       "not:xy_hq_unlocked"
+      ],
+      "flag": "xy_hq_unlocked",
+      "cast": [],
+      "call": [
+       "(An electronic lock seals the door.)",
+       "Shauna: This might help! Clemont gave me a device for when you're stuck on a puzzle!",
+       "Shauna: Ta-da! The lock's open! ...Oh, and the device broke.",
+       "(Your rival: \"The legendary Pokemon is inside. Let's save it together!\")"
+      ]
+     }
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        40,
+        30
+       ]
+      ],
+      "flag": "xy_hq_unlocked",
+      "look": "unseen",
+      "lines": [
+       "An electronic lock seals the door."
+      ]
+     }
+    ]
+   },
+   "chamber": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccc",
+     "cccccccccccccccccc..c",
+     "cccccccccccccccccc..c",
+     "cccccccccccccccccc..c",
+     "ccccccccccccccccccccc",
+     "cccccccccccccccccc..c",
+     "cccccccccccccccccc..c",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "cccccNccccccccccccccc",
+     "ccccc.ccccccccccccccc",
+     "cccccNccccccccccccccc",
+     "cccc...cccccccccccccc",
+     "cccc...cccccccccccccc",
+     "ccc.....ccccccccccccc",
+     "cc.N...N.cccccccccccc",
+     "cc...N...cccccccccccc",
+     "c.........ccccccccccc",
+     "c...N.N...ccccccccccc",
+     "c.........ccccccccccc",
+     "c.........ccccccccccc",
+     "c.........ccccccccccc",
+     "c.........ccccccccccc",
+     "cc.......cccccccccccc",
+     "cc.......cccccccccccc",
+     "ccchhhhhccccccccccccc",
+     "ccccccccccccccccccccc"
+    ],
+    "exits": {
+     "h": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K341.png",
+      "at": [
+       34,
+       24
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Xerneas",
+       "action": "BOSS",
+       "color": "RED",
+       "_look": "mon:716",
+       "condition": [
+        "world:kalos_story:version_x",
+        "xy_hq_admin_2",
+        "xy_hq_admin_3",
+        "xy_hq_admin_4",
+        "xy_hq_admin_5",
+        "xy_hq_admin_6",
+        "xy_hq_admin_7",
+        {
+         "any": [
+          "not:xy_legend_caught",
+          "legend_back:xy_legend_caught"
+         ]
+        }
+       ],
+       "boss": {
+        "id": 716,
+        "name": "Xerneas",
+        "level": 50,
+        "victory_flag": "xy_legend_caught"
+       }
+      },
+      {
+       "text": "Yveltal",
+       "action": "BOSS",
+       "color": "RED",
+       "_look": "mon:717",
+       "condition": [
+        "world:kalos_story:version_y",
+        "xy_hq_admin_2",
+        "xy_hq_admin_3",
+        "xy_hq_admin_4",
+        "xy_hq_admin_5",
+        "xy_hq_admin_6",
+        "xy_hq_admin_7",
+        {
+         "any": [
+          "not:xy_legend_caught",
+          "legend_back:xy_legend_caught"
+         ]
+        }
+       ],
+       "boss": {
+        "id": 717,
+        "name": "Yveltal",
+        "level": 50,
+        "victory_flag": "xy_legend_caught"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Team Flare Admin",
+       "action": "EVENT",
+       "_look": "sheet:kx_flare_admin_m.png",
+       "condition": [
+        "not:xy_hq_admin_2"
+       ],
+       "event": {
+        "lines": [
+         "Team Flare Admin: So you really think you can beat us?"
+        ],
+        "flag": "xy_hq_admin_2",
+        "also_flags": [],
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Team Flare Admin",
+         "team": [
+          454
+         ],
+         "levels": [
+          50
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Admin: Contact Lysandre! Call for reinforcements!"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Team Flare Admin   ",
+       "action": "EVENT",
+       "_look": "sheet:kx_flare_admin_f.png",
+       "condition": [
+        "not:xy_hq_admin_5"
+       ],
+       "event": {
+        "lines": [
+         "Team Flare Admin: So you really think you can beat us?"
+        ],
+        "flag": "xy_hq_admin_5",
+        "also_flags": [],
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Team Flare Admin   ",
+         "team": [
+          42
+         ],
+         "levels": [
+          50
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Admin: Contact Lysandre! Call for reinforcements!"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Team Flare Admin ",
+       "action": "EVENT",
+       "_look": "sheet:kx_flare_admin_m.png",
+       "condition": [
+        "not:xy_hq_admin_3"
+       ],
+       "event": {
+        "lines": [
+         "Team Flare Admin: So you really think you can beat us?"
+        ],
+        "flag": "xy_hq_admin_3",
+        "also_flags": [],
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Team Flare Admin ",
+         "team": [
+          262
+         ],
+         "levels": [
+          50
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Admin: Contact Lysandre! Call for reinforcements!"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Team Flare Admin    ",
+       "action": "EVENT",
+       "_look": "sheet:kx_flare_admin_f.png",
+       "condition": [
+        "not:xy_hq_admin_6"
+       ],
+       "event": {
+        "lines": [
+         "Team Flare Admin: So you really think you can beat us?"
+        ],
+        "flag": "xy_hq_admin_6",
+        "also_flags": [],
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Team Flare Admin    ",
+         "team": [
+          560
+         ],
+         "levels": [
+          50
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Admin: Contact Lysandre! Call for reinforcements!"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Team Flare Admin  ",
+       "action": "EVENT",
+       "_look": "sheet:kx_flare_admin_m.png",
+       "condition": [
+        "not:xy_hq_admin_4"
+       ],
+       "event": {
+        "lines": [
+         "Team Flare Admin: So you really think you can beat us?"
+        ],
+        "flag": "xy_hq_admin_4",
+        "also_flags": [],
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Team Flare Admin  ",
+         "team": [
+          229
+         ],
+         "levels": [
+          50
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Admin: Contact Lysandre! Call for reinforcements!"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Team Flare Admin     ",
+       "action": "EVENT",
+       "_look": "sheet:kx_flare_admin_f.png",
+       "condition": [
+        "not:xy_hq_admin_7"
+       ],
+       "event": {
+        "lines": [
+         "Team Flare Admin: So you really think you can beat us?"
+        ],
+        "flag": "xy_hq_admin_7",
+        "also_flags": [],
+        "battle": {
+         "class": "FLARE_ADMIN",
+         "sprite": "flare_grunt.png",
+         "name": "Team Flare Admin     ",
+         "team": [
+          510
+         ],
+         "levels": [
+          50
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Admin: Contact Lysandre! Call for reinforcements!"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_hq_unlocked",
+       "not:xy_hq_lure"
+      ],
+      "flag": "xy_hq_lure",
+      "cast": [],
+      "call": [
+       "Team Flare Admin: The weapon has 99 percent of the legend's energy. Take these runts out!",
+       "Shauna: Nooo! I hate being chased!",
+       "(Your rival: \"{player_name}, take care of things here - I'll protect Shauna!\")"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_legend_caught",
+       "not:legend_back:xy_legend_caught",
+       "not:geosenge_flare_cleared"
+      ],
+      "flag": "xy_hq_final_seen",
+      "cast": [],
+      "call": [
+       "Lysandre: So THIS is the mighty legend? It needs help from a human?",
+       "Lysandre: For me, victory is using the weapon. I'll take its power back - and this time I too shall Mega Evolve!"
+      ],
+      "then": "event:xy_hq_final"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "0,8": "hall"
+  },
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:xy_hq_lysandre",
+     "world:kalos_story:male_player"
+    ],
+    "flag": "xy_hq_lobby",
+    "cast": [
+     {
+      "person": "Lysandre",
+      "lines": [
+       "Lysandre: The ultimate weapon has bloomed. As we speak it drinks the legendary Pokemon's energy.",
+       "Serena: We won't let you use it!",
+       "Lysandre: Resources are limited, yet people and Pokemon keep multiplying. Tell me - the Mega Ring. Did you share it?",
+       "Serena: That's different! We competed for it...",
+       "Lysandre: When there is one of something, it can't be shared. It is fought over. Pokemon too...",
+       "Lysandre: Enough. I will not stop the weapon. I'll keep you busy for just a moment..."
+      ],
+      "then": "event:xy_hq_lysandre"
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:xy_hq_lysandre",
+     "world:kalos_story:female_player"
+    ],
+    "flag": "xy_hq_lobby",
+    "cast": [
+     {
+      "person": "Lysandre",
+      "lines": [
+       "Lysandre: The ultimate weapon has bloomed. As we speak it drinks the legendary Pokemon's energy.",
+       "Calem: We won't let you use it!",
+       "Lysandre: Resources are limited, yet people and Pokemon keep multiplying. Tell me - the Mega Ring. Did you share it?",
+       "Calem: That's different! We competed for it...",
+       "Lysandre: When there is one of something, it can't be shared. It is fought over. Pokemon too...",
+       "Lysandre: Enough. I will not stop the weapon. I'll keep you busy for just a moment..."
+      ],
+      "then": "event:xy_hq_lysandre"
+     }
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      0,
+      8
+     ]
+    ],
+    "flag": "xy_hq_lysandre",
+    "look": "unseen",
+    "lines": [
+     "Lysandre stands in the way."
     ]
    }
   ]

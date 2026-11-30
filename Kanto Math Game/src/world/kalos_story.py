@@ -36,7 +36,7 @@ def event(state, ev, lines, show):
         return _show_ability(state, ev, show)
     if ev.get("galette"):
         return _galette(state, show)
-    for key, fn in (("cab", _cab), ("loto", _loto), ("juice", _juice), ("hotel_job", _hotel_job), ("style_door", _style_door)):
+    for key, fn in (("buttons", _buttons), ("cab", _cab), ("loto", _loto), ("juice", _juice), ("hotel_job", _hotel_job), ("style_door", _style_door)):
         if ev.get(key):
             return fn(state, ev, lines, show)
     if not ev.get("kanto_starter"):
@@ -344,4 +344,26 @@ def _style_door(state, ev, lines, show):
     else:
         show(["Doorman: I'm so sorry - this boutique is for the most stylish customers only.",
               "Try all sorts of things around Lumiose City, and your style will shine!"])
+    return True
+
+
+def _buttons(state, ev, lines, show):
+    """Xerosic's red and blue buttons (X, Lysandre Labs B3F): either way, the ultimate weapon rises in Geosenge."""
+    game = state.game
+    story = game.story_manager
+
+    def push(c):
+        game.change_state(state)
+        if c is None:
+            show(["Xerosic: Come on! Push one! The research awaits!"])
+            return
+        story.story_flags["lysandre_labs_cleared"] = True
+        story.story_flags["xy_button"] = c
+        said = (["You pushed the red button.", "Xerosic: Oh ho ho! The red one! Too bad - that one wakes the weapon!"] if c == "red" else
+                ["You pushed the blue button.", "Xerosic: The blue one! Winner, winner! ...But I'll wake the weapon anyway!",
+                 "(Xerosic presses a remote.)"])
+        show(said + ["Xerosic: Look at the monitor! The ultimate weapon is reborn - the poisonous flower has bloomed in Geosenge Town!",
+                     "Xerosic: All shall perish - except Team Flare!"])
+    _pick(state, ["Xerosic: Behind me are a red button and a blue button. One wakes the ultimate weapon.",
+                  "Xerosic: Push one! Come on, push one!"], "WHICH BUTTON?", [("Red button", "red"), ("Blue button", "blue")], push)
     return True

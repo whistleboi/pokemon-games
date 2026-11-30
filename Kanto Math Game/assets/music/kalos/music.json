@@ -57,7 +57,9 @@
   "FROST_CAVERN": "r_e",
   "KALOS_ROUTE_17": "r_e",
   "ANISTAR_GATE_WEST": "gate",
-  "ANISTAR_CITY": "c_07"
+  "ANISTAR_CITY": "c_07",
+  "LYSANDRE_LABS": "ajito",
+  "GEOSENGE_FLARE_HQ": "d_07"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "fs",
