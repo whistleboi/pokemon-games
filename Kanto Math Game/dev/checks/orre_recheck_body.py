@@ -164,8 +164,8 @@ check(all(os.path.exists(f"assets/dungeon/characters/{v}") for k, v in _tor.item
 _tr = _ds.get("trainers") or {}
 _fig = {k.split(":", 1)[1] for k, v in (_ds.get("figures") or {}).items() if ":" in k and isinstance(v, dict) and v.get("sheet")}
 _none, _gone = set(), set()
-# (no fan game or fan-made sheet exists; XD's own models do - questions/ORRE.md 18 asks Jordan about making them)
-_NO_SHEET_YET = {"orre_justy.png", "orre_mt_battle_master.png"}
+# (none known: Justy and Battlus got recoloured class sheets, questions/ORRE.md 18)
+_NO_SHEET_YET = set()
 for _p in ("assets/orre_area_data.json", "dev/builders/data/orre_trainers.json"):
     for _n, _sp in _re.findall(r'"name": "([^"]*)"[^{}]*?"sprite": "([^"]+\.png)"[^{}]*?"team"', open(_p, encoding="utf-8").read()):
         _sh = _tor.get(f"name:{_n}") or _tor.get(_sp) or _tr.get(_sp)
