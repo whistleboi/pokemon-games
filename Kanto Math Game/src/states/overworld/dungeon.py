@@ -255,6 +255,16 @@ def contest_entry(state):
          callback=lambda: game.change_state(AreaTransitionState(game, "BUG_CONTEST")))
 
 
+def skating(game):
+    """Roller Skates on (Kalos, Jordan 11-29: X / Y's Roller Skates as faster walking): Rinka's gift in Santalune; every
+    step in Kalos then goes at running speed, Shift or not."""
+    try:
+        sm = game.story_manager
+        return sm.get_current_region() == "KALOS" and sm.inventory.get("ROLLER_SKATES", 0) > 0
+    except Exception:
+        return False
+
+
 def running():
     """Shift held down (Jordan, 11-14: hold Shift while moving to run; no shoes needed): each step takes half the time."""
     try:
@@ -2067,6 +2077,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         art = (getattr(getattr(self, "run", None), "recipe", None) or getattr(self, "recipe", None) or {}).get("art") or {}
         return {tuple(t) for t in (art.get("dark_grass") or [])}
 
+    def _patch_kind(self):
+        """The wild table of the patch you stand in, if the map names one ("wild_patches": {kind: [[x, y], ...]}): X / Y's
+        flower patches, each colour its own Pokemon (Kalos, Jordan 11-29); else None."""
+        art = (getattr(getattr(self, "run", None), "recipe", None) or getattr(self, "recipe", None) or {}).get("art") or {}
+        spot = getattr(self, "_wild_spot", None)
+        for kind, tiles in (art.get("wild_patches") or {}).items():
+            if spot is not None and list(spot) in tiles:
+                return kind
+        return None
+
     def _floor_tables(self):
         """This floor's own "wild_tables" (a room of the map with its own wild Pokemon), else None."""
         layout = self.recipe.get("layout") if isinstance(getattr(self, "recipe", None), dict) else None
@@ -2078,10 +2098,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         grass its dark grass slots, at a phenomenon its own (rustling grass, rippling water), else the tall grass's."""
         from src.world import wild_tables as _wt
         on_water = core.CURRENT_TILE in (core.SURF, getattr(core, "WATER", None))
-        kind = getattr(self, "_phenom_kind", None) or ("surf" if on_water else
-                                                       "dark" if getattr(self, "_wild_spot", None) in self._dark_tiles() else "grass")
+        kind = getattr(self, "_phenom_kind", None) or ("surf" if on_water else self._patch_kind() or
+                                                       ("dark" if getattr(self, "_wild_spot", None) in self._dark_tiles() else "grass"))
         place = {"wild_tables": self._floor_tables()} if self._floor_tables() else self.area_data   # (a room's own: Relic Castle's Baltoy rooms)
-        got = _wt.pick(place, kind, rng) or (_wt.pick(place, "grass", rng) if kind in ("dark", "rustle") else None)
+        got = _wt.pick(place, kind, rng) or (_wt.pick(place, "grass", rng) if kind in ("dark", "rustle", "yellow", "purple", "red", "rough") else None)
         if got is None:
             return None
         pid, level = got
@@ -2247,6 +2267,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         rows = self._here_art().get("downhill")
         x, y = t or self.run.player
         return bool(rows) and rows[0] <= y <= rows[1] and self.run.floor.tile(x, y) != core.SURF
+
+    def _may_skate(self):
+        """On Roller Skates: on foot, as running is, Shift or not."""
+        if not hasattr(self, "run") or getattr(self, "hop", None) or getattr(self, "sliding", None) or getattr(self, "_scene_lock", False):
+            return False
+        try:
+            return not (self.run.floor.tile(*self.run.player) == core.SURF or self._cycling())
+        except Exception:
+            return False
 
     def _may_run(self):
         """Running (Shift held), on foot only: not surfing, riding, hopping, sliding on ice, or following someone in a scene."""
@@ -4673,7 +4702,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.banner > 0:
             self.banner -= 1
         if self.anim > 0:
-            self.anim = max(0, self.anim - (2 if self._may_run() else 1))
+            self.anim = max(0, self.anim - (2 if self._may_run() or (skating(self.game) and self._may_skate()) else 1))
         if getattr(self, "_walker", None):
             self._walker_step()
             return

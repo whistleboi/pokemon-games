@@ -644,6 +644,13 @@ class WalkTownState(TownWalkUps, CityState):
         edge = [(x, y) for (x, y) in self.exits if not (x, y) in self.water_exits]
         return min(edge, key=lambda t: abs(t[0] - m.pos[0]) + abs(t[1] - m.pos[1]), default=None)
 
+    def _may_skate(self):
+        """Roller Skates on (Kalos, dn.skating): on foot, not surfing, not following someone in a scene."""
+        if not dn.skating(self.game) or getattr(self, "_scene_lock", False):
+            return False
+        x, y = self.player
+        return not (0 <= y < self.h and 0 <= x < self.w and self.rows[y][x] == "o")
+
     def _may_run(self):
         """Running (Shift held) on foot: not surfing, not following someone in a scene."""
         if not dn.running() or getattr(self, "_scene_lock", False):
@@ -1973,7 +1980,8 @@ class WalkTownState(TownWalkUps, CityState):
             if _gusts.tick(self):
                 return
         if self.anim > 0:
-            self.anim = max(0, self.anim - (2 if self._may_run() else 1))   # (Shift held: running, Jordan 11-14)
+            self.anim = max(0, self.anim - (2 if self._may_run() or self._may_skate() else 1))   # (Shift held: running, Jordan 11-14;
+            #  Kalos's Roller Skates: always, 11-29)
             return
         if getattr(self, "_slide", None) and not self._busy():   # (on ice: on you slide, the keys can't stop you)
             return self._slide_on()
