@@ -252,7 +252,7 @@
     {"id": "fish", "name": "Angler", "count": "fish", "desc": "Hook Pokemon with a fishing rod in Kalos.", "tiers": [[10, {"items": {"NET_BALL": 5}}], [40, {"tm": "TM077", "items": {"DIVE_BALL": 5}}], [100, {"tm": "TM142", "items": {"NET_BALL": 10}}]]},
     {"id": "evolved", "name": "Growing Up", "count": "evolved", "desc": "Watch your Pokemon evolve in Kalos.", "tiers": [[5, {"items": {"MOON_STONE": 1}}], [20, {"tm": "TM059", "items": {"THUNDER_STONE": 1, "LEAF_STONE": 1}}], [50, {"tm": "TM118", "items": {"FIRE_STONE": 1, "SUN_STONE": 1}}]]},
     {"id": "stones", "name": "Stone Reader", "count": "evo_items", "desc": "Use evolution items on your Pokemon in Kalos.", "tiers": [[1, {"money": 2000}], [4, {"tm": "TM337", "items": {"MOON_STONE": 1}}], [8, {"tm": "TM220", "money": 5000}]]},
-    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM247", "money": 3000}], [50, {"tm": "TM243", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
+    {"id": "rematches", "name": "Old Rivals", "count": "rematches", "desc": "Win rematches against Trainers you've beaten before, by VS Seeker or phone.", "tiers": [[5, {"money": 3000}], [20, {"tm": "TM248", "money": 3000}], [50, {"tm": "TM243", "items": {"RARE_CANDY": 3}, "money": 5000}]]},
     {"id": "caught", "name": "Catch Collector", "count": "caught", "desc": "Catch Pokemon in Kalos.", "tiers": [[10, {"items": {"GREAT_BALL": 10}}], [40, {"tm": "TM261", "items": {"ULTRA_BALL": 10}}], [100, {"tm": "TM181", "money": 10000}]]}
   ],
   "ORRE": [
