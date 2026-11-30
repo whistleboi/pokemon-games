@@ -2461,6 +2461,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._contest_tick()
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
+            if self._step_limit():   # (a place you can only stay so long in: B2W2's Abyssal Ruins, 11-29)
+                return
             from src.world import poke_radar as _radar
             if _radar.on_step(self):   # (into a shaking patch: a wild Pokemon jumps out; Platinum's Poke Radar, 11-19)
                 return
@@ -4462,6 +4464,32 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _feats.note(self.game.story_manager, "smash")   # (Johto counts its Rock Smash finds on their own)
         self.say(["Your Pokemon used Rock Smash!", f"A wild {getattr(mon, 'display_name', 'Pokemon')} jumped out!"],
                  then=lambda: self._meet_wild(mover))
+
+    def _step_limit(self):
+        """A map's "step_limit" {"steps": n, "out": area, "land_floor": [floor, x, y], "lines": [...], "marks": {"n": flag}}:
+        after n steps in the place (all its rooms, one visit) you are carried out to "out" - the Abyssal Ruins' currents
+        wash you back up to Undella Bay after 500 (B2W2). "marks": a story flag set once you have taken more than n steps
+        this visit, cleared on the visit's first step (the ruins' pillar only moves for someone there in 190); "reset":
+        flags cleared then too (the pillars a visit moved stand back in place on the next dive)."""
+        lim = (self.run.recipe.get("art") or {}).get("step_limit")
+        if not lim:
+            return False
+        flags = self.game.story_manager.story_flags
+        if self.steps <= 1:
+            for f in list((lim.get("marks") or {}).values()) + list(lim.get("reset") or []):
+                flags.pop(f, None)
+        for n, f in (lim.get("marks") or {}).items():
+            if self.steps > int(n):
+                flags[f] = True
+        if self.steps < int(lim["steps"]):
+            return False
+        ev = {"lines": lim.get("lines") or ["The current carried you away!"], "travel": lim["out"]}
+        for k in ("land", "land_floor"):   # (where you come up: a town's [room, x, y], a walked map's [floor, x, y])
+            if lim.get(k):
+                ev[k] = lim[k]
+        self.walk_goal = None
+        self._get_route_callback({"text": "Current", "action": "EVENT", "event": ev})()
+        return True
 
     def _read_sign(self):
         """The sign (or door) you face on one of our own maps: read it out (or go in)."""

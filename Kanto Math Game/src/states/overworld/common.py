@@ -432,6 +432,17 @@ def _run_story_event(state, key, check, show):
         lines.append(f"{getattr(game, 'player_name', 'You')} paid ${cost}.")
     if ev.get("sell_item"):  # (someone who buys one item off you, again and again: BW's shady man on Route 18 pays $10000 a
         it = ev["sell_item"]   #  Rare Bone - {"item", "price", "none": lines when you have none}; 11-29, Unova)
+        if it.get("items"):   # ({"items": {item: price}}: he buys every one of them you carry - Undella's relic collector, B2W2)
+            have = [(k, story.inventory.get(k, 0), int(v)) for k, v in it["items"].items() if story.inventory.get(k, 0) > 0]
+            if not have:
+                show(_resolve_lines(game, it.get("none") or ["You don't have any."]))
+                return
+            for k, n, v in have:
+                story.inventory[k] = 0
+                story.money = getattr(story, "money", 0) + n * v
+                lines.append(f"You handed over {n} {forms.item_label(k).upper()} and received ${n * v}!")
+            show(lines)
+            return
         item, price = it["item"], int(it["price"])
         if story.inventory.get(item, 0) <= 0:
             show(_resolve_lines(game, it.get("none") or ["You don't have one."]))

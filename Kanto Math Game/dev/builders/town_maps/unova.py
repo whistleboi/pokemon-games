@@ -4818,6 +4818,7 @@ MIST_KIDS = room(110, {
             "flag": "b2_runway_secret", "done": ["Our treasure's at the south end of the runway!"]}}],
 }, {}, (40, 39))
 MIST_KIDS["title"] = "House"
+NP_LAND = (19, 35)   # (13c: off the plane at the Nature Preserve, beside the pilot - Black 2's 584 person 0 at 19, 34)
 MIST_CARGO = room(111, {
     1: [_say("Receptionist", "This is Mistralton Cargo Service: 'Deliver a lot of cargo quickly!'",
              "We carry passengers now too, but that's up to the Gym Leader.", condition=["not:b2_lentimas_flight"]),
@@ -4848,8 +4849,11 @@ MIST_CARGO = room(111, {
                   "Up they go! Thanks a lot! Here, take these!", "You received 5 Net Balls!"]}},
     8: [_say("Worker by the crates", "Mistralton's vegetables fly all over the world from here!", condition=["not:beat_unova_champion"]),
         {"text": "Pilot by the crates", "action": "EVENT", "condition": ["beat_unova_champion"], "event": {   # (9a: Black 2's Nature
-            "lines": ["The Champion! For you, a flight to the Nature Preserve. Hop aboard!"],                  #  Preserve, by plane)
-            "travel": "NATURE_PRESERVE"}}],
+            "requires": ["b2_permit"], "fail": [                                                               #  Preserve, by plane;
+                "The Nature Preserve? Only someone with a Permit may fly there.",                              #  13c: with the Permit
+                "Professor Juniper hands them out to Trainers who've seen every Pokemon in Unova."],          #  Juniper gives, B2W2)
+            "lines": ["Oh! That's a Permit! Then I'll fly you to the Nature Preserve. Hop aboard!"],
+            "travel": "NATURE_PRESERVE", "land_floor": [0, NP_LAND[0], NP_LAND[1]]}}],
     10: _say("Worker at the back", "Skyla's grandfather was a legendary pilot. She's even better than he was!"),
 }, {}, (28, 39))
 MIST_CARGO["title"] = "Mistralton Cargo Service"
@@ -5307,6 +5311,32 @@ _room_wild(STRANGE_HOUSE, "STRANGE_HOUSE")
 
 
 # ======================================================================================================== batch 7b (11-24)
+RELIC_PRICES = {"RELIC_COPPER": 1000, "RELIC_SILVER": 5000, "RELIC_GOLD": 10000, "RELIC_VASE": 50000, "RELIC_BAND": 100000,
+                "RELIC_STATUE": 200000, "RELIC_CROWN": 300000}   # (13c, B2W2's prices: the ruins' 32 relics come to $1,706,000)
+_ZMORE = "Zinzolin: What?! You made it even further, you say? And what kind of ciphers were there? ... ... Ahem... Oh, yes, now I see."
+ZINZOLIN_UNDELLA = {"text": "Zinzolin", "action": "EVENT", "condition": ["beat_unova_champion", "not:b2_zinz_done"], "event": {
+    "stages": [   # (13c: Black 2's 412 person 7, script 11 - he reads the ruins' ciphers as you reach each floor)
+        {"flag": "b2_zinz_met", "lines": [
+            "Zinzolin: Just to make sure you know, you reach the Abyssal Ruins by using Dive in Undella Bay. And you must write "
+            "down the ciphers you find in the Abyssal Ruins by yourself.",
+            "Zinzolin: According to Lord Ghetsis's papers, the ancient peoples read in the opposite direction to how we read now.",
+            "Zinzolin: This is what was written in the papers... If you reach the second floor, read by shifting one letter. If "
+            "you reach the third floor, read by shifting two letters. What I mean by 'shifting' is replacing a letter with the "
+            "previous letter in the alphabet."]},
+        {"flag": "b2_zinz_2f", "ready": ["b2_ar_2f"], "lines": [
+            _ZMORE, "Zinzolin: The king must be the presence that stopped the war and united the people."]},
+        {"flag": "b2_zinz_3f", "ready": ["b2_ar_3f"], "lines": [
+            _ZMORE, "Zinzolin: The king could see the future and talk to all living things. He united the people. If that is "
+                    "the truth, he was just like the hero!"]},
+        {"flag": "b2_zinz_done", "ready": ["b2_ar_248_0"], "gift_item": {"BIG_PEARL": 1}, "lines": [
+            _ZMORE, "Zinzolin: There are some characters I can't recognize, but based on the context... An extremely wonderful "
+                    "king was laid to rest in those ruins. If that king has descendants, maybe those special powers were passed "
+                    "down...",
+            "Zinzolin: Now that I've learned everything I wanted to know about the Abyssal Ruins, I take my leave. You are my "
+            "enemy, but your accomplishments and skill make you a worthwhile enemy. Adieu!", "You received a Big Pearl!"]}],
+    "then": {"lines": ["Zinzolin: Keep searching! You need to write down the Abyssal Ruins ciphers."]}}}
+
+
 # Undella Town (412: the Center 413, the house 415, Caitlin's villa 416; the Undella Gate 372 north to Route 13), Undella Bay
 # (240, by Surf), Route 13 (370, 128 x 128: Lacunosa's corner and its empty quarters walled; the houses 371 and 373; Hidden
 # Grottoes 6 and 7), Lacunosa Town (406: the Center 407, houses 408, 409 the old woman's, 410, 411). Story flags:
@@ -5334,7 +5364,8 @@ UNDELLA = town(
           8: _say("Worker by the Marine Tube", "The Marine Tube runs under the bay to Humilau. We're still cleaning it: it's not open yet!",
                   condition=["not:b2_opelucid_cheren"]),
           9: _say("Ace Trainer on the beach", "Undellaaaaa!"),
-          4: _say("Girl on the beach", "The Pokemon World Tournament... I wonder if Cynthia will enter too.")},
+          4: _say("Girl on the beach", "The Pokemon World Tournament... I wonder if Cynthia will enter too."),
+          7: ZINZOLIN_UNDELLA},
     {14: ["UNDELLA TOWN", "A town of villas by the bay"], 2: ["MARINE TUBE", "The undersea tunnel to Humilau City"], 1: ["UNDELLA TOWN"]},
     {413: ("center", "center"), 415: ("house", "house"), 416: ("house", "villa"), 372: ("gate", "gate", "UNOVA_ROUTE_13"),
      414: ("gate", "tube", "MARINE_TUBE")},
@@ -5347,7 +5378,12 @@ UNDELLA = town(
                           10: _say("Man in sunglasses", "Heh heh... Would you pay $1,000 for a plain old Sitrus Berry? "
                                                         "If you agree with the price, that's what shopping's all about!")},
                     {}, (56, 11)),
-     "house": room(415, {1: _say("Woman in the house", "I wonder why only the father of The Riches stayed here..."),
+     "house": room(415, {0: {"text": "Riches' father", "action": "EVENT", "event": {   # (13c: B2W2's item maniac, next door
+                             "lines": ["Hm? I'm the father of The Riches. The family moved away, but I stayed on to collect "
+                                       "relics.", "Found any relics in the Abyssal Ruins? I'll buy every one of them!"],
+                             "sell_item": {"items": RELIC_PRICES, "none": [
+                                 "No relics? The Abyssal Ruins under the bay are full of them, they say."]}}},
+                         1: _say("Woman in the house", "I wonder why only the father of The Riches stayed here..."),
                          2: _say("Boy in the house", "The shops on Join Avenue are run by amazing Trainers. I'm getting excited!")},
                    {}, (24, 9)),
      "villa": room(416, {1: [   # (Cynthia: before the title her research; after it a battle, then once a day in spring - 11a)
@@ -6703,8 +6739,7 @@ def _f3_rooms(w2):
         "battle": _b2(344, dialogue={"player_won": [
             "Colress: So strong! You bring out your Pokemon's power with respect and love!",
             "Colress: Whether Team Plasma wins or you win will decide how people and Pokemon should be. Here: I've switched "
-            "on the warp panel on the west side of Kyurem's prison.",
-            "Colress: And take this. I no longer need it."]}, rewards=_prize(344, MASTER_BALL=1)),
+            "on the warp panel on the west side of Kyurem's prison."]}),   # (13c: his Master Ball is the P2 Lab's, after the story)
         "flag": "b2_colress_beaten"}}}, {}, (0, 0))
     control["title"] = "Control Room"
     control["links"] = {"7,14": ["kyurem", 25, 12]}
@@ -8445,12 +8480,27 @@ NUV_ROOMS = {
                                     "Aspertia! Here, this is the Super Rod!", "You received the Super Rod!"],
                           "gift_item": {"SUPER_ROD": 1}, "flag": "b2_nuvema_super_rod",
                           "done": ["Cedric: I made the Habitat List so people would know how many Pokemon live in each place!"]}},
-                      1: {"text": "Professor Juniper", "action": "EVENT", "event": {   # (12c: the Memory Link, Black 2's own hook)
+                      1: {"text": "Professor Juniper", "action": "EVENT", "event": {   # (12c: the Memory Link, Black 2's own hook;
+                          "stages": [                                                   #  13c: her Pokedex rewards first, as B2W2)
+                              {"flag": "b2_permit", "ready": ["dex_seen:UNOVA"], "gift_item": {"PERMIT": 1}, "lines": [
+                                  "Professor Juniper: Let me see your Pokedex... You've seen every Pokemon in the Unova Pokedex!",
+                                  "Professor Juniper: Then you've earned this. It's a Permit for the Nature Preserve - a haven "
+                                  "for Pokemon so far away that only a plane can reach it. Show it at the Mistralton Cargo Service!",
+                                  "You received the Permit!"]},
+                              {"flag": "b2_oval_charm", "ready": ["dex_caught:UNOVA"], "gift_item": {"OVAL_CHARM": 1}, "lines": [
+                                  "Professor Juniper: You've completed the Unova Pokedex! Every single Pokemon! Amazing!",
+                                  "Professor Juniper: Please, take this Oval Charm. It's said Eggs turn up more often for whoever "
+                                  "carries it.", "You received the Oval Charm!"]},
+                              {"flag": "b2_shiny_charm", "ready": ["dex_caught:NATIONAL"], "gift_item": {"SHINY_CHARM": 1},
+                               "lines": ["Professor Juniper: The National Pokedex... complete?! You've met every Pokemon there is!",
+                                         "Professor Juniper: This Shiny Charm is yours. With it, rare-colored Pokemon are said to "
+                                         "appear more often.", "You received the Shiny Charm!"]}],
+                          "then": {
                           "lines": ["Professor Juniper: Why, hello! Thanks for coming clear out to Nuvema!",
                                     "Professor Juniper: Have you heard of the Memory Link? It lets your C-Gear remember Unova as it "
                                     "was two years ago, the year it all began. Shall I connect it for you?",
                                     "Your C-Gear hums... Unova, two years ago, unfolds around you!"],
-                          "flag": "unova_past", "travel": "PAST_NUVEMA_TOWN", "land": ["lab", 6, 12]}},
+                          "flag": "unova_past", "travel": "PAST_NUVEMA_TOWN", "land": ["lab", 6, 12]}}},
                       2: _say("Pokemon in the lab", "Skreet! Skreet!"), 3: _say("Pokemon by the desk", "Pfoooh!")},
                  {}, (9, 4)),
 }
@@ -12465,3 +12515,270 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "TWIST_MOUNTAIN": TODAY_PK["tm200"], "TWIST_MOUNTAIN_MIDDLE": TODAY_PK["tm199"], "TWIST_MOUNTAIN_UPPER": TODAY_PK["tm201"],
         "TWIST_MOUNTAIN_NORTH": TODAY_PK["tm202"], "TWIST_MOUNTAIN_DEPTHS": TODAY_PK["tm203"], "CLAY_TUNNEL": TODAY_PK["clay"],
         "CLAY_TUNNEL_WEST": TODAY_PK["clay_w"], "CLAY_TUNNEL_DEPTHS": TODAY_PK["clay_d"], "UNDERGROUND_RUINS": TODAY_PK["ruins"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+
+
+# ---- batch 13c (11-29): the Cave of Being and the lake trio, the Nature Preserve, the Abyssal Ruins - Black 2's own maps.
+# Cave of Being (517): up Route 20's pond (its door 446 -> 517, on the cave's ledge by Surf). Professor Juniper is inside;
+# as you walk in, Uxie, Mesprit and Azelf appear (text 401: 2-12) and fly off: Mesprit to Celestial Tower's roof (by the
+# bell), Azelf to Route 23's west forest (by the boulders), Uxie outside the Nacrene Museum - each Lv 65 (Bulbapedia, B2W2
+# part 16). Nature Preserve (584): by plane from Mistralton with Juniper's Permit (her Pokedex rewards: the Permit for
+# seeing the whole Unova Dex, the Oval Charm for catching it, the Shiny Charm for the National Dex - Nuvema lab, 13c); its
+# shiny Haxorus (person 1, Lv 60), the pilot back (text 403: 2-4), three balls. Abyssal Ruins (245-248): dived to from the
+# four dark patches in Undella Bay (Black 2's walk data 0x43: the descent zones 241-244 are only the dive down, so each
+# patch lands at its own 1F door); 500 steps and the current washes you back up; the 1F pillar moves only for someone
+# there within 190 steps, 2F's for Flash, 3F's for Strength; the floating spots up and down; the king's ciphers on the
+# walls (texts 310-313: each floor's own shift, read backwards - Zinzolin by Undella's gate reads them for you); the
+# 14 Plates and 31 relics, the Relic Crown on 4F. The collector in Undella's small house buys every relic at B2's prices.
+OUTSIDE.update({517: 446})
+TODAY_DEEP = {517: "CAVE_OF_BEING", 446: "UNOVA_ROUTE_20"}
+
+
+def _cipher(t):
+    for a, b in (("③", "3"), ("④", "4"), ("⑤", "5"), ("⑥", "6"), ("●", "*")):
+        t = t.replace(a, b)
+    return t
+
+
+RUIN_TEXT = {   # (the walls' ciphers, Black 2's own text files 310-313, in their trigger's order)
+    245: ["TESPXTHOJL PUOFUTJM", "IUVSUPUEBFM TFNJSQ", "FWBSCTJHOJL", "FQPITFTPMSFWFO HOJL", "EOJLTJHOJL", "NBFSEBTBIHOJL",
+          "TVPSVUOFWEB TJHOJL", "MMBTUQFDDBHOJL", "SFOSPDEO2TOSVU HOJL", "SFOSPDES3TOSVU HOJL", "SFOSPDIU5TOSVU HOJL",
+          "SFOSPDIU7TOSVU HOJL", "HOJLGP USBFIFIUFWBI", "HOJLFTJBSQFXFSFI", "TFOJITUIHJM THOJL", "FMQPFQTJITFWPN HOJL",
+          "FWPMIUJXTUDBHOJL"],
+    246: ["GFWVKVCTIUKGHKN", "GHKNIPKXKGEGT UKIPKVCG", "NNCVPUK NKXGTQFQQI", "EKTCDTCDGDVQPQF", "GVUCYVQPVUWOGPQ",
+          "UWQKEGTRUKNNC", "UTCGVGVCGTEUTCY"],
+    247: ["VJQLHEOODRWVNODW JQLN", "VHYDZPRUIOOD GHYDV", "OODURIHSRK VLJQLN", "HYROKWLZ WFDNQLKW"],
+    248: [_cipher(t) for t in ("IRSPE③HIXEIJIH KRMO", "CEHERM KRMOHIRMSN④", "WKRMIF⑤HIPPEG KRMO",
+                               "IVYXYJHREITSL WMKRMO", "⑥KRMOXEIVKILX")]}
+RUIN_ITEMS = {245: {7: "RELIC_COPPER", 8: "INSECT_PLATE", 6: "RELIC_GOLD", 27: "STONE_PLATE", 10: "RELIC_SILVER", 14: "SKY_PLATE",
+                    9: "DREAD_PLATE", 13: "RELIC_SILVER", 12: "MIND_PLATE", 11: "IRON_PLATE", 16: "RELIC_STATUE",
+                    19: "RELIC_COPPER", 18: "RELIC_GOLD", 2: "FLAME_PLATE", 17: "RELIC_VASE", 15: "RELIC_COPPER",
+                    22: "ICICLE_PLATE", 5: "RELIC_SILVER", 3: "ZAP_PLATE", 4: "MEADOW_PLATE", 26: "EARTH_PLATE", 21: "RELIC_GOLD",
+                    23: "SPOOKY_PLATE", 20: "FIST_PLATE", 24: "RELIC_COPPER", 25: "TOXIC_PLATE"},
+              246: {2: "RELIC_VASE", 4: "RELIC_SILVER", 3: "RELIC_GOLD", 6: "RELIC_GOLD", 5: "RELIC_BAND", 8: "RELIC_SILVER",
+                    10: "RELIC_COPPER", 12: "RELIC_GOLD", 9: "RELIC_COPPER", 7: "RELIC_STATUE", 11: "RELIC_BAND"},
+              247: {2: "RELIC_STATUE", 5: "RELIC_VASE", 6: "RELIC_BAND", 3: "RELIC_VASE", 4: "RELIC_BAND", 9: "RELIC_BAND",
+                    8: "RELIC_SILVER", 7: "RELIC_GOLD"},
+              248: {0: "RELIC_CROWN"}}
+_AR_PADS = {"f1_up": [(80, 70), (81, 70), (82, 70)], "f2_down": [(44, 22), (45, 22), (46, 22)],
+            "f2_up": [(14, 20), (14, 21), (14, 32), (14, 33)], "f3_down": [(13, 20), (13, 21), (13, 32), (13, 33)],
+            "f3_up": [(41, 25), (42, 25), (43, 25)], "f4_down": [(12, 21), (13, 21), (14, 21)]}
+_AR_DOORS = {"n": ((86, 17), (87, 16)), "w": ((5, 87), (6, 86)), "e": ((140, 84), (141, 83)), "s": ((68, 150), (69, 149))}
+_BAY_PATCH = {"n": (33, 20), "w": (18, 34), "e": (48, 34), "s": (33, 52)}   # (the middle of each 3 x 3 dark patch, 0x43)
+_BAY_SIDE = {"n": (33, 18), "w": (16, 34), "e": (50, 34), "s": (33, 54)}     # (open sea just outside each: where you come up)
+
+
+def _ruin_balls(z):
+    out = {}
+    for n, item in RUIN_ITEMS[z].items():
+        nm = item.replace("_", " ").title()
+        out[n] = _ball("Poke Ball (%s)" % nm.lower(), item, "b2_ar_%d_%d" % (z, n),
+                       name=("the " if item == "RELIC_CROWN" else "a ") + nm)
+    return out
+
+
+def _ruin_walls(m, z):
+    """Each cipher on the wall beside its trigger (Black 2: 3 x 4 / 3 x 1 zones, in script order): a sign on the nearest wall."""
+    skip = {(245, 80, 70), (246, 44, 22), (247, 41, 25), (248, 12, 21), (246, 11, 22)}   # (floating spots; 2F's moved pillar)
+    trig = sorted((t for t in GEO[str(z)].get("triggers", []) if t.get("w", 1) == 3 and t.get("h", 1) in (1, 4)
+                   and (z, t["x"], t["y"]) not in skip and not (z == 245 and t.get("script") in (1, 19, 20))),
+                  key=lambda t: t["script"])
+    placed = 0
+    rows = m["art"]
+    at = lambda x, y: rows[y][x] if 0 <= y < len(rows) and 0 <= x < len(rows[0]) else "c"
+    for t, line in zip(trig, RUIN_TEXT[z]):
+        x0, y0, w, h = t["x"], t["y"], t["w"], t["h"]
+        box = [(x, y) for y in range(y0, y0 + h) for x in range(x0, x0 + w)]
+        # (the carved stone: a block tile of the zone facing open floor - its bottom row first; else a wall beside the zone)
+        stone = sorted((t2 for t2 in box if at(*t2) == "c" and any(at(t2[0] + dx, t2[1] + dy) == "."
+                        for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)))), key=lambda q: (-q[1], abs(q[0] - (x0 + 1))))
+        if not stone:
+            stone = [(x, y) for x, y in ((x0 - 1, y0 + h // 2), (x0 + w, y0 + h // 2), (x0 + 1, y0 - 1), (x0 + 1, y0 + h))
+                     if at(x, y) == "c"]
+        if stone:
+            _add_sign(m, stone[0][0], stone[0][1], ["Something is carved into the wall:", line])
+            rows = m["art"]
+            placed += 1
+    return placed
+
+
+def _pillar(text_ok, cond_ok, flag, used, stuck, reached):
+    return [{"text": "Purple pillar", "action": "EVENT", "condition": ["not:" + flag] + cond_ok, "event": {
+                "lines": ["There's a strange purple pillar here..."] + used + ["The wall moved, and you can proceed now!"],
+                "flag": flag, "also_flags": [reached]}},   # (reached: the floor above, for good - Zinzolin's ciphers)
+            _say("Purple pillar ", "There's a strange purple pillar here... " + stuck, condition=["not:" + flag] + text_ok)]
+
+
+def _abyssal():
+    exits = {"^": ("UNDELLA_BAY", [(_AR_DOORS[k][0][0] + i, _AR_DOORS[k][0][1]) for k in "nwes" for i in range(3)])}
+    f2 = room(246, _ruin_balls(246), {}, (81, 70))
+    f3 = room(247, _ruin_balls(247), {}, (0, 0))
+    f4 = room(248, _ruin_balls(248), {}, (0, 0))
+    m = route(245, _ruin_balls(245), {}, exits=exits, rooms={"f2": f2, "f3": f3, "f4": f4},
+              inside={"%d,%d" % t: "f2" for t in _AR_PADS["f1_up"]}, title="Abyssal Ruins")
+    m["edge_to"] = {}
+    for k in "nwes":   # (each door back up to its own patch in the bay)
+        (dx, dy), _ = _AR_DOORS[k]
+        for i in range(3):
+            m["edge_to"]["%d,%d" % (dx + i, dy)] = list(_BAY_SIDE[k])
+    m["split"] = True
+    _doors(m, m["inside"])
+    # 1F: in 190 steps the pillar slides away from the floating spot (Black 2's 245 person 0, triggers 19 / 20)
+    _add_person(m, 81, 73, _pillar(["b2_ar_late"], ["not:b2_ar_late"], "b2_ar_pillar1", [], "It won't budge.", "b2_ar_2f"))
+    m["barred"] = [{"tiles": [list(t) for t in _AR_PADS["f1_up"]], "until": {"flag_condition": "b2_ar_pillar1"}, "look": "unseen",
+                    "lines": ["A purple pillar stands in the way."]}]
+    m["step_limit"] = {"steps": 500, "out": "UNDELLA_BAY", "land_floor": [0, _BAY_SIDE["n"][0], _BAY_SIDE["n"][1]],
+                       "marks": {"190": "b2_ar_late"}, "reset": ["b2_ar_pillar1", "b2_ar_pillar2", "b2_ar_pillar3"],
+                       "lines": ["The current suddenly grew stronger!", "You were swept back up to the surface!"]}
+    _ruin_walls(m, 245)
+    # 2F: its way down (onto 1F's floating spot), its pillar (Flash beside it), its two ways up
+    for x, y in _AR_PADS["f2_down"]:
+        f2["art"][y] = f2["art"][y][:x] + "v" + f2["art"][y][x + 1:]
+    f2["exits"] = {"v": "OUT:81,70"}
+    f2["land"] = {"81,70": [81, 70]}
+    f2["enter"] = {"%d,%d" % t: [45, 22] for t in _AR_PADS["f1_up"]}
+    _add_person(f2, 13, 27, _pillar(["not:party_move:FLASH"], ["party_move:FLASH"], "b2_ar_pillar2", ["Your Pokemon used Flash!"],
+                                    "The darkness around it is thick.", "b2_ar_3f"))
+    f2["barred"] = [{"tiles": [[11, 26], [12, 26], [11, 27], [12, 27]], "until": {"flag_condition": "b2_ar_pillar2"},
+                     "look": "unseen", "lines": ["A purple pillar stands in the way."]}]
+    f2["links"] = {"%d,%d" % t: ["f3", t[0], t[1]] for t in _AR_PADS["f2_up"]}
+    f2["title"] = "Abyssal Ruins 2F"
+    _ruin_walls(f2, 246)
+    # 3F: back down to 2F, its pillar (Strength), up to 4F
+    f3["exits"] = {}
+    f3["links"] = dict({"%d,%d" % t: ["f2", t[0] + 2, t[1]] for t in _AR_PADS["f3_down"]},
+                       **{"%d,%d" % t: ["f4", 13, 20] for t in _AR_PADS["f3_up"]})
+    _add_person(f3, 41, 26, _pillar(["not:party_move:STRENGTH"], ["party_move:STRENGTH"], "b2_ar_pillar3",
+                                    ["Your Pokemon used Strength!"], "It's too heavy to move by hand.", "b2_ar_4f"))
+    f3["barred"] = [{"tiles": [list(t) for t in _AR_PADS["f3_up"]], "until": {"flag_condition": "b2_ar_pillar3"}, "look": "unseen",
+                     "lines": ["A purple pillar stands in the way."]}]
+    f3["landings"], f3["split"] = [[14, 20], [14, 32], [42, 26]], True   # (in only by the floating spots: from 2F, from 4F)
+    f3["title"] = "Abyssal Ruins 3F"
+    _ruin_walls(f3, 247)
+    # 4F: the Relic Crown; down to 3F
+    f4["exits"] = {}
+    f4["links"] = {"%d,%d" % t: ["f3", 42, 26] for t in _AR_PADS["f4_down"]}
+    f4["landings"] = [[13, 20]]
+    f4["title"] = "Abyssal Ruins 4F"
+    _ruin_walls(f4, 248)
+    return m
+
+
+def _cave_of_being():
+    exits, _ = _zone_ways(517, TODAY_DEEP)
+    m = route(517, {0: _say("Professor Juniper", "Professor Juniper: Those three are Uxie, Mesprit, and Azelf. They're thought to be "
+                            "the Pokemon that gave us knowledge, emotion, and willpower. Look all over Unova for them!",
+                            condition=["b2_lake_trio_out"])},
+              {}, exits=exits, title="Cave of Being")
+    m["edge_to"] = {"18,30": [9, 54]}
+    trio = [(2, 17, 7, 480, "Uxie", "Kyouuuun!"), (3, 9, 16, 481, "Mesprit", "Kyauun!"), (1, 27, 18, 482, "Azelf", "Kyuuun!")]
+    cast = [{"sheet": "b2_c105.png", "from": [18, 20], "to": "player", "stay": True, "lines": [
+        "Professor Juniper: Why, if it isn't {player_name}! That's someone with a Pokedex for you, noticing a place like this!",
+        "Professor Juniper: Still...this space... It's hard to put into words, but it feels full of something...",
+        "A mysterious presence can be felt!"]}]
+    for _n, x, y, mon, name, cry in trio:
+        cast.append({"sheet": "mon:%d" % mon, "from": [x, y], "to": [x, y], "stay": True, "lines": [cry, name + "!"]})
+    for i, (_n, x, y, mon, name, cry) in enumerate(trio):
+        cast.append({"as": i + 1, "lines": ["%s went flying off somewhere..." % name], "leave": [x, 2]})
+    cast.append({"as": 0, "stay": True, "lines": [
+        "Professor Juniper: Those three are Uxie, Mesprit, and Azelf. They're thought to be the Pokemon that gave us knowledge, "
+        "emotion, and willpower.",
+        "Professor Juniper: Still, I wonder where those three went... Hey, {player_name}! Look all over the Unova region, and "
+        "track them down!"]})
+    m["scenes"] = [{"trigger": {"zone": [14, 20, 22, 23]}, "condition": ["beat_unova_champion", "not:b2_lake_trio_out"],
+                    "flag": "b2_lake_trio_out", "cast": cast}]
+    return m
+
+
+def _nature_preserve():
+    m = route(584, {
+        0: {"text": "Pilot", "action": "EVENT", "event": {
+            "lines": ["It's a hop, skip, and a jump by my plane! Want to go back to Mistralton City?", "OK! Let's hit the runway!"],
+            "travel": "MISTRALTON_CITY", "land": ["cargo", 14, 16]}},
+        1: {"text": "Haxorus", "action": "BOSS", "color": "RED", "_look": "mon:612", "condition": ["not:b2_np_haxorus"],
+            "boss": {"id": 612, "name": "Haxorus", "level": 60, "victory_flag": "b2_np_haxorus", "is_shiny": True,
+                     "lines": ["Gwaooooogh!"]}},
+        2: _ball("Poke Ball north-west of the runway", "MAX_POTION", "b2_np_max_potion", name="a Max Potion"),
+        3: _ball("Poke Ball in the dark grass", "BIG_NUGGET", "b2_np_big_nugget", name="a Big Nugget"),
+        4: _ball("Poke Ball on the cliff", "RARE_CANDY", "b2_np_rare_candy", name="a Rare Candy")},
+        {}, exits={}, title="Nature Preserve")
+    m["landings"] = [list(NP_LAND)]
+    m["split"] = True
+    for it in GEO["584"].get("items", []):
+        _reach_item(m, it["x"], it["y"])
+    return m
+
+
+TODAY_SOUTH = {"ruins": _abyssal(), "being": _cave_of_being(), "preserve": _nature_preserve()}
+MAPS.update({"ABYSSAL_RUINS": TODAY_SOUTH["ruins"], "CAVE_OF_BEING": TODAY_SOUTH["being"],
+             "NATURE_PRESERVE": TODAY_SOUTH["preserve"]})
+
+# Route 20's cave door (446 -> 517), on its ledge across the pond
+for _x in (9, 10):
+    _put_char(ROUTE_20, _x, 53, "d")
+ROUTE_20["exits"]["d"] = "CAVE_OF_BEING"
+ROUTE_20.setdefault("edge_to", {}).update({"9,53": [18, 29], "10,53": [18, 29]})
+# Undella Bay's four dark patches: Dive down to the ruins (Hugh's HM06 Dive)
+for _k, (_x, _y) in _BAY_PATCH.items():
+    _put_char(UNDELLA_BAY_MAP, _x, _y, "d")
+    UNDELLA_BAY_MAP.setdefault("edge_to", {})["%d,%d" % (_x, _y)] = list(_AR_DOORS[_k][1])
+UNDELLA_BAY_MAP["exits"]["d"] = "ABYSSAL_RUINS"
+UNDELLA_BAY_MAP.setdefault("gated_exits", {})["ABYSSAL_RUINS"] = ["b2_undella_hugh"]
+# the lake trio where they flew (Lv 65 each, once each)
+for _m, (_x, _y), _id, _nm in ((CT_ROOF, (17, 12), 481, "Mesprit"), (ROUTE_23, (30, 21), 482, "Azelf"),
+                                (NACRENE, (38, 8), 480, "Uxie")):
+    _add_person(_m, _x, _y, {"text": _nm, "action": "BOSS", "color": "RED", "_look": "mon:%d" % _id,
+                             "condition": ["b2_lake_trio_out", "not:b2_%s" % _nm.lower()],
+                             "boss": {"id": _id, "name": _nm, "level": 65, "victory_flag": "b2_%s" % _nm.lower(),
+                                      "lines": ["A mysterious presence can be felt!", "%s appeared!" % _nm]}})
+
+
+# ---- batch 13c (11-29): the Plasma Frigate anchored at the P2 Laboratory after the story (Bulbapedia B2W2 part 21; Black 2's
+# deck 552 by its P2 gangway, warp 7; the stern 554, Kyurem's empty room 561, the Control Room 555). A few former Grunts stay
+# aboard (the file's flag-977 people: 552 n20, 561 n16-18); Colress in the Control Room (555 text 10-14): a battle (trainer
+# 813, Lv 72-74) and the Master Ball, then a battle once a day. PLASMA_FRIGATE's story map once b2_chasm_done.
+def _frigate4():
+    stern = room(554, {}, {}, (18, 49))
+    stern["title"] = "Plasma Frigate"
+    stern["links"] = {"10,5": ["kyurem", 15, 22]}
+    kyurem = room(561, {16: _say("Former Grunt", "Team Plasma: Oh, poor Kyurem. It was cruelly forced to work. It must have felt "
+                                 "terrible."),
+                        17: _say("Former Grunt ", "Team Plasma: The Plasma Frigate is a ship designed to be ecological. It runs on "
+                                 "Kyurem's ice energy and solar panels. You've got to keep the environment in mind when ruling a "
+                                 "region like Unova."),
+                        18: _say("Former Grunt  ", "Team Plasma: Colress doesn't know N. I wonder how he'll react if he meets him.")},
+                  {}, (0, 0))
+    kyurem["title"] = "Plasma Frigate"
+    kyurem["links"] = {"26,10": ["control", 7, 13], "15,21": ["stern", 10, 6]}
+    won = ["Colress: In Pokemon battles where you can't afford to make a mistake, the true nature of the Trainer's personality "
+           "becomes clear. I see! If Trainers believe in their Pokemon to the fullest extreme, as you do, their Pokemon partners "
+           "will also give everything they have!"]
+    control = room(555, {0: [
+        {"text": "Colress", "action": "EVENT", "condition": ["not:b2_colress_p2"], "event": {
+            "lines": ["Colress: Could I say that you're curious for coming clear out here? I dissolved Team Plasma. The ones who are "
+                      "left here are deciding what they want to do. I would like to have them decide how to live on their own!",
+                      "Colress: Well then... Please show me you and your Pokemon's strength once again!"],
+            "battle": _b2(813, dialogue={"player_won": won + [
+                "Colress: Take this with you! This Master Ball can catch any kind of Pokemon! Ghetsis was saving it, but you'll "
+                "probably put it to better use!"]}, rewards=_prize(813, MASTER_BALL=1)),
+            "flag": "b2_colress_p2"}},
+        {"text": "Colress ", "action": "EVENT", "condition": ["b2_colress_p2"], "event": {
+            "lines": ["Colress: If you'd like, please have a Pokemon battle with me again! Indeed, I'm having trouble deciding what "
+                      "to do next as well."], "daily": True, "flag": "b2_colress_today",
+            "battle": _b2(813, dialogue={"player_won": won}),
+            "done": ["Colress: Let us battle again tomorrow. I'm still deciding what to do next..."]}}]}, {}, (0, 0))
+    control["title"] = "Control Room"
+    control["links"] = {"7,14": ["kyurem", 25, 12]}
+    m = route(552, {20: _say("Former Grunt", "Team Plasma: The sky sure is vast.")}, {},
+              exits={"<": ("P2_LABORATORY", [(8, y) for y in range(29, 33)])},
+              rooms={"stern": stern, "kyurem": kyurem, "control": control}, inside={"18,49": "stern"}, title="Plasma Frigate")
+    _doors(m, m["inside"])
+    m["edge_to"] = {"8,%d" % y: [24, 12] for y in range(29, 33)}
+    return m
+
+
+FRIGATE["story_maps"] = list(FRIGATE.get("story_maps") or []) + [{"when": ["b2_chasm_done"], "map": _frigate4()}]
+# the P2 Laboratory's gangway (its door 238 -> 552, warp 7): aboard once the story is done
+_put_char(TODAY_IS["p2"], 25, 12, "f")
+TODAY_IS["p2"]["exits"]["f"] = "PLASMA_FRIGATE"
+TODAY_IS["p2"].setdefault("edge_to", {})["25,12"] = [9, 30]
+TODAY_IS["p2"].setdefault("gated_exits", {})["PLASMA_FRIGATE"] = ["b2_chasm_done"]

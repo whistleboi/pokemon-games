@@ -4515,5 +4515,76 @@
    552,
    42
   ]
+ },
+ "813": {
+  "b2_id": 813,
+  "class": "TRAINER",
+  "held_items": {
+   "376": "MUSCLE_BAND",
+   "462": "WISE_GLASSES",
+   "479": "LIFE_ORB",
+   "601": "AIR_BALLOON",
+   "606": "LEFTOVERS",
+   "82": "EVIOLITE"
+  },
+  "levels": [
+   72,
+   72,
+   72,
+   72,
+   72,
+   74
+  ],
+  "movesets": {
+   "376": [
+    "METEOR-MASH",
+    "ZEN-HEADBUTT",
+    "ROCK-SLIDE",
+    "AGILITY"
+   ],
+   "462": [
+    "THUNDERBOLT",
+    "FLASH-CANNON",
+    "HYPER-BEAM",
+    "THUNDER-WAVE"
+   ],
+   "479": [
+    "DISCHARGE",
+    "HYDRO-PUMP",
+    "WILL-O-WISP",
+    "SUBSTITUTE"
+   ],
+   "601": [
+    "GEAR-GRIND",
+    "WILD-CHARGE",
+    "GIGA-IMPACT",
+    "SHIFT-GEAR"
+   ],
+   "606": [
+    "PSYCHIC",
+    "ENERGY-BALL",
+    "CALM-MIND",
+    "RECOVER"
+   ],
+   "82": [
+    "VOLT-SWITCH",
+    "FLASH-CANNON",
+    "TRI-ATTACK",
+    "THUNDER-WAVE"
+   ]
+  },
+  "name": "Pokemon Trainer Colress",
+  "rewards": {
+   "balls": 5
+  },
+  "sprite": "trainer.png",
+  "team": [
+   82,
+   479,
+   376,
+   606,
+   462,
+   601
+  ]
  }
 }

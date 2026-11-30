@@ -365,6 +365,21 @@ class StoryManager:
             have = {int(x) for x in data.get("seen_pokemon", [])}
             have |= {int(v.get("id", k)) for k, v in (data.get("pokedex") or {}).items() if isinstance(v, dict)}
             return len(have) >= int(condition.split(":", 1)[1])
+        if condition.startswith(("dex_seen:", "dex_caught:")):   # (a region's whole Pokedex seen / caught there, mythicals aside:
+            kind, region = condition.split(":", 1)                  #  B2W2's Juniper - the Permit, the Oval Charm; 11-29)
+            from src.world import feats, medals
+            if region.upper() == "NATIONAL":   # (B2W2's National Pokedex: 1-649, caught anywhere - the Shiny Charm)
+                want = set(range(1, 650)) - medals.MYTHICAL
+                if kind == "dex_caught":
+                    return want <= feats._owned_ids(self)
+            else:
+                want = feats._dex_ids(self, region.upper()) - medals.MYTHICAL
+            if kind == "dex_caught":
+                return bool(want) and want <= feats.caught_in(self, region.upper())
+            data = self.game.data.data if getattr(self, "game", None) else {}
+            have = {int(x) for x in data.get("seen_pokemon", [])}
+            have |= {int(v.get("id", k)) for k, v in (data.get("pokedex") or {}).items() if isinstance(v, dict)}
+            return bool(want) and want <= have
         if condition.startswith("habitat:"):   # (B2W2's Habitat List: every species of that place's wild tables seen or caught -
             area = condition.split(":", 1)[1]   #  the Virbank Complex girl's Great Balls, 11-20)
             return self.habitat_done(area)
