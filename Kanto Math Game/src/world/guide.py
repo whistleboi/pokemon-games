@@ -348,6 +348,11 @@ def _named_in_mission(game, mission, area_key, item):
     return bool(re.search(r"\b" + re.escape(label) + r"\b", text))
 
 
+# People whose talk sets a story flag in the game's own code, not in their story event (11-29, the AI playtest: Oak with
+# the Parcel, town_story's professor_oak branch, gives the Pokedex - his button wasn't lit gold as the next step).
+TALK_SETS = {"professor_oak": {"received_pokedex_kanto"}}
+
+
 def advances_goal(game, area_key, item, mission=None):
     """True when using this menu button is what the tracked Journal mission needs (Jordan, 11-01): a
     trainer here whose win sets its flag, a story event or legendary that sets it, or the Gym of a
@@ -387,7 +392,7 @@ def advances_goal(game, area_key, item, mission=None):
         return _needs(need, boss.get("victory_flag", f"{area_key}_boss_defeated"))
     if action in ("NPC", "EVENT"):
         from src.world import story_events
-        got = _event_flags(item.get("event")) | _event_flags(story_events.get(item.get("target")))
+        got = _event_flags(item.get("event")) | _event_flags(story_events.get(item.get("target"))) | TALK_SETS.get(item.get("target"), set())
         return bool(got & need) if isinstance(need, set) else need in got
     return False
 
