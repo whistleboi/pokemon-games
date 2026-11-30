@@ -31,9 +31,11 @@ from src.pokemon import abilities as ablib
 MOLD_BREAKERS = {"MOLDBREAKER", "TERAVOLT", "TURBOBLAZE"}
 WEATHER_SETTERS = {"DRIZZLE": "RAIN", "DROUGHT": "SUN", "SANDSTREAM": "SAND", "SNOWWARNING": "SNOW"}
 PINCH = {"BLAZE": "FIRE", "TORRENT": "WATER", "OVERGROW": "GRASS", "SWARM": "BUG"}
-ATE = {"AERILATE": "FLYING", "PIXILATE": "FAIRY", "REFRIGERATE": "ICE", "GALVANIZE": "ELECTRIC"}
+ATE = {"AERILATE": "FLYING", "PIXILATE": "FAIRY", "REFRIGERATE": "ICE", "GALVANIZE": "ELECTRIC",
+       "DRAGONIZE": "DRAGON"}   # (Dragonize: Mega Feraligatr, Legends: Z-A)
 TYPE_BOOST = {"STEELWORKER": ("STEEL", 1.5), "TRANSISTOR": ("ELECTRIC", 1.3), "DRAGONSMAW": ("DRAGON", 1.5),
-              "ROCKYPAYLOAD": ("ROCK", 1.5), "WATERBUBBLE": ("WATER", 2.0)}
+              "ROCKYPAYLOAD": ("ROCK", 1.5), "WATERBUBBLE": ("WATER", 2.0),
+              "FIREMANE": ("FIRE", 1.5)}   # (Fire Mane: Mega Pyroar, Legends: Z-A)
 # absorbing / immune abilities: type -> (ability, what happens)
 ABSORB = {"VOLTABSORB": ("ELECTRIC", "heal"), "WATERABSORB": ("WATER", "heal"), "DRYSKIN": ("WATER", "heal"),
           "EARTHEATER": ("GROUND", "heal"), "FLASHFIRE": ("FIRE", "flash"), "LIGHTNINGROD": ("ELECTRIC", "SPATK"),

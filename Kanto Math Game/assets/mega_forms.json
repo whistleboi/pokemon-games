@@ -1003,7 +1003,8 @@
     "SPEED": 70
    },
    "sprite": "36_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "MAGICBOUNCE"
   }
  ],
  "71": [
@@ -1024,7 +1025,8 @@
     "SPEED": 70
    },
    "sprite": "71_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "INNARDSOUT"
   }
  ],
  "121": [
@@ -1045,7 +1047,8 @@
     "SPEED": 120
    },
    "sprite": "121_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "HUGEPOWER"
   }
  ],
  "149": [
@@ -1066,7 +1069,8 @@
     "SPEED": 100
    },
    "sprite": "149_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "MULTISCALE"
   }
  ],
  "154": [
@@ -1087,7 +1091,8 @@
     "SPEED": 80
    },
    "sprite": "154_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "MEGASOL"
   }
  ],
  "160": [
@@ -1108,7 +1113,8 @@
     "SPEED": 78
    },
    "sprite": "160_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "DRAGONIZE"
   }
  ],
  "227": [
@@ -1129,7 +1135,8 @@
     "SPEED": 110
    },
    "sprite": "227_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "STALWART"
   }
  ],
  "478": [
@@ -1150,7 +1157,8 @@
     "SPEED": 120
    },
    "sprite": "478_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "SNOWWARNING"
   }
  ],
  "500": [
@@ -1171,7 +1179,8 @@
     "SPEED": 75
    },
    "sprite": "500_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "MOLDBREAKER"
   }
  ],
  "530": [
@@ -1192,7 +1201,8 @@
     "SPEED": 103
    },
    "sprite": "530_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "PIERCINGDRILL"
   }
  ],
  "545": [
@@ -1213,7 +1223,8 @@
     "SPEED": 62
    },
    "sprite": "545_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "SHELLARMOR"
   }
  ],
  "560": [
@@ -1234,7 +1245,8 @@
     "SPEED": 68
    },
    "sprite": "560_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "INTIMIDATE"
   }
  ],
  "604": [
@@ -1254,7 +1266,8 @@
     "SPEED": 80
    },
    "sprite": "604_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "EELEVATE"
   }
  ],
  "609": [
@@ -1275,7 +1288,8 @@
     "SPEED": 90
    },
    "sprite": "609_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "INFILTRATOR"
   }
  ],
  "652": [
@@ -1296,7 +1310,8 @@
     "SPEED": 44
    },
    "sprite": "652_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "BULLETPROOF"
   }
  ],
  "655": [
@@ -1317,7 +1332,8 @@
     "SPEED": 134
    },
    "sprite": "655_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "LEVITATE"
   }
  ],
  "658": [
@@ -1338,7 +1354,8 @@
     "SPEED": 142
    },
    "sprite": "658_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "PROTEAN"
   }
  ],
  "668": [
@@ -1359,7 +1376,8 @@
     "SPEED": 126
    },
    "sprite": "668_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "FIREMANE"
   }
  ],
  "670": [
@@ -1379,7 +1397,8 @@
     "SPEED": 102
    },
    "sprite": "670_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "FAIRYAURA"
   }
  ],
  "687": [
@@ -1400,7 +1419,8 @@
     "SPEED": 88
    },
    "sprite": "687_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "CONTRARY"
   }
  ],
  "689": [
@@ -1421,7 +1441,8 @@
     "SPEED": 88
    },
    "sprite": "689_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "TOUGHCLAWS"
   }
  ],
  "691": [
@@ -1442,7 +1463,8 @@
     "SPEED": 44
    },
    "sprite": "691_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "REGENERATOR"
   }
  ],
  "701": [
@@ -1463,7 +1485,8 @@
     "SPEED": 118
    },
    "sprite": "701_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "NOGUARD"
   }
  ],
  "718": [
@@ -1505,7 +1528,8 @@
     "SPEED": 36
    },
    "sprite": "780_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "BERSERK"
   }
  ],
  "870": [
@@ -1525,7 +1549,8 @@
     "SPEED": 100
    },
    "sprite": "870_mega.png",
-   "source": "Legends: Z-A"
+   "source": "Legends: Z-A",
+   "ability": "DEFIANT"
   }
  ]
 }
