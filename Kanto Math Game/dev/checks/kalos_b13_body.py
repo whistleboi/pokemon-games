@@ -63,7 +63,8 @@ check(TC1["exits"].get("n") == "TERMINUS_DEPTHS" and any(b.get("until", {}).get(
 den = [c for o in _tm["SEA_SPIRITS_DEN"]["people"] for c in _opts(o) if isinstance(c, dict) and c.get("action") == "BOSS"]
 check(sorted(c["boss"]["id"] for c in den) == [144, 145, 146] and _tm["AZURE_BAY"]["exits"].get("n") == "SEA_SPIRITS_DEN",
       "the Sea Spirit's Den, off Azure Bay: Articuno, Zapdos or Moltres by your starter's line")
-ch = [c for o in _tm["GEOSENGE_FLARE_HQ"]["rooms"]["chamber"]["people"] for c in _opts(o) if isinstance(c, dict) and c.get("action") == "BOSS"]
+ch = [c for o in _tm["GEOSENGE_FLARE_HQ"]["rooms"]["chamber"]["people"] for c in _opts(o) if isinstance(c, dict) and (c.get("event") or {}).get("legend")]
+ch = [dict(c, boss=c["event"]["legend"]) for c in ch]   # (11-30: kalos_story's legend event - a walked town has no BOSS button)
 check(any(c["boss"].get("victory_flag") == "xy_other_legend" and c["boss"]["id"] == 717 for c in ch),
       "in X, Yveltal waits in Team Flare's old chamber once you're Champion (the other version's legend)")
 

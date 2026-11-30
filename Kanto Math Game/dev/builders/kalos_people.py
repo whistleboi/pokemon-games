@@ -130,6 +130,112 @@ def _zender(path, out):
     pygame.image.save(sheet, out)
 
 
+# Legends: Z-A's cast (batch 14, 11-30): Zender1752's "Legends Z-A characters 3" sheet (sources/kalos, credited) is one front
+# view each, 7 x 3 on flat green - keyed out, scaled to our ~44 px figures and set in all sixteen cells (they stand and face
+# you); Corbeau has his own walking sheet ("ZA CORBEAU.png": the big 4 x 4 on its right, 64 px cells, rows down, left,
+# right, up). Names by (row, column) of the big sheet; the ones marked ? are best guesses till Jordan names them.
+ZA_SHEET = "pokemon_legends_za_characters_3_by_zender1752_dkzqeog-fullview.jpg"
+ZA_CAST = {"taunie": (0, 2), "urbain": (0, 3), "lida": (0, 4), "naveen": (0, 5), "az_za": (0, 6),
+           "emma_za": (1, 0), "jett": (1, 1), "vinnie": (1, 2), "canari": (1, 3), "tarragon": (1, 4), "ivor": (1, 5),
+           "gwynn": (1, 6), "philippe": (2, 0), "jacinthe": (2, 2), "lebanne": (2, 3),
+           "griselle": (2, 4), "grisham": (2, 5), "l_za": (2, 6)}   # (named by Jordan 11-30; (2, 1) is Corbeau, who has his own
+# walking sheet below. Josee is made from Taunie's hair and Ivor (_josee); Z-A's Mable comes from MABLE_SHEET)
+
+
+def _za_fig(im, box):
+    """One figure from a sheet cell (PIL, RGBA): the green keyed out, and only the tallest run of rows kept - the Z-A
+    sheet's cells bleed into their neighbours above and below."""
+    c = im.crop(box).convert("RGBA")
+    px = c.load()
+    w, h = c.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, _a = px[x, y]
+            if g > r + 14 and g > b + 14:
+                px[x, y] = (0, 0, 0, 0)
+    rows = [any(px[x, y][3] for x in range(w)) for y in range(h)] + [False]
+    runs, s = [], None
+    for y, v in enumerate(rows):
+        if v and s is None:
+            s = y
+        if not v and s is not None:
+            runs.append((s, y))
+            s = None
+    a, b = max(runs, key=lambda t: t[1] - t[0])
+    c = c.crop((0, a, w, b))
+    return c.crop(c.getbbox())
+
+
+def _za_sheet(fig, out):
+    """A figure set in all sixteen 64 px cells, 44 px tall (they stand and face you)."""
+    from PIL import Image
+    k = 44.0 / fig.height
+    f = fig.resize((max(1, round(fig.width * k)), 44), Image.NEAREST)
+    sheet = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    for rr in range(4):
+        for cc in range(4):
+            sheet.paste(f, (cc * 64 + (64 - f.width) // 2, rr * 64 + 12), f)
+    sheet.save(out)
+
+
+def _josee(taunie, ivor):
+    """Josee (Jordan 11-30: "use ivor with taunie's style of hair, blonde"): Taunie's head, her hair recoloured with
+    Ivor's blonde by brightness, on Ivor's body."""
+    from PIL import Image
+    pal = sorted({ivor.getpixel((x, y))[:3] for y in range(40) for x in range(ivor.width)
+                  if ivor.getpixel((x, y))[3] and ivor.getpixel((x, y))[0] > 120 and ivor.getpixel((x, y))[1] > 80
+                  and ivor.getpixel((x, y))[2] < 120}, key=sum)
+    head = taunie.crop((0, 0, taunie.width, 72))
+    px = head.load()
+    for y in range(head.height):
+        for x in range(head.width):
+            r, g, b, a = px[x, y]
+            if a and max(r, g, b) >= 60 and ((r - g > 40 and b < r) or (y < 50 and r > 150 and g > 90 and b < 200 and b <= g)):
+                px[x, y] = min(pal, key=lambda q: abs(sum(q) - (r + g + b) * 1.05)) + (a,)
+    body = ivor.crop((0, 76, ivor.width, ivor.height))
+    w = max(head.width, body.width)
+    fig = Image.new("RGBA", (w, head.height + body.height), (0, 0, 0, 0))
+    fig.paste(body, ((w - body.width) // 2, head.height), body)
+    fig.paste(head, ((w - head.width) // 2, 0), head)
+    return fig
+
+
+MABLE_SHEET = "dkrhq04-3d804ed0-d5e3-4247-a968-75c871edfaa6.gif"   # (a 5 x 5 sheet of 64 px fronts; Z-A's Mable: row 4, column 4 -
+#                                                                    Jordan 11-30, "2nd from bottom, 2nd from right")
+
+
+def _za_cast(src, out):
+    from PIL import Image
+    im = Image.open(os.path.join(src, ZA_SHEET)).convert("RGBA")
+    cw, ch = im.width / 7.0, im.height / 3.0
+    figs = {}
+    for name, (r, c) in ZA_CAST.items():
+        figs[name] = _za_fig(im, (int(c * cw), int(r * ch), int((c + 1) * cw), int((r + 1) * ch)))
+        _za_sheet(figs[name], os.path.join(out, "kx_%s.png" % name))
+    _za_sheet(_josee(figs["taunie"], figs["ivor"]), os.path.join(out, "kx_josee.png"))
+    m = Image.open(os.path.join(src, MABLE_SHEET)).convert("RGBA")
+    _za_sheet(_za_fig(m, (192, 192, 256, 256)), os.path.join(out, "kx_mable_za.png"))
+    import pygame
+    im = pygame.image.load(os.path.join(src, "ZA CORBEAU.png"))
+    w, h = im.get_size()
+    is_bg = lambda c: int(c[1]) > int(c[0]) + 14 and int(c[1]) > int(c[2]) + 14   # noqa: E731
+    sheet = pygame.Surface((256, 256), pygame.SRCALPHA)
+    x_big = w - 256
+    for rr in range(4):
+        for cc in range(4):
+            cell = pygame.Surface((64, 64), pygame.SRCALPHA)
+            for yy in range(64):
+                for xx in range(64):
+                    px = im.get_at((x_big + cc * 64 + xx, rr * 64 + yy))
+                    if not is_bg(px):
+                        cell.set_at((xx, yy), (px[0], px[1], px[2], 255))
+            bb = cell.get_bounding_rect()
+            if bb.h:
+                k = 44.0 / bb.h
+                fig = pygame.transform.scale(cell.subsurface(bb), (max(1, round(bb.w * k)), 44))
+                sheet.blit(fig, (cc * 64 + (64 - fig.get_width()) // 2, rr * 64 + 56 - 44))
+    pygame.image.save(sheet, os.path.join(out, "kx_corbeau.png"))
+
 def main():
     src = _sources()
     out = os.path.join(GAME, "assets", "dungeon", "characters")
@@ -137,6 +243,7 @@ def main():
         shutil.copyfile(os.path.join(src, folder, f), os.path.join(out, "kx_%s.png" % name))
     for name, f in ZENDER.items():
         _zender(os.path.join(src, f), os.path.join(out, "kx_%s.png" % name))
+    _za_cast(src, out)
     for name, (_who, stand_in) in MISSING.items():
         shutil.copyfile(os.path.join(out, "kx_%s.png" % stand_in), os.path.join(out, "kx_%s.png" % name))
     print("wrote %d sheets (%d stand-ins: %s)" % (len(SHEETS) + len(MISSING), len(MISSING), ", ".join(w for w, _ in MISSING.values())))
