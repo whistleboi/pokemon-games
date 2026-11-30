@@ -238,8 +238,8 @@ def part_trip(game, here, tile, hop, goal, limit=40):
 
     def node(frm_area, t, n):
         """The states you can be in, in n, come in from frm_area by its way out at t."""
-        if not place_groups(game, n):
-            return [(n, None)]
+        if not place_groups(game, n) or place_from(game, n) is None:   # (an entry built before its one-way reach, 11-29: as one
+            return [(n, None)]                                           #  place - its old groups miss ledges; Sinnoh's Route 213)
         got = _landing(game, frm_area, t, n) if t else None
         if got is not None:
             return [(n, ("x", got[:3]) if place_from(game, n) else ("p", got[3]))]

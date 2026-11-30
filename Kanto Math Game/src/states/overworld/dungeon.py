@@ -6167,7 +6167,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         came = getattr(story, "last_area_key", None)
         _goal = guide.goal_area(self.game)   # (11-29: in or next to a place in parts, the next stop by place can be a dead end -
-        if _goal and _goal != self.area_key and (guide.place_groups(self.game, self.area_key) or guide.place_groups(self.game, hop)):
+        if _goal and _goal != self.area_key and (guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
             _trips = {}                        #  past Twist Mountain going back south: its upper floor from the north
             for t_, ts_ in outs.items():         #  part only drops into a pocket. Every way out you can get to, part by
                 for tl in ts_:                   #  part: the next stop is the one with the shortest trip on)
@@ -6224,7 +6224,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         path = guide.path_to(self.game, hop, goal, came=self.area_key) if groups and goal and goal != hop else None
         nxt = path[1] if path and len(path) > 1 else None
         _best = None
-        if groups and goal and goal != hop and len(tiles) > 1:   # (part by part: the ways whose landing is the fewest places
+        if groups and guide.place_from(self.game, hop) is not None and goal and goal != hop and len(tiles) > 1:   # (part by part: the ways whose landing is the fewest places
             _near = self._step_route(start, frozenset(), None, reach=True, loose=True) or ()   #  from the goal, of those you can
             _trip = {t: guide.part_trip(self.game, self.area_key, (t[1], t[2]), hop, goal) for t in tiles if t[0] == 0 and t in _near}   # get to -
             _best = min((v for v in _trip.values() if v is not None), default=None)   #  past Twist Mountain's middle
