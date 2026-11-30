@@ -51,6 +51,7 @@ townsea                main     world,quick
 ui                     main     ui,quick
 vsseeker               main     story
 water_arrival          main     world
+za_megas               main     battle,items
 
 # systems
 ambush                 systems  world,wild

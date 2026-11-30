@@ -111,8 +111,11 @@ def _load(assets, sub, fname, shiny):
 
 def apply_form(assets, pokemon, form):
     """Change into a Mega/Primal form for this battle. Returns the announcement lines."""
-    pokemon._form_state = {k: getattr(pokemon, k) for k in
-                           ("types", "base_stats", "display_name", "form", "image", "back_image", "sidebar_image")}
+    pokemon._form_state = {k: getattr(pokemon, k, None) for k in
+                           ("types", "base_stats", "display_name", "form", "image", "back_image", "sidebar_image",
+                            "ability_override")}
+    if form.get("ability"):   # (the Mega's own ability while it lasts: mega_forms.json "ability", 11-30)
+        pokemon.ability_override = form["ability"]
     old_name = pokemon.display_name.upper()
     variant = pokemon.form if pokemon.form in COLOUR_VARIANTS else None
     species = _species(pokemon)
