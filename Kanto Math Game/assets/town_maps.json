@@ -2286543,7 +2286543,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccHD.......................cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N..................ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...................cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................ccccccccccccccc",
@@ -2286571,7 +2286571,7 @@
    "<..........................DBcccccccccccccccccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccc",
    "<.............................cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccccccccccccccccc",
    "<............................N...ccc..l....l............l...cccccccc.................................................c......................ccccccccccccccccccc",
-   "<........................................................N.........................................................ccc.......................cccccccccccccccccc",
+   "<...............................N........................N.........................................................ccc.......................cccccccccccccccccc",
    "<.............................N.................................................................................ccccccc......................cccccccccccccccccc",
    "<............................................................................................................ccccccccccc......................ccccccccccccccccc",
    "<..........................................................................................................ccccccccccccc.......................cccccccccccccccc",
@@ -2286624,6 +2286624,23 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Zygarde",
+    "action": "EVENT",
+    "_look": "mon:718",
+    "condition": [
+     "za_mm08",
+     "not:za_mm09_chase"
+    ],
+    "event": {
+     "lines": [
+      "(A black, four-legged Pokemon waits by Le Nah. It runs - you follow - and it whisks you onto a rooftop.)",
+      "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down with a Mega Ring for you...)",
+      "(The Rogue Mega battles come with the new Mega forms - their part of Lumiose's story waits till then.)"
+     ],
+     "flag": "za_mm09_chase"
+    }
+   },
    {
     "text": "Man by the restaurant",
     "action": "EVENT",
@@ -2286718,6 +2286735,47 @@
       ]
      ],
      "fare": 100
+    }
+   },
+   {
+    "text": "Driver Zach",
+    "action": "EVENT",
+    "_look": "sheet:kx_man_1.png",
+    "condition": [
+     "za_mm03",
+     "not:za_mm04"
+    ],
+    "event": {
+     "lines": [
+      "Zach: You're the new one on Team MZ? I drive this city day and night. My promotion match - you're on!"
+     ],
+     "flag": "za_mm04",
+     "battle": {
+      "name": "Driver Zach",
+      "class": "DRIVER",
+      "sprite": "b2_clerk_m.png",
+      "team": [
+       79,
+       16,
+       25
+      ],
+      "levels": [
+       61,
+       62,
+       62
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Zach: Rank Y's yours. Mind the traffic!"
+       ]
+      }
+     },
+     "done": [
+      "Zach: Need a lift? Ha - you'd rather walk and battle."
+     ]
     }
    },
    {
@@ -2287162,7 +2287220,7 @@
      "ccccccccc.....ccccccccc",
      "c...c...c.............c",
      "c..ccc..c.............c",
-     "c.......c..........N..c",
+     "c.....N.c..........N..c",
      "c.......c.............c",
      "c...N...c.c...........c",
      "c......cccc...........c",
@@ -2287190,6 +2287248,22 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Mable",
+      "action": "EVENT",
+      "_look": "sheet:kx_mable_za.png",
+      "condition": [
+       "za_mm03b",
+       "not:za_mm03"
+      ],
+      "event": {
+       "lines": [
+        "Mable: So you're AZ's new Trainer. I direct this Lab now - Pokedex research, the Wild Zones, all of it.",
+        "Mable: Help me with the research, and I'll help you. Fill your Pokedex; come and show me."
+       ],
+       "flag": "za_mm03"
+      }
+     },
      {
       "text": "Scientist by the desk",
       "action": "EVENT",
@@ -2287653,7 +2287727,7 @@
      "ccccccccccccc.....ccccccccc",
      "ccccccccccccc...ccccccccccc",
      "ccccccccccccc...ccccccccccc",
-     "ccccccccccccc...ccccccccccc",
+     "cccccccccccccN..ccccccccccc",
      "ccccccccccccc...ccccccccccc",
      "ccccccccccccc...ccccccccccc",
      "ccccccccccccc...ccccccccccc",
@@ -2287713,6 +2287787,47 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Waiter Rintaro",
+      "action": "EVENT",
+      "_look": "sheet:kx_man.png",
+      "condition": [
+       "za_lida",
+       "not:za_mm08"
+      ],
+      "event": {
+       "lines": [
+        "Rintaro: Your table is ready - and so is my trio. Rank V, served!"
+       ],
+       "flag": "za_mm08",
+       "battle": {
+        "name": "Waiter Rintaro",
+        "class": "WAITER",
+        "sprite": "b2_waiter.png",
+        "team": [
+         512,
+         516,
+         514
+        ],
+        "levels": [
+         66,
+         66,
+         66
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Rintaro: Compliments to the Trainer."
+         ]
+        }
+       },
+       "done": [
+        "Rintaro: Come back hungry."
+       ]
+      }
      },
      {
       "text": "Diner",
@@ -2308990,7 +2309105,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................................ccccc.........................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccCD.............................................................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................................................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................................................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N...........................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................N.......................N............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccc............................................................cccccccccc....ccccccccccccc..................................>",
@@ -2309003,7 +2309118,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccDc........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc...N...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc.....................................Dccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2309114,6 +2309229,128 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Dedenne",
+     "action": "EVENT",
+     "_look": "mon:702",
+     "condition": [
+      "world:kalos_story:male_player",
+      "za_mm10a",
+      "not:za_dedenne"
+     ],
+     "event": {
+      "lines": [
+       "(Two wild Dedenne guard Quasartico Inc.'s gate - Taunie jumps in beside you!)"
+      ],
+      "flag": "za_dedenne",
+      "battle": {
+       "name": "Dedenne",
+       "class": "POKEMON",
+       "sprite": "b2_clerk_f.png",
+       "team": [
+        702
+       ],
+       "levels": [
+        68
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "(The Dedenne scamper off.)"
+        ]
+       },
+       "battle_options": {
+        "double": true,
+        "second_trainer": {
+         "name": "Dedenne",
+         "class": "POKEMON",
+         "sprite": "b2_clerk_f.png",
+         "team": [
+          702
+         ],
+         "levels": [
+          68
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "..."
+          ]
+         }
+        }
+       }
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Dedenne",
+     "action": "EVENT",
+     "_look": "mon:702",
+     "condition": [
+      "world:kalos_story:female_player",
+      "za_mm10a",
+      "not:za_dedenne"
+     ],
+     "event": {
+      "lines": [
+       "(Two wild Dedenne guard Quasartico Inc.'s gate - Urbain jumps in beside you!)"
+      ],
+      "flag": "za_dedenne",
+      "battle": {
+       "name": "Dedenne",
+       "class": "POKEMON",
+       "sprite": "b2_clerk_f.png",
+       "team": [
+        702
+       ],
+       "levels": [
+        68
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "(The Dedenne scamper off.)"
+        ]
+       },
+       "battle_options": {
+        "double": true,
+        "second_trainer": {
+         "name": "Dedenne",
+         "class": "POKEMON",
+         "sprite": "b2_clerk_f.png",
+         "team": [
+          702
+         ],
+         "levels": [
+          68
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "..."
+          ]
+         }
+        }
+       }
+      },
+      "done": [
+       "..."
+      ]
+     }
+    }
+   ],
    {
     "text": "Gentleman",
     "action": "EVENT",
@@ -2309288,7 +2309525,7 @@
      "c............c.c..c",
      "c...........N.....c",
      "c...N..........N..c",
-     "c.................c",
+     "c........N........c",
      "c............ccc..c",
      "cN...........ccc..c",
      "cc...........ccc..c",
@@ -2309325,7 +2309562,10 @@
         "Whoa, if you do, that's one off-the-scale Pokemon. You're something else!"
        ]
       },
-      "_look": "sheet:kx_preschooler_m.png"
+      "_look": "sheet:kx_preschooler_m.png",
+      "condition": [
+       "not:za_started"
+      ]
      },
      {
       "text": "Receptionist",
@@ -2309336,7 +2309576,10 @@
         "I'm so lost in this city. I'm not even sure what this building does!"
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:kx_clerk.png",
+      "condition": [
+       "not:za_started"
+      ]
      },
      {
       "text": "Lass",
@@ -2309346,7 +2309589,53 @@
         "Shh, I'm on the PSS right now!"
        ]
       },
-      "_look": "sheet:kx_preschooler_f.png"
+      "_look": "sheet:kx_preschooler_f.png",
+      "condition": [
+       "not:za_started"
+      ]
+     },
+     {
+      "text": "Vinnie",
+      "action": "EVENT",
+      "_look": "sheet:kx_vinnie.png",
+      "condition": [
+       "za_dedenne",
+       "not:za_vinnie"
+      ],
+      "event": {
+       "lines": [
+        "Vinnie: Jett's secretary. Rogue Megas are my department - so let's see if you can handle a Mega."
+       ],
+       "flag": "za_vinnie",
+       "battle": {
+        "name": "Vinnie",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         229,
+         319,
+         427,
+         780
+        ],
+        "levels": [
+         68,
+         68,
+         68,
+         68
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."
+         ]
+        }
+       },
+       "done": [
+        "Vinnie: The Mega Shard shop at reception is open to Team MZ now."
+       ]
+      }
      },
      {
       "text": "Woman",
@@ -2309356,7 +2309645,10 @@
         "Sitting here stroking my dear Spewpa is all I need in this life."
        ]
       },
-      "_look": "sheet:kx_woman.png"
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "not:za_started"
+      ]
      },
      {
       "text": "Maid",
@@ -2309367,7 +2309659,10 @@
         "I'm searching for young Master Miles."
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_waitress.png",
+      "condition": [
+       "not:za_started"
+      ]
      }
     ]
    },
@@ -2310130,6 +2310425,114 @@
       "_look": "sheet:kx_veteran_f.png"
      }
     ]
+   },
+   "academie": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc",
+     "c.c...........c",
+     "c.............c",
+     "c.............c",
+     "c..c.c...c.c..c",
+     "c.............c",
+     "c.............c",
+     "c..c.c...c.c..c",
+     "c....N........c",
+     "c...........N.c",
+     "c..c.N...c.c..c",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "cccccc...cccccc",
+     "c....c...c....c",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "ccccccvvvcccccc",
+     "ccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:49,47"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K62.png",
+      "at": [
+       5,
+       8
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Student",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Academie Etoile has the best Trainers' classes in Lumiose."
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png"
+     },
+     {
+      "text": "Xavi",
+      "action": "EVENT",
+      "_look": "sheet:kx_schoolboy.png",
+      "condition": [
+       "za_naveen",
+       "not:za_mm07"
+      ],
+      "event": {
+       "lines": [
+        "Xavi: Academie Etoile's top student! My Rank W promotion - prepare to learn!"
+       ],
+       "flag": "za_mm07",
+       "battle": {
+        "name": "Grade-Schooler Xavi",
+        "class": "SCHOOL_KID",
+        "sprite": "b2_school_kid_m.png",
+        "team": [
+         543,
+         315,
+         64,
+         676
+        ],
+        "levels": [
+         65,
+         65,
+         65,
+         65
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Xavi: I'll study harder..."
+         ]
+        }
+       },
+       "done": [
+        "Xavi: Rank W! You'd ace every class here."
+       ]
+      }
+     },
+     {
+      "text": "Teacher",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Be quiet in class, please. ...Oh, a visitor from Hotel Z?"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     }
+    ]
    }
   },
   "inside": {
@@ -2310137,7 +2310540,8 @@
    "45,51": "office1",
    "53,73": "cafe_triste",
    "38,94": "alley_1",
-   "85,48": "alley_2"
+   "85,48": "alley_2",
+   "49,46": "academie"
   },
   "edge_to": {
    "186,28": [
@@ -2310435,10 +2310839,10 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccck.......................DBcccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc............................cccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................N...ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...................N........cccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.N..............................cccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................N.....cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc................................ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccc...ccccccc",
@@ -2310672,6 +2311076,82 @@
      ]
     }
    },
+   [
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kx_taunie.png",
+     "condition": [
+      "world:kalos_story:male_player",
+      "za_started",
+      "not:za_starter"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "za_starter": true,
+      "level": 60,
+      "lines": [
+       "Taunie: Hi! You there, fresh off the train! Would you be in an advert for Hotel Z?",
+       "Jett: Pardon me. Jett, of Quasartico Inc. Lumiose's redevelopment plan needs people like you...",
+       "(A Pancham snatches your bag and bolts! Three Pokemon dash after it.)",
+       "Taunie: Hey, come back! ...Here, take one of them and get your bag back!"
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kx_urbain.png",
+     "condition": [
+      "world:kalos_story:female_player",
+      "za_started",
+      "not:za_starter"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "za_starter": true,
+      "level": 60,
+      "lines": [
+       "Urbain: Hi! You there, fresh off the train! Would you be in an advert for Hotel Z?",
+       "Jett: Pardon me. Jett, of Quasartico Inc. Lumiose's redevelopment plan needs people like you...",
+       "(A Pancham snatches your bag and bolts! Three Pokemon dash after it.)",
+       "Urbain: Hey, come back! ...Here, take one of them and get your bag back!"
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Taunie: Night's falling - the streets turn into a Battle Zone! Run for Hotel Z, by Lysandre Cafe!"
+      ]
+     },
+     "_look": "sheet:kx_taunie.png",
+     "condition": [
+      "world:kalos_story:male_player",
+      "za_mm01",
+      "not:za_mm02"
+     ]
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Urbain: Night's falling - the streets turn into a Battle Zone! Run for Hotel Z, by Lysandre Cafe!"
+      ]
+     },
+     "_look": "sheet:kx_urbain.png",
+     "condition": [
+      "world:kalos_story:female_player",
+      "za_mm01",
+      "not:za_mm02"
+     ]
+    }
+   ],
    {
     "text": "Little girl",
     "action": "EVENT",
@@ -2310681,6 +2311161,43 @@
      ]
     },
     "_look": "sheet:kx_preschooler_f.png"
+   },
+   {
+    "text": "Andi",
+    "action": "EVENT",
+    "_look": "sheet:kx_youngster.png",
+    "condition": [
+     "za_starter",
+     "not:za_mm01"
+    ],
+    "event": {
+     "lines": [
+      "Andi: Your bag? Pancham found it fair and square. Beat us and it's yours!"
+     ],
+     "flag": "za_mm01",
+     "battle": {
+      "name": "Andi",
+      "class": "YOUNGSTER",
+      "sprite": "b2_youngster.png",
+      "team": [
+       674
+      ],
+      "levels": [
+       60
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Andi: Ugh, fine - take your bag. Pancham, give it back."
+       ]
+      }
+     },
+     "done": [
+      "Andi: Me and Andre will get you next time!"
+     ]
+    }
    },
    {
     "text": "Marill",
@@ -2311202,7 +2311719,7 @@
      "c..............................N.............................c",
      "c.............cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.......ccc...cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "c........N....cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "c....N...N....cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.c.......N...cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.c...........cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c...ccc.....N.c.......................................N......c",
@@ -2311295,6 +2311812,24 @@
         "LOOKER_TICKET": 1
        },
        "flag": "xy_looker_ticket_4"
+      }
+     },
+     {
+      "text": "Train attendant",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "condition": [
+       "beat_kalos_champion",
+       "xy_home_champion",
+       "not:za_started"
+      ],
+      "event": {
+       "lines": [
+        "Attendant: The express to Lumiose City - a city in the middle of a grand redevelopment. All aboard!",
+        "(The train rolls on... and on. Five years pass in Kalos.)",
+        "(FIVE YEARS LATER - Gare de Lumiose. Prism Tower glows over a city of new walls and old streets.)"
+       ],
+       "flag": "za_started"
       }
      },
      {
@@ -2313794,7 +2314329,7 @@
    "ccccccccccccccccccccccccccccccc..................ccccccccccccccc...............................cccccccccccccccGD.....ccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc...................cccccccccccccc...X...........................ccccccccccccccccc.....ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...................ccccccccccccc...............................ccccccccccccccccc....cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccc.............c..............ccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc....cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc..............c.cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc...Ncccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc..............c.cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc.....DKccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2313861,10 +2314396,10 @@
    ".....................ccccccccccccccccccccccccccccccccccccccccccccccc..............................ccccccccccccc.....cccccccccccccc.q...........................ccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc..............ccc",
    "......................cccccccccccccccccccccccccccccccccccccccc.BD.....N...........................ccccccccccccc.....ccccccccccccc...............................cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccc...............ccccc",
    "........................ccccccccccccccccccccccccccccccccccccc.cc.........cc........................cccccccccccc.....cccccccccccc..................................cccccccccccccccccccccccccccccccccccccccccc...ccccccccccc..............ccccccc",
-   "..........................ccccccccccccccccccccccccccccccccccccc.........cc..........................ccccccccccc.....cccccccccccc.........................cc........cccccccccccccccccccccccccccccccccccccccccc...cccccccc..............ccccccccc",
+   "..........................cccccccccccccccccccccccccccccccccccDc.........cc..........................ccccccccccc.....cccccccccccc.........................cc........cccccccccccccccccccccccccccccccccccccccccc...cccccccc..............ccccccccc",
    "...........................cccccccccccccccccccccccccccccccccc..........cccc.............q............cccccccccc.....ccccccccccc.........................cccc........ccccccccccccccccccccccccccccccccccccccccc...cccccc.............cccccccccccc",
    ".............................ccccccccccccccccc......cccccccc.........cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
-   "...............................cccccccccccccc..........ccccc........cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
+   "...............................cccccccccccccc..........cccccN...N...cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
    "........................c........cccccccccc.............cccc.......qccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
    "........................c..........ccccccc...............ccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
    "...........................................................c....cccccccccccccc..........................ccccc.c.....c.ccccc..........................cccccccccccc....c....................cccccccccccccccc..............ccccccccccccccccccccccc",
@@ -2313963,6 +2314498,45 @@
   "signs": [],
   "people": [
    {
+    "text": "Josee",
+    "action": "EVENT",
+    "_look": "sheet:kx_josee.png",
+    "condition": [
+     "za_mm04",
+     "not:za_josee"
+    ],
+    "event": {
+     "lines": [
+      "Josee: The Fist of Justice says: free the Pokemon from the Wild Zones! Are you with Quasartico?!"
+     ],
+     "flag": "za_josee",
+     "battle": {
+      "name": "Josee",
+      "class": "BATTLE_GIRL",
+      "sprite": "b2_battle_girl.png",
+      "team": [
+       66,
+       307
+      ],
+      "levels": [
+       62,
+       62
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Josee: Ivor will hear of this!"
+       ]
+      }
+     },
+     "done": [
+      "Josee: Our leader Ivor will set this city straight."
+     ]
+    }
+   },
+   {
     "text": "Guard",
     "action": "EVENT",
     "event": {
@@ -2313974,6 +2314548,85 @@
      "not:kalos_power_plant_cleared"
     ],
     "_look": "sheet:kx_worker_2.png"
+   },
+   {
+    "text": "Zygarde",
+    "action": "EVENT",
+    "_look": "mon:718",
+    "condition": [
+     "za_mm10_meet",
+     "za_rogue_slowbro",
+     "za_rogue_camerupt",
+     "za_rogue_victreebel",
+     "not:za_mm10"
+    ],
+    "event": {
+     "lines": [
+      "(Zygarde waits outside Hotel Z. It wants to test you.)"
+     ],
+     "flag": "za_mm10",
+     "battle": {
+      "name": "Zygarde",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       718
+      ],
+      "levels": [
+       69
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(Zygarde drops a small stone at your feet: a Pebble. A man in a long coat - L - watches from the shadows.)"
+       ]
+      }
+     },
+     "done": [
+      "L: Zygarde has noticed you. Will you protect Lumiose? ...And AZ must face his sins."
+     ]
+    }
+   },
+   {
+    "text": "Waitress Brigitte",
+    "action": "EVENT",
+    "_look": "sheet:kx_waitress.png",
+    "condition": [
+     "za_mm01",
+     "not:za_brigitte"
+    ],
+    "event": {
+     "lines": [
+      "Brigitte: It's the Battle Zone after dark, new kid. Nobody gets by without a battle!"
+     ],
+     "flag": "za_brigitte",
+     "battle": {
+      "name": "Waitress Brigitte",
+      "class": "WAITRESS",
+      "sprite": "b2_waitress.png",
+      "team": [
+       173,
+       659
+      ],
+      "levels": [
+       60,
+       60
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Brigitte: Ooh, you're tough!"
+       ]
+      }
+     },
+     "done": [
+      "Brigitte: Run along to your hotel. The night's not over!"
+     ]
+    }
    },
    {
     "text": "Team Flare Grunt",
@@ -2314872,7 +2315525,7 @@
      "c.....!....cc",
      "c..........cc",
      "c.....N....cc",
-     "c...........c",
+     "c.....N.....c",
      "ccccc.NN....c",
      "cccc...N.c..c",
      "c....N...cc.c",
@@ -2315027,6 +2315680,43 @@
        "_look": "sheet:pt_icpo.png"
       }
      ],
+     {
+      "text": "Emma",
+      "action": "EVENT",
+      "_look": "sheet:kx_emma_za.png",
+      "condition": [
+       "za_josee",
+       "not:za_mm05"
+      ],
+      "event": {
+       "lines": [
+        "Emma: Looker's gone, but the Bureau's still open - I'm its head now. New in town? Let's see your battling."
+       ],
+       "flag": "za_mm05",
+       "battle": {
+        "name": "Emma",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_f.png",
+        "team": [
+         179
+        ],
+        "levels": [
+         63
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Emma: Good. Mega Evolution's strong but brief - and wild Pokemon are doing it on their own now. Watch for a black, four-legged Pokemon."
+         ]
+        }
+       },
+       "done": [
+        "Emma: A black, four-legged Pokemon - tell me if you see it."
+       ]
+      }
+     },
      {
       "text": "Essentia",
       "action": "EVENT",
@@ -2316890,6 +2317580,774 @@
       }
      }
     ]
+   },
+   "hotel_z": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccc..cccccccccccccccccccc",
+     "c^^^c...ccccccccccccccccccc",
+     "c...c...ccccccccccccccccccc",
+     "c.......ccccccccccccccccccc",
+     "c........................cc",
+     "c............N............c",
+     "c.........................c",
+     "c.........N...............c",
+     "c...N...........N.........c",
+     "c.c.......................c",
+     "cc.c..N...................c",
+     "c.c.......................c",
+     "c.....c..cccvvvccc...c...cc",
+     "c....c.c.ccccccccc...c...cc",
+     "cc....c..ccccccccc...c...cc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:61,91",
+     "^": "ROOM:hotel_z_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K17.png",
+      "at": [
+       3,
+       7
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "AZ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "AZ: Welcome to Hotel Z. Rest here as long as you need."
+       ]
+      },
+      "_look": "sheet:kx_az_za.png"
+     },
+     [
+      {
+       "text": "Taunie",
+       "action": "EVENT",
+       "_look": "sheet:kx_taunie.png",
+       "condition": [
+        "world:kalos_story:male_player",
+        "world:kalos_story:za_starter:152",
+        "za_mm03a",
+        "not:za_mm03b"
+       ],
+       "event": {
+        "lines": [
+         "Taunie: First things first, teammate - show me what you've got!"
+        ],
+        "flag": "za_mm03b",
+        "battle": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          158,
+          498
+         ],
+         "levels": [
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Taunie: Not bad at all! Now, Mable at the Research Lab - South Boulevard, third floor."
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Taunie",
+       "action": "EVENT",
+       "_look": "sheet:kx_taunie.png",
+       "condition": [
+        "world:kalos_story:male_player",
+        "world:kalos_story:za_starter:498",
+        "za_mm03a",
+        "not:za_mm03b"
+       ],
+       "event": {
+        "lines": [
+         "Taunie: First things first, teammate - show me what you've got!"
+        ],
+        "flag": "za_mm03b",
+        "battle": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          152,
+          158
+         ],
+         "levels": [
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Taunie: Not bad at all! Now, Mable at the Research Lab - South Boulevard, third floor."
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Taunie",
+       "action": "EVENT",
+       "_look": "sheet:kx_taunie.png",
+       "condition": [
+        "world:kalos_story:male_player",
+        "world:kalos_story:za_starter:158",
+        "za_mm03a",
+        "not:za_mm03b"
+       ],
+       "event": {
+        "lines": [
+         "Taunie: First things first, teammate - show me what you've got!"
+        ],
+        "flag": "za_mm03b",
+        "battle": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          498,
+          152
+         ],
+         "levels": [
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Taunie: Not bad at all! Now, Mable at the Research Lab - South Boulevard, third floor."
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Urbain",
+       "action": "EVENT",
+       "_look": "sheet:kx_urbain.png",
+       "condition": [
+        "world:kalos_story:female_player",
+        "world:kalos_story:za_starter:152",
+        "za_mm03a",
+        "not:za_mm03b"
+       ],
+       "event": {
+        "lines": [
+         "Urbain: First things first, teammate - show me what you've got!"
+        ],
+        "flag": "za_mm03b",
+        "battle": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          158,
+          498
+         ],
+         "levels": [
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Urbain: Not bad at all! Now, Mable at the Research Lab - South Boulevard, third floor."
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Urbain",
+       "action": "EVENT",
+       "_look": "sheet:kx_urbain.png",
+       "condition": [
+        "world:kalos_story:female_player",
+        "world:kalos_story:za_starter:498",
+        "za_mm03a",
+        "not:za_mm03b"
+       ],
+       "event": {
+        "lines": [
+         "Urbain: First things first, teammate - show me what you've got!"
+        ],
+        "flag": "za_mm03b",
+        "battle": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          152,
+          158
+         ],
+         "levels": [
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Urbain: Not bad at all! Now, Mable at the Research Lab - South Boulevard, third floor."
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Urbain",
+       "action": "EVENT",
+       "_look": "sheet:kx_urbain.png",
+       "condition": [
+        "world:kalos_story:female_player",
+        "world:kalos_story:za_starter:158",
+        "za_mm03a",
+        "not:za_mm03b"
+       ],
+       "event": {
+        "lines": [
+         "Urbain: First things first, teammate - show me what you've got!"
+        ],
+        "flag": "za_mm03b",
+        "battle": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          498,
+          152
+         ],
+         "levels": [
+          60,
+          60
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Urbain: Not bad at all! Now, Mable at the Research Lab - South Boulevard, third floor."
+          ]
+         }
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Taunie",
+       "action": "EVENT",
+       "_look": "sheet:kx_taunie.png",
+       "condition": [
+        "world:kalos_story:male_player",
+        "world:kalos_story:za_starter:152",
+        "za_rogue_absol",
+        "not:za_mm10a"
+       ],
+       "event": {
+        "lines": [
+         "Taunie: A Mega Ring AND an Absol? Show me what Mega Evolution can do!"
+        ],
+        "flag": "za_mm10a",
+        "battle": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          159,
+          499,
+          310
+         ],
+         "levels": [
+          66,
+          66,
+          67
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Taunie: Wow. Okay - Vinnie at Quasartico wants us. Let's go!"
+          ]
+         },
+         "mega": 310
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Taunie",
+       "action": "EVENT",
+       "_look": "sheet:kx_taunie.png",
+       "condition": [
+        "world:kalos_story:male_player",
+        "world:kalos_story:za_starter:498",
+        "za_rogue_absol",
+        "not:za_mm10a"
+       ],
+       "event": {
+        "lines": [
+         "Taunie: A Mega Ring AND an Absol? Show me what Mega Evolution can do!"
+        ],
+        "flag": "za_mm10a",
+        "battle": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          153,
+          159,
+          310
+         ],
+         "levels": [
+          66,
+          66,
+          67
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Taunie: Wow. Okay - Vinnie at Quasartico wants us. Let's go!"
+          ]
+         },
+         "mega": 310
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Taunie",
+       "action": "EVENT",
+       "_look": "sheet:kx_taunie.png",
+       "condition": [
+        "world:kalos_story:male_player",
+        "world:kalos_story:za_starter:158",
+        "za_rogue_absol",
+        "not:za_mm10a"
+       ],
+       "event": {
+        "lines": [
+         "Taunie: A Mega Ring AND an Absol? Show me what Mega Evolution can do!"
+        ],
+        "flag": "za_mm10a",
+        "battle": {
+         "name": "Taunie",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          499,
+          153,
+          310
+         ],
+         "levels": [
+          66,
+          66,
+          67
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Taunie: Wow. Okay - Vinnie at Quasartico wants us. Let's go!"
+          ]
+         },
+         "mega": 310
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Urbain",
+       "action": "EVENT",
+       "_look": "sheet:kx_urbain.png",
+       "condition": [
+        "world:kalos_story:female_player",
+        "world:kalos_story:za_starter:152",
+        "za_rogue_absol",
+        "not:za_mm10a"
+       ],
+       "event": {
+        "lines": [
+         "Urbain: A Mega Ring AND an Absol? Show me what Mega Evolution can do!"
+        ],
+        "flag": "za_mm10a",
+        "battle": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          159,
+          499,
+          310
+         ],
+         "levels": [
+          66,
+          66,
+          67
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Urbain: Wow. Okay - Vinnie at Quasartico wants us. Let's go!"
+          ]
+         },
+         "mega": 310
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Urbain",
+       "action": "EVENT",
+       "_look": "sheet:kx_urbain.png",
+       "condition": [
+        "world:kalos_story:female_player",
+        "world:kalos_story:za_starter:498",
+        "za_rogue_absol",
+        "not:za_mm10a"
+       ],
+       "event": {
+        "lines": [
+         "Urbain: A Mega Ring AND an Absol? Show me what Mega Evolution can do!"
+        ],
+        "flag": "za_mm10a",
+        "battle": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          153,
+          159,
+          310
+         ],
+         "levels": [
+          66,
+          66,
+          67
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Urbain: Wow. Okay - Vinnie at Quasartico wants us. Let's go!"
+          ]
+         },
+         "mega": 310
+        },
+        "done": [
+         "..."
+        ]
+       }
+      },
+      {
+       "text": "Urbain",
+       "action": "EVENT",
+       "_look": "sheet:kx_urbain.png",
+       "condition": [
+        "world:kalos_story:female_player",
+        "world:kalos_story:za_starter:158",
+        "za_rogue_absol",
+        "not:za_mm10a"
+       ],
+       "event": {
+        "lines": [
+         "Urbain: A Mega Ring AND an Absol? Show me what Mega Evolution can do!"
+        ],
+        "flag": "za_mm10a",
+        "battle": {
+         "name": "Urbain",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          499,
+          153,
+          310
+         ],
+         "levels": [
+          66,
+          66,
+          67
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Urbain: Wow. Okay - Vinnie at Quasartico wants us. Let's go!"
+          ]
+         },
+         "mega": 310
+        },
+        "done": [
+         "..."
+        ]
+       }
+      }
+     ],
+     {
+      "text": "Lida",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lida: Keep it down, I was napping. ...Oh, a new teammate? Hi."
+       ]
+      },
+      "condition": [
+       "za_mm02"
+      ],
+      "_look": "sheet:kx_lida.png"
+     },
+     {
+      "text": "Naveen",
+      "action": "EVENT",
+      "_look": "sheet:kx_naveen.png",
+      "condition": [
+       "za_mm06",
+       "not:za_naveen"
+      ],
+      "event": {
+       "lines": [
+        "Naveen: Lida says if you beat me she'll tell you why I joined. Ha! As if."
+       ],
+       "flag": "za_naveen",
+       "battle": {
+        "name": "Naveen",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_m.png",
+        "team": [
+         167,
+         302,
+         559
+        ],
+        "levels": [
+         64,
+         64,
+         64
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Naveen: ...Fine. I'd rather be a fashion designer. Happy?"
+         ]
+        }
+       },
+       "done": [
+        "Naveen: Don't tell Lida I said the designer thing. ...She already knows, doesn't she."
+       ]
+      }
+     },
+     {
+      "text": "Floette",
+      "action": "EVENT",
+      "_look": "mon:670",
+      "event": {
+       "lines": [
+        "Floette: Flo-ette!"
+       ]
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_brigitte",
+       "not:za_mm02"
+      ],
+      "flag": "za_mm02",
+      "cast": [],
+      "call": [
+       "(Three hard-eyed Trainers close in - then Floette blazes down with a beam of light and they scatter.)",
+       "AZ: I sent Floette to find you. I am AZ, the owner of this hotel.",
+       "(Something wriggles out of your bag: a small green creature - a Zygarde Cell!)",
+       "AZ: A Cell of Zygarde... Why would it choose you? Stay. Room 202 is yours.",
+       "(You sleep in room 202. At dawn you promise AZ, on the roof, to help him repay the city.)"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm02",
+       "not:za_mm03a"
+      ],
+      "flag": "za_mm03a",
+      "cast": [],
+      "call": [
+       "AZ: Team MZ - this hotel's own team in the Z-A Royale. Climb from Rank Z to Rank A, and a wish is yours.",
+       "(You join Team MZ: a jacket, a satchel and the Royale app.)",
+       "AZ: Your partner will show you the city. And Mable, at the Research Lab, wants a word."
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_vinnie",
+       "not:za_mm10_meet"
+      ],
+      "flag": "za_mm10_meet",
+      "cast": [],
+      "call": [
+       "(Strategy meeting over croissant curry. Naveen unfurls a Team MZ flag he sewed himself.)",
+       "AZ: Three Rogue Megas have been seen: a Slowbro, a Camerupt and a Victreebel.",
+       "(Those battles come with the new Mega forms - Team MZ will be ready.)"
+      ]
+     }
+    ]
+   },
+   "hotel_z_2f": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "c......ccccccccccccccccccc",
+     "c.......cccccccccccccccccc",
+     "c.......cccccccccccccccccc",
+     "c...c....................c",
+     "cvvvc....................c",
+     "ccccc....................c",
+     "ccccc...ccccc...ccc...cccc",
+     "ccccc...ccccc...ccc...cccc",
+     "c........c.......c.......c",
+     "c........c....N..c.......c",
+     "c........c.......c.......c",
+     "cccc.....c.......c.......c",
+     "cccc.....cccc....c....cccc",
+     "cc....N..cccc....c....cccc",
+     "cccc.....cc....ccccc....cc",
+     "cccc.....ccccccccccccccccc",
+     "cc....c.cccccccccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hotel_z"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K18.png",
+      "at": [
+       3,
+       7
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Lida",
+      "action": "EVENT",
+      "_look": "sheet:kx_lida.png",
+      "condition": [
+       "za_mm07",
+       "not:za_lida"
+      ],
+      "event": {
+       "lines": [
+        "Lida: You brought my bag? AZ sent you to spar too, didn't he. Fine."
+       ],
+       "flag": "za_lida",
+       "battle": {
+        "name": "Lida",
+        "class": "PKMN_TRAINER",
+        "sprite": "b2_ace_trainer_f.png",
+        "team": [
+         692,
+         582,
+         120
+        ],
+        "levels": [
+         65,
+         65,
+         66
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Lida: Hm. You're the real thing."
+         ]
+        }
+       },
+       "done": [
+        "Lida: Rintaro at Restaurant Le Nah is next. His monkeys all know Protect."
+       ]
+      }
+     },
+     {
+      "text": "Guest",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Room 202's the new Trainer's? Hotel Z's full of Trainers these days."
+       ]
+      },
+      "_look": "sheet:kx_tourist_m.png"
+     }
+    ]
    }
   },
   "inside": {
@@ -2316907,7 +2318365,8 @@
    "167,68": "cafe_kizuna",
    "27,151": "cafe_rouleau",
    "32,149": "loto",
-   "46,144": "press"
+   "46,144": "press",
+   "61,90": "hotel_z"
   },
   "edge_to": {
    "70,151": [
@@ -2317374,7 +2318833,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc........................cccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccc...ccccccccccccccccc...ccc.......cccc..ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccc...ccccccccccccccccc...ccc....N..cccc..ccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccc...ccccccccccccccccc...cccc......cccc...ccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...X...ccccccccccccccccccccccccc...ccccccccccccccccc..ccccc.....ccccc...ccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccc...cccccccccccccccccg.gccc.......ccc.g..cccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2317449,6 +2318908,47 @@
      "flag": "xy_trick_drift",
      "done": [
       "Drift-and-dash! Fly like the wind!"
+     ]
+    }
+   },
+   {
+    "text": "Office Worker Yvon",
+    "action": "EVENT",
+    "_look": "sheet:kx_man_2.png",
+    "condition": [
+     "za_mm05",
+     "not:za_mm06"
+    ],
+    "event": {
+     "lines": [
+      "Yvon: Overtime all day, battles all night. Rank X is my match - let's go!"
+     ],
+     "flag": "za_mm06",
+     "battle": {
+      "name": "Office Worker Yvon",
+      "class": "OFFICE_WORKER",
+      "sprite": "b2_clerk_m.png",
+      "team": [
+       682,
+       684,
+       666
+      ],
+      "levels": [
+       63,
+       63,
+       64
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Yvon: Back to the office for me..."
+       ]
+      }
+     },
+     "done": [
+      "Yvon: Rank X suits you."
      ]
     }
    }

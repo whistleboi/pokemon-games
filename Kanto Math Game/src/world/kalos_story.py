@@ -19,6 +19,8 @@ def condition(story, arg):
         sid = (story.story_flags or {}).get("starter_kalos") or next((p.id for p in (story.player_team or []) if p), None)
         line = {650: 650, 651: 650, 652: 650, 653: 653, 654: 653, 655: 653, 656: 656, 657: 656, 658: 656}
         return line.get(int(sid or 0)) == int(arg[8:])
+    if arg.startswith("za_starter:"):   # (your Legends Z-A starter: Chikorita / Tepig / Totodile, batch 14)
+        return (story.story_flags or {}).get("za_starter") == int(arg[11:])
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False
@@ -43,6 +45,8 @@ def event(state, ev, lines, show):
     for key, fn in (("buttons", _buttons), ("cab", _cab), ("loto", _loto), ("juice", _juice), ("hotel_job", _hotel_job), ("style_door", _style_door)):
         if ev.get(key):
             return fn(state, ev, lines, show)
+    if ev.get("za_starter"):
+        return _za_starter(state, ev, lines, show)
     if not ev.get("kanto_starter"):
         return False
     from src.states.systems.pick_list import PickListState
@@ -68,6 +72,29 @@ def event(state, ev, lines, show):
         show(got)
     rows = [(name.upper(), pid) for pid, (name, _s) in KANTO.items()]
     _say_then(state, list(lines or []), lambda: game.change_state(PickListState(game, state, "WHICH POKEMON?", rows, picked)))
+    return True
+
+
+ZA = {152: "Chikorita", 498: "Tepig", 158: "Totodile"}
+
+
+def _za_starter(state, ev, lines, show):
+    """{"za_starter": true, "level": n}: Legends Z-A's first partner (batch 14, five years later): your Team MZ partner lends
+    you one of the three that chased the Pancham, at the chapter's level (Jordan 11-30: no cakewalk)."""
+    from src.world import story_events
+    game = state.game
+    story = game.story_manager
+    if story.story_flags.get("za_starter"):
+        show(["Go on - get your bag back!"])
+        return True
+
+    def picked(v):
+        if v is None:
+            show(["Take your time - but that Pancham's getting away!"])
+            return
+        story.story_flags["za_starter"] = int(v)
+        show([story_events.gift_pokemon(game, int(v), int(ev.get("level") or 60), None)])
+    _pick(state, lines, "WHICH POKEMON?", [(name.upper(), pid) for pid, name in ZA.items()], picked)
     return True
 
 

@@ -4942,6 +4942,227 @@ _add_person(LABS, *_near_open(LABS, *_door_spot(LABS, 96, 93)), {
 MAPS.update({"XEROSIC_HIDEOUT": HIDEOUT})
 
 
+# ======================================================================== batch 14a: Legends Z-A, five years later (11-30)
+# Lumiose five years on (Bulbapedia's Legends: Z-A walkthrough Parts 1-5; kanto_handoff/kalos_check/ZA_OUTLINE.md), our
+# own words. Jordan 11-30 (questions/KALOS.md 20-23): a train at Lumiose Station after the Champion starts it and Lumiose
+# stays five years later; Z-A's new buildings borrow X's own rooms of the same kind (Hotel Z = X's hotel, Academie Etoile
+# = Santalune's Trainer School) behind new doors; your own team plus Z-A's starter, with Z-A's levels lifted to the
+# post-League range (ZL below) so it isn't a cakewalk; each rank-up is its promotion battle, no points. The Rogue Mega
+# battles wait for the Z-A Mega forms (main's card clean-main-kalos-za-mega-forms): their flags (ZA_ROGUE) are the hooks.
+# 14a: Main Missions 1-10 - the bag thief, Hotel Z and AZ, Team MZ, Ranks Z to V, Zygarde's chase, the Mega meeting.
+ZA_GO = "za_started"
+ZA_ROGUE = {"absol": "za_rogue_absol", "slowbro": "za_rogue_slowbro", "camerupt": "za_rogue_camerupt",
+            "victreebel": "za_rogue_victreebel"}   # (set by the Rogue Mega battles, built with the Z-A Megas)
+ZA_STARTERS = {152: "Chikorita", 498: "Tepig", 158: "Totodile"}
+ZA_OTHERS = {152: (158, 498), 498: (152, 158), 158: (498, 152)}   # (your partner's two: the one you beat first, then the one that beats you)
+ZA_MID = {152: 153, 498: 499, 158: 159}   # (mid stages: Bayleef, Pignite, Croconaw)
+
+
+def ZL(lv):
+    """Z-A's level lifted to the post-League range (Jordan 11-30: "I dont want it to be a cake walk to start")."""
+    return 60 + int(round(0.3 * (lv - 4)))
+
+
+def _za_battle(name, cls, sprite, team, levels, won, **kw):
+    b = {"name": name, "class": cls, "sprite": sprite, "team": list(team), "levels": [ZL(v) for v in levels],
+         "rewards": {"balls": 4}, "dialogue": {"player_won": [won]}}
+    b.update(kw)
+    return b
+
+
+def _za_fight(text, sheet, lines, flag, battle, cond, done=None):
+    return {"text": text, "action": "EVENT", "_look": "sheet:" + sheet, "condition": list(cond) + ["not:" + flag],
+            "event": {"lines": list(lines), "flag": flag, "battle": battle, "done": done or ["..."]}}
+
+
+def _mz(fn):
+    """Your Team MZ partner: Taunie for a boy, Urbain for a girl (Z-A's other-look partner). fn(name, sheet) -> option(s)."""
+    out = []
+    for cond, name, sheet in ((BOY, "Taunie", "kx_taunie.png"), (GIRL, "Urbain", "kx_urbain.png")):
+        got = fn(name, sheet)
+        for o in (got if isinstance(got, list) else [got]):
+            o["condition"] = [cond] + list(o.get("condition") or [])
+            out.append(o)
+    return out
+
+
+def _mz_battle(flag, cond, lines, won, team_of, zlevels, sprite_m="acetrainer_m.png", sprite_f="acetrainer_f.png", **kw):
+    """A battle with your partner: team_of(starter) -> species by your Z-A starter."""
+    def one(name, sheet):
+        return [dict(_za_fight(name, sheet, [ln.replace("{mz}", name) for ln in lines], flag,
+                               _za_battle(name, "PKMN_TRAINER", sprite_f if name == "Taunie" else sprite_m, team_of(s), zlevels,
+                                          won.replace("{mz}", name), **kw), cond),
+                     condition=["world:kalos_story:za_starter:%d" % s] + list(cond) + ["not:" + flag])
+                for s in ZA_STARTERS]
+    return _mz(one)
+
+
+def _borrow_room(town_map, from_xy, name, rm, skip=0):
+    """One of X's rooms behind a new door on a Lumiose street (Jordan 11-30): the door goes on the nearest building wall
+    beside street reached from from_xy (a tile known to be on the walked street: below an X door), skipping the first
+    `skip` such walls; its way out comes back to that street tile."""
+    rows = [list(r) for r in town_map["art"]]
+    h, w = len(rows), len(rows[0])
+    seen, todo = {tuple(from_xy)}, [tuple(from_xy)]
+    while todo:
+        x, y = todo.pop(0)
+        for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= a < w and 0 <= b < h and (a, b) not in seen and rows[b][a] == "." and abs(a - from_xy[0]) + abs(b - from_xy[1]) < 30:
+                seen.add((a, b))
+                todo.append((a, b))
+    walls = sorted(((abs(x - from_xy[0]) + abs(y - 1 - from_xy[1]), (x, y - 1), (x, y)) for x, y in seen
+                    if y > 0 and rows[y - 1][x] == "c" and abs(x - from_xy[0]) + abs(y - from_xy[1]) > 2
+                    and all(rows[y - 1][q] == "c" for q in (x - 1, x + 1))))
+    _d, (dx, dy), out = walls[skip]
+    rows[dy][dx] = "D"
+    town_map["art"] = ["".join(r) for r in rows]
+    town_map.setdefault("inside", {})["%d,%d" % (dx, dy)] = name
+    town_map.setdefault("rooms", {})[name] = rm
+    rm["exits"]["v"] = "OUT:%d,%d" % out
+
+
+# ------------------------------------------------------------------------- the train (Lumiose Station, after the Champion)
+_add_person(_STATION, *_near_open(_STATION, 5, 16), {
+    "text": "Train attendant", "action": "EVENT", "_look": "sheet:kx_clerk.png", "condition": [CHAMPION, "xy_home_champion", "not:" + ZA_GO],
+    "event": {"lines": ["Attendant: The express to Lumiose City - a city in the middle of a grand redevelopment. All aboard!",
+                        "(The train rolls on... and on. Five years pass in Kalos.)",
+                        "(FIVE YEARS LATER - Gare de Lumiose. Prism Tower glows over a city of new walls and old streets.)"],
+              "flag": ZA_GO}})
+
+# --------------------------------------------------------------------- Main Mission 1: Get Your Travel Bag Back! (MM01)
+_ST_OUT = _door_spot(LUMIOSE_NORTH_E, 66, 109)
+_add_person(LUMIOSE_NORTH_E, *_near_open(LUMIOSE_NORTH_E, _ST_OUT[0] - 2, _ST_OUT[1] + 1), _mz(lambda n, s: {"text": n, "action": "EVENT", "_look": "sheet:" + s, "condition": [ZA_GO, "not:za_starter"],
+                            "event": {"world": "kalos_story", "za_starter": True, "level": ZL(5) + 0,
+                                      "lines": ["%s: Hi! You there, fresh off the train! Would you be in an advert for Hotel Z?" % n,
+                                                "Jett: Pardon me. Jett, of Quasartico Inc. Lumiose's redevelopment plan needs people like you...",
+                                                "(A Pancham snatches your bag and bolts! Three Pokemon dash after it.)",
+                                                "%s: Hey, come back! ...Here, take one of them and get your bag back!" % n]}}))
+_add_person(LUMIOSE_NORTH_E, *_near_open(LUMIOSE_NORTH_E, _ST_OUT[0] + 3, _ST_OUT[1] + 4), _za_fight(
+    "Andi", "kx_youngster.png", ["Andi: Your bag? Pancham found it fair and square. Beat us and it's yours!"], "za_mm01",
+    _za_battle("Andi", "YOUNGSTER", "b2_youngster.png", [674], [4], "Andi: Ugh, fine - take your bag. Pancham, give it back."),
+    ["za_starter"], done=["Andi: Me and Andre will get you next time!"]))
+
+# ------------------------------------------------------------------ Main Mission 2: Escape from the Battle Zone! (MM02)
+# Hotel Z: X's hotel lobby (17) and upstairs (18), behind a new door by Lysandre Cafe (Jordan 11-30: borrow X's rooms).
+HOTEL_Z = room(17, {0: _say("AZ", "AZ: Welcome to Hotel Z. Rest here as long as you need.", _look="sheet:kx_az_za.png"),
+                    1: _say("Lida", "Lida: Keep it down, I was napping. ...Oh, a new teammate? Hi.", condition=["za_mm02"], _look="sheet:kx_lida.png"),
+                    2: {"text": "Floette", "action": "EVENT", "_look": "mon:670", "event": {"lines": ["Floette: Flo-ette!"]}}},
+               {}, links={18: ("^", "ROOM:hotel_z_2f")},
+               scenes=[{"trigger": "enter", "condition": ["za_brigitte", "not:za_mm02"], "flag": "za_mm02", "cast": [],
+                        "call": ["(Three hard-eyed Trainers close in - then Floette blazes down with a beam of light and they scatter.)",
+                                 "AZ: I sent Floette to find you. I am AZ, the owner of this hotel.",
+                                 "(Something wriggles out of your bag: a small green creature - a Zygarde Cell!)",
+                                 "AZ: A Cell of Zygarde... Why would it choose you? Stay. Room 202 is yours.",
+                                 "(You sleep in room 202. At dawn you promise AZ, on the roof, to help him repay the city.)"]}])
+HOTEL_Z_2F = room(18, {0: _say("Guest", "Room 202's the new Trainer's? Hotel Z's full of Trainers these days.", _look="sheet:kx_tourist_m.png")},
+                  {}, links={17: ("v", "ROOM:hotel_z")})
+_borrow_room(LUMIOSE_PLAZAS, _door_spot(LUMIOSE_PLAZAS, 67, 93), "hotel_z", HOTEL_Z)
+LUMIOSE_PLAZAS["rooms"]["hotel_z_2f"] = HOTEL_Z_2F
+_HZ = [int(v) for v in next(k for k, v in LUMIOSE_PLAZAS["inside"].items() if v == "hotel_z").split(",")]
+_add_person(LUMIOSE_NORTH_E, *_near_open(LUMIOSE_NORTH_E, _ST_OUT[0] - 4, _ST_OUT[1] + 2), _mz(
+    lambda n, s: _say(n, "%s: Night's falling - the streets turn into a Battle Zone! Run for Hotel Z, by Lysandre Cafe!" % n,
+                      _look="sheet:" + s, condition=["za_mm01", "not:za_mm02"])))
+_add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _HZ[0] + 3, _HZ[1] + 3), _za_fight(
+    "Waitress Brigitte", "kx_waitress.png", ["Brigitte: It's the Battle Zone after dark, new kid. Nobody gets by without a battle!"],
+    "za_brigitte", _za_battle("Waitress Brigitte", "WAITRESS", "b2_waitress.png", [173, 659], [4, 4], "Brigitte: Ooh, you're tough!"),
+    ["za_mm01"], done=["Brigitte: Run along to your hotel. The night's not over!"]))
+
+# ------------------------------------------------------------------ Main Mission 3: A New Life in Lumiose City (MM03)
+HOTEL_Z["scenes"].append({"trigger": "enter", "condition": ["za_mm02", "not:za_mm03a"], "flag": "za_mm03a", "cast": [],
+                          "call": ["AZ: Team MZ - this hotel's own team in the Z-A Royale. Climb from Rank Z to Rank A, and a wish is yours.",
+                                   "(You join Team MZ: a jacket, a satchel and the Royale app.)",
+                                   "AZ: Your partner will show you the city. And Mable, at the Research Lab, wants a word."]})
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 10, 8), _mz_battle(
+    "za_mm03b", ["za_mm03a"], ["{mz}: First things first, teammate - show me what you've got!"],
+    "{mz}: Not bad at all! Now, Mable at the Research Lab - South Boulevard, third floor.", lambda s: list(ZA_OTHERS[s]), [5, 5])
+    + _mz_battle("za_mm10a", [ZA_ROGUE["absol"]], ["{mz}: A Mega Ring AND an Absol? Show me what Mega Evolution can do!"],
+                 "{mz}: Wow. Okay - Vinnie at Quasartico wants us. Let's go!",
+                 lambda s: [ZA_MID[ZA_OTHERS[s][0]], ZA_MID[ZA_OTHERS[s][1]], 310], [25, 25, 26], mega=310))
+_add_person(LUMIOSE_SOUTH["rooms"]["lab_3f"], *_near_open(LUMIOSE_SOUTH["rooms"]["lab_3f"], 6, 6), {
+    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable_za.png", "condition": ["za_mm03b", "not:za_mm03"],
+    "event": {"lines": ["Mable: So you're AZ's new Trainer. I direct this Lab now - Pokedex research, the Wild Zones, all of it.",
+                        "Mable: Help me with the research, and I'll help you. Fill your Pokedex; come and show me."],
+              "flag": "za_mm03"}})
+
+# ------------------------------------------------------------------ Main Mission 4: Battling in the Z-A Royale (MM04)
+# The promotion to Rank Y: Zach the Driver at South Boulevard's taxi lot (by the Center's Lumi Cab).
+_TAXI = _door_spot(LUMIOSE_SOUTH, 63, 75)
+_add_person(LUMIOSE_SOUTH, *_near_open(LUMIOSE_SOUTH, _TAXI[0] + 5, _TAXI[1] + 2), _za_fight(
+    "Driver Zach", "kx_man_1.png", ["Zach: You're the new one on Team MZ? I drive this city day and night. My promotion match - you're on!"],
+    "za_mm04", _za_battle("Driver Zach", "DRIVER", "b2_clerk_m.png", [79, 16, 25], [8, 9, 9], "Zach: Rank Y's yours. Mind the traffic!"),
+    ["za_mm03"], done=["Zach: Need a lift? Ha - you'd rather walk and battle."]))
+
+# ---------------------------------------------- Main Mission 5: The City in the Shadow of the Prism Tower (MM05)
+_BUR = _door_spot(LUMIOSE_PLAZAS, 67, 127)
+_add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _BUR[0] + 4, _BUR[1] + 2), _za_fight(
+    "Josee", "kx_josee.png", ["Josee: The Fist of Justice says: free the Pokemon from the Wild Zones! Are you with Quasartico?!"],
+    "za_josee", _za_battle("Josee", "BATTLE_GIRL", "b2_battle_girl.png", [66, 307], [10, 11], "Josee: Ivor will hear of this!"),
+    ["za_mm04"], done=["Josee: Our leader Ivor will set this city straight."]))
+_add_person(BUREAU, *_near_open(BUREAU, 6, 6), _za_fight(
+    "Emma", "kx_emma_za.png", ["Emma: Looker's gone, but the Bureau's still open - I'm its head now. New in town? Let's see your battling."],
+    "za_mm05", _za_battle("Emma", "PKMN_TRAINER", "b2_ace_trainer_f.png", [179], [15],
+                          "Emma: Good. Mega Evolution's strong but brief - and wild Pokemon are doing it on their own now. Watch for a black, four-legged Pokemon."),
+    ["za_josee"], done=["Emma: A black, four-legged Pokemon - tell me if you see it."]))
+
+# ---------------------------------------------------------------------- Main Missions 6-8: Ranks X, W and V
+_add_person(LUMIOSE_PLAZAS_S, *_near_open(LUMIOSE_PLAZAS_S, 120, 60), _za_fight(
+    "Office Worker Yvon", "kx_man_2.png", ["Yvon: Overtime all day, battles all night. Rank X is my match - let's go!"], "za_mm06",
+    _za_battle("Office Worker Yvon", "OFFICE_WORKER", "b2_clerk_m.png", [682, 684, 666], [15, 15, 16], "Yvon: Back to the office for me..."),
+    ["za_mm05"], done=["Yvon: Rank X suits you."]))
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 16, 9), _za_fight("Naveen", "kx_naveen.png", ["Naveen: Lida says if you beat me she'll tell you why I joined. Ha! As if."], "za_naveen",
+                     _za_battle("Naveen", "PKMN_TRAINER", "b2_ace_trainer_m.png", [167, 302, 559], [16, 16, 17],
+                                "Naveen: ...Fine. I'd rather be a fashion designer. Happy?"), ["za_mm06"],
+                     done=["Naveen: Don't tell Lida I said the designer thing. ...She already knows, doesn't she."]))
+ACADEMIE = room(62, {0: _za_fight("Xavi", "kx_schoolboy.png", ["Xavi: Academie Etoile's top student! My Rank W promotion - prepare to learn!"],
+                                  "za_mm07", _za_battle("Grade-Schooler Xavi", "SCHOOL_KID", "b2_school_kid_m.png", [543, 315, 64, 676],
+                                                        [20, 20, 21, 21], "Xavi: I'll study harder..."), ["za_naveen"],
+                                  done=["Xavi: Rank W! You'd ace every class here."]),
+                     1: _say("Student", "Academie Etoile has the best Trainers' classes in Lumiose.", _look="sheet:kx_schoolgirl.png"),
+                     3: _say("Teacher", "Be quiet in class, please. ...Oh, a visitor from Hotel Z?", _look="sheet:kx_woman.png")}, {})
+_borrow_room(LUMIOSE_NORTH, _door_spot(LUMIOSE_NORTH, 65, 149), "academie", ACADEMIE)
+_add_person(HOTEL_Z_2F, *_near_open(HOTEL_Z_2F, 14, 10), _za_fight(
+    "Lida", "kx_lida.png", ["Lida: You brought my bag? AZ sent you to spar too, didn't he. Fine."], "za_lida",
+    _za_battle("Lida", "PKMN_TRAINER", "b2_ace_trainer_f.png", [692, 582, 120], [22, 22, 23], "Lida: Hm. You're the real thing."),
+    ["za_mm07"], done=["Lida: Rintaro at Restaurant Le Nah is next. His monkeys all know Protect."]))
+_add_person(LUMIOSE_SOUTH["rooms"]["le_nah"], *_near_open(LUMIOSE_SOUTH["rooms"]["le_nah"], 8, 8), _za_fight(
+    "Waiter Rintaro", "kx_man.png", ["Rintaro: Your table is ready - and so is my trio. Rank V, served!"], "za_mm08",
+    _za_battle("Waiter Rintaro", "WAITER", "b2_waiter.png", [512, 516, 514], [24, 24, 24], "Rintaro: Compliments to the Trainer."),
+    ["za_lida"], done=["Rintaro: Come back hungry."]))
+
+# ----------------------------------------------------------- Main Mission 9: Chase That Mysterious Pokemon! (MM09)
+_NAH = _door_spot(LUMIOSE_SOUTH, 63, 141)
+_add_person(LUMIOSE_SOUTH, *_near_open(LUMIOSE_SOUTH, _NAH[0] + 2, _NAH[1] + 2), {
+    "text": "Zygarde", "action": "EVENT", "_look": "mon:718", "condition": ["za_mm08", "not:za_mm09_chase"],
+    "event": {"lines": ["(A black, four-legged Pokemon waits by Le Nah. It runs - you follow - and it whisks you onto a rooftop.)",
+                        "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down with a Mega Ring for you...)",
+                        "(The Rogue Mega battles come with the new Mega forms - their part of Lumiose's story waits till then.)"],
+              "flag": "za_mm09_chase"}})
+
+# ------------------------------------------------------- Main Mission 10: The Secrets of Mega Evolution (MM10)
+_QUA = _door_spot(LUMIOSE_NORTH, 65, 114)
+_add_person(LUMIOSE_NORTH, *_near_open(LUMIOSE_NORTH, _QUA[0] + 2, _QUA[1] + 1), _mz(lambda n, s: dict(_za_fight("Dedenne", "kx_clerk.png", ["(Two wild Dedenne guard Quasartico Inc.'s gate - %s jumps in beside you!)" % n],
+                                          "za_dedenne", dict(_za_battle("Dedenne", "POKEMON", "b2_clerk_f.png", [702], [30], "(The Dedenne scamper off.)"),
+                                                             battle_options={"double": True, "second_trainer": _za_battle("Dedenne", "POKEMON", "b2_clerk_f.png", [702], [30], "...")}),
+                                          ["za_mm10a"]), _look="mon:702")))
+QUASARTICO = room(114, {0: _za_fight("Vinnie", "kx_vinnie.png", ["Vinnie: Jett's secretary. Rogue Megas are my department - so let's see if you can handle a Mega."],
+                                     "za_vinnie", _za_battle("Vinnie", "PKMN_TRAINER", "b2_clerk_f.png", [229, 319, 427, 780], [30, 30, 30, 32],
+                                                             "Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."),
+                                     ["za_dedenne"], done=["Vinnie: The Mega Shard shop at reception is open to Team MZ now."])}, {})
+LUMIOSE_NORTH["rooms"]["office2"]["people"] = [dict(o, condition=list(o.get("condition") or []) + ["not:" + ZA_GO])
+                                               if isinstance(o, dict) else o for o in LUMIOSE_NORTH["rooms"]["office2"]["people"]]
+_add_person(LUMIOSE_NORTH["rooms"]["office2"], *_near_open(LUMIOSE_NORTH["rooms"]["office2"], 9, 7), dict(QUASARTICO["people"][0]))
+HOTEL_Z["scenes"].append({"trigger": "enter", "condition": ["za_vinnie", "not:za_mm10_meet"], "flag": "za_mm10_meet", "cast": [],
+                          "call": ["(Strategy meeting over croissant curry. Naveen unfurls a Team MZ flag he sewed himself.)",
+                                   "AZ: Three Rogue Megas have been seen: a Slowbro, a Camerupt and a Victreebel.",
+                                   "(Those battles come with the new Mega forms - Team MZ will be ready.)"]})
+_add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _HZ[0] - 3, _HZ[1] + 3), dict(_za_fight(
+    "Zygarde", "kx_clerk.png", ["(Zygarde waits outside Hotel Z. It wants to test you.)"], "za_mm10",
+    _za_battle("Zygarde", "POKEMON", "b2_clerk_f.png", [718], [33],
+               "(Zygarde drops a small stone at your feet: a Pebble. A man in a long coat - L - watches from the shadows.)"),
+    ["za_mm10_meet"] + [ZA_ROGUE[k] for k in ("slowbro", "camerupt", "victreebel")],
+    done=["L: Zygarde has noticed you. Will you protect Lumiose? ...And AZ must face his sins."]), _look="mon:718"))
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),

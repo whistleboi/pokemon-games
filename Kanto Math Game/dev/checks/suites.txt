@@ -229,6 +229,7 @@ kalos_b12              kalos    story
 kalos_playthrough      kalos    long,playthrough
 kalos_b11              kalos    story
 kalos_b13              kalos    story
+kalos_b14              kalos    story
 
 
 

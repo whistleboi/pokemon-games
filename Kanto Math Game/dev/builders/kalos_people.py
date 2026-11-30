@@ -130,6 +130,59 @@ def _zender(path, out):
     pygame.image.save(sheet, out)
 
 
+# Legends: Z-A's cast (batch 14, 11-30): Zender1752's "Legends Z-A characters 3" sheet (sources/kalos, credited) is one front
+# view each, 7 x 3 on flat green - keyed out, scaled to our ~44 px figures and set in all sixteen cells (they stand and face
+# you); Corbeau has his own walking sheet ("ZA CORBEAU.png": the big 4 x 4 on its right, 64 px cells, rows down, left,
+# right, up). Names by (row, column) of the big sheet; the ones marked ? are best guesses till Jordan names them.
+ZA_SHEET = "pokemon_legends_za_characters_3_by_zender1752_dkzqeog-fullview.jpg"
+ZA_CAST = {"taunie": (0, 2), "urbain": (0, 3), "lida": (0, 4), "naveen": (0, 5), "az_za": (0, 6),
+           "josee": (1, 0), "vinnie": (1, 1), "jett": (1, 2), "canari": (1, 3), "tarragon": (1, 4), "ivor": (1, 5),
+           "gwynn": (1, 6), "philippe": (2, 0), "emma_za": (2, 1), "jacinthe": (2, 2), "lebanne": (2, 3),
+           "grisham": (2, 4), "griselle": (2, 5), "mable_za": (2, 6)}   # (? josee, vinnie, jett, philippe, grisham, mable_za)
+
+
+def _za_cast(src, out):
+    import pygame
+    im = pygame.image.load(os.path.join(src, ZA_SHEET))
+    w, h = im.get_size()
+    cw, ch = w / 7.0, h / 3.0
+    is_bg = lambda c: int(c[1]) > int(c[0]) + 14 and int(c[1]) > int(c[2]) + 14   # noqa: E731
+    for name, (r, c) in ZA_CAST.items():
+        x0, y0 = int(c * cw), int(r * ch)
+        cell = pygame.Surface((int(cw), int(ch)), pygame.SRCALPHA)
+        for yy in range(int(ch)):
+            for xx in range(int(cw)):
+                px = im.get_at((min(w - 1, x0 + xx), min(h - 1, y0 + yy)))
+                if not is_bg(px):
+                    cell.set_at((xx, yy), (px[0], px[1], px[2], 255))
+        bb = cell.get_bounding_rect()
+        k = 44.0 / max(1, bb.h)
+        fig = pygame.transform.scale(cell.subsurface(bb), (max(1, round(bb.w * k)), 44))
+        sheet = pygame.Surface((256, 256), pygame.SRCALPHA)
+        for rr in range(4):
+            for cc in range(4):
+                sheet.blit(fig, (cc * 64 + (64 - fig.get_width()) // 2, rr * 64 + 56 - 44))
+        pygame.image.save(sheet, os.path.join(out, "kx_%s.png" % name))
+    im = pygame.image.load(os.path.join(src, "ZA CORBEAU.png"))
+    w, h = im.get_size()
+    sheet = pygame.Surface((256, 256), pygame.SRCALPHA)
+    x_big = w - 256
+    for rr in range(4):
+        for cc in range(4):
+            cell = pygame.Surface((64, 64), pygame.SRCALPHA)
+            for yy in range(64):
+                for xx in range(64):
+                    px = im.get_at((x_big + cc * 64 + xx, rr * 64 + yy))
+                    if not is_bg(px):
+                        cell.set_at((xx, yy), (px[0], px[1], px[2], 255))
+            bb = cell.get_bounding_rect()
+            if bb.h:
+                k = 44.0 / bb.h
+                fig = pygame.transform.scale(cell.subsurface(bb), (max(1, round(bb.w * k)), 44))
+                sheet.blit(fig, (cc * 64 + (64 - fig.get_width()) // 2, rr * 64 + 56 - 44))
+    pygame.image.save(sheet, os.path.join(out, "kx_corbeau.png"))
+
+
 def main():
     src = _sources()
     out = os.path.join(GAME, "assets", "dungeon", "characters")
@@ -137,6 +190,7 @@ def main():
         shutil.copyfile(os.path.join(src, folder, f), os.path.join(out, "kx_%s.png" % name))
     for name, f in ZENDER.items():
         _zender(os.path.join(src, f), os.path.join(out, "kx_%s.png" % name))
+    _za_cast(src, out)
     for name, (_who, stand_in) in MISSING.items():
         shutil.copyfile(os.path.join(out, "kx_%s.png" % stand_in), os.path.join(out, "kx_%s.png" % name))
     print("wrote %d sheets (%d stand-ins: %s)" % (len(SHEETS) + len(MISSING), len(MISSING), ", ".join(w for w, _ in MISSING.values())))
