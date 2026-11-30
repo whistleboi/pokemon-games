@@ -8996,7 +8996,20 @@ def _past_mid():
                                     "to be my wife!"),
                             3: _say("Scientist by the meteorite", "Perhaps there's a Pokemon that came from space with this meteorite."),
                             4: _say("Man in the museum", "Rare Pokemon from around the world... Museums are packed with adventure!"),
-                            5: _say("Girl in the museum", "The Gym Leader here studies Fossils and ancient artifacts.")},
+                            5: _say("Girl in the museum", "The Gym Leader here studies Fossils and ancient artifacts."),
+                            6: {"text": "Lenora", "action": "EVENT", "_look": "sheet:w1_c86.png",   # (part 32: BW, text 21)
+                                "condition": ["w1_rc_ghetsis", "not:w1_dark_stone"], "event": {"lines": [
+                                    "Lenora: Is this it? The stone found in the Desert Resort...",
+                                    "Cedric Juniper: Surely... When I investigated Dragonspiral Tower, I found things from the "
+                                    "same era as this Dark Stone!",
+                                    "Lenora: Team Plasma tried to steal the Dragon Skull so they could revive the legendary "
+                                    "dragon. {player_name}, if you would, take this...",
+                                    "Alder: Wait! If you take this Dark Stone, you'll be the one to battle N if anything happens "
+                                    "to me. Are you really all right with that?",
+                                    "Alder: I understand. Then here it is. Prepare yourself. Be strong.",
+                                    "{player_name} received the Dark Stone!",
+                                    "Lenora: If things don't go as planned, you'll use this Dark Stone. We're counting on you."],
+                                    "gift_item": {"DARK_STONE": 1}, "flag": "w1_dark_stone"}}},
                        {}, (36, 5), stairs={18: ("^", "ROOM:gym")},
                        scenes=[{"trigger": "enter", "condition": ["past_badge_basic", "not:w1_skull_stolen"],   # (part 29: BW)
                                 "flag": "w1_skull_stolen", "cast": [], "call": [
@@ -9375,6 +9388,75 @@ _pw["barred"] = [{"tiles": [[_x, 23] for _x in range(72, 76)], "until": {"flag_c
 OUTSIDE_W1.update({327: 326, 328: 326, 159: 157, 161: 160, 65: 62, 64: 62, 63: -1, 90: 62, 91: 62, 92: 62})
 
 
+# ---- 12c, part 32 (11-29): Relic Castle's depths two years ago (White's 162-190): B2F-B5F down from B1F's stairs (the
+# sand clears once N has left Dragonspiral with Reshiram, w1_dt_reshiram), Team Plasma's Grunts (222-227), and on B5F
+# Ghetsis taunting Alder and Cheren (w1_rc_ghetsis); past B5F the maze of small rooms (166-180) to Ryoku's chamber 181 and
+# the Volcarona room 182 (BW's, Lv 70 - shiny: Jordan 11-29, every legend two years ago is there too, shiny); 183-190 the
+# far way out to the desert. Rooms joined by the file's own doors.
+OUTSIDE_W1.update({z: -1 for z in range(162, 191)})
+RC_ITEMS = {162: {0: ("TM114", "TM114 Shadow Ball", "rc_tm114"), 3: ("MAX_POTION", "a Max Potion", "rc_max_potion")},
+            163: {0: ("PP_UP", "a PP Up", "rc_pp_up"), 1: ("MAX_REVIVE", "a Max Revive", "rc_max_revive")},
+            164: {0: ("SUN_STONE", "a Sun Stone", "rc_sun_stone")}, 190: {0: ("TM149", "TM149 Earthquake", "rc_tm149")}}
+RYOKU_PAST = _sage("Ryoku", 189, [
+    "Ryoku: I was going to catch the Volcarona that lives in this Relic Castle and present it "
+    "to Ghetsis. But the Shadow Triad say Ghetsis has gone somewhere...",
+    "Ryoku: The Seven Sages always said we were complete when the seven of us were together. "
+    "The dream is over. I no longer need this - Ghetsis gave it to me."],
+    "Regarding Team Plasma... I am an officer of the International Police, and you must "
+    "satisfy my request for information!", "Understood. But we don't know much about Ghetsis "
+    "or our lord N. We haven't even figured out if they are father and son...",
+    "TM129", "w1_sage_ryoku")   # (BW's chamber 181)
+RC_GHETSIS = [{"trigger": "enter", "condition": ["w1_dt_reshiram", "not:w1_rc_ghetsis"], "flag": "w1_rc_ghetsis", "cast": [], "call": [
+    "Cheren: Whew! I finally caught up.", "Alder: You two. Come here... Come to my side.",
+    "Ghetsis: It looks like everyone is here. You are working hard to resurrect Zekrom, the other Dragon-type Pokemon... "
+    "But the Dark Stone you seek is not here.",
+    "Ghetsis: Congratulations, {player_name} - you were chosen by our king. If you would keep a world where Pokemon live "
+    "alongside people, bring the other dragon of legend and battle our king.",
+    "Alder: Release them, you say? Is the liberation you talk about just stealing Pokemon from people?",
+    "Ghetsis: Team Plasma's king will show Unova he is stronger than a Champion who keeps Pokemon bound. Then he will give "
+    "the order: Trainers, release your Pokemon!",
+    "Alder: I won't lose! I'll fight for every Trainer who loves their Pokemon!",
+    "Ghetsis: Our king has no interest in you. Victory is assured. ...Well then, farewell.",
+    "Alder: Hmmm... It seems my only choice is to return to the League and battle N. But what about the Dark Stone?",
+    "Cheren: Alder... Why don't we go outside for now?", "Alder: Yes... It's hard to breathe in here!",
+    "Your Xtransceiver rings - Professor Juniper! \"Come to the Nacrene Museum, right away!\""]}]
+RC_OPEN = {163: [(14, 12), (15, 12)], 164: [(7, 2), (16, 19)]}
+RC_GRUNTS = {162: {1: 222, 2: 225}, 163: {2: 223, 3: 226}, 164: {2: 227, 1: 224}}
+VOLCARONA_PAST = {"text": "Volcarona", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c124.png",
+                  "condition": ["not:w1_volcarona"],
+                  "boss": {"id": 637, "name": "Volcarona", "level": 70, "victory_flag": "w1_volcarona", "is_shiny": True,
+                           "lines": ["Something glows in the sand... Vuoooo!"]}}
+
+
+def _rc_depths():
+    """{room name: room} for White's 162-190, each joined by its own doors (161 is B1F, 158 the desert)."""
+    rooms = {}
+    for z in range(162, 191):
+        people = {n: _pball("Poke Ball in the ruins", item, flag, name) for n, (item, name, flag) in RC_ITEMS.get(z, {}).items()}
+        for n, tid in RC_GRUNTS.get(z, {}).items():
+            people[n] = {"text": "Team Plasma Grunt" + " " * n, "action": "EVENT", "condition": ["w1_dt_reshiram", "not:w1_rc_%d" % tid],
+                         "event": {"lines": ["Grunt: Team Plasma is searching these ruins! Get lost!"],
+                                   "battle": _w1(tid, name="Team Plasma Grunt", sprite="plasma_grunt.png"), "flag": "w1_rc_%d" % tid}}
+        if z == 165:
+            people.update({0: _say("Ghetsis", "Ghetsis: ...", condition=["w1_dt_reshiram", "not:w1_rc_ghetsis"]),
+                           1: _say("Alder", "Alder: You two. Come here...", condition=["w1_dt_reshiram", "not:w1_rc_ghetsis"])})   # (Cheren's own spot (23, 3) is in the wall where his scene starts: he speaks in it)
+        if z == 181:
+            people[0] = "RYOKU"   # (filled in below: the Sage hunt's Ryoku)
+        if z == 182:
+            people[0] = VOLCARONA_PAST
+        letters, stairs, extra = iter("^<>+-"), {}, {}
+        for dd in GEO[str(z)]["doors"]:
+            to = dd["to"]
+            if to == 161:
+                stairs[161] = (next(letters), "ROOM:b1f")
+            elif 162 <= to <= 190:
+                stairs[to] = (next(letters), "ROOM:r%d" % to)
+            elif to == 158:
+                extra[158] = (next(letters), "PAST_DESERT_RESORT")
+        rooms["r%d" % z] = (z, people, stairs, extra)
+    return rooms
+
+
 def _past_east():
     out = {}
     r4 = route(326, {
@@ -9453,19 +9535,26 @@ def _past_east():
                {}, exits={"v": ("PAST_DESERT_RESORT", [(21, 21)])},
                trainers={0: "Psychic Dua", 1: "Psychic Perry"},
                rooms={"b1f": room(161, {2: _pball("Poke Ball in the sand", "REVIVE", "rc_revive", "a Revive")}, {}, (20, 3),
-                                  extra_people=[(6, 9, _sage("Ryoku", 189, [
-                                      "Ryoku: I was going to catch the Volcarona that lives in this Relic Castle and present it "
-                                      "to Ghetsis. But the Shadow Triad say Ghetsis has gone somewhere...",
-                                      "Ryoku: The Seven Sages always said we were complete when the seven of us were together. "
-                                      "The dream is over. I no longer need this - Ghetsis gave it to me."],
-                                      "Regarding Team Plasma... I am an officer of the International Police, and you must "
-                                      "satisfy my request for information!", "Understood. But we don't know much about Ghetsis "
-                                      "or our lord N. We haven't even figured out if they are father and son...",
-                                      "TM129", "w1_sage_ryoku"))])},
+                                  stairs={162: ("v", "ROOM:r162")},
+                                  )},
                inside={"20,3": "b1f", "4,17": "b1f"}, title="Relic Castle (two years ago)")
     rc["rooms"]["b1f"]["title"] = "Relic Castle B1F"
     rc["rooms"]["b1f"]["hidden"] = {"10,10": "ELIXIR"}
     rc["rooms"]["b1f"]["split"] = True   # (two parts, each from its own way down)
+    rc["rooms"]["b1f"]["barred"] = [{"tiles": [[13, 3]], "until": {"flag_condition": "w1_dt_reshiram"}, "look": "unseen",
+                                     "lines": ["Sand fills the stairway down. A Worker says he'll clear it... someday."]}]
+    # (part 32: the depths. B1F's stairs down (13, 3) open once the sand's cleared - N gone from Dragonspiral)
+    for name, (z, people, stairs, extra) in _rc_depths().items():
+        if people.get(0) == "RYOKU":
+            people[0] = RYOKU_PAST
+        r = room(z, people, {}, None, stairs=stairs, exits_extra=extra or None,
+                 scenes=RC_GHETSIS if z == 165 else None)
+        r["title"] = {162: "Relic Castle B2F", 163: "Relic Castle B3F", 164: "Relic Castle B4F", 165: "Relic Castle B5F",
+                      182: "Relic Castle: the deepest room"}.get(z, "Relic Castle")
+        r["split"] = True
+        for _x, _y in RC_OPEN.get(z, ()):   # (where BW's flowing sand carries you across a wall the grid keeps)
+            _put_char(r, _x, _y, ".")
+        rc["rooms"][name] = r
     _doors(rc, rc["inside"])
     rc["split"] = True
     out["rc"] = rc
@@ -10251,7 +10340,22 @@ def _past_freeze():
                    {}, None, stairs={210: ("v", "ROOM:f4"), 212: ("^", "ROOM:f6")}),
         "f6": room(212, {5: _pball("Poke Ball on the path", "MAX_ELIXIR", "dt_max_elixir", "a Max Elixir")},
                    {}, None, stairs={211: ("v", "ROOM:f5"), 213: ("^", "ROOM:top")}),
-        "top": room(213, {}, {}, None, stairs={212: ("v", "ROOM:f6")}),
+        "top": room(213, {}, {}, None, stairs={212: ("v", "ROOM:f6")},   # (part 32: BW's N wakes Reshiram - text 221)
+                    scenes=[{"trigger": "enter", "condition": ["not:w1_dt_reshiram"], "flag": "w1_dt_reshiram", "cast": [], "call": [
+                        "At the top of the tower, N stands before a great white dragon - Reshiram!",
+                        "N: What do you think, {player_name}? How do you like the beautiful form of the Pokemon who fights "
+                        "beside the hero that will lead the way to a new world?",
+                        "N: Now, Reshiram and I will head to the Pokemon League and defeat the Champion. A world for Pokemon "
+                        "alone... It's finally going to be a reality.",
+                        "N: If you want to stop me, you must become a hero as well! When Reshiram's counterpart, Zekrom, "
+                        "recognizes you, we will finally be even.",
+                        "N: My prediction... if the future I see is true, you will meet Zekrom.",
+                        "Preeeeaah! Reshiram flew off with N...",
+                        "Cheren: {player_name}, did you see what flew off just now? Why was N with the legendary Pokemon?",
+                        "Brycen: Calm down! First, we go back. Deciding what to do next matters more.",
+                        "At the tower's entrance, Alder is waiting.",
+                        "Alder: So N has the dragon... The Relic Castle in the desert may hold a clue about the other one. "
+                        "Go - see what you can find!"]}]),
     }
     tower["grounds"]["hidden"] = {"33,24": "HEART_SCALE"}
     for r, t in (("grounds", "Dragonspiral Tower"), ("f1", "Dragonspiral Tower 1F"), ("f2", "Dragonspiral Tower 2F"),
@@ -10332,7 +10436,13 @@ def _past_dragon():
     moor["split"] = True
     moor["edge_to"] = {"29,49": [41, 6], "30,49": [42, 6]}
     out["moor"] = moor
-    tl = route(254, {}, {}, exits={"^": ("PAST_UNOVA_ROUTE_9", [(x, 32) for x in range(7, 25)]),
+    tl = route(254, {}, {}, scenes=[{"trigger": "enter", "condition": ["w1_dark_stone", "not:w1_tl_ghetsis"],   # (part 32)
+                                     "flag": "w1_tl_ghetsis", "cast": [], "call": [
+        "The Shadow Triad: ...Come.", "The Shadow Triad: Ghetsis. We brought the one you wanted.",
+        "Ghetsis: Excellent. It seems that you have obtained the Dark Stone. I congratulate you on a job well done.",
+        "Ghetsis: It is my lord N's thought that the two holders of the legendary Pokemon should put their beliefs on the line. "
+        "That is not necessary. From his infancy, I gave him the education to become the hero of legend.",
+        "Ghetsis and the Shadow Triad vanished."]}], exits={"^": ("PAST_UNOVA_ROUTE_9", [(x, 32) for x in range(7, 25)]),
                                    "v": ("PAST_UNOVA_ROUTE_8", [(x, 159) for x in range(7, 25)])},
                title="Tubeline Bridge (two years ago)")
     tl["split"] = True
@@ -10428,7 +10538,7 @@ def _past_dragon():
         "gym": gym,
         "center": _past_center(122, (41, 44), 3, {0: {"text": "Shop", "action": "SHOP"}}),
         "drayden": room(123, {
-            0: {"text": "Drayden", "action": "EVENT", "event": {
+            0: {"text": "Drayden", "action": "EVENT", "condition": ["w1_dark_stone"], "event": {
                 "lines": ["Drayden: What will it accomplish to separate the worlds of people and Pokemon? The way we live now, "
                           "with different beings understanding and forgiving each other, is surely right.",
                           "Drayden: You've come to challenge the Gym? Iris, the Gym Leader, will be waiting for you there."],
@@ -10769,8 +10879,8 @@ OUTSIDE_W1.update({265: 264, **{z: -1 for z in range(266, 279)}})
 
 
 ZEKROM_PAST = {"text": "Zekrom", "action": "BOSS", "color": "RED", "_look": "mon:644",
-               "condition": ["w1_throne_talked", "not:w1_zekrom_awakened"],
-               "boss": {"id": 644, "name": "Zekrom", "level": 50, "victory_flag": "w1_zekrom_awakened",
+               "condition": ["w1_throne_talked", "w1_dark_stone", "not:w1_zekrom_awakened"],
+               "boss": {"id": 644, "name": "Zekrom", "level": 50, "victory_flag": "w1_zekrom_awakened", "is_shiny": True,
                         "lines": ["The Dark Stone flares with light... and wakes as Zekrom!", "Zekrom: Grrrrrraaaaaagh!"]}}
 
 

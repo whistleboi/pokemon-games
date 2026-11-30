@@ -410,6 +410,7 @@ print("25) Opelucid: Drayden at home, Iris leads the Gym (White's Leader), two y
 check(op["rooms"]["gate_w"]["exits"].get("<") == "PAST_UNOVA_ROUTE_9" and {"gym", "center", "drayden", "drayden_2f", "house_w", "house_n"} <= set(op["rooms"]),
       "Opelucid: the Gym, the Center, Drayden's house and the others")
 flags.pop("w1_ope_drayden_met", None); flags.pop("past_badge_legend", None); story.inventory.pop("TM044", None)
+flags["w1_dark_stone"] = True   # (part 32: Drayden waits for the Dark Stone, as BW)
 st = town("PAST_OPELUCID_CITY", (21, 18), face=(0, -1))
 check(talk(st, "Gym guard"), "the guard: the Leader's at home")
 st = town("PAST_OPELUCID_CITY", (4, 6), "drayden", face=(0, -1))
@@ -522,7 +523,7 @@ zek = [c for c in ppl(NR["throne"]) if c.get("action") == "BOSS"]
 check(zek and zek[0]["boss"]["id"] == 644 and zek[0]["boss"]["level"] == 50, "the Dark Stone wakes as Zekrom (Lv 50), to battle and catch")
 for k in ("w1_n_beaten", "w1_ghetsis_beaten", "past_beat_alder"):
     flags.pop(k, None)
-flags["w1_throne_talked"] = True; flags["w1_zekrom_awakened"] = True
+flags["w1_throne_talked"] = True; flags["w1_zekrom_awakened"] = True; flags["w1_dark_stone"] = True
 for who, flag, want in (("N", "w1_n_beaten", 643), ("Ghetsis", "w1_ghetsis_beaten", None)):
     st = town("PAST_N_CASTLE", (14, 7) if who == "N" else (14, 42), "throne", face=(0, -1))
     talk(st, who)
@@ -838,7 +839,7 @@ for area, at, rm, who, tm, flag in (("PAST_DREAMYARD", (54, 53), None, "Gorm", "
                                     ("PAST_COLD_STORAGE", (4, 9), "inner", "Zinzolin", "TM289", "w1_sage_zinzolin"),
                                     ("PAST_CHARGESTONE_CAVE_B2F", (15, 49), None, "Bronius", "TM282", "w1_sage_bronius"),
                                     ("PAST_UNOVA_ROUTE_14", (34, 31), None, "Giallo", "TM064", "w1_sage_giallo"),
-                                    ("PAST_RELIC_CASTLE", (6, 10), "b1f", "Ryoku", "TM129", "w1_sage_ryoku"),
+                                    ("PAST_RELIC_CASTLE", (6, 3), "r181", "Ryoku", "TM129", "w1_sage_ryoku"),
                                     ("PAST_UNOVA_ROUTE_18", (8, 55), None, "Rood", "TM275", "w1_rood_tm")):
     story.inventory.pop(tm, None)
     st = town(area, at, rm, face=(0, -1))
@@ -856,6 +857,30 @@ talk(st, "Looker"); settle(300)
 check(flags.get("w1_sages_news"), "...and that talk sets w1_sages_news (the Journal's last step)")
 st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
 check(not talk(st, "Looker"), "...then Looker's off to look into it")
+
+print("42) the Dark Stone and Relic Castle's depths (part 32): Dragonspiral's top, Relic Castle B5F, the museum, Tubeline")
+for k in ("w1_dt_reshiram", "w1_rc_ghetsis", "w1_dark_stone", "w1_tl_ghetsis"):
+    flags.pop(k, None)
+story.inventory.pop("DARK_STONE", None)
+_rc = tmaps["PAST_RELIC_CASTLE"]["rooms"]
+check({"r%d" % z for z in range(162, 191)} <= set(_rc), "Relic Castle: White's 162-190, B2F to the deepest room and the far way out")
+check(any(b.get("until", {}).get("flag_condition") == "w1_dt_reshiram" for b in _rc["b1f"].get("barred", [])),
+      "B1F's stairs down: sand till N has left Dragonspiral")
+st = town("PAST_DRAGONSPIRAL_TOWER", (16, 14), "top"); settle(300)
+check(flags.get("w1_dt_reshiram"), "Dragonspiral's top: N wakes Reshiram and flies off; Alder sends you to Relic Castle")
+st = town("PAST_RELIC_CASTLE", (14, 16), "r165"); settle(300)
+check(flags.get("w1_rc_ghetsis"), "Relic Castle B5F: Ghetsis taunts Alder - the Dark Stone isn't here")
+st = town("PAST_NACRENE_CITY", (15, 12), "museum", face=(0, -1))
+talk(st, "Lenora"); settle(300)
+check(flags.get("w1_dark_stone") and story.inventory.get("DARK_STONE"), "the Nacrene Museum: Lenora and Alder give you the Dark Stone")
+st = town("PAST_TUBELINE_BRIDGE", (10, 30), None); settle(300)
+check(flags.get("w1_tl_ghetsis"), "Tubeline Bridge: the Shadow Triad bring you to Ghetsis")
+_v = [c for c in _rc["r182"]["people"] for c in (c if isinstance(c, list) else [c]) if isinstance(c, dict) and c.get("action") == "BOSS"]
+check(_v and _v[0]["boss"]["id"] == 637 and _v[0]["boss"]["level"] == 70 and _v[0]["boss"].get("is_shiny"),
+      "the deepest room: Volcarona, Lv 70, shiny (Jordan 11-29: every legend two years ago is there too, shiny)")
+_z = [c for o in tmaps["PAST_N_CASTLE"]["rooms"]["throne"]["people"] for c in (o if isinstance(o, list) else [o])
+      if isinstance(c, dict) and c.get("action") == "BOSS"]
+check(_z and _z[0]["boss"].get("is_shiny") and "w1_dark_stone" in _z[0]["condition"], "N's Castle: Zekrom shiny, from your Dark Stone")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])

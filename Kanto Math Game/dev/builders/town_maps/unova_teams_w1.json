@@ -515,6 +515,106 @@
    542
   ]
  },
+ "222": {
+  "b2_id": 222,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   35,
+   35
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   559,
+   505
+  ]
+ },
+ "223": {
+  "b2_id": 223,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   36
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   552
+  ]
+ },
+ "224": {
+  "b2_id": 224,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   35,
+   35
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   505,
+   559
+  ]
+ },
+ "225": {
+  "b2_id": 225,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   36
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   569
+  ]
+ },
+ "226": {
+  "b2_id": 226,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   34,
+   34,
+   34
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   510,
+   568,
+   568
+  ]
+ },
+ "227": {
+  "b2_id": 227,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   35,
+   35
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   568,
+   510
+  ]
+ },
  "228": {
   "b2_id": 228,
   "class": "ELITE_FOUR",
