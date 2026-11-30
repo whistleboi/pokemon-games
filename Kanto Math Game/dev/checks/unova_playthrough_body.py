@@ -1906,11 +1906,63 @@ def play_through():
     return ended
 
 
+PAST_ONLY = os.environ.get("UPT_PAST_ONLY") == "1"
+CHAMP_SAVE = os.path.join(SAVES, "_champion.json")
+
+
+def _fp_today():
+    """What the Champion save depends on: today's Unova - its places (not PAST_), their walked maps, its missions (not
+    w1_). The past's places and missions, and the story code, don't count (11-29: the past leg is what's being tested)."""
+    import hashlib
+    keys = sorted(k for k, a in AREAS.items() if isinstance(a, dict) and str(a.get("region") or "").upper() == "UNOVA"
+                  and not k.startswith("PAST_"))
+    try:
+        _tmf = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+        _tmf = _tmf.get("maps", _tmf)
+    except (OSError, ValueError):
+        _tmf = {}
+    ms = [m for m in g.loader.area_data.get("JOURNAL_MISSIONS", []) if str((m.get("condition") or {}).get("required_region")
+          or (m.get("condition") or {}).get("start_region") or "").upper() == "UNOVA" and not str(m.get("id")).startswith("w1_")]
+    h = hashlib.sha1()
+    h.update(json.dumps([[k, AREAS[k], _tmf.get(k)] for k in keys], sort_keys=True, default=str).encode())
+    h.update(json.dumps(ms, sort_keys=True, default=str).encode())
+    return h.hexdigest()[:12]
+
+
+FP_TODAY = _fp_today()
+CHAMP_LOADED = False
+if PAST_ONLY:
+    try:
+        _cs = json.load(open(CHAMP_SAVE, encoding="utf-8"))
+    except (OSError, ValueError):
+        _cs = None
+    if _cs and _cs.get("fp_today") == FP_TODAY:
+        g.data.data = _cs["data"]
+        g.load_game_data()
+        g.player_name, g.player_character = _cs["player"]
+        story = g.story_manager
+        CHAMP_LOADED = True
+        print(f"== FROM THE CHAMPION SAVE (saved {_cs.get('when')} at commit {_cs.get('commit')}): Black 2 skipped, the past leg plays", flush=True)
+    else:
+        print(f"== no Champion save for today's Unova as it stands ({'stale' if _cs else 'none'}): the whole story, and a fresh save", flush=True)
 ENDED = "crashed"
-try:
-    ENDED = play_through()
-except Exception:
-    crash("the playthrough loop itself")
+if CHAMP_LOADED:
+    ENDED = "CHAMPION"
+else:
+    try:
+        ENDED = play_through()
+    except Exception:
+        crash("the playthrough loop itself")
+    if ENDED == "CHAMPION" and not any(f["kind"] in ("STUCK", "CRASH", "HANG") for f in FIND):
+        try:   # (Black 2 to the Champion with nothing stuck: the save the past leg starts from next time)
+            g.update_save_data()
+            os.makedirs(SAVES, exist_ok=True)
+            with open(CHAMP_SAVE, "w", encoding="utf-8") as fh:
+                json.dump({"data": g.data.data, "player": [g.player_name, g.player_character], "when": time.strftime("%Y-%m-%d %H:%M"),
+                           "commit": _COMMIT, "fp_today": FP_TODAY, "at": here()}, fh, default=str)
+            print(f"== Champion save made ({FP_TODAY}): UPT_PAST_ONLY=1 starts the past leg from it", flush=True)
+        except Exception as e:
+            print(f"   (no Champion save: {type(e).__name__}: {e})", flush=True)
 if last := PER.get(STATE["mission"]):
     last["ended"] = here()
     last["done"] = ENDED == "CHAMPION"
@@ -2090,7 +2142,8 @@ print(f"==== BY THE MARKER ALONE: {len(_alone)} of {len(PER)} missions | stuck p
 print("==== not by the marker alone: " + (", ".join(_not) or "none"))
 never = [m for m in MISSIONS.values() if str(m.get("type")).upper() == "MAIN" and m["id"] not in PER
          and str(m["id"]).startswith(("b2_m", "w1_m") if POST else "b2_m")]   # (w1_m: the past, when its leg ran)
-never = [m for m in never if not _not_built(m["id"]) and not _before_save(m["id"])]   # (not built yet; played by an earlier run)
+never = [m for m in never if not _not_built(m["id"]) and not _before_save(m["id"])
+         and not (CHAMP_LOADED and str(m["id"]).startswith("b2_"))]   # (from the Champion save: Black 2 was played before)   # (not built yet; played by an earlier run)
 print("==== MAIN missions the Journal never showed:", [(m["id"], m.get("title") or m.get("text")) for m in never])
 kinds = collections.Counter(f["kind"] for f in FIND)
 print(f"==== findings: {dict(kinds)}")
