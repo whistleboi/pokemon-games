@@ -392,6 +392,9 @@ class RouteEncounters:
         if pool and area_data.get("wild_pool_percentages") == (self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(key) or {}).get("wild_pool_percentages"):
             from src.world import swarms as _swarms   # (today's swarm, in the grass only: Platinum; 11-19)
             pool = _swarms.adjust(self.game, pool, key)
+            if key == "TROPHY_GARDEN":   # (Mr. Backlot's two Pokemon of the day: src/world/pokemon_mansion.py, 11-29)
+                from src.world import pokemon_mansion as _pm
+                pool = _pm.adjust(self.game, pool, key)
         return seasons.adjust_pool(self.game, pool, key)
 
     def _base_wild_pool(self, area_data):

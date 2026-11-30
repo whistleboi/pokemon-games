@@ -2328,7 +2328,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             for item, qty in self.rewards.items():
                 if item == "balls":
                     continue
-                if item.startswith("POKEMON_"):
+                if item.startswith(("POKEMON_", "EGG_")):
                     continue
 
                 if item in key_items and self.game.story_manager.inventory.get(item, 0) > 0:
@@ -2460,6 +2460,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                     from src.world import story_events
                     story_events.gift_pokemon(self.game, int(item[8:]))
                 continue
+            if item.startswith("EGG_"):   # (an Egg won: Riley's Riolu Egg after Iron Island, Platinum)
+                if not lost:
+                    from src.pokemon import breeding
+                    breeding.gift_egg(self.game, int(item[4:]))
+                continue
 
             if item in key_items and self.game.story_manager.inventory.get(item, 0) > 0:
                 self.game.story_manager.add_item("RARE_CANDY", 2)
@@ -2583,6 +2588,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             #  src/world/<world>.py after_battle(game, info, won) -> lines to say back on the map, or a function that
             #  goes on itself (the next battle, a warp back to the lobby))
             import importlib
+            self.facility["battle_turns"] = self.turn_count   # (this battle's turns: the Pokemon Mansion's exact-turn challenge)
             nxt = importlib.import_module("src.world." + str(self.facility["world"])).after_battle(self.game, self.facility, bool(self.player_won and not lost))
             if callable(nxt):
                 nxt()

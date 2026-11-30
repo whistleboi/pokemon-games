@@ -87,7 +87,7 @@
       "Team Galactic is using the Iron Island to harvest energy from Pokémon.",
       "Join me. Together we can drive them out."
     ],
-    "sinnoh_riley_egg": ["Riley: You fought bravely in there.", "Riley: Here, take this Riolu. It has chosen you. Raise it well.", "You received a Riolu!"],
+    "sinnoh_riley_egg": ["Riley: You fought bravely in there.", "Riley: Here, take this Egg. A Riolu will hatch from it. Raise it well.", "You received an Egg!"],
     "sinnoh_galactic_jubilife": [
       "Galactic Grunt: Our commander Mars has a message for this city.",
       "The old world must be erased for our new universe to be born!",
@@ -2522,7 +2522,9 @@
             {"text": "TM175", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm175_sinnoh_route_212_r212b_99_30", "event": {"lines": ["A TM (Toxic), lying in the grass."], "gift_item": {"TM175": 1}, "flag": "got_tm175_sinnoh_route_212_r212b_99_30"}},
             {"text": "REVIVE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_revive_sinnoh_route_212_r212b_110_12", "event": {"lines": ["A Revive, dropped by the path."], "gift_item": {"REVIVE": 1}, "flag": "got_revive_sinnoh_route_212_r212b_110_12"}},
             {"text": "ELIXIR ", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_elixir_sinnoh_route_212_r212b_83_17", "event": {"lines": ["An Elixir, tucked behind a tree."], "gift_item": {"ELIXIR": 1}, "flag": "got_elixir_sinnoh_route_212_r212b_83_17"}},
-            {"text": "BLUE SHARD", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_blue_shard_sinnoh_route_212_r212b_4_8", "event": {"lines": ["A Blue Shard, left near a ledge."], "gift_item": {"BLUE_SHARD": 1}, "flag": "got_blue_shard_sinnoh_route_212_r212b_4_8"}}
+            {"text": "BLUE SHARD", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_blue_shard_sinnoh_route_212_r212b_4_8", "event": {"lines": ["A Blue Shard, left near a ledge."], "gift_item": {"BLUE_SHARD": 1}, "flag": "got_blue_shard_sinnoh_route_212_r212b_4_8"}},
+            {"text": "LUXURY BALL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_luxury_ball_sinnoh_route_212_r212ar0102_4_3", "event": {"lines": ["A Luxury Ball, tucked by a bed."], "gift_item": {"LUXURY_BALL": 1}, "flag": "got_luxury_ball_sinnoh_route_212_r212ar0102_4_3"}},
+            {"text": "TM087", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm286_sinnoh_route_212_r212ar0103_21_3", "event": {"lines": ["A TM, on the shelf. It's Swagger!"], "gift_item": {"TM286": 1}, "flag": "got_tm286_sinnoh_route_212_r212ar0103_21_3"}}
         ],
         "next_area": "PASTORIA_CITY",
         "weather": "RAIN",

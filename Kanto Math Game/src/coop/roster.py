@@ -375,6 +375,9 @@ def _trainer_won(game, host, pid, fight):
         elif item.startswith("POKEMON_"):
             from src.world import story_events
             story_events.gift_pokemon(game, int(item[8:]))
+        elif item.startswith("EGG_"):
+            from src.pokemon import breeding
+            breeding.gift_egg(game, int(item[4:]))
         elif item in key_items:
             story.add_item(item if story.inventory.get(item, 0) <= 0 else "RARE_CANDY", qty if story.inventory.get(item, 0) <= 0 else 2)
         else:

@@ -238,7 +238,7 @@ class RouteLive:
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         mfx, mfy = self._dl_feet()
         hop = math.sin(math.pi * k) * 0.55 if self.hop and self.anim > 0 else 0.0
-        me = self._player_img()
+        me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
         lead = self.follower()
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         if surfing and me is not None:   # (on the water you ride your Pokemon, as the flat map draws it: 11-22, the Johto
