@@ -111,6 +111,25 @@ EVENTS = {
                                               "team": [240], "levels": [23]}},
         "dialogue": {"player_won": ["Team Flare Grunt: Unfashionable! We'll be back, and we'll look better doing it!"],
                      "player_lost": ["Team Flare Grunt: Stylish AND strong!"]}}},
+    # (batch 5, 11-29: Geosenge, the Tower of Mastery; X's trainers 613, 581-583 / 329-331 and 188)
+    "xy_korrina_geosenge": {"flag": "xy_korrina_geosenge_battled", "battle": {
+        "name": "Leader Korrina", "class": "GYM_LEADER", "sprite": "korrina.png", "team": [448, 448], "levels": [25, 25],
+        "movesets": {"448": ["FEINT", "METAL-SOUND", "SWORDS-DANCE", "POWER-UP-PUNCH"]}, "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["Korrina: Wow, you're good! Come and find me in Shalour City - at the Tower of Mastery!"],
+                     "player_lost": ["Korrina: Lucario and I are on a roll!"]}}},
+    "xy_intriguing_stone": {"lines": ["{player_name} received the Intriguing Stone!"], "gift_item": {"INTRIGUING_STONE": 1},
+                            "flag": "xy_intriguing_stone_got"},
+    "xy_tower_rival": {"flag": "xy_tower_rival_battled", "battle": {
+        "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 359, 654], "levels": [28, 28, 30],
+        "team_choice": {"650": [678, 359, 654], "653": [678, 359, 657], "656": [678, 359, 651]},
+        "movesets": {"678": ["PSYBEAM", "FAKE-OUT", "LIGHT-SCREEN", "DISARMING-VOICE"], "359": ["SLASH", "BITE", "QUICK-ATTACK"],
+                     "654": ["PSYBEAM", "FIRE-SPIN"], "657": ["WATER-PULSE", "QUICK-ATTACK"], "651": ["NEEDLE-ARM", "BITE"]},
+        "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["{rival_name}: You win. But the guru says the Mega Ring goes to whoever beats Korrina at her Gym!"],
+                     "player_lost": ["{rival_name}: Looks like the Mega Ring is mine!"]}}},
+    "xy_mega_ring": {"lines": ["{player_name} received the Mega Ring!", "{player_name} received Lucario, holding the Lucarionite!"],
+                     "gift_item": {"MEGA_RING": 1}, "gift_pokemon": 448, "gift_level": 32, "gift_held": "LUCARIONITE",
+                     "flag": "xy_mega_ring_got"},
     "xy_route2_balls": {"lines": ["{player_name} received 10 Poke Balls!"], "gift_item": {"balls": 10}, "flag": "xy_route2_balls"},
     # ---------------- Unova (Black 2 / White 2's opening in Aspertia, Jordan 11-19; the scenes: dev/builders/town_maps/unova.py)
     "b2_bianca_starter": {"starter": "UNOVA"},

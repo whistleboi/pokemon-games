@@ -2320,6 +2320,1034 @@
   "edges": {},
   "patches": {}
  },
+ "21": {
+  "name": "Geosenge Town",
+  "matrix": 206,
+  "origin": [
+   43,
+   18
+  ],
+  "w": 57,
+  "h": 102,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c.....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc.....cccccccccccc.c..c....c..c.ccccccccccccccccc",
+   "cccccccccc.....cccccccc.c................c.cccccccccccccc",
+   "ccccccccccc.....cccc.c......................c.ccccccccccc",
+   "cccccccccccc....ccc............................cccccccccc",
+   "ccccccccccccc.....................................ccccccc",
+   "cccccccccccccc....................................c.ccccc",
+   "ccccccccccccc...........ccccc........................cccc",
+   "cccccccccccccc..........ccccccccccccccc.............ccccc",
+   "cccccccccccc............ccccc..........cc.............ccc",
+   "cccccccccccc...........cccccc............cc...........ccc",
+   "cccccccccccc.........cc....................cc.........ccc",
+   "ccccccccccc.........c........................c.........cc",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "cccccccccc......cccc..........................cccc......c",
+   "cccccccccc......cccc..........................cccc......c",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "cccccccccc.........c...........ccc............c.........c",
+   "cccccccccc.........c...........ccc............c.........c",
+   "ccccccccccc........c...........ccc............c........cc",
+   "cccccccccc.........c..........................c.........c",
+   "cccccccccc.........c..........................c.........c",
+   "ccccccccccc........c.........ccc..ccc.........c........cc",
+   "cccccccccc.........c.........ccc..ccc.........c.........c",
+   "cccccccccc......cccc.........ccc..ccc.........cccc......c",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "cccccccccc......cccc...............c..........cccc......c",
+   "cccccccccc......cccc..........................cccc......c",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "cccccccccc.........c..........................c.........c",
+   "cccccccccc.........c..........................c.........c",
+   "ccccccccccc.....cccc..........................cccc.....cc",
+   "ccccccccccccc..cc...c........................c...cc..cccc",
+   "cccccccccccc........c........................c........ccc",
+   "ccccccccccc..........ccc.............cccccccc..c.......cc",
+   "cccccccccc..............ccccc..........................cc",
+   "cccccccccc.............................................cc",
+   "ccccccccccc............................................cc",
+   "cccccccccc.............................................cc",
+   "cccccccccc.............................................cc",
+   "ccccccccccc............................................cc",
+   "cccccccccc....ccccc....c.c..............................c",
+   "cccccccccc....ccccc.....................................c",
+   "ccccccccccc...ccccc....c.c.............................cc",
+   "cccccccccc....ccccc.....................................c",
+   "cccccccccc...........................cccccccccccccccccccc",
+   "ccccccccccc..........................c.................cc",
+   "cccccccccc...........................c..................c",
+   "cccccccccc...........................c..........c.......c",
+   "ccccccccccc..........................ccccccc...........cc",
+   "cccccccccc............ccccccc........ccccccc............c",
+   "cccccccccc..ccccccccc.ccccccc........ccccccc.......c....c",
+   "ccccccccccc.c.......c.ccccccc........ccccccc...........cc",
+   "cccccccccc..c.......c.ccccccc........ccccccc............c",
+   "cccccccccc..c.......ccccccccc........cccccccccccccccc...c",
+   "ccccccccccc.c..........................................cc",
+   "cccccccccc..c...........................................c",
+   "ccccccccccc.ccccccccc..................................cc",
+   "ccccccccccccc........................................cccc",
+   "ccccccccccccc..c..c..c..c..c..cccccc..c..c..c..c..c..cccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "cccccccccccccccccccccccccc\"\"\"ccc...ccc..ccccccccccccccccc",
+   "ccccccccccccccccccccccc\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "ccccccccccccccccccccccc\"\"\"\"\"\"\"\"..........cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"ccc\"\"\"ccc...ccc...cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\".........cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\".....\"\"\".......ccccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\".......\"\"......\"\"cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"ccc...ccc\"\"\"ccc\"\"\"cccccccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccc",
+   "ccccccccccccccccccccc\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccc",
+   "ccccccccccccccccccccc\"\"ccc...ccc\"\"\"ccc\"\"\"ccc\"\"ccccccccccc",
+   "cccccccccccccccccccccc\"\"\"..............\"\"\"\"\"\"\"ccccccccccc",
+   "cccccccccccccccccccccc\"\"\"c...............\"\"\"\"\"ccccccccccc",
+   "cccccccccccccccccccccc\"\"\".c..............\"\"\"\"\"ccccccccccc",
+   "cccccccccccccccccccccc\"ccc\"\"\"ccc\"\"\"cc....ccc\"\"ccccccccccc"
+  ],
+  "scene": "K21",
+  "scene_at": [
+   3,
+   18
+  ],
+  "doors": [
+   {
+    "x": 31,
+    "y": 80,
+    "w": 4,
+    "h": 1,
+    "to": 268,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 55,
+    "y": 57,
+    "w": 1,
+    "h": 3,
+    "to": 269,
+    "to_warp": 1,
+    "warp": 2
+   },
+   {
+    "x": 25,
+    "y": 75,
+    "w": 1,
+    "h": 1,
+    "to": 24,
+    "to_warp": 0,
+    "warp": 3
+   },
+   {
+    "x": 40,
+    "y": 75,
+    "w": 1,
+    "h": 1,
+    "to": 25,
+    "to_warp": 0,
+    "warp": 4
+   },
+   {
+    "x": 16,
+    "y": 65,
+    "w": 1,
+    "h": 1,
+    "to": 27,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 26,
+    "y": 30,
+    "w": 1,
+    "h": 1,
+    "to": 28,
+    "to_warp": 0,
+    "warp": 6
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 54,
+    "y": 59,
+    "model": 53,
+    "script": 6,
+    "flag": 677,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 54,
+    "y": 58,
+    "model": 53,
+    "script": 7,
+    "flag": 677,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 2,
+    "x": 54,
+    "y": 57,
+    "model": 53,
+    "script": 8,
+    "flag": 677,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 31,
+    "y": 66,
+    "model": 33,
+    "script": 2000,
+    "flag": 796,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 4,
+    "x": 46,
+    "y": 55,
+    "model": 66,
+    "script": 2000,
+    "flag": 794,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 46,
+    "y": 59,
+    "model": 4105,
+    "script": 2000,
+    "flag": 714,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 6,
+    "x": 46,
+    "y": 57,
+    "model": 4105,
+    "script": 2000,
+    "flag": 714,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 7,
+    "x": 32,
+    "y": 63,
+    "model": 26,
+    "script": 2000,
+    "flag": 676,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 8,
+    "x": 31,
+    "y": 79,
+    "model": 26,
+    "script": 15,
+    "flag": 935,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 9,
+    "x": 33,
+    "y": 79,
+    "model": 26,
+    "script": 16,
+    "flag": 935,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 10,
+    "x": 40,
+    "y": 76,
+    "model": 26,
+    "script": 19,
+    "flag": 935,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 16,
+    "y": 66,
+    "model": 26,
+    "script": 20,
+    "flag": 935,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 12,
+    "x": 32,
+    "y": 79,
+    "model": 27,
+    "script": 17,
+    "flag": 935,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 13,
+    "x": 34,
+    "y": 79,
+    "model": 27,
+    "script": 18,
+    "flag": 935,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 14,
+    "x": 26,
+    "y": 31,
+    "model": 27,
+    "script": 21,
+    "flag": 935,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 15,
+    "x": 36,
+    "y": 58,
+    "model": 3,
+    "script": 2000,
+    "flag": 795,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 16,
+    "x": 34,
+    "y": 59,
+    "model": 4,
+    "script": 2000,
+    "flag": 795,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 17,
+    "x": 35,
+    "y": 57,
+    "model": 5,
+    "script": 2000,
+    "flag": 795,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 18,
+    "x": 37,
+    "y": 62,
+    "model": 5,
+    "script": 26,
+    "flag": 1031,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 19,
+    "x": 52,
+    "y": 58,
+    "model": 93,
+    "script": 5,
+    "flag": 715,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 20,
+    "x": 13,
+    "y": 41,
+    "model": 122,
+    "script": 25,
+    "flag": 797,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 21,
+    "x": 32,
+    "y": 59,
+    "model": 122,
+    "script": 2000,
+    "flag": 795,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 24,
+    "x": 46,
+    "y": 58,
+    "model": 17,
+    "script": 4,
+    "flag": 714,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 25,
+    "x": 30,
+    "y": 58,
+    "model": 9,
+    "script": 2000,
+    "flag": 795,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 26,
+    "x": 31,
+    "y": 57,
+    "model": 8,
+    "script": 2000,
+    "flag": 795,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 27,
+    "x": 21,
+    "y": 64,
+    "model": 47,
+    "script": 9,
+    "flag": 1063,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 28,
+    "x": 20,
+    "y": 57,
+    "model": 97,
+    "script": 10,
+    "flag": 1063,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [
+   {
+    "n": 22,
+    "x": 38,
+    "y": 67,
+    "model": 8192,
+    "script": 7170,
+    "flag": 1476,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 23,
+    "x": 11,
+    "y": 78,
+    "model": 8192,
+    "script": 7202,
+    "flag": 1508,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 47,
+    "y": 55,
+    "w": 1,
+    "h": 1,
+    "script": 10443
+   },
+   {
+    "x": 2,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "script": 22
+   },
+   {
+    "x": 27,
+    "y": 56,
+    "w": 2,
+    "h": 1,
+    "script": 11
+   },
+   {
+    "x": 35,
+    "y": 47,
+    "w": 1,
+    "h": 1,
+    "script": 13
+   }
+  ],
+  "triggers": [
+   {
+    "x": 14,
+    "y": 25,
+    "w": 2,
+    "h": 1,
+    "script": 23,
+    "var": 16543
+   },
+   {
+    "x": 29,
+    "y": 71,
+    "w": 8,
+    "h": 1,
+    "script": 1,
+    "var": 16543
+   },
+   {
+    "x": 11,
+    "y": 34,
+    "w": 5,
+    "h": 1,
+    "script": 2,
+    "var": 16543
+   },
+   {
+    "x": 29,
+    "y": 22,
+    "w": 1,
+    "h": 5,
+    "script": 2,
+    "var": 16543
+   },
+   {
+    "x": 54,
+    "y": 57,
+    "w": 1,
+    "h": 3,
+    "script": 3,
+    "var": 16543
+   },
+   {
+    "x": 1,
+    "y": 7,
+    "w": 3,
+    "h": 1,
+    "script": 24,
+    "var": 16543
+   },
+   {
+    "x": 6,
+    "y": 18,
+    "w": 5,
+    "h": 1,
+    "script": 27,
+    "var": 16394
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "24": {
+  "name": "Geosenge Town",
+  "matrix": 49,
+  "origin": [
+   11,
+   12
+  ],
+  "w": 19,
+  "h": 19,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccccccccccccc.cc",
+   "ccccccccccccc.cc.cc",
+   "ccccccccccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc.c...ccccc...cccc",
+   "c.......ccc.......c",
+   "c.......c.c.....ccc",
+   "cc...............cc",
+   "cc..............ccc",
+   "cc...............cc",
+   "cc...............cc",
+   "ccccc.cc...cc.c.ccc",
+   "c.....ccccccc.....c",
+   "cc...ccccccccc...cc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K24",
+  "scene_at": [
+   11,
+   12
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 15,
+    "w": 3,
+    "h": 1,
+    "to": 21,
+    "to_warp": 3,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 9,
+    "model": 55,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 15,
+    "y": 13,
+    "model": 43,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   },
+   {
+    "n": 2,
+    "x": 1,
+    "y": 13,
+    "model": 68,
+    "script": 1,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   },
+   {
+    "n": 3,
+    "x": 9,
+    "y": 10,
+    "model": 59,
+    "script": 2100,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 12,
+    "y": 11,
+    "model": 161,
+    "script": 10390,
+    "flag": 772,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 7,
+    "y": 11,
+    "model": 64,
+    "script": 10400,
+    "flag": 771,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 13,
+    "y": 2,
+    "model": 60,
+    "script": 10114,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 4,
+    "y": 3,
+    "w": 3,
+    "h": 1,
+    "script": 10706
+   }
+  ],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "25": {
+  "name": "Geosenge Town",
+  "matrix": 122,
+  "origin": [
+   3,
+   7
+  ],
+  "w": 27,
+  "h": 17,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccc",
+   "ccccc..cccccccccccccccccccc",
+   "ccccc...ccccccccccccccccccc",
+   "c...c...ccccccccccccccccccc",
+   "c.......ccccccccccccccccccc",
+   "c........................cc",
+   "c.........................c",
+   "c.........................c",
+   "c.........................c",
+   "c.........................c",
+   "c.c.......................c",
+   "cc.c......................c",
+   "c.c.......................c",
+   "c.....c..ccc...ccc...c...cc",
+   "c....c.c.ccccccccc...c...cc",
+   "cc....c..ccccccccc...c...cc",
+   "ccccccccccccccccccccccccccc"
+  ],
+  "scene": "K25",
+  "scene_at": [
+   3,
+   7
+  ],
+  "doors": [
+   {
+    "x": 12,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 21,
+    "to_warp": 4,
+    "warp": 0
+   },
+   {
+    "x": 1,
+    "y": 2,
+    "w": 3,
+    "h": 1,
+    "to": 26,
+    "to_warp": 0,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 22,
+    "y": 10,
+    "model": 45,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 1,
+    "x": 20,
+    "y": 10,
+    "model": 43,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 2,
+    "x": 13,
+    "y": 6,
+    "model": 68,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 15,
+    "y": 6,
+    "model": 69,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 22,
+    "y": 7,
+    "model": 4106,
+    "script": 5,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 4,
+    "y": 8,
+    "model": 93,
+    "script": 6,
+    "flag": 716,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "26": {
+  "name": "Geosenge Town",
+  "matrix": 123,
+  "origin": [
+   3,
+   7
+  ],
+  "w": 26,
+  "h": 19,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccc",
+   "c.......cccccccccccccccccc",
+   "c.......cccccccccccccccccc",
+   "c...c....................c",
+   "ccccc....................c",
+   "ccccc....................c",
+   "ccccc...ccccc...ccc...cccc",
+   "ccccc...ccccc...ccc...cccc",
+   "c........c.......c.......c",
+   "c........c.......c.......c",
+   "c........c.......c.......c",
+   "cccc.....c.......c.......c",
+   "cccc.....cccc....c....cccc",
+   "cc.......cccc....c....cccc",
+   "cccc.....cc....ccccc....cc",
+   "cccc.....ccccccccccccccccc",
+   "cc....c.cccccccccccccccccc",
+   "cccccccccccccccccccccccccc"
+  ],
+  "scene": "K26",
+  "scene_at": [
+   3,
+   7
+  ],
+  "doors": [
+   {
+    "x": 1,
+    "y": 5,
+    "w": 3,
+    "h": 1,
+    "to": 25,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 6,
+    "y": 14,
+    "model": 123,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 0
+   },
+   {
+    "n": 1,
+    "x": 22,
+    "y": 12,
+    "model": 119,
+    "script": 10840,
+    "flag": 908,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 14,
+    "y": 12,
+    "model": 52,
+    "script": 2,
+    "flag": 752,
+    "move": 47,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "27": {
+  "name": "Geosenge Town",
+  "matrix": 121,
+  "origin": [
+   4,
+   3
+  ],
+  "w": 14,
+  "h": 13,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccc",
+   "cccc.c.....ccc",
+   "cccc.c..c...cc",
+   "c....c.ccc..cc",
+   "cccc.c.ccc..cc",
+   "cccc.c.ccc...c",
+   "c....c..c....c",
+   "c............c",
+   "c............c",
+   "c............c",
+   "ccccc...cccccc",
+   "ccccc...cccccc",
+   "cccccccccccccc"
+  ],
+  "scene": "K27",
+  "scene_at": [
+   4,
+   3
+  ],
+  "doors": [
+   {
+    "x": 5,
+    "y": 11,
+    "w": 3,
+    "h": 1,
+    "to": 21,
+    "to_warp": 5,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 6,
+    "model": 96,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 10,
+    "y": 5,
+    "model": 86,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "28": {
+  "name": "Geosenge Town",
+  "matrix": 121,
+  "origin": [
+   4,
+   3
+  ],
+  "w": 14,
+  "h": 13,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccc",
+   "cccc.c.....ccc",
+   "cccc.c..c...cc",
+   "c....c.ccc..cc",
+   "cccc.c.ccc..cc",
+   "cccc.c.ccc...c",
+   "c....c..c....c",
+   "c............c",
+   "c............c",
+   "c............c",
+   "ccccc...cccccc",
+   "ccccc...cccccc",
+   "cccccccccccccc"
+  ],
+  "scene": "K28",
+  "scene_at": [
+   4,
+   3
+  ],
+  "doors": [
+   {
+    "x": 5,
+    "y": 11,
+    "w": 3,
+    "h": 1,
+    "to": 21,
+    "to_warp": 6,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 10,
+    "y": 1,
+    "model": 72,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
  "45": {
   "name": "Ambrette Town",
   "matrix": 3,
@@ -11725,6 +12753,2150 @@
   "edges": {},
   "patches": {}
  },
+ "172": {
+  "name": "Shalour City",
+  "matrix": 59,
+  "origin": [
+   4,
+   0
+  ],
+  "w": 156,
+  "h": 160,
+  "outdoor": true,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc......c.cccc..c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccoo.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccoooco..................cocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccooooooooo.......ooo..oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccooooooooo.......ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccooooooooo.......ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccoooo........ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccoooo........ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccoooo........ooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccoooo.........oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccooooo........oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccooooo........oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccooooo........oooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccooooo.........ooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccooooo.........ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccoooo..........ooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccooo..............ooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccc.................ooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccc.................ooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccc.cccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc.............ccccc..ccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc......c...c..ccccc..ccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc.c......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc.c......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc.c......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc....................cc....ccc.........ccc....ccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cc....................cc....ccccccccccccccc....ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc....ccccccccccccccc....ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc....ccccccccccccccc....ccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc....cccccccccccccccc...cccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc.......................cccccc......ccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc.......................cccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc.......................cccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccc.......................cccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccc...cccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc....cccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc....cccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccc....cccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccc.c....cc.ccccccccccccc....c.cc...cc......c.ccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc........................................................cccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc..........................c................cc........ccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccc.................cccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccc........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\""
+  ],
+  "scene": "K172",
+  "scene_at": [
+   4,
+   0
+  ],
+  "doors": [
+   {
+    "x": 78,
+    "y": 135,
+    "w": 1,
+    "h": 3,
+    "to": 173,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 6,
+    "y": 111,
+    "w": 1,
+    "h": 1,
+    "to": 175,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 44,
+    "y": 134,
+    "w": 1,
+    "h": 1,
+    "to": 174,
+    "to_warp": 0,
+    "warp": 2
+   },
+   {
+    "x": 24,
+    "y": 134,
+    "w": 1,
+    "h": 1,
+    "to": 176,
+    "to_warp": 0,
+    "warp": 3
+   },
+   {
+    "x": 29,
+    "y": 134,
+    "w": 1,
+    "h": 1,
+    "to": 177,
+    "to_warp": 0,
+    "warp": 4
+   },
+   {
+    "x": 51,
+    "y": 134,
+    "w": 1,
+    "h": 1,
+    "to": 178,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 17,
+    "y": 114,
+    "w": 1,
+    "h": 1,
+    "to": 179,
+    "to_warp": 0,
+    "warp": 6
+   },
+   {
+    "x": 60,
+    "y": 118,
+    "w": 1,
+    "h": 1,
+    "to": 180,
+    "to_warp": 0,
+    "warp": 7
+   },
+   {
+    "x": 34,
+    "y": 58,
+    "w": 3,
+    "h": 1,
+    "to": 181,
+    "to_warp": 0,
+    "warp": 8
+   },
+   {
+    "x": 44,
+    "y": 154,
+    "w": 1,
+    "h": 1,
+    "to": 305,
+    "to_warp": 0,
+    "warp": 9
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 46,
+    "y": 149,
+    "model": 53,
+    "script": 6,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 12,
+    "y": 118,
+    "model": 57,
+    "script": 11,
+    "flag": 0,
+    "move": 47,
+    "dir": 0
+   },
+   {
+    "n": 2,
+    "x": 41,
+    "y": 98,
+    "model": 57,
+    "script": 21,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 3,
+    "x": 42,
+    "y": 99,
+    "model": 66,
+    "script": 2000,
+    "flag": 794,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 40,
+    "y": 105,
+    "model": 4,
+    "script": 12,
+    "flag": 654,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 43,
+    "y": 76,
+    "model": 5,
+    "script": 13,
+    "flag": 655,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 32,
+    "y": 140,
+    "model": 43,
+    "script": 20,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 24,
+    "y": 125,
+    "model": 43,
+    "script": 7,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 6,
+    "y": 113,
+    "model": 61,
+    "script": 19,
+    "flag": 798,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 80,
+    "y": 137,
+    "model": 122,
+    "script": 2000,
+    "flag": 672,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 58,
+    "y": 129,
+    "model": 112,
+    "script": 17,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 12,
+    "x": 53,
+    "y": 116,
+    "model": 90,
+    "script": 10,
+    "flag": 0,
+    "move": 47,
+    "dir": 0
+   },
+   {
+    "n": 13,
+    "x": 23,
+    "y": 138,
+    "model": 97,
+    "script": 8,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 14,
+    "x": 54,
+    "y": 138,
+    "model": 97,
+    "script": 9,
+    "flag": 0,
+    "move": 47,
+    "dir": 0
+   }
+  ],
+  "items": [
+   {
+    "n": 9,
+    "x": 46,
+    "y": 74,
+    "model": 8192,
+    "script": 7192,
+    "flag": 1498,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 43,
+    "y": 99,
+    "w": 1,
+    "h": 1,
+    "script": 10444
+   },
+   {
+    "x": 38,
+    "y": 134,
+    "w": 2,
+    "h": 1,
+    "script": 2
+   },
+   {
+    "x": 60,
+    "y": 134,
+    "w": 2,
+    "h": 1,
+    "script": 3
+   },
+   {
+    "x": 8,
+    "y": 114,
+    "w": 1,
+    "h": 1,
+    "script": 4
+   },
+   {
+    "x": 37,
+    "y": 74,
+    "w": 1,
+    "h": 1,
+    "script": 5
+   }
+  ],
+  "triggers": [
+   {
+    "x": 34,
+    "y": 128,
+    "w": 3,
+    "h": 1,
+    "script": 14,
+    "var": 16535
+   },
+   {
+    "x": 72,
+    "y": 134,
+    "w": 1,
+    "h": 5,
+    "script": 18,
+    "var": 16535
+   },
+   {
+    "x": 55,
+    "y": 129,
+    "w": 3,
+    "h": 1,
+    "script": 16,
+    "var": 16535
+   },
+   {
+    "x": 31,
+    "y": 111,
+    "w": 9,
+    "h": 1,
+    "script": 22,
+    "var": 16535
+   },
+   {
+    "x": 34,
+    "y": 59,
+    "w": 3,
+    "h": 1,
+    "script": 1,
+    "var": 16535
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "173": {
+  "name": "Shalour Gate",
+  "matrix": 125,
+  "origin": [
+   4,
+   3
+  ],
+  "w": 16,
+  "h": 10,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccc",
+   "c.ccc.........cc",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c.........c.c..c",
+   "cccccccccccccccc"
+  ],
+  "scene": "K173",
+  "scene_at": [
+   4,
+   3
+  ],
+  "doors": [
+   {
+    "x": 0,
+    "y": 4,
+    "w": 1,
+    "h": 3,
+    "to": 172,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 15,
+    "y": 4,
+    "w": 1,
+    "h": 3,
+    "to": 270,
+    "to_warp": 0,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 8,
+    "y": 7,
+    "model": 87,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 3,
+    "y": 1,
+    "model": 78,
+    "script": 3,
+    "flag": 0,
+    "move": 53,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 8,
+    "y": 2,
+    "model": 62,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "174": {
+  "name": "Shalour City",
+  "matrix": 49,
+  "origin": [
+   11,
+   12
+  ],
+  "w": 19,
+  "h": 19,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccccccccccccc.cc",
+   "ccccccccccccc.cc.cc",
+   "ccccccccccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc.c...ccccc...cccc",
+   "c.......ccc.......c",
+   "c.......c.c.....ccc",
+   "cc...............cc",
+   "cc..............ccc",
+   "cc...............cc",
+   "cc...............cc",
+   "ccccc.cc...cc.c.ccc",
+   "c.....ccccccc.....c",
+   "cc...ccccccccc...cc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K174",
+  "scene_at": [
+   11,
+   12
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 15,
+    "w": 3,
+    "h": 1,
+    "to": 172,
+    "to_warp": 2,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 13,
+    "y": 14,
+    "model": 57,
+    "script": 3,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 4,
+    "y": 11,
+    "model": 43,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 3,
+    "y": 13,
+    "model": 78,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 3,
+    "x": 1,
+    "y": 9,
+    "model": 119,
+    "script": 10840,
+    "flag": 909,
+    "move": 0,
+    "dir": 4
+   },
+   {
+    "n": 4,
+    "x": 9,
+    "y": 10,
+    "model": 59,
+    "script": 2100,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 12,
+    "y": 11,
+    "model": 161,
+    "script": 10390,
+    "flag": 772,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 7,
+    "y": 11,
+    "model": 64,
+    "script": 10400,
+    "flag": 771,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 12,
+    "y": 2,
+    "model": 60,
+    "script": 10114,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 14,
+    "y": 2,
+    "model": 60,
+    "script": 10121,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 4,
+    "y": 3,
+    "w": 3,
+    "h": 1,
+    "script": 10706
+   }
+  ],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "175": {
+  "name": "Shalour City",
+  "matrix": 60,
+  "origin": [
+   9,
+   14
+  ],
+  "w": 64,
+  "h": 64,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc....................cccccccccccccccccccccccccccc",
+   "ccccccccccccccc................................ccccccccccccccccc",
+   "cccccccccccccc..................................cccccccccccccccc",
+   "ccccccccccccc......(.......................(.....ccccccccccccccc",
+   "cccccccccccc.......(.......................(......cccccccccccccc",
+   "ccccccccccc........(.......................(.......ccccccccccccc",
+   "cccccccccc..........................................cccccccccccc",
+   "ccccccccc............................................ccccccccccc",
+   "cccccccc.............c...c..ccccccc......ccc..........cccccccccc",
+   "ccccccc...........ccccc....ccccccccc....ccccc..........ccccccccc",
+   "cccccc...........cccccc....ccccccccc....cccccc..........cccccccc",
+   "ccccc...........ccccccc....ccccccccc....ccccccc..........ccccccc",
+   "cccc...........cccccccc....ccccccccc....cccccccc..........cccccc",
+   "ccc...........cccccccc.....ccccccccc.....cccccccc..........ccccc",
+   "cc...........cccccccc.....ccccccccccc.....cccccccc..........cccc",
+   "cc..........cccccccc.....ccccccccccccc.....cccccccc..........ccc",
+   "c.......................ccccccccccccccc.......................cc",
+   "c......................ccccccccccccccccc......................cc",
+   "c.....................ccccccccccccccccccc.....................cc",
+   "c....................ccccccccccccccccccccc....................cc",
+   "c___....ccccccccccccccccccccc.....ccccccccccccccccccccc....ccccc",
+   "c.......cccccccccccccccccccc.......cccccccccccccccccccc.......cc",
+   "c.......ccccccccccccccccccc.........ccccccccccccccccccc.......cc",
+   "c.......cccccccccccccccccc...........cccccccccccccccccc.......cc",
+   "c........cccccccccccccccc.............cccccccccccccccc........cc",
+   "c........cccccccccccccccc.............cccccccccccccccc........cc",
+   "c........cccccccccccccccc.............cccccccccccccccc.........c",
+   "c.......cccccccccccccccccc...........cccccccccccccccccc........c",
+   "c.......ccccccccccccccccccc.........ccccccccccccccccccc........c",
+   "c....___cccccccccccccccccccc.......ccccccccccccccccccccccc.....c",
+   "c.......ccccccccccccccccccccc.....ccccccccccccccccccccc.......cc",
+   "c........ccccccccccccccccccccc...ccccccccccccccccccccc........cc",
+   "c....................ccccccccccccccccccccc....................cc",
+   "c.....................ccccccccccccccccccc.....................cc",
+   "c.....................ccccccccccccccccccc.....................cc",
+   "cc...........c....c...ccccccccccccccccccc...c....c...........ccc",
+   "ccc...................ccccccccccccccccccc....................ccc",
+   "cccc..................ccccccccccccccccccc....................ccc",
+   "ccccc.................ccccccccccccccccccc.................c..ccc",
+   "cccccc................ccccccccccccccccccc.................c..ccc",
+   "ccccccc...........c...ccccccccccccccccccc...c.............c..ccc",
+   "cccccccc...............ccccccccccccccccc...............c..c..ccc",
+   "ccccccccc...............ccccccccccccccc...............cc..c..ccc",
+   "cccccccccc...........................................ccc..c..ccc",
+   "ccccccccccc.............)...........................cccc..c..ccc",
+   "cccccccccccc............)..........................ccccc..c..ccc",
+   "ccccccccccccc.....................................cccccc__c__ccc",
+   "cccccccccccccc........................)..........ccccccc.....ccc",
+   "ccccccccccccccc.......................).........cccccccc.....ccc",
+   "cccccccccccccccc......................)........ccccccccc.....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K175",
+  "scene_at": [
+   9,
+   14
+  ],
+  "doors": [
+   {
+    "x": 57,
+    "y": 62,
+    "w": 3,
+    "h": 1,
+    "to": 172,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 56,
+    "y": 59,
+    "model": 61,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 31,
+    "y": 24,
+    "model": 17,
+    "script": 2,
+    "flag": 702,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 54,
+    "y": 26,
+    "model": 138,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 8,
+    "y": 26,
+    "model": 138,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 54,
+    "y": 25,
+    "model": 138,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 54,
+    "y": 27,
+    "model": 138,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 8,
+    "y": 25,
+    "model": 138,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 8,
+    "y": 27,
+    "model": 138,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 49,
+    "y": 34,
+    "model": 76,
+    "script": 3083,
+    "flag": 0,
+    "move": 50,
+    "dir": 2
+   },
+   {
+    "n": 9,
+    "x": 14,
+    "y": 20,
+    "model": 75,
+    "script": 3084,
+    "flag": 0,
+    "move": 50,
+    "dir": 3
+   },
+   {
+    "n": 10,
+    "x": 14,
+    "y": 39,
+    "model": 76,
+    "script": 3147,
+    "flag": 0,
+    "move": 51,
+    "dir": 2
+   },
+   {
+    "n": 11,
+    "x": 33,
+    "y": 44,
+    "model": 75,
+    "script": 3146,
+    "flag": 0,
+    "move": 51,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 55,
+    "y": 56,
+    "w": 1,
+    "h": 1,
+    "script": 3
+   },
+   {
+    "x": 61,
+    "y": 56,
+    "w": 1,
+    "h": 1,
+    "script": 3
+   }
+  ],
+  "triggers": [
+   {
+    "x": 36,
+    "y": 24,
+    "w": 1,
+    "h": 5,
+    "script": 7,
+    "var": 16631
+   },
+   {
+    "x": 26,
+    "y": 24,
+    "w": 1,
+    "h": 5,
+    "script": 7,
+    "var": 16631
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "176": {
+  "name": "Shalour City",
+  "matrix": 119,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 17,
+  "h": 12,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccc",
+   "c..c.ccc......ccc",
+   "c......c.......cc",
+   "c......c.......cc",
+   "c..........c...cc",
+   "c..ccc.....c....c",
+   "c.ccccc....c....c",
+   "c..ccc.....c..ccc",
+   "c..........c..ccc",
+   "c..........c..ccc",
+   "cccccccc...cccccc",
+   "ccccccccccccccccc"
+  ],
+  "scene": "K176",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 10,
+    "w": 3,
+    "h": 1,
+    "to": 172,
+    "to_warp": 3,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 3,
+    "model": 83,
+    "script": 3,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 13,
+    "y": 3,
+    "model": 43,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 8,
+    "y": 6,
+    "model": 89,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "177": {
+  "name": "Shalour City",
+  "matrix": 119,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 17,
+  "h": 12,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccc",
+   "c..c.ccc......ccc",
+   "c......c.......cc",
+   "c......c.......cc",
+   "c..........c...cc",
+   "c..ccc.....c....c",
+   "c.ccccc....c....c",
+   "c..ccc.....c..ccc",
+   "c..........c..ccc",
+   "c..........c..ccc",
+   "cccccccc...cccccc",
+   "ccccccccccccccccc"
+  ],
+  "scene": "K177",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 10,
+    "w": 3,
+    "h": 1,
+    "to": 172,
+    "to_warp": 4,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 13,
+    "y": 3,
+    "model": 42,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 1,
+    "x": 4,
+    "y": 8,
+    "model": 74,
+    "script": 3,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 13,
+    "y": 2,
+    "model": 71,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 3,
+    "x": 8,
+    "y": 5,
+    "model": 54,
+    "script": 4,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "178": {
+  "name": "Shalour City",
+  "matrix": 119,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 17,
+  "h": 12,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccc",
+   "c..c.ccc......ccc",
+   "c......c.......cc",
+   "c......c.......cc",
+   "c..........c...cc",
+   "c..ccc.....c....c",
+   "c.ccccc....c....c",
+   "c..ccc.....c..ccc",
+   "c..........c..ccc",
+   "c..........c..ccc",
+   "cccccccc...cccccc",
+   "ccccccccccccccccc"
+  ],
+  "scene": "K178",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 10,
+    "w": 3,
+    "h": 1,
+    "to": 172,
+    "to_warp": 5,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 8,
+    "y": 3,
+    "model": 95,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 3,
+    "y": 3,
+    "model": 113,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 6,
+    "y": 8,
+    "model": 97,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "179": {
+  "name": "Shalour City",
+  "matrix": 119,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 17,
+  "h": 12,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccc",
+   "c..c.ccc......ccc",
+   "c......c.......cc",
+   "c......c.......cc",
+   "c..........c...cc",
+   "c..ccc.....c....c",
+   "c.ccccc....c....c",
+   "c..ccc.....c..ccc",
+   "c..........c..ccc",
+   "c..........c..ccc",
+   "cccccccc...cccccc",
+   "ccccccccccccccccc"
+  ],
+  "scene": "K179",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 10,
+    "w": 3,
+    "h": 1,
+    "to": 172,
+    "to_warp": 6,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 7,
+    "y": 6,
+    "model": 88,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 13,
+    "y": 2,
+    "model": 74,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 13,
+    "y": 4,
+    "model": 4109,
+    "script": 3,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "180": {
+  "name": "Shalour City",
+  "matrix": 119,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 17,
+  "h": 12,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccc",
+   "c..c.ccc......ccc",
+   "c......c.......cc",
+   "c......c.......cc",
+   "c..........c...cc",
+   "c..ccc.....c....c",
+   "c.ccccc....c....c",
+   "c..ccc.....c..ccc",
+   "c..........c..ccc",
+   "c..........c..ccc",
+   "cccccccc...cccccc",
+   "ccccccccccccccccc"
+  ],
+  "scene": "K180",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 10,
+    "w": 3,
+    "h": 1,
+    "to": 172,
+    "to_warp": 7,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 8,
+    "y": 7,
+    "model": 83,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 13,
+    "y": 2,
+    "model": 58,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 2,
+    "y": 6,
+    "model": 78,
+    "script": 2,
+    "flag": 0,
+    "move": 53,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "181": {
+  "name": "Tower of Mastery",
+  "matrix": 61,
+  "origin": [
+   0,
+   0
+  ],
+  "w": 80,
+  "h": 80,
+  "outdoor": false,
+  "rows": [
+   "cccc.......ccccccccccccccccccc......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....ccccccccccccccccccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....ccccccccccccccccccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....cccccccc.......cccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....cccccc..........ccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....cccc............ccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....ccc.............ccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....cc.............cccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....cc................ccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....c..................cccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc....c.........ccccc.....ccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc.............ccccccc.....cccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc............ccccccccc...........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc...........ccccccccccc..........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc............ccccccccccc..........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc............ccccccccccc..........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc............ccccccccccc..........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc............ccccccccccc..........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.............ccccccccc...........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc..............ccccccc............cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.....c.........ccccc.........c...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.....c.......................c...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.....cc.....................cc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.....cc.....................cc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.....ccc...................ccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.....cccc.................cccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.....cccccc.............cccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc.....cccccccc.........cccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccc......ccccccccc.....cccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccc.......ccccccc.....cccccccccc...cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccc.........cccc.....ccccccc......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccc...........cc.....ccccc........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccc................cc...........cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccc........................ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccc..................cccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccc............ccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccc..........ccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccc..........ccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "ccccccccccccccc.....c....ccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "cccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\""
+  ],
+  "scene": "K181",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 18,
+    "y": 34,
+    "w": 5,
+    "h": 1,
+    "to": 172,
+    "to_warp": 8,
+    "warp": 0
+   },
+   {
+    "x": 19,
+    "y": 14,
+    "w": 1,
+    "h": 3,
+    "to": 182,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 20,
+    "y": 27,
+    "w": 1,
+    "h": 1,
+    "to": 183,
+    "to_warp": 0,
+    "warp": 2
+   },
+   {
+    "x": 21,
+    "y": 27,
+    "w": 1,
+    "h": 1,
+    "to": 183,
+    "to_warp": 1,
+    "warp": 3
+   },
+   {
+    "x": 19,
+    "y": 27,
+    "w": 1,
+    "h": 1,
+    "to": 183,
+    "to_warp": 2,
+    "warp": 4
+   },
+   {
+    "x": 19,
+    "y": 3,
+    "w": 3,
+    "h": 1,
+    "to": 184,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 20,
+    "y": 27,
+    "w": 1,
+    "h": 1,
+    "to": 185,
+    "to_warp": 0,
+    "warp": 6
+   },
+   {
+    "x": 21,
+    "y": 27,
+    "w": 1,
+    "h": 1,
+    "to": 185,
+    "to_warp": 1,
+    "warp": 7
+   },
+   {
+    "x": 19,
+    "y": 27,
+    "w": 1,
+    "h": 1,
+    "to": 185,
+    "to_warp": 2,
+    "warp": 8
+   },
+   {
+    "x": 20,
+    "y": 20,
+    "w": 1,
+    "h": 1,
+    "to": 186,
+    "to_warp": 0,
+    "warp": 9
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 11,
+    "y": 22,
+    "model": 3,
+    "script": 6,
+    "flag": 701,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 13,
+    "y": 22,
+    "model": 4,
+    "script": 7,
+    "flag": 673,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 13,
+    "y": 24,
+    "model": 5,
+    "script": 8,
+    "flag": 674,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 11,
+    "y": 20,
+    "model": 122,
+    "script": 3,
+    "flag": 700,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 20,
+    "y": 9,
+    "model": 17,
+    "script": 5,
+    "flag": 698,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 10,
+    "y": 18,
+    "model": 151,
+    "script": 4,
+    "flag": 699,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 22,
+    "y": 3,
+    "model": 113,
+    "script": 9,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 18,
+    "y": 28,
+    "w": 5,
+    "h": 1,
+    "script": 11,
+    "var": 16542
+   },
+   {
+    "x": 22,
+    "y": 4,
+    "w": 1,
+    "h": 4,
+    "script": 10,
+    "var": 16542
+   },
+   {
+    "x": 22,
+    "y": 4,
+    "w": 1,
+    "h": 4,
+    "script": 10,
+    "var": 16542
+   },
+   {
+    "x": 22,
+    "y": 4,
+    "w": 1,
+    "h": 4,
+    "script": 10,
+    "var": 16542
+   },
+   {
+    "x": 22,
+    "y": 4,
+    "w": 1,
+    "h": 4,
+    "script": 10,
+    "var": 16542
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "182": {
+  "name": "Tower of Mastery",
+  "matrix": 62,
+  "origin": [
+   19,
+   1
+  ],
+  "w": 16,
+  "h": 29,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccc",
+   "c.....cccccccccc",
+   "c.......cccccccc",
+   "c.........cccccc",
+   "c..........ccccc",
+   "c...........cccc",
+   "c............ccc",
+   "c............ccc",
+   "c.............cc",
+   "c.............cc",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c..............c",
+   "c.............cc",
+   "c.............cc",
+   "c............ccc",
+   "c............ccc",
+   "c...........cccc",
+   "c..........ccccc",
+   "c.........cccccc",
+   "c.......cccccccc",
+   "c.....cccccccccc",
+   "cccccccccccccccc"
+  ],
+  "scene": "K182",
+  "scene_at": [
+   19,
+   1
+  ],
+  "doors": [
+   {
+    "x": 0,
+    "y": 13,
+    "w": 1,
+    "h": 3,
+    "to": 181,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 11,
+    "y": 13,
+    "model": 4105,
+    "script": 2,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 1,
+    "x": 11,
+    "y": 15,
+    "model": 4105,
+    "script": 3,
+    "flag": 949,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 12,
+    "y": 14,
+    "model": 17,
+    "script": 1,
+    "flag": 660,
+    "move": 0,
+    "dir": 3
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "183": {
+  "name": "Tower of Mastery",
+  "matrix": 171,
+  "origin": [
+   3,
+   5
+  ],
+  "w": 13,
+  "h": 14,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccc",
+   "cccc..ccccccc",
+   "cccc..ccccccc",
+   "c...........c",
+   "c...........c",
+   "c..c........c",
+   "c.ccc.......c",
+   "c.ccc.......c",
+   "c.ccc.......c",
+   "c..c........c",
+   "c...........c",
+   "c...........c",
+   "ccccc...ccccc",
+   "ccccccccccccc"
+  ],
+  "scene": "K183",
+  "scene_at": [
+   3,
+   5
+  ],
+  "doors": [
+   {
+    "x": 6,
+    "y": 12,
+    "w": 1,
+    "h": 1,
+    "to": 181,
+    "to_warp": 2,
+    "warp": 0
+   },
+   {
+    "x": 5,
+    "y": 12,
+    "w": 1,
+    "h": 1,
+    "to": 181,
+    "to_warp": 3,
+    "warp": 1
+   },
+   {
+    "x": 7,
+    "y": 12,
+    "w": 1,
+    "h": 1,
+    "to": 181,
+    "to_warp": 4,
+    "warp": 2
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 8,
+    "y": 7,
+    "model": 84,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 5,
+    "y": 4,
+    "model": 75,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "184": {
+  "name": "Tower of Mastery",
+  "matrix": 171,
+  "origin": [
+   3,
+   5
+  ],
+  "w": 13,
+  "h": 14,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccc",
+   "cccc..ccccccc",
+   "cccc..ccccccc",
+   "c...........c",
+   "c...........c",
+   "c..c........c",
+   "c.ccc.......c",
+   "c.ccc.......c",
+   "c.ccc.......c",
+   "c..c........c",
+   "c...........c",
+   "c...........c",
+   "ccccc...ccccc",
+   "ccccccccccccc"
+  ],
+  "scene": "K184",
+  "scene_at": [
+   3,
+   5
+  ],
+  "doors": [
+   {
+    "x": 5,
+    "y": 12,
+    "w": 3,
+    "h": 1,
+    "to": 181,
+    "to_warp": 5,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 8,
+    "y": 5,
+    "model": 57,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 8,
+    "y": 8,
+    "model": 46,
+    "script": 3,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 5,
+    "y": 5,
+    "model": 4105,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "185": {
+  "name": "Tower of Mastery",
+  "matrix": 171,
+  "origin": [
+   3,
+   5
+  ],
+  "w": 13,
+  "h": 14,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccc",
+   "cccc..ccccccc",
+   "cccc..ccccccc",
+   "c...........c",
+   "c...........c",
+   "c..c........c",
+   "c.ccc.......c",
+   "c.ccc.......c",
+   "c.ccc.......c",
+   "c..c........c",
+   "c...........c",
+   "c...........c",
+   "ccccc...ccccc",
+   "ccccccccccccc"
+  ],
+  "scene": "K185",
+  "scene_at": [
+   3,
+   5
+  ],
+  "doors": [
+   {
+    "x": 6,
+    "y": 12,
+    "w": 1,
+    "h": 1,
+    "to": 181,
+    "to_warp": 6,
+    "warp": 0
+   },
+   {
+    "x": 5,
+    "y": 12,
+    "w": 1,
+    "h": 1,
+    "to": 181,
+    "to_warp": 7,
+    "warp": 1
+   },
+   {
+    "x": 7,
+    "y": 12,
+    "w": 1,
+    "h": 1,
+    "to": 181,
+    "to_warp": 8,
+    "warp": 2
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 7,
+    "y": 7,
+    "model": 90,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 5,
+    "y": 4,
+    "model": 56,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "186": {
+  "name": "Tower of Mastery",
+  "matrix": 171,
+  "origin": [
+   3,
+   5
+  ],
+  "w": 13,
+  "h": 14,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccc",
+   "cccc..ccccccc",
+   "cccc..ccccccc",
+   "c...........c",
+   "c...........c",
+   "c..c........c",
+   "c.ccc.......c",
+   "c.ccc.......c",
+   "c.ccc.......c",
+   "c..c........c",
+   "c...........c",
+   "c...........c",
+   "ccccc...ccccc",
+   "ccccccccccccc"
+  ],
+  "scene": "K186",
+  "scene_at": [
+   3,
+   5
+  ],
+  "doors": [
+   {
+    "x": 5,
+    "y": 12,
+    "w": 3,
+    "h": 1,
+    "to": 181,
+    "to_warp": 9,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 1,
+    "y": 11,
+    "model": 4,
+    "script": 2000,
+    "flag": 946,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 2,
+    "y": 11,
+    "model": 5,
+    "script": 2000,
+    "flag": 947,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 5,
+    "y": 6,
+    "model": 17,
+    "script": 2000,
+    "flag": 873,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 3,
+    "x": 7,
+    "y": 6,
+    "model": 151,
+    "script": 2000,
+    "flag": 697,
+    "move": 0,
+    "dir": 2
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
  "258": {
   "name": "Route 1",
   "matrix": 0,
@@ -19960,6 +23132,944 @@
   "edges": {},
   "patches": {}
  },
+ "268": {
+  "name": "Route 10",
+  "matrix": 3,
+  "origin": [
+   462,
+   458
+  ],
+  "w": 52,
+  "h": 102,
+  "outdoor": true,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc....cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc....cccccccccccccccccccccccccccccccccccc",
+   "cccc\"\"\"\"\"\"\"...........cccccccccccccccccccccccccccccc",
+   "ccccccc\"\"\"ccc...ccc..ccccccccccccccccccccccccccccccc",
+   "cccc\"\"\"\"\"\"\"...........cccccccccccccccccccccccccccccc",
+   "cccc\"\"\"\"\"\"\"\"..........cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"...........cccccccccccccccccccccccccccccc",
+   "cc\"\"ccc\"\"\"ccc...ccc...cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\".........cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\".....\"\"\".......ccccccccccccccccccccccccccccccc",
+   "cc\"\"\".......\"\"......\"\"cccccccccccccccccccccccccccccc",
+   "cc\"\"ccc...ccc\"\"\"ccc\"\"\"cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"ccc...ccc\"\"\"ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\"..............\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\"c...............\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\".c..............\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"ccc\"\"\"ccc\"\"\"ccc...ccc\"\"ccccccccccccccccccccccccc",
+   "ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"....\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "ccc\"\"\"\"..\"c\"\"\"\"\"\"\"....\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"ccc.\"\"ccc\"\"\"ccc...ccc\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\"\".\"cc\"\"\"\"\"\"\"\"...\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc\"\"\"\".c....\"\"\"\"\"\"...\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"..c...\"\"\"\"\".....\"\"ccccccccccccccccccccccccccc",
+   "cc\"\"ccc...ccc\"\"\"ccc...cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\".....\"\"\"\".......\"cccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\".....\"\"\"\"\"......\"cccccccccccccccccccccccccccc",
+   "cc\"\"\"\"c.....\"\"\"\"\"\"......cccccccccccccccccccccccccccc",
+   "cc\"\"ccc\"..ccc\"\".ccc...cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"...............\"\"ccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"..............\"\"\"ccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"............\"\"\"\"ccccccccccccccccccccccccccc",
+   "cc\"\"ccc\"\"\"ccc...ccc.\"\"cccccccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc\"\"ccc\"\"\"ccc\"..ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"\"\"\"\"\"\"....\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccccccccccccccc",
+   "cc.\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\".ccccccccccccccccccccccccc",
+   "cc.\"ccc\"..ccc...ccc\"\"\"ccc\".ccccccccccccccccccccccccc",
+   "cc.\"\"\"\"..............\"\"\"\"\".ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\"...............\"\"...ccccccccccccccccccccccccc",
+   "cc\"\"\"\"\".............\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc.\"ccc...ccc...ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "cc........\"\"\"...\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cc..ccc...ccc\"\"\"ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "ccc.......\"\"\"\"\"\"\"\"c\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc.......\"\"\"\"\"\"\"\"\"cc\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "ccc.ccc...ccc\"\"\"ccc\"\"cccc\"\"ccccccccccccccccccccccccc",
+   "ccc.ccc...ccc\"\"\"ccc\"\"\"ccc\"\"ccccccccccccccccccccccccc",
+   "ccc.......................\"ccccccccccccccccccccccccc",
+   "ccc........................ccccccccccccccccccccccccc",
+   "ccc........................ccccccccccccccccccccccccc",
+   "ccc.ccc...ccc...ccc...ccc..ccccccccccccccccccccccccc",
+   "ccc.ccc...ccc...cccc..ccc..ccccccccccccccccccccccccc",
+   "ccc.................c......ccccccccccccccccccccccccc",
+   "ccc.................c......ccccccccc..c...........cc",
+   "ccc..................c.....cccccccc...............cc",
+   "cc..ccc...ccc...ccc...ccc\".ccccc\"\"...c.....ccccccccc",
+   "cc..ccc...ccc...ccc...ccc\"\"ccccc\"c......c...cccccccc",
+   "cc\"...................\"\"\"\"\"ccccc\"\"........c.cccccccc",
+   "cc\"\"..................\"\"\"\".ccccc\"\"c...c....ccccccccc",
+   "cc\"\"\"\"................\"\"\"\".ccccccc\".........cccccccc",
+   "cccccccccccc.....ccccccccccccccccc\"cc\"\"\"\"...cccccccc",
+   "ccccccccccccc...cccccccccccccccccc\"\"\"\"\"\"\"\"..cccccccc",
+   "ccccccccccccc...cccccccccccccccccc\"\"\"\"\"\"\"\"..cccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccc\"\"..cccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccc\"\"..cccccccc",
+   "ccccccccccccc........\"\"\"\"\"\"\"....cccccccccc..cccccccc",
+   "ccccccccccccc.......\"\"\"\"\"\"\"\"\"...cccccccccc..cccccccc",
+   "ccccccccccccc....cc.\"\"\"\"\"\"\"\"\".....\"\"\"\"............cc",
+   "ccccccccccccc.....................\"\"\"\"............cc",
+   "ccccccccccccc......................\"\"\"\"...cccccc..cc",
+   "ccccccccccccc.......................\"\"\"...cccccc..cc",
+   "ccccccccccccc........................\"\"\"\"\"cccccc..cc",
+   "ccccccccccccc.........................\"\"\"\"cccccc..cc",
+   "ccccccccccccccc........................\"\"\".ccccccccc",
+   "ccccccccccccccc.........................\"\".ccccccccc",
+   "ccccccccccccccccccccccccccccccccc..........ccccccccc",
+   "ccccccccccccccccccccccccccccccccc.............cccccc",
+   "ccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccc.........c.cccccc",
+   "ccccccccccccccccccccccccccccccccccc.c.c.......cccccc",
+   "ccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccc..c........cccccc",
+   "ccccccccccccccccccccccccccccccccccc.c.........cccccc",
+   "ccccccccccccccccccccccccccccccccccc.........c.cccccc",
+   "cccccccccccccccccccccccccccccccccccccc........cccccc",
+   "ccccccccccccccccccccccccccccccccccccc.........cccccc",
+   "cccccccccccccccccccccccccccccccccccccc.......ccccccc",
+   "cccccccccccccccccccccccccccccccccccccc........cccccc",
+   "cccccccccccccccccccccccccccccccccccccc.......ccccccc"
+  ],
+  "scene": "K268",
+  "scene_at": [
+   22,
+   18
+  ],
+  "doors": [
+   {
+    "x": 12,
+    "y": 1,
+    "w": 4,
+    "h": 1,
+    "to": 21,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 14,
+    "y": 64,
+    "model": 53,
+    "script": 3,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 20,
+    "y": 31,
+    "model": 41,
+    "script": 4,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 11,
+    "y": 40,
+    "model": 26,
+    "script": 2000,
+    "flag": 678,
+    "move": 2,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 35,
+    "y": 65,
+    "model": 8201,
+    "script": 10004,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 42,
+    "y": 76,
+    "model": 8201,
+    "script": 10004,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 49,
+    "y": 64,
+    "model": 8193,
+    "script": 7045,
+    "flag": 1351,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 44,
+    "y": 87,
+    "model": 8240,
+    "script": 10549,
+    "flag": 757,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 8,
+    "y": 29,
+    "model": 88,
+    "script": 3113,
+    "flag": 0,
+    "move": 43,
+    "dir": 3
+   },
+   {
+    "n": 11,
+    "x": 32,
+    "y": 81,
+    "model": 88,
+    "script": 3484,
+    "flag": 0,
+    "move": 3,
+    "dir": 1
+   },
+   {
+    "n": 12,
+    "x": 9,
+    "y": 13,
+    "model": 27,
+    "script": 3112,
+    "flag": 867,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 13,
+    "x": 18,
+    "y": 22,
+    "model": 27,
+    "script": 3129,
+    "flag": 867,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 14,
+    "x": 15,
+    "y": 81,
+    "model": 85,
+    "script": 3081,
+    "flag": 0,
+    "move": 37,
+    "dir": 1
+   },
+   {
+    "n": 15,
+    "x": 17,
+    "y": 10,
+    "model": 85,
+    "script": 3082,
+    "flag": 0,
+    "move": 7,
+    "dir": 2
+   },
+   {
+    "n": 16,
+    "x": 7,
+    "y": 19,
+    "model": 47,
+    "script": 5,
+    "flag": 0,
+    "move": 2,
+    "dir": 1
+   }
+  ],
+  "items": [
+   {
+    "n": 6,
+    "x": 26,
+    "y": 70,
+    "model": 8192,
+    "script": 7046,
+    "flag": 1352,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 2,
+    "y": 44,
+    "model": 8192,
+    "script": 7047,
+    "flag": 1353,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 8,
+    "y": 24,
+    "model": 8192,
+    "script": 7048,
+    "flag": 1354,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 43,
+    "y": 84,
+    "w": 3,
+    "h": 3,
+    "script": 10534
+   },
+   {
+    "x": 38,
+    "y": 92,
+    "w": 1,
+    "h": 1,
+    "script": 6
+   },
+   {
+    "x": 17,
+    "y": 78,
+    "w": 2,
+    "h": 1,
+    "script": 7
+   }
+  ],
+  "triggers": [
+   {
+    "x": 13,
+    "y": 44,
+    "w": 3,
+    "h": 1,
+    "script": 1,
+    "var": 16544
+   }
+  ],
+  "edges": {
+   "157": [
+    [
+     40,
+     101
+    ],
+    [
+     41,
+     101
+    ],
+    [
+     42,
+     101
+    ]
+   ]
+  },
+  "patches": {
+   "yellow": [
+    [
+     32,
+     66
+    ],
+    [
+     33,
+     66
+    ],
+    [
+     32,
+     67
+    ],
+    [
+     32,
+     68
+    ],
+    [
+     33,
+     68
+    ],
+    [
+     32,
+     69
+    ],
+    [
+     33,
+     69
+    ],
+    [
+     34,
+     70
+    ],
+    [
+     34,
+     71
+    ],
+    [
+     37,
+     71
+    ],
+    [
+     38,
+     71
+    ],
+    [
+     39,
+     71
+    ],
+    [
+     40,
+     71
+    ],
+    [
+     34,
+     72
+    ],
+    [
+     35,
+     72
+    ],
+    [
+     36,
+     72
+    ],
+    [
+     37,
+     72
+    ],
+    [
+     38,
+     72
+    ],
+    [
+     39,
+     72
+    ],
+    [
+     40,
+     72
+    ],
+    [
+     41,
+     72
+    ],
+    [
+     34,
+     73
+    ],
+    [
+     35,
+     73
+    ],
+    [
+     36,
+     73
+    ],
+    [
+     37,
+     73
+    ],
+    [
+     38,
+     73
+    ],
+    [
+     39,
+     73
+    ],
+    [
+     40,
+     73
+    ],
+    [
+     41,
+     73
+    ],
+    [
+     40,
+     74
+    ],
+    [
+     41,
+     74
+    ],
+    [
+     40,
+     75
+    ],
+    [
+     41,
+     75
+    ],
+    [
+     21,
+     76
+    ],
+    [
+     22,
+     76
+    ],
+    [
+     23,
+     76
+    ],
+    [
+     24,
+     76
+    ],
+    [
+     25,
+     76
+    ],
+    [
+     26,
+     76
+    ],
+    [
+     27,
+     76
+    ],
+    [
+     20,
+     77
+    ],
+    [
+     21,
+     77
+    ],
+    [
+     22,
+     77
+    ],
+    [
+     23,
+     77
+    ],
+    [
+     24,
+     77
+    ],
+    [
+     25,
+     77
+    ],
+    [
+     26,
+     77
+    ],
+    [
+     27,
+     77
+    ],
+    [
+     28,
+     77
+    ],
+    [
+     20,
+     78
+    ],
+    [
+     21,
+     78
+    ],
+    [
+     22,
+     78
+    ],
+    [
+     23,
+     78
+    ],
+    [
+     24,
+     78
+    ],
+    [
+     25,
+     78
+    ],
+    [
+     26,
+     78
+    ],
+    [
+     27,
+     78
+    ],
+    [
+     28,
+     78
+    ],
+    [
+     34,
+     78
+    ],
+    [
+     35,
+     78
+    ],
+    [
+     36,
+     78
+    ],
+    [
+     37,
+     78
+    ],
+    [
+     34,
+     79
+    ],
+    [
+     35,
+     79
+    ],
+    [
+     36,
+     79
+    ],
+    [
+     37,
+     79
+    ],
+    [
+     35,
+     80
+    ],
+    [
+     36,
+     80
+    ],
+    [
+     37,
+     80
+    ],
+    [
+     38,
+     80
+    ],
+    [
+     36,
+     81
+    ],
+    [
+     37,
+     81
+    ],
+    [
+     38,
+     81
+    ],
+    [
+     37,
+     82
+    ],
+    [
+     38,
+     82
+    ],
+    [
+     39,
+     82
+    ],
+    [
+     40,
+     82
+    ],
+    [
+     41,
+     82
+    ],
+    [
+     38,
+     83
+    ],
+    [
+     39,
+     83
+    ],
+    [
+     40,
+     83
+    ],
+    [
+     41,
+     83
+    ],
+    [
+     39,
+     84
+    ],
+    [
+     40,
+     84
+    ],
+    [
+     41,
+     84
+    ],
+    [
+     40,
+     85
+    ],
+    [
+     41,
+     85
+    ]
+   ]
+  }
+ },
+ "269": {
+  "name": "Route 11",
+  "matrix": 30,
+  "origin": [
+   39,
+   46
+  ],
+  "w": 60,
+  "h": 30,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc........c",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc........c",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc........c",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.......(....ccccccccccc.......\"\"ccccccccccccccccccccccc",
+   "ccccc.c.....(....c.\"\"\"ccccc......\"\"\"\"ccccccccccccccccccccccc",
+   "c...........(....c.\"\"\"..c........\"\"\".ccccccccccccccccccccccc",
+   "c...........(....cc\"\"...cc.....c.\"\"\".ccccccccccccccccccccccc",
+   "c...........ccccccc\".\"\"\"cc.......\"\"\"\"ccccccccccccccccccccccc",
+   "c............cccccc\".\"\"\"\"c......\"\"\"\"\"ccccccccccccccccccccccc",
+   "c............cccccc\"\".\"\"\"c......\"\"\"\".ccccccccccccccccccccccc",
+   "ccccc........cccccc\"\"\".\"\"c......\"\"\"\".ccccccccccccccc...ccccc",
+   "ccccc.........ccccc\"\"\".\"\"c......\"\"\".cccccccccccccccc...ccccc",
+   "ccccc.........ccccc\"\"\"...ccc...cc\"\"\"cccccccccccccccc...ccccc",
+   "ccccc............ccccccc........c\"\"\"cccccccccccccccc....cccc",
+   "ccccc............cc.\"\"\"ccccc....c\"\"\"ccccccccccccccc.....cccc",
+   "ccccc...............\"\"\"\"\".c.....c\"\".....................cccc",
+   "ccccc...............\"\"\"\"\"\"c.....c\"....................cccccc",
+   "ccccc...............\"\"\"\"\"\"c.....c.....................cccccc",
+   "ccccc............c.\"\"\"..\"\"c.....c.cccccccccccccccccccccccccc",
+   "cccccccccccccccccc.\"\"\"..\"\"c.....c.cccccccccccccccccccccccccc",
+   "cccccccccccccccccc.\"\"...........cccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.\"\"...........cccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.\"\"..........ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K269",
+  "scene_at": [
+   39,
+   6
+  ],
+  "doors": [
+   {
+    "x": 29,
+    "y": 7,
+    "w": 1,
+    "h": 1,
+    "to": 305,
+    "to_warp": 3,
+    "warp": 0
+   },
+   {
+    "x": 0,
+    "y": 11,
+    "w": 1,
+    "h": 3,
+    "to": 21,
+    "to_warp": 2,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 31,
+    "y": 10,
+    "model": 53,
+    "script": 2,
+    "flag": 0,
+    "move": 2,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 6,
+    "y": 17,
+    "model": 112,
+    "script": 1,
+    "flag": 0,
+    "move": 2,
+    "dir": 3
+   },
+   {
+    "n": 2,
+    "x": 24,
+    "y": 18,
+    "model": 8203,
+    "script": 10002,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 14,
+    "y": 9,
+    "model": 8193,
+    "script": 7049,
+    "flag": 1355,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 15,
+    "y": 18,
+    "model": 8210,
+    "script": 10550,
+    "flag": 758,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 53,
+    "y": 2,
+    "model": 109,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 22,
+    "y": 23,
+    "model": 74,
+    "script": 3116,
+    "flag": 0,
+    "move": 37,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 12,
+    "y": 19,
+    "model": 88,
+    "script": 3115,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 27,
+    "y": 13,
+    "model": 113,
+    "script": 3114,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 10,
+    "x": 27,
+    "y": 14,
+    "model": 88,
+    "script": 5114,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   }
+  ],
+  "items": [
+   {
+    "n": 4,
+    "x": 33,
+    "y": 24,
+    "model": 8192,
+    "script": 7050,
+    "flag": 1356,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 14,
+    "y": 15,
+    "w": 3,
+    "h": 3,
+    "script": 10535
+   },
+   {
+    "x": 22,
+    "y": 9,
+    "w": 2,
+    "h": 1,
+    "script": 6
+   },
+   {
+    "x": 6,
+    "y": 9,
+    "w": 1,
+    "h": 1,
+    "script": 3
+   },
+   {
+    "x": 27,
+    "y": 8,
+    "w": 1,
+    "h": 1,
+    "script": 4
+   }
+  ],
+  "triggers": [
+   {
+    "x": 28,
+    "y": 18,
+    "w": 3,
+    "h": 1,
+    "script": 5,
+    "var": 16616
+   },
+   {
+    "x": 53,
+    "y": 15,
+    "w": 1,
+    "h": 1,
+    "script": 10354,
+    "var": 16395
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
  "285": {
   "name": "Route 22",
   "matrix": 1,
@@ -24216,6 +28326,1109 @@
     "var": 16520
    }
   ],
+  "edges": {},
+  "patches": {}
+ },
+ "305": {
+  "name": "Reflection Cave",
+  "matrix": 73,
+  "origin": [
+   6,
+   7
+  ],
+  "w": 52,
+  "h": 62,
+  "outdoor": false,
+  "rows": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......cccccccccccccccccccccccccccccccc",
+   "cccccccccccc........cccccccccccccccccccccccccccccccc",
+   "cccccccccccc........cccccccccccccccccccccccccccccccc",
+   "cccccccccccc........cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccc........cccccc................cccccccccccccccccc",
+   "ccc.........cccccc....cccccccccccccccccccccccccccccc",
+   "ccc....................ccccccccccccccccccccccccccccc",
+   "ccc....................ccccccccccccccccccccccccccccc",
+   "ccc....................ccccccccccccc............cccc",
+   "ccc...cccccc...........cccccccc.cccc.............ccc",
+   "ccc...ccccccccccccc....cccccccc.cccc.............ccc",
+   "ccc...ccccccccccccc....cccccccc.cccc...cccc......ccc",
+   "ccc...ccccccccccccc...............(....cccc......ccc",
+   "ccc...ccccccccccccc...............(....cccc......ccc",
+   "ccc...ccccccccccccc...............(....cccc......ccc",
+   "ccc...ccccccccccccc...............(....cccc........c",
+   "ccc...ccccccccccccc....cccccccccccccccccccc..ccccccc",
+   "ccc...ccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "cc.....cccccccccccc....ccccccccccccccccccc...ccccccc",
+   "c.......ccccccccccc....ccccccccccccccccccc...ccccccc",
+   "c.......ccccccccccc....ccccccccccccccccccc...ccccccc",
+   "c.......ccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccc.....ccccccccc.....ccc....ccccccc",
+   "ccccccccccccccccccc......cccccccc............ccccccc",
+   "ccccccccccccccccccc.......ccccccc............ccccccc",
+   "ccccccccccccccccccc...........ccc..........ccccccccc",
+   "ccccccccccccccccccc........................ccccccccc",
+   "ccccccccccccccccccc...cccccc.......ccc....cccccccccc",
+   "ccccccccccccccccccc...cc...ccccccccccc....cccccccccc",
+   "ccccccccccccccccccc...c..............c....cccccccccc",
+   "ccccccccccccccccccc...ccc.cccc......cccccccccccccccc",
+   "ccccccccccccccccccc.......c..cccccc.cccccccccccccccc",
+   "ccccccccccccccccccc.......c.........cccccccccccccccc",
+   "ccccccccccccccccccc.......c.........cccccccccccccccc",
+   "ccccccccccccccccccccccccc.cc........cccccccccccccccc",
+   "ccccccccccccccccccccccccc..cccccccc.cccccccccccccccc",
+   "ccccccccccccccccccccccccc.........cccccccccccccccccc",
+   "ccccccccccccccccccccccccc.........cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K305",
+  "scene_at": [
+   6,
+   7
+  ],
+  "doors": [
+   {
+    "x": 44,
+    "y": 23,
+    "w": 1,
+    "h": 1,
+    "to": 172,
+    "to_warp": 9,
+    "warp": 0
+   },
+   {
+    "x": 42,
+    "y": 51,
+    "w": 1,
+    "h": 1,
+    "to": 306,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 49,
+    "y": 25,
+    "w": 1,
+    "h": 1,
+    "to": 306,
+    "to_warp": 1,
+    "warp": 2
+   },
+   {
+    "x": 4,
+    "y": 38,
+    "w": 1,
+    "h": 1,
+    "to": 269,
+    "to_warp": 0,
+    "warp": 3
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 36,
+    "y": 27,
+    "model": 96,
+    "script": 6,
+    "flag": 0,
+    "move": 47,
+    "dir": 0
+   },
+   {
+    "n": 6,
+    "x": 45,
+    "y": 30,
+    "model": 8201,
+    "script": 10004,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 27,
+    "y": 29,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 21,
+    "y": 32,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 20,
+    "y": 39,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 32,
+    "y": 53,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 43,
+    "y": 34,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 12,
+    "x": 43,
+    "y": 39,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 13,
+    "x": 9,
+    "y": 20,
+    "model": 53,
+    "script": 3144,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 14,
+    "x": 20,
+    "y": 46,
+    "model": 74,
+    "script": 3162,
+    "flag": 0,
+    "move": 43,
+    "dir": 3
+   },
+   {
+    "n": 15,
+    "x": 46,
+    "y": 27,
+    "model": 112,
+    "script": 3145,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 16,
+    "x": 35,
+    "y": 45,
+    "model": 79,
+    "script": 3153,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   }
+  ],
+  "items": [
+   {
+    "n": 1,
+    "x": 33,
+    "y": 20,
+    "model": 8192,
+    "script": 7052,
+    "flag": 1358,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 2,
+    "x": 33,
+    "y": 19,
+    "model": 8192,
+    "script": 2000,
+    "flag": 1358,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 3,
+    "x": 13,
+    "y": 4,
+    "model": 8192,
+    "script": 7051,
+    "flag": 1357,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 5,
+    "x": 28,
+    "y": 54,
+    "model": 8192,
+    "script": 7053,
+    "flag": 1359,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 27,
+    "y": 18,
+    "w": 4,
+    "h": 1,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 27,
+    "y": 16,
+    "w": 4,
+    "h": 1,
+    "script": 2,
+    "var": 0
+   },
+   {
+    "x": 3,
+    "y": 33,
+    "w": 3,
+    "h": 1,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 16,
+    "y": 22,
+    "w": 1,
+    "h": 4,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 18,
+    "y": 19,
+    "w": 2,
+    "h": 1,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 22,
+    "y": 20,
+    "w": 1,
+    "h": 1,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 24,
+    "y": 46,
+    "w": 1,
+    "h": 4,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 40,
+    "y": 46,
+    "w": 1,
+    "h": 8,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 3,
+    "y": 32,
+    "w": 3,
+    "h": 1,
+    "script": 1,
+    "var": 0
+   },
+   {
+    "x": 15,
+    "y": 22,
+    "w": 1,
+    "h": 4,
+    "script": 1,
+    "var": 0
+   },
+   {
+    "x": 18,
+    "y": 17,
+    "w": 2,
+    "h": 1,
+    "script": 2,
+    "var": 0
+   },
+   {
+    "x": 23,
+    "y": 20,
+    "w": 1,
+    "h": 1,
+    "script": 3,
+    "var": 0
+   },
+   {
+    "x": 25,
+    "y": 47,
+    "w": 1,
+    "h": 3,
+    "script": 4,
+    "var": 0
+   },
+   {
+    "x": 39,
+    "y": 46,
+    "w": 1,
+    "h": 8,
+    "script": 4,
+    "var": 0
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "306": {
+  "name": "Reflection Cave",
+  "matrix": 162,
+  "origin": [
+   9,
+   10
+  ],
+  "w": 51,
+  "h": 56,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.........ccc..................cc",
+   "cccccccccccc...cc.c.........................ccccccc",
+   "cccccccccc................................ccccccccc",
+   "cccccccccc................................ccccccccc",
+   "cccccccccc................................ccccccccc",
+   "ccccccccccccccccccc.....ccccccccccccccc...ccccccccc",
+   "cccccccccccc............ccccccccccccccc...ccccccccc",
+   "cccccccccccc............ccccccccccccccc...ccccccccc",
+   "cccccccccccc............ccccccccccccccc...ccccccccc",
+   "ccccccccccccccccc.......ccccccccccc...............c",
+   "cccccccccc...........ccccccccccccccc..............c",
+   "ccccccc..............cccccccccccccc.............ccc",
+   "ccccccc..............ccccccccccccccccccc........ccc",
+   "ccccccc..............cccccccccccccccccccccccc...ccc",
+   "ccccccccc............cccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccc....cccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccccc..cccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccccc..ccccccccccccccccccccccc....ccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc....ccc",
+   "ccccccccccccccccccc..cc.........cccccccccccc....ccc",
+   "ccccccccccccccccccc..ccccccc..c.cccccccccccc....ccc",
+   "ccccccccccccccccccc..ccccccc..c.cccccccccccc....ccc",
+   "cccc...cccccccccccc..cc.......c.cccccccccccc....ccc",
+   "ccc.....cccccccc.....cc.......c.cccccccccccc....ccc",
+   "c....................cccccccc.c.cccccccccccc....ccc",
+   "c....................cccccccccc.cccccccccccc....ccc",
+   "c...............................cccccccccccc....ccc",
+   "ccccc...ccccccc.................cccccccccccc....ccc",
+   "cccc....ccccccc.................ccccccccccccc...ccc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc...ccc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc...ccccccccccccccccccccccc....cc",
+   "ccccccccccccccccccc................c.c...cccc....cc",
+   "ccccccccccccccccccc.......cccccc...c.c...........cc",
+   "ccccccccccccccccccc.......c..........c...........cc",
+   "ccccccccccccccccccccccccccc..ccccccccc..........ccc",
+   "ccccccccccccccccccccccccccc.............ccccccccccc",
+   "ccccccccccccccccccccccccccc.............ccccccccccc",
+   "cccccccccccccccccccccccccccccc..........ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K306",
+  "scene_at": [
+   9,
+   10
+  ],
+  "doors": [
+   {
+    "x": 0,
+    "y": 31,
+    "w": 1,
+    "h": 1,
+    "to": 305,
+    "to_warp": 1,
+    "warp": 0
+   },
+   {
+    "x": 9,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "to": 305,
+    "to_warp": 2,
+    "warp": 1
+   },
+   {
+    "x": 6,
+    "y": 13,
+    "w": 1,
+    "h": 1,
+    "to": 307,
+    "to_warp": 0,
+    "warp": 2
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 5,
+    "y": 29,
+    "model": 87,
+    "script": 3,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 20,
+    "y": 49,
+    "model": 4,
+    "script": 2,
+    "flag": 855,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 8,
+    "x": 18,
+    "y": 31,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 20,
+    "y": 40,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 10,
+    "x": 46,
+    "y": 31,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 44,
+    "y": 13,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 12,
+    "x": 36,
+    "y": 11,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 13,
+    "x": 19,
+    "y": 10,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 14,
+    "x": 10,
+    "y": 13,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 15,
+    "x": 23,
+    "y": 6,
+    "model": 90,
+    "script": 3027,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 16,
+    "x": 48,
+    "y": 43,
+    "model": 88,
+    "script": 3143,
+    "flag": 0,
+    "move": 0,
+    "dir": 3
+   },
+   {
+    "n": 17,
+    "x": 32,
+    "y": 52,
+    "model": 113,
+    "script": 3163,
+    "flag": 0,
+    "move": 32,
+    "dir": 3
+   },
+   {
+    "n": 18,
+    "x": 45,
+    "y": 10,
+    "model": 51,
+    "script": 3141,
+    "flag": 0,
+    "move": 37,
+    "dir": 1
+   },
+   {
+    "n": 19,
+    "x": 21,
+    "y": 35,
+    "model": 52,
+    "script": 3142,
+    "flag": 0,
+    "move": 5,
+    "dir": 0
+   },
+   {
+    "n": 20,
+    "x": 38,
+    "y": 1,
+    "model": 51,
+    "script": 3140,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 21,
+    "x": 37,
+    "y": 1,
+    "model": 52,
+    "script": 5140,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   }
+  ],
+  "items": [
+   {
+    "n": 2,
+    "x": 48,
+    "y": 1,
+    "model": 8192,
+    "script": 7055,
+    "flag": 1361,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 3,
+    "x": 48,
+    "y": 0,
+    "model": 8192,
+    "script": 2000,
+    "flag": 1361,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 23,
+    "y": 29,
+    "model": 8192,
+    "script": 7054,
+    "flag": 1360,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 5,
+    "x": 36,
+    "y": 48,
+    "model": 8192,
+    "script": 7056,
+    "flag": 1362,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 6,
+    "x": 36,
+    "y": 47,
+    "model": 8192,
+    "script": 2000,
+    "flag": 1362,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 13,
+    "y": 2,
+    "model": 8192,
+    "script": 7057,
+    "flag": 1363,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 19,
+    "y": 45,
+    "w": 3,
+    "h": 1,
+    "script": 1,
+    "var": 16606
+   },
+   {
+    "x": 31,
+    "y": 32,
+    "w": 1,
+    "h": 1,
+    "script": 9,
+    "var": 0
+   },
+   {
+    "x": 25,
+    "y": 48,
+    "w": 1,
+    "h": 3,
+    "script": 9,
+    "var": 0
+   },
+   {
+    "x": 41,
+    "y": 49,
+    "w": 1,
+    "h": 3,
+    "script": 9,
+    "var": 0
+   },
+   {
+    "x": 45,
+    "y": 35,
+    "w": 3,
+    "h": 1,
+    "script": 9,
+    "var": 0
+   },
+   {
+    "x": 45,
+    "y": 18,
+    "w": 3,
+    "h": 1,
+    "script": 9,
+    "var": 0
+   },
+   {
+    "x": 17,
+    "y": 17,
+    "w": 4,
+    "h": 1,
+    "script": 9,
+    "var": 0
+   },
+   {
+    "x": 15,
+    "y": 3,
+    "w": 1,
+    "h": 3,
+    "script": 9,
+    "var": 0
+   },
+   {
+    "x": 13,
+    "y": 11,
+    "w": 1,
+    "h": 5,
+    "script": 9,
+    "var": 0
+   },
+   {
+    "x": 31,
+    "y": 31,
+    "w": 1,
+    "h": 1,
+    "script": 4,
+    "var": 0
+   },
+   {
+    "x": 26,
+    "y": 48,
+    "w": 1,
+    "h": 1,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 40,
+    "y": 48,
+    "w": 1,
+    "h": 4,
+    "script": 5,
+    "var": 0
+   },
+   {
+    "x": 42,
+    "y": 49,
+    "w": 1,
+    "h": 3,
+    "script": 6,
+    "var": 0
+   },
+   {
+    "x": 45,
+    "y": 36,
+    "w": 3,
+    "h": 1,
+    "script": 6,
+    "var": 0
+   },
+   {
+    "x": 45,
+    "y": 34,
+    "w": 3,
+    "h": 1,
+    "script": 7,
+    "var": 0
+   },
+   {
+    "x": 45,
+    "y": 19,
+    "w": 3,
+    "h": 1,
+    "script": 7,
+    "var": 0
+   },
+   {
+    "x": 45,
+    "y": 17,
+    "w": 3,
+    "h": 1,
+    "script": 8,
+    "var": 0
+   },
+   {
+    "x": 16,
+    "y": 3,
+    "w": 1,
+    "h": 3,
+    "script": 8,
+    "var": 0
+   },
+   {
+    "x": 14,
+    "y": 11,
+    "w": 1,
+    "h": 5,
+    "script": 8,
+    "var": 0
+   },
+   {
+    "x": 17,
+    "y": 16,
+    "w": 4,
+    "h": 1,
+    "script": 8,
+    "var": 0
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "307": {
+  "name": "Reflection Cave",
+  "matrix": 163,
+  "origin": [
+   24,
+   22
+  ],
+  "w": 37,
+  "h": 34,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc..........................cc",
+   "ccccccccc...................cccc...cc",
+   "ccccccccc...................c......cc",
+   "ccccccccccccccccccccccccc...c......cc",
+   "ccccccccccccccccccccccccc...c...ccccc",
+   "ccccccccccccccccccccccccc...c.......c",
+   "ccccccccccccccccccccccccc...c.......c",
+   "ccccccccccccccccccccccccc...c.......c",
+   "ccccccccccccccccccccccccc...ccccc...c",
+   "ccccccccccccccccccccccccc...ccccc...c",
+   "ccccccccccccccccccccccccc...ccccc...c",
+   "ccccccccccccccccccccccccc...ccccccccc",
+   "ccccccccccccccccccccccccc..........cc",
+   "ccccccccccccccccccccccccc..........cc",
+   "ccccccccccccccccccccccccc.........ccc",
+   "ccccccccccccccccccccccccc...ccccccccc",
+   "ccccccccccccccccccccccccc...ccccccccc",
+   "ccccccccccccccccccccccccc...ccccccccc",
+   "cc........ccccccccccccccc...ccccccccc",
+   "c..........cccccccccccccc...ccccccccc",
+   "c...........ccccccccccccc...ccccccccc",
+   "c...........ccccccccccccc...ccccccccc",
+   "c...........ccccccccccccc...ccccccccc",
+   "ccccc...ccccccccccccccccc...ccccccccc",
+   "ccccc...cccccc........c........cccccc",
+   "ccccc...ccccc.........c..........cccc",
+   "ccccc...ccccc.........c..........cccc",
+   "ccccc...ccccccc.......c..........cccc",
+   "ccccc.................c........cccccc",
+   "ccccc...............ccccccccccccccccc",
+   "ccccc...............ccccccccccccccccc",
+   "ccccccccccccccc.....ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K307",
+  "scene_at": [
+   24,
+   22
+  ],
+  "doors": [
+   {
+    "x": 33,
+    "y": 27,
+    "w": 1,
+    "h": 1,
+    "to": 306,
+    "to_warp": 2,
+    "warp": 0
+   },
+   {
+    "x": 17,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "to": 308,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 17,
+    "y": 24,
+    "w": 1,
+    "h": 1,
+    "to": 308,
+    "to_warp": 1,
+    "warp": 2
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 26,
+    "y": 23,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 31,
+    "y": 14,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 26,
+    "y": 10,
+    "model": 8198,
+    "script": 2000,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 6,
+    "y": 23,
+    "model": 8258,
+    "script": 3,
+    "flag": 1015,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [
+   {
+    "n": 3,
+    "x": 33,
+    "y": 11,
+    "model": 8192,
+    "script": 7058,
+    "flag": 1364,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "308": {
+  "name": "Reflection Cave",
+  "matrix": 164,
+  "origin": [
+   13,
+   11
+  ],
+  "w": 10,
+  "h": 18,
+  "outdoor": false,
+  "rows": [
+   "cccccccccc",
+   "cccccc...c",
+   "cccccc...c",
+   "cccccc...c",
+   "cccccc...c",
+   "cccccc...c",
+   "cccccc...c",
+   "cc......cc",
+   "c.......cc",
+   "c.......cc",
+   "c.......cc",
+   "cccccc..cc",
+   "cccccc...c",
+   "cccccc...c",
+   "cccccc...c",
+   "cccccc...c",
+   "cccccc...c",
+   "cccccccccc"
+  ],
+  "scene": "K308",
+  "scene_at": [
+   13,
+   11
+  ],
+  "doors": [
+   {
+    "x": 7,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "to": 307,
+    "to_warp": 1,
+    "warp": 0
+   },
+   {
+    "x": 7,
+    "y": 17,
+    "w": 1,
+    "h": 1,
+    "to": 307,
+    "to_warp": 2,
+    "warp": 1
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 2,
+    "y": 8,
+    "model": 8193,
+    "script": 7059,
+    "flag": 1365,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
   "edges": {},
   "patches": {}
  },

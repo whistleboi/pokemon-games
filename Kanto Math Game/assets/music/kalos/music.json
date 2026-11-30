@@ -20,7 +20,16 @@
   "KALOS_ROUTE_7": "r_b",
   "AMBRETTE_TOWN": "t_02",
   "CYLLAGE_CITY": "c_03",
-  "AMBRETTE_GATE": "gate"
+  "AMBRETTE_GATE": "gate",
+  "KALOS_ROUTE_8": "r_c",
+  "KALOS_ROUTE_9": "r_c",
+  "CONNECTING_CAVE": "d_02",
+  "GLITTERING_CAVE": "d_02",
+  "KALOS_ROUTE_10": "r_c",
+  "GEOSENGE_TOWN": "t_04",
+  "KALOS_ROUTE_11": "r_c",
+  "REFLECTION_CAVE": "d_03",
+  "SHALOUR_CITY": "c_04"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "boutique",
@@ -35,7 +44,16 @@
   "CAMPHRIER_TOWN:center": "pokecen",
   "AMBRETTE_TOWN:center": "pokecen",
   "CYLLAGE_CITY:center": "pokecen",
-  "CYLLAGE_CITY:gym": "gym"
+  "CYLLAGE_CITY:gym": "gym",
+  "GEOSENGE_TOWN:center": "pokecen",
+  "SHALOUR_CITY:center": "pokecen",
+  "SHALOUR_CITY:gym": "gym",
+  "SHALOUR_CITY:tower": "m_tower",
+  "SHALOUR_CITY:guru": "m_tower",
+  "SHALOUR_CITY:tower_2f": "m_tower",
+  "SHALOUR_CITY:tower_5f": "m_tower",
+  "SHALOUR_CITY:tower_4f": "m_tower",
+  "SHALOUR_CITY:tower_top": "m_tower"
  },
  "kinds": {
   "center": "pokecen",

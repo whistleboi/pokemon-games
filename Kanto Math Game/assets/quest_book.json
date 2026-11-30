@@ -478,7 +478,8 @@
     ]},
     {"title": "The Rumble Badge", "chapters": [
       {"mission": "kalos_m8", "title": "The Tower of Mastery", "say": "Past Geosenge's standing stones and through Reflection Cave lies Shalour. At the Tower of Mastery, {rival_name} is waiting with a question about Mega Evolution."},
-      {"mission": "kalos_m9", "title": "The Heir to Mega Evolution", "say": "Korrina leads Shalour's Gym on roller skates. Win, and the Mega Ring is yours."}
+      {"mission": "kalos_m9", "title": "The Heir to Mega Evolution", "say": "Korrina leads Shalour's Gym on roller skates. Beat the skaters and the rails rise to her."},
+      {"mission": "kalos_m9a", "title": "The Mega Ring", "say": "With the Rumble Badge, climb the Tower of Mastery. Korrina waits on the balcony with the Mega Ring - and a Lucario that wants to come with you."}
     ]},
     {"title": "The Plant Badge", "chapters": [
       {"mission": "kalos_m10", "title": "The Old Gardener", "say": "Route 12 runs along the coast to Coumarine. Ramos keeps a Gym of vines and old trees there."}
