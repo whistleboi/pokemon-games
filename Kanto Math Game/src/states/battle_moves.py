@@ -301,7 +301,7 @@ class MoveMechanics:
         boost = self.__dict__.pop("_mv_call_boost", None) if not preview else None
         # ---- type
         if name == "WEATHER-BALL":
-            w = self.weather_now()
+            w = self.move_weather(attacker)
             wt = {"RAIN": "WATER", "HEAVY_RAIN": "WATER", "SUN": "FIRE", "HARSH_SUN": "FIRE", "SAND": "ROCK",
                   "SNOW": "ICE"}.get(w)
             if wt:
@@ -572,7 +572,7 @@ class MoveMechanics:
 
     # ================================================================== two-turn moves
     def mv_skips_charge(self, attacker, name):
-        w = self.weather_now()
+        w = self.move_weather(attacker)   # (Mega Sol: Solar Beam at once)
         return (name in ("SOLAR-BEAM", "SOLAR-BLADE") and w in ("SUN", "HARSH_SUN")) or (
             name == "ELECTRO-SHOT" and w in ("RAIN", "HEAVY_RAIN"))
 
@@ -681,16 +681,22 @@ class MoveMechanics:
         fv, fs = self.vol(defender), self.side(defender)
         target = d.get("target")
         lines = []
+        # Piercing Drill (Mega Excadrill): its contact moves go through any protection for a quarter of the damage
+        drill = self.ab(attacker) == "PIERCINGDRILL" and d.get("category") != "STATUS" and "contact" in self._flags(name)
+
+        def pierce():
+            self._pierced = (id(attacker), id(defender))
+            return [f"{def_label} couldn't fully guard itself! ({self.ab_name(attacker)})"]
         aimed = target not in ("user", "users-field", "user-and-allies", "entire-field", "all-allies", "ally",
                                "user-or-ally")
         if aimed and fs.get("quick_guard") and (d.get("priority") or 0) + self.ability_priority(attacker, d) > 0:
-            return True, [f"Quick Guard protected {def_label}!"]
+            return (False, pierce()) if drill else (True, [f"Quick Guard protected {def_label}!"])
         if aimed and fs.get("wide_guard") and target in ("all-opponents", "all-other-pokemon", "all-pokemon"):
-            return True, [f"Wide Guard protected {def_label}!"]
+            return (False, pierce()) if drill else (True, [f"Wide Guard protected {def_label}!"])
         if aimed and fs.get("crafty_shield") and d.get("category") == "STATUS" and target != "opponents-field":
             return True, [f"Crafty Shield protected {def_label}!"]
         if aimed and fs.get("mat_block") and d.get("category") != "STATUS" and self.side_of(attacker) != self.side_of(defender):
-            return True, [f"{def_label} was blocked by the kicked-up mat!"]   # (Mat Block: every damaging move, the first turn)
+            return (False, pierce()) if drill else (True, [f"{def_label} was blocked by the kicked-up mat!"])   # (Mat Block: every damaging move, the first turn)
         kind = fv.get("protected")
         if not kind or not self.protected(attacker, defender, d):
             return False, []
@@ -716,6 +722,8 @@ class MoveMechanics:
                 lines += self.change_stages(attacker, [["DEFENSE", -2]], by_foe=True)
             elif shield == "SILK-TRAP":
                 lines += self.change_stages(attacker, [["SPEED", -1]], by_foe=True)
+        if drill:   # (the shield's own penalty still lands)
+            return False, [ln for ln in lines if ln != f"{def_label} protected itself!"] + pierce()
         return True, lines
 
     # ================================================================== accuracy
@@ -730,7 +738,7 @@ class MoveMechanics:
             return True
         if fv.get("minimized") and name in MINIMIZE_PUNISH:
             return True
-        w = self.weather_now()
+        w = self.move_weather(attacker)
         if name in STORM_RAIN and w in ("RAIN", "HEAVY_RAIN"):
             return True
         if name == "BLIZZARD" and w == "SNOW":
@@ -741,7 +749,7 @@ class MoveMechanics:
 
     def mv_acc_mult(self, attacker, defender, name, d):
         mult = 5 / 3 if self.field().get("gravity") else 1.0
-        if name in ("THUNDER", "HURRICANE") and self.weather_now() in ("SUN", "HARSH_SUN"):
+        if name in ("THUNDER", "HURRICANE") and self.move_weather(attacker) in ("SUN", "HARSH_SUN"):
             mult *= 50 / max(1, d.get("accuracy") or 70)   # (50% in harsh sunlight)
         return mult
 
@@ -776,10 +784,12 @@ class MoveMechanics:
             mult *= 5461 / 4096
         if self.vol(defender).get("minimized") and name in MINIMIZE_PUNISH:
             mult *= 2
+        if getattr(self, "_pierced", None) == (id(attacker), id(defender)):
+            mult *= 0.25   # (Piercing Drill through a protection: a quarter of the damage)
         g = self.vol(defender).get("glaive_rush")
         if g is not None and g >= self.turn_count - 1:
             mult *= 2
-        if name == "HYDRO-STEAM" and self.weather_now() in ("SUN", "HARSH_SUN"):
+        if name == "HYDRO-STEAM" and self.move_weather(attacker) in ("SUN", "HARSH_SUN"):
             mult *= 3   # (its sun penalty, 0.5, becomes a boost, 1.5)
         if d.get("type") == STELLAR and getattr(defender, "_tera_types", None):
             mult *= 2   # (a Stellar move is super effective on a Terastallized Pokemon)
