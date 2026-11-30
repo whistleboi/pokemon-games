@@ -233,6 +233,8 @@ b, w = battle_at(p, (x, y), (x + 1, y))
 ov = b.overworld
 check(ov.spot[1] == ov.mine[1] and abs(ov.spot[0] - ov.mine[0]) == 3 and (w.x, w.y) == (x, y),
       f"room where they met: side by side right there, two tiles between (foe {ov.spot}, yours {ov.mine}, walked {p.walked})")
+check(ov.mine[0] < ov.spot[0] and p.run.player[0] < ov.mine[0],
+      f"...you met it from its right, but yours stands on the left, under its HP banner (Jordan 11-29; foe {ov.spot}, yours {ov.mine}, you {p.run.player})")
 p._back_from_battle()
 walk_back(p)
 check(p.mode == "MAP", "...and on with the walk after")

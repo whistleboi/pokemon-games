@@ -379,8 +379,8 @@ class OverworldView:
             return line if all(free(t) for t in line) else None
 
         tx, ty = mover.x, mover.y
-        side = 1 if px >= tx else -1
-        horiz = [(side, 0), (-side, 0)]
+        # (yours always on the left, the foe on the right - under their HP banners, Jordan 11-29: the line runs left
+        # from the foe; only where no room near has that, the other way round)
         vert = [(0, 1 if py >= ty else -1), (0, -1 if py >= ty else 1)]
         seen, todo, spots = {(px, py): 0}, [(px, py)], []
         while todo and not fixed:   # (side by side, on open ground near you: the nearest)
@@ -392,9 +392,9 @@ class OverworldView:
                     todo.append(t)
                     spots.append(t)
         spots.sort(key=lambda t: (seen[t], abs(t[1] - ty)))
-        for gap in (2, 1, 0):   # (side by side with two tiles between, where you met, else nearby; then closer)
-            for anchor in [(tx, ty)] + spots:
-                for d in horiz:
+        for d in ((-1, 0), (1, 0)):   # (yours on the left first, anywhere near; then the other way round)
+            for gap in (2, 1, 0):   # (side by side with two tiles between, where you met, else nearby; then closer)
+                for anchor in [(tx, ty)] + spots:
                     line = fits(anchor, d, gap)
                     if line:
                         return anchor, d, line
