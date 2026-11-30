@@ -57,7 +57,14 @@
   "FROST_CAVERN": "r_e",
   "KALOS_ROUTE_17": "r_e",
   "ANISTAR_GATE_WEST": "gate",
-  "ANISTAR_CITY": "c_07"
+  "ANISTAR_CITY": "c_07",
+  "KALOS_ROUTE_18": "r_f",
+  "TERMINUS_CAVE": "d_03",
+  "COURIWAY_TOWN": "t_03",
+  "KALOS_ROUTE_19": "r_f",
+  "SNOWBELLE_CITY": "c_08",
+  "KALOS_ROUTE_20": "d_04",
+  "POKEMON_VILLAGE": "d_06"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "fs",
@@ -132,7 +139,16 @@
   "ANISTAR_CITY:gym": "gym",
   "ANISTAR_CITY:gate_south": "gate",
   "ANISTAR_CITY:center": "pokecen",
-  "ANISTAR_CITY:boutique": "boutique"
+  "ANISTAR_CITY:boutique": "boutique",
+  "KALOS_ROUTE_18:tunnel_w": "d_03",
+  "KALOS_ROUTE_18:tunnel_e": "d_03",
+  "COURIWAY_TOWN:gate": "gate",
+  "COURIWAY_TOWN:center": "pokecen",
+  "SNOWBELLE_CITY:gym": "gym",
+  "SNOWBELLE_CITY:gate_west": "gate",
+  "SNOWBELLE_CITY:gate_east": "gate",
+  "SNOWBELLE_CITY:center": "pokecen",
+  "SNOWBELLE_CITY:boutique": "boutique"
  },
  "kinds": {
   "center": "pokecen",
