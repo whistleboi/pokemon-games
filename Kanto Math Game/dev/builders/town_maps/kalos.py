@@ -1290,6 +1290,236 @@ CONNECTING_CAVE = route(
     landings=[(54, 17), (33, 37)])   # (X's cave is two halves joined only past a Strength boulder: the upper one, to Cyllage, has its
 #  own mouth onto Route 7 - in by it, a half of its own)
 
+# ====================================================================================================== batch 4 (11-29)
+# Route 8 (Muraille Coast), Ambrette Town (the Fossil Lab, the Aquarium), Route 9 on Rhyhorn's back, Glittering Cave
+# (Team Flare, the tag battle, the Jaw / Sail Fossil), Cyllage City (the Bicycle, Grant's Strength) and Grant's climbing
+# Gym. Ball contents from Serebii, matched by where it says they lie.
+LOOK.update({16: "kx_grant.png", 26: "kx_flare_m.png", 27: "kx_flare_f.png", 77: "kx_fisher.png", 82: "kx_swimmer_f.png",
+             163: "kx_swimmer_m.png", 108: "kx_man.png", 109: "kx_man_1.png", 113: "kx_blackbelt.png", 117: "kx_gentleman.png",
+             93: "kx_backpacker.png", 165: "kx_fisher.png", 4111: "mon:111", 73: "kx_waitress.png", 72: "kx_gentleman.png"})
+OUTSIDE.update({47: 45, 48: 45, 49: 45, 50: 45, 51: 45, 52: 51, 159: 157, 160: 157, 161: 157, 162: 161, 163: 157,
+                165: 157, 166: 157, 167: 157, 168: 157, 169: 157, 170: 157, 171: 157, 304: 303})
+
+def _gym_trainer4(n, name, cls, sprite, team, levels, intro, won):
+    """A Cyllage Gym trainer (its flag counts toward the Gym, as Santalune's)."""
+    b = {"name": name, "class": cls, "sprite": sprite, "team": team, "levels": levels, "rewards": {"balls": 2},
+         "dialogue": {"player_won": [won]}}
+    return {"text": name, "action": "EVENT", "event": {"lines": [intro], "battle": b,
+                                                       "flag": "gym_trainer_CYLLAGE_CITY_%d" % n, "done": [won]}}
+
+
+# ----------------------------------------------------------------------------------------------------------- Route 8
+ROUTE_8 = route(
+    266, {15: _gift("Swimmer on the beach", ["You've got the look of a treasure hunter! Here - a Dowsing Machine. It finds hidden items."],
+                    "DOWSING_MACHINE", "xy_dowsing", ["Hidden items are everywhere, if you know where to look!"]),
+          # (X's ball 3, the HP Up "among the ledges" by the cave, sits on a tile its grid shuts: left out)
+          4: _ball("Poke Ball beyond the pillars", "LEAF_STONE", "xy_ball_r8_2", name="a Leaf Stone"),
+          5: _ball("Poke Ball on the cliff", "WATER_STONE", "xy_ball_r8_3", name="a Water Stone"),
+          6: _ball("Poke Ball on the cliffside", "HEART_SCALE", "xy_ball_r8_4", name="a Heart Scale")},
+    {},
+    edges={157: "CYLLAGE_CITY", 45: "AMBRETTE_TOWN"},
+    exits={">": ("CONNECTING_CAVE", [(77, 13)]), "v": ("AMBRETTE_TOWN", [(45, y) for y in range(117, 120)])},   # (the Aquarium's back door)
+    trainers={16: ("Fisherman Wharton", 3), 17: ("Fisherman Shad", 3), 18: ("Rising Star Rhys", 3), 19: ("Rising Star Paulette", 3),
+              20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3)},
+    landings=[(76, 13), (44, 1)],   # (two halves, as X: the upper one from Connecting Cave down to Ambrette's east side,
+    #  the lower one from Ambrette's west side up to Cyllage)
+    scenes=[{"trigger": {"zone": [58, 16, 70, 24]}, "condition": ["not:xy_coastal_dex"], "flag": "xy_coastal_dex",
+             "cast": [{"sheet": "kx_sina.png", "from": [63, 19], "to": "player", "stay": True,
+                       "lines": ["Sina: Stop right there! Ah ha ha, didn't mean to scare you!",
+                                 "Dexio: Have you wondered how one Pokedex could cover a region as big as Kalos? It can't.",
+                                 "Sina: So we're here to power it up! Now it holds the Coastal Kalos Pokedex too."]},
+                      {"sheet": "kx_dexio.png", "from": [63, 20], "leave": [63, 0],
+                       "lines": ["Dexio: The professor would want you to see as many Pokemon as you can. Good luck!"]},
+                      {"as": 0, "leave": [62, 0]}]}])
+
+_stairstep(ROUTE_8)   # (X walks on the slant: its paths down from Connecting Cave meet corner to corner)
+_r8 = [list(r) for r in ROUTE_8["art"]]   # (the stepping pillars south of the cliffs, every other tile: hopped in X - the gaps
+for _y in range(86, 112):                 #  between two pillars are stepped over here)
+    for _x in range(60, 76):
+        if _r8[_y][_x] == "c" and ((_r8[_y][_x - 1] != "c" and _r8[_y][_x + 1] != "c") or (_r8[_y - 1][_x] != "c" and _r8[_y + 1][_x] != "c")):
+            _r8[_y][_x] = "."
+ROUTE_8["art"] = ["".join(r) for r in _r8]
+
+# ---------------------------------------------------------------------------------------------------- Ambrette Town
+FOSSIL_LAB_SCENE = {"trigger": "enter", "condition": ["not:xy_fossil_lab"], "flag": "xy_fossil_lab",
+                    "cast": [{"person": "Scientist",
+                              "lines": ["Scientist: Welcome, future archaeologists! The mystique of Fossils drew you here, no doubt!"]},
+                             {"sheet": "kx_serena.png", "from": [8, 9], "to": "player",
+                              "lines": ["{rival_name}: Do you know anything about the stones Professor Sycamore mentioned? Mega Evolution?",
+                                        "Scientist: Stones... we know Fossils, I'm afraid. But our assistant is digging in Glittering Cave, past Route 9.",
+                                        "{rival_name}: Then that's where we'll look. See you there, neighbour!"],
+                              "leave": [9, 18]}]}
+FOSSIL = [{"text": "Fossil restorer", "action": "EVENT", "condition": ["world:kalos_story:item:%s" % item], "event": {
+               "lines": ["The lab's restorer: A %s! Leave it with us... There! Your Pokemon is alive again!" % name.title()],
+               "take_item": {item: 1}, "gift_pokemon": pid, "gift_level": 20, "flag": "xy_fossil_%d" % pid}}
+          for item, name, pid in (("JAW_FOSSIL", "Jaw Fossil", 696), ("SAIL_FOSSIL", "Sail Fossil", 698))] + \
+         [_say("Fossil restorer ", "The lab's restorer: Bring me a Fossil, and I'll bring it back to life!",
+               condition=["not:world:kalos_story:item:JAW_FOSSIL", "not:world:kalos_story:item:SAIL_FOSSIL"])]
+AMBRETTE = town(
+    45, {7: _gift("Girl by the Pokemon Center", ["You look like you could use this. TM94, Rock Smash!"], "HM_ROCK_SMASH",
+                  "xy_rock_smash", ["Rock Smash breaks cracked rocks - sometimes there's something inside!"]),
+         8: _say("Woman by the steps", "Ambrette's Aquarium is the way through to Route 8. It's lovely inside!"),
+         1: _say("Punk Guy", "Got a Poke Ball? I'll trade you a Dive Ball for it. ...Maybe later."),
+         0: _ball("Poke Ball down by the shore", "PEARL", "xy_ball_ambrette_1", name="a Pearl")},
+    {},
+    {47: ("center", "center"), 48: ("house", "aquarium"), 49: ("lab", "fossil_lab"), 50: ("house", "house_speed"),
+     51: ("house", "hotel"), 46: ("gate", None, "AMBRETTE_GATE")},
+    rooms={
+        "center": room(47, {2: {"text": "Nurse", "action": "HEAL"}, 8: {"text": "Shop", "action": "SHOP"},
+                            0: _say("Backpacker", "Pokemon Fossils... what do you think they dream about?")}, {}),
+        "aquarium": room(48, {4: _say("Aquarium guide", "Thanks for visiting our aquarium! Your interest means so much to us!"),
+                              2: _gift("Fisherman by the Magikarp statue", ["Ever tried fishing? Take this Old Rod and give it a go!"],
+                                       "OLD_ROD", "xy_old_rod", ["Fish where the water's deep enough - you never know what bites!"]),
+                              3: _say("Girl at the glass", "Wowzers! A fish Pokemon just hid behind that rock!"),
+                              7: _say("Woman by the tank", "The Pokemon behind the glass see nothing but our strange faces all day.")},
+                         {}, extra_people=[]),
+        "fossil_lab": room(49, {3: FOSSIL, 0: _say("Scientist", "Fossils are rare, but the standing stones on Route 10 are rarer still."),
+                                4: _gift("Scientist on the right", ["You found the assistant? Splendid. Here - we dug this up. A Mega Stone, I think!"],
+                                         "AERODACTYLITE", "xy_aerodactylite", ["An Aerodactyl could use that stone..."],
+                                         condition=["xy_fossil_got"])},
+                           {}, scenes=[FOSSIL_LAB_SCENE]),
+        "house_speed": room(50, {1: _say("Ace Trainer", "Some Pokemon evolve in the middle of a battle! Did you know?"),
+                                 2: _say("Girl", "I'm very particular about speed! Show me a really fast Pokemon some time.")}, {}),
+        "hotel": room(51, {0: _say("Hotel clerk", "Welcome to Hotel Ambrette."),
+                           4: _gift("Girl in the lobby", ["I got something rare from a guest - take it! TM96, Nature Power."],
+                                    "TM287", "xy_nature_power", ["Nature Power turns into a different move depending on where you battle."]),
+                           1: _say("Furfrou", "Furfrou: Ouaf!")},
+                      {}, links={52: ("^", "ROOM:hotel_2f")}),
+        "hotel_2f": room(52, {1: _say("Mr. Bonding", "Mr. Bonding: Hello again! Every bond you make is a power of its own.")}, {},
+                         links={51: ("v", "ROOM:hotel")}),
+    },
+    edges={266: "KALOS_ROUTE_8"},
+    landings=[(41, 3), (7, 1)],   # (two halves, as X: the town from Route 8's east side, and the beach off its west side -
+    #  joined through the Aquarium, whose back door opens onto Route 8)
+    extra_people=[(41, 2, _rival("Rival", "Hi there, neighbour! The aquarium leads on to Cyllage City... but let's ask the Fossil Lab about those stones first.",
+                                 condition=["not:xy_fossil_lab"]))],   # (X stands your rival at 41, 0, on the way in from Route 8)
+)
+_aq = AMBRETTE["rooms"]["aquarium"]   # (the Aquarium's back door, X's warp to zone 266: straight out onto Route 8)
+for _y in range(5, 10):
+    _aq["art"][_y] = "<" + _aq["art"][_y][1:] if _aq["art"][_y][0] == "c" else _aq["art"][_y]
+    _aq["art"][_y] = _aq["art"][_y][:1] + "<" + _aq["art"][_y][2:]
+_aq["exits"]["<"] = "KALOS_ROUTE_8"
+
+GATE_AMBRETTE = gate(
+    46, {0: _say("Gate guard", "You'd normally ride a Rhyhorn to Glittering Cave. They're very gentle!"),
+         1: _gift("Scientist", ["A Pokemon holding this hurts anyone who hits it. A Rocky Helmet - take it along!"], "ROCKY_HELMET",
+                  "xy_rocky_helmet", ["Direct attacks against a Rocky Helmet hurt the attacker too!"]),
+         2: _say("Woman", "Riding Rhyhorn... it takes a bit of practice!")},
+    {"<": ("AMBRETTE_TOWN", [(0, y) for y in range(4, 7)]), ">": ("KALOS_ROUTE_9", [(15, y) for y in range(4, 7)])})
+
+# ----------------------------------------------------------------------------------------------------------- Route 9
+ROUTE_9 = route(
+    267, {16: {"text": "Rhyhorn", "action": "EVENT", "_look": "mon:111", "event": {
+              "lines": ["Rhyhorn: Groo... (It kneels down. Climb on - the rocky path is too rough to cross on foot!)"], "flag": "xy_rhyhorn_ride"}},
+          0: _say("Hiker by the cave", "It's easy to get lost inside this cave. Take it one step at a time."),
+          1: {"text": "Hiker", "action": "EVENT", "event": {"lines": ["Hail, Trainer. Allow me to restore your Pokemon to full health."], "heal": True}},
+          12: _ball("Poke Ball on a ledge", "X_DEFENSE", "xy_ball_r9_1", name="an X Defense"),
+          13: _ball("Poke Ball on a ledge ", "PARALYZE_HEAL", "xy_ball_r9_2", name="a Paralyze Heal"),
+          14: _ball("Poke Ball at the junction", "FIRE_STONE", "xy_ball_r9_3", name="a Fire Stone"),
+          15: _ball("Poke Ball in a dead end", "HARD_STONE", "xy_ball_r9_4", name="a Hard Stone")},
+    {1: ["ROUTE 9", "Spikes Passage"]},
+    exits={"<": ("AMBRETTE_GATE", [(1, y) for y in range(12, 15)]), "^": ("GLITTERING_CAVE", [(88, 1)])})
+
+# --------------------------------------------------------------------------------------------------- Glittering Cave
+GRUNTS = {3: "Team Flare Grunt A", 4: "Team Flare Grunt B", 5: "Team Flare Grunt C", 6: "Team Flare Grunt D",
+          7: "Team Flare Grunt E", 8: "Team Flare Grunt F", 9: "Team Flare Grunt G"}
+for _n in GRUNTS:
+    LOOK.setdefault(149, "kx_flare_m.png")
+GLITTERING = route(
+    303, {0: _ball("Poke Ball by the first turning", "KANGASKHANITE", "xy_ball_glitter_1", name="the Kangaskhanite")},
+    {},
+    exits={"v": ("KALOS_ROUTE_9", [(22, 71)])},
+    trainers={n: (name, 3) for n, name in GRUNTS.items()},
+    rooms={"b1f": room(304, {13: _ball("Poke Ball in a dead end", "TM061", "xy_ball_glitter_2", name="TM65 (Shadow Claw)"),
+                             0: [{"text": "Fossil assistant", "action": "EVENT", "condition": ["xy_glitter_tag", "not:xy_fossil_got"],
+                                  "event": {"lines": ["Assistant: Team Flare are gone? You saved me! I found two Fossils - take one!"],
+                                            "choose": {"flag": "xy_fossil_pick", "ask": "WHICH FOSSIL?", "gift": True,
+                                                       "choices": [{"text": "JAW FOSSIL", "value": "JAW_FOSSIL"},
+                                                                   {"text": "SAIL FOSSIL", "value": "SAIL_FOSSIL"}],
+                                                       "done": ["Take it to the Fossil Lab in Ambrette - they'll restore it!"]},
+                                            "flag": "xy_fossil_got"}},
+                                 _say("Fossil assistant ", "Assistant: The lab in Ambrette will bring your Fossil back to life!",
+                                      condition=["xy_fossil_got"])]},
+                        {}, box=(0, 0, 40, 40),
+                        scenes=[{"trigger": "enter", "condition": ["not:xy_glitter_tag", cond], "flag": "xy_glitter_tag",
+                                 "cast": [{"sheet": "kx_flare_m.png", "from": [19, 19], "to": "player", "stay": True,
+                                           "lines": ["Team Flare Grunt: Well, well. A nosy little Trainer, poking around!",
+                                                     "Team Flare Grunt: We're Team Flare - the most fashionable team there is. We'll make sure only WE are happy!"]},
+                                          {"sheet": sheet, "from": [19, 34], "to": "player", "stay": True,
+                                           "lines": ["%s: Two of them? Then two of us. I'll help!" % who],
+                                           "then": "event:xy_glitter_tag"}]}
+                                for cond, sheet, who in ((BOY, "kx_serena.png", "Serena"), (GIRL, "kx_calem.png", "Calem"))])},
+    inside={"40,0": "b1f"})
+GLITTERING["art"][0] = GLITTERING["art"][0][:40] + "D" + GLITTERING["art"][0][41:]
+
+# ------------------------------------------------------------------------------------------------------ Cyllage City
+GRANT_SCENE = {"trigger": {"zone": [70, 60, 82, 70]}, "condition": ["not:xy_grant_strength"], "flag": "xy_grant_strength",
+               "cast": [{"sheet": "kx_grant.png", "from": [74, 65], "to": "player",
+                         "lines": ["Grant: If you're here for the Bicycle race, I'm afraid you're too late. It's over - I won.",
+                                   "Grant: Here, take this Strength HM as a consolation prize.",
+                                   "Grant: To use it outside battle you'll need my Gym's Badge, though. I'll be waiting!"],
+                         "then": "event:xy_strength", "leave": [80, 69]}]}
+CYLLAGE = town(
+    157, {16: _say("Waiter at the cafe", "Cyllage's cafes are the place to swap news. Sit down, traveller!"),
+          8: _say("Rising Star", "Steelix is a great match for the Cyllage Gym, you know."),
+          10: _say("Rising Star by the cliff", "Luvdisc are everywhere in these waters!"),
+          14: _ball("Poke Ball at the race start", "X_SPEED", "xy_ball_cyllage_3", name="an X Speed")},
+    # (X's balls 12 and 13 sit up the cycle hill's slopes, off our grid's paths: left out till the Bicycle's slopes are walked)
+    {},
+    {159: ("center", "center"), 160: ("gym", "gym"), 161: ("house", "hotel"), 163: ("house", "cafe"), 165: ("mart", "cycle_shop"),
+     166: ("house", "boutique"), 167: ("house", "massage"), 168: ("house", "house_dex"), 169: ("house", "house_gts"),
+     170: ("house", "house_cream"), 171: ("house", "house_sea")},
+    rooms={
+        "center": room(159, {2: {"text": "Nurse", "action": "HEAL"}, 8: {"text": "Shop", "action": "SHOP"},
+                             9: {"text": "Shop ", "action": "SHOP"},
+                             0: _say("Schoolboy", "I've got Potions... I'm ready! Brace yourself, Grant!")}, {}),
+        "gym": room(160, {1: [{"text": "Gym", "action": "GYM", "_look": "sheet:kx_grant.png", "condition": ["not:has_cliff_badge"]},
+                              _say("Grant", "Grant: Some things seem out of reach, however hard you try. Never give up - keep climbing!",
+                                   condition=["has_cliff_badge"])],
+                          0: _say("Gym guide", "Welcome to Cyllage Gym! Grant uses Rock types - climb the wall to reach him!"),
+                          3: _gym_trainer4(1, "Hiker Bernard", "HIKER", "hiker.png", [111, 299, 95], [21, 21, 21],
+                                           "Hiker Bernard: The wall's steep, but my Pokemon are steeper!", "Hiker Bernard: Rock bottom..."),
+                          4: _gym_trainer4(2, "Hiker Craig", "HIKER", "hiker.png", [524], [24],
+                                           "Hiker Craig: Keep climbing - if you can get past me!", "Hiker Craig: You're a natural climber."),
+                          5: _gym_trainer4(3, "Rising Star Didier", "ACE_TRAINER", "acetrainer_m.png", [557, 369], [21, 23],
+                                           "Rising Star Didier: Grant taught me everything about rocks!", "Rising Star Didier: Crumbled..."),
+                          6: _gym_trainer4(4, "Rising Star Manon", "ACE_TRAINER", "acetrainer_f.png", [338, 337], [22, 22],
+                                           "Rising Star Manon: Sun and moon, rock and stone!", "Rising Star Manon: Eclipsed!")},
+                    {}),
+        "hotel": room(161, {2: _say("Hotel clerk", "Welcome to Hotel Cyllage."),
+                            5: _gift("Maid", ["A guest left this - please take it! A Destiny Knot."], "DESTINY_KNOT", "xy_destiny_knot",
+                                     ["It just seems wrong to throw away a gift, doesn't it?"])},
+                       {}, links={162: ("^", "ROOM:hotel_2f")}),
+        "hotel_2f": room(162, {2: _gift("Gentleman", ["Hiya! Would you take this? A guest gave it to me. TM44, Rest."], "TM044",
+                                        "xy_tm_rest", ["Rest heals a Pokemon fully - but it falls asleep."])}, {},
+                         links={161: ("v", "ROOM:hotel")}),
+        "cafe": room(163, {0: _say("Cafe owner", "A sophisticated Pokemon cafe, where you brag about your Pokemon. Sophisticated because I say so!"),
+                           8: _say("Waitress", "For people in Kalos, a cafe is a place to swap news.")}, {}),
+        "cycle_shop": room(165, {0: {"text": "Cycle shop owner", "action": "EVENT", "event": {
+                                      "lines": ["Welcome! You're our first customer since we opened!",
+                                                "Answer my question and win a Bicycle! ...Which do you like, green or yellow? Either way - it's yours!"],
+                                      "gift_item": {"BICYCLE": 1}, "flag": "xy_bicycle",
+                                      "done": ["Enjoy the ride! Cyllage's slopes are made for Bicycles."]}}}, {}),
+        "boutique": room(166, {2: _say("Girl", "Colourful clothes make everything seem brighter!"),
+                               9: _say("Shop assistant", "Welcome! Our new collection is still on its way, I'm afraid. Do look around!")}, {}),
+        "massage": room(167, {2: {"text": "Masseuse", "action": "EVENT", "event": {
+                                   "lines": ["Why, hello there! Would you like me to massage your Pokemon? ...There! Happy and relaxed!"]}}}, {}),
+        "house_dex": room(168, {0: _say("Lass", "Kalos is so big it has three different Pokedexes!"),
+                                2: _say("Poke Fan", "Pokemon and people are good at different things. Together, we can do anything!")}, {}),
+        "house_gts": room(169, {0: _say("Scientist", "Pokemon trading all around the world! Isn't that something?"),
+                                2: _say("Woman", "Even a Pokemon you've only heard the name of shows up in your Pokedex!")}, {}),
+        "house_cream": room(170, {1: _gift("Gentleman", ["Hi, Trainer! Take this with you!"], "WHIPPED_DREAM", "xy_whipped_dream",
+                                           ["Some Pokemon like whipped cream; others like perfumes."],
+                                           condition=["world:kalos_story:version_x"]),
+                                  2: _say("Woman", "Some Pokemon evolve when they're traded holding an item!")}, {}),
+        "house_sea": room(171, {1: _gift("Child", ["Trainer! Please have this! A Charti Berry."], "CHARTI_BERRY", "xy_charti",
+                                         ["A Charti Berry weakens a super-effective Rock-type move!"]),
+                                0: _say("Old man", "Pokemon could live without us. We couldn't live as we do without them.")}, {}),
+    },
+    edges={266: "KALOS_ROUTE_8"},   # (Route 10, north: batch 5)
+    scenes=[GRANT_SCENE],
+)
+
 MAPS = {"VANIVILLE_TOWN": VANIVILLE, "KALOS_ROUTE_1": ROUTE_1, "AQUACORDE_TOWN": AQUACORDE, "KALOS_ROUTE_2": ROUTE_2}
 MAPS.update({"SANTALUNE_FOREST": SANTALUNE_FOREST, "KALOS_ROUTE_3": ROUTE_3, "SANTALUNE_CITY": SANTALUNE,
              "KALOS_ROUTE_4": ROUTE_4, "KALOS_ROUTE_22": ROUTE_22})
@@ -1297,3 +1527,5 @@ MAPS.update({"LUMIOSE_GATE_SOUTH": GATE_SOUTH, "LUMIOSE_CITY": LUMIOSE_SOUTH, "L
              "LUMIOSE_GATE_WEST": GATE_WEST})
 MAPS.update({"KALOS_ROUTE_5": ROUTE_5, "CAMPHRIER_TOWN": CAMPHRIER, "KALOS_ROUTE_6": ROUTE_6, "PARFUM_PALACE": PALACE,
              "KALOS_ROUTE_7": ROUTE_7, "BATTLE_CHATEAU": CHATEAU, "CONNECTING_CAVE": CONNECTING_CAVE})
+MAPS.update({"KALOS_ROUTE_8": ROUTE_8, "AMBRETTE_TOWN": AMBRETTE, "AMBRETTE_GATE": GATE_AMBRETTE, "KALOS_ROUTE_9": ROUTE_9,
+             "GLITTERING_CAVE": GLITTERING, "CYLLAGE_CITY": CYLLAGE})

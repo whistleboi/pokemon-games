@@ -1015,6 +1015,7 @@
       ],
       "next_area": "KALOS_ROUTE_4"
     },
+    "AMBRETTE_GATE": {"area_type": "town", "route_name": "Ambrette Gate (Route 9)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Ambrette Town", "target_area": "AMBRETTE_TOWN"}, {"text": "Route 9", "target_area": "KALOS_ROUTE_9"}]},
     "LUMIOSE_GATE_SOUTH": {"area_type": "town", "route_name": "Lumiose Gate (Route 4)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_CITY"}, {"text": "Route 4", "target_area": "KALOS_ROUTE_4"}]},
     "LUMIOSE_SOUTH_WEST": {"area_type": "town", "route_name": "Lumiose City", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "South Boulevard", "target_area": "LUMIOSE_CITY"}, {"text": "Route 5", "target_area": "LUMIOSE_GATE_WEST"}], "explore_options": [{"text": "Shop", "action": "SHOP"}]},
     "LUMIOSE_GATE_WEST": {"area_type": "town", "route_name": "Lumiose Gate (Route 5)", "region": "KALOS", "has_gym": false, "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_SOUTH_WEST"}, {"text": "Route 5", "target_area": "KALOS_ROUTE_5"}]},
@@ -1088,7 +1089,7 @@
       "region": "KALOS",
       "backgrounds": { "main": "cyllage_city.png", "gym": ["cyllage_gym.png", "cyllage_gym_leader.png"] },
       "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Grant", "class": "GYM_LEADER", "sprite": "grant.png", "team": [698, 696], "levels": [25, 25], "dialogue": {"intro": ["Grant: I've scaled every peak in Kalos. Can you climb to my level?"], "player_won": ["Grant: You summit the challenge! Here is the Cliff Badge, and TM Rock Tomb.", "Take this Jaw Fossil too. The fossil lab in Ambrette Town can revive it!"], "player_lost": ["Grant: The climb continues. Train harder and try again."]}, "rewards": {"balls": 5, "JAW_FOSSIL": 1, "TM036": 1}, "is_boss_battle": true, "badge_reward": "CLIFF", "movesets": {"698": ["AURORA-BEAM", "ROCK-TOMB", "THUNDER-WAVE", "TAKE-DOWN"], "696": ["ROCK-TOMB", "BITE", "STOMP"]}}, "requirements": {"badges": 1, "flags": ["glittering_cave_cleared"], "fail_text": "Grant's Gym is shut for now. Earn the Bug Badge, and see what Team Flare is up to in Glittering Cave off Route 9."}},
+      "gym": {"trainers": [], "leader": {"name": "Grant", "class": "GYM_LEADER", "sprite": "grant.png", "team": [698, 696], "levels": [25, 25], "dialogue": {"intro": ["Grant: I've scaled every peak in Kalos. Can you climb to my level?"], "player_won": ["Grant: You summit the challenge! Here is the Cliff Badge, and TM Rock Tomb.", "Take this Jaw Fossil too. The fossil lab in Ambrette Town can revive it!"], "player_lost": ["Grant: The climb continues. Train harder and try again."]}, "rewards": {"balls": 5, "TM036": 1}, "is_boss_battle": true, "badge_reward": "CLIFF", "movesets": {"698": ["AURORA-BEAM", "ROCK-TOMB", "THUNDER-WAVE", "TAKE-DOWN"], "696": ["ROCK-TOMB", "BITE", "STOMP"]}}, "requirements": {"badges": 1, "flags": ["xy_fossil_got"], "fail_text": "Grant's Gym is shut for now. Earn the Bug Badge, and see what Team Flare is up to in Glittering Cave off Route 9."}},
       "travel_options": [
         {"text": "Route 9 (to Ambrette)", "target_area": "KALOS_ROUTE_9"},
         {"text": "Route 10 (to Geosenge)", "target_area": "KALOS_ROUTE_10", "condition": "has_cliff_badge"},
@@ -1357,8 +1358,17 @@
       "region": "KALOS",
       "battle_type": "cave",
       "wild_pool_percentages": "KALOS_GLITTERING_CAVE_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[66, 0, 10, 15, 15], [66, 0, 10, 16, 16], [66, 0, 10, 17, 17], [111, 0, 10, 17, 17], [95, 0, 10, 17, 17], [104, 0, 10, 15, 15], [104, 0, 10, 16, 16], [338, 0, 10, 17, 17], [337, 0, 10, 17, 17], [115, 0, 5, 17, 17], [303, 0, 4, 15, 15], [303, 0, 1, 16, 16]]}},
       "min_rounds": 2,
-      "trainer_pool": [{"name": "Team Flare Grunt", "class": "FLARE", "victory_flag": "glittering_cave_cleared", "sprite": "flare_grunt.png", "team": [228, 41], "rewards": {"balls": 3}, "dialogue": {"intro": ["Team Flare owns these fossils!"], "player_won": ["How uncouth!"], "player_lost": ["Style is power!"]}}],
+      "trainer_pool": [
+        {"name": "Team Flare Grunt A", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [228, 41], "levels": [18, 18], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt B", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [559], "levels": [20], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt C", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [228, 42], "levels": [21, 23], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt D", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [316, 309], "levels": [18, 18], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt E", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [453], "levels": [20], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt F", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [316], "levels": [24], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt G", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [309, 453], "levels": [23, 21], "rewards": {"balls": 2}}
+      ],
       "route_menu": [{"text": "KANGASKHANITE", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_kangaskhanite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the KANGASKHANITE!"], "gift_item": {"KANGASKHANITE": 1}, "flag": "got_kangaskhanite"}}, 
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -1787,15 +1797,19 @@
       "region": "KALOS",
       "battle_type": "field",
       "wild_pool_percentages": "KALOS_ROUTE_8_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[425, 0, 10, 13, 13], [425, 0, 10, 14, 14], [425, 0, 10, 15, 15], [325, 0, 10, 13, 13], [325, 0, 10, 14, 14], [359, 0, 10, 15, 15], [619, 0, 10, 15, 15], [686, 0, 10, 14, 14], [335, 0, 5.0, 14, 14], [336, 0, 5.0, 14, 14], [686, 0, 5, 15, 15], [371, 0, 4, 14, 14], [371, 0, 1, 15, 15]], "yellow": [[619, 0, 10, 13, 13], [619, 0, 10, 14, 14], [619, 0, 10, 15, 15], [359, 0, 10, 13, 13], [359, 0, 10, 14, 14], [325, 0, 10, 15, 15], [425, 0, 10, 15, 15], [686, 0, 10, 14, 14], [335, 0, 5.0, 14, 14], [336, 0, 5.0, 14, 14], [686, 0, 5, 15, 15], [371, 0, 4, 14, 14], [371, 0, 1, 15, 15]], "surf": [[72, 0, 50, 25, 25], [320, 0, 30, 25, 25], [72, 0, 15, 26, 26], [72, 0, 4, 27, 27], [320, 0, 1, 27, 27]], "rock_smash": [[557, 0, 50, 18, 18], [688, 0, 30, 18, 18], [557, 0, 15, 19, 19], [688, 0, 4, 20, 20], [557, 0, 1, 20, 20]]}},
+      "horde_pool_percentages": "KALOS_ROUTE_8_HORDES",
+      "horde_rate": 0.1,
+      "horde_levels": [7, 8],
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Ranger Thalia",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [690, 692],
-          "rewards": { "balls": 2 }
-        }
+        {"name": "Fisherman Wharton", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [72, 72, 72], "levels": [19, 19, 19], "rewards": {"balls": 2}},
+        {"name": "Fisherman Shad", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [90, 120], "levels": [20, 20], "rewards": {"balls": 2}},
+        {"name": "Rising Star Rhys", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [674, 672, 118], "levels": [15, 16, 17], "rewards": {"balls": 2}},
+        {"name": "Rising Star Paulette", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [610], "levels": [19], "rewards": {"balls": 2}},
+        {"name": "Black Belt Cadoc", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [66], "levels": [20], "rewards": {"balls": 2}},
+        {"name": "Swimmer Genevieve", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [278, 54], "levels": [19, 21], "rewards": {"balls": 2}},
+        {"name": "Swimmer Marissa", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [284], "levels": [22], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1813,6 +1827,7 @@
       "region": "KALOS",
       "battle_type": "field",
       "wild_pool_percentages": "KALOS_ROUTE_9_PERCENTAGES",
+      "wild_tables": {"ALL": {"rough": [[551, 0, 10, 15, 15], [551, 0, 10, 16, 16], [551, 0, 10, 16, 16], [551, 0, 10, 17, 17], [449, 0, 10, 15, 15], [449, 0, 10, 16, 16], [449, 0, 10, 16, 16], [449, 0, 10, 17, 17], [694, 0, 10, 15, 15], [694, 0, 5, 16, 16], [694, 0, 4, 16, 16], [694, 0, 1, 17, 17]], "grass": [[551, 0, 10, 15, 15], [551, 0, 10, 16, 16], [551, 0, 10, 16, 16], [551, 0, 10, 17, 17], [449, 0, 10, 15, 15], [449, 0, 10, 16, 16], [449, 0, 10, 16, 16], [449, 0, 10, 17, 17], [694, 0, 10, 15, 15], [694, 0, 5, 16, 16], [694, 0, 4, 16, 16], [694, 0, 1, 17, 17]]}},
       "min_rounds": 2,
       "trainer_pool": [
         {
@@ -2149,8 +2164,8 @@
     {"id": "kalos_m5a", "type": "MAIN", "title": "The Sleeping Snorlax", "description": "The castle's caretaker hurried off to Route 7. Something big is blocking the bridge...", "condition": {"required_region": "KALOS", "flag": "xy_castle_done", "flag_not": "xy_snorlax_seen", "region_badges_less": 2}, "completed_flag": "xy_snorlax_seen", "target": "KALOS_ROUTE_7"},
     {"id": "kalos_m5b", "type": "MAIN", "title": "Parfum Palace", "description": "Only the Poke Flute can wake Snorlax, and it's at Parfum Palace, up Route 6. Shauna's waiting at the gate.", "condition": {"required_region": "KALOS", "flag": "xy_snorlax_seen", "flag_not": "xy_poke_flute_got", "region_badges_less": 2}, "completed_flag": "xy_poke_flute_got", "target": "PARFUM_PALACE"},
     {"id": "kalos_m5c", "type": "MAIN", "title": "Wake Snorlax", "description": "Take the Poke Flute back to the bridge on Route 7 and wake Snorlax. It'll be grumpy!", "condition": {"required_region": "KALOS", "flag": "xy_poke_flute_got", "flag_not": "route7_boss_defeated", "region_badges_less": 2}, "completed_flag": "route7_boss_defeated", "target": "KALOS_ROUTE_7"},
-    {"id": "kalos_m6", "type": "MAIN", "title": "Glittering Cave", "description": "Route 7 runs on west to Connecting Cave. Through it and along Route 8 lies Ambrette Town. People in red suits went into Glittering Cave, off Route 9. Find out what Team Flare wants!", "condition": {"required_region": "KALOS", "flag": "route7_boss_defeated", "flag_not": "glittering_cave_cleared", "region_badges_less": 2}, "completed_flag": "glittering_cave_cleared", "target": "GLITTERING_CAVE"},
-    {"id": "kalos_m7", "type": "MAIN", "title": "Cliff Badge", "description": "Grant, a rock climber, leads Cyllage City's Rock-type Gym. His battlefield is a climbing wall!", "condition": {"required_region": "KALOS", "flag": "glittering_cave_cleared", "region_badges_less": 2}, "completed_badge": "CLIFF", "target": "CYLLAGE_CITY", "reward": "Cliff Badge + Strength"},
+    {"id": "kalos_m6", "type": "MAIN", "title": "Glittering Cave", "description": "Route 7 runs on west to Connecting Cave. Through it and along Route 8 lies Ambrette Town. People in red suits went into Glittering Cave, off Route 9, where the Fossil Lab's assistant is digging.", "condition": {"required_region": "KALOS", "flag": "route7_boss_defeated", "flag_not": "xy_fossil_got", "region_badges_less": 2}, "completed_flag": "xy_fossil_got", "target": "GLITTERING_CAVE"},
+    {"id": "kalos_m7", "type": "MAIN", "title": "Cliff Badge", "description": "Grant, a rock climber, leads Cyllage City's Rock-type Gym. His battlefield is a climbing wall!", "condition": {"required_region": "KALOS", "flag": "xy_fossil_got", "region_badges_less": 2}, "completed_badge": "CLIFF", "target": "CYLLAGE_CITY", "reward": "Cliff Badge + Strength"},
     {"id": "kalos_m8", "type": "MAIN", "title": "Tower of Mastery", "description": "Take Route 10 past Geosenge Town's standing stones, then Route 11 and Reflection Cave to Shalour City. {rival_name} is waiting at the Tower of Mastery.", "condition": {"required_region": "KALOS", "region_badges_min": 2, "region_badges_less": 3, "flag_not": "defeated_rival_mastery"}, "completed_flag": "defeated_rival_mastery", "target": "TOWER_OF_MASTERY"},
     {"id": "kalos_m9", "type": "MAIN", "title": "Rumble Badge", "description": "Korrina, heir to Mega Evolution, leads the Shalour City Gym. Win, and the Mega Ring is yours!", "condition": {"required_region": "KALOS", "region_badges_min": 2, "region_badges_less": 3, "flag": "defeated_rival_mastery"}, "completed_badge": "RUMBLE", "target": "SHALOUR_CITY", "reward": "Rumble Badge + Mega Ring + Surf"},
     {"id": "kalos_m10", "type": "MAIN", "title": "Plant Badge", "description": "Surf along Route 12 to Coumarine City. Ramos, an old gardener, leads the Grass-type Gym.", "condition": {"required_region": "KALOS", "region_badges_min": 3, "region_badges_less": 4}, "completed_badge": "PLANT", "target": "COUMARINE_CITY", "reward": "Plant Badge + Fly"},
@@ -2188,8 +2203,9 @@
   "KALOS_ROUTE_6_PERCENTAGES": {"43": 30, "161": 20, "677": 20, "679": 15, "290": 10, "352": 5},
   "KALOS_ROUTE_7_PERCENTAGES": {"669": 25, "453": 15, "313": 10, "314": 10, "235": 10, "580": 10, "315": 10, "684": 5, "682": 5},
   "KALOS_ROUTE_7_HORDES": {"187+187+187+187+187": 60, "54+54+54+54+54": 35, "315+315+315+315+315": 5},
-  "KALOS_ROUTE_8_PERCENTAGES": { "690": 4, "691": 4, "692": 4, "693": 3, "72": 10, "95": 5, "320": 4, "557": 9, "688": 5, "276": 2, "278": 9, "325": 4, "335": 8, "336": 8, "359": 4, "371": 1, "425": 6, "619": 6, "686": 4 },
-  "KALOS_ROUTE_9_PERCENTAGES": { "690": 17, "691": 14, "688": 14, "694": 11, "449": 22, "551": 22 },
+  "KALOS_ROUTE_8_PERCENTAGES": {"72": 17, "557": 16, "425": 10, "619": 10, "688": 8, "320": 8, "325": 8, "359": 8, "686": 8, "335": 2, "336": 2, "371": 2},
+  "KALOS_ROUTE_8_HORDES": {"278+278+278+278+278": 60, "335+336+335+335+335": 18, "276+276+276+276+276": 5, "336+335+336+336+336": 18},
+  "KALOS_ROUTE_9_PERCENTAGES": {"551": 40, "449": 40, "694": 20},
   "KALOS_ROUTE_10_PERCENTAGES": { "133": 6, "209": 8, "193": 6, "701": 6, "309": 8, "561": 6, "228": 14, "299": 25, "587": 4, "622": 17 },
   "KALOS_ROUTE_11_PERCENTAGES": { "677": 6, "678": 5, "679": 5, "680": 4, "702": 5, "29": 15, "30": 2, "32": 15, "33": 3, "297": 5, "396": 2, "397": 5, "433": 3, "434": 11, "538": 5, "539": 5, "296": 4 },
   "KALOS_ROUTE_12_PERCENTAGES": { "692": 4, "693": 4, "690": 4, "691": 3, "72": 12, "458": 2, "79": 6, "102": 3, "127": 1, "128": 6, "131": 14, "179": 5, "214": 1, "241": 6, "278": 8, "417": 1, "441": 6, "557": 9, "688": 5 },
@@ -2201,7 +2217,7 @@
   "KALOS_ROUTE_18_PERCENTAGES": { "703": 3, "706": 3, "714": 3, "715": 3, "28": 4, "74": 7, "75": 16, "213": 2, "247": 5, "305": 5, "324": 4, "533": 5, "631": 3, "632": 19, "271": 8, "419": 5, "532": 5 },
   "KALOS_ROUTE_19_PERCENTAGES": { "700": 5, "701": 4, "704": 4, "705": 3, "650": 2, "653": 2, "656": 2, "24": 2, "70": 13, "93": 3, "195": 18, "207": 5, "452": 6, "455": 3, "588": 5, "616": 4, "618": 6, "194": 4, "1": 3, "4": 3, "7": 3 },
   "KALOS_SANTALUNE_FOREST_PERCENTAGES": {"664": 20, "13": 15, "10": 15, "661": 10, "511": 10, "513": 10, "515": 10, "25": 6, "14": 2, "11": 2},
-  "KALOS_GLITTERING_CAVE_PERCENTAGES": { "66": 9, "104": 7, "111": 7, "95": 5, "337": 4, "338": 4, "115": 2, "303": 2, "527": 31, "597": 5, "557": 24 },
+  "KALOS_GLITTERING_CAVE_PERCENTAGES": {"66": 30, "104": 20, "111": 10, "95": 10, "338": 10, "337": 10, "115": 5, "303": 5},
   "KALOS_REFLECTION_CAVE_PERCENTAGES": { "677": 7, "678": 6, "679": 5, "703": 5, "122": 5, "202": 3, "302": 2, "433": 4, "439": 14, "524": 14, "527": 21, "577": 5, "597": 4, "360": 5 },
   "KALOS_CONNECTING_CAVE_PERCENTAGES": {"293": 30, "307": 30, "41": 30, "610": 10},
   "CONNECTING_CAVE_HORDES": {"293+293+293+293+293": 60, "41+41+41+41+41": 35, "610+610+610+610+610": 5},

@@ -101,6 +101,16 @@ EVENTS = {
                                               "team": [341], "levels": [16], "movesets": {"341": ["VICE-GRIP", "SWORDS-DANCE"]}}},
         "dialogue": {"player_won": ["Trevor: Everyone sure has a different way of being a Trainer. Let's head for Ambrette Town."],
                      "player_lost": ["Tierno: Now that's teamwork!"]}}},
+    "xy_strength": {"lines": ["{player_name} received HM04 (Strength)!"], "gift_item": {"HM_STRENGTH": 1}, "flag": "xy_strength_got"},
+    "xy_glitter_tag": {"flag": "xy_glitter_tag_battled", "battle": {   # (X's grunts 694 + 695; your rival beside you: 575-577 / 130-132)
+        "name": "Team Flare Grunt", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [554], "levels": [23], "rewards": {"balls": 3},
+        "battle_options": {"double": True,
+                           "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "serena.png", "team": [677, 359, 654],
+                                       "levels": [18, 18, 20], "team_choice": {"650": [677, 359, 654], "653": [677, 359, 657], "656": [677, 359, 651]}},
+                           "second_trainer": {"name": "Team Flare Grunt", "class": "TEAM_FLARE", "sprite": "flare_grunt.png",
+                                              "team": [240], "levels": [23]}},
+        "dialogue": {"player_won": ["Team Flare Grunt: Unfashionable! We'll be back, and we'll look better doing it!"],
+                     "player_lost": ["Team Flare Grunt: Stylish AND strong!"]}}},
     "xy_route2_balls": {"lines": ["{player_name} received 10 Poke Balls!"], "gift_item": {"balls": 10}, "flag": "xy_route2_balls"},
     # ---------------- Unova (Black 2 / White 2's opening in Aspertia, Jordan 11-19; the scenes: dev/builders/town_maps/unova.py)
     "b2_bianca_starter": {"starter": "UNOVA"},
