@@ -6179,7 +6179,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if hop in outs:
             tiles = outs[hop]
             (e_i, e_x, e_y), e_mid = run._guide_entry
-            if came == hop and e_mid == mid:
+            if came == hop and e_mid == mid and guide.place_from(self.game, self.area_key) is None:   # (a place with its one-way
+                #  reach: the look-ahead below tells the way on - the first way in on this mission can be from the other
+                #  way round: past Twist Mountain's middle floor, in from the north going south, then north again; 11-29)
                 far = [t for t in tiles if t[0] != e_i or abs(t[1] - e_x) + abs(t[2] - e_y) > 6]
                 tiles = far or tiles
         else:
