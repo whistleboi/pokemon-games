@@ -183,10 +183,20 @@ def good_ways(game, here, tiles, hop, nxt):
     return keep if keep and len(keep) < len(tiles) else None
 
 
-def landing_part(game, here, tile, hop):
-    """Which part of hop (a place in parts) you land in by here's ground-floor way out at tile: its index in
-    place_groups(hop), as good_ways tells the landing (the map's edge pairing, else the same row or column). None: hop
-    isn't in parts, or the landing can't be told."""
+def place_from(game, area_key):
+    """A place in parts' one-way reach (journal_parts.json "from", 11-29): {"floor,x,y": [[floor, x, y, area], ...]} - from
+    each way in, the ways out you can walk to with the HMs you carry (ledges drop you into pockets). None: not in the table."""
+    if place_groups(game, area_key) is None:
+        return None
+    entry = _GROUPS["table"].get(area_key) or {}
+    inv = game.story_manager.inventory
+    held = sorted(h for h in entry.get("hms") or [] if inv.get(h, 0) > 0)
+    return (entry.get("from") or {}).get(",".join(held))
+
+
+def _landing(game, here, tile, hop):
+    """Where here's ground-floor way out at tile lands in hop (a place in parts): hop's way back to here nearest the
+    landing, as (floor, x, y, part index), as good_ways tells the landing. None: can't be told."""
     groups = place_groups(game, hop)
     if not groups:
         return None
@@ -197,7 +207,7 @@ def landing_part(game, here, tile, hop):
     plan = (m.get("floors") or [m])[0]
     art = plan.get("art") or m.get("art") or []
     H, W = len(art), len(art[0]) if art else 0
-    side = {(e[1], e[2]): gi for gi, grp in enumerate(groups) for e in grp if e[3] == here and e[0] == 0}
+    side = {(e[1], e[2]): (e[0], e[1], e[2], gi) for gi, grp in enumerate(groups) for e in grp if e[3] == here and e[0] == 0}
     if not side:
         return None
     to = (m.get("edge_to") or {}).get(f"{tile[0]},{tile[1]}")
@@ -212,36 +222,47 @@ def landing_part(game, here, tile, hop):
     return None if land is None else side[land]
 
 
+def landing_part(game, here, tile, hop):
+    """Which part of hop (a place in parts) you land in by here's ground-floor way out at tile: its index in
+    place_groups(hop). None: hop isn't in parts, or the landing can't be told."""
+    got = _landing(game, here, tile, hop)
+    return None if got is None else got[3]
+
+
 def part_trip(game, here, tile, hop, goal, limit=40):
-    """How many places it is from the part of hop that here's way out at tile lands in, to goal, going part by part
-    through places in parts (11-29, past Twist Mountain: its floors are pockets, and two ways out of the middle floor's
-    bottom pocket both go to Twist Mountain - one back to where you came in, one on round to the far side; place by place
-    they look the same). None: the landing can't be told, or no way."""
-    gi = landing_part(game, here, tile, hop)
-    if gi is None:
+    """How many places it is from where here's way out at tile lands in hop, to goal, going part by part through places
+    in parts (11-29, past Twist Mountain: its floors are pockets, and two ways out of the middle floor's bottom pocket
+    both go to Twist Mountain - one back to where you came in, one on round to the far side; place by place they look
+    the same). Where the table has a place's one-way reach, from the way in you landed by (going back south, a ledge
+    drops you into a pocket whose only way out is back up). None: the landing can't be told, or no way."""
+
+    def node(frm_area, t, n):
+        """The states you can be in, in n, come in from frm_area by its way out at t."""
+        if not place_groups(game, n):
+            return [(n, None)]
+        got = _landing(game, frm_area, t, n) if t else None
+        if got is not None:
+            return [(n, ("x", got[:3]) if place_from(game, n) else ("p", got[3]))]
+        return [(n, ("p", i)) for i, grp in enumerate(place_groups(game, n)) if any(e[3] == frm_area for e in grp)] or [(n, None)]
+    start = node(here, tile, hop)
+    if start == [(hop, None)] and place_groups(game, hop):
         return None
-    start = (hop, gi)
-    prev, q = {start: 0}, deque([start])
+    prev, q = {s: 0 for s in start}, deque(start)
     while q:
         cur = q.popleft()
-        area, part = cur
+        area, at = cur
         if area == goal:
             return prev[cur]
         if prev[cur] >= limit:
             continue
-        groups = place_groups(game, area)
-        if groups and part is not None:
-            ways = [(e[3], (e[1], e[2]) if e[0] == 0 else None) for e in groups[part]]
+        if at and at[0] == "x":
+            ways = [(e[3], (e[1], e[2]) if e[0] == 0 else None) for e in (place_from(game, area) or {}).get("%d,%d,%d" % at[1], [])]
+        elif at and at[0] == "p":
+            ways = [(e[3], (e[1], e[2]) if e[0] == 0 else None) for e in place_groups(game, area)[at[1]]]
         else:
             ways = [(n, None) for n in neighbours(game, area, True)]
         for n, t in ways:
-            ng = place_groups(game, n)
-            if not ng:
-                nxt = [(n, None)]
-            else:
-                li = landing_part(game, area, t, n) if t else None
-                nxt = [(n, li)] if li is not None else [(n, i) for i, grp in enumerate(ng) if any(e[3] == area for e in grp)] or [(n, None)]
-            for s in nxt:
+            for s in node(area, t, n):
                 if s not in prev:
                     prev[s] = prev[cur] + 1
                     q.append(s)
@@ -491,10 +512,14 @@ def neighbours(game, area_key, open_only=True, came=None):
         except Exception:
             sm = {}
         prog = game.loader.area_data.get("STORY_PROGRESSION", {})
-        for part in [sm] + list((sm.get("rooms") or {}).values()):
+        _past = lambda k: str(k).startswith("PAST_")   # (11-29: a ride between today and two years ago - the C-Gear trainer in
+        _g = _GOAL_NOW.get("goal")                       #  past Icirrus's Center - isn't a way while the goal is in the era
+        for part in [sm] + list((sm.get("rooms") or {}).values()):   #  you're in: the marker sent you home and back)
             for who in (part.get("people") or []) if isinstance(part, dict) else []:
                 for o in (who if isinstance(who, list) else [who]):
                     t = ((o.get("event") or {}).get("travel")) if isinstance(o, dict) else None
+                    if _g and _past(t) != _past(area_key) and _past(_g) == _past(area_key):
+                        continue
                     if isinstance(t, str) and t in prog and t != area_key and t not in out                             and (not open_only or _ok(story, o.get("condition"), area_key)):
                         out.append(t)
     if ways and not (area.get("travel_options") or area.get("explore_options") or area.get("route_menu")):
@@ -525,9 +550,13 @@ def _avoided(game, mission=None):
     return out
 
 
+_GOAL_NOW = {}   # (the goal path_to is looking for, read by neighbours: see its era rule)
+
+
 def path_to(game, start, goal, avoid=None, came=None):
     """Shortest list of areas from start to goal (both included), or None. (avoid: areas not to pass through, the
     tracked mission's own by default; ignored if there is no other way.)"""
+    _GOAL_NOW["goal"] = goal
     avoid = _avoided(game) if avoid is None else set(avoid)
     avoid -= {start, goal}
     for parts in (True, False):   # (places in parts: their own parts first; with no way at all that way, as one place -

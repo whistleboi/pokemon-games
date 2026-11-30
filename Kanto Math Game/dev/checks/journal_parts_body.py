@@ -1,3 +1,4 @@
+import json
 # The Journal marker in places whose parts don't join (Journal branch J7, 11-24; Jordan: "build part-level reach").
 #   bash dev/checks/run.sh journal_parts
 # assets/journal_parts.json (dev/builders/journal_parts_body.py: the walker's own reach, per HM that changes a place) tells
@@ -161,6 +162,23 @@ for _area, _came, _at, _want, _why in (
     _hit = _tw._guide_spot()
     check(_hit and tuple(_hit[0]) == _want, f"{_why} ({_hit})")
 story.tracked_mission = _tracked
+story.story_flags["past_badge_freeze"] = story.story_flags["w1_dt_reshiram"] = True   # (w1_m10: back south to Relic Castle)
+story.tracked_mission = "w1_m10"
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_area, _came, _at, _went = "PAST_TWIST_MOUNTAIN_NORTH", "PAST_ICIRRUS_CITY", (60, 14), []
+for _i in range(24):
+    story.current_area_key, story.last_area_key = _area, _came
+    _tw = _DS0(g)
+    _tw.run.player = _at
+    _hit = _tw._guide_spot()
+    _to = _hit and _tw.run.made(0).exits.get(tuple(_hit[0]))
+    _land = _hit and (_tm.get(_area, {}).get("edge_to") or {}).get("%d,%d" % tuple(_hit[0]))
+    _went.append(_area[19:] or "TWIST")
+    if not isinstance(_to, str) or not _to.startswith("PAST_TWIST") or not _land:
+        break
+    _came, _area, _at = _area, _to, tuple(_land)
+check(_to == "PAST_UNOVA_ROUTE_7" or _area == "PAST_TWIST_MOUNTAIN_ENTRANCE", f"back south from Icirrus (w1_m10), the marker leads through every pocket to the entrance, not round a dead end or home by the C-Gear ({len(_went)} floors: {_went}, then {_to})")
+story.story_flags.pop("past_badge_freeze", None); story.story_flags.pop("w1_dt_reshiram", None)
 _cas = walk_town("PAST_CASTELIA_CITY", None, play=False)
 _cas.player = (31, 68)
 _hit = _cas._guide_toward({("gym_street", (23, 48))}, "Cheren")
