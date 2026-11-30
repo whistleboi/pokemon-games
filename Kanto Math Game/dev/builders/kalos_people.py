@@ -78,7 +78,9 @@ MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1")}   # (
 
 # Zender1752's DeviantArt sheets (sources/kalos, credited): a big 3 x 4 grid of 48 x 64 cells on flat green (rows up,
 # down, left, right; columns step, stand, step), saved as JPEG - keyed out, scaled to our ~44 px figures, laid out as ours.
-ZENDER = {"sycamore": "pokemon_xy_prof_sycamore_overworld_sprite_by_zender1752_dataxs3-fullview.jpg"}
+ZENDER = {"sycamore": "pokemon_xy_prof_sycamore_overworld_sprite_by_zender1752_dataxs3-fullview.jpg",
+          "clemont": "pokemon_xy_clemont_citron_overworld_sprite_by_zender1752_dacmr0u-fullview.jpg",   # (batch 7)
+          "bonnie": "pokemon_xy_bonnie_eureka_overworld_sprite_by_zender1752_dacmr0w-fullview.jpg"}
 
 
 def _zender(path, out):

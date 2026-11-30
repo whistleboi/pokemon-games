@@ -134,6 +134,7 @@ EVENTS = {
     "xy_surf": {"lines": ["{player_name} received HM03 (Surf)!"], "gift_item": {"HM_SURF": 1}, "flag": "xy_surf_got"},
     "xy_fly": {"lines": ["{player_name} received HM02 (Fly)!"], "gift_item": {"HM_FLY": 1}, "flag": "xy_fly_got"},
     "xy_mountain_dex": {"lines": ["The Mountain Kalos Pokedex was added to {player_name}'s Pokedex!"], "flag": "xy_mountain_dex_got"},
+    "xy_kings_rock": {"lines": ["{player_name} received a King's Rock!"], "gift_item": {"KINGS_ROCK": 1}, "flag": "xy_kings_rock_got"},   # (Lysandre Cafe, after the Voltage Badge: X's batch 7)
     "xy_coumarine_rival": {"flag": "xy_coumarine_rival_battled", "battle": {
         "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 359, 654], "levels": [31, 31, 33],
         "team_choice": {"650": [678, 359, 654], "653": [678, 359, 657], "656": [678, 359, 651]},

@@ -156,7 +156,7 @@ def room(z, people, signs, box=None, stairs=None, links=None, scenes=None, extra
     rows, ppl, sg = _place(g, people, signs, extra_people)
     exits = {}
     for d in g["doors"]:
-        if d["to"] == OUTSIDE.get(z) and OUTSIDE.get(z) not in OUTSIDE:
+        if d["to"] in (OUTSIDE.get(z), X_OUT.get(z)) and OUTSIDE.get(z) not in OUTSIDE:
             ch, tgt = "v", "OUT:%d,%d" % _out_door(z)
         elif links and d["to"] in links:
             ch, tgt = links[d["to"]]
@@ -239,6 +239,7 @@ def route(z, people, signs, edges=None, exits=None, trainers=None, scenes=None, 
 
 
 OUTSIDE = {}   # (room zone -> the zone its way out leads to)
+X_OUT = {}     # (room zone -> the zone X's own door names, where the door stands in the next zone's crop: batch 7)
 
 # ------------------------------------------------------------------------------------------------------- Vaniville Town
 # Zones (X): 0 the town; 2 your house (both floors in one zone: the bedroom top-left, downstairs bottom-right, X's stairs
@@ -2177,3 +2178,681 @@ MAPS.update({"KALOS_ROUTE_10": ROUTE_10, "GEOSENGE_TOWN": GEOSENGE, "KALOS_ROUTE
              "SHALOUR_CITY": SHALOUR})
 MAPS.update({"KALOS_ROUTE_12": ROUTE_12, "AZURE_BAY": AZURE_BAY, "COUMARINE_CITY": COUMARINE, "KALOS_ROUTE_13": ROUTE_13,
              "KALOS_POWER_PLANT": POWER_PLANT})
+
+# ===================================================================================== Lumiose, the rest (batch 7, 11-30)
+# Zones (X): 65 / 66 North Boulevard (matrix 129, X's rails: kalos_import), 67 / 68 the plaza grid (130: avenues, alleys
+# and the five plazas, traced from X's own model: xtrace.py), 69 Centrico Plaza (131: the ring road round Prism Tower,
+# xtrace.centrico). Gates 72 (Route 13), 73 (Route 14), 74 (Route 16). Prism Tower: 77 1F, 79-82 the quiz floors 2F-5F,
+# 78 Clemont's roof. The rooms' people: kalos_lumiose_people.json (X's lines in our words), specials wired below.
+# X's warps between these zones come in pairs: each door is a way out (its letter in LINK) whose edge_to is the partner
+# warp's tile, so you come out where X puts you. A warp another zone lists but whose spot is in this crop is that
+# zone's ("of"): its partner is found by (zone, warp) on whichever map holds it. The ring's two joins (63 <-> 66,
+# 64 <-> 65) lie off both crops: the far map's last band row is the way through.
+LUMI = {63: "LUMIOSE_CITY", 64: "LUMIOSE_SOUTH_WEST", 65: "LUMIOSE_NORTH", 66: "LUMIOSE_NORTH_EAST",
+        67: "LUMIOSE_PLAZAS", 68: "LUMIOSE_PLAZAS_SOUTH", 69: "LUMIOSE_CENTRICO"}
+LINK = {63: "g", 64: "h", 65: "i", 66: "j", 67: "k", 68: "l", 69: "q"}
+JOIN = {(66, 63), (65, 64)}   # (far map, near map)
+POWER = "kalos_power_plant_cleared"
+BLACKOUT = {"flag": POWER, "look": "unseen",
+            "lines": ["A guard waves you back: There's a blackout. You can't go any farther until it's fixed."]}
+PEOPLE7 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_lumiose_people.json"),
+                         encoding="utf-8"))["rooms"]
+CHAMPION = "beat_kalos_champion"
+
+
+def _join_tiles(z):
+    g = GEO[str(z)]
+    for y in range(g["h"] - 1, -1, -1):
+        xs = [x for x, c in enumerate(g["rows"][y]) if c != "c"]
+        if xs:
+            return [(x, y) for x in xs]
+    return []
+
+
+def _partner(z, d):
+    """(map zone, x, y) of the warp X pairs door d of zone z with, or None."""
+    to = d["to"]
+    for mz in LUMI:
+        for p in GEO[str(mz)]["doors"]:
+            if p.get("of", mz) == to and p["warp"] == d["to_warp"] and p["to"] == d.get("of", z):
+                return mz, p["x"], p["y"]
+    if (to, z) in JOIN:
+        jt = _join_tiles(to)
+        return to, jt[len(jt) // 2][0], jt[len(jt) // 2][1]
+    return None
+
+
+def _main_ground(rows):
+    """The biggest piece of walkable ground on a map's rows (flood fill over open tiles)."""
+    H, W = len(rows), len(rows[0])
+    ok = lambda c: c in '."o'   # noqa: E731
+    seen, best = set(), set()
+    for y in range(H):
+        for x in range(W):
+            if (x, y) in seen or not ok(rows[y][x]):
+                continue
+            comp, st = set(), [(x, y)]
+            seen.add((x, y))
+            while st:
+                cx, cy = st.pop()
+                comp.add((cx, cy))
+                for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                    if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in seen and ok(rows[ny][nx]):
+                        seen.add((nx, ny))
+                        st.append((nx, ny))
+            if len(comp) > len(best):
+                best = comp
+    return best
+
+
+def _links(m, z, shut=None):
+    """X's warps on zone z's map m to the other Lumiose maps as ways out, each with its partner tile (edge_to). shut:
+    {map zone, or (map zone, x, y) of the door here: a bar} - the blackout: an unseen bar on those tiles till its flag."""
+    g = GEO[str(z)]
+    rows = [list(r) for r in m["art"]]
+    m.setdefault("edge_to", {})
+    bars = {}
+    main = _main_ground(rows)
+    near = lambda x, y: any((x + dx, y + dy) in main for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))   # noqa: E731
+    for y, r in enumerate(rows):   # (an edge tile in a walled-off pocket: no way through there)
+        for x, c in enumerate(r):
+            if c in "^v<>" and not near(x, y) and (x, y) not in main:
+                r[x] = "c"
+
+    def _bar(target, x, y):
+        b = (shut or {}).get((target, x, y), (shut or {}).get(target))
+        if b:
+            bars.setdefault(id(b), (b, []))[1].append([x, y])
+    for d in g["doors"]:
+        if d["to"] not in LUMI:
+            continue
+        part = _partner(z, d)
+        if part is None or part[0] == z:
+            continue
+        mz, px, py = part
+        if not near(d["x"], d["y"]):   # (a warp with no street beside it on our grid: the avenue's other tiles serve)
+            continue
+        rows[d["y"]][d["x"]] = LINK[mz]
+        m["exits"][LINK[mz]] = LUMI[mz]
+        m["edge_to"]["%d,%d" % (d["x"], d["y"])] = [px, py]
+        _bar(mz, d["x"], d["y"])
+    for far, near in JOIN:
+        if far != z:
+            continue
+        nd = [d for d in GEO[str(near)]["doors"] if d["to"] == z]
+        mid = nd[len(nd) // 2]
+        for x, y in _join_tiles(z):
+            rows[y][x] = LINK[near]
+            m["edge_to"]["%d,%d" % (x, y)] = [mid["x"], mid["y"]]
+            _bar(near, x, y)
+        m["exits"][LINK[near]] = LUMI[near]
+    for ch, target in list(m["exits"].items()):   # (an edge into another Lumiose map, closed in the blackout too)
+        zt = next((k for k, v in LUMI.items() if v == target), None)
+        if ch in "^v<>" and zt and (shut or {}).get(zt):
+            for y, r in enumerate(rows):
+                for x, c in enumerate(r):
+                    if c == ch:
+                        _bar(zt, x, y)
+    m["art"] = ["".join(r) for r in rows]
+    if bars:
+        m.setdefault("barred", []).extend(dict(b, tiles=t) for b, t in bars.values())
+    return m
+
+
+def _talk(z, extra=None, skip=()):
+    """A room's people from kalos_lumiose_people.json: {n: option}; extra {n: option or list} replaces / adds (gifts,
+    staff); the post-game ones turn up once you're Champion."""
+    out, seen = {}, set()
+    at = {p["n"]: (p["x"], p["y"]) for p in GEO[str(z)]["people"]}
+    for n, p in sorted((PEOPLE7.get(str(z)) or {}).items(), key=lambda kv: int(kv[0])):
+        if int(n) in skip or at.get(int(n)) in seen:   # (two of X's on one tile - a pair carrying a table: one of them)
+            continue
+        seen.add(at.get(int(n)))
+        kw = {"condition": [CHAMPION]} if p.get("post_game") else {}
+        out[int(n)] = _say(p["who"], *p["lines"], **kw)
+    out.update(extra or {})
+    return out
+
+
+def _lift(rooms, order, spots):
+    """A lift through floors (X's lift trigger in each): order [room names, bottom up], spots {room: (x, y)} - the lift
+    tile there; up from it goes the next floor, and a tile beside it (the first open one) goes down."""
+    for i, name in enumerate(order):
+        rm = rooms[name]
+        rows = [list(r) for r in rm["art"]]
+        if spots.get(name) is None or rows[spots[name][1]][spots[name][0]] != ".":   # (X's lift is a menu at its door:
+            w = len(rows[0])   # a free tile against the top wall, nearest the middle)
+            x, y = min(((a, b) for b, r in enumerate(rows) for a, c in enumerate(r) if c == "." and b > 0 and rows[b - 1][a] == "c"
+                        and all(rows[b][q] not in "N!" for q in (a - 1, a + 1) if 0 <= q < w)),
+                       key=lambda t: (t[1], abs(t[0] - w // 2)))
+        else:
+            x, y = spots[name]
+        if i + 1 < len(order):
+            rows[y][x] = "g"
+            rm["exits"]["g"] = "ROOM:" + order[i + 1]
+        if i > 0:
+            down = (x, y) if i + 1 == len(order) else next(
+                (q for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if rows[q[1]][q[0]] not in "cND!g"), (x, y))
+            rows[down[1]][down[0]] = "h"
+            rm["exits"]["h"] = "ROOM:" + order[i - 1]
+        rm["art"] = ["".join(r) for r in rows]
+
+
+def _trig(z, script=None):
+    t = [t for t in GEO[str(z)]["triggers"] if script is None or t["script"] == script]
+    return (t[0]["x"], t[0]["y"]) if t else None
+
+
+# --------------------------------------------------------------------------------------- the gates north of the ring
+GATE_R13 = gate(
+    72, {0: _say("Furfrou", "Fouaf?"),
+         1: [_say("Gate guard", "Word just came through: the power is back on!", condition=[POWER]),
+             _say("Gate guard", "Lumiose doesn't feel like itself with the tower dark.", condition=["not:" + POWER])],
+         2: _say("Pokemon Ranger", "They say Clemont ran all over town doing what he could while the power was out.")},
+    {"v": ("LUMIOSE_NORTH", [(4, 15)]), "^": ("KALOS_ROUTE_13", [(4, 0)])})
+GATE_R14 = gate(
+    73, {0: _say("Gate guard", "Good day! This is the gate to Route 14."),
+         1: _say("Tourist", "Cafes are funny. The people inside watch the passers-by, and the passers-by watch them right back."),
+         2: [_say("Worker", "The blackout scrambled something in this gate. Clemont's busy at the Gym, so it's up to me to fix it.",
+                  condition=["not:has_voltage_badge"]),
+             _say("Worker", "All of Lumiose's power lines run underground. Keeps the city looking beautiful!",
+                  condition=["has_voltage_badge"])]},
+    {"v": ("LUMIOSE_NORTH", [(4, 15)]), "^": ("KALOS_ROUTE_14", [(4, 0)])})
+GATE_R14["barred"] = [{"tiles": [[4, 0]], "until": {"condition": ["has_voltage_badge"]},
+                       "look": "unseen", "lines": ["The gate's doors won't open. The blackout scrambled something in them..."]}]
+GATE_R16 = gate(
+    74, {2: _say("Gate guard", "Good day! This is the gate to Route 16."),
+         0: _say("Veteran", "I saw a giant of a man - nine feet tall! They say he's wandered for 3,000 years looking for a Pokemon."),
+         1: _say("Veteran by the window", "Route 15 sits between Routes 14 and 16... by number, anyway."),
+         3: _say("Girl in a kimono", "My Espurr keeps clawing at my sleeves. It must be the way they sway!"),
+         4: _say("Espurr", "Myaow myaow!"),
+         5: _say("Roller Skater", "Anyone tough enough to reach Route 15 can pass right through here!")},
+    {"<": ("LUMIOSE_NORTH_EAST", [(0, 4)]), ">": ("KALOS_ROUTE_16", [(15, 4)])})
+GATE_R16["barred"] = [{"tiles": [[15, 4]], "until": {"condition": ["has_fairy_badge"]}, "look": "unseen",
+                       "lines": ["Gate guard: Only those who've made it to Route 15 can pass. Come back once you have!"]}]
+ROUTE_13["art"] = [r[:67] + "w" + r[68:] if y == 98 else r for y, r in enumerate(ROUTE_13["art"])]
+ROUTE_13["exits"]["w"] = "LUMIOSE_GATE_R13"
+
+# ----------------------------------------------------------------------------------------- North Boulevard, west (65)
+SHAUNA_NORTH = [{"trigger": "enter", "condition": [POWER, "not:xy_shauna_north"], "flag": "xy_shauna_north",
+                 "cast": [{"sheet": "kx_shauna.png", "from": [70, 40], "to": "player",
+                           "lines": ["Shauna: {player_name}! I ran after you the second I saw you!",
+                                     "Shauna: Guess what - the power's back on in Lumiose! Some bad guys were stealing electricity from the Power Plant...",
+                                     "Shauna: ...and somebody stopped them! Nobody knows who. ...Wait, it was YOU?! No way!",
+                                     "Shauna: And they're going to light Prism Tower! Let's go watch, {player_name} - it's the best sight in the city!",
+                                     "Shauna: Straight down the avenue and you'll run right into Prism Tower!"],
+                           "leave": [63, 63]}]}]
+GALETTE = {"text": "Galette stand", "action": "EVENT", "_look": "sheet:kx_waitress.png",
+           "event": {"world": "kalos_story", "galette": True}}
+LUMIOSE_NORTH = town(
+    65, {0: _say("Skiddo", "Snrff... A Skiddo is dozing here. It looks like it's waiting for someone."),
+         3: _say("Woman", "It only ever rains for a moment in Lumiose. The showers pass before you notice."),
+         5: _say("Gentleman", "Shopping in Lumiose ought to count as self-improvement!"),
+         6: _say("Tourist", "There's where I'm meant to go... and there's where the alleys lead. Don't you wonder?"),
+         7: _say("Tourist by the stand", "A Lumiose Galette with a Shalour Sable - that's the dream pairing!"),
+         8: GALETTE,
+         9: _say("Beauty", "My Pokemon keeps nudging me toward the art museum. Not in words - I can just tell."),
+         10: _say("Pyroar", "Bawarr!")},
+    {}, {72: ("gate", None, "LUMIOSE_GATE_R13"), 73: ("gate", None, "LUMIOSE_GATE_R14"), 114: ("house", "office2"),
+         149: ("house", "office1"), 151: ("house", "cafe_triste")},
+    rooms={}, edges={66: "LUMIOSE_NORTH_EAST"}, scenes=SHAUNA_NORTH)
+
+# ----------------------------------------------------------------------------------------- North Boulevard, east (66)
+LUMIOSE_NORTH_E = town(
+    66, {1: _say("Espurr", "Myaow?"),
+         2: _say("Woman by the museum", "\"Beauty and the Beast\": a prince turned into a Pokemon, and the woman who loved him anyway."),
+         4: _say("Little girl", "I like, um, Marill and... Azumarill... and Marill!"),
+         6: _say("Skiddo", "Two Skiddo sleep in front of the station every day, still waiting for the Trainer who left them..."),
+         7: _say("Marill", "Ril-l-l-l!"),
+         8: _say("Woman", "Lumiose is bursting with shops! I can never decide where to go next."),
+         9: _say("Gentleman", "Hmm, trying to look stylish, are we? ...Oh my. You actually are!"),
+         10: _say("Girl in a kimono", "Those two abandoned Skiddo by the station... isn't it sweet of me to think they're sweet?"),
+         11: _say("Man by the cafe", "Every cafe on this street has its own crowd. Find yours!"),
+         12: {"text": "Roller Skater", "action": "EVENT", "_look": "sheet:kx_roller_f.png",
+              "event": {"lines": ["You... aren't half bad. Then I'll tell you something...",
+                                  "Get up speed, then go off a ledge and... fwip! That's the backflip. Even you can do it."],
+                        "flag": "xy_trick_backflip", "done": ["Fwip! Even you can do it..."]}},
+         13: _say("Beauty", "Lumiose Station's high-speed trains will take you all over Kalos someday!")},
+    {}, {74: ("gate", None, "LUMIOSE_GATE_R16"), 76: ("center", "center"), 104: ("house", "museum"),
+         109: ("house", "station"), 110: ("house", "institute"), 111: ("house", "office3"), 120: ("house", "cafe_action"),
+         121: ("house", "cafe_bataille"), 129: ("house", "cafe_ultimo"), 135: ("house", "hotel")},
+    rooms={}, edges={65: "LUMIOSE_NORTH"})
+
+# ------------------------------------------------------------------------------------------- the plaza grid (67, 68)
+FLARE_CAFE_GRUNT = _say("Team Flare Grunt", "This flame-red cafe suits rising stars like us. We debate how to build a better tomorrow...",
+                        "Bitter and dark - that's how espresso should be.", _look="sheet:kx_flare_f.png")
+LUMIOSE_PLAZAS = town(
+    67, {0: FLARE_CAFE_GRUNT,
+         4: _say("Guard", "I'm sorry. There's a blackout - you can't go any farther until it's fixed.", condition=["not:" + POWER]),
+         5: _say("Guard ", "I'm sorry. There's a blackout - you can't go any farther until it's fixed.", condition=["not:" + POWER])},
+    {}, {359: ("center", "center"), 93: ("house", "lysandre_cafe"), 118: ("house", "trevor"), 122: ("house", "juice"),
+         126: ("house", "le_yeah"), 127: ("house", "vacant"), 131: ("house", "ball_boutique"), 132: ("house", "cafe_amie"),
+         140: ("house", "le_wow"), 146: ("house", "sushi"), 147: ("house", "cafe_gallant"), 148: ("house", "cafe_kizuna"),
+         150: ("house", "cafe_rouleau"), 119: ("house", "loto"), 134: ("house", "press")},
+    rooms={}, edges={68: "LUMIOSE_PLAZAS_SOUTH"},
+    trainers_on_map=True)
+LUMIOSE_PLAZAS_S = town(
+    68, {0: {"text": "Roller Skater", "action": "EVENT", "_look": "sheet:kx_roller_m.png",
+             "event": {"lines": ["Here's a super move: kick off the ground to double your speed - the drift-and-dash!",
+                                 "Push the other way as you land. Go on - fly like the wind!"],
+                       "flag": "xy_trick_drift", "done": ["Drift-and-dash! Fly like the wind!"]}}},
+    {}, {89: ("house", "couture"), 117: ("house", "friseur"), 123: ("house", "herboriste"), 128: ("house", "stones"),
+         130: ("house", "cafe_woof"), 133: ("house", "cafe_cyclone"), 143: ("house", "boutique_guide")},
+    rooms={}, edges={67: "LUMIOSE_PLAZAS"})
+
+# The alleys' ten trainers (X's 563-572, flags 936-945): placed where X has them; the three Beauties give X's items.
+ALLEY = {(67, 1): "Punk Guy Faust", (67, 2): "Black Belt Killian", (67, 3): "Beauty Anais", (68, 1): "Chef Kamaboko",
+         (68, 2): "Waitress Paget", (68, 3): "Garcon Jacopo", (68, 4): "Owner Toro", (68, 5): "Punk Girl Lillian",
+         (68, 6): "Beauty Cassandra", (68, 7): "Beauty Aimee"}
+ALLEY_AT = {(68, 2): (61, 62)}   # (X's Waitress Paget stands on a rail line that doesn't decode: here, in a back street)
+for _m, _z in ((LUMIOSE_PLAZAS, 67), (LUMIOSE_PLAZAS_S, 68)):
+    _m.pop("trainers_on_map", None)
+    _g = GEO[str(_z)]
+    _rows = [list(r) for r in _m["art"]]
+    _spots, _moves = [], {}
+    for _p in _g["people"] + [{"n": n, "x": x, "y": y, "dir": 1} for (z, n), (x, y) in ALLEY_AT.items() if z == _z]:
+        _name = ALLEY.get((_z, _p["n"]))
+        if _name and _rows[_p["y"]][_p["x"]] != "c":
+            _rows[_p["y"]][_p["x"]] = "X"
+            _spots.append((_p["y"], _p["x"], _name))
+            _moves["%d,%d" % (_p["x"], _p["y"])] = {"m": "face", "d": FACE.get(_p["dir"], "d"), "s": 3}
+    _m["art"] = ["".join(r) for r in _rows]
+    _m["trainer_spots"] = [n for _y, _x, n in sorted(_spots)]
+    _m["moves"] = _moves
+
+# ---------------------------------------------------------------------------------- Centrico Plaza and Prism Tower (69)
+RELIGHT = [{"trigger": "enter", "condition": [POWER, "not:xy_tower_lit"], "flag": "xy_tower_lit",
+            "cast": [{"sheet": "kx_shauna.png", "from": [55, 72], "to": "player", "stay": True,
+                      "lines": ["Shauna: Perfect timing! They're about to turn on the lights!",
+                                "Shauna: Look - that's Clemont! He's Lumiose's Gym Leader, and he invents all kinds of gadgets!"]},
+                     {"sheet": "kx_clemont.png", "from": [57, 77], "stay": True,
+                      "lines": ["Bonnie: Aren't you done yet?",
+                                "Clemont: Not quite... I just need to check the lighting circuit.",
+                                "Clemont: Oh, Shauna! And you're... a challenger? Sorry - could you wait just a moment?",
+                                "Clemont: Everything's ready! The future is now, thanks to science! Prism Tower lighting system... ACTIVATE!",
+                                "Shauna: ...I think this feeling is called being \"entranced\". Another great memory with you, {player_name}!",
+                                "Clemont: Excellent. My lighting system worked brilliantly, like all my inventions.",
+                                "Bonnie: Yeah, yeah. There are challengers waiting for you, you know.",
+                                "Bonnie: Prism Tower itself is Lumiose City's Pokemon Gym!"],
+                      "leave": [55, 78]},
+                     {"as": 0, "lines": ["Shauna: Good luck at the Gym! I'll be cheering for you!"], "leave": [40, 70]}]}]
+GYM_ANSWERS = {"2f": 3, "3f": 1, "4f": 3, "5f": 2}   # (X's: Pikachu, Fletchling, Panpour, Vivillon - the walkthrough's)
+GYM_QUIZ = {"2f": ["Who's that Pokemon?! 1. Emolga  2. Dedenne  3. Pikachu"],
+            "3f": ["Who's that Pokemon?! 1. Fletchling  2. Pidgey  3. Taillow"],
+            "4f": ["Who's that Pokemon?! 1. Pansage  2. Pansear  3. Panpour"],
+            "5f": ["Which one is Vivillon? Number 1, number 2, or number 3?"]}
+GYM_FLOOR = {"2f": (79, "SCHOOL_KID", "school_kid_m.png", "kx_schoolboy.png",
+                    [("Schoolboy Arno", 417, 34), ("Schoolboy Sherlock", 618, 34), ("Schoolboy Finnian", 702, 34)]),
+             "3f": (80, "ACE_TRAINER", "acetrainer_f.png", "kx_rising_star_f.png",
+                    [("Rising Star Estel", 26, 35), ("Rising Star Nelly", 82, 35), ("Rising Star Helene", 310, 35)]),
+             "4f": (81, "ACE_TRAINER", "acetrainer_m.png", "kx_ace_m.png",
+                    [("Ace Trainer Mathis", 171, 36), ("Ace Trainer Maxim", 101, 36), ("Ace Trainer Rico", 181, 36)]),
+             "5f": (82, "POKEFAN", "pokefan_f.png", "kx_pokefan_f.png",
+                    [("Poke Fan Abigail", 312, 34), ("Poke Fan Lydie", 311, 34), ("Poke Fan Tara", 25, 34)])}
+GYM_N = {14: 1, 19: 2, 24: 3}   # (X stands the three trainers at x 14 / 19 / 24: answers 1, 2, 3, the lifts behind them)
+
+
+def _quiz_floor(fl, k):
+    """A quiz floor: Bonnie asks; you answer by battling the trainer with that number. The right one's win opens the lift
+    behind them; a wrong one is another battle (X: 4 to 12 battles in all)."""
+    z, cls, sprite, sheet, trainers = GYM_FLOOR[fl]
+    asked = "xy_gym_quiz_" + fl
+    right = "xy_gym_floor_" + fl
+    bonnie = [{"text": "Bonnie", "action": "EVENT", "_look": "sheet:kx_bonnie.png", "condition": ["not:" + asked],
+                   "event": {"lines": (["Bonnie: You're that Trainer from before! I'm Bonnie, the Gym Leader's little sister. Quiz time!"]
+                                       if fl == "2f" else ["Bonnie: Quiz time!"]) + GYM_QUIZ[fl] +
+                                      ["Bonnie: Go and battle the Trainer with the same number as your answer!"],
+                             "flag": asked}},
+                  _say("Bonnie", "Bonnie: " + GYM_QUIZ[fl][0], "Bonnie: Battle the Trainer with your answer's number!",
+                       condition=[asked, "not:" + right], _look="sheet:kx_bonnie.png"),
+                  _say("Bonnie", "Bonnie: Ding-ding-ding! Correct! Up you go - the lift's open.", condition=[right],
+                       _look="sheet:kx_bonnie.png")]
+    people = {}
+    for p in GEO[str(z)]["people"]:
+        num = GYM_N.get(p["x"])
+        if not num:
+            continue
+        name, mon, lv = trainers[num - 1]
+        ok = num == GYM_ANSWERS[fl]
+        won = "Bonnie: Ding-ding-ding! You're correct! Aren't you a clever one!" if ok else \
+            "Bonnie: Buzz! Too bad, so sad - wrong answer! You'll have to battle another Trainer."
+        b = {"name": name, "class": cls, "sprite": sprite, "team": [mon], "levels": [lv], "rewards": {"balls": 2},
+             "dialogue": {"player_won": [won]}}
+        flag = right if ok else "gym_trainer_LUMIOSE_CENTRICO_%d" % (k * 3 + num)   # (the right one's win opens the lift)
+        ev = {"lines": ["I'm number %d! Is that your answer? Then let's battle!" % num], "battle": b, "flag": flag,
+              "done": ["That was my number. Talk to Bonnie if you're stuck!"]}
+        people[p["n"]] = [{"text": name, "action": "EVENT", "_look": "sheet:" + sheet, "condition": [asked, "not:" + flag],
+                           "event": ev},
+                          _say(name, "Talk to Bonnie first - she asks the questions!", condition=["not:" + asked], _look="sheet:" + sheet),
+                          _say(name, "Up you go! I'm rooting for you.", condition=[flag], _look="sheet:" + sheet)]
+    rm = room(z, people, {}, extra_people=[(16, 23, bonnie)])   # (X's Bonnie stands up on her quiz stand: here in front of it)
+    up = next((t for t in GEO[str(z)]["triggers"] if t["script"] == 8), None)
+    if up:   # (the lift up, behind the right answer's trainer: shut till they're beaten)
+        rm["barred"] = [{"tiles": [[up["x"], up["y"]]], "flag": right, "look": "unseen",
+                         "lines": ["The lift won't move. Answer Bonnie's quiz first!"]}]
+    return rm
+
+
+CLEMONT_SCENE = [{"trigger": {"zone": [15, 16, 23, 19]}, "condition": ["not:has_voltage_badge", "not:xy_clemont_hello"],
+                  "flag": "xy_clemont_hello", "cast": [],
+                  "call": ["Clemont: Oh! Thank you for coming. Allow me to introduce myself...",
+                            "Bonnie: This is Lumiose City's Gym Leader, Clemont! Watch out - my brother's strong!",
+                            "Clemont: Bonnie, how many times... It's not our own strength that matters. None of us would be here without our Pokemon.",
+                            "Bonnie: I know, I know! Anyway, have an awesome battle, you two!",
+                            "Clemont: She's right about that, at least. Let's both do our best!"]}]
+PRISM_ROOMS = {
+    "tower": room(77, {0: [_say("Gym guide", "What's cooking, future Champ? Lumiose's Gym is full of Electric types - you can feel the buzz!",
+                                "It's a quiz Gym, too. Answer Bonnie's questions by battling the Trainer with the right number!",
+                                "Ground moves hit Electric types hard. Water and Flying types... not so much!",
+                                condition=["not:has_voltage_badge"]),
+                           _say("Gym guide", "For beating Clemont, we've carved your name into those statues!",
+                                condition=["has_voltage_badge"])],
+                       1: _say("Rising Star", "Electric-type Pokemon don't have many weaknesses."),
+                       3: _say("Bonnie", "Bonnie: You and your Pokemon are becoming such good friends! I can tell!",
+                               condition=["has_voltage_badge"], _look="sheet:kx_bonnie.png"),
+                       4: _say("Worker", "The lit tower is like a lighthouse for people's hearts. It looks wasteful, but it matters.")},
+                  {2: ["LUMIOSE CITY POKEMON GYM", "Gym Leader: Clemont", "The inventor lighting up the world."]}),
+    "roof": room(78, {0: [{"text": "Gym", "action": "GYM", "_look": "sheet:kx_clemont.png", "condition": ["not:has_voltage_badge"]},
+                          _say("Clemont", "Clemont: All I want is to enjoy every day with my Pokemon, doing the science I love!",
+                               condition=["has_voltage_badge"], _look="sheet:kx_clemont.png")],
+                      1: [_say("Bonnie", "Bonnie: Go get him, challenger!", condition=["not:has_voltage_badge"], _look="sheet:kx_bonnie.png"),
+                          _say("Bonnie", "Bonnie: You're a pretty amazing Trainer! Keep whipping my brother into shape!",
+                               condition=["has_voltage_badge"], _look="sheet:kx_bonnie.png")]},
+                 {}, scenes=CLEMONT_SCENE),
+}
+for _k, _fl in enumerate(("2f", "3f", "4f", "5f")):
+    PRISM_ROOMS[_fl] = _quiz_floor(_fl, _k)
+_lift(PRISM_ROOMS, ["tower", "2f", "3f", "4f", "5f", "roof"],
+      {"tower": _trig(77, 3), "2f": _trig(79, 8), "3f": _trig(80, 8), "4f": _trig(81, 8), "5f": _trig(82, 8),
+       "roof": _trig(78, 5)})
+for _fl, _z in (("2f", 79), ("3f", 80), ("4f", 81), ("5f", 82), ("roof", 78)):   # (down: X's lift tile at the floor's foot)
+    _t = _trig(_z, 7) or _trig(_z, 5)
+    _rm = PRISM_ROOMS[_fl]
+    _rows = [list(r) for r in _rm["art"]]
+    for _y, _r in enumerate(_rows):
+        for _x, _c in enumerate(_r):
+            if _c == "h" and (_x, _y) != _t:
+                _r[_x] = "."
+    _rows[_t[1]][_t[0]] = "h"
+    _rm["art"] = ["".join(r) for r in _rows]
+OUTSIDE.update({77: 69})
+CENTRICO = town(
+    69, {}, {}, {77: ("house", "tower")}, rooms=PRISM_ROOMS, scenes=RELIGHT,
+    extra_people=[(57, 80, _say("Clemont", "Clemont: The Gym's at the top of the tower. I'll be waiting!", condition=["xy_tower_lit", "not:has_voltage_badge"],
+                                _look="sheet:kx_clemont.png"))])
+CENTRICO["barred"] = [{"tiles": [[d["x"], d["y"]] for d in GEO["69"]["doors"] if d["to"] == 77], "flag": "xy_tower_lit",
+                       "look": "unseen", "lines": ["Prism Tower is dark. Its doors won't open without power."]}]
+
+# ------------------------------------------------------------------------------------------------- the rooms (batch 7)
+OUTSIDE.update({114: 65, 149: 65, 151: 65, 115: 114, 116: 114, 87: 149,
+                76: 66, 104: 66, 109: 66, 110: 66, 111: 66, 120: 66, 121: 66, 129: 66, 135: 66, 105: 104, 106: 104,
+                112: 111, 113: 111, 136: 135, 137: 135, 138: 135, 139: 135,
+                359: 67, 93: 67, 118: 67, 122: 67, 126: 67, 127: 67, 131: 67, 132: 67, 140: 67, 146: 67, 147: 67,
+                148: 67, 150: 67, 119: 67, 134: 67,
+                89: 68, 117: 68, 123: 68, 128: 68, 130: 68, 133: 68, 143: 68, 90: 89, 92: 91, 145: 144})
+X_OUT.update({76: 65, 104: 65, 119: 68, 134: 68})
+HEAL, SHOP = {"text": "Nurse", "action": "HEAL"}, {"text": "Shop", "action": "SHOP"}
+STAR_PIECE = {"text": "Scientist", "action": "EVENT", "event": {
+    "world": "kalos_story", "show_ability": ["AROMAVEIL", "FLOWERVEIL", "SWEETVEIL"], "gift": "STAR_PIECE", "flag": "xy_star_piece",
+    "ask": ["Oh, if only I could see a Pokemon with Aroma Veil, Flower Veil or even Sweet Veil..."],
+    "thanks": ["Oh my! It really has that Ability! Let me have a little look... Mm-hmm. Thank you! Please, take this."],
+    "done": ["Combine Abilities wisely and you can do fantastic things in Double Battles!"]}}
+GHOST = {"text": "Girl", "action": "EVENT", "condition": ["not:xy_ghost_girl"], "_look": "sheet:kx_schoolgirl.png",
+         "event": {"lines": ["(Someone is standing right behind you...)", "Girl: ...No, you're not the one...",
+                             "(You turn around - but there's no one there.)"], "flag": "xy_ghost_girl"}}
+EERIE = [{"text": "Scientist", "action": "EVENT", "condition": ["party_move:EERIE-IMPULSE", "not:xy_eerie_revive"],
+          "event": {"lines": ["Would you look at that! Your Pokemon knows Eerie Impulse! Won't you show me, just once?",
+                              "(Your Pokemon used Eerie Impulse!)",
+                              "Aha! So it's the wave's frequency! You've been a great help - please, take this."],
+                    "gift_item": {"REVIVE": 1}, "flag": "xy_eerie_revive"}},
+         _say("Scientist", "The Eerie Impulse some Pokemon give off... I wonder what's so eerie about it.",
+              condition=["not:party_move:EERIE-IMPULSE", "not:xy_eerie_revive"]),
+         _say("Scientist ", "Eerie Impulse lowers a target's Sp. Atk with its odd frequency. Science!", condition=["xy_eerie_revive"])]
+HOTEL_DESK = {"text": "Front desk", "action": "EVENT",
+              "event": {"lines": ["Welcome to Hotel Richissime. A night with us is $100,000. ...Thank you. Sleep well!",
+                                  "(You and your Pokemon had a wonderful night's rest.)"], "pay": 100000, "heal": True}}
+HERBS = {"text": "Herbalist", "action": "SHOP", "stock": ["HEAL_POWDER", "ENERGY_POWDER", "ENERGY_ROOT", "REVIVAL_HERB"]}
+STONES = {"text": "Stone dealer", "action": "SHOP", "stock": ["FIRE_STONE", "WATER_STONE", "THUNDER_STONE", "LEAF_STONE",
+                                                               "MOON_STONE", "SUN_STONE", "SHINY_STONE", "DUSK_STONE", "DAWN_STONE"]}
+BALLS7 = {"text": "Poke Ball clerk", "action": "SHOP", "stock": ["QUICK_BALL", "DIVE_BALL", "TIMER_BALL", "PREMIER_BALL", "HEAL_BALL",
+                                                                 "NET_BALL", "NEST_BALL", "DUSK_BALL", "REPEAT_BALL", "LUXURY_BALL"]}
+BALL_GIRL = {"text": "Round-things girl", "action": "EVENT",
+             "event": {"lines": ["Do you like round things? I knew it! Here - a little something round!"],
+                       "daily_gift": {"key": "xy_ball_girl", "items": [{"HEAL_BALL": 3}, {"LUXURY_BALL": 1}], "order": False,
+                                      "wait": ["Come back tomorrow for another round thing!"]}}}
+
+
+def _gift7(z, n, item, flag, count=1):
+    p = PEOPLE7[str(z)][str(n)]
+    return _gift(p["who"], p["lines"], item, flag, [p["lines"][-1]], count=count)
+
+
+LYSANDRE_CAFE_SCENE = [{"trigger": "enter", "condition": ["has_voltage_badge", "not:xy_kings_rock"], "flag": "xy_kings_rock",
+                        "cast": [{"person": "Professor Sycamore",
+                                  "lines": ["Sycamore: Over here! I was just talking with Lysandre about Mega Evolution.",
+                                            "Lysandre: Congratulations to you as well. Mega Evolution is something I'd like to use, too.",
+                                            "Sycamore: Lysandre is of royal blood, you know. A true chosen one.",
+                                            "Lysandre: I descend from the king's younger brother. But that tale is 3,000 years old.",
+                                            "Lysandre: People are of two kinds: those who give, and those who take. Like Kalos's two legends - one gave life, one took it.",
+                                            "Lysandre: Long ago the king of Kalos made a terrible weapon, and the fire of destruction was unleashed.",
+                                            "Lysandre: What he did was wrong... but it did wash that era clean of its filth.",
+                                            "Lysandre: Thank you for listening. Take this, as an apology for your time.",
+                                            "Sycamore: A passionate man - like a blazing flame. But his is only one way of seeing things.",
+                                            "Sycamore: What truly matters is the time you spend with others, {player_name}. Treasure your journey!"],
+                                  "then": "event:xy_kings_rock"}]}]
+LUMIOSE_NORTH["rooms"].update({
+    "office2": room(114, _talk(114), {}), "office2_2f": room(115, _talk(115, {0: GHOST}), {}),
+    "office2_3f": room(116, _talk(116, {2: _gift7(116, 2, "PROTEIN", "xy_dojo_protein"),
+                                        5: _gift7(116, 5, "EXPERT_BELT", "xy_dojo_expert_belt")}), {}),
+    "office1": room(149, _talk(149), {}), "office1_2f": room(87, _talk(87), {}),
+    "cafe_triste": room(151, _talk(151), {}),
+})
+_lift(LUMIOSE_NORTH["rooms"], ["office2", "office2_2f", "office2_3f"],
+      {"office2": _trig(114), "office2_2f": _trig(115), "office2_3f": _trig(116)})
+_lift(LUMIOSE_NORTH["rooms"], ["office1", "office1_2f"], {"office1": _trig(111), "office1_2f": _trig(87)})
+LUMIOSE_NORTH_E["rooms"].update({
+    "center": room(76, _talk(76, {2: HEAL, 8: SHOP, 9: dict(SHOP, text="Shop ")}), {}),
+    "museum": room(104, _talk(104, {9: _gift7(104, 9, "TM044", "xy_museum_tm82")}), {}, links={105: ("g", "ROOM:museum_2f")}),
+    "museum_2f": room(105, _talk(105), {}, links={104: ("h", "ROOM:museum"), 106: ("g", "ROOM:museum_3f")}),
+    "museum_3f": room(106, _talk(106), {}, links={105: ("h", "ROOM:museum_2f")}),
+    "station": room(109, _talk(109), {}), "institute": room(110, _talk(110), {}),
+    "office3": room(111, _talk(111, {0: STAR_PIECE}), {}), "office3_2f": room(112, _talk(112), {}),
+    "office3_4f": room(113, _talk(113, {1: _gift7(113, 1, "PRISM_SCALE", "xy_prism_scale")}), {}),
+    "cafe_action": room(120, _talk(120), {}), "cafe_bataille": room(121, _talk(121), {}),
+    "cafe_ultimo": room(129, _talk(129), {}),
+    "hotel": room(135, _talk(135, {7: HOTEL_DESK}, skip=(6,)), {}), "hotel_2f": room(136, _talk(136), {}),
+    "hotel_3f": room(137, _talk(137), {}), "hotel_4f": room(138, _talk(138), {}),
+    "hotel_5f": room(139, _talk(139, {18: _gift7(139, 18, "TM277", "xy_hotel_tm49")}), {}),
+})
+_lift(LUMIOSE_NORTH_E["rooms"], ["office3", "office3_2f", "office3_4f"],
+      {"office3": _trig(111), "office3_2f": _trig(112), "office3_4f": _trig(113)})
+_lift(LUMIOSE_NORTH_E["rooms"], ["hotel", "hotel_2f", "hotel_3f", "hotel_4f", "hotel_5f"],
+      {"hotel": _trig(135), "hotel_2f": _trig(136), "hotel_3f": _trig(137), "hotel_4f": _trig(138), "hotel_5f": _trig(139)})
+LUMIOSE_PLAZAS["rooms"].update({
+    "center": room(359, _talk(359, {6: HEAL, 2: SHOP}), {}),
+    "lysandre_cafe": room(93, {0: _say("Lysandre", "Lysandre: Kalos is beautiful now. Will it stay so? The future isn't decided...",
+                                       condition=["has_voltage_badge"]),
+                               4: _say("Professor Sycamore", "Sycamore: Treasure the moments you spend travelling Kalos!",
+                                       condition=["has_voltage_badge"]),
+                               10: _say("Waitress", "Welcome to Lysandre Cafe."),
+                               13: _say("Waitress at the back", "Today's special is... get out of here, or else!"),
+                               1: _say("Gentleman", "This red cafe is a favourite of Lysandre's people.")}, {},
+                          scenes=LYSANDRE_CAFE_SCENE),
+    "trevor": room(118, _talk(118, {0: EERIE}), {}),
+    "juice": room(122, _talk(122), {}), "le_yeah": room(126, _talk(126), {}), "vacant": room(127, _talk(127), {}),
+    "ball_boutique": room(131, _talk(131, {4: BALLS7, 2: BALL_GIRL}, skip=(5,)), {}),
+    "cafe_amie": room(132, _talk(132), {}), "le_wow": room(140, _talk(140), {}), "sushi": room(146, _talk(146), {}),
+    "cafe_gallant": room(147, _talk(147), {}), "cafe_kizuna": room(148, _talk(148), {}),
+    "cafe_rouleau": room(150, _talk(150, {6: {"text": "Skater", "action": "EVENT", "event": {
+        "lines": PEOPLE7["150"]["6"]["lines"] + ["You learned a Roller Skate trick: the 360!"], "flag": "xy_trick_360",
+        "done": ["Spin as you leave a ledge - that's the 360!"]}}}), {}),
+    "loto": room(119, _talk(119), {}), "press": room(134, _talk(134), {}),
+})
+LUMIOSE_PLAZAS_S["rooms"].update({
+    "couture": room(89, _talk(89), {}, links={90: ("g", "ROOM:couture_back")}),
+    "couture_back": room(90, _talk(90), {}, links={89: ("h", "ROOM:couture")}),
+    "friseur": room(117, _talk(117, skip=(1,)), {}), "herboriste": room(123, _talk(123, {4: HERBS}), {}),
+    "stones": room(128, _talk(128, {3: STONES, 4: dict(STONES, text="Stone clerk")}), {}),
+    "cafe_woof": room(130, _talk(130), {}), "cafe_cyclone": room(133, _talk(133), {}),
+    "boutique_guide": room(143, _talk(143), {}),
+})
+LUMIOSE_SOUTH_W["rooms"]["office_west_2f"] = room(92, _talk(92), {})
+LUMIOSE_SOUTH_W["rooms"]["office_south_2f"] = room(145, _talk(145), {})
+_lift(LUMIOSE_SOUTH_W["rooms"], ["office_west", "office_west_2f"], {"office_west": _trig(111), "office_west_2f": _trig(92)})
+_lift(LUMIOSE_SOUTH_W["rooms"], ["office_south", "office_south_2f"], {"office_south": _trig(111), "office_south_2f": _trig(145)})
+
+# --------------------------------------------------------------------- the ring's new links, the blackout on the old maps
+VERNAL = {"flag": "xy_lab_done", "look": "unseen",
+          "lines": ["A worker blocks the way: Vernal Avenue opens once your business at the Lab is done!"]}
+for _m, _z, _shut in ((LUMIOSE_SOUTH, 63, {66: BLACKOUT, 68: BLACKOUT, (68, 56, 53): VERNAL, (68, 43, 53): VERNAL,
+                                            (68, 38, 53): VERNAL}),
+                      (LUMIOSE_SOUTH_W, 64, {65: BLACKOUT, 68: BLACKOUT}),
+                      (LUMIOSE_NORTH, 65, {}), (LUMIOSE_NORTH_E, 66, {}),
+                      (LUMIOSE_PLAZAS, 67, {69: BLACKOUT, 65: BLACKOUT, 66: BLACKOUT, 68: BLACKOUT}),
+                      (LUMIOSE_PLAZAS_S, 68, {69: BLACKOUT, 64: BLACKOUT, 66: BLACKOUT, 67: BLACKOUT}),
+                      (CENTRICO, 69, {})):
+    _links(_m, _z, _shut)
+for _m in (LUMIOSE_PLAZAS, LUMIOSE_PLAZAS_S):   # (a door whose X tile faces a wall on our grid: its flank on the street
+    _rows = [list(r) for r in _m["art"]]       #  side opened - Cafe Pokemon-Amie, Cafe Kizuna, Boutique Couture)
+    _main = _main_ground(_rows)
+    _nb = lambda x, y: any((x + a, y + b) in _main for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))   # noqa: E731
+    for _k in _m["inside"]:
+        _x, _y = (int(v) for v in _k.split(","))
+        if _nb(_x, _y):
+            continue
+        for _a, _b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if _rows[_y + _b][_x + _a] in LETTERS and _nb(_x + _a, _y + _b):
+                _rows[_y + _b][_x + _a] = "."
+                break
+    _m["art"] = ["".join(r) for r in _rows]
+for _m in (LUMIOSE_SOUTH, LUMIOSE_SOUTH_W):   # (batch 2's guards stand only while the blackout lasts)
+    for _p in _m["people"]:
+        if isinstance(_p, dict) and _p.get("text") == "Guard":
+            _p["condition"] = list(_p.get("condition") or []) + ["not:" + POWER]
+
+MAPS.update({"LUMIOSE_GATE_R13": GATE_R13, "LUMIOSE_GATE_R14": GATE_R14, "LUMIOSE_GATE_R16": GATE_R16,
+             "LUMIOSE_NORTH": LUMIOSE_NORTH, "LUMIOSE_NORTH_EAST": LUMIOSE_NORTH_E, "LUMIOSE_PLAZAS": LUMIOSE_PLAZAS,
+             "LUMIOSE_PLAZAS_SOUTH": LUMIOSE_PLAZAS_S, "LUMIOSE_CENTRICO": CENTRICO})
+
+
+# ------------------------------------------------------------------------- Lumiose's systems (batch 7c, Jordan 11-30)
+# src/world/kalos_story.py: style, cabs, the Loto-ID, the Juice Shoppe, Hotel Richissime's jobs. The restaurants are
+# events of their own: the host takes the fee, then three Double Battle courses, then the prize (repeatable).
+def _near_open(m, x, y):
+    rows = m["art"]
+    best = min(((a, b) for b, r in enumerate(rows) for a, c in enumerate(r) if c == "."),
+               key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+    return list(best)
+
+
+def _door_spot(m, z, room_zone):
+    d = next(d for d in GEO[str(z)]["doors"] if d["to"] == room_zone)
+    return _near_open(m, d["x"], d["y"] + 1)
+
+
+CAB_STOPS = [("South Blvd. Pokemon Center", LUMIOSE_SOUTH, 63, 75), ("Sycamore Pokemon Lab", LUMIOSE_SOUTH, 63, 83),
+             ("Cafe Soleil", LUMIOSE_SOUTH_W, 64, 125), ("North Blvd. Pokemon Center", LUMIOSE_NORTH_E, 66, 76),
+             ("Hotel Richissime", LUMIOSE_NORTH_E, 66, 135), ("Lysandre Cafe", LUMIOSE_PLAZAS, 67, 93),
+             ("Vernal Avenue", LUMIOSE_PLAZAS_S, 68, 128), ("Prism Tower", CENTRICO, 69, 77),
+             ("Route 4 Gate", LUMIOSE_SOUTH, 63, 70), ("Route 5 Gate", LUMIOSE_SOUTH_W, 64, 71),
+             ("Route 13 Gate", LUMIOSE_NORTH, 65, 72), ("Route 16 Gate", LUMIOSE_NORTH_E, 66, 74)]
+CAB = [[label, LUMI[z]] + _door_spot(m, z, rz) for label, m, z, rz in CAB_STOPS]
+def _add_person(m, x, y, opt):
+    """Someone more on a built map: an "N" at (x, y), its option slotted in the reading order the walker pairs them by."""
+    ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
+    i = sum(1 for t in ns if t < (y, x))
+    rows = [list(r) for r in m["art"]]
+    rows[y][x] = "N"
+    m["art"] = ["".join(r) for r in rows]
+    m["people"].insert(i, opt)
+
+
+for _m, _z, _at in ((LUMIOSE_SOUTH, 63, 75), (LUMIOSE_SOUTH_W, 64, 125), (LUMIOSE_NORTH, 65, 151), (LUMIOSE_NORTH_E, 66, 135)):
+    _x, _y = _door_spot(_m, _z, _at)   # (a cab waits by the boulevard's Center or a cafe: X's cabs line the boulevards)
+    _x, _y = _near_open(_m, _x + 2, _y + 1)
+    _add_person(_m, _x, _y, {"text": "Lumi Cab", "action": "EVENT", "_look": "sheet:kx_man.png", "condition": [POWER],
+                             "event": {"world": "kalos_story", "cab": CAB, "fare": 100}})
+_PLAZA_ROOMS = LUMIOSE_PLAZAS["rooms"]
+_PLAZA_ROOMS["press"]["people"] = [dict(o, action="EVENT", event={"world": "kalos_story", "cab": CAB, "free": True},
+                                        _look="sheet:kx_alexa.png")
+                                   if isinstance(o, dict) and o.get("text") == "Alexa" else o for o in _PLAZA_ROOMS["press"]["people"]]
+
+
+def _staff(rm, who, ev, lines=None):
+    """Turn a room's talker into a working one: their words first, then the event."""
+    for i, o in enumerate(rm["people"]):
+        if isinstance(o, dict) and str(o.get("text", "")).rstrip() == who:
+            ev = dict(ev)
+            if lines is not None:
+                ev["lines"] = lines
+            rm["people"][i] = dict(o, action="EVENT", event=ev)
+            return
+    raise KeyError(who)
+
+
+_staff(_PLAZA_ROOMS["loto"], "Loto-ID clerk", {"world": "kalos_story", "loto": True},
+       ["Welcome to the Loto-ID Center! One draw a day - let's see today's number!"])
+_staff(_PLAZA_ROOMS["juice"], "Drink seller", {"world": "kalos_story", "juice": True})
+_staff(LUMIOSE_NORTH_E["rooms"]["hotel"], "Hotel staff", {"world": "kalos_story", "hotel_job": True})
+_staff(LUMIOSE_PLAZAS_S["rooms"]["couture"], "Doorman", {"world": "kalos_story", "style_door": 100})
+_cb = [[x, y] for y, r in enumerate(LUMIOSE_PLAZAS_S["rooms"]["couture"]["art"]) for x, c in enumerate(r) if c == "g"]
+LUMIOSE_PLAZAS_S["rooms"]["couture"]["barred"] = [{"tiles": _cb, "until": {"condition": ["world:kalos_story:style:100"]},
+                                                   "look": "unseen", "lines": ["Doorman: I'm so sorry - the boutique is for the most stylish customers only."]}]
+
+
+def _restaurant(rm, host, key, fee, prize, courses, champion=False):
+    """A restaurant (X): the host takes the fee and seats you; three Double Battle courses (each waiter or diner pair is
+    one host talk), then the prize, and you may come again. courses: [(name, cls, sprite, [two species], level)]."""
+    seated, done = "xy_%s_seated" % key, ["xy_%s_c%d" % (key, i) for i in range(len(courses))]
+    first = [CHAMPION] if champion else []
+    opts = [dict(_say(host, "Welcome! I'm afraid only Champions dine with us.", condition=["not:" + CHAMPION]))] if champion else []
+    opts.append({"text": host, "action": "EVENT", "condition": first + ["not:" + seated],
+                 "event": {"lines": ["Welcome! A table for you? That's $%s, and your Pokemon battle with every course." % format(fee, ",")],
+                           "pay": fee, "flag": seated, "clear": done}})
+    for i, (name, cls, sprite, team, lv) in enumerate(courses):
+        need = [seated] + ([done[i - 1]] if i else [])
+        opts.append({"text": host, "action": "EVENT", "condition": first + need + ["not:" + done[i]],
+                     "event": {"lines": ["Course %d of %d: %s, a Double Battle!" % (i + 1, len(courses), name)], "flag": done[i],
+                               "battle": {"name": name, "class": cls, "sprite": sprite, "team": team, "levels": [lv, lv],
+                                          "double": True, "rewards": {"balls": 0},
+                                          "dialogue": {"player_won": ["Magnifique! Your next course awaits."]}}}})
+    item, n = prize
+    opts.append({"text": host, "action": "EVENT", "condition": first + [done[-1]],
+                 "event": {"lines": ["What a meal! Please accept this, with our compliments."], "gift_item": {item: n},
+                           "clear": [seated] + done}})
+    for i, o in enumerate(rm["people"]):
+        if isinstance(o, dict) and str(o.get("text", "")).rstrip() == host or isinstance(o, list) and any(
+                isinstance(c, dict) and str(c.get("text", "")).rstrip() == host for c in o):
+            look = (o if isinstance(o, dict) else o[0]).get("_look")
+            rm["people"][i] = [dict(c, _look=look) if look else c for c in opts]
+            return
+    raise KeyError(host)
+
+
+# (X's fees and prizes where Bulbapedia's walkthrough gives them - Le Yeah $15,000 and Big Mushrooms, Le Wow $100,000 and
+#  Balm Mushrooms, Sushi High Roller $500,000 and Big Nuggets; Le Nah's fee and the courses' teams are ours: X's are
+#  not in the saved pages. One prize a meal - X's depends on how few turns you take.)
+_restaurant(LUMIOSE_SOUTH["rooms"]["le_nah"], "Waiter", "le_nah", 3000, ("TINY_MUSHROOM", 5),
+            [("Waiter Pierre", "WAITER", "b2_waiter.png", [427, 52], 26), ("Diner Luc", "GENTLEMAN", "gentleman.png", [300, 506], 27),
+             ("Chef Jacques", "WAITER", "b2_waiter.png", [679, 676], 28)])
+_restaurant(_PLAZA_ROOMS["le_yeah"], "Host", "le_yeah", 15000, ("BIG_MUSHROOM", 10),
+            [("Garcon Andre", "WAITER", "b2_waiter.png", [585, 608], 36), ("Waitress Odile", "WAITRESS", "b2_waitress.png", [676, 700], 37),
+             ("Chef Marcel", "WAITER", "b2_waiter.png", [668, 707], 38)])
+_restaurant(_PLAZA_ROOMS["le_wow"], "Maitre d'", "le_wow", 100000, ("BALM_MUSHROOM", 10),
+            [("Garcon Remy", "WAITER", "b2_waiter.png", [700, 683], 60), ("Waitress Celine", "WAITRESS", "b2_waitress.png", [671, 681], 61),
+             ("Chef Bastien", "WAITER", "b2_waiter.png", [715, 706], 62)], champion=True)
+_restaurant(_PLAZA_ROOMS["sushi"], "Owner", "sushi", 500000, ("BIG_NUGGET", 5),
+            [("Sushi Chef Ryo", "WAITER", "b2_waiter.png", [130, 319], 65), ("Waitress Mai", "WAITRESS", "b2_waitress.png", [350, 593], 66),
+             ("Sushi Chef Ken", "WAITER", "b2_waiter.png", [134, 693], 67)], champion=True)
+
+# (Open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
+#  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
+for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
+                                 encoding="utf-8"))["holes"].items():
+    _area, _, _room = _k.partition(":")
+    _m = MAPS[_area] if not _room else MAPS[_area]["rooms"][_room]
+    _rows = [list(r) for r in _m["art"]]
+    for _x, _y in _tiles:
+        if _rows[_y][_x] in '."':
+            _rows[_y][_x] = "c"
+    _m["art"] = ["".join(r) for r in _rows]

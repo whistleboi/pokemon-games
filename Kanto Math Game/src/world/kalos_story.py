@@ -13,6 +13,8 @@ def condition(story, arg):
         return not female(story)
     if arg.startswith("item:"):   # (an item in the Bag: a Fossil to restore, Ambrette's lab)
         return (getattr(story, "inventory", {}) or {}).get(arg[5:], 0) > 0
+    if arg.startswith("style:"):   # (X's style score at least this much: Lumiose's shops and doors, batch 7c)
+        return style(story) >= int(arg[6:])
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False
@@ -30,6 +32,13 @@ def _stone(story, pid):
 def event(state, ev, lines, show):
     """{"world": "kalos_story", "kanto_starter": true}: Sycamore's second Pokemon, chosen from Bulbasaur, Charmander and
     Squirtle at Lv. 10, and its Mega Stone (X / Y, the Lab's third floor; Bulbapedia's walkthrough, part 3)."""
+    if ev.get("show_ability"):
+        return _show_ability(state, ev, show)
+    if ev.get("galette"):
+        return _galette(state, show)
+    for key, fn in (("cab", _cab), ("loto", _loto), ("juice", _juice), ("hotel_job", _hotel_job), ("style_door", _style_door)):
+        if ev.get(key):
+            return fn(state, ev, lines, show)
     if not ev.get("kanto_starter"):
         return False
     from src.states.systems.pick_list import PickListState
@@ -55,4 +64,284 @@ def event(state, ev, lines, show):
         show(got)
     rows = [(name.upper(), pid) for pid, (name, _s) in KANTO.items()]
     _say_then(state, list(lines or []), lambda: game.change_state(PickListState(game, state, "WHICH POKEMON?", rows, picked)))
+    return True
+
+
+def _show_ability(state, ev, show):
+    """{"show_ability": [ability keys], "gift", "flag", "ask", "thanks", "done"}: someone who wants to see a Pokemon with
+    one of these Abilities in your party, and thanks you once (Lumiose's office scientist: a Star Piece for a Veil, X)."""
+    from src.pokemon import abilities
+    game = state.game
+    story = game.story_manager
+    if story.story_flags.get(ev["flag"]):
+        show(list(ev.get("done") or ["Thank you again!"]))
+        return True
+    want = set(ev["show_ability"])
+    mon = next((p for p in story.player_team if p and not getattr(p, "is_egg", False)
+                and str(abilities.ability(game, p) or "").upper().replace("_", "").replace("-", "") in want), None)
+    if mon is None:
+        show(list(ev.get("ask") or ["..."]))
+        return True
+    story.inventory[ev["gift"]] = story.inventory.get(ev["gift"], 0) + 1
+    story.story_flags[ev["flag"]] = True
+    from src.pokemon import forms
+    show(list(ev.get("thanks") or []) + ["%s received a %s!" % (getattr(game, "player_name", "You"), forms.item_label(ev["gift"]))])
+    return True
+
+
+def _galette(state, show):
+    """North Boulevard's Galette stand (X): Lumiose Galettes for sale, and a free Moomoo Milk once a day."""
+    import datetime
+    from src.states.overworld.common import _say_then
+    from src.states.systems import PokeMartState
+    game = state.game
+    story = game.story_manager
+    today = datetime.date.today().isoformat()
+    lines = ["Lumiose's famous flavour, baked right here! Won't you try a Lumiose Galette - or a dozen?"]
+    add_style(story, 1)
+    if story.story_flags.get("xy_galette_milk_day") != today:
+        story.story_flags["xy_galette_milk_day"] = today
+        story.inventory["MOOMOO_MILK"] = story.inventory.get("MOOMOO_MILK", 0) + 1
+        lines += ["You came right in the middle of our special! Here's a free Moomoo Milk - perfect with a galette!",
+                  "%s received a Moomoo Milk!" % getattr(game, "player_name", "You")]
+    _say_then(state, lines, lambda: game.change_state(PokeMartState(game, state, stock=["LUMIOSE_GALETTE"])))
+    return True
+
+
+# ------------------------------------------------------------------------------------------- Lumiose's systems (batch 7c)
+# Jordan 11-30 (questions/KALOS.md 13-16): X's style score, the Lumi Cabs, the Loto-ID, the Juice Shoppe and Hotel
+# Richissime's part-time jobs - each a small, self-contained piece here, driven by events in kalos.py.
+STYLE_MAX = 200
+
+
+def style(story):
+    """X's hidden style score (0-200): it rises as you spend and do things in Lumiose."""
+    return int((story.story_flags or {}).get("xy_style", 0))
+
+
+def add_style(story, n):
+    story.story_flags["xy_style"] = min(STYLE_MAX, style(story) + int(n))
+
+
+def _pay(story, cost):
+    if getattr(story, "money", 0) < cost:
+        return False
+    story.money -= cost
+    return True
+
+
+def _pick(state, lines, title, rows, done):
+    from src.states.overworld.common import _say_then
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    _say_then(state, list(lines or []), lambda: game.change_state(PickListState(game, state, title, rows, done)))
+
+
+def _cab(state, ev, lines, show):
+    """{"cab": [[label, area, x, y], ...], "fare": base}: a Lumi Cab (X): pick a stop, pay the fare - a stop on another
+    street costs more, a gate more again, and half with 140 style (Bulbapedia) - and the cab sets you down there.
+    "free": Alexa's rides from Lumiose Press."""
+    from src.states.overworld import AreaTransitionState
+    game = state.game
+    story = game.story_manager
+    here = getattr(state, "area_key", None) or story.current_area_key
+    stops = list(ev["cab"])
+
+    def fare(s):
+        if ev.get("free"):
+            return 0
+        f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "GATE" in s[1] else 2)
+        return f // 2 if style(story) >= 140 else f
+    rows = [("%s  $%d" % (s[0], fare(s)) if fare(s) else s[0], i) for i, s in enumerate(stops)][:12]
+
+    def go(i):
+        game.change_state(state)
+        if i is None:
+            show(["Another time, then!"])
+            return
+        s = stops[i]
+        if not _pay(story, fare(s)):
+            show(["Driver: Hmm, that's not enough for the fare. Come back when you've got it!"])
+            return
+        add_style(story, 1)
+        game.walk_town_pos = (s[1], (int(s[2]), int(s[3])), (0, 1))
+        game.walk_town_room = None
+        game.change_state(AreaTransitionState(game, s[1], initial_message=["You were set down: %s." % s[0]]))
+    _pick(state, lines or ["Driver: Lumi Cab, at your service! Where to?"], "WHERE TO?", rows, go)
+    return True
+
+
+LOTO_PRIZES = [(5, "MASTER_BALL"), (4, "RARE_CANDY"), (3, "PP_MAX"), (2, "PP_UP"), (1, "MOOMOO_MILK")]
+
+
+def _loto(state, ev, lines, show):
+    """The Loto-ID Center (X): one draw a day; the more of its last digits match your ID No., the better the prize."""
+    import datetime
+    import random
+    game = state.game
+    story = game.story_manager
+    today = datetime.date.today().isoformat()
+    if story.story_flags.get("xy_loto_day") == today:
+        show(["You've already drawn today. Come back tomorrow - that's the Loto-ID way!"])
+        return True
+    story.story_flags["xy_loto_day"] = today
+    draw = "%05d" % random.Random(today + str(story.trainer_id)).randint(0, 99999)
+    mine = "%05d" % (int(story.trainer_id) % 100000)
+    n = next((k for k in range(5, 0, -1) if draw[-k:] == mine[-k:]), 0)
+    out = list(lines or []) + ["Today's number is %s! Your ID No. is %s..." % (draw, mine)]
+    prize = next((it for k, it in LOTO_PRIZES if n >= k), None)
+    if prize:
+        from src.pokemon import forms
+        story.inventory[prize] = story.inventory.get(prize, 0) + 1
+        out += ["%d digit%s match! You win: %s!" % (n, "s" if n > 1 else "", forms.item_label(prize))]
+    else:
+        out += ["No match today... Try your luck again tomorrow!"]
+    show(out)
+    return True
+
+
+JUICES = [("Colorful Shake", "friend", 20, 300), ("Pink Juice", "friend", 10, 200), ("Rare Soda", "level", 1, 3000)]
+
+
+def _juice(state, ev, lines, show):
+    """The Juice Shoppe (X): one drink a day for a Pokemon with you - a shake it loves (friendship) or a Rare Soda (a
+    level). X's Berry blends and EV juices wait for EVs."""
+    import datetime
+    game = state.game
+    story = game.story_manager
+    today = datetime.date.today().isoformat()
+    if story.story_flags.get("xy_juice_day") == today:
+        show(["One drink a day - fresh ones tomorrow!"])
+        return True
+    team = [p for p in story.player_team if p and not getattr(p, "is_egg", False)]
+
+    def drink(j):
+        game.change_state(state)
+        if j is None:
+            show(["Come back when you're thirsty!"])
+            return
+        name, kind, amt, cost = JUICES[j]
+
+        def give(k):
+            game.change_state(state)
+            if k is None:
+                show(["Another time, then!"])
+                return
+            if not _pay(story, cost):
+                show(["That's not enough money, I'm afraid!"])
+                return
+            mon = team[k]
+            story.story_flags["xy_juice_day"] = today
+            add_style(story, 2)
+            if kind == "friend":
+                mon.friendship = min(255, int(getattr(mon, "friendship", 0) or 0) + amt)
+                show(["%s drank the %s! It looks so happy." % (getattr(mon, "name", "It"), name)])
+            else:
+                mon.level_up(amt)   # (as a Rare Candy does)
+                show(["%s drank the %s! It grew to Lv. %d!" % (getattr(mon, "name", "It"), name, mon.level)])
+        _pick(state, [], "WHO DRINKS IT?", [(getattr(p, "name", "?"), i) for i, p in enumerate(team)], give)
+    _pick(state, lines or ["Welcome to the Juice Shoppe! Today's drinks:"], "WHICH DRINK?",
+          [("%s  $%d" % (n, c), i) for i, (n, _k, _a, c) in enumerate(JUICES)], drink)
+    return True
+
+
+ORDERS = [["galette", "croissant", "macaron", "crepe"], ["with tea", "with coffee", "with milk", "with juice"],
+          ["to room 202", "to room 305", "to room 410", "to room 501"], ["right away", "in an hour", "at dawn", "at noon"]]
+HIDE = {"under the bed": "I was lying down when I last had it...", "in the wardrobe": "I was hanging up my coat...",
+        "behind the curtain": "I was looking out of the window...", "by the lamp": "I was reading late at night...",
+        "in the bathroom": "I was washing my hands..."}
+
+
+def _hotel_job(state, ev, lines, show):
+    """Hotel Richissime's part-time jobs (X: three a day): room service - repeat a guest's order to the concierge part by
+    part; making beds - the four rooms in the order the attendant calls them; lost and found - where the guest left it,
+    from their clue. Pay: X's starting rates ($650 to $2,000), more the more you get right."""
+    import datetime
+    import random
+    from src.states.overworld.common import _say_then
+    game = state.game
+    story = game.story_manager
+    today = datetime.date.today().isoformat()
+    done = [k for k in ("room", "beds", "lost") if story.story_flags.get("xy_job_%s" % k) == today]
+    if len(done) == 3:
+        show(["That's all three of today's jobs - thank you! Come back tomorrow."])
+        return True
+    rnd = random.Random()
+
+    def paid(job, right, of, top):
+        story.story_flags["xy_job_%s" % job] = today
+        cash = 650 + (top - 650) * right // of if right else 0
+        story.money = getattr(story, "money", 0) + cash
+        add_style(story, 3 if right == of else 1)
+        game.change_state(state)
+        show(["You got %d of %d right." % (right, of),
+              ("Here's your pay: $%d. Thank you!" % cash) if cash else "No pay this time, I'm afraid..."])
+
+    def room_service():
+        order = [rnd.choice(o) for o in ORDERS]
+        got = []
+
+        def ask(i):
+            def picked(v):
+                if v is None:
+                    return paid("room", 0, len(ORDERS), 2000)
+                got.append(v)
+                if len(got) == len(ORDERS):
+                    return paid("room", sum(a == b for a, b in zip(got, order)), len(ORDERS), 2000)
+                ask(i + 1)
+            opts = list(ORDERS[i])
+            rnd.shuffle(opts)
+            game.change_state(state)
+            _pick(state, [], "THE ORDER: PART %d" % (i + 1), [(o, o) for o in opts], picked)
+        game.change_state(state)
+        _say_then(state, ["Guest: I'd like a %s %s, %s, %s. Got that?" % tuple(order),
+                          "(Now repeat the order to the concierge, Stew!)"], lambda: ask(0))
+
+    def beds():
+        rooms = ["Room 1", "Room 2", "Room 3", "Room 4"]
+        call = rooms[:]
+        rnd.shuffle(call)
+        got = []
+
+        def nxt(v):
+            if v is None:
+                return paid("beds", sum(a == b for a, b in zip(got, call)), 4, 1500)
+            got.append(v)
+            if len(got) == 4:
+                return paid("beds", sum(a == b for a, b in zip(got, call)), 4, 1500)
+            game.change_state(state)
+            _pick(state, [], "WHICH ROOM NEXT?", [(r, r) for r in rooms], nxt)
+        game.change_state(state)
+        _say_then(state, ["Attendant Ward: Quick! Change the sheets in this order: %s!" % ", ".join(call)],
+                  lambda: _pick(state, [], "WHICH ROOM FIRST?", [(r, r) for r in rooms], nxt))
+
+    def lost():
+        spot = rnd.choice(sorted(HIDE))
+
+        def found(v):
+            paid("lost", int(v == spot), 1, 1200)
+        game.change_state(state)
+        _pick(state, ["Maid Esse: A guest lost a brooch. They said: \"%s\" Mind you don't step on it!" % HIDE[spot]],
+              "WHERE IS IT?", [(h.capitalize(), h) for h in sorted(HIDE)], found)
+
+    left = [(n, k) for n, k in (("Room service", "room"), ("Making beds", "beds"), ("Lost and found", "lost")) if k not in done]
+
+    def start(k):
+        if k is None:
+            game.change_state(state)
+            show(["Another time, then!"])
+            return
+        {"room": room_service, "beds": beds, "lost": lost}[k]()
+    _pick(state, lines or ["Looking for part-time work? Today's jobs:"], "WHICH JOB?", left, start)
+    return True
+
+
+def _style_door(state, ev, lines, show):
+    """{"style_door": n}: Boutique Couture's doorman (X): he lets you in once you're stylish enough."""
+    story = state.game.story_manager
+    if style(story) >= int(ev["style_door"]):
+        show(["Doorman: Why, look at that style! Please, do come in!"])
+    else:
+        show(["Doorman: I'm so sorry - this boutique is for the most stylish customers only.",
+              "Try all sorts of things around Lumiose City, and your style will shine!"])
     return True

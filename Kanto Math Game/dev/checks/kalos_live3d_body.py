@@ -50,7 +50,7 @@ for key in sorted(KALOS):
     if m.get("rooms") is not None or "trainer_spots" not in m and key.endswith("_TOWN"):
         st = town(key, _start(m))
         live = st._live() if hasattr(st, "_live") else None
-        ring = key in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST")   # (11-29: X's rail boulevards - the ring camera round Prism Tower)
+        ring = key in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST")   # (11-29: X's rail boulevards - the ring camera round Prism Tower)
         want = [50.0, 24.0, 30.0] if ring else [52.0, 22.0, 30.0]
         check(live is not None and list(live[0].cam)[:3] == want and (len(live[0].cam) == 8) == ring,
               f"{key}: live from X's own scene, " + ("the ring-road camera round Prism Tower" if ring else "Jordan's camera"))
