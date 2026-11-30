@@ -1287,7 +1287,7 @@ CONNECTING_CAVE = route(
     {},
     exits={">": ("KALOS_ROUTE_7", [(55, 17), (34, 38)]), "<": ("KALOS_ROUTE_8", [(3, 38)]), "^": ("CYLLAGE_CITY", [(0, 3)])},
     trainers={6: ("Pokemon Breeder Mercy", 3)},
-    landings=[(54, 17), (33, 37)])   # (X's cave is two halves joined only past a Strength boulder: the upper one, to Cyllage, has its
+    split=True, landings=[(54, 17), (33, 37)])   # (X's cave is two halves joined only past a Strength boulder: the upper one, to Cyllage, has its
 #  own mouth onto Route 7 - in by it, a half of its own)
 
 # ====================================================================================================== batch 4 (11-29)
@@ -1321,7 +1321,7 @@ ROUTE_8 = route(
     exits={">": ("CONNECTING_CAVE", [(77, 13)]), "v": ("AMBRETTE_TOWN", [(45, y) for y in range(117, 120)])},   # (the Aquarium's back door)
     trainers={16: ("Fisherman Wharton", 3), 17: ("Fisherman Shad", 3), 18: ("Rising Star Rhys", 3), 19: ("Rising Star Paulette", 3),
               20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3)},
-    landings=[(76, 13), (44, 1)],   # (two halves, as X: the upper one from Connecting Cave down to Ambrette's east side,
+    split=True, landings=[(76, 13), (44, 1)],   # (two halves, as X: the upper one from Connecting Cave down to Ambrette's east side,
     #  the lower one from Ambrette's west side up to Cyllage)
     scenes=[{"trigger": {"zone": [58, 16, 70, 24]}, "condition": ["not:xy_coastal_dex"], "flag": "xy_coastal_dex",
              "cast": [{"sheet": "kx_sina.png", "from": [63, 19], "to": "player", "stay": True,
