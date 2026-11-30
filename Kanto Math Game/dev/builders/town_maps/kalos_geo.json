@@ -36624,6 +36624,941 @@
   "edges": {},
   "patches": {}
  },
+ "233": {
+  "name": "Kiloude City",
+  "matrix": 223,
+  "origin": [
+   14,
+   43
+  ],
+  "w": 59,
+  "h": 50,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccc...cccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc...............ccccccccccccccc",
+   "ccccccccccccccccccccccccccccc...............ccccccccccccccc",
+   "cccccccccccccccccccccccccc.....................cccccccccccc",
+   "cccccccccccccccccccccccccc.....ccccccccccc.....cccccccccccc",
+   "cccccccccccccccccccccccccc.....ccccccccccc.....cccccccccccc",
+   "ccccccccccccccccccccccccccc....ccccccccccc....ccccccccccccc",
+   "ccccccccccccccccccccccccccc....ccccccccccc....ccccccccccccc",
+   "ccccccccccccccccccccccccccc....ccccccccccc....ccccccccccccc",
+   "cccccccccccccccccccccccccc.....................cccccccccccc",
+   "cccccccccccccccccccccccccc.....................cccccccccccc",
+   "ccccccccccccccccccccccccccccc...............ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.............cccccccccccccccc",
+   "cccccccccccccccc........................................c.c",
+   "cccccccccccccccc..........................................c",
+   "cccccccccccccccc..........................................c",
+   "cccccccccccccccc.............ccccccccccccccc..............c",
+   "cccccccccccccccc.............ccccccccccccccc..............c",
+   "cccccccccccccccc..........ccccccccccccccccccccc...........c",
+   "cccccccccccccccc..........ccccccccccccccccccccc...........c",
+   "cccccccccccccccccccc......ccccccccccccccccccccc...........c",
+   "cccccccccccccccccccc......ccccccccccccccccccccc...........c",
+   "cccccccccccccccccccc......ccccccccccccccccccccc......cccccc",
+   "cccccccccccccccccccc......ccccccccccccccccccccc......cccccc",
+   "cccccccccccccccccccc.....ccccccccccccccccccccccc.....c..ccc",
+   "cccccccccccccccccccc...cccccccccccccccccccccccccc...cc..ccc",
+   "cccccccccccccccccccc...cccccccccccccccccccccccccc...c...ccc",
+   "ccccccccccccc..........................................cccc",
+   "ccccccccccccc..........................................cccc",
+   "ccccccccccccc...........................................ccc",
+   "ccccccccccccc.......................................c...ccc",
+   "ccccccccccccccccccc.................................ccccccc",
+   "cccccccccccccccccccc...cccccccccc.......ccccccccc...ccccccc",
+   "cccccccccccccccccccc...cccccccccc.......ccccccccc...ccccccc",
+   "ccccccccccccccccccc.....ccccccccccc...ccccccccccc...ccccccc",
+   "ccccccccccccccccccc.....ccccccccccc...ccccccccccc...ccccccc",
+   "c.........ccccccccc.....cccccccccc.....cccccccccc...ccccccc",
+   "c.c.......ccccccccc.....cccccccccc.....cccccccc.....ccccccc",
+   "c.........ccccccccc.....cccccccccc.....cccccccc.c...ccccccc",
+   "c...................................................ccccccc",
+   "c...................................................ccccccc",
+   "c...................................................ccccccc",
+   "c...................................................ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "scene": "K233",
+  "scene_at": [
+   14,
+   3
+  ],
+  "doors": [
+   {
+    "x": 27,
+    "y": 44,
+    "w": 1,
+    "h": 1,
+    "to": 234,
+    "to_warp": 0,
+    "warp": 0
+   },
+   {
+    "x": 16,
+    "y": 44,
+    "w": 1,
+    "h": 1,
+    "to": 235,
+    "to_warp": 0,
+    "warp": 1
+   },
+   {
+    "x": 4,
+    "y": 41,
+    "w": 3,
+    "h": 1,
+    "to": 236,
+    "to_warp": 0,
+    "warp": 2
+   },
+   {
+    "x": 15,
+    "y": 32,
+    "w": 1,
+    "h": 1,
+    "to": 237,
+    "to_warp": 0,
+    "warp": 3
+   },
+   {
+    "x": 18,
+    "y": 18,
+    "w": 1,
+    "h": 1,
+    "to": 238,
+    "to_warp": 0,
+    "warp": 4
+   },
+   {
+    "x": 23,
+    "y": 18,
+    "w": 1,
+    "h": 1,
+    "to": 239,
+    "to_warp": 0,
+    "warp": 5
+   },
+   {
+    "x": 44,
+    "y": 44,
+    "w": 1,
+    "h": 1,
+    "to": 240,
+    "to_warp": 0,
+    "warp": 6
+   },
+   {
+    "x": 36,
+    "y": 32,
+    "w": 1,
+    "h": 1,
+    "to": 241,
+    "to_warp": 0,
+    "warp": 7
+   },
+   {
+    "x": 55,
+    "y": 18,
+    "w": 1,
+    "h": 1,
+    "to": 355,
+    "to_warp": 0,
+    "warp": 8
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 26,
+    "y": 4,
+    "model": 84,
+    "script": 12,
+    "flag": 0,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 8,
+    "y": 42,
+    "model": 55,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 39,
+    "y": 2,
+    "model": 123,
+    "script": 2,
+    "flag": 859,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 4,
+    "x": 19,
+    "y": 24,
+    "model": 78,
+    "script": 7,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 5,
+    "x": 53,
+    "y": 24,
+    "model": 90,
+    "script": 4,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 24,
+    "y": 36,
+    "model": 79,
+    "script": 5,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   },
+   {
+    "n": 7,
+    "x": 33,
+    "y": 45,
+    "model": 79,
+    "script": 6,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   }
+  ],
+  "items": [
+   {
+    "n": 3,
+    "x": 55,
+    "y": 30,
+    "model": 8192,
+    "script": 7193,
+    "flag": 1499,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 29,
+    "y": 32,
+    "w": 2,
+    "h": 1,
+    "script": 8
+   },
+   {
+    "x": 2,
+    "y": 43,
+    "w": 1,
+    "h": 1,
+    "script": 10
+   },
+   {
+    "x": 42,
+    "y": 32,
+    "w": 1,
+    "h": 1,
+    "script": 11
+   },
+   {
+    "x": 56,
+    "y": 19,
+    "w": 1,
+    "h": 1,
+    "script": 9
+   }
+  ],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "234": {
+  "name": "Kiloude City",
+  "matrix": 49,
+  "origin": [
+   11,
+   12
+  ],
+  "w": 19,
+  "h": 19,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccccccccccccc.cc",
+   "ccccccccccccc.cc.cc",
+   "ccccccccccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc......ccc......cc",
+   "cc.c...ccccc...cccc",
+   "c.......ccc.......c",
+   "c.......c.c.....ccc",
+   "cc...............cc",
+   "cc..............ccc",
+   "cc...............cc",
+   "cc...............cc",
+   "ccccc.cc...cc.c.ccc",
+   "c.....ccccccc.....c",
+   "cc...ccccccccc...cc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K234",
+  "scene_at": [
+   11,
+   12
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 15,
+    "w": 3,
+    "h": 1,
+    "to": 233,
+    "to_warp": 0,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 13,
+    "model": 86,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 3
+   },
+   {
+    "n": 1,
+    "x": 9,
+    "y": 10,
+    "model": 59,
+    "script": 2100,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 12,
+    "y": 11,
+    "model": 161,
+    "script": 10390,
+    "flag": 772,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 6,
+    "x": 7,
+    "y": 11,
+    "model": 64,
+    "script": 10400,
+    "flag": 771,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 7,
+    "x": 12,
+    "y": 2,
+    "model": 60,
+    "script": 10114,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 8,
+    "x": 14,
+    "y": 2,
+    "model": 60,
+    "script": 10121,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 9,
+    "x": 15,
+    "y": 16,
+    "model": 90,
+    "script": 10830,
+    "flag": 872,
+    "move": 0,
+    "dir": 2
+   },
+   {
+    "n": 10,
+    "x": 3,
+    "y": 9,
+    "model": 90,
+    "script": 10310,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 11,
+    "x": 15,
+    "y": 10,
+    "model": 80,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 4,
+    "y": 3,
+    "w": 3,
+    "h": 1,
+    "script": 10706
+   }
+  ],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "235": {
+  "name": "Kiloude City",
+  "matrix": 208,
+  "origin": [
+   2,
+   2
+  ],
+  "w": 19,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "c..........cccccccc",
+   "c..........cccccccc",
+   "c..cccccccccccccccc",
+   "c..cc.c....ccccc..c",
+   "c..c.....c.cc.....c",
+   "c..........c......c",
+   "c...ccc...........c",
+   "c.................c",
+   "c.............c.c.c",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K235",
+  "scene_at": [
+   2,
+   2
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 233,
+    "to_warp": 1,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 8,
+    "y": 8,
+    "model": 99,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "236": {
+  "name": "Kiloude Station",
+  "matrix": 209,
+  "origin": [
+   12,
+   18
+  ],
+  "w": 19,
+  "h": 61,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc...c...cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc...c...cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc...c...cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc...c...cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "cccccc...c...cccccc",
+   "cccccc...c...cccccc",
+   "cccccc.......cccccc",
+   "cccccc.......cccccc",
+   "c.................c",
+   "c.................c",
+   "c.................c",
+   "c..........cccccc.c",
+   "c.................c",
+   "cc...............cc",
+   "cc...............cc",
+   "cc...............cc",
+   "cc...............cc",
+   "cc...............cc",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K236",
+  "scene_at": [
+   12,
+   18
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 59,
+    "w": 3,
+    "h": 1,
+    "to": 233,
+    "to_warp": 2,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 52,
+    "model": 44,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 13,
+    "y": 55,
+    "model": 46,
+    "script": 5,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   }
+  ],
+  "items": [],
+  "signs": [
+   {
+    "x": 11,
+    "y": 52,
+    "w": 3,
+    "h": 1,
+    "script": 4
+   },
+   {
+    "x": 14,
+    "y": 52,
+    "w": 3,
+    "h": 1,
+    "script": 3
+   },
+   {
+    "x": 9,
+    "y": 46,
+    "w": 1,
+    "h": 1,
+    "script": 2
+   }
+  ],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "237": {
+  "name": "Kiloude City",
+  "matrix": 208,
+  "origin": [
+   2,
+   2
+  ],
+  "w": 19,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "c..........cccccccc",
+   "c..........cccccccc",
+   "c..cccccccccccccccc",
+   "c..cc.c....ccccc..c",
+   "c..c.....c.cc.....c",
+   "c..........c......c",
+   "c...ccc...........c",
+   "c.................c",
+   "c.............c.c.c",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K237",
+  "scene_at": [
+   2,
+   2
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 233,
+    "to_warp": 3,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 7,
+    "y": 9,
+    "model": 90,
+    "script": 1,
+    "flag": 0,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "238": {
+  "name": "Kiloude City",
+  "matrix": 208,
+  "origin": [
+   2,
+   2
+  ],
+  "w": 19,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "c..........cccccccc",
+   "c..........cccccccc",
+   "c..cccccccccccccccc",
+   "c..cc.c....ccccc..c",
+   "c..c.....c.cc.....c",
+   "c..........c......c",
+   "c...ccc...........c",
+   "c.................c",
+   "c.............c.c.c",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K238",
+  "scene_at": [
+   2,
+   2
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 233,
+    "to_warp": 4,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 16,
+    "y": 12,
+    "model": 78,
+    "script": 3,
+    "flag": 0,
+    "move": 53,
+    "dir": 2
+   },
+   {
+    "n": 1,
+    "x": 5,
+    "y": 5,
+    "model": 4109,
+    "script": 4,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 2,
+    "x": 8,
+    "y": 8,
+    "model": 93,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 2
+   },
+   {
+    "n": 3,
+    "x": 13,
+    "y": 8,
+    "model": 56,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "239": {
+  "name": "Kiloude City",
+  "matrix": 208,
+  "origin": [
+   2,
+   2
+  ],
+  "w": 19,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "c..........cccccccc",
+   "c..........cccccccc",
+   "c..cccccccccccccccc",
+   "c..cc.c....ccccc..c",
+   "c..c.....c.cc.....c",
+   "c..........c......c",
+   "c...ccc...........c",
+   "c.................c",
+   "c.............c.c.c",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K239",
+  "scene_at": [
+   2,
+   2
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 233,
+    "to_warp": 5,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 14,
+    "y": 9,
+    "model": 58,
+    "script": 2,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 7,
+    "y": 5,
+    "model": 26,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 0
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
+ "240": {
+  "name": "Kiloude City",
+  "matrix": 208,
+  "origin": [
+   2,
+   2
+  ],
+  "w": 19,
+  "h": 15,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "cccccc.cc..cccccccc",
+   "c..........cccccccc",
+   "c..........cccccccc",
+   "c..cccccccccccccccc",
+   "c..cc.c....ccccc..c",
+   "c..c.....c.cc.....c",
+   "c..........c......c",
+   "c...ccc...........c",
+   "c.................c",
+   "c.............c.c.c",
+   "cccccccc...cccccccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K240",
+  "scene_at": [
+   2,
+   2
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 13,
+    "w": 3,
+    "h": 1,
+    "to": 233,
+    "to_warp": 6,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 3,
+    "y": 10,
+    "model": 95,
+    "script": 1,
+    "flag": 0,
+    "move": 47,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 9,
+    "y": 4,
+    "model": 40,
+    "script": 3,
+    "flag": 0,
+    "move": 0,
+    "dir": 0
+   },
+   {
+    "n": 2,
+    "x": 8,
+    "y": 10,
+    "model": 4099,
+    "script": 4,
+    "flag": 0,
+    "move": 39,
+    "dir": 3
+   },
+   {
+    "n": 3,
+    "x": 13,
+    "y": 8,
+    "model": 56,
+    "script": 2,
+    "flag": 0,
+    "move": 13,
+    "dir": 0
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
  "258": {
   "name": "Route 1",
   "matrix": 0,
@@ -67592,6 +68527,87 @@
    ]
   }
  },
+ "319": {
+  "name": "Unknown Dungeon",
+  "matrix": 219,
+  "origin": [
+   11,
+   8
+  ],
+  "w": 17,
+  "h": 25,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccc",
+   "ccccc.ccc...ccccc",
+   "cccc..cc.....cccc",
+   "cc...........cccc",
+   "cc............ccc",
+   "c............c..c",
+   "c..c............c",
+   "c...............c",
+   "c...............c",
+   "c...............c",
+   "c...............c",
+   "ccc............cc",
+   "ccc.........ccccc",
+   "cccc.c......ccccc",
+   "cccc........ccccc",
+   "cccccc.....cccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccc...ccccccc",
+   "ccccccccccccccccc"
+  ],
+  "scene": "K319",
+  "scene_at": [
+   11,
+   8
+  ],
+  "doors": [
+   {
+    "x": 8,
+    "y": 24,
+    "w": 1,
+    "h": 1,
+    "to": 318,
+    "to_warp": 0,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 8,
+    "y": 6,
+    "model": 8258,
+    "script": 2000,
+    "flag": 1038,
+    "move": 0,
+    "dir": 1
+   },
+   {
+    "n": 1,
+    "x": 8,
+    "y": 8,
+    "model": 4119,
+    "script": 1,
+    "flag": 1059,
+    "move": 0,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "edges": {},
+  "patches": {}
+ },
  "329": {
   "name": "Battle Chateau",
   "matrix": 81,
@@ -71332,6 +72348,75 @@
     "h": 1,
     "script": 1,
     "var": 16611
+   }
+  ],
+  "edges": {},
+  "patches": {}
+ },
+ "351": {
+  "name": "Sea Spirit’s Den",
+  "matrix": 193,
+  "origin": [
+   8,
+   9
+  ],
+  "w": 19,
+  "h": 14,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccc",
+   "ccc..ccc........ccc",
+   "ccc.............ccc",
+   "c...............ccc",
+   "ccc...............c",
+   "ccc...............c",
+   "ccc...............c",
+   "ccc...............c",
+   "ccc...............c",
+   "ccc...............c",
+   "ccc.............ccc",
+   "ccc..c..........ccc",
+   "cccc............ccc",
+   "ccccccccccccccccccc"
+  ],
+  "scene": "K351",
+  "scene_at": [
+   8,
+   9
+  ],
+  "doors": [
+   {
+    "x": 10,
+    "y": 13,
+    "w": 1,
+    "h": 1,
+    "to": 357,
+    "to_warp": 0,
+    "warp": 0
+   }
+  ],
+  "people": [
+   {
+    "n": 0,
+    "x": 10,
+    "y": 8,
+    "model": 8198,
+    "script": 2000,
+    "flag": 918,
+    "move": 62,
+    "dir": 1
+   }
+  ],
+  "items": [],
+  "signs": [],
+  "triggers": [
+   {
+    "x": 10,
+    "y": 8,
+    "w": 1,
+    "h": 1,
+    "script": 1,
+    "var": 16614
    }
   ],
   "edges": {},
