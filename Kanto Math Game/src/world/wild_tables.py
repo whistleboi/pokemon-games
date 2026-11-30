@@ -12,7 +12,8 @@ import random
 
 from src.world import seasons
 
-KINDS = ("grass", "dark", "rustle", "surf", "ripple", "fish", "fish_ripple")
+KINDS = ("grass", "dark", "rustle", "surf", "ripple", "fish", "fish_ripple", "yellow", "purple", "red", "rough")   # (X / Y's flower
+#  patches and rough terrain: Kalos, 11-29 - a map's "wild_patches" says which tiles)
 
 
 def tables(area):
