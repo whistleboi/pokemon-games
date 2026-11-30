@@ -201,6 +201,8 @@ def route(z, people, signs, edges=None, exits=None, trainers=None, scenes=None, 
             moves["%d,%d" % (p["x"], p["y"])] = {"m": "face", "d": FACE.get(p["dir"], "d"), "s": max(1, int(sight))}
     m = {"art": ["".join(r) for r in rows], "exits": out, "roofs": _picture(g), "signs": sg, "people": ppl,
          "edge_to": edge_to}
+    if g.get("patches"):   # (X's flower patches: each colour its own wild table, xwild.py)
+        m["wild_patches"] = g["patches"]
     if spots:
         m["trainer_spots"] = [n for _y, _x, n in sorted(spots)]
         m["moves"] = moves

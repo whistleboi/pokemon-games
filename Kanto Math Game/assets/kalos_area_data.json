@@ -162,7 +162,7 @@
     "kalos_mom_newstart_2": ["Mom: Lumiose City has a café on every corner. Bring me a pastry someday!", "Mom: And remember to rest. Even champions need naps."],
     "kalos_mom_newstart_3": ["Mom: I used to race Rhyhorn when I was young, you know.", "Mom: Your journey is your own race. Run it at your own pace!"]
   },
-  "KALOS_ROUTE_22_PERCENTAGES": { "54": 40, "667": 9, "184": 8, "298": 7, "659": 6, "83": 6, "400": 6, "399": 3, "206": 3, "447": 3, "660": 9 },
+  "KALOS_ROUTE_22_PERCENTAGES": {"54": 42, "667": 10, "184": 8, "659": 7, "298": 7, "83": 7, "400": 7, "399": 3, "206": 3, "447": 3, "660": 3},
   "KALOS_ROUTE_21_PERCENTAGES": { "419": 18, "271": 13, "217": 9, "327": 9, "334": 8, "123": 5, "333": 23, "270": 5, "418": 5, "216": 5 },
   "KALOS_ROUTE_20_PERCENTAGES": { "591": 3, "164": 3, "575": 3, "39": 2, "709": 2, "571": 2, "185": 2, "590": 6, "60": 12, "61": 12, "132": 4, "271": 5, "354": 7, "569": 7, "163": 5, "174": 5, "353": 5, "570": 5, "574": 5, "438": 5 },
   "AZURE_BAY_PERCENTAGES": { "72": 15, "79": 8, "441": 7, "686": 3, "458": 3, "102": 2, "131": 1, "278": 23, "557": 25, "688": 13 },
@@ -937,6 +937,7 @@
       "region": "KALOS",
       "battle_type": "grass",
       "wild_pool_percentages": "KALOS_ROUTE_22_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[659, 0, 10, 5, 5], [659, 0, 10, 6, 6], [667, 0, 10, 5, 5], [667, 0, 10, 6, 6], [54, 0, 10, 6, 6], [399, 0, 10, 6, 6], [298, 0, 10, 6, 6], [298, 0, 10, 7, 7], [83, 0, 10, 7, 7], [206, 0, 5, 7, 7], [447, 0, 4, 6, 6], [447, 0, 1, 7, 7]], "yellow": [[400, 0, 10, 26, 26], [400, 0, 10, 27, 27], [54, 0, 10, 25, 25], [54, 0, 10, 26, 26], [667, 0, 10, 25, 25], [660, 0, 10, 27, 27], [184, 0, 10, 25, 25], [184, 0, 10, 26, 26], [83, 0, 10, 26, 26], [206, 0, 5, 26, 26], [447, 0, 4, 25, 25], [447, 0, 1, 26, 26]], "surf": [[54, 0, 50, 25, 25], [54, 0, 30, 26, 26], [54, 0, 15, 27, 27], [184, 0, 4, 25, 25], [184, 0, 1, 27, 27]]}},
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Lass Elin", "class": "LASS", "sprite": "lass.png", "team": [118, 183], "levels": [6, 6], "rewards": {"balls": 2}},
@@ -1303,6 +1304,7 @@
       "region": "KALOS",
       "battle_type": "grass",
       "wild_pool_percentages": "KALOS_SANTALUNE_FOREST_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[664, 30, 10, 2, 2], [664, 30, 10, 3, 3], [13, 0, 5.0, 2, 2], [10, 0, 5.0, 2, 2], [13, 0, 5.0, 3, 3], [10, 0, 5.0, 3, 3], [661, 0, 10, 4, 4], [511, 0, 10, 4, 4], [513, 0, 10, 4, 4], [515, 0, 10, 4, 4], [10, 0, 5.0, 2, 2], [13, 0, 5.0, 2, 2], [25, 0, 5, 3, 3], [14, 0, 2.0, 4, 4], [11, 0, 2.0, 4, 4], [25, 0, 1, 4, 4]]}},
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Lass Anna", "class": "LASS", "sprite": "lass.png", "team": [25], "levels": [5], "rewards": {"balls": 2}},
@@ -1610,6 +1612,7 @@
       "region": "KALOS",
       "battle_type": "grass",
       "wild_pool_percentages": "KALOS_ROUTE_2_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[659, 0, 10, 2, 2], [659, 0, 10, 3, 3], [263, 0, 10, 3, 3], [661, 0, 10, 2, 2], [661, 0, 10, 3, 3], [16, 0, 10, 3, 3], [664, 30, 10, 2, 2], [664, 30, 10, 3, 3], [13, 0, 5.0, 3, 3], [10, 0, 5.0, 3, 3], [263, 0, 5, 4, 4], [16, 0, 4, 4, 4], [13, 0, 0.5, 4, 4], [10, 0, 0.5, 4, 4]]}},
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Youngster Austin", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [263], "levels": [5], "rewards": {"balls": 2}}
@@ -1629,6 +1632,7 @@
       "region": "KALOS",
       "battle_type": "grass",
       "wild_pool_percentages": "KALOS_ROUTE_3_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[659, 0, 10, 3, 3], [659, 0, 10, 4, 4], [399, 0, 10, 3, 3], [399, 0, 10, 4, 4], [661, 0, 10, 3, 3], [661, 0, 10, 5, 5], [16, 0, 10, 4, 4], [412, 0, 10, 5, 5], [298, 0, 10, 5, 5], [206, 0, 5, 5, 5], [25, 0, 4, 4, 4], [25, 0, 1, 5, 5]], "surf": [[284, 0, 50, 25, 25], [183, 0, 30, 25, 25], [284, 0, 15, 26, 26], [183, 0, 4, 27, 27], [284, 0, 1, 27, 27]]}},
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Schoolboy Brighton", "class": "SCHOOL_KID", "sprite": "school_kid_m.png", "team": [511, 513, 515], "levels": [3, 3, 3], "rewards": {"balls": 2}},
@@ -1651,6 +1655,7 @@
       "region": "KALOS",
       "battle_type": "field",
       "wild_pool_percentages": "KALOS_ROUTE_4_PERCENTAGES",
+      "wild_tables": {"ALL": {"yellow": [[669, 1, 10, 6, 6], [669, 1, 10, 7, 7], [669, 1, 10, 8, 8], [415, 0, 10, 6, 6], [415, 0, 10, 7, 7], [415, 0, 10, 8, 8], [406, 0, 10, 8, 8], [165, 0, 10, 8, 8], [300, 0, 10, 8, 8], [280, 0, 5, 8, 8], [669, 2, 4, 7, 7], [669, 4, 1, 8, 8]], "red": [[669, 0, 10, 6, 6], [669, 0, 10, 7, 7], [669, 0, 10, 8, 8], [165, 0, 10, 6, 6], [165, 0, 10, 7, 7], [165, 0, 10, 8, 8], [406, 0, 10, 8, 8], [415, 0, 10, 8, 8], [300, 0, 10, 8, 8], [280, 0, 5, 8, 8], [669, 2, 4, 7, 7], [669, 4, 1, 8, 8]]}},
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Roller Skater Roland", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [16], "levels": [10], "rewards": {"balls": 2}},
@@ -2116,7 +2121,8 @@
     {"id": "kalos_m2", "type": "MAIN", "title": "The Meeting Place", "description": "Shauna is waiting in Aquacorde Town, just up Route 1. Something about Pokémon from a professor...?", "condition": {"required_region": "KALOS", "flag": "xy_met_neighbors", "flag_not": "received_starter_kalos"}, "completed_flag": "received_starter_kalos", "target": "AQUACORDE_TOWN", "reward": "Your first partner"},
     {"id": "kalos_m2a", "type": "MAIN", "title": "The Professor's Letter", "description": "Tierno handed you a sealed letter from Professor Sycamore. Take it home to Mom in Vaniville Town.", "condition": {"required_region": "KALOS", "flag": "received_starter_kalos", "flag_not": "xy_letter_given"}, "completed_flag": "xy_letter_given", "target": "VANIVILLE_TOWN"},
     {"id": "kalos_m2b", "type": "MAIN", "title": "A Catching Lesson", "description": "North of Aquacorde lies Route 2. {rival_name} is out there, ready to show you how a Poké Ball works.", "condition": {"required_region": "KALOS", "flag": "xy_letter_given", "flag_not": "xy_route2_lesson"}, "completed_flag": "xy_route2_lesson", "target": "KALOS_ROUTE_2"},
-    {"id": "kalos_m3", "type": "MAIN", "title": "Bug Badge", "description": "Go up Route 2 and through Santalune Forest to Santalune City. Viola, a photographer, leads the Bug-type Gym.", "condition": {"required_region": "KALOS", "flag": "xy_route2_lesson", "region_badges_less": 1}, "completed_badge": "BUG", "target": "SANTALUNE_CITY", "reward": "Bug Badge"},
+    {"id": "kalos_m2c", "type": "MAIN", "title": "Santalune Forest", "description": "Route 2 runs into Santalune Forest. Your friends are somewhere among the trees - meet them at the far side.", "condition": {"required_region": "KALOS", "flag": "xy_route2_lesson", "flag_not": "xy_forest_done"}, "completed_flag": "xy_forest_done", "target": "SANTALUNE_FOREST"},
+    {"id": "kalos_m3", "type": "MAIN", "title": "Bug Badge", "description": "Out of the forest, Route 3 leads north to Santalune City. Viola, a photographer, leads its Bug-type Gym: up the pole and across her web.", "condition": {"required_region": "KALOS", "flag": "xy_forest_done", "region_badges_less": 1}, "completed_badge": "BUG", "target": "SANTALUNE_CITY", "reward": "Bug Badge"},
     {"id": "kalos_m4", "type": "MAIN", "title": "Professor Sycamore", "description": "Follow Route 4 to Lumiose City, the biggest city in Kalos. Professor Sycamore wants to meet you at his lab.", "condition": {"required_region": "KALOS", "region_badges_min": 1, "flag_not": "met_sycamore"}, "completed_flag": "met_sycamore", "target": "LUMIOSE_CITY"},
     {"id": "kalos_m5", "type": "MAIN", "title": "Parfum Palace", "description": "Head west on Route 5 to Camphrier Town, then visit the grand Parfum Palace at the end of Route 6. The way on to Route 7 opens after.", "condition": {"required_region": "KALOS", "flag": "met_sycamore", "flag_not": "visited_PARFUM_PALACE", "region_badges_less": 2}, "completed_flag": "visited_PARFUM_PALACE", "target": "PARFUM_PALACE"},
     {"id": "kalos_m6", "type": "MAIN", "title": "Glittering Cave", "description": "Pass through Connecting Cave and Route 8 to Ambrette Town. People in red suits went into Glittering Cave, off Route 9. Find out what Team Flare wants!", "condition": {"required_region": "KALOS", "flag": "visited_PARFUM_PALACE", "flag_not": "glittering_cave_cleared", "region_badges_less": 2}, "completed_flag": "glittering_cave_cleared", "target": "GLITTERING_CAVE"},
@@ -2150,9 +2156,9 @@
     {"id": "kalos_s14", "type": "SIDE", "title": "The Battle Maison", "description": "Beat Battle Chatelaine Morgan at Kiloude City's Battle Maison.", "condition": {"required_region": "KALOS", "flag": "beat_kalos_champion", "flag_not": "battle_maison_kalos_cleared"}, "completed_flag": "battle_maison_kalos_cleared", "target": "BATTLE_MAISON_KALOS"}
   ],
   "KALOS_ROUTE_1_PERCENTAGES": { "659": 60, "661": 40 },
-  "KALOS_ROUTE_2_PERCENTAGES": { "659": 20, "661": 20, "664": 13, "669": 13, "10": 8, "13": 7, "16": 9, "263": 10 },
-  "KALOS_ROUTE_3_PERCENTAGES": { "661": 8, "664": 7, "669": 7, "672": 7, "667": 5, "16": 4, "25": 2, "183": 11, "206": 2, "284": 23, "298": 4, "399": 6, "412": 3, "659": 6, "283": 5 },
-  "KALOS_ROUTE_4_PERCENTAGES": { "659": 10, "672": 9, "676": 8, "674": 7, "165": 13, "280": 3, "300": 7, "406": 7, "415": 13, "669": 23 },
+  "KALOS_ROUTE_2_PERCENTAGES": {"659": 20, "661": 20, "664": 20, "263": 15, "16": 14, "13": 6, "10": 6},
+  "KALOS_ROUTE_3_PERCENTAGES": {"284": 33, "183": 17, "659": 10, "399": 10, "661": 10, "16": 5, "412": 5, "298": 5, "206": 2, "25": 2},
+  "KALOS_ROUTE_4_PERCENTAGES": {"669": 35, "415": 20, "165": 20, "406": 10, "300": 10, "280": 5},
   "KALOS_ROUTE_5_PERCENTAGES": { "674": 10, "676": 8, "672": 8, "673": 6, "63": 3, "84": 6, "311": 5, "312": 5, "316": 25, "559": 11, "659": 13 },
   "KALOS_ROUTE_6_PERCENTAGES": { "672": 11, "673": 10, "664": 7, "665": 5, "43": 10, "161": 7, "290": 3, "352": 1, "531": 7, "543": 27, "677": 7, "679": 5 },
   "KALOS_ROUTE_7_PERCENTAGES": {"688": 5, "689": 4, "694": 4, "695": 3, "54": 5, "143": 15, "187": 8, "235": 5, "313": 5, "314": 5, "315": 5, "453": 6, "580": 5, "669": 11, "682": 5, "684": 5, "446": 4, "165": 3, "412": 3, "415": 3, "665": 3},
@@ -2168,7 +2174,7 @@
   "KALOS_ROUTE_17_PERCENTAGES": { "614": 15, "615": 13, "712": 12, "713": 10, "215": 14, "225": 20, "459": 15, "460": 1 },
   "KALOS_ROUTE_18_PERCENTAGES": { "703": 3, "706": 3, "714": 3, "715": 3, "28": 4, "74": 7, "75": 16, "213": 2, "247": 5, "305": 5, "324": 4, "533": 5, "631": 3, "632": 19, "271": 8, "419": 5, "532": 5 },
   "KALOS_ROUTE_19_PERCENTAGES": { "700": 5, "701": 4, "704": 4, "705": 3, "650": 2, "653": 2, "656": 2, "24": 2, "70": 13, "93": 3, "195": 18, "207": 5, "452": 6, "455": 3, "588": 5, "616": 4, "618": 6, "194": 4, "1": 3, "4": 3, "7": 3 },
-  "KALOS_SANTALUNE_FOREST_PERCENTAGES": { "664": 15, "665": 12, "666": 12, "669": 10, "10": 10, "11": 2, "13": 9, "14": 2, "25": 3, "511": 5, "513": 5, "515": 5, "661": 5, "172": 5 },
+  "KALOS_SANTALUNE_FOREST_PERCENTAGES": {"664": 20, "13": 15, "10": 15, "661": 10, "511": 10, "513": 10, "515": 10, "25": 6, "14": 2, "11": 2},
   "KALOS_GLITTERING_CAVE_PERCENTAGES": { "66": 9, "104": 7, "111": 7, "95": 5, "337": 4, "338": 4, "115": 2, "303": 2, "527": 31, "597": 5, "557": 24 },
   "KALOS_REFLECTION_CAVE_PERCENTAGES": { "677": 7, "678": 6, "679": 5, "703": 5, "122": 5, "202": 3, "302": 2, "433": 4, "439": 14, "524": 14, "527": 21, "577": 5, "597": 4, "360": 5 },
   "KALOS_CONNECTING_CAVE_PERCENTAGES": { "688": 13, "694": 12, "659": 8, "41": 22, "293": 30, "307": 10, "610": 5 },
