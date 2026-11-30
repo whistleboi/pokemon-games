@@ -144,6 +144,29 @@ check("PAST_VICTORY_ROAD" in (_r10.run.recipe.get("exit_floors_all") or {}),
       f"past Route 10: the last Badge Check Gate (a room up the stairs) keeps its way out to Victory Road ({_r10.run.recipe.get('exit_floors_all')})")
 for _b in ("trio", "basic", "insect", "bolt", "quake", "jet", "freeze", "legend"):
     story.story_flags.pop("past_badge_" + _b, None)
+print("Past Twist Mountain: its floors are pockets; the marker looks ahead part by part (11-29)")
+guide.WALKED_REGIONS |= {"UNOVA"}
+for _b in ("trio", "basic", "insect", "bolt", "quake", "jet"):
+    story.story_flags["past_badge_" + _b] = True
+_tracked = getattr(story, "tracked_mission", None)
+story.tracked_mission = "w1_m9"
+check(guide.place_groups(g, "PAST_TWIST_MOUNTAIN_MIDDLE") is not None, "the middle floor is in the table by its walls (no HM changes it)")
+for _area, _came, _at, _want, _why in (
+        ("PAST_TWIST_MOUNTAIN", "PAST_TWIST_MOUNTAIN_ENTRANCE", (5, 60), (17, 48), "in from the entrance: up into the middle floor's pocket"),
+        ("PAST_TWIST_MOUNTAIN_MIDDLE", "PAST_TWIST_MOUNTAIN", (14, 45), (33, 52), "in the pocket: the far way down, not back where you came up"),
+        ("PAST_TWIST_MOUNTAIN", "PAST_TWIST_MOUNTAIN_MIDDLE", (36, 51), (53, 36), "below it: on east to the middle floor's far side, not back up")):
+    story.current_area_key, story.last_area_key = _area, _came
+    _tw = _DS0(g)
+    _tw.run.player = _at
+    _hit = _tw._guide_spot()
+    check(_hit and tuple(_hit[0]) == _want, f"{_why} ({_hit})")
+story.tracked_mission = _tracked
+_cas = walk_town("PAST_CASTELIA_CITY", None, play=False)
+_cas.player = (31, 68)
+_hit = _cas._guide_toward({("gym_street", (23, 48))}, "Cheren")
+check(_hit and _hit[0] == (29, 39), f"past Castelia: east of Unity Pier's ring of steps, the marker goes up the avenue to Gym Street, not in and out of the pier (where you come out, as the game puts you; {_hit})")
+for _b in ("trio", "basic", "insect", "bolt", "quake", "jet"):
+    story.story_flags.pop("past_badge_" + _b, None)
 lob = walk_town("DRIFTVEIL_CITY", None, room="gym_lobby", play=False)
 _hit = lob._guide_toward({("gym", (10, 87))}, "Clay")
 check(_hit and _hit[1].startswith("Lift to") and (getattr(lob, "_lift_plan", None) or [None, None])[1] == "gym",

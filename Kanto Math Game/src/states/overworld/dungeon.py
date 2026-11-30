@@ -6065,6 +6065,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _good = guide.good_ways(self.game, self.area_key, [(x, y) for f_, x, y in tiles if f_ == 0], hop, nxt) if nxt else None
         if _good:
             tiles = [t for t in tiles if t[0] != 0 or (t[1], t[2]) in _good]
+        if groups and goal and goal != hop and len(tiles) > 1:   # (part by part: the ways whose landing is the fewest places
+            _near = self._step_route(start, frozenset(), None, reach=True, loose=True) or ()   #  from the goal, of those you can
+            _trip = {t: guide.part_trip(self.game, self.area_key, (t[1], t[2]), hop, goal) for t in tiles if t[0] == 0 and t in _near}   # get to -
+            _best = min((v for v in _trip.values() if v is not None), default=None)   #  past Twist Mountain's middle
+            if _best is not None:                                                     #  pocket, its two ways down; 11-29)
+                tiles = [t for t in tiles if _trip.get(t) == _best or (t not in _trip and t[0] != 0 and t in _near)]
         return self._guide_route(start, frozenset(tiles), self._exit_label(hop))
 
     def _guide_route(self, start, goals, label):
