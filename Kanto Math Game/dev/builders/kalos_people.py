@@ -51,7 +51,8 @@ SHEETS = {
     "lysandre": ("taiga/XY", "trTeamFlareLysandre.png"), "diantha": ("taiga/XY", "trChampionDiantha.png"),
     "scientist_f": ("taiga/XY", "trScientist_F.png"), "scientist_m": ("taiga/XY", "trScientist_M.png"),
     "gentleman": ("taiga/XY", "trGentleman.png"), "waitress": ("taiga/XY", "trWaitress.png"),
-    "punk_f": ("taiga/XY", "trPunkF.png"), "beauty_t": ("taiga/XY", "trBeauty.png"), "tourist_m": ("taiga/XY", "trTouristM.png"),
+    "punk_f": ("taiga/XY", "trPunkF.png"), "punk_m": ("taiga/XY", "trPunkM.png"), "lady": ("taiga/XY", "trLady.png"),
+    "korrina": ("wergan", "KALOS - Cornelia (wergan).png"), "beauty_t": ("taiga/XY", "trBeauty.png"), "tourist_m": ("taiga/XY", "trTouristM.png"),
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")

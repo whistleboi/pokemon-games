@@ -2166505,6 +2166505,6786 @@
    }
   ]
  },
+ "KALOS_ROUTE_5": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc..ccc......................ccc....cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc...c.ccc.........................c...cccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc.N.c...c...c....c.................c..cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc...c...c...........................ccc...Nccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccc.....c.............................c....ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc.....).............................c....ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc............................cccc.....)...c....c....................c....ccccccc",
+   "ccccccccccc.....ccccccccccc........ccccc............................cccc.....).............................c....ccccccc",
+   "ccccccccccc.....ccccccccccc........ccccc............................cccccccccc.............................c....ccccccc",
+   "ccccccccc......ccccccccccccc.......ccccc............................cccccccccc.............................c....ccccccc",
+   "ccccccccc.......c\"\"\"\"\"\"\"\"\"c........ccccc............................cccccccccccccc...cccccccccccccc...!ccccc____ccccccc",
+   "ccccccc.........c\"\"\"\"\"\"\"\"\".........ccccc............................ccccccccccccc..........................!......ccccc",
+   "ccccccc.........c\"\"\"\"\"\"\"\"\".........ccccc............................ccccc...!c.Xc.................................ccccc",
+   "ccccccc.........c\"\"\"\"\"\"\"\"\"..X......ccccc........cccccccccccc........ccccc.......c.................................ccccc",
+   "ccccccc.....c...c\"\"\"\"\"\"\"\"\"c........ccccc........cccccccccccc.X......ccccc............................................>c",
+   "ccccccc.....c\"\"\"\"\"\"\"\"\"\"\"\"\"c........ccccc........cccccccccccc........ccccc............................................>c",
+   "ccccccc.....c\"\"\"\"\"\"\"\"\"ccccc........ccccc........cccccccccccc\"\"\"\"\"\"\"\"ccccc............................................>c",
+   "ccccccc.c...c\"\"\"\"\"\"\"\"\"ccccc........ccccc........cccccccccccc\"\"\"\"\"\"\"\"ccccc.......c.................................ccccc",
+   "ccccccccccccc\"\"\"\"\"\"\"\"\"ccccc........ccccc........cccccccccccc\"\"\"\"\"\"\"\"ccccc.......cccccccc.\"\"\"\"\"\"\"\"\"................ccccc",
+   "ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc........ccccc........cccccccccccc\"\"\"\"\"\"\"\"ccccc.......\"\"\"\"\"\"\"c.\"\"\"\"\"\"\"\"\"................ccccc",
+   "ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc........ccccc........cccccccccccc\"\"\"\"\"\"\"\"ccccc.......\"\"\"\"\"\"\"c.\"\"\"\"\"\"\"\"\"ccccccccccccccccccccc",
+   "ccccccccc\"\"\"\"\"cccccc\"\"ccccc........ccccc........cccccccccccc........ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"c.\"\"\"\"\"\"\"\"\"ccccccccccccccccccccc",
+   "ccccccccc\"\"\"\"\"c....c\"\"ccccc....X...c............cccccccccccc............c\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccc",
+   "ccccccccc\"\"\"\"\"c....c\"\"ccccc........c..........cccccccccccccc............c\"\"\"\"\"\"\"cccccc\"cccccccccccccccccccccccccccccccc",
+   "ccccccccc\"\"\"\"\"c....c\"\"ccccc...................cccccccccccccc.............\"\"\"\"\"\"\"cccccc\"cccccccccccccccccccccccccccccccc",
+   "cccccccccc\"\"\"\"c....c\"\"ccccc...................cccccccccccccc.............\"\"\"\"\"\"\"cccccc\"cccccccccccccccccccccccccccccccc",
+   "ccccccccccc\"\"\"c....c\"\"ccccc...................cccccccccccccc.............\"\"\"\"\"\"\"cccccc\"cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc...c\"\"c............c........cccccccccccccccc............c\"\"\"cccccccccc\"cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc....c\"\"c............c........cccccccccccccccc............c\"\"\"cccccccccc\"cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc....c\".c............c....cccccccccccccccccccccccccccccc..c\"\"\"cccccccccc.cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc____cccc..........ccc....cccccccccccccccccccccccccccccc..c\"\".ccccccccccNcccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc........X.........c......cccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc..................c......cccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc..................c......cccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc..................c......cccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc..................c......cccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc...cc\"\"\"\"\"\"\"\"\"\"\"\"c......cccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc......c\"\"\"\"\"\"\"\"\"\"\"\"c......cccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc......c\"\"\"\"\"\"\"\"\"\"\"\"c......cccccccccccccccccccc....cccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc......c\"\"\"\"\"\"\"\"\"\"\"\"c......cccccccccccccccccccc.........)..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc......c\"\"\"\"\"\"\"\"\"\"..c......cccccccccccccccccccc.........)..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc......c\"\"\"\"\"\"\"\"\"\"..c.....cccccccccccccccccccccc.....c..)..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc........X.....c\"\"\"\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc..............c\"\"\"\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc..............c\"\"\"\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc..............c\"\"\"\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc..............cN...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"X\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"...\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"...\"\"\".....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"..\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"\"\"............Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"......\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"......\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"...\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"...\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"..\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"..................Xccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "CAMPHRIER_TOWN",
+   ">": "LUMIOSE_GATE_WEST"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K262.png",
+    "at": [
+     0,
+     3
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "ROUTE 5",
+    "Versant Road"
+   ],
+   [
+    "TRAINER TIPS",
+    "Register items you use a lot - one press and they're ready!"
+   ],
+   [
+    "SKATE PARK"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball above the hill",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r5_2",
+    "event": {
+     "lines": [
+      "You found TM01 (Hone Claws)!"
+     ],
+     "gift_item": {
+      "TM289": 1
+     },
+     "flag": "xy_ball_r5_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball by the east exit",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r5_1",
+    "event": {
+     "lines": [
+      "You found a Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "xy_ball_r5_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball by the flowers",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r5_3",
+    "event": {
+     "lines": [
+      "You found an X Attack!"
+     ],
+     "gift_item": {
+      "X_ATTACK": 1
+     },
+     "flag": "xy_ball_r5_3"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball south of the skaters",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r5_4",
+    "event": {
+     "lines": [
+      "You found a Great Ball!"
+     ],
+     "gift_item": {
+      "GREAT_BALL": 1
+     },
+     "flag": "xy_ball_r5_4"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball by the rail",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r5_5",
+    "event": {
+     "lines": [
+      "You found a Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "xy_ball_r5_5"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {
+   "0,68": [
+    39,
+    15
+   ],
+   "0,69": [
+    39,
+    16
+   ],
+   "0,70": [
+    39,
+    17
+   ],
+   "0,71": [
+    39,
+    18
+   ],
+   "0,72": [
+    39,
+    19
+   ]
+  },
+  "wild_patches": {
+   "purple": [
+    [
+     17,
+     13
+    ],
+    [
+     18,
+     13
+    ],
+    [
+     19,
+     13
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     21,
+     13
+    ],
+    [
+     22,
+     13
+    ],
+    [
+     23,
+     13
+    ],
+    [
+     24,
+     13
+    ],
+    [
+     25,
+     13
+    ],
+    [
+     17,
+     14
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     21,
+     14
+    ],
+    [
+     22,
+     14
+    ],
+    [
+     23,
+     14
+    ],
+    [
+     24,
+     14
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     18,
+     15
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     21,
+     15
+    ],
+    [
+     22,
+     15
+    ],
+    [
+     23,
+     15
+    ],
+    [
+     24,
+     15
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     17,
+     16
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     19,
+     16
+    ],
+    [
+     20,
+     16
+    ],
+    [
+     21,
+     16
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     25,
+     16
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     18,
+     17
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     21,
+     17
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     23,
+     17
+    ],
+    [
+     24,
+     17
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     13,
+     18
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     22,
+     18
+    ],
+    [
+     23,
+     18
+    ],
+    [
+     24,
+     18
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     14,
+     19
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     20,
+     19
+    ],
+    [
+     21,
+     19
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     15,
+     20
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     13,
+     21
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     17,
+     21
+    ],
+    [
+     18,
+     21
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     9,
+     22
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     12,
+     22
+    ],
+    [
+     13,
+     22
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     15,
+     22
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     18,
+     22
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     9,
+     23
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     11,
+     23
+    ],
+    [
+     12,
+     23
+    ],
+    [
+     13,
+     23
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     9,
+     24
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     11,
+     24
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     13,
+     24
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     9,
+     25
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     11,
+     25
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     9,
+     26
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     11,
+     26
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     20,
+     26
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     9,
+     27
+    ],
+    [
+     10,
+     27
+    ],
+    [
+     11,
+     27
+    ],
+    [
+     12,
+     27
+    ],
+    [
+     13,
+     27
+    ],
+    [
+     20,
+     27
+    ],
+    [
+     21,
+     27
+    ],
+    [
+     10,
+     28
+    ],
+    [
+     11,
+     28
+    ],
+    [
+     12,
+     28
+    ],
+    [
+     13,
+     28
+    ],
+    [
+     20,
+     28
+    ],
+    [
+     21,
+     28
+    ],
+    [
+     11,
+     29
+    ],
+    [
+     12,
+     29
+    ],
+    [
+     13,
+     29
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     21,
+     29
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     21,
+     30
+    ],
+    [
+     20,
+     31
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     20,
+     32
+    ],
+    [
+     21,
+     39
+    ],
+    [
+     22,
+     39
+    ],
+    [
+     23,
+     39
+    ],
+    [
+     24,
+     39
+    ],
+    [
+     25,
+     39
+    ],
+    [
+     26,
+     39
+    ],
+    [
+     27,
+     39
+    ],
+    [
+     28,
+     39
+    ],
+    [
+     29,
+     39
+    ],
+    [
+     30,
+     39
+    ],
+    [
+     31,
+     39
+    ],
+    [
+     32,
+     39
+    ],
+    [
+     21,
+     40
+    ],
+    [
+     22,
+     40
+    ],
+    [
+     23,
+     40
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     25,
+     40
+    ],
+    [
+     26,
+     40
+    ],
+    [
+     27,
+     40
+    ],
+    [
+     28,
+     40
+    ],
+    [
+     29,
+     40
+    ],
+    [
+     30,
+     40
+    ],
+    [
+     31,
+     40
+    ],
+    [
+     32,
+     40
+    ],
+    [
+     21,
+     41
+    ],
+    [
+     22,
+     41
+    ],
+    [
+     23,
+     41
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     25,
+     41
+    ],
+    [
+     26,
+     41
+    ],
+    [
+     27,
+     41
+    ],
+    [
+     28,
+     41
+    ],
+    [
+     29,
+     41
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     31,
+     41
+    ],
+    [
+     32,
+     41
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     22,
+     42
+    ],
+    [
+     23,
+     42
+    ],
+    [
+     24,
+     42
+    ],
+    [
+     25,
+     42
+    ],
+    [
+     26,
+     42
+    ],
+    [
+     27,
+     42
+    ],
+    [
+     28,
+     42
+    ],
+    [
+     29,
+     42
+    ],
+    [
+     30,
+     42
+    ],
+    [
+     31,
+     42
+    ],
+    [
+     32,
+     42
+    ],
+    [
+     21,
+     43
+    ],
+    [
+     22,
+     43
+    ],
+    [
+     23,
+     43
+    ],
+    [
+     24,
+     43
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     26,
+     43
+    ],
+    [
+     27,
+     43
+    ],
+    [
+     28,
+     43
+    ],
+    [
+     29,
+     43
+    ],
+    [
+     30,
+     43
+    ],
+    [
+     21,
+     44
+    ],
+    [
+     22,
+     44
+    ],
+    [
+     23,
+     44
+    ],
+    [
+     24,
+     44
+    ],
+    [
+     25,
+     44
+    ],
+    [
+     26,
+     44
+    ],
+    [
+     27,
+     44
+    ],
+    [
+     28,
+     44
+    ],
+    [
+     29,
+     44
+    ],
+    [
+     30,
+     44
+    ],
+    [
+     21,
+     45
+    ],
+    [
+     22,
+     45
+    ],
+    [
+     23,
+     45
+    ],
+    [
+     24,
+     45
+    ],
+    [
+     25,
+     45
+    ],
+    [
+     26,
+     45
+    ],
+    [
+     27,
+     45
+    ],
+    [
+     28,
+     45
+    ],
+    [
+     29,
+     45
+    ],
+    [
+     30,
+     45
+    ],
+    [
+     21,
+     46
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     23,
+     46
+    ],
+    [
+     24,
+     46
+    ],
+    [
+     25,
+     46
+    ],
+    [
+     26,
+     46
+    ],
+    [
+     27,
+     46
+    ],
+    [
+     28,
+     46
+    ],
+    [
+     29,
+     46
+    ],
+    [
+     30,
+     46
+    ],
+    [
+     21,
+     47
+    ],
+    [
+     22,
+     47
+    ],
+    [
+     23,
+     47
+    ],
+    [
+     24,
+     47
+    ],
+    [
+     25,
+     47
+    ],
+    [
+     26,
+     47
+    ],
+    [
+     27,
+     47
+    ],
+    [
+     28,
+     47
+    ],
+    [
+     29,
+     47
+    ],
+    [
+     30,
+     47
+    ],
+    [
+     21,
+     48
+    ],
+    [
+     22,
+     48
+    ],
+    [
+     23,
+     48
+    ],
+    [
+     24,
+     48
+    ],
+    [
+     25,
+     48
+    ],
+    [
+     26,
+     48
+    ],
+    [
+     27,
+     48
+    ],
+    [
+     28,
+     48
+    ],
+    [
+     29,
+     48
+    ],
+    [
+     30,
+     48
+    ],
+    [
+     6,
+     52
+    ],
+    [
+     7,
+     52
+    ],
+    [
+     8,
+     52
+    ],
+    [
+     9,
+     52
+    ],
+    [
+     10,
+     52
+    ],
+    [
+     6,
+     53
+    ],
+    [
+     7,
+     53
+    ],
+    [
+     8,
+     53
+    ],
+    [
+     9,
+     53
+    ],
+    [
+     10,
+     53
+    ],
+    [
+     6,
+     54
+    ],
+    [
+     7,
+     54
+    ],
+    [
+     8,
+     54
+    ],
+    [
+     9,
+     54
+    ],
+    [
+     10,
+     54
+    ],
+    [
+     6,
+     55
+    ],
+    [
+     7,
+     55
+    ],
+    [
+     8,
+     55
+    ],
+    [
+     9,
+     55
+    ],
+    [
+     10,
+     55
+    ],
+    [
+     11,
+     55
+    ],
+    [
+     12,
+     55
+    ],
+    [
+     6,
+     56
+    ],
+    [
+     10,
+     56
+    ],
+    [
+     11,
+     56
+    ],
+    [
+     12,
+     56
+    ],
+    [
+     6,
+     57
+    ],
+    [
+     10,
+     57
+    ],
+    [
+     11,
+     57
+    ],
+    [
+     12,
+     57
+    ],
+    [
+     6,
+     58
+    ],
+    [
+     7,
+     58
+    ],
+    [
+     10,
+     58
+    ],
+    [
+     11,
+     58
+    ],
+    [
+     12,
+     58
+    ],
+    [
+     13,
+     58
+    ],
+    [
+     14,
+     58
+    ],
+    [
+     15,
+     58
+    ],
+    [
+     16,
+     58
+    ],
+    [
+     6,
+     59
+    ],
+    [
+     7,
+     59
+    ],
+    [
+     8,
+     59
+    ],
+    [
+     9,
+     59
+    ],
+    [
+     10,
+     59
+    ],
+    [
+     11,
+     59
+    ],
+    [
+     12,
+     59
+    ],
+    [
+     13,
+     59
+    ],
+    [
+     14,
+     59
+    ],
+    [
+     15,
+     59
+    ],
+    [
+     16,
+     59
+    ],
+    [
+     6,
+     60
+    ],
+    [
+     7,
+     60
+    ],
+    [
+     8,
+     60
+    ],
+    [
+     9,
+     60
+    ],
+    [
+     10,
+     60
+    ],
+    [
+     11,
+     60
+    ],
+    [
+     12,
+     60
+    ],
+    [
+     13,
+     60
+    ],
+    [
+     14,
+     60
+    ],
+    [
+     15,
+     60
+    ],
+    [
+     16,
+     60
+    ],
+    [
+     6,
+     61
+    ],
+    [
+     7,
+     61
+    ],
+    [
+     14,
+     61
+    ],
+    [
+     15,
+     61
+    ],
+    [
+     16,
+     61
+    ],
+    [
+     6,
+     62
+    ],
+    [
+     7,
+     62
+    ],
+    [
+     14,
+     62
+    ],
+    [
+     15,
+     62
+    ],
+    [
+     16,
+     62
+    ],
+    [
+     6,
+     63
+    ],
+    [
+     10,
+     63
+    ],
+    [
+     11,
+     63
+    ],
+    [
+     12,
+     63
+    ],
+    [
+     13,
+     63
+    ],
+    [
+     14,
+     63
+    ],
+    [
+     15,
+     63
+    ],
+    [
+     16,
+     63
+    ],
+    [
+     6,
+     64
+    ],
+    [
+     10,
+     64
+    ],
+    [
+     11,
+     64
+    ],
+    [
+     12,
+     64
+    ],
+    [
+     13,
+     64
+    ],
+    [
+     14,
+     64
+    ],
+    [
+     15,
+     64
+    ],
+    [
+     16,
+     64
+    ],
+    [
+     6,
+     65
+    ],
+    [
+     9,
+     65
+    ],
+    [
+     10,
+     65
+    ],
+    [
+     11,
+     65
+    ],
+    [
+     12,
+     65
+    ],
+    [
+     13,
+     65
+    ],
+    [
+     14,
+     65
+    ],
+    [
+     15,
+     65
+    ],
+    [
+     16,
+     65
+    ],
+    [
+     6,
+     66
+    ],
+    [
+     7,
+     66
+    ],
+    [
+     8,
+     66
+    ],
+    [
+     9,
+     66
+    ],
+    [
+     10,
+     66
+    ],
+    [
+     6,
+     67
+    ],
+    [
+     7,
+     67
+    ],
+    [
+     8,
+     67
+    ],
+    [
+     9,
+     67
+    ],
+    [
+     10,
+     67
+    ]
+   ]
+  },
+  "trainer_spots": [
+   "Twins Faith & Joy",
+   "Roller Skater Florin",
+   "Rising Star Hamish",
+   "Roller Skater Winnie",
+   "Rising Star Tyson",
+   "Backpacker Heike",
+   "Youngster Keita",
+   "Youngster Anthony"
+  ],
+  "moves": {
+   "14,45": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "79,15": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "61,17": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "23,34": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "28,16": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "31,25": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "11,55": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "29,66": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:xy_korrina_met"
+    ],
+    "flag": "xy_korrina_met",
+    "cast": [
+     {
+      "sheet": "mon:448",
+      "from": [
+       103,
+       18
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Lucario: Carrrr!"
+      ]
+     },
+     {
+      "sheet": "kx_korrina.png",
+      "from": [
+       101,
+       16
+      ],
+      "to": "player",
+      "lines": [
+       "???: Wait! Lucario!! ...Sorry about that! Are you OK?",
+       "???: We were training and it suddenly dashed off. Huh... I think it likes you! Lucario can read auras, you know.",
+       "Korrina: Oops, I never introduced myself! I'm Korrina, the Shalour City Gym Leader.",
+       "Korrina: If you're collecting Badges, we'll battle someday. Lucario and I will be waiting!"
+      ],
+      "leave": [
+       90,
+       20
+      ]
+     },
+     {
+      "as": 0,
+      "leave": [
+       90,
+       20
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      60,
+      24,
+      75,
+      34
+     ]
+    },
+    "condition": [
+     "xy_korrina_met",
+     "not:xy_r5_tierno"
+    ],
+    "flag": "xy_r5_tierno",
+    "cast": [
+     {
+      "sheet": "kx_trevor.png",
+      "from": [
+       66,
+       27
+      ],
+      "stay": true,
+      "lines": [
+       "Trevor: Pokemon hordes are certainly intense...",
+       "Tierno: Like a whole dance team of Pokemon!"
+      ]
+     },
+     {
+      "sheet": "kx_tierno.png",
+      "from": [
+       68,
+       29
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Tierno: Oh, hey! My dream's the world's best Pokemon dance. Let me show you my moves - battle time!"
+      ],
+      "then": "event:xy_r5_tierno_battle"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      55,
+      20,
+      80,
+      38
+     ]
+    },
+    "condition": [
+     "xy_r5_tierno_battled",
+     "not:xy_r5_honey"
+    ],
+    "flag": "xy_r5_honey",
+    "cast": [
+     {
+      "sheet": "kx_trevor.png",
+      "from": [
+       66,
+       27
+      ],
+      "to": "player",
+      "lines": [
+       "Trevor: Honey brings out hordes of wild Pokemon. Moves that hit several at once are best against them.",
+       "Trevor: Here, take three. I'll go and complete the Pokedex... seriously!"
+      ],
+      "then": "event:xy_r5_honey",
+      "leave": [
+       40,
+       30
+      ]
+     },
+     {
+      "sheet": "kx_tierno.png",
+      "from": [
+       68,
+       29
+      ],
+      "leave": [
+       40,
+       32
+      ],
+      "lines": [
+       "Tierno: Next time I'll have a whole dance team!"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "CAMPHRIER_TOWN": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccBDBccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "cccccccccccc..........!......ccccccccccc",
+   "cccccccccccc.................ccccccccccc",
+   "cc...ccccccc.................ccccc.ccccc",
+   "cc...ccccccc.................ccccc.ccccc",
+   "cc.....ccccc.................ccccc.....c",
+   "<.N....cFDFc....c.......c....cEDEc.....>",
+   "<..............cc.......cc.N...........>",
+   "<......................................>",
+   "<..................ccc.................>",
+   "<............N.....ccc.................>",
+   "cc.................ccc.................c",
+   "cc...................................ccc",
+   "cc..............c.......c............ccc",
+   "cc....ccccccccc.c.......c.ccccccc....ccc",
+   "cc....ccccccccc...........ccccccc....ccc",
+   "cc____ccccccccc...........ccccccc....ccc",
+   "cc....ccccccccc...........ccccccc....ccc",
+   "cc....ccccccccc.........ccccccccc....ccc",
+   "cc....ccccCDCcc.!c......ccccADAcc....ccc",
+   "cc.....).............................ccc",
+   "cc.....).............................ccc",
+   "cc.N...)...............N.............ccc",
+   "cc.....).............................ccc",
+   "cccccccccc......cc.....cc......ccccccccc",
+   "cccccccccc......cc.....cc......ccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc.cccccccccccccccccccccc",
+   "ccccccccccccc.....cccccccccccccccccccccc",
+   "ccccccccccccc.cccccccccccccccccccccccccc",
+   "ccccccccccccc.cccccccccccccccccccccccccc",
+   "ccccccccccccc.cccccccccccccccccccccccccc",
+   "ccccccccccccc.cccccccccccccccccccccccccc",
+   "ccccccccccccc.cccccccccccccccccccccccccc",
+   "ccccccccccccc.cccccccccccccccccccccccccc",
+   "ccccccccccccc......Ncccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "KALOS_ROUTE_7",
+   ">": "KALOS_ROUTE_5"
+  },
+  "buildings": {
+   "A": "center",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K12.png",
+    "at": [
+     0,
+     16
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "SHABBONEAU CASTLE"
+   ],
+   [
+    "CAMPHRIER TOWN",
+    "A town where you can taste the ages."
+   ]
+  ],
+  "people": [
+   {
+    "text": "Old maid",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "No one wishes more than us that we could give Snorlax gobs of Berries, like we used to."
+     ]
+    },
+    "_look": "sheet:kx_waitress.png"
+   },
+   {
+    "text": "Man by the castle road",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Come all this way and not visit Shabboneau Castle?! It's free to go in!"
+     ]
+    },
+    "_look": "sheet:kx_man_1.png"
+   },
+   {
+    "text": "Woman by the well",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Shabboneau Castle must look different to you than to me. We're different people, after all."
+     ]
+    },
+    "_look": "sheet:kx_woman.png"
+   },
+   {
+    "text": "Poke Ball south-west",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_camphrier_1",
+    "event": {
+     "lines": [
+      "You found an X Attack!"
+     ],
+     "gift_item": {
+      "X_ATTACK": 1
+     },
+     "flag": "xy_ball_camphrier_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Waitress by the Center",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Welcome, welcome! Here, take this for your Pokemon!"
+     ],
+     "gift_item": {
+      "ULTRA_BALL": 1
+     },
+     "flag": "xy_camphrier_ultra",
+     "done": [
+      "Tell all your friends to come to Camphrier Town!"
+     ]
+    },
+    "_look": "sheet:kx_waitress.png"
+   },
+   {
+    "text": "Poke Ball south of town",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_camphrier_2",
+    "event": {
+     "lines": [
+      "You found a Star Piece!"
+     ],
+     "gift_item": {
+      "STAR_PIECE": 1
+     },
+     "flag": "xy_ball_camphrier_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "cccccccccccccccc.cc",
+     "cccccccccccccNcc.cc",
+     "ccccccccccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc......ccc......cc",
+     "cc.c...ccccc...cccc",
+     "c.......ccc....N..c",
+     "cN......cNc.....ccc",
+     "cc...............cc",
+     "cc..............ccc",
+     "cc...............cc",
+     "cc...............cc",
+     "ccccc.ccvvvcc.c.ccc",
+     "c.....ccccccc.....c",
+     "cc...ccccccccc...cc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:29,29"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K13.png",
+      "at": [
+       11,
+       12
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Stylist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Are red suits the new hot trend?"
+       ]
+      },
+      "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Name Rater",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I'm the official Name Rater! Shall I look at your Pokemon's nicknames?"
+       ],
+       "name_rater": true
+      },
+      "_look": "sheet:kx_man_1.png"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:kx_nurse.png"
+     }
+    ]
+   },
+   "castle": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "c......^ccccccccccccccc^......c",
+     "c......ccccccccccccccccc......c",
+     "c......ccccccccccccccccc......c",
+     "c......ccccccccccccccccc......c",
+     "c.........ccccccccccc.........c",
+     "c.........ccccccccccc.........c",
+     "c.........ccccccccccc.........c",
+     "c.........ccccccccccc.........c",
+     "cc...ccccccccccccccccccccc...cc",
+     "cc...ccccccccccccccccccccc...cc",
+     "c....ccccccccccccccccccccc....c",
+     "c........ccccccccccccc........c",
+     "c........ccccccccccccc........c",
+     "c........ccccccccccccc........c",
+     "c........ccccccccccccc........c",
+     "c........ccccccccccccc........c",
+     "c........ccccccccccccc........c",
+     "c........ccccccccccccc........c",
+     "ccccc........!cccc........ccccc",
+     "ccccc........ccccc........ccccc",
+     "ccccc.....................ccccc",
+     "ccccc.....................ccccc",
+     "ccccc.....................ccccc",
+     "ccccc.....................ccccc",
+     "cccccccccccccvvvvvccccccccccccc",
+     "ccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:castle_2f",
+     "v": "OUT:19,2"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K14.png",
+      "at": [
+       5,
+       10
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [
+     [
+      "A beautiful display case."
+     ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:xy_castle_done"
+      ],
+      "flag": "xy_castle_done",
+      "cast": [
+       {
+        "sheet": "kx_shauna.png",
+        "from": [
+         16,
+         23
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Shauna: Hi! Isn't this castle amazing? Well... a bit run-down."
+        ]
+       },
+       {
+        "sheet": "kx_gentleman.png",
+        "from": [
+         15,
+         21
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Caretaker: Two visitors! I can't remember the last time we were this busy.",
+         "Caretaker: This chateau was a lord's manor. The family gave nearly everything away - that's why it's so empty.",
+         "Shauna: That's it?! Nothing about Mega Evolution?",
+         "Caretaker: Mega... what?"
+        ]
+       },
+       {
+        "sheet": "kx_waitress.png",
+        "from": [
+         15,
+         25
+        ],
+        "to": "player",
+        "lines": [
+         "Maid: Sir! It's back again!",
+         "Caretaker: Already? Then I'm needed on Route 7. Do look around as long as you like."
+        ],
+        "leave": [
+         15,
+         26
+        ]
+       },
+       {
+        "as": 1,
+        "leave": [
+         15,
+         26
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Shauna: I wonder what that's about. Let's go to Route 7 too!"
+        ],
+        "leave": [
+         15,
+         26
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "castle_2f": {
+    "theme": "room",
+    "art": [
+     "ccccc^^^ccccc",
+     "cccc.....cccc",
+     "ccc.......ccc",
+     "c...........c",
+     "c...........c",
+     "c...........c",
+     "c...........c",
+     "c...........c",
+     "ccccc...ccccc",
+     "ccccc...ccccc",
+     "c.N.........c",
+     "c...........c",
+     "cccc.....cccc",
+     "cccv.....vccc",
+     "cccc.....cccc",
+     "cccc.....cccc",
+     "cccc.....cccc",
+     "c!.........!c",
+     "cc.........cc",
+     "cc....c....cc",
+     "cc.........cc",
+     "cc....c....cc",
+     "cc....N....cc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:castle",
+     "^": "ROOM:castle_3f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K15.png",
+      "at": [
+       14,
+       6
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball by the shelves",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_castle_2",
+      "event": {
+       "lines": [
+        "You found the Mawilite!"
+       ],
+       "gift_item": {
+        "MAWILITE": 1
+       },
+       "flag": "xy_ball_castle_2"
+      }
+     },
+     {
+      "text": "Poke Ball on the floor",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_castle_1",
+      "event": {
+       "lines": [
+        "You found an Escape Rope!"
+       ],
+       "gift_item": {
+        "ESCAPE_ROPE": 1
+       },
+       "flag": "xy_ball_castle_1"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     }
+    ],
+    "signs": [
+     [
+      "Recent magazines line the bookshelf."
+     ],
+     [
+      "Recent magazines line the bookshelf."
+     ]
+    ]
+   },
+   "castle_3f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc",
+     "cccc..ccc..cccc",
+     "cc!c..ccc..c!cc",
+     "c.............c",
+     "c.............c",
+     "c...........c.c",
+     "cc.........cccc",
+     "cc.........cccc",
+     "cc.........cccc",
+     "c...........c.c",
+     "c.............c",
+     "cc...........cc",
+     "ccccccvvvcccccc",
+     "ccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:castle_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K16.png",
+      "at": [
+       10,
+       9
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [
+     [
+      "\"Shabboneau's Past\""
+     ],
+     [
+      "\"Berry Paradise\""
+     ]
+    ]
+   },
+   "hotel": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccc..cccccccccccccccccccc",
+     "c^^^c...ccccccccccccccccccc",
+     "c...c...ccccccccccccccccccc",
+     "c.......ccccccccccccccccccc",
+     "c........................cc",
+     "c............N............c",
+     "c.........................c",
+     "c.........................c",
+     "c...N.....................c",
+     "c.c.......................c",
+     "cc.c..N...................c",
+     "c.c.......................c",
+     "c.....c..cccvvvccc...c...cc",
+     "c....c.c.ccccccccc...c...cc",
+     "cc....c..ccccccccc...c...cc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:11,29",
+     "^": "ROOM:hotel_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K17.png",
+      "at": [
+       3,
+       7
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Hotel owner",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome to Hotel Camphrier! I'm the owner, doorman, concierge, bellhop... and right now, the cook."
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Sky Trainer in the lobby",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Since you came all the way to Camphrier Town... take this with you."
+       ],
+       "gift_item": {
+        "FULL_HEAL": 1
+       },
+       "flag": "xy_hotel_full_heal",
+       "done": [
+        "Battling again and again helps Trainers understand one another."
+       ]
+      },
+      "_look": "sheet:kx_rising_star_m.png"
+     },
+     {
+      "text": "Fletchling",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Fletchling: Cheep chirp chiirp!"
+       ]
+      },
+      "_look": "mon:661"
+     }
+    ]
+   },
+   "hotel_2f": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "c......ccccccccccccccccccc",
+     "c.......cccccccccccccccccc",
+     "c.......cccccccccccccccccc",
+     "c...c....................c",
+     "cvvvc....................c",
+     "ccccc....................c",
+     "ccccc...ccccc...ccc...cccc",
+     "ccccc...ccccc...ccc...cccc",
+     "c........c.......c.......c",
+     "c........c.......c.......c",
+     "c........c.......c.......c",
+     "cccc.....c....N..c....N..c",
+     "cccc.....cccc....c....cccc",
+     "cc.......cccc....c....cccc",
+     "cccc.....cc....ccccc....cc",
+     "cccc.....ccccccccccccccccc",
+     "cc....c.cccccccccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hotel"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K18.png",
+      "at": [
+       3,
+       7
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Guest",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lovely and quiet up here."
+       ]
+      },
+      "_look": "sheet:kx_man_2.png"
+     },
+     {
+      "text": "Mr. Bonding",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Mr. Bonding: Hello again, friend! Bonds make you stronger - remember that!"
+       ]
+      },
+      "_look": "sheet:kx_mr_bonding.png"
+     }
+    ]
+   },
+   "cassius": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc..N..cccc",
+     "cc.......cccc",
+     "ccN......!ccc",
+     "cc..........c",
+     "c...c.......c",
+     "ccc.c....N.cc",
+     "ccc.c.......c",
+     "ccc.c.....c.c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:31,16"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K19.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Punk girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Take this! It's Thief."
+       ],
+       "gift_item": {
+        "TM018": 1
+       },
+       "flag": "xy_tm_thief",
+       "done": [
+        "Thief steals the target's held item as it hits - if you aren't holding one yourself."
+       ]
+      },
+      "_look": "sheet:kx_punk_f.png"
+     },
+     {
+      "text": "Punk girl by the rack",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Every Pokemon Center PC links to this very server. Wild, huh?"
+       ]
+      },
+      "_look": "sheet:kx_punk_f.png"
+     },
+     {
+      "text": "Cassius",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Cassius: Yo! I'm Cassius. I keep the PC Boxes running - Bill over in Kanto asked me to. No, seriously!",
+        "Cassius: Boxes hold thirty Pokemon each. The more you deposit, the more Boxes you get!"
+       ]
+      },
+      "_look": "sheet:kx_punk_m.png"
+     }
+    ],
+    "signs": [
+     [
+      "A server rack. There's a PC, too!"
+     ]
+    ]
+   },
+   "treats": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc....c.c.c",
+     "ccN.........c",
+     "c...........c",
+     "c.......ccc.c",
+     "c......Nccccc",
+     "c.......ccc.c",
+     "c..N.....c..c",
+     "cc..........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:9,16"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K20.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Maid",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tee hee! Here, take this - a Sweet Heart!"
+       ],
+       "gift_item": {
+        "SWEET_HEART": 1
+       },
+       "flag": "xy_sweet_heart",
+       "done": [
+        "Come back again, now!"
+       ]
+      },
+      "_look": "sheet:kx_beauty.png"
+     },
+     {
+      "text": "Woman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The old manor lord was very generous - nothing like the king who lived in the palace."
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     },
+     {
+      "text": "Meowth",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Meowth: Meowha?"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "inside": {
+   "29,28": "center",
+   "19,1": "castle",
+   "11,28": "hotel",
+   "31,15": "cassius",
+   "9,15": "treats"
+  },
+  "edge_to": {
+   "0,15": [
+    193,
+    21
+   ],
+   "0,16": [
+    193,
+    22
+   ],
+   "0,17": [
+    193,
+    23
+   ],
+   "0,18": [
+    193,
+    24
+   ],
+   "0,19": [
+    193,
+    25
+   ],
+   "39,15": [
+    0,
+    68
+   ],
+   "39,16": [
+    0,
+    69
+   ],
+   "39,17": [
+    0,
+    70
+   ],
+   "39,18": [
+    0,
+    71
+   ],
+   "39,19": [
+    0,
+    72
+   ]
+  }
+ },
+ "KALOS_ROUTE_6": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc^^^^^^^cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccc",
+   "ccccccccccccc.....cccccccccccccccccc.......cccccccccccccccccc.....ccccccc",
+   "ccccccccccccc.....cccccccccccccccccc.......cccccccccccccccccc.....ccccccc",
+   "ccccccccccccc.....cccccccccccccccccc.......cccccccccccccccccc.....ccccccc",
+   "ccccccccccccc.....cccccccccccccccccc.......cccccccccccccccccc.....ccccccc",
+   "ccccccccccccc.....cccccccccccccccccc.......cccccccccccccccccc.....ccccccc",
+   "ccccccccccccc.....cccccccccccccccccc.......cccccccccccccccccc.....ccccccc",
+   "cccccccccccccc...ccccccccccccccccccc.......ccccccccccccccccccc...cccccccc",
+   "cccccccccccccc...ccccccccccccccccccc.......ccccccccccccccccccc...cccccccc",
+   "ccccccccccc\"\".....\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"ccccc",
+   "ccccccccccc\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"ccccc",
+   "ccccccccccc\"\"\"X..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"ccccc",
+   "cccccccc.........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccc.......cccc\"\"\".......\"\"\".....\"\"\"ccccc",
+   "cccccccc\".\"\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccc.......cccc\"\"\".......\"\"\".....\"\"\"ccccc",
+   "cccccc\"\"\".\"\"\"\"\"..\"\"\"\"\"\"\"\"...\"\"\"\"cccc.......cccc\"\"\"..\"\"\"\"\"\"\"\".\"\"\".\"\"\"ccccc",
+   "cccccc\"\"\".\"\"\"\"\"..\"\"\"\"\"\"\"\".N.\"\"\"\"cccc.......cccc\"\"\"..\"\"\"\"\"\"X\".\"\"\".\"\"\"ccccc",
+   "cccccc\"\"\".\"\"\"\"\"..\"\"\"\"\"\"\"\"...\"\"\"\"cccc.......cccc\"\"\"..\"\"\"\"\"\"\"\".\"\"\".\"\"\"ccccc",
+   "cccccc\"\"\".\"\"\"\"\"..\"\"\"\"\"\"\"\"...\"\"\"\"cccc.......cccc\"\"\"...........\"\"\"..N.ccccc",
+   "cccccc\"\"\".\"\"\"\"\"..\"\"\"\"\"\"\"\"\".\"\"\"\"\"cccc.......cccc\"\"\"...........\"ccccccccccc",
+   "ccN.cc\"\"\".\"\"\"\"\"..\"\"\"\"\"\"\"\"\".\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"..\"\"\"\"\"\"ccccccccccc",
+   "cc....\"\"\".\"\"\"\"\"..\"\"\"\"\"\"\"\"\".\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"..\"\"\"\"\"\"ccccccccccc",
+   "cccccc\"\"\".\"\"\"\"\"..\"\"\"\"\"\"\"\"\".\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"ccccccccccc",
+   "cccccc\"\"\".\"\"\"\"\"..\"\"\".)\"\"\"\".\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"ccccccccccc",
+   "cccccc\"\"\".\"\"\"X\"..\"\"\".)\"\"\"\".\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"ccccccccccc",
+   "cccccc\"\"\".\"\"\"\"\"......c.....\"\"\"\"\"cccc.......ccccN.\"\"\"\"\"..\"\"\"\"\"\"ccccccccccc",
+   "cccccc\"\"\"............c....\"\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"ccccccccccc",
+   "ccccccccccc\"\"____ccccc\"\"..\"\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"ccccccccccc",
+   "ccccccccccc\"\"\"\"\"\"\"..\"\"\"\"..\"\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"cccccc...cc",
+   "ccccccccccc\"\"\"\"\"\"\"..\"\"\"\"..\"\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"cccccc...cc",
+   "ccccccccccc\"\"\"\"\"\"\"..\"\"\"\"..\"\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"cccccc...cc",
+   "ccccccccccc\"\"\"\"\"\"\"..\"\"\"\"..\"\"\"\"\"\"cccc.......cccc..\"\"\"\"\"..\"\"\"\"\"\"cccccc\"\"\"cc",
+   "ccccccccccc\"\"\"\"\"\"\"..\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"..\"\"\"\"\"\"cccccc\"\"\"cc",
+   "ccccccccccc.!cc.\"\"..\"\"\"\"..\"\"\"\"\"\"ccccX......cccc\"\"\"\"\"\"\"..\"\"\"\"\"\"cccccc\"\"\"cc",
+   "cccccc\"\"\"\"\".ccc.\"\"..\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"__\"\"\"\"\"\"cccccc\"\"\"cc",
+   "cccccc\"\"\"\"\".ccc.\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"........cccccc\"\".cc",
+   "cccccc\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"........cccccc\"\".cc",
+   "cccccc\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"..cccccc\"\".cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\".....(..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"X\"\"\"\"\".cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\".....(..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"c__\"\"\"\"\"\"cccc.......cccc\"\"\"\"X..........\"\"\"\"\"\"\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"......\"\"\"\"\"\"\"\"\"\"\"\"\".cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"__\"\"\".\"\"\"\"\"\"\"\"...\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\".\"\"\"\"\"\"\"\".N.\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"......\"\"\"...\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"......\"\"\"...\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"\"\"\"\"..\"\"\"\".\"\"\"\"cc",
+   "ccccccX.............\"\"\"\"__\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
+   "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.....X.ccccc\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
+   "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
+   "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
+   "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
+   "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"cccccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"cc",
+   "ccccccccccccccccc\"\"\"\"\"\"\"..\"\"\"\"c..ccc.......ccc.c\"\"\"..\"\"\"\"\"\"\".......\"X\"\"cc",
+   "ccccccccccccccccc\"\"\"\"\"\"\"..\"\"\"\"c..ccc.......ccc.ccc\"..\"\"\"\"\"\"\"\"\".\"\"\".\"\"\"\"cc",
+   "ccccccccccccccccc\"\"\"\"\"\"\"..\"\"\"\"c..ccc.......ccc.......\"\"\"\"\"\"\"\"\".\"\"\".\"\"\"\"cc",
+   "ccccccccccccccccc\"\"\"\"\"\"\"..\"cccc..ccc.......ccc.......\"\"\"\"\"\"\"\"\".\"\"\".\"\"\"\"cc",
+   "ccccccccccccccccc\"\"X\"\"........)............ccc.......\"\"\"\"\"\"\"\"\".\"\"\".\"\"\"\"cc",
+   "ccccccccccccccccc\"\"\"\"\"........)............ccc___c\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"cc",
+   "cccccc\"\"\"\"\"...................)............ccc...c\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccc.......ccc...c\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cccccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccc.........c...c\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cccccc.N.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccc.............c\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cc",
+   "cccccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc......N..cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccN...................cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccvvvvvccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "PARFUM_PALACE",
+   "v": "KALOS_ROUTE_7"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K263.png",
+    "at": [
+     1,
+     39
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "ROUTE 6",
+    "Palais Lane"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball in a clearing",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r6_5",
+    "event": {
+     "lines": [
+      "You found an Awakening!"
+     ],
+     "gift_item": {
+      "AWAKENING": 1
+     },
+     "flag": "xy_ball_r6_5"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the east garden",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r6_2",
+    "event": {
+     "lines": [
+      "You found TM09 (Venoshock)!"
+     ],
+     "gift_item": {
+      "TM045": 1
+     },
+     "flag": "xy_ball_r6_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the west",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r6_6",
+    "event": {
+     "lines": [
+      "You found an Ultra Ball!"
+     ],
+     "gift_item": {
+      "ULTRA_BALL": 1
+     },
+     "flag": "xy_ball_r6_6"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball by the north exit",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r6_3",
+    "event": {
+     "lines": [
+      "You found an Antidote!"
+     ],
+     "gift_item": {
+      "ANTIDOTE": 1
+     },
+     "flag": "xy_ball_r6_3"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball beside the grass",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r6_4",
+    "event": {
+     "lines": [
+      "You found an X Speed!"
+     ],
+     "gift_item": {
+      "X_SPEED": 1
+     },
+     "flag": "xy_ball_r6_4"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball by the grass",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r6_7",
+    "event": {
+     "lines": [
+      "You found a Paralyze Heal!"
+     ],
+     "gift_item": {
+      "PARALYZE_HEAL": 1
+     },
+     "flag": "xy_ball_r6_7"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Palais Lane has two faces: this easy stroll, and... well, you'll see on your way back."
+     ]
+    },
+    "_look": "sheet:kx_backpacker.png"
+   },
+   {
+    "text": "Poke Ball south-west",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r6_1",
+    "event": {
+     "lines": [
+      "You found an X Sp. Atk!"
+     ],
+     "gift_item": {
+      "X_SP_ATK": 1
+     },
+     "flag": "xy_ball_r6_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Poke Fan Family Jan & Erin",
+   "Backpacker Jerome",
+   "Beauty Brigitte",
+   "Tourist Eriko",
+   "Tourist Takemi",
+   "Tourist Mari",
+   "Youngster Tyler",
+   "Tourist Hiroko",
+   "Youngster Jacob",
+   "Backpacker Roderick"
+  ],
+  "moves": {
+   "13,25": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "58,17": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "19,60": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "68,56": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "6,50": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "64,39": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "51,41": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "36,34": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "41,51": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "14,13": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   }
+  }
+ },
+ "PARFUM_PALACE": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccADAcccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccc.N.......................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc...........N...........c.........c...NN..ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.......................c.........c.......ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "ccccc.........................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc..................N.........................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc..........................c.........c.......ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc.........................................!..ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "cc............................................ccccccccccccccc",
+   "ccc...ccccccc.....ccccccc...cccccc...cccccc.....cccccccc...cc",
+   "ccc...ccccccc.....ccccccc...cccccc...cccccc.....cccccccc...cc",
+   "cccvvvccccccc.....ccccccc...ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...cccccc.....cccccccc...cc",
+   "ccccccccccccccccccccccccccccccccc....ccccc......ccccccc....cc",
+   "cccccccccccccccccccccccccccccccc....cccccc.....cccccccc...ccc",
+   "cccccccccccccccccccccccccccccccc..ccccccc......ccccccc....ccc",
+   "ccccccccccccccccccccccccccccccc..c.ccccc......ccccccc....cccc",
+   "cccccccccccccccccccccccccccccccc...ccccc......ccccccc...ccccc",
+   "ccccccccccccccccccccccccccccccc...ccccc......ccccccc...cccccc",
+   "cccccccccccccccccccccccccccccc....ccccc.....cccccccc....ccccc",
+   "ccccccccccccccccccccccccccccc....ccccc......ccccccc..c.cccccc",
+   "ccccccccccccccccccccccccccccc...cccccc.....cccccccc.c..cccccc",
+   "cccccccccccccccccccccccccccc....ccccc......ccccccc....ccccccc",
+   "cccccccccccccccccccccccccccc....ccccc.....ccccccc....cccccccc",
+   "ccccccccccccccccccccccccccc....ccccc......ccccccc....cccccccc",
+   "cccccccccccccccccccccccccc....ccccc......ccccccc....ccccccccc",
+   "cccccccccccccccccccccccccc....ccccc......ccccccc....ccccccccc",
+   "cccccccccccccccccccccccccc...ccccc......ccccccc....cccccccccc",
+   "ccccccccccccccccccccccccc...cccccc.....cccccccc...ccccccccccc",
+   "ccccccccccccccccccccccccc....cccc......ccccccc....ccccccccccc",
+   "cccccccccccccccccccccccc....cccc......ccccccc....cccccccccccc"
+  ],
+  "exits": {
+   "v": "KALOS_ROUTE_6"
+  },
+  "buildings": {
+   "A": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K287.png",
+    "at": [
+     6,
+     29
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "PARFUM PALACE"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball north-west",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_palace_1",
+    "event": {
+     "lines": [
+      "You found a Guard Spec.!"
+     ],
+     "gift_item": {
+      "GUARD_SPEC": 1
+     },
+     "flag": "xy_ball_palace_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Punk by the fountain",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Old buildings matter more than people living now? Tch!"
+     ]
+    },
+    "_look": "sheet:kx_punk_m.png"
+   },
+   {
+    "text": "Tourist ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I'd like to live in that kind of palace!"
+     ]
+    },
+    "_look": "sheet:kx_man_2.png"
+   },
+   {
+    "text": "Tourist",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I wonder how much money it takes to build a palace like that."
+     ]
+    },
+    "_look": "sheet:kx_tourist_m.png"
+   },
+   {
+    "text": "Tourist on the path",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Hey, Trainer! I'll share an Oran Berry with you."
+     ],
+     "gift_item": {
+      "ORAN_BERRY": 1
+     },
+     "flag": "xy_palace_oran",
+     "done": [
+      "Give an Oran Berry to a Pokemon to hold, and it eats it in battle when it needs it!"
+     ]
+    },
+    "_look": "sheet:kx_tourist_m.png"
+   }
+  ],
+  "rooms": {
+   "hall": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc...<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc>...cc",
+     "cc...ccccccccccccccccccccccccccccccccccccccc^^^ccccccccccccccccccccccccccccccccccccccc...cc",
+     "cc...cccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccc...cc",
+     "cc...cccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccc...cc",
+     "cc...cccccccccgccccccccchcccccccccccccccccc.....ccccccccccccccccccicccccccccjccccccccc...cc",
+     "cc...ccccc.c.....c.c.c.....c.c..c..c..c..c.......c..c..c..c..c.c.....c.c.c.....c.ccccc...cc",
+     "c..........................................N..............................................c",
+     "cc.......................................................................................cc",
+     "cc.......................................................................................cc",
+     "cc......................N................................................................cc",
+     "c.........................................................................................c",
+     "cc...cccccccc...cccccccccccccccccccccccc...ccccc...cccccccccccccccccccccccc...cccccccc...cc",
+     "cc...cccccccc...cccccccccccccccccccccccc...ccccc...cccccccccccccccccccccccc...cccccccc...cc",
+     "c.........cc.....cccccccccccccccccccccc.....ccc.....cccccccccccccccccccccc.....ccccc......c",
+     "c..........c.....cccccccccccccccccccccc.....ccc.....cccccccccccccccccccccc.....ccccc......c",
+     "c.......c.cc.....cccccccccccccccccccccc.....ccc.....cccccccccccccccccccccc.....ccccc......c",
+     "c.......c.cc.....ccccccccccccccccccccccc...........ccccccccccccccccccccccc.....ccccc......c",
+     "c.......c.cc.....cccccccccccccccccccccc.............cccccccccccccccccccccc.....ccccc......c",
+     "c.........cc.....cccccccccccccccccccccc.............cccccccccccccccccccccc.....ccccc......c",
+     "cc...ccccccc.....ccccccccccccccccccccccc...........ccccccccccccccccccccccc.....ccccccc...cc",
+     "cc...ccccccc.....cccccccccccccccccccccc.............cccccccccccccccccccccc.....ccccccc...cc",
+     "c.......cccc.....cccccccccccccccccccccc.............cccccccccccccccccccccc.....c.c.c......c",
+     "c.......c.cc.....ccccccccccccccccccccccccccvvvvvcccccccccccccccccccccccccc.....c..........c",
+     "c.........cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc.c.......c",
+     "c.......c.cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c..c.......c",
+     "c.......c.cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc.c.......c",
+     "c.......c.cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc.........c",
+     "cc...ccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccc...cc",
+     "cc...ccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccc...cc",
+     "c........N.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+     "c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+     "c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c",
+     "c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........N......c",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:31,2",
+     "^": "ROOM:garden",
+     "g": "ROOM:room_w1",
+     "h": "ROOM:room_w2",
+     "i": "ROOM:room_e1",
+     "j": "ROOM:room_e2",
+     "<": "ROOM:wing_w",
+     ">": "ROOM:wing_e"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K288.png",
+      "at": [
+       5,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Butler",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Welcome to Parfum Palace."
+       ]
+      },
+      "_look": "sheet:kx_man_1.png"
+     },
+     {
+      "text": "Backpacker by the stairs",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Whoa... look at that ceiling!"
+       ]
+      },
+      "_look": "sheet:kx_backpacker.png"
+     },
+     {
+      "text": "Guide",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "This palace was built by a king who wished to show his power to all."
+       ]
+      },
+      "_look": "sheet:kx_man_1.png"
+     },
+     {
+      "text": "Guide ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kings of old held Pokemon battles in these halls."
+       ]
+      },
+      "_look": "sheet:kx_man_1.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:xy_furfrou_search"
+      ],
+      "flag": "xy_furfrou_search",
+      "cast": [
+       {
+        "sheet": "kx_pokefan_m.png",
+        "from": [
+         45,
+         17
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Palace owner: Where is it? Where could it be?! My beloved Furfrou has disappeared!",
+         "Palace owner: After I told it not to go outside and dirty its feet!"
+        ]
+       },
+       {
+        "sheet": "kx_shauna.png",
+        "from": [
+         46,
+         20
+        ],
+        "to": "player",
+        "lines": [
+         "Shauna: Let's help find it! Then maybe he'll lend us the Poke Flute. To the garden!"
+        ],
+        "leave": [
+         45,
+         3
+        ]
+       },
+       {
+        "as": 0,
+        "leave": [
+         45,
+         3
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "room_w1": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc.ccc.cccc",
+     "ccc.......ccc",
+     "c...........c",
+     "cc...c.c...cc",
+     "cc.........cc",
+     "c..c.N...c..c",
+     "cc.........cc",
+     "cc.c.....c.cc",
+     "c......N....c",
+     "cc.........cc",
+     "cccc.....cccc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K289.png",
+      "at": [
+       5,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Gentleman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Great parents don't guarantee great children. Often the opposite!"
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Lady",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The owner only inherited the palace, you know. He didn't earn it."
+       ]
+      },
+      "_look": "sheet:kx_beauty.png"
+     }
+    ]
+   },
+   "room_w2": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc.ccc.cccc",
+     "cccc.ccc.cccc",
+     "cc...ccc..ccc",
+     "cc..........c",
+     "cc.........cc",
+     "c...........c",
+     "cc.........cc",
+     "cc..........c",
+     "cc..........c",
+     "cc.........cc",
+     "cccc.....cccc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K290.png",
+      "at": [
+       5,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": []
+   },
+   "room_e1": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc.....cccc",
+     "ccc.......ccc",
+     "ccc.......ccc",
+     "c...N.......c",
+     "cc.........cc",
+     "c...N.......c",
+     "cc.........cc",
+     "c...........c",
+     "c...........c",
+     "cc.........cc",
+     "cccc.....cccc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K291.png",
+      "at": [
+       5,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Pokemon just waited here calmly? Pokemon are so funny!"
+       ]
+      },
+      "_look": "sheet:kx_schoolgirl.png"
+     },
+     {
+      "text": "Poke Fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "This room was a waiting room for Pokemon before their battles."
+       ]
+      },
+      "_look": "sheet:kx_pokefan_m.png"
+     }
+    ]
+   },
+   "room_e2": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc.ccc.cccc",
+     "cccc.....cccc",
+     "cc.........cc",
+     "c...........c",
+     "c....ccc....c",
+     "cc...ccc...cc",
+     "c....ccc....c",
+     "c...........c",
+     "cc.........cc",
+     "cc..N......cc",
+     "cccc.....cccc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K292.png",
+      "at": [
+       5,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Beauty",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "This room was once covered in gold and silver works, jewels and medals!"
+       ]
+      },
+      "_look": "sheet:kx_beauty.png"
+     }
+    ]
+   },
+   "wing_w": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "ccc>....ccccccccccccccccccccccc",
+     "cccc....ccccccccccccccccccccccc",
+     "cccc....cccccccgccccccccccccccc",
+     "cccc....c.c.c.....c.c.....c.ccc",
+     "c............................^c",
+     "c.............................c",
+     "c.............................c",
+     "c.............................c",
+     "c.............................c",
+     "cccc...ccccccc...cccccccccccccc",
+     "cccc...ccccccc...cccccccccccccc",
+     "c.......ccccc.....ccccccccccccc",
+     "c......Nccccc.....ccccccccccccc",
+     "c.......ccccc.....ccccccccccccc",
+     "c......Nccccc.....ccccccccccccc",
+     "c.......ccccc.....ccccccccccccc",
+     "c.......ccccc.....ccccccccccccc",
+     "cccc...cccccc.....ccccccccccccc",
+     "cccc...cccccc.....ccccccccccccc",
+     "c.................ccccccccccccc",
+     "c.................ccccccccccccc",
+     "c.................ccccccccccccc",
+     "c.................ccccccccccccc",
+     "ccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     ">": "ROOM:hall",
+     "^": "ROOM:corridor",
+     "g": "ROOM:library"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K293.png",
+      "at": [
+       5,
+       6
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Rising Star",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The view from the balcony is absolutely stunning!"
+       ]
+      },
+      "_look": "sheet:kx_rising_star_m.png"
+     },
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I wonder if Pokemon slept in this bed..."
+       ]
+      },
+      "_look": "sheet:kx_tourist_m.png"
+     }
+    ]
+   },
+   "library": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "ccc.ccc.ccc",
+     "cc...N...cc",
+     "cc.......cc",
+     "c.........c",
+     "c.c.....c.c",
+     "c.........c",
+     "c.........c",
+     "c.c.....c.c",
+     "c.........c",
+     "c..N......c",
+     "ccc.....ccc",
+     "ccccvvvcccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:wing_w"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K297.png",
+      "at": [
+       6,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball in the back room",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_palace_2",
+      "event": {
+       "lines": [
+        "You found an Amulet Coin!"
+       ],
+       "gift_item": {
+        "AMULET_COIN": 1
+       },
+       "flag": "xy_ball_palace_2"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Scholar",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "They say a forbidden tome once held the secret of bringing Pokemon back to life..."
+       ]
+      },
+      "_look": "sheet:kx_man_1.png"
+     }
+    ]
+   },
+   "wing_e": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc....<ccc",
+     "ccccccccccccccccccccccc....cccc",
+     "ccccccccccccccccccccccc....cccc",
+     "ccc.c.....c.c.....c.c.c....cccc",
+     "c^............................c",
+     "c.............................c",
+     "c.............................c",
+     "c.............................c",
+     "c....N........................c",
+     "cccccccccccccc...ccccccc...cccc",
+     "cccccccccccccc...ccccccc...cccc",
+     "ccccccccccccc.....ccccc.....ccc",
+     "ccccccccccccc....cccccc.......c",
+     "ccccccccccccc.....ccccc.......c",
+     "ccccccccccccc....cccccc.......c",
+     "ccccccccccccc.....ccccc.......c",
+     "ccccccccccccc....cccccc.......c",
+     "ccccccccccccc...N.cccccc...cccc",
+     "ccccccccccccc....ccccccc...cccc",
+     "ccccccccccccc.................c",
+     "ccccccccccccc.................c",
+     "ccccccccccccc.................c",
+     "ccccccccccccc.................c",
+     "ccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "<": "ROOM:hall",
+     "^": "ROOM:corridor"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K295.png",
+      "at": [
+       4,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "These chairs are absolutely chairrific!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     },
+     {
+      "text": "Woman by the mirrors",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The hallway mirrors make it look like there are two balconies!"
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png"
+     }
+    ]
+   },
+   "corridor": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccc",
+     "cc...........^^.^^.^^.^^...........cc",
+     "c<.................................>c",
+     "c...................................c",
+     "c...................................c",
+     "c...................................c",
+     "c...................................c",
+     "c...................................c",
+     "c...................................c",
+     "c...................................c",
+     "ccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:balcony",
+     "<": "ROOM:wing_w",
+     ">": "ROOM:wing_e"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K294.png",
+      "at": [
+       2,
+       4
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": []
+   },
+   "balcony": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc",
+     "ccc.........ccc",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "c.............c",
+     "c.vv.vv.vv.vv.c"
+    ],
+    "exits": {
+     "v": "ROOM:corridor"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K301.png",
+      "at": [
+       19,
+       30
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "xy_furfrou_found",
+       "not:xy_fireworks"
+      ],
+      "flag": "xy_fireworks",
+      "cast": [
+       {
+        "sheet": "kx_shauna.png",
+        "from": [
+         7,
+         2
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Shauna: I've never watched fireworks with a friend before...",
+         "(Fireworks burst over the palace gardens, one after another.)",
+         "Shauna: That. Was. AMAZING! I'm keeping this one in an album in my heart!"
+        ]
+       },
+       {
+        "sheet": "kx_pokefan_m.png",
+        "from": [
+         9,
+         9
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Palace owner: My wonderfrou fireworks show! For my Furfrou, of course.",
+         "Shauna: Um... could we borrow the Poke Flute? A Snorlax is blocking Route 7.",
+         "Palace owner: Butler, give them that dusty old flute."
+        ],
+        "then": "event:xy_poke_flute",
+        "leave": [
+         9,
+         9
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "garden": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccc.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccccccc.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc",
+     "cc.......................................ccccc.......................................cc",
+     "ccc......................................ccccc......................................ccc",
+     "cc...ccc.................................ccccc.................................ccc...cc",
+     "ccc..ccc.................................ccccc.................................ccc..ccc",
+     "cc...ccc.................................ccccc.................................ccc...cc",
+     "ccc.................................................................................ccc",
+     "cc..........ccccccccccccccccccccccc.................ccccccccccc.ccccccccccc..........cc",
+     "ccc........ccccccccccccccccccccccccc...............cccccccccccc.ccccccccccccc.......ccc",
+     "cc........cccccccccccc...cccccccccccc.............cccccccccccc..ccccccccccccc........cc",
+     "ccc......ccccccccccccc...ccccccccccccc............cccccccccccc...cccccccccccc.......ccc",
+     "cc.......cccccccccccc.....cccccccccccc...........c.ccccccccccc...ccccccccccc.c.......cc",
+     "ccc......cccc.....................cccc...........cc.cccccccccc...cccccccccc.cc......ccc",
+     "cc.......cccc.....................cccc...........ccc.ccccccccc...ccccccccc.ccc.......cc",
+     "ccc......cccc.....................cccc...........cccc.ccccccccc..cccccccc.cccc......ccc",
+     "cc.......cccc...ccccc.....ccccc...cccc...........ccccc..cccccc...cccccc..ccccc.......cc",
+     "ccc......cccc...cccccc...cccccc...cccc...........ccccc....cc...c...cc....ccccc......ccc",
+     "cc.......cccc...cccccc...cccccc...cccc...........cccccc...c....c....c...cccccc.......cc",
+     "ccc......cccc...cccccc...cccccc...cccc...........cccccc.................cccccc......ccc",
+     "cc.......cccc...cccccc...cccccc...cccc...........cccccccc.............cccccccc.......cc",
+     "ccc......cccc...cccccc...cccccc...cccc...........ccccccc.c.c.c...c.c.c.ccccccc......ccc",
+     "cc.......cccc...cccccc...cccccc...cccc...........ccccccc...............ccccccc.......cc",
+     "ccc......cccc...ccccccccccccccc...cccc...........ccc...........c...........ccc......ccc",
+     "cc.......ccc.....ccccccccccccc.....ccc....................ccc..c..ccc................cc",
+     "ccc......c...........................c...........cc...cc.......c.......cc...cc......ccc",
+     "cc.......c...........................c...........ccccccc...............ccccccc......Ncc",
+     "ccc......c...........................c...........ccccccc.c.c.c...c.c.c.ccccccc......ccc",
+     "cc.......ccc.....ccccc...ccccc.....ccc.........N.cccccccc.............cccccccc.......cc",
+     "ccc......cccc...cccccc...cccccc...cccc...........cccccc.................cccccc......ccc",
+     "cc.......cccc...cccccc...cccccc...cccc...........cccccc...c....c....c...cccccc.......cc",
+     "ccc......cccc...cccccc...cccccc...cccc...........ccccc....cc...c...cc....ccccc......ccc",
+     "cc.......cccc...cccccc...cccccc...cccc...........ccccc..cccccc...cccccc..ccccc.......cc",
+     "ccc......cccc...ccccc.....ccccc...cccc...........cccc.cccccccc..ccccccccc.cccc......ccc",
+     "cc.......cccc.....................cccc...........ccc.ccccccccc...ccccccccc.ccc.......cc",
+     "ccc......cccc..........N..........cccc...........cc.cccccccccc...cccccccccc.cc......ccc",
+     "cc.......cccc.....................cccc...........c.ccccccccccc...ccccccccccc.c.......cc",
+     "ccc......cccccccccccc.....cccccccccccc............cccccccccccc...cccccccccccc.......ccc",
+     "cc........cccccccccccc...cccccccccccc.............ccccccccccccc..cccccccccccc........cc",
+     "ccc........ccccccccccc...ccccccccccc...............cccccccccccc.cccccccccccc........ccc",
+     "cc..........cccccccccc...cccccccccc......ccccc......ccccccccccc.ccccccccccc..........cc",
+     "ccc.....................................ccccccc.....................................ccc",
+     "cc.....................................ccccccccc.....................................cc",
+     "ccc..ccc...............................ccccccccc...............................ccc..ccc",
+     "cc...ccc...............................ccccccccc...............................ccc...cc",
+     "ccc..ccc...............................ccccccccc...............................ccc..ccc",
+     "cc.....................................ccccccccc.....................................cc",
+     "ccc.....................................ccccccc.....................................ccc",
+     "cc..........ccccccccccc.ccccccccccc......ccccc......ccc.....ccccccc.....ccc..........cc",
+     "ccc........cccccccccccc.cccccccccccc.......N.......ccccc......ccc......ccccc........ccc",
+     "cc........cccccccc.ccc..cccc.cccccccc.............ccccccc......c......ccccccc........cc",
+     "ccc......c.ccccccc.ccc..cccc.ccccccc.c...........cccccccc......c......cccccccc......ccc",
+     "cc.......c.cccccc..cccc..ccc..cccccc.c...........c.ccccccc...........ccccccc.c.......cc",
+     "ccc......c..ccccc...ccc...c...ccccc..c...........c.cccccccc.........cccccccc.c......ccc",
+     "cc..........ccccc.N.ccc...c...ccccc..............c..cccccc...........cccccc..c.......cc",
+     "ccc.........ccccc...cc...cc...ccccc....................cc.............cc............ccc",
+     "cc..........cccccc.ccc...ccc.cccccc.......................cc.......cc................cc",
+     "ccc......c.c....cc.c.......c.cc....c.c....................cccc...cccc...............ccc",
+     "cc.......c.c.cc.cc.cc.....cc.cc.cc.c.c...........c........cccccNccccc........c.......cc",
+     "ccc......c.c.c..cc...........cc..c.c.c...........c........ccccccccccc........c......ccc",
+     "cc.......c.c.cccc..c.cc.cc.c..cccc.c.c...........c.........ccccccccc.........c.......cc",
+     "ccc......c.c.ccc..c..cc.cc..c..ccc.c.c...........c.........ccccccccc.........c......ccc",
+     "cc.......c.c.cc..cc.ccc.ccc.cc..cc.c.c...........cc.........ccccccc.........cc.......cc",
+     "ccc......c.c.cc.ccc.ccc.ccc.ccc.cc.c.c...........ccc........ccccccc........ccc......ccc",
+     "cc.......c.c.c..cc...cc.cc...cc..c.c.c...........ccccccc....ccccccc....ccccccc.......cc",
+     "ccc......c.c.c.ccc...........ccc.c.c.c...........cccccc......ccccc......cccccc......ccc",
+     "cc.......c.....ccc...cc.cc...ccc.....c...........ccccc........ccc........ccccc.......cc",
+     "ccc......ccc.c..ccc.ccc.ccc.ccc..c.ccc...........ccccc........ccc........ccccc......ccc",
+     "cc.......ccc.cc.ccc..cc.cc..ccc.cc.ccc...........ccccc...................ccccc.......cc",
+     "ccc......ccc.cc..ccc.cc.cc.ccc..cc.ccc...........ccccc...................ccccc......ccc",
+     "cc.......ccc.ccc..cc.cc.cc.cc..ccc.ccc...........cccccc.................cccccc.......cc",
+     "ccc......ccc.cccc.............cccc.ccc...........cccccc.................cccccc......ccc",
+     "cc.......ccc.ccccccc...N...ccccccc.ccc...........cccccc.................cccccc.......cc",
+     "ccc......ccc..cccc...........cccc..ccc...........cccccc...ccc.....ccc...cccccc......ccc",
+     "cc........ccc.......cc...cc.......ccc.............cccc...ccccc...ccccc...cccc........cc",
+     "ccc........ccccccccccc...ccccccccccc.....................ccccc...ccccc..............ccc",
+     "cc..........cccccccccc...cccccccccc.................c...ccccccc.ccccccc...c..........cc",
+     "ccc......................................ccccc......................................ccc",
+     "cc...ccc.................................ccccc.................................ccc...cc",
+     "ccc..ccc.................................ccccc.................................ccc..ccc",
+     "cc...ccc.................................ccccc.................................ccc...cc",
+     "ccc......................................ccccc......................................ccc",
+     "cc...................................................................................cc",
+     "ccc.c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.....................c.c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc",
+     "cc...................................................................................cc",
+     "cc................................c.................c................................cc",
+     "cc...................................................................................cc",
+     "cc..................................c.c.c.....c.c.c..................................cc",
+     "cc...................................................................................cc",
+     "ccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccoooooooooooooooooooooooooooooooc.....coooooooooooooooooooooooooooooooccccccccc",
+     "cccccccccooooooooooooooooooooooooooooooocvvvvvcoooooooooooooooooooooooooooooooccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K302.png",
+      "at": [
+       16,
+       15
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball in the east",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_palace_4",
+      "event": {
+       "lines": [
+        "You found an Antidote!"
+       ],
+       "gift_item": {
+        "ANTIDOTE": 1
+       },
+       "flag": "xy_ball_palace_4"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Beauty",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I could stroll these gardens all day."
+       ]
+      },
+      "_look": "sheet:kx_beauty.png"
+     },
+     {
+      "text": "Furfrou",
+      "action": "EVENT",
+      "_look": "mon:676",
+      "condition": [
+       "xy_furfrou_search",
+       "not:xy_furfrou_found"
+      ],
+      "event": {
+       "lines": [
+        "Furfrou: Ouaf!",
+        "Shauna: That path's a dead end! You go round, I'll cover the gap...",
+        "(Furfrou dashes north... and runs straight into Shauna. Got it!)",
+        "Palace owner: My Furfrou! Bless you both. Come to the balcony tonight - you shall see my fireworks!"
+       ],
+       "flag": "xy_furfrou_found"
+      }
+     },
+     {
+      "text": "Gardener",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The hedges are trimmed every single day."
+       ]
+      },
+      "_look": "sheet:kx_gardener.png"
+     },
+     {
+      "text": "Poke Ball in the maze",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_palace_cut",
+      "event": {
+       "lines": [
+        "You found HM01 (Cut)!"
+       ],
+       "gift_item": {
+        "HM_CUT": 1
+       },
+       "flag": "xy_ball_palace_cut"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Poke Ball in the maze ",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_palace_3",
+      "event": {
+       "lines": [
+        "You found a Super Potion!"
+       ],
+       "gift_item": {
+        "SUPER_POTION": 1
+       },
+       "flag": "xy_ball_palace_3"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Gardener ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Those hedges make a maze. Easy to get lost!"
+       ]
+      },
+      "_look": "sheet:kx_gardener.png"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "31,1": "hall"
+  },
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      28,
+      30,
+      38,
+      36
+     ]
+    },
+    "condition": [
+     "not:xy_palace_fee"
+    ],
+    "flag": "xy_palace_fee",
+    "cast": [
+     {
+      "sheet": "kx_shauna.png",
+      "from": [
+       34,
+       37
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Shauna: There you are! Let's go and get that Poke Flute!"
+      ]
+     },
+     {
+      "sheet": "kx_man_1.png",
+      "from": [
+       30,
+       31
+      ],
+      "to": "player",
+      "lines": [
+       "Gatekeeper: The entrance fee is $1,000 a person.",
+       "Shauna: It costs money to go in?! ...Fine. Here's ours!",
+       "Gatekeeper: It goes toward repairing the palace. Probably."
+      ],
+      "then": "event:xy_palace_fee"
+     },
+     {
+      "as": 0,
+      "leave": [
+       33,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "KALOS_ROUTE_7": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...^cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...........ccccccccccccccccccccccccvvvccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...c...ccc.cccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccDccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...........cccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc.....N.......!.......ccccccc.cc........cccccccccccccccccccc........cccc",
+   "ccccccccccccccccccccccccccc...........cc..........................!.............................................................................ccccccc.cc........cccccccccccccccccccc!........ccc",
+   "ccccccccccccccccccccccccccc...........cc........................................................................................................ccccccc..........................................>",
+   "cccccccccccccccccccccccccc!......................................................................................................................................................................>",
+   "cccccccccccccccccccccccccc.......................................................................................................................................................................>",
+   "ccccccccccccccccccccccccc<.......................................................................................................................................................................>",
+   "cccccccccccccccccccccccccc.............c........cX..............................................................................................ccccccc..........................................>",
+   "cccccccccccccccccccccccccc.............c...........\"\"\"\"\"\"\"\"\"\"\"\"..................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..cX....\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccc.......ccccccccc.....ccccccccccccccccccc",
+   "cccc............cccccccccc.............c...........\"\"\"\"\"\"\"\"\"\"\"\"..................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccc.......ccccccccc.....ccccccccccccccccccc",
+   "cccc...cccccccc.cccccccccc.......ccccccc...........\"\"\"\"\"\"\"\"\"\"\"\".................X\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccc......cccccccccc.....ccccccccccccccccccc",
+   "cccc...cccccccc.cccccccccc.......ccccccc...........\"\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccc.....ccccccccccc.....ccccccccccccccccccc",
+   "cccc...cccccccc.c.......cc.......ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccc....cccccccccccc.....ccccccccccccccccccc",
+   "cccc.N.cccccccc.c.......c........ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"............................................cccccccccc...cccccccccccccccDccccccccccccccccccccc",
+   "cccc...cccccccc.c.......c........cccccccN\"\"\"\"\"\"\"\"\"\"\"\"\"\"................................N\"\"\"\"\"\"\"\"\"\"\"\"............................................cccccccccc..cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.c.......c........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.c.......c........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc...........c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc...........c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc!..........c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc<...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc...........c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc...........c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc...........c\"\"\"....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc\"\"\"....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc....\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccN.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   ">": "CAMPHRIER_TOWN",
+   "^": "KALOS_ROUTE_6",
+   "<": "CONNECTING_CAVE",
+   "v": "BATTLE_CHATEAU"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K264.png",
+    "at": [
+     6,
+     10
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [
+   [
+    "POKEMON DAY CARE",
+    "We take care of your precious Pokemon."
+   ],
+   [
+    "BATTLE CHATEAU",
+    "Show your strength with a title!"
+   ],
+   [
+    "ROUTE 7",
+    "Riviere Walk"
+   ],
+   [
+    "CONNECTING CAVE AHEAD",
+    "The shortcut to Cyllage City."
+   ],
+   [
+    "CONNECTING CAVE AHEAD",
+    "The shortcut to Ambrette Town."
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball north of the bridge",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r7_5",
+    "event": {
+     "lines": [
+      "You found a Heal Ball!"
+     ],
+     "gift_item": {
+      "HEAL_BALL": 1
+     },
+     "flag": "xy_ball_r7_5"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Grower",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Snorlax used to eat our Berries all day... then sleep right on the bridge."
+     ]
+    },
+    "_look": "sheet:kx_woman_1.png"
+   },
+   {
+    "text": "Poke Ball near the cave",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r7_4",
+    "event": {
+     "lines": [
+      "You found a Tiny Mushroom!"
+     ],
+     "gift_item": {
+      "TINY_MUSHROOM": 1
+     },
+     "flag": "xy_ball_r7_4"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball by the cave",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r7_2",
+    "event": {
+     "lines": [
+      "You found a Tiny Mushroom!"
+     ],
+     "gift_item": {
+      "TINY_MUSHROOM": 1
+     },
+     "flag": "xy_ball_r7_2"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball by the flowers",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r7_1",
+    "event": {
+     "lines": [
+      "You found an X Sp. Def!"
+     ],
+     "gift_item": {
+      "X_SP_DEF": 1
+     },
+     "flag": "xy_ball_r7_1"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball in the yellow flowers",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_r7_3",
+    "event": {
+     "lines": [
+      "You found a PP Up!"
+     ],
+     "gift_item": {
+      "PP_UP": 1
+     },
+     "flag": "xy_ball_r7_3"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   }
+  ],
+  "edge_to": {
+   "193,21": [
+    0,
+    15
+   ],
+   "193,22": [
+    0,
+    16
+   ],
+   "193,23": [
+    0,
+    17
+   ],
+   "193,24": [
+    0,
+    18
+   ],
+   "193,25": [
+    0,
+    19
+   ]
+  },
+  "wild_patches": {
+   "purple": [
+    [
+     51,
+     26
+    ],
+    [
+     52,
+     26
+    ],
+    [
+     53,
+     26
+    ],
+    [
+     54,
+     26
+    ],
+    [
+     55,
+     26
+    ],
+    [
+     56,
+     26
+    ],
+    [
+     57,
+     26
+    ],
+    [
+     58,
+     26
+    ],
+    [
+     59,
+     26
+    ],
+    [
+     60,
+     26
+    ],
+    [
+     61,
+     26
+    ],
+    [
+     62,
+     26
+    ],
+    [
+     94,
+     26
+    ],
+    [
+     95,
+     26
+    ],
+    [
+     96,
+     26
+    ],
+    [
+     97,
+     26
+    ],
+    [
+     98,
+     26
+    ],
+    [
+     99,
+     26
+    ],
+    [
+     108,
+     26
+    ],
+    [
+     109,
+     26
+    ],
+    [
+     110,
+     26
+    ],
+    [
+     111,
+     26
+    ],
+    [
+     112,
+     26
+    ],
+    [
+     113,
+     26
+    ],
+    [
+     114,
+     26
+    ],
+    [
+     115,
+     26
+    ],
+    [
+     116,
+     26
+    ],
+    [
+     117,
+     26
+    ],
+    [
+     118,
+     26
+    ],
+    [
+     119,
+     26
+    ],
+    [
+     120,
+     26
+    ],
+    [
+     121,
+     26
+    ],
+    [
+     51,
+     27
+    ],
+    [
+     52,
+     27
+    ],
+    [
+     53,
+     27
+    ],
+    [
+     54,
+     27
+    ],
+    [
+     55,
+     27
+    ],
+    [
+     56,
+     27
+    ],
+    [
+     57,
+     27
+    ],
+    [
+     58,
+     27
+    ],
+    [
+     59,
+     27
+    ],
+    [
+     60,
+     27
+    ],
+    [
+     61,
+     27
+    ],
+    [
+     62,
+     27
+    ],
+    [
+     94,
+     27
+    ],
+    [
+     95,
+     27
+    ],
+    [
+     96,
+     27
+    ],
+    [
+     97,
+     27
+    ],
+    [
+     98,
+     27
+    ],
+    [
+     99,
+     27
+    ],
+    [
+     108,
+     27
+    ],
+    [
+     109,
+     27
+    ],
+    [
+     110,
+     27
+    ],
+    [
+     111,
+     27
+    ],
+    [
+     112,
+     27
+    ],
+    [
+     113,
+     27
+    ],
+    [
+     114,
+     27
+    ],
+    [
+     115,
+     27
+    ],
+    [
+     116,
+     27
+    ],
+    [
+     117,
+     27
+    ],
+    [
+     118,
+     27
+    ],
+    [
+     119,
+     27
+    ],
+    [
+     120,
+     27
+    ],
+    [
+     121,
+     27
+    ],
+    [
+     51,
+     28
+    ],
+    [
+     52,
+     28
+    ],
+    [
+     53,
+     28
+    ],
+    [
+     54,
+     28
+    ],
+    [
+     55,
+     28
+    ],
+    [
+     56,
+     28
+    ],
+    [
+     57,
+     28
+    ],
+    [
+     58,
+     28
+    ],
+    [
+     59,
+     28
+    ],
+    [
+     60,
+     28
+    ],
+    [
+     61,
+     28
+    ],
+    [
+     62,
+     28
+    ],
+    [
+     94,
+     28
+    ],
+    [
+     95,
+     28
+    ],
+    [
+     96,
+     28
+    ],
+    [
+     97,
+     28
+    ],
+    [
+     98,
+     28
+    ],
+    [
+     99,
+     28
+    ],
+    [
+     108,
+     28
+    ],
+    [
+     109,
+     28
+    ],
+    [
+     110,
+     28
+    ],
+    [
+     111,
+     28
+    ],
+    [
+     112,
+     28
+    ],
+    [
+     113,
+     28
+    ],
+    [
+     114,
+     28
+    ],
+    [
+     115,
+     28
+    ],
+    [
+     116,
+     28
+    ],
+    [
+     117,
+     28
+    ],
+    [
+     118,
+     28
+    ],
+    [
+     119,
+     28
+    ],
+    [
+     120,
+     28
+    ],
+    [
+     121,
+     28
+    ],
+    [
+     51,
+     29
+    ],
+    [
+     52,
+     29
+    ],
+    [
+     53,
+     29
+    ],
+    [
+     54,
+     29
+    ],
+    [
+     55,
+     29
+    ],
+    [
+     56,
+     29
+    ],
+    [
+     57,
+     29
+    ],
+    [
+     58,
+     29
+    ],
+    [
+     59,
+     29
+    ],
+    [
+     60,
+     29
+    ],
+    [
+     61,
+     29
+    ],
+    [
+     62,
+     29
+    ],
+    [
+     88,
+     29
+    ],
+    [
+     89,
+     29
+    ],
+    [
+     90,
+     29
+    ],
+    [
+     91,
+     29
+    ],
+    [
+     92,
+     29
+    ],
+    [
+     93,
+     29
+    ],
+    [
+     94,
+     29
+    ],
+    [
+     95,
+     29
+    ],
+    [
+     96,
+     29
+    ],
+    [
+     97,
+     29
+    ],
+    [
+     98,
+     29
+    ],
+    [
+     99,
+     29
+    ],
+    [
+     108,
+     29
+    ],
+    [
+     109,
+     29
+    ],
+    [
+     110,
+     29
+    ],
+    [
+     111,
+     29
+    ],
+    [
+     112,
+     29
+    ],
+    [
+     113,
+     29
+    ],
+    [
+     114,
+     29
+    ],
+    [
+     115,
+     29
+    ],
+    [
+     116,
+     29
+    ],
+    [
+     117,
+     29
+    ],
+    [
+     118,
+     29
+    ],
+    [
+     119,
+     29
+    ],
+    [
+     120,
+     29
+    ],
+    [
+     121,
+     29
+    ],
+    [
+     88,
+     30
+    ],
+    [
+     89,
+     30
+    ],
+    [
+     90,
+     30
+    ],
+    [
+     91,
+     30
+    ],
+    [
+     92,
+     30
+    ],
+    [
+     93,
+     30
+    ],
+    [
+     94,
+     30
+    ],
+    [
+     95,
+     30
+    ],
+    [
+     96,
+     30
+    ],
+    [
+     97,
+     30
+    ],
+    [
+     98,
+     30
+    ],
+    [
+     99,
+     30
+    ],
+    [
+     108,
+     30
+    ],
+    [
+     109,
+     30
+    ],
+    [
+     110,
+     30
+    ],
+    [
+     111,
+     30
+    ],
+    [
+     112,
+     30
+    ],
+    [
+     113,
+     30
+    ],
+    [
+     114,
+     30
+    ],
+    [
+     115,
+     30
+    ],
+    [
+     116,
+     30
+    ],
+    [
+     117,
+     30
+    ],
+    [
+     118,
+     30
+    ],
+    [
+     119,
+     30
+    ],
+    [
+     120,
+     30
+    ],
+    [
+     121,
+     30
+    ],
+    [
+     88,
+     31
+    ],
+    [
+     89,
+     31
+    ],
+    [
+     90,
+     31
+    ],
+    [
+     91,
+     31
+    ],
+    [
+     92,
+     31
+    ],
+    [
+     93,
+     31
+    ],
+    [
+     94,
+     31
+    ],
+    [
+     95,
+     31
+    ],
+    [
+     96,
+     31
+    ],
+    [
+     97,
+     31
+    ],
+    [
+     98,
+     31
+    ],
+    [
+     99,
+     31
+    ],
+    [
+     88,
+     32
+    ],
+    [
+     89,
+     32
+    ],
+    [
+     90,
+     32
+    ],
+    [
+     91,
+     32
+    ],
+    [
+     92,
+     32
+    ],
+    [
+     93,
+     32
+    ],
+    [
+     94,
+     32
+    ],
+    [
+     95,
+     32
+    ],
+    [
+     96,
+     32
+    ],
+    [
+     97,
+     32
+    ],
+    [
+     98,
+     32
+    ],
+    [
+     99,
+     32
+    ]
+   ],
+   "yellow": [
+    [
+     81,
+     26
+    ],
+    [
+     82,
+     26
+    ],
+    [
+     83,
+     26
+    ],
+    [
+     84,
+     26
+    ],
+    [
+     85,
+     26
+    ],
+    [
+     86,
+     26
+    ],
+    [
+     87,
+     26
+    ],
+    [
+     88,
+     26
+    ],
+    [
+     89,
+     26
+    ],
+    [
+     90,
+     26
+    ],
+    [
+     91,
+     26
+    ],
+    [
+     92,
+     26
+    ],
+    [
+     93,
+     26
+    ],
+    [
+     129,
+     26
+    ],
+    [
+     130,
+     26
+    ],
+    [
+     131,
+     26
+    ],
+    [
+     132,
+     26
+    ],
+    [
+     133,
+     26
+    ],
+    [
+     134,
+     26
+    ],
+    [
+     135,
+     26
+    ],
+    [
+     136,
+     26
+    ],
+    [
+     137,
+     26
+    ],
+    [
+     138,
+     26
+    ],
+    [
+     139,
+     26
+    ],
+    [
+     140,
+     26
+    ],
+    [
+     141,
+     26
+    ],
+    [
+     142,
+     26
+    ],
+    [
+     81,
+     27
+    ],
+    [
+     82,
+     27
+    ],
+    [
+     83,
+     27
+    ],
+    [
+     84,
+     27
+    ],
+    [
+     85,
+     27
+    ],
+    [
+     86,
+     27
+    ],
+    [
+     87,
+     27
+    ],
+    [
+     88,
+     27
+    ],
+    [
+     89,
+     27
+    ],
+    [
+     90,
+     27
+    ],
+    [
+     91,
+     27
+    ],
+    [
+     92,
+     27
+    ],
+    [
+     93,
+     27
+    ],
+    [
+     129,
+     27
+    ],
+    [
+     130,
+     27
+    ],
+    [
+     131,
+     27
+    ],
+    [
+     132,
+     27
+    ],
+    [
+     133,
+     27
+    ],
+    [
+     134,
+     27
+    ],
+    [
+     135,
+     27
+    ],
+    [
+     136,
+     27
+    ],
+    [
+     137,
+     27
+    ],
+    [
+     138,
+     27
+    ],
+    [
+     139,
+     27
+    ],
+    [
+     140,
+     27
+    ],
+    [
+     141,
+     27
+    ],
+    [
+     142,
+     27
+    ],
+    [
+     81,
+     28
+    ],
+    [
+     82,
+     28
+    ],
+    [
+     83,
+     28
+    ],
+    [
+     84,
+     28
+    ],
+    [
+     85,
+     28
+    ],
+    [
+     86,
+     28
+    ],
+    [
+     87,
+     28
+    ],
+    [
+     88,
+     28
+    ],
+    [
+     89,
+     28
+    ],
+    [
+     90,
+     28
+    ],
+    [
+     91,
+     28
+    ],
+    [
+     92,
+     28
+    ],
+    [
+     93,
+     28
+    ],
+    [
+     129,
+     28
+    ],
+    [
+     130,
+     28
+    ],
+    [
+     131,
+     28
+    ],
+    [
+     132,
+     28
+    ],
+    [
+     133,
+     28
+    ],
+    [
+     134,
+     28
+    ],
+    [
+     135,
+     28
+    ],
+    [
+     136,
+     28
+    ],
+    [
+     137,
+     28
+    ],
+    [
+     138,
+     28
+    ],
+    [
+     139,
+     28
+    ],
+    [
+     140,
+     28
+    ],
+    [
+     141,
+     28
+    ],
+    [
+     142,
+     28
+    ],
+    [
+     71,
+     29
+    ],
+    [
+     72,
+     29
+    ],
+    [
+     73,
+     29
+    ],
+    [
+     74,
+     29
+    ],
+    [
+     75,
+     29
+    ],
+    [
+     76,
+     29
+    ],
+    [
+     77,
+     29
+    ],
+    [
+     78,
+     29
+    ],
+    [
+     79,
+     29
+    ],
+    [
+     80,
+     29
+    ],
+    [
+     81,
+     29
+    ],
+    [
+     82,
+     29
+    ],
+    [
+     83,
+     29
+    ],
+    [
+     84,
+     29
+    ],
+    [
+     85,
+     29
+    ],
+    [
+     86,
+     29
+    ],
+    [
+     87,
+     29
+    ],
+    [
+     129,
+     29
+    ],
+    [
+     130,
+     29
+    ],
+    [
+     131,
+     29
+    ],
+    [
+     132,
+     29
+    ],
+    [
+     133,
+     29
+    ],
+    [
+     134,
+     29
+    ],
+    [
+     135,
+     29
+    ],
+    [
+     136,
+     29
+    ],
+    [
+     137,
+     29
+    ],
+    [
+     138,
+     29
+    ],
+    [
+     139,
+     29
+    ],
+    [
+     140,
+     29
+    ],
+    [
+     141,
+     29
+    ],
+    [
+     142,
+     29
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     41,
+     30
+    ],
+    [
+     42,
+     30
+    ],
+    [
+     43,
+     30
+    ],
+    [
+     44,
+     30
+    ],
+    [
+     45,
+     30
+    ],
+    [
+     46,
+     30
+    ],
+    [
+     47,
+     30
+    ],
+    [
+     48,
+     30
+    ],
+    [
+     49,
+     30
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     51,
+     30
+    ],
+    [
+     52,
+     30
+    ],
+    [
+     53,
+     30
+    ],
+    [
+     54,
+     30
+    ],
+    [
+     71,
+     30
+    ],
+    [
+     72,
+     30
+    ],
+    [
+     73,
+     30
+    ],
+    [
+     74,
+     30
+    ],
+    [
+     75,
+     30
+    ],
+    [
+     76,
+     30
+    ],
+    [
+     77,
+     30
+    ],
+    [
+     78,
+     30
+    ],
+    [
+     79,
+     30
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     81,
+     30
+    ],
+    [
+     82,
+     30
+    ],
+    [
+     83,
+     30
+    ],
+    [
+     84,
+     30
+    ],
+    [
+     85,
+     30
+    ],
+    [
+     86,
+     30
+    ],
+    [
+     87,
+     30
+    ],
+    [
+     129,
+     30
+    ],
+    [
+     130,
+     30
+    ],
+    [
+     131,
+     30
+    ],
+    [
+     132,
+     30
+    ],
+    [
+     133,
+     30
+    ],
+    [
+     134,
+     30
+    ],
+    [
+     135,
+     30
+    ],
+    [
+     136,
+     30
+    ],
+    [
+     137,
+     30
+    ],
+    [
+     138,
+     30
+    ],
+    [
+     139,
+     30
+    ],
+    [
+     140,
+     30
+    ],
+    [
+     141,
+     30
+    ],
+    [
+     142,
+     30
+    ],
+    [
+     40,
+     31
+    ],
+    [
+     41,
+     31
+    ],
+    [
+     42,
+     31
+    ],
+    [
+     43,
+     31
+    ],
+    [
+     44,
+     31
+    ],
+    [
+     45,
+     31
+    ],
+    [
+     46,
+     31
+    ],
+    [
+     47,
+     31
+    ],
+    [
+     48,
+     31
+    ],
+    [
+     49,
+     31
+    ],
+    [
+     50,
+     31
+    ],
+    [
+     51,
+     31
+    ],
+    [
+     52,
+     31
+    ],
+    [
+     53,
+     31
+    ],
+    [
+     54,
+     31
+    ],
+    [
+     71,
+     31
+    ],
+    [
+     72,
+     31
+    ],
+    [
+     73,
+     31
+    ],
+    [
+     74,
+     31
+    ],
+    [
+     75,
+     31
+    ],
+    [
+     76,
+     31
+    ],
+    [
+     77,
+     31
+    ],
+    [
+     78,
+     31
+    ],
+    [
+     79,
+     31
+    ],
+    [
+     80,
+     31
+    ],
+    [
+     81,
+     31
+    ],
+    [
+     82,
+     31
+    ],
+    [
+     83,
+     31
+    ],
+    [
+     84,
+     31
+    ],
+    [
+     85,
+     31
+    ],
+    [
+     86,
+     31
+    ],
+    [
+     87,
+     31
+    ],
+    [
+     41,
+     32
+    ],
+    [
+     42,
+     32
+    ],
+    [
+     43,
+     32
+    ],
+    [
+     44,
+     32
+    ],
+    [
+     45,
+     32
+    ],
+    [
+     46,
+     32
+    ],
+    [
+     47,
+     32
+    ],
+    [
+     48,
+     32
+    ],
+    [
+     49,
+     32
+    ],
+    [
+     50,
+     32
+    ],
+    [
+     51,
+     32
+    ],
+    [
+     52,
+     32
+    ],
+    [
+     53,
+     32
+    ],
+    [
+     54,
+     32
+    ]
+   ]
+  },
+  "trainer_spots": [
+   "Artist Pierre",
+   "Artist Georgia",
+   "Artist Family Mona & Paolo"
+  ],
+  "moves": {
+   "49,25": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "103,26": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "80,28": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      138,
+      19,
+      152,
+      27
+     ]
+    },
+    "condition": [
+     "xy_castle_done",
+     "not:xy_snorlax_seen"
+    ],
+    "flag": "xy_snorlax_seen",
+    "cast": [
+     {
+      "sheet": "kx_gentleman.png",
+      "from": [
+       149,
+       22
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Caretaker: Here we go again. It's sleeping so soundly the end of the world wouldn't wake it.",
+       "Caretaker: We used to wake it with the Poke Flute... but the palace owner took it."
+      ]
+     },
+     {
+      "sheet": "kx_shauna.png",
+      "from": [
+       146,
+       22
+      ],
+      "to": "player",
+      "lines": [
+       "Shauna: Then we just go and get it! Parfum Palace is up Route 6. Come on!"
+      ],
+      "leave": [
+       173,
+       13
+      ]
+     },
+     {
+      "as": 0,
+      "leave": [
+       149,
+       22
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      30,
+      18,
+      50,
+      28
+     ]
+    },
+    "condition": [
+     "route7_boss_defeated",
+     "not:xy_r7_multi",
+     "world:kalos_story:male_player"
+    ],
+    "flag": "xy_r7_multi",
+    "cast": [
+     {
+      "sheet": "kx_serena.png",
+      "from": [
+       40,
+       22
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Serena: Let's all have a Pokemon battle! You and me against Tierno and Trevor.",
+       "Serena: We're neighbours - I thought we'd make a good team."
+      ],
+      "then": "event:xy_r7_multi"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      30,
+      18,
+      50,
+      28
+     ]
+    },
+    "condition": [
+     "route7_boss_defeated",
+     "not:xy_r7_multi",
+     "world:kalos_story:female_player"
+    ],
+    "flag": "xy_r7_multi",
+    "cast": [
+     {
+      "sheet": "kx_calem.png",
+      "from": [
+       40,
+       22
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Calem: Let's all have a Pokemon battle! You and me against Tierno and Trevor.",
+       "Calem: We're neighbours - I thought we'd make a good team."
+      ],
+      "then": "event:xy_r7_multi"
+     }
+    ]
+   }
+  ],
+  "boss_spot": [
+   147,
+   23
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      147,
+      22
+     ],
+     [
+      147,
+      24
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "route7_boss_defeated"
+    },
+    "lines": [
+     "Snorlax is sound asleep, sprawled right across the bridge!"
+    ]
+   }
+  ],
+  "rooms": {
+   "daycare": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cc...c.c...cc",
+     "c....cNc....c",
+     "c...........c",
+     "c...........c",
+     "c..........cc",
+     "c.N....N...cc",
+     "c..........cc",
+     "c..........cc",
+     "ccccc...ccccc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:133,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K265.png",
+      "at": [
+       6,
+       9
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Day Care man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Leave two Pokemon here and sometimes we find an Egg!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     },
+     {
+      "text": "Day Care lady",
+      "action": "DAYCARE",
+      "_look": "sheet:kx_woman_1.png"
+     },
+     {
+      "text": "Tierno",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tierno: The same Pokemon with the same moves... my dance team could use that!"
+       ]
+      },
+      "condition": [
+       "route7_boss_defeated",
+       "not:xy_r7_multi"
+      ],
+      "_look": "sheet:kx_tierno.png"
+     }
+    ]
+   },
+   "berry_fields": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc.............ccvvvvvcccccc........ccccccccccccccccccccc",
+     "ccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.....ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccc^cccccccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "c.....................................ccccccccccccccccccc",
+     "c.....................................ccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc..............ccc",
+     "cccccccccccccccccccccccccccccccccccccccc..............ccc",
+     "cccccccccccccccccccccccccccccccccccccccc..............ccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccc..ccc",
+     "ccccccccccccccccccccc..ccccccccccccc...ccccccccccccc..ccc",
+     "ccccccccccccccccccccc.................................ccc",
+     "ccccccccccccccccccccc.................................ccc",
+     "ccccccccccccccccccccc..ccccccccccccc...ccccccccccccc..ccc",
+     "ccccccccccccccccccccc..ccccccccccccc...ccccccccccccc..ccc",
+     "ccccccccccccccccccccc.................................ccc",
+     "ccccccccccccccccccccc.................................ccc",
+     "ccccccccccccccccccccc..ccccccccccccc...ccccccccccccc..ccc",
+     "ccccccccccccccccccccc..ccccccccccccc...ccccccccccccc..ccc",
+     "ccccccccccccccccccccc.................................ccc",
+     "ccccccccccccccccccccc.................................ccc",
+     "ccccccccccccccccccc.....................................c",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:berry_house",
+     "v": "OUT:170,32"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K352.png",
+      "at": [
+       0,
+       10
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:xy_berry_fields"
+      ],
+      "flag": "xy_berry_fields",
+      "cast": [
+       {
+        "sheet": "kx_man_1.png",
+        "from": [
+         18,
+         6
+        ],
+        "to": "player",
+        "lines": [
+         "Grower: Would you help us look after the Berry fields?",
+         "Grower: Here - five Oran Berries, five Pecha Berries, and a Sprinklotad for watering!"
+        ],
+        "then": "event:xy_berry_fields"
+       }
+      ]
+     }
+    ]
+   },
+   "berry_house": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc....c.c.c",
+     "cc..........c",
+     "c...........c",
+     "c....N.Nccc.c",
+     "c.......ccccc",
+     "c.......ccc.c",
+     "c........c..c",
+     "cc..........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:berry_fields"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K353.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Berries planted side by side sometimes mutate into new kinds!"
+       ]
+      },
+      "_look": "sheet:kx_preschooler_f.png"
+     },
+     {
+      "text": "Grower's wife",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Thank you for helping with the fields!"
+       ]
+      },
+      "_look": "sheet:kx_woman.png"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "133,18": "daycare",
+   "172,31": "berry_fields"
+  }
+ },
+ "BATTLE_CHATEAU": {
+  "art": [
+   "ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc",
+   "cccccccCDCcccccEDEccccccc",
+   "cccccc.............cccccc",
+   "ccccc...............ccccc",
+   "ccccc...............ccccc",
+   "ccccc...............ccccc",
+   "ccccc...............ccccc",
+   "ccccc...............ccccc",
+   "AD.....................DB",
+   "cc.....................cc",
+   "cc.....................cc",
+   "cc.....................cc",
+   "cc.......N.....N.......cc",
+   "cccccccc.........cccccccc",
+   "ccccccccccvvvvvcccccccccc",
+   "ccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "KALOS_ROUTE_7"
+  },
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K329.png",
+    "at": [
+     8,
+     10
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Guest",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Your title shows everyone how strong you are. Rise high enough and you'll face Gym Leaders here!"
+     ]
+    },
+    "_look": "sheet:kx_man_1.png"
+   },
+   {
+    "text": "Guest ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "The nobles here battle with such grace."
+     ]
+    },
+    "_look": "sheet:kx_beauty.png"
+   }
+  ],
+  "rooms": {
+   "salon_w": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc.....cccc",
+     "ccc.......ccc",
+     "cc.........cc",
+     "cc..N.c....cc",
+     "cc...ccc...cc",
+     "c...ccccc...c",
+     "c....ccc....c",
+     "cc....c....cc",
+     "cc.........cc",
+     "cc.........cc",
+     "ccc.......ccc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:16,15"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K330.png",
+      "at": [
+       10,
+       10
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Baron",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Good day! Earn your title and we may battle."
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ]
+   },
+   "salon_e": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccccc...ccccc",
+     "ccc.......ccc",
+     "cc.........cc",
+     "cc....N....cc",
+     "c...........c",
+     "cc.........cc",
+     "c...........c",
+     "cc.........cc",
+     "c...........c",
+     "cc.........cc",
+     "ccc.......ccc",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:24,15"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K332.png",
+      "at": [
+       10,
+       10
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Baroness",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Such a lovely chateau, isn't it?"
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ]
+   },
+   "gallery": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccc",
+     "cc...c....c....c....c....c...cc",
+     "c.............................c",
+     "c.............................c",
+     "c.............................c",
+     "c.............................c",
+     "c......ccccccc...ccccccc......c",
+     "c......ccccccc^^^ccccccc......c",
+     "c......ccccccccccccccccc......c",
+     "c......ccccccccccccccccc......c",
+     "c......ccccccccccccccccc......c",
+     "c......ccccccccccccccccc......c",
+     "c......ccccccccccccccccc......c",
+     "c......ccccccccccccccccc......c",
+     "c.......vcccccccccccccv.....N.c",
+     "c.......ccccccccccccccc.......c",
+     "c.......ccccccccccccccc.......c",
+     "c.......ccccccccccccccc.......c",
+     "c.......ccccccccccccccc.......c",
+     "ccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:9,22",
+     "^": "ROOM:tower"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K333.png",
+      "at": [
+       2,
+       16
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Marquis",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Only the finest Trainers reach the higher ranks."
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ]
+   },
+   "tower": {
+    "theme": "room",
+    "art": [
+     "ccccccvcccccc",
+     "cccc.....cccc",
+     "cccc.....cccc",
+     "ccc.......ccc",
+     "c...........c",
+     "cc.........cc",
+     "cc.........cc",
+     "cc....N....cc",
+     "c...........c",
+     "c...........c",
+     "ccc.......ccc",
+     "ccc.......ccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:gallery"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K331.png",
+      "at": [
+       10,
+       10
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Duke",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Few ever climb this far."
+       ]
+      },
+      "_look": "sheet:kx_gentleman.png"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "1,11": "gallery",
+   "23,11": "gallery",
+   "8,4": "salon_w",
+   "16,4": "salon_e"
+  },
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:xy_chateau_baron"
+    ],
+    "flag": "xy_chateau_baron",
+    "cast": [
+     {
+      "sheet": "kx_viola.png",
+      "from": [
+       21,
+       20
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Viola: Oh, if it isn't you! Welcome to the Battle Chateau."
+      ]
+     },
+     {
+      "sheet": "kx_gentleman.png",
+      "from": [
+       19,
+       20
+      ],
+      "to": "player",
+      "lines": [
+       "Hennessy: Lady Viola, you know this young Trainer? Ah - the Bug Badge.",
+       "Hennessy: I am Hennessy. On Lady Viola's word, I grant you the title of Baron. Battle well, and rise!"
+      ],
+      "leave": [
+       19,
+       18
+      ]
+     },
+     {
+      "as": 0,
+      "leave": [
+       21,
+       18
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "CONNECTING_CAVE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.cc....cc..ccccccccccccccccccccccccccccccccccccccccccc",
+   "c..cc....cc..ccccccccccccccccccccccccccccccccccccccccccc",
+   "^......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...cc.ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...cc.ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c...................c.c..........X....................cc",
+   "c.....................ccN...c..........................c",
+   "ccc...................cc...............................>",
+   "ccc...cc.............cc.........................c......c",
+   "c.....ccc........c..Ncc....................c...........c",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "ccccc.........c......N.........c..cccccccccccccccccccccc",
+   "cccc..............................cccccccccccccccccccccc",
+   "ccc<..............................>ccccccccccccccccccccc",
+   "cccc........................c.....cccccccccccccccccccccc",
+   "cccc................c.c.........cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   ">": "KALOS_ROUTE_7",
+   "<": "KALOS_ROUTE_8",
+   "^": "CYLLAGE_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K334.png",
+    "at": [
+     6,
+     7
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Gardener",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Your Pokemon are so full of energy!"
+     ]
+    },
+    "_look": "sheet:kx_gardener.png"
+   },
+   {
+    "text": "Backpacker",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Heading to Ambrette Town? Go back out to Route 7 and take the other entrance."
+     ]
+    },
+    "_look": "sheet:kx_backpacker.png"
+   },
+   {
+    "text": "Scientist",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "You can only go up there with Strength."
+     ]
+    },
+    "_look": "sheet:kx_scientist_m.png"
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Pokemon Breeder Mercy"
+  ],
+  "moves": {
+   "33,15": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   }
+  },
+  "landings": [
+   [
+    54,
+    17
+   ],
+   [
+    33,
+    37
+   ]
+  ]
+ },
  "ALOLA_IKI_TOWN_DECOR": {
   "art": [
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
