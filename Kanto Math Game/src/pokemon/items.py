@@ -663,6 +663,7 @@ STORY_TEXT = {
     "SCANNER": "A scanner lost in the Abandoned Ship.",
     "LOST_ITEM": "Something a girl lost. She'll be glad to get it back.",
     "OAKS_PARCEL": "A parcel for Professor Oak.",
+    "PARCEL": "A parcel Barry's mom asked you to take to Barry. It's quite light.",   # (Sinnoh, Platinum's opening; 11-29)
     "MYSTERY_EGG": "An Egg. Keep it with you and it'll hatch.",
     "ICE_MELTER": "Melts thick ice in your way.",
     "ROCK_SMASHER": "Breaks rocks in your way.",
