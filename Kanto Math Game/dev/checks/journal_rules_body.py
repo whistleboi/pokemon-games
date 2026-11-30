@@ -35,7 +35,6 @@ def power(tm):
 LEFT_OUT = {
     "ORANGE": {"orange_m2", "orange_m3"},   # (the old all-badges / League missions: exact missions cover them, 11-23)
     "JOHTO": {"kanto_johto_travel"},   # (a Kanto Champion's way in, before Johto's own story starts at New Bark)
-    "UNOVA": {f"unova_m{i}" for i in range(2, 23)},   # (menu-era BW-order missions: replaced with batch 12, J4)
 }
 # Open items already on the Journal plan (ROADMAP_JOURNAL): listed so the check stays green until they're done; a NEW
 # one fails. Remove an entry when it is fixed.
