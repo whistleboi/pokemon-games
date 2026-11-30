@@ -1678,6 +1678,36 @@ KORRINA_MEGA = {"flag": "xy_korrina_mega_battled", "battle": {   # (X's trainer 
                  "player_lost": ["Korrina: Mega Evolution is all about the bond. Keep at it!"]}},
     "lines": ["Korrina: Ready? Mega Evolution against Mega Evolution!"],
     "done": ["Korrina: Your Lucario looks happy with you. I knew it would!"]}
+# ====================================================================================================== batch 6 (11-30)
+# Shalour's gate to Route 12 (173): a room of Shalour's, its far door straight onto Route 12. Your rival meets you here
+# after Korrina's Mega Lucario and hands over HM03 Surf (Bulbapedia's walkthrough: "near the east gate").
+OUTSIDE.update({173: 172})
+
+
+def _door_tiles(rm, z, to, ch, target):
+    """Every tile of X's door warp from zone z to zone to (a gate's wide doors) becomes the way out ch -> target."""
+    d = next(d for d in _geo(z)["doors"] if d["to"] == to)
+    rows = [list(r) for r in rm["art"]]
+    for k in range(max(1, d["w"])):
+        for j in range(max(1, d["h"])):
+            rows[d["y"] + j][d["x"] + k] = ch
+    rm["art"] = ["".join(r) for r in rows]
+    rm["exits"][ch] = target
+    return rm
+
+
+SURF_SCENE = [{"trigger": "enter", "condition": ["xy_korrina_mega_battled", "not:xy_surf", cond], "flag": "xy_surf",
+               "cast": [{"sheet": sheet, "from": [1, 5], "to": "player", "stay": True,
+                         "lines": ["%s: There you are! That was some battle up on the tower." % who,
+                                   "%s: Route 12 is all water and fields from here. You'll want this - HM03, Surf!" % who],
+                         "then": "event:xy_surf", "leave": [0, 5]}]}
+              for cond, sheet, who in ((BOY, "kx_serena.png", "Serena"), (GIRL, "kx_calem.png", "Calem"))]
+SHALOUR_GATE = _door_tiles(_door_tiles(
+    room(173, {0: _say("Gate guard", "Welcome. Route 12 is just outside."),
+               2: _say("Clerk", "You know what? The Skiddo at the ranch out there are surprisingly comfy to ride!")},
+         {}, scenes=SURF_SCENE),
+    173, 172, "v", "OUT:78,136"), 173, 270, ">", "KALOS_ROUTE_12")
+
 SHALOUR = town(
     172, {0: _say("Backpacker", "The Tower of Mastery holds the secret of Mega Evolution, they say."),
           3: _say("Backpacker", "The beach is the best place to watch the tide come in."),
@@ -1694,8 +1724,9 @@ SHALOUR = town(
     {},
     {174: ("center", "center"), 175: ("gym", "gym"), 176: ("house", "house_far"), 177: ("house", "house_bell"),
      178: ("house", "house_dex"), 179: ("house", "house_berry"), 180: ("house", "house_moves"), 181: ("house", "tower"),
-     305: ("gate", None, "REFLECTION_CAVE")},   # (the gate to Route 12, 173: batch 6)
+     305: ("gate", None, "REFLECTION_CAVE"), 173: ("gate", "gate")},
     rooms={
+        "gate": SHALOUR_GATE,
         "center": room(174, {4: {"text": "Nurse", "action": "HEAL"}, 10: {"text": "Shop", "action": "SHOP"},
                              11: {"text": "Shop ", "action": "SHOP"},
                              3: _say("Mr. Bonding", "Mr. Bonding: Hello once more! Bonds grow with every step. Critical Power is yours!"),
@@ -1761,6 +1792,336 @@ for _x, _y in ((10, 0), (10, 29), (10, 30)):
     _HALL["art"][_y] = _HALL["art"][_y][:_x] + "c" + _HALL["art"][_y][_x + 1:]
 
 
+# ====================================================================================================== batch 6 (11-30)
+# Route 12 (Lapras, the Baa de Mer Ranch), Azure Bay, Coumarine City (the bay below, Hillcrest above, the monorail
+# between: Sycamore's Fly, your rival's battle, Ramos's vine Gym), Coumarine's gate (the Mountain Pokedex), Route 13 (the
+# Power Plant Pass) and the Kalos Power Plant (Team Flare, Aliana). X's grids, people, doors and trainers; the order of
+# events from Bulbapedia's walkthrough Part 7; ball contents from Serebii / Bulbapedia, matched by where they lie.
+LOOK.update({4104: "mon:672", 4113: "mon:672", 18: "kx_gardener.png", 61: "kx_gym_guide.png", 80: "kx_ace_f.png",
+             97: "kx_man_2.png", 98: "kx_woman_1.png", 164: "kx_swimmer_f.png", 152: "kx_man_2.png", 165: "kx_fisher.png"})
+OUTSIDE.update({271: 270, 188: 187, 189: 188, 190: 188, 191: 188, 192: 187, 193: 188, 194: 187, 195: 194, 196: 187,
+                197: 188, 198: 188, 199: 188, 336: 335, 337: 336, 338: 336})
+
+
+def _gym_trainer6(n, name, team, levels, intro, won, girl=False):
+    """A Coumarine Gym Pokemon Ranger (its flag counts toward the Gym, as Santalune's)."""
+    b = {"name": name, "class": "POKEMON_RANGER", "sprite": "pt_ranger_f.png" if girl else "pt_ranger_m.png", "team": team,
+         "levels": levels, "rewards": {"balls": 2}, "dialogue": {"player_won": [won]}}
+    return {"text": name, "action": "EVENT", "_look": "sheet:" + ("kx_ace_f.png" if girl else "kx_ace_m.png"),
+            "event": {"lines": [intro], "battle": b, "flag": "gym_trainer_COUMARINE_CITY_%d" % n, "done": [won]}}
+
+
+# ----------------------------------------------------------------------------------------------------------- Route 12
+ROUTE_12 = route(
+    270, {0: [{"text": "Pokemon Breeder", "action": "EVENT", "flag_condition": "not xy_lapras_got",
+               "event": {"lines": ["This kind Lapras once saved me from drowning. I can't afford to show it the wide world...",
+                                   "Would you take it with you? Lapras! Off you go - swim all across Kalos!"],
+                         "gift_pokemon": 131, "gift_level": 30, "flag": "xy_lapras_got"}},
+              _say("Pokemon Breeder", "Raise Pokemon while you travel. They get all kinds of experiences that way!",
+                   condition=["xy_lapras_got"])],
+          1: _say("Woman by the gate", "Not a good idea to leave Shalour while you've still got business with Korrina!",
+                  condition=["not:xy_korrina_mega_battled"]),
+          12: _say("Skiddo", "Snrff snarf... It's a sleeping Skiddo."),
+          13: _say("Skiddo", "Grffoo... It's a sleeping Skiddo."),
+          14: _say("Skiddo", "Snrffoo... It's a sleeping Skiddo."),
+          15: _say("Skiddo", "Skiddo: Baaah! (It looks happy to give you a ride around the ranch.)"),
+          16: _say("Skiddo", "Skiddo: Meeeh! (It nuzzles your hand.)"),
+          19: _say("Skiddo", "Skiddo: Baa! (It's munching on the grass.)"),
+          5: _ball("Poke Ball north of the cottage", "SACHET", "xy_ball_r12_1", name="a Sachet"),
+          7: _ball("Poke Ball by the three ledges", "SHINY_STONE", "xy_ball_r12_2", name="a Shiny Stone"),
+          6: _ball("Poke Ball east of the ranch", "WHIPPED_DREAM", "xy_ball_r12_3", name="a Whipped Dream"),
+          4: _ball("Poke Ball southwest of the ranch", "LEFTOVERS", "xy_ball_r12_4", name="Leftovers")},
+    {2: ["ROUTE 12", "Fourrage Road"], 3: ["TRAINER TIPS", "Pokemon can use moves like Surf outside battle even when they're too tired to fight!"],
+     6: ["Baa de Mer Ranch"]},
+    edges={187: "COUMARINE_CITY"},
+    exits={"<": ("SHALOUR_CITY", [(1, y) for y in range(28, 31)]), "^": ("AZURE_BAY", [(x, 0) for x in range(97, 102)])},
+    trainers={20: ("Backpacker Joren", 3), 21: ("Pokemon Breeder Foster", 3), 22: ("Pokemon Breeder Amala", 3),
+              23: ("Fisherman Murray", 3), 24: ("Swimmer Alessandro", 3), 25: ("Youngster Aidan", 3)},
+    rooms={"cottage": room(271, {0: _gift("Girl", ["I love Skiddo so much, it's like I've been hit by Attract! Here - this TM, so you know how I feel!"],
+                                          "TM240", "xy_tm_attract",
+                                          ["Under Attract, a Pokemon often can't bring itself to attack one of the other gender."]),
+                                 1: _say("Ranch hand", "You can't pick things up off the ground while riding a Skiddo. It'd be rude!")}, {})},
+    inside={"35,20": "cottage"})
+ROUTE_12["art"][20] = ROUTE_12["art"][20][:35] + "D" + ROUTE_12["art"][20][36:]
+
+# ---------------------------------------------------------------------------------------------------------- Azure Bay
+# (The Sea Spirit's Den in the middle, 351, waits for the post-game legends' batch; Sky Trainers Indra and Elata (Sky
+#  Battles) are left out: no Sky Battles yet.)
+AZURE_BAY = route(
+    357, {0: [_gift("Old man", ["Do you have a Mega Ring? Is that what this stone is reacting to?",
+                                "I see... Then you should take it with you. An Ampharosite!"],
+                    "AMPHAROSITE", "xy_ampharosite",
+                    ["If Korrina and the guru trust you, you'll master the bond with your Pokemon."],
+                    condition=["world:kalos_story:item:MEGA_RING"]),
+              _say("Old man", "This stone of mine reacts to something... but not to you, it seems.",
+                   condition=["not:world:kalos_story:item:MEGA_RING"])],
+          # (X's 13 and 14 stand on rock islets its walk grid rings shut: left out)
+          11: _ball("Poke Ball on the northwest isle", "DIVE_BALL", "xy_ball_azure_1", name="a Dive Ball"),
+          10: _ball("Poke Ball by the cave", "SPLASH_PLATE", "xy_ball_azure_2", name="the Splash Plate"),
+          9: _ball("Poke Ball on the east isle", "BIG_PEARL", "xy_ball_azure_3", name="a Big Pearl"),
+          7: _ball("Poke Ball on the southwest island", "DEEP_SEA_TOOTH", "xy_ball_azure_4", name="a Deep Sea Tooth"),
+          12: _ball("Poke Ball in the island's middle", "DEEP_SEA_SCALE", "xy_ball_azure_5", name="a Deep Sea Scale"),
+          8: _ball("Poke Ball on the island's south side", "TM105", "xy_ball_azure_6", name="TM81 (X-Scissor)")},
+    {1: ["ADVANCED TIPS", "You can fish from your Pokemon's back while you Surf!"]},
+    exits={"v": ("KALOS_ROUTE_12", [(x, 192) for x in range(97, 102)])},
+    trainers={15: ("Fisherman Ewan", 3), 16: ("Swimmer Kieran", 3), 17: ("Swimmer Romy", 3), 18: ("Swimmer Isla", 3)})
+
+# ----------------------------------------------------------------------------------------------------- Coumarine City
+# The bay (187) is the map; Hillcrest (188, the city's upper half on the butte) is a room of it, reached by the monorail:
+# Seaside Station (192) and Hillcrest Station (193) are joined by their platforms. The Pokemon Center, Ramos's Gym and
+# the gate to Route 13 (189) open off Hillcrest.
+SYC_FLY = {"trigger": "enter", "condition": ["xy_mega_ring_got", "not:xy_fly"], "flag": "xy_fly",
+           "cast": [{"person": "Professor Sycamore",
+                     "lines": ["Sycamore: Why hello! Congratulations - you've got everything Mega Evolution needs!",
+                               "Sycamore: A Mega Stone for the Pokemon, a Mega Ring for the Trainer... and a strong bond between them.",
+                               "Diantha: A strong bond... like Kalos's Legendary Pokemon, found here and nowhere else?",
+                               "Sycamore: What an excellent point! The more you know, the more there is to research!",
+                               "Sycamore: Oh, that's right! I came to give you this. Fly takes you to any Pokemon Center you've been to!"],
+                     "then": "event:xy_fly"}]}
+RIVAL_COUMARINE = [{"trigger": {"zone": [5, 9, 7, 9]}, "condition": ["not:xy_coumarine_rival_battled", cond],
+                    "flag": "xy_coumarine_rival",
+                    "cast": [{"sheet": sheet, "from": [6, 15], "to": "player", "stay": True,
+                              "lines": ["%s: Sorry I'm late! So... will you show me Mega Evolution?" % who,
+                                        "%s: Whether you use it is up to you. But I want to know everything that makes Pokemon special." % who],
+                              "then": "event:xy_coumarine_rival"}]}
+                   for cond, sheet, who in ((BOY, "kx_serena.png", "Serena"), (GIRL, "kx_calem.png", "Calem"))]
+HILLCREST_SCENES = RIVAL_COUMARINE + [
+    {"trigger": {"zone": [3, 40, 9, 40]}, "condition": ["has_plant_badge", "not:xy_lysandre_clip"], "flag": "xy_lysandre_clip",
+     "cast": [], "call": ["(Your Holo Caster chimes: a Holo Clip from Lysandre!)",
+                          "Lysandre: So you have learned to use Mega Evolution. Splendid.",
+                          "Lysandre: Use that power well... for a more beautiful world."]}]
+MOUNTAIN_DEX = {"trigger": {"zone": [2, 8, 6, 8]}, "condition": ["has_plant_badge", "not:xy_mountain_dex"], "flag": "xy_mountain_dex",
+                "cast": [{"sheet": "kx_sina.png", "from": [4, 13], "to": "player", "stay": True,
+                          "lines": ["Sina: How dare you keep us waiting! ...Ha! Just kidding.",
+                                    "Dexio: The professor sent us to the Power Plant. But the gate to Lumiose is shut - a power cut.",
+                                    "Sina: So there's Central Kalos and Coastal Kalos. What comes next? ...Mountain Kalos!",
+                                    "Sina: Let me power up your Pokedex again!"],
+                          "then": "event:xy_mountain_dex", "leave": [5, 15]},
+                         {"sheet": "kx_dexio.png", "from": [6, 13], "to": "player",
+                          "lines": ["Dexio: You look more grown-up somehow. ...Bon voyage!"], "leave": [5, 15]}]}
+COUMARINE_GATE = _door_tiles(
+    room(189, {0: _say("Gate guard", "Hi there! You'll find Route 13 right through this gate!"),
+               1: _gift("Punk", ["Hey, yo! Take this!"], "BLACK_SLUDGE", "xy_black_sludge",
+                        ["Give Black Sludge to a Poison-type and see what happens. Or Trick it onto a foe!"]),
+               2: [_say("Man", "I need to get to Lumiose, but its gate's closed. A power cut! How?",
+                        condition=["not:kalos_power_plant_cleared"]),
+                   _say("Man", "Team Flare was stealing the Power Plant's energy? What thugs!",
+                        condition=["kalos_power_plant_cleared"])]},
+         {}, links={188: ("^", "ROOM:hillcrest")}, scenes=[MOUNTAIN_DEX]),
+    189, 272, "v", "KALOS_ROUTE_13")
+COUMARINE_GYM = room(
+    191, {1: [{"text": "Gym", "action": "GYM", "_look": "sheet:kx_gardener.png", "condition": ["not:has_plant_badge"]},
+              _say("Ramos", "Ramos: A frail blade o' grass can break through concrete. I can't help admirin' that strength.",
+                   condition=["has_plant_badge"], _look="sheet:kx_gardener.png")],
+          0: _say("Gym guide", "Ramos's Gym is all about Grass! See a vine, grab it and swing on up - Rangers wait on the way.")},
+    {}, links={188: ("v", "ROOM:hillcrest")},
+    extra_people=[(66, 73, _gym_trainer6(1, "Pokemon Ranger Chaise", [512], [32], "Pokemon Ranger Chaise: Swing by, will you?",
+                                         "Pokemon Ranger Chaise: I lost my grip!")),
+                  (75, 64, _gym_trainer6(2, "Pokemon Ranger Brooke", [315, 413], [30, 30],
+                                         "Pokemon Ranger Brooke: The tree is our home - and our battlefield!",
+                                         "Pokemon Ranger Brooke: Withered...", girl=True)),
+                  (70, 72, _gym_trainer6(3, "Pokemon Ranger Twiggy", [44, 103], [29, 31],
+                                         "Pokemon Ranger Twiggy: You'll have to get past me first!",
+                                         "Pokemon Ranger Twiggy: Snapped like a twig!", girl=True)),
+                  (74, 66, _gym_trainer6(4, "Pokemon Ranger Maurice", [597, 271, 455], [29, 29, 29],
+                                         "Pokemon Ranger Maurice: Ramos is just above. Not so fast!",
+                                         "Pokemon Ranger Maurice: Go on, he's waiting."))])
+# (X's Gym is a great tree climbed by ropes and swinging vines on several floors, which one flat walk grid can't hold:
+#  its grid lays Ramos's floor over the entrance. Here the Rangers stand on the ground floor, and Ramos where X has him.)
+
+COUMARINE = town(
+    187, {0: _say("Man on the square", "When I was a child, I saw a Trainer with a great Ampharos out on Azure Bay..."),
+          1: _gift("Fisherman", ["A wandering young Trainer! I bet you want to fish for every Pokemon in the water.",
+                                 "Then how about a rod? Here you are - one Good Rod!"],
+                   "GOOD_ROD", "xy_good_rod", ["Take that Good Rod for a spin, all right?"]),
+          2: _say("Incense vendor", "I've travelled all over the world collecting incenses! Each one helps a baby Pokemon hatch."),
+          3: _gift("Ace Trainer", ["Totally random TM quiz! Which move makes the target lose focus and lowers its Sp. Atk?",
+                                   "Confide! Correct, correct, CORRECT! As promised, a TM!"],
+                   "TM288", "xy_tm_quiz", ["Come back another day - I'll have a new question!"]),
+          4: _say("Woman by the hotel", "My Magikarp is so cute when it gobbles up Poke Puffs..."),
+          5: _say("Worker", "What's going on at the Kalos Power Plant? Lumiose City is getting less power than usual."),
+          6: _say("Woman by the station", "The Power Plant on Route 13 is the pride of Kalos!")},
+    {7: ["SEASIDE STATION", "Take the monorail to the Pokemon Center and the Gym!"],
+     8: ["The sign on the table says: \"I'll place one Berry here a day.\""]},
+    {192: ("house", "seaside"), 194: ("house", "hotel"), 196: ("house", "house_scarf")},
+    rooms={
+        "seaside": room(192, {1: _say("Professor Sycamore", "Sycamore: Bonds... the more you learn, the more there is to research!",
+                                      condition=["xy_fly"]),
+                              0: _say("Diantha", "Diantha: Let's have a battle the next time we meet! I'm looking forward to it."),
+                              3: _say("Attendant", "Welcome. Will you be riding the monorail? The platform's right behind me."),
+                              2: _say("Waitress", "Even the movie star Diantha rides the monorail! It's a one-track mind around here!"),
+                              4: _say("Boy", "Monorails are cool! You can see really far from the window!")},
+                        {}, stairs={(6, 1): ("r", "ROOM:hill_station")}, scenes=[SYC_FLY]),
+        "hill_station": room(193, {0: _gift("Man", ["The monorail going back and forth reminds me of a Metronome. Here - take one!"],
+                                            "METRONOME", "xy_metronome",
+                                            ["A Pokemon holding a Metronome gets stronger using one move over and over!"]),
+                                   1: _say("Woman", "The view from Hillcrest is the best in Coumarine."),
+                                   2: _say("Boy", "Which is cooler: Pokemon or monorails? I say both!"),
+                                   3: _say("Girl", "The monorail runs all day long!"),
+                                   4: _say("Attendant", "Hello! The monorail down to the bay leaves from the platform behind me.")},
+                             {}, links={188: ("v", "ROOM:hillcrest")}, stairs={(6, 1): ("r", "ROOM:seaside")}),
+        "hillcrest": room(188, {0: _say("Girl", "Having lots of Poke Miles will give you a big smile!"),
+                                1: _say("Girl by the steps", "Rain Dance makes Thunder never miss! Drizzle, you're fantastic!"),
+                                2: _say("Tierno", "Tierno: If you've got a Pokemon that knows a cool move, show it to me! It'll take my dancing to the next level!"),
+                                6: _say("Man", "The legends say Kalos's Legendary Pokemon is in a deep, deep sleep."),
+                                7: _say("Woman", "I met my Helioptile near the Power Plant on Route 13!"),
+                                5: _ball("Poke Ball on the cliff by the Gym", "SKY_PLATE", "xy_ball_coumarine_1", name="the Sky Plate")},
+                          {5: ["COUMARINE CITY", "The city where bay and butte are bound."],
+                           6: ["COUMARINE CITY POKEMON GYM", "Leader: Ramos", "The old growth is still in bloom!"],
+                           7: ["HILLCREST STATION", "The monorail leaves from here."]},
+                          links={191: ("g", "ROOM:gym"), 190: ("k", "ROOM:center"), 193: ("q", "ROOM:hill_station"),
+                                 197: ("h", "ROOM:house_sync"), 198: ("i", "ROOM:house_treats"), 199: ("j", "ROOM:house_song"),
+                                 189: ("v", "ROOM:gate")},
+                          scenes=HILLCREST_SCENES),
+        "center": room(190, {3: {"text": "Nurse", "action": "HEAL"},
+                             2: _say("Mr. Bonding", "Mr. Bonding: Hello again! Bonds bring friends closer. Befriending Power is yours!"),
+                             0: _say("Rising Star", "Pokemon from a Trainer in another country are a little easier to raise!"),
+                             1: _say("Ace Trainer", "I hear some Pokemon in hordes have rare Abilities!"),
+                             4: _say("Woman", "Pokemon-Amie lets you play with your Pokemon anywhere!"),
+                             8: _say("Man", "The Player Search System links you with Trainers all over the world!")},
+                       {}, links={188: ("v", "ROOM:hillcrest")},
+                       extra_people=[(12, 3, {"text": "Shop", "action": "SHOP", "_look": "sheet:kx_clerk.png"})]),
+        "gym": COUMARINE_GYM,
+        "house_sync": room(197, {0: _say("Scientist", "Do you know Dr. Fennel from Unova? She made the amazing Game Sync!"),
+                                 1: _say("Lass", "Pokemon with Insomnia or Vital Spirit just won't fall asleep for you."),
+                                 2: _say("Poke Fan", "Pokemon dream when they're tucked in with Game Sync. Amazing!")},
+                           {}, links={188: ("v", "ROOM:hillcrest")}),
+        "house_treats": room(198, {1: _say("Man", "Sharing treats, having fights... things that seem a loss can't be done alone."),
+                                   2: _say("Man", "If there are leftover treats, the stronger one gets them!"),
+                                   0: _say("Furfrou", "Furfrou: Ghe he he!")},
+                             {}, links={188: ("v", "ROOM:hillcrest")}),
+        "house_song": room(199, {0: _say("Singer", "Got to get it to get it! That's my song. Thanks for listening - come again!"),
+                                 2: _say("Ace Trainer", "Triple Battles and Rotation Battles started in Unova, I heard."),
+                                 3: _gift("Girl", ["I'll mimic a Pokemon's cry! ...Correct! You know your partner's voice. A little gift!"],
+                                          "POKE_TOY", "xy_poke_toy", ["You can recognise the Pokemon you always hear, right?"])},
+                           {}, links={188: ("v", "ROOM:hillcrest")}),
+        "gate": COUMARINE_GATE,
+        "hotel": room(194, {2: _say("Receptionist", "Welcome to the Coumarine Hotel!"),
+                            3: _say("Marill", "Marill: Rrr rill!"),
+                            4: _say("Tourist", "I'm just like Ramos! I always keep a Gogoat with me too!"),
+                            5: _say("Tourist", "Diantha the movie star stays at this hotel often. Imagine!")},
+                      {}, links={195: ("^", "ROOM:hotel_2f")}),
+        "hotel_2f": room(195, {0: _say("Game Director", "Hello! I am the Game Director. Fill in your Pokedex and come and show me!"),
+                               1: _say("Gentleman", "Team Flare are out and about causing a ruckus. Nothing good comes of that lot."),
+                               2: _say("Tourist", "Give a Pokemon a Lucky Egg and it earns a bit more Exp.!")},
+                         {}, links={194: ("v", "ROOM:hotel")}),
+        "house_scarf": room(196, {0: _say("Lady", "Well, a travelling Trainer. Walking all over the place - how terrible."),
+                                  1: _gift("Gentleman", ["Don't mind my wife. I used to buy Silk Scarves for her...",
+                                                         "But I think one would do more good with someone like you."],
+                                           "SILK_SCARF", "xy_silk_scarf", ["Your youth is too much for us older folks!"]),
+                                  2: _say("Furfrou", "Furfrou: Ouaf-ouaf-fouaf!")}, {}),
+    },
+    edges={270: "KALOS_ROUTE_12"},
+    scenes=[{"trigger": {"zone": [8, 21, 8, 28]}, "condition": ["not:xy_coumarine_call"], "flag": "xy_coumarine_call",
+             "cast": [], "call": ["(Your Holo Caster chimes: a Holo Clip from your rival!)",
+                                  "{rival_name}: I'm in Coumarine too! Meet me outside the Gym - I want to see your Mega Evolution!"]}],
+)
+
+# ----------------------------------------------------------------------------------------------------------- Route 13
+# (The way down to Lumiose, X's gate 72, opens with the city: batch 7. Its grind rails, Rock Smash rocks and most hidden
+#  items wait too.)
+R13_GRUNT = {"flag": "xy_r13_grunt_battled", "battle": {   # (X's trainer 308)
+    "name": "Team Flare Grunt", "class": "TEAM_FLARE", "sprite": "flare_grunt.png", "team": [229, 42], "levels": [31, 33],
+    "rewards": {"balls": 3},
+    "dialogue": {"player_won": ["Team Flare Grunt: This is stylishly bad! Fine - go on in, if you're so stylish!"],
+                 "player_lost": ["Team Flare Grunt: A stylish deduction - and a stylish win!"]}},
+    "lines": ["Team Flare Grunt: H-how do you have a Power Plant Pass?!",
+              "Team Flare Grunt: Aha - a stylish deduction! You picked up the one I dropped by that boulder! Hand it over!"],
+    "done": ["Team Flare Grunt: I'll stylishly run away now!"]}
+ROUTE_13 = route(
+    272, {2: [_say("Team Flare Grunt", "Team Flare Grunt: I'm stylishly looking for something so I can join the mission at the Power Plant.",
+                   condition=["not:world:kalos_story:item:POWER_PLANT_PASS"], _look="sheet:kx_flare_m.png"),
+              {"text": "Team Flare Grunt", "action": "EVENT", "event": R13_GRUNT, "_look": "sheet:kx_flare_m.png",
+               "condition": ["world:kalos_story:item:POWER_PLANT_PASS", "not:xy_r13_grunt_battled"]}],
+          0: _say("Scientist", "Those people in red suits... nobody worth anything hangs out with a group in outfits like that."),
+          25: _say("Worker", "Pokemon around here pop out at you. Maybe the Power Plant's electricity does something to them..."),
+          13: [_say("Worker", "Is the power not getting through? The gate to Lumiose won't open...", condition=["not:kalos_power_plant_cleared"]),
+               _say("Worker", "Were the folks at the Power Plant on holiday or something?", condition=["kalos_power_plant_cleared"])],
+          9: _ball("Poke Ball in the northwest", "TM023", "xy_ball_r13_1", name="TM57 (Charge Beam)"),
+          8: _ball("Poke Ball by the middle rocks", "BURN_HEAL", "xy_ball_r13_3", name="a Burn Heal"),
+          11: _ball("Poke Ball east of the Lumiose gate", "RARE_CANDY", "xy_ball_r13_4", name="a Rare Candy"),
+          # (X's 7, 10 and 12 - the Smooth Rock, Sun Stone and Flame Plate - lie past its grind rails and Rock Smash
+          #  rocks: with those, later)
+          },
+    {1: ["ROUTE 13", "Lumiose Badlands"], 2: ["TRAINER TIPS", "Electric-type Pokemon can't be paralysed!"],
+     6: ["Scratched into the rock: \"The flower Pokemon... the Pokemon given eternal life...\""]},
+    exits={"^": ("COUMARINE_CITY", [(x, 1) for x in range(91, 94)]), "p": ("KALOS_POWER_PLANT", [(20, 52)])},
+    hidden={"25,85": "POWER_PLANT_PASS"},
+    barred=[{"tiles": [[20, 52]], "item": "POWER_PLANT_PASS",
+             "lines": ["The Power Plant's door is shut tight.", "A pass is needed to unlock this door..."]}])
+
+# ------------------------------------------------------------------------------------------------- Kalos Power Plant
+# 335 the long hall in (the route), 336 the first room, 337 the generator hall (its walkway round, the bridge out to the
+# middle where the Admin and Aliana wait), 338 the workers' room.
+PLANT_ADMIN = {"flag": "xy_plant_admin_battled", "battle": {   # (X's trainer 174)
+    "name": "Team Flare Admin", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [229], "levels": [36],
+    "rewards": {"balls": 4}, "is_boss_battle": True,
+    "dialogue": {"player_won": ["Team Flare Admin: Grr... Aliana! Your turn!"], "player_lost": ["Team Flare Admin: Nobody gets in our way!"]}},
+    "lines": ["Team Flare Admin: I didn't think anyone was left after we dealt with the workers. Let's see what you've got!"],
+    "done": ["Team Flare Admin: We already have enough energy for the device anyway..."]}
+PLANT_ALIANA = {"flag": "kalos_power_plant_cleared", "battle": {   # (X's trainer 175)
+    "name": "Team Flare Aliana", "class": "FLARE_ADMIN", "sprite": "scientist.png", "team": [262], "levels": [38],
+    "movesets": {"262": ["ROAR", "SWAGGER", "ASSURANCE", "SCARY-FACE"]}, "rewards": {"balls": 6}, "is_boss_battle": True,
+    "dialogue": {"player_won": ["Aliana: Ah ha ha! I didn't expect you to be so interesting. I do hope we meet again!"],
+                 "player_lost": ["Aliana: Just as the facts predicted."]}},
+    "lines": ["Aliana: Allow me to introduce myself, intruder. My name is Aliana, one of Team Flare's Scientists.",
+              "Aliana: I'm researching a certain something you wouldn't understand. Come on, little Trainer!"],
+    "done": ["Aliana: Au revoir!"]}
+DEFENDERS = {"lines": ["Masked man: Oh my! You chased off that mysterious bunch before we even got here?",
+                       "Masked woman: Then there's always room for more defenders of Kalos! Let us heal your Pokemon.",
+                       "Masked man: You and your Pokemon are the ultimate team. Don't push yourself too hard - take these.",
+                       "{player_name} received 2 Full Restores!"],
+             "heal": True, "gift_item": {"FULL_RESTORE": 2}, "flag": "xy_defenders",
+             "done": ["Masked woman: Thanks to you, the power is back on in Lumiose. Au revoir!"]}
+PLANT_HALL = room(337, {0: [{"text": "Team Flare Admin", "action": "EVENT", "event": PLANT_ADMIN, "_look": "sheet:kx_flare_m.png",
+                             "condition": ["not:xy_plant_admin_battled"]},
+                            {"text": "Masked man", "action": "EVENT", "event": DEFENDERS, "_look": "sheet:kx_dexio.png",
+                             "condition": ["kalos_power_plant_cleared"]}],
+                        4: [{"text": "Aliana", "action": "EVENT", "event": PLANT_ALIANA, "_look": "sheet:kx_scientist_f.png",
+                             "condition": ["not:kalos_power_plant_cleared"]},
+                            _say("Masked woman", "Masked woman: We mysterious people leave before being left. Au revoir!",
+                                 condition=["kalos_power_plant_cleared"], _look="sheet:kx_sina.png")]},
+                  {}, links={336: ("v", "ROOM:lobby")})
+for _y, _x0, _x1 in [(3, 24, 27), (3, 36, 39), (37, 24, 27), (37, 36, 39), (19, 29, 34), (21, 29, 34)] + \
+                    [(_yy, 30, 33) for _yy in range(22, 35)]:
+    # (the walkway's gates round the hall, open; the bridge out to the middle - X's grid has it shut, its trigger on it)
+    PLANT_HALL["art"][_y] = PLANT_HALL["art"][_y][:_x0] + "." * (_x1 - _x0) + PLANT_HALL["art"][_y][_x1:]
+_r20 = PLANT_HALL["art"][20]
+PLANT_HALL["art"][20] = _r20[:29] + "." + _r20[30] + "." + _r20[32] + "." + _r20[34:]
+PLANT_HALL = _room_trainers(PLANT_HALL, 337, {5: ("Team Flare Grunt (generators)", 3), 6: ("Team Flare Grunt (west walkway)", 3),
+                                              7: ("Team Flare Grunt (north walkway)", 3), 8: ("Team Flare Grunt (northeast)", 3),
+                                              9: ("Team Flare Grunt (east walkway)", 3)})
+POWER_PLANT = route(
+    335, {}, {},
+    exits={"v": ("KALOS_ROUTE_13", [(x, 63) for x in range(3, 6)])},
+    rooms={"lobby": _room_trainers(room(336, {0: _say("Team Flare Grunt", "Team Flare Grunt: Knock, knock. Who's there? ...Only staff allowed in here!",
+                                                      condition=["not:kalos_power_plant_cleared"], _look="sheet:kx_flare_m.png")},
+                                        {}, links={337: ("^", "ROOM:hall"), 338: ("e", "ROOM:workers")}),
+                                   336, {1: ("Team Flare Grunt (Power Plant door)", 3)}),
+           "hall": PLANT_HALL,
+           "workers": room(338, {0: [_say("Scientist", "That blasted Team Flare! They came to steal the electricity we send to Lumiose!",
+                                          condition=["not:kalos_power_plant_cleared"]),
+                                     _gift("Scientist", ["Thanks to you and your Pokemon, everything's running again! Please, take this!"],
+                                           "MAGNET", "xy_magnet", ["A Magnet powers up a Pokemon's Electric-type moves!"],
+                                           condition=["kalos_power_plant_cleared"])],
+                                 1: _say("Scientist", "Space-based solar power! And it fell into the hands of villains!"),
+                                 3: _say("Man in a suit", "How 'bout some Fresh Water? Times like this, I've got no choice but to jack up the price!"),
+                                 4: _say("Worker", "Whaddya mean you're here to rescue us? You're just a kid..."),
+                                 5: [_say("Worker", "I tried to hide in here...", condition=["not:kalos_power_plant_cleared"]),
+                                     _gift("Worker", ["I knew you'd save us! Here - TM43, Flame Charge!"], "TM038", "xy_flame_charge",
+                                           ["The more a Pokemon uses Flame Charge, the faster it gets!"],
+                                           condition=["kalos_power_plant_cleared"])],
+                                 6: _say("Worker", "I'm not stuck! A pleasantly cool breeze just drifts through here."),
+                                 2: _ball("Poke Ball by the panels", "ZAP_PLATE", "xy_ball_plant_1", name="the Zap Plate")},
+                           {}, links={336: ("v", "ROOM:lobby")})},
+    inside={"4,0": "lobby"})
+POWER_PLANT["art"][0] = POWER_PLANT["art"][0][:4] + "D" + POWER_PLANT["art"][0][5:]
+
+for _rm in (COUMARINE["rooms"]["gym"], POWER_PLANT["rooms"]["lobby"]):
+    # (X's grid fills the unused part of these indoor zones with its tall-grass code, where no floor is drawn: shut)
+    _rm["art"] = [r.replace('"', "c") for r in _rm["art"]]
+
+
 def _cave_floors(m, area, names):
     """A cave's lower floors (its rooms) keep the cave's wild Pokemon: X gives each cave one table for every floor; rooms
     are otherwise free of wild Pokemon (dungeon.py's with_rooms). From the area's wild_tables (xwild.py)."""
@@ -1787,3 +2148,5 @@ MAPS.update({"KALOS_ROUTE_8": ROUTE_8, "AMBRETTE_TOWN": AMBRETTE, "AMBRETTE_GATE
              "GLITTERING_CAVE": GLITTERING, "CYLLAGE_CITY": CYLLAGE})
 MAPS.update({"KALOS_ROUTE_10": ROUTE_10, "GEOSENGE_TOWN": GEOSENGE, "KALOS_ROUTE_11": ROUTE_11, "REFLECTION_CAVE": REFLECTION,
              "SHALOUR_CITY": SHALOUR})
+MAPS.update({"KALOS_ROUTE_12": ROUTE_12, "AZURE_BAY": AZURE_BAY, "COUMARINE_CITY": COUMARINE, "KALOS_ROUTE_13": ROUTE_13,
+             "KALOS_POWER_PLANT": POWER_PLANT})

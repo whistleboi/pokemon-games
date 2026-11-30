@@ -29,7 +29,12 @@
   "GEOSENGE_TOWN": "t_04",
   "KALOS_ROUTE_11": "r_c",
   "REFLECTION_CAVE": "d_03",
-  "SHALOUR_CITY": "c_04"
+  "SHALOUR_CITY": "c_04",
+  "KALOS_ROUTE_12": "r_c",
+  "AZURE_BAY": "r_c",
+  "COUMARINE_CITY": "c_05",
+  "KALOS_ROUTE_13": "r_c",
+  "KALOS_POWER_PLANT": "d_04"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "boutique",
@@ -53,7 +58,11 @@
   "SHALOUR_CITY:tower_2f": "m_tower",
   "SHALOUR_CITY:tower_5f": "m_tower",
   "SHALOUR_CITY:tower_4f": "m_tower",
-  "SHALOUR_CITY:tower_top": "m_tower"
+  "SHALOUR_CITY:tower_top": "m_tower",
+  "SHALOUR_CITY:gate": "gate",
+  "COUMARINE_CITY:center": "pokecen",
+  "COUMARINE_CITY:gym": "gym",
+  "COUMARINE_CITY:gate": "gate"
  },
  "kinds": {
   "center": "pokecen",

@@ -165,7 +165,8 @@
   "KALOS_ROUTE_22_PERCENTAGES": {"54": 42, "667": 10, "184": 8, "659": 7, "298": 7, "83": 7, "400": 7, "399": 3, "206": 3, "447": 3, "660": 3},
   "KALOS_ROUTE_21_PERCENTAGES": { "419": 18, "271": 13, "217": 9, "327": 9, "334": 8, "123": 5, "333": 23, "270": 5, "418": 5, "216": 5 },
   "KALOS_ROUTE_20_PERCENTAGES": { "591": 3, "164": 3, "575": 3, "39": 2, "709": 2, "571": 2, "185": 2, "590": 6, "60": 12, "61": 12, "132": 4, "271": 5, "354": 7, "569": 7, "163": 5, "174": 5, "353": 5, "570": 5, "574": 5, "438": 5 },
-  "AZURE_BAY_PERCENTAGES": { "72": 15, "79": 8, "441": 7, "686": 3, "458": 3, "102": 2, "131": 1, "278": 23, "557": 25, "688": 13 },
+  "AZURE_BAY_PERCENTAGES": {"72": 28, "557": 22, "79": 13, "441": 12, "688": 11, "686": 5, "458": 5, "102": 3, "131": 1},
+  "AZURE_BAY_HORDES": {"278+278+278+278+278": 60, "79+79+79+79+79": 35, "102+102+102+102+102": 5},
   "STORY_PROGRESSION": {
     "HYPERSPACE_LUMIOSE": {"area_type": "town", "route_name": "Hyperspace Lumiose", "region": "KALOS", "backgrounds": {"main": "lumiose_city.png"}, "explore_options": [{"text": "Donut Shop", "action": "DONUT", "color": "GOLD"}, {"text": "About Hyperspace", "action": "NPC", "target": "hyperspace_guide"}], "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_CITY"}]},
     "HYPERSPACE_VERDANT": {"area_type": "route", "route_name": "Hyperspace: Verdant Rift", "region": "KALOS", "battle_type": "distortion", "level": 38, "backgrounds": {"main": "lumiose_city.png"}, "wild_pool_percentages": "HYPERSPACE_VERDANT_PERCENTAGES", "hyperspace": {"theme": "Verdant Rift", "taste": "SWEET", "stars": 0, "seconds": 180, "star_berry": "PINAP_BERRY"}, "trainer_pool": [{"name": "Ranger Mila", "class": "PKMN_RANGER", "sprite": "ranger_m.png", "team": [153, 651], "rewards": {"balls": 2}}, {"name": "Lass Aimee", "class": "LASS", "sprite": "lass.png", "team": [670, 35], "rewards": {"balls": 2}}, {"name": "Ace Trainer Rolf", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [544, 70], "rewards": {"balls": 2}}, {"name": "Ace Trainer Dalia", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [682, 153, 651], "rewards": {"balls": 2}}], "route_menu": [{"text": "HYPERSPACE LUMIOSE", "action": "EXIT", "target_area": "HYPERSPACE_LUMIOSE", "condition": "can_exit"}], "next_area": "HYPERSPACE_LUMIOSE"},
@@ -181,89 +182,13 @@
       "wild_pool_percentages": null,
       "min_rounds": 0,
       "trainer_pool": [
-        {
-          "name": "Team Flare Grunt",
-          "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
-          "team": [
-            559,
-            453
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Team Flare Grunt",
-          "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
-          "team": [
-            453,
-            42
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Team Flare Grunt",
-          "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
-          "team": [
-            262
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Team Flare Grunt",
-          "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
-          "team": [
-            559,
-            42
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Team Flare Grunt",
-          "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
-          "team": [
-            42,
-            262
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Team Flare Grunt",
-          "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
-          "team": [
-            317
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Team Flare Aliana",
-          "class": "FLARE_ADMIN",
-          "sprite": "flare_admin.png",
-          "team": [
-            262
-          ],
-          "rewards": {
-            "balls": 10
-          },
-          "is_boss_battle": true,
-          "victory_flag": "kalos_power_plant_cleared"
-        }
+        {"name": "Team Flare Grunt (Power Plant door)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [453, 42], "levels": [31, 33], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt (generators)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [559, 42], "levels": [32, 32], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt (west walkway)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [42, 262], "levels": [32, 32], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt (north walkway)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [317], "levels": [34], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt (northeast)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [510, 317], "levels": [31, 33], "rewards": {"balls": 2}},
+        {"name": "Team Flare Grunt (east walkway)", "class": "FLARE_GRUNT", "sprite": "flare_grunt.png", "team": [453, 559, 510], "levels": [31, 31, 31], "rewards": {"balls": 2}},
+        {"name": "Team Flare Aliana", "class": "FLARE_ADMIN", "sprite": "scientist.png", "team": [262], "levels": [38], "rewards": {"balls": 2}, "is_boss_battle": true, "victory_flag": "kalos_power_plant_cleared"}
       ],
       "route_menu": [
         {
@@ -478,79 +403,16 @@
       "battle_type": "water",
       "can_fish": true,
       "wild_pool_percentages": "AZURE_BAY_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[79, 0, 10, 25, 25], [79, 0, 10, 26, 26], [79, 0, 10, 27, 27], [441, 0, 10, 25, 25], [441, 0, 10, 26, 26], [441, 0, 10, 27, 27], [79, 0, 10, 27, 27], [686, 0, 10, 26, 26], [102, 0, 10, 26, 26], [686, 0, 5, 27, 27], [441, 0, 4, 27, 27], [441, 0, 1, 27, 27]], "surf": [[72, 0, 50, 25, 25], [72, 0, 30, 26, 26], [458, 0, 15, 27, 27], [72, 0, 4, 27, 27], [131, 0, 1, 27, 27]], "rock_smash": [[557, 0, 50, 23, 23], [688, 0, 30, 23, 23], [557, 0, 15, 24, 24], [688, 0, 4, 25, 25], [557, 0, 1, 25, 25]]}},
+      "horde_pool_percentages": "AZURE_BAY_HORDES",
+      "horde_rate": 0.1,
+      "horde_levels": [13, 14],
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Swimmer M Kieran",
-          "class": "SWIMMER",
-          "sprite": "swimmer_m.png",
-          "team": [
-            223,
-            690,
-            320
-          ],
-          "rewards": {
-            "balls": 5
-          }
-        },
-        {
-          "name": "Swimmer F Romy",
-          "class": "SWIMMER",
-          "sprite": "swimmer_f.png",
-          "team": [
-            79
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Fisherman Ewan",
-          "class": "FISHERMAN",
-          "sprite": "fisherman.png",
-          "team": [
-            692,
-            318
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Sky Trainer Indra",
-          "class": "SKY_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [
-            561
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Swimmer F Islad",
-          "class": "SWIMMER",
-          "sprite": "swimmer_m.png",
-          "team": [
-            222,
-            171
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Sky Trainer Elata",
-          "class": "SKY_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [
-            662,
-            279
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        }
+        {"name": "Fisherman Ewan", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [692, 318], "levels": [27, 29], "rewards": {"balls": 2}},
+        {"name": "Swimmer Kieran", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [223, 690, 320], "levels": [27, 27, 27], "rewards": {"balls": 2}},
+        {"name": "Swimmer Romy", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [79], "levels": [30], "rewards": {"balls": 2}},
+        {"name": "Swimmer Isla", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [222, 171], "levels": [28, 28], "rewards": {"balls": 2}}
       ],
       "route_menu": [{"text": "AN OLD MAN", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_ampharosite", "event": {"lines": ["Old man: My Ampharos would want you to have this.", "You found the AMPHAROSITE!"], "gift_item": {"AMPHAROSITE": 1}, "flag": "got_ampharosite"}}, 
         {
@@ -1173,8 +1035,7 @@
         { "text": "Shop", "action": "SHOP" },
         { "text": "Challenge Gym", "action": "GYM" }
       ],
-      "next_area": "KALOS_ROUTE_13",
-        "on_enter_event": {"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [359, 654], "team_choice": {"650": [359, 654], "653": [359, 657], "656": [359, 651]}, "levels": [31, 31], "is_boss_battle": true, "rewards": {"balls": 8}, "by_character": {"calem": {"team": [678, 359, 654], "team_choice": {"650": [678, 359, 654], "653": [678, 359, 657], "656": [678, 359, 651]}, "levels": [31, 31, 33]}}, "dialogue": {"intro": ["{rival_name}: Coumarine's Gym is next for both of us. Warm-up battle?"], "player_won": ["{rival_name}: You're getting stronger every time."], "player_lost": ["{rival_name}: Keep at it, {player_name}."]}}, "condition": ["has_rumble_badge", "not:has_plant_badge"], "flag_check": "defeated_rival_coumarine"}
+      "next_area": "KALOS_ROUTE_13"
     },
     "LAVERRE_CITY": {
       "area_type": "town",
@@ -1924,15 +1785,18 @@
       "battle_type": "field",
       "can_fish": true,
       "wild_pool_percentages": "KALOS_ROUTE_12_PERCENTAGES",
+      "wild_tables": {"ALL": {"grass": [[79, 0, 10, 23, 23], [79, 0, 10, 24, 24], [79, 0, 10, 25, 25], [441, 0, 10, 23, 23], [441, 0, 10, 24, 24], [441, 0, 10, 25, 25], [241, 0, 10, 25, 25], [128, 0, 10, 25, 25], [102, 0, 10, 24, 24], [127, 0, 2.5, 25, 25], [214, 0, 2.5, 25, 25], [417, 0, 4, 23, 23], [417, 0, 1, 24, 24]], "yellow": [[128, 0, 10, 25, 25], [128, 0, 10, 26, 26], [128, 0, 10, 27, 27], [241, 0, 10, 25, 25], [241, 0, 10, 26, 26], [241, 0, 10, 27, 27], [441, 0, 10, 27, 27], [79, 0, 10, 27, 27], [102, 0, 10, 26, 26], [127, 0, 2.5, 27, 27], [214, 0, 2.5, 27, 27], [417, 0, 4, 25, 25], [417, 0, 1, 26, 26]], "surf": [[72, 0, 50, 25, 25], [72, 0, 30, 26, 26], [458, 0, 15, 27, 27], [72, 0, 4, 27, 27], [131, 0, 1, 27, 27]], "rock_smash": [[557, 0, 50, 23, 23], [688, 0, 30, 23, 23], [557, 0, 15, 24, 24], [688, 0, 4, 25, 25], [557, 0, 1, 25, 25]]}},
+      "horde_pool_percentages": "KALOS_ROUTE_12_HORDES",
+      "horde_rate": 0.1,
+      "horde_levels": [13, 14],
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Fisherman Anton",
-          "class": "FISHERMAN",
-          "sprite": "fisherman.png",
-          "team": [692, 690],
-          "rewards": { "balls": 2 }
-        }
+        {"name": "Backpacker Joren", "class": "BACKPACKER", "sprite": "hiker.png", "team": [264], "levels": [28], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Foster", "class": "BREEDER", "sprite": "pt_breeder_m.png", "team": [335, 128], "levels": [27, 29], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Amala", "class": "BREEDER", "sprite": "pt_breeder_f.png", "team": [336, 241], "levels": [27, 29], "rewards": {"balls": 2}},
+        {"name": "Fisherman Murray", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [129, 129, 129, 129, 129, 129], "levels": [24, 24, 24, 24, 24, 24], "rewards": {"balls": 2}},
+        {"name": "Swimmer Alessandro", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [211, 688], "levels": [29, 27], "rewards": {"balls": 2}},
+        {"name": "Youngster Aidan", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [193, 544, 414], "levels": [27, 27, 27], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1951,6 +1815,7 @@
       "region": "KALOS",
       "battle_type": "field",
       "wild_pool_percentages": "KALOS_ROUTE_13_PERCENTAGES",
+      "wild_tables": {"ALL": {"rough": [[51, 0, 10, 26, 26], [51, 0, 10, 27, 27], [51, 0, 10, 27, 27], [51, 0, 10, 28, 28], [328, 0, 10, 26, 26], [328, 0, 10, 27, 27], [328, 0, 10, 27, 27], [328, 0, 10, 28, 28], [443, 0, 10, 26, 26], [443, 0, 5, 27, 27], [443, 0, 4, 27, 27], [443, 0, 1, 28, 28]], "rock_smash": [[75, 0, 50, 26, 26], [218, 0, 30, 26, 26], [75, 0, 15, 27, 27], [218, 0, 4, 28, 28], [75, 0, 1, 28, 28]], "grass": [[51, 0, 10, 26, 26], [51, 0, 10, 27, 27], [51, 0, 10, 27, 27], [51, 0, 10, 28, 28], [328, 0, 10, 26, 26], [328, 0, 10, 27, 27], [328, 0, 10, 27, 27], [328, 0, 10, 28, 28], [443, 0, 10, 26, 26], [443, 0, 5, 27, 27], [443, 0, 4, 27, 27], [443, 0, 1, 28, 28]]}},
       "min_rounds": 2,
       "trainer_pool": [
         {
@@ -2188,8 +2053,8 @@
     {"id": "kalos_m8", "type": "MAIN", "title": "Tower of Mastery", "description": "Take Route 10 past Geosenge Town's standing stones, then Route 11 and Reflection Cave to Shalour City. {rival_name} is waiting at the Tower of Mastery.", "condition": {"required_region": "KALOS", "region_badges_min": 2, "region_badges_less": 3, "flag_not": "xy_tower_rival_battled"}, "completed_flag": "xy_tower_rival_battled", "target": "SHALOUR_CITY"},
     {"id": "kalos_m9", "type": "MAIN", "title": "Rumble Badge", "description": "Korrina, heir to Mega Evolution, leads the Shalour City Gym. Win, and the Mega Ring is yours!", "condition": {"required_region": "KALOS", "region_badges_min": 2, "region_badges_less": 3, "flag": "xy_tower_rival_battled"}, "completed_badge": "RUMBLE", "target": "SHALOUR_CITY", "reward": "Rumble Badge + Power-Up Punch"},
     {"id": "kalos_m9a", "type": "MAIN", "title": "The Mega Ring", "description": "Korrina waits at the top of Shalour's Tower of Mastery. She has the Mega Ring for you - and a battle, Mega Evolution against Mega Evolution.", "condition": {"required_region": "KALOS", "region_badges_min": 3, "flag_not": "xy_korrina_mega_battled"}, "completed_flag": "xy_korrina_mega_battled", "target": "SHALOUR_CITY", "reward": "Mega Ring + Lucario"},
-    {"id": "kalos_m10", "type": "MAIN", "title": "Plant Badge", "description": "Surf along Route 12 to Coumarine City. Ramos, an old gardener, leads the Grass-type Gym.", "condition": {"required_region": "KALOS", "region_badges_min": 3, "region_badges_less": 4}, "completed_badge": "PLANT", "target": "COUMARINE_CITY", "reward": "Plant Badge + Fly"},
-    {"id": "kalos_m11", "type": "MAIN", "title": "Lumiose Blackout", "description": "Lumiose City has lost all its power, and Clemont's Gym is shut. Team Flare has taken over the Power Plant on Route 13!", "condition": {"required_region": "KALOS", "region_badges_min": 4, "region_badges_less": 5, "flag_not": "kalos_power_plant_cleared"}, "completed_flag": "kalos_power_plant_cleared", "target": "KALOS_POWER_PLANT"},
+    {"id": "kalos_m10", "type": "MAIN", "title": "Plant Badge", "description": "Surf along Route 12 to Coumarine City. Ramos, an old gardener, leads the Grass-type Gym.", "condition": {"required_region": "KALOS", "region_badges_min": 3, "region_badges_less": 4}, "completed_badge": "PLANT", "target": "COUMARINE_CITY", "reward": "Plant Badge + Grass Knot"},
+    {"id": "kalos_m11", "type": "MAIN", "title": "Lumiose Blackout", "description": "Lumiose City has lost all its power, and Clemont's Gym is shut. Team Flare has taken over the Power Plant on Route 13! Its door needs a Power Plant Pass - someone dropped one by a boulder in the southwest.", "condition": {"required_region": "KALOS", "region_badges_min": 4, "region_badges_less": 5, "flag_not": "kalos_power_plant_cleared"}, "completed_flag": "kalos_power_plant_cleared", "target": "KALOS_POWER_PLANT"},
     {"id": "kalos_m12", "type": "MAIN", "title": "Voltage Badge", "description": "The lights are back on in Lumiose! Clemont, an inventor, leads the Electric-type Gym in Prism Tower.", "condition": {"required_region": "KALOS", "region_badges_min": 4, "region_badges_less": 5, "flag": "kalos_power_plant_cleared"}, "completed_badge": "VOLTAGE", "target": "LUMIOSE_CITY", "reward": "Voltage Badge"},
     {"id": "kalos_m13", "type": "MAIN", "title": "Fairy Badge", "description": "Take Route 14's spooky swamp to Laverre City. Valerie, a fashion designer, leads the Fairy-type Gym.", "condition": {"required_region": "KALOS", "region_badges_min": 5, "region_badges_less": 6}, "completed_badge": "FAIRY", "target": "LAVERRE_CITY", "reward": "Fairy Badge + Waterfall"},
     {"id": "kalos_m14", "type": "MAIN", "title": "Poké Ball Factory", "description": "Team Flare has broken into Laverre City's Poké Ball Factory! Drive them out before you take Route 15.", "condition": {"required_region": "KALOS", "region_badges_min": 6, "flag_not": "pokeball_factory_cleared"}, "completed_flag": "pokeball_factory_cleared", "target": "POKEBALL_FACTORY"},
@@ -2229,8 +2094,9 @@
   "KALOS_ROUTE_10_HORDES": {"299+299+299+299+299": 60, "193+193+193+193+193": 35, "228+228+228+228+228": 2, "309+309+309+309+309": 2},
   "KALOS_ROUTE_11_PERCENTAGES": {"297": 20, "397": 20, "539": 10, "538": 10, "434": 10, "433": 10, "33": 10, "30": 5, "702": 5},
   "KALOS_ROUTE_11_HORDES": {"32+32+32+32+29": 30, "434+434+434+434+434": 35, "396+396+396+396+396": 5, "32+29+32+32+32": 30},
-  "KALOS_ROUTE_12_PERCENTAGES": { "692": 4, "693": 4, "690": 4, "691": 3, "72": 12, "458": 2, "79": 6, "102": 3, "127": 1, "128": 6, "131": 14, "179": 5, "214": 1, "241": 6, "278": 8, "417": 1, "441": 6, "557": 9, "688": 5 },
-  "KALOS_ROUTE_13_PERCENTAGES": { "695": 8, "700": 6, "682": 6, "683": 5, "51": 19, "75": 16, "218": 7, "328": 19, "443": 9, "50": 5 },
+  "KALOS_ROUTE_12_PERCENTAGES": {"72": 21, "557": 16, "79": 10, "441": 10, "241": 10, "128": 10, "688": 8, "102": 5, "458": 4, "417": 2, "127": 1, "214": 1, "131": 1},
+  "KALOS_ROUTE_12_HORDES": {"278+278+278+278+278": 60, "179+179+179+179+179": 35, "128+241+128+128+128": 2, "128+128+128+241+128": 2},
+  "KALOS_ROUTE_13_PERCENTAGES": {"51": 27, "328": 27, "75": 22, "443": 13, "218": 11},
   "KALOS_ROUTE_14_PERCENTAGES": { "708": 6, "709": 5, "710": 5, "711": 4, "23": 1, "69": 12, "70": 4, "93": 2, "195": 18, "451": 11, "455": 4, "588": 4, "616": 4, "618": 11, "704": 9 },
   "KALOS_ROUTE_15_PERCENTAGES": { "686": 6, "687": 5, "684": 5, "685": 4, "198": 8, "262": 6, "271": 9, "419": 6, "451": 5, "505": 5, "510": 5, "590": 11, "624": 5, "707": 5, "509": 5, "261": 5, "504": 5 },
   "KALOS_ROUTE_16_PERCENTAGES": { "710": 6, "711": 5, "714": 5, "715": 3, "707": 5, "70": 5, "198": 14, "271": 16, "419": 13, "451": 5, "590": 18, "708": 5 },

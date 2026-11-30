@@ -130,6 +130,18 @@ EVENTS = {
     "xy_mega_ring": {"lines": ["{player_name} received the Mega Ring!", "{player_name} received Lucario, holding the Lucarionite!"],
                      "gift_item": {"MEGA_RING": 1}, "gift_pokemon": 448, "gift_level": 32, "gift_held": "LUCARIONITE",
                      "flag": "xy_mega_ring_got"},
+    # (batch 6, 11-30: Route 12 to the Power Plant; X's trainers 184-186 / 578-580 at Coumarine)
+    "xy_surf": {"lines": ["{player_name} received HM03 (Surf)!"], "gift_item": {"HM_SURF": 1}, "flag": "xy_surf_got"},
+    "xy_fly": {"lines": ["{player_name} received HM02 (Fly)!"], "gift_item": {"HM_FLY": 1}, "flag": "xy_fly_got"},
+    "xy_mountain_dex": {"lines": ["The Mountain Kalos Pokedex was added to {player_name}'s Pokedex!"], "flag": "xy_mountain_dex_got"},
+    "xy_coumarine_rival": {"flag": "xy_coumarine_rival_battled", "battle": {
+        "name": "{rival_name}", "class": "RIVAL", "sprite": "{rival_character}", "team": [678, 359, 654], "levels": [31, 31, 33],
+        "team_choice": {"650": [678, 359, 654], "653": [678, 359, 657], "656": [678, 359, 651]},
+        "movesets": {"678": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "359": ["SLASH", "BITE", "QUICK-ATTACK"],
+                     "654": ["PSYBEAM", "FIRE-SPIN"], "657": ["WATER-PULSE", "QUICK-ATTACK"], "651": ["NEEDLE-ARM", "BITE"]},
+        "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["{rival_name}: We set off from Vaniville at the same time... What's so different about us? Good luck with Ramos."],
+                     "player_lost": ["{rival_name}: So that's Mega Evolution's power. I'll keep studying!"]}}},
     "xy_route2_balls": {"lines": ["{player_name} received 10 Poke Balls!"], "gift_item": {"balls": 10}, "flag": "xy_route2_balls"},
     # ---------------- Unova (Black 2 / White 2's opening in Aspertia, Jordan 11-19; the scenes: dev/builders/town_maps/unova.py)
     "b2_bianca_starter": {"starter": "UNOVA"},
