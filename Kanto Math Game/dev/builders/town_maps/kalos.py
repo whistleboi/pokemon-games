@@ -5085,7 +5085,7 @@ _add_person(HOTEL_Z, *_near_open(HOTEL_Z, 10, 8), _mz_battle(
                  "{mz}: Wow. Okay - Vinnie at Quasartico wants us. Let's go!",
                  lambda s: [ZA_MID[ZA_OTHERS[s][0]], ZA_MID[ZA_OTHERS[s][1]], 310], [25, 25, 26], mega=310))
 _add_person(LUMIOSE_SOUTH["rooms"]["lab_3f"], *_near_open(LUMIOSE_SOUTH["rooms"]["lab_3f"], 6, 6), {
-    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable.png", "condition": ["za_mm03b", "not:za_mm03"],
+    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable_za.png", "condition": ["za_mm03b", "not:za_mm03"],
     "event": {"lines": ["Mable: So you're AZ's new Trainer. I direct this Lab now - Pokedex research, the Wild Zones, all of it.",
                         "Mable: Help me with the research, and I'll help you. Fill your Pokedex; come and show me."],
               "flag": "za_mm03"}})
@@ -5101,7 +5101,7 @@ _add_person(LUMIOSE_SOUTH, *_near_open(LUMIOSE_SOUTH, _TAXI[0] + 5, _TAXI[1] + 2
 # ---------------------------------------------- Main Mission 5: The City in the Shadow of the Prism Tower (MM05)
 _BUR = _door_spot(LUMIOSE_PLAZAS, 67, 127)
 _add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _BUR[0] + 4, _BUR[1] + 2), _za_fight(
-    "Josee", "kx_battle_girl.png", ["Josee: The Fist of Justice says: free the Pokemon from the Wild Zones! Are you with Quasartico?!"],
+    "Josee", "kx_josee.png", ["Josee: The Fist of Justice says: free the Pokemon from the Wild Zones! Are you with Quasartico?!"],
     "za_josee", _za_battle("Josee", "BATTLE_GIRL", "b2_battle_girl.png", [66, 307], [10, 11], "Josee: Ivor will hear of this!"),
     ["za_mm04"], done=["Josee: Our leader Ivor will set this city straight."]))
 _add_person(BUREAU, *_near_open(BUREAU, 6, 6), _za_fight(
@@ -5285,7 +5285,7 @@ _ROGUES_15 = [ZA_ROGUE[k] for k in ("beedrill", "hawlucha", "banette")]
 
 # ---------------------------------------------------------- MM19: Reaching Rank D (Ivor, Gwynn, the sewers)
 _add_person(DOJO, 6, 6, _za_fight(
-    "Josee ", "kx_battle_girl.png", ["Josee: Welcome to the Justice Dojo! Our leader Ivor's out... looking for his sister again."], "za_mm19_josee",
+    "Josee ", "kx_josee.png", ["Josee: Welcome to the Justice Dojo! Our leader Ivor's out... looking for his sister again."], "za_mm19_josee",
     _za_battle("Josee", "BATTLE_GIRL", "b2_battle_girl.png", [67, 308], [43, 43], "Josee: Gwynn handles Ivor's schedule - and she's vanished."),
     _ROGUES_15, done=["Josee: Emma at the Looker Bureau finds people. Ask her."]))
 _add_person(BUREAU, *_near_open(BUREAU, 8, 6), _say("Emma ", "Emma: Gwynn? City Hall saw her at the fountain; the cafe saw her with Canari. Ask Canari.",
@@ -5534,7 +5534,7 @@ _add_person(BUREAU, *_near_open(BUREAU, 8, 6), _za_fight(
     ["za_mm35a"], done=["Emma: Ask Mable. She was Team Flare too, once."]))
 _LAB3 = LUMIOSE_SOUTH["rooms"]["lab_3f"]
 _add_person(_LAB3, *_near_open(_LAB3, 10, 8), {
-    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable.png", "condition": ["za_mm35_emma", "not:za_mm35_mable"],
+    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable_za.png", "condition": ["za_mm35_emma", "not:za_mm35_mable"],
     "event": {"lines": ["Mable: ...Yes, I was Team Flare. A plea deal kept me out of prison, and now the mayor keeps me on a short leash.",
                         "Mable: Grisham? Try the Nouveau Cafe food truck on Vert Street, near Hotel Z. The owner. The waitress is Griselle."],
               "flag": "za_mm35_mable"}})
@@ -5696,6 +5696,115 @@ LUMIOSE_PLAZAS.setdefault("scenes", []).append({
              "(Your partner says yes - and there'll be less time for battles now.)",
              "(Your partner: \"Take Floette with you. It wants to see the world.\")"],
     "event": {"gift_pokemon": 670, "gift_level": ZL(72), "gift_item": {"FLOETTITE": 1}}})
+
+
+# ======================================================================== batch 14d: Legends Z-A after the credits (11-30)
+# Main Missions 40-42 (Serebii's Z-A main mission pages, read 11-30; Bulbapedia's Parts 27+ refuse fetches), our own words:
+# "The One That Gives" (Mable, three Anomalous Alphas, Xerneas), "The One That Takes" (Grisham, Vinnie's simulator of the
+# Rogue Mega Victreebel / Hawlucha / Tyranitar, Yveltal on Galerie de la Lune's roof in Rouge) and "To Keep the World in
+# Balance" (L's six, then Zygarde at Prism Tower). Starts at za_mm39 (MM38-39: the Infinite Royale, Taunie / Urbain and
+# Floette's gift). The legends are bosses you can catch, each with its own victory flag, back until caught (legend_back),
+# apart from batch 13's (Lumiose's Wild Zones aren't built: the Alphas and Xerneas stand in the streets by Mable's markers).
+ZA_14D = "za_mm39"
+ZA_LEGEND = {"xerneas": "za_xerneas", "yveltal": "za_yveltal", "zygarde": "za_zygarde"}
+
+
+def _za_legend(pid, name, zlv, key, cond, lines=()):
+    """A legend on a walked Lumiose map: a wild boss battle you can catch it in (kalos_story's "legend" event - towns have
+    no BOSS button), its own victory flag, back the next day until caught."""
+    flag = ZA_LEGEND[key]
+    return {"text": name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % pid,
+            "condition": list(cond) + [{"any": ["not:" + flag, "legend_back:" + flag]}],
+            "event": {"world": "kalos_story", "lines": list(lines),
+                      "legend": {"id": pid, "name": name, "level": ZL(zlv), "victory_flag": flag}}}
+
+
+def _za_after(m, flag, key, lines):
+    """A few words once a battle's (or a catch's) flag is set: a whole-map scene."""
+    m.setdefault("scenes", []).append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": [flag, "not:" + key], "flag": key,
+                                       "cast": [], "call": list(lines)})
+
+
+# ------------------------------------------------------------------------------ L at Hotel Z (after the Infinite Royale's first round)
+HOTEL_Z["scenes"].append({"trigger": "enter", "condition": [ZA_14D, "not:za_mm40a"], "flag": "za_mm40a", "cast": [],
+                          "call": ["(A call brings you back to Hotel Z. L is waiting in the lobby.)",
+                                   "L: More of my memory has come back. Team Flare once experimented on two legendary Pokemon.",
+                                   "L: The Wild Zones are giving strange readings. I believe those two are behind them.",
+                                   "L: The one that gives, and the one that takes. Mable knows the first. Grisham, the second."]})
+
+# --------------------------------------------------------------------------- Main Mission 40: The One That Gives (MM40)
+_add_person(_LAB3, *_near_open(_LAB3, 14, 6), {
+    "text": "Mable", "action": "EVENT", "_look": "sheet:kx_mable_za.png", "condition": ["za_mm40a", "not:za_mm40_mable"],
+    "event": {"lines": ["Mable: The one that gives... Xerneas. Team Flare kept it for years, and I helped. I'd like to set that right.",
+                        "Mable: Three Alpha Pokemon are acting oddly near my Wild Zone markers: a Steelix, a Gallade and a Pangoro. Calm them for me."],
+              "flag": "za_mm40_mable"}})
+ZA_ALPHA = [(LUMIOSE_SOUTH, (120, 40), 208, "Steelix"), (LUMIOSE_NORTH, (150, 90), 475, "Gallade"),
+            (LUMIOSE_SOUTH_W, (30, 40), 675, "Pangoro")]
+for _m, _at, _pid, _nm in ZA_ALPHA:
+    _add_person(_m, *_street(_m, *_at), dict(_za_fight(
+        "Alpha " + _nm, "kx_clerk.png", ["(An Alpha %s, huge and restless, glowing with a strange light. Calm it down.)" % _nm],
+        "za_alpha_" + _nm.lower(),
+        _za_battle("Alpha " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [75], "(The %s settles, and the strange light fades.)" % _nm,
+                   is_boss_battle=True), ["za_mm40_mable"]), _look="mon:%d" % _pid, color="RED"))
+_add_person(_LAB3, *_near_open(_LAB3, 16, 8), {
+    "text": "Mable ", "action": "EVENT", "_look": "sheet:kx_mable.png",
+    "condition": ["za_alpha_steelix", "za_alpha_gallade", "za_alpha_pangoro", "not:za_mm40_report"],
+    "event": {"lines": ["Mable: Calm, all three. And the readings point to one place now: Xerneas, out on North Boulevard's east side.",
+                        "Mable: Catch it. Keep it safe this time."], "flag": "za_mm40_report"}})
+_add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, 70, 40), _za_legend(716, "Xerneas", 75, "xerneas", ["za_mm40_report"], ["(Xerneas stands in the grass, glowing in every colour. It lowers its horns.)"]))
+_za_after(LUMIOSE_NORTH_E, ZA_LEGEND["xerneas"], "za_mm40",
+            ["(Mable runs up, out of breath.) Mable: You did it. Thank you - truly."])
+
+# --------------------------------------------------------------------------- Main Mission 41: The One That Takes (MM41)
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _NOUV[0] - 2, _NOUV[1] + 2), _say(
+    "Grisham ", "Grisham: The one that takes - Yveltal. Team Flare studied it too. Vinnie's been tracking something big in the sky. Ask him.",
+    _look="sheet:kx_grisham.png", condition=["za_mm40a", "not:za_mm41"]))
+_add_person(_Q2, *_near_open(_Q2, 6, 10), {
+    "text": "Vinnie ", "action": "EVENT", "_look": "sheet:kx_vinnie.png", "condition": ["za_mm40a", "not:za_mm41_vinnie"],
+    "event": {"lines": ["Vinnie: Something's flying toward Lumiose. I'd bet it's Yveltal.",
+                        "Vinnie: Prepare first. We rebuilt an old Team Flare battle simulator - three Rogue Megas, stronger than before."],
+              "flag": "za_mm41_vinnie"}})
+for _n, (_pid, _nm) in enumerate(((71, "Victreebel"), (701, "Hawlucha"), (248, "Tyranitar")), 1):
+    _add_person(_Q2, *_near_open(_Q2, 4 + 4 * _n, 4), dict(_za_fight(
+        "Simulator %d" % _n, "kx_clerk.png", ["(The simulator hums. A Rogue Mega %s takes shape in the light.)" % _nm], "za_sim_%d" % _n,
+        _za_battle("Rogue Mega " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [75], "(The simulation ends.)", mega=_pid, is_boss_battle=True),
+        ["za_mm41_vinnie"] + (["za_sim_%d" % (_n - 1)] if _n > 1 else [])), _look="mon:%d" % _pid))
+_Q2.setdefault("scenes", []).append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": ["za_sim_3", "not:za_mm41_call"], "flag": "za_mm41_call",
+                                     "cast": [], "call": ["Vinnie: It's crossed into the city - heading for the roof of the Galerie de la Lune, in Rouge. Go!"]})
+_GAL = (_BUR[0] + 10, _BUR[1] - 6)
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_GAL), _za_legend(717, "Yveltal", 75, "yveltal", ["za_mm41_call"], ["(Yveltal sweeps down onto the Galerie de la Lune's roof and spreads its wings.)"]))
+_za_after(LUMIOSE_PLAZAS, ZA_LEGEND["yveltal"], "za_mm41",
+            ["(Grisham and Griselle climb up to the roof.)", "Grisham: Well done. I think we've earned a coffee break."])
+
+# -------------------------------------------------------------- Main Mission 42: To Keep the World in Balance (MM42)
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 20, 6), _za_fight(
+    "L", "kx_l_za.png", ["L: Xerneas and Yveltal. Both are needed, and both are dangerous in excess.",
+                             "L: I tried to give too much, and then to take too much. Zygarde helped me find the balance.",
+                             "L: Show me the balance you have found."], "za_mm42_l",
+    _za_battle("L", "PKMN_TRAINER", "lysandre.png", [668, 671, 302, 715, 569, 130], [78, 78, 78, 79, 79, 80], mega=130,
+               won="L: Five years ago I would never have fired the weapon, had I understood the five children who stood against me."),
+    [ZA_LEGEND["xerneas"], ZA_LEGEND["yveltal"]], done=["L: Zygarde is waiting at Prism Tower."]))
+_ROOF = CENTRICO["rooms"]["roof"]
+_ROOF.setdefault("scenes", []).append({"trigger": "enter", "condition": ["za_mm42_l", "not:za_mm42_rise"], "flag": "za_mm42_rise", "cast": [],
+                                       "call": ["(Zygarde waits at the top of Prism Tower as a small 10% Forme.)",
+                                                "(It draws in its Cells - 50% Forme - and then all of them: its Complete Forme.)"]})
+_add_person(_ROOF, *_near_open(_ROOF, 40, 30), _za_legend(718, "Zygarde", 84, "zygarde", ["za_mm42_rise"], ["(Zygarde in its Complete Forme turns to face you.)"]))
+_za_after(_ROOF, ZA_LEGEND["zygarde"], "za_mm42",
+            ["L: Together you're stronger than anything I ever built. That gives me hope for this city.",
+             "L: I'll travel, and look for ways to make the world better. It may take me three thousand years.",
+             "L: Goodbye."])
+
+
+# (11-30, found by batch 14d: a walked town has no BOSS button, so a BOSS person there never starts a battle - batch 10's
+#  legend and batch 13's other-version legend in Team Flare's chamber are kalos_story's "legend" event instead: the same
+#  catchable wild boss battle, victory flag and back-until-caught.)
+for _p in HQ["rooms"]["chamber"]["people"]:
+    for _o in (_p if isinstance(_p, list) else [_p]):
+        if isinstance(_o, dict) and _o.get("action") == "BOSS":
+            _b = _o.pop("boss")
+            _o["action"] = "EVENT"
+            _o["event"] = {"world": "kalos_story", "lines": ["(%s stirs, and its eyes open.)" % _b["name"]],
+                           "legend": {"id": _b["id"], "name": _b["name"], "level": _b["level"], "victory_flag": _b["victory_flag"]}}
 
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)

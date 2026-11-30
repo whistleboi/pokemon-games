@@ -118,11 +118,16 @@ for n in range(2, 8):
     flags["xy_hq_admin_%d" % n] = True
 flags.update({"xy_hq_pair_1": True, "xy_hq_pair_2": True, "xy_hq_pair_3": True, "xy_hq_unlocked": True, "xy_hq_lure": True})
 st = town("GEOSENGE_FLARE_HQ", (5, 12), room="chamber", face=(0, -1))
-boss = [c for c in opts_of(hq["rooms"]["chamber"]) if c.get("action") == "BOSS"]
+boss = [dict(c, boss=c["event"]["legend"]) for c in opts_of(hq["rooms"]["chamber"]) if (c.get("event") or {}).get("legend")]
 check(any(c["boss"]["id"] == 716 and "world:kalos_story:version_x" in c["condition"] for c in boss)
       and any(c["boss"]["id"] == 717 and "world:kalos_story:version_y" in c["condition"] for c in boss),
       "the legend: Xerneas in X, Yveltal in Y, Lv. 50 - back until caught")
 shot("05_chamber")
+talk(st, "Xerneas")
+cur = until(("WildBattleState",), 800)
+check(type(cur).__name__ == "WildBattleState" and getattr(cur, "victory_flag", None) == "xy_legend_caught",
+      f"talking to Xerneas starts the catchable battle ({type(cur).__name__})")
+st = town("GEOSENGE_FLARE_HQ", (5, 12), room="chamber", face=(0, -1))
 from src.world import story_events
 fin = story_events.EVENTS["xy_hq_final"]
 check(fin["battle"]["mega"] == 130 and fin["battle"]["levels"][-1] == 53 and fin["flag"] == "geosenge_flare_cleared",

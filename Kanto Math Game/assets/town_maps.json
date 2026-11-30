@@ -2286557,7 +2286557,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................N..............cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccFD......................................ccccccccccccccccccccccccc",
    "<.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................cccccccccccccccccccccccccc",
    "<....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccccccc",
@@ -2286672,6 +2286672,45 @@
      ]
     },
     "_look": "sheet:kx_man_2.png"
+   },
+   {
+    "text": "Alpha Steelix",
+    "action": "EVENT",
+    "_look": "mon:208",
+    "condition": [
+     "za_mm40_mable",
+     "not:za_alpha_steelix"
+    ],
+    "event": {
+     "lines": [
+      "(An Alpha Steelix, huge and restless, glowing with a strange light. Calm it down.)"
+     ],
+     "flag": "za_alpha_steelix",
+     "battle": {
+      "name": "Alpha Steelix",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       208
+      ],
+      "levels": [
+       81
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Steelix settles, and the strange light fades.)"
+       ]
+      },
+      "is_boss_battle": true
+     },
+     "done": [
+      "..."
+     ]
+    },
+    "color": "RED"
    },
    {
     "text": "Grisham",
@@ -2287356,9 +2287395,9 @@
      "ccccccccc.....ccccccccc",
      "c...c...c.............c",
      "c..ccc..c.............c",
-     "c.....N.c..........N..c",
+     "c.....N.c.....N....N..c",
      "c.......c.N...........c",
-     "c...N...c.c...........c",
+     "c...N...c.c.....N.....c",
      "c......cccc...........c",
      "cc.....cc.c...........c",
      "c..............ccc...cc",
@@ -2287398,6 +2287437,22 @@
         "Mable: Help me with the research, and I'll help you. Fill your Pokedex; come and show me."
        ],
        "flag": "za_mm03"
+      }
+     },
+     {
+      "text": "Mable",
+      "action": "EVENT",
+      "_look": "sheet:kx_mable.png",
+      "condition": [
+       "za_mm40a",
+       "not:za_mm40_mable"
+      ],
+      "event": {
+       "lines": [
+        "Mable: The one that gives... Xerneas. Team Flare kept it for years, and I helped. I'd like to set that right.",
+        "Mable: Three Alpha Pokemon are acting oddly near my Wild Zone markers: a Steelix, a Gallade and a Pangoro. Calm them for me."
+       ],
+       "flag": "za_mm40_mable"
       }
      },
      {
@@ -2287464,7 +2287519,25 @@
        ],
        "_look": "sheet:kx_sycamore.png"
       }
-     ]
+     ],
+     {
+      "text": "Mable ",
+      "action": "EVENT",
+      "_look": "sheet:kx_mable.png",
+      "condition": [
+       "za_alpha_steelix",
+       "za_alpha_gallade",
+       "za_alpha_pangoro",
+       "not:za_mm40_report"
+      ],
+      "event": {
+       "lines": [
+        "Mable: Calm, all three. And the readings point to one place now: Xerneas, out on North Boulevard's east side.",
+        "Mable: Catch it. Keep it safe this time."
+       ],
+       "flag": "za_mm40_report"
+      }
+     }
     ],
     "scenes": [
      {
@@ -2288904,7 +2288977,7 @@
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.........c.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc...................lcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc...................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.....................lcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2289046,6 +2289119,45 @@
     "condition": [
      "not:kalos_power_plant_cleared"
     ]
+   },
+   {
+    "text": "Alpha Pangoro",
+    "action": "EVENT",
+    "_look": "mon:675",
+    "condition": [
+     "za_mm40_mable",
+     "not:za_alpha_pangoro"
+    ],
+    "event": {
+     "lines": [
+      "(An Alpha Pangoro, huge and restless, glowing with a strange light. Calm it down.)"
+     ],
+     "flag": "za_alpha_pangoro",
+     "battle": {
+      "name": "Alpha Pangoro",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       675
+      ],
+      "levels": [
+       81
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Pangoro settles, and the strange light fades.)"
+       ]
+      },
+      "is_boss_battle": true
+     },
+     "done": [
+      "..."
+     ]
+    },
+    "color": "RED"
    },
    {
     "text": "Boy on the corner",
@@ -2310016,7 +2310128,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N...........................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N.......................N............................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................................................................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................................N...................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccc............................................................cccccccccc....ccccccccccccc..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc...........................................................ccccccccccccccccccccccccccccccccc...............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...N..cc........................................................cccccccccccccccccccccccccccccccccccccccc............................>",
@@ -2310316,6 +2310428,45 @@
     }
    },
    {
+    "text": "Alpha Gallade",
+    "action": "EVENT",
+    "_look": "mon:475",
+    "condition": [
+     "za_mm40_mable",
+     "not:za_alpha_gallade"
+    ],
+    "event": {
+     "lines": [
+      "(An Alpha Gallade, huge and restless, glowing with a strange light. Calm it down.)"
+     ],
+     "flag": "za_alpha_gallade",
+     "battle": {
+      "name": "Alpha Gallade",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       475
+      ],
+      "levels": [
+       81
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Gallade settles, and the strange light fades.)"
+       ]
+      },
+      "is_boss_battle": true
+     },
+     "done": [
+      "..."
+     ]
+    },
+    "color": "RED"
+   },
+   {
     "text": "Galette stand",
     "action": "EVENT",
     "_look": "sheet:kx_waitress.png",
@@ -2310582,13 +2310733,13 @@
      "ccccccc..g..ccccccc",
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
-     "c............c.c..c",
+     "c.......N...Nc.cN.c",
      "c...........N.....c",
      "c...N.......N..N..c",
      "c........N........c",
      "c............ccc..c",
      "cN...........ccc..c",
-     "cc...........ccc..c",
+     "cc....N......ccc..c",
      "cc................c",
      "c.....Nc...c......c",
      "ccccccccvvvcccccccc",
@@ -2310613,6 +2310764,125 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Simulator 1",
+      "action": "EVENT",
+      "_look": "mon:71",
+      "condition": [
+       "za_mm41_vinnie",
+       "not:za_sim_1"
+      ],
+      "event": {
+       "lines": [
+        "(The simulator hums. A Rogue Mega Victreebel takes shape in the light.)"
+       ],
+       "flag": "za_sim_1",
+       "battle": {
+        "name": "Rogue Mega Victreebel",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         71
+        ],
+        "levels": [
+         81
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The simulation ends.)"
+         ]
+        },
+        "mega": 71,
+        "is_boss_battle": true
+       },
+       "done": [
+        "..."
+       ]
+      }
+     },
+     {
+      "text": "Simulator 2",
+      "action": "EVENT",
+      "_look": "mon:701",
+      "condition": [
+       "za_mm41_vinnie",
+       "za_sim_1",
+       "not:za_sim_2"
+      ],
+      "event": {
+       "lines": [
+        "(The simulator hums. A Rogue Mega Hawlucha takes shape in the light.)"
+       ],
+       "flag": "za_sim_2",
+       "battle": {
+        "name": "Rogue Mega Hawlucha",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         701
+        ],
+        "levels": [
+         81
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The simulation ends.)"
+         ]
+        },
+        "mega": 701,
+        "is_boss_battle": true
+       },
+       "done": [
+        "..."
+       ]
+      }
+     },
+     {
+      "text": "Simulator 3",
+      "action": "EVENT",
+      "_look": "mon:248",
+      "condition": [
+       "za_mm41_vinnie",
+       "za_sim_2",
+       "not:za_sim_3"
+      ],
+      "event": {
+       "lines": [
+        "(The simulator hums. A Rogue Mega Tyranitar takes shape in the light.)"
+       ],
+       "flag": "za_sim_3",
+       "battle": {
+        "name": "Rogue Mega Tyranitar",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         248
+        ],
+        "levels": [
+         81
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "(The simulation ends.)"
+         ]
+        },
+        "mega": 248,
+        "is_boss_battle": true
+       },
+       "done": [
+        "..."
+       ]
+      }
+     },
      {
       "text": "Teenager",
       "action": "EVENT",
@@ -2310729,6 +2310999,22 @@
       ]
      },
      {
+      "text": "Vinnie ",
+      "action": "EVENT",
+      "_look": "sheet:kx_vinnie.png",
+      "condition": [
+       "za_mm40a",
+       "not:za_mm41_vinnie"
+      ],
+      "event": {
+       "lines": [
+        "Vinnie: Something's flying toward Lumiose. I'd bet it's Yveltal.",
+        "Vinnie: Prepare first. We rebuilt an old Team Flare battle simulator - three Rogue Megas, stronger than before."
+       ],
+       "flag": "za_mm41_vinnie"
+      }
+     },
+     {
       "text": "Maid",
       "action": "EVENT",
       "event": {
@@ -2310740,6 +2311026,27 @@
       "_look": "sheet:kx_waitress.png",
       "condition": [
        "not:za_started"
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "za_sim_3",
+       "not:za_mm41_call"
+      ],
+      "flag": "za_mm41_call",
+      "cast": [],
+      "call": [
+       "Vinnie: It's crossed into the city - heading for the roof of the Galerie de la Lune, in Rouge. Go!"
       ]
      }
     ]
@@ -2311857,7 +2312164,7 @@
    "ccccccccccccccccccccccccccck.......................ccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc....................Nccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc",
@@ -2312148,6 +2312455,33 @@
      ]
     },
     "_look": "sheet:kx_furisode_3.png"
+   },
+   {
+    "text": "Xerneas",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:716",
+    "condition": [
+     "za_mm40_report",
+     {
+      "any": [
+       "not:za_xerneas",
+       "legend_back:za_xerneas"
+      ]
+     }
+    ],
+    "event": {
+     "world": "kalos_story",
+     "lines": [
+      "(Xerneas stands in the grass, glowing in every colour. It lowers its horns.)"
+     ],
+     "legend": {
+      "id": 716,
+      "name": "Xerneas",
+      "level": 81,
+      "victory_flag": "za_xerneas"
+     }
+    }
    },
    {
     "text": "Woman",
@@ -2315964,6 +2316298,25 @@
       "HAWLUCHANITE": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_xerneas",
+     "not:za_mm40"
+    ],
+    "flag": "za_mm40",
+    "cast": [],
+    "call": [
+     "(Mable runs up, out of breath.) Mable: You did it. Thank you - truly."
+    ]
    }
   ]
  },
@@ -2315981,7 +2316334,7 @@
    "ccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc..............c............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc..............c.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............N........cccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccc......................cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc.c...................cccccccccccccccccccccccccccccccccc",
@@ -2316062,7 +2316415,7 @@
    "..........................cccccccccccccccccccccccccccccccccccDc.........cc..........................ccccccccccc.....cccccccccccc.........................cc........cccccccccccccccccccccccccccccccccccccccccc...cccccccc..............ccccccccc",
    "...........................cccccccccccccccccccccccccccccccccc.........Ncccc.............q............cccccccccc.....ccccccccccc.........................cccc........ccccccccccccccccccccccccccccccccccccccccc...cccccc.............cccccccccccc",
    ".............................ccccccccccccccccc......cccccccc....N..N.cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
-   "...............................cccccccccccccc.......N..cccccN...N...cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
+   "...............................cccccccccccccc.......N..cccccN...N.N.cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
    "........................c........cccccccccc...........N.cccc......Nqccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
    "........................c..........ccccccc..............Nccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
    "...........................................................c...Ncccccccccccccc..........................ccccc.c.....c.ccccc..........................cccccccccccc....c....................cccccccccccccccc..............ccccccccccccccccccccccc",
@@ -2316160,6 +2316513,33 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Yveltal",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:717",
+    "condition": [
+     "za_mm41_call",
+     {
+      "any": [
+       "not:za_yveltal",
+       "legend_back:za_yveltal"
+      ]
+     }
+    ],
+    "event": {
+     "world": "kalos_story",
+     "lines": [
+      "(Yveltal sweeps down onto the Galerie de la Lune's roof and spreads its wings.)"
+     ],
+     "legend": {
+      "id": 717,
+      "name": "Yveltal",
+      "level": 81,
+      "victory_flag": "za_yveltal"
+     }
+    }
+   },
    {
     "text": "Gwynn ",
     "action": "EVENT",
@@ -2316802,6 +2317182,20 @@
       "Brigitte: Run along to your hotel. The night's not over!"
      ]
     }
+   },
+   {
+    "text": "Grisham ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grisham: The one that takes - Yveltal. Team Flare studied it too. Vinnie's been tracking something big in the sky. Ask him."
+     ]
+    },
+    "_look": "sheet:kx_grisham.png",
+    "condition": [
+     "za_mm40a",
+     "not:za_mm41"
+    ]
    },
    {
     "text": "SBC member ",
@@ -2320211,7 +2320605,7 @@
      "c...c...ccccccccccccccccccc",
      "c.......ccccccccccccccccccc",
      "c........................cc",
-     "c............N............c",
+     "c............N......N.....c",
      "c.........................c",
      "c.........N...............c",
      "c...N...........N.........c",
@@ -2320251,6 +2320645,57 @@
        ]
       },
       "_look": "sheet:kx_az_za.png"
+     },
+     {
+      "text": "L",
+      "action": "EVENT",
+      "_look": "sheet:kx_l_za.png",
+      "condition": [
+       "za_xerneas",
+       "za_yveltal",
+       "not:za_mm42_l"
+      ],
+      "event": {
+       "lines": [
+        "L: Xerneas and Yveltal. Both are needed, and both are dangerous in excess.",
+        "L: I tried to give too much, and then to take too much. Zygarde helped me find the balance.",
+        "L: Show me the balance you have found."
+       ],
+       "flag": "za_mm42_l",
+       "battle": {
+        "name": "L",
+        "class": "PKMN_TRAINER",
+        "sprite": "lysandre.png",
+        "team": [
+         668,
+         671,
+         302,
+         715,
+         569,
+         130
+        ],
+        "levels": [
+         82,
+         82,
+         82,
+         82,
+         82,
+         83
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "L: Five years ago I would never have fired the weapon, had I understood the five children who stood against me."
+         ]
+        },
+        "mega": 130
+       },
+       "done": [
+        "L: Zygarde is waiting at Prism Tower."
+       ]
+      }
      },
      [
       {
@@ -2321073,6 +2321518,21 @@
        "Naveen: And I'm redoing the uniforms. Obviously.",
        "(Your phone buzzes: Jett and Vinnie want you at Prism Tower - about your wish.)"
       ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm39",
+       "not:za_mm40a"
+      ],
+      "flag": "za_mm40a",
+      "cast": [],
+      "call": [
+       "(A call brings you back to Hotel Z. L is waiting in the lobby.)",
+       "L: More of my memory has come back. Team Flare once experimented on two legendary Pokemon.",
+       "L: The Wild Zones are giving strange readings. I believe those two are behind them.",
+       "L: The one that gives, and the one that takes. Mable knows the first. Grisham, the second."
+      ]
      }
     ]
    },
@@ -2321685,6 +2322145,26 @@
       "FLOETTITE": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_yveltal",
+     "not:za_mm41"
+    ],
+    "flag": "za_mm41",
+    "cast": [],
+    "call": [
+     "(Grisham and Griselle climb up to the roof.)",
+     "Grisham: Well done. I think we've earned a coffee break."
+    ]
    }
   ]
  },
@@ -2324459,7 +2324939,7 @@
      "ccccccccc.....................ccccccccccccccc\"cc\"ccccccccccccccccccccccccccccccc",
      "ccccccccc.......c.....c.......cccccccccc\"cccc\"ccc\"cccccccccccccccccccccccccccccc",
      "ccccccccc.....................cccccccccccccc\"\"cccc\"ccccccccccccccccccccccccccccc",
-     "ccccccccc.........chc.........ccccccccccccc\"c\"ccccc\"ccccccccccccccccccccc\"cccccc",
+     "ccccccccc.........chc........Nccccccccccccc\"c\"ccccc\"ccccccccccccccccccccc\"cccccc",
      "cccccccccc.........c.........ccccccccccccc\"cc\"cc\"ccc\"ccccccccccccccccccccccccccc",
      "ccccccccccc.....c.....c.....ccccccccccccc\"\"cc\"ccc\"ccc\"cccccccccccccccccccccccccc",
      "cccccccccccc...............ccccccccccccc\"\"ccc\"cccc\"ccc\"ccccccccccccccccccccccccc",
@@ -2324582,7 +2325062,34 @@
        ],
        "_look": "sheet:kx_bonnie.png"
       }
-     ]
+     ],
+     {
+      "text": "Zygarde",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:718",
+      "condition": [
+       "za_mm42_rise",
+       {
+        "any": [
+         "not:za_zygarde",
+         "legend_back:za_zygarde"
+        ]
+       }
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(Zygarde in its Complete Forme turns to face you.)"
+       ],
+       "legend": {
+        "id": 718,
+        "name": "Zygarde",
+        "level": 84,
+        "victory_flag": "za_zygarde"
+       }
+      }
+     }
     ],
     "scenes": [
      {
@@ -2324606,6 +2325113,40 @@
        "Clemont: Bonnie, how many times... It's not our own strength that matters. None of us would be here without our Pokemon.",
        "Bonnie: I know, I know! Anyway, have an awesome battle, you two!",
        "Clemont: She's right about that, at least. Let's both do our best!"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "za_mm42_l",
+       "not:za_mm42_rise"
+      ],
+      "flag": "za_mm42_rise",
+      "cast": [],
+      "call": [
+       "(Zygarde waits at the top of Prism Tower as a small 10% Forme.)",
+       "(It draws in its Cells - 50% Forme - and then all of them: its Complete Forme.)"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "za_zygarde",
+       "not:za_mm42"
+      ],
+      "flag": "za_mm42",
+      "cast": [],
+      "call": [
+       "L: Together you're stronger than anything I ever built. That gives me hope for this city.",
+       "L: I'll travel, and look for ways to make the world better. It may take me three thousand years.",
+       "L: Goodbye."
       ]
      }
     ]
@@ -2340140,7 +2340681,7 @@
      [
       {
        "text": "Xerneas",
-       "action": "BOSS",
+       "action": "EVENT",
        "color": "RED",
        "_look": "mon:716",
        "condition": [
@@ -2340158,16 +2340699,22 @@
          ]
         }
        ],
-       "boss": {
-        "id": 716,
-        "name": "Xerneas",
-        "level": 50,
-        "victory_flag": "xy_legend_caught"
+       "event": {
+        "world": "kalos_story",
+        "lines": [
+         "(Xerneas stirs, and its eyes open.)"
+        ],
+        "legend": {
+         "id": 716,
+         "name": "Xerneas",
+         "level": 50,
+         "victory_flag": "xy_legend_caught"
+        }
        }
       },
       {
        "text": "Yveltal",
-       "action": "BOSS",
+       "action": "EVENT",
        "color": "RED",
        "_look": "mon:717",
        "condition": [
@@ -2340185,16 +2340732,22 @@
          ]
         }
        ],
-       "boss": {
-        "id": 717,
-        "name": "Yveltal",
-        "level": 50,
-        "victory_flag": "xy_legend_caught"
+       "event": {
+        "world": "kalos_story",
+        "lines": [
+         "(Yveltal stirs, and its eyes open.)"
+        ],
+        "legend": {
+         "id": 717,
+         "name": "Yveltal",
+         "level": 50,
+         "victory_flag": "xy_legend_caught"
+        }
        }
       },
       {
        "text": "Xerneas ",
-       "action": "BOSS",
+       "action": "EVENT",
        "color": "RED",
        "_look": "mon:716",
        "condition": [
@@ -2340208,16 +2340761,22 @@
          ]
         }
        ],
-       "boss": {
-        "id": 716,
-        "name": "Xerneas",
-        "level": 50,
-        "victory_flag": "xy_other_legend"
+       "event": {
+        "world": "kalos_story",
+        "lines": [
+         "(Xerneas stirs, and its eyes open.)"
+        ],
+        "legend": {
+         "id": 716,
+         "name": "Xerneas",
+         "level": 50,
+         "victory_flag": "xy_other_legend"
+        }
        }
       },
       {
        "text": "Yveltal ",
-       "action": "BOSS",
+       "action": "EVENT",
        "color": "RED",
        "_look": "mon:717",
        "condition": [
@@ -2340231,11 +2340790,17 @@
          ]
         }
        ],
-       "boss": {
-        "id": 717,
-        "name": "Yveltal",
-        "level": 50,
-        "victory_flag": "xy_other_legend"
+       "event": {
+        "world": "kalos_story",
+        "lines": [
+         "(Yveltal stirs, and its eyes open.)"
+        ],
+        "legend": {
+         "id": 717,
+         "name": "Yveltal",
+         "level": 50,
+         "victory_flag": "xy_other_legend"
+        }
        }
       }
      ],
