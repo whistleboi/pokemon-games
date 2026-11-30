@@ -3355,7 +3355,19 @@
         "flag": "galactic_jubilife_cleared",
         "visited_not": "FLOAROMA_TOWN"
       },
-      "target": "FLOAROMA_TOWN"
+      "target": "FLOAROMA_TOWN",
+      "steps": [
+        {
+          "area": "OREBURGH_GATE",
+          "floor": 0,
+          "at": [
+            5,
+            18
+          ],
+          "label": "A Hiker in Oreburgh Gate",
+          "done": "got_hm_rock_smash_oreburgh_gate"
+        }
+      ]
     },
     {
       "id": "sinnoh_m3c",

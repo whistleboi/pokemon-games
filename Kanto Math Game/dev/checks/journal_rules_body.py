@@ -20,6 +20,7 @@ ft = feats.table(g)
 prog = g.loader.area_data["STORY_PROGRESSION"]
 missions = {m["id"]: m for m in g.loader.area_data["JOURNAL_MISSIONS"]}
 tms = json.load(open("assets/tms.json", encoding="utf-8"))
+_tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
 regions = [r for r in book if not r.startswith("_")]
 moves = json.load(open("assets/moves.json", encoding="utf-8"))
 
@@ -40,10 +41,11 @@ LEFT_OUT = {
 # one fails. Remove an entry when it is fixed.
 KNOWN = set()   # (Unova's b2_m23 / b2_m29 "Hugh" fixed on region/unova 4392cd97, 11-24)
 KNOWN_SIDE = {(r, i) for r, ids in {   # (SIDE lines sent to their regions 11-24; take each out when its region's fix is on main)
+    "KALOS": ["kalos_s13", "kalos_s14"],   # (11-29, Kalos's first book: card clean-kalos-journal-side-wording)
     }.items() for i in ids}
 NOT_YET = set()   # (walked regions with no book yet; Orre's came 11-24, J5)
 OWN_FORMS = {"ORANGE", "SINNOH", "ALOLA", "GALAR", "PALDEA", "HISUI"}
-RIVALS = {"KANTO": ["Blue", "Gary"], "JOHTO": ["Silver"], "HOENN": ["Brendan", "May"], "SINNOH": ["Barry"],
+RIVALS = {"KALOS": ["Serena", "Calem"], "KANTO": ["Blue", "Gary"], "JOHTO": ["Silver"], "HOENN": ["Brendan", "May"], "SINNOH": ["Barry"],
           "UNOVA": ["Hugh"]}
 
 
@@ -115,6 +117,9 @@ for r in regions:
     given = [t[1]["tm"] for f in fl for t in f["tiers"] if t[1].get("tm")]
     given = [x for t in given for x in (t if isinstance(t, list) else [t])]
     check(all(k in tms for k in given) and len(given) == len(set(given)), f"{r}: Feat TMs are real and none is given twice")
+    _rk = [k for k, a in prog.items() if isinstance(a, dict) and str(a.get("region", "KANTO")).upper() == r]   # (11-29: every
+    _on = set(re.findall(r"TM\d{3}", json.dumps([prog[k] for k in _rk]) + json.dumps([_tmaps[k] for k in _rk if k in _tmaps])))   # region,
+    check(not (set(given) & _on), f"{r}: no Feat TM is also on its own maps / people ({sorted(set(given) & _on)})")   # Kalos's first)
     weaker = []   # (J8, Jordan 11-24: each tier pays a move at least as strong as the tier before; multi-hit moves x3)
     for f in fl:
         pw = [power(t[1]["tm"]) for t in f["tiers"] if isinstance(t[1].get("tm"), str)]
