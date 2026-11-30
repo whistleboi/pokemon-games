@@ -3,7 +3,9 @@
 Reads dev/builders/town_maps/unova.py (each person's "_look": "sheet:b2_<who>.png", from the game file's sprite code via
 kanto_handoff/unova_map_tools/rmxp_import.py) and writes assets/dungeon_sprites.json "figures" {"AREA:TEXT": {"sheet"}}:
 the town screen looks people up there. Only Unova's own entries are added or replaced; the file's layout is kept (text
-edit). Run after the importer, whenever people change."""
+edit). Run after the importer, whenever people change.
+    python dev/builders/unova_figures.py kalos   (11-30: Kalos's people too - its "_look"s, the fan sheets kx_<who>.png
+                                                  and "mon:<n>" Pokemon, were never in the table, so its towns drew stand-ins)"""
 import importlib
 import json
 import os
@@ -15,8 +17,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 
 
-def looks():
-    maps = importlib.import_module("town_maps.unova").MAPS
+def looks(region="unova"):
+    maps = importlib.import_module("town_maps." + region).MAPS
     out = {}
     for key, m in maps.items():
         places = [m] + list((m.get("rooms") or {}).values())
@@ -30,11 +32,14 @@ def looks():
                         out[f"{key}:{o['text']}"] = {"sheet": o["_look"][6:]}
                     elif isinstance(o, dict) and str(o.get("_look", "")).startswith("pokemon:"):   # (a Pokemon: its follower sheet; the grottoes, 11-23)
                         out[f"{key}:{o['text']}"] = {"pokemon": int(o["_look"][8:])}
+                    elif isinstance(o, dict) and str(o.get("_look", "")).startswith("mon:"):   # (Kalos's spelling of the same)
+                        out[f"{key}:{o['text']}"] = {"pokemon": int(o["_look"][4:])}
     return out
 
 
 def main():
-    want = looks()
+    region = sys.argv[1] if len(sys.argv) > 1 else "unova"
+    want = looks(region)
     p = os.path.join(HERE, "..", "..", "assets", "dungeon_sprites.json")
     text = open(p, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in text else "\n"
@@ -45,7 +50,7 @@ def main():
     text = text[:i] + "".join(f"{nl}    {json.dumps(k)}: {json.dumps(v)}," for k, v in sorted(want.items())) + text[i:]
     json.loads(text)
     open(p, "w", encoding="utf-8", newline="").write(text)
-    print(len(want), "Unova people given their own sheets")
+    print(len(want), region.title(), "people given their own sheets")
 
 
 if __name__ == "__main__":
