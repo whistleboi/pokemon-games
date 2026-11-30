@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # (the game folder: src.dungeon.art, for whose door is whose)
 
 # One file a region (dev/builders/town_maps/<region>.py), in story order.
-REGIONS = ["kanto", "johto", "hoenn", "sinnoh", "sevii", "orre", "orange", "unova", "made"]   # (unova: B2W2 via RMXP, 11-19; made: the map maker's, from its Export; orange: 5.7, 11-17)
+REGIONS = ["kanto", "johto", "hoenn", "sinnoh", "sevii", "orre", "orange", "unova", "kalos", "made"]   # (unova: B2W2 via RMXP, 11-19; made: the map maker's, from its Export; orange: 5.7, 11-17; kalos: Pokemon X's own grids, 11-29)
 
 
 ONLY = next((a.split("=", 1)[1].split(",") for a in sys.argv[1:] if a.startswith("--only=")), None)
@@ -40,6 +40,9 @@ def all_maps():
             out = json.load(f)
         CHECKED = set()
     for region in ONLY or REGIONS:
+        if not ONLY and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "town_maps", region + ".py")):
+            print(f"  (no town_maps/{region}.py on this branch yet: {region} skipped)")   # (a region whose maps live on its own branch
+            continue                                                                       #  till it merges: Kalos, 11-29)
         maps = importlib.import_module(f"town_maps.{region}").MAPS
         out.update(maps)
         if ONLY:

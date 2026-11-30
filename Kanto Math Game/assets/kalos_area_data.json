@@ -939,98 +939,14 @@
       "wild_pool_percentages": "KALOS_ROUTE_22_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Rising Star Louise",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [
-            54,
-            667
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Lass Elin",
-          "class": "LASS",
-          "sprite": "lass.png",
-          "team": [
-            118,
-            183
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Rising Star Loic",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [
-            447
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Schoolboy Rabbie",
-          "class": "SCHOOL_KID",
-          "sprite": "school_kid_m.png",
-          "team": [
-            16,
-            11
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Schoolgirl Mackenzie",
-          "class": "SCHOOL_KID",
-          "sprite": "school_kid_f.png",
-          "team": [
-            659
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Lass Elsa",
-          "class": "LASS",
-          "sprite": "lass.png",
-          "team": [
-            669
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Ace Trainer Hilde",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [
-            319,
-            282
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Ace Trainer Adelbert",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [
-            448
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        }
+        {"name": "Lass Elin", "class": "LASS", "sprite": "lass.png", "team": [118, 183], "levels": [6, 6], "rewards": {"balls": 2}},
+        {"name": "Lass Elsa", "class": "LASS", "sprite": "lass.png", "team": [669], "levels": [8], "rewards": {"balls": 2}},
+        {"name": "Rising Star Loic", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [447], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Rising Star Louise", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [54, 667], "levels": [6, 7], "rewards": {"balls": 2}},
+        {"name": "Schoolboy Rabbie", "class": "SCHOOL_KID", "sprite": "school_kid_m.png", "team": [16, 11], "levels": [7, 5], "rewards": {"balls": 2}, "movesets": {"16": ["GUST", "TACKLE", "SAND-ATTACK"], "11": ["HARDEN", "TACKLE"]}},
+        {"name": "Schoolgirl Mackenzie", "class": "SCHOOL_KID", "sprite": "school_kid_f.png", "team": [659], "levels": [8], "rewards": {"balls": 2}},
+        {"name": "Ace Trainer Hilde", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [319, 282], "levels": [29, 29], "rewards": {"balls": 4}},
+        {"name": "Ace Trainer Adelbert", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [448], "levels": [31], "rewards": {"balls": 4}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1058,26 +974,7 @@
           "targets": ["kalos_mom_home_1", "kalos_mom_home_2", "kalos_mom_home_3"]
         }
       ],
-      "next_area": "KALOS_ROUTE_1",
-      "on_enter_event": {
-        "type": "trainer_battle",
-        "trainer": {
-          "name": "{rival_name}",
-          "class": "PKMN_TRAINER",
-          "sprite": "{rival_character}",
-          "team": [656],
-          "team_choice": { "650": [653], "653": [656], "656": [650] },
-          "rewards": { "balls": 5 },
-          "victory_flag": "defeated_rival_vaniville",
-          "dialogue": {
-            "intro": ["kalos_rival_vaniville"],
-            "player_won": ["kalos_rival_won"],
-            "player_lost": ["kalos_rival_lost"]
-          }
-        },
-        "condition": "has_kalos_starter",
-        "flag_check": "defeated_rival_vaniville"
-      }
+      "next_area": "KALOS_ROUTE_1"
     },
     "AQUACORDE_TOWN": {
       "area_type": "town",
@@ -1092,11 +989,9 @@
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
         { "text": "Pokémon-Amie", "action": "AMIE" },
-        { "text": "Shop", "action": "SHOP" },
-        { "text": "Meet {friend_name} & Tierno", "action": "NPC", "target": "kalos_shauna_intro", "flag_condition": "not met_kalos_friends", "victory_flag": "met_kalos_friends" }
+        { "text": "Shop", "action": "SHOP" }
       ],
-      "next_area": "KALOS_ROUTE_2",
-        "on_enter_event": {"type": "trainer_battle", "trainer": {"name": "{friend_name}", "class": "PKMN_TRAINER", "sprite": "{friend_character}", "team": [656], "levels": [5], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"intro": ["{friend_name}: Let's try out our new partners! Ready?"], "player_won": ["{friend_name}: That was so fun!"]}, "team_choice": {"650": [656], "653": [650], "656": [653]}}, "condition": ["received_starter_kalos", "not:has_bug_badge"], "flag_check": "defeated_shauna_aquacorde"}
+      "next_area": "KALOS_ROUTE_2"
     },
     "SANTALUNE_CITY": {
       "area_type": "town",
@@ -1409,6 +1304,11 @@
       "battle_type": "grass",
       "wild_pool_percentages": "KALOS_SANTALUNE_FOREST_PERCENTAGES",
       "min_rounds": 2,
+      "trainer_pool": [
+        {"name": "Lass Anna", "class": "LASS", "sprite": "lass.png", "team": [25], "levels": [5], "rewards": {"balls": 2}},
+        {"name": "Lass Lise", "class": "LASS", "sprite": "lass.png", "team": [13, 659], "levels": [2, 4], "rewards": {"balls": 2}},
+        {"name": "Youngster Joey", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [664, 661], "levels": [3, 3], "rewards": {"balls": 2}}
+      ],
       "route_menu": [{"text": "HERACRONITE", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_heracronite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the HERACRONITE!"], "gift_item": {"HERACRONITE": 1}, "flag": "got_heracronite"}}, {"text": "PINSIRITE", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_pinsirite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the PINSIRITE!"], "gift_item": {"PINSIRITE": 1}, "flag": "got_pinsirite"}}, 
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
@@ -1712,13 +1612,7 @@
       "wild_pool_percentages": "KALOS_ROUTE_2_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Lass Anna",
-          "class": "LASS",
-          "sprite": "lass.png",
-          "team": [664, 669],
-          "rewards": { "balls": 2 }
-        }
+        {"name": "Youngster Austin", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [263], "levels": [5], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1737,13 +1631,10 @@
       "wild_pool_percentages": "KALOS_ROUTE_3_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "School Kid Evan",
-          "class": "SCHOOL_KID",
-          "sprite": "school_kid_m.png",
-          "team": [661, 664],
-          "rewards": { "balls": 2 }
-        }
+        {"name": "Schoolboy Brighton", "class": "SCHOOL_KID", "sprite": "school_kid_m.png", "team": [511, 513, 515], "levels": [3, 3, 3], "rewards": {"balls": 2}},
+        {"name": "Preschooler Oliver", "class": "PRESCHOOLER", "sprite": "preschooler_m.png", "team": [10, 298], "levels": [2, 4], "rewards": {"balls": 2}},
+        {"name": "Preschooler Ella", "class": "PRESCHOOLER", "sprite": "preschooler_f.png", "team": [172], "levels": [5], "rewards": {"balls": 2}},
+        {"name": "Schoolgirl Bridget", "class": "SCHOOL_KID", "sprite": "school_kid_f.png", "team": [399], "levels": [6], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1762,13 +1653,15 @@
       "wild_pool_percentages": "KALOS_ROUTE_4_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Roller Skater Olle",
-          "class": "YOUNGSTER",
-          "sprite": "youngster.png",
-          "team": [659, 672],
-          "rewards": { "balls": 2 }
-        }
+        {"name": "Roller Skater Roland", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [16], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Roller Skater Calida", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [661], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Poke Fan Gabe", "class": "POKEFAN", "sprite": "pokefan_m.png", "team": [172, 25], "levels": [7, 9], "rewards": {"balls": 2}},
+        {"name": "Poke Fan Agnes", "class": "POKEFAN", "sprite": "pokefan_f.png", "team": [412, 412, 412], "levels": [7, 7, 7], "rewards": {"balls": 2}, "movesets": {"412": ["TACKLE", "PROTECT"]}},
+        {"name": "Gardener Wheaton", "class": "GARDENER", "sprite": "gentleman.png", "team": [341], "levels": [10], "rewards": {"balls": 2}, "movesets": {"341": ["BUBBLE", "VICE-GRIP", "MUD-SPORT"]}},
+        {"name": "Gardener Fabian", "class": "GARDENER", "sprite": "gentleman.png", "team": [341], "levels": [10], "rewards": {"balls": 2}, "movesets": {"341": ["BUBBLE", "VICE-GRIP", "MUD-SPORT"]}},
+        {"name": "Gardener Grover", "class": "GARDENER", "sprite": "gentleman.png", "team": [341], "levels": [10], "rewards": {"balls": 2}, "movesets": {"341": ["BUBBLE", "VICE-GRIP", "MUD-SPORT"]}},
+        {"name": "Preschooler Adrian", "class": "PRESCHOOLER", "sprite": "preschooler_m.png", "team": [129], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Preschooler Mia", "class": "PRESCHOOLER", "sprite": "preschooler_f.png", "team": [406], "levels": [9], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -2219,9 +2112,11 @@
         "CHAMBER_OF_EMPTINESS": {"area_type": "dungeon", "route_name": "Chamber of Emptiness", "region": "KALOS", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "next_area": "KALOS_ROUTE_22", "route_menu": [{"text": "BANETTITE", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_banettite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the BANETTITE!"], "gift_item": {"BANETTITE": 1}, "flag": "got_banettite"}}, {"text": "SIT IN THE SILENCE", "action": "EVENT", "color": "BLUE", "event": {"lines": ["An empty stone room. It is perfectly quiet.", "A sign reads: 'Clear your mind, and your Pokémon will follow.'"]}}, {"text": "ROUTE 22", "action": "EXIT", "target": "KALOS_ROUTE_22", "condition": "can_exit", "color": "RED"}]}
     },
   "JOURNAL_MISSIONS": [
-    {"id": "kalos_m1", "type": "MAIN", "title": "New Partners", "description": "Tierno brought three Pokémon from Professor Sycamore to Vaniville Town. Now that you've picked yours, {rival_name} wants a battle!", "condition": {"required_region": "KALOS", "flag_not": "defeated_rival_vaniville"}, "completed_flag": "defeated_rival_vaniville", "target": "VANIVILLE_TOWN", "reward": "Your first partner"},
-    {"id": "kalos_m2", "type": "MAIN", "title": "Friends in Aquacorde", "description": "Take Route 1 to Aquacorde Town. {friend_name} is waiting there with the last of the Professor's Pokémon, and wants to try it out!", "condition": {"required_region": "KALOS", "flag": "defeated_rival_vaniville", "flag_not": "defeated_shauna_aquacorde", "region_badges_less": 1}, "completed_flag": "defeated_shauna_aquacorde", "target": "AQUACORDE_TOWN"},
-    {"id": "kalos_m3", "type": "MAIN", "title": "Bug Badge", "description": "Go up Route 2 and through Santalune Forest to Santalune City. Viola, a photographer, leads the Bug-type Gym.", "condition": {"required_region": "KALOS", "flag": "defeated_shauna_aquacorde", "region_badges_less": 1}, "completed_badge": "BUG", "target": "SANTALUNE_CITY", "reward": "Bug Badge"},
+    {"id": "kalos_m1", "type": "MAIN", "title": "Hello, Neighbours", "description": "Mom says the neighbours are right outside. Head out of the house and say hello!", "condition": {"required_region": "KALOS", "flag_not": "xy_met_neighbors"}, "completed_flag": "xy_met_neighbors", "target": "VANIVILLE_TOWN"},
+    {"id": "kalos_m2", "type": "MAIN", "title": "The Meeting Place", "description": "Shauna is waiting in Aquacorde Town, just up Route 1. Something about Pokémon from a professor...?", "condition": {"required_region": "KALOS", "flag": "xy_met_neighbors", "flag_not": "received_starter_kalos"}, "completed_flag": "received_starter_kalos", "target": "AQUACORDE_TOWN", "reward": "Your first partner"},
+    {"id": "kalos_m2a", "type": "MAIN", "title": "The Professor's Letter", "description": "Tierno handed you a sealed letter from Professor Sycamore. Take it home to Mom in Vaniville Town.", "condition": {"required_region": "KALOS", "flag": "received_starter_kalos", "flag_not": "xy_letter_given"}, "completed_flag": "xy_letter_given", "target": "VANIVILLE_TOWN"},
+    {"id": "kalos_m2b", "type": "MAIN", "title": "A Catching Lesson", "description": "North of Aquacorde lies Route 2. {rival_name} is out there, ready to show you how a Poké Ball works.", "condition": {"required_region": "KALOS", "flag": "xy_letter_given", "flag_not": "xy_route2_lesson"}, "completed_flag": "xy_route2_lesson", "target": "KALOS_ROUTE_2"},
+    {"id": "kalos_m3", "type": "MAIN", "title": "Bug Badge", "description": "Go up Route 2 and through Santalune Forest to Santalune City. Viola, a photographer, leads the Bug-type Gym.", "condition": {"required_region": "KALOS", "flag": "xy_route2_lesson", "region_badges_less": 1}, "completed_badge": "BUG", "target": "SANTALUNE_CITY", "reward": "Bug Badge"},
     {"id": "kalos_m4", "type": "MAIN", "title": "Professor Sycamore", "description": "Follow Route 4 to Lumiose City, the biggest city in Kalos. Professor Sycamore wants to meet you at his lab.", "condition": {"required_region": "KALOS", "region_badges_min": 1, "flag_not": "met_sycamore"}, "completed_flag": "met_sycamore", "target": "LUMIOSE_CITY"},
     {"id": "kalos_m5", "type": "MAIN", "title": "Parfum Palace", "description": "Head west on Route 5 to Camphrier Town, then visit the grand Parfum Palace at the end of Route 6. The way on to Route 7 opens after.", "condition": {"required_region": "KALOS", "flag": "met_sycamore", "flag_not": "visited_PARFUM_PALACE", "region_badges_less": 2}, "completed_flag": "visited_PARFUM_PALACE", "target": "PARFUM_PALACE"},
     {"id": "kalos_m6", "type": "MAIN", "title": "Glittering Cave", "description": "Pass through Connecting Cave and Route 8 to Ambrette Town. People in red suits went into Glittering Cave, off Route 9. Find out what Team Flare wants!", "condition": {"required_region": "KALOS", "flag": "visited_PARFUM_PALACE", "flag_not": "glittering_cave_cleared", "region_badges_less": 2}, "completed_flag": "glittering_cave_cleared", "target": "GLITTERING_CAVE"},
@@ -2287,6 +2182,8 @@
       "order": 6,
       "subtitle": "GEN 6 / X / Y",
       "start_area": "VANIVILLE_TOWN",
+      "starter_in_town": true,
+      "start_room": ["bedroom", 4, 4],
       "starters": [650, 653, 656],
       "professor": "Professor Sycamore",
       "intro_text": "kalos_newgame_professor",

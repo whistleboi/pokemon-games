@@ -38,9 +38,11 @@ VERT = """
 uniform mat4 mvp;
 in vec3 pos;
 in vec2 uv;
+in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's xy_3d has it, 11-29)
 out vec2 v_uv;
+out vec3 v_dark;
 out float v_y;
-void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; }
+void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; }
 """
 FRAG = """
 #version 330
@@ -50,6 +52,7 @@ uniform vec3 tint;
 uniform float alpha;
 uniform int glass;
 in vec2 v_uv;
+in vec3 v_dark;
 in float v_y;
 out vec4 color;
 void main() {
@@ -66,7 +69,7 @@ void main() {
     }
     if (c.a < (kind < 2 ? 0.95 : 0.5)) discard;
     if (kind == 2) { color = vec4(0.0, 0.0, 0.0, 0.38); return; }   // (a shadow sheet: darkens what's under it)
-    color = vec4(c.rgb * tint, alpha);
+    color = vec4(c.rgb * (1.0 - v_dark) * tint, alpha);
 }
 """
 
@@ -177,7 +180,10 @@ class Scene:
             tex.filter = (mgl.NEAREST, mgl.NEAREST)
             tex.repeat_x = tex.repeat_y = True
             vbo = ctx.buffer(verts.tobytes())
-            vao = ctx.vertex_array(prog, [(vbo, "3f 2f", "pos", "uv")])
+            bufs = [(vbo, "3f 2f", "pos", "uv")]
+            if "c" + i in data.files and len(data["c" + i]) == len(verts):   # (a corner's colour: Kalos's xy_3d, X's vertex colours, 11-29)
+                bufs.append((ctx.buffer((1.0 - np.clip(data["c" + i], 0, 1)).astype("f4").tobytes()), "3f", "dark"))
+            vao = ctx.vertex_array(prog, bufs)
             self.parts.append((kind, tex, vao))
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
@@ -678,15 +684,16 @@ def scene_of(game, pic, at=None, screen=False):
     """The live scene behind a map's baked picture (its roofs "_picture": "f", "at"; "_screen": its grid was moved), or None: Black 2's
     "b2_ground/<zone number>.png" -> assets/b2_3d, SoulSilver's "ss_ground/<ZONE>.png" -> assets/ss_3d (11-21:
     kanto_handoff/johto_map_tools/jexport3d.py), Platinum's "pt_ground/<ZONE>.png" -> assets/pt_3d (11-23:
-    kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format), moved by the map's crop of its zone ("at")."""
+    kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format), Pokemon X's "xy_ground/<ZONE>.png" -> assets/xy_3d (11-29:
+    kanto_handoff/kalos_map_tools/xexport3d.py, the same format plus each corner's colour), moved by the map's crop of its zone ("at")."""
     pic = str(pic or "")
     name = os.path.splitext(os.path.basename(pic))[0]
     if pic.startswith(("b2_ground/", "w1_ground/")) and name.isdigit():   # (w1: Pokemon White's, Unova two years ago; 11-25)
         kind = pic[:2]
         return scene(game, int(name), kind=kind) if has_scene(game, int(name), kind) else None
-    if pic.startswith(("ss_ground/", "pt_ground/")) and name:
+    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
-        kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format)
+        kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29)
         key = (kind, name, at)
         if key not in _SCENES:
             path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", name + ".npz")

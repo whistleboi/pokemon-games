@@ -79,7 +79,7 @@ st = town("PAST_STRIATON_CITY", (12, 5), "gym")
 talk(st, "Chili")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t[:1] == [(631, 65)], f"Snivy first: Chili steps up, with Black 2's team ({t})")
+check(t == [(506, 12), (513, 14)], f"Snivy first: Chili steps up, with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -133,11 +133,35 @@ check({"plaza", "gym_street", "prime_pier", "center", "gym"} <= set(cas["rooms"]
 
 print("10) Burgh and the Insect Badge")
 flags.pop("past_badge_insect", None)
+for k in ("w1_cas_called", "w1_cas_pier", "w1_cas_trio", "w1_cas_munna", "w1_cas_yache"):
+    flags.pop(k, None)
+st = town("PAST_CASTELIA_CITY", (17, 4), "gym")
+check(not talk(st, "Burgh"), "Burgh's out chasing Team Plasma till Bianca's Munna is back (BW; questions/UNOVA.md 24)")
+st = town("PAST_CASTELIA_CITY", (23, 49), "gym_street", face=(0, -1))
+check(talk(st, "Cheren") and flags.get("w1_cas_called"), "Gym Street: Cheren comes out of the Gym, Burgh calls you to Prime Pier")
+st = town("PAST_CASTELIA_CITY", (15, 13), "prime_pier", face=(0, -1))
+check(talk(st, "Bianca") and flags.get("w1_cas_pier"), "Prime Pier: Bianca's Munna stolen, a Grunt runs - after her!")
+st = town("PAST_CASTELIA_CITY", (10, 33), "gym_street", face=(0, -1))
+talk(st, "Team Plasma Grunt")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t == [(551, 17), (551, 17)], f"the Grunt outside the building: two Sandile, Lv 17 (White's 552) ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("w1_cas_trio"), "...beaten")
+story.inventory.pop("YACHE_BERRY", None)
+st = town("PAST_CASTELIA_CITY", (7, 6), "plasma_hideout", face=(0, -1))
+talk(st, "Ghetsis"); settle(200)
+check(flags.get("w1_cas_munna"), "inside: Ghetsis tells the legend, gives the Munna back, Team Plasma withdraws")
+st = town("PAST_CASTELIA_CITY", (7, 6), "plasma_hideout", face=(0, -1))
+talk(st, "Iris"); settle(200)
+check(story.inventory.get("YACHE_BERRY"), "Iris's Yache Berry for helping Bianca")
 st = town("PAST_CASTELIA_CITY", (17, 4), "gym")
 talk(st, "Burgh")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(541, 22), (557, 22), (542, 24)], f"Burgh battles with Black 2's team ({t})")
+check(t == [(544, 21), (557, 21), (542, 23)], f"Burgh battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -171,7 +195,7 @@ st = town("PAST_NIMBASA_CITY", (28, 6), "gym")
 talk(st, "Elesa")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(587, 28), (180, 28), (523, 30)], f"Elesa battles with Black 2's team ({t})")
+check(t == [(587, 25), (587, 25), (523, 27)], f"Elesa battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -198,7 +222,7 @@ st = town("PAST_DRIFTVEIL_CITY", (15, 7), "mine")
 talk(st, "Clay")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(552, 31), (28, 31), (530, 33)], f"Clay battles with Black 2's team ({t})")
+check(t == [(552, 29), (536, 29), (530, 31)], f"Clay battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -268,7 +292,7 @@ st = town("PAST_MISTRALTON_CITY", (15, 6), "gym", face=(0, -1))
 talk(st, "Skyla")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(528, 37), (227, 37), (581, 39)], f"Skyla battles with Black 2's team ({t})")
+check(t == [(528, 33), (521, 33), (581, 35)], f"Skyla battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
@@ -382,7 +406,7 @@ for k in ("PAST_UNOVA_ROUTE_8", "PAST_MOOR_OF_ICIRRUS", "PAST_UNOVA_ROUTE_9"):
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
 
-print("25) Opelucid and Drayden, two years ago")
+print("25) Opelucid: Drayden at home, Iris leads the Gym (White's Leader), two years ago")
 check(op["rooms"]["gate_w"]["exits"].get("<") == "PAST_UNOVA_ROUTE_9" and {"gym", "center", "drayden", "drayden_2f", "house_w", "house_n"} <= set(op["rooms"]),
       "Opelucid: the Gym, the Center, Drayden's house and the others")
 flags.pop("w1_ope_drayden_met", None); flags.pop("past_badge_legend", None); story.inventory.pop("TM044", None)
@@ -394,14 +418,469 @@ check(flags.get("w1_ope_drayden_met"), "meeting Drayden at his house")
 st = town("PAST_OPELUCID_CITY", (21, 18), face=(0, -1))
 check(not talk(st, "Gym guard"), "the guard's gone: the Gym is open")
 st = town("PAST_OPELUCID_CITY", (27, 4), "gym", face=(0, -1))
-talk(st, "Drayden")
+check(not talk(st, "Drayden"), "no Drayden in the Gym: White's Leader is Iris")
+talk(st, "Iris")
 cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
 t = team_of(cur)
-check(t == [(621, 46), (330, 46), (612, 48)], f"Drayden battles with Black 2's team ({t})")
+check(t == [(611, 41), (621, 41), (612, 43)], f"Iris battles with Black and White's team ({t})")
 if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
     win(cur)
 settle(300)
 check(flags.get("past_badge_legend") and story.inventory.get("TM044"), "the Legend Badge, a keepsake, and TM044 Dragon Tail")
+
+print("26) Route 10's Badge Check Gates and Victory Road, two years ago")
+op, r10, vr = tmaps["PAST_OPELUCID_CITY"], tmaps["PAST_UNOVA_ROUTE_10"], tmaps["PAST_VICTORY_ROAD"]
+check(op["rooms"]["gate_n"]["exits"].get("^") == "PAST_UNOVA_ROUTE_10" and r10["exits"].get("v") == "PAST_OPELUCID_CITY",
+      "Opelucid's north gate -> Route 10")
+gates = [r10["rooms"]["gate%d" % i] for i in range(1, 10)]
+want = ["past_badge_trio", "past_badge_basic", "past_badge_insect", "past_badge_bolt", "past_badge_quake", "past_badge_jet",
+        "past_badge_freeze", "past_badge_legend"]
+check([g["barred"][0]["until"]["flag_condition"] for g in gates[:8]] == want and gates[8]["exits"].get("^") == "PAST_VICTORY_ROAD",
+      "eight Badge Check Gates, Trio to Legend, then the hall to Victory Road")
+check(vr["exits"].get("v") == "PAST_UNOVA_ROUTE_10" and len(vr["rooms"]) == 14 and len(vr["inside"]) == 17,
+      f"Victory Road: the mountainside and its 14 caves ({len(vr['rooms'])} rooms, {len(vr['inside'])} doors)")
+bad = []
+for name, c in vr["rooms"].items():
+    for L, tgt in c["exits"].items():
+        if tgt.startswith("OUT:") and vr["inside"].get(tgt[4:]) != name:
+            bad.append((name, L, tgt))
+check(not bad, f"every cave's way out leads to its own door on the mountainside ({bad[:3]})")
+# (the whole chain: the mountainside's parts and its caves, walked from Route 10's way in up to the summit door)
+def _parts(art):
+    H, W = len(art), len(art[0]); comp = {}
+    for y in range(H):
+        for x in range(W):
+            if art[y][x] != "c" and (x, y) not in comp:
+                k = len(set(comp.values())); st = [(x, y)]; comp[(x, y)] = k
+                while st:
+                    a_, b_ = st.pop()
+                    for c_, d_ in ((a_ + 1, b_), (a_ - 1, b_), (a_, b_ + 1), (a_, b_ - 1)):
+                        if 0 <= c_ < W and 0 <= d_ < H and art[d_][c_] != "c" and (c_, d_) not in comp:
+                            comp[(c_, d_)] = k; st.append((c_, d_))
+    return comp
+mc = _parts(vr["art"])
+near = lambda comp, t: {comp[(t[0] + a_, t[1] + b_)] for a_, b_ in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)) if (t[0] + a_, t[1] + b_) in comp}
+graph = {}
+def _join(a_, b_):
+    graph.setdefault(a_, set()).add(b_); graph.setdefault(b_, set()).add(a_)
+for d, name in vr["inside"].items():
+    for p in near(mc, tuple(int(v) for v in d.split(","))):
+        _join(("m", p), ("c", name))
+for name, c in vr["rooms"].items():
+    for L, tgt in c["exits"].items():
+        if tgt.startswith("ROOM:"):
+            _join(("c", name), ("c", tgt[5:]))
+start = [("m", p) for x in range(31, 34) for p in near(mc, (x, 73))]
+seen, todo = set(start), list(start)
+while todo:
+    for n_ in graph.get(todo.pop(), ()):
+        if n_ not in seen:
+            seen.add(n_); todo.append(n_)
+summit = {("m", p) for p in near(mc, (31, 14))}
+check(all(("c", n) in seen for n in vr["rooms"]) and summit & seen,
+      f"from Route 10 up through the caves: every cave and the summit reached ({sum(1 for n in vr['rooms'] if ('c', n) in seen)}/14)")
+pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_10"]["trainer_pool"]}
+check(SP["PAST_UNOVA_ROUTE_10"].get("wild_tables") and set(r10.get("trainer_spots", [])) == pool, f"Route 10: White's trainers ({len(pool)})")
+
+print("27) the League two years ago: the Elite Four, and N's Castle rising")
+vr, lg = tmaps["PAST_VICTORY_ROAD"], tmaps["PAST_POKEMON_LEAGUE"]
+check(vr["exits"].get("^") == "PAST_POKEMON_LEAGUE" and "PAST_VICTORY_ROAD" in lg["exits"].values(),
+      "Victory Road's summit -> the League's forecourt, and back")
+R = lg["rooms"]
+check({"plaza", "chamber", "champion", "stairway", "center", "shauntal", "grimsley", "caitlin", "marshal"} <= set(R),
+      "the plaza, the four Elite Four rooms, the chamber, the Champion's room, the stairway to the castle")
+check(R["plaza"]["sign_events"]["31,44"]["event"]["requires"] == ["w1_e4_shauntal", "w1_e4_grimsley", "w1_e4_caitlin", "w1_e4_marshal"],
+      "the statue's lift opens once all four are beaten")
+for k in ("w1_e4_shauntal",):
+    flags.pop(k, None)
+st = town("PAST_POKEMON_LEAGUE", (15, 9), "shauntal", face=(0, -1))
+talk(st, "Shauntal")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t and [lv for _p, lv in t] == [48, 48, 48, 50], f"Shauntal battles with White's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("w1_e4_shauntal"), "Shauntal beaten")
+ch = R["champion"]
+check(any(sc.get("flag") == "w1_castle_rose" for sc in ch.get("scenes", [])) and R["stairway"]["barred"][0]["until"]["flag_condition"] == "w1_castle_rose",
+      "the Champion's room: N, Alder beaten, the castle rises; its gate opens once it has")
+
+print("28) N's Castle: Zekrom, N, Ghetsis; Alder; the Hall of Fame")
+nc = tmaps["PAST_N_CASTLE"]
+check(R["stairway"]["exits"].get("^") == "PAST_N_CASTLE" and nc["exits"].get("v") == "PAST_POKEMON_LEAGUE",
+      "the stairway behind the throne -> N's Castle, and back")
+NR = nc["rooms"]
+check({"hall2", "hall3", "hall4", "hall5", "throne", "r267", "nroom"} <= set(NR), "the castle's five floors, Anthea's room, N's room, the throne room")
+ppl = lambda r: [c for o in r["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+_hall = [c["text"].strip() for c in ppl(nc)]
+_ldr = [c for c in ppl(nc) if (c.get("condition") or []) == ["w1_castle_sages"]]
+check(_hall.count("Sage") == 6 and {c["text"] for c in _ldr} == {"Lenora", "Burgh", "Elesa", "Clay", "Skyla", "Brycen", "Iris", "Drayden"}
+      and all(c.get("action") == "EVENT" and "battle" not in c["event"] for c in ppl(nc)),
+      "the entrance hall: six Sages, and White's eight Leaders holding them once they burst in - nobody fought, as Black and White")
+zek = [c for c in ppl(NR["throne"]) if c.get("action") == "BOSS"]
+check(zek and zek[0]["boss"]["id"] == 644 and zek[0]["boss"]["level"] == 50, "the Dark Stone wakes as Zekrom (Lv 50), to battle and catch")
+for k in ("w1_n_beaten", "w1_ghetsis_beaten", "past_beat_alder"):
+    flags.pop(k, None)
+flags["w1_throne_talked"] = True; flags["w1_zekrom_awakened"] = True
+for who, flag, want in (("N", "w1_n_beaten", 643), ("Ghetsis", "w1_ghetsis_beaten", None)):
+    st = town("PAST_N_CASTLE", (14, 7) if who == "N" else (14, 42), "throne", face=(0, -1))
+    talk(st, who)
+    cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+    t = team_of(cur)
+    check(t and (want is None or t[0][0] == want), f"{who} battles with White's team ({t})")
+    if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+        win(cur)
+    settle(300)
+    check(flags.get(flag), f"{who} beaten")
+st = town("PAST_POKEMON_LEAGUE", (17, 9), "champion", face=(0, -1))
+talk(st, "Alder ")
+cur = until(("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"), 800)
+t = team_of(cur)
+check(t and len(t) == 6 and max(lv for _p, lv in t) == 77, f"Alder battles with White's team ({t})")
+if type(cur).__name__ in ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState"):
+    win(cur)
+settle(300)
+check(flags.get("past_beat_alder") and R["champion"]["links"].get("16,6") == ["hof", 8, 17]
+      and R["hof"]["scenes"][0]["event"]["travel"] == "NUVEMA_TOWN", "Alder beaten: up to the Hall of Fame, and home to today")
+
+print("29) Route 11 to Lacunosa, two years ago")
+op, r11, vb, r12, lac = (tmaps[k] for k in ("PAST_OPELUCID_CITY", "PAST_UNOVA_ROUTE_11", "PAST_VILLAGE_BRIDGE", "PAST_UNOVA_ROUTE_12",
+                                              "PAST_LACUNOSA_TOWN"))
+check(op["rooms"]["gate_e"]["exits"].get(">") == "PAST_UNOVA_ROUTE_11" and set(r11["exits"].values()) == {"PAST_OPELUCID_CITY", "PAST_VILLAGE_BRIDGE"}
+      and vb["rooms"]["gate_w"]["exits"].get("<") == "PAST_UNOVA_ROUTE_11" and vb["rooms"]["gate_e"]["exits"].get(">") == "PAST_UNOVA_ROUTE_12"
+      and set(r12["exits"].values()) == {"PAST_VILLAGE_BRIDGE", "PAST_LACUNOSA_TOWN"} and lac["exits"].get("<") == "PAST_UNOVA_ROUTE_12",
+      "Opelucid's east gate -> Route 11 -> Village Bridge -> Route 12 -> Lacunosa")
+check({"house_1", "bakery", "waders", "house_4", "rest"} <= set(vb["rooms"]), "Village Bridge's houses, the restaurant, the Hip Waders, the rest house")
+day = [c for o in lac["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+night = [c for o in lac["rooms"]["house_ne"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+check(day and all(c.get("condition") == ["not:time:night"] for c in day) and night and all(c.get("condition") == ["time:night"] for c in night),
+      "Lacunosa: its people out by day, indoors by night, as Black and White")
+for k in ("PAST_UNOVA_ROUTE_11", "PAST_VILLAGE_BRIDGE", "PAST_UNOVA_ROUTE_12"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("30) Route 13, Undella and the bay, two years ago")
+lac, r13, und, bay = (tmaps[k] for k in ("PAST_LACUNOSA_TOWN", "PAST_UNOVA_ROUTE_13", "PAST_UNDELLA_TOWN", "PAST_UNDELLA_BAY"))
+check(lac["exits"].get(">") == "PAST_UNOVA_ROUTE_13" and set(r13["exits"].values()) >= {"PAST_LACUNOSA_TOWN", "PAST_UNDELLA_TOWN"}
+      and und["rooms"]["gate"]["exits"].get("^") == "PAST_UNOVA_ROUTE_13" and und["exits"].get(">") == "PAST_UNDELLA_BAY"
+      and bay["exits"] == {"<": "PAST_UNDELLA_TOWN"}, "Lacunosa -> Route 13 -> the Undella Gate -> Undella -> the bay")
+summer = [c for o in und["rooms"]["villa_e"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+check(summer and all(c.get("condition") == ["season:summer"] for c in summer), "Undella's holiday crowd: summer only, as Black and White")
+for k in ("PAST_UNOVA_ROUTE_13", "PAST_UNDELLA_BAY"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("31) Route 14 and the Abundant Shrine, two years ago")
+und, r14, ash = (tmaps[k] for k in ("PAST_UNDELLA_TOWN", "PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"))
+check(und["exits"].get("v") == "PAST_UNOVA_ROUTE_14" and set(r14["exits"].values()) == {"PAST_UNDELLA_TOWN", "PAST_ABUNDANT_SHRINE"}
+      and ash["exits"] == {"v": "PAST_UNOVA_ROUTE_14"} and "house" in ash["rooms"],
+      "Undella's beach -> Route 14 -> the Abundant Shrine (White Forest's gate closed)")
+check(not any(c.get("action") == "BOSS" for o in ash["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)),
+      "no second Landorus: today's shrine has it")
+for k in ("PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("34) White Forest and Route 15, two years ago")
+r14, r15, wf = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_14", "PAST_UNOVA_ROUTE_15", "PAST_WHITE_FOREST"))
+check(r14["rooms"]["gate"]["exits"].get("s") == "PAST_WHITE_FOREST" and r15["rooms"]["gate"]["exits"].get(">") == "PAST_WHITE_FOREST"
+      and set(wf["exits"].values()) == {"PAST_UNOVA_ROUTE_14", "PAST_UNOVA_ROUTE_15"} and {"center", "house"} <= set(wf["rooms"]),
+      "Route 14's Black Gate -> White Forest (its Center, its house) -> the Black Gate to Route 15")
+check({"lab", "trailer"} <= set(r15["rooms"]) and "PAST_MARVELOUS_BRIDGE" not in str(r15), "Route 15: the Transfer Lab and the trailer; west, a dead end (Marvelous Bridge is Black 2's)")
+pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_15"]["trainer_pool"]}
+check(SP["PAST_UNOVA_ROUTE_15"].get("wild_tables") and set(r15.get("trainer_spots", [])) == pool, f"Route 15: White's trainers ({len(pool)})")
+
+print("35) Route 16 and Lostlorn Forest, two years ago")
+nim, r16, ll = (tmaps[k] for k in ("PAST_NIMBASA_CITY", "PAST_UNOVA_ROUTE_16", "PAST_LOSTLORN_FOREST"))
+check(nim["rooms"]["gate_e"]["exits"].get(">") == "PAST_UNOVA_ROUTE_16" and set(r16["exits"].values()) == {"PAST_NIMBASA_CITY", "PAST_LOSTLORN_FOREST"}
+      and ll["exits"] == {"v": "PAST_UNOVA_ROUTE_16"} and "camper" in ll["rooms"], "Nimbasa's east gate -> Route 16 -> Lostlorn Forest (its camper)")
+check(all(not str(v).startswith("PAST_MARVELOUS") for v in r16["rooms"]["bridge_gate"]["exits"].values()),
+      "Route 16's Bridge Gate: Marvelous Bridge (Black 2's) shut")
+pool = {t["name"] for t in SP["PAST_UNOVA_ROUTE_16"]["trainer_pool"]}
+check(SP["PAST_UNOVA_ROUTE_16"].get("wild_tables") and set(r16.get("trainer_spots", [])) == pool, f"Route 16: White's trainers ({len(pool)})")
+
+print("36) the past's Hall of Fame sets its flag and lands you in today's lab (the Journal's PT_FULL, 11-26)")
+from src.states.overworld import common as _common
+flags.pop("past_hall_of_fame", None); g.walk_town_pos = g.walk_town_room = None
+_hof_ev = tmaps["PAST_POKEMON_LEAGUE"]["rooms"]["hof"]["scenes"][0]["event"]
+_common._run_story_event(g.current_state, dict(_hof_ev), lambda c: True, lambda l: None)
+check(flags.get("past_hall_of_fame") and g.walk_town_room == ("NUVEMA_TOWN", "lab") and tuple(g.walk_town_pos[1]) == (6, 12),
+      f"the Hall of Fame event: past_hall_of_fame set, home into Nuvema's lab ({flags.get('past_hall_of_fame')}, {g.walk_town_room}, {g.walk_town_pos})")
+settle(200)
+
+print("37) Routes 17 and 18 and the P2 Laboratory, two years ago")
+r1, r17, r18, p2 = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_1", "PAST_UNOVA_ROUTE_17", "PAST_UNOVA_ROUTE_18", "PAST_P2_LABORATORY"))
+check(r1["rooms"]["gate"]["exits"].get("<") == "PAST_UNOVA_ROUTE_17" and set(r17["exits"].values()) >= {"PAST_UNOVA_ROUTE_18", "PAST_P2_LABORATORY", "PAST_UNOVA_ROUTE_1"}
+      and set(r18["exits"].values()) == {"PAST_UNOVA_ROUTE_17"} and set(p2["exits"].values()) == {"PAST_UNOVA_ROUTE_17"} and "lab" in p2["rooms"],
+      "Route 1's gate -> Route 17 (the sea) -> Route 18, and the P2 Laboratory's island")
+_eg = [c for o in r18["rooms"]["house"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict) and (c.get("event") or {}).get("gift_egg")]
+check(_eg and _eg[0]["event"]["gift_egg"] == 636, "Route 18's Ranger: BW's Larvesta Egg")
+for k in ("PAST_UNOVA_ROUTE_17", "PAST_UNOVA_ROUTE_18", "PAST_P2_LABORATORY"):
+    pool = {t["name"] for t in SP[k]["trainer_pool"]}
+    check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
+
+print("38) Giant Chasm, two years ago")
+r13, gm, gcv, gfo = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_13", "PAST_GIANT_CHASM", "PAST_GIANT_CHASM_CAVE", "PAST_GIANT_CHASM_FOREST"))
+check(r13["exits"].get("^") == "PAST_GIANT_CHASM" and set(gm["exits"].values()) == {"PAST_UNOVA_ROUTE_13", "PAST_GIANT_CHASM_CAVE"}
+      and set(gcv["exits"].values()) == {"PAST_GIANT_CHASM", "PAST_GIANT_CHASM_FOREST"} and gfo["exits"] == {"v": "PAST_GIANT_CHASM_CAVE"},
+      "Route 13's north edge -> the Chasm's mouth -> the cave -> the crater forest")
+check(gfo["art"][21][62] == "c" and gcv["art"][48][23] == "c", "Kyurem's cave and the forest's second state shut: Kyurem is today's")
+check(gfo["art"][47][21] != "c" and gfo["art"][47][22] != "c", "the crater forest's north-west path open (White's grid walls its one row at y 47)")
+check(all(SP[k].get("wild_tables") for k in ("PAST_GIANT_CHASM_CAVE", "PAST_GIANT_CHASM_FOREST")), "White's wild tables in the cave and the forest")
+
+print("39) Lostlorn's Zoroark (BW's event: a beast with you)")
+_zl = [c for o in tmaps["PAST_LOSTLORN_FOREST"]["people"] for c in (o if isinstance(o, list) else [o])
+       if isinstance(c, dict) and (c.get("boss") or {}).get("id") == 571]
+check(len(_zl) == 3 and {c["condition"][0] for c in _zl} == {"party_has:243", "party_has:244", "party_has:245"}
+      and all(c["boss"]["level"] == 25 and "not:w1_ll_zoroark" in c["condition"] for c in _zl),
+      "a stranger by the camper when Raikou, Entei or Suicune is with you: a Zoroark, Lv 25, once")
+
+print("40) the Badge Case: a page for the past's badges from the first trip back, kept into today; today's page in B2W2's order")
+from src.states.systems.badge_case import BadgeCaseState
+_keep = {k: flags.get(k) for k in ["unova_past", "unlocked_unova_badges"] + ["past_badge_" + b for b in (
+    "trio", "basic", "insect", "bolt", "quake", "jet", "freeze", "legend")]}
+for k in _keep:
+    flags.pop(k, None)
+flags["unlocked_unova_badges"] = True
+bc = BadgeCaseState(g, g.current_state)
+check("UNOVA_PAST" not in bc.unlocked_regions, "no past page before the first trip back")
+check([bc._badge_name("UNOVA", i) for i in (1, 2, 7, 8)] == ["Basic Badge", "Toxic Badge", "Legend Badge", "Wave Badge"],
+      f"today's page in Black 2's order ({[bc._badge_name('UNOVA', i) for i in range(1, 9)]})")
+flags["unova_past"] = True; flags["past_badge_trio"] = True; flags["past_badge_freeze"] = True
+story.current_area_key = "ASPERTIA_CITY"   # (today: the page stays)
+bc = BadgeCaseState(g, g.current_state)
+check("UNOVA_PAST" in bc.unlocked_regions and bc.unlocked_regions.index("UNOVA_PAST") == bc.unlocked_regions.index("UNOVA") + 1,
+      f"the past page right after today's Unova ({bc.unlocked_regions})")
+check([bc._badge_name("UNOVA_PAST", i) for i in range(1, 9)] == ["Trio Badge", "Basic Badge", "Insect Badge", "Bolt Badge",
+      "Quake Badge", "Jet Badge", "Freeze Badge", "Legend Badge"] and sorted(bc.earned_badges["UNOVA_PAST"]) == ["FREEZE", "TRIO"]
+      and not bc._starred("UNOVA_PAST", 1),
+      f"Black and White's eight, earned by their flags ({[bc._badge_name('UNOVA_PAST', i) for i in range(1, 9)]}, {bc.earned_badges.get('UNOVA_PAST')})")
+bc.current_page_idx = bc.unlocked_regions.index("UNOVA_PAST")
+try:
+    bc.draw(); _drew = True
+except Exception as e_:
+    _drew = repr(e_)
+check(_drew is True, f"the past page draws ({_drew})")
+for k, v in _keep.items():
+    if v is None:
+        flags.pop(k, None)
+    else:
+        flags[k] = v
+
+print("41) Black and White's story battles two years ago, Nuvema to Route 3 (part 24): White's teams, picked by your partner")
+flags["starter_unova"] = 495   # (Snivy: Cheren brings Tepig, Bianca Oshawott)
+BATTLE = ("TrainerIntroState", "TrainerBattleState", "GymBattleState", "BattleState")
+
+
+def story_fight(area, at, room_, who, want, flag, why):
+    flags.pop(flag, None)
+    st = town(area, at, room_, face=(0, -1))
+    ok = talk(st, who)
+    cur = until(BATTLE, 800)
+    t = team_of(cur)
+    check(ok and (t == want if want is not None else bool(t) and t[0] == (442, 75)), f"{why} ({t})")
+    if type(cur).__name__ in BATTLE:
+        win(cur)
+    settle(300)
+    check(flags.get(flag), f"...and won ({flag})")
+
+
+story_fight("PAST_NUVEMA_TOWN", (6, 6), "hero_2f", "Bianca", [(501, 5)], "w1_nuv_bianca", "your room: Bianca's Oshawott, Lv 5")
+story_fight("PAST_NUVEMA_TOWN", (6, 6), "hero_2f", "Cheren", [(498, 5)], "w1_nuv_cheren", "...then Cheren's Tepig, Lv 5")
+story_fight("PAST_ACCUMULA_TOWN", (17, 16), None, "N", [(509, 7)], "w1_acc_n", "Accumula: N and his Purrloin, Lv 7")
+story_fight("PAST_UNOVA_ROUTE_2", (49, 6), None, "Bianca", [(506, 6), (501, 7)], "w1_r2_bianca", "Route 2: Bianca's Lillipup and Oshawott")
+story_fight("PAST_STRIATON_CITY", (9, 4), "school", "Cheren", [(498, 8), (509, 8)], "w1_school_cheren", "the Trainers' School: Cheren, Lv 8")
+story_fight("PAST_UNOVA_ROUTE_3", (53, 20), None, "Cheren", [(498, 14), (509, 12)], "w1_r3_cheren", "Route 3: Cheren by the preschool")
+print("41b) ...Wellspring Cave to Nimbasa (part 25)")
+story_fight("PAST_WELLSPRING_CAVE", (19, 6), None, "Team Plasma Grunt", [(504, 12)], "w1_ws_grunt", "Wellspring Cave: a Grunt's Patrat")
+story_fight("PAST_WELLSPRING_CAVE", (19, 6), None, "Team Plasma Grunt", [(504, 12), (504, 12)], "w1_ws_plasma",
+            "...then two Grunts in a Double Battle beside Cheren")
+_ws = [c for c in tmaps["PAST_WELLSPRING_CAVE"]["people"] for c in (c if isinstance(c, list) else [c])
+       if isinstance(c, dict) and (c.get("event") or {}).get("flag") == "w1_ws_plasma"]
+_bo = _ws and _ws[0]["event"]["battle"].get("battle_options") or {}
+check(_bo.get("double") and _bo["partner"]["name"] == "Cheren" and _bo["partner"]["team_choice"]["495"] == [498, 509]
+      and _bo["second_trainer"]["team"] == [504], "Cheren beside you with his Route 3 team (Tepig, with your Snivy)")
+flags["past_badge_trio"] = True; flags.pop("past_badge_basic", None)
+story_fight("PAST_NACRENE_CITY", (33, 8), None, "N", [(519, 13), (535, 13), (532, 13)], "w1_nac_n", "Nacrene: N by the museum")
+flags["past_badge_basic"] = True; flags["past_badge_insect"] = True
+story_fight("PAST_CASTELIA_CITY", (6, 9), "gate_route4", "Bianca", [(507, 18), (513, 18), (517, 18), (502, 20)],
+            "w1_cas_bianca", "the Castelia Gate: Bianca's friendly battle")
+story_fight("PAST_UNOVA_ROUTE_4", (46, 105), None, "Cheren", [(519, 20), (510, 20), (511, 20), (499, 22)], "w1_r4_cheren",
+            "Route 4: Cheren, both with the Insect Badge")
+story_fight("PAST_NIMBASA_CITY", (26, 14), "park", "N", [(551, 22), (554, 22), (559, 22), (561, 22)], "w1_nim_n",
+            "Nimbasa's amusement park: N after the Ferris wheel")
+
+print("41c) ...Route 5 to the Moor of Icirrus (part 26)")
+flags["past_badge_bolt"] = True
+story_fight("PAST_UNOVA_ROUTE_5", (54, 22), None, "Cheren", [(510, 24), (511, 24), (520, 24), (499, 26)], "w1_r5_cheren",
+            "Route 5: Cheren with the Bolt Badge")
+flags["past_badge_quake"] = True
+story_fight("PAST_DRIFTVEIL_CITY", (4, 21), None, "Bianca", [(507, 26), (513, 26), (518, 26), (502, 28)], "w1_drift_bianca",
+            "Driftveil: Bianca on the way out to Route 6")
+story_fight("PAST_CHARGESTONE_CAVE", (7, 51), None, "N", [(525, 28), (597, 28), (595, 28), (599, 28)], "w1_chargestone_n",
+            "Chargestone Cave: N at the last tunnel")
+flags["past_badge_jet"] = True
+story_fight("PAST_TWIST_MOUNTAIN_ENTRANCE", (16, 24), None, "Cheren", [(521, 33), (510, 33), (512, 33), (499, 35)], "w1_tm_cheren",
+            "outside Twist Mountain: Cheren with the Jet Badge")
+flags["past_badge_freeze"] = True; flags.pop("past_badge_legend", None)
+story_fight("PAST_MOOR_OF_ICIRRUS", (31, 47), None, "Bianca", [(508, 38), (514, 38), (518, 38), (503, 40)], "w1_moor_bianca",
+            "the Moor of Icirrus: Bianca with the Freeze Badge")
+
+print("41d) ...Route 10, and the rematches after the Hall of Fame (part 27)")
+flags["past_badge_legend"] = True; flags.pop("w1_r10_bianca", None); story.inventory.pop("MAX_REVIVE", None)
+story_fight("PAST_UNOVA_ROUTE_10", (50, 22), None, "Cheren", [(521, 43), (510, 43), (512, 43), (500, 45)], "w1_r10_cheren",
+            "Route 10: Cheren before the League")
+st = town("PAST_UNOVA_ROUTE_10", (50, 23), None, face=(0, -1))
+talk(st, "Bianca"); settle(200)
+check(flags.get("w1_r10_bianca") and story.inventory.get("MAX_REVIVE") == 3, "...then Bianca heals you and gives three Max Revives")
+flags["past_hall_of_fame"] = True; flags.pop("w1_cheren_vr", None)
+st = town("PAST_UNOVA_ROUTE_5", (46, 21), None, face=(0, -1))
+talk(st, "Cheren by the trailer"); settle(200)
+check(flags.get("w1_cheren_vr"), "after the Hall of Fame: Cheren by Route 5's trailer, off to Victory Road")
+for k in [k for k in flags if k.startswith("w1_vr_cheren")]:
+    flags.pop(k)
+st = town("PAST_VICTORY_ROAD", (8, 4), "cave228", face=(0, -1))
+talk(st, "Cheren")
+cur = until(BATTLE, 800)
+t = team_of(cur)
+check(t == [(510, 65), (512, 65), (521, 65), (526, 65), (612, 65), (500, 67)],
+      f"Victory Road's top cave: Cheren, Lv 65-67 ({t})")
+if type(cur).__name__ in BATTLE:
+    win(cur)
+settle(300)
+check(any(k.startswith("w1_vr_cheren@") for k in flags), "...today's battle marked by the real clock")
+st = town("PAST_VICTORY_ROAD", (8, 4), "cave228", face=(0, -1))
+talk(st, "Cheren")
+cur = until(BATTLE, 200)
+check(type(cur).__name__ not in BATTLE, "...and only once a day")
+_bn = [c for c in tmaps["PAST_NUVEMA_TOWN"]["people"] for c in (c if isinstance(c, list) else [c])
+       if isinstance(c, dict) and (c.get("event") or {}).get("flag") == "w1_nuv_bianca_post"]
+check(len(_bn) == 4 and all("weekday:sat,sun" in c["condition"] and "past_hall_of_fame" in c["condition"] and c["event"].get("daily")
+                            for c in _bn) and {c["event"]["battle"]["levels"][-1] for c in _bn} == {65},
+      "Nuvema: Bianca on weekends after the Hall of Fame, once a day, Lv 63-65")
+
+print("41e) Chargestone Cave: the Shadow Triad (part 28)")
+for k in ("w1_cs_triad", "w1_cs_triad_2"):
+    flags.pop(k, None)
+st = town("PAST_CHARGESTONE_CAVE", (7, 51), None); settle(200)
+check(flags.get("w1_cs_triad"), "the Shadow Triad brings you to N on the way in")
+st = town("PAST_CHARGESTONE_CAVE_B1F", (2, 2), None); settle(200)
+_b1 = tmaps["PAST_CHARGESTONE_CAVE_B1F"].get("scenes") or []
+check(any(sc.get("flag") == "w1_cs_triad_2" for sc in _b1), "...and again below: Team Plasma is waiting")
+
+print("41f) the Dragon Skull: Nacrene's museum and Pinwheel Forest (part 29)")
+for k in ("w1_skull_stolen", "w1_pw_g1", "w1_pw_g2", "w1_pw_g3", "w1_pw_skull", "w1_pw_moon"):
+    flags.pop(k, None)
+flags["past_badge_basic"] = True
+st = town("PAST_NACRENE_CITY", (36, 6), "museum"); settle(200)
+check(flags.get("w1_skull_stolen"), "the museum: Team Plasma takes the Dragon Skull once you have the Basic Badge")
+_pwm = tmaps["PAST_PINWHEEL_FOREST"]
+check(any(b.get("until", {}).get("flag_condition") == "w1_pw_skull" for b in _pwm.get("barred", [])),
+      "Pinwheel Forest's way out to Skyarrow Bridge barred till the skull is back")
+st = town("PAST_PINWHEEL_FOREST", (43, 30), None, face=(0, -1))
+check(not talk(st, "Grunt with the skull"), "the Grunt with the skull waits till the other three are beaten")
+for flag, who, want in (("w1_pw_g1", "Grunt in the woods", [(551, 16)]), ("w1_pw_g2", "Grunt by the stream", [(509, 16)]),
+                        ("w1_pw_g3", "Grunt on the path", [(504, 16)]),
+                        ("w1_pw_skull", "Grunt with the skull", [(504, 14), (504, 14), (551, 14)])):
+    st = town("PAST_PINWHEEL_FOREST", (43, 30), None, face=(0, -1))
+    ok = talk(st, who)
+    cur = until(BATTLE, 800)
+    t = team_of(cur)
+    check(ok and t == want, f"a Pinwheel Grunt ({flag}): {t}")
+    if type(cur).__name__ in BATTLE:
+        win(cur)
+    settle(300)
+    check(flags.get(flag), f"...beaten ({flag})")
+story.inventory.pop("MOON_STONE", None)
+st = town("PAST_PINWHEEL_FOREST", (43, 38), None, face=(0, -1))
+talk(st, "Lenora"); settle(200)
+check(story.inventory.get("MOON_STONE"), "Gorm turned back by Burgh and Lenora; Lenora's Moon Stone")
+st = town("PAST_PINWHEEL_FOREST", (43, 36), None, face=(0, 1))
+check(not talk(st, "Lenora"), "...and she leaves: her spot is the one-tile way back south (the Journal's PT_FULL, 11-29)")
+
+print("41g) the past's extras (part 30): Route 17's currents, Rood, the Rare Bone buyer, Village Bridge, Undella's villas")
+_r17 = "".join(tmaps["PAST_UNOVA_ROUTE_17"]["art"])
+check(sum(_r17.count(c) for c in "[]{}") == 621 and all(_r17.count(c) for c in "[]{}"),
+      "Route 17: White's 621 current tiles, all four ways (unova_w1_currents.json)")
+flags["past_hall_of_fame"] = True; flags["w1_looker_met"] = True   # (Rood is part of Looker's Sage hunt, part 31)
+story.inventory.pop("TM275", None); flags.pop("w1_rood_tm", None)
+st = town("PAST_UNOVA_ROUTE_18", (8, 55), None, face=(0, -1))
+talk(st, "Rood"); settle(200)
+check(story.inventory.get("TM275"), "Route 18: Rood, after Ghetsis's fall, gives TM275 Double Team (BW's TM32)")
+story.inventory["RARE_BONE"] = 1
+_m0 = story.money
+st = town("PAST_UNOVA_ROUTE_18", (7, 4), "house", face=(0, -1))
+talk(st, "Shady man"); settle(200)
+check(story.inventory.get("RARE_BONE", 0) == 0 and story.money == _m0 + 10000, "the shady man pays $10000 for a Rare Bone")
+_vb = tmaps["PAST_VILLAGE_BRIDGE"]["rooms"]
+check({"moving", "under"} <= set(_vb), "Village Bridge: the moving-in house 260 and the room under the bridge 262")
+for k in range(6):
+    flags.pop("w1_riches_%d" % k, None)
+st = town("PAST_UNDELLA_TOWN", (8, 13), "riches", face=(0, -1))
+check(not talk(st, "Susan"), "the Riches: Susan waits till Draco's beaten")
+story_fight("PAST_UNDELLA_TOWN", (8, 13), "riches", "Draco", [(418, 60)], "w1_riches_0", "the Riches' villa: Draco's Buizel")
+story_fight("PAST_UNDELLA_TOWN", (8, 13), "riches", "Susan", [(216, 61), (428, 61)], "w1_riches_1", "...then Susan")
+flags.pop("w1_cynthia_beaten", None)
+story_fight("PAST_UNDELLA_TOWN", (6, 6), "caitlin", "Cynthia", None, "w1_cynthia_beaten", "Caitlin's villa: Cynthia")
+
+print("41h) Looker's Sage hunt (part 31): Looker in your house after the Hall of Fame, six Sages, each a TM")
+flags["past_hall_of_fame"] = True
+for k in ("w1_looker_met", "w1_sage_gorm", "w1_sage_zinzolin", "w1_sage_bronius", "w1_sage_giallo", "w1_sage_ryoku", "w1_rood_tm"):
+    flags.pop(k, None)
+story.inventory.pop("SUPER_ROD", None)
+st = town("PAST_DREAMYARD", (54, 53), None)
+check(not talk(st, "Gorm"), "no Sage before Looker asks you")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+talk(st, "Looker"); settle(200)
+check(flags.get("w1_looker_met") and story.inventory.get("SUPER_ROD"), "Looker (in Mom's clothes) asks you to find the Sages; a Super Rod")
+for area, at, rm, who, tm, flag in (("PAST_DREAMYARD", (54, 53), None, "Gorm", "TM088", "w1_sage_gorm"),
+                                    ("PAST_COLD_STORAGE", (4, 9), "inner", "Zinzolin", "TM289", "w1_sage_zinzolin"),
+                                    ("PAST_CHARGESTONE_CAVE_B2F", (15, 49), None, "Bronius", "TM282", "w1_sage_bronius"),
+                                    ("PAST_UNOVA_ROUTE_14", (34, 31), None, "Giallo", "TM064", "w1_sage_giallo"),
+                                    ("PAST_RELIC_CASTLE", (6, 10), "b1f", "Ryoku", "TM129", "w1_sage_ryoku"),
+                                    ("PAST_UNOVA_ROUTE_18", (8, 55), None, "Rood", "TM275", "w1_rood_tm")):
+    story.inventory.pop(tm, None)
+    st = town(area, at, rm, face=(0, -1))
+    ok = talk(st, who); settle(200)
+    check(ok and flags.get(flag) and story.inventory.get(tm), f"{who}: found, a {tm}, and off with Looker")
+    st = town(area, at, rm, face=(0, -1))
+    check(not talk(st, who), f"...{who} gone")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+_lk = [c for c in st.people.values() for c in (c.get("any", [c]) if isinstance(c, dict) else c) if isinstance(c, dict)
+       and str(c.get("text", "")).rstrip() == "Looker" and st._shown(c)]
+check(_lk and "N" in " ".join(_lk[0]["event"]["lines"]), "all six found: Looker has news of N and a dragon")
+flags.pop("w1_sages_news", None)
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+talk(st, "Looker"); settle(300)
+check(flags.get("w1_sages_news"), "...and that talk sets w1_sages_news (the Journal's last step)")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+check(not talk(st, "Looker"), "...then Looker's off to look into it")
+
+flags["starter_unova"] = 501
+_c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
+      if isinstance(c, dict) and c.get("text") == "Cheren" and "world:unova_story:starter:501" in (c.get("condition") or [])]
+check(_c and _c[0]["event"]["battle"]["team"] == [495], "with Oshawott, Cheren takes Snivy (his pick by your partner)")
+flags["starter_unova"] = 495
+
+print("32) every past town lets you out its ways out (walk_town._leave wants a travel option: the Journal's PT_FULL, 11-26)")
+shut = []
+for k, a_ in SP.items():
+    if not k.startswith("PAST_") or a_.get("area_type") != "town" or k not in tmaps:
+        continue
+    m = tmaps[k]
+    ways = {v for v in m.get("exits", {}).values() if isinstance(v, str) and v in SP}
+    ways |= {v for r in (m.get("rooms") or {}).values() for v in (r.get("exits") or {}).values()
+             if isinstance(v, str) and not v.startswith(("OUT:", "ROOM:")) and v in SP}
+    have = {o.get("target_area") for o in a_.get("travel_options") or []}
+    shut += [(k, w) for w in sorted(ways - have)]
+check(not shut, f"every past town's ways out have their travel options (dev: kanto_handoff/unova_check/past_travel.py) ({shut[:4]})")
+
+print("33) Celestial Tower's roof: the bell read from below, the stairs up onto the roof (the Journal's PT_FULL, 11-26)")
+for k in ("CELESTIAL_TOWER_ROOF", "PAST_CELESTIAL_TOWER_ROOF"):
+    rf = tmaps[k]["art"]
+    check(rf[10][16] == "!" and rf[11][16] != "c" and all(rf[y][x] == "c" for y in range(9, 14) for x in range(20, 24)),
+          f"{k}: the bell a sign at (16, 10), read from (16, 11); the dead-end pocket north of the stairs walled")
 
 for f_ in fails:
     print("  -", f_)

@@ -174,21 +174,21 @@
           "id": 9348,
           "name": "Shadow Bayleef",
           "flag": "snagged_shadow_bayleef",
-          "trainer": "Cipher Peon Verde",
+          "trainer": "Cipher Peon Verde (Mystery Troop)",
           "event_only": true
         },
         {
           "id": 9349,
           "name": "Shadow Quilava",
           "flag": "snagged_shadow_quilava",
-          "trainer": "Cipher Peon Rosso",
+          "trainer": "Cipher Peon Rosso (Mystery Troop)",
           "event_only": true
         },
         {
           "id": 9350,
           "name": "Shadow Croconaw",
           "flag": "snagged_shadow_croconaw",
-          "trainer": "Cipher Peon Bluno",
+          "trainer": "Cipher Peon Bluno (Mystery Troop)",
           "event_only": true
         },
         {
@@ -239,7 +239,7 @@
             "battle": {
               "name": "Cipher Admin Snattle",
               "class": "CIPHER_ADMIN",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_xd_snattle.png",
               "team": [
                 171,
                 195,
@@ -819,7 +819,7 @@
           {
             "name": "Bandana Guy Vilch",
             "class": "BANDANA_GUY",
-            "sprite": "orre_chaser_m.png",
+            "sprite": "orre_xd_bandana_guy.png",
             "team": [
               309,
               331,
@@ -1378,7 +1378,7 @@
         {
           "name": "Bandana Guy Geats",
           "class": "BANDANA_GUY",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_bandana_guy.png",
           "team": [
             339,
             246,
@@ -1445,7 +1445,7 @@
         {
           "name": "Bandana Guy Loba",
           "class": "BANDANA_GUY",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_bandana_guy.png",
           "team": [
             278,
             194
@@ -1693,13 +1693,13 @@
           "id": 9386,
           "name": "Shadow Remoraid",
           "flag": "snagged_shadow_remoraid",
-          "trainer": "Miror B.Peon Reath"
+          "trainer": "Miror B. Peon Reath"
         },
         {
           "id": 9388,
           "name": "Shadow Mantine",
           "flag": "snagged_shadow_mantine",
-          "trainer": "Miror B.Peon Ferma"
+          "trainer": "Miror B. Peon Ferma"
         },
         {
           "id": 9375,
@@ -2375,7 +2375,7 @@
         {
           "name": "Bandana Guy Noxy",
           "class": "BANDANA_GUY",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_bandana_guy.png",
           "team": [
             270,
             270,
@@ -4161,6 +4161,126 @@
             "balls": 2
           },
           "music": "orre/cipher_battle"
+        },
+        {
+          "name": "Cooltrainer Gorps",
+          "class": "COOLTRAINER",
+          "sprite": "orre_cool_trainer_m.png",
+          "team": [
+            264,
+            322
+          ],
+          "levels": [
+            22,
+            22
+          ],
+          "team_moves": [
+            [
+              "TAIL-WHIP",
+              "TACKLE"
+            ],
+            [
+              "TACKLE",
+              "GROWL"
+            ]
+          ],
+          "double": true,
+          "rewards": {
+            "balls": 0
+          }
+        },
+        {
+          "name": "Super Trainer Jols",
+          "class": "SUPERTRAINER",
+          "sprite": "orre_xd_supertrainer.png",
+          "team": [
+            210,
+            341,
+            271
+          ],
+          "levels": [
+            23,
+            23,
+            23
+          ],
+          "team_moves": [
+            [
+              "SCARY-FACE",
+              "TACKLE"
+            ],
+            [
+              "HARDEN",
+              "BUBBLE"
+            ],
+            [
+              "ABSORB",
+              "GROWL"
+            ]
+          ],
+          "double": true,
+          "rewards": {
+            "balls": 0
+          }
+        },
+        {
+          "name": "Matron Ladi",
+          "class": "MATRON",
+          "sprite": "orre_matron.png",
+          "team": [
+            331,
+            218
+          ],
+          "levels": [
+            23,
+            23
+          ],
+          "team_moves": [
+            [
+              "POISON-STING",
+              "LEER"
+            ],
+            [
+              "EMBER"
+            ]
+          ],
+          "double": true,
+          "rewards": {
+            "balls": 0
+          }
+        },
+        {
+          "name": "Fun Old Man Cron",
+          "class": "FUN_OLD_MAN",
+          "sprite": "orre_fun_old_man.png",
+          "team": [
+            116,
+            64,
+            286
+          ],
+          "levels": [
+            24,
+            24,
+            24
+          ],
+          "team_moves": [
+            [
+              "WATER-GUN",
+              "LEER"
+            ],
+            [
+              "FIRE-PUNCH",
+              "THUNDER-PUNCH",
+              "ICE-PUNCH"
+            ],
+            [
+              "ABSORB",
+              "TACKLE"
+            ]
+          ],
+          "double": true,
+          "rewards": {
+            "balls": 0
+          }
         }
       ],
       "shadow_pool": [
@@ -4976,7 +5096,7 @@
         {
           "name": "Casual Dude Cridel",
           "class": "CASUAL_DUDE",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_dude.png",
           "team": [
             341,
             333
@@ -5043,7 +5163,7 @@
         {
           "name": "Navigator Robell",
           "class": "NAVIGATOR",
-          "sprite": "orre_sailor.png",
+          "sprite": "orre_xd_navigator.png",
           "team": [
             163
           ],
@@ -5132,7 +5252,7 @@
         {
           "name": "Casual Dude Horbit",
           "class": "CASUAL_DUDE",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_dude.png",
           "team": [
             167,
             276
@@ -5253,7 +5373,7 @@
         {
           "name": "Area Leader Vander",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             66,
             263,
@@ -5399,7 +5519,7 @@
         {
           "name": "Researcher Hardig",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             273,
             165
@@ -5610,7 +5730,7 @@
         {
           "name": "Area Leader Eldof",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             258,
             278,
@@ -5687,7 +5807,7 @@
         {
           "name": "Navigator Folop",
           "class": "NAVIGATOR",
-          "sprite": "orre_sailor.png",
+          "sprite": "orre_xd_navigator.png",
           "team": [
             118,
             176
@@ -5723,7 +5843,7 @@
         {
           "name": "Casual Dude Kwane",
           "class": "CASUAL_DUDE",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_dude.png",
           "team": [
             231,
             180,
@@ -5767,7 +5887,7 @@
         {
           "name": "Casual Guy Napol",
           "class": "CASUAL_GUY",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_guy.png",
           "team": [
             262,
             299
@@ -5867,7 +5987,7 @@
         {
           "name": "Curmudgeon Metson",
           "class": "CURMUDGEON",
-          "sprite": "orre_fun_old_man.png",
+          "sprite": "orre_xd_curmudgeon.png",
           "team": [
             222,
             264,
@@ -5983,7 +6103,7 @@
         {
           "name": "Area Leader Taria",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             162,
             327,
@@ -6237,7 +6357,7 @@
         {
           "name": "Super Trainer Pixen",
           "class": "SUPERTRAINER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_supertrainer.png",
           "team": [
             352,
             207
@@ -6273,7 +6393,7 @@
         {
           "name": "Newscaster Edin",
           "class": "NEWSCASTER",
-          "sprite": "pt_reporter.png",
+          "sprite": "orre_xd_newscaster.png",
           "team": [
             44,
             168,
@@ -6353,7 +6473,7 @@
         {
           "name": "Area Leader Boyden",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             347,
             40,
@@ -6402,7 +6522,7 @@
         {
           "name": "Researcher Hombol",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             271,
             75
@@ -6482,7 +6602,7 @@
         {
           "name": "Navigator Carlon",
           "class": "NAVIGATOR",
-          "sprite": "orre_sailor.png",
+          "sprite": "orre_xd_navigator.png",
           "team": [
             320,
             166,
@@ -6754,7 +6874,7 @@
         {
           "name": "Casual Dude Burdon",
           "class": "CASUAL_DUDE",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_dude.png",
           "team": [
             153,
             320,
@@ -6798,7 +6918,7 @@
         {
           "name": "Area Leader Calus",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             253,
             262,
@@ -6899,7 +7019,7 @@
         {
           "name": "Curmudgeon Jimer",
           "class": "CURMUDGEON",
-          "sprite": "orre_fun_old_man.png",
+          "sprite": "orre_xd_curmudgeon.png",
           "team": [
             322,
             331,
@@ -7083,7 +7203,7 @@
         {
           "name": "Newscaster Dibel",
           "class": "NEWSCASTER",
-          "sprite": "pt_reporter.png",
+          "sprite": "orre_xd_newscaster.png",
           "team": [
             264,
             162,
@@ -7258,7 +7378,7 @@
         {
           "name": "Area Leader Hampy",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             338,
             337,
@@ -7411,7 +7531,7 @@
         {
           "name": "Newscaster Idlon",
           "class": "NEWSCASTER",
-          "sprite": "pt_reporter.png",
+          "sprite": "orre_xd_newscaster.png",
           "team": [
             264,
             162,
@@ -7671,7 +7791,7 @@
         {
           "name": "Curmudgeon Okor",
           "class": "CURMUDGEON",
-          "sprite": "orre_fun_old_man.png",
+          "sprite": "orre_xd_curmudgeon.png",
           "team": [
             44,
             192,
@@ -7715,7 +7835,7 @@
         {
           "name": "Casual Guy Ebzor",
           "class": "CASUAL_GUY",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_guy.png",
           "team": [
             281,
             203,
@@ -7767,7 +7887,7 @@
         {
           "name": "Area Leader Nocon",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             282,
             157,
@@ -7876,7 +7996,7 @@
         {
           "name": "Navigator Ovun",
           "class": "NAVIGATOR",
-          "sprite": "orre_sailor.png",
+          "sprite": "orre_xd_navigator.png",
           "team": [
             271,
             226,
@@ -8084,7 +8204,7 @@
         {
           "name": "Worker Releo",
           "class": "WORKER",
-          "sprite": "pt_worker.png",
+          "sprite": "orre_xd_worker.png",
           "team": [
             217,
             211,
@@ -8128,7 +8248,7 @@
         {
           "name": "Casual Dude Cark",
           "class": "CASUAL_DUDE",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_dude.png",
           "team": [
             112,
             85,
@@ -8276,7 +8396,7 @@
         {
           "name": "Area Leader Naday",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             257,
             130,
@@ -8445,7 +8565,7 @@
         {
           "name": "Casual Guy Ginner",
           "class": "CASUAL_GUY",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_guy.png",
           "team": [
             340,
             292,
@@ -8593,7 +8713,7 @@
         {
           "name": "Casual Dude Laks",
           "class": "CASUAL_DUDE",
-          "sprite": "orre_chaser_m.png",
+          "sprite": "orre_xd_casual_dude.png",
           "team": [
             366,
             205,
@@ -8749,7 +8869,7 @@
         {
           "name": "Super Trainer Nimblis",
           "class": "SUPERTRAINER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_supertrainer.png",
           "team": [
             110,
             204,
@@ -8817,7 +8937,7 @@
         {
           "name": "Area Leader Ragen",
           "class": "AREA_LEADER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_area_leader.png",
           "team": [
             377,
             306,
@@ -8882,7 +9002,7 @@
         {
           "name": "Researcher Newin",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             272,
             230,
@@ -9138,7 +9258,7 @@
         {
           "name": "Worker Saken",
           "class": "WORKER",
-          "sprite": "pt_worker.png",
+          "sprite": "orre_xd_worker.png",
           "team": [
             130,
             112,
@@ -9198,7 +9318,7 @@
         {
           "name": "Newscaster Sivil",
           "class": "NEWSCASTER",
-          "sprite": "pt_reporter.png",
+          "sprite": "orre_xd_newscaster.png",
           "team": [
             291,
             176,
@@ -9386,7 +9506,7 @@
         {
           "name": "Super Trainer Libal",
           "class": "SUPERTRAINER",
-          "sprite": "orre_cool_trainer_m.png",
+          "sprite": "orre_xd_supertrainer.png",
           "team": [
             101,
             377,
@@ -9563,7 +9683,7 @@
             "battle": {
               "name": "Cipher Admin Dakim",
               "class": "CIPHER_ADMIN",
-              "sprite": "blackbelt.png",
+              "sprite": "orre_xd_dakim.png",
               "team": [
                 9397,
                 375,
@@ -9992,7 +10112,7 @@
             "battle": {
               "name": "Mt. Battle Master Vander",
               "class": "MT_BATTLE_MASTER",
-              "sprite": "blackbelt.png",
+              "sprite": "orre_xd_area_leader.png",
               "team": [
                 289,
                 248,
@@ -11102,7 +11222,7 @@
         {
           "name": "Researcher Myron",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             100,
             100
@@ -11137,7 +11257,7 @@
         {
           "name": "Researcher Lethco",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             81,
             170,
@@ -11220,7 +11340,7 @@
         {
           "name": "Researcher Odlow",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             81,
             100,
@@ -11259,7 +11379,7 @@
         {
           "name": "Researcher Coren",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             81,
             100,
@@ -11295,7 +11415,7 @@
         {
           "name": "Researcher Dubik",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             100,
             100
@@ -11561,7 +11681,7 @@
         {
           "name": "Researcher Kotan",
           "class": "RESEARCHER",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_researcher.png",
           "team": [
             100,
             81,
@@ -11705,7 +11825,7 @@
             "battle": {
               "name": "Cipher Admin Ein",
               "class": "CIPHER_ADMIN",
-              "sprite": "orre_scientist.png",
+              "sprite": "orre_xd_ein.png",
               "team": [
                 9396,
                 171,
@@ -12413,7 +12533,7 @@
             "battle": {
               "name": "Kaminko Aide Chobin",
               "class": "KAMINKO_AIDE",
-              "sprite": "orre_chaser_m.png",
+              "sprite": "orre_xd_chobin.png",
               "team": [
                 191,
                 129
@@ -12540,6 +12660,16 @@
           }
         },
         {
+          "text": "The Robo Groudon",
+          "action": "EVENT",
+          "event": {
+            "lines": [
+              "Kaminko's Robo Groudon: a mechanical Groudon of riveted steel plates, taller than a house.",
+              "It doesn't move. Something inside it ticks."
+            ]
+          }
+        },
+        {
           "text": "The Robo Kyogre",
           "action": "EVENT",
           "event": {
@@ -12622,7 +12752,7 @@
             "battle": {
               "name": "Kaminko Aide Chobin",
               "class": "KAMINKO_AIDE",
-              "sprite": "orre_chaser_m.png",
+              "sprite": "orre_xd_chobin.png",
               "team": [
                 191,
                 130
@@ -13060,7 +13190,7 @@
         {
           "name": "Cipher R&D Tekot",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             366,
             341,
@@ -13126,7 +13256,7 @@
         {
           "name": "Cipher R&D Mesak",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             347,
             345
@@ -13320,7 +13450,7 @@
         {
           "name": "Cipher R&D Morbit",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             325,
             270,
@@ -13393,7 +13523,7 @@
         {
           "name": "Cipher R&D Elrok",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             333,
             360,
@@ -13429,7 +13559,7 @@
         {
           "name": "Cipher R&D Coffy",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             269,
             278,
@@ -13558,7 +13688,7 @@
         {
           "name": "Cipher R&D Klots",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             209,
             352,
@@ -13631,7 +13761,7 @@
             "battle": {
               "name": "Cipher Peon Naps",
               "class": "CIPHER_PEON",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_xd_naps.png",
               "team": [
                 198,
                 111,
@@ -13719,7 +13849,7 @@
             "battle": {
               "name": "Cipher Admin Lovrina",
               "class": "CIPHER_ADMIN",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_xd_lovrina.png",
               "team": [
                 370,
                 267,
@@ -17773,7 +17903,7 @@
         {
           "name": "Cipher R&D Hospel",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             168,
             203,
@@ -18002,7 +18132,7 @@
         {
           "name": "Cipher R&D Acrod",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             326,
             117,
@@ -18097,7 +18227,7 @@
                 "battle": {
                   "name": "Thug Zook",
                   "class": "THUG",
-                  "sprite": "orre_chaser_m.png",
+                  "sprite": "orre_xd_zook.png",
                   "team": [
                     9420,
                     84,
@@ -19050,7 +19180,7 @@
           {
             "name": "Elite Four Vander",
             "class": "ELITE_FOUR",
-            "sprite": "blackbelt.png",
+            "sprite": "orre_xd_area_leader.png",
             "is_boss_battle": true,
             "team": [
               242,
@@ -19125,7 +19255,7 @@
         "leader": {
           "name": "Champion Eldes",
           "class": "CHAMPION",
-          "sprite": "orre_cipher_peon.png",
+          "sprite": "orre_xd_eldes.png",
           "is_boss_battle": true,
           "team": [
             128,
@@ -19397,7 +19527,364 @@
           ],
           "event": {
             "world": "orre_gym",
-            "gym": "gym_birch"
+            "gym": {
+              "trainers": [
+                {
+                  "name": "Bodybuilder Jomas",
+                  "class": "COLOSSEUM",
+                  "sprite": "orre_bodybuilder.png",
+                  "team": [
+                    9395,
+                    335,
+                    233
+                  ],
+                  "levels": [
+                    35,
+                    34,
+                    34
+                  ],
+                  "team_moves": [
+                    [
+                      "SHADOW-RUSH",
+                      "MILK-DRINK",
+                      "DEFENSE-CURL",
+                      "ROLLOUT"
+                    ],
+                    [
+                      "SLASH",
+                      "AERIAL-ACE",
+                      "IRON-TAIL",
+                      "FALSE-SWIPE"
+                    ],
+                    [
+                      "CONVERSION-2",
+                      "TRI-ATTACK",
+                      "PSYBEAM",
+                      "ICE-BEAM"
+                    ]
+                  ],
+                  "double": true,
+                  "rewards": {
+                    "balls": 5
+                  },
+                  "is_boss_battle": true,
+                  "rematch_ace": 78
+                },
+                {
+                  "name": "Rider Delan",
+                  "class": "COLOSSEUM",
+                  "sprite": "orre_rider.png",
+                  "team": [
+                    9427,
+                    262,
+                    319
+                  ],
+                  "levels": [
+                    35,
+                    34,
+                    35
+                  ],
+                  "team_moves": [
+                    [
+                      "SHADOW-RUSH",
+                      "PERISH-SONG",
+                      "SWORDS-DANCE",
+                      "SLASH"
+                    ],
+                    [
+                      "CRUNCH",
+                      "TAKE-DOWN",
+                      "IRON-TAIL",
+                      "ROAR"
+                    ],
+                    [
+                      "DIVE",
+                      "CRUNCH",
+                      "EARTHQUAKE",
+                      "SLASH"
+                    ]
+                  ],
+                  "double": true,
+                  "rewards": {
+                    "balls": 5
+                  },
+                  "is_boss_battle": true,
+                  "rematch_ace": 78
+                },
+                {
+                  "name": "Cipher Peon Nella",
+                  "class": "COLOSSEUM",
+                  "sprite": "orre_cipher_peon.png",
+                  "team": [
+                    9391,
+                    324,
+                    218
+                  ],
+                  "levels": [
+                    35,
+                    35,
+                    35
+                  ],
+                  "team_moves": [
+                    [
+                      "SHADOW-RUSH",
+                      "FEINT-ATTACK",
+                      "HOWL",
+                      "SMOG"
+                    ],
+                    [
+                      "HEAT-WAVE",
+                      "SLUDGE-BOMB",
+                      "BODY-SLAM",
+                      "IRON-TAIL"
+                    ],
+                    [
+                      "HEAT-WAVE",
+                      "ROCK-SLIDE",
+                      "BODY-SLAM",
+                      "ROCK-SMASH"
+                    ]
+                  ],
+                  "double": true,
+                  "rewards": {
+                    "balls": 5
+                  },
+                  "music": "orre/cipher_battle",
+                  "is_boss_battle": true,
+                  "rematch_ace": 79
+                },
+                {
+                  "name": "Cipher Peon Ston",
+                  "class": "COLOSSEUM",
+                  "sprite": "orre_cipher_peon.png",
+                  "team": [
+                    9426,
+                    44,
+                    345,
+                    332
+                  ],
+                  "levels": [
+                    35,
+                    35,
+                    35,
+                    35
+                  ],
+                  "team_moves": [
+                    [
+                      "SHADOW-RUSH",
+                      "SOLAR-BEAM",
+                      "SYNTHESIS",
+                      "MAGICAL-LEAF"
+                    ],
+                    [
+                      "GIGA-DRAIN",
+                      "SLUDGE-BOMB",
+                      "PROTECT",
+                      "TOXIC"
+                    ],
+                    [
+                      "ANCIENT-POWER",
+                      "GIGA-DRAIN",
+                      "SLUDGE-BOMB",
+                      "AMNESIA"
+                    ],
+                    [
+                      "COUNTER",
+                      "SPIKES",
+                      "INGRAIN",
+                      "BULLET-SEED"
+                    ]
+                  ],
+                  "double": true,
+                  "rewards": {
+                    "balls": 5
+                  },
+                  "music": "orre/cipher_battle",
+                  "is_boss_battle": true,
+                  "rematch_ace": 79
+                },
+                {
+                  "name": "Cipher Nascour",
+                  "class": "CIPHER_ADMIN",
+                  "sprite": "orre_xd_nascour.png",
+                  "team": [
+                    9431,
+                    282,
+                    178,
+                    355,
+                    364,
+                    256
+                  ],
+                  "levels": [
+                    34,
+                    36,
+                    35,
+                    36,
+                    36,
+                    35
+                  ],
+                  "team_moves": [
+                    [
+                      "SHADOW-RUSH",
+                      "HYPER-BEAM",
+                      "IRON-DEFENSE",
+                      "METAL-CLAW"
+                    ],
+                    [
+                      "PSYCHIC",
+                      "THUNDERBOLT",
+                      "TAUNT",
+                      "CALM-MIND"
+                    ],
+                    [
+                      "PSYCHIC",
+                      "GIGA-DRAIN",
+                      "CONFUSE-RAY",
+                      "NIGHT-SHADE"
+                    ],
+                    [
+                      "SHADOW-BALL",
+                      "PSYCHIC",
+                      "CONFUSE-RAY",
+                      "CURSE"
+                    ],
+                    [
+                      "ICE-BEAM",
+                      "WATERFALL",
+                      "BODY-SLAM",
+                      "ATTRACT"
+                    ],
+                    [
+                      "BLAZE-KICK",
+                      "SWAGGER",
+                      "FOCUS-ENERGY",
+                      "BOUNCE"
+                    ]
+                  ],
+                  "double": true,
+                  "rewards": {
+                    "balls": 10
+                  },
+                  "team_items": [
+                    "METAL_COAT",
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "music": "orre/cipher_battle",
+                  "is_boss_battle": true,
+                  "dialogue": {
+                    "intro": [
+                      "Nascour: So you are the one who has undone every plan of ours. I am Nascour, Cipher's director.",
+                      "Nascour: Let us see whether your Pokemon can stand against my masterpiece."
+                    ],
+                    "player_won": [
+                      "Nascour: Defeated... Forgive me, Master. I have failed you."
+                    ]
+                  },
+                  "rematch_ace": 80
+                }
+              ],
+              "leader": {
+                "name": "Cipher Head Evice",
+                "class": "CIPHER_HEAD",
+                "music": "orre/evice_battle",
+                "sprite": "orre_leader_evice.png",
+                "is_boss_battle": true,
+                "team": [
+                  9399,
+                  372,
+                  67,
+                  212,
+                  289,
+                  199
+                ],
+                "levels": [
+                  34,
+                  36,
+                  37,
+                  36,
+                  36,
+                  37
+                ],
+                "rewards": {
+                  "balls": 25,
+                  "RARE_CANDY": 5
+                },
+                "victory_flag": "orre_evice_beaten",
+                "dialogue": {
+                  "intro": [
+                    "The floor of the arena splits open. Up rises... Phenac's mayor, Es Cade?!",
+                    "Es Cade: Nascour, you fool. Must I do everything myself?",
+                    "He tears away the kindly mayor's face. Beneath it: Evice, the head of Cipher!",
+                    "Evice: I built Realgam Tower. I built Cipher. And I will have Orre. Come, then!"
+                  ],
+                  "player_won": [
+                    "Evice: Impossible... My Cipher... my tower...",
+                    "Rui: You did it! Cipher's finished - and every Shadow Pokemon can be saved now!"
+                  ],
+                  "player_lost": [
+                    "Evice: Cipher cannot be beaten! Leave my tower!"
+                  ]
+                },
+                "team_moves": [
+                  [
+                    "SHADOW-RUSH",
+                    "CRUNCH",
+                    "THUNDER",
+                    "ROCK-SLIDE"
+                  ],
+                  [
+                    "DRAGON-CLAW",
+                    "AERIAL-ACE",
+                    "DOUBLE-EDGE",
+                    "DRAGON-DANCE"
+                  ],
+                  [
+                    "EARTHQUAKE",
+                    "ROCK-SLIDE",
+                    "BULK-UP",
+                    "STRENGTH"
+                  ],
+                  [
+                    "SILVER-WIND",
+                    "METAL-CLAW",
+                    "BATON-PASS",
+                    "SWORDS-DANCE"
+                  ],
+                  [
+                    "EARTHQUAKE",
+                    "AERIAL-ACE",
+                    "BULK-UP",
+                    "COUNTER"
+                  ],
+                  [
+                    "WATER-PULSE",
+                    "PSYCHIC",
+                    "SHADOW-BALL",
+                    "SKILL-SWAP"
+                  ]
+                ],
+                "team_items": [
+                  "NUGGET",
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "double": true,
+                "rematch_ace": 82
+              },
+              "requirements": {
+                "badges": 4,
+                "flag": "col_gonzap_realgam",
+                "fail_text": "Cipher's Colosseum is reached by the lift at the end of the Tower Halls."
+              },
+              "rematch_heal": true
+            }
           }
         },
         {
@@ -20450,7 +20937,7 @@
                 "battle": {
                   "name": "Cipher Admin Ein",
                   "class": "CIPHER_ADMIN",
-                  "sprite": "orre_cipher_peon.png",
+                  "sprite": "orre_xd_ein.png",
                   "team": [
                     9396,
                     121,
@@ -20524,7 +21011,7 @@
                 "battle": {
                   "name": "Cipher Admin Ein",
                   "class": "CIPHER_ADMIN",
-                  "sprite": "orre_cipher_peon.png",
+                  "sprite": "orre_xd_ein.png",
                   "team": [
                     310,
                     121,
@@ -20777,7 +21264,7 @@
                 "battle": {
                   "name": "Cipher Admin Dakim",
                   "class": "CIPHER_ADMIN",
-                  "sprite": "orre_cipher_peon.png",
+                  "sprite": "orre_xd_dakim.png",
                   "team": [
                     9397,
                     328,
@@ -20851,7 +21338,7 @@
                 "battle": {
                   "name": "Cipher Admin Dakim",
                   "class": "CIPHER_ADMIN",
-                  "sprite": "orre_cipher_peon.png",
+                  "sprite": "orre_xd_dakim.png",
                   "team": [
                     229,
                     328,
@@ -21748,7 +22235,7 @@
         {
           "name": "Navigator Abson",
           "class": "NAVIGATOR",
-          "sprite": "orre_sailor.png",
+          "sprite": "orre_xd_navigator.png",
           "team": [
             342,
             279,
@@ -23013,7 +23500,7 @@
         {
           "name": "Cipher R&D Kaller",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             222,
             73,
@@ -23069,7 +23556,7 @@
         {
           "name": "Cipher R&D Loket",
           "class": "CIPHER_R&D",
-          "sprite": "orre_scientist.png",
+          "sprite": "orre_xd_cipher_rd.png",
           "team": [
             275,
             210,
@@ -23458,7 +23945,7 @@
             "battle": {
               "name": "Cipher Admin Lovrina",
               "class": "CIPHER_ADMIN",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_xd_lovrina.png",
               "team": [
                 282,
                 368,
@@ -23645,7 +24132,7 @@
             "battle": {
               "name": "Cipher Admin Snattle",
               "class": "CIPHER_ADMIN",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_xd_snattle.png",
               "team": [
                 375,
                 195,
@@ -23727,11 +24214,11 @@
             "battle": {
               "name": "Cipher Admin Ardos",
               "class": "CIPHER_ADMIN",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_xd_ardos.png",
               "team": [
                 9403,
                 65,
-                117,
+                230,
                 214,
                 9338,
                 9343
@@ -23739,7 +24226,7 @@
               "levels": [
                 47,
                 46,
-                46,
+                47,
                 46,
                 47,
                 47
@@ -23988,7 +24475,7 @@
             "battle": {
               "name": "Cipher Admin Eldes",
               "class": "CIPHER_ADMIN",
-              "sprite": "orre_cipher_peon.png",
+              "sprite": "orre_xd_eldes.png",
               "team": [
                 291,
                 9412,
@@ -24086,7 +24573,7 @@
                 "battle": {
                   "name": "Grand Master Greevil",
                   "class": "GRAND_MASTER",
-                  "sprite": "orre_chaser_m.png",
+                  "sprite": "orre_xd_greevil.png",
                   "team": [
                     9400
                   ],
@@ -24125,7 +24612,7 @@
                 "battle": {
                   "name": "Grand Master Greevil",
                   "class": "GRAND_MASTER",
-                  "sprite": "orre_chaser_m.png",
+                  "sprite": "orre_xd_greevil.png",
                   "team": [
                     9331,
                     9346,
@@ -24216,7 +24703,7 @@
                 "lugia": {
                   "name": "Grand Master Greevil",
                   "class": "GRAND_MASTER",
-                  "sprite": "orre_chaser_m.png",
+                  "sprite": "orre_xd_greevil.png",
                   "team": [
                     9400
                   ],
@@ -24243,7 +24730,7 @@
                 "shadows": {
                   "name": "Grand Master Greevil",
                   "class": "GRAND_MASTER",
-                  "sprite": "orre_chaser_m.png",
+                  "sprite": "orre_xd_greevil.png",
                   "team": [
                     9331,
                     9346,
@@ -24312,7 +24799,7 @@
                 "stand_ins": {
                   "name": "Grand Master Greevil",
                   "class": "GRAND_MASTER",
-                  "sprite": "orre_chaser_m.png",
+                  "sprite": "orre_xd_greevil.png",
                   "team": [
                     310,
                     277,

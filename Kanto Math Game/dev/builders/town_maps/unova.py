@@ -5026,6 +5026,17 @@ CT_ROOF = route(
     hidden={"10,13": "GHOST_GEM"}, title="Celestial Tower")   # (the Black Fog: CELESTIAL_TOWER's route_menu, as every haunt's, 11-24)
 # (Celestial Tower's floors: Black 2's camera 33 looks along the inside walls, and from it or our live camera the spiral floor
 #  is lost. Jordan 11-24, "3D now": live 3D anyway, the floor fix on ROADMAP_UNOVA; they were drawn top-down before.)
+def _bell_roof(m):
+    """Celestial Tower's roof (11-26, the Journal's PT_FULL): the bell is a sign tile read from below it (walk_town reads a
+    sign_event only on a "!"), and the pocket north of the stairs up from 4F (x 20-23, y 9-13: walled off from the roof) is
+    walled in, so you come up beside the stairs on the roof side."""
+    _put_char(m, 16, 10, "!")
+    m["signs"] = [["It's Celestial Tower's bell."]]
+    _wall(m, 20, 9, 23, 13)
+    return m
+
+
+_bell_roof(CT_ROOF)
 CT_ROOF["sign_events"] = {"16,10": {"text": "The bell", "action": "EVENT", "event": {
     "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through the area..."],
     "flag": "b2_celestial_bell"}}}
@@ -8466,6 +8477,66 @@ GEO_W1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUTSIDE_W1 = {390: 389, 391: -1, 392: 389, 393: -1, 394: 389, 395: -1, 396: 389}
 
 
+_TEAMS_W1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "unova_teams_w1.json"), encoding="utf-8"))
+
+
+def _w1(tid, **over):
+    """A battle from Pokemon White's own trainer table (unova_trainers.py --white writes unova_teams_w1.json)."""
+    t = {k: v for k, v in _TEAMS_W1[str(tid)].items() if k != "b2_id"}
+    t.update(over)
+    return t
+
+
+# ---- 12c, part 24 (11-29): Black and White's story battles two years ago (Jordan: "BW story scenes", the past). Cheren
+# and Bianca battle you along the way with White's own teams (unova_teams_w1.json); each picks by your first partner as
+# BW does - Cheren the one strong against it, Bianca the one weak to it - and White's ids come in that order: a list
+# (Snivy's, Tepig's, Oshawott's player). N's teams are White's too. Sheets: Cheren w1_c7, Bianca w1_c134, N w1_c103.
+RIVAL_SHEET = {"Cheren": "sheet:w1_c7.png", "Bianca": "sheet:w1_c134.png", "N": "sheet:w1_c103.png"}
+
+
+def _story_battle(who, ids, flag, intro, won, cond=(), after=None, label=None, daily=None):
+    """A story battle two years ago: [one variant per starter (ids: Snivy's, Tepig's, Oshawott's player; one id = everyone),
+    a default, then `after` once it's won]. daily: [lines once today's is won] - a rematch once a day by the real clock
+    (the event's "daily" flag: Cheren on Victory Road, Bianca in Nuvema after the Hall of Fame)."""
+    ids = list(ids) if isinstance(ids, (list, tuple)) else [ids] * 3
+    label = label or who
+    look = RIVAL_SHEET.get(who)
+
+    def one(tid, condition):
+        ev = {"lines": list(intro), "flag": flag,
+              "battle": _w1(tid, name=who, sprite=who.lower() + ".png", dialogue={"player_won": list(won)})}
+        if daily:
+            ev.update(daily=True, done=list(daily))
+        return {"text": label, "action": "EVENT", "_look": look,
+                "condition": condition + list(cond) + ([] if daily else ["not:" + flag]), "event": ev}
+    starters = (495, 498, 501)
+    out = [one(t, ["world:unova_story:starter:%d" % s]) for t, s in zip(ids, starters)]
+    out.append(one(ids[0], ["not:world:unova_story:starter:%d" % s for s in starters]))
+    if after:
+        out.append(_say(label + " ", *after, condition=[flag], _look=look))
+    return out
+
+
+# ---- 12c, part 31 (11-29): BW's post-game Sage hunt. After the Hall of Fame, Looker (in Mom's clothes - "I still wear my
+# disguise!") asks you to find the six Sages hiding around Unova and gives a Super Rod (Nuvema, your house: White's 390
+# n3, text 429). Each Sage talks (their own zone's text), gives a TM Ghetsis gave them, and goes with Looker: Gorm in the
+# Dreamyard (TM75 Swords Dance, our TM088), Zinzolin in Cold Storage's container (TM01 Hone Claws, TM289), Bronius in
+# Chargestone B2F (TM69 Rock Polish, TM282), Giallo on Route 14 (TM08 Bulk Up, TM064), Ryoku in Relic Castle (TM04 Calm
+# Mind, TM129 - BW's is the deep chamber 181: on B1F till the deeper floors are built), Rood on Route 18 (TM32 Double Team,
+# TM275). Once all six are found, Looker has news of N and a dragon.
+SAGE_FLAGS = ["w1_sage_gorm", "w1_sage_zinzolin", "w1_sage_bronius", "w1_sage_giallo", "w1_sage_ryoku", "w1_rood_tm"]
+LOOKER_OFF = "Looker: Accept my thanks! The rest of the Seven Sages are still at large - their thoughts, their hopes, these I " \
+             "must know! Until we meet again!"
+
+
+def _sage(name, code, lines, ask, answer, tm, flag):
+    """A Sage two years ago, after Looker's ask: their lines, a TM, then Looker takes them along."""
+    return {"text": name, "action": "EVENT", "_look": "sheet:w1_c%d.png" % code, "condition": ["w1_looker_met", "not:" + flag],
+            "event": {"lines": list(lines) + ["Looker: " + ask, "%s: %s" % (name, answer), LOOKER_OFF,
+                                              "Looker went off with %s." % name],
+                      "gift_item": {tm: 1}, "flag": flag}}
+
+
 def _past(build):
     """build() with Pokemon White's layout and doors in place of Black 2's (the helpers read the module's GEO / OUTSIDE)."""
     global GEO, OUTSIDE, _OBJ_TAG
@@ -8487,10 +8558,42 @@ PAST_BACK = {"text": "Professor Juniper", "action": "EVENT", "event": {
 def _past_nuvema():
     rooms = {
         "hero": room(390, {0: _say("Mother", "Mom: My child's off on a Pokemon journey today too! I wonder where they'll go, "
-                                   "and what kind of Pokemon they'll meet.")}, {}, (14, 12), stairs={391: ("^", "ROOM:hero_2f")}),
-        "hero_2f": room(391, {0: _say("Cheren", "Cheren: Would you get a move on and open the gift box already? The Pokemon are "
-                                      "just as excited to meet us!")},
-                        {}, None, stairs={390: ("v", "ROOM:hero")}),
+                                   "and what kind of Pokemon they'll meet."),
+                           3: [{"text": "Looker", "action": "EVENT", "_look": "sheet:w1_c147.png",   # (part 31: the Sage hunt)
+                                "condition": ["past_hall_of_fame", "not:w1_looker_met"], "event": {"lines": [
+                                    "\"Mom\": Oh! I still wear my disguise! Pardon! Let me introduce myself.",
+                                    "I am a globe-trotting elite of the International Police. My code name... it is Looker!",
+                                    "Looker: Thanks to the Gym Leaders and to you, Team Plasma's castle has fallen, and its members "
+                                    "have gone their separate ways.",
+                                    "Looker: But the ones known as the Seven Sages - still they hide in the Unova region.",
+                                    "Looker: Alder, the Champion of renown, recommended you. Travel Unova and search it up and down "
+                                    "for the Seven Sages!",
+                                    "Looker: Excellent! I thank you! Permit me to give this into your hands!",
+                                    "{player_name} received a Super Rod!",
+                                    "Mom: ...What does a Super Rod have to do with looking for those people?",
+                                    "Looker: What a magnificent question! I admire it. Absolutely nothing!"],
+                                    "gift_item": {"SUPER_ROD": 1}, "flag": "w1_looker_met"}},
+                               {"text": "Looker ", "action": "EVENT", "_look": "sheet:w1_c147.png",
+                                "condition": ["w1_looker_met", "not:w1_sages_news"] + SAGE_FLAGS, "event": {"lines": [
+                                    "Looker: All six Sages found! A thousand thanks!",
+                                    "Looker: And on a topic I must speak to you: someone far from here has seen a person like N... "
+                                    "and a dragon Pokemon. I go to verify it. We will meet again one day!"],
+                                    "flag": "w1_sages_news"}},   # (the Journal's w1_s_sages ends on it, 11-29)
+                               # (as BW, Looker leaves once he's asked - he turns up at each Sage - and is back for the
+                               #  news once all six are found: one option at a time, or the game offers a menu)
+                               ]}, {}, (14, 12), stairs={391: ("^", "ROOM:hero_2f")}),
+        "hero_2f": room(391, {   # (BW's first battles, in your room: Bianca, then Cheren - Lv 5)
+            0: [_say("Cheren", "Cheren: Would you get a move on and open the gift box already? The Pokemon are just as excited "
+                     "to meet us!", condition=["not:w1_nuv_bianca"], _look=RIVAL_SHEET["Cheren"])] +
+               _story_battle("Cheren", (53, 54, 55), "w1_nuv_cheren",
+                             ["Cheren: ...Fine. Since Bianca insists. I'll show you what a real battle looks like."],
+                             ["Cheren: I see... So that's a Pokemon battle. I need to learn more."],
+                             cond=["w1_nuv_bianca"], after=["Cheren: Let's go to Professor Juniper's lab and thank her."])},
+                        {}, None, stairs={390: ("v", "ROOM:hero")},
+                        extra_people=[(8, 3, _story_battle("Bianca", (59, 60, 61), "w1_nuv_bianca",
+                             ["Bianca: Hey! Since we have our Pokemon, let's have a battle! ...Cheren won't? Then you and me!"],
+                             ["Bianca: Aww... I lost. But our Pokemon did their best!"],
+                             after=["Bianca: Our Pokemon battled so hard... Look at your room, though. Ehehe... sorry!"]))]),   # (White's spot for her, 9,2, is wall on its grid)
         "bianca": room(392, {0: _say("Bianca's Dad", "Bianca's Dad: Even if there are many things you want to do, you're only one "
                                      "person. It's frustrating, isn't it?"),
                              1: _say("Bianca's Mom", "Bianca's Mom: Choosing one thing means giving up something else. Of course "
@@ -8510,7 +8613,12 @@ def _past_nuvema():
                           4: _say("Pokemon in the lab", "Skreet! Skreet!")},
                     {}, (9, 4)),
     }
-    m = town(389, {0: _say("Man in town", "The power of science is amazing! Now you can use infrared to do all sorts of things "
+    m = town(389, {3: _story_battle("Bianca", (594, 595, 596), "w1_nuv_bianca_post",   # (part 27: BW's weekend battle - n3)
+                                    ["Bianca: {player_name}! Welcome home! I've been training the whole time. Battle me!"],
+                                    ["Bianca: Hehe... I lost. But I'm happy! Come back next weekend, okay?"],
+                                    cond=["past_hall_of_fame", "weekday:sat,sun"],
+                                    daily=["Bianca: One battle a day! Come back again, okay?"]),
+                   0: _say("Man in town", "The power of science is amazing! Now you can use infrared to do all sorts of things "
                            "in the blink of an eye!"),
                    1: _say("Woman in town", "Do you think traveling with Pokemon changes people?"),
                    2: _say("Girl in town", "I've heard there are lots of Pokemon and people out in the world. Their stories get me "
@@ -8537,16 +8645,6 @@ PAST_NUVEMA["landings"] = [[9, 5]]   # (in and out by the Memory Link, in the la
 # Bianca's battles, Fennel's Dream Mist and the Munna).
 OUTSIDE_W1.update({318: 317, 320: 397, 398: 397, 399: 397, 400: -1, 401: 397, 402: -1, 403: 397, 404: -1, 405: 397,
                    7: 6, 8: 6, 9: 6, 10: -1, 11: 6, 12: -1, 13: 6, 14: -1, 15: 6})
-_TEAMS_W1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "unova_teams_w1.json"), encoding="utf-8"))
-
-
-def _w1(tid, **over):
-    """A battle from Pokemon White's own trainer table (unova_trainers.py --white writes unova_teams_w1.json)."""
-    t = {k: v for k, v in _TEAMS_W1[str(tid)].items() if k != "b2_id"}
-    t.update(over)
-    return t
-
-
 PAST_HOME = {"text": "Trainer with a C-Gear", "action": "EVENT", "event": {
     "lines": ["Your C-Gear's Memory Link is still connected. Go back to your own time?",
               "Your C-Gear hums... You're back in Nuvema, today!"], "travel": "NUVEMA_TOWN", "land": ["lab", 6, 12]}}
@@ -8612,7 +8710,12 @@ def _past_west():
                      1: _say("Woman in town", "What's this? You and your Pokemon somehow resemble each other!"),
                      2: _say("Lady in town", "Pokemon do everything they can for people, and people treat them with love."),
                      3: _say("Gentleman in town", "Let me give you the benefit of my experience: you can take six Pokemon with you!"),
-                     28: _say("Girl by the grass", "Some wild Pokemon jump out and attack... but you can make friends with them!")},
+                     28: _say("Girl by the grass", "Some wild Pokemon jump out and attack... but you can make friends with them!"),
+                     11: _story_battle("N", 64, "w1_acc_n",
+                                       ["N: Your Pokemon... It just said something. ...They're saying they want to be free. "
+                                        "My name is N. Show me - let me hear your Pokemon's voice!"],
+                                       ["N: ...I've never heard a Pokemon say such things. As long as Pokemon are kept in Poke "
+                                        "Balls, they'll never be perfect beings. I have to change the world."])},
                {}, {398: ("center", "center"), 399: ("house", "house_w"), 401: ("house", "house_n"), 403: ("house", "house_nw"),
                     405: ("house", "music"), 320: ("gate", "gate_w", "PAST_UNOVA_ROUTE_2")},
                acc_rooms, edges={"v": ("PAST_UNOVA_ROUTE_1", [(x, 31) for x in range(20, 26)])}, title="Accumula Town (two years ago)")
@@ -8632,7 +8735,10 @@ def _past_west():
                      12: _pball("Poke Ball on the hill", "GREAT_BALL", "r2_great_ball", "a Great Ball"),
                      13: _pball("Poke Ball by the gate", "POTION", "r2_potion_2", "a Potion")},
                {}, exits={"^": ("PAST_STRIATON_CITY", [(x, 0) for x in range(48, 54)]), "v": ("PAST_ACCUMULA_TOWN", [(25, y) for y in range(39, 42)])},
-               trainers={3: ("Youngster Jimmy", 1), 4: ("Lass Mali", 1), 5: ("Youngster Roland", 1)}, title="Route 2 (two years ago)")
+               trainers={3: ("Youngster Jimmy", 1), 4: ("Lass Mali", 1), 5: ("Youngster Roland", 1)}, title="Route 2 (two years ago)",
+               extra_people=[(49, 4, _story_battle("Bianca", (498, 499, 500), "w1_r2_bianca",
+                                                   ["Bianca: Wait for meee! I caught a Pokemon! Let's battle, okay?"],
+                                                   ["Bianca: Aww, I lost again! You and your Pokemon are so in sync!"]))])
     _wall(r2, 32, 32, 63, 63)
     _put_char(r2, 14, 46, "b")
     r2["edge_to"] = {"%d,0" % x: [x, 30] for x in range(48, 54)}
@@ -8647,14 +8753,14 @@ def _past_west():
         return {"text": who, "action": "EVENT", "_look": "sheet:" + sheet,
                 "condition": ["world:unova_story:starter:%d" % starter, "not:past_badge_trio"], "event": {
                     "lines": ["%s: Welcome to the Striaton City Gym! I'm %s, and I'll be your opponent!" % (who, who)],
-                    "battle": dict(_b2(tid, sprite="trio_cilan_chili_cress.png",
+                    "battle": dict(_w1(tid, name=who, sprite="trio_cilan_chili_cress.png",
                                        dialogue={"player_won": ["%s: You're the real thing! Take this: the Trio Badge!" % who]}),
                                    **{"class": "GYM_LEADER", "rewards": {"balls": 4, "TM230": 1}}),   # (BW: TM83 Work Up)
                     "flag": "past_badge_trio"}}
 
-    brothers = [brother("Chili", 494, 495, "w1_c179.png"), brother("Cress", 495, 498, "w1_c178.png"),   # (Fire against Snivy,
-                brother("Cilan", 496, 501, "w1_c85.png"),                                               #  Water against Tepig, Grass
-                dict(brother("Cilan", 496, 0, "w1_c85.png"), condition=["not:past_badge_trio"] + ["not:world:unova_story:starter:%d" % n for n in (495, 498, 501)]),       #  against Oshawott; else Cilan)
+    brothers = [brother("Chili", 11, 495, "w1_c179.png"), brother("Cress", 13, 498, "w1_c178.png"),   # (Fire against Snivy,
+                brother("Cilan", 12, 501, "w1_c85.png"),                                               #  Water against Tepig, Grass
+                dict(brother("Cilan", 12, 0, "w1_c85.png"), condition=["not:past_badge_trio"] + ["not:world:unova_story:starter:%d" % n for n in (495, 498, 501)]),       #  against Oshawott; else Cilan)
                 _say("Cilan ", "Cilan: That Trio Badge is a keepsake of our battle. Come back two years on - we'll have a restaurant!",
                      _look="sheet:w1_c85.png", condition=["past_badge_trio"])]
 
@@ -8700,7 +8806,12 @@ def _past_west():
         "school": room(15, {0: _say("Teacher", "This Trainers' School exists for Trainers who want to know more about Pokemon!"),
                             1: _say("Ace Trainer in class", "Some moves can only be taught with TMs, and TMs can be used over and over."),
                             3: _say("Girl in class", "Abilities have all sorts of effects, many of them in battle!"),
-                            4: _say("Boy in class", "You can stop a Pokemon's evolution by pressing B while it's evolving!")},
+                            4: _say("Boy in class", "You can stop a Pokemon's evolution by pressing B while it's evolving!"),
+                            5: _story_battle("Cheren", (287, 288, 289), "w1_school_cheren",
+                                             ["Cheren: You came to learn too? Good. Let's see what we've both learned - battle me!"],
+                                             ["Cheren: ...Your Pokemon really trust you. I should study harder."],
+                                             after=["Cheren: The Gym Leader uses the type strong against your partner. Prepare "
+                                                    "for that."])},
                        {}, (38, 10)),
     }
     st = town(6, {0: _say("Hiker by the fountain", "No matter how often I challenge the Gym Leader, he always uses Pokemon I don't like..."),
@@ -8726,7 +8837,14 @@ def _past_west():
         st["rooms"][r]["title"] = t
     out["striaton"] = st
 
-    dy = route(152, {4: _pball("Poke Ball by the fence", "REPEL", "dy_repel", "a Repel"),
+    dy = route(152, {21: _sage("Gorm", 190, [
+                         "Gorm: Boo! Were you surprised? Oh, Trainer-who-destroyed-our-castle, I was quite surprised by you!",
+                         "Gorm: Our plan was to surprise people by making our castle appear with the legendary Pokemon... Now that "
+                         "I've seen your strength of spirit, I wonder if it would have worked at all. Take this with you."],
+                         "Ah... And now, about Team Plasma... I am an officer of the International Police - you must tell me "
+                         "everything!", "Musharna's Dream Mist shows dreams, but they are only illusions. The dreams you make real "
+                         "yourself are the real dreams.", "TM088", "w1_sage_gorm"),
+                     4: _pball("Poke Ball by the fence", "REPEL", "dy_repel", "a Repel"),
                      5: _pball("Poke Ball in the grass", "POTION", "dy_potion", "a Potion"),
                      6: _pball("Poke Ball by the ruins", "PARALYZE_HEAL", "dy_paralyze_heal", "a Paralyze Heal"),
                      14: _pball("Poke Ball in the old factory", "REVIVE", "dy_revive", "a Revive"),
@@ -8776,6 +8894,9 @@ def _past_mid():
         2: _say("Kid by the path", "Maybe I could have won if I'd used a Potion at some point?"),
         3: _say("Nursery Aide by the path", "Battling is popular at this Day Care. Go in the playground and you'll be pestered into it!"),
         28: _say("Kid by the preschool", "Sometimes they let us play with Pokemon!"),
+        21: _story_battle("Cheren", (56, 57, 58), "w1_r3_cheren",
+                          ["Cheren: {player_name}! I've been battling the preschoolers... Now let's see how strong we've both become!"],
+                          ["Cheren: You're getting stronger. I'll have to catch up."]),
         17: _pball("Poke Ball in the west grass", "REPEL", "r3_repel", "a Repel"),
         18: _pball("Poke Ball by the pond", "FULL_HEAL", "r3_full_heal", "a Full Heal"),
         19: _pball("Poke Ball by the trees", "GREAT_BALL", "r3_great_ball", "a Great Ball"),
@@ -8807,7 +8928,33 @@ def _past_mid():
         r3["rooms"][r]["title"] = t
     out["route3"] = r3
 
-    out["ws"] = route(324, {1: _pball("Poke Ball in the cave", "ESCAPE_ROPE", "ws_escape_rope", "an Escape Rope"),
+    # (part 25: BW's Wellspring Cave - one Grunt and his Patrat, then a Double Battle beside Cheren against two more; White's
+    # 294, then 62 + 63, Cheren with his Route 3 team by your partner. Cheren stands at the file's n0, the Grunts n2-5)
+    cheren_tag = _w1(56)
+    tag = _w1(62, name="Team Plasma Grunt", sprite="plasma_grunt.png", battle_options={"double": True,
+              "partner": {"name": "Cheren", "class": "PKMN_TRAINER", "sprite": "cheren.png", "team": cheren_tag["team"],
+                          "levels": cheren_tag["levels"],
+                          "team_choice": {s_: _TEAMS_W1[str(t_)]["team"] for s_, t_ in (("495", 56), ("498", 57), ("501", 58))}},
+              "second_trainer": _w1(63, name="Team Plasma Grunt", sprite="plasma_grunt.png")},
+              dialogue={"player_won": ["Grunt: We were just trying to free the Pokemon from people! ...Retreat!",
+                                       "The Grunts fled deeper into the cave... then out past you, and away."]})
+    ws_story = {
+        4: {"text": "Team Plasma Grunt", "action": "EVENT", "condition": ["not:w1_ws_grunt"], "event": {
+            "lines": ["Grunt: Pokemon should be liberated from foolish people like you! Team Plasma will show you!"],
+            "battle": _w1(294, name="Team Plasma Grunt", sprite="plasma_grunt.png",
+                          dialogue={"player_won": ["Grunt: Hmph! You got lucky... Guys! Get over here!"]}),
+            "flag": "w1_ws_grunt"}},
+        2: {"text": "Team Plasma Grunt ", "action": "EVENT", "condition": ["w1_ws_grunt", "not:w1_ws_plasma"], "event": {
+            "lines": ["Grunt: So, you beat one of us. Two of us, then! Fight us in a Double Battle!",
+                      "Cheren: Then {player_name} and I will battle together. Let's go!"],
+            "battle": tag, "flag": "w1_ws_plasma"}},
+        5: _say("Team Plasma Grunt  ", "Grunt: Don't get in Team Plasma's way!", condition=["not:w1_ws_plasma"]),
+        3: _say("Team Plasma Grunt   ", "Grunt: These Pokemon need to be freed from people!", condition=["not:w1_ws_plasma"]),
+        0: [_say("Cheren", "Cheren: Team Plasma, cornered in here... {player_name}, let's stop them together!",
+                 condition=["not:w1_ws_plasma"], _look=RIVAL_SHEET["Cheren"]),
+            _say("Cheren ", "Cheren: They ran off... Team Plasma says they'll liberate Pokemon, but they just take them. I'll "
+                 "head on to Nacrene.", condition=["w1_ws_plasma"], _look=RIVAL_SHEET["Cheren"])]}
+    out["ws"] = route(324, {**ws_story, 1: _pball("Poke Ball in the cave", "ESCAPE_ROPE", "ws_escape_rope", "an Escape Rope"),
                             6: _pball("Poke Ball by the water", "ELIXIR", "ws_elixir", "an Elixir"),
                             7: _pball("Poke Ball on the ledge", "TM018", "ws_tm018", "TM018 Thief")},
                       {}, exits={"v": ("PAST_UNOVA_ROUTE_3", [(30, 5), (31, 5)]), "b": ("PAST_WELLSPRING_CAVE_B1F", [(27, 23)])},
@@ -8835,7 +8982,7 @@ def _past_mid():
     office = room(19, {0: [{"text": "Lenora", "action": "EVENT", "condition": ["not:past_badge_basic"], "event": {
                                "lines": ["Lenora: Welcome! The director of the Nacrene Museum and the Nacrene Gym's Leader is me, Lenora!",
                                          "Lenora: Well then, challenger, let me research how you battle with the Pokemon you've raised!"],
-                               "battle": dict(_w1(21, dialogue={"player_won": [
+                               "battle": dict(_w1(21, name="Lenora", sprite="lenora.png", dialogue={"player_won": [
                                    "Lenora: Your fighting style is so enchanting. You're worthy of this Basic Badge!"]}), **{"class": "GYM_LEADER", "rewards": {"balls": 4, "TM257": 1}}),   # (BW: TM67 Retaliate)
                                "flag": "past_badge_basic"}},
                            _say("Lenora ", "Lenora: Some problems you can't solve even if you think about them your whole life. "
@@ -8849,7 +8996,15 @@ def _past_mid():
                             3: _say("Scientist by the meteorite", "Perhaps there's a Pokemon that came from space with this meteorite."),
                             4: _say("Man in the museum", "Rare Pokemon from around the world... Museums are packed with adventure!"),
                             5: _say("Girl in the museum", "The Gym Leader here studies Fossils and ancient artifacts.")},
-                       {}, (36, 5), stairs={18: ("^", "ROOM:gym")}),
+                       {}, (36, 5), stairs={18: ("^", "ROOM:gym")},
+                       scenes=[{"trigger": "enter", "condition": ["past_badge_basic", "not:w1_skull_stolen"],   # (part 29: BW)
+                                "flag": "w1_skull_stolen", "cast": [], "call": [
+                                    "Team Plasma Grunts burst into the museum!",
+                                    "Grunt: We, Team Plasma, are taking the Dragon Skull - to liberate Pokemon! Smoke bombs!",
+                                    "The room fills with smoke... When it clears, the Dragon Skull is gone!",
+                                    "Lenora: The Dragon Skull! They've stolen it! Which way did they go?",
+                                    "Burgh: Hey, Lenora! I saw some odd people in hoods running toward Pinwheel Forest!",
+                                    "Lenora: After them! {player_name}, will you help us?"]}]),
         "gym": gym, "office": office,
         "center": _past_center(20, (29, 21), 0, {2: _say("Lass in the Center", "Audino jumps out of rustling grass, and gives lots of "
                                                          "Exp. Points!"),
@@ -8882,11 +9037,22 @@ def _past_mid():
                     1: _say("Old man on the tracks", "Nacrene is highly fashionable! And if you're a bit ordinary, that's cool here too."),
                     2: _say("Woman by the storehouses", "These old storehouses were abandoned, until young artists made them studios."),
                     3: _say("Girl by the cafe", "That warehouse... They're selling something good inside."),
-                    4: _say("Man by the warehouse", "It's just an old warehouse, but so popular! Makes me rethink what things are worth.")},
+                    4: _say("Man by the warehouse", "It's just an old warehouse, but so popular! Makes me rethink what things are worth."),
+                    6: _say("Burgh", "Burgh: They ran into Pinwheel Forest, west of here! I'll guard the way out to the bridge.",
+                            condition=["w1_skull_stolen", "not:w1_pw_skull"]),
+                    5: _say("Lenora", "Lenora: Team Plasma, in my museum... Please, help us get the Dragon Skull back!",
+                            condition=["w1_skull_stolen", "not:w1_pw_skull"])},
                {}, {17: ("house", "museum"), 20: ("center", "center"), 22: ("house", "house_ne"), 23: ("house", "house_se"),
                     24: ("house", "house_sw"), 25: ("house", "studio"), 26: ("house", "cafe"), 27: ("gate", "gate_e", "PAST_UNOVA_ROUTE_3")},
                rooms, edges={"<": ("PAST_PINWHEEL_FOREST_OUTSIDE", [(0, y) for y in (10, 12, 13, 14, 15)])},
-               hidden={"1,25": "REVIVE", "24,8": "ULTRA_BALL"}, title="Nacrene City (two years ago)")
+               hidden={"1,25": "REVIVE", "24,8": "ULTRA_BALL"}, title="Nacrene City (two years ago)",
+               extra_people=[(34, 7, _story_battle(   # (part 25: BW's N steps out of the museum, the Gym's home, as you come)
+                   "N", 65, "w1_nac_n",
+                   ["N: ...Pokemon and people living together. Is that really happiness for Pokemon? I want to see a world where "
+                    "Pokemon are perfect beings. Let me hear your Pokemon's voices again!"],
+                   ["N: ...I have to become stronger. Strong enough to change the world. I'll awaken the legendary Pokemon - "
+                    "and make it my friend."],
+                   cond=["past_badge_trio", "not:past_badge_basic"]))])
     nac["edge_to"] = {"0,%d" % y: [30, y] for y in (10, 12, 13, 14, 15)}
     for r, t in (("museum", "Nacrene Museum"), ("gym", "Nacrene Gym"), ("office", "Lenora's Office"), ("center", "Pokémon Center"),
                  ("house_ne", "House"), ("house_se", "House"), ("house_sw", "House"), ("studio", "Warehouse Studio"),
@@ -8912,7 +9078,19 @@ def _past_mid():
     pwo["edge_to"] = {"31,%d" % y: [1, y] for y in (10, 12, 13, 14, 15)}
     out["pwo"] = pwo
 
-    pw = route(155, {0: _say("Runner in the forest", "I run every day! My goal is to be Unova's marathon champion!"),
+    pw = route(155, {   # (part 29: BW's Dragon Skull - the file's Grunts n5, n24, n25, then n26 with the skull; Lenora n4)
+                     5: {"text": "Grunt in the woods", "action": "EVENT", "condition": ['w1_skull_stolen', 'not:w1_pw_g1'], "event": {"lines": ["Grunt: You're chasing us? Team Plasma won't be stopped!"], "flag": 'w1_pw_g1', "battle": _w1(295, name="Team Plasma Grunt", sprite="plasma_grunt.png", dialogue={"player_won": ["Grunt: Gah... The skull's further in!"]})}},
+                     24: {"text": "Grunt by the stream", "action": "EVENT", "condition": ['w1_skull_stolen', 'not:w1_pw_g2'], "event": {"lines": ['Grunt: Get lost, kid! This forest is ours today!'], "flag": 'w1_pw_g2', "battle": _w1(309, name="Team Plasma Grunt", sprite="plasma_grunt.png", dialogue={"player_won": ['Grunt: Hmph... Fine, go on, see if we care.']})}},
+                     25: {"text": "Grunt on the path", "action": "EVENT", "condition": ['w1_skull_stolen', 'not:w1_pw_g3'], "event": {"lines": ['Grunt: The Dragon Skull will help us find the legendary dragon!'], "flag": 'w1_pw_g3', "battle": _w1(296, name="Team Plasma Grunt", sprite="plasma_grunt.png", dialogue={"player_won": ["Grunt: You're tougher than you look..."]})}},
+                     26: {"text": "Grunt with the skull", "action": "EVENT", "condition": ['w1_skull_stolen', 'w1_pw_g1', 'w1_pw_g2', 'w1_pw_g3', 'not:w1_pw_skull'], "event": {"lines": ["Grunt: You won't take the Dragon Skull from me!"], "flag": 'w1_pw_skull', "battle": _w1(297, name="Team Plasma Grunt", sprite="plasma_grunt.png", dialogue={"player_won": ['Grunt: No! ...Fine. Take the skull.', 'You got the Dragon Skull back!', "Gorm: Team Plasma's Sage, Gorm. Hand over that skull, child - or else.", "Burgh: Not so fast! Two Gym Leaders say you're done here.", 'Lenora: Back off, Gorm!', 'Gorm: ...Two Gym Leaders. Very well. Team Plasma - withdraw!', 'Team Plasma fled the forest.']})}},
+                     4: _gift("Lenora", ["Lenora: Thank you! The Dragon Skull is safe, all thanks to you.",
+                                         "Lenora: Please, take this as thanks.", "{player_name} received a Moon Stone!"],
+                              "MOON_STONE", "w1_pw_moon", ["Lenora: Now, on to Castelia - Burgh's Gym is waiting!"],
+                              condition=["w1_pw_skull", "not:w1_pw_moon"]),   # (she leaves once it's given, as BW: her spot
+                     #  is the one-tile way back south - the Journal's PT_FULL stuck there, 11-29)
+                     3: _say("Burgh", "Burgh: I'm guarding the way out to Skyarrow Bridge. Get that skull back!",
+                             condition=["w1_skull_stolen", "not:w1_pw_skull"]),
+                     0: _say("Runner in the forest", "I run every day! My goal is to be Unova's marathon champion!"),
                      1: _say("Worker in the forest", "The trees cut on this forest road go from Driftveil City out to the world."),
                      2: _say("Scientist in the forest", "Have you heard of phytoncides? They say that's why forests feel good!"),
                      28: _pball("Poke Ball by the stream", "PARALYZE_HEAL", "pw_paralyze_heal", "a Paralyze Heal"),
@@ -8961,11 +9139,43 @@ CAS_PEOPLE = {
          9: _say("Person on the avenue 8", "Next time, I'll do it! Next time, I want to eat a Casteliacone for sure!")},
     30: {0: _say("Person in the plaza 1", 'Hey, Trainer! Show me your paces! Give me a whirl!'),
          3: _say("Person in the plaza 2", 'Landscapes with people... Landscapes with Pokemon... Each has power and beauty, compelling me to draw them both. Oh, my studio is down Mode Street a bit.')},
-    31: {0: _say("Person on Gym Street 1", 'What Gym Leaders test is the strength of the bond between the challenger and his or her Pokemon!'),
+    31: {2: {"text": "Team Plasma Grunt", "action": "EVENT", "condition": ["w1_cas_pier", "not:w1_cas_trio"], "event": {
+             "lines": ["Grunt: You followed us here? Burgh I can handle... but you? Out of the way!"],
+             "battle": _w1(552, name="Team Plasma Grunt", sprite="plasma_grunt.png",
+                           dialogue={"player_won": ["Grunt: Ugh... Our Sages are inside. You won't get any further than this!"]}),
+             "flag": "w1_cas_trio"}},
+         3: _say("Grunt by the door", "Grunt: This building is off limits! Team Plasma business!", condition=["w1_cas_pier", "not:w1_cas_trio"]),
+         4: _say("Grunt on guard", "Grunt: Liberating Pokemon is our noble cause!", condition=["w1_cas_pier", "not:w1_cas_trio"]),
+         5: _say("Burgh by the building", "Burgh: They went in here! Come on - let's get that Munna back!",
+                 condition=["w1_cas_pier", "not:w1_cas_munna"]),
+         0: _say("Person on Gym Street 1", 'What Gym Leaders test is the strength of the bond between the challenger and his or her Pokemon!'),
          1: _say("Person on Gym Street 2", "Before challenging the Gym, you'll want to be sure you have enough Potions."),
          8: _say("Person on Gym Street 3", "Being a Pokemon Trainer doesn't necessarily make someone stronger. But everyone can love their Pokemon and enjoy playing together."),
          9: _say("Person on Gym Street 4", "I have six Poke Balls in my Bag! But, really, what I want is Great Balls and Ultra Balls! You can't buy them at the Poke Mart until you've collected Badges, though."),
          10: _say("Person on Gym Street 5", 'My Pokemon is soooo cute! It always makes me feel better when I come home!')},
+    56: {   # (part 28: Team Plasma's building across from the Gym - White's 56: Ghetsis, Sages Gorm and Bronius, Grunts)
+         0: {"text": "Ghetsis", "action": "EVENT", "condition": ["w1_cas_trio", "not:w1_cas_munna"], "event": {
+             "lines": ["Ghetsis: Welcome. I am Ghetsis of Team Plasma. Let me tell you a legend...",
+                       "Ghetsis: Long ago, twin heroes built Unova with a single dragon. When the brothers quarreled over truth "
+                       "and ideals, the dragon split in two - and their war scarred the land.",
+                       "Ghetsis: People who use Pokemon only for themselves... Pokemon must be liberated from them.",
+                       "Burgh: Enough! Give back the girl's Munna. Here and now!",
+                       "Ghetsis: ...Very well. We are not thieves. Return the Pokemon.",
+                       "The Grunt hands back Bianca's Munna.",
+                       "Ghetsis: We will meet again. Team Plasma - withdraw!",
+                       "Team Plasma vanished in a puff of smoke!",
+                       "Bianca: Munna! Oh, Munna... Thank you, everyone!"], "flag": "w1_cas_munna"}},
+         1: _say("Sage Gorm", "Gorm: Hmph. A Gym Leader and a child, in Team Plasma's way again.", condition=["not:w1_cas_munna"]),
+         2: _say("Sage Bronius", "Bronius: Lord Ghetsis will speak. Be silent and listen.", condition=["not:w1_cas_munna"]),
+         3: _say("Team Plasma Grunt", "Grunt: ...", condition=["not:w1_cas_munna"]),
+         4: _say("Team Plasma Grunt ", "Grunt: I'm only following Lord Ghetsis's orders!", condition=["not:w1_cas_munna"]),
+         5: _say("Team Plasma Grunt  ", "Grunt: This Munna is going to be freed!", condition=["not:w1_cas_munna"]),
+         6: _say("Burgh", "Burgh: Thanks for your help. Now - I'll be waiting at my Gym! Let's have a real battle!",
+                 condition=["w1_cas_trio"]),
+         7: _gift("Iris", ["Iris: You helped Bianca get her Munna back! Here, a thank-you!", "{player_name} received a Yache Berry!"],
+                  "YACHE_BERRY", "w1_cas_yache", ["Iris: Hehe! See you around!"], condition=["w1_cas_munna"]),
+         8: _say("Bianca", "Bianca: I'm so glad... Munna's safe. I'll get stronger, so this doesn't happen again!",
+                 condition=["w1_cas_munna"])},
     32: {0: _say("Person on Route 4 Street 1", 'In Nimbasa City, where I work, I went to see a musical. Have you heard about it? The Pokemon Musical? Pokemon get all dressed up and dance to the music!'),
          1: _say("Person on Route 4 Street 2", 'Pokemon Trainers on Route 4 show combinations with Pokemon even during road construction!')},
     33: {0: _say("Person on Mode Street 1", "We sell Castelia City's famous Casteliacone here! But the owner closes the shop for the winter! Please come again when it gets warm!")},
@@ -8974,7 +9184,16 @@ CAS_PEOPLE = {
          1: _say("Person on Liberty Pier 2", "Aren't Pokemon great? Even if they're fightin' someone bigger than them, up and at 'em they go!"),
          2: _say("Person on Liberty Pier 3", 'Your timing is perfect. The ship is about to leave. Please get aboard ship and wait.')},
     37: {0: _say("Person on Unity Pier 1", 'Both Pokemon and people will meet their destined partner someday! I believe it because my sister who got married said so!')},
-    38: {0: _say("Person on Prime Pier 1", "When someone is getting under your skin and you want to yell at them, scream at the ocean! ...When you're alone, of course."),
+    38: {4: _say("Burgh on the pier", "Burgh: Team Plasma took a Pokemon from this girl! I won't let them get away with it!",
+                 condition=["w1_cas_called", "not:w1_cas_pier"]),
+         2: _say("Iris on the pier", "Iris: Hey! I'm Iris! Those Plasma people are so mean - taking Pokemon like that!",
+                 condition=["w1_cas_called", "not:w1_cas_pier"]),
+         3: {"text": "Bianca", "action": "EVENT", "_look": "sheet:w1_c134.png", "condition": ["w1_cas_called", "not:w1_cas_pier"],
+             "event": {"lines": ["Bianca: {player_name}! Team Plasma... they took my Munna! Two people in hoods just grabbed it and "
+                                 "ran!", "A Plasma Grunt runs back toward the pier - and bolts the moment she sees Burgh!",
+                                 "Burgh: There! After her! She's heading for the building across from my Gym!",
+                                 "Iris: I'll stay with Bianca. Go, go!"], "flag": "w1_cas_pier"}},
+         0: _say("Person on Prime Pier 1", "When someone is getting under your skin and you want to yell at them, scream at the ocean! ...When you're alone, of course."),
          1: _say("Person on Prime Pier 2", 'That black boat... What could it be?')},
     39: {},
     41: {0: _say("Person in the Center 1", "I want to know everyone's favorite kind of Pokemon!"),
@@ -8993,7 +9212,7 @@ CAS_PEOPLE = {
 OUTSIDE_W1.update({251: 249})
 PAST_CAS_ROOMS = {30: "plaza", 31: "gym_street", 32: "route4_street", 33: "mode_street", 34: "castelia_street",
                   35: "narrow_street", 36: "liberty_pier", 37: "unity_pier", 38: "prime_pier", 39: "cruise_dock", 41: "center",
-                  29: "gym", 252: "bridge_gate", 51: "gate_route4"}
+                  29: "gym", 252: "bridge_gate", 51: "gate_route4", 56: "plasma_hideout"}
 PAST_CAS_AREAS = {249: "PAST_SKYARROW_BRIDGE", 326: "PAST_UNOVA_ROUTE_4"}   # (51 / 326: part 6)
 
 
@@ -9074,15 +9293,29 @@ def _past_castelia():
         rooms["center"] = castelia_room(41, {6: {"text": "Pokémon Center", "action": "HEAL"}, **CAS_PEOPLE.get(41, {})}, {},
                                         extra_people=[(2, 13, PAST_HOME)], title="Pokémon Center")
         rooms["bridge_gate"] = castelia_room(252, CAS_PEOPLE.get(252, {}), {}, title="Bridge Gate")
+        rooms["plasma_hideout"] = castelia_room(56, CAS_PEOPLE.get(56, {}), {}, title="Building",
+                                                extra_people=[(7, 7, dict(_pball("Smoke Ball on the floor", "SMOKE_BALL", "cas_smoke_ball",
+                                                                                 "a Smoke Ball"), condition=["w1_cas_munna"]))])
+        rooms["gym_street"] = castelia_room(31, CAS_PEOPLE.get(31, {}), {}, title="Gym Street", extra_people=[
+            (23, 48, {"text": "Cheren", "action": "EVENT", "_look": "sheet:w1_c7.png",   # (part 28: Cheren comes out of the Gym,
+                      "condition": ["not:past_badge_insect", "not:w1_cas_called"], "event": {   #  Burgh right behind - BW)
+                          "lines": ["Cheren: {player_name}. I just won the Insect Badge.",
+                                    "Burgh: Hey, you there! Are you a challenger? Sorry - Team Plasma's been seen at Prime Pier. "
+                                    "Come with me!", "Burgh hurried off toward Prime Pier."],
+                          "flag": "w1_cas_called"}})])
         rooms["gate_route4"] = castelia_room(51, {0: _say("Woman in the gate", "Route 4 is long! Be careful if you plan to follow it!"),
-                                                  1: _say("Gate guard", "Nimbasa City is at the end of Route 4.")}, {}, title="Castelia Gate")
+                                                  1: _say("Gate guard", "Nimbasa City is at the end of Route 4.")}, {}, title="Castelia Gate",
+                                             extra_people=[(6, 8, _story_battle(   # (part 25: BW's "friendly battle", her Xtransceiver call)
+                                                 "Bianca", (507, 508, 509), "w1_cas_bianca",
+                                                 ["Bianca: {player_name}! You beat Burgh? Me too - well, almost! Let's have a "
+                                                  "friendly battle, okay?"],
+                                                 ["Bianca: Wow... I still lost! I'm going to get stronger, just you wait!"],
+                                                 cond=["past_badge_insect"]))])
         gym = castelia_room(29, {
-            9: [{"text": "Burgh", "action": "EVENT", "condition": ["not:past_badge_insect"], "event": {
+            9: [{"text": "Burgh", "action": "EVENT", "condition": ["w1_cas_munna", "not:past_badge_insect"], "event": {
                     "lines": ["Burgh: My bug Pokemon are scurrying with excitement about getting to battle you. Let's get straight to it!"],
-                    "battle": {"name": "Burgh", "class": "GYM_LEADER", "sprite": "b2_burgh.png", "team": [541, 557, 542],
-                               "levels": [22, 22, 24], "rewards": {"balls": 4, "TM015": 1},   # (BW: TM76 Struggle Bug)
-                               "dialogue": {"player_won": ["Burgh: Losing to you doesn't bug me, you're a-MAZ-ingly strong! "
-                                                           "Here: the Insect Badge!"]}},
+                    "battle": _w1(22, name="Burgh", sprite="burgh.png", rewards={"balls": 4, "TM015": 1}, **{"class": "GYM_LEADER"},   # (BW: TM76 Struggle Bug; Jordan 11-29: BW's own team)
+                               dialogue={"player_won": ["Burgh: Losing to you doesn't bug me, you're a-MAZ-ingly strong! Here: the Insect Badge!"]}),
                     "flag": "past_badge_insect"}},
                 _say("Burgh ", "Burgh: It's the little things that count! Struggle Bug lowers the target's Sp. Atk, you know.",
                      condition=["past_badge_insect"])],
@@ -9127,6 +9360,8 @@ _pw = PAST_M["pw"]
 _pw["exits"]["^"] = "PAST_SKYARROW_BRIDGE"
 for _x in range(72, 76):
     _put_char(_pw, _x, 23, "^")
+_pw["barred"] = [{"tiles": [[_x, 23] for _x in range(72, 76)], "until": {"flag_condition": "w1_pw_skull"}, "look": "unseen",
+                  "lines": ["Burgh: Hold it! Nobody leaves till Team Plasma gives back the Dragon Skull."]}]   # (part 29: BW)
 
 
 # ---- 12c, part 6 (11-25): two years ago, Route 4 (White's own - BW's road works, north straight to Nimbasa's south gate 90;
@@ -9136,12 +9371,16 @@ for _x in range(72, 76):
 # you platform to platform as pads, to Elesa at the top; Black 2's team for her (Nimbasa's Leader in Black 2 too); the Bolt
 # Badge a keepsake). The road north of Route 4's works opens with the Insect Badge (BW: the worker sends you to Burgh first).
 # Nimbasa's other buildings and its west / east gates (Routes 5 / 16) wait for a later part.
-OUTSIDE_W1.update({327: 326, 328: 326, 159: 157, 161: 160, 65: 62, 64: 62, 63: -1, 90: 62, 91: 62})
+OUTSIDE_W1.update({327: 326, 328: 326, 159: 157, 161: 160, 65: 62, 64: 62, 63: -1, 90: 62, 91: 62, 92: 62})
 
 
 def _past_east():
     out = {}
     r4 = route(326, {
+        11: _story_battle("Cheren", (403, 404, 405), "w1_r4_cheren",   # (part 25: BW's "meet up with Cheren")
+                          ["Cheren: {player_name}. We both have the Insect Badge now... So which of us is really stronger? "
+                           "Let's find out!"],
+                          ["Cheren: ...I lost again. What is it you have that I don't?"], cond=["past_badge_insect"]),
         8: [_say("Worker on the road", "Hey! Trainer! There's a bit of a problem up ahead, you can't pass now. Go challenge the "
                  "Castelia City Gym!", condition=["not:past_badge_insect"]),
             _say("Worker on the road ", "Deep in the desert ahead, at the Desert Resort, there are ruins that have become a little "
@@ -9212,7 +9451,16 @@ def _past_east():
                              "fall. Run through it, and you fall too!")},
                {}, exits={"v": ("PAST_DESERT_RESORT", [(21, 21)])},
                trainers={0: "Psychic Dua", 1: "Psychic Perry"},
-               rooms={"b1f": room(161, {2: _pball("Poke Ball in the sand", "REVIVE", "rc_revive", "a Revive")}, {}, (20, 3))},
+               rooms={"b1f": room(161, {2: _pball("Poke Ball in the sand", "REVIVE", "rc_revive", "a Revive")}, {}, (20, 3),
+                                  extra_people=[(6, 9, _sage("Ryoku", 189, [
+                                      "Ryoku: I was going to catch the Volcarona that lives in this Relic Castle and present it "
+                                      "to Ghetsis. But the Shadow Triad say Ghetsis has gone somewhere...",
+                                      "Ryoku: The Seven Sages always said we were complete when the seven of us were together. "
+                                      "The dream is over. I no longer need this - Ghetsis gave it to me."],
+                                      "Regarding Team Plasma... I am an officer of the International Police, and you must "
+                                      "satisfy my request for information!", "Understood. But we don't know much about Ghetsis "
+                                      "or our lord N. We haven't even figured out if they are father and son...",
+                                      "TM129", "w1_sage_ryoku"))])},
                inside={"20,3": "b1f", "4,17": "b1f"}, title="Relic Castle (two years ago)")
     rc["rooms"]["b1f"]["title"] = "Relic Castle B1F"
     rc["rooms"]["b1f"]["hidden"] = {"10,10": "ELIXIR"}
@@ -9237,9 +9485,8 @@ def _past_east():
                     5: [{"text": "Elesa", "action": "EVENT", "condition": ["not:past_badge_bolt"], "event": {
                             "lines": ["Elesa: What you'd like to do and what your Pokemon would like to do... It's amazing when "
                                       "they're aligned. Show me!"],
-                            "battle": {"name": "Elesa", "class": "GYM_LEADER", "sprite": "b2_elesa.png", "team": [587, 180, 523],
-                                       "levels": [28, 28, 30], "rewards": {"balls": 4, "TM048": 1},   # (BW: TM72 Volt Switch)
-                                       "dialogue": {"player_won": ["Elesa: Well, well... That was electrifying. Take the Bolt Badge!"]}},
+                            "battle": _w1(23, name="Elesa", sprite="elesa.png", rewards={"balls": 4, "TM048": 1}, **{"class": "GYM_LEADER"},   # (BW: TM72 Volt Switch; Jordan 11-29: BW's own team)
+                                       dialogue={"player_won": ["Elesa: Well, well... That was electrifying. Take the Bolt Badge!"]}),
                             "flag": "past_badge_bolt"}},
                         _say("Elesa ", "Elesa: You were dazzling. That Bolt Badge suits you.", condition=["past_badge_bolt"])]},
                {}, None, stairs={64: ("v", "ROOM:park")}, scenes=gym_scenes)
@@ -9248,7 +9495,14 @@ def _past_east():
                      1: _say("Clown by the wheel", "Spinning, spinning Ferris wheel! Climbing, climbing Ferris wheel!"),
                      2: _say("Girl in the park", "Look! Look! It's a clown!"),
                      3: _say("Woman in the park", "No matter how old you get, amusement parks are always exciting!"),
-                     8: _pball("Poke Ball by the coaster", "X_ATTACK", "nim_x_attack", "an X Attack")},
+                     8: _pball("Poke Ball by the coaster", "X_ATTACK", "nim_x_attack", "an X Attack"),
+                     4: _story_battle("N", 89, "w1_nim_n",   # (part 25: BW's Ferris wheel - the file's n4)
+                                      ["N: Are you looking for Team Plasma? Let's ride the Ferris wheel - you can see everything "
+                                       "from the top.", "The Ferris wheel climbs slowly over Nimbasa...",
+                                       "N: I'll say it first: I am the king of Team Plasma. Ghetsis asked me to help him save "
+                                       "Pokemon. ...The Grunts are getting away. I'll hold you here. Battle me!"],
+                                      ["N: ...Sorry. I'm not going to lose next time. I have a destiny - to become the hero who "
+                                       "changes the world!"])},
                 {}, (52, 44), stairs={63: ("^", "ROOM:gym")})
     park["title"] = "Amusement Park"
     park["hidden"] = {"60,25": "SUPER_REPEL"}
@@ -9262,7 +9516,11 @@ def _past_east():
                             {}, (45, 63), exits_extra={326: ("v", "PAST_UNOVA_ROUTE_4")}),
              "gate_w": room(91, {0: _say("Man in the gate", "I wonder who writes the news on the bulletin board..."),
                                  1: _say("Gate guard", "There are performers gathering on Route 5!")},
-                            {}, (0, 21), exits_extra={329: ("<", "PAST_UNOVA_ROUTE_5")})}   # (91: part 7)
+                            {}, (0, 21), exits_extra={329: ("<", "PAST_UNOVA_ROUTE_5")}),   # (91: part 7)
+             "gate_e": room(92, {0: _say("Man in the gate", "A camper has been parked in Lostlorn Forest on Route 16. I wonder "
+                                         "how long it's been there."),
+                                 1: _say("Gate guard", "This way leads to Route 16!")},
+                            {}, (63, 21), exits_extra={383: (">", "PAST_UNOVA_ROUTE_16")})}   # (92: part 18)
     nim = town(62, {0: _say("Athlete in town", "We athletes and our Pokemon show excellent teamwork! See it at Big Stadium!"),
                     1: _say("Clown in town", "Nimbasa is a major destination for Pokemon battles!"),
                     2: _say("Man by the station", "Riding from Gear Station to Anville Town feels a bit like a dream."),
@@ -9271,9 +9529,9 @@ def _past_east():
                     5: _say("Lady in town", "Nimbasa's Gym is in the amusement park! It must have a surprising gimmick!"),
                     6: _say("Girl in town", "I was a good girl, so I got to go to the amusement park!")},
                {}, {65: ("center", "center"), 64: ("house", "park"), 90: ("gate", "gate_s", "PAST_UNOVA_ROUTE_4"),
-                    91: ("gate", "gate_w", "PAST_UNOVA_ROUTE_5")},
+                    91: ("gate", "gate_w", "PAST_UNOVA_ROUTE_5"), 92: ("gate", "gate_e", "PAST_UNOVA_ROUTE_16")},
                rooms, title="Nimbasa City (two years ago)")
-    for r, t in (("center", "Pokémon Center"), ("gate_s", "Nimbasa Gate"), ("gate_w", "Nimbasa Gate")):
+    for r, t in (("center", "Pokémon Center"), ("gate_s", "Nimbasa Gate"), ("gate_w", "Nimbasa Gate"), ("gate_e", "Nimbasa Gate")):
         nim["rooms"][r]["title"] = t
     out["nimbasa"] = nim
     return out
@@ -9312,7 +9570,17 @@ def _past_drift():
         {}, exits={"<": ("PAST_DRIFTVEIL_DRAWBRIDGE", [(9, y) for y in range(15, 18)]), ">": ("PAST_NIMBASA_CITY", [(57, y) for y in range(21, 24)])},
         trainers={0: "Dancer Brian", 1: "Harlequin Paul", 5: "Baker Jenn", 6: "Backpacker Michael", 7: "Artist Horton",
                   9: "Backpacker Lois"},
-        rooms={"trailer": room(330, {}, {}, (45, 18))}, inside={"45,18": "trailer"}, title="Route 5 (two years ago)")
+        rooms={"trailer": room(330, {}, {}, (45, 18))}, inside={"45,18": "trailer"}, title="Route 5 (two years ago)",
+        extra_people=[(55, 22, _story_battle(   # (part 26: BW's Cheren as you leave Nimbasa - White's n10, 58,22, is wall on its grid)
+            "Cheren", (90, 91, 92), "w1_r5_cheren",
+            ["Cheren: {player_name}! I got the Bolt Badge too. I've been thinking about what it means to be strong... "
+             "Battle me and help me find out!"],
+            ["Cheren: ...Still not enough. Being the Champion - is that really what I want?"], cond=["past_badge_bolt"])),
+            (46, 20, {"text": "Cheren by the trailer", "action": "EVENT", "_look": RIVAL_SHEET["Cheren"],   # (part 27: BW's "Cheren's training")
+                      "condition": ["past_hall_of_fame", "not:w1_cheren_vr"], "event": {
+                          "lines": ["Cheren: {player_name}. I've been thinking about what Alder told me - about what strength is for.",
+                                    "Cheren: I'm going to test myself on Victory Road. If you want a battle, you'll find me there. "
+                                    "Once a day."], "flag": "w1_cheren_vr"}})])
     _doors(r5, r5["inside"])
     r5["rooms"]["trailer"]["title"] = "Trailer"
     r5["gated_exits"] = {"PAST_DRIFTVEIL_DRAWBRIDGE": ["past_badge_bolt"]}   # (BW: the bridge comes down once Elesa's beaten)
@@ -9330,9 +9598,8 @@ def _past_drift():
 
     mine = room(97, {0: [{"text": "Clay", "action": "EVENT", "condition": ["not:past_badge_quake"], "event": {
                              "lines": ["Clay: So ya made it down here, did ya? This here's my mine! Let's see what ya got!"],
-                             "battle": {"name": "Clay", "class": "GYM_LEADER", "sprite": "b2_clay.png", "team": [552, 28, 530],
-                                        "levels": [31, 31, 33], "rewards": {"balls": 4, "TM028": 1},   # (BW: TM78 Bulldoze)
-                                        "dialogue": {"player_won": ["Clay: Ya got me! Here, take this Quake Badge!"]}},
+                             "battle": _w1(24, name="Clay", sprite="clay.png", rewards={"balls": 4, "TM028": 1}, **{"class": "GYM_LEADER"},   # (BW: TM78 Bulldoze; Jordan 11-29: BW's own team)
+                                        dialogue={"player_won": ["Clay: Ya got me! Here, take this Quake Badge!"]}),
                              "flag": "past_badge_quake"}},
                          _say("Clay ", "Clay: That Quake Badge is a keepsake of a fine battle. Now get on!", condition=["past_badge_quake"])]},
                 {}, None,
@@ -9384,7 +9651,12 @@ def _past_drift():
                  {}, {98: ("house", "gym"), 99: ("center", "center"), 100: ("house", "house_a"), 101: ("house", "house_b"),
                       102: ("house", "house_c"), 103: ("house", "house_d"), 104: ("house", "house_n"), 105: ("house", "market"),
                       106: ("house", "house_w"), 253: ("gate", None, "PAST_DRIFTVEIL_DRAWBRIDGE")},
-                 rooms, title="Driftveil City (two years ago)")
+                 rooms, title="Driftveil City (two years ago)",
+                 extra_people=[(3, 21, _story_battle(   # (part 26: BW's Bianca stops you on the way out to Route 6)
+                     "Bianca", (491, 492, 493), "w1_drift_bianca",
+                     ["Bianca: {player_name}! You got your fifth Badge?! Amazing... W-wait! Battle me before you go!"],
+                     ["Bianca: You're so strong... I want to be strong like that, in my own way."],
+                     cond=["past_badge_quake"]))])
     _wall(drift, 64, 0, 95, 31)
     for r, t in (("center", "Pokémon Center"), ("house_a", "House"), ("house_b", "House"), ("house_c", "House"),
                  ("house_d", "House"), ("house_n", "House"), ("market", "Driftveil Market"), ("house_w", "House")):
@@ -9409,7 +9681,16 @@ OUTSIDE_W1.update({192: 191, 193: 191, 332: 331, 336: 331, 108: 107, 109: 107, 1
 
 def _past_storm():
     out = {}
-    inner = room(193, {15: _pball("Poke Ball in the container", "NEVER_MELT_ICE", "cs_nevermeltice", "a NeverMeltIce")},
+    inner = room(193, {15: _pball("Poke Ball in the container", "NEVER_MELT_ICE", "cs_nevermeltice", "a NeverMeltIce"),
+                       2: _sage("Zinzolin", 192, [
+                           "Zinzolin: So, you returned? You're an odd Trainer. All right - I've time to satisfy your curiosity.",
+                           "Zinzolin: Ghetsis gave me the sensation of being truly alive. Right now I'm shivering. I'm suffering, "
+                           "but I'm alive.",
+                           "Zinzolin: Pokemon and people live by relying on one another... is it necessary to separate them? I "
+                           "have much to think about. Here, take this."],
+                           "Indeed! I am an officer of the International Police, and I demand to hear all you know about Team "
+                           "Plasma!", "It's too cold in here. Give me time to think, and I'll tell you what I know. Take me with "
+                           "you.", "TM289", "w1_sage_zinzolin")},
                  {}, None, stairs={192: ("v", "ROOM:store")})
     inner["title"] = "Cold Storage (the container)"
     store = room(192, {
@@ -9503,6 +9784,10 @@ def _past_storm():
     ce["edge_to"] = {"%d,31" % x: [x, 1] for x in (6, 7, 8, 16, 17, 18)}
     out["ce"] = ce
     c1 = route(195, {
+        4: _story_battle("N", 218, "w1_chargestone_n",   # (part 26: BW's N at the end of the last tunnel - White's n4)
+                         ["N: You came. I want to find out what kind of dream you have... and I'll do it by battling you!"],
+                         ["N: ...Your Pokemon say they want to be with you. I don't understand. I need to know more... "
+                          "I'll be waiting, with the legendary Pokemon."]),
         1: _gift("Professor Juniper", ["Professor Juniper: {player_name}! I'm here researching Klink. Oh! Take this, for your "
                                        "Pokedex!", "{player_name} received a Lucky Egg!",
                                        "Professor Juniper: A Pokemon holding a Lucky Egg gets more Exp. Points in battle!"],
@@ -9527,7 +9812,14 @@ def _past_storm():
                {}, exits={"^": ("PAST_CHARGESTONE_CAVE", [(39, 5), (9, 42), (47, 50)]), "v": ("PAST_CHARGESTONE_CAVE_B2F", [(27, 8)])},
                trainers={8: "Doctor Wayne"}, hidden={"56,42": "REVIVE", "31,44": "PARALYZE_HEAL"},
                title="Chargestone Cave (two years ago)")
-    c3 = route(197, {0: _pball("Poke Ball in the north", "BRIGHT_POWDER", "cc_bright_powder", "a BrightPowder"),
+    c3 = route(197, {5: _sage("Bronius", 188, [
+                         "Bronius: When I saw you in Castelia, I did not care about your existence. Here, Ghetsis tested you...",
+                         "Bronius: The Pokemon of Team Plasma also fought for their Trainers. It was so obvious that I overlooked "
+                         "it. Thank you for reminding me. Here, take this."],
+                         "On the topic of Team Plasma... I am an officer of the International Police, so you would be wise to "
+                         "share all you know.", "Those who left Team Plasma and treat Pokemon with respect - them, please forgive. "
+                         "Those who won't, even I will never forgive!", "TM282", "w1_sage_bronius"),
+                     0: _pball("Poke Ball in the north", "BRIGHT_POWDER", "cc_bright_powder", "a BrightPowder"),
                      3: _pball("Poke Ball on the lower level", "RARE_CANDY", "cc_rare_candy", "a Rare Candy"),
                      4: _pball("Poke Ball by the west wall", "HYPER_POTION", "cc_hyper_potion_b2", "a Hyper Potion")},
                {}, exits={"^": ("PAST_CHARGESTONE_CAVE_B1F", [(9, 7)])},
@@ -9536,6 +9828,20 @@ def _past_storm():
     for m, b2 in ((c1, CHARGE_1F), (c2, CHARGE_B1F), (c3, CHARGE_B2F)):   # (White's stones stand where Black 2's do, the same
         m["stones"] = [list(p) for p in b2["stones"]]                         #  model: White's file has no picture of its own
         m["stone_model"] = b2["stone_model"]                                  #  for it, so Black 2's is used)
+    # (part 28: BW's Shadow Triad - they meet you at the cave's mouth and bring you to N, who warns you and leaves; and
+    # again on the way down: Team Plasma waits below)
+    c1.setdefault("scenes", []).append(
+        {"trigger": "enter", "condition": ["not:w1_cs_triad"], "flag": "w1_cs_triad", "cast": [], "call": [
+            "Three figures in black appear out of nowhere - the Shadow Triad!",
+            "Shadow Triad: Lord N wishes to see you. Come.", "...",
+            "N: In this cave, Team Plasma is waiting to test you. If you want to go on, you'll have to pass them.",
+            "N: ...I'll be waiting further in. Let's see what kind of dream you have.",
+            "N and the Shadow Triad vanished."]})
+    c2.setdefault("scenes", []).append(
+        {"trigger": "enter", "condition": ["w1_cs_triad", "not:w1_cs_triad_2"], "flag": "w1_cs_triad_2", "cast": [], "call": [
+            "The Shadow Triad appears again!",
+            "Shadow Triad: Team Plasma is waiting for you down here. Lord N's orders: show them your strength.",
+            "The Shadow Triad vanished."]})
     out["c1"], out["c2"], out["c3"] = c1, c2, c3
 
     # Skyla's Gym: White's cannons shoot you platform to platform (the entrance, then east, the middle, the west, the north)
@@ -9558,9 +9864,8 @@ def _past_storm():
         1: [{"text": "Skyla", "action": "EVENT", "condition": ["w1_ct_bell", "not:past_badge_jet"], "event": {   # (BW: back from the tower)
                 "lines": ["Skyla: Welcome to the Mistralton Gym! I'm Skyla, the Gym Leader. Let's see how high your "
                           "Pokemon can fly!"],
-                "battle": {"name": "Skyla", "class": "GYM_LEADER", "sprite": "b2_skyla.png", "team": [528, 227, 581],
-                           "levels": [37, 37, 39], "rewards": {"balls": 4, "TM014": 1},   # (BW: TM62 Acrobatics)
-                           "dialogue": {"player_won": ["Skyla: You're a fantastic Trainer! Here, the Jet Badge!"]}},
+                "battle": _w1(25, name="Skyla", sprite="skyla.png", rewards={"balls": 4, "TM014": 1}, **{"class": "GYM_LEADER"},   # (BW: TM62 Acrobatics; Jordan 11-29: BW's own team)
+                           dialogue={"player_won": ["Skyla: You're a fantastic Trainer! Here, the Jet Badge!"]}),
                 "flag": "past_badge_jet"}},
             _say("Skyla ", "Skyla: That Jet Badge is proof you soared higher than me. Keep flying!",
                  condition=["past_badge_jet"])]},
@@ -9761,10 +10066,16 @@ def _past_peaks():
         "lines": ["It's Celestial Tower's bell.", "{player_name} rang the bell...", "The sound of the bell reverberates through "
                   "the area...", "Skyla: What a beautiful tone! It's a kind sound, and a strong one. I'll be waiting for you at my "
                   "Gym!"], "flag": "w1_ct_bell"}}}
+    _bell_roof(roof)
     out["ct5"] = roof
 
     # Twist Mountain
-    mouth = route(198, {3: _say("Worker at the mouth", "You are {player_name}, aren't you? Clay told me about you. To go inside "
+    mouth = route(198, {2: _story_battle(   # (part 26: BW's Cheren at the steps up to Twist Mountain - White's n2)
+                            "Cheren", (539, 540, 541), "w1_tm_cheren",
+                            ["Cheren: {player_name}. We both have the Jet Badge now. I've decided - I'll become the Champion. "
+                             "Battle me!"],
+                            ["Cheren: ...I see. I have to find my own reason to be strong."], cond=["past_badge_jet"]),
+                        3: _say("Worker at the mouth", "You are {player_name}, aren't you? Clay told me about you. To go inside "
                                 "Twist Mountain, you need to have a Gym Badge from the Mistralton Gym! The wild Pokemon here are "
                                 "tougher.", condition=["not:past_badge_jet"])},
                   {}, exits={"v": ("PAST_UNOVA_ROUTE_7", [(x, 31) for x in range(12, 20)]), "^": ("PAST_TWIST_MOUNTAIN", [(12, 10)])},
@@ -9965,9 +10276,9 @@ PAST_P["tm202"]["exits"]["^"] = "PAST_ICIRRUS_CITY"
 # ---- 12c, part 11 (11-25): two years ago, Icirrus's east edge onto Route 8 (345, its Bridge Gate 347), the Moor of Icirrus
 # (346), Tubeline Bridge (254: BW's bikers, Ghetsis and the Triad are story for later), Route 9 (348, its Bridge Gate 349,
 # Shopping Mall Nine 350 and its stockroom 351 - the appliance boxes change Rotom's form, as Black and White) - all on Black
-# 2's grids, so their joins carry over - and Opelucid City (120: White's own town; 121 Drayden's Gym - White's two dragons,
-# the paths the file's switches open all walkable; the guard says the Leader is at home till you've met Drayden in his
-# house 123 / 124, as BW; Black 2's team for Drayden; the Legend Badge a keepsake and TM044 Dragon Tail, his game's TM;
+# 2's grids, so their joins carry over - and Opelucid City (120: White's own town; 121 the Gym - White's two dragons,
+# the paths the file's switches open all walkable; the guard says the Leader is at home till you've met Drayden and Iris in his
+# house 123 / 124, as BW; White's Leader Iris with her own team (Jordan 11-29); the Legend Badge and TM044 Dragon Tail;
 # 122 the Center, 125 / 126, 127 / 128, 129 / 130 houses, the gates 131 (Route 9), 132 (Route 10) and 133 (Route 11) -
 # the last two closed till those are built). Challenger's Cave (352), Opelucid's building 134: later.
 OUTSIDE_W1.update({347: 345, 349: 348, 350: 348, 351: 348, 121: 120, 122: 120, 123: 120, 124: 120, 125: 120, 126: 120,
@@ -10011,7 +10322,12 @@ def _past_dragon():
         {}, exits={"v": ("PAST_UNOVA_ROUTE_8", [(29, 49), (30, 49)])},
         trainers={6: "Fisherman Damon", 7: "Pokemon Ranger Harry", 8: "Parasol Lady Mariah", 9: "Pokemon Ranger Chloris"},
         hidden={"17,51": "MAX_ETHER", "42,40": "NUGGET", "38,28": "BIG_MUSHROOM", "20,12": "REVIVE"},
-        title="Moor of Icirrus (two years ago)")
+        title="Moor of Icirrus (two years ago)",
+        extra_people=[(31, 46, _story_battle(   # (part 26: BW's Bianca on the Moor, after the Freeze Badge)
+            "Bianca", (494, 495, 496), "w1_moor_bianca",
+            ["Bianca: {player_name}! I've gotten so much stronger. Battle me, please!"],
+            ["Bianca: You're the best, {player_name}! I've decided - I'll keep going, my own way!"],
+            cond=["past_badge_freeze", "not:past_badge_legend"]))])
     moor["split"] = True
     moor["edge_to"] = {"29,49": [41, 6], "30,49": [42, 6]}
     out["moor"] = moor
@@ -10083,7 +10399,7 @@ def _past_dragon():
         8: _gift("Gym guide", ["Welcome to the Opelucid Gym, the Unova region's strongest and biggest trial! First off, please "
                                "take this Fresh Water."], "FRESH_WATER", "w1_ope_guide",
                  ["The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross "
-                  "over to the head of the second, where Drayden waits!", "Dragon types are weak to Ice-type moves, and to "
+                  "over to the head of the second, where Iris waits!", "Dragon types are weak to Ice-type moves, and to "
                   "Dragon-type moves too!"]),
         9: _say("Veteran by the stairs", "Advancing or retreating is up to you. But if you proceed, prepare yourself! Moving "
                 "forward halfheartedly is disrespectful to your Pokemon!"),
@@ -10097,15 +10413,15 @@ def _past_dragon():
                                             (6, 275, "Veteran Kim", "kim", "Show me your strength, young one!"),
                                             (7, 267, "Ace Trainer Dara", "dara", "Let's see if you can tame a dragon!"))}},
         {}, (21, 16),
-        extra_people=[(27, 3, [{"text": "Drayden", "action": "EVENT", "condition": ["not:past_badge_legend"], "event": {
-                          "lines": ["Drayden: Whenever I have a match against another Trainer, I put my whole being into it. Show "
-                                    "me your strength!"],
-                          "battle": _b2(159, name="Drayden", sprite="drayden.png", rewards={"balls": 4, "TM044": 1}, **{"class": "GYM_LEADER"},
-                                        dialogue={"player_won": ["Drayden: Wonderful. I am grateful we had a chance to meet. "
-                                                                 "Take the Legend Badge, and this TM: TM044 Dragon Tail!"]}),
+        extra_people=[(27, 3, [{"text": "Iris", "action": "EVENT", "_look": "sheet:w1_c92.png", "condition": ["not:past_badge_legend"], "event": {
+                          "lines": ["Iris: Hiya! I'm Iris, the Gym Leader here! Me and my dragons are super strong - let's battle "
+                                    "with everything we've got!"],
+                          "battle": _w1(132, name="Iris", sprite="iris.png", rewards={"balls": 4, "TM044": 1}, **{"class": "GYM_LEADER"},   # (White's Leader, Jordan 11-29; BW: TM82 Dragon Tail)
+                                        dialogue={"player_won": ["Iris: Wow! You and your Pokemon are amazing! Here - the Legend "
+                                                                 "Badge, and this TM: TM044 Dragon Tail!"]}),
                           "flag": "past_badge_legend"}},
-                       _say("Drayden ", "Drayden: The Legend Badge is a keepsake of a fine battle. Go on to the Pokemon League!",
-                            condition=["past_badge_legend"])])])
+                       _say("Iris ", "Iris: That Legend Badge is a keepsake of our battle. Go on to the Pokemon League!",
+                            condition=["past_badge_legend"], _look="sheet:w1_c92.png")])])
     gym["title"] = "Opelucid Gym"
     rooms = {
         "gym": gym,
@@ -10114,10 +10430,10 @@ def _past_dragon():
             0: {"text": "Drayden", "action": "EVENT", "event": {
                 "lines": ["Drayden: What will it accomplish to separate the worlds of people and Pokemon? The way we live now, "
                           "with different beings understanding and forgiving each other, is surely right.",
-                          "Drayden: You've come to challenge the Gym? Then I'll be waiting for you there."],
+                          "Drayden: You've come to challenge the Gym? Iris, the Gym Leader, will be waiting for you there."],
                 "flag": "w1_ope_drayden_met",
-                "done": ["Drayden: I'll be waiting for you at the Gym."]}},
-            1: _say("Iris", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!")},
+                "done": ["Drayden: Iris will be waiting for you at the Gym."]}},
+            1: _say("Iris  ", "Iris: Everyone, people and Pokemon, can get along and be happy. That's awesome!", "Iris: You're here to battle me? Okay! I'll head back to the Gym - come find me!", _look="sheet:w1_c92.png")},
             {}, (34, 31), stairs={124: ("^", "ROOM:drayden_2f")}),
         "drayden_2f": room(124, {
             0: _say("Iris's coach", "I am coaching Iris. But, honestly, she's been stronger than me ever since she came here!"),
@@ -10149,8 +10465,9 @@ def _past_dragon():
                              1: _say("Ace Trainer in the gate", "The trembling before the Pokemon League is a tremor of "
                                      "excitement!"),
                              2: _say("Veteran in the gate", "Victory Road stands in the way of a challenge to the Pokemon League. "
-                                     "You need serious skills to get through it.")}, {}, (46, 6)),
-        "gate_e": room(133, {0: _say("Guard", "There is something ahead, and the road is closed now.")}, {}, (63, 46)),
+                                     "You need serious skills to get through it.")}, {}, (46, 6), exits_extra={355: ("^", "PAST_UNOVA_ROUTE_10")}),
+        "gate_e": room(133, {0: _say("Guard", "Trainers heading to Route 11, safe travels!")}, {}, (63, 46),
+                       exits_extra={365: (">", "PAST_UNOVA_ROUTE_11")}),   # (part 15a: Route 11 two years ago)
     }
     ope = town(120, {
         0: _say("Gym guard", "A challenger? I'm sorry, but currently, our Gym Leader is at home.",
@@ -10166,7 +10483,7 @@ def _past_dragon():
                  "don't know.")},
         {}, {121: ("gym", "gym"), 122: ("center", "center"), 123: ("house", "drayden"), 125: ("house", "house_ne"),
              127: ("house", "house_w"), 129: ("house", "house_n"), 131: ("gate", "gate_w", "PAST_UNOVA_ROUTE_9"),
-             132: ("house", "gate_n"), 133: ("house", "gate_e")},
+             132: ("house", "gate_n"), 133: ("gate", "gate_e", "PAST_UNOVA_ROUTE_11")},
         rooms, hidden={"44,51": "MAX_REPEL", "35,20": "ULTRA_BALL"}, title="Opelucid City (two years ago)")
     for r, t in (("center", "Pokémon Center"), ("drayden", "Drayden's House"), ("drayden_2f", "Drayden's House 2F"),
                  ("house_ne", "House"), ("house_ne_2f", "House 2F"), ("house_w", "House"), ("house_w_2f", "House 2F"),
@@ -10183,6 +10500,873 @@ for _x in range(48, 54):
     _put_char(PAST_F["ici"], _x, 32, ">")
 PAST_F["ici"]["exits"][">"] = "PAST_UNOVA_ROUTE_8"
 PAST_F["ici"]["edge_to"].update({"%d,32" % x: [x - 34, 30] for x in range(48, 54)})
+
+
+
+# ---- 12c, part 12 (11-26): two years ago, Opelucid's north gate (132) onto Route 10 (355: White's own; its eight Badge
+# Check Gates 356-363 - each opens with that gate's keepsake badge, Trio to Legend, as BW's checks - and the hall 364) and
+# Black and White's own Victory Road (214 the mountainside; its caves 215-228 as its rooms, every door joined to its own
+# partner by the file's warps; the Trial Chamber 229 and the way up to the League (214's top door) wait for part 13 with
+# the League and N's Castle, questions/UNOVA.md 21). Cheren and Bianca on Route 10 and in the caves: story for later.
+OUTSIDE_W1.update({**{z: 355 for z in range(356, 365)}, **{z: 214 for z in range(215, 229)}})
+PAST_BADGES = ["past_badge_trio", "past_badge_basic", "past_badge_insect", "past_badge_bolt", "past_badge_quake",
+               "past_badge_jet", "past_badge_freeze", "past_badge_legend"]
+PAST_BADGE_NAMES = ["Trio", "Basic", "Insect", "Bolt", "Quake", "Jet", "Freeze", "Legend"]
+
+
+def _door_of(z, warp):
+    return next(d for d in GEO[str(z)]["doors"] if d["warp"] == warp)
+
+
+def _past_victory():
+    out = {}
+    # Route 10's gates: each a room after the last, its way on barred till that badge
+    gates = {}
+    for i, z in enumerate(range(356, 364)):
+        up = next(d for d in GEO[str(z)]["doors"] if d["to"] == z + 1)
+        badge, name = PAST_BADGES[i], PAST_BADGE_NAMES[i]
+        g = room(z, {0: [_say("Badge Check guard", "This is Badge Check Gate %d. Only Trainers with the %s Badge may pass."
+                              % (i + 1, name), condition=["not:" + badge]),
+                         _say("Badge Check guard ", "You have the %s Badge! Please, go on through." % name,
+                              condition=[badge])]},
+                 {}, (82, 11) if i == 0 else None,
+                 stairs={**({z - 1: ("v", "ROOM:gate%d" % i)} if i else {}), z + 1: ("^", "ROOM:gate%d" % (i + 2))})
+        g["barred"] = [{"tiles": [[x, up["y"]] for x in range(up["x"], up["x"] + max(1, up["w"]))] +
+                                 [[d["x"], d["y"]] for d in GEO[str(z)]["doors"] if d["to"] == z + 1 and d is not up],
+                        "until": {"flag_condition": badge}, "look": "unseen",
+                        "lines": ["Badge Check guard: You need the %s Badge to pass this gate!" % name]}]
+        g["title"] = "Badge Check Gate %d" % (i + 1)
+        gates["gate%d" % (i + 1)] = g
+    hall = room(364, {}, {}, None, stairs={363: ("v", "ROOM:gate8")}, exits_extra={214: ("^", "PAST_VICTORY_ROAD")})
+    hall["title"] = "Victory Road Gate"
+    gates["gate9"] = hall
+    if True:   # (the first gate's way down: out to the route, not to a room before it)
+        gates["gate1"]["exits"]["v"] = "OUT:82,11"
+    r10 = route(355, {
+        0: _story_battle("Cheren", (588, 589, 590), "w1_r10_cheren",   # (part 27: BW's last rival battle before the League - n0)
+                         ["Cheren: {player_name}. We've both got all eight Badges. Before the League... battle me. I want "
+                          "to know what I've gained on this journey."],
+                         ["Cheren: ...I see. Being strong isn't everything. I think I understand now."],
+                         cond=["past_badge_legend"],
+                         after=["Cheren: Go on. Victory Road is past the Badge Check Gates. I'll be right behind you."]),
+        8: [_say("Bianca", "Bianca: Cheren! {player_name}! Wait for me!", condition=["past_badge_legend", "not:w1_r10_cheren"],
+                 _look=RIVAL_SHEET["Bianca"]),
+            {"text": "Bianca ", "action": "EVENT", "_look": RIVAL_SHEET["Bianca"], "condition": ["w1_r10_cheren"], "event": {
+                "lines": ["Bianca: That was some battle! Here, let me heal your Pokemon.", "Your Pokemon were fully healed!",
+                          "Bianca: And take these too - for the battles ahead!", "{player_name} received 3 Max Revives!"],
+                "heal": True, "gift_item": {"MAX_REVIVE": 3}, "flag": "w1_r10_bianca",
+                "done": ["Bianca: Good luck at the League! We'll cheer for you!"]}}],
+        10: _pball("Poke Ball in the north grass", "DAWN_STONE", "r10_dawn_stone", "a Dawn Stone"),
+        11: _pball("Poke Ball by the east gate", "FULL_RESTORE", "r10_full_restore", "a Full Restore"),
+        13: _pball("Poke Ball on the bridge", "TM172", "r10_tm172", "TM172 Roar"),
+        16: _pball("Poke Ball by the trees", "HYPER_POTION", "r10_hyper_potion", "a Hyper Potion"),
+        17: _pball("Poke Ball in the west", "FULL_HEAL", "r10_full_heal", "a Full Heal")},
+        {}, exits={"v": ("PAST_OPELUCID_CITY", [(x, 31) for x in range(14, 17)])},
+        trainers={1: "Battle Girl Amy", 2: "Black Belt Corey", 3: "Hiker Bret", 4: "Ace Trainer Johan", 5: "Ace Trainer Cheyenne",
+                  6: "Veteran Chester", 7: "Veteran Karla"},
+        hidden={"17,16": "MAX_POTION"},
+        rooms=gates, inside={"82,11": "gate1"}, title="Route 10 (two years ago)")
+    _doors(r10, r10["inside"])
+    out["r10"] = r10
+
+    # Victory Road: the mountainside and its caves
+    cave_people = {
+        215: {0: _pball("Poke Ball in the cave", "MAX_REVIVE", "vr_max_revive", "a Max Revive")},
+        216: {}, 217: {}, 218: {}, 219: {}, 220: {0: _pball("Poke Ball up the ledges", "RARE_CANDY", "vr_rare_candy", "a Rare Candy")},
+        221: {}, 222: {}, 223: {1: _pball("Poke Ball by the wall", "TM078", "vr_tm078", "TM078 Dragon Claw")},
+        224: {2: _pball("Poke Ball in the corner", "CALCIUM", "vr_calcium", "a Calcium")}, 225: {}, 226: {}, 227: {},
+        228: {0: _story_battle("Cheren", (591, 592, 593), "w1_vr_cheren",   # (part 27: after the Hall of Fame, once a day - n0)
+                               ["Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"],
+                               ["Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."],
+                               cond=["w1_cheren_vr"], daily=["Cheren: Once a day is enough. Come back tomorrow."])}}
+    cave_battles = {216: (0, 244, "Ace Trainer Shanta"), 217: (0, 251, "Veteran Tiffany"), 218: (0, 245, "Ace Trainer Cathy"),
+                    221: (0, 246, "Ace Trainer Dwayne"), 223: (0, 248, "Black Belt Tyrone"), 224: (0, 249, "Doctor Logan"),
+                    226: (0, 247, "Ace Trainer David"), 227: (0, 250, "Veteran Martell")}
+    cave_hidden = {217: {"7,11": "HYPER_POTION"}, 219: {"3,9": "ULTRA_BALL"}, 222: {"16,10": "MAX_REVIVE", "25,18": "MAX_POTION"},
+                   224: {"6,9": "REVIVE"}, 227: {"20,24": "FULL_HEAL", "16,12": "CARBOS"}}
+    for z, (n, tid, name) in cave_battles.items():
+        cave_people[z][n] = {"text": name, "action": "EVENT", "condition": ["not:w1_vr_%d" % tid], "event": {
+            "lines": ["Victory Road is the last trial before the League. Show me what you've got!"], "battle": _w1(tid),
+            "flag": "w1_vr_%d" % tid}}
+    caves, inside = {}, {}
+    for z, people in cave_people.items():
+        doors = GEO[str(z)]["doors"]
+        outs = [d for d in doors if d["to"] == 214]
+        first = _door_of(214, outs[0]["to_warp"]) if outs else None
+        letters = iter(["^", "<", ">", "+", "-"])
+        stairs = {d["to"]: (next(letters), "ROOM:cave%d" % d["to"]) for d in doors if 215 <= d["to"] <= 228}
+        c = room(z, people, {}, (first["x"], first["y"]) if first else None, stairs=stairs)
+        for k, d in enumerate(outs[1:]):   # (a second way back out: its own mat, to its own door on the mountainside)
+            L = ["w", "u", "n"][k]
+            p = _door_of(214, d["to_warp"])
+            c["art"][d["y"]] = c["art"][d["y"]][:d["x"]] + L + c["art"][d["y"]][d["x"] + 1:]
+            c["exits"][L] = "OUT:%d,%d" % (p["x"], p["y"])
+        if z in cave_hidden:
+            c["hidden"] = cave_hidden[z]
+        c["title"] = "Victory Road"
+        c["split"] = True   # (a cave's doors can open onto its own separate ledges: each a way in)
+        caves["cave%d" % z] = c
+    for d in GEO["214"]["doors"]:
+        if 215 <= d["to"] <= 228:
+            inside["%d,%d" % (d["x"], d["y"])] = "cave%d" % d["to"]
+    vr = route(214, {
+        0: _say("Veteran on the mountainside", "You can slide down the cliffs here at Victory Road! It takes some nerve the first "
+                "time, but it's fun!"),
+        7: _say("Ranger by the cliff", "It looks like there's an item down there... But it's such a long way! Do you have the "
+                "courage?"),
+        1: _pball("Poke Ball on the ledge", "FULL_RESTORE", "vr_full_restore", "a Full Restore"),
+        2: _pball("Poke Ball on the high path", "TM147", "vr_tm147", "TM147 Wild Charge"),
+        3: _pball("Poke Ball by the west caves", "NUGGET", "vr_nugget", "a Nugget"),
+        8: _pball("Poke Ball in the east", "TM087", "vr_tm087", "TM087 Taunt"),
+        9: _pball("Poke Ball below the summit", "FULL_HEAL", "vr_full_heal", "a Full Heal")},
+        {}, exits={"v": ("PAST_UNOVA_ROUTE_10", [(31, 74), (32, 74), (33, 74)])},   # (the file's door (32, 75) sits in the cliff:
+                                                                                #  the way down at its foot)
+        rooms=caves, inside=inside, title="Victory Road (two years ago)")
+    _doors(vr, vr["inside"])
+    vr["split"] = True   # (the mountainside's ledges and paths, joined by its caves)
+    vr["landings"] = [_twist_land(214, d["warp"]) for d in GEO["214"]["doors"] if 215 <= d["to"] <= 228]   # (each part of the
+    #  mountainside is also reached out of a cave: where you land coming out of each one; unova_b12c 26 walks the whole chain)
+    out["vr"] = vr
+    return out
+
+
+PAST_V = _past(_past_victory)
+
+
+
+# ---- 12c, part 13 (11-26): two years ago, the Pokemon League as Black and White have it (questions/UNOVA.md 21): Victory
+# Road's summit door onto the forecourt (136: White's own; the Center 146), the plaza 137 (Black 2's grid: its statue's lift
+# once the four are beaten), the Elite Four's rooms 140-143 (White's own, on rails: the file's stairways come through as
+# gaps, so each climb is laid along the column of its stair trigger - Black 2's rooms are the same single climb), the chamber
+# 138 and the Champion's room 144: N has just beaten Alder; N's Castle rises (w1_castle_rose) and the stairway 139 climbs to
+# its gate - N's Castle itself (264-278: Reshiram, N with Zekrom, Ghetsis) and Alder's battle after are part 14. White's Elite
+# Four teams (Lv 48: the climax's own levels follow, N 50-52, Ghetsis 52); the Hall of Fame 145 waits for the end.
+OUTSIDE_W1.update({137: 65535, 146: 136, 140: -1, 141: -1, 142: -1, 143: -1, 138: -1, 144: -1, 139: -1, 145: -1})
+_PAST_E4 = [("Shauntal", 140, 228, 15, "w1_c93.png",
+             ["Shauntal: \"Eyes brimming with dark flame...\" Oh! That's part of a novel I'm writing. I'm Shauntal of the Elite Four.",
+              "Shauntal: The way you and your Pokemon look at each other... There's a story there. Let me read it!"],
+             ["Shauntal: S-sorry! First, I must apologize to my Pokemon... It's not your fault! This is how battles always go."]),
+            ("Grimsley", 141, 230, 15, "w1_c94.png",
+             ["Grimsley: Man oh man... Challengers coming one right after another today. Well, no matter.",
+              "Grimsley: I am Grimsley of the Elite Four, and I will fulfil my duty."],
+             ["Grimsley: Whether or not luck smiles on you, only results matter. And a loss is a loss."]),
+            ("Caitlin", 143, 231, 11, "w1_c96.png",
+             ["Caitlin: ...You woke me. I am Caitlin of the Elite Four. I won't hold back, so neither should you."],
+             ["Caitlin: You and your Pokemon are wonderful. Like a dream..."]),
+            ("Marshal", 142, 229, 15, "w1_c95.png",
+             ["Marshal: Greetings, challenger. My name is Marshal. I'm training under my mentor, Alder.",
+              "Marshal: My mentor sees your potential as a Trainer. Let me test it!"],
+             ["Marshal: Whew! Well done! As your battles continue, aim for even greater heights!"])]
+_PAST_E4_FLAGS = ["w1_e4_" + n.lower() for n, *_r in _PAST_E4]
+
+
+def _climb(r, col, top, bottom):
+    """An Elite Four room's stairway (its rails don't come through): one tile wide along col, from the top platform down to
+    the floor by the door, every tile of it a deck ("|", the highest surface under it, as Black 2's rooms' _high_walk)."""
+    rows = [list(x) for x in r["art"]]
+    for y in range(top, bottom + 1):
+        if rows[y][col] == "c":
+            rows[y][col] = "."
+    r["art"] = ["".join(x) for x in rows]
+    return _high_walk(r, bottom)
+
+
+def _past_league():
+    out = {}
+    rooms = {}
+    for name, z, tid, col, sheet, intro, won in _PAST_E4:
+        flag = "w1_e4_" + name.lower()
+        r = room(z, {0: [{"text": name, "action": "EVENT", "_look": "sheet:" + sheet, "condition": ["not:" + flag], "event": {
+                              "lines": intro, "battle": _w1(tid, sprite=name.lower() + ".png", dialogue={"player_won": won}), "flag": flag}},
+                         _say(name + " ", "%s: You've beaten me. Go on: the statue in the plaza will carry you onward." % name,
+                              condition=[flag], _look="sheet:" + sheet)]},
+                 {}, (0, 0), stairs={137: ("v", "ROOM:plaza")})
+        tr = sorted(GEO[str(z)]["triggers"], key=lambda t: t["y"])
+        _climb(r, col, tr[0]["y"], tr[-1]["y"])
+        r["title"] = "%s's room" % name
+        rooms[name.lower()] = r
+    plaza = room(137, {}, {}, (31, 45), stairs={140: ("1", "ROOM:shauntal"), 141: ("g", "ROOM:grimsley"),
+                                                143: ("h", "ROOM:caitlin"), 142: ("i", "ROOM:marshal")})
+    plaza["title"] = "Pokémon League"
+    _put_char(plaza, 39, 33, ".")   # (as Black 2's: Caitlin's door a tile past the rail's end)
+    _put_char(plaza, 31, 44, "!")
+    plaza["signs"] = [["A statue of the Pokemon League."]]
+    plaza["sign_events"] = {"31,44": {"text": "Statue", "action": "EVENT", "event": {
+        "requires": _PAST_E4_FLAGS,
+        "fail": ["The plaque reads: 'Overcome the four Elite Four, and the way to the Champion will open.'"],
+        "lift": [["Down to the Champion", "chamber", 31, 84]], "ask": "THE STATUE"}}}
+    chamber = room(138, {}, {}, (0, 0), stairs={144: ("^", "ROOM:champion")})
+    chamber["title"] = "Pokémon League"
+    champ = room(144, {
+        1: [_say("Alder", "Alder: I... I lost. I should have been able to show that boy the bond between me and my Pokemon...",
+                 condition=["w1_castle_rose", "not:w1_ghetsis_beaten"]),
+            {"text": "Alder ", "action": "EVENT", "condition": ["w1_ghetsis_beaten", "not:past_beat_alder"], "event": {
+                "lines": ["Alder: So you stopped N, and Ghetsis too. Thank you. ...Now, will you battle me? As a Champion who "
+                          "has seen what you can do, I want to know your strength for myself!"],
+                "battle": _w1(407, name="Alder", sprite="alder.png", **{"class": "CHAMPION"},
+                              dialogue={"player_won": ["Alder: Ha! Wonderful! You're the real thing! Go on, up the walkway: to the "
+                                                       "Hall of Fame!"]}),
+                "flag": "past_beat_alder"}},
+            _say("Alder  ", "Alder: Go on to the Hall of Fame. You've earned it!", condition=["past_beat_alder"])],
+        3: _say("Cheren", "Cheren: I'll look after Alder. You go on.", condition=["w1_castle_rose"])},
+        {}, (0, 0), stairs={138: ("v", "ROOM:chamber"), 139: ("^", "ROOM:stairway")})
+    champ["scenes"] = [{"trigger": "enter", "condition": ["not:w1_castle_rose"], "flag": "w1_castle_rose", "cast": [], "call": [
+        "In the Champion's room, Alder kneels beside his fallen Pokemon. Before him stands N, and the great white dragon Reshiram.",
+        "N: Alder has been defeated. I am the Champion now - and with Reshiram at my side, I will bring forth a world for Pokemon alone!",
+        "N: If you would stop me, you must become a hero too. Come - if your Dark Stone answers you, the black dragon will awaken.",
+        "The ground shakes! A vast castle bursts up out of the earth, swallowing the League in its walls...",
+        "N: My castle. Come to the top, and we will settle this. Truth and ideals - and the future of Pokemon!",
+        "N leapt onto Reshiram's back and flew off into the castle.",
+        "Cheren: {player_name}! Are you all right? ...I'll look after Alder. You go on: the stairway behind the throne climbs to "
+        "the castle!"]}]
+    _r0 = champ["art"][0]   # (the file's door up to the stairway sits a tile west of the 3-wide hall it opens from)
+    champ["art"][0] = _r0[:14] + "c^^^" + _r0[18:]
+    champ["title"] = "Champion's room"
+    stair = room(139, {}, {}, (0, 0), stairs={144: ("v", "ROOM:champion")}, exits_extra={264: ("^", "PAST_N_CASTLE")})
+    stair["barred"] = [{"tiles": [[d["x"], d["y"]] for d in GEO["139"]["doors"] if d["to"] == 264], "look": "unseen",
+                        "until": {"flag_condition": "w1_castle_rose"},
+                        "lines": ["N's Castle looms above. Its great doors are shut fast... for now."]}]
+    stair["title"] = "Stairway to N's Castle"
+    hof = room(145, {}, {}, (0, 0))
+    hof["title"] = "Hall of Fame"
+    _put_char(hof, 8, 19, "v")
+    hof["exits"] = {"v": "ROOM:champion"}
+    hof["scenes"] = [{"trigger": "enter", "condition": ["past_beat_alder", "not:past_hall_of_fame"], "flag": "past_hall_of_fame",
+                      "cast": [], "call": ["Alder: This is the Hall of Fame. Your team will be recorded here forever!"],
+                      "event": {"scene": "hall_of_fame", "travel": "NUVEMA_TOWN", "land": ["lab", 6, 12], "flag": "past_hall_of_fame",
+                                "lines": ["...The memory fades. Your C-Gear hums, and you're back in Nuvema, today."]}}]
+    champ["links"] = {"16,6": ["hof", 8, 17]}
+    champ["barred"] = [{"tiles": [[16, 6]], "until": {"flag_condition": "past_beat_alder"}, "look": "unseen",
+                        "lines": ["The way to the Hall of Fame is closed."]}]
+    rooms.update({"plaza": plaza, "chamber": chamber, "champion": champ, "stairway": stair, "hof": hof,
+                  "center": room(146, {2: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
+                                       3: _say("Clerk", "Stock up! Past here there's no turning back till it's over.")},
+                                 {}, (18, 47))})
+    rooms["center"]["title"] = "Pokémon Center"
+    lg = town(136, {0: _say("Veteran at the door", "Beyond here is the Pokemon League. Only the strongest Trainers make it this far."),
+                    1: _say("Veteran by the steps", "The Elite Four wait inside, and after them the Champion. Good luck!")},
+              {}, {137: ("house", "plaza"), 146: ("center", "center"), 214: ("gate", None, "PAST_VICTORY_ROAD")}, rooms,
+              title="Pokémon League (two years ago)")
+    out["lg"] = lg
+    return out
+
+
+PAST_L = _past(_past_league)
+# (Victory Road two years ago: its summit door up to the League)
+_put_char(PAST_V["vr"], 31, 13, "^")
+PAST_V["vr"]["exits"]["^"] = "PAST_POKEMON_LEAGUE"
+
+
+
+# ---- 12c, part 14 (11-26): two years ago, N's Castle (White's 264-278, questions/UNOVA.md 21: BW's ending). The entrance
+# hall 264 (the Gym Leaders hold off the Sages: six Sages and eight Leaders stand as White's file has them, part 21), and four floors of halls (265, 269, 273, 277) each with its rooms: 266-268
+# (Anthea heals you, Concordia), 270-272 (the lab; a Grunt's Ultra Ball; one back to the League's Center), 274-276 (N's
+# room), and the throne room 278: N calls Reshiram, your Dark Stone wakes as Zekrom (Lv 50, to catch), then N (White's
+# 586: Reshiram's team) and Ghetsis (232). Alder after, in the Champion's room (White's 407), then the Hall of Fame: the end
+# of the memory, home to today.
+OUTSIDE_W1.update({265: 264, **{z: -1 for z in range(266, 279)}})
+
+
+ZEKROM_PAST = {"text": "Zekrom", "action": "BOSS", "color": "RED", "_look": "mon:644",
+               "condition": ["w1_throne_talked", "not:w1_zekrom_awakened"],
+               "boss": {"id": 644, "name": "Zekrom", "level": 50, "victory_flag": "w1_zekrom_awakened",
+                        "lines": ["The Dark Stone flares with light... and wakes as Zekrom!", "Zekrom: Grrrrrraaaaaagh!"]}}
+
+
+def _past_castle():
+    out = {}
+    hall = lambda z, people, ways: room(z, people, {}, None, stairs=ways)
+    grunt = lambda label, line: _say(label, line)
+    rooms = {
+        "hall2": room(265, {}, {}, (43, 4), stairs={266: ("<", "ROOM:r266"), 267: ("^", "ROOM:r267"), 268: (">", "ROOM:r268"),
+                                                    269: ("u", "ROOM:hall3")}),
+        "r266": hall(266, {0: grunt("Grunt", "Our lord N proved that he is stronger than the Champion! Now many Trainers will "
+                                    "follow his orders!"),
+                           1: grunt("Grunt ", "Ha ha! We, Team Plasma, were using the Pokemon we took from others all along!")},
+                     {265: ("v", "ROOM:hall2")}),
+        "r267": hall(267, {0: {"text": "Anthea", "action": "EVENT", "event": {"heal": True, "lines": [
+                                   "Anthea: I am Anthea... Trainer. Before you go to confront my lord N, please take a moment to rest...",
+                                   "...", "Anthea: Ah, good. Both you and your Pokemon regained energy..."]}},
+                           1: _say("Concordia", "Concordia: Our lord N was raised apart from people, among Pokemon that people had "
+                                   "hurt. That is why he trusts only Pokemon...", "Concordia: Please. Show him what people and "
+                                   "Pokemon can be together.")}, {265: ("v", "ROOM:hall2")}),
+        "r268": hall(268, {0: grunt("Grunt", "We had been secretly building this castle for several years, by overworking "
+                                    "Pokemon that we took away."),
+                           1: grunt("Grunt ", "Everything is going perfectly, as Ghetsis of the Seven Sages calculated and "
+                                    "planned."),
+                           2: _pball("Poke Ball in the room", "MAX_POTION", "nc_max_potion", "a Max Potion")},
+                     {265: ("v", "ROOM:hall2")}),
+        "hall3": hall(269, {}, {265: ("v", "ROOM:hall2"), 270: ("<", "ROOM:r270"), 271: ("^", "ROOM:r271"),
+                                272: (">", "ROOM:r272"), 273: ("u", "ROOM:hall4")}),
+        "r270": hall(270, {0: _say("Scientist", "Ha ha! Now we can even infiltrate the Pokemon Storage System inside every "
+                                   "Trainer's PC! If our king wills it, every Pokemon in it will be released!"),
+                           1: _say("Scientist ", "Ah, our young wanderer! Are you surprised? This castle is the hub of Team "
+                                   "Plasma's - no, Ghetsis's - plans.")}, {269: ("v", "ROOM:hall3")}),
+        "r271": hall(271, {0: _gift("Grunt", ["My lord N entrusted some Pokemon to me. I've grown fond of them... Here. Take "
+                                              "this.", "{player_name} received an Ultra Ball!"], "ULTRA_BALL", "w1_nc_ultra_ball",
+                                    ["I wonder if my lord N is right after all..."]),
+                           1: _pball("Poke Ball in the room", "MAX_REVIVE", "nc_max_revive", "a Max Revive")},
+                     {269: ("v", "ROOM:hall3")}),
+        "r272": hall(272, {0: grunt("Grunt", "This Pokemon has become attached to me. But to me, a Pokemon is just a tool..."),
+                           1: _say("Pokemon", "Skreeree..."),
+                           2: {"text": "Grunt by the door", "action": "EVENT", "event": {
+                               "lines": ["Will you go back to the Pokemon League's Pokemon Center? ...Go!"],
+                               "travel": "PAST_POKEMON_LEAGUE", "land": ["center", 6, 12]}}},
+                     {269: ("v", "ROOM:hall3")}),
+        "hall4": hall(273, {}, {269: ("v", "ROOM:hall3"), 274: ("<", "ROOM:nroom"), 275: ("^", "ROOM:r275"),
+                                276: (">", "ROOM:r276"), 277: ("u", "ROOM:hall5")}),
+        "nroom": hall(274, {0: _pball("Poke Ball among the toys", "RARE_CANDY", "nc_rare_candy", "a Rare Candy")},
+                      {273: ("v", "ROOM:hall4")}),
+        "r275": hall(275, {0: grunt("Grunt", "Somewhere far from here, two other teams drew too much attention to themselves. "
+                                    "That's why their plans failed."),
+                           1: _pball("Poke Ball in the room", "FULL_RESTORE", "nc_full_restore", "a Full Restore")},
+                     {273: ("v", "ROOM:hall4")}),
+        "r276": hall(276, {0: grunt("Grunt", "A Trainer who loved Pokemon until yesterday... will release Pokemon today."),
+                           1: grunt("Grunt ", "If we take Pokemon by force, people rebel. But if we manipulate their hearts...")},
+                     {273: ("v", "ROOM:hall4")}),
+        "hall5": hall(277, {}, {273: ("v", "ROOM:hall4"), 278: ("^", "ROOM:throne")}),
+        "throne": room(278, {
+            0: [{"text": "N", "action": "EVENT", "_look": "sheet:w1_c103.png", "condition": ["w1_zekrom_awakened", "not:w1_n_beaten"],
+                 "event": {"lines": ["N: Zekrom has chosen you... Then show me! Show me the depth of your determination!"],
+                           "battle": _w1(586, name="N", sprite="n.png",
+                                         dialogue={"player_won": ["N: ...Your conviction is stronger than mine. Zekrom chose "
+                                                                  "you... and Reshiram and I..."]}),
+                           "flag": "w1_n_beaten"}},
+                _say("N ", "N: Was my formula incorrect?", condition=["w1_n_beaten"], _look="sheet:w1_c103.png")],
+            1: [{"text": "Ghetsis", "action": "EVENT", "condition": ["w1_n_beaten", "not:w1_ghetsis_beaten"], "event": {
+                     "lines": ["Ghetsis: You fool! N was nothing but a puppet - a freak without a human heart! I raised him to be "
+                               "the hero who would let Team Plasma rule Unova!",
+                               "Ghetsis: I will crush you myself! No one can stop me!"],
+                     "battle": _w1(232, name="Ghetsis", dialogue={"player_won": ["Ghetsis: How... how could I lose to some "
+                                                                                 "random Trainer?!"]}),
+                     "flag": "w1_ghetsis_beaten"}},
+                _say("Ghetsis ", "Ghetsis: ...", condition=["w1_ghetsis_beaten"])],
+            2: _say("Alder", "Alder: You've taken shameful advantage of N and his sincere, heartfelt beliefs.",
+                    condition=["w1_ghetsis_beaten"]),
+            },
+            {}, None, stairs={277: ("v", "ROOM:hall5")},
+            extra_people=[(14, 31, ZEKROM_PAST),
+                          (15, 41, _say("Cheren", "Cheren: I'll never forgive you. Using power for your selfish and evil purposes!",
+                                        condition=["w1_ghetsis_beaten"]))]),   # (the file stands Cheren on Ghetsis's tile)
+    }
+    rooms["throne"]["scenes"] = [
+        {"trigger": "enter", "condition": ["not:w1_throne_talked"], "flag": "w1_throne_talked", "cast": [], "call": [
+            "N sits on the throne at the end of the hall.",
+            "N: I have been waiting. Show me the depth of your determination!",
+            "With a roar, the white dragon Reshiram bursts through the wall behind the throne! Its blazing fire dries the "
+            "water lining the hall to nothing.",
+            "Suddenly, the Dark Stone leaps out of your Bag! It floats in the air, drinking in the aura around it...",
+            "N: The Dark Stone... It's Zekrom! It is testing you. Show it what you are!"]}]
+    rooms["hall5"]["scenes"] = [
+        {"trigger": {"zone": [20, 5, 26, 7]}, "condition": ["not:w1_ghetsis_door"], "flag": "w1_ghetsis_door", "cast": [], "call": [
+            "Ghetsis stands before the throne room's doors.",
+            "Ghetsis: Ah, you've come. My ambitions are about to be realized. Let's see if you have what it takes to be the hero!",
+            "Ghetsis: Go on in. Lord N is waiting."]}]
+    titles = {"hall2": "N's Castle 2F", "hall3": "N's Castle 3F", "hall4": "N's Castle 4F", "hall5": "N's Castle 5F",
+              "throne": "Throne Room", "nroom": "N's Room"}
+    for k, r in rooms.items():
+        r["title"] = titles.get(k, "N's Castle")
+    # (the entrance hall as White's file stands it: six Sages in a row (n0-5), and the eight Leaders who burst in (n6-13,
+    # shown once the scene has played: flag 601) - Lenora, Burgh, Elesa, Clay, Skyla, Brycen, Iris and Drayden by their
+    # sheets. As in Black and White nobody here is fought: the Leaders hold the Sages while you climb)
+    sage_lines = {0: ("Sage: Gym Leaders... You cannot stop what Ghetsis has set in motion."),
+             1: ("Sage: Our king N will change this world. Your interference is meaningless."),
+             2: ("Sage: Hmph. You may hold us here, but the castle has already risen."),
+             3: ("Sage: Team Plasma's ideals will spread across all of Unova!"),
+             4: ("Sage: Go, then. Lord N awaits you on his throne."),
+             5: ("Sage: The Seven Sages will not be moved by children and Gym Leaders!")}
+    sages = {n: _say("Sage" + " " * n, line) for n, line in sage_lines.items()}   # (labels kept unique)
+    leaders = [(86, "Lenora", "Lenora: We'll hold these Sages right here. Go on - the castle is yours to climb!"),
+               (87, "Burgh", "Burgh: Leave the Sages to us! Go on - stop N!"),
+               (88, "Elesa", "Elesa: Don't look back. We've got this covered."),
+               (89, "Clay", "Clay: Hmph! These old fellas ain't goin' anywhere. Get movin'!"),
+               (90, "Skyla", "Skyla: Fly on up there and set things right!"),
+               (91, "Brycen", "Brycen: The Sages will not pass us. Your battle lies above."),
+               (92, "Iris", "Iris: Go get N! We'll keep these guys right here!"),
+               (180, "Drayden", "Drayden: Face what lies ahead, Trainer. We will deal with the Sages.")]
+    ldr = [(x, 14, _say(name, line, condition=["w1_castle_sages"], _look="sheet:w1_c%d.png" % c))
+           for x, (c, name, line) in zip((18, 20, 22, 24, 26, 28, 30, 32), leaders)]
+    entry = route(264, sages, {}, exits={"v": ("PAST_POKEMON_LEAGUE", [(25, 20)])}, extra_people=ldr,
+                  scenes=[{"trigger": "enter", "condition": ["not:w1_castle_sages"], "flag": "w1_castle_sages", "cast": [], "call": [
+                      "Six of the Seven Sages bar the way into N's Castle!",
+                      "Then the Gym Leaders burst in behind you - Lenora, Burgh, Elesa, Clay, Skyla, Brycen, Iris and Drayden!",
+                      "Burgh: Leave the Sages to us! Go on - stop N!"]}],
+                  rooms=rooms, inside={"43,4": "hall2"}, title="N's Castle (two years ago)")
+    _doors(entry, entry["inside"])
+    out["castle"] = entry
+    return out
+
+
+PAST_N = _past(_past_castle)
+
+
+
+# ---- 12c, part 15a (11-26): two years ago, east of Opelucid: Route 11 (365, its trailer 367: Black 2's grid and joins),
+# Village Bridge (255: White's own; its houses 256-259 and 261, the rest house; the gates 366 west / 369 east), Route 12
+# (368, Black 2's grid) and Lacunosa Town (406-411: Black 2's grid; as Black and White, its people are out by day and indoors
+# by night - the file's day / night flags as "time:night" conditions). Route 13, Undella and the bay are part 15b; Village
+# Bridge's house 260 (BW's moving-in story) and the room under the bridge 262 wait.
+OUTSIDE_W1.update({367: 365, 366: 255, 369: 255, 256: 255, 257: 255, 258: 255, 259: 255, 260: 255, 261: 255, 262: 255,
+                   407: 406, 408: 406, 409: 406, 410: 406, 411: 406})
+DAY, NIGHT = ["not:time:night"], ["time:night"]
+
+
+GEO_W1["255"] = dict(GEO_W1["255"], rows=[r[:96] for r in GEO["255"]["rows"]])   # (Village Bridge: White's import has only
+#  the banks below the bridge; its deck and houses walk on Black 2's rows - the same bridge, every door where White's file has it)
+
+
+def _past_far_east():
+    out = {}
+    r11 = route(365, {
+        4: _pball("Poke Ball by the gate", "HYPER_POTION", "r11_hyper_potion", "a Hyper Potion"),
+        5: _pball("Poke Ball on the cliff", "TM157", "r11_tm157", "TM157 Overheat"),
+        6: _pball("Poke Ball by the river", "PROTECTOR", "r11_protector", "a Protector")},
+        {}, exits={"<": ("PAST_OPELUCID_CITY", [(6, y) for y in range(14, 17)]), ">": ("PAST_VILLAGE_BRIDGE", [(55, y) for y in range(14, 17)])},
+        trainers={0: "Backpacker Talon", 1: "Backpacker Corin", 2: "Pokemon Ranger Crofton", 3: "Pokemon Ranger Thalia"},
+        hidden={"15,19": "HYPER_POTION", "17,8": "MAX_REVIVE"},
+        rooms={"trailer": room(367, {0: _say("Ranger by the trailer", "Yahoo! There's an awful lot of nothing around here, isn't "
+                                               "there?")}, {}, (39, 12))},
+        inside={"39,12": "trailer"}, title="Route 11 (two years ago)")
+    r11["rooms"]["trailer"]["title"] = "Trailer"
+    _doors(r11, r11["inside"])
+    r11["barred"] = [{"tiles": [[x, 12] for x in range(44, 49)], "until": {"item_condition": "WATERFALL"}, "look": "unseen",
+                      "lines": ["The bank's too steep to climb. The way up is the falls: Waterfall!"]}]
+    out["r11"] = r11
+
+    sandwich = lambda label, line: _say(label, line.replace("{0109}", "Village"))
+    houses = {
+        "house_1": room(256, {0: _say("Old man", "Wahaha. Isn't this a beautiful bridge? It was built when my great-great-great-"
+                                      "grandfather was a boy."),
+                              1: _say("Boy", "My grandpa is a stonecutter for Village Bridge!"),
+                              2: _say("Woman", "A long time ago, the river overflowed, and all the houses were washed away. So "
+                                      "people built their houses on the bridge.")}, {}, (14, 27)),
+        "bakery": room(257, {0: _say("Woman at the table", "I'm totally hooked on Village Sandwiches! We moved closer to the shop "
+                                     "so I could eat there every day."),
+                             1: _say("Man", "Thanks to the elderly man next door who takes care of it, the bridge always looks "
+                                     "great."),
+                             2: _say("Boy with a book", "Village Bridge is the oldest bridge in Unova. It says so right here in my "
+                                     "book!")}, {}, (21, 27)),
+        "waders": room(258, {0: {"text": "Hip Waders fisherman", "action": "EVENT", "event": {"world": "unova_story", "daily_catch": {
+                                 "key": "w1_hip_waders", "species": [550, 318, 183, 418, 118, 129, 339, 592],
+                                 "gift": {"NET_BALL": 3, "DIVE_BALL": 2},
+                                 "ask": ["Yo! Member No. 2! I'll announce the Official Hip Waders Catch of the Day!",
+                                         "The Pokemon we're fishing for today is {species}! Catch one today and show it to me!"],
+                                 "won": ["Oh! A great {species}! Take these!"],
+                                 "done": ["Today's a new day tomorrow, with a new Official Catch of the Day!"]}}}}, {}, (68, 27)),
+        "house_4": room(259, {0: _say("Woman with a Soda Pop", "Soda Pop tastes even better when I drink it on the bridge."),
+                              1: _say("Krokorok", "Buuuurp!"),
+                              2: _say("Man by the window", "The uneven hills of Route 12 are great for training!")}, {}, (28, 27)),
+        "under": room(262, {}, {}, (77, 46)),   # (part 30: the room under the bridge - nobody in it in White's file)
+        "moving": room(260, {   # (part 30: BW's moving-in house - the man and his Patrat leave; after the Hall of Fame a couple
+            #  looks round (the file's flags 836 / 837))
+            0: _say("Man with his bags", "I will look for a new start! Patrat and I can do it together! Thank you, Village Bridge, "
+                    "for making us who we are... and farewell!", condition=["not:past_hall_of_fame"]),
+            1: _say("Patrat", "Patpat!", condition=["not:past_hall_of_fame"]),
+            2: _say("Patrat ", "Patpat!", condition=["not:past_hall_of_fame"]),
+            3: _say("Patrat  ", "Patpat!", condition=["not:past_hall_of_fame"]),
+            4: _say("Patrat   ", "Patpat!", condition=["not:past_hall_of_fame"]),
+            5: _say("Woman looking round", "Doesn't this house have great atmosphere? And it's on the bridge! We can move in "
+                    "right away?!", condition=["past_hall_of_fame"]),
+            6: _say("Man looking round", "Doesn't this room kind of smell like Patrat? ...I'd prefer a nice big villa in "
+                    "Undella Town!", condition=["past_hall_of_fame"])}, {}, (76, 27)),
+        "rest": room(261, {0: {"text": "Woman in the rest house", "action": "EVENT", "event": {"heal": True, "lines": [
+                               "Oh, your Pokemon look pretty tired. Don't be shy. Take a nice long rest!", "...",
+                               "Both you and your Pokemon are healthy and energetic!"]}}}, {}, (83, 27)),
+        "gate_w": room(366, {0: _say("Gate guard", "As its name suggests, Village Bridge is a village like a bridge... No, a bridge "
+                                     "like a village..."),
+                             1: _say("Woman in the gate", "Pokemon love Village Sandwiches, too. A Berry topping is crucial to the "
+                                     "taste.")}, {}, (2, 31), exits_extra={365: ("<", "PAST_UNOVA_ROUTE_11")}),
+        "gate_e": room(369, {0: _say("Worker in the gate", "...I'm sorry. I forgot my uniform."),
+                             1: _say("Old man in the gate", "It's difficult to decide which Pokemon is the best for my grandchild to "
+                                     "meet first."),
+                             2: _say("Girl in the gate", "My grandpa is going to catch a Pokemon for me!")},
+                       {}, (93, 31), exits_extra={368: (">", "PAST_UNOVA_ROUTE_12")}),
+    }
+    for r, t in (("house_1", "House"), ("bakery", "Village Bridge Restaurant"), ("waders", "House"), ("house_4", "House"),
+                 ("moving", "House"), ("under", "Under the Bridge"), ("rest", "Rest House"), ("gate_w", "Bridge Gate"), ("gate_e", "Bridge Gate")):
+        houses[r]["title"] = t
+    vb = route(255, {
+        0: sandwich("Woman by the restaurant", "I'd like a {0109} sandwich. That's my Pokemon's favorite!"),
+        5: sandwich("Girl by the restaurant", "Both my Pokemon and I are craving a {0109} sandwich! Please!"),
+        6: sandwich("Lady by the restaurant", "My Pokemon has gourmet tastes. I'd like a {0109} sandwich, please."),
+        7: sandwich("Man by the restaurant", "We're really hungry today. So, a large {0109} sandwich, please!"),
+        1: _say("Swadloon", "Skwee weep..."), 2: _say("Krokorok", "Kroooko!"), 3: _say("Emolga", "Myu myuweee."),
+        4: _say("Pikachu", "Pikaaaa!"),
+        8: _say("Old man by the river", "During the day, I sunbathe. During the night, I moonbathe... Nature sinks into my body."),
+        9: _say("Girl by the river", "My favorite thing to do nowadays is walking under the bridge!"),
+        16: _say("Backpacker on the bridge", "I will cross all the bridges in Unova!"),
+        19: _say("Derleth", "Derleth: Fweet fweet... Fweeeeeet fweet fweet..."),
+        18: _say("Aickman", "Aickman: How about this? This sound! Doesn't it get to your heart? Your mind?"),
+        17: _say("Russo", "Russo: La la la la la... Testing... Check one, check two."),
+        15: _say("Koontz", "Koontz: Singing gives life to my spirit. Will you listen to the voice of my spirit?"),
+        10: _pball("Poke Ball on the bank", "CALCIUM", "vb_calcium", "a Calcium"),
+        11: _pball("Poke Ball by the river", "ULTRA_BALL", "vb_ultra_ball", "an Ultra Ball")},
+        {}, exits={}, trainers={12: "School Kid Serena", 13: "Scientist Shannon"},
+        hidden={"32,45": "LEFTOVERS", "83,13": "HP_UP", "85,8": "FULL_RESTORE"},
+        rooms=houses, inside={"14,27": "house_1", "21,27": "bakery", "28,27": "house_4", "68,27": "waders", "76,27": "moving", "77,46": "under", "83,27": "rest",
+                              "2,31": "gate_w", "93,31": "gate_e"},
+        title="Village Bridge (two years ago)")
+    _doors(vb, vb["inside"])
+    out["vb"] = vb
+
+    r12 = route(368, {
+        6: _pball("Poke Ball by the gate", "FULL_HEAL", "r12_full_heal", "a Full Heal"),
+        7: _pball("Poke Ball on the hill", "TM119", "r12_tm119", "TM119 Energy Ball"),
+        8: _pball("Poke Ball up the slope", "REVIVE", "r12_revive", "a Revive")},
+        {}, exits={">": ("PAST_LACUNOSA_TOWN", [(63, y) for y in range(25, 32)]), "<": ("PAST_VILLAGE_BRIDGE", [(7, y) for y in range(14, 17)])},
+        trainers={0: "Backers Fey & Sue", 1: "Backers Fey & Sue", 2: "School Kid Jem", 3: "School Kid Ann", 4: "Pokemon Breeder Eustace",
+                  5: "Pokemon Breeder Ethel"},
+        hidden={"46,14": "TINY_MUSHROOM", "27,5": "TINY_MUSHROOM", "45,8": "BIG_MUSHROOM", "52,14": "TINY_MUSHROOM"},
+        title="Route 12 (two years ago)")
+    r12["edge_to"] = {"63,%d" % y: [1, y] for y in range(25, 32)}
+    out["r12"] = r12
+
+    hole = "At night, a scary monster comes out of the big hole, so you have to go home and be good!"
+    fish = "Along the road ahead, there is a coastline that fishing fans love. Whirrrrr... plunk!"
+    tales = "My grandma loves to tell old stories. She makes me listen to her long stories all the time!"
+    ideas = "There are a lot of people in the world, and there are just as many different characteristics and ideas."
+    lac_rooms = {
+        "center": _past_center(407, (20, 24), 4, {
+            1: {"text": "Shop", "action": "SHOP"},
+            7: _say("Girl by the window", "Since early times in Sinnoh, people made a bouquet of Gracidea flowers to show their "
+                    "feelings of gratitude."),
+            8: _say("Policeman", "I don't have anything to do ever since I took a post here. Since nobody goes outside at night, "
+                    "it's very peaceful.", condition=NIGHT)}),
+        "house_sw": room(408, {0: _say("Woman in the house", "My Pokemon always goes off to play on its own. But it comes back "
+                                       "before dark.", condition=NIGHT),
+                               1: _say("Pokemon", "Gahoohoo...", condition=NIGHT),
+                               2: _say("Old woman", "This is Lacunosa Town. Here, everyone lives according to the rules.",
+                                       condition=NIGHT),
+                               3: _say("Boy in the house", hole, condition=NIGHT)}, {}, (8, 24)),
+        "elder": room(409, {0: _say("Girl in the house", "My grandma loves old stories! Sometimes, if it's late, she tells the one "
+                                    "about the big hole...", condition=NIGHT)}, {}, (12, 9)),
+        "house_n": room(410, {0: _say("Fisherman in the house", fish, condition=NIGHT)}, {}, (17, 9)),
+        "house_ne": room(411, {0: _say("Parasol Lady", ideas, condition=NIGHT), 1: _say("Boy", hole, condition=NIGHT)}, {}, (27, 5),
+                         extra_people=[   # (the file stands the rest of the town's night on one tile (4, 3): each its own spot here)
+                             (6, 4, _say("Fisherman", fish, condition=NIGHT)), (9, 4, _say("Girl", tales, condition=NIGHT)),
+                             (3, 6, _say("Woman", "My Pokemon always goes out to have fun without me.", condition=NIGHT)),
+                             (10, 5, _say("Pokemon", "Gahoon! Gahoon!", condition=NIGHT)),
+                             (7, 7, _say("Businessman", "I leave on a business trip again tomorrow.", condition=NIGHT)),
+                             (4, 8, _say("Policeman", "Ever since I took a post here, I don't really have anything to do.",
+                                         condition=NIGHT))]),
+    }
+    lac = town(406, {
+        0: _say("Old woman by the gate", "Welcome to Lacunosa Town. In this town, people live as methodically as clockwork from "
+                "morning to night.", condition=DAY),
+        2: _say("Boy in town", hole, condition=DAY), 3: _say("Fisherman in town", fish, condition=DAY),
+        4: _say("Girl in town", tales, condition=DAY), 5: _say("Parasol Lady in town", ideas, condition=DAY),
+        6: _say("Policeman in town", "I don't have anything to do ever since I took a post here.", condition=DAY),
+        7: _say("Pokemon in town", "Gahoo! Gahoo!", condition=DAY),
+        8: _say("Woman in town", "My Pokemon always goes out for fun without me.", condition=DAY)},
+        {}, {407: ("center", "center"), 408: ("house", "house_sw"), 409: ("house", "elder"), 410: ("house", "house_n"),
+             411: ("house", "house_ne")},
+        lac_rooms, edges={"<": ("PAST_UNOVA_ROUTE_12", [(0, y) for y in range(25, 32)])},
+        hidden={"6,12": "ELIXIR", "24,9": "MAX_REPEL"}, title="Lacunosa Town (two years ago)")
+    lac["edge_to"] = {"0,%d" % y: [62, y] for y in range(25, 32)}
+    for r, t in (("center", "Pokémon Center"), ("house_sw", "House"), ("elder", "House"), ("house_n", "House"), ("house_ne", "House")):
+        lac["rooms"][r]["title"] = t
+    out["lac"] = lac
+    return out
+
+
+PAST_EA = _past(_past_far_east)
+
+
+
+# ---- 12c, part 15b (11-26): two years ago, Lacunosa's east edge onto Route 13 (370: White's own 128 x 128, its empty canvas
+# blocks walled; the houses 371 and 373; Giant Chasm's mouth at its top waits, closed), the Undella Gate (372) and Undella
+# Town (412: White's own; the Center 413, the villas 415 and 416 - as Black and White, the holiday crowd is there in summer
+# only, "season:summer") and Undella Bay (240: White's own, Surf; its swimmers). The bay's beach on Route 13's east edge
+# (118-127, 111-127) has no way into White's bay on our grid: walled. Undella's 414 / 417 and Route 14 south: later.
+OUTSIDE_W1.update({371: 370, 373: 370, 372: 412, 413: 412, 414: 412, 415: 412, 416: 412, 417: 412})
+SUMMER = ["season:summer"]
+
+
+def _past_south():
+    out = {}
+    r13 = route(370, {
+        16: {"text": "Treasure hunter", "action": "EVENT", "event": {"world": "unova_story", "daily_gift": {
+            "key": "w1_r13_treasure", "items": ["BLUE_FLUTE", "RED_FLUTE", "YELLOW_FLUTE", "BLACK_FLUTE", "WHITE_FLUTE"],
+            "done": ["I'll be hunting for treasure here tomorrow, too. I may find something, so stop by."]},
+            "lines": ["What am I doing? I'm hunting for TREASURE! Sometimes things are buried in the sand dunes.",
+                      "I just found a treasure. But it's the same one as I found before, so I'll give you this one."]}},
+        26: _say("Parasol Lady on the beach", "I'm not so good at talking, so I write Mail instead. ...Why did the letter I mailed "
+                 "fall from the sky...?"),
+        27: _say("Artist on the beach", "Eh? What's that? A letter fell from the sky? I see. That Wingull was working hard for us, "
+                 "too!"),
+        17: _pball("Poke Ball by the stairs", "MAX_ETHER", "r13_max_ether", "a Max Ether"),
+        18: _pball("Poke Ball on the cliff", "RAZOR_CLAW", "r13_razor_claw", "a Razor Claw"),
+        19: _pball("Poke Ball on the beach", "DEEP_SEA_SCALE", "r13_deep_sea_scale", "a DeepSeaScale"),
+        # (20, TM120 Psychic at (52, 85): a pocket of the cliff our grid joins to nothing - its way in is off the walk data: left out)
+        21: _pball("Poke Ball up north", "PRISM_SCALE", "r13_prism_scale", "a Prism Scale"),
+        28: _pball("Poke Ball by the gate", "ELECTIRIZER", "r13_electirizer", "an Electirizer")},
+        {}, exits={"<": ("PAST_LACUNOSA_TOWN", [(32, y) for y in range(14, 20)]), "v": ("PAST_UNDELLA_TOWN", [(112, 127), (113, 127), (114, 127)])},
+        trainers={4: "Lass Fey", 5: "Youngster Astor", 6: "Parasol Lady Laura", 7: "Black Belt Benjamin", 8: "Twins Emy & Lin", 9: "Twins Emy & Lin", 10: "Gentleman Yan",
+                  11: "Socialite Marian", 12: "Artist Zach", 13: "Fisherman Jones", 14: "Fisherman Mick", 15: "Fisherman Vince",
+                  22: "Fisherman Pete"},
+        hidden={"101,103": "PEARL", "105,107": "STARDUST", "97,105": "STARDUST", "76,81": "MAX_REVIVE", "76,88": "RARE_CANDY",
+                "44,64": "HEART_SCALE", "4,55": "PEARL_STRING"},
+        rooms={"house_w": room(371, {0: _say("Man in the house", "They say there's a sunken temple at the bottom of the sea around "
+                                             "Undella Town. The plates rested in the temple...")}, {}, (4, 47)),
+               "house_s": room(373, {1: _say("Woman in the house", "My husband can teach some Pokemon the ultimate moves! The "
+                                             "blazing Fire-type, the restless Water-type, the quiet Grass-type...")}, {}, (37, 74))},
+        inside={"4,47": "house_w", "37,74": "house_s"}, title="Route 13 (two years ago)")
+    _doors(r13, r13["inside"])
+    for box in ((0, 0, 31, 31), (64, 0, 127, 63), (0, 64, 31, 127), (96, 64, 127, 95), (118, 111, 127, 127)):
+        _wall(r13, *box)
+    r13["edge_to"] = {"32,%d" % y: [30, y] for y in range(14, 20)}
+    r13["rooms"]["house_w"]["title"] = r13["rooms"]["house_s"]["title"] = "House"
+    out["r13"] = r13
+
+    gate = room(372, {0: _say("Gate receptionist", "I'm one of the gate receptionists. Our assigned places change daily. Can you "
+                              "believe it?"),
+                      1: _say("Man in the gate", "Do you check the electric bulletin boards? The news about Pokemon mass outbreaks "
+                              "is hot now!")}, {}, (48, 7), exits_extra={370: ("^", "PAST_UNOVA_ROUTE_13")})
+    gate["title"] = "Undella Gate"
+    rooms = {
+        "gate": gate,
+        "center": _past_center(413, (56, 11), 4, {2: {"text": "Shop", "action": "SHOP"},
+                                                  7: _say("Woman in the Center", "Isn't the Prism Scale beautiful? It may be good to "
+                                                          "let a Pokemon hold it.")}),
+        "villa_w": room(415, {0: _say("Gentleman in the villa", "Fun in summer... Hey! I'm just thinking out loud. Please don't "
+                                      "listen to me!", condition=SUMMER),
+                              1: _say("Rich Boy in the villa", "The best luxury is to enjoy just doing nothing.", condition=SUMMER)},
+                        {}, (25, 11)),
+        "villa_e": room(416, {0: _say("Rich Boy", "We come here for vacation from faraway Hoenn during the summer!", condition=SUMMER),
+                              1: _say("Lady", "Hoenn is a nice place. Do you know a Trainer named Steven? He's reeeally strong!",
+                                      condition=SUMMER)}, {}, (32, 11)),
+        # (part 30: the Riches' villa 414 - after the Hall of Fame the family takes turns: Draco, Susan, Clairdonna,
+        #  Zillion, Trish, then Miles, the head of the family; White's own teams. BW lets one more in each day: here each
+        #  steps up once the one before is beaten)
+        "riches": room(414, {}, {}, (12, 11), extra_people=[
+            (x, 12, _story_battle(who, tid, "w1_riches_%d" % k, [hi], [won],
+                                  cond=["past_hall_of_fame"] + (["w1_riches_%d" % (k - 1)] if k else []), after=[after]))
+            for k, (x, who, tid, hi, won, after) in enumerate((
+                (8, "Draco", 520, "Draco: Welcome to the Riches' villa! I'm bored stiff - battle me!",
+                 "Draco: You're awesome! Come back - my family will want a turn!", "Draco: Hey, you're back! My family's waiting."),
+                (10, "Susan", 547, "Susan: How are you? First my little brother, now me. Shall we?",
+                 "Susan: None of the Riches is a match for you... I admire your strength!", "Susan: Please come again."),
+                (12, "Clairdonna", 524, "Clairdonna: Hoho! Welcome! A battle with the young Trainer at last!",
+                 "Clairdonna: Hoho! Pokemon battles with the whole family - what fun!", "Clairdonna: Hoho! Do visit again."),
+                (14, "Zillion", 525, "Zillion: My grandchildren are itching for more battles. My turn!",
+                 "Zillion: Children today are so strong!", "Zillion: Undella is such a relaxing place."),
+                (16, "Trish", 523, "Trish: Today, for sure, I'll show you the real strength of the Riches!",
+                 "Trish: A complete defeat... The Riches wish you every success.", "Trish: Please battle with me again sometime."),
+                (18, "Miles", 548, "Miles: You came! You've beaten my family - now face the head of the Riches!",
+                 "Miles: Sigh... It's still too early to call myself the head of the family.",
+                 "Miles: The Riches have no more challengers for you. Well fought!")))]),
+        # (Caitlin's villa 417: Cynthia after the Hall of Fame - a battle, then once a day in spring, as BW; Caitlin's at home;
+        #  the female Gym Leaders visit in summer, Shauntal in spring - talk only)
+        "caitlin": room(417, {
+            0: [{"text": "Cynthia", "action": "EVENT", "_look": "sheet:w1_c215.png",
+                 "condition": ["past_hall_of_fame", "not:w1_cynthia_beaten"], "event": {
+                     "lines": ["Cynthia: So you're the Trainer who stopped Team Plasma. I'm Cynthia, Champion of Sinnoh.",
+                               "Cynthia: I'd like to see your strength for myself. Shall we?"],
+                     "battle": _w1(567, name="Cynthia", sprite="cynthia.png",
+                                   dialogue={"player_won": ["Cynthia: Wonderful! You and your Pokemon are truly in tune.",
+                                                            "Cynthia: In spring I'm here every day. Come and battle again!"]}),
+                     "flag": "w1_cynthia_beaten"}},
+                {"text": "Cynthia ", "action": "EVENT", "_look": "sheet:w1_c215.png",
+                 "condition": ["w1_cynthia_beaten", "season:spring"], "event": {
+                     "lines": ["Cynthia: Spring by the sea... Shall we battle today too?"], "daily": True, "flag": "w1_cynthia_today",
+                     "battle": _w1(567, name="Cynthia", sprite="cynthia.png",
+                                   dialogue={"player_won": ["Cynthia: Thank you. Let's battle again tomorrow."]}),
+                     "done": ["Cynthia: That was a wonderful battle. Let's do it again tomorrow."]}},
+                _say("Cynthia  ", "Cynthia: Once every few years, the Champions of each region gather to see who's strongest. "
+                     "An interesting idea, don't you agree?", condition=["w1_cynthia_beaten", "not:season:spring"],
+                     _look="sheet:w1_c215.png")],
+            1: _say("Caitlin", "Caitlin: This is my villa. I let Cynthia use it. No matter how hard I try, I cannot defeat her... "
+                    "but now I can reflect on how to improve.", condition=["past_hall_of_fame"]),
+            2: _say("Shauntal", "Shauntal: A Champion from another region, at the seaside... What a scene for a story!",
+                    condition=["past_hall_of_fame", "season:spring"]),
+            3: _say("Iris", "Iris: Cynthia's so cool! I want to be a Champion like her someday!",
+                    condition=["past_hall_of_fame", "season:summer"]),
+            4: _say("Skyla", "Skyla: The sea breeze here is perfect! I could fly all day.", condition=["past_hall_of_fame", "season:summer"]),
+            5: _say("Elesa", "Elesa: A summer villa by the sea... and Cynthia. How dazzling!",
+                    condition=["past_hall_of_fame", "season:summer"]),
+            6: _say("Lenora", "Lenora: I came to talk fossils with Cynthia. She knows so much about ancient myths!",
+                    condition=["past_hall_of_fame", "season:summer"])}, {}, (40, 11)),
+    }
+    und = town(412, {
+        3: _say("Ace Trainer on the beach", "Ah, Cynthia... Why are you so Cynthia...?", condition=SUMMER),
+        4: _say("Maid on the beach", "Even Maids sometimes have to roost. Oh, I was confused! A Pokemon restores its HP when it "
+                "uses Roost!", condition=SUMMER),
+        5: _say("Parasol Lady on the beach", "The sunlight is strong... Depending on the Pokemon, that can be an advantage or a "
+                "disadvantage.", condition=SUMMER),
+        6: _say("Girl on the beach", "Yaaaay! Yaaay! Undella Town!!", condition=SUMMER),
+        7: _pball("Poke Ball on the cliff", "BIG_NUGGET", "und_big_nugget", "a Big Nugget")},
+        {}, {372: ("gate", "gate", "PAST_UNOVA_ROUTE_13"), 413: ("center", "center"), 415: ("house", "villa_w"),
+             416: ("house", "villa_e"), 414: ("house", "riches"), 417: ("house", "caitlin")},
+        rooms, edges={">": ("PAST_UNDELLA_BAY", [(63, y) for y in range(16, 25)])}, title="Undella Town (two years ago)")
+    und["edge_to"] = {"63,%d" % y: [1, min(y + 32, 55)] for y in range(16, 25)}
+    for r, t in (("center", "Pokémon Center"), ("villa_w", "Villa"), ("villa_e", "Villa"), ("riches", "The Riches' Villa"),
+                 ("caitlin", "Caitlin's Villa")):
+        und["rooms"][r]["title"] = t
+    out["und"] = und
+
+    bay = route(240, {}, {}, exits={"<": ("PAST_UNDELLA_TOWN", [(0, y) for y in range(48, 56)])},
+                trainers={0: "Swimmer F Rebecca", 1: "Swimmer M Matt", 2: "Swimmer F Tyra", 3: "Swimmer M Bart",
+                          4: "Swimmer F Larissa", 5: "Swimmer M Tim"},
+                hidden={"4,38": "STARDUST", "5,43": "PEARL"}, title="Undella Bay (two years ago)")
+    bay["split"] = True   # (crossed by Surf)
+    bay["edge_to"] = {"0,%d" % y: [62, min(max(y - 32, 16), 24)] for y in range(48, 56)}
+    out["bay"] = bay
+    return out
+
+
+PAST_SO = _past(_past_south)
+# (Lacunosa two years ago: east onto Route 13)
+for _y in range(14, 20):
+    _put_char(PAST_EA["lac"], 31, _y, ">")
+PAST_EA["lac"]["exits"][">"] = "PAST_UNOVA_ROUTE_13"
+PAST_EA["lac"]["edge_to"].update({"31,%d" % y: [33, y] for y in range(14, 20)})
+
+
+
+# ---- 12c, part 16 (11-26): two years ago, Undella's south edge onto Route 14 (374, Black 2's grid and joins; its Black Gate
+# 375 to White Forest, which waits - closed) and the Abundant Shrine (376, its house 377). Landorus is left to today's shrine:
+# one of each legend in a playthrough (Jordan 11-20), and Black and White's needs Tornadus and Thundurus both.
+OUTSIDE_W1.update({375: 374, 377: 376})
+
+
+def _past_shrine():
+    out = {}
+    gate = room(375, {0: _say("Gate guard", "Ahead is White Forest. ...I'm sorry, the way through is closed today."),
+                      1: _say("Backpacker in the gate", "They say White Forest is full of trees and Pokemon, and almost no people.")},
+                {}, (19, 56))
+    gate["title"] = "Black Gate"
+    r14 = route(374, {
+        5: _sage("Giallo", 101, [
+            "Giallo: Greetings to you, strong Trainer who came to Dragonspiral Tower.",
+            "Giallo: If somewhere in this world there is someone who understands you, it feels like they're right beside you, "
+            "however far apart. As N and his Pokemon understand one another, so do you and yours. Take this."],
+            "Regarding Team Plasma... I am an officer of the International Police - you must supply the information I request!",
+            "Indeed, I shall. Team Plasma changed me, but it could not change the world. I look forward to seeing how you lot "
+            "will do.", "TM064", "w1_sage_giallo"),
+        6: _pball("Poke Ball up the waterfall", "ULTRA_BALL", "r14_ultra_ball", "an Ultra Ball"),
+        7: _pball("Poke Ball past the ledge", "REAPER_CLOTH", "r14_reaper_cloth", "a Reaper Cloth")},
+        {}, exits={"^": ("PAST_UNDELLA_TOWN", [(x, 0) for x in range(43, 85)]), "s": ("PAST_ABUNDANT_SHRINE", [(5, 37), (6, 37)])},
+        trainers={0: "Hiker Jebediah", 1: "Black Belt Jay", 2: "Fisherman Sid", 3: "Ace Trainer Kipp", 4: "Ace Trainer Junko",
+                  8: "Backpacker Vicki"},
+        hidden={"85,16": "MAX_ELIXIR"},
+        rooms={"gate": gate}, inside={"19,56": "gate"}, title="Route 14 (two years ago)")
+    _doors(r14, r14["inside"])
+    r14["edge_to"] = {"%d,0" % x: [x - 32, 30] for x in range(43, 85)}
+    r14["split"] = True
+    out["r14"] = r14
+    shrine = route(376, {
+        4: _pball("Poke Ball in the trees", "TM161", "as_tm161", "TM161 Trick Room"),
+        5: _pball("Poke Ball in the grass", "RARE_CANDY", "as_rare_candy", "a Rare Candy"),
+        6: _pball("Poke Ball by the west trees", "RAZOR_FANG", "as_razor_fang", "a Razor Fang"),
+        7: _pball("Poke Ball by the ruins", "TM125", "as_tm125", "TM125 Flamethrower"),
+        8: _pball("Poke Ball by the pond", "HYPER_POTION", "as_hyper_potion", "a Hyper Potion")},
+        {}, exits={"v": ("PAST_UNOVA_ROUTE_14", [(50, 54), (51, 54)])},
+        trainers={9: "Youngster Lester", 10: "Youngster Wes", 11: "Lass Lurleen", 12: "Lass Maki"},
+        hidden={"14,12": "TINY_MUSHROOM", "27,43": "BALM_MUSHROOM", "32,11": "BIG_MUSHROOM", "32,32": "TINY_MUSHROOM",
+                "43,26": "TINY_MUSHROOM"},
+        rooms={"house": room(377, {0: _say("Old man in the house", "People and Pokemon should work together to protect this "
+                                           "bounteous land.", "Tornadus brings howling windstorms. Thundurus pelts us with "
+                                           "lightning. When the two are together in the same place, the Great Landorus appears.",
+                                           "It is the Great Landorus that protects this land. With its help, we are assured of "
+                                           "rich soil and a prosperous harvest.")}, {}, (36, 46))},
+        inside={"36,46": "house"}, title="Abundant Shrine (two years ago)")
+    _doors(shrine, shrine["inside"])
+    shrine["rooms"]["house"]["title"] = "House"
+    shrine["split"] = True
+    out["shrine"] = shrine
+    return out
+
+
+PAST_SH = _past(_past_shrine)
+# (Undella two years ago: south onto Route 14, by the file's edge)
+_und = PAST_SO["und"]
+for _x in range(11, 53):
+    if _und["art"][31][_x] in ".=,":
+        _put_char(_und, _x, 31, "v")
+_und["exits"]["v"] = "PAST_UNOVA_ROUTE_14"
+_und["edge_to"].update({"%d,31" % x: [x + 32, 1] for x in range(11, 53)})
+
+
+
+# ---- 12c, part 17 (11-26): two years ago, White Forest (424: White's own forest; its Center 425 and house 426; the folk
+# who move in over time in Black and White - the file's flags - all there) between its two Black Gates: 375 from Route 14 and
+# 379 from Route 15 (378, Black 2's grid: a dead end west, as Black and White - the Bridge Gate 380 to Marvelous Bridge, a
+# Black 2 place, shut; the Poke Transfer Lab 381, the trailer 382 and its Ditto-for-Rotom trade).
+OUTSIDE_W1.update({379: 378, 381: 378, 382: 378, 425: 424, 426: 424})
+
+
+def _past_forest():
+    out = {}
+    gate15 = room(379, {0: _say("Gate guard", "Ahead is White Forest. It's a place where people and nature live in harmony."),
+                        1: _say("Backpacker in the gate", "White Forest is full of trees and Pokemon, and almost no people."),
+                        2: _say("Pokefan in the gate", "People move to White Forest from far away. I can see why!")},
+                  {}, (57, 10), exits_extra={0: (">", "PAST_WHITE_FOREST")})
+    gate15["title"] = "Black Gate"
+    trailer = room(382, {0: {"text": "Scientist in the trailer", "action": "EVENT", "event": {
+        "lines": ["I'll trade you my Rotom for a Ditto. Ditto's so mysterious, isn't it?"],
+        "trade": {"want": 132, "give": 479, "level": 30}, "flag": "w1_r15_trade",
+        "done": ["I am so grateful that you traded Pokemon with me! My research is making progress."]}}}, {}, (15, 15))
+    trailer["title"] = "Trailer"
+    lab = room(381, {0: _say("Scientist at the machine", "Welcome to the Poke Transfer Lab! We study how Pokemon move between "
+                             "regions."),
+                     1: _say("Scientist at the desk", "The machine is still being tuned. It will be marvelous when it works!"),
+                     2: _say("Scientist by the shelves", "Pokemon from far away... I'd love to see them here someday."),
+                     3: _say("Scientist by the window", "Route 15's cliffs keep visitors away, which is good for our research.")},
+               {}, (32, 9))
+    lab["title"] = "Poke Transfer Lab"
+    r15 = route(378, {
+        7: _pball("Poke Ball below the ledge", "UP_GRADE", "r15_up_grade", "an Up-Grade"),
+        8: _pball("Poke Ball up the stairs", "TM045", "r15_tm045", "TM045 Venoshock")},
+        {}, exits={},
+        trainers={2: "Pokemon Ranger Shelly", 3: "Battle Girl Susie", 4: "Pokemon Ranger Keith", 5: "Hiker Kit", 6: "Pokéfan Elliot"},
+        hidden={"23,4": "MAX_REVIVE", "31,25": "ULTRA_BALL"},
+        rooms={"lab": lab, "trailer": trailer, "gate": gate15},
+        inside={"32,9": "lab", "15,15": "trailer", "57,10": "gate", "57,11": "gate", "57,12": "gate"},
+        title="Route 15 (two years ago)")
+    _doors(r15, r15["inside"])
+    for _x, _y in ((44, 21), (52, 24)):   # (the file's boulders, as Black 2's: Strength)
+        _put_char(r15, _x, _y, "b")
+    _put_char(r15, 56, 26, ".")
+    r15["split"] = True
+    out["r15"] = r15
+
+    center = _past_center(425, (43, 36), 4, {1: {"text": "Shop", "action": "SHOP"},
+                                            7: _say("Backpacker in the Center", "Many people have come here from Black City. Maybe "
+                                                    "more will move here someday.")})
+    house = room(426, {1: _say("Boy in the house", "Did you notice the sky's beauty today? Tomorrow will be fine, too!"),
+                       2: _say("Woman in the house", "I need Berries for tomorrow's dinner, so go pick some, OK?"),
+                       3: _say("Girl in the house", "Let's go Berry picking together!"),
+                       4: _say("Girl by the table", "I'll work even harder raising my Pokemon!"),
+                       5: _say("Man in the house", "There are so many things to consider, but that is part of the fun of Triple "
+                               "Battles!")}, {}, (19, 46))
+    house["title"] = "House"
+    wf = town(424, {
+        0: _say("Girl in the forest", "It feels so peaceful here. I love it!"),
+        1: _say("Man by the trees", "When you're surrounded by trees, you feel like your entire being has become one with nature."),
+        2: _say("Lady by the pond", "City life seems like it would be really nerve-racking..."),
+        3: _say("Woman in the grass", "Fresh air! A comfortable breeze. Mmmm... This place has everything."),
+        4: _say("Man by the path", "No surprises, no stress - that is the secret of a good life!"),
+        5: _say("Girl by the path", "Pokemon are the same! They prefer to live in a natural setting, too."),
+        6: _say("Woman by the hollow", "Here, everyone is pleasant and kind to everyone else. I want to work with everyone for the "
+                "sake of this incredible forest!"),
+        7: _say("Old man by the trees", "The force of nature commands our respect. It's what supports all life.")},
+        {}, {425: ("center", "center"), 426: ("house", "house"), 375: ("gate", None, "PAST_UNOVA_ROUTE_14"),
+             379: ("gate", None, "PAST_UNOVA_ROUTE_15")},
+        {"center": center, "house": house}, title="White Forest (two years ago)")
+    wf["rooms"]["center"]["title"] = "Pokémon Center"
+    out["wf"] = wf
+    return out
+
+
+PAST_WF = _past(_past_forest)
+# (Route 14's Black Gate two years ago: on into White Forest)
+_g14 = PAST_SH["r14"]["rooms"]["gate"]
+_d0 = next(d for d in GEO_W1["375"]["doors"] if d["to"] == 0)
+for _k in range(max(1, _d0["w"])):
+    _put_char(_g14, _d0["x"] + _k, _d0["y"], "s")
+_g14["exits"]["s"] = "PAST_WHITE_FOREST"
+_g14["people"] = [_say("Gate guard", "Ahead is White Forest. It's a place where people and nature live in harmony."),
+                  _say("Backpacker in the gate", "They say White Forest is full of trees and Pokemon, and almost no people.")][:len(_g14["people"])]
 
 # ======================================================================================================== batch 12b (11-25)
 # Black 2's north after the title (walkthrough part 19): Tubeline Bridge (254: from Route 9's gate 349 to Route 8's gate
@@ -10257,6 +11441,235 @@ MOOR = route(346, {
     hidden={"12,17": "BIG_MUSHROOM", "41,39": "DAWN_STONE", "21,46": "TINY_MUSHROOM"}, title="Moor of Icirrus")
 MOOR["split"] = True   # (the south-west lake: past the boulder)
 MOOR["edge_to"] = {"29,49": [41, 6], "30,49": [42, 6]}
+
+
+
+# ---- 12c, part 18 (11-26): two years ago, Nimbasa's east gate (92) onto Route 16 (383, Black 2's grid: the small tree for
+# Cut and the boulder as Black 2's; its Bridge Gate 384 up to Marvelous Bridge - a Black 2 place - shut: White's own guards
+# say the bridge is being checked) and north into Lostlorn Forest (385: White's own; the camper 386; BW's Zoroark: part
+# 22, below).
+OUTSIDE_W1.update({384: 383, 386: 385})
+
+
+def _past_lostlorn():
+    out = {}
+    gate = room(384, {0: _say("Roughneck by the machine", "Oh, awesome! That just made my day! This vending machine gave me an "
+                              "extra drink! For free!!"),
+                      1: _say("Parasol Lady in the gate", "A parasol inside the gate! Well, I really don't want to get wet and "
+                              "dirty."),
+                      2: _say("Woman in the gate", "I am me. You are you. ...You really don't know what to do when someone "
+                              "suddenly says that, do you?")}, {}, (55, 15))
+    gate["title"] = "Bridge Gate"
+    r16 = route(383, {
+        8: _say("Worker by the gate", "They said Marvelous Bridge is being checked!"),
+        7: _pball("Poke Ball up north", "RARE_CANDY", "r16_rare_candy", "a Rare Candy"),
+        9: _pball("Poke Ball past the boulder", "TM247", "r16_tm247", "TM247 Payback"),
+        11: _pball("Poke Ball by the gate", "CHARCOAL", "r16_charcoal", "a Charcoal")},
+        {}, exits={"<": ("PAST_NIMBASA_CITY", [(6, y) for y in range(21, 24)]), "^": ("PAST_LOSTLORN_FOREST", [(35, 0), (36, 0)])},
+        trainers={0: "Backpacker Peter", 1: "Backpacker Stephen", 2: "Backpacker Lora", 3: "Cyclist Hector", 4: "Cyclist Krissa",
+                  5: "Policeman Daniel"},
+        rooms={"bridge_gate": gate}, inside={"55,15": "bridge_gate"}, title="Route 16 (two years ago)")
+    for _y, _x, _c in ((9, 26, "2"), (21, 34, "b"), (21, 35, "b"), (20, 34, "."), (20, 35, ".")):   # (as Black 2's)
+        r16["art"][_y] = r16["art"][_y][:_x] + _c + r16["art"][_y][_x + 1:]
+    r16["art"][15] = r16["art"][15][:55] + "D" + r16["art"][15][56:]
+    out["r16"] = r16
+    camper = room(386, {0: _say("Man in the camper", "...")}, {}, (16, 17))
+    camper["title"] = "Camper"
+    # (BW's Zoroark, part 22: White's n1 - a man by the camper, flag 733 - shows only when one of the three beasts is with
+    # you (BW wants the movie's event Raikou, Entei or Suicune; here any of the three); talk and the illusion breaks: a
+    # Zoroark, Lv 25, to battle and catch. One per playthrough: it stays caught or beaten.)
+    zor = [{"text": "Stranger" + " " * i, "action": "BOSS", "_look": "sheet:w1_c48.png",
+            "condition": ["party_has:%d" % beast, "not:w1_ll_zoroark"],
+            "boss": {"id": 571, "name": "Zoroark", "level": 25, "victory_flag": "w1_ll_zoroark",
+                     "lines": ["A man stands among the trees, staring hard at your Pokemon...",
+                               "Stranger: That Pokemon... It's one of the legendary beasts...!",
+                               "The man's outline wavers like a mirage - it was an illusion! A Zoroark leaps out!"]}}
+           for i, beast in enumerate((243, 244, 245))]
+    ll = route(385, {1: zor,
+                     2: _pball("Poke Ball in the stump", "BIG_MUSHROOM", "ll_big_mushroom", "a Big Mushroom"),
+                     3: _pball("Poke Ball in the dark grass", "RARE_CANDY", "ll_rare_candy", "a Rare Candy")},
+               {}, exits={"v": ("PAST_UNOVA_ROUTE_16", [(12, 52), (13, 52)])},
+               hidden={"23,33": "PROTEIN"}, rooms={"camper": camper}, inside={"16,17": "camper"},
+               title="Lostlorn Forest (two years ago)")
+    _doors(ll, ll["inside"])
+    out["ll"] = ll
+    return out
+
+
+PAST_LL = _past(_past_lostlorn)
+
+
+
+# ---- 12c, part 19 (11-26): two years ago, west of Route 1 by Surf: Route 1's gate 318 onto Route 17 (423: the sea; its
+# north-east block is the P2 Laboratory's island, 238, with the lab 239), and west of it Route 18 (387; the Ranger's house
+# 388 - BW's Larvesta Egg, and the woman who heals you). Every shared edge joined by the zones' own places in White's world
+# matrix (Route 18 x 19-20, Route 17 x 21-22 with the P2 block 22,22, Route 1 x 23-24). Route 17's currents, Rood the Sage
+# on Route 18 and the Rare Bone buyer: later.
+OUTSIDE_W1.update({388: 387, 239: 238})
+
+
+_W1_CURRENTS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "unova_w1_currents.json"), encoding="utf-8"))
+
+
+def _past_isles():
+    out = {}
+    W1 = GEO["423"]["rows"]
+    L18 = GEO["387"]["rows"]
+    P2 = GEO["238"]["rows"]
+    o = lambda r, x, y: 0 <= y < len(r) and 0 <= x < len(r[0]) and r[y][x] != "c"
+    to18 = [y for y in range(64) if o(W1, 0, y) and o(L18, 63, y)]          # (Route 17's west edge <-> Route 18's east edge)
+    toP2_e = [y for y in range(32) if o(W1, 31, y) and o(P2, 0, y)]        # (east from Route 17 x 31 into the island's x 0)
+    toP2_n = [x for x in range(32, 64) if o(W1, x, 32) and o(P2, x - 32, 31)]   # (north from Route 17 y 32 into its y 31)
+    r17 = route(423, {
+        5: _pball("Poke Ball on a shoal", "TM175", "r17_tm175", "TM175 Toxic"),
+        6: _pball("Poke Ball on the sandbar", "DEEP_SEA_TOOTH", "r17_deep_sea_tooth", "a DeepSeaTooth")},
+        {}, exits={"<": ("PAST_UNOVA_ROUTE_18", [(0, y) for y in to18]),
+                   ">": ("PAST_P2_LABORATORY", [(32, y) for y in toP2_e]), "^": ("PAST_P2_LABORATORY", [(x, 31) for x in toP2_n if x != 32 or 31 not in toP2_e]),
+                   "v": ("PAST_UNOVA_ROUTE_1", [(63, y) for y in (43, 44, 45)])},
+        trainers={0: "Swimmer M Wright", 1: "Fisherman Lydon", 2: "Swimmer M Berke", 3: "Swimmer F Joyce", 4: "Swimmer F Caroline"},
+        hidden={"31,5": "HEART_SCALE", "11,20": "HEART_SCALE", "1,22": "HEART_SCALE", "33,34": "BIG_PEARL"},
+        title="Route 17 (two years ago)")
+    _wall(r17, 33, 0, 63, 30)   # (the island's block: Route 17's canvas leaves it empty; its edges into it stay ways in)
+    for _y in range(32):
+        if _y not in toP2_e:
+            _put_char(r17, 32, _y, "c")
+    for _x in range(33, 64):
+        if _x not in toP2_n:
+            _put_char(r17, _x, 31, "c")
+    r17["edge_to"] = {**{"%d,31" % x: [x - 32, 30] for x in toP2_n}, **{"0,%d" % y: [62, y] for y in to18},
+                      **{"32,%d" % y: [1, y] for y in toP2_e}}
+    r17["split"] = True   # (the sea: Surf)
+    # (part 30: BW's currents, from White's own walk data - kanto_handoff/unova_map_tools/w1_currents.py writes them:
+    # 0x94 east "]", 0x95 west "[", 0x96 north "{", 0x97 south "}")
+    for _k, _c in _W1_CURRENTS.get("423", {}).items():
+        _x, _y = (int(v) for v in _k.split(","))
+        if r17["art"][_y][_x] == ".":
+            _put_char(r17, _x, _y, _c)
+    out["r17"] = r17
+    house = room(388, {0: {"text": "Pokemon Ranger", "action": "EVENT", "condition": ["not:w1_r18_egg"], "event": {
+                           "lines": ["Pokemon Eggs hatch when you carry them with you. Being around healthy Pokemon helps them grow!",
+                                     "The sparkle in your eyes... I feel your kindness toward Pokemon! I will entrust the Egg I "
+                                     "found to you.", "You received a Pokemon Egg!"],
+                           "gift_egg": 636, "flag": "w1_r18_egg"}},
+                       1: {"text": "Shady man", "action": "EVENT", "event": {   # (part 30: BW's Rare Bone buyer - White's n1)
+                           "lines": ["Heh heh... A Rare Bone, is it? I'll take it off your hands. $10000 - no questions asked."],
+                           "sell_item": {"item": "RARE_BONE", "price": 10000, "none": [
+                               "Psst... If you ever find a Rare Bone, bring it to me. I pay $10000 for each one."]}}},
+                       2: {"text": "Woman in the house", "action": "EVENT", "event": {"heal": True, "lines": [
+                           "Wait! Wait! Aren't your Pokemon a bit tired? Here, don't be shy! Let them rest!", "...",
+                           "Your Pokemon are so energetic!"]}}}, {}, (28, 33))
+    house["title"] = "House"
+    r18 = route(387, {
+        7: _pball("Poke Ball on the cliff top", "TM295", "r18_tm295", "TM295 Telekinesis"),
+        8: _pball("Poke Ball past the boulder", "DRAGON_SCALE", "r18_dragon_scale", "a Dragon Scale"),
+        # (10, the Max Elixir at (34, 57): the pocket BW drops you into after its boulder - not on our walk grid: left out)
+        11: _pball("Poke Ball in the west grass", "HM_WATERFALL", "r18_hm_waterfall", "HM05 Waterfall"),
+        12: _pball("Poke Ball on the east shore", "HEART_SCALE", "r18_heart_scale", "a Heart Scale"),
+        9: _gift("Rood", [   # (part 30: BW's Sage Rood, hiding here after Ghetsis falls - White's n9, text 419)
+            "Rood: It smells of the sea here. This place has the same ocean smell as where I was born...",
+            "Rood: Ghetsis wandered the lands of this world, collecting knowledge of all kinds while searching for "
+            "like-minded people. From the moment we met, he understood what I desired.",
+            "Rood: My lord N is a kind and excellent person who understands the hearts of Pokemon. But perhaps his "
+            "ability to understand the hearts of people... was the price.",
+            "Rood: Even that was part of the perfection of Ghetsis's plan. I cannot separate his truths from his lies.",
+            "Rood: See this? I received it from Ghetsis, but I no longer need it. I hope you can put it to good use.",
+            "{player_name} received TM275 Double Team!"], "TM275", "w1_rood_tm",
+            ["Rood: Someday, if my lord N comes to understand the feelings of people as well as Pokemon, I would like us "
+             "to gather again. More than anything, I want to see N confront Ghetsis."],
+            condition=["w1_looker_met", "not:w1_rood_tm"])},   # (part 31: found in Looker's Sage hunt, then he goes with him)
+        {}, exits={">": ("PAST_UNOVA_ROUTE_17", [(63, y) for y in to18])},
+        trainers={2: "Backpacker Sam", 3: "Battle Girl Hillary", 4: "Veteran Ray", 5: "Hiker Jeremiah", 6: "Backpacker Kumiko"},
+        hidden={"34,39": "CALCIUM", "43,21": "BIG_PEARL", "44,25": "PEARL"},
+        rooms={"house": house}, inside={"28,33": "house"}, title="Route 18 (two years ago)")
+    _doors(r18, r18["inside"])
+    for p in GEO["387"]["people"]:   # (the file's boulders: Strength)
+        if p["n"] in (0, 1):
+            _put_char(r18, p["x"], p["y"], "b")
+    r18["edge_to"] = {"63,%d" % y: [1, y] for y in to18}
+    r18["split"] = True
+    out["r18"] = r18
+    lab = room(239, {1: _pball("Poke Ball by the machines", "DUBIOUS_DISC", "p2_dubious_disc", "a Dubious Disc")}, {}, (21, 7))
+    lab["title"] = "P2 Laboratory"
+    p2 = route(238, {1: _pball("Poke Ball by the lab", "TM126", "p2_tm126", "TM126 Thunderbolt")},
+               {}, exits={"<": ("PAST_UNOVA_ROUTE_17", [(0, y) for y in toP2_e]), "v": ("PAST_UNOVA_ROUTE_17", [(x - 32, 31) for x in toP2_n])},
+               trainers={0: "Scientist Nathan"}, rooms={"lab": lab}, inside={"21,7": "lab"}, title="P2 Laboratory (two years ago)")
+    _doors(p2, p2["inside"])
+    p2["edge_to"] = {**{"%d,31" % (x - 32): [x, 33] for x in toP2_n}, **{"0,%d" % y: [30, y] for y in toP2_e}}
+    p2["split"] = True
+    out["p2"] = p2
+    return out
+
+
+PAST_IS = _past(_past_isles)
+# (Route 1's gate two years ago: on west to Route 17)
+_g1 = PAST_W["route1"]["rooms"]["gate"]
+_d17 = next(d for d in GEO_W1["318"]["doors"] if d["to"] == 423)
+for _k in range(max(1, _d17.get("h", 1))):
+    _put_char(_g1, _d17["x"], _d17["y"] + _k, "<")
+_g1["exits"]["<"] = "PAST_UNOVA_ROUTE_17"
+
+
+
+# ---- 12c, part 20 (11-26): two years ago, Giant Chasm off Route 13's north edge (230 the mouth, at block 21,4 right above
+# Route 13's 20-23,5-8: its foot x 14-17 meets Route 13's x 46-49), the cave 231 (the file's boulders, Strength) and the
+# crater forest 232. Kyurem's cave 234 is left out: Kyurem is today's (Black 2's Giant Chasm) - one of each legend a
+# playthrough; 233, the forest's second state, too.
+def _chasm_land(z, x, y):
+    rows = GEO[str(z)]["rows"]
+    for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        if 0 <= y + dy < len(rows) and rows[y + dy][x + dx] != "c":
+            return [x + dx, y + dy]
+    return [x, y - 1]
+
+
+def _past_chasm():
+    out = {}
+    foot = [x for x in range(14, 18)]
+    mouth = route(230, {}, {}, exits={"v": ("PAST_UNOVA_ROUTE_13", [(x, 31) for x in foot]), "^": ("PAST_GIANT_CHASM_CAVE", [(12, 24)])},
+                  title="Giant Chasm (two years ago)")
+    mouth["edge_to"] = {**{"%d,31" % x: [x + 32, 1] for x in foot}, "12,24": _chasm_land(231, 23, 62)}
+    out["mouth"] = mouth
+    # (the file's three balls here - Star Pieces at 13,7 and 9,52, a Comet Shard at 39,7 - sit in pockets walled off on
+    # White's grid: left out, like Route 13's TM120)
+    cave = route(231, {},
+        {}, exits={"v": ("PAST_GIANT_CHASM", [(23, 62)]), "^": ("PAST_GIANT_CHASM_FOREST", [(23, 50)])},
+        hidden={"15,58": "BIG_MUSHROOM", "2,7": "TINY_MUSHROOM", "24,5": "TINY_MUSHROOM"},
+        title="Giant Chasm (two years ago)")
+    for p in GEO["231"]["people"]:   # (the file's boulders: Strength)
+        if p["n"] in (0, 1, 2, 3):
+            _put_char(cave, p["x"], p["y"], "b")
+    _put_char(cave, 23, 48, "c")   # (the door to 233, the forest's other state: the one way on is 232's)
+    cave["edge_to"] = {"23,62": _chasm_land(230, 12, 24), "23,50": _chasm_land(232, 26, 79)}
+    cave["split"] = True
+    out["cave"] = cave
+    forest = route(232, {
+        0: _pball("Poke Ball in the crater grass", "REVIVE", "gc_revive", "a Revive"),
+        1: _pball("Poke Ball by the trees", "CARBOS", "gc_carbos", "a Carbos"),
+        2: _pball("Poke Ball by the pond", "TM135", "gc_tm135", "TM135 Ice Beam"),
+        3: _pball("Poke Ball in the east", "FULL_HEAL", "gc_full_heal", "a Full Heal"),
+        4: _pball("Poke Ball in the west", "MAX_POTION", "gc_max_potion", "a Max Potion"),
+        5: _pball("Poke Ball in the south grass", "TM054", "gc_tm054", "TM054 Psyshock"),
+        6: _pball("Poke Ball in the south-west", "MAX_ELIXIR", "gc_max_elixir", "a Max Elixir"),
+        7: _pball("Poke Ball in the south-east", "MAX_REVIVE", "gc_max_revive", "a Max Revive")},
+        {}, exits={"v": ("PAST_GIANT_CHASM_CAVE", [(26, 79)])},
+        title="Giant Chasm (two years ago)")
+    _put_char(forest, 62, 21, "c")   # (Kyurem's cave 234: today's)
+    for _x in (21, 22):   # (the 2-wide path up into the crater's north-west: White's grid walls its one row at y 47)
+        _put_char(forest, _x, 47, ".")
+    forest["edge_to"] = {"26,79": _chasm_land(231, 23, 50)}
+    forest["split"] = True
+    out["forest"] = forest
+    return out
+
+
+PAST_GC = _past(_past_chasm)
+# (Route 13 two years ago: its north edge up into Giant Chasm)
+_r13 = PAST_SO["r13"]
+for _x in range(46, 50):
+    _put_char(_r13, _x, 0, "^")
+_r13["exits"]["^"] = "PAST_GIANT_CHASM"
+_r13["edge_to"].update({"%d,0" % x: [x - 32, 30] for x in range(46, 50)})
+
 
 
 def _triad(n, label, tid, double, flag, after):
@@ -10404,4 +11817,4 @@ MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": 
         "VICTORY_ROAD_RIVER": VR_RIVER, "VICTORY_ROAD_CAVE_2F": VR_2F, "VICTORY_ROAD_2F_BACK": VR_2F_BACK,
         "VICTORY_ROAD_MOUNTAINSIDE": VR_MOUNTAIN, "VICTORY_ROAD_3F": VR_3F, "VICTORY_ROAD_TUNNEL": VR_TUNNEL,   # (batch 10a)
         "UNOVA_POKEMON_LEAGUE": LEAGUE,   # (batch 10b)
-        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)
+        "UNOVA_ROUTE_14": ROUTE_14, "N_CASTLE": N_CAVE, "SKYARROW_BRIDGE": SKYARROW, "PINWHEEL_FOREST": PINWHEEL, "PINWHEEL_FOREST_OUTSIDE": PINWHEEL_OUT, "NACRENE_CITY": NACRENE, "UNOVA_ROUTE_3": ROUTE_3, "WELLSPRING_CAVE": WELLSPRING, "WELLSPRING_CAVE_B1F": WELLSPRING_B1, "STRIATON_CITY": STRIATON, "DREAMYARD": DREAMYARD_MAP, "DREAMYARD_B1F": DREAMYARD_B1, "UNOVA_ROUTE_2": ROUTE_2, "ACCUMULA_TOWN": ACCUMULA, "UNOVA_ROUTE_1": ROUTE_1, "NUVEMA_TOWN": NUVEMA, "PAST_NUVEMA_TOWN": PAST_NUVEMA, "PAST_UNOVA_ROUTE_1": PAST_W["route1"], "PAST_ACCUMULA_TOWN": PAST_W["accumula"], "PAST_UNOVA_ROUTE_2": PAST_W["route2"], "PAST_STRIATON_CITY": PAST_W["striaton"], "PAST_DREAMYARD": PAST_W["dreamyard"], "PAST_DREAMYARD_B1F": PAST_W["dreamyard_b1"], "PAST_UNOVA_ROUTE_3": PAST_M["route3"], "PAST_WELLSPRING_CAVE": PAST_M["ws"], "PAST_WELLSPRING_CAVE_B1F": PAST_M["ws1"], "PAST_NACRENE_CITY": PAST_M["nacrene"], "PAST_PINWHEEL_FOREST_OUTSIDE": PAST_M["pwo"], "PAST_PINWHEEL_FOREST": PAST_M["pw"], "PAST_CASTELIA_CITY": PAST_C["castelia"], "PAST_SKYARROW_BRIDGE": PAST_C["sky"], "PAST_UNOVA_ROUTE_4": PAST_E["r4"], "PAST_DESERT_RESORT_ENTRANCE": PAST_E["de"], "PAST_DESERT_RESORT": PAST_E["desert"], "PAST_RELIC_CASTLE": PAST_E["rc"], "PAST_NIMBASA_CITY": PAST_E["nimbasa"], "PAST_UNOVA_ROUTE_5": PAST_D["r5"], "PAST_DRIFTVEIL_DRAWBRIDGE": PAST_D["db"], "PAST_DRIFTVEIL_CITY": PAST_D["drift"], "PAST_COLD_STORAGE": PAST_S["cs"], "PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_CHARGESTONE_CAVE_ENTRANCE": PAST_S["ce"], "PAST_CHARGESTONE_CAVE": PAST_S["c1"], "PAST_CHARGESTONE_CAVE_B1F": PAST_S["c2"], "PAST_CHARGESTONE_CAVE_B2F": PAST_S["c3"], "PAST_MISTRALTON_CITY": PAST_S["mist"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_CELESTIAL_TOWER": PAST_P["ct1"], "PAST_CELESTIAL_TOWER_2F": PAST_P["ct2"], "PAST_CELESTIAL_TOWER_3F": PAST_P["ct3"], "PAST_CELESTIAL_TOWER_4F": PAST_P["ct4"], "PAST_CELESTIAL_TOWER_ROOF": PAST_P["ct5"], "PAST_TWIST_MOUNTAIN_ENTRANCE": PAST_P["tm0"], "PAST_TWIST_MOUNTAIN": PAST_P["tm200"], "PAST_TWIST_MOUNTAIN_MIDDLE": PAST_P["tm199"], "PAST_TWIST_MOUNTAIN_UPPER": PAST_P["tm201"], "PAST_TWIST_MOUNTAIN_NORTH": PAST_P["tm202"], "PAST_ICIRRUS_CITY": PAST_F["ici"], "PAST_DRAGONSPIRAL_TOWER": PAST_F["dt"], "PAST_UNOVA_ROUTE_8": PAST_O["r8"], "PAST_MOOR_OF_ICIRRUS": PAST_O["moor"], "PAST_TUBELINE_BRIDGE": PAST_O["tl"], "PAST_UNOVA_ROUTE_9": PAST_O["r9"], "PAST_OPELUCID_CITY": PAST_O["ope"], "PAST_UNOVA_ROUTE_10": PAST_V["r10"], "PAST_VICTORY_ROAD": PAST_V["vr"], "PAST_POKEMON_LEAGUE": PAST_L["lg"], "PAST_N_CASTLE": PAST_N["castle"], "PAST_UNOVA_ROUTE_11": PAST_EA["r11"], "PAST_VILLAGE_BRIDGE": PAST_EA["vb"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"], "PAST_LACUNOSA_TOWN": PAST_EA["lac"], "PAST_UNOVA_ROUTE_13": PAST_SO["r13"], "PAST_UNDELLA_TOWN": PAST_SO["und"], "PAST_UNDELLA_BAY": PAST_SO["bay"], "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_ABUNDANT_SHRINE": PAST_SH["shrine"], "PAST_UNOVA_ROUTE_15": PAST_WF["r15"], "PAST_WHITE_FOREST": PAST_WF["wf"], "PAST_UNOVA_ROUTE_16": PAST_LL["r16"], "PAST_LOSTLORN_FOREST": PAST_LL["ll"], "PAST_UNOVA_ROUTE_17": PAST_IS["r17"], "PAST_UNOVA_ROUTE_18": PAST_IS["r18"], "PAST_P2_LABORATORY": PAST_IS["p2"], "PAST_GIANT_CHASM": PAST_GC["mouth"], "PAST_GIANT_CHASM_CAVE": PAST_GC["cave"], "PAST_GIANT_CHASM_FOREST": PAST_GC["forest"], "TUBELINE_BRIDGE": TUBELINE, "UNOVA_ROUTE_8": ROUTE_8, "MOOR_OF_ICIRRUS": MOOR, "ICIRRUS_CITY": ICIRRUS, "DRAGONSPIRAL_TOWER": DRAGONSPIRAL, "BLACK_CITY": BLACK_CITY, "WHITE_FOREST": WHITE_FOREST, "ABUNDANT_SHRINE": SHRINE, "UNOVA_ROUTE_15": ROUTE_15, "MARVELOUS_BRIDGE": BRIDGE}   # (batch 11a)

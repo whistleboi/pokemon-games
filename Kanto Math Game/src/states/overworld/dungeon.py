@@ -408,6 +408,9 @@ def _upstairs(rooms, floors, names, where):
         f = floors[j]
         art = [list(r) for r in f["art"]]
         links, keep = dict(f.get("links") or {}), dict(f.get("exits") or {})
+        for ch, target in (rooms[name].get("exits") or {}).items():   # (a room up the stairs keeps its own ways out to other areas:
+            if not str(target).startswith(("ROOM:", "OUT:")):       #  past Route 10's last Badge Check Gate, up to Victory Road -
+                keep.setdefault(ch, target)                          #  it was dropped, so no way on; Journal, 11-29)
         for ch, target in (rooms[name].get("exits") or {}).items():
             to = str(target)[5:] if str(target).startswith("ROOM:") else None
             if to not in where:
@@ -876,7 +879,7 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40))
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48))   # (kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -2038,6 +2041,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         own = layout[core.CURRENT_FLOOR].get("pool") if layout and core.CURRENT_FLOOR < len(layout) else None
         if not own and not own_kind:   # (a walked floor's own land Pokemon: "floor_pools" {"<floor>": pool} - Dark Cave's two sides)
             own = (area.get("floor_pools") or {}).get(str(core.CURRENT_FLOOR))
+        if not own and not own_kind and getattr(self, "run", None) is not None:   # (Jordan 11-29: one part of the map's grass with its
+            _x, _y = tuple(self.run.player)                                          #  own Pokemon - "area_pools" [{"rect": [x0, y0, x1, y1],
+            own = next((ap.get("pool") for ap in area.get("area_pools") or []       #  "pool"}] on floor 0: Valencia Park's south corner)
+                        if core.CURRENT_FLOOR == int(ap.get("floor", 0))
+                        and ap["rect"][0] <= _x <= ap["rect"][2] and ap["rect"][1] <= _y <= ap["rect"][3]), None)
         if own:  # (this floor's own Pokemon: the seabed's; a floor_pools one all day, as the game's)
             area = {k: v for k, v in dict(area, wild_pool_percentages=own).items() if k not in (
                 "zone_pools", "morning_pool_percentages", "day_pool_percentages", "night_pool_percentages")}
@@ -4871,7 +4879,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                             b = img.subsurface((c * cw, r * ch, cw, ch)).get_bounding_rect()
                             if b.w and b.h:
                                 box = b if box is None else box.union(b)
-                    return img, cw, ch, box
+                    own = os.path.dirname(os.path.abspath(path)) == os.path.abspath(os.path.join(getattr(self.game.assets, "assets_dir", None) or "assets", "dungeon", "characters"))
+                    ref = next((r for pre, r in SET_ADULT if os.path.basename(path).startswith(pre)), None) if own else None
+                    return img, cw, ch, box, (PERSON_H / ref if ref else None)
             return None
         form_key = str(getattr(pokemon, "form", "normal") or "normal").lower()
         _here = str(getattr(self.game.story_manager, "get_current_region", lambda: "")() or "")   # (a region's own sheet differs by region)
@@ -4880,13 +4890,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
 
         def make():
-            img, cw, ch, box = data
+            img, cw, ch, box, set_k = data
             box = box or pygame.Rect(0, 0, cw, ch)
             cell = img.subsurface((frame * cw + box.x, row * ch + box.y, box.w, box.h))
             if form_key == "gmax":  # Gigantamax: jumbo, over 2 x 2 tiles (Jordan, 11-06)
                 return self._jumbo(cell)
-            k = self._trainer_scale()
-            return pygame.transform.scale(cell, (cell.get_width() * k, cell.get_height() * k))
+            # (Jordan 11-29: a region's own sheet - 5.7's, Black 2's - is drawn at the scale its own people are, so a Squirtle
+            #  stands beside you as that game draws them side by side; at the follower sheets' scale it was half that size)
+            k = set_k or self._trainer_scale()
+            return pygame.transform.scale(cell, (max(1, round(cell.get_width() * k)), max(1, round(cell.get_height() * k))))
         return self._sprite(("follower", int(pokemon.id), pid, form_key, shiny, row, frame, female, _here), make)
 
     def _sheet_frame(self, sheet, facing=(0, 1), col=None, frame=0, height=None, scale=None):
@@ -5149,6 +5161,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         (its overworld sprite, else its party icon), or a townsperson; facing its way, at that step (src/dungeon/npc.py)."""
         sm = sprite_map(self.game)
         spec = (sm.get("figures") or {}).get(f"{self.area_key}:{item.get('text')}") or {}
+        _mom = sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
+        if _mom.get("sheet") and f"{self.area_key}:{item.get('text')}" in (_mom.get("who") or ()):
+            spec = dict(spec, sheet=_mom["sheet"])
         if spec.get("item"):
             return self._item_img(spec["item"], 40) or self._sheet_frame("Object ball.png", col=0, height=36)
         if spec.get("pic"):  # (a thing the game stands on its map, drawn from its own picture: an Apricorn tree, SoulSilver's; 11-15)
@@ -5187,7 +5202,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if pid is not None:
             boss = (item.get("boss") or self.area_data.get("area_boss") or {}) if item.get("action") == "BOSS" else {}  # (a shiny boss shiny on the map too: the Red Gyarados, the Giant Volcano's Moltres)
             turns = spec.get("face", item.get("action") != "BOSS")   # (11-18: a Pokemon standing about turns like a person, to you
-            img = self._mon_img(pid, tuple(facing) if turns else (0, 1), boss.get("form"), boss.get("is_shiny"))   #  as you talk; a boss keeps facing out)
+            img = self._mon_img(pid, tuple(facing) if turns else (0, 1), spec.get("form") or boss.get("form"), boss.get("is_shiny"))   # (a look's own form: Kaminko's Robo Groudon/Kyogre, "robo")   #  as you talk; a boss keeps facing out)
             if img is not None:   # (every Pokemon on the maps: its following-Pokemon sheet, Jordan 11-14)
                 return img
             ow = (sm.get("pokemon") or {}).get(str(pid))
@@ -5252,7 +5267,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 name = f"{_who}.png"
         if name == "{rival_character}" and "rival.png" in own:  # (the region's own rival sheet: FireRed's Blue)
             name = "rival.png"
-        sheet = own.get(name) or (sm.get("trainers") or {}).get(name)  # (the class as this region's own game draws it, where we have that: "trainers_SINNOH")
+        sheet = (own.get(f"name:{info.get('name')}") if info.get("name") else None) or own.get(name) or (sm.get("trainers") or {}).get(name)  # (someone with their own sheet by name - Orre's villains, R5 11-29 -, then the class as this region's own game draws it: "trainers_SINNOH")
         if sheet:  # its Pokemon Journeys overworld sprite, looking the way it faces (mid-step: its stepping frame)
             return self._sheet_frame(sheet, tuple(facing), frame=frame)
 
@@ -6050,6 +6065,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _good = guide.good_ways(self.game, self.area_key, [(x, y) for f_, x, y in tiles if f_ == 0], hop, nxt) if nxt else None
         if _good:
             tiles = [t for t in tiles if t[0] != 0 or (t[1], t[2]) in _good]
+        if groups and goal and goal != hop and len(tiles) > 1:   # (part by part: the ways whose landing is the fewest places
+            _near = self._step_route(start, frozenset(), None, reach=True, loose=True) or ()   #  from the goal, of those you can
+            _trip = {t: guide.part_trip(self.game, self.area_key, (t[1], t[2]), hop, goal) for t in tiles if t[0] == 0 and t in _near}   # get to -
+            _best = min((v for v in _trip.values() if v is not None), default=None)   #  past Twist Mountain's middle
+            if _best is not None:                                                     #  pocket, its two ways down; 11-29)
+                tiles = [t for t in tiles if _trip.get(t) == _best or (t not in _trip and t[0] != 0 and t in _near)]
         return self._guide_route(start, frozenset(tiles), self._exit_label(hop))
 
     def _guide_route(self, start, goals, label):

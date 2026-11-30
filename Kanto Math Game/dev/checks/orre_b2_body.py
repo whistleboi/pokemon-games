@@ -73,7 +73,7 @@ check(not bad, f"every move one the game knows ({bad})")
 pc = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["PYRITE_CAVE"]["trainer_pool"]]
 check(len(pc) == 13 and "Rider Sosh" in pc and "Hunter Zalo" in pc and "Cipher Peon Sema" in pc, f"Pyrite Cave's 13 ({pc})")
 rc = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["RELIC_CAVE"]["trainer_pool"]]
-check(rc == ["Cipher Peon Doven", "Cipher Peon Silton", "Cipher Peon Kass"], f"the Relic Cave's three peons ({rc})")
+check(rc[:3] == ["Cipher Peon Doven", "Cipher Peon Silton", "Cipher Peon Kass"], f"the Relic Cave's three peons ({rc})")   # (then XD's four on the climb, R3b 11-29)
 
 print("2) Pyrite Cave: its trainers' Shadows, Miror B., the items")
 p = route("PYRITE_CAVE", "PYRITE_TOWN")

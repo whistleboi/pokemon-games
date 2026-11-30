@@ -5,6 +5,7 @@ exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
 import os as _os
 import pygame as _pg
 from src.world import ambush
+ambush.tick = getattr(ambush, "_checks_tick", ambush.tick)   # (the harness turns ambush spots off for the other suites)
 g.dungeon_routes = True
 SHOTS = _os.path.join(S, "ambush")
 _os.makedirs(SHOTS, exist_ok=True)

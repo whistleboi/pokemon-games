@@ -1,6 +1,6 @@
 # Every check suite: name, owner (the Dev Map lane that writes and fixes it), tags. Read by run.sh / run_par.sh / run_all.sh
 # (suites_lib.sh). Checks branch, 11-24: kanto_handoff/ROADMAP_CHECKS.md.
-#   owner: main (shared engine, the hub), checks (the Checks branch), systems, journal, kanto (+ Sevii), johto, orange, hoenn, sinnoh, unova, orre
+#   owner: main (shared engine, the hub), checks (the Checks branch), systems, journal, kanto (+ Sevii), johto, orange, hoenn, sinnoh, unova, orre, kalos
 #   tags (comma-separated, no spaces): helpers = joined with sub_helpers_body.py; long = left out of region:/all sets
 #          (name it to run it); quick = in the quick set; topics: maps story gates start look live3d dex canon report
 #          battle items world wild ui saves journal forms sound batch menu oneoff playthrough
@@ -138,6 +138,7 @@ hoenn_soaring3d        hoenn    world
 
 # sinnoh
 sinnoh_barry           sinnoh   story
+sinnoh_canon           sinnoh   canon,report
 sinnoh_maps            sinnoh   maps
 sinnoh_gates           sinnoh   story,gates
 sinnoh_live3d          sinnoh   live3d
@@ -184,6 +185,7 @@ unova_start            unova    story,start
 
 # orre
 canon_species_orre     orre     dex
+orre_canon             orre     report
 orre_story             orre     story,helpers
 orre_b1                orre     story,batch
 orre_b2                orre     story,batch
@@ -198,12 +200,21 @@ orre_b8a               orre     story,batch
 orre_b8b               orre     story,batch
 orre_b8c               orre     story,batch
 orre_b8d               orre     story,batch
+orre_gates             orre     story,gates
+orre_floors            orre     maps,walk
 orre_maps              orre     maps
 orre_pilot             orre     story,batch
 orre_playthrough       orre     long,playthrough
+orre_r6                orre     story,league
 orre_recheck           orre     oneoff
 orre_shadows           orre     forms
 orre_shadow_parity     orre     forms
+
+# kalos
+kalos_tools            kalos    canon,report
+kalos_pilot            kalos    story,start
+kalos_live3d           kalos    live3d
+kalos_b1               kalos    story
 
 
 

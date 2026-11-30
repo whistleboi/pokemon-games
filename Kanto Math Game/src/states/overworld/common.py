@@ -430,6 +430,15 @@ def _run_story_event(state, key, check, show):
             return
         story.money -= cost
         lines.append(f"{getattr(game, 'player_name', 'You')} paid ${cost}.")
+    if ev.get("sell_item"):  # (someone who buys one item off you, again and again: BW's shady man on Route 18 pays $10000 a
+        it = ev["sell_item"]   #  Rare Bone - {"item", "price", "none": lines when you have none}; 11-29, Unova)
+        item, price = it["item"], int(it["price"])
+        if story.inventory.get(item, 0) <= 0:
+            show(_resolve_lines(game, it.get("none") or ["You don't have one."]))
+            return
+        story.inventory[item] -= 1
+        story.money = getattr(story, "money", 0) + price
+        lines.append(f"You handed over the {forms.item_label(item).upper()} and received ${price}!")
     if ev.get("starter"):  # (one of the Poke Balls on Oak's table: the starter screen, then the rival's first battle)
         from src.states.menus import StarterSelectionState
         reg = ev["starter"]
@@ -442,7 +451,7 @@ def _run_story_event(state, key, check, show):
         if getattr(state, "room", None) and hasattr(state, "player"):   # (back where you stood afterwards: Elm's Lab, HGSS)
             game.walk_town_pos = (state.area_key, tuple(state.player), (0, 1))
             game.walk_town_room = (state.area_key, state.room)
-        elif hasattr(state, "player") and hasattr(state, "area_key") and reg == "UNOVA":   # (outdoors: Bianca's case at the Aspertia Outlook, B2W2)
+        elif hasattr(state, "player") and hasattr(state, "area_key") and reg in ("UNOVA", "KALOS"):   # (outdoors: Bianca's case at the Aspertia Outlook, B2W2; Tierno's at Aquacorde's cafe table, X, 11-29)
             game.walk_town_pos = (state.area_key, tuple(state.player), (0, 1))
             game.walk_town_room = None
         go = lambda: game.change_state(StarterSelectionState(game, starter_ids=ids, region=reg))
@@ -466,6 +475,12 @@ def _run_story_event(state, key, check, show):
         for c in ev.get("clear") or []:
             story.story_flags.pop(c, None)
         to = ev.get("travel")
+        if ev.get("flag"):   # (11-26, Unova two years ago: the travel after it swaps the map before a scene's own flag is set -
+            story.story_flags[ev["flag"]] = True   #  so the event sets it: past_hall_of_fame, the Journal's w1_m14)
+        if to and ev.get("land"):   # ([room or None, x, y]: home into a room, as the plain travel event's "land": Nuvema's lab)
+            _room, _lx, _ly = ev["land"]
+            game.walk_town_pos = (to, (int(_lx), int(_ly)), (0, -1))
+            game.walk_town_room = (to, _room) if _room else None
         after = list(lines or [])
         game.change_state(HallOfFameState(game, story.get_current_region(),
                                           lambda said: game.change_state(AreaTransitionState(game, to, initial_message=said + after))

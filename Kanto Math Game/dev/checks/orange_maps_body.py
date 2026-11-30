@@ -148,8 +148,9 @@ if "VALENCIA_ISLAND" in BUILT:
     check(pp.get("arrive", {}).get("VALENCIA_ISLAND") == [35, 7], "the parachute lands you at 5.7's 35,7 in Pokémon Park")
     check(len(pp.get("trainer_spots", [])) == 4 and all(t.get("levels") for t in _area["TANGELO_JUNGLE"]["trainer_pool"]),
           "Pokémon Park's four 5.7 trainers, on its tiles, with fixed levels")
-    _forms = [s for s in g.loader.area_data.get("ORANGE_VALENCIA_PARK_PERCENTAGES", {}) if int(s) >= 9500]
-    check(len(_forms) == 12, f"each Valencia line's lowest stage and the Nidoran middle stages as extras in Valencia Park (Jordan 11-24: 12 of 17; {len(_forms)})")
+    _forms = {s for k in ("ORANGE_VALENCIA_PARK_PERCENTAGES", "ORANGE_VALENCIA_PARK_SOUTH_PERCENTAGES", "ORANGE_VALENCIA_PARK_SURF_PERCENTAGES")
+              for s in g.loader.area_data.get(k, {}) if int(s) >= 9500}
+    check(len(_forms) == 12, f"each Valencia line's lowest stage and the Nidoran middle stages in Valencia Park, the stronger ones in its south corner (Jordan 11-24/29: 12 of 17; {len(_forms)})")
     check(not any("CROSS" in json.dumps(v) for k, v in _area.items() if k in BUILT), "no rival Cross in the built areas")
 print("2b) Valencia's opening scene, walked into from the airport (Jordan 11-29: it felt like a freeze)")
 if "VALENCIA_ISLAND" in BUILT:
@@ -1558,5 +1559,39 @@ check(_bn(_bbg.pick(g, "CRYSTAL_CAVE", water=False, now=_noon)) == "cave.png"
       and _bn(_bbg.pick(g, "CRYSTAL_CAVE", water=True, now=_noon)) == "pond.png", "the Crystal Cave: cave, pond on its water")
 check(_bn(_bbg.pick(g, "TROVITOPOLIS_SEWERS", trainer=True, water=False, now=_noon)) == "indoor_2.png",
       "the Trovitopolis Sewers: the indoor scene 5.7's map sets")
+
+print("31) Valencia Park's south corner (Jordan 11-29): behind Cut trees, the stronger Valencia Pokemon and a pond")
+import random as _rnd
+from src.dungeon import core as _core
+_had_cut = story.inventory.pop("HM_CUT", None)
+g.arrive_floor = None
+_pk = open_map("VALENCIA_PARK", "VALENCIA_ISLAND"); _calm(_pk)
+_fl = _pk.run.floor
+check(not any(_fl.walkable(x, 38) for x in (9, 10, 11)) and _fl.walkable(10, 41),
+      "...three small trees close the way in from the park's tall grass (no Cut yet)")
+story.inventory["HM_CUT"] = 1
+g.arrive_floor = None
+_pk = open_map("VALENCIA_PARK", "VALENCIA_ISLAND"); _calm(_pk)
+check(all(_pk.run.floor.walkable(x, 38) for x in (9, 10, 11)), "...and with Cut they're cut down")
+def _rolls(at, tile, n=300):
+    _pk.run.player = at; _core.CURRENT_TILE = tile
+    out = {}
+    for _ in range(n):
+        m = _pk._wild_for_pool(_rnd)
+        if m is not None:
+            out.setdefault(int(m.id), set()).add(m.level)
+    _core.CURRENT_TILE = None
+    return out
+_main, _south, _pond = _rolls((20, 11), None), _rolls((12, 42), None), _rolls((18, 47), _core.SURF)
+_strong = {9502, 9509, 9512, 9514, 9516, 9517}
+check(not _strong & set(_main) and set(_main) & {9501, 9503, 9506, 9510},
+      f"...the main park: only Valencia's young ones ({sorted(k for k in _main if k > 9000)})")
+check({9502, 9514, 9509} <= set(_south) and max(_south[9502]) >= 20 and min(_south[9509]) >= 24,
+      f"...the corner's grass: Raticate, Weepinbell, Vileplume at their own levels ({ {k: sorted(v) for k, v in _south.items()} })")
+check({9517, 9516, 9512} <= set(_pond) and min(_pond[9517]) >= 20 and min(_pond[129]) >= 15,
+      f"...the pond (Surf): Gyarados, Cloyster, Poliwhirl and the rest at their own levels ({ {k: sorted(v) for k, v in _pond.items()} })")
+story.inventory.pop("HM_CUT", None)
+if _had_cut:
+    story.inventory["HM_CUT"] = _had_cut
 
 print(f"##### {len(fails)} failures")

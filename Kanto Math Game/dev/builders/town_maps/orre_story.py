@@ -375,7 +375,21 @@ SKOF = _fight("Fun Old Man Skof", "col:191", "orre_agate_skof", "Fun Old Man Sko
               "Fun Old Man Skof: Heh heh. That's what I call a workout.")
 DURY = _fight("Cooltrainer Dury", "col:201", "orre_agate_dury", "Cooltrainer Dury: Agate's the place to train. The air's clean and the battles are fair.",
               "Cooltrainer Dury: You trained hard to get that good.")
-QUICK_CLAW = {"text": "Quick Claw", "action": "EVENT", "flag_condition": "not orre_agate_quick_claw",
+# (R3b, 11-29, questions/ORRE.md 17: XD's Agate residents and their friendly battles - XD's second visit's teams, at
+#  Agate's level, evolved where that level reaches)
+AGATE_XD = {
+    (11, 27): _fight("Fun Old Man Clerr", "xd:Story:80", "orre_agate_clerr", "Fun Old Man Clerr: A young trainer! How about a friendly battle?",
+                     "Fun Old Man Clerr: Ho ho! You're a fine one."),
+    (26, 25): _fight("Matron Belish", "xd:Story:81", "orre_agate_belish", "Matron Belish: Everyone in Agate loves a battle. Shall we?",
+                     "Matron Belish: My, my. Very well done."),
+    (41, 14): _fight("Cooltrainer Cida", "xd:Story:29", "orre_agate_cida", "Cooltrainer Cida: My Pokemon are cute, but they fight hard!",
+                     "Cooltrainer Cida: Aww. They tried so hard."),
+    (36, 38): _fight("Bodybuilder Dosk", "xd:Story:82", "orre_agate_dosk", "Bodybuilder Dosk: Fresh air makes strong muscles! Let's test them!",
+                     "Bodybuilder Dosk: Your Pokemon are stronger than my muscles."),
+    (59, 25): _fight("Rider Hebon", "xd:Story:83", "orre_agate_hebon", "Rider Hebon: My bug Pokemon grew up here. Want to see?",
+                     "Rider Hebon: They did their best."),
+}
+QUICK_CLAW ={"text": "Quick Claw", "action": "EVENT", "flag_condition": "not orre_agate_quick_claw",
               "event": {"flag": "orre_agate_quick_claw", "lines": ["You found a QUICK CLAW!"], "gift_item": {"QUICK_CLAW": 1}}}
 EIN_FILE_C = {"text": "Ein File C", "action": "EVENT", "flag_condition": "not orre_ein_file_c", "condition": "orre_beat_skrub",
               "event": {"flag": "orre_ein_file_c", "lines": ["Skrub dropped something by the Relic Stone... You found EIN FILE C!"],
@@ -400,7 +414,7 @@ CAVE_GUARD = {"tiles": [[36, 27]], "look": "sheet:orre_npc_10.png", "face": "d",
 
 def _agate(maps):
     m = maps["AGATE_VILLAGE"]
-    _set_people(m, {(52, 22): SKOF, (70, 27): DURY, (60, 27): QUICK_CLAW, (37, 28): EIN_FILE_C})
+    _set_people(m, {(52, 22): SKOF, (70, 27): DURY, (60, 27): QUICK_CLAW, (37, 28): EIN_FILE_C, **AGATE_XD})
     m["barred"] = list(m.get("barred") or []) + [CAVE_GUARD]
     _set_people(m["rooms"]["elder"], {(3, 5): BELUH})
     _agate_garden(m["rooms"]["gym"])
@@ -1309,8 +1323,9 @@ XD_REALGAM_DESK = {"text": "Realgam Colosseum desk", "action": "EVENT", "conditi
 RECEPTIONIST_SHEET = "orre_npc_15.png"
 
 
-def _walk_sheet(sprite, cls):
-    """A trainer's walking sheet: dungeon_sprites.json's Orre trainers by battle picture, else a look of their class."""
+def _walk_sheet(sprite, cls, name=None):
+    """A trainer's walking sheet: dungeon_sprites.json's Orre trainers by name ("name:<their name>", R5 11-29: a villain with
+    their own sheet whose battle picture is still borrowed), then by battle picture, else a look of their class."""
     import json as _j
     import os as _o
     try:
@@ -1318,7 +1333,7 @@ def _walk_sheet(sprite, cls):
     except (OSError, ValueError):
         d = {}
     t = d.get("trainers_ORRE") or {}
-    return t.get(sprite) or (d.get("trainers") or {}).get(sprite) or         {"GYM_LEADER": "orre_trainer_cooltrainer_m.png", "CHAMPION": "orre_trainer_ace_trainer.png"}.get(cls) or "orre_trainer_ace_trainer.png"
+    return (t.get(f"name:{name}") if name else None) or t.get(sprite) or (d.get("trainers") or {}).get(sprite) or         {"GYM_LEADER": "orre_trainer_cooltrainer_m.png", "CHAMPION": "orre_trainer_ace_trainer.png"}.get(cls) or "orre_trainer_ace_trainer.png"
 
 
 def _gym_of(area, key="gym"):
@@ -1384,7 +1399,7 @@ def _tournament(maps):
             else:
                 call = [f"Referee: The final! {who} takes the field!"] if last else [f"Referee: Round {k + 1}! {who} takes the field!"]
             scenes.append({"trigger": "enter", "condition": [f"world:orre_tournament:round:{k}"] + part, "call": call,
-                           "cast": [{"sheet": _walk_sheet(t.get("sprite"), t.get("class")), "from": back, "to": list(foe),
+                           "cast": [{"sheet": _walk_sheet(t.get("sprite"), t.get("class"), t.get("name")), "from": back, "to": list(foe),
                                      "face": "d", "stay": True,
                                      "lines": list((t.get("dialogue") or {}).get("intro") or [f"{who}: Let's battle!"])[:1],
                                      "event": {"world": "orre_tournament", "fight": True}}]})
