@@ -1052,6 +1052,15 @@ class WalkTownState(TownWalkUps, CityState):
     def flash(self, text, frames=90):
         self.toast, self.toast_timer = text, frames
 
+    def _snow(self, img):
+        """Your figure in deep snow, sunk to Platinum's depth there (src/dungeon/snow.py; the map's "snow_depth")."""
+        m = ((self.town_map.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else self.town_map) if getattr(self, "town_map", None) else None
+        grid = getattr(self, "grid", None)
+        if img is None or not m or not grid:
+            return img
+        from src.dungeon import snow as _snow
+        return _snow.sink(img, _snow.depth_at(grid, m, tuple(self.player)))
+
     def step(self, dx, dy, by_key=False):
         """One step (dx, dy) on the map. by_key: an arrow key, a way on screen: on the avenue it is turned by the live
         camera and follows the road's bend, and you face the key (11-21: a tapped path's or a scene's steps are the map's
@@ -2377,7 +2386,7 @@ class WalkTownState(TownWalkUps, CityState):
         self._wu_at = at
         k = 1 - self.anim / STEP if self.anim > 0 else 1
         lead = self.follower()
-        me = self._player_img()
+        me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
         _pose = self._ride_pose() if getattr(self, "_ride", None) else None
         if _pose:   # (the cocoon ride: you shrink into one cocoon and grow out of the other; your Pokemon rides in your Ball)
             lead = None
@@ -2703,7 +2712,7 @@ class WalkTownState(TownWalkUps, CityState):
         _face = self.facing
         self.facing = self._live_me_face()
         try:
-            me = self._player_img()
+            me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
         finally:
             self.facing = _face
         mfx, mfy = self._live_feet()
@@ -3227,7 +3236,7 @@ class WalkTownState(TownWalkUps, CityState):
             if room is None and came.startswith("OUT:"):
                 x, y = (int(v) for v in came[4:].split(","))
                 return (x, y + 1) if free(None, (x, y + 1)) else (x, y - 1) if free(None, (x, y - 1)) else None
-            mats = sorted(t for t, target in part["exits"].items() if target == came)
+            mats = [t for t, target in part["exits"].items() if target == came]   # (in the map's own order, as _go takes the middle one: sorted, Castelia's Unity Pier ring of steps landed you north of it - you come out east; 11-29)
             if not mats:
                 return None
             t = mats[len(mats) // 2]

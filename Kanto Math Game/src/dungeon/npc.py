@@ -776,8 +776,13 @@ class Scenes:
                     h.npc_say(list(s["after_lines"]), lambda: self._resume("after"))
                     return
             if s.get("push") and not (s.get("push_unless") and h.npc_flagged(s["push_unless"])):   # (not once they've let you by: paid the ticket)
+                was = h.npc_player()
                 h.npc_push(*s["push"])
-                if s.get("every") and s in self.list:   # (pushed back out: it stops you again the moment you step back in, even while they walk home)
+                # (pushed back out: it stops you again the moment you step back in, even while they walk home. Only when the
+                #  step back went: blocked by someone just behind you, you stayed in the zone and it fired again every frame,
+                #  the game never giving you back control - Oak's Lab beside its Aide, playtest 11-29. Then it waits till you
+                #  walk out of the zone, as any "every" scene does.)
+                if s.get("every") and s in self.list and h.npc_player() != was:
                     self.done_here.discard(self.list.index(s))
             after = s.get("after", "home") if m is not None else "stay"
             if after == "home":

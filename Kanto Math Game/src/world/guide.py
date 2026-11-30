@@ -183,6 +183,71 @@ def good_ways(game, here, tiles, hop, nxt):
     return keep if keep and len(keep) < len(tiles) else None
 
 
+def landing_part(game, here, tile, hop):
+    """Which part of hop (a place in parts) you land in by here's ground-floor way out at tile: its index in
+    place_groups(hop), as good_ways tells the landing (the map's edge pairing, else the same row or column). None: hop
+    isn't in parts, or the landing can't be told."""
+    groups = place_groups(game, hop)
+    if not groups:
+        return None
+    from src.states.overworld.walk_town import story_map
+    m = story_map(game, here)
+    if not isinstance(m, dict):
+        return None
+    plan = (m.get("floors") or [m])[0]
+    art = plan.get("art") or m.get("art") or []
+    H, W = len(art), len(art[0]) if art else 0
+    side = {(e[1], e[2]): gi for gi, grp in enumerate(groups) for e in grp if e[3] == here and e[0] == 0}
+    if not side:
+        return None
+    to = (m.get("edge_to") or {}).get(f"{tile[0]},{tile[1]}")
+    if to:
+        land = min(side, key=lambda b: abs(b[0] - to[0]) + abs(b[1] - to[1]))
+    elif tile[0] in (0, W - 1):
+        land = next((b for b in side if b[1] == tile[1]), None)
+    elif tile[1] in (0, H - 1):
+        land = next((b for b in side if b[0] == tile[0]), None)
+    else:
+        land = None
+    return None if land is None else side[land]
+
+
+def part_trip(game, here, tile, hop, goal, limit=40):
+    """How many places it is from the part of hop that here's way out at tile lands in, to goal, going part by part
+    through places in parts (11-29, past Twist Mountain: its floors are pockets, and two ways out of the middle floor's
+    bottom pocket both go to Twist Mountain - one back to where you came in, one on round to the far side; place by place
+    they look the same). None: the landing can't be told, or no way."""
+    gi = landing_part(game, here, tile, hop)
+    if gi is None:
+        return None
+    start = (hop, gi)
+    prev, q = {start: 0}, deque([start])
+    while q:
+        cur = q.popleft()
+        area, part = cur
+        if area == goal:
+            return prev[cur]
+        if prev[cur] >= limit:
+            continue
+        groups = place_groups(game, area)
+        if groups and part is not None:
+            ways = [(e[3], (e[1], e[2]) if e[0] == 0 else None) for e in groups[part]]
+        else:
+            ways = [(n, None) for n in neighbours(game, area, True)]
+        for n, t in ways:
+            ng = place_groups(game, n)
+            if not ng:
+                nxt = [(n, None)]
+            else:
+                li = landing_part(game, area, t, n) if t else None
+                nxt = [(n, li)] if li is not None else [(n, i) for i, grp in enumerate(ng) if any(e[3] == area for e in grp)] or [(n, None)]
+            for s in nxt:
+                if s not in prev:
+                    prev[s] = prev[cur] + 1
+                    q.append(s)
+    return None
+
+
 def map_parts(game, area_key):
     """A walked place made of rooms that don't all join up (the Underground Path: one tunnel north-south, another
     east-west): [the areas each joined-up group of its rooms leads to, ...]. None: one group, or no walked map."""
@@ -283,6 +348,11 @@ def _named_in_mission(game, mission, area_key, item):
     return bool(re.search(r"\b" + re.escape(label) + r"\b", text))
 
 
+# People whose talk sets a story flag in the game's own code, not in their story event (11-29, the AI playtest: Oak with
+# the Parcel, town_story's professor_oak branch, gives the Pokedex - his button wasn't lit gold as the next step).
+TALK_SETS = {"professor_oak": {"received_pokedex_kanto"}}
+
+
 def advances_goal(game, area_key, item, mission=None):
     """True when using this menu button is what the tracked Journal mission needs (Jordan, 11-01): a
     trainer here whose win sets its flag, a story event or legendary that sets it, or the Gym of a
@@ -322,7 +392,7 @@ def advances_goal(game, area_key, item, mission=None):
         return _needs(need, boss.get("victory_flag", f"{area_key}_boss_defeated"))
     if action in ("NPC", "EVENT"):
         from src.world import story_events
-        got = _event_flags(item.get("event")) | _event_flags(story_events.get(item.get("target")))
+        got = _event_flags(item.get("event")) | _event_flags(story_events.get(item.get("target"))) | TALK_SETS.get(item.get("target"), set())
         return bool(got & need) if isinstance(need, set) else need in got
     return False
 

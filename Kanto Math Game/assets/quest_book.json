@@ -453,6 +453,61 @@
       {"mission": "w1_m14", "title": "The Champion", "say": "Team Plasma is finished. Alder is back in his room, and the Hall of Fame is right behind him."}
     ]}
   ],
+  "KALOS": [
+    {"title": "A New Journey", "chapters": [
+      {"mission": "kalos_m1", "title": "Hello, Neighbours", "say": "A new house in Vaniville, boxes still unpacked. Mom says two of the neighbours are already at the door."},
+      {"mission": "kalos_m2", "title": "The Meeting Place", "say": "Shauna waits at a café table in Aquacorde with Tierno and Trevor. There is a box on the table, and inside it, three Poké Balls from a professor."},
+      {"mission": "kalos_m2a", "title": "The Professor's Letter", "say": "Tierno hands over a sealed letter from Professor Sycamore. It is addressed to Mom, back home in Vaniville."},
+      {"mission": "kalos_m2b", "title": "A Catching Lesson", "say": "On Route 2, {rival_name} has a Poké Ball out and a lesson in mind."}
+    ]},
+    {"title": "The Bug Badge", "chapters": [
+      {"mission": "kalos_m2c", "title": "Santalune Forest", "say": "Route 2 runs into Santalune Forest. Shauna, Tierno and Trevor are somewhere among the trees."},
+      {"mission": "kalos_m3", "title": "Through the Forest", "say": "Past Santalune Forest stands Santalune City. Viola photographs Bug Pokémon there, and her Gym is a great web strung over the treetops."}
+    ]},
+    {"title": "The City of Light", "chapters": [
+      {"mission": "kalos_m4", "title": "Professor Sycamore", "say": "Route 4's flower beds lead to Lumiose, the biggest city in Kalos. Somewhere among its boulevards, Professor Sycamore is expecting you."},
+      {"mission": "kalos_m4a", "title": "Café Soleil", "say": "{rival_name} wants a word, away from the Holo Caster. Café Soleil is round the west side of South Boulevard."}
+    ]},
+    {"title": "The Cliff Badge", "chapters": [
+      {"mission": "kalos_m5", "title": "Shabboneau Castle", "say": "Route 5 slopes down to Camphrier, an old town with an empty castle. Shauna has gone to look for clues about Mega Evolution."},
+      {"mission": "kalos_m5a", "title": "The Sleeping Snorlax", "say": "The castle's caretaker was called away to Route 7. Something enormous is asleep on the bridge."},
+      {"mission": "kalos_m5b", "title": "Parfum Palace", "say": "Only the Poké Flute will wake Snorlax, and the owner of Parfum Palace has it. The palace waits at the top of Route 6."},
+      {"mission": "kalos_m5c", "title": "Wake Snorlax", "say": "Poké Flute in hand, back to the bridge. Snorlax will wake up grumpy."},
+      {"mission": "kalos_m6", "title": "Glittering Cave", "say": "In Ambrette, people in red suits were seen heading for Glittering Cave. Whatever Team Flare wants is inside."},
+      {"mission": "kalos_m7", "title": "A Wall to Climb", "say": "Cyllage City sits between the cliffs and the sea. Grant's Gym is a climbing wall, and he waits at the top."}
+    ]},
+    {"title": "The Rumble Badge", "chapters": [
+      {"mission": "kalos_m8", "title": "The Tower of Mastery", "say": "Past Geosenge's standing stones and through Reflection Cave lies Shalour. At the Tower of Mastery, {rival_name} is waiting with a question about Mega Evolution."},
+      {"mission": "kalos_m9", "title": "The Heir to Mega Evolution", "say": "Korrina leads Shalour's Gym on roller skates. Win, and the Mega Ring is yours."}
+    ]},
+    {"title": "The Plant Badge", "chapters": [
+      {"mission": "kalos_m10", "title": "The Old Gardener", "say": "Route 12 runs along the coast to Coumarine. Ramos keeps a Gym of vines and old trees there."}
+    ]},
+    {"title": "The Voltage Badge", "chapters": [
+      {"mission": "kalos_m11", "title": "Lumiose Blackout", "say": "Every light in Lumiose has gone out, and Prism Tower is dark. The trouble started at the Power Plant on Route 13."},
+      {"mission": "kalos_m12", "title": "Prism Tower", "say": "The lights are back. Clemont, the inventor, waits at the top of Prism Tower."}
+    ]},
+    {"title": "The Fairy Badge", "chapters": [
+      {"mission": "kalos_m13", "title": "The Spooky Swamp", "say": "Route 14's swamp leads to Laverre, a city built around one enormous tree. Valerie, a designer, leads its Gym."}
+    ]},
+    {"title": "Team Flare's Shadow", "chapters": [
+      {"mission": "kalos_m14", "title": "The Poké Ball Factory", "say": "Team Flare has broken into Laverre's Poké Ball Factory. The workers are locked out of their own building."},
+      {"mission": "kalos_m15", "title": "Frost Cavern", "say": "Near Dendemille, Team Flare is up to something in Frost Cavern, and Route 17 stays snowed in."}
+    ]},
+    {"title": "The Psychic Badge", "chapters": [
+      {"mission": "kalos_m16", "title": "The Great Sundial", "say": "Over the snow on Route 17, Anistar City keeps a great sundial. Olympia leads its Gym and reads the stars."}
+    ]},
+    {"title": "The Ultimate Weapon", "chapters": [
+      {"mission": "kalos_m17", "title": "Lysandre's Secret", "say": "The man behind Team Flare is Lysandre, and his ultimate weapon is ready to fire. His café in Lumiose hides a door."},
+      {"mission": "kalos_m18", "title": "Under Geosenge", "say": "The weapon lies buried under Geosenge Town. Team Flare's base is down there with it, and so is Lysandre."}
+    ]},
+    {"title": "The Iceberg Badge", "chapters": [
+      {"mission": "kalos_m19", "title": "The Last Gym", "say": "Kalos is safe again. Past Couriway's waterfalls and up Route 19, Wulfric's Gym waits in snowy Snowbelle."}
+    ]},
+    {"title": "The Kalos League", "chapters": [
+      {"mission": "kalos_m20", "title": "Champion Diantha", "say": "Eight badges. Victory Road climbs to the Pokémon League, where four of Kalos's strongest wait, and then Champion Diantha."}
+    ]}
+  ],
   "ORRE": [
     {"title": "A Stranger at the Stand", "chapters": [
       {"mission": "orre_m1", "title": "Dust and Diesel", "say": "The Outskirt Stand sits alone in the desert, an old train turned diner. A young rider at the far end has been watching the door since you came in."},

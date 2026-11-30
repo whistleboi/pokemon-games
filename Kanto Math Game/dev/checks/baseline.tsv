@@ -41,9 +41,9 @@ johto_live3d	118	2026-11-24
 johto_live3d_depth	7	2026-11-24
 johto_looks	5	2026-11-24
 johto_played	28	2026-11-24
-journal_parts	25	2026-11-29
+journal_parts	30	2026-11-29
 journal_regions	49	2026-11-24
-journal_rules	140	2026-11-24
+journal_rules	167	2026-11-29
 kalos_b1	47	2026-11-29
 kalos_b2	24	2026-11-29
 kalos_b3	36	2026-11-29
@@ -57,7 +57,7 @@ kanto_frlg	372	2026-11-24
 kanto_gates	261	2026-11-24
 kanto_giant_volcano	44	2026-11-24
 kanto_looks	7	2026-11-24
-kanto_maps	930	2026-11-24
+kanto_maps	933	2026-11-29
 kanto_played	41	2026-11-24
 kanto_rowdy_pikachu	26	2026-11-24
 kanto_start	43	2026-11-24
@@ -117,7 +117,7 @@ rotom_forms	11	2026-11-24
 savename	11	2026-11-24
 savespot	9	2026-11-24
 scaling	32	2026-11-24
-scene_event	3	2026-11-25
+scene_event	7	2026-11-29
 selfko	23	2026-11-24
 sevii_maps	259	2026-11-24
 sevii_story	40	2026-11-24
@@ -142,7 +142,7 @@ unova_b11b	34	2026-11-25
 unova_b11c	14	2026-11-25
 unova_b12a	43	2026-11-25
 unova_b12b	14	2026-11-25
-unova_b12c	224	2026-11-29
+unova_b12c	266	2026-11-29
 unova_b2	62	2026-11-24
 unova_b3a	68	2026-11-24
 unova_b4a	50	2026-11-24

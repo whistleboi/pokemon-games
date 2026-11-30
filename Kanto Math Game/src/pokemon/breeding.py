@@ -159,6 +159,20 @@ def make_unhatched(game, egg, steps=0):
         egg.sidebar_image = sprite
 
 
+def gift_egg(game, species):
+    """An Egg of a species given to you (a person's gift, a battle's reward: Lavaridge's Wynaut, Riley's Riolu): onto your team,
+    to hatch on your travels. -> the Egg."""
+    from src.pokemon.data import Pokemon
+    story = game.story_manager
+    egg = Pokemon(game.loader.fetch_specific(int(species)), game.assets, size_mult=2.5)
+    egg.level, egg.xp = 1, 0
+    egg.caught_region = story.get_current_region()
+    egg.moves, egg.move_pool = [], []
+    make_unhatched(game, egg)
+    story.player_team.append(egg)
+    return egg
+
+
 def egg_sprite(game):
     import os
     import pygame

@@ -289,12 +289,12 @@ check(not any(f.get("text") == "POKE MART CLERK" for f in p.placed), "...come ba
 # ---- Viridian City (FireRed 3.1): before the Pokedex the road north is shut; the Mart clerk calls you over with Oak's Parcel
 v = open_map("VIRIDIAN_CITY", "KANTO_ROUTE_1")
 check(isinstance(v, _WTS) and v.player[1] >= 37, f"Viridian: in from Route 1 at the bottom ({v.player})")
-v.player = (21, 12); v.anim = 0
+v.player = (21, 11); v.anim = 0
 said.clear()
 walk(v, "u")
 play(lambda: any("Grandpa" in s or "grandpa" in s for s in said) and not g.current_state._busy() and g.current_state.anim == 0, 1500)
 v = g.current_state
-check(v.player[1] >= 12 and any("grandpa" in s.lower() for s in said), f"Viridian: the road north is shut, the granddaughter turns you back ({v.player}, {said[:1]})")
+check(v.player[1] >= 11 and any("grandpa" in s.lower() for s in said), f"Viridian: the road north is shut, the granddaughter turns you back ({v.player}, {said[:1]})")
 v.player = (36, 20); v.anim = 0; v.facing = (0, -1)
 said.clear()
 walk(v, "u")   # (into the Mart)
@@ -2126,6 +2126,42 @@ check(_o15.get("door") == "gate_2" and _o15.get("event", {}).get("requires") == 
       "Route 15's aide (the gatehouse's upstairs, FireRed's spot) gives a Lucky Egg for fifty kinds caught (played in kanto_gates)")
 check(_tm["VIRIDIAN_CITY"]["rooms"]["gym"].get("hidden_when") == {"2,2": ["has_badge:EARTH"]}, "Viridian Gym's hidden Macho Brace waits for the Earth Badge (played in kanto_gates)")
 story.current_area_key = "PALLET_TOWN"
+
+
+# A scene that stops you and steps you back ("every" + "push": Oak's "don't run off yet!", Viridian's granddaughter) must
+# always have room to step you into: on a tile of its zone with a person or a wall just behind, the step back failed and
+# (before main's npc.py fix) the call played again every frame, the game never coming back to you (playtest 11-29: Oak's
+# Lab at (11, 11) under its Aide; Viridian at (20, 11) above the granddaughter). Kanto and Sevii's maps and rooms.
+def _push_traps():
+    bad = []
+    for key in BUILT:
+        t = _tm.get(key) or {}
+        for name, r in [(key, t)] + [(f"{key}@{rn}", rr) for rn, rr in (t.get("rooms") or {}).items()]:
+            art = r.get("art") or []
+            for sc in r.get("scenes") or []:
+                tr = sc.get("trigger")
+                if not (isinstance(tr, dict) and tr.get("zone") and sc.get("push")):
+                    continue
+                x0, y0, x1, y1 = tr["zone"]
+                dx, dy = sc["push"]
+                for y in range(y0, y1 + 1):
+                    for x in range(x0, x1 + 1):
+                        if y >= len(art) or x >= len(art[y]) or art[y][x] in "Nc":
+                            continue   # (not a tile you can stand on)
+                        ty, tx = y + dy, x + dx
+                        c = art[ty][tx] if 0 <= ty < len(art) and 0 <= tx < len(art[ty]) else "c"
+                        if c in "Nc":
+                            bad.append(f"{name} ({x}, {y})")
+    return bad
+
+
+_traps = _push_traps()
+check(not _traps, f"every stop-and-step-back scene has room behind each tile of its zone (no one, no wall there) {_traps[:6]}")
+check(_tm["PALLET_TOWN"]["rooms"]["lab"]["scenes"][1].get("trigger") == {"zone": [4, 11, 8, 11]},
+      "Oak's 'don't run off yet!' is the row in front of the Lab's door (x 4-8), not under the Aide and Visitor")
+_shiny = next(o for o in _tm["PALLET_TOWN"]["rooms"]["lab"]["people"][0] if o.get("text") == "Show Oak your Pokedex")
+check(not _shiny.get("color") and _shiny.get("condition") == "received_pokedex_kanto",
+      "Oak's Shiny Charm offer (all 251) is plain, not gold, and only once you have a Pokedex (hub 11-29)")
 
 
 print(f"##### {len(fails)} failures")

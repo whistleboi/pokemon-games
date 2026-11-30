@@ -410,6 +410,7 @@ print("25) Opelucid: Drayden at home, Iris leads the Gym (White's Leader), two y
 check(op["rooms"]["gate_w"]["exits"].get("<") == "PAST_UNOVA_ROUTE_9" and {"gym", "center", "drayden", "drayden_2f", "house_w", "house_n"} <= set(op["rooms"]),
       "Opelucid: the Gym, the Center, Drayden's house and the others")
 flags.pop("w1_ope_drayden_met", None); flags.pop("past_badge_legend", None); story.inventory.pop("TM044", None)
+flags["w1_dark_stone"] = True   # (part 32: Drayden waits for the Dark Stone, as BW)
 st = town("PAST_OPELUCID_CITY", (21, 18), face=(0, -1))
 check(talk(st, "Gym guard"), "the guard: the Leader's at home")
 st = town("PAST_OPELUCID_CITY", (4, 6), "drayden", face=(0, -1))
@@ -522,7 +523,7 @@ zek = [c for c in ppl(NR["throne"]) if c.get("action") == "BOSS"]
 check(zek and zek[0]["boss"]["id"] == 644 and zek[0]["boss"]["level"] == 50, "the Dark Stone wakes as Zekrom (Lv 50), to battle and catch")
 for k in ("w1_n_beaten", "w1_ghetsis_beaten", "past_beat_alder"):
     flags.pop(k, None)
-flags["w1_throne_talked"] = True; flags["w1_zekrom_awakened"] = True
+flags["w1_throne_talked"] = True; flags["w1_zekrom_awakened"] = True; flags["w1_dark_stone"] = True
 for who, flag, want in (("N", "w1_n_beaten", 643), ("Ghetsis", "w1_ghetsis_beaten", None)):
     st = town("PAST_N_CASTLE", (14, 7) if who == "N" else (14, 42), "throne", face=(0, -1))
     talk(st, who)
@@ -576,8 +577,8 @@ und, r14, ash = (tmaps[k] for k in ("PAST_UNDELLA_TOWN", "PAST_UNOVA_ROUTE_14", 
 check(und["exits"].get("v") == "PAST_UNOVA_ROUTE_14" and set(r14["exits"].values()) == {"PAST_UNDELLA_TOWN", "PAST_ABUNDANT_SHRINE"}
       and ash["exits"] == {"v": "PAST_UNOVA_ROUTE_14"} and "house" in ash["rooms"],
       "Undella's beach -> Route 14 -> the Abundant Shrine (White Forest's gate closed)")
-check(not any(c.get("action") == "BOSS" for o in ash["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)),
-      "no second Landorus: today's shrine has it")
+check(sum(c.get("action") == "BOSS" for o in ash["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)) == 1,
+      "the past's own Landorus (Jordan 11-29: two of each; section 43)")
 for k in ("PAST_UNOVA_ROUTE_14", "PAST_ABUNDANT_SHRINE"):
     pool = {t["name"] for t in SP[k]["trainer_pool"]}
     check(SP[k].get("wild_tables") and set(tmaps[k].get("trainer_spots", [])) == pool, f"{k}: White's wild tables and trainers ({len(pool)})")
@@ -625,7 +626,8 @@ r13, gm, gcv, gfo = (tmaps[k] for k in ("PAST_UNOVA_ROUTE_13", "PAST_GIANT_CHASM
 check(r13["exits"].get("^") == "PAST_GIANT_CHASM" and set(gm["exits"].values()) == {"PAST_UNOVA_ROUTE_13", "PAST_GIANT_CHASM_CAVE"}
       and set(gcv["exits"].values()) == {"PAST_GIANT_CHASM", "PAST_GIANT_CHASM_FOREST"} and gfo["exits"] == {"v": "PAST_GIANT_CHASM_CAVE"},
       "Route 13's north edge -> the Chasm's mouth -> the cave -> the crater forest")
-check(gfo["art"][21][62] == "c" and gcv["art"][48][23] == "c", "Kyurem's cave and the forest's second state shut: Kyurem is today's")
+check(gfo["art"][21][62] != "c" and "kyurem" in gfo["rooms"] and gcv["art"][48][23] == "c",
+      "Kyurem's cave open (part 33: the past's own, shiny); the forest's second state shut")
 check(gfo["art"][47][21] != "c" and gfo["art"][47][22] != "c", "the crater forest's north-west path open (White's grid walls its one row at y 47)")
 check(all(SP[k].get("wild_tables") for k in ("PAST_GIANT_CHASM_CAVE", "PAST_GIANT_CHASM_FOREST")), "White's wild tables in the cave and the forest")
 
@@ -679,7 +681,7 @@ def story_fight(area, at, room_, who, want, flag, why):
     ok = talk(st, who)
     cur = until(BATTLE, 800)
     t = team_of(cur)
-    check(ok and t == want, f"{why} ({t})")
+    check(ok and (t == want if want is not None else bool(t) and t[0] == (442, 75)), f"{why} ({t})")
     if type(cur).__name__ in BATTLE:
         win(cur)
     settle(300)
@@ -796,6 +798,115 @@ story.inventory.pop("MOON_STONE", None)
 st = town("PAST_PINWHEEL_FOREST", (43, 38), None, face=(0, -1))
 talk(st, "Lenora"); settle(200)
 check(story.inventory.get("MOON_STONE"), "Gorm turned back by Burgh and Lenora; Lenora's Moon Stone")
+st = town("PAST_PINWHEEL_FOREST", (43, 36), None, face=(0, 1))
+check(not talk(st, "Lenora"), "...and she leaves: her spot is the one-tile way back south (the Journal's PT_FULL, 11-29)")
+
+print("41g) the past's extras (part 30): Route 17's currents, Rood, the Rare Bone buyer, Village Bridge, Undella's villas")
+_r17 = "".join(tmaps["PAST_UNOVA_ROUTE_17"]["art"])
+check(sum(_r17.count(c) for c in "[]{}") == 621 and all(_r17.count(c) for c in "[]{}"),
+      "Route 17: White's 621 current tiles, all four ways (unova_w1_currents.json)")
+flags["past_hall_of_fame"] = True; flags["w1_looker_met"] = True   # (Rood is part of Looker's Sage hunt, part 31)
+story.inventory.pop("TM275", None); flags.pop("w1_rood_tm", None)
+st = town("PAST_UNOVA_ROUTE_18", (8, 55), None, face=(0, -1))
+talk(st, "Rood"); settle(200)
+check(story.inventory.get("TM275"), "Route 18: Rood, after Ghetsis's fall, gives TM275 Double Team (BW's TM32)")
+story.inventory["RARE_BONE"] = 1
+_m0 = story.money
+st = town("PAST_UNOVA_ROUTE_18", (7, 4), "house", face=(0, -1))
+talk(st, "Shady man"); settle(200)
+check(story.inventory.get("RARE_BONE", 0) == 0 and story.money == _m0 + 10000, "the shady man pays $10000 for a Rare Bone")
+_vb = tmaps["PAST_VILLAGE_BRIDGE"]["rooms"]
+check({"moving", "under"} <= set(_vb), "Village Bridge: the moving-in house 260 and the room under the bridge 262")
+for k in range(6):
+    flags.pop("w1_riches_%d" % k, None)
+st = town("PAST_UNDELLA_TOWN", (8, 13), "riches", face=(0, -1))
+check(not talk(st, "Susan"), "the Riches: Susan waits till Draco's beaten")
+story_fight("PAST_UNDELLA_TOWN", (8, 13), "riches", "Draco", [(418, 60)], "w1_riches_0", "the Riches' villa: Draco's Buizel")
+story_fight("PAST_UNDELLA_TOWN", (8, 13), "riches", "Susan", [(216, 61), (428, 61)], "w1_riches_1", "...then Susan")
+flags.pop("w1_cynthia_beaten", None)
+story_fight("PAST_UNDELLA_TOWN", (6, 6), "caitlin", "Cynthia", None, "w1_cynthia_beaten", "Caitlin's villa: Cynthia")
+
+print("41h) Looker's Sage hunt (part 31): Looker in your house after the Hall of Fame, six Sages, each a TM")
+flags["past_hall_of_fame"] = True
+for k in ("w1_looker_met", "w1_sage_gorm", "w1_sage_zinzolin", "w1_sage_bronius", "w1_sage_giallo", "w1_sage_ryoku", "w1_rood_tm"):
+    flags.pop(k, None)
+story.inventory.pop("SUPER_ROD", None)
+st = town("PAST_DREAMYARD", (54, 53), None)
+check(not talk(st, "Gorm"), "no Sage before Looker asks you")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+talk(st, "Looker"); settle(200)
+check(flags.get("w1_looker_met") and story.inventory.get("SUPER_ROD"), "Looker (in Mom's clothes) asks you to find the Sages; a Super Rod")
+for area, at, rm, who, tm, flag in (("PAST_DREAMYARD", (54, 53), None, "Gorm", "TM088", "w1_sage_gorm"),
+                                    ("PAST_COLD_STORAGE", (4, 9), "inner", "Zinzolin", "TM289", "w1_sage_zinzolin"),
+                                    ("PAST_CHARGESTONE_CAVE_B2F", (15, 49), None, "Bronius", "TM282", "w1_sage_bronius"),
+                                    ("PAST_UNOVA_ROUTE_14", (34, 31), None, "Giallo", "TM064", "w1_sage_giallo"),
+                                    ("PAST_RELIC_CASTLE", (6, 3), "r181", "Ryoku", "TM129", "w1_sage_ryoku"),
+                                    ("PAST_UNOVA_ROUTE_18", (8, 55), None, "Rood", "TM275", "w1_rood_tm")):
+    story.inventory.pop(tm, None)
+    st = town(area, at, rm, face=(0, -1))
+    ok = talk(st, who); settle(200)
+    check(ok and flags.get(flag) and story.inventory.get(tm), f"{who}: found, a {tm}, and off with Looker")
+    st = town(area, at, rm, face=(0, -1))
+    check(not talk(st, who), f"...{who} gone")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+_lk = [c for c in st.people.values() for c in (c.get("any", [c]) if isinstance(c, dict) else c) if isinstance(c, dict)
+       and str(c.get("text", "")).rstrip() == "Looker" and st._shown(c)]
+check(_lk and "N" in " ".join(_lk[0]["event"]["lines"]), "all six found: Looker has news of N and a dragon")
+flags.pop("w1_sages_news", None)
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+talk(st, "Looker"); settle(300)
+check(flags.get("w1_sages_news"), "...and that talk sets w1_sages_news (the Journal's last step)")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+check(not talk(st, "Looker"), "...then Looker's off to look into it")
+
+print("42) the Dark Stone and Relic Castle's depths (part 32): Dragonspiral's top, Relic Castle B5F, the museum, Tubeline")
+for k in ("w1_dt_reshiram", "w1_rc_ghetsis", "w1_dark_stone", "w1_tl_ghetsis"):
+    flags.pop(k, None)
+story.inventory.pop("DARK_STONE", None)
+_rc = tmaps["PAST_RELIC_CASTLE"]["rooms"]
+check({"r%d" % z for z in range(162, 191)} <= set(_rc), "Relic Castle: White's 162-190, B2F to the deepest room and the far way out")
+check(any(b.get("until", {}).get("flag_condition") == "w1_dt_reshiram" for b in _rc["b1f"].get("barred", [])),
+      "B1F's stairs down: sand till N has left Dragonspiral")
+st = town("PAST_DRAGONSPIRAL_TOWER", (16, 14), "top"); settle(300)
+check(flags.get("w1_dt_reshiram"), "Dragonspiral's top: N wakes Reshiram and flies off; Alder sends you to Relic Castle")
+st = town("PAST_RELIC_CASTLE", (14, 16), "r165"); settle(300)
+check(flags.get("w1_rc_ghetsis"), "Relic Castle B5F: Ghetsis taunts Alder - the Dark Stone isn't here")
+st = town("PAST_NACRENE_CITY", (15, 12), "museum", face=(0, -1))
+talk(st, "Lenora"); settle(300)
+check(flags.get("w1_dark_stone") and story.inventory.get("DARK_STONE"), "the Nacrene Museum: Lenora and Alder give you the Dark Stone")
+st = town("PAST_TUBELINE_BRIDGE", (10, 30), None); settle(300)
+check(flags.get("w1_tl_ghetsis"), "Tubeline Bridge: the Shadow Triad bring you to Ghetsis")
+_v = [c for c in _rc["r182"]["people"] for c in (c if isinstance(c, list) else [c]) if isinstance(c, dict) and c.get("action") == "BOSS"]
+check(_v and _v[0]["boss"]["id"] == 637 and _v[0]["boss"]["level"] == 70 and _v[0]["boss"].get("is_shiny"),
+      "the deepest room: Volcarona, Lv 70, shiny (Jordan 11-29: every legend two years ago is there too, shiny)")
+_z = [c for o in tmaps["PAST_N_CASTLE"]["rooms"]["throne"]["people"] for c in (o if isinstance(o, list) else [o])
+      if isinstance(c, dict) and c.get("action") == "BOSS"]
+check(_z and _z[0]["boss"].get("is_shiny") and "w1_dark_stone" in _z[0]["condition"], "N's Castle: Zekrom shiny, from your Dark Stone")
+
+print("43) the past's legends, shiny (part 33; Jordan 11-29: two of each): Kyurem, Virizion, Thundurus roaming, Landorus")
+
+
+def _boss(m):
+    return [c for o in m["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict) and c.get("action") == "BOSS"]
+
+
+_ky = _boss(tmaps["PAST_GIANT_CHASM_FOREST"]["rooms"]["kyurem"])
+check(_ky and _ky[0]["boss"]["id"] == 646 and _ky[0]["boss"]["level"] == 75 and _ky[0]["boss"].get("is_shiny"),
+      "Giant Chasm's inner cave: Kyurem, Lv 75, shiny")
+_vz = _boss(tmaps["PAST_PINWHEEL_FOREST"]["rooms"]["field"])
+check(_vz and _vz[0]["boss"]["id"] == 640 and _vz[0]["boss"].get("is_shiny") and "past_hall_of_fame" in _vz[0]["condition"],
+      "the Rumination Field: Virizion, Lv 42, shiny, after the Hall of Fame")
+_th = {k: _boss(tmaps[k]) for k in ("PAST_UNOVA_ROUTE_6", "PAST_UNOVA_ROUTE_7", "PAST_UNOVA_ROUTE_12", "PAST_UNOVA_ROUTE_14",
+                                    "PAST_UNOVA_ROUTE_16")}
+check(all(v and v[0]["boss"]["id"] == 642 and v[0]["boss"].get("is_shiny") for v in _th.values())
+      and sorted(next(c for c in v[0]["condition"] if c.startswith("daily_pick:")) for v in _th.values())
+      == ["daily_pick:thundurus:5:1:%d" % i for i in range(5)], "Thundurus roams: one of five routes a day, shiny")
+flags["past_badge_legend"] = True; flags.pop("w1_thundurus_free", None)
+st = town("PAST_UNOVA_ROUTE_7", (23, 33), None); settle(300)
+check(flags.get("w1_thundurus_free"), "Route 7's storm after the Legend Badge sets Thundurus loose")
+_ld = _boss(tmaps["PAST_ABUNDANT_SHRINE"])
+check(_ld and _ld[0]["boss"]["id"] == 645 and "party_has:642" in _ld[0]["condition"] and _ld[0]["boss"].get("is_shiny"),
+      "the Abundant Shrine: Landorus, Lv 70, shiny, when Thundurus is with you")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])
