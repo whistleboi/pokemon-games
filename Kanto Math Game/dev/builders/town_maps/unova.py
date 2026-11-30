@@ -8574,13 +8574,14 @@ def _past_nuvema():
                                     "Looker: What a magnificent question! I admire it. Absolutely nothing!"],
                                     "gift_item": {"SUPER_ROD": 1}, "flag": "w1_looker_met"}},
                                {"text": "Looker ", "action": "EVENT", "_look": "sheet:w1_c147.png",
-                                "condition": ["w1_looker_met"] + SAGE_FLAGS, "event": {"lines": [
+                                "condition": ["w1_looker_met", "not:w1_sages_news"] + SAGE_FLAGS, "event": {"lines": [
                                     "Looker: All six Sages found! A thousand thanks!",
                                     "Looker: And on a topic I must speak to you: someone far from here has seen a person like N... "
-                                    "and a dragon Pokemon. I go to verify it. We will meet again one day!"]}},
-                               _say("Looker  ", "Looker: The Seven Sages hide all over Unova - the Dreamyard, Cold Storage, "
-                                    "Chargestone Cave, Route 14, Relic Castle, Route 18... Search high and low!",
-                                    condition=["w1_looker_met"], _look="sheet:w1_c147.png")]}, {}, (14, 12), stairs={391: ("^", "ROOM:hero_2f")}),
+                                    "and a dragon Pokemon. I go to verify it. We will meet again one day!"],
+                                    "flag": "w1_sages_news"}},   # (the Journal's w1_s_sages ends on it, 11-29)
+                               # (as BW, Looker leaves once he's asked - he turns up at each Sage - and is back for the
+                               #  news once all six are found: one option at a time, or the game offers a menu)
+                               ]}, {}, (14, 12), stairs={391: ("^", "ROOM:hero_2f")}),
         "hero_2f": room(391, {   # (BW's first battles, in your room: Bianca, then Cheren - Lv 5)
             0: [_say("Cheren", "Cheren: Would you get a move on and open the gift box already? The Pokemon are just as excited "
                      "to meet us!", condition=["not:w1_nuv_bianca"], _look=RIVAL_SHEET["Cheren"])] +

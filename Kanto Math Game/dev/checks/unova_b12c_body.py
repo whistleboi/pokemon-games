@@ -850,6 +850,12 @@ st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
 _lk = [c for c in st.people.values() for c in (c.get("any", [c]) if isinstance(c, dict) else c) if isinstance(c, dict)
        and str(c.get("text", "")).rstrip() == "Looker" and st._shown(c)]
 check(_lk and "N" in " ".join(_lk[0]["event"]["lines"]), "all six found: Looker has news of N and a dragon")
+flags.pop("w1_sages_news", None)
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+talk(st, "Looker"); settle(300)
+check(flags.get("w1_sages_news"), "...and that talk sets w1_sages_news (the Journal's last step)")
+st = town("PAST_NUVEMA_TOWN", (6, 7), "hero", face=(0, -1))
+check(not talk(st, "Looker"), "...then Looker's off to look into it")
 
 flags["starter_unova"] = 501
 _c = [c for c in T["PAST_NUVEMA_TOWN"]["rooms"]["hero_2f"]["people"] for c in (c if isinstance(c, list) else [c])

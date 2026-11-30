@@ -1309469,6 +1309469,7 @@
        "_look": "sheet:w1_c147.png",
        "condition": [
         "w1_looker_met",
+        "not:w1_sages_news",
         "w1_sage_gorm",
         "w1_sage_zinzolin",
         "w1_sage_bronius",
@@ -1309480,21 +1309481,9 @@
         "lines": [
          "Looker: All six Sages found! A thousand thanks!",
          "Looker: And on a topic I must speak to you: someone far from here has seen a person like N... and a dragon Pokemon. I go to verify it. We will meet again one day!"
-        ]
+        ],
+        "flag": "w1_sages_news"
        }
-      },
-      {
-       "text": "Looker  ",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "Looker: The Seven Sages hide all over Unova - the Dreamyard, Cold Storage, Chargestone Cave, Route 14, Relic Castle, Route 18... Search high and low!"
-        ]
-       },
-       "condition": [
-        "w1_looker_met"
-       ],
-       "_look": "sheet:w1_c147.png"
       }
      ]
     ],
