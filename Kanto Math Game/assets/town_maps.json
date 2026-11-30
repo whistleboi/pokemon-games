@@ -1487195,7 +1487195,7 @@
      "ccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccc",
      "cccccccccccccc..c...ccccc",
-     "cccccccccccccv..c...vcccc",
+     "ccccccccccccc+..c...vcccc",
      "cccccccccccccc..c...ccccc",
      "ccccccccccc.....c......cc",
      "ccccccccccc_____c......cc",
@@ -1487218,6 +1487218,7 @@
      "ccccccccccccccccccccccccc"
     ],
     "exits": {
+     "+": "ROOM:r162",
      "v": "OUT:20,3"
     },
     "buildings": {},

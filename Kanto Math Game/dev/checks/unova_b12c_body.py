@@ -867,6 +867,12 @@ _rc = tmaps["PAST_RELIC_CASTLE"]["rooms"]
 check({"r%d" % z for z in range(162, 191)} <= set(_rc), "Relic Castle: White's 162-190, B2F to the deepest room and the far way out")
 check(any(b.get("until", {}).get("flag_condition") == "w1_dt_reshiram" for b in _rc["b1f"].get("barred", [])),
       "B1F's stairs down: sand till N has left Dragonspiral")
+_seen, _todo = {"b1f"}, ["b1f"]   # (walked by the rooms' own stairs, as the dungeon builds its floors - the Journal's PT_FULL, 11-29)
+while _todo:
+    for _v in _rc[_todo.pop()]["exits"].values():
+        if isinstance(_v, str) and _v.startswith("ROOM:") and _v[5:] not in _seen and _v[5:] in _rc:
+            _seen.add(_v[5:]); _todo.append(_v[5:])
+check({"r165", "r181", "r182", "r190"} <= _seen, f"down B1F's stairs, room by room: B5F, Ryoku's chamber, the deepest room ({len(_seen)} rooms)")
 st = town("PAST_DRAGONSPIRAL_TOWER", (16, 14), "top"); settle(300)
 check(flags.get("w1_dt_reshiram"), "Dragonspiral's top: N wakes Reshiram and flies off; Alder sends you to Relic Castle")
 st = town("PAST_RELIC_CASTLE", (14, 16), "r165"); settle(300)
