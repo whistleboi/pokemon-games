@@ -604,6 +604,7 @@ STORY_TEXT = {
     "GRACIDEA": "A flower for Shaymin: in the daytime it changes Shaymin to its Sky Forme (use it again to change back).",
     "GOLD_TEETH": "The Safari Zone Warden's lost false teeth. He'll be glad to have them back.",
     "INTRIGUING_STONE": "An odd stone someone in town is keen to see.",
+    "POWER_PLANT_PASS": "A pass that unlocks the door of the Kalos Power Plant on Route 13.",
     "HERBA_MYSTICA": "A rare, powerful herb from Paldea's Titan Pokemon.",
     "EXPLORER_KIT": "A bag of tools for digging in the Underground.",
     "ADVENTURE_MAP": "A map from the Survival Area: it points the way to new places.",

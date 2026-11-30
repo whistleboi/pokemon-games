@@ -27,8 +27,9 @@ HM_BY_BADGE = {
     #  Hugh in Undella after the League. Until each batch builds its gift, the badge just before stands in; Cut is the
     #  docks event (batch 2). BW's table gave Cheren's Basic Badge Strength.)
     "UNOVA": {},   # (11-24, batch 10a: Waterfall is N's gift at Victory Road's entrance now, like the rest)
-    "KALOS": {"BUG": "HM_CUT", "CLIFF": "HM_STRENGTH", "RUMBLE": "HM_SURF", "PLANT": "HM_FLY",
-              "FAIRY": "HM_WATERFALL"},
+    # (11-30, Kalos batch 6: Surf and Fly are X's story gifts - Surf from your rival at Shalour's gate after Korrina's
+    #  Mega Lucario, Fly from Sycamore in Coumarine's Seaside Station - not the Rumble and Plant Badges)
+    "KALOS": {"BUG": "HM_CUT", "CLIFF": "HM_STRENGTH", "FAIRY": "HM_WATERFALL"},
 }
 
 # HMs handed out by the story, used only once a badge allows it (HGSS: Elder Li's Flash works after the Zephyr Badge, the
