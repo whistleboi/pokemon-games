@@ -17,6 +17,8 @@ _alias() { sed 's/\r$//; s/#.*//' "$LIST" | awk -v n="$1" '$1 == "alias" && $2 =
 #   tag:<t>        every suite with that tag      owner:<o>  the same as region:<o> without the walk
 #   all            every suite but the long ones   an old name kept by an alias line: its new name(s)
 #   smoke          smoke_regions.py: every region starts (smoke:HOENN,KALOS just those)
+#   patch:<region>:<AREA>[,<AREA>]  after a patch: <region>_playthrough from the last save before the run first went
+#                  into those areas to two story steps past them (in, through, and out to the next place; Checks 11-29)
 expand() {
   local w=$1 r
   case "$w" in
@@ -28,6 +30,7 @@ expand() {
       local skipped; skipped=$(_rows | awk -v r="$r" '$2 == r && ("," $3 ",") ~ /,long,/ { printf "%s ", $1 }')
       [ -n "$skipped" ] && echo "   (left out of $w as long: ${skipped}- name them to run)" >&2 ;;
     quick) _rows | awk '("," $3 ",") ~ /,quick,/ { print $1 }' ;;
+    patch:*) echo "$w" ;;
     tag:*) _rows | awk -v t="${w#tag:}" '("," $3 ",") ~ ("," t ",") { print $1 }' ;;
     all) _rows | awk '("," $3 ",") !~ /,long,/ { print $1 }' ;;
     *) _alias "$w" | tr ' ' '\n' | grep . || echo "$w" ;;
@@ -42,6 +45,12 @@ build() {
   elif [ "$t" = smoke ] || [ "${t#smoke:}" != "$t" ]; then   # (smoke_regions.py: every region starts; smoke:<REGION> one)
     local only=""; [ "${t#smoke:}" != "$t" ] && only=${t#smoke:}
     printf 'import os, runpy, sys\nsys.argv = ["smoke_regions.py", os.getcwd()] + [r for r in "%s".upper().split(",") if r]\nrunpy.run_path("dev/checks/smoke_regions.py", run_name="__main__")\n' "$only" > "$f"
+  elif [ "${t#patch:}" != "$t" ]; then   # (patch:<region>:<AREAS>: the playthrough with PT_PATCH set)
+    local rest=${t#patch:}
+    { cat $C/harness_head.py; printf '
+import os as _os_patch
+_os_patch.environ["PT_PATCH"] = "%s"
+' "${rest#*:}"; cat $C/${rest%%:*}_playthrough_body.py; } > "$f"
   elif _has_tag "$t" helpers; then
     cat $C/harness_head.py $C/sub_helpers_body.py $C/${t}_body.py > "$f"
   else
@@ -52,8 +61,11 @@ build() {
 exists() {
   if [ "${1#walk:}" != "$1" ]; then [ -f "$C/walk_${1#walk:}.py" ]
   elif [ "$1" = smoke ] || [ "${1#smoke:}" != "$1" ]; then [ -f "$C/smoke_regions.py" ]
+  elif [ "${1#patch:}" != "$1" ]; then local r=${1#patch:}; r=${r%%:*}; [ "${1#patch:*:}" != "$1" ] && [ -f "$C/${r}_playthrough_body.py" ]
   else [ -f "$C/${1}_body.py" ]; fi
 }
+
+fname() { local x=${1//:/_}; echo "${x//,/_}"; }   # (a suite's word as a file name: walk:kanto -> walk_kanto)
 
 # count <name> <log> <exit code>: the failures in a finished suite's output.
 # FAIL lines + Tracebacks + a suite that can't start (SyntaxError); a time-out or a crash with no Traceback counts 1.

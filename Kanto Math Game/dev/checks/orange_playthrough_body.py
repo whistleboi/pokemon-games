@@ -30,7 +30,7 @@
 # - If the game never comes back to the player (9000 frames) that is a HANG: recorded, then the screen is closed by the
 #   script so the run can go on. One known cause, game.transitioning left True by a League battle, is cleared from then on.
 # Env: KPT_TIME (seconds before it stops and reports, default 1230), KPT_WANDER (tries before stuck, default 36).
-import json, time, traceback, collections
+import glob, json, time, traceback, collections
 from collections import deque
 from src.states.overworld import PlayState, CityState, AreaTransitionState
 from src.states.overworld.walk_town import WalkTownState as _WTS
@@ -95,12 +95,57 @@ STATE = {"steps": 0, "battles": 0, "frames": 0, "shots": 0, "last_map": None, "f
 #  them when a batch closes. Empty: from the start, to the end, as before.
 FROM = ""
 STOP_AT = ""
-SAVES = OUT + "_saves"
+def _shared_saves():
+    """(Checks 11-29, Jordan) one save folder for every session and checkout: kanto_handoff/playthrough_saves/<suite>
+    (outside git), found above the game folder; PT_SAVES names another; no kanto_handoff: this checkout's scratch folder.
+    Each save's file name carries its fingerprint, so two branches' saves sit side by side."""
+    if os.environ.get("PT_SAVES"):
+        return os.environ["PT_SAVES"]
+    d = os.path.abspath(os.getcwd())
+    for _ in range(8):
+        if os.path.isdir(os.path.join(d, "kanto_handoff")):
+            return os.path.join(d, "kanto_handoff", "playthrough_saves", os.path.basename(OUT))
+        d = os.path.dirname(d)
+    return OUT + "_saves"
+
+
+SAVES = _shared_saves()
 PT_FULL = os.environ.get("PT_FULL") == "1"
 PT_FROM = "" if PT_FULL else os.environ.get("PT_FROM", FROM)
 _pt_stop = "none" if PT_FULL else os.environ.get("PT_STOP", STOP_AT)
 MAIN_ORDER = [m["id"] for m in g.loader.area_data.get("JOURNAL_MISSIONS", []) if str(m.get("type")).upper() == "MAIN"]
 STOP_FROM = MAIN_ORDER.index(_pt_stop) if _pt_stop in MAIN_ORDER else None
+# PT_PATCH=AREA[,AREA...] (run.sh patch:<region>:<AREA,...>, Checks 11-29, Jordan: "only check the batch and the
+# areas next to it, to show the travel"): the run starts from the last save made before the run first went into one
+# of those areas and stops two story steps after its first visit (or after the first mission aimed at one), so it
+# walks in, through, and on out to the next place - never past the region's own STOP_AT (not built yet). The saves record where they had been ("areas"), from a full run.
+PT_PATCH = [a.strip().upper() for a in os.environ.get("PT_PATCH", "").split(",") if a.strip()]
+if PT_PATCH and not PT_FULL:
+    _seen_at = {}
+    for _p in glob.glob(os.path.join(SAVES, "*.json")):
+        try:
+            _m = os.path.basename(_p).split(".")[0]
+            if _m in MAIN_ORDER and _m not in _seen_at:
+                _seen_at[_m] = set(json.load(open(_p, encoding="utf-8")).get("areas") or ())
+        except (OSError, ValueError):
+            pass
+    _idx = [i for i, m in enumerate(MAIN_ORDER) if m in _seen_at]
+    _first = [min((i for i in _idx if a in _seen_at[MAIN_ORDER[i]]), default=None) for a in PT_PATCH]
+    _aimed = [i for i, m in enumerate(MAIN_ORDER) for mm in g.loader.area_data.get("JOURNAL_MISSIONS", [])
+              if mm.get("id") == m and str(mm.get("target") or "").upper() in PT_PATCH]
+    if not _idx or (all(f is None for f in _first) and not _aimed):
+        print(f"== PATCH {','.join(PT_PATCH)}: no save says when the run first went there (a full run makes them:"
+              " PT_FULL=1) - the region's own FROM / STOP_AT are used", flush=True)
+    else:
+        _lo = min([f for f in _first if f is not None] + _aimed)   # (the save that first has it: the area came in the step before)
+        _before = [i for i in _idx if i < _lo]
+        PT_FROM = MAIN_ORDER[_before[-1]] if _before else ""
+        _a1 = [min(i for i in _aimed if i >= _lo)] if any(i >= _lo for i in _aimed) else []   # (a later mission back to it is not this patch)
+        _hi = max([f for f in _first if f is not None] + [a + 1 for a in _a1]) + 1
+        if _hi < len(MAIN_ORDER) and (STOP_FROM is None or _hi < STOP_FROM):
+            STOP_FROM = _hi
+        print(f"== PATCH {','.join(PT_PATCH)}: from {PT_FROM or 'the start'} to "
+              f"{MAIN_ORDER[STOP_FROM] if STOP_FROM is not None else 'the end'}", flush=True)
 FROM_SAVE = None
 try:
     import subprocess as _sp
@@ -109,24 +154,27 @@ except Exception:
     _COMMIT = "?"
 
 
-def _fingerprint():
-    """What a save depends on, as one short hash (Jordan 11-23: a save made before the region's story, maps or the shared
-    story code changed is stale - trainers are kept by their place in an area's list, gates and flags move): this region's
-    areas (STORY_PROGRESSION), its walked maps (town_maps.json) and its MAIN/SIDE missions, plus src/world/story.py and
-    src/world/guide.py. Kanto's run takes Sevii in with it."""
+def _fp_for(areas, mid):
+    """What a save at mission mid depends on, as one short hash (Jordan 11-23: a save made before the region's story, maps
+    or the shared story code changed is stale - trainers are kept by their place in an area's list, gates and flags move).
+    Checks 11-29 (Jordan): only what the run had met by then - the areas it had been to (the save's "areas"), their walked
+    maps (town_maps.json), the MAIN missions up to mid and the other missions aimed at those areas (or at none) - plus
+    src/world/story.py and src/world/guide.py. A patch to a later place leaves the saves before it good."""
     import hashlib
     reg = str(story.starting_region or "KANTO").upper()
     mine = {reg, "SEVII"} if reg == "KANTO" else {reg}
-    keys = sorted(k for k, a in AREAS.items() if isinstance(a, dict) and str(a.get("region") or "KANTO").upper() in mine)
+    keys = sorted(set(areas or ()))
     try:
         _tmf = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
         _tmf = _tmf.get("maps", _tmf)
     except (OSError, ValueError):
         _tmf = {}
+    upto = set(MAIN_ORDER[:MAIN_ORDER.index(mid) + 1]) if mid in MAIN_ORDER else set(MAIN_ORDER)
     ms = [m for m in g.loader.area_data.get("JOURNAL_MISSIONS", [])
-          if str(m.get("region") or (m.get("condition") or {}).get("required_region") or (m.get("condition") or {}).get("start_region") or "KANTO").upper() in mine]
+          if str(m.get("region") or (m.get("condition") or {}).get("required_region") or (m.get("condition") or {}).get("start_region") or "KANTO").upper() in mine
+          and (m.get("id") in upto if str(m.get("type")).upper() == "MAIN" else (not m.get("target") or m.get("target") in keys))]
     h = hashlib.sha1()
-    h.update(json.dumps([[k, AREAS[k], _tmf.get(k)] for k in keys], sort_keys=True, default=str).encode())
+    h.update(json.dumps([[k, AREAS.get(k), _tmf.get(k)] for k in keys], sort_keys=True, default=str).encode())
     h.update(json.dumps(ms, sort_keys=True, default=str).encode())
     for _src in ("src/world/story.py", "src/world/guide.py"):
         try:
@@ -136,13 +184,30 @@ def _fingerprint():
     return h.hexdigest()[:12]
 
 
-FINGERPRINT = _fingerprint()
+def _areas_now():
+    """The areas this game has been to (the "been here" flags) and the one it stands in."""
+    return sorted({k[len("visited_"):] for k, v in story.story_flags.items() if v and k.startswith("visited_")}
+                  | {str(story.current_area_key or "")} - {""})
+
+
+def _load_save(mid):
+    """The save at mission mid: the newest clean one that still matches today's game, else the newest of any."""
+    found = []
+    for _p in glob.glob(os.path.join(SAVES, mid + ".*json")):
+        try:
+            found.append(json.load(open(_p, encoding="utf-8")))
+        except (OSError, ValueError):
+            pass
+    found.sort(key=lambda s: str(s.get("when")), reverse=True)
+    for s in found:
+        if s.get("clean") and s.get("fp") == _fp_for(s.get("areas"), mid):
+            return s
+    return found[0] if found else None
+
+
 if PT_FROM:
-    try:
-        _sv = json.load(open(os.path.join(SAVES, PT_FROM + ".json"), encoding="utf-8"))
-    except (OSError, ValueError):
-        _sv = None
-    if _sv and _sv.get("clean") and _sv.get("fp") != FINGERPRINT:   # (made before this region's story, maps or the story code changed)
+    _sv = _load_save(PT_FROM)
+    if _sv and _sv.get("clean") and _sv.get("fp") != _fp_for(_sv.get("areas"), PT_FROM):   # (made before this region's story, maps or the story code changed)
         print(f"== STALE SAVE {PT_FROM} (saved {_sv.get('when')} at commit {_sv.get('commit')}): the region or the story code changed since"
               " - the run starts at the beginning and makes fresh saves", flush=True)
         _sv = dict(_sv, clean=False, stale=True)
@@ -166,9 +231,18 @@ def _save_point(mid):
         g.update_save_data()
         clean = not any(f["kind"] in ("STUCK", "CRASH", "HANG") for f in FIND)
         os.makedirs(SAVES, exist_ok=True)
-        with open(os.path.join(SAVES, mid + ".json"), "w", encoding="utf-8") as fh:
+        _ar = _areas_now()
+        _fp = _fp_for(_ar, mid)
+        _p = os.path.join(SAVES, f"{mid}.{_fp}.json")
+        with open(_p + ".tmp%d" % os.getpid(), "w", encoding="utf-8") as fh:   # (written whole, then put in place: another run may read it)
             json.dump({"data": g.data.data, "player": [g.player_name, g.player_character], "clean": clean, "when": time.strftime("%Y-%m-%d %H:%M"),
-                       "commit": _COMMIT, "fp": FINGERPRINT, "from": FROM_SAVE, "at": here()}, fh, default=str)
+                       "commit": _COMMIT, "fp": _fp, "areas": _ar, "from": FROM_SAVE, "at": here()}, fh, default=str)
+        os.replace(_p + ".tmp%d" % os.getpid(), _p)
+        for _old in sorted(glob.glob(os.path.join(SAVES, mid + ".*.json")), key=os.path.getmtime)[:-4]:   # (the newest 4 a mission kept)
+            try:
+                os.remove(_old)
+            except OSError:
+                pass
     except Exception as e:
         print(f"   (no save point at {mid}: {type(e).__name__}: {e})", flush=True)
 

@@ -1034,7 +1034,7 @@ class DoubleBattleState(TrainerBattleState):
         screen = self.game.screen
         if getattr(self, "overworld", None) is not None:
             self.overworld.draw(screen, self)
-            self.game.ui_manager.draw(screen)
+            self.overworld.draw_ui(screen)   # (its boxes floating over the map)
             return
         screen.fill((0, 0, 0))
         from src.utils import Utils as _U

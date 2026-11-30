@@ -181,6 +181,7 @@ unova_b11c              unova    story,batch
 unova_b12a              unova    story,batch
 unova_b12b              unova    story,batch
 unova_b12c              unova    story,batch
+unova_b13               unova    story,batch
 unova_start            unova    story,start
 
 # orre
@@ -217,6 +218,7 @@ kalos_live3d           kalos    live3d
 kalos_b1               kalos    story
 kalos_b2               kalos    story
 kalos_b3               kalos    story
+kalos_b4               kalos    story
 
 
 

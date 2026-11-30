@@ -11,6 +11,8 @@ def condition(story, arg):
         return female(story)
     if arg == "male_player":
         return not female(story)
+    if arg.startswith("item:"):   # (an item in the Bag: a Fossil to restore, Ambrette's lab)
+        return (getattr(story, "inventory", {}) or {}).get(arg[5:], 0) > 0
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False

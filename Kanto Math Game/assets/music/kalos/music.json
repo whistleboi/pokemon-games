@@ -17,7 +17,10 @@
   "KALOS_ROUTE_5": "r_b",
   "CAMPHRIER_TOWN": "t_03",
   "KALOS_ROUTE_6": "r_b",
-  "KALOS_ROUTE_7": "r_b"
+  "KALOS_ROUTE_7": "r_b",
+  "AMBRETTE_TOWN": "t_02",
+  "CYLLAGE_CITY": "c_03",
+  "AMBRETTE_GATE": "gate"
  },
  "rooms": {
   "AQUACORDE_TOWN:potion_shop": "boutique",
@@ -29,7 +32,10 @@
   "LUMIOSE_CITY:lab": "labo",
   "LUMIOSE_CITY:lab_2f": "labo",
   "LUMIOSE_CITY:lab_3f": "labo",
-  "CAMPHRIER_TOWN:center": "pokecen"
+  "CAMPHRIER_TOWN:center": "pokecen",
+  "AMBRETTE_TOWN:center": "pokecen",
+  "CYLLAGE_CITY:center": "pokecen",
+  "CYLLAGE_CITY:gym": "gym"
  },
  "kinds": {
   "center": "pokecen",

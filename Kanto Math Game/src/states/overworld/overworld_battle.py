@@ -2,9 +2,10 @@
 
 Every battle is the same turn-based battle with a math question each turn; the style only changes how a
 trainer battle looks. OVERWORLD: the trainer's lines come in the map's text box, then the battle is drawn
-right on the map (the trainer's Pokemon in front of it, yours beside it, small HP bars over them, a quick
-orb of the move's type's colour for each attack). The battle's buttons and math questions are the classic
-ones. A wild Pokemon met on a walked map is fought there in OVERWORLD style too (dungeon._battle_wild); a wild double
+right on the map (the trainer's Pokemon in front of it, yours beside it, each one's move played on the map).
+Its look (Jordan 11-29, his GIF): HP banners across the top corners, the battle's boxes floating see-through over
+the map, every button an arrow-ended card, the FIGHT menu's moves four in a row (OverworldView.banner, theme.FLOAT,
+MapMoveCard). If the battle needs more room, everyone is set there behind the battle's intro and back after; no walk. A wild Pokemon met on a walked map is fought there in OVERWORLD style too (dungeon._battle_wild); a wild double
 (dark grass, a partner) or a horde uses the classic screen.
 
 Also on the map (either style): MEGA, when the Pokemon following you can Mega Evolve (as in Legends: Z-A).
@@ -80,112 +81,27 @@ class OverworldBattles:
         def start():
             battle.overworld = OverworldView(self, mover)
             self.game.change_state(battle)
-        self.say(lines or [f"{name} wants to battle!"], then=lambda: self.ow_walk_to_battle(mover, True, start))
+        self.say(lines or [f"{name} wants to battle!"], then=start)
 
-    # ---------------------------------------------------------------- walking over to where the battle stands (Jordan 11-24)
-    def ow_walk_to_battle(self, mover, trainer, then):
-        """When the battle stands somewhere else (OverworldView._plan: side by side on open ground nearby), you and the
-        foe walk there first, then(): the battle. Where you met is remembered: dungeon._back_from_battle walks you back."""
-        plan = OverworldView._plan(self, mover, trainer)
-        if not plan:
-            return then()
-        anchor, d, line = plan
-        me = line[-1]
-        if anchor == (mover.x, mover.y) and me == tuple(self.run.player):
-            return then()
-        self._ow_home = {"player": tuple(self.run.player), "facing": tuple(getattr(self, "facing", (0, 1))),
-                         "mover": mover, "at": (mover.x, mover.y), "mover_facing": tuple(mover.facing or (0, 1))}
-        self._ow_walk_start([(mover, anchor), ("me", me)], then, face=(mover, d))
-
-    def _ow_walk_start(self, goals, then, face=None):
-        """Walk everyone in goals [(mover or "me", tile)] there along the ground (anyone with no way, put there), then
-        face: (mover, its way) - you face it back - and then()."""
-        from src.dungeon import npc
-        f = self.run.floor
-        walkers = {id(w) for w, _ in goals if w != "me"}
-
-        def ok(t, who):
-            if not f.walkable(*t):
-                return False
-            m = f.mover_at(*t)
-            return m is None or id(m) in walkers or m is who
-
-        walk = {"movers": [], "me": [], "then": then, "face": face, "t": 0}
-        for who, goal in goals:
-            start = tuple(self.run.player) if who == "me" else (who.x, who.y)
-            mo = npc.Motion(start)
-            if goal != start and not mo.walk(goal, lambda t, who=who: ok(t, who) and t != tuple(self.run.player) or t == goal, beside=False):
-                mo.path = []
-            path = mo.path if mo.path and mo.path[-1] == goal else []
-            if who == "me":
-                walk["me"] = path or ([] if goal == start else None)
-                walk["me_goal"] = goal
-            else:
-                had = getattr(who, "motion", None)
-                if had is not None:
-                    mo.facing = had.facing
-                walk["movers"].append((who, mo, had, goal))
-                mo.path = list(path)
-                if not path and goal != start:   # (no way there: put there)
-                    who.x, who.y = goal
-                    mo.pos = mo.frm = goal
-                who.motion = mo
-        if walk["me"] is None:   # (no way for you: put there)
-            self.run.player = self.anim_from = walk["me_goal"]
-            walk["me"] = []
-        self._ow_walk = walk
-        self.walk_goal = None
-        self.mode = "OWWALK"
-
-    def _ow_walk_tick(self):
-        """One frame of the walk over (or back): you step along your way, the foe along its own; then the battle."""
-        w = getattr(self, "_ow_walk", None)
-        if not w:
-            self.mode = "MAP"
-            return
-        w["t"] += 1
-        if self.anim == 0 and w["me"]:
-            nxt = w["me"].pop(0)
-            px, py = self.run.player
-            self.facing = (max(-1, min(1, nxt[0] - px)), max(-1, min(1, nxt[1] - py)))
-            self.partner_from, self.partner = self.partner, (px, py)
-            self.anim_from, self.run.player = (px, py), nxt
-            from src.states.overworld.dungeon import STEP_FRAMES
-            self.anim = STEP_FRAMES
-        busy = bool(w["me"]) or self.anim > 0
-        for who, mo, had, goal in w["movers"]:
-            mo.tick(lambda t: True)
-            who.x, who.y = mo.pos
-            who.facing = mo.facing
-            busy = busy or not mo.idle()
-        if busy and w["t"] < 25 * 12:
-            return
-        for who, mo, had, goal in w["movers"]:   # (there: the trainer keeps its own steps, a wild one none)
-            who.x, who.y = goal
-            if had is not None:
-                had.pos = had.frm = goal
-                had.path, had.t = [], 1.0
-                had.facing = mo.facing
-            who.motion = had
-            if had is None and hasattr(who, "motion"):
-                del who.motion
-        if w.get("end_face"):   # (back on its spot: the way it looks now)
-            m, d = w["end_face"]
-            m.facing = d
-            if getattr(m, "motion", None) is not None:
-                m.motion.facing = d
-        face = w.get("face")
-        if face:
-            m, d = face
-            m.facing = d
-            if getattr(m, "motion", None) is not None:
-                m.motion.facing = d
-            self.facing = (-d[0], -d[1])
+    # ---------------------------------------------------------------- where the battle stands (Jordan 11-24; no walk there, 11-29)
+    # When the battle needs more room than where you met (OverworldView._plan), you and the foe are set there as it starts,
+    # behind the battle's intro (src/vfx/transitions.py), and set back where you met after it (dungeon._back_from_battle).
+    def _ow_put_back(self, home):
+        """Back where you met: you, and the foe if it's still here (a trainer you lost to looks away, as before)."""
+        self.run.player = self.anim_from = home["player"]
+        self.anim = 0
+        self.facing = home["facing"]
+        m = home["mover"]
+        if m in self.run.floor.movers:
+            m.x, m.y = home["at"]
+            hf = home["mover_facing"]
+            m.facing = (-hf[0], -hf[1])   # (still here: a trainer you lost to, looking away so you can pass)
+            mo = getattr(m, "motion", None)
+            if mo is not None:
+                mo.pos = mo.frm = home["at"]
+                mo.path, mo.t = [], 1.0
+                mo.facing = m.facing
         self.partner = self.partner_from = tuple(self.run.player)
-        self._ow_walk = None
-        self.mode = "MAP"
-        if w["then"]:
-            w["then"]()
 
     # ---------------------------------------------------------------- where everyone stands
     def _tile_rect(self, x, y):
@@ -463,8 +379,8 @@ class OverworldView:
             return line if all(free(t) for t in line) else None
 
         tx, ty = mover.x, mover.y
-        side = 1 if px >= tx else -1
-        horiz = [(side, 0), (-side, 0)]
+        # (yours always on the left, the foe on the right - under their HP banners, Jordan 11-29: the line runs left
+        # from the foe; only where no room near has that, the other way round)
         vert = [(0, 1 if py >= ty else -1), (0, -1 if py >= ty else 1)]
         seen, todo, spots = {(px, py): 0}, [(px, py)], []
         while todo and not fixed:   # (side by side, on open ground near you: the nearest)
@@ -476,9 +392,9 @@ class OverworldView:
                     todo.append(t)
                     spots.append(t)
         spots.sort(key=lambda t: (seen[t], abs(t[1] - ty)))
-        for gap in (2, 1, 0):   # (side by side with two tiles between, where you met, else nearby; then closer)
-            for anchor in [(tx, ty)] + spots:
-                for d in horiz:
+        for d in ((-1, 0), (1, 0)):   # (yours on the left first, anywhere near; then the other way round)
+            for gap in (2, 1, 0):   # (side by side with two tiles between, where you met, else nearby; then closer)
+                for anchor in [(tx, ty)] + spots:
                     line = fits(anchor, d, gap)
                     if line:
                         return anchor, d, line
@@ -545,6 +461,85 @@ class OverworldView:
         if abs(dx) >= abs(dy) and dx:
             return (1 if dx > 0 else -1, 0)
         return (0, 1 if dy >= 0 else -1)
+
+    # ---------------------------------------------------------------- the battle's look on the map (Jordan 11-29, his GIF)
+    # Each Pokemon's name and HP on a banner across a top corner (yours at the left, the foe's at the right; in a double
+    # battle the second under the first), the battle's boxes floating see-through over the map (theme.FLOAT), and the
+    # FIGHT menu's moves as four arrow-ended cards in a row (MapMoveCard).
+    BANNER_W, BANNER_GAP = 470, 66
+
+    def draw_ui(self, screen):
+        """The battle's buttons, text and questions, in the map battle's floating boxes."""
+        theme.FLOAT = True
+        try:
+            self.play.game.ui_manager.draw(screen)
+        finally:
+            theme.FLOAT = False
+
+    @staticmethod
+    def _ball(screen, cx, cy, r):
+        pygame.draw.circle(screen, (16, 16, 22), (cx, cy), r + 2)
+        pygame.draw.circle(screen, (240, 240, 244), (cx, cy), r)
+        pygame.draw.rect(screen, (226, 52, 52), (cx - r, cy - r, 2 * r + 1, r), border_top_left_radius=r, border_top_right_radius=r)
+        pygame.draw.line(screen, (16, 16, 22), (cx - r, cy), (cx + r, cy), 3)
+        pygame.draw.circle(screen, (16, 16, 22), (cx, cy), max(3, r // 2))
+        pygame.draw.circle(screen, (250, 250, 250), (cx, cy), max(2, r // 2 - 2))
+
+    def banner(self, screen, mon, hp, top, mine, row=0):
+        """One Pokemon's banner: a Poke Ball, its name and level (and status), and a long HP bar ending in an arrow
+        toward the middle. Yours at the top left, the foe's at the top right."""
+        fonts = self.play.game.assets.fonts
+        W = self.play.game.width
+        w, y = self.BANNER_W, 14 + row * self.BANNER_GAP
+        x0 = 0 if mine else W - w
+        out = 1 if mine else -1   # (the way the arrow points: toward the middle)
+        name_font = fonts["label"]
+        bx = x0 + 26 if mine else x0 + w - 26
+        name = mon.display_name
+        tag = f"Lv{mon.level}"
+        nx = bx + 20 if mine else bx - 20
+        nw = name_font.size(name)[0]
+        st = getattr(mon, "status", None)
+        reach = 20 + nw + 10 + fonts["caption"].size(tag)[0] + (fonts["caption"].size("BRN")[0] + 28 if st else 0) + 40
+        edge0 = x0 if mine else x0 + w   # (a dark strip behind the name, so it reads over any ground)
+        far = bx + out * reach
+        theme.alpha_poly(screen, (14, 16, 24), [(edge0, y - 2), (far, y - 2), (far - out * 14, y + 28), (edge0, y + 28)], 170)
+        self._ball(screen, bx, y + 13, 11)
+        if mine:
+            theme.shadow_text(screen, name, name_font, nx, y + 2)
+            lx = nx + nw + 10
+        else:
+            theme.shadow_text(screen, name, name_font, nx, y + 2, align="right")
+            lx = nx - nw - 10 - fonts["caption"].size(tag)[0]
+        theme.shadow_text(screen, tag, fonts["caption"], lx, y + 7, color=(200, 226, 255))
+        if st:
+            sw = fonts["caption"].size("BRN")[0] + 20
+            theme.status_tag(screen, st, fonts["caption"], lx + fonts["caption"].size(tag)[0] + 8 if mine else lx - sw - 8, y + 4)
+        # the bar: a dark strip from the screen's edge, an arrow at its inner end
+        by, bh = y + 31, 18
+        edge, tip = (x0, x0 + w) if mine else (x0 + w, x0)
+        pts = [(edge, by), (tip - out * 12, by), (tip, by + bh // 2), (tip - out * 12, by + bh), (edge, by + bh)]
+        theme.alpha_poly(screen, (0, 0, 0), [(px, py + 3) for px, py in pts], 110)
+        pygame.draw.polygon(screen, (26, 28, 38), pts)
+        pygame.draw.polygon(screen, (236, 238, 246), pts, 2)
+        k = max(0.0, min(1.0, hp / max(1, top)))
+        col = theme.HP_GREEN if k > 0.5 else theme.HP_YELLOW if k > 0.2 else theme.HP_RED
+        lab = fonts["caption"].render("HP", False, (120, 230, 120))
+        track_l, track_r = (edge + 12 + lab.get_width() + 8, tip - 24) if mine else (tip + 24, edge - 12 - lab.get_width() - 8)
+        screen.blit(lab, (edge + 10 if mine else edge - 10 - lab.get_width(), by + (bh - lab.get_height()) // 2))
+        track = pygame.Rect(track_l, by + 4, track_r - track_l, bh - 8)
+        pygame.draw.rect(screen, (60, 62, 72), track)
+        fill = int(track.w * k)
+        if fill > 0:
+            fr = pygame.Rect(track.x if mine else track.right - fill, track.y, fill, track.h)
+            pygame.draw.rect(screen, col, fr)
+            pygame.draw.rect(screen, theme.mix(col, (255, 255, 255), 0.4), (fr.x, fr.y, fr.w, 2))
+        if mine:   # (your Pokemon's HP in numbers, under its bar, on a dark tab)
+            txt = f"{int(max(0, hp))}/{int(top)}"
+            tw = fonts["caption"].size(txt)[0]
+            tab = pygame.Rect(tip - 26 - tw - 10, by + bh, tw + 20, fonts["caption"].get_height() + 6)
+            theme.alpha_poly(screen, (14, 16, 24), [tab.topleft, tab.topright, (tab.right - 8, tab.bottom), (tab.x + 8, tab.bottom)], 170)
+            theme.shadow_text(screen, txt, fonts["caption"], tip - 26, by + bh + 3, align="right")
 
     def _hp_bar(self, screen, name, hp, top, level, rect, mine):
         fonts = self.play.game.assets.fonts
@@ -660,13 +655,13 @@ class OverworldView:
             if img is not None:
                 at, img = self._moved(fr, foe, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
-            self._hp_bar(screen, foe.display_name.upper(), battle.opponent_hp, battle.opp_max_hp, foe.level, fr, False)
+            self.banner(screen, foe, battle.opponent_hp, battle.opp_max_hp, False)
         if me is not None and battle.phase != "PLAYER_SUMMON" and not (fainting == "player" or me.current_hp <= 0 and battle.player_hp <= 0):
             img = play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot))
             if img is not None:
                 at, img = self._moved(mr, me, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
-            self._hp_bar(screen, me.display_name.upper(), battle.player_hp, battle.player_max_hp, me.level, mr, True)
+            self.banner(screen, me, battle.player_hp, battle.player_max_hp, True)
         if self.atk is not None:   # (the move: its beam, its type's sprites)
             self.atk.draw(screen)
         for s in self.shots:  # an attack: an orb of the attacker's type's colour, flying across
@@ -731,17 +726,6 @@ class OverworldView:
             if img is not None:
                 at, img = self._moved(r, mon, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
-            if mon.current_hp > 0:   # (a small bar on the map; the names and HP in the battle's own boxes, below)
-                bar = pygame.Rect(0, 0, TILE - 4, 8)
-                bar.midbottom = (r.centerx, r.top - 12)
-                if mine:
-                    bar.midtop = (r.centerx, r.bottom + 10)
-                k = max(0, mon.current_hp) / max(1, mon.get_max_hp())
-                col = (90, 220, 110) if k > 0.5 else (240, 200, 60) if k > 0.2 else (230, 70, 60)
-                pygame.draw.rect(screen, (20, 20, 30), bar.inflate(4, 4), border_radius=4)
-                pygame.draw.rect(screen, col, (bar.x, bar.y, int(bar.w * k), bar.h), border_radius=3)
-                if mine:
-                    pygame.draw.rect(screen, (120, 200, 255), bar.inflate(4, 4), 2, border_radius=4)
         if self.atk is not None:   # (the move: its beam, its type's sprites)
             self.atk.draw(screen)
         for s in self.shots:
@@ -767,5 +751,75 @@ class OverworldView:
                               shadow=(20, 20, 30), align="center")
             f[3] -= 1
         self.fx = [f for f in self.fx if f[3] > 0]
-        battle.draw_side(screen, "opponent", sprites=False)   # (the same four boxes as the CLASSIC style: never overlapping)
-        battle.draw_side(screen, "player", sprites=False)
+        for mine, slots in ((False, battle.o_slots), (True, battle.p_slots)):   # (each side's two banners, one under the other)
+            for k, mon in enumerate(slots):
+                if mon is not None and battle._shown(mon):
+                    self.banner(screen, mon, mon.current_hp, mon.get_max_hp(), mine, row=k)
+
+
+# ---------------------------------------------------------------- the FIGHT menu on the map (Jordan 11-29, his GIF)
+from src.ui.widgets import MoveButton as _MoveButton   # noqa: E402
+from src.ui.widgets import Button as _Button   # noqa: E402
+
+
+def move_rects(box, n=4):
+    """The four move cards in a row across the floating box, and the BACK chip under them at the right."""
+    pad, gap = 34, 14
+    w = (box.w - 2 * pad - gap * (n - 1)) // n
+    h = 84
+    y = box.y + 24
+    cards = [pygame.Rect(box.x + pad + i * (w + gap), y, w, h) for i in range(n)]
+    back = pygame.Rect(box.right - pad - 120, y + h + 12, 120, 34)
+    return cards, back
+
+
+class MapMoveCard(_MoveButton):
+    """A move on the map's FIGHT menu: a dark card with arrow ends outlined in its type's colour, the name on top and
+    its type tag and PP under it; the one you're on gets white corner marks and a glow of its colour (theme.float_card).
+    How well it works on the foe: the classic badge at its top. Same clicks and keys as the classic move buttons."""
+
+    def draw(self, surface):
+        if not self.visible:
+            return
+        r = self.rect
+        col = tuple(self.type_color)[:3]
+        theme.float_card(surface, r, col, self.is_on())
+        tip = min(18, r.h // 3)
+        if self.stab:   # (same type as the user: a gold line along the top)
+            pygame.draw.line(surface, (240, 196, 60), (r.x + tip + 6, r.y + 6), (r.right - tip - 6, r.y + 6), 2)
+        name_font = self.small_font
+        tiny = theme.FONTS.get("caption") or name_font
+        theme.shadow_text(surface, self.text.upper(), name_font, r.centerx, r.y + 26, align="center")
+        th = tiny.get_height() + 6
+        row_y = r.bottom - th - 12
+        tag_w = tiny.size(self.type_name.upper())[0] + 26
+        pp_txt = f"{self.pp[0]}/{self.pp[1]}" if self.pp else ""
+        pp_w = (tiny.size("PP")[0] + 6 + tiny.size(pp_txt)[0]) if self.pp else 0
+        x = r.centerx - (tag_w + (12 + pp_w if pp_w else 0)) // 2
+        theme.type_tag(surface, self.type_name.upper(), col, tiny, x, row_y, h=th)
+        if self.pp:
+            have, most = self.pp
+            x += tag_w + 12
+            ty = row_y + (th - tiny.get_height()) // 2
+            lab = tiny.render("PP", False, theme.TEXT_DIM)
+            surface.blit(lab, (x, ty))
+            pcol = (255, 110, 100) if have <= 0 else (255, 214, 90) if have * 4 <= most else theme.TEXT
+            theme.shadow_text(surface, pp_txt, tiny, x + lab.get_width() + 6, ty, color=pcol)
+        if self.effect in self.EFFECT:
+            self._badge(surface, r.right - tip - 4, r.y + 4, 10)
+
+
+class MapBackChip(_Button):
+    """BACK on the map's FIGHT menu: a small blue arrow-ended chip, at the box's lower right."""
+
+    def __init__(self, rect, font, callback):
+        super().__init__(rect, "BACK", font, callback, bg_color=(40, 120, 232), autosize=False)
+
+    def draw(self, surface):
+        if not self.visible:
+            return
+        r = self.rect
+        kb = getattr(_MoveButton, "keyboard", None)
+        on = r.collidepoint(pygame.mouse.get_pos()) or bool(kb and kb.active and kb.focus and kb.focus[0] == id(self))
+        theme.float_card(surface, r, (80, 160, 255), on)
+        theme.shadow_text(surface, "BACK", self.font, r.centerx, r.centery, align="center")

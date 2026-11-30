@@ -2,6 +2,28 @@
   "UNOVA_OLD_ROD_POOL_PERCENTAGES": {"550": 40, "118": 30, "129": 30},
   "UNOVA_GOOD_ROD_POOL_PERCENTAGES": {"550": 35, "118": 25, "592": 25, "339": 15},
   "UNOVA_SUPER_ROD_POOL_PERCENTAGES": {"550": 25, "592": 25, "594": 15, "119": 15, "223": 10, "90": 10},
+  "P2_LABORATORY_SUPER_ROD_PERCENTAGES": {
+    "456": 65,
+    "116": 35
+  },
+  "P2_LABORATORY_SURF_PERCENTAGES": {
+    "592": 100
+  },
+  "UNOVA_ROUTE_18_SUPER_ROD_PERCENTAGES": {
+    "456": 65,
+    "116": 30,
+    "222": 5
+  },
+  "UNOVA_ROUTE_18_SURF_PERCENTAGES": {
+    "592": 100
+  },
+  "UNOVA_ROUTE_17_SUPER_ROD_PERCENTAGES": {
+    "456": 70,
+    "116": 30
+  },
+  "UNOVA_ROUTE_17_SURF_PERCENTAGES": {
+    "592": 100
+  },
   "PAST_GIANT_CHASM_FOREST_PERCENTAGES": {
     "35": 30,
     "221": 25,
@@ -61243,23 +61265,313 @@
       "min_rounds": 2,
       "trainer_pool": [
         {
-          "name": "Swimmer Paxton",
-          "class": "SWIMMER",
+          "name": "Fisherman Bucky",
+          "class": "FISHERMAN",
+          "sprite": "b2_fisherman.png",
+          "team": [
+            98,
+            211,
+            99
+          ],
+          "levels": [
+            64,
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 414
+        },
+        {
+          "name": "Fisherman Lydon",
+          "class": "FISHERMAN",
+          "sprite": "b2_fisherman.png",
+          "team": [
+            349,
+            456,
+            457
+          ],
+          "levels": [
+            64,
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 413
+        },
+        {
+          "name": "Swimmer F Ruth",
+          "class": "SWIMMER_F",
+          "sprite": "swimmer_f.png",
+          "team": [
+            366,
+            90
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 417
+        },
+        {
+          "name": "Swimmer M Wright",
+          "class": "SWIMMER_M",
           "sprite": "swimmer_m.png",
-          "team": [580, 550],
-          "rewards": { "balls": 2 }
+          "team": [
+            318,
+            319
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 415
+        },
+        {
+          "name": "Swimmer M Jeffery",
+          "class": "SWIMMER_M",
+          "sprite": "swimmer_m.png",
+          "team": [
+            72,
+            367
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 416
+        },
+        {
+          "name": "Swimmer F Dara",
+          "class": "SWIMMER_F",
+          "sprite": "swimmer_f.png",
+          "team": [
+            170,
+            368
+          ],
+          "levels": [
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "b2_id": 418
         }
       ],
       "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE" },
-        { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN" },
-        { "text": "P2 LABORATORY", "target_area": "P2_LABORATORY", "condition": "beat_unova_champion", "action": "EXIT", "color": "GOLD" },
-        { "text": "Route 18", "action": "EXIT", "target_area": "UNOVA_ROUTE_18", "condition": "can_exit", "color": "RED" },
-        { "text": "ROUTE 1", "action": "EXIT", "target_area": "UNOVA_ROUTE_1", "condition": "can_exit", "color": "RED" }
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "FISH",
+          "action": "FISH",
+          "condition": "can_fish",
+          "color": "ORANGE"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "P2 LABORATORY",
+          "target_area": "P2_LABORATORY",
+          "condition": "beat_unova_champion",
+          "action": "EXIT",
+          "color": "GOLD"
+        },
+        {
+          "text": "Route 18",
+          "action": "EXIT",
+          "target_area": "UNOVA_ROUTE_18",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
+          "text": "ROUTE 1",
+          "action": "EXIT",
+          "target_area": "UNOVA_ROUTE_1",
+          "condition": "can_exit",
+          "color": "RED"
+        }
       ],
-      "next_area": "UNOVA_ROUTE_18"
+      "next_area": "UNOVA_ROUTE_18",
+      "wild_tables": {
+        "ALL": {
+          "surf": [
+            [
+              592,
+              0,
+              60,
+              45,
+              60
+            ],
+            [
+              592,
+              0,
+              30,
+              45,
+              60
+            ],
+            [
+              592,
+              0,
+              5,
+              50,
+              60
+            ],
+            [
+              592,
+              0,
+              4,
+              50,
+              60
+            ],
+            [
+              592,
+              0,
+              1,
+              50,
+              60
+            ]
+          ],
+          "ripple": [
+            [
+              594,
+              0,
+              60,
+              45,
+              60
+            ],
+            [
+              594,
+              0,
+              30,
+              45,
+              60
+            ],
+            [
+              594,
+              0,
+              5,
+              50,
+              60
+            ],
+            [
+              593,
+              0,
+              4,
+              50,
+              60
+            ],
+            [
+              593,
+              0,
+              1,
+              50,
+              60
+            ]
+          ],
+          "fish": [
+            [
+              456,
+              0,
+              60,
+              50,
+              60
+            ],
+            [
+              116,
+              0,
+              30,
+              50,
+              60
+            ],
+            [
+              456,
+              0,
+              5,
+              60,
+              70
+            ],
+            [
+              456,
+              0,
+              4,
+              60,
+              70
+            ],
+            [
+              456,
+              0,
+              1,
+              60,
+              70
+            ]
+          ],
+          "fish_ripple": [
+            [
+              116,
+              0,
+              60,
+              50,
+              60
+            ],
+            [
+              457,
+              0,
+              30,
+              50,
+              60
+            ],
+            [
+              117,
+              0,
+              5,
+              60,
+              70
+            ],
+            [
+              230,
+              0,
+              4,
+              60,
+              70
+            ],
+            [
+              230,
+              0,
+              1,
+              60,
+              70
+            ]
+          ]
+        }
+      },
+      "surf_pool_percentages": "UNOVA_ROUTE_17_SURF_PERCENTAGES"
     },
     "UNOVA_ROUTE_18": {
       "area_type": "wild_route",
@@ -61271,24 +61583,739 @@
       "min_rounds": 2,
       "trainer_pool": [
         {
-          "name": "Veteran Chloris",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "is_boss_battle": true,
-          "team": [631, 632],
-          "rewards": { "balls": 5 }
+          "name": "Veteran Gina",
+          "class": "VETERAN",
+          "sprite": "b2_veteran.png",
+          "team": [
+            230,
+            227,
+            232
+          ],
+          "levels": [
+            68,
+            68,
+            68
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 423,
+          "movesets": {
+            "230": [
+              "DRAGON-PULSE",
+              "HYDRO-PUMP",
+              "ICE-BEAM",
+              "AGILITY"
+            ],
+            "227": [
+              "NIGHT-SLASH",
+              "STEEL-WING",
+              "ROCK-SLIDE",
+              "SWORDS-DANCE"
+            ],
+            "232": [
+              "EARTHQUAKE",
+              "STONE-EDGE",
+              "POISON-JAB",
+              "SCARY-FACE"
+            ]
+          },
+          "battle_options": {
+            "double": true
+          }
+        },
+        {
+          "name": "Veteran Vincent",
+          "class": "VETERAN",
+          "sprite": "b2_veteran.png",
+          "team": [
+            248
+          ],
+          "levels": [
+            70
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 420,
+          "movesets": {
+            "248": [
+              "STONE-EDGE",
+              "FOCUS-BLAST",
+              "ICE-BEAM",
+              "FIRE-BLAST"
+            ]
+          }
+        },
+        {
+          "name": "Black Belt Zachary",
+          "class": "BLACK_BELT",
+          "sprite": "b2_black_belt.png",
+          "team": [
+            297,
+            538,
+            237
+          ],
+          "levels": [
+            65,
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 424
+        },
+        {
+          "name": "Hiker Stephen",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
+          "team": [
+            449,
+            558,
+            450
+          ],
+          "levels": [
+            64,
+            64,
+            64
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 419
+        },
+        {
+          "name": "Veteran Chester",
+          "class": "VETERAN",
+          "sprite": "b2_veteran.png",
+          "team": [
+            398,
+            369,
+            553
+          ],
+          "levels": [
+            68,
+            68,
+            68
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 421,
+          "movesets": {
+            "398": [
+              "CLOSE-COMBAT",
+              "BRAVE-BIRD",
+              "ENDEAVOR",
+              "WHIRLWIND"
+            ],
+            "369": [
+              "STONE-EDGE",
+              "WATERFALL",
+              "EARTHQUAKE",
+              "AMNESIA"
+            ],
+            "553": [
+              "EARTHQUAKE",
+              "OUTRAGE",
+              "STONE-EDGE",
+              "CRUNCH"
+            ]
+          },
+          "battle_options": {
+            "double": true
+          }
+        },
+        {
+          "name": "Battle Girl Wendy",
+          "class": "BATTLE_GIRL",
+          "sprite": "b2_battle_girl.png",
+          "team": [
+            62,
+            539,
+            308
+          ],
+          "levels": [
+            65,
+            65,
+            65
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "b2_id": 425
+        },
+        {
+          "name": "Veteran Maya",
+          "class": "VETERAN",
+          "sprite": "b2_veteran.png",
+          "team": [
+            373
+          ],
+          "levels": [
+            70
+          ],
+          "rewards": {
+            "balls": 2
+          },
+          "b2_id": 422,
+          "movesets": {
+            "373": [
+              "DRACO-METEOR",
+              "EARTHQUAKE",
+              "FIRE-BLAST",
+              "STONE-EDGE"
+            ]
+          }
         }
       ],
       "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "THE RANGER'S EGG", "action": "EVENT", "color": "GOLD", "event": {"lines": ["Pokemon Ranger: I found this Egg by the cliffs, but it needs a trainer who travels.", "Something warm and fiery is inside. Will you take care of it?"], "gift_pokemon": 636, "gift_level": 1, "flag": "got_unova_larvesta"}, "flag_condition": "not got_unova_larvesta"},
-        {"text": "Route 17", "action": "EXIT", "target_area": "UNOVA_ROUTE_17", "condition": "can_exit", "color": "RED"},
-        {"text": "P2 LABORATORY", "action": "EXIT", "target": "P2_LABORATORY", "condition": ["can_exit", "has_item:HM_SURF"], "color": "RED"}
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "FISH",
+          "action": "FISH",
+          "condition": "can_fish",
+          "color": "ORANGE"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "THE RANGER'S EGG",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "Pokemon Ranger: I found this Egg by the cliffs, but it needs a trainer who travels.",
+              "Something warm and fiery is inside. Will you take care of it?"
+            ],
+            "gift_pokemon": 636,
+            "gift_level": 1,
+            "flag": "got_unova_larvesta"
+          },
+          "flag_condition": "not got_unova_larvesta"
+        },
+        {
+          "text": "Route 17",
+          "action": "EXIT",
+          "target_area": "UNOVA_ROUTE_17",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
+          "text": "P2 LABORATORY",
+          "action": "EXIT",
+          "target": "P2_LABORATORY",
+          "condition": [
+            "can_exit",
+            "has_item:HM_SURF"
+          ],
+          "color": "RED"
+        }
       ],
-      "next_area": "UNOVA_ROUTE_17"
+      "next_area": "UNOVA_ROUTE_17",
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              560,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              558,
+              0,
+              20,
+              57,
+              57
+            ],
+            [
+              505,
+              0,
+              10,
+              56,
+              56
+            ],
+            [
+              357,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              539,
+              0,
+              5.0,
+              57,
+              57
+            ],
+            [
+              538,
+              0,
+              5.0,
+              57,
+              57
+            ],
+            [
+              455,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              560,
+              0,
+              5,
+              58,
+              58
+            ],
+            [
+              539,
+              0,
+              2.5,
+              59,
+              59
+            ],
+            [
+              538,
+              0,
+              2.5,
+              59,
+              59
+            ],
+            [
+              560,
+              0,
+              4,
+              58,
+              58
+            ],
+            [
+              539,
+              0,
+              2.0,
+              59,
+              59
+            ],
+            [
+              538,
+              0,
+              2.0,
+              59,
+              59
+            ],
+            [
+              560,
+              0,
+              1,
+              58,
+              58
+            ],
+            [
+              539,
+              0,
+              0.5,
+              59,
+              59
+            ],
+            [
+              538,
+              0,
+              0.5,
+              59,
+              59
+            ]
+          ],
+          "dark": [
+            [
+              560,
+              0,
+              20,
+              65,
+              65
+            ],
+            [
+              558,
+              0,
+              20,
+              65,
+              65
+            ],
+            [
+              505,
+              0,
+              10,
+              64,
+              64
+            ],
+            [
+              357,
+              0,
+              10,
+              66,
+              66
+            ],
+            [
+              539,
+              0,
+              5.0,
+              65,
+              65
+            ],
+            [
+              538,
+              0,
+              5.0,
+              65,
+              65
+            ],
+            [
+              455,
+              0,
+              10,
+              66,
+              66
+            ],
+            [
+              560,
+              0,
+              5,
+              66,
+              66
+            ],
+            [
+              539,
+              0,
+              2.5,
+              67,
+              67
+            ],
+            [
+              538,
+              0,
+              2.5,
+              67,
+              67
+            ],
+            [
+              560,
+              0,
+              4,
+              66,
+              66
+            ],
+            [
+              539,
+              0,
+              2.0,
+              67,
+              67
+            ],
+            [
+              538,
+              0,
+              2.0,
+              67,
+              67
+            ],
+            [
+              560,
+              0,
+              1,
+              66,
+              66
+            ],
+            [
+              539,
+              0,
+              0.5,
+              67,
+              67
+            ],
+            [
+              538,
+              0,
+              0.5,
+              67,
+              67
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              531,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              531,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              206,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              531,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              531,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              531,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              531,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              531,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              538,
+              0,
+              2.0,
+              59,
+              59
+            ],
+            [
+              539,
+              0,
+              2.0,
+              59,
+              59
+            ],
+            [
+              531,
+              0,
+              1,
+              59,
+              59
+            ],
+            [
+              538,
+              0,
+              0.5,
+              59,
+              59
+            ],
+            [
+              539,
+              0,
+              0.5,
+              59,
+              59
+            ]
+          ],
+          "surf": [
+            [
+              592,
+              0,
+              60,
+              45,
+              60
+            ],
+            [
+              592,
+              0,
+              30,
+              45,
+              60
+            ],
+            [
+              592,
+              0,
+              5,
+              50,
+              60
+            ],
+            [
+              592,
+              0,
+              4,
+              50,
+              60
+            ],
+            [
+              592,
+              0,
+              1,
+              50,
+              60
+            ]
+          ],
+          "ripple": [
+            [
+              594,
+              0,
+              60,
+              45,
+              60
+            ],
+            [
+              594,
+              0,
+              30,
+              45,
+              60
+            ],
+            [
+              594,
+              0,
+              5,
+              50,
+              60
+            ],
+            [
+              593,
+              0,
+              4,
+              50,
+              60
+            ],
+            [
+              593,
+              0,
+              1,
+              50,
+              60
+            ]
+          ],
+          "fish": [
+            [
+              456,
+              0,
+              60,
+              50,
+              60
+            ],
+            [
+              116,
+              0,
+              30,
+              50,
+              60
+            ],
+            [
+              456,
+              0,
+              5,
+              60,
+              70
+            ],
+            [
+              222,
+              0,
+              4,
+              60,
+              70
+            ],
+            [
+              222,
+              0,
+              1,
+              60,
+              70
+            ]
+          ],
+          "fish_ripple": [
+            [
+              116,
+              0,
+              60,
+              50,
+              60
+            ],
+            [
+              457,
+              0,
+              30,
+              50,
+              60
+            ],
+            [
+              117,
+              0,
+              5,
+              60,
+              70
+            ],
+            [
+              230,
+              0,
+              4,
+              60,
+              70
+            ],
+            [
+              230,
+              0,
+              1,
+              60,
+              70
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          56,
+          59
+        ]
+      },
+      "surf_pool_percentages": "UNOVA_ROUTE_18_SURF_PERCENTAGES"
     },
     "UNOVA_ROUTE_21": {
       "area_type": "wild_route",
@@ -63468,21 +64495,418 @@
       "route_name": "P2 Laboratory",
       "region": "UNOVA",
       "battle_type": "indoor",
-      "backgrounds": { "main": "p2_laboratory.png" },
+      "backgrounds": {
+        "main": "p2_laboratory.png"
+      },
       "min_rounds": 1,
       "trainer_pool": [],
       "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "THE SEALED CAPSULE", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
-        {"text": "Route 17", "action": "EXIT", "target_area": "UNOVA_ROUTE_17", "condition": "can_exit", "color": "RED"},
-        {"text": "READ THE LAB NOTES", "action": "EVENT", "color": "GOLD", "event": {"lines": ["The lab is empty. A note on the desk reads:", "\"Genesect capsules moved to Torom Island, Decolore. Drives to follow.\"", "The Decolore ferry leaves from Castelia City."]}},
-        {"text": "ROUTE 18", "action": "EXIT", "target": "UNOVA_ROUTE_18", "condition": ["can_exit", "has_item:HM_SURF"], "color": "RED"},
-        {"text": "PLASMA FRIGATE", "action": "EXIT", "target": "PLASMA_FRIGATE", "condition": ["can_exit", "beat_unova_champion"], "color": "RED"}
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "THE SEALED CAPSULE",
+          "action": "BOSS",
+          "condition": "boss_not_defeated",
+          "color": "GOLD"
+        },
+        {
+          "text": "Route 17",
+          "action": "EXIT",
+          "target_area": "UNOVA_ROUTE_17",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
+          "text": "READ THE LAB NOTES",
+          "action": "EVENT",
+          "color": "GOLD",
+          "event": {
+            "lines": [
+              "The lab is empty. A note on the desk reads:",
+              "\"Genesect capsules moved to Torom Island, Decolore. Drives to follow.\"",
+              "The Decolore ferry leaves from Castelia City."
+            ]
+          }
+        },
+        {
+          "text": "ROUTE 18",
+          "action": "EXIT",
+          "target": "UNOVA_ROUTE_18",
+          "condition": [
+            "can_exit",
+            "has_item:HM_SURF"
+          ],
+          "color": "RED"
+        },
+        {
+          "text": "PLASMA FRIGATE",
+          "action": "EXIT",
+          "target": "PLASMA_FRIGATE",
+          "condition": [
+            "can_exit",
+            "beat_unova_champion"
+          ],
+          "color": "RED"
+        }
       ],
       "next_area": "UNOVA_ROUTE_17",
       "wild_pool_percentages": "UNOVA_P2_LAB_PERCENTAGES",
-        "area_boss": {"id": 649, "name": "Genesect", "victory_flag": "P2_LABORATORY_boss_defeated", "lines": ["Deep in the lab, a capsule cracks open. An ancient Pokemon, rebuilt by Team Plasma, steps out...", "Genesect fires up its cannon!"], "rewards": {"BURN_DRIVE": 1, "DOUSE_DRIVE": 1, "CHILL_DRIVE": 1, "SHOCK_DRIVE": 1}}
+      "area_boss": {
+        "id": 649,
+        "name": "Genesect",
+        "victory_flag": "P2_LABORATORY_boss_defeated",
+        "lines": [
+          "Deep in the lab, a capsule cracks open. An ancient Pokemon, rebuilt by Team Plasma, steps out...",
+          "Genesect fires up its cannon!"
+        ],
+        "rewards": {
+          "BURN_DRIVE": 1,
+          "DOUSE_DRIVE": 1,
+          "CHILL_DRIVE": 1,
+          "SHOCK_DRIVE": 1
+        }
+      },
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              505,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              507,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              110,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              82,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              600,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              560,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              82,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              600,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              560,
+              0,
+              4,
+              58,
+              58
+            ],
+            [
+              110,
+              0,
+              4,
+              58,
+              58
+            ],
+            [
+              560,
+              0,
+              1,
+              58,
+              58
+            ],
+            [
+              110,
+              0,
+              1,
+              58,
+              58
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              531,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              531,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              531,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              531,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              531,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              531,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              462,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              601,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              508,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              601,
+              0,
+              1,
+              59,
+              59
+            ],
+            [
+              508,
+              0,
+              1,
+              59,
+              59
+            ]
+          ],
+          "surf": [
+            [
+              592,
+              0,
+              60,
+              45,
+              60
+            ],
+            [
+              592,
+              0,
+              30,
+              45,
+              60
+            ],
+            [
+              592,
+              0,
+              5,
+              50,
+              60
+            ],
+            [
+              592,
+              0,
+              4,
+              50,
+              60
+            ],
+            [
+              592,
+              0,
+              1,
+              50,
+              60
+            ]
+          ],
+          "ripple": [
+            [
+              594,
+              0,
+              60,
+              45,
+              60
+            ],
+            [
+              594,
+              0,
+              30,
+              45,
+              60
+            ],
+            [
+              594,
+              0,
+              5,
+              50,
+              60
+            ],
+            [
+              593,
+              0,
+              4,
+              50,
+              60
+            ],
+            [
+              593,
+              0,
+              1,
+              50,
+              60
+            ]
+          ],
+          "fish": [
+            [
+              456,
+              0,
+              60,
+              35,
+              55
+            ],
+            [
+              116,
+              0,
+              30,
+              35,
+              55
+            ],
+            [
+              116,
+              0,
+              5,
+              35,
+              55
+            ],
+            [
+              456,
+              0,
+              4,
+              35,
+              55
+            ],
+            [
+              456,
+              0,
+              1,
+              35,
+              55
+            ]
+          ],
+          "fish_ripple": [
+            [
+              117,
+              0,
+              60,
+              35,
+              60
+            ],
+            [
+              211,
+              0,
+              30,
+              35,
+              60
+            ],
+            [
+              457,
+              0,
+              5,
+              35,
+              70
+            ],
+            [
+              230,
+              0,
+              4,
+              45,
+              70
+            ],
+            [
+              230,
+              0,
+              1,
+              45,
+              70
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          56,
+          59
+        ]
+      },
+      "surf_pool_percentages": "P2_LABORATORY_SURF_PERCENTAGES"
     },
         "SKYARROW_BRIDGE": {
           "area_type": "dungeon",
@@ -63989,7 +65413,15 @@
     "577": 15
   },
   "UNOVA_ROUTE_17_PERCENTAGES": { "550": 30, "580": 25, "592": 25, "594": 20 },
-  "UNOVA_ROUTE_18_PERCENTAGES": {"559": 40, "557": 30, "505": 20, "539": 5, "538": 5, "558": 5, "531": 5, "594": 2},
+  "UNOVA_ROUTE_18_PERCENTAGES": {
+    "560": 30,
+    "558": 20,
+    "505": 10,
+    "357": 10,
+    "539": 10,
+    "538": 10,
+    "455": 10
+  },
   "UNOVA_ROUTE_21_PERCENTAGES": { "580": 30, "592": 25, "594": 25, "550": 20 },
   "UNOVA_ROUTE_22_PERCENTAGES": {
     "619": 25,
@@ -64145,7 +65577,14 @@
   },
   "UNOVA_CELESTIAL_TOWER_PERCENTAGES": {"607": 76, "605": 24},
   "UNOVA_LIBERTY_GARDEN_PERCENTAGES": { "504": 40, "509": 30, "572": 30 },
-  "UNOVA_P2_LAB_PERCENTAGES": {"505": 36, "507": 36, "599": 14, "559": 14, "531": 5, "508": 2},
+  "UNOVA_P2_LAB_PERCENTAGES": {
+    "505": 20,
+    "507": 20,
+    "110": 15,
+    "82": 15,
+    "600": 15,
+    "560": 15
+  },
   "DRIFTVEIL_DRAWBRIDGE_PERCENTAGES": {"580": 100},
   "UNDERGROUND_RUINS_PERCENTAGES": {"525": 35, "632": 20, "305": 15, "299": 15, "527": 10, "95": 5, "530": 5, "208": 3}
 }

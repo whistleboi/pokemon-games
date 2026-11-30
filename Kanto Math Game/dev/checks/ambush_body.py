@@ -105,7 +105,7 @@ p.walk_goal = None
 p.step(s1[0] - nb[0], s1[1] - nb[1])
 frames(p, 40)
 st2 = g.current_state
-met = getattr(st2, "encounter", None) is not None or type(st2).__name__ in ("WildBattleState",) or getattr(st2, "mode", "") in ("CHOICE", "MATH", "OWWALK", "OWBATTLE")
+met = getattr(st2, "encounter", None) is not None or type(st2).__name__ in ("WildBattleState",) or getattr(st2, "mode", "") in ("CHOICE", "MATH", "OWBATTLE")
 check(met, f"stepping in: a wild Pokemon jumps out and you meet it (mode {getattr(st2, 'mode', type(st2).__name__)})")
 _pg.image.save(g.screen, _os.path.join(SHOTS, "kanto_met.png"))
 
