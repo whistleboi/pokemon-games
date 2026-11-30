@@ -14,6 +14,8 @@ A Pygame Pokémon game where battles are won by answering math problems. Nine re
   `dev/checks/suites.txt` (name, owner lane, tags): add one for a new suite (`run.sh lint` checks).
 - Everything: `bash dev/checks/run_all.sh` (every listed suite, the walks and `smoke` side by side, about 20 minutes; only when asked).
   `run.sh smoke` (or `smoke:HOENN`) is the every-region start check on its own.
+- After a patch to a built batch: `run.sh patch:<region>:<AREA>[,<AREA>]` plays the region's playthrough from the last
+  shared save before those areas to just past them, then run the batch's own suite (BRANCH_RULES: Saves for patches).
 - Headless checks use `SDL_VIDEODRIVER=dummy` and `SDL_AUDIODRIVER=dummy`.
 
 ## Layout
