@@ -8538,6 +8538,24 @@ def _sage(name, code, lines, ask, answer, tm, flag):
                       "gift_item": {tm: 1}, "flag": flag}}
 
 
+def _add_person(m, x, y, opt):
+    """Someone stood on a built map: an "N" at (x, y), their option slotted into the people list in reading order."""
+    k = sum(r.count("N") for r in m["art"][:y]) + m["art"][y][:x].count("N")
+    m["art"][y] = m["art"][y][:x] + "N" + m["art"][y][x + 1:]
+    m["people"].insert(k, opt)
+
+
+THUNDURUS_ROUTES = [("PAST_UNOVA_ROUTE_6", 32, 23), ("PAST_UNOVA_ROUTE_7", 23, 32), ("PAST_UNOVA_ROUTE_12", 32, 16),
+                    ("PAST_UNOVA_ROUTE_14", 56, 35), ("PAST_UNOVA_ROUTE_16", 29, 13)]   # (open ground in reach of each route's ways in)
+
+
+def _thundurus(i):
+    return {"text": "Thundurus", "action": "BOSS", "color": "RED", "_look": "mon:642",
+            "condition": ["w1_thundurus_free", "not:w1_thundurus", "daily_pick:thundurus:%d:1:%d" % (len(THUNDURUS_ROUTES), i)],
+            "boss": {"id": 642, "name": "Thundurus", "level": 40, "victory_flag": "w1_thundurus", "is_shiny": True,
+                     "lines": ["Thunder cracks overhead - Thundurus swoops down!"]}}
+
+
 def _past(build):
     """build() with Pokemon White's layout and doors in place of Black 2's (the helpers read the module's GEO / OUTSIDE)."""
     global GEO, OUTSIDE, _OBJ_TAG
@@ -9121,7 +9139,11 @@ def _past_mid():
                          10: "Pokemon Ranger Forrest", 11: "Pokemon Ranger Irene", 12: "Pokemon Ranger Audra",
                          13: "School Kid Sammy", 14: "School Kid Millie", 15: "Youngster Nicholas"},
                hidden={"88,55": "RARE_CANDY", "14,56": "TINY_MUSHROOM", "35,80": "TINY_MUSHROOM"},
-               rooms={"field": room(156, {}, {}, (107, 27))}, inside={"107,27": "field", "108,27": "field"},
+               rooms={"field": room(156, {0: {"text": "Virizion", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c117.png",
+                                           "condition": ["past_hall_of_fame", "not:w1_virizion"],   # (part 33: shiny, Lv 42)
+                                           "boss": {"id": 640, "name": "Virizion", "level": 42, "victory_flag": "w1_virizion",
+                                                    "is_shiny": True, "lines": ["A graceful Pokemon stands in the clearing..."]}}},
+                                          {}, (107, 27))}, inside={"107,27": "field", "108,27": "field"},
                title="Pinwheel Forest (two years ago)")
     _doors(pw, pw["inside"])
     pw["split"] = True
@@ -11733,6 +11755,9 @@ def _chasm_land(z, x, y):
     return [x, y - 1]
 
 
+OUTSIDE_W1.update({234: 232})
+
+
 def _past_chasm():
     out = {}
     foot = [x for x in range(14, 18)]
@@ -11763,10 +11788,18 @@ def _past_chasm():
         6: _pball("Poke Ball in the south-west", "MAX_ELIXIR", "gc_max_elixir", "a Max Elixir"),
         7: _pball("Poke Ball in the south-east", "MAX_REVIVE", "gc_max_revive", "a Max Revive")},
         {}, exits={"v": ("PAST_GIANT_CHASM_CAVE", [(26, 79)])},
-        title="Giant Chasm (two years ago)")
-    _put_char(forest, 62, 21, "c")   # (Kyurem's cave 234: today's)
+        rooms={"kyurem": room(234, {0: {"text": "Kyurem", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c121.png",
+                                        "condition": ["not:w1_kyurem"],
+                                        "boss": {"id": 646, "name": "Kyurem", "level": 75, "victory_flag": "w1_kyurem",
+                                                 "is_shiny": True, "lines": ["The cave grows bitterly cold... Kyurem!"]}}},
+                              {}, (62, 21))},
+        inside={"62,21": "kyurem"}, title="Giant Chasm (two years ago)")
+    # (part 33: Kyurem's cave 234 opens - Jordan 11-29, every legend two years ago too, shiny: BW's Kyurem, Lv 75)
     for _x in (21, 22):   # (the 2-wide path up into the crater's north-west: White's grid walls its one row at y 47)
         _put_char(forest, _x, 47, ".")
+    _doors(forest, forest["inside"])
+    forest["rooms"]["kyurem"]["title"] = "Giant Chasm: the inner cave"
+    _put_char(forest["rooms"]["kyurem"], 11, 30, ".")   # (the step from its door mat (11, 31) in: wall on White's grid)
     forest["edge_to"] = {"26,79": _chasm_land(231, 23, 50)}
     forest["split"] = True
     out["forest"] = forest
@@ -11896,6 +11929,24 @@ DRAGONSPIRAL = route(205, {},   # (the file's NeverMeltIce at (14, 19) sits in t
 _doors(DRAGONSPIRAL, DRAGONSPIRAL["inside"])
 DRAGONSPIRAL["edge_to"] = {"%d,31" % x: [x, 1] for x in range(17, 23)}
 
+
+# (part 33: the past's legends after their places are built - Jordan 11-29, two of each, the past's shiny. Thundurus,
+#  White's roamer: the storm on Route 7 once you've the Legend Badge, then one of five routes a day (daily_pick); Landorus
+#  before the Abundant Shrine when Thundurus is with you - BW wants Tornadus too, Black's: White has only Thundurus)
+_PAST_BY_KEY = {"PAST_UNOVA_ROUTE_6": PAST_S["r6"], "PAST_UNOVA_ROUTE_7": PAST_P["r7"], "PAST_UNOVA_ROUTE_12": PAST_EA["r12"],
+                "PAST_UNOVA_ROUTE_14": PAST_SH["r14"], "PAST_UNOVA_ROUTE_16": PAST_LL["r16"]}
+for _i, (_k, _x, _y) in enumerate(THUNDURUS_ROUTES):
+    _add_person(_PAST_BY_KEY[_k], _x, _y, _thundurus(_i))
+PAST_P["r7"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["past_badge_legend", "not:w1_thundurus_free"], "flag": "w1_thundurus_free", "cast": [],
+     "call": ["Dark clouds boil over Route 7... Lightning splits the sky!", "An old lady calls from her doorway:",
+              "\"A storm like this... It's Thundurus, the one who pelts the land with lightning! It wanders all over Unova.\"",
+              "Thundurus flashes past overhead - and is gone!", "(Thundurus roams Unova: a different route each day.)"]})
+_add_person(PAST_SH["shrine"], 22, 13, {"text": "Landorus", "action": "BOSS", "color": "RED", "_look": "mon:645",
+                                        "condition": ["party_has:642", "not:w1_landorus"],
+                                        "boss": {"id": 645, "name": "Landorus", "level": 70, "victory_flag": "w1_landorus",
+                                                 "is_shiny": True,
+                                                 "lines": ["Thundurus stirs in its Poke Ball... The ground rumbles - Landorus!"]}})
 
 MAPS = {"ASPERTIA_CITY": ASPERTIA, "UNOVA_ROUTE_19": ROUTE_19, "FLOCCESY_TOWN": FLOCCESY, "UNOVA_ROUTE_20": ROUTE_20,
         "FLOCCESY_RANCH_OUTSIDE": RANCH_OUTSIDE, "FLOCCESY_RANCH": RANCH, "PLEDGE_GROVE": PLEDGE_GROVE,
