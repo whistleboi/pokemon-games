@@ -54,6 +54,24 @@ EVENTS = {
                            "clear": ["hall_of_fame_due_SILVER_LEAGUE_PLATEAU"], "travel": "NEW_BARK_TOWN"},
     # ---------------- Johto (HGSS's opening and early story, Jordan 11-15: "ensure the johto region starts the same as the games")
     "johto_elm_starter": {"starter": "JOHTO"},
+    # ---------------- Kalos (Pokemon X / Y's opening, the walked pilot 11-29: Vaniville, Aquacorde, Route 2; the scenes:
+    # dev/builders/town_maps/kalos.py; X's own teams and levels, kanto_handoff/kalos_map_tools/xcontent.py)
+    "xy_starter": {"starter": "KALOS"},
+    "xy_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_kalos"},
+    "xy_letter": {"lines": ["{player_name} received the Prof's Letter!"], "flag": "xy_letter"},
+    "xy_shauna_battle": {"flag": "xy_shauna_battled", "battle": {
+        "name": "Pokemon Trainer Shauna", "class": "PKMN_TRAINER", "sprite": "shauna.png", "team": [656], "level": 5,
+        "team_choice": {"650": [656], "653": [650], "656": [653]},   # (X's trainers 137-139: the one weak to yours)
+        "rewards": {"balls": 0},
+        "dialogue": {"player_won": ["Shauna: Wow, you're amazing! That was so much fun!"],
+                     "player_lost": ["Shauna: Pretty good, right? We did it, partner!"]}}},
+    "xy_mom_gifts": {"lines": ["{player_name} received a Town Map!", "{player_name} received a Potion!"],
+                     "gift_item": {"POTION": 1}, "flag": "xy_mom_gifts"},   # (yours you already have: every region's Town Map, from the start)
+    "xy_forest_paralyze_heal": {"lines": ["{player_name} received a Paralyze Heal!"], "gift_item": {"PARALYZE_HEAL": 1},
+                                "flag": "xy_forest_paralyze_heal"},
+    "xy_adventure_rules": {"lines": ["{player_name} received the Adventure Rules!"], "gift_item": {"ADVENTURE_RULES": 1},
+                           "flag": "xy_adventure_rules"},
+    "xy_route2_balls": {"lines": ["{player_name} received 10 Poke Balls!"], "gift_item": {"balls": 10}, "flag": "xy_route2_balls"},
     # ---------------- Unova (Black 2 / White 2's opening in Aspertia, Jordan 11-19; the scenes: dev/builders/town_maps/unova.py)
     "b2_bianca_starter": {"starter": "UNOVA"},
     "b2_pokedex": {"lines": ["{player_name} received the Pokedex!"], "flag": "received_pokedex_unova"},

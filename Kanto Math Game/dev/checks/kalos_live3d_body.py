@@ -1,0 +1,67 @@
+# Kalos in live 3D (11-29, the pilot): every walked Kalos map and room opens in the live view from Pokemon X's own
+# scene (assets/xy_3d, kanto_handoff/kalos_map_tools/xexport3d.py) - which needs the scene's ground under every open
+# tile (live3d.Scene.covers) - in the walker the game really uses (towns and rooms: the town walker; routes: the route
+# walker's RouteLive), with X's shading and Jordan's camera, under 40 ms a frame. Glue after harness_head.py:
+#   bash dev/checks/run.sh kalos_live3d
+import json
+import time
+from src.states.overworld import CityState, PlayState
+
+fails = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True; g.player_character = "calem"
+said = []
+BATTLES = ("TrainerIntroState", "TrainerBattleState")
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+story.starting_region = "KALOS"; story.badges["KALOS"] = []
+story.story_flags.update({"xy_woke": True, "xy_mom_morning": True, "xy_met_neighbors": True})
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+from src.dungeon import live3d as _l3
+check(_l3.available(g), "the live view can draw here (OpenGL)")
+
+KALOS = [k for k, m in _tm.items() if "xy_ground/" in json.dumps((m.get("roofs") or {}).get("_picture") or {})]
+check(set(KALOS) >= {"VANIVILLE_TOWN", "KALOS_ROUTE_1", "AQUACORDE_TOWN", "KALOS_ROUTE_2"}, f"the walked Kalos maps ({sorted(KALOS)})")
+
+
+def _start(m):
+    for y, row in enumerate(m["art"]):
+        for x, ch in enumerate(row):
+            if ch == ".":
+                return x, y
+    return 1, 1
+
+
+def _timed(st):
+    t0 = time.perf_counter()
+    for _ in range(10):
+        st.draw()
+    return (time.perf_counter() - t0) * 100
+
+
+for key in sorted(KALOS):
+    m = _tm[key]
+    if m.get("rooms") is not None or "trainer_spots" not in m and key.endswith("_TOWN"):
+        st = town(key, _start(m))
+        live = st._live() if hasattr(st, "_live") else None
+        check(live is not None and list(live[0].cam)[:3] == [52.0, 22.0, 30.0], f"{key}: live from X's own scene, Jordan's camera")
+        ms = _timed(st)
+        check(ms < 40, f"{key}: {ms:.1f} ms a frame")
+        for rname, rm in (m.get("rooms") or {}).items():
+            st = town(key, _start(rm), room=rname)
+            live = st._live() if hasattr(st, "_live") else None
+            check(live is not None, f"{key} / {rname}: live from X's own scene (ground under every open tile)")
+    else:
+        st = walked(key, _start(m))
+        live = st._dl_live() if hasattr(st, "_dl_live") else None
+        check(type(st).__name__ == "DungeonState" and live is not None, f"{key}: walked on the route maps, live from X's own scene")
+        ms = _timed(st)
+        check(ms < 40, f"{key}: {ms:.1f} ms a frame")
+
+print(f"##### {len(fails)} failures")
