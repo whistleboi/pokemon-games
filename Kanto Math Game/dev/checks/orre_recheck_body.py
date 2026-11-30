@@ -159,5 +159,21 @@ for _p in ("assets/orre_area_data.json", "dev/builders/data/orre_trainers.json")
             _bare.add((_n, _sp))
 check(not _bare, f"every trainer in a made battle picture has a walking sheet {sorted(_bare)[:6]}")
 check(all(os.path.exists(f"assets/dungeon/characters/{v}") for k, v in _tor.items() if k.startswith("orre_xd_")), "and each sheet is there")
+# (11-29, Jordan: "use fan game walksheet or fanmade walksheets whenever available") every Orre trainer, whatever their
+# picture, has a sheet - by name, by picture (trainers_ORRE, then all regions' "trainers") or as a map figure - and it exists
+_tr = _ds.get("trainers") or {}
+_fig = {k.split(":", 1)[1] for k, v in (_ds.get("figures") or {}).items() if ":" in k and isinstance(v, dict) and v.get("sheet")}
+_none, _gone = set(), set()
+# (no fan game or fan-made sheet exists; XD's own models do - questions/ORRE.md 18 asks Jordan about making them)
+_NO_SHEET_YET = {"orre_justy.png", "orre_mt_battle_master.png"}
+for _p in ("assets/orre_area_data.json", "dev/builders/data/orre_trainers.json"):
+    for _n, _sp in _re.findall(r'"name": "([^"]*)"[^{}]*?"sprite": "([^"]+\.png)"[^{}]*?"team"', open(_p, encoding="utf-8").read()):
+        _sh = _tor.get(f"name:{_n}") or _tor.get(_sp) or _tr.get(_sp)
+        if not _sh and _n not in _fig and _sp not in _NO_SHEET_YET:
+            _none.add((_n, _sp))
+        elif isinstance(_sh, str) and not os.path.exists(f"assets/dungeon/characters/{_sh}"):
+            _gone.add((_n, _sh))
+check(not _none, f"every Orre trainer walks in a sheet, none a flat battle picture {sorted(_none)[:6]}")
+check(not _gone, f"and every Orre trainer's sheet is there {sorted(_gone)[:6]}")
 
 print(f"##### {fails} failures")
