@@ -214,7 +214,8 @@ def on_travel(game, rng=random):
     mons = dc["mons"]
     if len(mons) == 2 and not dc["egg"] and compatible(game, *mons)[0]:
         dc["steps"] += 1
-        if dc["steps"] >= EGG_TRAVELS:
+        need = max(1, EGG_TRAVELS * 2 // 3) if story.inventory.get("OVAL_CHARM", 0) > 0 else EGG_TRAVELS   # (the Oval Charm: Eggs
+        if dc["steps"] >= need:                                                                             #  found sooner, B2W2)
             dc["egg"], dc["steps"] = True, 0
             lines.append("The Day Care couple found an Egg! Go and collect it at the Day Care.")
     team = story.player_team

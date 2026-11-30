@@ -2,6 +2,14 @@
   "UNOVA_OLD_ROD_POOL_PERCENTAGES": {"550": 40, "118": 30, "129": 30},
   "UNOVA_GOOD_ROD_POOL_PERCENTAGES": {"550": 35, "118": 25, "592": 25, "339": 15},
   "UNOVA_SUPER_ROD_POOL_PERCENTAGES": {"550": 25, "592": 25, "594": 15, "119": 15, "223": 10, "90": 10},
+  "NATURE_PRESERVE_SUPER_ROD_PERCENTAGES": {
+    "129": 70,
+    "550": 30
+  },
+  "NATURE_PRESERVE_SURF_PERCENTAGES": {
+    "550": 70,
+    "418": 30
+  },
   "CLAY_TUNNEL_DEPTHS_SUPER_ROD_PERCENTAGES": {
     "60": 70,
     "550": 30
@@ -1439,7 +1447,15 @@
     "603": 5,
     "213": 5
   },
-  "NATURE_PRESERVE_PERCENTAGES": {"274": 30, "334": 20, "55": 10, "164": 10, "203": 15, "611": 10, "352": 5, "531": 5, "206": 5, "275": 2, "550": 2, "418": 2, "129": 2, "130": 2},
+  "NATURE_PRESERVE_PERCENTAGES": {
+    "274": 30,
+    "334": 20,
+    "203": 15,
+    "55": 10,
+    "164": 10,
+    "611": 10,
+    "352": 5
+  },
   "VILLAGE_BRIDGE_PERCENTAGES": {
     "55": 35,
     "183": 35,
@@ -2236,16 +2252,426 @@
           "action": "BATTLE",
           "condition": "can_battle",
           "color": "GREEN"
-        },
-        {
-          "text": "Fly back to Mistralton",
-          "action": "EXIT",
-          "target_area": "MISTRALTON_CITY",
-          "condition": "can_exit",
-          "color": "RED"
         }
       ],
-      "next_area": "HUMILAU_CITY"
+      "next_area": "HUMILAU_CITY",
+      "wild_tables": {
+        "ALL": {
+          "grass": [
+            [
+              274,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              334,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              274,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              55,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              164,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              203,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              611,
+              0,
+              5,
+              57,
+              57
+            ],
+            [
+              203,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              611,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              352,
+              0,
+              4,
+              57,
+              57
+            ],
+            [
+              611,
+              0,
+              1,
+              59,
+              59
+            ],
+            [
+              352,
+              0,
+              1,
+              59,
+              59
+            ]
+          ],
+          "dark": [
+            [
+              274,
+              0,
+              20,
+              64,
+              64
+            ],
+            [
+              334,
+              0,
+              20,
+              64,
+              64
+            ],
+            [
+              274,
+              0,
+              10,
+              65,
+              65
+            ],
+            [
+              55,
+              0,
+              10,
+              65,
+              65
+            ],
+            [
+              164,
+              0,
+              10,
+              66,
+              66
+            ],
+            [
+              203,
+              0,
+              10,
+              66,
+              66
+            ],
+            [
+              611,
+              0,
+              5,
+              65,
+              65
+            ],
+            [
+              203,
+              0,
+              5,
+              67,
+              67
+            ],
+            [
+              611,
+              0,
+              4,
+              67,
+              67
+            ],
+            [
+              352,
+              0,
+              4,
+              65,
+              65
+            ],
+            [
+              611,
+              0,
+              1,
+              67,
+              67
+            ],
+            [
+              352,
+              0,
+              1,
+              67,
+              67
+            ]
+          ],
+          "rustle": [
+            [
+              531,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              531,
+              0,
+              20,
+              56,
+              56
+            ],
+            [
+              531,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              206,
+              0,
+              10,
+              57,
+              57
+            ],
+            [
+              531,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              531,
+              0,
+              10,
+              58,
+              58
+            ],
+            [
+              531,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              531,
+              0,
+              5,
+              59,
+              59
+            ],
+            [
+              275,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              531,
+              0,
+              4,
+              59,
+              59
+            ],
+            [
+              275,
+              0,
+              1,
+              59,
+              59
+            ],
+            [
+              531,
+              0,
+              1,
+              59,
+              59
+            ]
+          ],
+          "surf": [
+            [
+              550,
+              0,
+              60,
+              45,
+              60
+            ],
+            [
+              418,
+              0,
+              30,
+              45,
+              60
+            ],
+            [
+              550,
+              0,
+              5,
+              50,
+              60
+            ],
+            [
+              550,
+              0,
+              4,
+              50,
+              60
+            ],
+            [
+              550,
+              0,
+              1,
+              50,
+              60
+            ]
+          ],
+          "ripple": [
+            [
+              418,
+              0,
+              60,
+              45,
+              60
+            ],
+            [
+              550,
+              1,
+              30,
+              45,
+              60
+            ],
+            [
+              550,
+              1,
+              5,
+              50,
+              60
+            ],
+            [
+              419,
+              0,
+              4,
+              50,
+              60
+            ],
+            [
+              419,
+              0,
+              1,
+              50,
+              60
+            ]
+          ],
+          "fish": [
+            [
+              129,
+              0,
+              60,
+              40,
+              60
+            ],
+            [
+              550,
+              0,
+              30,
+              40,
+              60
+            ],
+            [
+              129,
+              0,
+              5,
+              50,
+              70
+            ],
+            [
+              129,
+              0,
+              4,
+              50,
+              70
+            ],
+            [
+              129,
+              0,
+              1,
+              1,
+              100
+            ]
+          ],
+          "fish_ripple": [
+            [
+              129,
+              0,
+              60,
+              40,
+              60
+            ],
+            [
+              550,
+              1,
+              30,
+              40,
+              60
+            ],
+            [
+              130,
+              0,
+              5,
+              50,
+              70
+            ],
+            [
+              130,
+              0,
+              4,
+              50,
+              70
+            ],
+            [
+              130,
+              0,
+              1,
+              1,
+              100
+            ]
+          ]
+        }
+      },
+      "wild_levels": {
+        "land": [
+          56,
+          59
+        ]
+      },
+      "surf_pool_percentages": "NATURE_PRESERVE_SURF_PERCENTAGES"
     },
     "PLASMA_FRIGATE": {
       "area_type": "dungeon",
@@ -37793,12 +38219,6 @@
       },
       "route_menu": [
         {
-          "text": "Find Elemental Monkey",
-          "action": "NPC",
-          "target": "dreamyard_monkey",
-          "flag_condition": "not got_elemental_monkey"
-        },
-        {
           "text": "SEEK LATIAS",
           "action": "BOSS",
           "condition": "beat_alder",
@@ -41212,13 +41632,6 @@
         "battle": "battle_pinwheel_forest.png"
       },
       "route_menu": [
-        {
-          "text": "Chase Team Plasma Through Forest",
-          "action": "NPC",
-          "target": "plasma_pinwheel",
-          "condition": "has_basic_badge",
-          "flag_condition": "not plasma_pinwheel_cleared"
-        },
         {
           "text": "SKYARROW BRIDGE",
           "action": "EXIT",
@@ -46478,16 +46891,6 @@
         "main": "moor_of_icirrus.png"
       },
       "route_menu": [
-        {
-          "text": "Meet Keldeo",
-          "action": "BOSS",
-          "condition": [
-            "boss_not_defeated",
-            "MISTRALTON_CAVE_boss_defeated",
-            "VICTORY_ROAD_UNOVA_boss_defeated",
-            "UNOVA_ROUTE_22_boss_defeated"
-          ]
-        },
         {
           "text": "ROUTE 8",
           "action": "EXIT",
@@ -54812,18 +55215,6 @@
           "condition": "can_battle"
         },
         {
-          "text": "Meet Alder",
-          "action": "NPC",
-          "target": "alder_route2",
-          "flag_condition": "not met_alder"
-        },
-        {
-          "text": "Battle N (Route 2)",
-          "action": "NPC",
-          "target": "n_route2_battle",
-          "flag_condition": "not defeated_n_route2"
-        },
-        {
           "text": "Accumula Town",
           "action": "EXIT",
           "target_area": "ACCUMULA_TOWN",
@@ -61085,14 +61476,6 @@
           "condition": "can_battle"
         },
         {
-          "text": "Chase the Thunder",
-          "action": "BOSS",
-          "condition": [
-            "boss_not_defeated",
-            "beat_unova_champion"
-          ]
-        },
-        {
           "text": "Icirrus City",
           "action": "EXIT",
           "target_area": "ICIRRUS_CITY",
@@ -66038,21 +66421,6 @@
           "color": "GREEN"
         },
         {
-          "text": "THE RANGER'S EGG",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Pokemon Ranger: I found this Egg by the cliffs, but it needs a trainer who travels.",
-              "Something warm and fiery is inside. Will you take care of it?"
-            ],
-            "gift_pokemon": 636,
-            "gift_level": 1,
-            "flag": "got_unova_larvesta"
-          },
-          "flag_condition": "not got_unova_larvesta"
-        },
-        {
           "text": "Route 17",
           "action": "EXIT",
           "target_area": "UNOVA_ROUTE_17",
@@ -68073,33 +68441,6 @@
       "min_rounds": 1,
       "trainer_pool": [],
       "route_menu": [
-        {
-          "text": "THE BLACK FOG",
-          "action": "BOSS",
-          "color": "PURPLE",
-          "flag_condition": "not black_fog_banished_celestial_tower",
-          "boss": {
-            "id": 10501,
-            "name": "Black Fog",
-            "level": 36,
-            "no_catch": true,
-            "victory_flag": "black_fog_banished_celestial_tower",
-            "lines": [
-              "The air turns ice-cold. A black fog pours between the graves...",
-              "Two huge eyes open in the dark. A giant Haunter rises: the Black Fog!",
-              "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"
-            ],
-            "won": [
-              "The Black Fog is too proud to ever be caught.",
-              "It Self-Destructs in a burst of black mist... and is gone.",
-              "But a cold whisper lingers: it will rise again in another haunted place."
-            ],
-            "rewards": {
-              "balls": 10,
-              "RARE_CANDY": 3
-            }
-          }
-        }
       ],
       "wild_pool_percentages": "UNOVA_CELESTIAL_TOWER_PERCENTAGES"
     },
@@ -68756,29 +69097,11 @@
           "color": "GREEN"
         },
         {
-          "text": "THE SEALED CAPSULE",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD"
-        },
-        {
           "text": "Route 17",
           "action": "EXIT",
           "target_area": "UNOVA_ROUTE_17",
           "condition": "can_exit",
           "color": "RED"
-        },
-        {
-          "text": "READ THE LAB NOTES",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "The lab is empty. A note on the desk reads:",
-              "\"Genesect capsules moved to Torom Island, Decolore. Drives to follow.\"",
-              "The Decolore ferry leaves from Castelia City."
-            ]
-          }
         },
         {
           "text": "ROUTE 18",
@@ -69333,8 +69656,8 @@
           "next_area": "FLOCCESY_TOWN",
           "level": 7
         },
-        "ABYSSAL_RUINS": {"area_type": "dungeon", "route_name": "Abyssal Ruins", "region": "UNOVA", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEARCH THE RUINS", "action": "EVENT", "color": "GOLD", "flag_condition": "not abyssal_ruins_searched", "event": {"lines": ["You dive deep into the sunken ruins. Strange carvings cover the walls...", "Something glitters in the silt!"], "gift_item": {"RARE_CANDY": 2}, "flag": "abyssal_ruins_searched"}}, {"text": "SURFACE", "action": "EXIT", "target": "UNDELLA_BAY", "condition": "can_exit", "color": "RED"}], "next_area": "UNDELLA_BAY"},
-        "CAVE_OF_BEING": {"area_type": "dungeon", "route_name": "Cave of Being", "region": "UNOVA", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK UXIE", "action": "BOSS", "color": "GOLD", "condition": "beat_alder", "flag_condition": "not cave_of_being_uxie", "boss": {"id": 480, "name": "Uxie", "victory_flag": "cave_of_being_uxie", "lines": ["Uxie appears!"]}}, {"text": "SEEK MESPRIT", "action": "BOSS", "color": "GOLD", "condition": "beat_alder", "flag_condition": "not cave_of_being_mesprit", "boss": {"id": 481, "name": "Mesprit", "victory_flag": "cave_of_being_mesprit", "lines": ["Mesprit appears!"]}}, {"text": "SEEK AZELF", "action": "BOSS", "color": "GOLD", "condition": "beat_alder", "flag_condition": "not cave_of_being_azelf", "boss": {"id": 482, "name": "Azelf", "victory_flag": "cave_of_being_azelf", "lines": ["Azelf appears!"]}}, {"text": "ROUTE 20", "action": "EXIT", "target": "UNOVA_ROUTE_20", "condition": "can_exit", "color": "RED"}], "next_area": "UNOVA_ROUTE_20"},
+        "ABYSSAL_RUINS": {"area_type": "dungeon", "route_name": "Abyssal Ruins", "region": "UNOVA", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [], "next_area": "UNDELLA_BAY"},
+        "CAVE_OF_BEING": {"area_type": "dungeon", "route_name": "Cave of Being", "region": "UNOVA", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "route_menu": [], "next_area": "UNOVA_ROUTE_20"},
         "MARINE_TUBE": {
           "area_type": "dungeon",
           "route_name": "Marine Tube",

@@ -123,8 +123,8 @@ check(sum(1 for p in _npos if p in _rb) >= 8, f"Black 2: the password Grunts can
 tb = [c for c in opts(kb) if (c.get("event") or {}).get("battle")]
 check(len(tb) == 11, f"Black 2's Kyurem room: its eleven trainers ({len(tb)})")
 col = next(c for c in opts(f3b["rooms"]["control"]) if c["text"] == "Colress")
-check(col["event"]["battle"]["team"][-1] == 601 and col["event"]["battle"]["rewards"].get("MASTER_BALL") == 1,
-      "Colress: Klinklang, then the Master Ball")
+check(col["event"]["battle"]["team"][-1] == 601 and not col["event"]["battle"].get("rewards", {}).get("MASTER_BALL"),
+      "Colress: Klinklang last (his Master Ball is the P2 Lab's battle after the story, Black 2's 555 text 13)")
 gh = f3b["rooms"]["ghetsis"]
 check(len([c for c in opts(gh) if c["text"].startswith("Shadow Triad")]) == 3 and "GIANT_CHASM_FOREST" in gh["exits"].values()
       and gh.get("edge_to", {}).get("11,16") == [49, 64], "Ghetsis's room: the Shadow Triad, and the hatch out to the forest")
@@ -176,7 +176,7 @@ check(ok and type(cur).__name__ in BATTLES, "Colress battles you")
 if type(cur).__name__ in BATTLES:
     win(cur)
 settle(400)
-check(flags.get("b2_colress_beaten") and story.inventory.get("MASTER_BALL", 0) >= 1, "Colress gives you the Master Ball")
+check(flags.get("b2_colress_beaten"), "Colress beaten: he switches on the warp panel")
 
 print("5) the deepest cave: the end")
 for k in ("b2_f3_ghetsis", "b2_shadow_1", "b2_shadow_2", "b2_shadow_3", "b2_liepard_back"):

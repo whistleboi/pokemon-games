@@ -407,24 +407,12 @@ EVENTS = {
     "n_accumula_speech": {"lines": ["unova_ghetsis_accumula", "unova_n_accumula_speech"],
                           "flag": "heard_n_accumula"},
     "looker_intro": {"lines": ["unova_looker_intro"], "flag": "met_looker"},
-    "alder_route2": {"lines": ["unova_alder_route2"], "flag": "met_alder"},
-    "n_route2_battle": {
-        "lines": ["unova_n_route2_battle"], "flag": "defeated_n_route2",
-        "battle": {"name": "N", "class": "PKMN_TRAINER", "sprite": "n.png", "team": [509],
-                   "dialogue": {"player_won": ["unova_n_route2_won"], "player_lost": ["unova_n_route2_lost"]}}},
-    "dreamyard_monkey": {
-        "lines": ["A girl named Fennel is studying the Dreamyard.",
-                  "Fennel: This Pokemon is perfect against the Striaton Gym Leaders. Please take it!"],
-        "gift_pokemon": {"495": 515, "498": 511, "501": 513, "default": 511}, "flag": "got_elemental_monkey"},
+    # (11-29: BW's Route 2 Alder / N, Dreamyard monkey and Pinwheel chase events went with their menu-era buttons: Black 2's
+    #  today has none of them; two years ago is built from White's own maps and scripts)
     "plasma_nacrene": {
         "lines": ["unova_museum_plasma"], "flag": "plasma_nacrene_cleared",
         "battle": _t(GRUNT_P, team=[509], dialogue={"player_won": ["unova_plasma_nacrene_won"],
                                                     "player_lost": ["unova_plasma_grunt_lost"]})},
-    "plasma_pinwheel": {
-        "lines": ["Team Plasma grunts are running through Pinwheel Forest with the Dragon Skull!",
-                  "Burgh: I'll cover the other path. Go!"],
-        "flag": "plasma_pinwheel_cleared",
-        "battle": _t(GRUNT_P, team=[504, 509], dialogue={"player_won": ["unova_plasma_grunt_lost"]})},
     "plasma_dragonspiral": {
         "lines": ["Team Plasma has stormed Dragonspiral Tower!",
                   "At the top, N calls out to the legendary dragon..."],

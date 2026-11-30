@@ -1,7 +1,8 @@
 # Unova batch 13 (11-29): the legends and the far south, today, on Black 2's own maps. 13a: Routes 17 and 18 and the P2
 # Laboratory (Route 17's currents; Route 18's trainers, boulders and items, Crasher Wake, the Magma Stone that wakes Heatran,
 # the healer and the Rare Bone buyer; the P2 Lab island and its lab). 13b: Twist Mountain, Clay Tunnel (miners, carts) and
-# the Underground Ruins (the switch, Regirock, Registeel, Regice), Regigigas.
+# the Underground Ruins (the switch, Regirock, Registeel, Regice), Regigigas. 13c: the Cave of Being and the lake trio,
+# Juniper's Pokedex rewards and the Nature Preserve, the Abyssal Ruins (Dive, 500 steps, pillars, ciphers, relics).
 #   bash dev/checks/run.sh unova_b13
 import json
 from src.states.overworld import CityState, PlayState
@@ -35,7 +36,7 @@ def opts(m):
 print("1) 13a: Route 1's gate -> Route 17 (the sea) -> Route 18, and the P2 Lab's island")
 r1, r17, r18, p2 = (tmaps[k] for k in ("UNOVA_ROUTE_1", "UNOVA_ROUTE_17", "UNOVA_ROUTE_18", "P2_LABORATORY"))
 check(r1["rooms"]["gate"]["exits"].get("<") == "UNOVA_ROUTE_17" and set(r17["exits"].values()) >= {"UNOVA_ROUTE_18", "P2_LABORATORY", "UNOVA_ROUTE_1"}
-      and set(r18["exits"].values()) == {"UNOVA_ROUTE_17"} and set(p2["exits"].values()) == {"UNOVA_ROUTE_17"} and "lab" in p2["rooms"],
+      and set(r18["exits"].values()) == {"UNOVA_ROUTE_17"} and set(p2["exits"].values()) == {"UNOVA_ROUTE_17", "PLASMA_FRIGATE"} and "lab" in p2["rooms"],
       "Route 1's gate -> Route 17 -> Route 18, and the P2 Laboratory's island and lab")
 _a = "".join(r17["art"])
 check(sum(_a.count(c) for c in "[]{}") > 500 and all(_a.count(c) for c in "[]{}"), "Route 17's currents, all four ways (Black 2's own)")
@@ -88,6 +89,86 @@ _gg = [c for c in opts(tw["TWIST_MOUNTAIN_DEPTHS"]["rooms"]["gigas"]) if c.get("
 check(_gg and _gg[0]["boss"]["id"] == 486 and _gg[0]["boss"]["level"] == 68
       and {"party_has:377", "party_has:378", "party_has:379"} <= set(_gg[0]["condition"]), "Regigigas, Lv 68, with the three Regis")
 check(not SP["UNDERGROUND_RUINS"].get("route_menu"), "no menu-era AWAKEN buttons in the ruins")
+
+print("5) 13c: the Cave of Being off Route 20's pond; the lake trio where they flew")
+cob, r20 = tmaps["CAVE_OF_BEING"], tmaps["UNOVA_ROUTE_20"]
+check(r20["exits"].get("d") == "CAVE_OF_BEING" and set(cob["exits"].values()) == {"UNOVA_ROUTE_20"},
+      "Route 20's cave door (Black 2's 446 -> 517) and back")
+_sc = cob.get("scenes") or [{}]
+check(_sc[0].get("flag") == "b2_lake_trio_out" and "beat_unova_champion" in _sc[0]["condition"]
+      and {c.get("sheet") for c in _sc[0]["cast"]} >= {"mon:480", "mon:481", "mon:482"},
+      "inside, after the title: Juniper, then Uxie, Mesprit and Azelf appear and fly off")
+for area, mon in (("CELESTIAL_TOWER_ROOF", 481), ("UNOVA_ROUTE_23", 482), ("NACRENE_CITY", 480)):
+    b = [c for c in opts(tmaps[area]) if c.get("action") == "BOSS" and c["boss"]["id"] == mon]
+    check(b and b[0]["boss"]["level"] == 65 and "b2_lake_trio_out" in b[0]["condition"], f"{area}: its lake guardian ({mon}), Lv 65")
+check(not SP["CAVE_OF_BEING"]["route_menu"], "no menu-era SEEK buttons in the cave")
+
+print("6) 13c: Juniper's Pokedex rewards; the Permit's flight; the Nature Preserve")
+_jn = next(c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if c.get("text") == "Professor Juniper")
+_st = _jn["event"]["stages"]
+check([(s["flag"], s["ready"][0], list(s["gift_item"])[0]) for s in _st] == [
+    ("b2_permit", "dex_seen:UNOVA", "PERMIT"), ("b2_oval_charm", "dex_caught:UNOVA", "OVAL_CHARM"),
+    ("b2_shiny_charm", "dex_caught:NATIONAL", "SHINY_CHARM")] and _jn["event"]["then"]["travel"] == "PAST_NUVEMA_TOWN",
+      "Juniper: the Permit, the Oval Charm, the Shiny Charm (B2W2's), then the Memory Link")
+check(not story.special_condition("dex_seen:UNOVA"), "dex_seen:UNOVA: not with an empty Pokedex")
+_pi = next(c for c in opts(tmaps["MISTRALTON_CITY"]["rooms"]["cargo"]) if c.get("text") == "Pilot by the crates")
+check(_pi["event"].get("requires") == ["b2_permit"] and _pi["event"]["travel"] == "NATURE_PRESERVE",
+      "the Cargo Service's pilot flies you there with the Permit")
+np_ = tmaps["NATURE_PRESERVE"]
+_hx = [c for c in opts(np_) if c.get("action") == "BOSS"]
+check(_hx and _hx[0]["boss"]["id"] == 612 and _hx[0]["boss"]["level"] == 60 and _hx[0]["boss"].get("is_shiny"),
+      "the shiny Haxorus, Lv 60")
+check(sum(1 for c in opts(np_) if "Poke Ball" in str(c.get("text"))) == 3 and SP["NATURE_PRESERVE"].get("wild_tables"),
+      "its three balls and Black 2's wild tables")
+check(any(c.get("text") == "Pilot" and c["event"]["travel"] == "MISTRALTON_CITY" for c in opts(np_)), "the pilot flies you back")
+
+print("7) 13c: the Abyssal Ruins under Undella Bay")
+bay, ar = tmaps["UNDELLA_BAY"], tmaps["ABYSSAL_RUINS"]
+_dv = [(x, y) for y, r in enumerate(bay["art"]) for x, c in enumerate(r) if c == "d"]
+check(bay["exits"].get("d") == "ABYSSAL_RUINS" and len(_dv) == 4 and bay["gated_exits"].get("ABYSSAL_RUINS") == ["b2_undella_hugh"],
+      "the bay's four dark patches dive to the ruins (with Hugh's HM06 Dive)")
+_balls = lambda m: [c for c in opts(m) if str(c.get("text", "")).startswith("Poke Ball (")]
+_all = _balls(ar) + sum((_balls(ar["rooms"][k]) for k in ("f2", "f3", "f4")), [])
+_its = [list((c.get("event") or {}).get("gift_item", {}))[0] for c in _all]
+check(len(_all) == 46 and sum(i.endswith("_PLATE") for i in _its) == 14 and _its.count("RELIC_CROWN") == 1,
+      f"the file's 46 balls: 14 Plates, 31 relics and the Relic Crown ({len(_all)})")
+_sl = ar.get("step_limit") or {}
+check(_sl.get("steps") == 500 and _sl.get("marks") == {"190": "b2_ar_late"} and _sl.get("out") == "UNDELLA_BAY",
+      "500 steps, then the current; the 1F pillar for those there within 190")
+_p2 = [c for c in opts(ar["rooms"]["f2"]) if c.get("text") == "Purple pillar"]
+_p3 = [c for c in opts(ar["rooms"]["f3"]) if c.get("text") == "Purple pillar"]
+check(_p2 and "party_move:FLASH" in _p2[0]["condition"] and _p3 and "party_move:STRENGTH" in _p3[0]["condition"],
+      "2F's pillar moves for Flash, 3F's for Strength")
+_ns = lambda m: sum(r.count("!") for r in m["art"])
+check((_ns(ar), _ns(ar["rooms"]["f2"]), _ns(ar["rooms"]["f3"]), _ns(ar["rooms"]["f4"])) == (17, 6, 4, 5),
+      f"the king's ciphers carved on each floor ({_ns(ar)}, {_ns(ar['rooms']['f2'])}, {_ns(ar['rooms']['f3'])}, {_ns(ar['rooms']['f4'])})")
+check(not SP["ABYSSAL_RUINS"]["route_menu"], "no menu-era SEARCH THE RUINS button")
+# live: 500 steps and you're washed back up
+ds = walked("ABYSSAL_RUINS", (87, 15))
+ds.steps = 499
+go(0, -1)
+settle(200)
+check(story.current_area_key == "UNDELLA_BAY", f"after 500 steps the current carries you up to Undella Bay ({story.current_area_key})")
+# live: the collector buys every relic
+for k, n in (("RELIC_COPPER", 6), ("RELIC_SILVER", 6), ("RELIC_GOLD", 7), ("RELIC_VASE", 4), ("RELIC_BAND", 5),
+             ("RELIC_STATUE", 3), ("RELIC_CROWN", 1)):
+    story.inventory[k] = n
+_m0 = story.money
+st = town("UNDELLA_TOWN", (24, 10), room="house")
+check(talk(st, "Riches' father") and story.money - _m0 == 1706000 and not story.inventory.get("RELIC_CROWN"),
+      f"Undella's collector buys all 32 relics: ${story.money - _m0} (B2W2: $1,706,000)")
+check(any(c.get("text") == "Zinzolin" and c["event"].get("stages") for c in opts(tmaps["UNDELLA_TOWN"])),
+      "Zinzolin by the gate reads the ruins' ciphers, floor by floor")
+
+print("8) 13c: the Plasma Frigate at the P2 Laboratory after the story")
+_fr = next(sm["map"] for sm in tmaps["PLASMA_FRIGATE"]["story_maps"] if sm["when"] == ["b2_chasm_done"])
+check(set(_fr["exits"].values()) == {"P2_LABORATORY"} and tmaps["P2_LABORATORY"]["exits"].get("f") == "PLASMA_FRIGATE"
+      and tmaps["P2_LABORATORY"]["gated_exits"].get("PLASMA_FRIGATE") == ["b2_chasm_done"],
+      "aboard by the P2 Lab's gangway once the story is done (Black 2's 238 -> 552)")
+_co = [c for c in opts(_fr["rooms"]["control"]) if str(c.get("text", "")).startswith("Colress")]
+check(len(_co) == 2 and _co[0]["event"]["battle"]["rewards"].get("MASTER_BALL") == 1 and _co[1]["event"].get("daily")
+      and max(m_.get("level", 0) for m_ in _co[0]["event"]["battle"].get("team_details", [{"level": 74}])) >= 72,
+      "Colress in the Control Room: Lv 72-74, the Master Ball, then once a day")
 
 for f_ in fails:
     print("  -", f_)
