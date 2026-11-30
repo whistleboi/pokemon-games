@@ -2138,16 +2138,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.mode = "MAP"
         self.walk_goal = None
         self._sync_figures()
-        if home:   # (the battle stood on open ground nearby: everyone walks back where they met; Jordan 11-24)
-            m = home["mover"]
-            goals = [("me", home["player"])] + ([(m, home["at"])] if m in self.run.floor.movers else [])
-            hf = home["mover_facing"]
-
-            def there():
-                self.facing = home["facing"]
-            self._ow_walk_start(goals, there)
-            if m in self.run.floor.movers:   # (a trainer you lost to: back on its spot, looking away, as before)
-                self._ow_walk["end_face"] = (m, (-hf[0], -hf[1]))
+        if home:   # (the battle stood on open ground nearby: everyone back where they met - no walk, Jordan 11-29)
+            self._ow_put_back(home)
 
     def show_progression_menu(self):
         """The route's catch screen (or a battle) is done: back to the map."""
@@ -3037,7 +3029,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 battle.overworld = OverworldView(self, mover)
                 pygame.event.clear()
                 self.game.change_state(battle)
-            self.ow_walk_to_battle(mover, False, go)   # (over to open ground first, if it stands there: walked)
+            go()   # (it stands where it fits: set there behind the battle's intro, no walk - Jordan 11-29)
             return
         pygame.event.clear()
         self.game.change_state(battle)
@@ -3612,7 +3604,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if getattr(self, "_vs_anim", None):   # (the VS Seeker is playing: wait for it)
             return
-        if self.mode not in ("WALKUP", "SWARM", "OWWALK"):   # (not while wild ones walk up to you, battle you on the map, or you walk to a battle)
+        if self.mode not in ("WALKUP", "SWARM"):   # (not while wild ones walk up to you or battle you on the map)
             events = [e for e in events if not self._qp_event(e)]  # (the POKEMON button and its list first)
         for e in events:
             if e.type == pygame.MOUSEBUTTONUP and e.button == 1:
@@ -4594,9 +4586,6 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if hasattr(self, "run"):
             self._wu_leavers_tick()   # (wild ones running off: Honey's, a swarm's)
-            if self.mode == "OWWALK":   # (walking over to where a map battle stands, or back: overworld_battle.py)
-                self._ow_walk_tick()
-                return
             if self.mode in ("WALKUP", "SWARM"):   # (walking up to you; the swarm's battle on the map)
                 self._npc_tick()
                 self._wu_tick() if self.mode == "WALKUP" else self._sw_tick()

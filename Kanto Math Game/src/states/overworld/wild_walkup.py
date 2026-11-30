@@ -439,7 +439,7 @@ class WildWalkUps:
         if getattr(mon, "cry", None):
             mon.cry.play()
         self.mode = "MAP"
-        self._wu_say(lines, then=lambda: self.ow_walk_to_battle(m, False, go))   # (you step into place first, if need be)
+        self._wu_say(lines, then=go)   # (set in place behind the battle's intro: no walk, Jordan 11-29)
 
     def _swarm_kin(self, pid, swarm_pid):
         """pid is the swarm's species, or in its family (the fishing code picks the stage that suits the rod's level)."""
