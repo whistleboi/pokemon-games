@@ -67,11 +67,12 @@ def meet(area, room, text):
 
 print("1) MM38: the future of Lumiose")
 town("LUMIOSE_PLAZAS", (6, 8), room="hotel_z"); settle(600)
-check(flags.get("za_mm38a"), "Team MZ keep Hotel Z open; Jett and Vinnie call")
+check(flags.get("za_mm38a") and any(p and p.id == 448 for p in story.player_team), "AZ's Lucario is yours; AZ's will leaves Hotel Z to Team MZ")
 meet("LUMIOSE_CENTRICO", None, "Jett"); settle(300)
 check(flags.get("za_mm38"), "your wish at Prism Tower: the Infinite Royale")
 
 print("2) MM39: the Infinite Royale")
+flags.update({"za_royale_%d" % n: True for n in range(1, 15)})   # (the reward matches: kalos_b14g)
 meet("LUMIOSE_PLAZAS", None, "Taunie")
 t = fight()
 check(flags.get("za_mm39_battle") and (670, 80) in t and (160, 80) in t and (500, 80) in t,

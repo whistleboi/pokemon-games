@@ -2286694,7 +2286694,7 @@
        208
       ],
       "levels": [
-       81
+       80
       ],
       "rewards": {
        "balls": 4
@@ -2287426,7 +2287426,7 @@
      {
       "text": "Mable",
       "action": "EVENT",
-      "_look": "sheet:kx_mable.png",
+      "_look": "sheet:kx_mable_za.png",
       "condition": [
        "za_mm03b",
        "not:za_mm03"
@@ -2287442,7 +2287442,7 @@
      {
       "text": "Mable",
       "action": "EVENT",
-      "_look": "sheet:kx_mable.png",
+      "_look": "sheet:kx_mable_za.png",
       "condition": [
        "za_mm40a",
        "not:za_mm40_mable"
@@ -2287479,7 +2287479,7 @@
      {
       "text": "Mable",
       "action": "EVENT",
-      "_look": "sheet:kx_mable.png",
+      "_look": "sheet:kx_mable_za.png",
       "condition": [
        "za_mm35_emma",
        "not:za_mm35_mable"
@@ -2289141,7 +2289141,7 @@
        675
       ],
       "levels": [
-       81
+       80
       ],
       "rewards": {
        "balls": 4
@@ -2310448,7 +2310448,7 @@
        475
       ],
       "levels": [
-       81
+       80
       ],
       "rewards": {
        "balls": 4
@@ -2310785,7 +2310785,7 @@
          71
         ],
         "levels": [
-         81
+         80
         ],
         "rewards": {
          "balls": 4
@@ -2310825,7 +2310825,7 @@
          701
         ],
         "levels": [
-         81
+         80
         ],
         "rewards": {
          "balls": 4
@@ -2310865,7 +2310865,7 @@
          248
         ],
         "levels": [
-         81
+         80
         ],
         "rewards": {
          "balls": 4
@@ -2312274,7 +2312274,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................N...ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...................N........cccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.N..............................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.N...............N...........N..cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................N.....cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc................................ccccccc",
@@ -2312733,6 +2312733,91 @@
      ]
     },
     "_look": "sheet:kx_preschooler_f.png"
+   },
+   [
+    {
+     "text": "Portal",
+     "action": "EVENT",
+     "_look": "mon:807",
+     "condition": [
+      "za_ex3_candy",
+      "not:za_ex3_rogue"
+     ],
+     "event": {
+      "lines": [
+       "(Korrina skates up - Corbeau sent her. Through the portal: a Rogue Zeraora, crackling with Plasma Fists!)"
+      ],
+      "flag": "za_ex3_rogue",
+      "battle": {
+       "name": "Rogue Zeraora",
+       "class": "POKEMON",
+       "sprite": "b2_clerk_f.png",
+       "team": [
+        807
+       ],
+       "levels": [
+        84
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "(The lightning dies down. Zeraora stands, panting.)"
+        ]
+       },
+       "is_boss_battle": true
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Zeraora",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:807",
+     "condition": [
+      "za_ex3_rogue",
+      {
+       "any": [
+        "not:za_zeraora",
+        "legend_back:za_zeraora"
+       ]
+      }
+     ],
+     "event": {
+      "world": "kalos_story",
+      "lines": [
+       "(Zeraora crouches, ready - catch it!)"
+      ],
+      "legend": {
+       "id": 807,
+       "name": "Zeraora",
+       "level": 84,
+       "victory_flag": "za_zeraora"
+      }
+     }
+    }
+   ],
+   {
+    "text": "Boy on the roof",
+    "action": "EVENT",
+    "_look": "sheet:kx_youngster.png",
+    "condition": [
+     "za_ex1",
+     "za_ex2",
+     "not:za_ex3_candy"
+    ],
+    "event": {
+     "lines": [
+      "Boy: Trade? Your Canari Bread for my Popping Candy. Deal!",
+      "(Ansha, the donut maker, tastes it and invents a new donut: the Plasma Donut. It crackles.)",
+      "(Emma calls: a strange portal has opened in front of the station.)"
+     ],
+     "flag": "za_ex3_candy"
+    }
    },
    {
     "text": "Andi",
@@ -2316066,7 +2316151,7 @@
      {
       "text": "Josee ",
       "action": "EVENT",
-      "_look": "sheet:kx_battle_girl.png",
+      "_look": "sheet:kx_josee.png",
       "condition": [
        "za_rogue_beedrill",
        "za_rogue_hawlucha",
@@ -2316317,6 +2316402,25 @@
     "call": [
      "(Mable runs up, out of breath.) Mable: You did it. Thank you - truly."
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_zeraora",
+     "not:za_ex3"
+    ],
+    "flag": "za_ex3",
+    "cast": [],
+    "call": [
+     "Korrina: Now THAT was a battle! Lumiose is never boring."
+    ]
    }
   ]
  },
@@ -2316346,8 +2316450,8 @@
    "ccccccccccccccccccccccccccccccc...................cccccccccccccc...X...........................ccccccccccccccccc....Nccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...................ccccccccccccc...............................ccccccccccccccccc....cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccc.............c..............ccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc...Ncccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccc..............c.cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc.....DKccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......ccccccccccccN..cccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc.....DKcccccccccccN..ccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......ccccccccccccNN.cccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc......................cccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.......................ccccccccccccccccccccccccccccccccccc...ccccccccccccccc......cccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2316587,7 +2316691,7 @@
    {
     "text": "Josee",
     "action": "EVENT",
-    "_look": "sheet:kx_battle_girl.png",
+    "_look": "sheet:kx_josee.png",
     "condition": [
      "za_mm04",
      "not:za_josee"
@@ -2316621,6 +2316725,33 @@
      "done": [
       "Josee: Our leader Ivor will set this city straight."
      ]
+    }
+   },
+   {
+    "text": "Diancie",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:719",
+    "condition": [
+     "za_ex1_carbink",
+     {
+      "any": [
+       "not:za_diancie",
+       "legend_back:za_diancie"
+      ]
+     }
+    ],
+    "event": {
+     "world": "kalos_story",
+     "lines": [
+      "(Diancie floats down among the crystals. Emma: catch it - carefully!)"
+     ],
+     "legend": {
+      "id": 719,
+      "name": "Diancie",
+      "level": 80,
+      "victory_flag": "za_diancie"
+     }
     }
    },
    {
@@ -2316658,6 +2316789,65 @@
       "mega": 181,
       "is_boss_battle": true
      }
+    }
+   },
+   {
+    "text": "Carbink",
+    "action": "EVENT",
+    "_look": "mon:703",
+    "condition": [
+     "za_ex1_go",
+     "not:za_ex1_carbink"
+    ],
+    "event": {
+     "lines": [
+      "(Two Carbink drop onto the roof, shining. Something brighter follows them...)"
+     ],
+     "flag": "za_ex1_carbink",
+     "battle": {
+      "name": "Carbink",
+      "class": "POKEMON",
+      "sprite": "b2_clerk_f.png",
+      "team": [
+       703
+      ],
+      "levels": [
+       79
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "(The Carbink step aside.)"
+       ]
+      },
+      "battle_options": {
+       "double": true,
+       "second_trainer": {
+        "name": "Carbink",
+        "class": "POKEMON",
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         703
+        ],
+        "levels": [
+         79
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "..."
+         ]
+        }
+       }
+      }
+     },
+     "done": [
+      "..."
+     ]
     }
    },
    {
@@ -2316729,12 +2316919,12 @@
      "condition": [
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:152",
-      "za_mm38",
+      "za_royale_14",
       "not:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Taunie: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+       "Taunie: Reward match fifteen is me. Floette and me, at full power!"
       ],
       "flag": "za_mm39_battle",
       "battle": {
@@ -2316779,12 +2316969,12 @@
      "condition": [
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:498",
-      "za_mm38",
+      "za_royale_14",
       "not:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Taunie: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+       "Taunie: Reward match fifteen is me. Floette and me, at full power!"
       ],
       "flag": "za_mm39_battle",
       "battle": {
@@ -2316829,12 +2317019,12 @@
      "condition": [
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:158",
-      "za_mm38",
+      "za_royale_14",
       "not:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Taunie: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+       "Taunie: Reward match fifteen is me. Floette and me, at full power!"
       ],
       "flag": "za_mm39_battle",
       "battle": {
@@ -2316879,12 +2317069,12 @@
      "condition": [
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:152",
-      "za_mm38",
+      "za_royale_14",
       "not:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Urbain: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+       "Urbain: Reward match fifteen is me. Floette and me, at full power!"
       ],
       "flag": "za_mm39_battle",
       "battle": {
@@ -2316929,12 +2317119,12 @@
      "condition": [
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:498",
-      "za_mm38",
+      "za_royale_14",
       "not:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Urbain: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+       "Urbain: Reward match fifteen is me. Floette and me, at full power!"
       ],
       "flag": "za_mm39_battle",
       "battle": {
@@ -2316979,12 +2317169,12 @@
      "condition": [
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:158",
-      "za_mm38",
+      "za_royale_14",
       "not:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Urbain: The Infinite Royale's open - and I want my match. Floette and me, at full power!"
+       "Urbain: Reward match fifteen is me. Floette and me, at full power!"
       ],
       "flag": "za_mm39_battle",
       "battle": {
@@ -2318482,7 +2318672,7 @@
      "c.....N.N..cc",
      "c.....N.N...c",
      "ccccc.NN....c",
-     "cccc...N.c..c",
+     "ccccN..N.c..c",
      "c....N...cc.c",
      "c........c..c",
      "c.c.c.......c",
@@ -2318808,6 +2318998,27 @@
        ]
       },
       "_look": "sheet:kx_butler.png"
+     },
+     {
+      "text": "Mimi",
+      "action": "EVENT",
+      "_look": "mon:677",
+      "condition": [
+       "za_zygarde",
+       "not:za_ex1_go"
+      ],
+      "event": {
+       "lines": [
+        "(Emma's Espurr, Mimi, twitches: an unusual psychic energy, somewhere in the city.)",
+        "(You follow Emma and Mimi to a bakery stall - Emma was only hungry. You eat. Mimi isn't done.)",
+        "(Across town, a Holovator up to the rooftops. Mega Crystals everywhere - far more than usual.)",
+        "(A sparkling stone lies among them: the Diancite.)"
+       ],
+       "gift_item": {
+        "DIANCITE": 1
+       },
+       "flag": "za_ex1_go"
+      }
      },
      [
       {
@@ -2321513,11 +2321724,16 @@
       "flag": "za_mm38a",
       "cast": [],
       "call": [
-       "(A few days later. Team MZ gather in the lobby, remembering AZ.)",
-       "Lida: Hotel Z stays open. He'd want that.",
-       "Naveen: And I'm redoing the uniforms. Obviously.",
-       "(Your phone buzzes: Jett and Vinnie want you at Prism Tower - about your wish.)"
-      ]
+       "(A Poke Ball waits on the table in room 202: AZ's Lucario. It's yours to look after now.)",
+       "Lida: Rank A, and you still haven't claimed your wish.",
+       "(Your partner found AZ's will: Hotel Z and Floette are left to Team MZ.)",
+       "Naveen: Hotel Z stays open, then. And I'm redoing the uniforms. Obviously.",
+       "(Vinnie calls: meet him at Centrico, where Prism Tower stood - and bring your wish.)"
+      ],
+      "event": {
+       "gift_pokemon": 448,
+       "gift_level": 80
+      }
      },
      {
       "trigger": "enter",
@@ -2322164,6 +2322380,26 @@
     "call": [
      "(Grisham and Griselle climb up to the roof.)",
      "Grisham: Well done. I think we've earned a coffee break."
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_diancie",
+     "not:za_ex1"
+    ],
+    "flag": "za_ex1",
+    "cast": [],
+    "call": [
+     "Emma: Anistar's Sundial... AZ's weapon made the first Mega Stones, three thousand years ago. Lysandre's made more.",
+     "Emma: And AZ once saw something in Hoenn that may have started Mega Evolution itself."
     ]
    }
   ]
@@ -2324086,7 +2324322,7 @@
    "ccccccccccccccccccc.......cccc................cccc....c.....NN.......cccc...c............cccccccc...cccccccccccccccccccc",
    "ccccccccccccccccccc.....ccccccc............c..cccc....c..N...........ccc...c............cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...cccccccc.............c..c....N.c...N.N.........c................ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc.ccccccccccc............l.c......Nc.......N.........cc............cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.ccccccccccc............l.c......Nc..N....N.........cc............cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............c.....c..............c...............ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...........l.......c..c...........cc...k..............cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc..........................................k...............cccccccccccccccccccccccccccccccc",
@@ -2324664,13 +2324900,883 @@
     ],
     "event": {
      "lines": [
-      "Jett: You reached Rank A. A wish was promised - so, what will it be?",
-      "(You wish for the Z-A Royale to go on.)",
-      "Vinnie: Then the Infinite Royale it is. Everyone is registered - you, Team MZ, all of Lumiose's crews."
+      "(Outside Hotel Z, Ivor and Jacinthe agree for once: strong Trainers all over the city is what they both want.)",
+      "Vinnie: Your partner may make a wish too. ...To find the one they're looking for? No? Very well.",
+      "Jett: You reached Rank A. So, what will it be?",
+      "(You answer: We all battle Pokemon together.)",
+      "Jett: Then Quasartico keeps the Royale open - forever. The Infinite Z-A Royale."
      ],
      "flag": "za_mm38"
     }
    },
+   [
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_mm38",
+      "not:za_royale_1"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 1. Your opponent tonight: Driver Zach."
+      ],
+      "flag": "za_royale_1",
+      "battle": {
+       "name": "Driver Zach",
+       "class": "DRIVER",
+       "sprite": "b2_clerk_m.png",
+       "team": [
+        79,
+        16,
+        25
+       ],
+       "levels": [
+        62,
+        62,
+        62
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 1 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_1",
+      "not:za_royale_2"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 2. Your opponent tonight: Griselle."
+      ],
+      "flag": "za_royale_2",
+      "battle": {
+       "name": "Griselle",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_waiter.png",
+       "team": [
+        663,
+        323,
+        142,
+        376,
+        668
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 2 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 668
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_2",
+      "not:za_royale_3"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 3. Your opponent tonight: Lida."
+      ],
+      "flag": "za_royale_3",
+      "battle": {
+       "name": "Lida",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_f.png",
+       "team": [
+        693,
+        584,
+        587,
+        134,
+        121
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 3 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 121
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_3",
+      "not:za_royale_4"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 4. Your opponent tonight: Tarragon."
+      ],
+      "flag": "za_royale_4",
+      "battle": {
+       "name": "Tarragon",
+       "class": "WORKER",
+       "sprite": "b2_worker.png",
+       "team": [
+        450,
+        618,
+        660,
+        553,
+        530
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 4 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 530
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_4",
+      "not:za_royale_5"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 5. Your opponent tonight: Grade-Schooler Xavi."
+      ],
+      "flag": "za_royale_5",
+      "battle": {
+       "name": "Grade-Schooler Xavi",
+       "class": "SCHOOL_KID",
+       "sprite": "b2_school_kid_m.png",
+       "team": [
+        545,
+        199,
+        407,
+        65,
+        676
+       ],
+       "levels": [
+        79,
+        79,
+        79,
+        79,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 5 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_5",
+      "not:za_royale_6"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 6. Your opponent tonight: Gwynn."
+      ],
+      "flag": "za_royale_6",
+      "battle": {
+       "name": "Gwynn",
+       "class": "HEX_MANIAC",
+       "sprite": "b2_lady.png",
+       "team": [
+        354,
+        711,
+        94,
+        478,
+        609
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 6 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 609
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_6",
+      "not:za_royale_7"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 7. Your opponent tonight: Lebanne."
+      ],
+      "flag": "za_royale_7",
+      "battle": {
+       "name": "Lebanne",
+       "class": "MAID",
+       "sprite": "b2_waitress.png",
+       "team": [
+        715,
+        697,
+        334,
+        445,
+        691
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 7 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 691
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_7",
+      "not:za_royale_8"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 8. Your opponent tonight: Naveen."
+      ],
+      "flag": "za_royale_8",
+      "battle": {
+       "name": "Naveen",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_m.png",
+       "team": [
+        168,
+        302,
+        553,
+        681,
+        560
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 8 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 560
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_8",
+      "not:za_royale_9"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 9. Your opponent tonight: Office Worker Yvon."
+      ],
+      "flag": "za_royale_9",
+      "battle": {
+       "name": "Office Worker Yvon",
+       "class": "OFFICE_WORKER",
+       "sprite": "b2_clerk_m.png",
+       "team": [
+        683,
+        80,
+        685,
+        709,
+        666
+       ],
+       "levels": [
+        79,
+        79,
+        79,
+        79,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 9 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_9",
+      "not:za_royale_10"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 10. Your opponent tonight: Waiter Rintaro."
+      ],
+      "flag": "za_royale_10",
+      "battle": {
+       "name": "Waiter Rintaro",
+       "class": "WAITER",
+       "sprite": "b2_waiter.png",
+       "team": [
+        512,
+        197,
+        516,
+        196,
+        514
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 10 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_10",
+      "not:za_royale_11"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 11. Your opponent tonight: Canari."
+      ],
+      "flag": "za_royale_11",
+      "battle": {
+       "name": "Canari",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_f.png",
+       "team": [
+        695,
+        181,
+        618,
+        310,
+        702,
+        604
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 11 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 604
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_11",
+      "not:za_royale_12"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 12. Your opponent tonight: Mani."
+      ],
+      "flag": "za_royale_12",
+      "battle": {
+       "name": "Mani",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_m.png",
+       "team": [
+        695,
+        587,
+        26,
+        135,
+        26
+       ],
+       "levels": [
+        79,
+        79,
+        79,
+        79,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 12 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_12",
+      "not:za_royale_13"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 13. Your opponent tonight: Detective Emma."
+      ],
+      "flag": "za_royale_13",
+      "battle": {
+       "name": "Detective Emma",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_ace_trainer_f.png",
+       "team": [
+        181,
+        303,
+        428,
+        460,
+        448,
+        687
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 13 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 687
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_13",
+      "not:za_royale_14"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 14. Your opponent tonight: Corbeau."
+      ],
+      "flag": "za_royale_14",
+      "battle": {
+       "name": "Corbeau",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_veteran.png",
+       "team": [
+        24,
+        689,
+        407,
+        130,
+        569,
+        545
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 14 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 545
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_mm39",
+      "not:za_royale_16"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 16. Your opponent tonight: Ivor."
+      ],
+      "flag": "za_royale_16",
+      "battle": {
+       "name": "Ivor",
+       "class": "BLACK_BELT",
+       "sprite": "b2_black_belt.png",
+       "team": [
+        214,
+        308,
+        68,
+        701,
+        475,
+        870
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 16 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 870
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_16",
+      "not:za_royale_17"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 17. Your opponent tonight: Philippe."
+      ],
+      "flag": "za_royale_17",
+      "battle": {
+       "name": "Philippe",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_veteran.png",
+       "team": [
+        208,
+        212,
+        306,
+        707,
+        227
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 17 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 227
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_17",
+      "not:za_royale_18"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 18. Your opponent tonight: Lady Jacinthe."
+      ],
+      "flag": "za_royale_18",
+      "battle": {
+       "name": "Lady Jacinthe",
+       "class": "LADY",
+       "sprite": "b2_lady.png",
+       "team": [
+        703,
+        303,
+        699,
+        282,
+        700,
+        36
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 18 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 36
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_18",
+      "not:za_royale_19"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 19. Your opponent tonight: Grisham."
+      ],
+      "flag": "za_royale_19",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_veteran.png",
+       "team": [
+        675,
+        687,
+        668,
+        248,
+        373,
+        6
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 19 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 6
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_19",
+      "not:za_royale_20"
+     ],
+     "event": {
+      "lines": [
+       "Desk: Infinite Z-A Royale, reward match 20. Your opponent tonight: Vinnie."
+      ],
+      "flag": "za_royale_20",
+      "battle": {
+       "name": "Vinnie",
+       "class": "PKMN_TRAINER",
+       "sprite": "b2_clerk_f.png",
+       "team": [
+        229,
+        319,
+        362,
+        428,
+        780
+       ],
+       "levels": [
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Desk: Reward match 20 - yours! A rare prize is on its way."
+        ]
+       },
+       "is_boss_battle": true,
+       "mega": 780
+      }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Desk: Reward match fifteen is your partner's, outside Hotel Z."
+      ]
+     },
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_14",
+      "not:za_mm39"
+     ]
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Desk: Twenty reward matches won! The Royale goes on - forever."
+      ]
+     },
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "za_royale_20"
+     ]
+    }
+   ],
    {
     "text": "Safety Group Rep",
     "action": "EVENT",
@@ -2339807,7 +2340913,7 @@
      "c.....N.N.....ccc",
      "c.............ccc",
      "c.............ccc",
-     "cccc.......cccccc",
+     "cccc......Ncccccc",
      "cccc.......cccccc",
      "c.............ccc",
      "cccc.......cccccc",
@@ -2339926,6 +2341032,57 @@
        ],
        "_look": "sheet:kx_scientist_m.png"
       }
+     ],
+     [
+      {
+       "text": "Big screen",
+       "action": "EVENT",
+       "_look": "sheet:b2_item_ball.png",
+       "no_tag": true,
+       "condition": [
+        "za_zygarde",
+        "not:za_ex2_go"
+       ],
+       "event": {
+        "lines": [
+         "(The old lab's big screen flickers on. Two Mega Stones sit in a tray beneath it: the Mewtwonite X and Y.)",
+         "(Systems wake all over B3F. A containment door hisses open...)",
+         "Mable (on the phone): That's Team Flare's Project M. Catch it before it gets loose in the city!"
+        ],
+        "gift_item": {
+         "MEWTWONITE_X": 1,
+         "MEWTWONITE_Y": 1
+        },
+        "flag": "za_ex2_go"
+       }
+      },
+      {
+       "text": "Mewtwo",
+       "action": "EVENT",
+       "color": "RED",
+       "_look": "mon:150",
+       "condition": [
+        "za_ex2_go",
+        {
+         "any": [
+          "not:za_mewtwo",
+          "legend_back:za_mewtwo"
+         ]
+        }
+       ],
+       "event": {
+        "world": "kalos_story",
+        "lines": [
+         "(Mewtwo floats out of the dark.)"
+        ],
+        "legend": {
+         "id": 150,
+         "name": "Mewtwo",
+         "level": 80,
+         "victory_flag": "za_mewtwo"
+        }
+       }
+      }
      ]
     ],
     "scenes": [
@@ -2339943,6 +2341100,25 @@
        "Lysandre: Five years ago Zygarde shielded everyone from the ultimate weapon. Me too. It was left weak.",
        "Lysandre: It needs all of its Cells to destroy a device hidden inside Prism Tower.",
        "Grisham: And for that, someone must carry AZ's Floette to it. Ask your hotel's owner what he built."
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "za_mewtwo",
+       "not:za_ex2"
+      ],
+      "flag": "za_ex2",
+      "cast": [],
+      "call": [
+       "Mable (hologram): Team Flare wanted it for the Ultimate Weapon. It wouldn't answer to the Mega Stones, so they shelved it."
       ]
      }
     ]
