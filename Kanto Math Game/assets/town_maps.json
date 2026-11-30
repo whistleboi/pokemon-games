@@ -193235,6 +193235,49 @@
       24
      ]
     },
+    "condition": [
+     "not:sinnoh_parcel_delivered",
+     "not:has_coal_badge"
+    ],
+    "every": true,
+    "cast": [
+     {
+      "sheet": "pt_icpo.png",
+      "from": [
+       58,
+       20
+      ],
+      "to": "player",
+      "lines": [
+       "Looker: Ah! Wait one moment, if you please.",
+       "Looker: Hello there. Have you visited the Trainers' School? A friend of yours was looking for you there.",
+       "Looker: You should go and see. Then you may go on your way."
+      ],
+      "leave": [
+       58,
+       20
+      ]
+     },
+     {
+      "you": [
+       [
+        59,
+        22
+       ]
+      ],
+      "face": "l"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      60,
+      21,
+      60,
+      24
+     ]
+    },
     "condition": "not:got_poketch",
     "every": true,
     "cast": [
