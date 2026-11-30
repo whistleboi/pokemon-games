@@ -123,6 +123,16 @@ for k, v in UNOVA.items():   # (Unova's own file, merged the same way)
         DATA[k] = dict(v, **DATA[k])
     elif k not in DATA:
         DATA[k] = v
+KALOS = load("kalos_area_data.json")
+for k, v in KALOS.items():   # (Kalos's own file, merged the same way)
+    if k == "STORY_PROGRESSION":
+        DATA[k] = dict(DATA[k], **v)
+    elif k == "JOURNAL_MISSIONS":
+        continue
+    elif isinstance(v, dict) and isinstance(DATA.get(k), dict):
+        DATA[k] = dict(v, **DATA[k])
+    elif k not in DATA:
+        DATA[k] = v
 ORRE = load("orre_area_data.json")
 for k, v in ORRE.items():   # (Orre's own file, merged the same way)
     if k == "STORY_PROGRESSION":
@@ -143,7 +153,7 @@ _ns["_apply_overlays"](A, DATA)
 PLACES = DATA["STORY_PROGRESSION"]
 MISSIONS = (AREA["GAME_CONFIG"]["JOURNAL_MISSIONS"] + SEVII.get("JOURNAL_MISSIONS", []) + JOHTO.get("JOURNAL_MISSIONS", [])
             + ORANGE.get("JOURNAL_MISSIONS", []) + HOENN.get("JOURNAL_MISSIONS", []) + SINNOH.get("JOURNAL_MISSIONS", [])
-            + UNOVA.get("JOURNAL_MISSIONS", []) + ORRE.get("JOURNAL_MISSIONS", []))
+            + UNOVA.get("JOURNAL_MISSIONS", []) + ORRE.get("JOURNAL_MISSIONS", []) + KALOS.get("JOURNAL_MISSIONS", []))
 
 
 def region_of(key):
@@ -161,6 +171,8 @@ def region_of(key):
         return "UNOVA"
     if key in ORRE["STORY_PROGRESSION"]:
         return "ORRE"
+    if key in KALOS["STORY_PROGRESSION"]:
+        return "KALOS"
     return "KANTO"
 MAPS = load("town_maps.json")
 LEVELS = load("area_levels.json")
@@ -381,7 +393,8 @@ def fishable(key):
 
 
 SLOT_KINDS = {"grass": None, "dark": "Dark grass", "rustle": "Rustling grass", "surf": "Surfing", "ripple": "Rippling water",
-              "fish": "Fishing", "fish_ripple": "Fishing (ripples)"}
+              "fish": "Fishing", "fish_ripple": "Fishing (ripples)",
+              "yellow": "Yellow flowers", "purple": "Purple flowers", "red": "Red flowers", "rough": "Rough terrain"}   # (X / Y's flower patches and rough ground: Kalos, src/world/wild_tables.py KINDS)
 SEASON_WORDS = {"SPRING": "Spring", "SUMMER": "Summer", "AUTUMN": "Autumn", "WINTER": "Winter"}
 
 
@@ -881,8 +894,10 @@ def region_keys(region):
         return [k for k in MAPS if k in UNOVA["STORY_PROGRESSION"]]
     if region == "ORRE":
         return [k for k in MAPS if k in ORRE["STORY_PROGRESSION"]]
+    if region == "KALOS":
+        return [k for k in MAPS if k in KALOS["STORY_PROGRESSION"]]
     kanto = (set(AREA["STORY_PROGRESSION"]) - sevii - set(JOHTO["STORY_PROGRESSION"]) - set(ORANGE["STORY_PROGRESSION"])
-             - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]))
+             - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]) - set(KALOS["STORY_PROGRESSION"]))
     return [k for k in MAPS if k in kanto and (AREA["STORY_PROGRESSION"][k].get("region") in (None, "KANTO"))]
 
 
