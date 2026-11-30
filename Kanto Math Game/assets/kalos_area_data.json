@@ -1700,7 +1700,7 @@
       "min_rounds": 2,
       "trainer_pool": [
         {"name": "Backpacker Heike", "class": "BACKPACKER", "sprite": "hiker.png", "team": [161], "levels": [12], "rewards": {"balls": 2}},
-        {"name": "Twins Faith & Joy", "class": "TWINS", "sprite": "twins.png", "team": [312, 311], "levels": [11, 11], "rewards": {"balls": 2}},
+        {"name": "Twins Faith & Joy", "double": true, "class": "TWINS", "sprite": "twins.png", "team": [312, 311], "levels": [11, 11], "rewards": {"balls": 2}},
         {"name": "Rising Star Hamish", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [64], "levels": [13], "rewards": {"balls": 2}},
         {"name": "Rising Star Tyson", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [399, 43], "levels": [12, 10], "rewards": {"balls": 2}},
         {"name": "Roller Skater Florin", "class": "ROLLER_SKATER", "sprite": "orre_roller_boy_kaib.png", "team": [84], "levels": [12], "rewards": {"balls": 2}},
@@ -1736,7 +1736,7 @@
         {"name": "Tourist Mari", "class": "TOURIST", "sprite": "beauty.png", "team": [314], "levels": [14], "rewards": {"balls": 2}},
         {"name": "Tourist Eriko", "class": "TOURIST", "sprite": "beauty.png", "team": [263, 316, 280], "levels": [11, 11, 11], "rewards": {"balls": 2}},
         {"name": "Tourist Hiroko", "class": "TOURIST", "sprite": "beauty.png", "team": [25, 54, 16], "levels": [11, 11, 11], "rewards": {"balls": 2}},
-        {"name": "Poke Fan Family Jan & Erin", "class": "POKEFAN", "sprite": "pokefan_m.png", "team": [676, 676], "levels": [14, 14], "rewards": {"balls": 2}}
+        {"name": "Poke Fan Family Jan & Erin", "double": true, "class": "POKEFAN", "sprite": "pokefan_m.png", "team": [676, 676], "levels": [14, 14], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -1762,7 +1762,7 @@
       "trainer_pool": [
         {"name": "Artist Pierre", "class": "ARTIST", "sprite": "gentleman.png", "team": [235], "levels": [16], "rewards": {"balls": 2}},
         {"name": "Artist Georgia", "class": "ARTIST", "sprite": "beauty.png", "team": [235], "levels": [16], "rewards": {"balls": 2}},
-        {"name": "Artist Family Mona & Paolo", "class": "ARTIST", "sprite": "gentleman.png", "team": [235, 235], "levels": [16, 16], "rewards": {"balls": 2}}
+        {"name": "Artist Family Mona & Paolo", "double": true, "class": "ARTIST", "sprite": "gentleman.png", "team": [235, 235], "levels": [16, 16], "rewards": {"balls": 2}}
       ],
       "area_boss": {"id": 143, "name": "Snorlax", "level": 15, "victory_flag": "route7_boss_defeated"},
       "route_menu": [{"text": "WAKE SNORLAX", "action": "BOSS", "condition": "boss_available_with_flute", "color": "GOLD"}, {"text": "MAWILITE", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_mawilite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the MAWILITE!"], "gift_item": {"MAWILITE": 1}, "flag": "got_mawilite"}}, 
