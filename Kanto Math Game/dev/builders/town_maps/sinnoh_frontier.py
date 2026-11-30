@@ -62,7 +62,8 @@ def build(johto_maps):
         r["roofs"] = {"_picture": {"f": f"pt_ground/{pr['zone']}.png", "at": [0, 0]}}
         r.pop("overheads", None)
         r.pop("land", None)
-    return e
+    rooms["sgate"]["land"] = {"48,52": [48, 50], "49,52": [49, 50]}   # (the gate's doors are in the plaza's bottom edge, wall
+    return e                                                              #  below: out onto the plaza just above them; 11-29)
 
 
 def _platinum(o):

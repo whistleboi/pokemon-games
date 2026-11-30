@@ -157,4 +157,16 @@ if not fails:
     check(int((op0 & _np.isfinite(_f)).sum()) == int(op0.sum()) > 600,
           f"X's own floor height under every open tile of Vaniville ({int((op0 & _np.isfinite(_f)).sum())}/{int(op0.sum())})")
 
+    # -- 11-30 (steps 0b / 0g closed): X's item-ball table, its map-track table, line breaks in its lines
+    import xscript as _XS, xmusic as _XMU, xcontent as _XC
+    _B = _XS.balls(rom)
+    _it = _XC.text(rom, "items")
+    check(len(_B) == 406 and [_it[_B[n][0]] for n in (45, 46, 47, 48)] == ["TM73", "Mind Plate", "X Accuracy", "Thunder Stone"],
+          f"X's ball table: 406 balls; Route 10's four as X has them ({[_it[_B[n][0]] for n in (45, 46, 47, 48)]})")
+    _tt = _XMU.track_table(rom, _X)
+    check(_tt[5] == "t_01" and _tt[0x0B] == "r_a" and _tt[0x0C] == "r_b" and _tt[0x3F] == "d_05" and _tt[0x47] == "gate",
+          f"X's map-track table: Vaniville t_01, Route 1 r_a, Routes 2-3 r_b, the Power Plant d_05, gates ({_tt[0x0B]}, {_tt[0x3F]})")
+    _ln = _XC.zone_lines(rom, 270)[1]
+    check(chr(10) in _ln and "city" + chr(10) + "when" in _ln, f"X's lines keep their line breaks ({_ln[:60]!r})")
+
 print(f"##### {len(fails)} failures")

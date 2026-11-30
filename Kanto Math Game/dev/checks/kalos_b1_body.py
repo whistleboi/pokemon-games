@@ -43,10 +43,10 @@ check(_tm["KALOS_ROUTE_2"]["exits"].get("^") == "SANTALUNE_FOREST" and _tm["SANT
 check(_tm["KALOS_ROUTE_3"]["exits"] == {"^": "SANTALUNE_CITY", "v": "SANTALUNE_FOREST"}, "Route 3 -> Santalune City")
 check(set(_tm["SANTALUNE_CITY"]["exits"].values()) == {"KALOS_ROUTE_3", "KALOS_ROUTE_4", "KALOS_ROUTE_22"},
       "Santalune's three ways out: Routes 3, 4 and 22")
-check(_tm["KALOS_ROUTE_4"]["exits"].get("^") == "LUMIOSE_GATE_SOUTH" and "LUMIOSE_CITY" in _tm["KALOS_ROUTE_22"]["exits"].values(),
-      "Routes 4 and 22 end at Lumiose's gates (Route 4: X's gate building, batch 2)")
+check(_tm["KALOS_ROUTE_4"]["exits"].get("^") == "LUMIOSE_GATE_SOUTH" and "KALOS_LEAGUE_GATE" in _tm["KALOS_ROUTE_22"]["exits"].values(),
+      "Route 4 ends at Lumiose's gate (X's gate building, batch 2); Route 22 at the Pokemon League gate (batch 12)")
 r22 = _tm["KALOS_ROUTE_22"]["art"]
-check(all(set(r) == {"c"} for r in r22[35:]), "Route 22 past the river is shut till Surf")
+check(any(set(r) != {"c"} for r in r22[35:]), "Route 22's south side, past the river, is walked now (Surf: batch 12)")
 check(sum(r.count("(") for r in r22) == 15, "Route 22's three low ledges (X's ledge tags), hopped west only")
 
 for k in B1:   # (every trainer the map stands has X's team in the area's pool)
@@ -165,7 +165,7 @@ for colour in ("red", "yellow"):
     check(got and got <= want, f"Route 4's {colour} flowers give the {colour} table's Pokemon ({sorted(got)} of {sorted(want)})")
 
 print("8) X's music")
-for area, want in (("SANTALUNE_FOREST", "d_01"), ("SANTALUNE_CITY", "c_01"), ("KALOS_ROUTE_4", "r_b"), ("KALOS_ROUTE_3", "r_a")):
+for area, want in (("SANTALUNE_FOREST", "d_01"), ("SANTALUNE_CITY", "c_01"), ("KALOS_ROUTE_4", "r_c"), ("KALOS_ROUTE_3", "r_b")):
     story.current_area_key = area; g.walk_town_room = None
     p = g.music.region_track("town", "KALOS") or ""
     check(p.replace("\\", "/").endswith("music/kalos/%s.ogg" % want), f"{area} plays X's own {want}")

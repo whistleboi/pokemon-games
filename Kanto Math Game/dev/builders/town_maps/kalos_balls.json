@@ -1,0 +1,2035 @@
+{
+ "_about": "Pokemon X's item balls: person script -> what it holds (xscript.py export, from X's shared script a/0/3/1 #17; TMs by X's TM list in its program)",
+ "balls": {
+  "7000": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7001": {
+   "item": "balls",
+   "count": 1,
+   "name": "a Poke Ball"
+  },
+  "7002": {
+   "item": "SUPER_POTION",
+   "count": 1,
+   "name": "a Super Potion"
+  },
+  "7003": {
+   "item": "REVIVE",
+   "count": 1,
+   "name": "a Revive"
+  },
+  "7004": {
+   "item": "DAWN_STONE",
+   "count": 1,
+   "name": "a Dawn Stone"
+  },
+  "7005": {
+   "item": "SUPER_POTION",
+   "count": 1,
+   "name": "a Super Potion"
+  },
+  "7006": {
+   "item": "ELIXIR",
+   "count": 1,
+   "name": "an Elixir"
+  },
+  "7007": {
+   "item": "DRACO_PLATE",
+   "count": 1,
+   "name": "the Draco Plate"
+  },
+  "7008": {
+   "item": "GREAT_BALL",
+   "count": 1,
+   "name": "a Great Ball"
+  },
+  "7009": {
+   "item": "ANTIDOTE",
+   "count": 1,
+   "name": "an Antidote"
+  },
+  "7010": {
+   "item": "SUPER_POTION",
+   "count": 1,
+   "name": "a Super Potion"
+  },
+  "7011": {
+   "item": "REPEL",
+   "count": 1,
+   "name": "a Repel"
+  },
+  "7012": {
+   "item": "POISON_BARB",
+   "count": 1,
+   "name": "a Poison Barb"
+  },
+  "7013": {
+   "item": "NET_BALL",
+   "count": 1,
+   "name": "a Net Ball"
+  },
+  "7014": {
+   "item": "ETHER",
+   "count": 1,
+   "name": "an Ether"
+  },
+  "7015": {
+   "item": "SUPER_POTION",
+   "count": 1,
+   "name": "a Super Potion"
+  },
+  "7016": {
+   "item": "SUPER_POTION",
+   "count": 1,
+   "name": "a Super Potion"
+  },
+  "7017": {
+   "item": "GREAT_BALL",
+   "count": 1,
+   "name": "a Great Ball"
+  },
+  "7018": {
+   "item": "TM289",
+   "count": 1,
+   "name": "TM289 (Hone Claws)"
+  },
+  "7019": {
+   "item": "X_ATTACK",
+   "count": 1,
+   "name": "an X Attack"
+  },
+  "7020": {
+   "item": "SHARP_BEAK",
+   "count": 1,
+   "name": "a Sharp Beak"
+  },
+  "7021": {
+   "item": "X_SP_ATK",
+   "count": 1,
+   "name": "an X Sp. Atk"
+  },
+  "7022": {
+   "item": "ANTIDOTE",
+   "count": 1,
+   "name": "an Antidote"
+  },
+  "7023": {
+   "item": "X_SPEED",
+   "count": 1,
+   "name": "an X Speed"
+  },
+  "7024": {
+   "item": "PARALYZE_HEAL",
+   "count": 1,
+   "name": "a Paralyze Heal"
+  },
+  "7025": {
+   "item": "TM045",
+   "count": 1,
+   "name": "TM045 (Venoshock)"
+  },
+  "7026": {
+   "item": "AWAKENING",
+   "count": 1,
+   "name": "an Awakening"
+  },
+  "7027": {
+   "item": "SUPER_REPEL",
+   "count": 1,
+   "name": "a Super Repel"
+  },
+  "7028": {
+   "item": "ULTRA_BALL",
+   "count": 1,
+   "name": "an Ultra Ball"
+  },
+  "7029": {
+   "item": "X_SP_DEF",
+   "count": 1,
+   "name": "an X Sp. Def"
+  },
+  "7030": {
+   "item": "PP_UP",
+   "count": 1,
+   "name": "a PP Up"
+  },
+  "7031": {
+   "item": "TINY_MUSHROOM",
+   "count": 1,
+   "name": "a Tiny Mushroom"
+  },
+  "7032": {
+   "item": "SILVER_POWDER",
+   "count": 1,
+   "name": "a Silver Powder"
+  },
+  "7033": {
+   "item": "TM027",
+   "count": 1,
+   "name": "TM027 (Aerial Ace)"
+  },
+  "7034": {
+   "item": "HP_UP",
+   "count": 1,
+   "name": "a HP Up"
+  },
+  "7035": {
+   "item": "LEAF_STONE",
+   "count": 1,
+   "name": "a Leaf Stone"
+  },
+  "7036": {
+   "item": "WATER_STONE",
+   "count": 1,
+   "name": "a Water Stone"
+  },
+  "7037": {
+   "item": "HEART_SCALE",
+   "count": 1,
+   "name": "a Heart Scale"
+  },
+  "7038": {
+   "item": "TM268",
+   "count": 1,
+   "name": "TM268 (Roost)"
+  },
+  "7039": {
+   "item": "X_DEFENSE",
+   "count": 1,
+   "name": "an X Defense"
+  },
+  "7040": {
+   "item": "PARALYZE_HEAL",
+   "count": 1,
+   "name": "a Paralyze Heal"
+  },
+  "7041": {
+   "item": "FIRE_STONE",
+   "count": 1,
+   "name": "a Fire Stone"
+  },
+  "7042": {
+   "item": "DUSK_BALL",
+   "count": 1,
+   "name": "a Dusk Ball"
+  },
+  "7043": {
+   "item": "HARD_STONE",
+   "count": 1,
+   "name": "a Hard Stone"
+  },
+  "7044": {
+   "item": "TM061",
+   "count": 1,
+   "name": "TM061 (Shadow Claw)"
+  },
+  "7045": {
+   "item": "TM082",
+   "count": 1,
+   "name": "TM082 (Thunder Wave)"
+  },
+  "7046": {
+   "item": "MIND_PLATE",
+   "count": 1,
+   "name": "the Mind Plate"
+  },
+  "7047": {
+   "item": "X_ACCURACY",
+   "count": 1,
+   "name": "an X Accuracy"
+  },
+  "7048": {
+   "item": "THUNDER_STONE",
+   "count": 1,
+   "name": "a Thunder Stone"
+  },
+  "7049": {
+   "item": "TM282",
+   "count": 1,
+   "name": "TM282 (Rock Polish)"
+  },
+  "7050": {
+   "item": "HYPER_POTION",
+   "count": 1,
+   "name": "a Hyper Potion"
+  },
+  "7051": {
+   "item": "NEST_BALL",
+   "count": 1,
+   "name": "a Nest Ball"
+  },
+  "7052": {
+   "item": "REVIVE",
+   "count": 1,
+   "name": "a Revive"
+  },
+  "7053": {
+   "item": "MOON_STONE",
+   "count": 1,
+   "name": "a Moon Stone"
+  },
+  "7054": {
+   "item": "BLACK_BELT",
+   "count": 1,
+   "name": "a Black Belt"
+  },
+  "7055": {
+   "item": "HYPER_POTION",
+   "count": 1,
+   "name": "a Hyper Potion"
+  },
+  "7056": {
+   "item": "ESCAPE_ROPE",
+   "count": 1,
+   "name": "an Escape Rope"
+  },
+  "7057": {
+   "item": "IRON",
+   "count": 1,
+   "name": "an Iron"
+  },
+  "7058": {
+   "item": "EARTH_PLATE",
+   "count": 1,
+   "name": "the Earth Plate"
+  },
+  "7059": {
+   "item": "TM180",
+   "count": 1,
+   "name": "TM180 (Gyro Ball)"
+  },
+  "7060": {
+   "item": "SACHET",
+   "count": 1,
+   "name": "a Sachet"
+  },
+  "7061": {
+   "item": "SHINY_STONE",
+   "count": 1,
+   "name": "a Shiny Stone"
+  },
+  "7062": {
+   "item": "WHIPPED_DREAM",
+   "count": 1,
+   "name": "a Whipped Dream"
+  },
+  "7063": {
+   "item": "GUARD_SPEC",
+   "count": 1,
+   "name": "a Guard Spec."
+  },
+  "7064": {
+   "item": "LEFTOVERS",
+   "count": 1,
+   "name": "a Leftovers"
+  },
+  "7065": {
+   "item": "DEEP_SEA_TOOTH",
+   "count": 1,
+   "name": "a Deep Sea Tooth"
+  },
+  "7066": {
+   "item": "TM105",
+   "count": 1,
+   "name": "TM105 (X Scissor)"
+  },
+  "7067": {
+   "item": "DIVE_BALL",
+   "count": 1,
+   "name": "a Dive Ball"
+  },
+  "7068": {
+   "item": "BIG_PEARL",
+   "count": 1,
+   "name": "a Big Pearl"
+  },
+  "7069": {
+   "item": "SPLASH_PLATE",
+   "count": 1,
+   "name": "the Splash Plate"
+  },
+  "7070": {
+   "item": "SMOOTH_ROCK",
+   "count": 1,
+   "name": "a Smooth Rock"
+  },
+  "7071": {
+   "item": "BURN_HEAL",
+   "count": 1,
+   "name": "a Burn Heal"
+  },
+  "7072": {
+   "item": "TM023",
+   "count": 1,
+   "name": "TM023 (Charge Beam)"
+  },
+  "7073": {
+   "item": "FLAME_PLATE",
+   "count": 1,
+   "name": "the Flame Plate"
+  },
+  "7074": {
+   "item": "SUN_STONE",
+   "count": 1,
+   "name": "a Sun Stone"
+  },
+  "7075": {
+   "item": "RARE_CANDY",
+   "count": 1,
+   "name": "a Rare Candy"
+  },
+  "7076": {
+   "item": "CLEANSE_TAG",
+   "count": 1,
+   "name": "a Cleanse Tag"
+  },
+  "7077": {
+   "item": "BIG_MUSHROOM",
+   "count": 1,
+   "name": "a Big Mushroom"
+  },
+  "7078": {
+   "item": "HYPER_POTION",
+   "count": 1,
+   "name": "a Hyper Potion"
+  },
+  "7079": {
+   "item": "DAMP_ROCK",
+   "count": 1,
+   "name": "a Damp Rock"
+  },
+  "7080": {
+   "item": "SPELL_TAG",
+   "count": 1,
+   "name": "a Spell Tag"
+  },
+  "7081": {
+   "item": "TM107",
+   "count": 1,
+   "name": "TM107 (Will O Wisp)"
+  },
+  "7082": {
+   "item": "MAX_REVIVE",
+   "count": 1,
+   "name": "a Max Revive"
+  },
+  "7083": {
+   "item": "MAX_ETHER",
+   "count": 1,
+   "name": "a Max Ether"
+  },
+  "7084": {
+   "item": "QUICK_BALL",
+   "count": 1,
+   "name": "a Quick Ball"
+  },
+  "7085": {
+   "item": "METAL_COAT",
+   "count": 1,
+   "name": "a Metal Coat"
+  },
+  "7086": {
+   "item": "TIMER_BALL",
+   "count": 1,
+   "name": "a Timer Ball"
+  },
+  "7087": {
+   "item": "NET_BALL",
+   "count": 1,
+   "name": "a Net Ball"
+  },
+  "7088": {
+   "item": "REVIVE",
+   "count": 1,
+   "name": "a Revive"
+  },
+  "7089": {
+   "item": "DIRE_HIT",
+   "count": 1,
+   "name": "a Dire Hit"
+  },
+  "7090": {
+   "item": "PP_UP",
+   "count": 1,
+   "name": "a PP Up"
+  },
+  "7091": {
+   "item": "FULL_HEAL",
+   "count": 1,
+   "name": "a Full Heal"
+  },
+  "7092": {
+   "item": "PROTEIN",
+   "count": 1,
+   "name": "a Protein"
+  },
+  "7093": {
+   "item": "MACHO_BRACE",
+   "count": 1,
+   "name": "a Macho Brace"
+  },
+  "7094": {
+   "item": "STONE_PLATE",
+   "count": 1,
+   "name": "the Stone Plate"
+  },
+  "7095": {
+   "item": "TM094",
+   "count": 1,
+   "name": "TM094 (Dark Pulse)"
+  },
+  "7096": {
+   "item": "RARE_CANDY",
+   "count": 1,
+   "name": "a Rare Candy"
+  },
+  "7097": {
+   "item": "MAX_POTION",
+   "count": 1,
+   "name": "a Max Potion"
+  },
+  "7098": {
+   "item": "FIST_PLATE",
+   "count": 1,
+   "name": "the Fist Plate"
+  },
+  "7099": {
+   "item": "DIVE_BALL",
+   "count": 1,
+   "name": "a Dive Ball"
+  },
+  "7100": {
+   "item": "SMOKE_BALL",
+   "count": 1,
+   "name": "a Smoke Ball"
+  },
+  "7101": {
+   "item": "TWISTED_SPOON",
+   "count": 1,
+   "name": "a Twisted Spoon"
+  },
+  "7102": {
+   "item": "TM030",
+   "count": 1,
+   "name": "TM030 (Snarl)"
+  },
+  "7103": {
+   "item": "DREAD_PLATE",
+   "count": 1,
+   "name": "the Dread Plate"
+  },
+  "7104": {
+   "item": "PROTECTOR",
+   "count": 1,
+   "name": "a Protector"
+  },
+  "7105": {
+   "item": "HEART_SCALE",
+   "count": 1,
+   "name": "a Heart Scale"
+  },
+  "7106": {
+   "item": "TM150",
+   "count": 1,
+   "name": "TM150 (Stone Edge)"
+  },
+  "7107": {
+   "item": "HYPER_POTION",
+   "count": 1,
+   "name": "a Hyper Potion"
+  },
+  "7108": {
+   "item": "ICE_HEAL",
+   "count": 1,
+   "name": "an Ice Heal"
+  },
+  "7109": {
+   "item": "MAX_REPEL",
+   "count": 1,
+   "name": "a Max Repel"
+  },
+  "7110": {
+   "item": "NEVER_MELT_ICE",
+   "count": 1,
+   "name": "a Never-Melt Ice"
+  },
+  "7111": {
+   "item": "TM284",
+   "count": 1,
+   "name": "TM284 (Frost Breath)"
+  },
+  "7112": {
+   "item": "ETHER",
+   "count": 1,
+   "name": "an Ether"
+  },
+  "7113": {
+   "item": "ZINC",
+   "count": 1,
+   "name": "a Zinc"
+  },
+  "7114": {
+   "item": "ICY_ROCK",
+   "count": 1,
+   "name": "an Icy Rock"
+  },
+  "7115": {
+   "item": "ICICLE_PLATE",
+   "count": 1,
+   "name": "the Icicle Plate"
+  },
+  "7116": {
+   "item": "CALCIUM",
+   "count": 1,
+   "name": "a Calcium"
+  },
+  "7117": {
+   "item": "RARE_CANDY",
+   "count": 1,
+   "name": "a Rare Candy"
+  },
+  "7118": {
+   "item": "HYPER_POTION",
+   "count": 1,
+   "name": "a Hyper Potion"
+  },
+  "7119": {
+   "item": "PP_UP",
+   "count": 1,
+   "name": "a PP Up"
+  },
+  "7120": {
+   "item": "X_DEFENSE",
+   "count": 1,
+   "name": "an X Defense"
+  },
+  "7121": {
+   "item": "MAX_ETHER",
+   "count": 1,
+   "name": "a Max Ether"
+  },
+  "7122": {
+   "item": "STAR_PIECE",
+   "count": 1,
+   "name": "a Star Piece"
+  },
+  "7123": {
+   "item": "HEAT_ROCK",
+   "count": 1,
+   "name": "a Heat Rock"
+  },
+  "7124": {
+   "item": "ESCAPE_ROPE",
+   "count": 1,
+   "name": "an Escape Rope"
+  },
+  "7125": {
+   "item": "REAPER_CLOTH",
+   "count": 1,
+   "name": "a Reaper Cloth"
+  },
+  "7126": {
+   "item": "DUSK_STONE",
+   "count": 1,
+   "name": "a Dusk Stone"
+  },
+  "7127": {
+   "item": "X_ATTACK",
+   "count": 1,
+   "name": "an X Attack"
+  },
+  "7128": {
+   "item": "ELIXIR",
+   "count": 1,
+   "name": "an Elixir"
+  },
+  "7129": {
+   "item": "FULL_HEAL",
+   "count": 1,
+   "name": "a Full Heal"
+  },
+  "7130": {
+   "item": "IRON_PLATE",
+   "count": 1,
+   "name": "the Iron Plate"
+  },
+  "7131": {
+   "item": "TM114",
+   "count": 1,
+   "name": "TM114 (Shadow Ball)"
+  },
+  "7132": {
+   "item": "GRISEOUS_ORB",
+   "count": 1,
+   "name": "a Griseous Orb"
+  },
+  "7133": {
+   "item": "DRAGON_SCALE",
+   "count": 1,
+   "name": "a Dragon Scale"
+  },
+  "7134": {
+   "item": "TM058",
+   "count": 1,
+   "name": "TM058 (Brick Break)"
+  },
+  "7135": {
+   "item": "MAX_REVIVE",
+   "count": 1,
+   "name": "a Max Revive"
+  },
+  "7136": {
+   "item": "HP_UP",
+   "count": 1,
+   "name": "a HP Up"
+  },
+  "7137": {
+   "item": "RARE_BONE",
+   "count": 1,
+   "name": "a Rare Bone"
+  },
+  "7138": {
+   "item": "PP_UP",
+   "count": 1,
+   "name": "a PP Up"
+  },
+  "7139": {
+   "item": "TOXIC_PLATE",
+   "count": 1,
+   "name": "the Toxic Plate"
+  },
+  "7140": {
+   "item": "TM148",
+   "count": 1,
+   "name": "TM148 (Sludge Bomb)"
+  },
+  "7141": {
+   "item": "PARALYZE_HEAL",
+   "count": 1,
+   "name": "a Paralyze Heal"
+  },
+  "7142": {
+   "item": "PROTEIN",
+   "count": 1,
+   "name": "a Protein"
+  },
+  "7143": {
+   "item": "MEADOW_PLATE",
+   "count": 1,
+   "name": "the Meadow Plate"
+  },
+  "7144": {
+   "item": "X_ACCURACY",
+   "count": 1,
+   "name": "an X Accuracy"
+  },
+  "7145": {
+   "item": "TM119",
+   "count": 1,
+   "name": "TM119 (Energy Ball)"
+  },
+  "7146": {
+   "item": "MAX_ETHER",
+   "count": 1,
+   "name": "a Max Ether"
+  },
+  "7147": {
+   "item": "FULL_RESTORE",
+   "count": 1,
+   "name": "a Full Restore"
+  },
+  "7148": {
+   "item": "PIXIE_PLATE",
+   "count": 1,
+   "name": "the Pixie Plate"
+  },
+  "7149": {
+   "item": "TM120",
+   "count": 1,
+   "name": "TM120 (Psychic)"
+  },
+  "7150": {
+   "item": "INSECT_PLATE",
+   "count": 1,
+   "name": "the Insect Plate"
+  },
+  "7151": {
+   "item": "ELIXIR",
+   "count": 1,
+   "name": "an Elixir"
+  },
+  "7152": {
+   "item": "TM168",
+   "count": 1,
+   "name": "TM168 (Solar Beam)"
+  },
+  "7153": {
+   "item": "RARE_CANDY",
+   "count": 1,
+   "name": "a Rare Candy"
+  },
+  "7154": {
+   "item": "REPEAT_BALL",
+   "count": 1,
+   "name": "a Repeat Ball"
+  },
+  "7155": {
+   "item": "DUSK_BALL",
+   "count": 1,
+   "name": "a Dusk Ball"
+  },
+  "7156": {
+   "item": "TM054",
+   "count": 1,
+   "name": "TM054 (Psyshock)"
+  },
+  "7157": {
+   "item": "RARE_CANDY",
+   "count": 1,
+   "name": "a Rare Candy"
+  },
+  "7158": {
+   "item": "CARBOS",
+   "count": 1,
+   "name": "a Carbos"
+  },
+  "7159": {
+   "item": "PP_UP",
+   "count": 1,
+   "name": "a PP Up"
+  },
+  "7160": {
+   "item": "ZINC",
+   "count": 1,
+   "name": "a Zinc"
+  },
+  "7161": {
+   "item": "MAX_ELIXIR",
+   "count": 1,
+   "name": "a Max Elixir"
+  },
+  "7162": {
+   "item": "DRAGON_FANG",
+   "count": 1,
+   "name": "a Dragon Fang"
+  },
+  "7163": {
+   "item": "FULL_RESTORE",
+   "count": 1,
+   "name": "a Full Restore"
+  },
+  "7164": {
+   "item": "TM078",
+   "count": 1,
+   "name": "TM078 (Dragon Claw)"
+  },
+  "7165": {
+   "item": "X_ATTACK",
+   "count": 1,
+   "name": "an X Attack"
+  },
+  "7166": {
+   "item": "PEARL",
+   "count": 1,
+   "name": "a Pearl"
+  },
+  "7167": {
+   "item": "SUPER_POTION",
+   "count": 1,
+   "name": "a Super Potion"
+  },
+  "7168": {
+   "item": "X_SP_ATK",
+   "count": 1,
+   "name": "an X Sp. Atk"
+  },
+  "7169": {
+   "item": "X_DEFENSE",
+   "count": 1,
+   "name": "an X Defense"
+  },
+  "7170": {
+   "item": "TIMER_BALL",
+   "count": 1,
+   "name": "a Timer Ball"
+  },
+  "7171": {
+   "item": "SKY_PLATE",
+   "count": 1,
+   "name": "the Sky Plate"
+  },
+  "7172": {
+   "item": "ETHER",
+   "count": 1,
+   "name": "an Ether"
+  },
+  "7173": {
+   "item": "BIG_ROOT",
+   "count": 1,
+   "name": "a Big Root"
+  },
+  "7174": {
+   "item": "RARE_CANDY",
+   "count": 1,
+   "name": "a Rare Candy"
+  },
+  "7175": {
+   "item": "MAX_POTION",
+   "count": 1,
+   "name": "a Max Potion"
+  },
+  "7176": {
+   "item": "TM086",
+   "count": 1,
+   "name": "TM086 (Rock Slide)"
+  },
+  "7177": {
+   "item": "FULL_RESTORE",
+   "count": 1,
+   "name": "a Full Restore"
+  },
+  "7178": {
+   "item": "HEAL_BALL",
+   "count": 1,
+   "name": "a Heal Ball"
+  },
+  "7179": {
+   "item": "ESCAPE_ROPE",
+   "count": 1,
+   "name": "an Escape Rope"
+  },
+  "7180": {
+   "item": "ETHER",
+   "count": 1,
+   "name": "an Ether"
+  },
+  "7181": {
+   "item": "AMULET_COIN",
+   "count": 1,
+   "name": "an Amulet Coin"
+  },
+  "7182": {
+   "item": "ANTIDOTE",
+   "count": 1,
+   "name": "an Antidote"
+  },
+  "7183": {
+   "item": "ZAP_PLATE",
+   "count": 1,
+   "name": "the Zap Plate"
+  },
+  "7184": {
+   "item": "HYPER_POTION",
+   "count": 1,
+   "name": "a Hyper Potion"
+  },
+  "7185": {
+   "item": "BLACK_GLASSES",
+   "count": 1,
+   "name": "a Black Glasses"
+  },
+  "7186": {
+   "item": "REVIVE",
+   "count": 1,
+   "name": "a Revive"
+  },
+  "7187": {
+   "item": "RARE_CANDY",
+   "count": 1,
+   "name": "a Rare Candy"
+  },
+  "7188": {
+   "item": "SPOOKY_PLATE",
+   "count": 1,
+   "name": "the Spooky Plate"
+  },
+  "7189": {
+   "item": "REVIVE",
+   "count": 1,
+   "name": "a Revive"
+  },
+  "7190": {
+   "item": "SUPER_POTION",
+   "count": 1,
+   "name": "a Super Potion"
+  },
+  "7191": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7192": {
+   "item": "MAX_ETHER",
+   "count": 1,
+   "name": "a Max Ether"
+  },
+  "7193": {
+   "item": "NUGGET",
+   "count": 1,
+   "name": "a Nugget"
+  },
+  "7194": {
+   "item": "RARE_CANDY",
+   "count": 1,
+   "name": "a Rare Candy"
+  },
+  "7195": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7196": {
+   "item": "ANTIDOTE",
+   "count": 1,
+   "name": "an Antidote"
+  },
+  "7197": {
+   "item": "TM149",
+   "count": 1,
+   "name": "TM149 (Earthquake)"
+  },
+  "7198": {
+   "item": "STAR_PIECE",
+   "count": 1,
+   "name": "a Star Piece"
+  },
+  "7199": {
+   "item": "DEEP_SEA_SCALE",
+   "count": 1,
+   "name": "a Deep Sea Scale"
+  },
+  "7200": {
+   "item": "ADAMANT_ORB",
+   "count": 1,
+   "name": "an Adamant Orb"
+  },
+  "7201": {
+   "item": "LUSTROUS_ORB",
+   "count": 1,
+   "name": "a Lustrous Orb"
+  },
+  "7202": {
+   "item": "SOFT_SAND",
+   "count": 1,
+   "name": "a Soft Sand"
+  },
+  "7203": {
+   "item": "MIRACLE_SEED",
+   "count": 1,
+   "name": "a Miracle Seed"
+  },
+  "7204": {
+   "item": "ESCAPE_ROPE",
+   "count": 1,
+   "name": "an Escape Rope"
+  },
+  "7205": {
+   "item": "HM_CUT",
+   "count": 1,
+   "name": "HM01 (Cut)"
+  },
+  "7206": {
+   "item": "QUICK_BALL",
+   "count": 1,
+   "name": "a Quick Ball"
+  },
+  "7207": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7208": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7209": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7210": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7211": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7212": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7213": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7214": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7215": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7216": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7217": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7218": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7219": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7220": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7221": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7222": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7223": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7224": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7225": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7226": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7227": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7228": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7229": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7230": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7231": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7232": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7233": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7234": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7235": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7236": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7237": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7238": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7239": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7240": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7241": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7242": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7243": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7244": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7245": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7246": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7247": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7248": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7249": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7250": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7251": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7252": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7253": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7254": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7255": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7256": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7257": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7258": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7259": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7260": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7261": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7262": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7263": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7264": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7265": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7266": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7267": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7268": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7269": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7270": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7271": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7272": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7273": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7274": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7275": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7276": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7277": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7278": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7279": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7280": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7281": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7282": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7283": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7284": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7285": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7286": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7287": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7288": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7289": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7290": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7291": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7292": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7293": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7294": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7295": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7296": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7297": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7298": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7299": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7300": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7301": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7302": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7303": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7304": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7305": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7306": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7307": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7308": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7309": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7310": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7311": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7312": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7313": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7314": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7315": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7316": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7317": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7318": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7319": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7320": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7321": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7322": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7323": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7324": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7325": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7326": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7327": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7328": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7329": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7330": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7331": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7332": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7333": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7334": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7335": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7336": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7337": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7338": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7339": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7340": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7341": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7342": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7343": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7344": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7345": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7346": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7347": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7348": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7349": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7350": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7351": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7352": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7353": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7354": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7355": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7356": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7357": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7358": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7359": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7360": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7361": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7362": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7363": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7364": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7365": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7366": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7367": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7368": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7369": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7370": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7371": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7372": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7373": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7374": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7375": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7376": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7377": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7378": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7379": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7380": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7381": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7382": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7383": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7384": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7385": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7386": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7387": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7388": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7389": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7390": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7391": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7392": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7393": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7394": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7395": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7396": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7397": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7398": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7399": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7400": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7401": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7402": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7403": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7404": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  },
+  "7405": {
+   "item": "POTION",
+   "count": 1,
+   "name": "a Potion"
+  }
+ }
+}

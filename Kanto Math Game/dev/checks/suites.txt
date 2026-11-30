@@ -51,6 +51,7 @@ townsea                main     world,quick
 ui                     main     ui,quick
 vsseeker               main     story
 water_arrival          main     world
+za_megas               main     battle,items
 
 # systems
 ambush                 systems  world,wild
@@ -219,6 +220,22 @@ kalos_b1               kalos    story
 kalos_b2               kalos    story
 kalos_b3               kalos    story
 kalos_b4               kalos    story
+kalos_b5               kalos    story
+kalos_b6               kalos    story
+kalos_b7               kalos    story
+kalos_b8               kalos    story
+kalos_b9               kalos    story
+kalos_b10              kalos    story
+kalos_b12              kalos    story
+kalos_playthrough      kalos    long,playthrough
+kalos_b11              kalos    story
+kalos_b13              kalos    story
+kalos_b14              kalos    story
+kalos_b14b             kalos    story
+kalos_b14c             kalos    story
+kalos_b14e             kalos    story
+kalos_b14g             kalos    story
+kalos_b14d             kalos    story
 
 
 

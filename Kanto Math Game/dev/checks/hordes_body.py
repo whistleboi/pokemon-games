@@ -71,6 +71,8 @@ story.level_cap_mode = "NONE"
 story.enter_region("HOENN")
 story.story_flags["hoenn_version"] = "OMEGA_RUBY"
 story.current_area_key = "HOENN_ROUTE_101" if "HOENN_ROUTE_101" in g.loader.area_data["STORY_PROGRESSION"] else story.current_area_key
+from src.world import seasons as _seasons
+_seasons.area_weather = lambda *a, **k: None   # (11-30: no day weather, so the opening line is the horde's own, whatever today's weather is)
 
 print("1) the area hook: a horde pool and rate")
 area = {"horde_pool_percentages": {"41": 60, "41+41+41+42+42": 40}, "horde_rate": 0.25, "horde_levels": [6, 8]}

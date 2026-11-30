@@ -137,6 +137,7 @@ HELD = {"MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: i
         "FULL_INCENSE": {"price": 9600, "text": "Held: its holder always moves last."},   # (HGSS: Mt. Mortar; effect not built yet)
         "PURE_INCENSE": {"price": 9600, "text": "Give it to your lead Pokemon to hold: fewer wild Pokemon come near."},   # (HGSS: Mt. Silver, N16)
         "EXPERT_BELT": {"price": 4000, "text": "Held: its holder's super-effective moves hit harder."},   # (HGSS: Mt. Silver; effect not built yet)
+        "PRISM_SCALE": {"price": 500, "text": "A mysterious scale that shines in many colours. (Traded holding it, a Feebas evolves.)"},   # (X: Lumiose, office 3 4F)
         "DESTINY_KNOT": {"price": 200, "text": "Held: if its holder falls in love, the foe does too. At the Day Care, it passes on more of a parent's strengths."},   # (HGSS: Route 26; effect not built yet)
         "BLACK_BELT": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fighting-type moves hit harder."},   # (HGSS: Wesley, Lake of Rage)
         "CHOICE_SPECS": {"price": 4000, "text": "Held: Sp. Atk goes up by half, but its holder can only use the first move it picks."},   # (HGSS: Lake of Rage; effect not built yet)
@@ -604,6 +605,7 @@ STORY_TEXT = {
     "GRACIDEA": "A flower for Shaymin: in the daytime it changes Shaymin to its Sky Forme (use it again to change back).",
     "GOLD_TEETH": "The Safari Zone Warden's lost false teeth. He'll be glad to have them back.",
     "INTRIGUING_STONE": "An odd stone someone in town is keen to see.",
+    "POWER_PLANT_PASS": "A pass that unlocks the door of the Kalos Power Plant on Route 13.",
     "HERBA_MYSTICA": "A rare, powerful herb from Paldea's Titan Pokemon.",
     "EXPLORER_KIT": "A bag of tools for digging in the Underground.",
     "ADVENTURE_MAP": "A map from the Survival Area: it points the way to new places.",
@@ -686,6 +688,12 @@ STORY_TEXT = {
     "TIME_FLUTE": "Vander's flute. Its song can open one Shadow Pokemon's heart at once - it can be played only once.",   # (Colosseum: Mt. Battle, after Dakim)
     "F_DISK": "A disk Dakim dropped at Mt. Battle. It's marked F.",   # (Colosseum: it moves a floating platform in The Under)
     "EIN_FILE_F": "One of Cipher scientist Ein's files: notes on Cipher's admins and their Shadow Pokemon.",
+    "HONOR_OF_KALOS": "A medal shaped like the Kalos region, given to those who saved it from Team Flare.",   # (X: the parade, Kalos batch 12)
+    "XY_ELEVATOR_KEY": "The key to the lift in Lysandre Labs, under Lysandre Cafe.",   # (X: from Mable, Kalos batch 10)
+    "TMV_PASS": "A pass for the TMV high-speed train between Lumiose City and Kiloude City.",   # (X: from Sycamore, Kalos batch 13)
+    "VS_RECORDER": "A device that records battles. A thank-you from a fan of the Champion.",   # (X: Kiloude City)
+    "DNA_SPLICERS": "A splicer that fuses Kyurem with Reshiram or Zekrom - and splits them again.",   # (X: Kiloude City)
+    "LOOKER_TICKET": "A ticket Looker hid in Lumiose City, to test his new assistant.",   # (X: the Looker Bureau, Kalos batch 13)
     "ELEVATOR_KEY": "The key to the Pyrite Building's giant lift down to The Under.",   # (Colosseum: lifted off Miror B.'s peon Reath in the jail)
     "POWER_UP_PART": "A part the Kids Grid needs to get their network running again.",
     "R_DISK": "A disk marked R. In The Under's floating platform, it sends the platform right.",

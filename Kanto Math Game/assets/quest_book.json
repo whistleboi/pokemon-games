@@ -478,13 +478,14 @@
     ]},
     {"title": "The Rumble Badge", "chapters": [
       {"mission": "kalos_m8", "title": "The Tower of Mastery", "say": "Past Geosenge's standing stones and through Reflection Cave lies Shalour. At the Tower of Mastery, {rival_name} is waiting with a question about Mega Evolution."},
-      {"mission": "kalos_m9", "title": "The Heir to Mega Evolution", "say": "Korrina leads Shalour's Gym on roller skates. Win, and the Mega Ring is yours."}
+      {"mission": "kalos_m9", "title": "The Heir to Mega Evolution", "say": "Korrina leads Shalour's Gym on roller skates. Beat the skaters and the rails rise to her."},
+      {"mission": "kalos_m9a", "title": "The Mega Ring", "say": "With the Rumble Badge, climb the Tower of Mastery. Korrina waits on the balcony with the Mega Ring - and a Lucario that wants to come with you."}
     ]},
     {"title": "The Plant Badge", "chapters": [
-      {"mission": "kalos_m10", "title": "The Old Gardener", "say": "Route 12 runs along the coast to Coumarine. Ramos keeps a Gym of vines and old trees there."}
+      {"mission": "kalos_m10", "title": "The Old Gardener", "say": "Your rival brings Surf to Shalour's east gate. Route 12 runs along the coast to Coumarine, where the monorail climbs to Ramos's Gym of vines and old trees."}
     ]},
     {"title": "The Voltage Badge", "chapters": [
-      {"mission": "kalos_m11", "title": "Lumiose Blackout", "say": "Every light in Lumiose has gone out, and Prism Tower is dark. The trouble started at the Power Plant on Route 13."},
+      {"mission": "kalos_m11", "title": "Lumiose Blackout", "say": "Every light in Lumiose has gone out, and Prism Tower is dark. The trouble started at the Power Plant on Route 13 - and its door needs a Power Plant Pass. Dowse by the southwest boulder."},
       {"mission": "kalos_m12", "title": "Prism Tower", "say": "The lights are back. Clemont, the inventor, waits at the top of Prism Tower."}
     ]},
     {"title": "The Fairy Badge", "chapters": [
@@ -506,6 +507,125 @@
     ]},
     {"title": "The Kalos League", "chapters": [
       {"mission": "kalos_m20", "title": "Champion Diantha", "say": "Eight badges. Victory Road climbs to the Pokémon League, where four of Kalos's strongest wait, and then Champion Diantha."}
+    ]},
+    {"title": "Five Years Later", "chapters": [
+      {"mission": "kalos_za1", "title": "Five Years Later", "say": "A train at Lumiose Station runs to a Lumiose City in the middle of a grand redevelopment."},
+      {"mission": "kalos_za2", "title": "The Bag Thief", "say": "A Pancham ran off with your bag outside the station. Team up with the Trainer who wants you for a hotel advert."},
+      {"mission": "kalos_za3", "title": "Escape the Battle Zone", "say": "Night turns the streets into a Battle Zone. Get to Hotel Z, by Lysandre Cafe."},
+      {"mission": "kalos_za4", "title": "A New Life in Lumiose", "say": "You're on Team MZ now. Battle your partner at Hotel Z, then see Mable at the Research Lab on South Boulevard."}
+    ]},
+    {"title": "Team MZ's Climb", "chapters": [
+      {"mission": "kalos_za5", "title": "Rank Y", "say": "Zach the Driver waits by the taxis on South Boulevard for your first promotion match."},
+      {"mission": "kalos_za6", "title": "In Prism Tower's Shadow", "say": "The Fist of Justice is protesting at Rouge Plaza, and Emma, the Looker Bureau's new head, wants to meet you."},
+      {"mission": "kalos_za7", "title": "Rank X", "say": "Yvon the Office Worker is your promotion match, on Vernal Avenue's side of the plazas."},
+      {"mission": "kalos_za8", "title": "Naveen's Secret", "say": "Lida bets Naveen will tell you why he joined Team MZ, if you beat him at Hotel Z."},
+      {"mission": "kalos_za9", "title": "Rank W", "say": "Xavi, Academie Etoile's top student, is your next promotion match. The school's on North Boulevard."},
+      {"mission": "kalos_za10", "title": "Lida's Bag", "say": "Lida left her bag behind. Take it up to her on Hotel Z's second floor - she'll want a battle."},
+      {"mission": "kalos_za11", "title": "Rank V", "say": "Rintaro the Waiter serves battles at Restaurant Le Nah on South Boulevard. His monkeys all know Protect."}
+    ]},
+    {"title": "The Rogue Megas", "chapters": [
+      {"mission": "kalos_za12", "title": "That Mysterious Pokémon", "say": "A black, four-legged Pokémon waits outside Le Nah. Follow it."},
+      {"mission": "kalos_za13", "title": "Mega Evolution", "say": "Your partner wants a Mega battle at Hotel Z. Then Vinnie at Quasartico Inc., on North Boulevard."},
+      {"mission": "kalos_za14", "title": "Team MZ's Meeting", "say": "Back to Hotel Z for a strategy meeting over croissant curry."},
+      {"mission": "kalos_za15", "title": "Rogue Mega Slowbro", "say": "A Slowbro has Mega Evolved on its own in the southern plazas."},
+      {"mission": "kalos_za16", "title": "Rogue Mega Camerupt", "say": "A Camerupt is erupting in pink fire on South Boulevard's west side."},
+      {"mission": "kalos_za17", "title": "Rogue Mega Victreebel", "say": "A Victreebel is spraying poison over North Boulevard."},
+      {"mission": "kalos_za18", "title": "Zygarde's Test", "say": "Zygarde is waiting outside Hotel Z. It wants to see what you can do."}
+    ]},
+    {"title": "Canari and the Rogue Megas", "chapters": [
+      {"mission": "kalos_za19", "title": "Where Is Canari", "say": "Canari is your next promotion match, and nobody knows where she is. Naveen does - if you beat him at Hotel Z."},
+      {"mission": "kalos_za20", "title": "The Fan Quiz", "say": "Canari's fan quiz is at Racine Construction, by the salon on South Boulevard's west side. The password is Let's Go DYN4MO."},
+      {"mission": "kalos_za21", "title": "A Job for Team MZ", "say": "Back to Hotel Z. AZ has news of more Rogue Megas."},
+      {"mission": "kalos_za22", "title": "Rogue Mega Beedrill", "say": "A Beedrill has gone Rogue above Hotel Z."},
+      {"mission": "kalos_za23", "title": "Rogue Mega Hawlucha", "say": "A Hawlucha has gone Rogue on North Boulevard's rooftops."},
+      {"mission": "kalos_za24", "title": "Rogue Mega Banette", "say": "A Banette is splitting into decoys on South Boulevard."}
+    ]},
+    {"title": "The Fist of Justice", "chapters": [
+      {"mission": "kalos_za25", "title": "The Justice Dojo", "say": "The Fist of Justice's dojo is on North Boulevard. Its leader, Ivor, is your next match."},
+      {"mission": "kalos_za26", "title": "Where Is Gwynn", "say": "Ivor's sister Gwynn has vanished. Emma heard she was with Canari - ask Canari at Racine Construction."},
+      {"mission": "kalos_za27", "title": "The Clawitzer Fountain", "say": "A fountain of a Pokémon that beats Chandelure: the Clawitzer Fountain by Bleu Plaza. The sewers lie beneath."},
+      {"mission": "kalos_za28", "title": "Rank D", "say": "Gwynn is found. Ivor waits at the Justice Dojo."}
+    ]},
+    {"title": "The Rust Syndicate", "chapters": [
+      {"mission": "kalos_za29", "title": "The Rust Syndicate", "say": "Your partner owes the Rust Syndicate. Their office is on South Boulevard."},
+      {"mission": "kalos_za30", "title": "Rogue Mega Mawile", "say": "A Mawile has gone Rogue up the scaffolding on South Boulevard's west side."},
+      {"mission": "kalos_za31", "title": "Rogue Mega Barbaracle", "say": "A Barbaracle has gone Rogue in the waterways by Bleu Plaza."},
+      {"mission": "kalos_za32", "title": "The Holovator", "say": "A Rogue Ampharos is up on a Rouge rooftop, and the Holovator is broken. Gwynn can fix it."},
+      {"mission": "kalos_za33", "title": "Rust Jobs", "say": "Work off the debt: chase the Battle Connoisseurs off Centrico's court."},
+      {"mission": "kalos_za34", "title": "Rank C", "say": "Corbeau, the Rust Syndicate's boss, wants a match at his office."}
+    ]},
+    {"title": "The Battle Connoisseurs", "chapters": [
+      {"mission": "kalos_za35", "title": "Showdown on the Court", "say": "Back at Hotel Z, then Lida and Naveen want to battle you on the court outside."},
+      {"mission": "kalos_za36", "title": "A Suit for Dinner", "say": "The SBC has invited you to dinner. Boutique Couture on Vernal Avenue has a suit - for a price."},
+      {"mission": "kalos_za37", "title": "Dinner with Jacinthe", "say": "Lady Jacinthe waits at the top of Hotel Richissime."},
+      {"mission": "kalos_za38", "title": "Rogue Mega Froslass", "say": "Icicles are falling on North Boulevard: a Rogue Froslass."},
+      {"mission": "kalos_za39", "title": "Rogue Mega Altaria", "say": "An Altaria wheels over Centrico, pink and wild."},
+      {"mission": "kalos_za40", "title": "Rogue Mega Venusaur", "say": "Thorns cover a square on South Boulevard's west side."},
+      {"mission": "kalos_za41", "title": "The Jacinthe Zone", "say": "The street outside Hotel Z has turned purple. Jacinthe won't let you go until you come to her tournament."}
+    ]},
+    {"title": "Rank B", "chapters": [
+      {"mission": "kalos_za50", "title": "Rank B: The Tournament", "say": "Lady Jacinthe's crew tournament is on at Hotel Richissime, second floor. DYN4MO's Canari is your first match."},
+      {"mission": "kalos_za51", "title": "The Fist of Justice", "say": "Round two of Jacinthe's tournament: Ivor, leader of the Fist of Justice."},
+      {"mission": "kalos_za52", "title": "The Rust Syndicate", "say": "Round three: Corbeau, boss of the Rust Syndicate, and his Scolipede."},
+      {"mission": "kalos_za53", "title": "Zygarde Returns", "say": "Something has burst into the tournament hall. Zygarde wants another test."},
+      {"mission": "kalos_za54", "title": "Lady Jacinthe", "say": "The final match of the tournament, for Rank B: Lady Jacinthe of the Society of Battle Connoisseurs."}
+    ]},
+    {"title": "The Last Rogue Megas", "chapters": [
+      {"mission": "kalos_za55", "title": "Back to Hotel Z", "say": "Rank B. AZ has something to tell you at Hotel Z."},
+      {"mission": "kalos_za56", "title": "A Summons from Vinnie", "say": "Vinnie wants Team MZ at Quasartico Inc. on North Boulevard."},
+      {"mission": "kalos_za57", "title": "Rogue Mega Dragonite", "say": "A Dragonite is gathering a Hyper Beam over the southern plazas."},
+      {"mission": "kalos_za58", "title": "Rogue Mega Tyranitar", "say": "A Tyranitar has turned a street on South Boulevard's west side into quicksand."},
+      {"mission": "kalos_za59", "title": "The Bleu District Cordon", "say": "The Rust Syndicate has Bleu District shut. Philippe won't let you through without a battle."},
+      {"mission": "kalos_za60", "title": "Rogue Mega Starmie", "say": "Lida is waiting by a Rogue Mega Starmie in Bleu District."}
+    ]},
+    {"title": "The Truth of Ange", "chapters": [
+      {"mission": "kalos_za61", "title": "Rank A: A False Name", "say": "Your last promotion match is against someone called Grisham. AZ is waiting at Hotel Z."},
+      {"mission": "kalos_za62", "title": "Emma Knows", "say": "Emma at the Looker Bureau knows the name Grisham. She wants a battle first."},
+      {"mission": "kalos_za63", "title": "Mable's Past", "say": "Mable was Team Flare once. Ask her about Grisham at the Research Lab, third floor."},
+      {"mission": "kalos_za64", "title": "Nouveau Cafe", "say": "Grisham runs the Nouveau Cafe truck near Hotel Z. He'll meet you at the old Lysandre Cafe, past Griselle."},
+      {"mission": "kalos_za65", "title": "Lysandre Labs", "say": "The Labs under Lysandre Cafe are dark. Switch on three power zones, get past the Aegislash and ride the lift to B3F."},
+      {"mission": "kalos_za66", "title": "AZ's Confession", "say": "AZ is waiting on Hotel Z's roof, up on the second floor."},
+      {"mission": "kalos_za67", "title": "Grisham", "say": "Grisham waits at the Nouveau Cafe truck for your Rank A match. Six Pokémon."}
+    ]},
+    {"title": "Operation Protect Lumiose", "chapters": [
+      {"mission": "kalos_za68", "title": "Prism Tower's Dark Turn", "say": "The ground is shaking and Prism Tower glows pink. Back to Hotel Z."},
+      {"mission": "kalos_za69", "title": "Who Climbs the Tower", "say": "Only one of you can take Floette up Prism Tower. Your partner waits in Centrico Plaza."},
+      {"mission": "kalos_za70", "title": "Floette and Ange", "say": "Your partner is climbing Prism Tower with Floette. Go in after them."},
+      {"mission": "kalos_za71", "title": "Operation Protect Lumiose", "say": "Ange is fighting back. Get to Centrico Plaza and hear L's plan."},
+      {"mission": "kalos_za72", "title": "Team MZ's Street", "say": "Lida and Naveen hold the street by Hotel Z against a Rogue Heracross and Gengar."},
+      {"mission": "kalos_za73", "title": "The Fist of Justice", "say": "Ivor and Gwynn are clearing North Boulevard of three Rogue Megas."},
+      {"mission": "kalos_za74", "title": "DYN4MO's Scaffolding", "say": "Canari waits up the Racine scaffolding on South Boulevard's west side."},
+      {"mission": "kalos_za75", "title": "The Society's Zone", "say": "Lebanne holds North Boulevard's east side with Jacinthe's Zone."},
+      {"mission": "kalos_za76", "title": "The Syndicate's Ladder", "say": "Corbeau's crew has a ladder up to the roofs in the southern plazas."},
+      {"mission": "kalos_za77", "title": "Team Flare Nouveau", "say": "Grisham and Griselle hold the last street on South Boulevard."},
+      {"mission": "kalos_za78", "title": "The Last Cell", "say": "Every street is clear. L and Zygarde are waiting in Centrico Plaza."},
+      {"mission": "kalos_za79", "title": "Ange Floette", "say": "Ange Floette hangs over Prism Tower. Fight it with Zygarde at your side."}
+    ]},
+    {"title": "The Future of Lumiose City", "chapters": [
+      {"mission": "kalos_za80", "title": "The Future of Lumiose", "say": "A few days after the battle at Prism Tower, Team MZ gather at Hotel Z."},
+      {"mission": "kalos_za81", "title": "Your Wish", "say": "Rank A earned you a wish. Jett and Vinnie wait at Prism Tower to hear it."},
+      {"mission": "kalos_za83", "title": "Reward Matches", "say": "The Royale desk by Prism Tower's old site hands out reward matches, one opponent at a time. Win fourteen."},
+      {"mission": "kalos_za82", "title": "The Infinite Royale", "say": "Reward match fifteen is your partner's, outside Hotel Z."}
+    ]},
+    {"title": "Extra Missions", "chapters": [
+      {"mission": "kalos_za84", "title": "The Last Five", "say": "Reward matches sixteen to twenty are still waiting at the Royale desk."},
+      {"mission": "kalos_zaex1", "title": "Shine Bright like a Gemstone", "say": "Mimi at the Looker Bureau senses an unusual psychic energy somewhere in the city."},
+      {"mission": "kalos_zaex2", "title": "Project M", "say": "Something stirs on Lysandre Labs' lowest floor. The old screen there has woken up."},
+      {"mission": "kalos_zaex3", "title": "Raging Lightning", "say": "A boy on the roofs by the station wants to trade. Something strange is about to open there."}
+    ]},
+    {"title": "The One That Gives, the One That Takes", "chapters": [
+      {"mission": "kalos_za90", "title": "L Returns", "say": "A call brings you back to Hotel Z. L is waiting in the lobby with something he's remembered."},
+      {"mission": "kalos_za91", "title": "The One That Gives", "say": "Mable knows about the one that gives. Find her at the Research Lab, third floor."},
+      {"mission": "kalos_za92", "title": "Alpha Steelix", "say": "An Alpha Steelix is acting oddly on South Boulevard. Calm it down."},
+      {"mission": "kalos_za93", "title": "Alpha Gallade", "say": "An Alpha Gallade is acting oddly on North Boulevard. Calm it down."},
+      {"mission": "kalos_za94", "title": "Alpha Pangoro", "say": "An Alpha Pangoro is acting oddly on South Boulevard's west side. Calm it down."},
+      {"mission": "kalos_za95", "title": "Mable's Readings", "say": "All three Alphas are calm. Tell Mable at the Research Lab."},
+      {"mission": "kalos_za96", "title": "Xerneas", "say": "Xerneas is out on North Boulevard's east side. Catch it, and keep it safe."},
+      {"mission": "kalos_za97", "title": "The One That Takes", "say": "Grisham, by the Nouveau Cafe truck, says Vinnie has been tracking something in the sky. Go to Quasartico Inc."},
+      {"mission": "kalos_za98", "title": "The Simulator", "say": "Vinnie's battle simulator has three Rogue Megas ready: Victreebel, Hawlucha and Tyranitar."},
+      {"mission": "kalos_za99", "title": "Galerie de la Lune", "say": "Yveltal is heading for the roof of the Galerie de la Lune, in Rouge."},
+      {"mission": "kalos_za100", "title": "To Keep the World in Balance", "say": "Xerneas and Yveltal are both safe. L is waiting at Hotel Z."},
+      {"mission": "kalos_za101", "title": "Zygarde", "say": "Zygarde is waiting at the top of Prism Tower."}
     ]}
   ],
   "ORRE": [
