@@ -4,10 +4,19 @@
   "VANIVILLE_TOWN": "t_01",
   "KALOS_ROUTE_1": "t_01",
   "AQUACORDE_TOWN": "t_02",
-  "KALOS_ROUTE_2": "r_a"
+  "KALOS_ROUTE_2": "r_a",
+  "SANTALUNE_FOREST": "d_01",
+  "KALOS_ROUTE_3": "r_a",
+  "SANTALUNE_CITY": "c_01",
+  "KALOS_ROUTE_4": "r_b",
+  "KALOS_ROUTE_22": "r_b"
  },
  "rooms": {
-  "AQUACORDE_TOWN:potion_shop": "boutique"
+  "AQUACORDE_TOWN:potion_shop": "boutique",
+  "SANTALUNE_CITY:boutique": "boutique",
+  "SANTALUNE_CITY:center": "pokecen",
+  "SANTALUNE_CITY:gym_lobby": "gym",
+  "SANTALUNE_CITY:gym": "gym"
  },
  "kinds": {
   "center": "pokecen",

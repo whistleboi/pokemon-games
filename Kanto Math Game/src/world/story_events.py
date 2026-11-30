@@ -67,6 +67,10 @@ EVENTS = {
                      "player_lost": ["Shauna: Pretty good, right? We did it, partner!"]}}},
     "xy_mom_gifts": {"lines": ["{player_name} received a Town Map!", "{player_name} received a Potion!"],
                      "gift_item": {"POTION": 1}, "flag": "xy_mom_gifts"},   # (yours you already have: every region's Town Map, from the start)
+    "xy_forest_paralyze_heal": {"lines": ["{player_name} received a Paralyze Heal!"], "gift_item": {"PARALYZE_HEAL": 1},
+                                "flag": "xy_forest_paralyze_heal"},
+    "xy_adventure_rules": {"lines": ["{player_name} received the Adventure Rules!"], "gift_item": {"ADVENTURE_RULES": 1},
+                           "flag": "xy_adventure_rules"},
     "xy_route2_balls": {"lines": ["{player_name} received 10 Poke Balls!"], "gift_item": {"balls": 10}, "flag": "xy_route2_balls"},
     # ---------------- Unova (Black 2 / White 2's opening in Aspertia, Jordan 11-19; the scenes: dev/builders/town_maps/unova.py)
     "b2_bianca_starter": {"starter": "UNOVA"},
