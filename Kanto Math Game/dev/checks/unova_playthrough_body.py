@@ -1845,7 +1845,7 @@ def play_through():
                 PER[mid]["markers"].append(desc)
             ex = (st.exits if is_town(st) else st.run.floor.exits).get(tile)
             to_area = ex if isinstance(ex, str) and ex in AREAS else None
-            key = (L, ("M", to_area or tile, label))   # (with its words: the same tile can ask for something new - Icefall's cracked ice, 11-17)
+            key = (L, ("M", (to_area, tuple(tile)) if to_area and (guide.place_groups(g, to_area) or guide.place_groups(g, L[0])) else (to_area or tile), label))   # (with its words: the same tile can ask for something new - Icefall's cracked ice, 11-17)
             if TRIED[key] < 1 and to_area:
                 _ex = st.exits if is_town(st) else st.run.floor.exits
                 _gr = [(tg_, tl_) for tg_, tl_ in _stretches(_ex) if tg_ == to_area]
