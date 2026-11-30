@@ -9252,6 +9252,55 @@ PAST_CAS_ROOMS = {30: "plaza", 31: "gym_street", 32: "route4_street", 33: "mode_
 PAST_CAS_AREAS = {249: "PAST_SKYARROW_BRIDGE", 326: "PAST_UNOVA_ROUTE_4"}   # (51 / 326: part 6)
 
 
+def _join_exits(m):
+    """Every way out of a room reachable from its first: where White's grid walls a cave's parts apart (BW's heights and
+    steps join them), open the fewest wall tiles from each way out the first one doesn't reach (part 34, Mistralton Cave)."""
+    import collections
+    art = [list(r) for r in m["art"]]
+    h, w = len(art), len(art[0])
+    ex = set(m.get("exits") or {})
+    doors = [(x, y) for y in range(h) for x in range(w) if art[y][x] in ex]
+    walk = set('.N"b')
+
+    def reach(start):
+        seen, q = {start}, collections.deque([start])
+        while q:
+            x, y = q.popleft()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y + dy)
+                if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen and (art[n[1]][n[0]] in walk):
+                    seen.add(n)
+                    q.append(n)
+        return seen
+    if not doors:
+        return
+    for d in doors[1:]:
+        seen = reach(doors[0])
+        if any((d[0] + dx, d[1] + dy) in seen for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            continue
+        cost, prev, q = {d: 0}, {d: None}, collections.deque([d])   # (0-1 search: walls cost one)
+        hit = None
+        while q:
+            x, y = q.popleft()
+            if (x, y) in seen:
+                hit = (x, y)
+                break
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y + dy)
+                if not (1 <= n[0] < w - 1 and 1 <= n[1] < h - 1):
+                    continue
+                c = cost[(x, y)] + (0 if art[n[1]][n[0]] in walk else 1)
+                if c < cost.get(n, 1 << 30):
+                    cost[n], prev[n] = c, (x, y)
+                    (q.appendleft if c == cost[(x, y)] else q.append)(n)
+        t = hit
+        while t and t != d:
+            if art[t[1]][t[0]] not in walk and art[t[1]][t[0]] not in ex:
+                art[t[1]][t[0]] = "."
+            t = prev[t]
+    m["art"] = ["".join(r) for r in art]
+
+
 def _open_honey(m, inside=(1, 1, 47, 45)):
     """The honey walls of White's Bug Gym: walked through in the game, so a wall that shuts people off is opened (the
     shortest way through wall tiles inside the gym's footprint, from what the door reaches)."""
@@ -9788,7 +9837,7 @@ PAST_D = _past(_past_drift)
 # stones push the same way) and Mistralton City (107: White's own, 108 Skyla's Gym - White's cannons, as pads that shoot
 # you from platform to platform; Black 2's team for Skyla; the Jet Badge a keepsake; 109 the Center, 110-112 houses).
 # Route 7, Mistralton Cave and the airport's cargo run wait for a later part.
-OUTSIDE_W1.update({192: 191, 193: 191, 332: 331, 336: 331, 108: 107, 109: 107, 110: 107, 111: 107, 112: 107})
+OUTSIDE_W1.update({333: 331, 334: -1, 335: -1, 192: 191, 193: 191, 332: 331, 336: 331, 108: 107, 109: 107, 110: 107, 111: 107, 112: 107})
 
 
 def _past_storm():
@@ -9866,6 +9915,34 @@ def _past_storm():
         "Oh, dear! Your Pokemon... Somehow, they don't seem well. You should rest here for a little while.", "...",
         "What's this? Your Pokemon seem to be full of energy!"]}}}, {}, (20, 9))
     rest["title"] = "Rest House"
+    mc1 = room(333, {3: {"text": "Hiker Clarke", "action": "EVENT", "condition": ["not:w1_mc_clarke"], "event": {
+                         "lines": ["Mistralton Cave is a Hiker's dream!"], "battle": _w1(256), "flag": "w1_mc_clarke"}},
+                     4: {"text": "Hiker Hugh", "action": "EVENT", "condition": ["not:w1_mc_hugh"], "event": {
+                         "lines": ["Deep in this cave there's a Pokemon nobody's seen up close!"], "battle": _w1(255),
+                         "flag": "w1_mc_hugh"}},
+                     5: _pball("Poke Ball by the entrance", "MAX_REPEL", "mc_max_repel", "a Max Repel"),
+                     6: _pball("Poke Ball in the north", "HYPER_POTION", "mc_hyper_potion", "a Hyper Potion")},
+               {}, (60, 9), stairs={334: ("^", "ROOM:mc2")})
+    mc2 = room(334, {3: _pball("Poke Ball on the ledge", "TM086", "mc_tm086", "TM086 Rock Slide"),
+                     5: _pball("Poke Ball in the middle", "IRON", "mc_iron", "an Iron"),
+                     4: _pball("Poke Ball in the south", "HARD_STONE", "mc_hard_stone", "a Hard Stone")},
+               {}, None, stairs={333: ("v", "ROOM:mc1"), 335: ("^", "ROOM:guidance")})
+    guidance = room(335, {2: {"text": "Cobalion", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c115.png", "condition": ['past_hall_of_fame', 'not:w1_cobalion'], "boss": {"id": 638, "name": "Cobalion", "level": 42, "victory_flag": "w1_cobalion", "is_shiny": True, "lines": ['A noble Pokemon stands in the chamber - Cobalion!']}},
+                          6: _say("Man in the chamber", "It's not just about bonds between people and Pokemon. Having all "
+                                  "living things appreciate and trust each other would be best."),
+                          4: _pball("Poke Ball in the north-east", "DUSK_STONE", "mc_dusk_stone", "a Dusk Stone"),
+                          5: _pball("Poke Ball in the west", "RARE_CANDY", "mc_rare_candy", "a Rare Candy"),
+                          3: _pball("Poke Ball in the south", "REVIVE", "mc_revive", "a Revive")},
+                    {}, None, stairs={334: ("v", "ROOM:mc2")})
+    for _rm, _z in ((mc1, 333), (mc2, 334), (guidance, 335)):   # (the file's boulders: Strength)
+        for _p in GEO[str(_z)]["people"]:
+            if _p["code"] == 8197:
+                _put_char(_rm, _p["x"], _p["y"], "b")
+        _rm["title"] = "Mistralton Cave"
+    guidance["title"] = "Guidance Chamber"
+    for _rm in (mc1, mc2, guidance):   # (the cave's parts joined where BW's heights and steps join them: White's grid walls
+        _join_exits(_rm)                #  them - the fewest wall tiles from each way out, then from each person, as Burgh's Gym)
+        _open_honey(_rm, (1, 1, len(_rm["art"][0]) - 2, len(_rm["art"]) - 2))
     r6 = route(331, {
         0: _say("Hiker on the path", "Chargestone Cave seems like a complicated maze, but actually it's a straight road."),
         1: _say("Girl by the river", "Pokemon with Dry Skin love Water-type moves and rainy weather. I'm talking about the Ability "
@@ -9883,9 +9960,12 @@ def _past_storm():
         trainers={2: "Pokemon Ranger Shanti", 3: "Scientist Ron", 4: "Pokemon Ranger Richard", 5: "Parasol Lady Tihana",
                   6: "Parasol Lady Nicole", 7: "Scientist William", 8: "Scientist Maria"},
         hidden={"32,10": "TINY_MUSHROOM", "35,10": "BIG_MUSHROOM", "54,9": "TINY_MUSHROOM"},
-        rooms={"lab": lab, "house": rest}, inside={"39,17": "lab", "20,9": "house"}, title="Route 6 (two years ago)")
+        rooms={"lab": lab, "house": rest, "mc1": mc1, "mc2": mc2, "guidance": guidance},
+        inside={"39,17": "lab", "20,9": "house", "60,9": "mc1"}, title="Route 6 (two years ago)")
     _doors(r6, r6["inside"])
     _wall(r6, 0, 32, 31, 63)
+    r6["landings"] = r6.get("landings", []) + [[57, 9]]   # (part 34: Mistralton Cave's ledge, reached by Surf)
+    r6["split"] = True
     r6["edge_to"] = dict({"%d,0" % x: [min(max(x, 6), 8), 30] for x in range(4, 12)},
                          **{"%d,0" % x: [min(max(x, 16), 18), 30] for x in range(16, 22)},
                          **{"63,%d" % y: [1, min(max(y - 31, 19), 23)] for y in range(50, 56)})
@@ -10641,7 +10721,7 @@ PAST_F["ici"]["edge_to"].update({"%d,32" % x: [x - 34, 30] for x in range(48, 54
 # Black and White's own Victory Road (214 the mountainside; its caves 215-228 as its rooms, every door joined to its own
 # partner by the file's warps; the Trial Chamber 229 and the way up to the League (214's top door) wait for part 13 with
 # the League and N's Castle, questions/UNOVA.md 21). Cheren and Bianca on Route 10 and in the caves: story for later.
-OUTSIDE_W1.update({**{z: 355 for z in range(356, 365)}, **{z: 214 for z in range(215, 229)}})
+OUTSIDE_W1.update({**{z: 355 for z in range(356, 365)}, **{z: 214 for z in range(215, 229)}, 229: -1})
 PAST_BADGES = ["past_badge_trio", "past_badge_basic", "past_badge_insect", "past_badge_bolt", "past_badge_quake",
                "past_badge_jet", "past_badge_freeze", "past_badge_legend"]
 PAST_BADGE_NAMES = ["Trio", "Basic", "Insect", "Bolt", "Quake", "Jet", "Freeze", "Legend"]
@@ -10708,6 +10788,7 @@ def _past_victory():
         216: {}, 217: {}, 218: {}, 219: {}, 220: {0: _pball("Poke Ball up the ledges", "RARE_CANDY", "vr_rare_candy", "a Rare Candy")},
         221: {}, 222: {}, 223: {1: _pball("Poke Ball by the wall", "TM078", "vr_tm078", "TM078 Dragon Claw")},
         224: {2: _pball("Poke Ball in the corner", "CALCIUM", "vr_calcium", "a Calcium")}, 225: {}, 226: {}, 227: {},
+        229: {0: {"text": "Terrakion", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c116.png", "condition": ['past_hall_of_fame', 'not:w1_terrakion'], "boss": {"id": 639, "name": "Terrakion", "level": 42, "victory_flag": "w1_terrakion", "is_shiny": True, "lines": ['A stout Pokemon guards the chamber - Terrakion!']}}},   # (part 34: the Trial Chamber off cave 226)
         228: {0: _story_battle("Cheren", (591, 592, 593), "w1_vr_cheren",   # (part 27: after the Hall of Fame, once a day - n0)
                                ["Cheren: {player_name}. I'm testing myself here, on Victory Road. Battle me!"],
                                ["Cheren: ...You're still ahead of me. Come back tomorrow - I'll be stronger."],
@@ -10727,7 +10808,7 @@ def _past_victory():
         outs = [d for d in doors if d["to"] == 214]
         first = _door_of(214, outs[0]["to_warp"]) if outs else None
         letters = iter(["^", "<", ">", "+", "-"])
-        stairs = {d["to"]: (next(letters), "ROOM:cave%d" % d["to"]) for d in doors if 215 <= d["to"] <= 228}
+        stairs = {d["to"]: (next(letters), "ROOM:cave%d" % d["to"]) for d in doors if 215 <= d["to"] <= 229}
         c = room(z, people, {}, (first["x"], first["y"]) if first else None, stairs=stairs)
         for k, d in enumerate(outs[1:]):   # (a second way back out: its own mat, to its own door on the mountainside)
             L = ["w", "u", "n"][k]
