@@ -418,18 +418,18 @@ def _run_story_event(state, key, check, show):
                   lines=[f"{col_post.peon_name(key)}: You again! You won't get this one!"] + list(ev.get("lines") or []))
         lines = _resolve_lines(game, ev["lines"])
         flag = None
-    if ev.get("battle"):
-        from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
-        t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
-        game.change_state(_start_event_battle(game, story.current_area_key, t_info, flag))
-        return
-    if ev.get("pay"):  # (an entry fee: the Pewter Museum's 50 ticket, FireRed; the Day Care Annex lady's $100 loan, ORAS)
+    if ev.get("pay"):  # (an entry fee - before the battle it buys too: Alola's Battle Buffet, 11-30; the Pewter Museum's 50 ticket, FireRed; the Day Care Annex lady's $100 loan, ORAS)
         cost = int(ev["pay"])
         if getattr(story, "money", 0) < cost:
             show(_resolve_lines(game, ev.get("fail") or ["You don't have enough money."]))
             return
         story.money -= cost
         lines.append(f"{getattr(game, 'player_name', 'You')} paid ${cost}.")
+    if ev.get("battle"):
+        from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
+        t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
+        game.change_state(_start_event_battle(game, story.current_area_key, t_info, flag))
+        return
     if ev.get("sell_item"):  # (someone who buys one item off you, again and again: BW's shady man on Route 18 pays $10000 a
         it = ev["sell_item"]   #  Rare Bone - {"item", "price", "none": lines when you have none}; 11-29, Unova)
         if it.get("items"):   # ({"items": {item: price}}: he buys every one of them you carry - Undella's relic collector, B2W2)

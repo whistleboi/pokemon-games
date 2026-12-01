@@ -1066,6 +1066,103 @@ for _k, _m in (("BIG_WAVE_BEACH", BIG_WAVE_BEACH), ("TEN_CARAT_HILL", TEN_CARAT_
                ("SANDY_CAVE", SANDY_CAVE)):
     _items(_m, _k, _k.lower())
 
+# Hau'oli after the grand trial (USUM part 5): the Shopping Mall's shutters open (door 309 -> 63; its escalators up to 64
+# the Battle Buffet, and 65 Gracidea, the apparel shop): Gracidea's clerk gives you a Gracidea; Antiquities (63's upper
+# level, right) sells the Sinnoh orbs (left clerk; the Red / Blue Orbs are Hoenn's story items here) and, after Nanu's grand trial, the
+# Plates (right clerk); the Move Tutors' booth (the Pledge moves, the ultimate moves: sold as TMs, as every tutor); the
+# Battle Buffet, once a day for $1,200. City Hall: Gentleman Reginald (Ultra Moon's trainer 563, Dunsparce Lv. 14) and
+# his granddaughter (a Nugget), and the front desk's Delibird (a Shell Bell).
+GT_DONE = "al_grand_trial"
+MALL_TUTOR_PLEDGE, MALL_TUTOR_ULT, ANTIQ_ORBS, ANTIQ_PLATES = (28, 8), (25, 8), (30, 8), (32, 8)   # (room 63's upper
+#  level, by the picture: the file's people 2 / 1 / 14 / 15 stand behind the counters on row 7, out of reach of the walk
+#  grid - one row nearer, at the counter's edge)
+MALL_BUFFET, MALL_CASHIER, MALL_GRACIDEA = 1, 2, 1   # (64 the Battle Buffet's desk; 65 Gracidea's counter)
+HALL_REGINALD, HALL_WOMAN, HALL_DELIBIRD = 9, 8, 2   # (71: the pair east of the sofas; by the front desk)
+
+
+def _open_door(m, key, warp, kind, name):
+    """A town door left shut when the town was built (warp in key's geo) opened onto room name: "D", its building."""
+    d = next(d for d in GEO[key]["doors"] if d["id"] == warp)
+    rows = [list(r) for r in m["art"]]
+    rows[d["y"]][d["x"]] = "D"
+    L = next(c for c in LETTERS if c not in m["buildings"])
+    for xx in (d["x"] - 1, d["x"] + 1):
+        if 0 <= xx < len(rows[0]) and rows[d["y"]][xx] == "c":
+            rows[d["y"]][xx] = L
+    m["buildings"][L] = kind
+    m["art"] = ["".join(r) for r in rows]
+    m["inside"]["%d,%d" % (d["x"], d["y"])] = name
+    return d["x"], d["y"]
+
+
+HAUOLI_CITY["rooms"].update({
+    "mall": _room("HAUOLI_ROOM_63", {}, 13, {302: "mall_buffet", 303: "mall_gracidea"}),
+    "mall_buffet": _room("HAUOLI_ROOM_64", {}, None, {301: "mall"}),
+    "mall_gracidea": _room("HAUOLI_ROOM_65", {}, None, {301: "mall"}),
+})
+_mx, _my = _open_door(HAUOLI_CITY, "HAUOLI_CITY", 309, "house", "mall")
+_rooms_out(HAUOLI_CITY, {"mall": (_mx, _my)})
+HAUOLI_CITY.setdefault("barred", []).append(
+    {"tiles": [[_mx, _my]], "look": "unseen", "until": {"condition": [GT_DONE]},
+     "on_bump": {"lines": ["The shutters are down. The Shopping Mall isn't open yet."]}})
+_mall_people = {
+    MALL_TUTOR_PLEDGE: {"text": "Pledge tutor", "action": "EVENT",
+                        "event": {"lines": ["Tutor: Pledge moves! Grass, Fire and Water - each stronger together. A first partner that",
+                                            "Tutor: loves you with all its heart can learn one."],
+                                  "tutor": {"choices": ["GRASS-PLEDGE", "FIRE-PLEDGE", "WATER-PLEDGE"], "min_friend": 255,
+                                            "price": "tm"}}},
+    MALL_TUTOR_ULT: {"text": "Ultimate move tutor", "action": "EVENT",
+                     "event": {"lines": ["Tutor: The ultimate moves! Only a fully evolved first partner that adores you can learn one."],
+                               "tutor": {"choices": ["FRENZY-PLANT", "BLAST-BURN", "HYDRO-CANNON"], "min_friend": 255,
+                                         "price": "tm"}}},
+    ANTIQ_ORBS: {"text": "Antiques", "action": "EVENT",
+                 "event": {"lines": ["Clerk: Antiquities of the Ages. Artifacts of the legends, one of a kind!"],
+                           "stock": ["ADAMANT_ORB", "LUSTROUS_ORB", "GRISEOUS_ORB"]}},
+    ANTIQ_PLATES: [{"text": "Plates", "action": "EVENT", "condition": [NANU_DONE],
+                    "event": {"lines": ["Clerk: Plates, carved long ago. Each holds the power of a type."],
+                              "stock": ["SKY_PLATE", "ZAP_PLATE", "STONE_PLATE", "IRON_PLATE", "FIST_PLATE", "DREAD_PLATE",
+                                        "SPLASH_PLATE", "PIXIE_PLATE"]}},
+                   _say("Plates", "Clerk: Our Plates are still being catalogued. Come back later!", condition=["not:" + NANU_DONE])],
+}
+for _at, _opt in _mall_people.items():
+    _add_person(HAUOLI_CITY["rooms"]["mall"], _at[0], _at[1], _opt)
+_people(HAUOLI_CITY["rooms"]["mall_gracidea"], "HAUOLI_ROOM_65", {
+    MALL_CASHIER: _say("Clerk", "Clerk: Welcome to Gracidea. Our fashions are... a little out of most budgets."),
+    MALL_GRACIDEA: [{"text": "Clerk", "action": "EVENT",
+                     "event": {"lines": ["Clerk: Our prices are a bit much, aren't they? Here - take a flower at least.",
+                                         "{player_name} received a Gracidea!"],
+                               "gift_item": {"GRACIDEA": 1}, "flag": "al_got_gracidea",
+                               "done": ["Clerk: The Gracidea is a flower of thanks. Give it to someone special!"]}}],
+})
+_people(HAUOLI_CITY["rooms"]["mall_buffet"], "HAUOLI_ROOM_64", {
+    MALL_BUFFET: {"text": "Battle Buffet", "action": "EVENT",
+                  "event": {"lines": ["Waitress: Welcome to the Battle Buffet! Battle for your dishes - $1,200, once a day."],
+                            "daily": True, "flag": "al_battle_buffet", "pay": 1200,
+                            "done": ["Waitress: That's all for today! Come back hungry tomorrow."],
+                            "battle": _fight("Battle Buffet", "WAITRESS", "b2_waitress.png", [764, 739, 734], [15, 15, 15], None,
+                                             "Waitress: What an appetite! Here's a little something for dessert.", balls=5)}},
+})
+_people(HAUOLI_CITY["rooms"]["city_hall"], "HAUOLI_ROOM_71", {
+    HALL_REGINALD: [{"text": "Gentleman Reginald", "action": "EVENT", "condition": [GT_DONE, "not:al_reginald"],
+                     "event": {"lines": ["Reginald: Marry that young fellow? Not while I have breath in me!",
+                                         "Woman: Grandpa! You there - battle him and knock some sense into him!"],
+                               "flag": "al_reginald",
+                               "battle": _fight("Gentleman Reginald", "GENTLEMAN", "gentleman.png", [206], [14], None,
+                                                "Reginald: Hmph... Perhaps the young are stronger than I give them credit for.",
+                                                balls=2, rewards={"balls": 2, "NUGGET": 1})}},
+                    _say("Gentleman Reginald", "Reginald: Very well. If he's half as strong as you, I'll allow it.",
+                         condition=["al_reginald"]),
+                    _say("Gentleman", "Gentleman: Good day. City Hall serves the city's every need, you know.",
+                         condition=["not:" + GT_DONE])],
+    HALL_WOMAN: [_say("Woman", "Woman: Thank you! Grandpa finally listened. Now we can get married!",
+                      condition=["al_reginald"]),
+                 _say("Woman", "Woman: My grandpa is so stubborn!", condition=["not:al_reginald"])],
+    HALL_DELIBIRD: [{"text": "Delibird", "action": "EVENT", "_look": "mon:225", "condition": [GT_DONE],
+                     "event": {"lines": ["Delibird: Deli! Deli!", "Delibird delivered a Shell Bell!"],
+                               "gift_item": {"SHELL_BELL": 1}, "flag": "al_got_shell_bell",
+                               "done": ["Delibird: Deli! (It's hard at work delivering the mail.)"]}}],
+})
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
