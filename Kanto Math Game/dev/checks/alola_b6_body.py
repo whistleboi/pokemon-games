@@ -1,4 +1,4 @@
-# Alola batch 6 (main, 12-01): Akala's south - Diglett's Tunnel, Route 9 (+ the police station), Konikoni City (+ 13 rooms),
+# Alola batch 6 (main, 11-30): Akala's south - Diglett's Tunnel, Route 9 (+ the police station), Konikoni City (+ 13 rooms),
 # Memorial Hill, Akala Outskirts, the Ruins of Life's approach, the Hano Grand Resort (+ its lobby), walkable from Ultra
 # Moon's own floor, walls and 3D scenes; USUM parts 11-13's story: the research lab, the tunnel's grunts, Looker, Olivia's
 # letter, Faba, Plumeria, Olivia's grand trial, Faba's invitation. Screenshots: dev/checks/out/alola_b6_*.png.

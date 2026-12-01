@@ -1612,7 +1612,7 @@ _items(ALOLA_ROUTE_7, "ALOLA_ROUTE_7", "route7")
 MAPS.update({"ALOLA_ROUTE_6": ALOLA_ROUTE_6, "ALOLA_ROUTE_7": ALOLA_ROUTE_7})
 
 # ===================================================================================================== batch 6 (main)
-# Akala's south (USUM parts 11-13, Bulbapedia; 12-01 main): the Dimensional Research Lab meeting (after Mallow's trial),
+# Akala's south (USUM parts 11-13, Bulbapedia; 11-30 main): the Dimensional Research Lab meeting (after Mallow's trial),
 # Diglett's Tunnel (the Skull grunts, Hau; Olivia), Route 9 (Looker's Thunder Stone, the police station), Konikoni City
 # (Olivia's letter in her shop), Memorial Hill (Faba and the grunt), Akala Outskirts (Plumeria), the Ruins of Life's
 # approach (Burnet and Lillie; Olivia's grand trial: the Rockium Z, the Akala stamp), the Hano Grand Resort (Faba invites
