@@ -2468562,7 +2468562,7 @@
          "Anabel: Our new base. Catch UB-01 first - Wela Volcano Park, Diglett's Tunnel."
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:al_anabel.png",
        "condition": [
         "beat_alola_champion",
         "al_ub1",
@@ -2468572,7 +2468572,7 @@
       {
        "text": "Anabel",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:al_anabel.png",
        "condition": [
         "beat_alola_champion",
         "al_ub1",
@@ -2468594,7 +2468594,7 @@
       {
        "text": "Anabel",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:al_anabel.png",
        "condition": [
         "beat_alola_champion",
         "al_ub1",
@@ -2468621,7 +2468621,7 @@
          "Anabel: Report to Looker at the Route 8 motel - another sighting came in on Akala."
         ]
        },
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:al_anabel.png",
        "condition": [
         "al_ub2"
        ]
@@ -2483082,7 +2483082,7 @@
       {
        "text": "Anabel",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:al_anabel.png",
        "condition": [
         "beat_alola_champion",
         "not:al_ub1"
@@ -2487403,7 +2487403,7 @@
     {
      "text": "Molayne",
      "action": "EVENT",
-     "_look": "sheet:kx_scientist_m.png",
+     "_look": "sheet:al_molayne.png",
      "condition": [
       "not:al_steelium"
      ],
@@ -2487428,7 +2487428,7 @@
        "Molayne: Sophocles is inside, through the Captain's Gate behind reception."
       ]
      },
-     "_look": "sheet:kx_scientist_m.png",
+     "_look": "sheet:al_molayne.png",
      "condition": [
       "al_steelium"
      ]
@@ -2488498,7 +2488498,7 @@
     {
      "text": "Hapu",
      "action": "EVENT",
-     "_look": "sheet:kx_hiker.png",
+     "_look": "sheet:al_hapu.png",
      "condition": [
       "not:al_ride_mudsdale"
      ],
@@ -2488519,7 +2488519,7 @@
        "Hapu: Mudsdale doesn't mind the rocks. Neither should you."
       ]
      },
-     "_look": "sheet:kx_hiker.png",
+     "_look": "sheet:al_hapu.png",
      "condition": [
       "al_ride_mudsdale"
      ]
@@ -2491918,7 +2491918,7 @@
       {
        "text": "Sina",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:kx_sina.png",
        "condition": [
         "al_dexio_cube",
         "not:al_sina_cube"
@@ -2491940,7 +2491940,7 @@
       {
        "text": "Sina",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:kx_sina.png",
        "condition": [
         "al_sina_cube",
         "world:alola_side:cells_50",
@@ -2491958,7 +2491958,7 @@
       {
        "text": "Sina",
        "action": "EVENT",
-       "_look": "sheet:kx_ace_f.png",
+       "_look": "sheet:kx_sina.png",
        "condition": [
         "al_sina_cube",
         "world:alola_side:cells_100",
@@ -2491981,7 +2491981,7 @@
          "Sina: Zygarde Cells glow green - day or night, look all around Alola!"
         ]
        },
-       "_look": "sheet:kx_ace_f.png"
+       "_look": "sheet:kx_sina.png"
       }
      ],
      {
@@ -2496612,7 +2496612,7 @@
       {
        "text": "Elite Four Molayne",
        "action": "EVENT",
-       "_look": "sheet:kx_scientist_m.png",
+       "_look": "sheet:al_molayne.png",
        "condition": [
         "beat_alola_champion",
         "not:al_e4r_molayne"
@@ -2496694,7 +2496694,7 @@
       {
        "text": "Elite Four Molayne",
        "action": "EVENT",
-       "_look": "sheet:kx_scientist_m.png",
+       "_look": "sheet:al_molayne.png",
        "condition": [
         "not:al_e4_molayne"
        ],
@@ -2496780,7 +2496780,7 @@
          "Molayne: The others - and the Champion's throne - are waiting."
         ]
        },
-       "_look": "sheet:kx_scientist_m.png",
+       "_look": "sheet:al_molayne.png",
        "condition": [
         "al_e4_molayne"
        ]
@@ -2497314,7 +2497314,7 @@
       {
        "text": "Elite Four Kahili",
        "action": "EVENT",
-       "_look": "sheet:kx_lady.png",
+       "_look": "sheet:al_kahili.png",
        "condition": [
         "beat_alola_champion",
         "not:al_e4r_kahili"
@@ -2497396,7 +2497396,7 @@
       {
        "text": "Elite Four Kahili",
        "action": "EVENT",
-       "_look": "sheet:kx_lady.png",
+       "_look": "sheet:al_kahili.png",
        "condition": [
         "not:al_e4_kahili"
        ],
@@ -2497482,7 +2497482,7 @@
          "Kahili: The others - and the Champion's throne - are waiting."
         ]
        },
-       "_look": "sheet:kx_lady.png",
+       "_look": "sheet:al_kahili.png",
        "condition": [
         "al_e4_kahili"
        ]
@@ -2501658,7 +2501658,7 @@
     {
      "text": "Hapu",
      "action": "EVENT",
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:al_hapu.png",
      "condition": [
       "al_seafolk_mina",
       "not:al_hapu_met"
@@ -2502272,7 +2502272,7 @@
       {
        "text": "Hapu",
        "action": "EVENT",
-       "_look": "sheet:kx_lass.png",
+       "_look": "sheet:al_hapu.png",
        "condition": [
         "al_hapu_met",
         "not:al_hope_hapu"
@@ -2502295,7 +2502295,7 @@
          "Hapu: Exeggutor Island, off Seafolk's shore. The second flute is there."
         ]
        },
-       "_look": "sheet:kx_lass.png",
+       "_look": "sheet:al_hapu.png",
        "condition": [
         "al_hope_hapu"
        ]
@@ -2502730,7 +2502730,7 @@
     {
      "text": "Kahuna Hapu",
      "action": "EVENT",
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:al_hapu.png",
      "condition": [
       "al_fairium",
       "not:al_hapu_grand"
@@ -2502801,7 +2502801,7 @@
     {
      "text": "Kahuna Hapu",
      "action": "EVENT",
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:al_hapu.png",
      "condition": [
       "al_hapu_grand",
       "not:al_groundium"
@@ -2502831,7 +2502831,7 @@
        "Hapu: Mount Lanakila. Go and become Alola's first Champion."
       ]
      },
-     "_look": "sheet:kx_lass.png",
+     "_look": "sheet:al_hapu.png",
      "condition": [
       "al_groundium"
      ]
@@ -2503407,7 +2503407,7 @@
        "Anabel: Looker told you I'd be here? Good. The Battle Tree keeps me sharp between Ultra Beast sightings. Red and Blue are tough - don't hold back."
       ]
      },
-     "_look": "sheet:kx_ace_f.png",
+     "_look": "sheet:al_anabel.png",
      "condition": [
       "beat_alola_champion"
      ]
