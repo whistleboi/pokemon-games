@@ -142,6 +142,8 @@ def cap_html():
     nb = len(_table("GYM_ACE", CAP["region"]))
     who = (f"your {['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][n]} badge" if n < nb
            else "the Champion")
+    if CAP["region"] == "ALOLA" and n < nb:   # (levels.py: Alola's "badges" are Ilima's trial, then each Kahuna's grand trial)
+        who = "Ilima's trial" if n == 0 else f"the {['', 'first', 'second', 'third', 'fourth'][n]} Kahuna's grand trial"
     return (f'<div class="note cap"><b>Level cap: Lv {ace + CAP_OVER}</b> until {who}. Your Pokémon stop gaining Exp. there, '
             f'and Rare Candies stop working. The next Leader\'s best Pokémon is Lv {ace}.</div>')
 

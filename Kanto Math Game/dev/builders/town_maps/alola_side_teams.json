@@ -1,0 +1,213 @@
+{
+"547": {
+"name": "Adrian",
+"team": [
+238
+],
+"levels": [
+29
+],
+"held": null,
+"movesets": {
+"238": []
+}
+},
+"548": {
+"name": "Blair",
+"team": [
+742
+],
+"levels": [
+29
+],
+"held": null,
+"movesets": {
+"742": []
+}
+},
+"549": {
+"name": "Lee",
+"team": [
+572
+],
+"levels": [
+29
+],
+"held": null,
+"movesets": {
+"572": []
+}
+},
+"550": {
+"name": "Dallas",
+"team": [
+753
+],
+"levels": [
+29
+],
+"held": null,
+"movesets": {
+"753": []
+}
+},
+"551": {
+"name": "Adrian",
+"team": [
+124
+],
+"levels": [
+55
+],
+"held": null,
+"movesets": {
+"124": []
+}
+},
+"552": {
+"name": "Blair",
+"team": [
+743
+],
+"levels": [
+55
+],
+"held": null,
+"movesets": {
+"743": []
+}
+},
+"553": {
+"name": "Lee",
+"team": [
+573
+],
+"levels": [
+55
+],
+"held": null,
+"movesets": {
+"573": []
+}
+},
+"554": {
+"name": "Dallas",
+"team": [
+754
+],
+"levels": [
+55
+],
+"held": null,
+"movesets": {
+"754": []
+}
+},
+"555": {
+"name": "Leader",
+"team": [
+67
+],
+"levels": [
+29
+],
+"held": null,
+"movesets": {
+"67": []
+}
+},
+"556": {
+"name": "Leader",
+"team": [
+68
+],
+"levels": [
+56
+],
+"held": null,
+"movesets": {
+"68": []
+}
+},
+"583": {
+"name": "Ryuki",
+"team": [
+445,
+780,
+776,
+149,
+784
+],
+"levels": [
+58,
+58,
+58,
+58,
+58
+],
+"held": null,
+"movesets": {
+"445": [
+"DRAGON-CLAW",
+"CRUNCH",
+"EARTHQUAKE",
+"POISON-JAB"
+],
+"780": [
+"DRAGON-PULSE",
+"HYPER-VOICE",
+"BLIZZARD",
+"THUNDER"
+],
+"776": [
+"OVERHEAT",
+"DRAGON-PULSE",
+"FIRE-BLAST",
+"FOCUS-BLAST"
+],
+"149": [
+"HURRICANE",
+"DRAGON-RUSH",
+"FIRE-PUNCH",
+"THUNDER-PUNCH"
+],
+"784": [
+"CLANGING-SCALES",
+"FOCUS-BLAST",
+"FLASH-CANNON",
+"FLAMETHROWER"
+]
+}
+},
+"630": {
+"name": "Ryuki",
+"team": [
+776,
+780,
+444
+],
+"levels": [
+29,
+29,
+29
+],
+"held": null,
+"movesets": {
+"776": [
+"FLAMETHROWER",
+"DRAGON-TAIL",
+"IRON-DEFENSE"
+],
+"780": [
+"GLARE",
+"ECHOED-VOICE",
+"DRAGON-BREATH"
+],
+"444": [
+"DUAL-CHOP",
+"TAKE-DOWN",
+"SAND-TOMB"
+]
+}
+}
+}

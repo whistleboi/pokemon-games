@@ -716,7 +716,7 @@ EVENTS.update({
 EVENTS.update({
     "sm_starter": {"starter": "ALOLA"},
     "sm_hau_battle": {"flag": "sm_hau_battled", "battle": {   # (USUM's first battle: Hau's starter, Lv. 5, the one weak to yours)
-        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [728], "level": 5,
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "sm_hau.png", "team": [728], "level": 5,
         "team_choice": {"722": [728], "725": [722], "728": [725]},
         "movesets": {"728": ["POUND", "WATER-GUN", "GROWL"], "722": ["TACKLE", "LEAFAGE", "GROWL"],
                      "725": ["SCRATCH", "EMBER", "GROWL"]},
@@ -724,7 +724,7 @@ EVENTS.update({
         "dialogue": {"player_won": ["Hau: Whoa! That was awesome! You and your Pokemon are amazing!"],
                      "player_lost": ["Hau: We did it! That was so much fun!"]}}},
     "sm_spearow": {"flag": "sm_spearow_beaten", "battle": {   # (the Spearow on Plank Bridge: USUM's Lv. 4, Leer + Pursuit)
-        "name": "Spearow", "class": "POKEMON", "sprite": "hau.png", "team": [21], "levels": [4],
+        "name": "Spearow", "class": "POKEMON", "sprite": "sm_hau.png", "team": [21], "levels": [4],
         "movesets": {"21": ["LEER", "PURSUIT"]}, "rewards": {"balls": 0}, "is_boss_battle": True,
         "dialogue": {"player_won": ["(The Spearow flaps away, and the old bridge sways under your feet.)"]}}},
     "sm_sparkling_stone": {"lines": ["{player_name} received the Sparkling Stone!"], "flag": "sm_sparkling_stone"},
@@ -732,7 +732,7 @@ EVENTS.update({
                    "flag": "received_pokedex_alola"},
     "sm_catch_gift": {"gift_item": {"balls": 10, "POTION": 5}, "flag": "sm_catch_gift"},   # (USUM: Kukui's 10 Poke Balls, 5 Potions)
     "sm_hau_battle2": {"flag": "sm_hau_battled2", "battle": {   # (the festival, on Iki Town's stage: Ultra Moon's trainers 9-11)
-        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [172, 728], "levels": [6, 7],
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "sm_hau.png", "team": [172, 728], "levels": [6, 7],
         "team_choice": {"722": [172, 728], "725": [172, 722], "728": [172, 725]},
         "movesets": {"172": ["THUNDER-SHOCK", "CHARM", "TAIL-WHIP"], "728": ["POUND", "WATER-GUN", "GROWL"],
                      "722": ["TACKLE", "LEAFAGE", "GROWL"], "725": ["SCRATCH", "EMBER", "GROWL"]},
@@ -748,9 +748,110 @@ EVENTS.update({
 EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 - the Ekans that lunges out of Route 2's
     #  first tall grass, Lv. 10)
     "al_r2_ekans": {"flag": "al_r2_ekans", "battle": {
-        "name": "Ekans", "class": "POKEMON", "sprite": "hau.png", "team": [23], "levels": [10], "rewards": {"balls": 0},
+        "name": "Ekans", "class": "POKEMON", "sprite": "sm_hau.png", "team": [23], "levels": [10], "rewards": {"balls": 0},
         "is_boss_battle": True,
         "dialogue": {"player_won": ["(The Ekans slithers back into the grass.)"]}}},
+    # (batch 3: Hala's grand trial on Iki Town's stage - Ultra Moon trainer 23, Lv. 15 / 15 / 16, his Crabrawler holding
+    #  the Fightinium Z; then the Fightinium Z, the trial stamp and Tauros on the Ride Pager, and Kukui's TM54 False Swipe)
+    "al_hala_trial": {"flag": "al_grand_trial", "battle": {
+        "name": "Island Kahuna Hala", "class": "KAHUNA", "sprite": "sm_hala.png", "team": [66, 296, 739], "levels": [15, 15, 16],
+        "movesets": {"66": ["KARATE-CHOP", "REVENGE", "FOCUS-ENERGY"], "296": ["ARM-THRUST", "SAND-ATTACK", "FAKE-OUT"],
+                     "739": ["PURSUIT", "POWER-UP-PUNCH", "LEER"]},
+        "held": [None, None, "FIGHTINIUM_Z"], "rewards": {"balls": 5}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Hala: Hah! I expected nothing less. You've cleared Melemele's grand trial!"],
+                     "player_lost": ["Hala: A fine effort! Rest up and come face me again."]}}},
+    "al_hala_gifts": {"lines": ["{player_name} received the Fightinium Z!",
+                                "Hala: And my Tauros here - it's registered to your Ride Pager now. It can charge through "
+                                "boulders in your way!",
+                                "Kukui: Woo! Here's a little something from me too, cousin.",
+                                "{player_name} received TM54 (False Swipe)!"],
+                      "gift_item": {"FIGHTINIUM_Z": 1, "TM057": 1}, "give_badge": "MELEMELE_STAMP",
+                      "flag": "al_ride_tauros"},
+})
+
+EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 - the Battle Royal Dome's demonstration round:
+    #  Jordan 11-30, a real four-way Battle Royal (src/states/battle_royal.py): you, the Masked Royal (Ultra Moon trainer 81),
+    #  Gladion (185) and Hau (82-84: his starter strong against yours). It ends when anyone is out of Pokemon; the round
+    #  counts as done whoever wins, as in USUM)
+    "al_battle_royal": {"flag": "al_battle_royal", "battle": {
+        "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "sm_kukui.png", "team": [744], "levels": [20],
+        "movesets": {"744": ["ROCK-THROW", "BITE", "PROTECT"]}, "rewards": {"balls": 3},
+        "battle_options": {"royal": [
+            {"name": "Gladion", "class": "SKULL", "sprite": "sm_gladion.png", "team": [772], "levels": [20],
+             "movesets": {"772": ["TACKLE", "PURSUIT"]}},
+            {"name": "Hau", "class": "PKMN_TRAINER", "sprite": "sm_hau.png", "team": [729], "levels": [20],
+             "team_choice": {"722": [729], "725": [723], "728": [726]},
+             "movesets": {"729": ["AQUA-JET", "DISARMING-VOICE", "POUND"], "723": ["RAZOR-LEAF", "PECK", "TACKLE"],
+                          "726": ["FIRE-FANG", "LICK", "SCRATCH"]}}]},
+        "dialogue": {"player_won": ["The Royal: WOOOO! That's the spirit of the Battle Royal, cousin!"],
+                     "player_lost": ["The Royal: A fine showing! Battle Royals are all about the thrill!"]}}},
+})
+
+EVENTS.update({   # (Alola batch 4, main 11-30: Bulbapedia's USUM part 7 - Dexio (Ultra Sun) / Sina (Ultra Moon) in Heahea City,
+    #  Ultra Moon trainers 74 / 75, a Full Restore for the win; Hau's fourth battle in Paniola Town, trainers 76-78: his
+    #  starter strong against yours, holding the Normalium Z; a Dire Hit after)
+    "al_dexio": {"flag": "al_heahea_tourist", "battle": {
+        "name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "sm_dexio.png", "team": [439, 196], "levels": [15, 15],
+        "movesets": {"439": ["CONFUSION", "POUND"], "196": ["PSYBEAM", "QUICK-ATTACK"]},
+        "rewards": {"balls": 2, "FULL_RESTORE": 1},
+        "dialogue": {"player_won": ["Dexio: Superb! So that's the strength of an island challenger. Take this Full Restore!"]}}},
+    "al_sina": {"flag": "al_heahea_tourist", "battle": {
+        "name": "Pokemon Trainer Sina", "class": "PKMN_TRAINER", "sprite": "sm_sina.png", "team": [238, 471], "levels": [15, 15],
+        "movesets": {"238": ["POWDER-SNOW", "POUND"], "471": ["ICY-WIND", "QUICK-ATTACK"]},
+        "rewards": {"balls": 2, "FULL_RESTORE": 1},
+        "dialogue": {"player_won": ["Sina: Wow, you're good! Here - a Full Restore, for your next trial!"]}}},
+    "al_paniola_hau": {"flag": "al_paniola_hau", "battle": {
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "sm_hau.png", "team": [729, 25, 714, 133],
+        "levels": [16, 15, 14, 14], "held": ["NORMALIUM_Z", None, None, None], "rewards": {"balls": 3, "DIRE_HIT": 1},
+        "team_choice": {"722": [729, 25, 714, 133], "725": [723, 25, 714, 133], "728": [726, 25, 714, 133]},
+        "movesets": {"729": ["AQUA-JET", "DISARMING-VOICE", "POUND"], "723": ["RAZOR-LEAF", "PECK", "TACKLE"],
+                     "726": ["FIRE-FANG", "LICK", "SCRATCH"], "25": ["ELECTRO-BALL", "QUICK-ATTACK"],
+                     "714": ["TACKLE", "BITE"], "133": ["BABY-DOLL-EYES", "QUICK-ATTACK"]},
+        "is_boss_battle": True,
+        "dialogue": {"player_won": ["Hau: Aww, man! Even my Z-Move couldn't do it! Here - take this Dire Hit. I'm off to "
+                                    "the ranch!"],
+                     "player_lost": ["Hau: Yes! Our Z-Move was awesome! Let's both keep training!"]}}},
+})
+
+EVENTS.update({   # (Alola batch 6, main 11-30: USUM part 11 - Looker on Route 9, a Thunder Stone)
+    "al_r9_looker": {"lines": ["{player_name} received a Thunder Stone!"], "gift_item": {"THUNDER_STONE": 1},
+                     "flag": "al_r9_looker"},
+})
+
+EVENTS.update({   # (Alola batch 7, main 11-30: USUM part 14 - the Ultra Beast in Aether Paradise's garden: Nihilego Lv. 27,
+    #  aura +2 Defense (the Totem card's "totem" keys), no Poke Balls - Aether's jamming field)
+    "al_aether_ub": {"flag": "al_aether_ub", "battle": {
+        "name": "???", "class": "POKEMON", "sprite": "sm_lusamine.png", "team": [793], "levels": [27],
+        "movesets": {"793": ["CLEAR-SMOG", "PSYWAVE", "HEADBUTT", "VENOSHOCK"]}, "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 2}},
+        "dialogue": {"player_won": ["(The creature flickers... and vanishes back through the wormhole.)"]}}},
+})
+
+EVENTS.update({   # (Alola batch 8a, main 11-30: USUM part 15 - Hau's battle off the ferry in Malie City, Ultra Moon 217-219: his
+    #  starter strong against yours (its Z-Crystal left off: one held list for all three teams), a Vaporeon / Flareon / Leafeon, Noibat, Tauros, Alolan Raichu;
+    #  the Lycanium Z after)
+    "al_malie_hau": {"flag": "al_malie_hau", "battle": {
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "sm_hau.png", "team": [729, 136, 714, 128, 2003],
+        "levels": [30, 28, 28, 28, 29],
+        "team_choice": {"722": [729, 136, 714, 128, 2003], "725": [723, 134, 714, 128, 2003], "728": [726, 470, 714, 128, 2003]},
+        "movesets": {"729": ["BUBBLE-BEAM", "DISARMING-VOICE"], "723": ["RAZOR-LEAF", "PLUCK"], "726": ["FIRE-FANG", "BITE"],
+                     "136": ["FIRE-FANG", "QUICK-ATTACK"], "134": ["WATER-PULSE", "QUICK-ATTACK"], "470": ["GIGA-DRAIN", "QUICK-ATTACK"],
+                     "714": ["WING-ATTACK", "BITE"], "128": ["PURSUIT", "HORN-ATTACK"],
+                     "2003": ["ELECTRO-BALL", "QUICK-ATTACK", "PSYCHIC"]},
+        "rewards": {"balls": 3, "LYCANIUM_Z": 1}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Hau: Aww, you're still stronger! Here, take this Lycanium Z - I'm off to find Kukui in "
+                                    "Malie Garden!"],
+                     "player_lost": ["Hau: Yes! I'm catching up! Let's both keep going!"]}}},
+})
+
+EVENTS.update({   # (Alola batch 8b, main 11-30: USUM part 17 - Guzma in Malie Garden, Ultra Moon 138: Golisopod, Masquerain Lv. 34)
+    "al_guzma_garden": {"flag": "al_guzma_garden", "battle": {
+        "name": "Team Skull Boss Guzma", "class": "SKULL", "sprite": "sm_guzma.png", "team": [768, 284], "levels": [34, 34],
+        "movesets": {"768": ["SUCKER-PUNCH", "RAZOR-SHELL", "FIRST-IMPRESSION"], "284": ["AIR-SLASH", "BUG-BUZZ", "ICY-WIND"]},
+        "rewards": {"balls": 4}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Guzma: ...Tch. I'll remember this. And you, Hau - don't bother with the challenge just "
+                                    "'cause your gramps is a kahuna."],
+                     "player_lost": ["Guzma: Heh. Big bad Guzma, the one destruction in human form!"]}}},
 })
 
 # Route buttons that already have their own handler in PlayState.

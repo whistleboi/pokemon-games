@@ -114,6 +114,10 @@ def reachable(key, m):
         if pad and not isinstance(pad[0], str) and (pad[1], pad[2]) not in seen and not m.get("floors"):  # (a pad into another room: that room is checked on its own)
             seen.add((pad[1], pad[2]))
             todo.append((pad[1], pad[2]))
+        for wp in m.get("warps") or []:   # (a same-map ride, dungeon.py "warps": a tunnel or a drop - Wela Volcano Park, Alola 11-30)
+            if tuple(wp["at"]) == (x, y) and tuple(wp["to"]) not in seen:
+                seen.add(tuple(wp["to"]))
+                todo.append(tuple(wp["to"]))
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (x + dx, y + dy)
             far = (m.get("links") or {}).get(f"{n[0]},{n[1]}") if 0 <= n[0] < w and 0 <= n[1] < h and art[n[1]][n[0]] == "D" and not m.get("floors") else None

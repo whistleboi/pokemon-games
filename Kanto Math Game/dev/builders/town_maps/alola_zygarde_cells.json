@@ -1,0 +1,521 @@
+{
+"_source": "Jordan's saved Bulbapedia location pages (sources/alola), their Zygarde Cell / Core rows for Sun and Moon (USUM's own list isn't saved); alola batch 16b",
+"cells": [
+{
+"place": "Aether House",
+"kind": "Cell",
+"desc": "By the TV in the playroom",
+"time": "Day"
+},
+{
+"place": "Aether Paradise",
+"kind": "Cell",
+"desc": "B2F: Lab area, at the end of the hallway containing the secret labs",
+"time": ""
+},
+{
+"place": "Aether Paradise",
+"kind": "Cell",
+"desc": "Exterior (north side), at the end of the southeast path",
+"time": ""
+},
+{
+"place": "Aether Paradise",
+"kind": "Cell",
+"desc": "Exterior (north side), on the west side of the mansion",
+"time": "Day"
+},
+{
+"place": "Aether Paradise",
+"kind": "Cell",
+"desc": "Exterior (south side), between two pools on the west side",
+"time": "Night"
+},
+{
+"place": "Aether Paradise",
+"kind": "Cell",
+"desc": "Lusamine's Mansion: Entry Room, at the north end under the table on the right side",
+"time": ""
+},
+{
+"place": "Akala Outskirts",
+"kind": "Cell",
+"desc": "Above a ledge in the west, southwest of Black Belt Kenji",
+"time": ""
+},
+{
+"place": "Alola Route 1",
+"kind": "Cell",
+"desc": "North of the second grassy patch east of Hau'oli Outskirts",
+"time": "Day"
+},
+{
+"place": "Alola Route 1",
+"kind": "Cell",
+"desc": "Under a tree on the east path behind the rocks south of Iki Town (requires Tauros Charge)",
+"time": "Day"
+},
+{
+"place": "Alola Route 1",
+"kind": "Core",
+"desc": "In the player's room, by the bed",
+"time": ""
+},
+{
+"place": "Alola Route 1",
+"kind": "Cell",
+"desc": "On the east side of the Pokémon Research Lab",
+"time": ""
+},
+{
+"place": "Alola Route 10",
+"kind": "Cell",
+"desc": "Near the middle of the route, north of the Trainer Tips sign",
+"time": "Day"
+},
+{
+"place": "Alola Route 11",
+"kind": "Cell",
+"desc": "On the side of the dirt path in the east, southeast of Black Belt Clayton",
+"time": "Night"
+},
+{
+"place": "Alola Route 12",
+"kind": "Cell",
+"desc": "After crossing the northernmost rocky terrain by a rock on the north side of the route (requires Mudsdale Gallop)",
+"time": ""
+},
+{
+"place": "Alola Route 12",
+"kind": "Cell",
+"desc": "South of Punk Pair Yoko and Lane, between the second and third rocky terrains from the north",
+"time": ""
+},
+{
+"place": "Alola Route 13",
+"kind": "Cell",
+"desc": "On the west end of the motel",
+"time": "Night"
+},
+{
+"place": "Alola Route 13",
+"kind": "Cell",
+"desc": "South of the pond, on the east end of the trailer",
+"time": ""
+},
+{
+"place": "Alola Route 14",
+"kind": "Cell",
+"desc": "Among the rubble of the crumbled road south of the entrance from Tapu Village",
+"time": "Night"
+},
+{
+"place": "Alola Route 14",
+"kind": "Cell",
+"desc": "On the far east end of the beach",
+"time": ""
+},
+{
+"place": "Alola Route 15",
+"kind": "Cell",
+"desc": "Against the southern cliff wall on the southeast beach",
+"time": ""
+},
+{
+"place": "Alola Route 16",
+"kind": "Cell",
+"desc": "On the west side of the Pokémon Center",
+"time": "Day"
+},
+{
+"place": "Alola Route 17",
+"kind": "Core",
+"desc": "At the back of the Po Town Police Station",
+"time": ""
+},
+{
+"place": "Alola Route 17",
+"kind": "Cell",
+"desc": "On the mountainside, on the east branch going down",
+"time": ""
+},
+{
+"place": "Alola Route 17",
+"kind": "Cell",
+"desc": "At the southern corner of the Po Town wall",
+"time": ""
+},
+{
+"place": "Alola Route 2",
+"kind": "Cell",
+"desc": "In the northwest corner of the motel area",
+"time": ""
+},
+{
+"place": "Alola Route 3",
+"kind": "Cell",
+"desc": "South of the entrance to Melemele Meadow",
+"time": "Day"
+},
+{
+"place": "Alola Route 3",
+"kind": "Cell",
+"desc": "Next to the tree to the west of the Berry tree",
+"time": ""
+},
+{
+"place": "Alola Route 4",
+"kind": "Cell",
+"desc": "On the land overhanging the cliff south of the Pokémon Breeder",
+"time": ""
+},
+{
+"place": "Alola Route 5",
+"kind": "Cell",
+"desc": "On the northeast side of the Pokémon Center",
+"time": ""
+},
+{
+"place": "Alola Route 7",
+"kind": "Cell",
+"desc": "At the southeast tip of the large rock formation running along the edge of the northern beach (requires Lapras Paddle or Sharpedo Jet)",
+"time": ""
+},
+{
+"place": "Alola Route 8",
+"kind": "Cell",
+"desc": "On the east side of the Aether Foundation building",
+"time": ""
+},
+{
+"place": "Alola Route 8",
+"kind": "Cell",
+"desc": "In front of a rock next to the Route 5 entrance",
+"time": ""
+},
+{
+"place": "Ancient Poni Path",
+"kind": "Core",
+"desc": "In the back of the bedroom in Hapu's house",
+"time": ""
+},
+{
+"place": "Ancient Poni Path",
+"kind": "Cell",
+"desc": "In the corner by the well on the east side of Hapu's house",
+"time": ""
+},
+{
+"place": "Ancient Poni Path",
+"kind": "Cell",
+"desc": "In the corner on the opposite side of the wall from the Machamp on the east side of Hapu's house",
+"time": "Day"
+},
+{
+"place": "Ancient Poni Path",
+"kind": "Cell",
+"desc": "In the north, in front of the stone sculpture east of the Vast Poni Canyon entrance",
+"time": "Night"
+},
+{
+"place": "Blush Mountain",
+"kind": "Cell",
+"desc": "By a rock in the northeast",
+"time": ""
+},
+{
+"place": "Diglett's Tunnel",
+"kind": "Cell",
+"desc": "In the northeast of the large open area up the stairs down the west branch of the tunnel",
+"time": ""
+},
+{
+"place": "Haina Desert",
+"kind": "Cell",
+"desc": "Area 3; by the bush, reached by following the stone stacks in the order 2-1",
+"time": ""
+},
+{
+"place": "Hano Beach",
+"kind": "Cell",
+"desc": "Under the southwestern-most umbrella",
+"time": ""
+},
+{
+"place": "Hano Beach",
+"kind": "Cell",
+"desc": "Under the lifeguard tower, north of the easternmost umbrella in the south",
+"time": "Day"
+},
+{
+"place": "Hau'oli Cemetery",
+"kind": "Cell",
+"desc": "On the west side, south of the boundary hedge",
+"time": ""
+},
+{
+"place": "Hau'oli City",
+"kind": "Cell",
+"desc": "Left of the Pokémon Center",
+"time": "Night"
+},
+{
+"place": "Hau'oli City",
+"kind": "Cell",
+"desc": "Inside of Ilima's house to the right of the far left plant",
+"time": ""
+},
+{
+"place": "Heahea City",
+"kind": "Cell",
+"desc": "To the right of the giant satellite dish outside the Dimensional Research Lab",
+"time": "Night"
+},
+{
+"place": "Iki Town",
+"kind": "Cell",
+"desc": "On the east side of the tree on the east side of the Mahalo Trail entrance",
+"time": "Night"
+},
+{
+"place": "Iki Town",
+"kind": "Core",
+"desc": "On the porch in the northeastern room of Hala's house",
+"time": ""
+},
+{
+"place": "Kala'e Bay",
+"kind": "Cell",
+"desc": "At the southwestern tip of the land around the Seaward Cave entrance",
+"time": ""
+},
+{
+"place": "Konikoni City",
+"kind": "Core",
+"desc": "In front of the refrigerator in Olivia's room",
+"time": ""
+},
+{
+"place": "Konikoni City",
+"kind": "Cell",
+"desc": "Next to the three Pikachu at Lighthouse Point in the north of the city",
+"time": "Night"
+},
+{
+"place": "Lush Jungle",
+"kind": "Cell",
+"desc": "In the cave beyond the east area, in a corner east of the west entrance (requires Machamp Shove)",
+"time": ""
+},
+{
+"place": "Mount Lanakila",
+"kind": "Cell",
+"desc": "Upper Reaches: Lower, in front of a rock past the first field of grass",
+"time": ""
+},
+{
+"place": "Mount Lanakila",
+"kind": "Cell",
+"desc": "Peak, west along the south cliff at the top of the ramp outside the Pokémon Center, by a large rock",
+"time": ""
+},
+{
+"place": "Paniola Ranch",
+"kind": "Cell",
+"desc": "In the northwest corner of the paddock with the ramps",
+"time": "Night"
+},
+{
+"place": "Paniola Ranch",
+"kind": "Cell",
+"desc": "North of the sign in the paddock with the ramps",
+"time": "Day"
+},
+{
+"place": "Poni Breaker Coast",
+"kind": "Cell",
+"desc": "On the east side of the geyser in the north",
+"time": "Day"
+},
+{
+"place": "Poni Breaker Coast",
+"kind": "Cell",
+"desc": "In the east, just north of the Ruins of Hope entrance",
+"time": "Night"
+},
+{
+"place": "Poni Coast",
+"kind": "Cell",
+"desc": "Along the coastline, where one of the rocky outcrops makes a narrow path with the coast (requires Tauros Charge)",
+"time": ""
+},
+{
+"place": "Poni Coast",
+"kind": "Cell",
+"desc": "On the narrow path running by the northern part of the ledge along the west cliff",
+"time": ""
+},
+{
+"place": "Poni Gauntlet",
+"kind": "Cell",
+"desc": "On the point of land across the northernmost bridge at the east end of the Poni Gauntlet",
+"time": ""
+},
+{
+"place": "Poni Gauntlet",
+"kind": "Cell",
+"desc": "On the westernmost bridge near the Battle Tree entrance",
+"time": ""
+},
+{
+"place": "Poni Grove",
+"kind": "Cell",
+"desc": "Against the cliff north of the southern entrance",
+"time": ""
+},
+{
+"place": "Poni Grove",
+"kind": "Cell",
+"desc": "At the east end of the grove",
+"time": ""
+},
+{
+"place": "Poni Meadow",
+"kind": "Cell",
+"desc": "In the north, on a ledge south from the entrance to Resolution Cave",
+"time": ""
+},
+{
+"place": "Poni Plains",
+"kind": "Cell",
+"desc": "By the first palm tree north and slightly west of the Poni Grove entrance",
+"time": "Day"
+},
+{
+"place": "Poni Plains",
+"kind": "Cell",
+"desc": "In the rocky area in the northwest, on the second ledge down (requires Tauros Charge)",
+"time": ""
+},
+{
+"place": "Poni Plains",
+"kind": "Cell",
+"desc": "In the corner of land east of the Trainer Tips sign north of the Poni Grove entrance",
+"time": "Night"
+},
+{
+"place": "Poni Wilds",
+"kind": "Cell",
+"desc": "On the north end of the beach between two rocks",
+"time": ""
+},
+{
+"place": "Poni Wilds",
+"kind": "Cell",
+"desc": "Above the ledge east of the Seafolk Village entrance",
+"time": "Day"
+},
+{
+"place": "Poni Wilds",
+"kind": "Cell",
+"desc": "Next to the Trainer Tips sign east of the Seafolk Village entrance",
+"time": "Night"
+},
+{
+"place": "Resolution Cave",
+"kind": "Cell",
+"desc": "Exterior, to the right of the entrance to Interior",
+"time": "Day"
+},
+{
+"place": "Resolution Cave",
+"kind": "Cell",
+"desc": "Interior, on the right side of the path between the entrance and the center platform",
+"time": "Night"
+},
+{
+"place": "Resolution Cave",
+"kind": "Cell",
+"desc": "Interior, on the raised platform in the center",
+"time": ""
+},
+{
+"place": "Royal Avenue",
+"kind": "Cell",
+"desc": "In the empty parking spot in the Thrifty Megamart parking lot",
+"time": "Day"
+},
+{
+"place": "Royal Avenue",
+"kind": "Cell",
+"desc": "In the corner northwest of the ring of flower bushes",
+"time": "Night"
+},
+{
+"place": "Ruins of Abundance",
+"kind": "Cell",
+"desc": "Next to the shrine's entrance",
+"time": ""
+},
+{
+"place": "Ruins of Conflict",
+"kind": "Cell",
+"desc": "Right side of the entrance",
+"time": ""
+},
+{
+"place": "Ruins of Hope",
+"kind": "Cell",
+"desc": "Southeast of the door to the inside of the ruins, at the bottom of the ramp down",
+"time": ""
+},
+{
+"place": "Tide Song Hotel",
+"kind": "Cell",
+"desc": "In the back-left corner of the lobby",
+"time": ""
+},
+{
+"place": "Trainers' School (Alola)",
+"kind": "Cell",
+"desc": "1F, in the bed right of Meowth",
+"time": "Night"
+},
+{
+"place": "Ula'ula Beach",
+"kind": "Cell",
+"desc": "Along the wall east of the entry to the beach",
+"time": "Night"
+},
+{
+"place": "Ula'ula Beach",
+"kind": "Cell",
+"desc": "At the west end of the beach",
+"time": "Day"
+},
+{
+"place": "Ula'ula Meadow",
+"kind": "Cell",
+"desc": "On the walkway where it overlooks the southernmost pond",
+"time": ""
+},
+{
+"place": "Ula'ula Meadow",
+"kind": "Cell",
+"desc": "On the east side of the grass on the dirt path in the northeast",
+"time": ""
+},
+{
+"place": "Verdant Cavern",
+"kind": "Cell",
+"desc": "Next to the northeastern den",
+"time": ""
+},
+{
+"place": "Wela Volcano Park",
+"kind": "Cell",
+"desc": "In the inside corner of the second step down from the trial gate",
+"time": ""
+}
+]
+}

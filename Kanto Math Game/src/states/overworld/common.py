@@ -310,6 +310,7 @@ def _start_event_battle(game, area_key, t_info, flag):
         is_boss_battle=t_info.get("is_boss_battle", False), area_name=area_key, victory_flag=flag,
         badge_reward=t_info.get("badge_reward"),   # (a Leader met on a map, not in a Gym: Danny atop Navel Mountain, Orange 5.7; 11-17)
         options=battle_options(t_info))   # (a double battle, no switching...: src/states/battle_double.py)
+    battle.totem = t_info.get("totem")   # (a Totem's aura and allies: TrainerBattleState._totem_open / _totem_call)
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)
 
 
@@ -418,18 +419,18 @@ def _run_story_event(state, key, check, show):
                   lines=[f"{col_post.peon_name(key)}: You again! You won't get this one!"] + list(ev.get("lines") or []))
         lines = _resolve_lines(game, ev["lines"])
         flag = None
-    if ev.get("battle"):
-        from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
-        t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
-        game.change_state(_start_event_battle(game, story.current_area_key, t_info, flag))
-        return
-    if ev.get("pay"):  # (an entry fee: the Pewter Museum's 50 ticket, FireRed; the Day Care Annex lady's $100 loan, ORAS)
+    if ev.get("pay"):  # (an entry fee - before the battle it buys too: Alola's Battle Buffet, 11-30; the Pewter Museum's 50 ticket, FireRed; the Day Care Annex lady's $100 loan, ORAS)
         cost = int(ev["pay"])
         if getattr(story, "money", 0) < cost:
             show(_resolve_lines(game, ev.get("fail") or ["You don't have enough money."]))
             return
         story.money -= cost
         lines.append(f"{getattr(game, 'player_name', 'You')} paid ${cost}.")
+    if ev.get("battle"):
+        from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
+        t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
+        game.change_state(_start_event_battle(game, story.current_area_key, t_info, flag))
+        return
     if ev.get("sell_item"):  # (someone who buys one item off you, again and again: BW's shady man on Route 18 pays $10000 a
         it = ev["sell_item"]   #  Rare Bone - {"item", "price", "none": lines when you have none}; 11-29, Unova)
         if it.get("items"):   # ({"items": {item: price}}: he buys every one of them you carry - Undella's relic collector, B2W2)
@@ -1023,6 +1024,33 @@ def _run_story_event(state, key, check, show):
         lines = list(lines) + ["Surfin' Dude: Your Pikachu's itching to surf! Hit those waves, dude!"] + (
             [f"Surfin' Dude: Best score so far: {best}. Can you beat it?"] if best else [])
         _say_then(state, lines, lambda: game.change_state(PikachuBeach(game, done, partner=25, team=[25])))
+        return
+    if ev.get("minigame") == "mantine_surf":   # (USUM's Mantine Surf, Alola's beaches: src/minigames/mantine_surf.py; Jordan 11-30)
+        from src.minigames.mantine_surf import MantineSurf
+
+        def surfed(won):
+            if won and ev.get("travel"):   # (the ride is the trip: on the far beach)
+                from src.states.overworld import AreaTransitionState
+                game.change_state(AreaTransitionState(game, ev["travel"], initial_message=["Mantine dropped you off on the beach!"]))
+                return
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        _say_then(state, list(lines), lambda: game.change_state(MantineSurf(game, surfed, course=ev.get("course", 1))))
+        return
+    if ev.get("minigame") == "ultra_warp_ride":   # (USUM's Ultra Warp Ride, from the Ultra Wormhole: src/minigames/ultra_warp_ride.py;
+        from src.minigames.ultra_warp_ride import UltraWarpRide, FLAG as _WR   #  Alola batch 14c)
+
+        def rode(won):
+            land = game.story_manager.story_flags.get(_WR)
+            if won and isinstance(land, dict) and land.get("area"):   # (the ride is the trip: in the world you dived into)
+                from src.states.overworld import AreaTransitionState
+                game.change_state(AreaTransitionState(game, land["area"], initial_message=["You came out of the warp hole..."]))
+                return
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        _say_then(state, list(lines), lambda: game.change_state(UltraWarpRide(game, rode)))
         return
     if ev.get("choose"):   # (pick one, kept as a story flag: {"flag", "ask", "choices": [{"text", "value"}], "done": [...]} - the Johto
         from src.states.systems.pick_list import PickListState   #  Safari Zone's Area Setup, which of its twelve layouts you walk into; 11-16)
