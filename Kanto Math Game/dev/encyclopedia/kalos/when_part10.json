@@ -1,4 +1,8 @@
 {
  "LAVERRE_CITY:GENGARITE:outside": "With Gastly, Haunter or Gengar in your party",
- "FROST_CAVERN:ABOMASITE:3F": "After you beat Mable"
+ "FROST_CAVERN:ABOMASITE:3F": "After you beat Mable",
+ "KALOS_ROUTE_16:MANECTITE:outside": "Pokémon X only, once you're Champion",
+ "KALOS_ROUTE_16:HOUNDOOMINITE:outside": "Pokémon Y only, once you're Champion",
+ "LAVERRE_CITY:MEDICHAMITE:outside": "Once you're Champion",
+ "FROST_CAVERN:SCIZORITE:3F": "Once you're Champion"
 }

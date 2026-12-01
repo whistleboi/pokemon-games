@@ -69,6 +69,24 @@ def mission_target(game, mission):
     return next((k for k in best if story.area_region(k) == region), best[0])
 
 
+# Unova-14 (Jordan 12-01): a White 2 player's "two years ago" is Pokemon Black's - N wakes Zekrom and the Light Stone wakes
+# Reshiram. The past missions (w1_*) are written as a Black 2 player's past; the Journal swaps the pair as it shows them.
+_PAST_SWAP = {"Reshiram": "Zekrom", "Zekrom": "Reshiram", "Dark Stone": "Light Stone", "Light Stone": "Dark Stone",
+              "dark stone": "light stone", "light stone": "dark stone", "DARK STONE": "LIGHT STONE", "LIGHT STONE": "DARK STONE",
+              "white dragon": "black dragon", "black dragon": "white dragon", "White dragon": "Black dragon",
+              "Black dragon": "White dragon"}
+_PAST_RE = re.compile("|".join(re.escape(k) for k in sorted(_PAST_SWAP, key=len, reverse=True)))
+
+
+def mission_words(story, mission_id, text):
+    """A mission's words as this save sees them: a White 2 player's past (w1_*) names its own dragons and stone."""
+    if not isinstance(text, str) or not str(mission_id or "").startswith("w1_"):
+        return text
+    if str((getattr(story, "story_flags", None) or {}).get("unova_version") or "").upper() != "WHITE_2":
+        return text
+    return _PAST_RE.sub(lambda m: _PAST_SWAP[m.group(0)], text)
+
+
 def current_step(game, mission):
     """A mission's next way-point: the first of its "steps" ({"area", "room" / "floor", "at", "label", "done", "when"})
     not done yet and, if it has a "when", whose time has come. None: no steps, or all done. (11-17: towns and their
@@ -79,7 +97,8 @@ def current_step(game, mission):
             continue
         if s.get("when") and not _ok(story, s["when"]):
             continue
-        return s
+        label = mission_words(story, (mission or {}).get("id"), s.get("label"))
+        return dict(s, label=label) if label != s.get("label") else s
     return None
 
 
@@ -123,6 +142,15 @@ _PARTS = {}
 _GROUPS = {}
 
 
+def _season_entry(game, entry):
+    """A place's table entry for today: its season's own ("seasons": {"WINTER": {...}}) when that season's map is the one
+    walked (12-01: past Twist Mountain's winter map has its own walls; Unova's seasons turn by the month)."""
+    for season, own in ((entry or {}).get("seasons") or {}).items():
+        if _ok(game.story_manager, "season:" + season):
+            return own
+    return entry
+
+
 def place_groups(game, area_key):
     """A walked place whose ways out don't all join (assets/journal_parts.json, made by dev/builders/journal_parts_body.py
     with the walker's own reach; Jordan 11-24): its groups of ways out as they stand with the HMs you carry now -
@@ -134,7 +162,7 @@ def place_groups(game, area_key):
                 _GROUPS["table"] = json.load(f)
         except (OSError, ValueError, AttributeError):
             _GROUPS["table"] = {}
-    entry = _GROUPS["table"].get(area_key)
+    entry = _season_entry(game, _GROUPS["table"].get(area_key))
     if not entry or map_ways(game, area_key) is None:
         return None
     inv = game.story_manager.inventory
@@ -188,7 +216,7 @@ def place_from(game, area_key):
     each way in, the ways out you can walk to with the HMs you carry (ledges drop you into pockets). None: not in the table."""
     if place_groups(game, area_key) is None:
         return None
-    entry = _GROUPS["table"].get(area_key) or {}
+    entry = _season_entry(game, _GROUPS["table"].get(area_key)) or {}
     inv = game.story_manager.inventory
     held = sorted(h for h in entry.get("hms") or [] if inv.get(h, 0) > 0)
     return (entry.get("from") or {}).get(",".join(held))
