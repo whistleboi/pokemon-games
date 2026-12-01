@@ -12934,8 +12934,8 @@ for _k, _m in MAPS.items():
 # ...and two years ago, Pokemon White's own (a/1/6/5 records 0, 1, 4, 6; nicknames from Bulbapedia's BW in-game trade table,
 # which matches the file's levels, items and IVs): Route 7's Emolga, Route 15's Rotom, and Nacrene's Cottonee / Petilil trade
 # (its house, White's zone 23 person 1 - Black 2 players get the Petilil, White 2 players the Cottonee, as Route 4 today).
-# Driftveil's Basculin-for-Minccino and Undella's summer Munchlax-for-Cinccino: their traders not found in White's zone text
-# yet (ROADMAP_UNOVA).
+# Driftveil's Basculin-for-Minccino (White's zone 101 person 1) and Undella's summer Munchlax-for-Cinccino (zone 415 person 2)
+# found by their script's trade command (0x1BE, the record in var 0x8020): below.
 W1_TRADES = {587: {"level": 30, "item": "LUM_BERRY", "ivs": _ivs(20, 20, 31, 20, 20, 20), "nickname": "Minipete"},
              479: {"level": 60, "item": "MAX_ELIXIR", "ivs": _ivs(20, 20, 20, 20, 20, 31), "nickname": "Eeks"}}
 
@@ -12970,3 +12970,23 @@ def _w1_nacrene_trade(version, want, give, nick, wname, gname):
 _add_person(MAPS["PAST_NACRENE_CITY"]["rooms"]["house_se"], 3, 2,
             [_w1_nacrene_trade("BLACK_2", 546, 548, "Lillil", "Cottonee", "Petilil"),
              _w1_nacrene_trade("WHITE_2", 548, 546, "Fluffee", "Petilil", "Cottonee")])
+
+# Driftveil (White's a/1/6/5 records 2 / 3: Red-Striped Redeye for Black 2 players, Blue-Striped Blueeye - our 5010 - for
+# White 2's; Lv 25, a Sitrus Berry, perfect Attack) and Undella in summer (record 5: Gorge the Munchlax, Lv 60, Leftovers,
+# perfect HP), each where White stands its trader.
+def _w1_trade(label, cond, want, wname, give, gname, nick, level, item, ivs, flag, extra=()):
+    return {"text": label, "action": "EVENT", "condition": list(cond), "event": {
+        "lines": ["Do you have a %s? Would you trade it for my %s?" % (wname, gname), "Thanks! Then, let's trade!"],
+        "trade": {"want": want, "give": give, "level": level, "item": item, "ivs": ivs, "nickname": nick}, "flag": flag,
+        "fail": ["I'd like to trade for a %s..." % wname],
+        "done": ["Please take good care of %s!" % nick] + list(extra)}}
+
+
+_add_person(MAPS["PAST_DRIFTVEIL_CITY"]["rooms"]["house_b"], 3, 5, [
+    _w1_trade("Man who wants Minccino", ["unova_version:BLACK_2"], 572, "Minccino", 550, "Basculin", "Redeye", 25, "SITRUS_BERRY",
+              _ivs(20, 31, 20, 20, 20, 20), "w1_driftveil_trade"),
+    _w1_trade("Man who wants Minccino ", ["unova_version:WHITE_2"], 572, "Minccino", 5010, "Basculin", "Blueeye", 25, "SITRUS_BERRY",
+              _ivs(20, 31, 20, 20, 20, 20), "w1_driftveil_trade")])
+_add_person(MAPS["PAST_UNDELLA_TOWN"]["rooms"]["villa_w"], 4, 5, _w1_trade(
+    "Man who wants Cinccino", SUMMER, 573, "Cinccino", 446, "Munchlax", "Gorge", 60, "LEFTOVERS", _ivs(31, 20, 20, 20, 20, 20),
+    "w1_undella_trade", ["Because Gorge is by my side, I've trimmed down a little!"]))

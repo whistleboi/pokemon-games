@@ -1559889,7 +1559889,7 @@
      "ccc.ccc.cccc",
      "cc........cc",
      "c.......cccc",
-     "c.........cc",
+     "c..N......cc",
      "cc......cccc",
      "cc........cc",
      "cc.......ccc",
@@ -1560179,7 +1560179,80 @@
      },
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Man who wants Minccino",
+       "action": "EVENT",
+       "condition": [
+        "unova_version:BLACK_2"
+       ],
+       "event": {
+        "lines": [
+         "Do you have a Minccino? Would you trade it for my Basculin?",
+         "Thanks! Then, let's trade!"
+        ],
+        "trade": {
+         "want": 572,
+         "give": 550,
+         "level": 25,
+         "item": "SITRUS_BERRY",
+         "ivs": {
+          "HP": 20,
+          "ATTACK": 31,
+          "DEFENSE": 20,
+          "SPEED": 20,
+          "SPATK": 20,
+          "SPDEF": 20
+         },
+         "nickname": "Redeye"
+        },
+        "flag": "w1_driftveil_trade",
+        "fail": [
+         "I'd like to trade for a Minccino..."
+        ],
+        "done": [
+         "Please take good care of Redeye!"
+        ]
+       }
+      },
+      {
+       "text": "Man who wants Minccino ",
+       "action": "EVENT",
+       "condition": [
+        "unova_version:WHITE_2"
+       ],
+       "event": {
+        "lines": [
+         "Do you have a Minccino? Would you trade it for my Basculin?",
+         "Thanks! Then, let's trade!"
+        ],
+        "trade": {
+         "want": 572,
+         "give": 5010,
+         "level": 25,
+         "item": "SITRUS_BERRY",
+         "ivs": {
+          "HP": 20,
+          "ATTACK": 31,
+          "DEFENSE": 20,
+          "SPEED": 20,
+          "SPATK": 20,
+          "SPDEF": 20
+         },
+         "nickname": "Blueeye"
+        },
+        "flag": "w1_driftveil_trade",
+        "fail": [
+         "I'd like to trade for a Minccino..."
+        ],
+        "done": [
+         "Please take good care of Blueeye!"
+        ]
+       }
+      }
+     ]
+    ],
     "title": "House"
    },
    "house_c": {
@@ -1796491,7 +1796564,7 @@
      "ccccccc.cccccc",
      "cc..........cc",
      "cc.c........cc",
-     "c.Nm.....N..cc",
+     "c.NmN....N..cc",
      "cc.c........cc",
      "cc..........cc",
      "cc..........cc",
@@ -1796798,6 +1796871,42 @@
        "season:summer"
       ],
       "_look": "sheet:w1_c44.png"
+     },
+     {
+      "text": "Man who wants Cinccino",
+      "action": "EVENT",
+      "condition": [
+       "season:summer"
+      ],
+      "event": {
+       "lines": [
+        "Do you have a Cinccino? Would you trade it for my Munchlax?",
+        "Thanks! Then, let's trade!"
+       ],
+       "trade": {
+        "want": 573,
+        "give": 446,
+        "level": 60,
+        "item": "LEFTOVERS",
+        "ivs": {
+         "HP": 31,
+         "ATTACK": 20,
+         "DEFENSE": 20,
+         "SPEED": 20,
+         "SPATK": 20,
+         "SPDEF": 20
+        },
+        "nickname": "Gorge"
+       },
+       "flag": "w1_undella_trade",
+       "fail": [
+        "I'd like to trade for a Cinccino..."
+       ],
+       "done": [
+        "Please take good care of Gorge!",
+        "Because Gorge is by my side, I've trimmed down a little!"
+       ]
+      }
      },
      {
       "text": "Rich Boy in the villa",
