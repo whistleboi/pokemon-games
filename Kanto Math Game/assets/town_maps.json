@@ -2470828,37 +2470828,15 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Waitress: Welcome to the Battle Buffet! Battle for your dishes - $1,200, once a day."
+        "Waitress: Welcome to the Battle Buffet! $1,200 a meal, once a day - battle for every dish!"
        ],
        "daily": true,
        "flag": "al_battle_buffet",
        "pay": 1200,
+       "world": "battle_buffet",
        "done": [
         "Waitress: That's all for today! Come back hungry tomorrow."
-       ],
-       "battle": {
-        "name": "Battle Buffet",
-        "class": "WAITRESS",
-        "sprite": "b2_waitress.png",
-        "team": [
-         764,
-         739,
-         734
-        ],
-        "levels": [
-         15,
-         15,
-         15
-        ],
-        "rewards": {
-         "balls": 5
-        },
-        "dialogue": {
-         "player_won": [
-          "Waitress: What an appetite! Here's a little something for dessert."
-         ]
-        }
-       }
+       ]
       }
      }
     ],
