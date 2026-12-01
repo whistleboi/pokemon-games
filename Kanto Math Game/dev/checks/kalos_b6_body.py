@@ -44,7 +44,9 @@ check(gate12["exits"].get(">") == "KALOS_ROUTE_12" and _tm["KALOS_ROUTE_12"]["ex
       "Shalour's east gate -> Route 12")
 check("COUMARINE_CITY" in _tm["KALOS_ROUTE_12"]["exits"].values() and _tm["KALOS_ROUTE_12"]["exits"].get("^") == "AZURE_BAY"
       and _tm["AZURE_BAY"]["exits"].get("v") == "KALOS_ROUTE_12", "Route 12 -> Coumarine, and north across the water to Azure Bay")
-check(CM["rooms"]["seaside"]["exits"].get("r") == "ROOM:hill_station" and CM["rooms"]["hill_station"]["exits"].get("r") == "ROOM:seaside",
+from src.dungeon.art import EXIT_CHARS as _EC; from src.states.overworld.walk_town import MORE_EXIT_CHARS as _MEC   # (a letter the walked
+_way = lambda r, to: [c for c, t in CM["rooms"][r]["exits"].items() if t == to and c in _EC | _MEC]   #  room reads: "r" never was one)
+check(_way("seaside", "ROOM:hill_station") and _way("hill_station", "ROOM:seaside"),
       "the monorail: Seaside Station <-> Hillcrest Station")
 check(CM["rooms"]["gate"]["exits"].get("v") == "KALOS_ROUTE_13" and _tm["KALOS_ROUTE_13"]["exits"].get("^") == "COUMARINE_CITY"
       and _tm["KALOS_ROUTE_13"]["exits"].get("p") == "KALOS_POWER_PLANT", "Hillcrest's gate -> Route 13 -> the Power Plant")
