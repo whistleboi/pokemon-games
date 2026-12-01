@@ -47,6 +47,9 @@ PLACES = {
     "PANIOLA_RANCH": (121, [0]),         # (Tauros, Mareep, Miltank, Lillipup, Mudbray)
     "ALOLA_ROUTE_5": (68, [4]),          # (the south fields: the Caterpie line, Lillipup, Pikipek, Gumshoos, Fomantis)
     "BROOKLET_HILL": (85, [0]),          # (Paras, Psyduck, Poliwag, Wingull, Dewpider / Surskit)
+    # batch 5 (11-30, alola-ahead)
+    "ALOLA_ROUTE_6": (69, [0, 1, 2]),    # (Eevee, Igglybuff, Mudbray, Pikipek, Yungoos, Grubbin, Oricorio...)
+    "ALOLA_ROUTE_7": (70, [7, 8]),       # (the beach's dirt clouds: Alolan Diglett - the sea's wait for the Lapras Paddle)
 }
 
 

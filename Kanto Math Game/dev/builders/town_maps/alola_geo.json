@@ -16690,5 +16690,2006 @@
 "triggers": [],
 "edges": {},
 "patches": {}
+},
+"ALOLA_ROUTE_6": {
+"name": "ALOLA_ROUTE_6",
+"world": 69,
+"origin": [
+183,
+196
+],
+"w": 28,
+"h": 74,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccc",
+"ccccccccccccccccccc..ccccccc",
+"ccccccccccccccccccc..ccccccc",
+"ccccccccccccccccccc..ccccccc",
+"cccccccccccccccc.........ccc",
+"cccccccccccccccc........cccc",
+"cccccccccccccccc........cccc",
+"cccccccccccccccc.........ccc",
+"cccccccccccccccc........cccc",
+"cccccccccccccccc.........ccc",
+"cccccccccccccccc..........cc",
+"cccccccccccccccc..........cc",
+"cccccccccccccccc..........cc",
+"cccccccccccccccc..........cc",
+"ccccccccccccccc...........cc",
+"cccccccccccccccc..........cc",
+"cccccccccccccccc..........cc",
+"cccccccccccccccc..........cc",
+"cccccccccccccccc......cccccc",
+"cccccccccccccccc......cccccc",
+"cccccccccccccccc......cccccc",
+"ccccccccccccccc.......cccccc",
+"cccccccccccccc\".......cccccc",
+"ccccccccccccc\"\"\"......cccccc",
+"ccccccccccccc\"\"\"......cccccc",
+"ccc.ccccccccc\"\"\"......cccccc",
+"cc..ccccccc\"\"\"\"\"......cccccc",
+"cc..ccccc\"\"\"\"\"\"\"......cccccc",
+"cc..cccc\"\"\"\"\"\"\"\"......cccccc",
+"c......\"\"\"\"\"\"\"\"\"......cccccc",
+"c......\"\"\"cc\"\"\"\"......cccccc",
+"c....ccccccccc\".......cccccc",
+"cc..ccccccccccc.........cccc",
+"ccccccccccccccc.............",
+"cccccccccccccccc............",
+"cccccccccccccccc............",
+"cccccccccccccccc............",
+"cccccccccccccccc............",
+"cccccccccccccccc............",
+"cccccccccccccccc.......ccccc",
+"cccccccccccccccc......cccccc",
+"cccccccccccccc........cccccc",
+"cccccccccccccc........cccccc",
+"ccccccccccccc.........cccccc",
+"cccccccccccc..........cccccc",
+"ccccccccccc...........cccccc",
+"cccccccccc.............ccccc",
+"cccccccccc.............\"\"\"cc",
+"cccccccccc...cc.......\"\"\"\"cc",
+"cccccccccc...ccc......\"\"\"\"cc",
+"cccccccccc...ccc.....\"\"\"\"\"cc",
+"cccccccccc..cccc......\"\"\"\"cc",
+"cccccccccc...ccc.....\"\"\"\"\"cc",
+"cccccccccc...ccc.....\"\"\"\"\"cc",
+"cccccccccc...ccc.....\"\"\"\"\"cc",
+"ccccccccc....cc......\"\"\"\"\"cc",
+"ccccccccc....cc......\"\"\"\"\"cc",
+"cccccccc.....cc.......\"\"\"\"cc",
+"ccccccc\"\"....cc.......c\"\"\"cc",
+"cccccc\"\"\"\"\"\"cccc......cc\"\"cc",
+"ccccc..\"\"\"\"\"cccc......cc\"\"cc",
+"cccc...\"\"\"\"\"cccc......cc\"\"cc",
+"cccc...\"\"\"\"\"ccc.......cc\"\"cc",
+"cccc..\"\"\"\"\"\"ccc.......cc\"\"cc",
+"cccc.\"\"\"\"\"\"\"ccc..........\"cc",
+"ccccc\"\"\"\"\"\"\".cc...........cc",
+"cccccc\"\"\".................cc",
+"ccccccccccc...............cc",
+"cccccccccccc..............cc",
+"cccccccccccccccc..........cc",
+"ccccccccccccccccc.........cc",
+"ccccccccccccccccccccc....ccc",
+"ccccccccccccccccccccc...cccc",
+"ccccccccccccccccccccc...cccc"
+],
+"scene": "A_ALOLA_ROUTE_6",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 20,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "down",
+"arrive": [
+20.1,
+5.6
+],
+"dest": 150,
+"type": 8
+},
+{
+"x": 22,
+"y": 72,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 302,
+"face": "up",
+"arrive": [
+22.8,
+71.1
+],
+"dest": 90,
+"type": 0
+},
+{
+"x": 4,
+"y": 29,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 303,
+"face": "right",
+"arrive": [
+5.7,
+29.7
+],
+"dest": 89,
+"type": 8
+},
+{
+"x": 27,
+"y": 35,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "left",
+"arrive": [
+25.7,
+35.9
+],
+"dest": 92,
+"type": 0
+}
+],
+"people": [
+{
+"n": 1,
+"x": 20,
+"y": 36,
+"model": 951,
+"script": 30,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": 2.0
+},
+{
+"n": 2,
+"x": 20,
+"y": 35,
+"model": 951,
+"script": 175,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": 2.14
+},
+{
+"n": 3,
+"x": 21,
+"y": 36,
+"model": 951,
+"script": 163,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": 2.0
+},
+{
+"n": 4,
+"x": 23,
+"y": 37,
+"model": 952,
+"script": 18,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 2.0
+},
+{
+"n": 5,
+"x": 23,
+"y": 35,
+"model": 952,
+"script": 18,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 2.0
+},
+{
+"n": 6,
+"x": 17,
+"y": 35,
+"model": 1472,
+"script": 293,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 2.0
+}
+],
+"items": [
+{
+"x": 11,
+"y": 52,
+"item": 50,
+"name": "Rare Candy",
+"flag": 2633,
+"hidden": false,
+"zone": 82
+},
+{
+"x": 25,
+"y": 54,
+"item": 59,
+"name": "X Speed",
+"flag": 2634,
+"hidden": true,
+"zone": 82
+},
+{
+"x": 15,
+"y": 14,
+"item": 28,
+"name": "Revive",
+"flag": 2632,
+"hidden": false,
+"zone": 82
+},
+{
+"x": 4,
+"y": 62,
+"item": 48,
+"name": "Carbos",
+"flag": 2673,
+"hidden": true,
+"zone": 82
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ROYAL_AVENUE": {
+"name": "ROYAL_AVENUE",
+"world": 75,
+"origin": [
+211,
+187
+],
+"w": 73,
+"h": 55,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccc.cc..c......cc",
+"cccccccccccccccccccccccccccccccccccccccccccccccc................c......cc",
+"cccccccccccccccccccccccccccc...ccccccccccccccccc................c......cc",
+"cccccccccccccccccccccccccccc...ccccccccccccccccc.......................cc",
+"cccccccccccccccccccccccccccc...ccccccccccccccccc.......................cc",
+"cccccccccccccccccccccccccc.......ccccccccccccccc.......................cc",
+"cccccccccccccccccccccccccc.......ccccccccccccccc.......................cc",
+"cccccccccc.ccccccccccccccc.......ccccccccccccccc.......................cc",
+"cccc.......ccccccccccccccc.......ccccccccccccccc.......................cc",
+"cccc.......ccccccccccccccc.......ccccccccccccccc.......................cc",
+"cccc.ccccccccccccccccccccc.......ccccccccccccccc......ccc.....ccc......cc",
+"cccc.ccccccccccccccccccccc.......ccccccccccccccc......ccccc...ccc......cc",
+"cccc.ccccccccccccccccccccc.......ccccccccccccccc......ccccc...ccc......cc",
+"cccc..................................................cccc....ccc......cc",
+"cccc..................................................ccccccccccc......cc",
+"cccc...................................................................cc",
+"cccc...................................................................cc",
+"cccc..................................................................ccc",
+"cccc..................................................................ccc",
+"cccc..................................................................ccc",
+"cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc.....cccc",
+"cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc...cccccc",
+"cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc.cccccccc",
+"cccc.....ccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccc",
+"cccc.....ccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccc",
+"cccc.....ccccccccccc...................cccccccccccccccccccccccccccccccccc",
+"cccc.....ccccccccccc...............c...cccccccccccccccccccccccccccccccccc",
+"cccc.....ccccccccccc..c.............c..cccccccccccccccccccccccccccccccccc",
+"cccc.....ccccccccccc........ccc........cccccccccccccccccccccccccccccccccc",
+"cccc.....cc.cccccccc.....ccccccccc.....cccccccccccccccccccccccccccccccccc",
+"ccc......cc..c.c.ccc.....ccccccccc.....cccccccc.cccc..ccccccccccccccccccc",
+".........c.........c....ccccccccccc....c.c................ccccccccccccccc",
+"........................ccccccccccc.......................ccccccccccccccc",
+"........................ccccccccccc.......................ccccccccccccccc",
+"........................ccccccccccc.......................ccccccccccccccc",
+"........................ccccccccccc.......................ccccccccccccccc",
+"........................ccccccccccc...............ccccccccccccccccccccccc",
+"cccccc...ccccccccccc.....ccccccccc...............cccccccccccccccccccccccc",
+"cccccccccccccccccccc......ccccccc.........ccccc..cccccccccccccccccccccccc",
+"cccccccccccccccccccc.........c.............ccc...cccccccccccccccccccccccc",
+"cccccccccccccccccccc..c.............c.....cccc...cccccccccccccccccccccccc",
+"cccccccccccccccccccc...c...................ccc...cccccccccccccccccccccccc",
+"cccccccccccccccccccc.............................cccccccccccccccccccccccc",
+"cccccccccccccccccccc.............................cccccccccccccccccccccccc"
+],
+"scene": "A_ROYAL_AVENUE",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 0,
+"y": 44,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "right",
+"arrive": [
+1.6,
+44.9
+],
+"dest": 82,
+"type": 0
+},
+{
+"x": 67,
+"y": 0,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+67.9,
+2.1
+],
+"dest": 83,
+"type": 0
+},
+{
+"x": 29,
+"y": 13,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 301,
+"face": "down",
+"arrive": [
+29.5,
+15.2
+],
+"dest": 147,
+"type": 8
+},
+{
+"x": 50,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 301,
+"face": "down",
+"arrive": [
+50.8,
+12.6
+],
+"dest": 140,
+"type": 1
+},
+{
+"x": 59,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 307,
+"to": 302,
+"face": "down",
+"arrive": [
+59.8,
+12.6
+],
+"dest": 140,
+"type": 1
+},
+{
+"x": 47,
+"y": 41,
+"w": 1,
+"h": 1,
+"id": 308,
+"to": 301,
+"face": "down",
+"arrive": [
+47.5,
+42.3
+],
+"dest": 143,
+"type": 1
+},
+{
+"x": 14,
+"y": 41,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+14.3,
+42.4
+],
+"dest": 159,
+"type": 1
+},
+{
+"x": 52,
+"y": 41,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "down",
+"arrive": [
+52.8,
+41.8
+],
+"dest": 155,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 31,
+"y": 21,
+"model": 0,
+"script": 63,
+"flag": 2,
+"move": 5,
+"dir": 0,
+"h": 2.01
+},
+{
+"n": 2,
+"x": 53,
+"y": 13,
+"model": 0,
+"script": 87,
+"flag": 3,
+"move": 3,
+"dir": 0,
+"h": 2.0
+},
+{
+"n": 10,
+"x": 22,
+"y": 39,
+"model": 0,
+"script": 67,
+"flag": 51840,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 20,
+"x": 41,
+"y": 42,
+"model": 0,
+"script": 68,
+"flag": 6,
+"move": 8,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 21,
+"x": 11,
+"y": 30,
+"model": 0,
+"script": 98,
+"flag": 7,
+"move": 3,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 22,
+"x": 26,
+"y": 50,
+"model": 0,
+"script": 85,
+"flag": 9,
+"move": 3,
+"dir": 0,
+"h": 2.05
+},
+{
+"n": 23,
+"x": 7,
+"y": 39,
+"model": 0,
+"script": 81,
+"flag": 8,
+"move": 5,
+"dir": 3,
+"h": 2.03
+},
+{
+"n": 24,
+"x": 37,
+"y": 39,
+"model": 0,
+"script": 56,
+"flag": 10,
+"move": 3,
+"dir": 1,
+"h": 2.03
+},
+{
+"n": 3,
+"x": 27,
+"y": 25,
+"model": 0,
+"script": 146,
+"flag": 11,
+"move": 3,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 4,
+"x": 29,
+"y": 17,
+"model": 1244,
+"script": 6,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 2.04
+},
+{
+"n": 5,
+"x": 68,
+"y": 31,
+"model": 0,
+"script": 101,
+"flag": 18,
+"move": 4,
+"dir": 0,
+"h": 2.0
+},
+{
+"n": 6,
+"x": 69,
+"y": 30,
+"model": 0,
+"script": 102,
+"flag": 19,
+"move": 4,
+"dir": 2,
+"h": 2.0
+},
+{
+"n": 7,
+"x": 62,
+"y": 20,
+"model": 0,
+"script": 62,
+"flag": 14,
+"move": 9,
+"dir": 3,
+"h": 2.0
+},
+{
+"n": 8,
+"x": 63,
+"y": 19,
+"model": 0,
+"script": 158,
+"flag": 15,
+"move": 3,
+"dir": 2,
+"h": 2.0
+},
+{
+"n": 9,
+"x": 49,
+"y": 13,
+"model": 0,
+"script": 150,
+"flag": 16,
+"move": 3,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 11,
+"x": 65,
+"y": 4,
+"model": 0,
+"script": 68,
+"flag": 17,
+"move": 3,
+"dir": 0,
+"h": 2.0
+},
+{
+"n": 12,
+"x": 52,
+"y": 22,
+"model": 0,
+"script": 56,
+"flag": 12,
+"move": 3,
+"dir": 3,
+"h": 2.0
+},
+{
+"n": 13,
+"x": 53,
+"y": 24,
+"model": 0,
+"script": 67,
+"flag": 13,
+"move": 8,
+"dir": 0,
+"h": 2.0
+},
+{
+"n": 14,
+"x": 51,
+"y": 16,
+"model": 1373,
+"script": 21,
+"flag": 50752,
+"move": 5,
+"dir": 2,
+"h": 2.0
+},
+{
+"n": 15,
+"x": 50,
+"y": 16,
+"model": 1372,
+"script": 86,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": 2.0
+},
+{
+"n": 16,
+"x": 8,
+"y": 27,
+"model": 1843,
+"script": 81,
+"flag": 52980,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 17,
+"x": 6,
+"y": 27,
+"model": 1841,
+"script": 326,
+"flag": 52981,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 18,
+"x": 10,
+"y": 27,
+"model": 1842,
+"script": 146,
+"flag": 52982,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 19,
+"x": 35,
+"y": 44,
+"model": 17154,
+"script": 87,
+"flag": 52621,
+"move": 3,
+"dir": 2,
+"h": 2.0
+}
+],
+"items": [
+{
+"x": 57,
+"y": 1,
+"item": 45,
+"name": "HP Up",
+"flag": 2652,
+"hidden": false,
+"zone": 92
+},
+{
+"x": 10,
+"y": 20,
+"item": 2,
+"name": "Ultra Ball",
+"flag": 2653,
+"hidden": false,
+"zone": 92
+},
+{
+"x": 64,
+"y": 32,
+"item": 31,
+"name": "Soda Pop",
+"flag": 2679,
+"hidden": true,
+"zone": 92
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_ROUTE_7": {
+"name": "ALOLA_ROUTE_7",
+"world": 70,
+"origin": [
+262,
+136
+],
+"w": 38,
+"h": 51,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc",
+"ccccccccc....ccccccccccccccccccccccccc",
+"cccccc.......ccccccccccccccccccccccccc",
+"cccccc.......ccccccccccccccccccccccccc",
+"cccccc......cccccccccccccccccccccccccc",
+"ccccccc.....cccccccccccccccccccccccccc",
+"ccccccc.....cccccccccccccccccccccccccc",
+"ccccccc.....cccccccccccccccccccccccccc",
+"cccccccc....cccccccccccccccccccccccccc",
+"cccccccc....cccccccccccccccccccccccccc",
+"cccccccc.......ccccccccccccccccccccccc",
+"ccccc..........ccccccccccccccccccccccc",
+"ccccc.........cccccccccccccccccccccccc",
+"ccccc.........cccccccccccccccccccccccc",
+"cccccc........cccccccccccccccccccccccc",
+"cccccc........cccccccccccccccccccccccc",
+"cccccc.........ccccocosccccccccccccccc",
+"cccccc.............ooooscccccccccccccc",
+"ccccccc............ooooscccccccccccccc",
+"ccccccc............oooossccccccccccccc",
+"cccccc..........cccoooossccccccccccccc",
+"cccccc..........cccoooossccccccccccccc",
+"cccccc..........cccoooossccccccccccccc",
+"cccccc.........c..cooooscccccccccccccc",
+".ccccc...........coooooscccccccccccccc",
+"...cc...........ccoooosccccccccccccccc",
+"................ccoooosccccccccccccccc",
+".................coooosccccccccccccccc",
+".................coooosccccccccccccccc",
+".................coooosccccccccccccccc",
+"ccc...............cooosccccccccccccccc",
+"ccccc.............cooosccccccccccccccc",
+"cccccc...........ccooosscccccccccccccc",
+"ccccccc..........coooooscccccccccccccc",
+"ccccccc..........coooosccccccccccccccc",
+"cccccccc.........coooosccccccccccccccc",
+"cccccccc.........ccosscccccccccccccccc",
+"ccccccccc.........cscccccccccccccccccc",
+"ccccccccc.........cccccccccccccccccccc",
+"ccccccccccc.......cccccccccccccccccccc",
+"cccccccccccc.......ccccccccccccccccccc",
+"ccccccccccccc.......cccccccccccccccccc",
+"ccccccccccccc.......cccccccccccccccccc",
+"ccccccccccccc.......cccccccccccccccccc",
+"cccccccccccccc......cccccccccccccccccc",
+"cccccccccccccc......cccccccccccccccccc",
+"cccccccccccccc......cccccccccccccccccc",
+"cccccccccccccc......cccccccccccccccccc",
+"cccccccccccccc......cccccccccccccccccc",
+"cccccccccccccc......cccccccccccccccccc"
+],
+"scene": "A_ALOLA_ROUTE_7",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 49,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+16.6,
+48.5
+],
+"dest": 92,
+"type": 0
+},
+{
+"x": 3,
+"y": 29,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "right",
+"arrive": [
+4.7,
+29.8
+],
+"dest": 100,
+"type": 8
+},
+{
+"x": 10,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+10.3,
+12.2
+],
+"dest": 93,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 10,
+"y": 12,
+"model": 0,
+"script": 108,
+"flag": 3,
+"move": 5,
+"dir": 1,
+"h": 2.01
+},
+{
+"n": 2,
+"x": 19,
+"y": 28,
+"model": 0,
+"script": 90,
+"flag": 1,
+"move": 3,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 5,
+"y": 27,
+"model": 0,
+"script": 61,
+"flag": 2,
+"move": 3,
+"dir": 2,
+"h": 2.01
+},
+{
+"n": 4,
+"x": 11,
+"y": 19,
+"model": 1504,
+"script": 8,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 2.0
+}
+],
+"items": [
+{
+"x": 20,
+"y": 15,
+"item": 88,
+"name": "Pearl",
+"flag": 2991,
+"hidden": true,
+"zone": 83
+},
+{
+"x": 19,
+"y": 35,
+"item": 6,
+"name": "Net Ball",
+"flag": 2992,
+"hidden": true,
+"zone": 83
+},
+{
+"x": 32,
+"y": 0,
+"item": 91,
+"name": "Star Piece",
+"flag": 2911,
+"hidden": true,
+"zone": 83
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ROYAL_MEGAMART": {
+"name": "ROYAL_MEGAMART",
+"world": 111,
+"origin": [
+2,
+9
+],
+"w": 29,
+"h": 28,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc",
+"cccc.....................cccc",
+"cccc.....................cccc",
+"cccc.....................cccc",
+"cccc..cc..c...c...c..cc..cccc",
+"cccc..cc..c...c...c..cc..cccc",
+"cccc..cc..c...c...c..cc..cccc",
+"cccc..cc.................cccc",
+"cccc.....................cccc",
+"cccc.....................cccc",
+"cccc..cc..c...c...c..cc..cccc",
+"ccc...cc..c...c...c..cc..cccc",
+"cccc..cc..c...c...c..cc..cccc",
+"cccc..cc..c...c...c..cc..cccc",
+"cccc.....................cccc",
+"cccc.....................cccc",
+"cccc..ccc.c..cc.c..cc.c..cccc",
+"cccc..ccc.cc.cc.cc.cc.c..cccc",
+"ccc.......c..c..c..c..c..cccc",
+"ccc.......cc.cc.cc.cc....cccc",
+"cccc.....................cccc",
+"ccc.......................ccc",
+"cccc..ccccccccccccccccc..cccc",
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc"
+],
+"scene": "A_ROYAL_MEGAMART",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 4,
+"y": 25,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 306,
+"face": "up",
+"arrive": [
+4.8,
+24.0
+],
+"dest": 92,
+"type": 8
+},
+{
+"x": 23,
+"y": 25,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 307,
+"face": "up",
+"arrive": [
+23.9,
+24.0
+],
+"dest": 92,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 19,
+"y": 21,
+"model": 0,
+"script": 59,
+"flag": 5416,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 11,
+"y": 15,
+"model": 0,
+"script": 54,
+"flag": 1,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 13,
+"x": 12,
+"y": 8,
+"model": 0,
+"script": 75,
+"flag": 2,
+"move": 3,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 14,
+"x": 24,
+"y": 11,
+"model": 0,
+"script": 67,
+"flag": 3,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 15,
+"x": 23,
+"y": 11,
+"model": 0,
+"script": 163,
+"flag": 4,
+"move": 3,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 16,
+"x": 6,
+"y": 24,
+"model": 0,
+"script": 64,
+"flag": 50316,
+"move": 5,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 17,
+"x": 14,
+"y": 21,
+"model": 0,
+"script": 55,
+"flag": 5414,
+"move": 3,
+"dir": 2,
+"h": 0.26
+},
+{
+"n": 18,
+"x": 17,
+"y": 21,
+"model": 0,
+"script": 64,
+"flag": 5415,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 19,
+"x": 8,
+"y": 21,
+"model": 0,
+"script": 64,
+"flag": 50315,
+"move": 3,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 16,
+"y": 18,
+"model": 0,
+"script": 80,
+"flag": 5,
+"move": 3,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 9,
+"y": 5,
+"model": 0,
+"script": 64,
+"flag": 6,
+"move": 3,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 8,
+"y": 5,
+"model": 0,
+"script": 176,
+"flag": 7,
+"move": 3,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 24,
+"y": 15,
+"model": 0,
+"script": 61,
+"flag": 8,
+"move": 3,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 7,
+"x": 19,
+"y": 5,
+"model": 0,
+"script": 58,
+"flag": 9,
+"move": 3,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 8,
+"x": 17,
+"y": 9,
+"model": 0,
+"script": 57,
+"flag": 10,
+"move": 3,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 9,
+"x": 5,
+"y": 8,
+"model": 0,
+"script": 64,
+"flag": 11,
+"move": 3,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 10,
+"x": 21,
+"y": 24,
+"model": 0,
+"script": 64,
+"flag": 50316,
+"move": 5,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 11,
+"x": 11,
+"y": 21,
+"model": 0,
+"script": 84,
+"flag": 50335,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 12,
+"x": 6,
+"y": 17,
+"model": 0,
+"script": 150,
+"flag": 50420,
+"move": 3,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ROYAL_ROOM_143": {
+"name": "ROYAL_ROOM_143",
+"world": 114,
+"origin": [
+0,
+0
+],
+"w": 18,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccc",
+"cccccccccccccccccc",
+"ccc.cccccccccccccc",
+"ccc..ccccccccccccc",
+"ccc........ccccccc",
+"ccc........ccccccc",
+"ccc........ccccccc",
+"ccc...ccc..ccccccc",
+"ccc............ccc",
+"ccc............ccc",
+"cccccccccccc....cc",
+"cccccccccccccccccc",
+"cccccccccccccccccc"
+],
+"scene": "A_ROYAL_ROOM_143",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 12,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 308,
+"face": "up",
+"arrive": [
+12.6,
+10.1
+],
+"dest": 92,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 4,
+"y": 8,
+"model": 0,
+"script": 75,
+"flag": 1,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 7,
+"y": 3,
+"model": 0,
+"script": 68,
+"flag": 2,
+"move": 8,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 6,
+"y": 4,
+"model": 0,
+"script": 154,
+"flag": 3,
+"move": 7,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 14,
+"y": 6,
+"model": 0,
+"script": 55,
+"flag": 5751,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 12,
+"y": 6,
+"model": 0,
+"script": 55,
+"flag": 5531,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 3,
+"y": 3,
+"model": 0,
+"script": 84,
+"flag": 5,
+"move": 8,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 7,
+"x": 3,
+"y": 6,
+"model": 0,
+"script": 81,
+"flag": 4,
+"move": 0,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 8,
+"x": 10,
+"y": 4,
+"model": 1829,
+"script": 55,
+"flag": 52400,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 9,
+"x": 9,
+"y": 3,
+"model": 1829,
+"script": 170,
+"flag": 52400,
+"move": 9,
+"dir": 1,
+"h": 0.67
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"BATTLE_ROYAL_DOME": {
+"name": "BATTLE_ROYAL_DOME",
+"world": 118,
+"origin": [
+3,
+4
+],
+"w": 36,
+"h": 28,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccc......ccccccccccccccc",
+"cccccccccccccc........cccccccccccccc",
+"ccccccccccccc..........ccccccccccccc",
+"ccccccccccc.............cccccccccccc",
+"cccccccccc................cccccccccc",
+"cccccc.cc..................cc.cccccc",
+"ccccc..c.......................ccccc",
+"ccccc..c.....c........c........ccccc",
+"cccc...cc...ccc......ccc...c....cccc",
+"cccc..........ccc..ccc..........cccc",
+"cccc...........cccccc...........cccc",
+"cccc............................cccc",
+"cccc............................cccc",
+"ccc.............................cccc",
+"ccc..............................ccc",
+"ccc..............................ccc",
+"ccc..............................ccc",
+"ccc..............................ccc",
+"cc..c..........................c..cc",
+"cc................................cc",
+"cc................................cc",
+"cc................................cc",
+"cc................................cc",
+"cccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_BATTLE_ROYAL_DOME",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 17,
+"y": 24,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 305,
+"face": "up",
+"arrive": [
+18.0,
+24.2
+],
+"dest": 92,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 18,
+"y": 16,
+"model": 953,
+"script": 46,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 14,
+"y": 16,
+"model": 955,
+"script": 6,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 21,
+"y": 15,
+"model": 954,
+"script": 219,
+"flag": 11,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 13,
+"x": 4,
+"y": 17,
+"model": 0,
+"script": 87,
+"flag": 1,
+"move": 9,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 14,
+"x": 13,
+"y": 20,
+"model": 0,
+"script": 63,
+"flag": 2,
+"move": 5,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 15,
+"x": 19,
+"y": 9,
+"model": 0,
+"script": 62,
+"flag": 3,
+"move": 9,
+"dir": 3,
+"h": 3.82
+},
+{
+"n": 16,
+"x": 27,
+"y": 16,
+"model": 0,
+"script": 69,
+"flag": 4,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 17,
+"x": 5,
+"y": 17,
+"model": 0,
+"script": 156,
+"flag": 5,
+"move": 3,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 18,
+"x": 16,
+"y": 13,
+"model": 0,
+"script": 65,
+"flag": 5408,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 19,
+"x": 19,
+"y": 13,
+"model": 0,
+"script": 65,
+"flag": 5735,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 31,
+"y": 19,
+"model": 0,
+"script": 54,
+"flag": 50395,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 11,
+"y": 10,
+"model": 1271,
+"script": 21,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": 3.82
+},
+{
+"n": 5,
+"x": 15,
+"y": 12,
+"model": 0,
+"script": 65,
+"flag": 5407,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 20,
+"y": 12,
+"model": 0,
+"script": 65,
+"flag": 5409,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 17,
+"y": 3,
+"model": 0,
+"script": 65,
+"flag": 10,
+"move": 3,
+"dir": 1,
+"h": 3.82
+},
+{
+"n": 8,
+"x": 20,
+"y": 21,
+"model": 0,
+"script": 81,
+"flag": 6,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 9,
+"x": 21,
+"y": 22,
+"model": 0,
+"script": 146,
+"flag": 7,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 10,
+"y": 7,
+"model": 0,
+"script": 68,
+"flag": 8,
+"move": 3,
+"dir": 0,
+"h": 3.82
+},
+{
+"n": 11,
+"x": 20,
+"y": 10,
+"model": 0,
+"script": 49,
+"flag": 9,
+"move": 8,
+"dir": 2,
+"h": 3.82
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ROYAL_ROOM_155": {
+"name": "ROYAL_ROOM_155",
+"world": 126,
+"origin": [
+14,
+14
+],
+"w": 12,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cc...cc..ccc",
+"cc.......ccc",
+"cc...cc...cc",
+"cc.cccc.c.cc",
+"cc.cccc.c.cc",
+"cc...cc...cc",
+"ccc.......cc",
+"ccc...cccccc",
+"cccc.ccccccc",
+"cccc.ccccccc",
+"cccccccccccc"
+],
+"scene": "A_ROYAL_ROOM_155",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 4,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "up",
+"arrive": [
+4.5,
+10.5
+],
+"dest": 92,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 2,
+"model": 0,
+"script": 79,
+"flag": 51200,
+"move": 8,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 7,
+"y": 3,
+"model": 0,
+"script": 143,
+"flag": 5,
+"move": 7,
+"dir": 1,
+"h": -0.0
+},
+{
+"n": 3,
+"x": 3,
+"y": 5,
+"model": 0,
+"script": 59,
+"flag": 2,
+"move": 8,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 3,
+"y": 6,
+"model": 0,
+"script": 333,
+"flag": 3,
+"move": 7,
+"dir": 3,
+"h": -0.0
+},
+{
+"n": 5,
+"x": 8,
+"y": 5,
+"model": 0,
+"script": 89,
+"flag": 51580,
+"move": 8,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 8,
+"y": 6,
+"model": 0,
+"script": 156,
+"flag": 4,
+"move": 7,
+"dir": 2,
+"h": 0.36
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ROYAL_CENTER": {
+"name": "ROYAL_CENTER",
+"world": 130,
+"origin": [
+4,
+4
+],
+"w": 32,
+"h": 26,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"ccccccccccc...cccc...ccccccccccc",
+"cccccccccc....cccc....cccccccccc",
+"ccccccccc.....cccc......cccccccc",
+"cccccccc......cccc......cccccccc",
+"cccccccc................cccccccc",
+"cccccccc..c...........cccccccccc",
+"cccccccc.cc..........ccccccccccc",
+"cccccccccccc........cccccccccccc",
+"cccccccccccccc....cccccccccccccc",
+"ccccccccccccccc...cccccccccccccc",
+"ccccccccccccccc...cccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ROYAL_CENTER",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+16.0,
+22.0
+],
+"dest": 92,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 9,
+"y": 13,
+"model": 0,
+"script": 61,
+"flag": 5294,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 5,
+"x": 16,
+"y": 16,
+"model": 0,
+"script": 66,
+"flag": 5030,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 21,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5400,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 7,
+"x": 22,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5402,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 8,
+"x": 11,
+"y": 16,
+"model": 0,
+"script": 146,
+"flag": 3,
+"move": 7,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 19,
+"y": 15,
+"model": 0,
+"script": 70,
+"flag": 1,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 11,
+"y": 17,
+"model": 0,
+"script": 49,
+"flag": 2,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 14,
+"y": 16,
+"model": 1232,
+"script": 184,
+"flag": 5755,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 9,
+"y": 18,
+"model": 0,
+"script": 64,
+"flag": 4,
+"move": 8,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 21,
+"y": 18,
+"model": 0,
+"script": 313,
+"flag": 5,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 20,
+"y": 19,
+"model": 0,
+"script": 313,
+"flag": 6,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 23,
+"y": 16,
+"model": 0,
+"script": 93,
+"flag": 5222,
+"move": 9,
+"dir": 3,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
 }
 }
