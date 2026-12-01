@@ -2693,7 +2693,98 @@
 "h": -9.51
 }
 ],
-"items": [],
+"items": [
+{
+"x": 99,
+"y": 96,
+"item": 26,
+"name": "Super Potion",
+"flag": 2556,
+"hidden": false,
+"zone": 14
+},
+{
+"x": 19,
+"y": 31,
+"item": 38,
+"name": "Ether",
+"flag": 2555,
+"hidden": false,
+"zone": 13
+},
+{
+"x": 87,
+"y": 64,
+"item": 376,
+"name": "TM49",
+"flag": 2789,
+"hidden": false,
+"zone": 13
+},
+{
+"x": 64,
+"y": 41,
+"item": 86,
+"name": "Tiny Mushroom",
+"flag": 2790,
+"hidden": false,
+"zone": 13
+},
+{
+"x": 50,
+"y": 36,
+"item": 28,
+"name": "Revive",
+"flag": 2791,
+"hidden": false,
+"zone": 13
+},
+{
+"x": 45,
+"y": 50,
+"item": 90,
+"name": "Stardust",
+"flag": 2792,
+"hidden": true,
+"zone": 13
+},
+{
+"x": 69,
+"y": 23,
+"item": 308,
+"name": "Insect Plate",
+"flag": 2843,
+"hidden": true,
+"zone": 13
+},
+{
+"x": 23,
+"y": 58,
+"item": 301,
+"name": "Meadow Plate",
+"flag": 2847,
+"hidden": true,
+"zone": 13
+},
+{
+"x": 31,
+"y": 16,
+"item": 304,
+"name": "Toxic Plate",
+"flag": 2848,
+"hidden": true,
+"zone": 13
+},
+{
+"x": 87,
+"y": 39,
+"item": 311,
+"name": "Draco Plate",
+"flag": 2850,
+"hidden": true,
+"zone": 13
+}
+],
 "signs": [],
 "triggers": [],
 "edges": {},
@@ -2958,7 +3049,71 @@
 "h": 0.0
 }
 ],
-"items": [],
+"items": [
+{
+"x": 13,
+"y": 21,
+"item": 3,
+"name": "Great Ball",
+"flag": 2598,
+"hidden": true,
+"zone": 62
+},
+{
+"x": 40,
+"y": 13,
+"item": 17,
+"name": "Potion",
+"flag": 2597,
+"hidden": false,
+"zone": 62
+},
+{
+"x": 23,
+"y": 13,
+"item": 17,
+"name": "Potion",
+"flag": 2595,
+"hidden": false,
+"zone": 62
+},
+{
+"x": 2,
+"y": 10,
+"item": 18,
+"name": "Antidote",
+"flag": 2596,
+"hidden": false,
+"zone": 62
+},
+{
+"x": 43,
+"y": 25,
+"item": 4,
+"name": "Pok\u00e9 Ball",
+"flag": 2670,
+"hidden": true,
+"zone": 62
+},
+{
+"x": 2,
+"y": 18,
+"item": 22,
+"name": "Paralyze Heal",
+"flag": 2666,
+"hidden": false,
+"zone": 62
+},
+{
+"x": 42,
+"y": 2,
+"item": 298,
+"name": "Flame Plate",
+"flag": 2845,
+"hidden": true,
+"zone": 62
+}
+],
 "signs": [],
 "triggers": [],
 "edges": {},
@@ -6739,7 +6894,53 @@
 "h": -9.39
 }
 ],
-"items": [],
+"items": [
+{
+"x": 125,
+"y": 14,
+"item": 21,
+"name": "Awakening",
+"flag": 2525,
+"hidden": false,
+"zone": 0
+},
+{
+"x": 118,
+"y": 55,
+"item": 88,
+"name": "Pearl",
+"flag": 2985,
+"hidden": true,
+"zone": 0
+},
+{
+"x": 133,
+"y": 30,
+"item": 305,
+"name": "Earth Plate",
+"flag": 2842,
+"hidden": true,
+"zone": 0
+},
+{
+"x": 100,
+"y": 8,
+"item": 307,
+"name": "Mind Plate",
+"flag": 2846,
+"hidden": true,
+"zone": 0
+},
+{
+"x": 25,
+"y": 0,
+"item": 8,
+"name": "Nest Ball",
+"flag": 2531,
+"hidden": false,
+"zone": 3
+}
+],
 "signs": [],
 "triggers": [],
 "edges": {},
