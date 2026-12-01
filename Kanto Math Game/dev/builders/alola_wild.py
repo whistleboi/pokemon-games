@@ -30,6 +30,14 @@ VERSIONS = ("um", "us")   # (Sun / Moon number their EA parts differently: their
 PLACES = {
     "ALOLA_ROUTE_1": (0, [1]),          # (the fields nearest Iki Town and the western path: Caterpie, Yungoos / Alolan Rattata, Buneary)
     "HAUOLI_OUTSKIRTS": (0, [0, 13]),   # (the fields east of your house and the one overlooking the bay)
+    # batch 2 (alola-ahead, 11-30): the grass / cave tables (kind 0 grass, 1 flowers, 2 cave; 4 surf and 6 fishing left out)
+    "ALOLA_ROUTE_2": (5, [0, 3, 4, 5, 7]),   # (south fields: Spinda, Ekans, Furfrou...; north: Mankey, Cutiefly, Spearow)
+    "ALOLA_ROUTE_3": (4, [0, 9, 13]),        # (Cutiefly, Spearow, Mankey, Hawlucha)
+    "KALAE_BAY": (4, [1]),                   # (the shore: Yungoos, Wingull, Slowpoke, Bagon)
+    "HAUOLI_CEMETERY": (22, [0, 1]),         # (Gastly, Misdreavus, Zubat)
+    "MELEMELE_MEADOW": (23, [0]),            # (the flowers: Cutiefly, Petilil / Cottonee, Flabebe, Oricorio)
+    "SEAWARD_CAVE": (24, [0]),               # (Psyduck, Delibird, Smoochum, Zubat)
+    "VERDANT_CAVERN": (27, [0]),             # (Zubat, Alolan Diglett, Noibat)
 }
 
 
@@ -85,8 +93,10 @@ def write(p):
             name = key + suffix
             line = '  "%s": %s,' % (name, json.dumps(pool))
             pat = re.compile(r'^  "%s": \{[^\n]*\},?\r?$' % re.escape(name), re.M)
-            if pat.search(s):
-                s = pat.sub(line.replace("\\", "\\\\"), s, count=1)
+            hit = pat.search(s)
+            if hit:   # (the last line of the file's object has no comma: keep it so, alola-ahead 11-30)
+                ln = line if hit.group(0).rstrip("\r").endswith(",") else line[:-1]
+                s = s[:hit.start()] + ln + ("\r" if hit.group(0).endswith("\r") else "") + s[hit.end():]
             else:   # (a new pool: in front of the first pool line)
                 at = re.search(r'^  "[A-Z0-9_]+_PERCENTAGES": \{', s, re.M).start()
                 s = s[:at] + line + nl + s[at:]

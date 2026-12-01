@@ -2362272,7 +2362272,7 @@
    "ccccccccccccccccccccccccccccccccc....\"c\"\"\"\"\"..............................cccccccccccccccc",
    "cccccccccccccccccccccccccccccccc..c\"\"\"\"\"\"\"\"\"\".........ccccc.................cccccccccccccc",
    "ccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\".......cccccccc....cccc........N.cccccccccccc",
-   "cccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccc....ccccc............ccccccccc",
+   "cccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccc....ccccc...........Nccccccccc",
    "ccccccccccccccccccccccc.c.......\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccccccc...cccccc..c............ccccc",
    "cccccccccccccccccccc.............\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccc...ccccccccc........e...ccccc",
    "cccccccccccccccc.................\"\"\"\"\"\"\"\"cccccccccccccccccccc...ccccccccc..........ccccccc",
@@ -2362419,6 +2362419,19 @@
      ]
     }
    ],
+   {
+    "text": "Professor Kukui",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Kukui: Woo! A Normalium Z! Let your Z-Ring and your Pokemon share the same feeling, then strike a pose - that's a Z-Move! Now, I've lost track of Lillie on Route 3..."
+     ]
+    },
+    "_look": "sheet:al_kukui.png",
+    "condition": [
+     "al_normalium"
+    ]
+   },
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2363938,18 +2363951,18 @@
    "ccccccccc...ccccccccccccccccccccc",
    "ccccccccc.D.ccccccccc.ccccccccccc",
    "cccccccc..........c.....ccccccccc",
-   "cccccccc...................cccccc",
+   "cccccccc.................N.cccccc",
    "ccccccc....................cccccc",
    "ccccccc....cccccc.....ccccccccccc",
    "ccccccc...ccccccc.....ccccccccccc",
    "cccccc....cccccccc...cccccccccccc",
-   "cccccc...ccccccccc...cccccccccccc",
+   "ccccccN..ccccccccc...cccccccccccc",
    "cccccccccccccccccc..ccccccccccccc",
    "cccccccccccccccccc..ccccccccccccc",
    "ccccccccccccccccc....cc...ccccccc",
    "ccccccccccccccccc....cc...c...ccc",
    "ccccccccccccccccc....cc...c...ccc",
-   "cccccccccccccccccc........c...ccc",
+   "cccccccccccccccccc.N......c...ccc",
    "cccccccccccccccccc........c...ccc",
    "cccccccc.ccccccccc............ccc",
    "cccc......cccccccc.............cc",
@@ -2363961,7 +2363974,7 @@
    "ccccc......cccccccccccccccccccccc",
    "cccccc......ccccccccc.ccccccccccc",
    "cccccc..................ccccccccc",
-   "cccccc...................cccccccc",
+   "cccccc..................Ncccccccc",
    "cccccc.....................cccccc",
    "cccccc.......cccccccc.......ccccc",
    "ccccccc.....cccccccccc......ccccc",
@@ -2363976,13 +2363989,13 @@
    "ccccccc......ccccccccc......ccccc",
    "ccccccc......ccccccccc......ccccc",
    "ccccccc......cccccccc.......ccccc",
-   "ccccccc........ccccc........ccccc",
+   "ccccccc........cccccN.......ccccc",
    "ccccccc....................cccccc",
    "cccccccc...................cccccc",
    "ccccccccccc..............Nccccccc",
    "ccccccccccc............cccccccccc",
    "cccccccccccc.........cccccccccccc",
-   "cccccccccccc......ccccccccccccccc",
+   "cccccccccccc.....Nccccccccccccccc",
    "cccccccccccc.....cccccccccccccccc",
    "cccccccccccc.....cccccccccccccccc",
    "cccccccccccc....ccccccccccccccccc",
@@ -2364017,6 +2364030,192 @@
   "signs": [],
   "people": [
    {
+    "text": "Den",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "condition": [
+     "al_den2",
+     "not:al_den_hop"
+    ],
+    "event": {
+     "lines": [
+      "(A Pokemon pops out of the den... and dashes off into a den to the west!)"
+     ],
+     "flag": "al_den_hop"
+    }
+   },
+   {
+    "text": "Den",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "condition": [
+     "al_den_hop",
+     "not:al_den_hop2"
+    ],
+    "event": {
+     "lines": [
+      "(It darts out again - and races back toward the first den!)"
+     ],
+     "flag": "al_den_hop2"
+    }
+   },
+   [
+    {
+     "text": "Team Skull Grunt",
+     "action": "EVENT",
+     "_look": "sheet:al_skull_m.png",
+     "condition": [
+      "al_den_hop2",
+      "not:al_trial_grunt"
+     ],
+     "event": {
+      "lines": [
+       "Team Skull Grunt: Yo! Remember us from the beach? We're here to wreck your trial!"
+      ],
+      "flag": "al_trial_grunt",
+      "battle": {
+       "name": "Team Skull Grunt",
+       "class": "SKULL",
+       "sprite": "skull_grunt.png",
+       "team": [
+        96
+       ],
+       "levels": [
+        11
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Grunt: Tch... Fine! Then we'll block these dens - see how you like that!"
+        ]
+       },
+       "movesets": {
+        "96": [
+         "POUND"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Team Skull Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: We're blocking the dens! ...Wait, it ran into the first one? Aw, man."
+      ]
+     },
+     "_look": "sheet:al_skull_m.png",
+     "condition": [
+      "al_trial_grunt",
+      "not:al_ilima_trial"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Den",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "not:al_den1"
+     ],
+     "event": {
+      "lines": [
+       "(A dark den. Better check the first one first.)"
+      ]
+     }
+    },
+    {
+     "text": "Den",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "al_den1",
+      "not:al_den2",
+      "world:alola_starter:side:SUN"
+     ],
+     "event": {
+      "lines": [
+       "(A Pokemon bursts out of the den!)"
+      ],
+      "flag": "al_den2",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "hau.png",
+       "team": [
+        734
+       ],
+       "levels": [
+        11
+       ],
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "movesets": {
+        "734": [
+         "SAND-ATTACK",
+         "TACKLE",
+         "HYPER-FANG"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "(The Pokemon flees deeper into the cave.)"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Den",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "al_den1",
+      "not:al_den2",
+      "not:world:alola_starter:side:SUN"
+     ],
+     "event": {
+      "lines": [
+       "(A Pokemon bursts out of the den!)"
+      ],
+      "flag": "al_den2",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "hau.png",
+       "team": [
+        2001
+       ],
+       "levels": [
+        11
+       ],
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "(The Pokemon flees deeper into the cave.)"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   {
     "text": "Poke Ball",
     "action": "EVENT",
     "no_tag": true,
@@ -2364031,6 +2364230,188 @@
      "flag": "al_item_verdant_cavern_2589"
     }
    },
+   [
+    {
+     "text": "Den",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "not:al_den1",
+      "world:alola_starter:side:SUN"
+     ],
+     "event": {
+      "lines": [
+       "(Something stirs in the den...)"
+      ],
+      "flag": "al_den1",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "hau.png",
+       "team": [
+        734
+       ],
+       "levels": [
+        11
+       ],
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "movesets": {
+        "734": [
+         "SAND-ATTACK",
+         "TACKLE",
+         "HYPER-FANG"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "(The Pokemon flees deeper into the cave.)"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Den",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "not:al_den1",
+      "not:world:alola_starter:side:SUN"
+     ],
+     "event": {
+      "lines": [
+       "(Something stirs in the den...)"
+      ],
+      "flag": "al_den1",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "hau.png",
+       "team": [
+        2001
+       ],
+       "levels": [
+        11
+       ],
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "(The Pokemon flees deeper into the cave.)"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Den",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "al_den1",
+      "not:al_trial_grunt"
+     ],
+     "event": {
+      "lines": [
+       "(The den is empty now.)"
+      ]
+     }
+    },
+    {
+     "text": "Den",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "al_trial_grunt",
+      "not:al_den3",
+      "world:alola_starter:side:SUN"
+     ],
+     "event": {
+      "lines": [
+       "(The last Pokemon is cornered in the first den - it attacks!)"
+      ],
+      "flag": "al_den3",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "hau.png",
+       "team": [
+        735
+       ],
+       "levels": [
+        11
+       ],
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "movesets": {
+        "735": [
+         "SAND-ATTACK",
+         "BITE",
+         "SUPER-FANG",
+         "LEER"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "(The Pokemon flees deeper into the cave.)"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Den",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "al_trial_grunt",
+      "not:al_den3",
+      "not:world:alola_starter:side:SUN"
+     ],
+     "event": {
+      "lines": [
+       "(The last Pokemon is cornered in the first den - it attacks!)"
+      ],
+      "flag": "al_den3",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "hau.png",
+       "team": [
+        2002
+       ],
+       "levels": [
+        11
+       ],
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "(The Pokemon flees deeper into the cave.)"
+        ]
+       }
+      }
+     }
+    }
+   ],
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2364045,7 +2364426,35 @@
      },
      "flag": "al_item_verdant_cavern_2588"
     }
-   }
+   },
+   [
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ilima: Defeat the three Pokemon hiding in this cave's dens, then claim the Z-Crystal on the pedestal beyond. And beware - a Totem Pokemon waits at the end!"
+      ]
+     },
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "not:al_ilima_trial"
+     ]
+    },
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ilima: Splendid work. Your trial is complete!"
+      ]
+     },
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "al_ilima_trial"
+     ]
+    }
+   ]
   ],
   "edge_to": {},
   "buildings": {
@@ -2364063,7 +2364472,7 @@
      "cccccccc.........cc",
      "cccc...cccc......cc",
      "cccc...c..c..c...cc",
-     "ccc..............cc",
+     "ccc..............Nc",
      "ccc.............ccc",
      "ccc.........c...ccc",
      "cc..........c...ccc",
@@ -2364075,7 +2364484,7 @@
      "ccccc..........cccc",
      "cccccc.....cccccccc",
      "ccccc.....ccccccccc",
-     "ccccc.....ccccccccc",
+     "ccccc..N..ccccccccc",
      "cccccc....ccccccccc",
      "cccccc....ccccccccc",
      "cccccc....ccccccccc",
@@ -2364125,7 +2364534,171 @@
        },
        "flag": "al_item_verdant_cavern_den_2593"
       }
-     }
+     },
+     [
+      {
+       "text": "Pedestal",
+       "action": "EVENT",
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "al_den3",
+        "not:al_ilima_trial",
+        "world:alola_starter:side:SUN"
+       ],
+       "event": {
+        "lines": [
+         "(A Z-Crystal glitters on the pedestal. As you reach for it, a piercing gaze stops you cold...)",
+         "The Totem Gumshoos attacks! Its aura flares up!"
+        ],
+        "flag": "al_ilima_trial",
+        "battle": {
+         "name": "Totem Gumshoos",
+         "class": "POKEMON",
+         "sprite": "hau.png",
+         "team": [
+          735
+         ],
+         "levels": [
+          12
+         ],
+         "movesets": {
+          "735": [
+           "SUPER-FANG",
+           "BITE",
+           "TACKLE",
+           "SCARY-FACE"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "totem": {
+          "aura": {
+           "DEF": 1
+          },
+          "ally": {
+           "id": 734,
+           "level": 10
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "(The Totem Gumshoos backs down. The Z-Crystal is yours to take!)"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Pedestal",
+       "action": "EVENT",
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "al_den3",
+        "not:al_ilima_trial",
+        "not:world:alola_starter:side:SUN"
+       ],
+       "event": {
+        "lines": [
+         "(A Z-Crystal glitters on the pedestal. As you reach for it, a piercing gaze stops you cold...)",
+         "The Totem Raticate attacks! Its aura flares up!"
+        ],
+        "flag": "al_ilima_trial",
+        "battle": {
+         "name": "Totem Raticate",
+         "class": "POKEMON",
+         "sprite": "hau.png",
+         "team": [
+          2002
+         ],
+         "levels": [
+          12
+         ],
+         "movesets": {
+          "2002": [
+           "SUPER-FANG",
+           "BITE",
+           "FURY-SWIPES",
+           "SCARY-FACE"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "totem": {
+          "aura": {
+           "DEF": 1
+          },
+          "ally": {
+           "id": 2001,
+           "level": 10
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "(The Totem Raticate backs down. The Z-Crystal is yours to take!)"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Captain Ilima",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ilima: The Totem Pokemon waits beyond. Show me your strength!"
+        ]
+       },
+       "_look": "sheet:al_ilima.png",
+       "condition": [
+        "not:al_ilima_trial"
+       ]
+      },
+      {
+       "text": "Captain Ilima",
+       "action": "EVENT",
+       "_look": "sheet:al_ilima.png",
+       "condition": [
+        "al_ilima_trial",
+        "not:al_normalium"
+       ],
+       "event": {
+        "lines": [
+         "Ilima: Bravo! You've cleared my trial! The Normalium Z is yours - and these Great Balls too.",
+         "{player_name} received the Normalium Z!",
+         "{player_name} received 10 Great Balls!"
+        ],
+        "gift_item": {
+         "NORMALIUM_Z": 1,
+         "GREAT_BALL": 10
+        },
+        "flag": "al_normalium",
+        "heal": true
+       }
+      },
+      {
+       "text": "Captain Ilima",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ilima: The barricade on Route 2 is open. Onward to Route 3!"
+        ]
+       },
+       "_look": "sheet:al_ilima.png",
+       "condition": [
+        "al_normalium"
+       ]
+      }
+     ]
     ],
     "signs": [],
     "hidden": {
