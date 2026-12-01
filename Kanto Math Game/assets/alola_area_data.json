@@ -1,4 +1,10 @@
 {
+  "ALOLA_LUSH_JUNGLE_NIGHT_PERCENTAGES": {"753": 20, "163": 20, "438": 10, "11": 10, "762": 10, "755": 10, "764": 10, "127": 4, "765": 2, "766": 2, "732": 1},
+  "ALOLA_LUSH_JUNGLE_DAY_PERCENTAGES": {"732": 21, "753": 20, "438": 10, "11": 10, "762": 10, "46": 10, "764": 10, "127": 4, "765": 2, "766": 2},
+  "ALOLA_ROUTE_8_NIGHT_PERCENTAGES": {"2001": 30, "732": 30, "757": 15, "661": 15, "759": 10},
+  "ALOLA_ROUTE_8_DAY_PERCENTAGES": {"734": 30, "732": 30, "757": 15, "661": 15, "759": 10},
+  "DIVIDING_PEAK_TUNNEL_NIGHT_PERCENTAGES": {"352": 67, "767": 33},
+  "DIVIDING_PEAK_TUNNEL_DAY_PERCENTAGES": {"352": 67, "767": 33},
   "BLUSH_MOUNTAIN_NIGHT_PERCENTAGES": {"2013": 20, "749": 20, "324": 15, "702": 10, "737": 10, "777": 10, "239": 10, "776": 5},
   "BLUSH_MOUNTAIN_DAY_PERCENTAGES": {"2013": 20, "749": 20, "324": 15, "702": 10, "737": 10, "777": 10, "239": 10, "776": 5},
   "ALOLA_ROUTE_15_NIGHT_PERCENTAGES": {"279": 50, "2002": 30, "79": 20},
@@ -234,7 +240,7 @@
   "ALOLA_ROUTE_6_PERCENTAGES": {"506": 25, "731": 20, "741": 13, "174": 10, "736": 10, "749": 7, "734": 5, "133": 5, "2001": 5},
   "HANO_BEACH_PERCENTAGES": {"120": 70, "769": 30},
   "AKALA_OUTSKIRTS_PERCENTAGES": {"278": 40, "759": 15, "299": 15, "735": 10, "177": 10, "2002": 10},
-  "DIVIDING_PEAK_TUNNEL_PERCENTAGES": {"352": 50, "767": 50},
+  "DIVIDING_PEAK_TUNNEL_PERCENTAGES": {"352": 67, "767": 33},
   "MALIE_GARDEN_PERCENTAGES": {"61": 20, "2010": 20, "752": 10, "166": 10, "54": 10, "284": 10, "168": 10, "548": 5, "546": 5},
   "ALOLA_ROUTE_12_PERCENTAGES": {"2013": 30, "749": 30, "324": 20, "310": 10, "229": 10},
   "SECLUDED_SHORE_PERCENTAGES": {"456": 26, "129": 15, "746": 15, "779": 15, "72": 11, "279": 11, "739": 7},
@@ -2399,7 +2405,6 @@
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "Battle Captain Ilima", "action": "EVENT", "color": "GOLD", "flag_condition": "not captain_rematch_ilima", "event": {"lines": ["Ilima: The Champion, here? Let's battle!"], "flag": "captain_rematch_ilima", "battle": {"name": "Captain Ilima", "class": "CAPTAIN", "sprite": "ilima_trial_captain.png", "is_boss_battle": true, "team": [735, 235, 775], "levels": [51, 51, 51], "rewards": {"balls": 10}, "dialogue": {"intro": ["Ilima: The Champion, here? Let's battle!"], "player_won": ["Ilima: As expected of Alola's Champion!"]}}}, "condition": "beat_alola_champion"},
         {"text": "Route 2", "action": "EXIT", "target_area": "ALOLA_ROUTE_2", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "ALOLA_ROUTE_2"
@@ -2451,24 +2456,6 @@
       "wild_pool_percentages": "SEAWARD_CAVE_PERCENTAGES",
       "min_rounds": 1,
       "trainer_pool": [
-        {
-          "name": "Ultra Recon Squad Dulse",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [676],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Ultra Recon Squad Soliera",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [676],
-          "rewards": {
-            "balls": 3
-          }
-        }
       ],
       "route_menu": [
         {
@@ -2515,15 +2502,6 @@
       "wild_pool_percentages": "MELEMELE_MEADOW_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Actor Meredith",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [741],
-          "rewards": {
-            "balls": 3
-          }
-        }
       ],
       "route_menu": [
         {
@@ -2811,7 +2789,6 @@
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Totem Pokémon Trial (Gumshoos)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
         { "text": "Route 2", "action": "EXIT", "target_area": "ALOLA_ROUTE_2", "condition": "can_exit", "color": "RED" },
         { "text": "HAU'OLI CITY", "action": "EXIT", "target_area": "HAUOLI_CITY", "condition": "can_exit", "color": "RED" }
       ],
@@ -2858,7 +2835,6 @@
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Kiawe's Fire Trial (Totem Marowak)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
         { "text": "Route 7 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_7", "condition": "can_exit", "color": "RED" }
       ],
       "area_boss": { "id": 105, "name": "Totem Marowak (Alolan)", "victory_flag": "WELA_VOLCANO_boss_defeated" },
@@ -2874,7 +2850,6 @@
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Mallow's Grass Trial (Totem Lurantis)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
         { "text": "Route 5", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED" }
       ],
       "area_boss": { "id": 754, "name": "Totem Lurantis", "victory_flag": "LUSH_JUNGLE_boss_defeated" },
@@ -3152,11 +3127,6 @@
       "wild_pool_percentages": "ALOLA_ROUTE_7_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Hiker Kaimana", "class": "HIKER", "sprite": "hiker.png", "team": [757, 758], "rewards": {"balls": 2}},
-        {"name": "Swimmer Dakota", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [283, 751], "rewards": {"balls": 2}, "levels": [19, 19]},
-        {"name": "Swimmer Tiare", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [594], "rewards": {"balls": 2}, "levels": [19]},
-        {"name": "Swimmer Casey", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [747], "rewards": {"balls": 2}, "levels": [19]},
-        {"name": "Swimmer Vanessa", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [90, 222], "rewards": {"balls": 2}, "levels": [18, 19]}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3179,13 +3149,14 @@
       "wild_pool_percentages": "ALOLA_ROUTE_8_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Ace Trainer Leilani", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [744, 762], "rewards": {"balls": 3}},
-        {"name": "Backpacker Kiana", "class": "BACKPACKER", "sprite": "camper.png", "team": [133], "rewards": {"balls": 2}, "levels": [20]},
-        {"name": "Rising Star Mikey", "class": "RISING_STAR", "sprite": "acetrainer_m.png", "team": [761, 732], "rewards": {"balls": 2}, "levels": [20, 21]},
-        {"name": "Rising Star Nicki", "class": "RISING_STAR", "sprite": "acetrainer_m.png", "team": [241], "rewards": {"balls": 2}, "levels": [21]},
-        {"name": "Scientist Tyrone", "class": "SCIENTIST", "sprite": "scientist.png", "team": [566, 410], "rewards": {"balls": 2}, "levels": [20, 20]},
-        {"name": "Golfer Alan", "class": "GOLFER", "sprite": "richboy.png", "team": [744], "rewards": {"balls": 2}, "levels": [20]},
-        {"name": "Black Belt Guy", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [66], "rewards": {"balls": 2}, "levels": [21]}
+        {"name": "Backpacker Kiana", "class": "BACKPACKER", "sprite": "b2_backpacker_f.png", "team": [133], "levels": [20], "rewards": {"balls": 2}},
+        {"name": "Rising Star Mikey", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [708, 732], "levels": [20, 21], "rewards": {"balls": 2}},
+        {"name": "Rising Star Nicki", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [759], "levels": [21], "rewards": {"balls": 2}},
+        {"name": "Scientist Tyrone", "class": "SCIENTIST", "sprite": "scientist.png", "team": [698, 138], "levels": [20, 20], "rewards": {"balls": 2}, "movesets": {"698": ["ROCK-THROW", "TAKE-DOWN", "AURORA-BEAM"], "138": ["ROLLOUT", "BITE", "WATER-GUN"]}},
+        {"name": "Preschooler Kaleb", "class": "PRESCHOOLER", "sprite": "preschooler_m.png", "team": [115], "levels": [19], "rewards": {"balls": 2}, "movesets": {"115": ["FAKE-OUT", "REVERSAL", "FACADE", "FLING"]}},
+        {"name": "Golfer Maile", "class": "GOLFER", "sprite": "b2_backpacker_f.png", "team": [177], "levels": [20], "rewards": {"balls": 2}},
+        {"name": "Golfer Alan", "class": "GOLFER", "sprite": "b2_backpacker_m.png", "team": [163], "levels": [20], "rewards": {"balls": 2}},
+        {"name": "Ace Trainer Eileen", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [662, 22], "levels": [23, 23], "rewards": {"balls": 2}, "movesets": {"662": ["EMBER", "PECK", "QUICK-ATTACK"], "22": ["AERIAL-ACE", "PURSUIT", "FURY-ATTACK"]}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3561,7 +3532,7 @@
   "ALOLA_ROUTE_4_PERCENTAGES": {"506": 25, "749": 20, "731": 20, "174": 10, "736": 10, "734": 5, "133": 5, "2001": 5},
   "ALOLA_ROUTE_5_PERCENTAGES": {"506": 20, "731": 20, "736": 20, "753": 20, "10": 10, "11": 9, "12": 1},
   "ALOLA_ROUTE_7_PERCENTAGES": {"2008": 100},
-  "ALOLA_ROUTE_8_PERCENTAGES": {"757": 11, "732": 10, "456": 8, "759": 8, "129": 7, "746": 7, "170": 7, "734": 6, "72": 5, "278": 5, "661": 5, "662": 5, "458": 4, "2001": 4, "767": 3, "223": 3, "739": 3},
+  "ALOLA_ROUTE_8_PERCENTAGES": {"732": 30, "734": 15, "757": 15, "661": 15, "2001": 15, "759": 10},
   "ALOLA_ROUTE_10_PERCENTAGES": {"22": 30, "735": 15, "2002": 15, "166": 10, "674": 10, "227": 10, "168": 10},
   "ALOLA_ROUTE_11_PERCENTAGES": {"775": 30, "732": 20, "674": 20, "166": 10, "168": 10, "47": 5, "756": 5},
   "ALOLA_ROUTE_14_PERCENTAGES": {"456": 25, "129": 16, "746": 16, "779": 16, "279": 12, "73": 6, "72": 6, "592": 4},
@@ -3571,7 +3542,7 @@
   "ALOLA_VERDANT_CAVERN_PERCENTAGES": {"41": 45, "2008": 28, "714": 14, "734": 7, "2001": 7},
   "ALOLA_BROOKLET_HILL_PERCENTAGES": {"54": 20, "60": 15, "278": 11, "751": 7, "283": 7, "129": 7, "456": 6, "46": 4, "755": 4, "118": 3, "349": 3, "746": 3, "594": 3, "72": 2, "550": 2, "506": 2},
   "ALOLA_WELA_VOLCANO_PERCENTAGES": {"757": 30, "661": 30, "104": 24, "240": 15, "115": 1},
-  "ALOLA_LUSH_JUNGLE_PERCENTAGES": {"351": 17, "753": 9, "764": 9, "732": 9, "11": 5, "438": 5, "127": 5, "46": 5, "755": 5, "762": 4, "766": 4, "765": 4, "704": 4, "761": 3, "41": 3, "163": 2, "42": 2, "10": 1, "757": 1, "2009": 1, "2008": 1, "636": 1},
+  "ALOLA_LUSH_JUNGLE_PERCENTAGES": {"753": 20, "732": 11, "438": 10, "11": 10, "762": 10, "764": 10, "163": 10, "46": 5, "755": 5, "127": 4, "765": 2, "766": 2},
   "ALOLA_MT_HOKULANI_PERCENTAGES": {"132": 25, "774": 18, "374": 15, "22": 13, "605": 9, "227": 8, "173": 7, "239": 4},
   "ALOLA_THRIFTY_MEGAMART_PERCENTAGES": {"93": 24, "42": 21, "707": 21, "778": 21, "353": 14},
   "ALOLA_VAST_PONI_PERCENTAGES": {"703": 22, "525": 17, "42": 15, "2009": 7, "782": 7, "67": 6, "745": 5, "227": 5, "619": 4, "198": 2, "129": 2, "339": 2, "55": 1, "550": 1, "341": 1, "147": 1},

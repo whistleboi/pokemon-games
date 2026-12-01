@@ -2371577,7 +2371577,7 @@
      "ccc..............................ccc",
      "ccc..............................ccc",
      "ccc..............................ccc",
-     "cc..c..........................c..cc",
+     "ccc.c..........................c.ccc",
      "cc................................cc",
      "cc................................cc",
      "cc...............v................cc",
@@ -2380284,5 +2380284,1486 @@
     ]
    }
   ]
+ },
+ "DIVIDING_PEAK_TUNNEL": {
+  "art": [
+   "cccc........cccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc....^....ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc...N.....ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "cccc.........ccccccccccc",
+   "ccc.....v.....cccccccccc",
+   "ccc..........ccccccccccc",
+   "ccc..........ccccccccccc",
+   "ccc..........ccccccccccc",
+   "cccc........cccccccccccc"
+  ],
+  "exits": {
+   "v": "ALOLA_ROUTE_7",
+   "^": "ALOLA_ROUTE_8"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_DIVIDING_PEAK_TUNNEL.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Ultra Recon Squad",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dulse: ...This tunnel's aura readings are strange. We are the Ultra Recon Squad - we come from far away. Please, do not mind us."
+      ]
+     },
+     "condition": [
+      "world:alola_story:version_sun"
+     ]
+    },
+    {
+     "text": "Ultra Recon Squad",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Soliera: We are the Ultra Recon Squad, here to study this world's light. The readings in this tunnel... are unusual."
+      ]
+     },
+     "condition": [
+      "not:world:alola_story:version_sun"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {}
+ },
+ "ALOLA_ROUTE_8": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccNcc......\"\"\"\"\"ccccccc.c....cccccccccccccccccc....ccccccccccccccccccc..ccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.\"\"\"cc......\"\"\"\"\"ccccc.........cc.cccccccccccc..\".\".cccccccccccccccccc....cccccc",
+   "cccccccccccccccccccccccccccccccccccc\"\"\"\"\"cc......\"\"\"\"\"cccc..........c\"\"\"ccccccccc..\"\"\"\"\"\"cccccccccccccccc......cccccc",
+   "ccccccccccccccccccccccccccccccccccc\"\"\"\"ccccc.....\"c\"\"\"..............\"\"\"\"\"\"..cccc..\"\"\"\"\"\"\"cccccccccccccccc....cccccccc",
+   "ccccccccccccccccccccccccccccccccccc\"\"ccccccccc..cccc.\"..............\"\"\"\"\"\"\".......\"\"\"\"\"\"\"cccccccccccccccc....cccccccc",
+   "cccccccccccccccccccccccccccccccccc\"\"\".c.cccccc..cccccc.....cccc....c\"\"\"\"\"\".......\"\"\"\"\"\"\"\"cccccccccccccccc.....ccccccc",
+   "cccccccccccccccccccccccccccccccccc\"\"c...........c.........c..Nc....\"\"\"\"\"..........ccc\"\"\"\"\"ccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccccccccccccccccc\"\"\"............c......ccc.....c..c\"\"..ccccc.....ccccc\"\"\"\".cccccccccccccccc...ccccccc",
+   "ccccccccccccccccccccccccccccccccc\"\"\"............c...............cc.....ccccc.....ccccc\"\"\"\"..ccccccccccccccc...ccccccc",
+   "ccccccccccccccccccccccccccccccccc\"\"\"....c....ccc.......................................\"\"\"....cccccc.ccccccc..ccccccc",
+   "cccccccccccccccccccccccccccccccc\"\"\".....X........................................................AD....ccccc...cccccc",
+   "ccccccccccccccccccccccccccccccc.\"\"......................................................................cccc...cccccc",
+   "ccccccccccccccccccccccccccccccccc.....................................X........................................cccccc",
+   "cccccccccccccccccccccccccccccccccc.........................................................N...................cccccc",
+   "ccccccccccccccccccccccccccccccccc...................X...........................................................ccccc",
+   "cccccccccccccccccccccccccccccccc..............................................................................c..cccc",
+   "ccccccccccccccccccccccccccccccc.........................\"....\"......................................X............cccc",
+   "cccccccccccccccccccccccccccccc...................cccccc.\"\"\"\"\"\"..cccccccccccccccccccccccc..........................ccc",
+   "cccccccccccccccccccccccccccccc...........ccccccccccccccc\"\"\"\"\"\"\"cccccccccccccccccccccccccccc.cc....................ccc",
+   "ccccccccccccccccccccccccccccc..........ccccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc.................ccc",
+   "cccccccccccccccccccccccccc............cccccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccc.............ccc",
+   "cccccccccccccccccccccccccc...........ccccccccccccccccccc.\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccc.........ccc",
+   "ccccccccccccccccccccccccc............cccccccccccccccccc..\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccc........ccc",
+   "cccccccccccccccccccccccc.............ccccccccccccccccccc.\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccc.......ccc",
+   "ccccccccccccccccccccccc..............ccccccccccccccccccccccc..N.ccccccccccccccccccccccccccccccccccccccccccc.X.....ccc",
+   "ccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc",
+   "ccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc",
+   "ccccccccccccccccccccccc.............D..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc",
+   "cccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc",
+   "ccccccccccccccccccccccc..........ccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cc",
+   "cccccccccccccccccccccc..X.......ccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc",
+   "ccccccccccccccccccccccc.........ccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...e...cc",
+   "ccccccc.cccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccc",
+   "cccccc...ccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....cccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....cccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc......ccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc......ccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.......cccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.......ccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc........cccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccED........ccccccFD...N......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...............cc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "............D.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "........c.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..........c.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..........X.............ccccccccccccccccccccccc.f..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "......................ccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".......................cccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".......................ccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".......................ccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "............ccc...c.....cccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..........ccccccc........ccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "........ccccccc..c........cccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c.....cc...cccc...c.........ccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc...cc....ccc.....c.........ccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c..cc..............cc...........cccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.............cccccc..............cc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc..............ccccccc............X................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....cc......ccccc....ccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc...cccccc....cccc....cccccccc......cccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.cccccccc....c......cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc...........cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc..........cccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "DIVIDING_PEAK_TUNNEL",
+   "f": "LUSH_JUNGLE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_ROUTE_8.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route8_2640",
+    "event": {
+     "lines": [
+      "You found Ultra Ball!"
+     ],
+     "gift_item": {
+      "ULTRA_BALL": 1
+     },
+     "flag": "al_item_route8_2640"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route8_2642",
+    "event": {
+     "lines": [
+      "You found Hyper Potion!"
+     ],
+     "gift_item": {
+      "HYPER_POTION": 1
+     },
+     "flag": "al_item_route8_2642"
+    }
+   },
+   [
+    {
+     "text": "Colress",
+     "action": "EVENT",
+     "condition": [
+      "not:al_r8_colress"
+     ],
+     "event": {
+      "lines": [
+       "Scientist: Ah, a Trainer! I study the bonds between people and Pokemon. I'm Colress.",
+       "Colress: Strength draws out a Pokemon's potential... take this, and show me yours.",
+       "{player_name} received TM43 (Flame Charge)!"
+      ],
+      "gift_item": {
+       "TM038": 1
+      },
+      "flag": "al_r8_colress"
+     }
+    },
+    {
+     "text": "Colress",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Colress: Lush Jungle lies just past Route 5's north end. Fascinating place."
+      ]
+     },
+     "condition": [
+      "al_r8_colress"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route8_2872",
+    "event": {
+     "lines": [
+      "You found Miracle Seed!"
+     ],
+     "gift_item": {
+      "MIRACLE_SEED": 1
+     },
+     "flag": "al_item_route8_2872"
+    }
+   },
+   {
+    "text": "Hau",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Hau: Mallow's trial is in Lush Jungle - it's said to be full of tasty stuff! Let's go!"
+     ]
+    },
+    "_look": "sheet:al_hau.png",
+    "condition": [
+     "not:al_mallow_trial"
+    ]
+   }
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "center"
+  },
+  "rooms": {
+   "aether": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "ccc...cccccccc",
+     "ccc....ccccccc",
+     "ccc.c.N...cccc",
+     "ccc.cc....cccc",
+     "ccc.......cccc",
+     "ccc...c...cccc",
+     "ccccccc....ccc",
+     "ccccccc....ccc",
+     "ccccccccv..ccc",
+     "cccccccc.ccccc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:98,10"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROUTE8_AETHER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Aether Employee",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Aether Employee: The Aether Foundation cares for Pokemon hurt in the wild - and by people. Welcome!"
+       ]
+      },
+      "_look": "sheet:al_aether_f.png"
+     }
+    ],
+    "signs": []
+   },
+   "motel_141": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "cccccccc.cccc",
+     "ccc...N..cccc",
+     "ccc......cccc",
+     "cccc.....cccc",
+     "cccccv.cccccc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:12,44"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROUTE8_ROOM_141.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Gladion",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gladion: ...What? Get out."
+       ]
+      },
+      "_look": "sheet:al_gladion.png"
+     }
+    ],
+    "signs": []
+   },
+   "motel_142": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccc.cccccccc",
+     "ccc..ccccccc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "ccc.....cccc",
+     "cc........cc",
+     "cc...v....cc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:4,41"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROUTE8_ROOM_142.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "fossil": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "cc.cccccccccccccc.N.....ccccccccccccc",
+     "cc....cccccccccccccccc..ccccccccccccc",
+     "cc......ccccccccccccccc..cccccccccccc",
+     "cc..........ccccccc.ccc.ccccccccccccc",
+     "cccc.....v.....c.cc.ccc.ccccccccccccc",
+     "cccccc............cN.....cccccccccccc",
+     "cccccccc.................cccccccccccc",
+     "ccccccccccc..............cccccccccccc",
+     "cccccccccccc.............cccccccccccc",
+     "cccccccccccccc.......cccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:36,27"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_FOSSIL_CENTER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_fossil_center_2662",
+      "event": {
+       "lines": [
+        "You found Rare Bone!"
+       ],
+       "gift_item": {
+        "RARE_BONE": 1
+       },
+       "flag": "al_item_fossil_center_2662"
+      }
+     },
+     {
+      "text": "Pokemon Breeder",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Breeder: Fossils! One day I'll bring ancient Pokemon back to life right here."
+       ]
+      }
+     }
+    ],
+    "signs": [],
+    "hidden": {
+     "21,13": "AWAKENING"
+    }
+   },
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccc...cccc...NNccccccccc",
+     "cccccccccc....cccc....cccccccccc",
+     "ccccccccc.....cccc......cccccccc",
+     "cccccccc......ccNc......cccccccc",
+     "cccccccc................cccccccc",
+     "cccccccc..c...........cccccccccc",
+     "cccccccc.cc..........ccccccccccc",
+     "cccccccccccc........cccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.v.cccccccccccccc",
+     "ccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:20,41"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROUTE8_CENTER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     }
+    ],
+    "signs": []
+   }
+  },
+  "inside": {
+   "98,10": "aether",
+   "36,27": "fossil",
+   "12,44": "motel_141",
+   "4,41": "motel_142",
+   "20,41": "center"
+  },
+  "trainer_spots": [
+   "Rising Star Nicki",
+   "Backpacker Kiana",
+   "Rising Star Mikey",
+   "Scientist Tyrone",
+   "Ace Trainer Eileen",
+   "Preschooler Kaleb",
+   "Golfer Maile",
+   "Golfer Alan"
+  ],
+  "moves": {
+   "70,12": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "52,14": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "40,10": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "100,16": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "24,30": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "10,50": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "36,62": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "108,24": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "49,6": "ADRENALINE_ORB"
+  }
+ },
+ "LUSH_JUNGLE": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc....cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc..D.cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc....cccccccccccccccccccccccccccc",
+   "ccccc.ccccccccccccc.....ccccccccccccccccccccccccccc",
+   "cccc...cccccccccccc.....ccccccccccccccccccccccccccc",
+   "cccc....ccccccccccc......cccccccccccccccccccccccccc",
+   "ccc.......ccccccccc.....\"\"\"\"\"........Nccccccccccccc",
+   "cccc......ccccc.........\"\"\"\"\"ccccccc..ccccccccccccc",
+   "ccccc......cccc.N.......\"\"\"\"\"cccccccccccccccccccccc",
+   "cccccc......ccccccc.....\"\"\"\"\"cccccccccccccccccccccc",
+   "ccccccc......cccccc.....\"\"\"\".cccccccccccccccccccccc",
+   "cccccccc......ccccc....\"\"\"\"\".cccccccccccccccccccccc",
+   "ccccccccc..D...ccc\"\"....\"\"\"..cccccccccccccccccccccc",
+   "cccccccccc......\"\"\"\".....cccccccccccccccccccccccccc",
+   "ccccccccccc......\"\"\"\"...ccccccccccccccccc..cccccccc",
+   "cccccccccccc.....\"\"\"\"...ccc....................cccc",
+   "ccccccccccccc....\"\"\"\"\".........................cccc",
+   "cccccccccccccc....\"\"\"\"...............D.........cccc",
+   "cccccccccccccc....ccc..........................cccc",
+   "cccccccccccccc....ccc............cccccccccccccccccc",
+   "ccccccccccccccc....ccc.....cccccccccccccccccccccccc",
+   "cccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc....cccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "cccccccc...cc......cccccccccccccccccccccccccccccccc",
+   "ccccccc.............cccccc....ccccc............cccc",
+   "ccccccc..............ccc......ccccc............cccc",
+   "cccccccc......................ccccc........D...cccc",
+   "ccccccccc..cccc...............ccccc............cccc",
+   "cccccccccccccccccc.....N......ccccc....cccc.ccccccc",
+   "ccccccccccccccccccc..........cccccccccccccccccccccc",
+   "cccccccccccccccccccc........ccccccccccccccccccccccc",
+   "ccccccccccccccccccccc......cccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.e..ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALOLA_ROUTE_8"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_LUSH_JUNGLE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_lush_jungle_2609",
+    "event": {
+     "lines": [
+      "You found PP Up!"
+     ],
+     "gift_item": {
+      "PP_UP": 1
+     },
+     "flag": "al_item_lush_jungle_2609"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_lush_jungle_2608",
+    "event": {
+     "lines": [
+      "You found X Attack!"
+     ],
+     "gift_item": {
+      "X_ATTACK": 1
+     },
+     "flag": "al_item_lush_jungle_2608"
+    }
+   },
+   {
+    "text": "Captain Mallow",
+    "action": "EVENT",
+    "_look": "sheet:al_mallow.png",
+    "event": {
+     "stages": [
+      {
+       "requires": [
+        "al_kiawe_trial"
+       ],
+       "flag": "al_lush_start",
+       "lines": [
+        "Mallow: Welcome to Lush Jungle! My trial: help me cook the Mallow Special!",
+        "Mallow: I need three ingredients - a Mago Berry from the north-west, Honey from the north, and a Big Root from the east. One at a time, please!"
+       ]
+      },
+      {
+       "requires": [
+        "al_lush_start",
+        "al_lush_mago",
+        "al_lush_honey",
+        "al_lush_root"
+       ],
+       "flag": "al_mallow_trial",
+       "also_flags": [
+        "LUSH_JUNGLE_boss_defeated"
+       ],
+       "lines": [
+        "Mallow: Mago Berry, Honey, Big Root - perfect! Into the pot... The Super Mallow Special is done!",
+        "Mallow: Here it comes - the aroma's drawn in the Totem Pokemon!",
+        "Totem Lurantis appears! Its aura flares up!"
+       ],
+       "battle": {
+        "name": "Totem Lurantis",
+        "class": "POKEMON",
+        "sprite": "mallow.png",
+        "team": [
+         754
+        ],
+        "levels": [
+         24
+        ],
+        "movesets": {
+         "754": [
+          "LOW-SWEEP",
+          "X-SCISSOR",
+          "SOLAR-BLADE",
+          "SYNTHESIS"
+         ]
+        },
+        "held": [
+         "POWER_HERB"
+        ],
+        "rewards": {
+         "balls": 0
+        },
+        "is_boss_battle": true,
+        "no_catch": true,
+        "totem": {
+         "aura": {
+          "SPE": 2
+         },
+         "ally": {
+          "id": 352,
+          "level": 22,
+          "moves": [
+           "SUNNY-DAY",
+           "ANCIENT-POWER",
+           "DIZZY-PUNCH",
+           "SCREECH"
+          ]
+         },
+         "ally2": {
+          "id": 764,
+          "level": 22,
+          "moves": [
+           "SUNNY-DAY",
+           "FLORAL-HEALING",
+           "FLOWER-SHIELD",
+           "MAGICAL-LEAF"
+          ]
+         }
+        },
+        "dialogue": {
+         "player_won": [
+          "(Totem Lurantis folds its petals and slips back into the jungle.)"
+         ]
+        }
+       }
+      },
+      {
+       "requires": [
+        "al_mallow_trial"
+       ],
+       "flag": "al_grassium",
+       "lines": [
+        "Mallow: You did it! My trial is complete. Take the Grassium Z - and the pose for Bloom Doom!",
+        "{player_name} received the Grassium Z!",
+        "Mallow: And ten Nest Balls!",
+        "Kukui: Woo! Every trial on Akala, cleared! Here's a TM from me, cousin.",
+        "{player_name} received TM67 (Smart Strike)!",
+        "Kukui: Meet me at the Dimensional Research Lab in Heahea City. Then it's Olivia's grand trial!"
+       ],
+       "gift_item": {
+        "GRASSIUM_Z": 1,
+        "NEST_BALL": 10,
+        "TM053": 1
+       },
+       "heal": true
+      }
+     ],
+     "done": [
+      "Mallow: Olivia's grand trial is next! Professor Kukui's waiting at the lab in Heahea City."
+     ]
+    }
+   }
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house"
+  },
+  "rooms": {
+   "nw": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.N..^cccccccccccccccccccc",
+     "ccccccccccccccc.....cccccccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccccccc",
+     "cccccccccccccccc.ccccccccccccccccccccccc",
+     "cccccccccccccc...ccccccccccccccccccccccc",
+     "cccccccccccc........cccccccccccccccccccc",
+     "ccccccccccc...........cccccccccccccccccc",
+     "ccccccccccc...\"\"\"\"\"....ccccccccccccccccc",
+     "ccccccccccc..\"\"\"c\"\"\"\"....ccccccccccccccc",
+     "ccccccccccc..\"\"ccc\"\"\"......ccccccccccccc",
+     "ccccccccccc..\"\"ccc\"\"N.......cccccccccccc",
+     "cccccccc..c..\"\"N..\"\"\"....v...ccccccccccc",
+     "cccccc.......\"\"\".ccccccc......cccccccccc",
+     "cccccc...........cccccccc......ccccccccc",
+     "cccccc.........ccccccccccc......cccccccc",
+     "ccccccc...ccccccccccccccccc......ccccccc",
+     "cccccccccccccccccccccccccccc.......ccccc",
+     "ccccccccccccccccccccccccccccc.....cccccc",
+     "cccccccccccccccccccccccccccccc...ccccccc",
+     "ccccccccccccccccccccccccccccccc.cccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:11,24",
+     "^": "ROOM:n"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LUSH_JUNGLE_NW.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lush_jungle_nw_2611",
+      "event": {
+       "lines": [
+        "You found TM86!"
+       ],
+       "gift_item": {
+        "TM86": 1
+       },
+       "flag": "al_item_lush_jungle_nw_2611"
+      }
+     },
+     [
+      {
+       "text": "Mago Berry tree",
+       "action": "EVENT",
+       "no_tag": true,
+       "condition": [
+        "al_lush_start",
+        "not:al_lush_mago"
+       ],
+       "event": {
+        "lines": [
+         "(You reach for a Mago Berry... it was a Fomantis's stash!)"
+        ],
+        "flag": "al_lush_mago",
+        "battle": {
+         "name": "Wild Pokemon",
+         "class": "POKEMON",
+         "sprite": "mallow.png",
+         "team": [
+          753
+         ],
+         "levels": [
+          17
+         ],
+         "movesets": {
+          "753": [
+           "RAZOR-LEAF",
+           "LEAFAGE",
+           "FURY-CUTTER",
+           "GROWTH"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "(The Fomantis backs off. You picked the Mago Berry!)"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Mago Berry tree",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(Nothing more to gather here.)"
+        ]
+       },
+       "no_tag": true,
+       "condition": [
+        "al_lush_mago"
+       ]
+      }
+     ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lush_jungle_nw_2613",
+      "event": {
+       "lines": [
+        "You found Super Potion!"
+       ],
+       "gift_item": {
+        "SUPER_POTION": 1
+       },
+       "flag": "al_item_lush_jungle_nw_2613"
+      }
+     }
+    ],
+    "signs": []
+   },
+   "n": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc....cccccccccccccccccccccc",
+     "cccccccccc..cc...N.....ccc.ccccccccccccc",
+     "cccccccc....c..............ccccccccccccc",
+     "cccccccc...................ccccccccccccc",
+     "ccccccc^....................c.cccccccccc",
+     "ccccccc........................ccccccccc",
+     "ccccccc..............cccc.....cccccccccc",
+     "cccccc..............ccccc......ccccccccc",
+     "cccccc..............ccccc......ccccccccc",
+     "cccccc.......cc.....ccc.......cccccccccc",
+     "ccccccc......cc..............ccccccccccc",
+     "cccccccc....ccccc............ccccccccccc",
+     "ccccccccccccccccc.....N....ccccccccccccc",
+     "cccccccccccccccccc......cccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc..v..ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:21,13",
+     "^": "ROOM:nw"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LUSH_JUNGLE_N.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lush_jungle_n_2614",
+      "event": {
+       "lines": [
+        "You found Max Revive!"
+       ],
+       "gift_item": {
+        "MAX_REVIVE": 1
+       },
+       "flag": "al_item_lush_jungle_n_2614"
+      }
+     },
+     [
+      {
+       "text": "Honey bush",
+       "action": "EVENT",
+       "no_tag": true,
+       "condition": [
+        "al_lush_mago",
+        "not:al_lush_honey"
+       ],
+       "event": {
+        "lines": [
+         "(You reach into the bush for the Honey... a Comfey bursts out!)"
+        ],
+        "flag": "al_lush_honey",
+        "battle": {
+         "name": "Wild Pokemon",
+         "class": "POKEMON",
+         "sprite": "mallow.png",
+         "team": [
+          764
+         ],
+         "levels": [
+          21
+         ],
+         "movesets": {
+          "764": [
+           "VINE-WHIP",
+           "DRAINING-KISS",
+           "SWEET-KISS",
+           "LEECH-SEED"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "(The Comfey flutters away. You gathered the Honey!)"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Honey bush",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(Nothing more to gather here.)"
+        ]
+       },
+       "no_tag": true,
+       "condition": [
+        "al_lush_honey"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "hidden": {
+     "27,15": "HYPER_POTION",
+     "9,13": "REVIVAL_HERB"
+    }
+   },
+   "e": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccNcc..ccccccccccccccccc",
+     "cccccccccccccccccccccccccc.........ccccccccccccccc",
+     "cc..................................cccccccccccccc",
+     "cc..................................cccccccccccccc",
+     "cc......v...........................cccccccccccccc",
+     "cc...................N..............cccccccccccccc",
+     "cc.ccccccc.ccccccccccc.........c...ccccccccccccccc",
+     "cccccccccccccccccccccccc.....ccc...ccccccccccccccc",
+     "cccccccccccccccccccccccc....cccc...ccccccccccccccc",
+     "ccccccccccccccccccccccc.....cccc.....ccccccccccccc",
+     "ccccccccccccccccccccccc.....cccc........cccccccccc",
+     "ccccccccccccccccccccc.......cccc......^.cccccccccc",
+     "cc..........................cccc........cccccccccc",
+     "cc........................cccccc.....ccccccccccccc",
+     "cc...........v............ccccccc...cccccccccccccc",
+     "cc......................cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:43,39",
+     "^": "ROOM:cave"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LUSH_JUNGLE_E.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lush_jungle_e_2615",
+      "event": {
+       "lines": [
+        "You found X Defense!"
+       ],
+       "gift_item": {
+        "X_DEFENSE": 1
+       },
+       "flag": "al_item_lush_jungle_e_2615"
+      }
+     },
+     [
+      {
+       "text": "Odd tree",
+       "action": "EVENT",
+       "no_tag": true,
+       "condition": [
+        "al_lush_honey",
+        "not:al_lush_root"
+       ],
+       "event": {
+        "lines": [
+         "(You tug at a Big Root among the trees... the tree moves! It's a Sudowoodo!)"
+        ],
+        "flag": "al_lush_root",
+        "battle": {
+         "name": "Wild Pokemon",
+         "class": "POKEMON",
+         "sprite": "mallow.png",
+         "team": [
+          185
+         ],
+         "levels": [
+          24
+         ],
+         "movesets": {
+          "185": [
+           "ROCK-THROW",
+           "ROCK-TOMB",
+           "WOOD-HAMMER",
+           "FLAIL"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "(The Sudowoodo stomps off. You pulled up the Big Root!)"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Odd tree",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(Nothing more to gather here.)"
+        ]
+       },
+       "no_tag": true,
+       "condition": [
+        "al_lush_root"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "hidden": {
+     "20,25": "HEAL_POWDER"
+    }
+   },
+   "cave": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc...cccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc...cccccccccccccccc",
+     "cccccccccccc......cccccccccccc.....ccccccccccccccc",
+     "cccccc.............cccccccccccc....ccccccccccccccc",
+     "cccccc...^.........ccccccccccc...ccccccccccccccccc",
+     "cccccccccccc........cccccccccc....cccccccccccccccc",
+     "ccccccccccccccc......ccccccccc...ccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccc...ccccccccccccccccc",
+     "cccccccccccccccc......c.cccc.c...ccccccccccccccccc",
+     "cccccccccccccccc.....................ccccccccccccc",
+     "cccccccccccccccc....................cccccccccccccc",
+     "cccccccccccccccc....c.cccc..........cccccccccccccc",
+     "ccccccccccccccccccccccccccc..........ccccccccccccc",
+     "cccccccccccccccccccccccccccc.........ccccccccccccc",
+     "ccccccccccccccccccccccccccccc.........cccccccccccc",
+     "ccccccccccccccccccccccccccccccNcc.....cccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:e"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LUSH_JUNGLE_CAVE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lush_jungle_cave_2617",
+      "event": {
+       "lines": [
+        "You found Hyper Potion!"
+       ],
+       "gift_item": {
+        "HYPER_POTION": 1
+       },
+       "flag": "al_item_lush_jungle_cave_2617"
+      }
+     }
+    ],
+    "signs": []
+   }
+  },
+  "inside": {
+   "11,24": "nw",
+   "21,13": "n",
+   "37,29": "e",
+   "43,39": "e"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      11,
+      24
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_lush_start"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Mallow: Talk to me first! The trial starts here at the entrance."
+    ]
+   },
+   {
+    "tiles": [
+     [
+      21,
+      13
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_lush_mago"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Mallow: The Mago Berry first - the trees to the north-west!"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      37,
+      29
+     ],
+     [
+      43,
+      39
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_lush_honey"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Mallow: Honey next - the bushes up north!"
+    ]
+   }
+  ],
+  "hidden": {
+   "28,24": "BIG_MUSHROOM",
+   "9,36": "TINY_MUSHROOM"
+  }
  }
 }

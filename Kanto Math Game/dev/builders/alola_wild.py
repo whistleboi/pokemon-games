@@ -56,6 +56,9 @@ PLACES = {
     "MEMORIAL_HILL": (81, [0]),          # (Zubat, Gastly, Phantump)
     "AKALA_OUTSKIRTS": (81, [2]),        # (Natu / Xatu, Wingull, Nosepass, Gumshoos, Stufful)
     "HANO_BEACH": (73, [0]),             # (Staryu, Sandygast: the sand)
+    "DIVIDING_PEAK_TUNNEL": (77, [0, 1, 2]),        # (Kecleon's shadows, Wimpod)
+    "ALOLA_ROUTE_8": (71, [7, 8, 9, 10, 11]),       # (the fields: Fletchling, Alolan Rattata, Yungoos, Salandit, Stufful)
+    "ALOLA_LUSH_JUNGLE": (87, [0, 1]),              # (Metapod, Paras, Pinsir, Hoothoot, Bonsly, Trumbeak, Fomantis, Morelull...)
     # batch 8a (11-30, main): Malie City's Outer Cape grass (a town: its grass pool), Route 10, the garden, Hokulani
     "MALIE_CITY": (135, [0]),            # (Magnemite, Alolan Grimer, Trubbish, Minccino)
     "ALOLA_ROUTE_10": (136, [0]),        # (Spearow, Ledyba line, Skarmory, Pancham, Gumshoos)
