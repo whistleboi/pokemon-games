@@ -2381579,7 +2381579,7 @@
     ],
     "until": {
      "condition": [
-      "al_lanakila_open"
+      "al_necrozma_done"
      ]
     },
     "look": "unseen",
@@ -2387063,5 +2387063,3310 @@
   "hidden": {
    "10,12": "RARE_CANDY"
   }
+ },
+ "MOUNT_LANAKILA": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc..cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccc",
+   "ccccccccccccccccccccccccccc.....ccccccccccccccccccccccc.......D...cccccccccccccc",
+   "ccccccccccccccccccccccccc.......ccccccccccccccccccccc.........cccccccccccccccccc",
+   "ccccccccccccccccccccccc...........cccccccccccccccc...........ccccccccccccccccccc",
+   "ccccccccccccccccccccc............ccccccccc.ccc............cccccccccccccccccccccc",
+   "ccccccccccccccccccccc..........ccccccccccc............cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc..........c.cccccc.............cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.........................cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc..............ccc.....ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc..........N.ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.D.ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {},
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_LANAKILA_CRATER.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Colress",
+     "action": "EVENT",
+     "condition": [
+      "MOUNT_LANAKILA_boss_defeated",
+      "not:al_colress_crater"
+     ],
+     "event": {
+      "lines": [
+       "Colress: Remarkable! You reached out to Necrozma - and it answered.",
+       "Colress: Take these. The Ultranecrozium Z, and my own devices: with them, Necrozma can merge with the legendary Pokemon of the sun or the moon.",
+       "{player_name} received the Ultranecrozium Z!"
+      ],
+      "gift_item": {
+       "ULTRANECROZIUM_Z": 1
+      },
+      "flag": "al_colress_crater"
+     }
+    },
+    {
+     "text": "Colress",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Colress: Necrozma, weakened... It lost its light. Perhaps a Trainer can give some back."
+      ]
+     },
+     "condition": [
+      "not:MOUNT_LANAKILA_boss_defeated"
+     ]
+    },
+    {
+     "text": "Colress",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Colress: The bond between people and Pokemon... a fascinating force."
+      ]
+     },
+     "condition": [
+      "al_colress_crater"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "house",
+   "B": "house"
+  },
+  "rooms": {
+   "base": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.k..cccccccccccccccccc",
+     "cccccccccccccccccc..c.cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....ccc.cccccccccccccc",
+     "cccccccccccccccccccc.cc....ccccccccccccc",
+     "cccccccccccccc.cc.........cccccccccccccc",
+     "ccccccccccccc.......N.....cccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc............\"\".cccccccccccc",
+     "cccccccccccccc..........\"\"\"ccccccccccccc",
+     "ccccccccccccc..........\"\"\"\"ccccccccccccc",
+     "cccccccccccccc.........\"\"\"\"ccccccccccccc",
+     "ccccccccccccccc........\"\"\"cccccccccccccc",
+     "ccccccccccccccc........\"\"ccccccccccccccc",
+     "ccccccccccccccccccc..ccccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc.e.cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc"
+    ],
+    "exits": {
+     "e": "TAPU_VILLAGE",
+     "k": "ROOM:reaches"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LANAKILA_BASE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Pokemon Trainer Gladion",
+       "action": "EVENT",
+       "_look": "sheet:al_gladion.png",
+       "condition": [
+        "not:al_lanakila_gladion"
+       ],
+       "event": {
+        "lines": [
+         "Gladion: ...You saved Lillie, and our mother. I owe you. All I've got is a battle - full power, Z-Ring and all."
+        ],
+        "flag": "al_lanakila_gladion",
+        "battle": {
+         "name": "Pokemon Trainer Gladion",
+         "class": "PKMN_TRAINER",
+         "sprite": "gladion.png",
+         "team": [
+          169,
+          571,
+          773,
+          448
+         ],
+         "levels": [
+          53,
+          53,
+          55,
+          53
+         ],
+         "is_boss_battle": true,
+         "held": [
+          null,
+          "DARKINIUM_Z",
+          "FIRE_MEMORY",
+          null
+         ],
+         "movesets": {
+          "169": [
+           "ACROBATICS",
+           "CROSS-POISON"
+          ],
+          "571": [
+           "NIGHT-DAZE",
+           "HYPER-VOICE",
+           "GRASS-KNOT"
+          ],
+          "773": [
+           "CRUNCH",
+           "CRUSH-CLAW",
+           "X-SCISSOR",
+           "MULTI-ATTACK"
+          ],
+          "448": [
+           "AURA-SPHERE",
+           "METAL-CLAW",
+           "QUICK-ATTACK"
+          ]
+         },
+         "rewards": {
+          "balls": 5,
+          "PP_MAX": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Gladion: ...You're strong. Lillie's looking after our mother. She asked me to give you this. Go - win it all."
+          ]
+         },
+         "team_choice": {
+          "722": [
+           169,
+           571,
+           773,
+           448
+          ],
+          "725": [
+           169,
+           571,
+           773,
+           448
+          ],
+          "728": [
+           169,
+           571,
+           773,
+           448
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Pokemon Trainer Gladion",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gladion: The League's at the top. Don't lose."
+        ]
+       },
+       "_look": "sheet:al_gladion.png",
+       "condition": [
+        "al_lanakila_gladion"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Mount Lanakila Base",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        361,
+        0,
+        120,
+        30,
+        33
+       ],
+       [
+        359,
+        0,
+        80,
+        30,
+        33
+       ],
+       [
+        2004,
+        0,
+        60,
+        30,
+        33
+       ],
+       [
+        2006,
+        0,
+        60,
+        30,
+        33
+       ],
+       [
+        735,
+        0,
+        40,
+        30,
+        33
+       ],
+       [
+        2002,
+        0,
+        40,
+        30,
+        33
+       ]
+      ]
+     }
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        19,
+        13
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_lanakila_gladion"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(Gladion is waiting by the lift.)"
+      ]
+     }
+    ]
+   },
+   "reaches": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccj.cccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......^.cccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"..........ccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"..........ccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"..........cccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"...........cccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"..........ccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"..........cccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"...c....cccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc.ccccccccccc.\"\"\"\"\"\"\"\"\"\"\"....ccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccc....cccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccc...<..ccccccccc\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc......cccccccc...\"\"\"\"\"\"ccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc.....cccccccc...N\"\"\"ccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccN...cccccccc....cccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc...ccccccccccccccc.....c..ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc...cccccccccccccccc.......ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc...cccccccccccccccc......N.cccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc.<.cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc....c.cc.ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc..........\"cccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc..........\"\"\"ccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc............\"\"\"cccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccc...........\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc........\".\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc.......\"\"\"\"\"\"\"\"\"....ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc.......\"\"\"\"\"\"\"\"..N..ccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc......\"\"\"\"\"\"\"\"....cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc.k..cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:r205",
+     "<": "ROOM:cave206",
+     "k": "ROOM:base",
+     "j": "ROOM:peak"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LANAKILA_REACHES.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lanakila_reaches_2876",
+      "event": {
+       "lines": [
+        "You found PP Max!"
+       ],
+       "gift_item": {
+        "PP_MAX": 1
+       },
+       "flag": "al_item_lanakila_reaches_2876"
+      }
+     },
+     [
+      {
+       "text": "Hiker Anuhea",
+       "action": "EVENT",
+       "_look": "sheet:kx_hiker.png",
+       "condition": [
+        "not:al_lk_anuhea"
+       ],
+       "event": {
+        "lines": [
+         "Anuhea: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_anuhea",
+        "battle": {
+         "name": "Hiker Anuhea",
+         "class": "HIKER",
+         "sprite": "hiker.png",
+         "team": [
+          526
+         ],
+         "levels": [
+          51
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Hiker Anuhea",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Anuhea: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_hiker.png",
+       "condition": [
+        "al_lk_anuhea"
+       ]
+      }
+     ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lanakila_reaches_2875",
+      "event": {
+       "lines": [
+        "You found TM84!"
+       ],
+       "gift_item": {
+        "TM84": 1
+       },
+       "flag": "al_item_lanakila_reaches_2875"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lanakila_reaches_2721",
+      "event": {
+       "lines": [
+        "You found Escape Rope!"
+       ],
+       "gift_item": {
+        "ESCAPE_ROPE": 1
+       },
+       "flag": "al_item_lanakila_reaches_2721"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Upper Reaches",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        362,
+        0,
+        240,
+        47,
+        50
+       ],
+       [
+        359,
+        0,
+        160,
+        47,
+        50
+       ],
+       [
+        215,
+        0,
+        160,
+        47,
+        50
+       ],
+       [
+        2004,
+        0,
+        120,
+        47,
+        50
+       ],
+       [
+        2006,
+        0,
+        120,
+        47,
+        50
+       ]
+      ]
+     }
+    }
+   },
+   "cave206": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.<.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccNcccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.....ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.....ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc....ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc....ccccc..ccc......cccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc....cccccN............cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc......cccccN..........cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc......cccccccc.......ccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc......ccccccccc......ccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc......ccccccccc......ccc.ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc....................ccc..ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.....................ccc..ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.....................ccc..ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.......cccccccc...cccccc.ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.......cccccccc...cccccc.ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc......ccc.ccccc..........ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc...................N......cccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc...........................cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc......ccccccccccccc.......cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.....cccccccccccccccccc...cc.ccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc....ccccccccccccccccccc........ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc...ccccccccccccccccccc........ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc.....c....cccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc...ccccccccccccccccc......c....cccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc..cccccccccccccccccc......c....cccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc..ccccccccc...............c....cccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc..ccc.....................c...ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc.............N.......c....c....cccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc.............ccc....ccc..c....ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.............ccccc...cc..cc....ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc......c.....ccccc......cc....cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccc......cc....ccc.....ccc....ccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccc.......cc.........cccc.....ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc........cccccc.ccccccc...^.cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc........cccccccc.ccccc.....ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc................ccccccc....cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc.....N...........cccccc....ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...............ccccccc....cccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc.........ccccccccccc..ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc.^.ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:reaches",
+     "<": "ROOM:r204"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LANAKILA_CAVE_206.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lanakila_cave_206_2878",
+      "event": {
+       "lines": [
+        "You found Max Elixir!"
+       ],
+       "gift_item": {
+        "MAX_ELIXIR": 1
+       },
+       "flag": "al_item_lanakila_cave_206_2878"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lanakila_cave_206_2879",
+      "event": {
+       "lines": [
+        "You found Max Revive!"
+       ],
+       "gift_item": {
+        "MAX_REVIVE": 1
+       },
+       "flag": "al_item_lanakila_cave_206_2879"
+      }
+     },
+     [
+      {
+       "text": "Ace Trainer Seth",
+       "action": "EVENT",
+       "_look": "sheet:kx_rising_star_m.png",
+       "condition": [
+        "not:al_lk_seth"
+       ],
+       "event": {
+        "lines": [
+         "Seth: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_seth",
+        "battle": {
+         "name": "Ace Trainer Seth",
+         "class": "ACE_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          123,
+          687
+         ],
+         "levels": [
+          51,
+          52
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Ace Trainer Seth",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Seth: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_rising_star_m.png",
+       "condition": [
+        "al_lk_seth"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Ace Trainer Kailee",
+       "action": "EVENT",
+       "_look": "sheet:kx_rising_star_f.png",
+       "condition": [
+        "not:al_lk_kailee"
+       ],
+       "event": {
+        "lines": [
+         "Kailee: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_kailee",
+        "battle": {
+         "name": "Ace Trainer Kailee",
+         "class": "ACE_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          756,
+          36
+         ],
+         "levels": [
+          51,
+          52
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Ace Trainer Kailee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kailee: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_rising_star_f.png",
+       "condition": [
+        "al_lk_kailee"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Veteran Alonsa",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "not:al_lk_alonsa"
+       ],
+       "event": {
+        "lines": [
+         "Alonsa: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_alonsa",
+        "battle": {
+         "name": "Veteran Alonsa",
+         "class": "VETERAN",
+         "sprite": "veteran.png",
+         "team": [
+          108,
+          706
+         ],
+         "levels": [
+          52,
+          52
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "108": [
+           "POWER-WHIP",
+           "ROLLOUT",
+           "CHIP-AWAY"
+          ],
+          "706": [
+           "AQUA-TAIL",
+           "POWER-WHIP",
+           "OUTRAGE"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Veteran Alonsa",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Alonsa: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "al_lk_alonsa"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Worker Ovid",
+       "action": "EVENT",
+       "_look": "sheet:kx_worker_1.png",
+       "condition": [
+        "not:al_lk_ovid"
+       ],
+       "event": {
+        "lines": [
+         "Ovid: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_ovid",
+        "battle": {
+         "name": "Worker Ovid",
+         "class": "WORKER",
+         "sprite": "b2_worker.png",
+         "team": [
+          369
+         ],
+         "levels": [
+          50
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Worker Ovid",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ovid: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_worker_1.png",
+       "condition": [
+        "al_lk_ovid"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Icy Cave",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        42,
+        0,
+        120,
+        47,
+        50
+       ],
+       [
+        362,
+        0,
+        120,
+        47,
+        50
+       ],
+       [
+        215,
+        0,
+        80,
+        47,
+        50
+       ],
+       [
+        359,
+        0,
+        60,
+        47,
+        50
+       ],
+       [
+        780,
+        0,
+        20,
+        47,
+        50
+       ]
+      ]
+     }
+    },
+    "hidden": {
+     "42,27": "RARE_CANDY"
+    }
+   },
+   "r204": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc...cccccccccccccccc",
+     "ccccccccccccccccccccc.v.cccccccccccccccc",
+     "ccccccccccccccccccccc...cccccccccccccccc",
+     "ccccccccccccccccccccc...cccccccccccccccc",
+     "ccccccccccccccccccc......ccccccccccccccc",
+     "ccccccccccccccccccc......ccccccccccccccc",
+     "ccccccccccccccccccc.......cccccccccccccc",
+     "cccccccccccccccccc........cccccccccccccc",
+     "cccccccccccccccccc........cccccccccccccc",
+     "cccccccccccccccccc.........ccccccccccccc",
+     "cccccccccccccccccc....N....ccccccccccccc",
+     "cccccccccccccccccc.........ccccccccccccc",
+     "cccccccccccccccccc.........ccccccccccccc",
+     "cccccccccccccccccc.........ccccccccccccc",
+     "cccccccccccccccccc..........cccccccccccc",
+     "cccccccccccccccccc..........cccccccccccc",
+     "cccccccccccccccccc.........ccccccccccccc",
+     "cccccccccccccccccc.........ccccccccccccc",
+     "cccccccccccccccccc...........ccccccccccc",
+     "cccccccccccccccccc............cccccccccc",
+     "cccccccccccccccccc............cccccccccc",
+     "cccccccccccccccccc...........\"\"ccccccccc",
+     "cccccccccccccccccc...N.....\"\"\"\"\"cccccccc",
+     "cccccccccccccccccc........\"\"\"\"\"\"\"ccccccc",
+     "ccccccccccccccccccccc.....\"\"\"\"\"\"cc..cccc",
+     "cccccccccccccccccccccc....\"\"\"\"......cccc",
+     "cccccccccccccccccccccc....\"\"\"\"......cccc",
+     "cccccccccccccccccccccc....\"\"\"........ccc",
+     "ccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"\"\"\"cc",
+     "ccccccccccccccccccccccc..\"\"\"\"\"\"\"\"\"\"\"\"ccc",
+     "cccccccccccccccccccccc...\"\"\"\"\"\"\"N\"\"\"\"ccc",
+     "ccccccccccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"ccc",
+     "cccccccccccccccccccc....\"\"\"\"\"\"\"\"\"\"\"\"\"ccc",
+     "cccccccccccccccccccc...\"\"\"\"\"\"\"\"\"\"\"....cc",
+     "cccccccccccccccccccc...c\"\"\"\"\"..\"......cc",
+     "ccccccccccccccccccccc.cccc\"\"..........cc",
+     "ccccccccccccccccccccc..ccccc..........cc",
+     "ccccccccccccccccccccc..ccccccc........cc",
+     "cccccccccccccccccccccc...cccccc.......cc",
+     "cccccccccccccccccccccccc.Nccccc.......cc",
+     "ccccccccccccccccccccccccccccccc.......cc",
+     "cccccccccccccccccccccccccccc..........cc",
+     "cccccccccccccccccccccccccccccccccc....cc",
+     "cccccccccccccccccccccccccccccccccc....cc",
+     "cccccccccccccccccccccccccccccccccc....cc",
+     "cccccccccccccccccccccccccccccccccc....cc",
+     "cccccccccccccccccccccccccccccccccc....cc",
+     "cccccccccccccccccccccccccccccccccc..^.cc",
+     "cccccccccccccccccccccccccccccccccc....cc",
+     "cccccccccccccccccccccccccccccccccc....cc",
+     "cccccccccccccccccccccccccccccccccc....cc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:cave206",
+     "v": "OUT:27,60"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LANAKILA_ICY_RIGHT.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Black Belt Allon",
+       "action": "EVENT",
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "not:al_lk_allon"
+       ],
+       "event": {
+        "lines": [
+         "Allon: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_allon",
+        "battle": {
+         "name": "Black Belt Allon",
+         "class": "BLACK_BELT",
+         "sprite": "blackbelt.png",
+         "team": [
+          619,
+          68
+         ],
+         "levels": [
+          51,
+          51
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Black Belt Allon",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Allon: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "al_lk_allon"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Black Belt Eimar",
+       "action": "EVENT",
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "not:al_lk_eimar"
+       ],
+       "event": {
+        "lines": [
+         "Eimar: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_eimar",
+        "battle": {
+         "name": "Black Belt Eimar",
+         "class": "BLACK_BELT",
+         "sprite": "blackbelt.png",
+         "team": [
+          760
+         ],
+         "levels": [
+          51
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Black Belt Eimar",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Eimar: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "al_lk_eimar"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Black Belt Craig",
+       "action": "EVENT",
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "not:al_lk_craig"
+       ],
+       "event": {
+        "lines": [
+         "Craig: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_craig",
+        "battle": {
+         "name": "Black Belt Craig",
+         "class": "BLACK_BELT",
+         "sprite": "blackbelt.png",
+         "team": [
+          740
+         ],
+         "levels": [
+          51
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Black Belt Craig",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Craig: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "al_lk_craig"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Black Belt Jason",
+       "action": "EVENT",
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "not:al_lk_jason"
+       ],
+       "event": {
+        "lines": [
+         "Jason: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_jason",
+        "battle": {
+         "name": "Black Belt Jason",
+         "class": "BLACK_BELT",
+         "sprite": "blackbelt.png",
+         "team": [
+          701,
+          675
+         ],
+         "levels": [
+          51,
+          51
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Black Belt Jason",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Jason: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "al_lk_jason"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Icy Cave",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        362,
+        0,
+        120,
+        47,
+        50
+       ],
+       [
+        359,
+        0,
+        80,
+        47,
+        50
+       ],
+       [
+        215,
+        0,
+        80,
+        47,
+        50
+       ],
+       [
+        2004,
+        0,
+        60,
+        47,
+        50
+       ],
+       [
+        2006,
+        0,
+        60,
+        47,
+        50
+       ]
+      ]
+     }
+    }
+   },
+   "r205": {
+    "theme": "room",
+    "art": [
+     "ccccc...c.cccccccccccccccccccc..cc.......ccccccccccccccccccc",
+     "ccccc.....cccccccccccccccccccc.............ccccccccccccccccc",
+     "cccccc.....ccccccccccccccccccc...........N...ccccccccccccccc",
+     "cccccc......cccccccccccccccccc......ccc.......cccccccccccccc",
+     "ccccccc.....ccccccccccccccccccc..ccccccccc......cccccccccccc",
+     "cccccccc....ccccccccccccccccccccccccccccccc.....cccccccccccc",
+     "cccccccc......cccccccccccccccccccccccccccccc....cccccccccccc",
+     "cccccccc.......c.ccccccccccccccccccccccccccc....cccccccccccc",
+     "cccccccc.........ccccccccccccccccccccccccccc....cccccccccccc",
+     "cccccccc...ccc...cccccccccccccccccccccccccccc...cccccccccccc",
+     "cccccccc...ccc.....ccccccccccccccccccccccccccN..cccccccccccc",
+     "ccccccc....cc...ccccccccccccccccccccccccccccc...cccccccccccc",
+     "ccccccc.........cccccccccccccccccccccccccccc.....ccccccccccc",
+     "cccccc..........ccccccccccccccccccccccccccc......ccccccccccc",
+     "cccccc.v.......cccccccccccccccccccccccccc.........cccccccccc",
+     "ccccccc..c.....cccccccccccccccccccccccc.......cc...ccccccccc",
+     "cccccccccccc...cccccccccccccccccccccc.......ccccc..ccccccccc",
+     "ccccccccccccccccccccccccccccccccccc.......Ncccccc...cccccccc",
+     "ccccccccccccccccccccccccccccccccc........ccccccccc..cccccccc",
+     "ccccccccccccccccccccccccccccccccc......ccccccccccc..cccccccc",
+     "cccccccccccccccccccccccccccccc.......ccccccccccccc..cccccccc",
+     "ccccccccccccccccccccccccccc..........cccccccccccc...cccccccc",
+     "cccccccccccccccccccccccccc...........cccccccccc.....cccccccc",
+     "ccccccccccccccccccccccccccc.....c.....cccccccc.c...ccccccccc",
+     "ccccccccccccccccccccccccccc....ccc......cccccc....cccccccccc",
+     "ccccccccccccccccccccccccccc....cccc......N.......ccccccccccc",
+     "ccccccccccccccccccccccccccc....ccccc............cccccccccccc",
+     "ccccccccccccccccccccccccccc...cccccccccc....cccccccccccccccc",
+     "ccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc....cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccc",
+     "cccccccccccc.ccccccccccccc...ccccccccccccccccccccccccccccccc",
+     "ccccccccccc...ccccccccccccc...cccccccccccccccccccccccccccccc",
+     "ccccccccc...N..cccccccccccc...cccccccccccccccccccccccccccccc",
+     "cccccccc.......cccccccccccc...cccccccccccccccccccccccccccccc",
+     "cccccccc..cccccccccc.ccccc.......ccccccccccccccccccccccccccc",
+     "ccccccccc..N.........................ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc...........cccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc......cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc....cccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc..N.cccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc.^..ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:reaches",
+     "v": "OUT:62,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LANAKILA_ICY_LEFT.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Backpacker Peren",
+       "action": "EVENT",
+       "_look": "sheet:kx_backpacker.png",
+       "condition": [
+        "not:al_lk_peren"
+       ],
+       "event": {
+        "lines": [
+         "Peren: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_peren",
+        "battle": {
+         "name": "Backpacker Peren",
+         "class": "BACKPACKER",
+         "sprite": "b2_backpacker_f.png",
+         "team": [
+          587
+         ],
+         "levels": [
+          51
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Backpacker Peren",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Peren: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_backpacker.png",
+       "condition": [
+        "al_lk_peren"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Veteran Ella",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "not:al_lk_ella"
+       ],
+       "event": {
+        "lines": [
+         "Ella: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_ella",
+        "battle": {
+         "name": "Veteran Ella",
+         "class": "VETERAN",
+         "sprite": "veteran.png",
+         "team": [
+          668,
+          344,
+          350
+         ],
+         "levels": [
+          53,
+          53,
+          53
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "668": [
+           "HYPER-VOICE",
+           "FLAMETHROWER"
+          ],
+          "344": [
+           "EXTRASENSORY",
+           "EARTH-POWER"
+          ],
+          "350": [
+           "HYDRO-PUMP",
+           "BLIZZARD"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Veteran Ella",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ella: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "al_lk_ella"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Collector Minty",
+       "action": "EVENT",
+       "_look": "sheet:kx_pokefan_m.png",
+       "condition": [
+        "not:al_lk_minty"
+       ],
+       "event": {
+        "lines": [
+         "Minty: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_minty",
+        "battle": {
+         "name": "Collector Minty",
+         "class": "COLLECTOR",
+         "sprite": "pt_collector.png",
+         "team": [
+          671
+         ],
+         "levels": [
+          51
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Collector Minty",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Minty: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_pokefan_m.png",
+       "condition": [
+        "al_lk_minty"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Ace Trainer Jada",
+       "action": "EVENT",
+       "_look": "sheet:kx_rising_star_f.png",
+       "condition": [
+        "not:al_lk_jada"
+       ],
+       "event": {
+        "lines": [
+         "Jada: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_jada",
+        "battle": {
+         "name": "Ace Trainer Jada",
+         "class": "ACE_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          584,
+          429
+         ],
+         "levels": [
+          52,
+          53
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Ace Trainer Jada",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Jada: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_rising_star_f.png",
+       "condition": [
+        "al_lk_jada"
+       ]
+      }
+     ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lanakila_icy_left_2731",
+      "event": {
+       "lines": [
+        "You found TM13!"
+       ],
+       "gift_item": {
+        "TM13": 1
+       },
+       "flag": "al_item_lanakila_icy_left_2731"
+      }
+     },
+     [
+      {
+       "text": "Veteran Breon",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "not:al_lk_breon"
+       ],
+       "event": {
+        "lines": [
+         "Breon: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_breon",
+        "battle": {
+         "name": "Veteran Breon",
+         "class": "VETERAN",
+         "sprite": "veteran.png",
+         "team": [
+          362,
+          625,
+          248
+         ],
+         "levels": [
+          53,
+          53,
+          53
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "362": [
+           "BLIZZARD",
+           "FREEZE-DRY",
+           "ICE-SHARD",
+           "DARK-PULSE"
+          ],
+          "625": [
+           "IRON-HEAD",
+           "NIGHT-SLASH",
+           "X-SCISSOR",
+           "AERIAL-ACE"
+          ],
+          "248": [
+           "EARTHQUAKE",
+           "CRUNCH",
+           "STONE-EDGE"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Veteran Breon",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Breon: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "al_lk_breon"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Ace Trainer Kaimana",
+       "action": "EVENT",
+       "_look": "sheet:kx_rising_star_m.png",
+       "condition": [
+        "not:al_lk_kaimana"
+       ],
+       "event": {
+        "lines": [
+         "Kaimana: The League's at the top - you'll have to get past me first!"
+        ],
+        "flag": "al_lk_kaimana",
+        "battle": {
+         "name": "Ace Trainer Kaimana",
+         "class": "ACE_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          738,
+          205
+         ],
+         "levels": [
+          52,
+          53
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Ace Trainer Kaimana",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kaimana: Go on. The peak's not far now."
+        ]
+       },
+       "_look": "sheet:kx_rising_star_m.png",
+       "condition": [
+        "al_lk_kaimana"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Icy Cave",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        42,
+        0,
+        120,
+        48,
+        51
+       ],
+       [
+        362,
+        0,
+        120,
+        48,
+        51
+       ],
+       [
+        215,
+        0,
+        80,
+        48,
+        51
+       ],
+       [
+        359,
+        0,
+        60,
+        48,
+        51
+       ],
+       [
+        780,
+        0,
+        20,
+        48,
+        51
+       ]
+      ]
+     }
+    }
+   },
+   "middle": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "ccccccccc.c....c...ccccccc",
+     "cccccccc..c....c....cccccc",
+     "ccccccc...c....c....cccccc",
+     "ccccc.....c....c....cccccc",
+     "cccccc....cc.ccc.....ccccc",
+     "cccccc.......c........cccc",
+     "ccccc.................cccc",
+     "ccccc\"\"................ccc",
+     "ccccc\"\"\"\"...............cc",
+     "cccccc\"\"\"\"......\"\"\".....cc",
+     "cccccc\"\"\"\".....\"\"\"\".....cc",
+     "cccccc\"\"\"\"\"...\"\"\"\"\".....cc",
+     "cccccc\"\"\"\"\"\"\"\"\"\"\"\"\".....cc",
+     "ccccc\"\"\"\"\"\"\"\"\"\"\"\"\".....ccc",
+     "ccccc\"\"\"\"\"\"\"\"\"\"\"\".....cccc",
+     "cccc\"\"\"\"\"\"\"\"\"\"\"\".....ccccc",
+     "cc..N\"\"\"\"\"\"\"\"\"\".....cccccc",
+     "cc...\"\"\"\"\"\"\"......cccccccc",
+     "ccc..\"\"\"\"\"\".......cccccccc",
+     "ccc.\"\"\"\"\"\"\".......cccccccc",
+     "cccc\"\"\"\"\"\"........cccccccc",
+     "cccccc\"\"\"\"........cccccccc",
+     "ccccccc\"c........ccccccccc",
+     "ccccccccc.......cccccccccc",
+     "cccccccc........cccccccccc",
+     "cccccccc........cccccccccc",
+     "cccccccccc......cccccccccc",
+     "ccccccccc.......cccccccccc",
+     "ccccccccc.......cccccccccc",
+     "ccccccc...........cccccccc",
+     "cccccc..............cccccc",
+     "ccccc...............cccccc",
+     "cccccc..............cccccc",
+     "cccccc.............ccccccc",
+     "cccccccc.........ccccccccc",
+     "ccccccccc.......cccccccccc",
+     "ccccccccccc...cccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "cccccccccccc^.cccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:r205"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LANAKILA_MIDDLE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lanakila_middle_2722",
+      "event": {
+       "lines": [
+        "You found Max Revive!"
+       ],
+       "gift_item": {
+        "MAX_REVIVE": 1
+       },
+       "flag": "al_item_lanakila_middle_2722"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Upper Reaches",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        362,
+        0,
+        120,
+        48,
+        51
+       ],
+       [
+        359,
+        0,
+        80,
+        48,
+        51
+       ],
+       [
+        215,
+        0,
+        80,
+        48,
+        51
+       ],
+       [
+        2004,
+        0,
+        60,
+        48,
+        51
+       ],
+       [
+        2006,
+        0,
+        60,
+        48,
+        51
+       ]
+      ]
+     }
+    }
+   },
+   "peak": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccc..ccccccccccccccccccccccccccccccccccc",
+     "ccccccccf.ccccccccccccccccccccccccccccccccccc",
+     "..................ccccccccccccccccccccccccccc",
+     "..................ccccccccccccccccccccccccccc",
+     "...................cccccccccccccccccccccccccc",
+     "....................ccccccccccccccccccccccccc",
+     ".....................cccccccccccccccccccccccc",
+     "......................ccccccccccccccccccccccc",
+     "......................ccccccccccccccccccccccc",
+     "ccc............c.....cccccccccccccccccccccccc",
+     "cccc..........ccccccccccccccccccccccccccccccc",
+     "..cc.........cccccccccccccccccccccccccccccccc",
+     "...cc........cc....cccccccccccccccccccccccccc",
+     "...cc........c......ccccccccccccccccccccccccc",
+     "....c........c......ccccccccccccccccccccccccc",
+     "....c.......c.....ccccccccccccccccccccccccccc",
+     "....c.......c.....ccccccccccccccccccccccccccc",
+     "...................cccccccccccccccccccccccccc",
+     "...................cccccccccccccccccccccccccc",
+     "...................cccccccccccccccccccccccccc",
+     "........N..........cccccccccccccccccccccccccc",
+     "...................cccccccccccccccccccccccccc",
+     "..................ccccccccccccccccccccccccccc",
+     ".............N....ccccccccccccccccccccccccccc",
+     "..................ccccccccccccccccccccccccccc",
+     "c................cccccccccccccccccccccccccccc",
+     "c...............ccccccccccccccccccccccccccccc",
+     "cc.............cccccccccccccccccccccccccccccc",
+     "cccc..........ccccccccccccccccccccccccccccccc",
+     "cccc..........ccccccccccccccccccccccccccccccc",
+     "ccccc........cccccccccccccccccccccccccccccccc",
+     "ccccc.......ccccccccccccccccccccccccccccccccc",
+     "cccccc......ccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "ccccccc....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc........ccccccccccccccccccccccccccccccc",
+     "cccccc.......cccccccccccccccccccccccccccccccc",
+     "cccccc.......cccccccccccccccccccccccccccccccc",
+     "cccccc......ccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccc......ccccccccccccccccccccccccccccccccc",
+     "cccccc......ccccccccccccccccccccccccccccccccc",
+     "cccc..........ccccccccccccccccccccccccccccccc",
+     "ccc..........cccc.ccccccccccccccccccccccccccc",
+     "ccc..........cccc..cccccccccccccccccccccccccc",
+     "ccc...........ccc...ccccccccccccccccccccccccc",
+     "cc.............c.....c.cccccccccccccccccccccc",
+     "cc.....................cccccccccccccccccccccc",
+     "ccc.............c.....ccccccccccccccccccccccc",
+     "ccc...c...c.....c....cccccccccccccccccccccccc",
+     "ccc........c..cc.....cccccccccccccccccccccccc",
+     "cccccc.....ccc.......ccccccc.ccc..c.....ccccc",
+     "cccccc..............ccccc...^...........ccccc",
+     "ccccccc...............ccc................cccc",
+     "ccccccc...................................ccc",
+     "ccccccc..................................cccc",
+     "ccccccc............cccc.................ccccc",
+     "ccccccccc....cc...cccccc................ccccc",
+     "ccccccccc..cccccccccccc................cccccc",
+     "ccccccccccccccccccccccc...............ccccccc",
+     "ccccccccccccccccccccccccc.............ccccccc",
+     "cccccccccccccccccccccccccc...........cccccccc",
+     "cccccccccccccccccccccccccc....c....cccccccccc",
+     "ccccccccccccccccccccccccccccccc....cccccccccc",
+     "ccccccccccccccccccccccccccccccc....cccccccccc",
+     "ccccccccccccccccccccccccccccccc....cccccccccc",
+     "ccccccccccccccccccccccccccccccc...jcccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:center",
+     "j": "ROOM:reaches",
+     "f": "ALOLA_POKEMON_LEAGUE"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LANAKILA_PEAK.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Professor Kukui",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kukui: Woo! You made it, cousin! This is the Pokemon League I built - Alola's very first. The Elite Four are waiting, in whatever order you like. Give it everything!"
+        ]
+       },
+       "_look": "sheet:al_kukui.png",
+       "condition": [
+        "not:beat_alola_champion"
+       ]
+      },
+      {
+       "text": "Professor Kukui",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kukui: Our first Champion! The whole of Alola's going to want a shot at you now."
+        ]
+       },
+       "_look": "sheet:al_kukui.png",
+       "condition": [
+        "beat_alola_champion"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Veteran Aristo",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_aristo"
+       ],
+       "event": {
+        "lines": [
+         "Aristo: So, the new Champion. My weather team has waited for a worthy Trainer."
+        ],
+        "flag": "al_aristo",
+        "battle": {
+         "name": "Veteran Aristo",
+         "class": "VETERAN",
+         "sprite": "veteran.png",
+         "team": [
+          703,
+          324,
+          279,
+          2007,
+          526
+         ],
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          65
+         ],
+         "held": [
+          "LIGHT_CLAY",
+          "HEAT_ROCK",
+          "DAMP_ROCK",
+          "ICY_ROCK",
+          "SMOOTH_ROCK"
+         ],
+         "movesets": {
+          "703": [
+           "STEALTH-ROCK",
+           "LIGHT-SCREEN",
+           "REFLECT"
+          ],
+          "324": [
+           "FIRE-BLAST",
+           "SOLAR-BEAM"
+          ],
+          "279": [
+           "HYDRO-PUMP",
+           "HURRICANE"
+          ],
+          "2007": [
+           "BLIZZARD",
+           "DAZZLING-GLEAM"
+          ],
+          "526": [
+           "STONE-EDGE",
+           "EARTHQUAKE"
+          ]
+         },
+         "rewards": {
+          "balls": 5,
+          "LIFE_ORB": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Aristo: Splendid. Take this Life Orb, Champion."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Veteran Aristo",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Aristo: Whatever the weather, you came through."
+        ]
+       },
+       "_look": "sheet:kx_veteran_m.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_aristo"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Mount Lanakila Peak",
+    "parts": true,
+    "hidden": {
+     "18,85": "PP_MAX"
+    }
+   },
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccc...cccc...NNccccccccc",
+     "cccccccccc....cccc....cccccccccc",
+     "ccccccccc.....cccc......cccccccc",
+     "cccccccc......ccNc......cccccccc",
+     "cccccccc................cccccccc",
+     "cccccccc..c...........cccccccccc",
+     "cccccccc.cc..........ccccccccccc",
+     "cccccccccccc........cccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.^.cccccccccccccc",
+     "ccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:peak"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LANAKILA_CENTER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     }
+    ],
+    "signs": [],
+    "title": "Pokemon Center",
+    "parts": true
+   }
+  },
+  "inside": {
+   "27,60": "r204",
+   "62,19": "r205"
+  },
+  "boss_spot": [
+   27,
+   25
+  ],
+  "landings": [
+   [
+    27,
+    60
+   ],
+   [
+    62,
+    19
+   ]
+  ],
+  "split": true
+ },
+ "ALOLA_POKEMON_LEAGUE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccD.ccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.c....c.Dccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.......c.ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.cc....c..cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.....D.c....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc.....c.......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc...c.............ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccD...c.c..N..cc....Dcccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.v.cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "MOUNT_LANAKILA"
+  },
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_LEAGUE_HALL.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Professor Kukui",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kukui: Four doors, four Elite Four - take them in any order. The middle platform lights up once they've all fallen."
+      ]
+     },
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "not:beat_alola_champion"
+     ]
+    },
+    {
+     "text": "Professor Kukui",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kukui: Champion! Woo!"
+      ]
+     },
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "beat_alola_champion"
+     ]
+    }
+   ]
+  ],
+  "rooms": {
+   "molayne": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc..ccccccccc",
+     "cccccccc....cccccccc",
+     "ccccccc...N..ccccccc",
+     "ccccc..........ccccc",
+     "cccc............cccc",
+     "ccc.............cccc",
+     "ccc..............ccc",
+     "cc...............ccc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc...............ccc",
+     "ccc..............ccc",
+     "ccc.............cccc",
+     "cccc...........ccccc",
+     "cccccc........cccccc",
+     "cccccccc....cccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc.vccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:13,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_LEAGUE_E4_1.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Elite Four Molayne",
+       "action": "EVENT",
+       "_look": "sheet:kx_scientist_m.png",
+       "condition": [
+        "not:al_e4_molayne"
+       ],
+       "event": {
+        "lines": [
+         "Molayne: I'm Molayne of the Elite Four. My Steel-types and I will test you properly!"
+        ],
+        "flag": "al_e4_molayne",
+        "battle": {
+         "name": "Elite Four Molayne",
+         "class": "ELITE_FOUR",
+         "sprite": "molayne.png",
+         "team": [
+          707,
+          625,
+          462,
+          376,
+          2010
+         ],
+         "levels": [
+          56,
+          56,
+          56,
+          56,
+          57
+         ],
+         "movesets": {
+          "707": [
+           "SPIKES",
+           "THUNDER-WAVE",
+           "FLASH-CANNON",
+           "REFLECT"
+          ],
+          "625": [
+           "NIGHT-SLASH",
+           "IRON-HEAD",
+           "X-SCISSOR",
+           "METAL-SOUND"
+          ],
+          "462": [
+           "FLASH-CANNON",
+           "THUNDERBOLT",
+           "TRI-ATTACK",
+           "SCREECH"
+          ],
+          "376": [
+           "HAMMER-ARM",
+           "METEOR-MASH",
+           "BULLET-PUNCH",
+           "ZEN-HEADBUTT"
+          ],
+          "2010": [
+           "EARTHQUAKE",
+           "IRON-HEAD",
+           "SUCKER-PUNCH",
+           "FISSURE"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "STEELIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Molayne: Well done. The platform behind you will take you back."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Elite Four Molayne",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Molayne: The others - and the Champion's throne - are waiting."
+        ]
+       },
+       "_look": "sheet:kx_scientist_m.png",
+       "condition": [
+        "al_e4_molayne"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Molayne's Chamber"
+   },
+   "olivia": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc..ccccccccc",
+     "cccccccc....cccccccc",
+     "ccccccc...N..ccccccc",
+     "ccccc..........ccccc",
+     "cccc............cccc",
+     "ccc.............cccc",
+     "ccc..............ccc",
+     "cc...............ccc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc...............ccc",
+     "ccc..............ccc",
+     "ccc.............cccc",
+     "cccc...........ccccc",
+     "cccccc........cccccc",
+     "cccccccc....cccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc.vccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,12"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_LEAGUE_E4_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Elite Four Olivia",
+       "action": "EVENT",
+       "_look": "sheet:al_olivia.png",
+       "condition": [
+        "not:al_e4_olivia"
+       ],
+       "event": {
+        "lines": [
+         "Olivia: No small talk. You came to battle - so battle!"
+        ],
+        "flag": "al_e4_olivia",
+        "battle": {
+         "name": "Elite Four Olivia",
+         "class": "ELITE_FOUR",
+         "sprite": "olivia.png",
+         "team": [
+          348,
+          346,
+          526,
+          476,
+          745
+         ],
+         "levels": [
+          56,
+          56,
+          56,
+          56,
+          57
+         ],
+         "movesets": {
+          "348": [
+           "CRUSH-CLAW",
+           "X-SCISSOR",
+           "ROCK-BLAST"
+          ],
+          "346": [
+           "ROCK-TOMB",
+           "ENERGY-BALL",
+           "STEALTH-ROCK"
+          ],
+          "526": [
+           "STONE-EDGE",
+           "BULLDOZE",
+           "IRON-HEAD"
+          ],
+          "476": [
+           "EARTH-POWER",
+           "POWER-GEM",
+           "THUNDER-WAVE",
+           "SANDSTORM"
+          ],
+          "745": [
+           "CRUNCH",
+           "STONE-EDGE",
+           "COUNTER",
+           "ROCK-CLIMB"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "ROCKIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Olivia: Well done. The platform behind you will take you back."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Elite Four Olivia",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Olivia: The others - and the Champion's throne - are waiting."
+        ]
+       },
+       "_look": "sheet:al_olivia.png",
+       "condition": [
+        "al_e4_olivia"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Olivia's Chamber"
+   },
+   "acerola": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc..ccccccccc",
+     "cccccccc....cccccccc",
+     "ccccccc...N..ccccccc",
+     "ccccc..........ccccc",
+     "cccc............cccc",
+     "ccc.............cccc",
+     "ccc..............ccc",
+     "cc...............ccc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc...............ccc",
+     "ccc..............ccc",
+     "ccc.............cccc",
+     "cccc...........ccccc",
+     "cccccc........cccccc",
+     "cccccccc....cccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc.vccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:26,13"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_LEAGUE_E4_3.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Elite Four Acerola",
+       "action": "EVENT",
+       "_look": "sheet:al_acerola.png",
+       "condition": [
+        "not:al_e4_acerola"
+       ],
+       "event": {
+        "lines": [
+         "Acerola: Ehehe! Uncle Nanu turned down the seat, so here I am. Let's battle!"
+        ],
+        "flag": "al_e4_acerola",
+        "battle": {
+         "name": "Elite Four Acerola",
+         "class": "ELITE_FOUR",
+         "sprite": "acerola.png",
+         "team": [
+          354,
+          426,
+          781,
+          478,
+          770
+         ],
+         "levels": [
+          56,
+          56,
+          56,
+          56,
+          57
+         ],
+         "movesets": {
+          "354": [
+           "SHADOW-CLAW",
+           "FEINT-ATTACK",
+           "INFESTATION",
+           "SCREECH"
+          ],
+          "426": [
+           "OMINOUS-WIND",
+           "FOCUS-ENERGY",
+           "AMNESIA",
+           "BATON-PASS"
+          ],
+          "781": [
+           "SLAM",
+           "SHADOW-BALL",
+           "ENERGY-BALL",
+           "WHIRLPOOL"
+          ],
+          "478": [
+           "BLIZZARD",
+           "SHADOW-BALL",
+           "CONFUSE-RAY",
+           "ICE-SHARD"
+          ],
+          "770": [
+           "SHADOW-BALL",
+           "EARTH-POWER",
+           "GIGA-DRAIN",
+           "IRON-DEFENSE"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "GHOSTIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Acerola: Well done. The platform behind you will take you back."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Elite Four Acerola",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Acerola: The others - and the Champion's throne - are waiting."
+        ]
+       },
+       "_look": "sheet:al_acerola.png",
+       "condition": [
+        "al_e4_acerola"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Acerola's Chamber"
+   },
+   "kahili": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc..ccccccccc",
+     "cccccccc....cccccccc",
+     "ccccccc...N..ccccccc",
+     "ccccc..........ccccc",
+     "cccc............cccc",
+     "ccc.............cccc",
+     "ccc..............ccc",
+     "cc...............ccc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc...............ccc",
+     "ccc..............ccc",
+     "ccc.............cccc",
+     "cccc...........ccccc",
+     "cccccc........cccccc",
+     "cccccccc....cccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc.vccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:31,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_LEAGUE_E4_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Elite Four Kahili",
+       "action": "EVENT",
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "not:al_e4_kahili"
+       ],
+       "event": {
+        "lines": [
+         "Kahili: Oh, a challenger. I'm Kahili of the Elite Four. Shall we tee off?"
+        ],
+        "flag": "al_e4_kahili",
+        "battle": {
+         "name": "Elite Four Kahili",
+         "class": "ELITE_FOUR",
+         "sprite": "kahili.png",
+         "team": [
+          628,
+          701,
+          741,
+          630,
+          733
+         ],
+         "levels": [
+          56,
+          56,
+          56,
+          56,
+          57
+         ],
+         "movesets": {
+          "628": [
+           "CRUSH-CLAW",
+           "BRAVE-BIRD",
+           "AIR-SLASH",
+           "SCARY-FACE"
+          ],
+          "701": [
+           "FLYING-PRESS",
+           "THROAT-CHOP",
+           "DUAL-CHOP",
+           "POISON-JAB"
+          ],
+          "741": [
+           "REVELATION-DANCE",
+           "TEETER-DANCE",
+           "AIR-SLASH",
+           "FEATHER-DANCE"
+          ],
+          "630": [
+           "BONE-RUSH",
+           "BRAVE-BIRD",
+           "PUNISHMENT",
+           "FLATTER"
+          ],
+          "733": [
+           "BULLET-SEED",
+           "ROCK-BLAST",
+           "BEAK-BLAST",
+           "SCREECH"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "FLYINIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Kahili: Well done. The platform behind you will take you back."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Elite Four Kahili",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kahili: The others - and the Champion's throne - are waiting."
+        ]
+       },
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "al_e4_kahili"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Kahili's Chamber"
+   },
+   "champion": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc..ccccccccc",
+     "cccccccc....cccccccc",
+     "ccccccc..cc..ccccccc",
+     "ccccc..........ccccc",
+     "cccc............cccc",
+     "ccc..............ccc",
+     "ccc.......N......ccc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "cc................cc",
+     "ccc..............ccc",
+     "ccc..............ccc",
+     "cccc............cccc",
+     "ccccc..........ccccc",
+     "ccccccc......ccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "ccccccccc..ccccccccc",
+     "cccccccc....cccccccc",
+     "cccccc........cccccc",
+     "cccccc........cccccc",
+     "ccccc.........cccccc",
+     "ccccc..........ccccc",
+     "ccccc.........cccccc",
+     "cccccc........cccccc",
+     "cccccc.......ccccccc",
+     "cccccccc..v.cccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:22,16"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_LEAGUE_CHAMPION.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Hau",
+       "action": "EVENT",
+       "_look": "sheet:al_hau.png",
+       "condition": [
+        "not:beat_alola_champion"
+       ],
+       "event": {
+        "lines": [
+         "Kukui: There's one more battle before the title's yours, cousin...",
+         "Hau: Wait up! I trained with Tutu every day since Aether Paradise. One real battle - give it everything you've got!"
+        ],
+        "flag": "beat_alola_champion",
+        "battle": {
+         "name": "Pokemon Trainer Hau",
+         "class": "PKMN_TRAINER",
+         "sprite": "hau.png",
+         "team": [
+          2003,
+          136,
+          128,
+          715,
+          740,
+          730
+         ],
+         "levels": [
+          59,
+          58,
+          58,
+          58,
+          59,
+          60
+         ],
+         "is_boss_battle": true,
+         "team_choice": {
+          "722": [
+           2003,
+           136,
+           128,
+           715,
+           740,
+           730
+          ],
+          "725": [
+           2003,
+           134,
+           128,
+           715,
+           740,
+           724
+          ],
+          "728": [
+           2003,
+           470,
+           128,
+           715,
+           740,
+           727
+          ]
+         },
+         "movesets": {
+          "2003": [
+           "THUNDERBOLT",
+           "QUICK-ATTACK",
+           "PSYCHIC",
+           "FOCUS-BLAST"
+          ],
+          "136": [
+           "FLARE-BLITZ",
+           "QUICK-ATTACK",
+           "CHARM",
+           "BABY-DOLL-EYES"
+          ],
+          "134": [
+           "HYDRO-PUMP",
+           "QUICK-ATTACK",
+           "CHARM",
+           "BABY-DOLL-EYES"
+          ],
+          "470": [
+           "LEAF-BLADE",
+           "QUICK-ATTACK",
+           "CHARM",
+           "BABY-DOLL-EYES"
+          ],
+          "128": [
+           "ZEN-HEADBUTT",
+           "IRON-HEAD",
+           "EARTHQUAKE",
+           "DOUBLE-EDGE"
+          ],
+          "715": [
+           "DRAGON-PULSE",
+           "AIR-SLASH",
+           "DARK-PULSE",
+           "SUPER-FANG"
+          ],
+          "740": [
+           "POWER-UP-PUNCH",
+           "ICE-HAMMER",
+           "STONE-EDGE",
+           "DIZZY-PUNCH"
+          ],
+          "730": [
+           "SPARKLING-ARIA",
+           "MOONBLAST",
+           "HYPER-VOICE"
+          ],
+          "724": [
+           "SPIRIT-SHACKLE",
+           "LEAF-BLADE",
+           "SMACK-DOWN"
+          ],
+          "727": [
+           "DARKEST-LARIAT",
+           "FLARE-BLITZ",
+           "EARTHQUAKE"
+          ]
+         },
+         "rewards": {
+          "balls": 10
+         },
+         "dialogue": {
+          "player_won": [
+           "Hau: ...Ha. Hahaha! You're the Champion! The very first in Alola - and it's you!",
+           "Hau: I'm not done, though. I'll keep getting stronger. Count on it!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Hau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hau: The first Champion of Alola... and it's my best friend!"
+        ]
+       },
+       "_look": "sheet:al_hau.png",
+       "condition": [
+        "beat_alola_champion"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Champion's Chamber",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "not:beat_alola_champion",
+       "not:hall_of_fame_due_ALOLA_POKEMON_LEAGUE"
+      ],
+      "flag": "hall_of_fame_due_ALOLA_POKEMON_LEAGUE",
+      "cast": [],
+      "call": [
+       "(Stairs climb to an empty throne at the top of the chamber.)"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "beat_alola_champion",
+       "not:al_hall_of_fame"
+      ],
+      "flag": "al_hall_of_fame",
+      "cast": [],
+      "call": [
+       "Kukui: Woo! Alola's very first Champion! Every Pokemon on your team gets the Alola Champion Ribbon!",
+       "Molayne: Congratulations, Champion. Everyone in Alola will be aiming for your title now."
+      ],
+      "event": {
+       "scene": "hall_of_fame",
+       "travel": "IKI_TOWN",
+       "lines": [
+        "Back in Iki Town, a festival is held in your honour.",
+        "(Team Skull disbands. Gladion sets out to train abroad - and his mother is there at the marina to see him off.)"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "inside": {
+   "13,19": "molayne",
+   "18,12": "olivia",
+   "26,13": "acerola",
+   "31,19": "kahili",
+   "22,16": "champion"
+  },
+  "edge_to": {},
+  "barred": [
+   {
+    "tiles": [
+     [
+      22,
+      16
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_e4_molayne",
+      "al_e4_olivia",
+      "al_e4_acerola",
+      "al_e4_kahili"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(The platform to the Champion's chamber is dark. Beat all four of the Elite Four first.)"
+    ]
+   }
+  ]
  }
 }

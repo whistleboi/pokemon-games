@@ -3107,6 +3107,281 @@ _add_person(MALIE_CITY["rooms"]["ferry"], *_open_near("MALIE_ROOM_223", 12, 8), 
                "flag": AETHER2, "travel": "AETHER_PARADISE",
                "land_floor": [0] + list(_open_near("AETHER_DOCKS", 40, 50))}}])
 
+# ================================================================================= batch 13 (alola-ahead, 12-01)
+# Mount Lanakila and the Pokemon League (USUM parts 27-28, Bulbapedia). Opens with al_necrozma_done (batch 12: Ultra
+# Necrozma beaten; main 12-01) - Tapu Village's stairway north. The mountain from Ultra Moon's own zones (alola_import
+# PLACES, batch 13): the Crater (zone 207) is the walked map - Necrozma waits there, weakened (the area's boss: catch it,
+# Lv. 65), and Colress after - with the rest as its rooms, joined by the file's warps: the base (200: Gladion's battle,
+# his team by your starter - Ultra Moon 240 / 415 / 416), the lift up to the Upper Reaches (201: its lower field, and its
+# upper one past the caves), cave 206, 204, the Crater, 205 (and the middle field 202 off it), the upper field, the lift up
+# to the Peak (203: Kukui at the League's gate, Veteran Aristo after the title, the Pokemon Center 262). Trainers stand as
+# people (Ultra Moon's teams). The League (zones 251-256): the main chamber's four pads to the Elite Four - Molayne,
+# Olivia, Acerola, Kahili (USUM's: 489 / 153 / 149 / 156) - then the Champion's chamber: Hau's battle for the title
+# (494-496 by your starter, Lv. 58-60) -> beat_alola_champion, the Hall of Fame, the festival in Iki Town. (USUM has no
+# Champion Kukui battle here: the old menu League's Hala / Kukui is Sun and Moon's.)
+NECROZMA_DONE = "al_necrozma_done"
+ALOLA_CHAMP = "beat_alola_champion"
+_RW13 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_room_wild.json"), encoding="utf-8"))
+
+
+def _t13(flag, look, lines, battle, after, cond=()):
+    return [{"text": battle["name"], "action": "EVENT", "_look": look, "condition": list(cond) + ["not:" + flag],
+             "event": {"lines": lines, "flag": flag, "battle": battle}},
+            _say(battle["name"], after, _look=look, condition=list(cond) + [flag])]
+
+
+def _open_cells(key, rows=None):
+    g = GEO[key]["rows"]
+    return [(x, y) for y, r in enumerate(g) for x, c in enumerate(r) if c in '."s' and (rows is None or rows[0] <= y <= rows[1])]
+
+
+def _spread(key, n, rows=None):
+    """n open tiles of key's geo spread along it (reading order), for people the file doesn't stand there."""
+    cells = sorted(_open_cells(key, rows), key=lambda t: (t[1], t[0]))
+    return [cells[int((i + 0.5) * len(cells) / n)] for i in range(n)] if cells else []
+
+
+def _set_ch(m, x, y, ch, target):
+    m["art"][y] = m["art"][y][:x] + ch + m["art"][y][x + 1:]
+    m["exits"][ch] = target
+
+
+# ---- the mountain's rooms
+_GLADION_FINAL = {"name": "Pokemon Trainer Gladion", "class": "PKMN_TRAINER", "sprite": "gladion.png",
+                  "team": [169, 571, 773, 448], "levels": [53, 53, 55, 53], "is_boss_battle": True,
+                  "held": [None, "DARKINIUM_Z", "FIRE_MEMORY", None],
+                  "movesets": {"169": ["ACROBATICS", "CROSS-POISON"], "571": ["NIGHT-DAZE", "HYPER-VOICE", "GRASS-KNOT"],
+                               "773": ["CRUNCH", "CRUSH-CLAW", "X-SCISSOR", "MULTI-ATTACK"],
+                               "448": ["AURA-SPHERE", "METAL-CLAW", "QUICK-ATTACK"]},
+                  "rewards": {"balls": 5, "PP_MAX": 1},
+                  "dialogue": {"player_won": ["Gladion: ...You're strong. Lillie's looking after our mother. She asked me to "
+                                              "give you this. Go - win it all."]}}
+_LK_ROOMS = {
+    "base": _room("LANAKILA_BASE", {}, None),
+    "reaches": _room("LANAKILA_REACHES", {}, None, {301: "r205", 302: "cave206", 303: "cave206"}),
+    "cave206": _room("LANAKILA_CAVE_206", {}, None, {301: "reaches", 302: "r204", 303: "reaches"}),
+    "r204": _room("LANAKILA_ICY_RIGHT", {}, 207, {301: "cave206"}),
+    "r205": _room("LANAKILA_ICY_LEFT", {}, 207, {301: "reaches", 302: "middle"}),
+    "middle": _room("LANAKILA_MIDDLE", {}, None, {301: "r205"}),
+    "peak": _room("LANAKILA_PEAK", {}, None, {302: "center"}),
+    "center": _room("LANAKILA_CENTER", _center_people("LANAKILA_CENTER"), None, {301: "peak"}),
+}
+for _rk, _gk, _title in (("base", "LANAKILA_BASE", "Mount Lanakila Base"), ("reaches", "LANAKILA_REACHES", "Upper Reaches"),
+                         ("cave206", "LANAKILA_CAVE_206", "Icy Cave"), ("r204", "LANAKILA_ICY_RIGHT", "Icy Cave"),
+                         ("r205", "LANAKILA_ICY_LEFT", "Icy Cave"), ("middle", "LANAKILA_MIDDLE", "Upper Reaches"),
+                         ("peak", "LANAKILA_PEAK", "Mount Lanakila Peak"), ("center", "LANAKILA_CENTER", "Pokemon Center")):
+    _LK_ROOMS[_rk]["title"] = _title
+    _LK_ROOMS[_rk]["parts"] = True   # (the Upper Reaches' lower and upper fields: each from its own side)
+    if _gk in _RW13:
+        _LK_ROOMS[_rk]["wild_tables"] = _RW13[_gk]   # (each part's own field set: alola_wild.py ROOMS)
+# the base: Tapu Village down the steps; the lift up (to the Upper Reaches' lower field) once Gladion's battle is done
+_b = _LK_ROOMS["base"]
+_bd = GEO["LANAKILA_BASE"]["doors"][0]
+_set_ch(_b, _bd["x"], _bd["y"], "e", "TAPU_VILLAGE")
+_blx, _bly = _open_near("LANAKILA_BASE", 19, 13)
+_set_ch(_b, _blx, _bly, "k", "ROOM:reaches")
+_bar(_b, [(_blx, _bly)], ["al_lanakila_gladion"], ["(Gladion is waiting by the lift.)"])
+_add_person(_b, *_open_near("LANAKILA_BASE", 20, 19), _t13(
+    "al_lanakila_gladion", _GLADION,
+    ["Gladion: ...You saved Lillie, and our mother. I owe you. All I've got is a battle - full power, Z-Ring and all."],
+    dict(_GLADION_FINAL, team_choice={"722": [169, 571, 773, 448], "725": [169, 571, 773, 448], "728": [169, 571, 773, 448]}),
+    "Gladion: The League's at the top. Don't lose."))
+# the Upper Reaches: the lift back down (the lower field's foot) and up to the Peak (the upper field's top)
+_r = _LK_ROOMS["reaches"]
+_lo = max((t for t in _open_cells("LANAKILA_REACHES") if t[0] < 40), key=lambda t: (t[1], -abs(t[0] - 25)))
+_set_ch(_r, _lo[0], _lo[1], "k", "ROOM:base")
+_hi = min((t for t in _open_cells("LANAKILA_REACHES") if t[0] > 60), key=lambda t: (t[1], abs(t[0] - 74)))
+_set_ch(_r, _hi[0], _hi[1], "j", "ROOM:peak")
+# the Peak: the lift down; the League's gate north (the file's seam warp 301)
+_p = _LK_ROOMS["peak"]
+_pl = max((t for t in _open_cells("LANAKILA_PEAK") if t[0] > 30), key=lambda t: (t[1], t[0]))
+_set_ch(_p, _pl[0], _pl[1], "j", "ROOM:reaches")
+_pg = next(d for d in GEO["LANAKILA_PEAK"]["doors"] if d["id"] == 301)
+_set_ch(_p, _pg["x"], _pg["y"], "f", "ALOLA_POKEMON_LEAGUE")
+_add_person(_p, *_open_near("LANAKILA_PEAK", 8, 21), [
+    _say("Professor Kukui", "Kukui: Woo! You made it, cousin! This is the Pokemon League I built - Alola's very first. "
+         "The Elite Four are waiting, in whatever order you like. Give it everything!", _look=_KUKUI,
+         condition=["not:" + ALOLA_CHAMP]),
+    _say("Professor Kukui", "Kukui: Our first Champion! The whole of Alola's going to want a shot at you now.", _look=_KUKUI,
+         condition=[ALOLA_CHAMP])])
+_add_person(_p, *_open_near("LANAKILA_PEAK", 13, 24), _t13(
+    "al_aristo", "sheet:kx_veteran_m.png", ["Aristo: So, the new Champion. My weather team has waited for a worthy Trainer."],
+    {"name": "Veteran Aristo", "class": "VETERAN", "sprite": "veteran.png", "team": [703, 324, 279, 2007, 526],
+     "levels": [65, 65, 65, 65, 65], "held": ["LIGHT_CLAY", "HEAT_ROCK", "DAMP_ROCK", "ICY_ROCK", "SMOOTH_ROCK"],
+     "movesets": {"703": ["STEALTH-ROCK", "LIGHT-SCREEN", "REFLECT"], "324": ["FIRE-BLAST", "SOLAR-BEAM"],
+                  "279": ["HYDRO-PUMP", "HURRICANE"], "2007": ["BLIZZARD", "DAZZLING-GLEAM"], "526": ["STONE-EDGE", "EARTHQUAKE"]},
+     "rewards": {"balls": 5, "LIFE_ORB": 1}, "dialogue": {"player_won": ["Aristo: Splendid. Take this Life Orb, Champion."]}},
+    "Aristo: Whatever the weather, you came through.", cond=[ALOLA_CHAMP]))
+# the trainers, as people (USUM part 27; Ultra Moon's teams) - each room's open floor, spread along it
+_LK_TRAINERS = {
+    "reaches": [("Hiker Anuhea", "HIKER", "hiker.png", "sheet:kx_hiker.png", [526], [51], {})],
+    "cave206": [("Ace Trainer Seth", "ACE_TRAINER", "acetrainer_m.png", "sheet:kx_rising_star_m.png", [123, 687], [51, 52], {}),
+                ("Ace Trainer Kailee", "ACE_TRAINER", "acetrainer_f.png", "sheet:kx_rising_star_f.png", [756, 36], [51, 52], {}),
+                ("Veteran Alonsa", "VETERAN", "veteran.png", "sheet:kx_veteran_m.png", [108, 706], [52, 52],
+                 {"108": ["POWER-WHIP", "ROLLOUT", "CHIP-AWAY"], "706": ["AQUA-TAIL", "POWER-WHIP", "OUTRAGE"]}),
+                ("Worker Ovid", "WORKER", "b2_worker.png", "sheet:kx_worker_1.png", [369], [50], {})],
+    "r204": [("Black Belt Allon", "BLACK_BELT", "blackbelt.png", "sheet:kx_blackbelt.png", [619, 68], [51, 51], {}),
+             ("Black Belt Eimar", "BLACK_BELT", "blackbelt.png", "sheet:kx_blackbelt.png", [760], [51], {}),
+             ("Black Belt Craig", "BLACK_BELT", "blackbelt.png", "sheet:kx_blackbelt.png", [740], [51], {}),
+             ("Black Belt Jason", "BLACK_BELT", "blackbelt.png", "sheet:kx_blackbelt.png", [701, 675], [51, 51], {})],
+    "r205": [("Backpacker Peren", "BACKPACKER", "b2_backpacker_f.png", "sheet:kx_backpacker.png", [587], [51], {}),
+             ("Veteran Ella", "VETERAN", "veteran.png", "sheet:kx_veteran_m.png", [668, 344, 350], [53, 53, 53],
+              {"668": ["HYPER-VOICE", "FLAMETHROWER"], "344": ["EXTRASENSORY", "EARTH-POWER"], "350": ["HYDRO-PUMP", "BLIZZARD"]}),
+             ("Collector Minty", "COLLECTOR", "pt_collector.png", "sheet:kx_pokefan_m.png", [671], [51], {}),
+             ("Ace Trainer Jada", "ACE_TRAINER", "acetrainer_f.png", "sheet:kx_rising_star_f.png", [584, 429], [52, 53], {}),
+             ("Veteran Breon", "VETERAN", "veteran.png", "sheet:kx_veteran_m.png", [362, 625, 248], [53, 53, 53],
+              {"362": ["BLIZZARD", "FREEZE-DRY", "ICE-SHARD", "DARK-PULSE"], "625": ["IRON-HEAD", "NIGHT-SLASH", "X-SCISSOR", "AERIAL-ACE"],
+               "248": ["EARTHQUAKE", "CRUNCH", "STONE-EDGE"]}),
+             ("Ace Trainer Kaimana", "ACE_TRAINER", "acetrainer_m.png", "sheet:kx_rising_star_m.png", [738, 205], [52, 53], {})],
+}
+for _rk, _list in _LK_TRAINERS.items():
+    _gk = {"reaches": "LANAKILA_REACHES", "cave206": "LANAKILA_CAVE_206", "r204": "LANAKILA_ICY_RIGHT", "r205": "LANAKILA_ICY_LEFT"}[_rk]
+    for (_x, _y), (_nm, _cls, _spr, _look, _team, _lv, _mv) in zip(_spread(_gk, len(_list)), _list):
+        _b13 = {"name": _nm, "class": _cls, "sprite": _spr, "team": _team, "levels": _lv, "rewards": {"balls": 2}}
+        if _mv:
+            _b13["movesets"] = _mv
+        _add_person(_LK_ROOMS[_rk], _x, _y, _t13("al_lk_" + _nm.split()[-1].lower(), _look,
+                                                 ["%s: The League's at the top - you'll have to get past me first!" % _nm.split()[-1]],
+                                                 _b13, "%s: Go on. The peak's not far now." % _nm.split()[-1]))
+# the Crater: the walked map; Necrozma (the area's boss) and Colress
+MOUNT_LANAKILA = route("LANAKILA_CRATER", {}, doors={301: ("house", "r204"), 302: ("house", "r205")}, rooms=_LK_ROOMS)
+_rooms_out(MOUNT_LANAKILA, {r: tuple(int(v) for v in xy.split(",")) for xy, r in MOUNT_LANAKILA["inside"].items()})
+_nz = next(p for p in GEO["LANAKILA_CRATER"]["people"] if p["n"] == 1)
+MOUNT_LANAKILA["boss_spot"] = list(_open_near("LANAKILA_CRATER", _nz["x"], _nz["y"]))
+_add_person(MOUNT_LANAKILA, *_open_near("LANAKILA_CRATER", 31, 29), [
+    {"text": "Colress", "action": "EVENT", "condition": ["MOUNT_LANAKILA_boss_defeated", "not:al_colress_crater"],
+     "event": {"lines": ["Colress: Remarkable! You reached out to Necrozma - and it answered.",
+                         "Colress: Take these. The Ultranecrozium Z, and my own devices: with them, Necrozma can merge with the "
+                         "legendary Pokemon of the sun or the moon.",
+                         "{player_name} received the Ultranecrozium Z!"],
+               "gift_item": {"ULTRANECROZIUM_Z": 1}, "flag": "al_colress_crater"}},
+    _say("Colress", "Colress: Necrozma, weakened... It lost its light. Perhaps a Trainer can give some back.",
+         condition=["not:MOUNT_LANAKILA_boss_defeated"]),
+    _say("Colress", "Colress: The bond between people and Pokemon... a fascinating force.", condition=["al_colress_crater"])])
+_items(MOUNT_LANAKILA, "LANAKILA_CRATER", "lanakila_crater")
+for _rk, _gk in (("base", "LANAKILA_BASE"), ("reaches", "LANAKILA_REACHES"), ("cave206", "LANAKILA_CAVE_206"),
+                 ("r204", "LANAKILA_ICY_RIGHT"), ("r205", "LANAKILA_ICY_LEFT"), ("middle", "LANAKILA_MIDDLE"),
+                 ("peak", "LANAKILA_PEAK")):
+    _items(MOUNT_LANAKILA["rooms"][_rk], _gk, _gk.lower())
+MOUNT_LANAKILA["landings"] = [[int(v) for v in xy.split(",")] for xy in sorted(MOUNT_LANAKILA["inside"])]   # (the reach
+#  check's start: the Crater is walked into from its caves - no way out of its own)
+_shut(MOUNT_LANAKILA["rooms"]["r205"], [(8, 0)])   # (a tile over the scene's gap at the crop's edge)
+MOUNT_LANAKILA["split"] = True   # (the Crater's two caves, each reached from its own side of the mountain)
+MAPS["MOUNT_LANAKILA"] = MOUNT_LANAKILA
+for _bb in TAPU_VILLAGE.get("barred", []):   # (Tapu Village's stairway: open once Ultra Necrozma is beaten - batch 12's flag)
+    if (_bb.get("until") or {}).get("condition") == ["al_lanakila_open"]:
+        _bb["until"]["condition"] = [NECROZMA_DONE]
+
+# ---- the League: the main chamber, the Elite Four's chambers, the Champion's
+_E4_13 = [
+    ("Molayne", "ALOLA_LEAGUE_E4_1", "molayne.png", [707, 625, 462, 376, 2010], [56, 56, 56, 56, 57],
+     {"707": ["SPIKES", "THUNDER-WAVE", "FLASH-CANNON", "REFLECT"], "625": ["NIGHT-SLASH", "IRON-HEAD", "X-SCISSOR", "METAL-SOUND"],
+      "462": ["FLASH-CANNON", "THUNDERBOLT", "TRI-ATTACK", "SCREECH"], "376": ["HAMMER-ARM", "METEOR-MASH", "BULLET-PUNCH", "ZEN-HEADBUTT"],
+      "2010": ["EARTHQUAKE", "IRON-HEAD", "SUCKER-PUNCH", "FISSURE"]}, "STEELIUM_Z",
+     "Molayne: I'm Molayne of the Elite Four. My Steel-types and I will test you properly!"),
+    ("Olivia", "ALOLA_LEAGUE_E4_2", "olivia.png", [348, 346, 526, 476, 745], [56, 56, 56, 56, 57],
+     {"348": ["CRUSH-CLAW", "X-SCISSOR", "ROCK-BLAST"], "346": ["ROCK-TOMB", "ENERGY-BALL", "STEALTH-ROCK"],
+      "526": ["STONE-EDGE", "BULLDOZE", "IRON-HEAD"], "476": ["EARTH-POWER", "POWER-GEM", "THUNDER-WAVE", "SANDSTORM"],
+      "745": ["CRUNCH", "STONE-EDGE", "COUNTER", "ROCK-CLIMB"]}, "ROCKIUM_Z",
+     "Olivia: No small talk. You came to battle - so battle!"),
+    ("Acerola", "ALOLA_LEAGUE_E4_3", "acerola.png", [354, 426, 781, 478, 770], [56, 56, 56, 56, 57],
+     {"354": ["SHADOW-CLAW", "FEINT-ATTACK", "INFESTATION", "SCREECH"], "426": ["OMINOUS-WIND", "FOCUS-ENERGY", "AMNESIA", "BATON-PASS"],
+      "781": ["SLAM", "SHADOW-BALL", "ENERGY-BALL", "WHIRLPOOL"], "478": ["BLIZZARD", "SHADOW-BALL", "CONFUSE-RAY", "ICE-SHARD"],
+      "770": ["SHADOW-BALL", "EARTH-POWER", "GIGA-DRAIN", "IRON-DEFENSE"]}, "GHOSTIUM_Z",
+     "Acerola: Ehehe! Uncle Nanu turned down the seat, so here I am. Let's battle!"),
+    ("Kahili", "ALOLA_LEAGUE_E4_4", "kahili.png", [628, 701, 741, 630, 733], [56, 56, 56, 56, 57],
+     {"628": ["CRUSH-CLAW", "BRAVE-BIRD", "AIR-SLASH", "SCARY-FACE"], "701": ["FLYING-PRESS", "THROAT-CHOP", "DUAL-CHOP", "POISON-JAB"],
+      "741": ["REVELATION-DANCE", "TEETER-DANCE", "AIR-SLASH", "FEATHER-DANCE"], "630": ["BONE-RUSH", "BRAVE-BIRD", "PUNISHMENT", "FLATTER"],
+      "733": ["BULLET-SEED", "ROCK-BLAST", "BEAK-BLAST", "SCREECH"]}, "FLYINIUM_Z",
+     "Kahili: Oh, a challenger. I'm Kahili of the Elite Four. Shall we tee off?")]
+E4_FLAGS_13 = ["al_e4_" + e[0].lower() for e in _E4_13]
+_HAU_FINAL = {"name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png",
+              "team": [2003, 136, 128, 715, 740, 730], "levels": [59, 58, 58, 58, 59, 60], "is_boss_battle": True,
+              "team_choice": {"722": [2003, 136, 128, 715, 740, 730], "725": [2003, 134, 128, 715, 740, 724],
+                              "728": [2003, 470, 128, 715, 740, 727]},
+              "movesets": {"2003": ["THUNDERBOLT", "QUICK-ATTACK", "PSYCHIC", "FOCUS-BLAST"],
+                           "136": ["FLARE-BLITZ", "QUICK-ATTACK", "CHARM", "BABY-DOLL-EYES"],
+                           "134": ["HYDRO-PUMP", "QUICK-ATTACK", "CHARM", "BABY-DOLL-EYES"],
+                           "470": ["LEAF-BLADE", "QUICK-ATTACK", "CHARM", "BABY-DOLL-EYES"],
+                           "128": ["ZEN-HEADBUTT", "IRON-HEAD", "EARTHQUAKE", "DOUBLE-EDGE"],
+                           "715": ["DRAGON-PULSE", "AIR-SLASH", "DARK-PULSE", "SUPER-FANG"],
+                           "740": ["POWER-UP-PUNCH", "ICE-HAMMER", "STONE-EDGE", "DIZZY-PUNCH"],
+                           "730": ["SPARKLING-ARIA", "MOONBLAST", "HYPER-VOICE"], "724": ["SPIRIT-SHACKLE", "LEAF-BLADE", "SMACK-DOWN"],
+                           "727": ["DARKEST-LARIAT", "FLARE-BLITZ", "EARTHQUAKE"]},
+              "rewards": {"balls": 10},
+              "dialogue": {"player_won": ["Hau: ...Ha. Hahaha! You're the Champion! The very first in Alola - and it's you!",
+                                          "Hau: I'm not done, though. I'll keep getting stronger. Count on it!"]}}
+
+
+def _pad(m, x, y, room):
+    """A platform in the main chamber (a door with no building): onto room."""
+    L = next(c for c in LETTERS if c not in m["buildings"])
+    m["art"][y] = m["art"][y][:x] + "D" + m["art"][y][x + 1:]
+    m["buildings"][L] = "house"
+    m["inside"]["%d,%d" % (x, y)] = room
+
+
+def _back_pad(r, key, to):
+    """The room's own platform back: its lowest open tile, middle of the row."""
+    cells = _open_cells(key)
+    by = max(t[1] for t in cells)
+    row = sorted(x for x, y in cells if y == by)
+    x = row[len(row) // 2]
+    _set_ch(r, x, by, "v", "OUT:%d,%d" % to)
+
+
+_LG_ROOMS = {}
+_E4_LOOK = {"molayne": "sheet:kx_scientist_m.png", "olivia": "sheet:al_olivia.png", "acerola": "sheet:al_acerola.png",
+            "kahili": "sheet:kx_lady.png"}   # (no Molayne / Kahili sheets yet: nearest fan sheets)
+for _nm, _gk, _spr, _team, _lv, _mv, _z, _intro in _E4_13:
+    _flag = "al_e4_" + _nm.lower()
+    _held = [None] * (len(_team) - 1) + [_z]
+    _LG_ROOMS[_nm.lower()] = _room(_gk, {}, None)
+    _LG_ROOMS[_nm.lower()]["title"] = "%s's Chamber" % _nm
+    _add_person(_LG_ROOMS[_nm.lower()], *_open_near(_gk, 10, 4), [
+        {"text": "Elite Four " + _nm, "action": "EVENT", "_look": _E4_LOOK[_nm.lower()], "condition": ["not:" + _flag],
+         "event": {"lines": [_intro], "flag": _flag,
+                   "battle": {"name": "Elite Four " + _nm, "class": "ELITE_FOUR", "sprite": _spr, "team": _team, "levels": _lv,
+                              "movesets": _mv, "held": _held, "is_boss_battle": True, "rewards": {"balls": 6},
+                              "dialogue": {"player_won": ["%s: Well done. The platform behind you will take you back." % _nm]}}}},
+        _say("Elite Four " + _nm, "%s: The others - and the Champion's throne - are waiting." % _nm,
+             _look=_E4_LOOK[_nm.lower()], condition=[_flag])])
+_LG_ROOMS["champion"] = _room("ALOLA_LEAGUE_CHAMPION", {}, None)
+_LG_ROOMS["champion"]["title"] = "Champion's Chamber"
+_cr = _LG_ROOMS["champion"]
+_add_person(_cr, *_open_near("ALOLA_LEAGUE_CHAMPION", 10, 8), [
+    {"text": "Hau", "action": "EVENT", "_look": _HAU, "condition": ["not:" + ALOLA_CHAMP],
+     "event": {"lines": ["Kukui: There's one more battle before the title's yours, cousin...",
+                         "Hau: Wait up! I trained with Tutu every day since Aether Paradise. One real battle - give it everything you've got!"],
+               "flag": ALOLA_CHAMP, "battle": _HAU_FINAL}},
+    _say("Hau", "Hau: The first Champion of Alola... and it's my best friend!", _look=_HAU, condition=[ALOLA_CHAMP])])
+HOF_DUE_13 = "hall_of_fame_due_ALOLA_POKEMON_LEAGUE"
+_cr["scenes"] = [
+    {"trigger": "enter", "condition": ["not:" + ALOLA_CHAMP, "not:" + HOF_DUE_13], "flag": HOF_DUE_13, "cast": [],
+     "call": ["(Stairs climb to an empty throne at the top of the chamber.)"]},
+    {"trigger": "enter", "condition": [ALOLA_CHAMP, "not:al_hall_of_fame"], "flag": "al_hall_of_fame", "cast": [],
+     "call": ["Kukui: Woo! Alola's very first Champion! Every Pokemon on your team gets the Alola Champion Ribbon!",
+              "Molayne: Congratulations, Champion. Everyone in Alola will be aiming for your title now."],
+     "event": {"scene": "hall_of_fame", "travel": "IKI_TOWN",
+               "lines": ["Back in Iki Town, a festival is held in your honour.",
+                         "(Team Skull disbands. Gladion sets out to train abroad - and his mother is there at the marina to see him off.)"]}}]
+ALOLA_POKEMON_LEAGUE = town("ALOLA_LEAGUE_HALL", {}, {}, _LG_ROOMS, exits={301: ("v", "MOUNT_LANAKILA")})
+ALOLA_POKEMON_LEAGUE.setdefault("inside", {})
+for (_px, _py), _rk in zip([(13, 19), (18, 12), (26, 13), (31, 19)], ["molayne", "olivia", "acerola", "kahili"]):
+    _x, _y = _open_near("ALOLA_LEAGUE_HALL", _px, _py)
+    _pad(ALOLA_POKEMON_LEAGUE, _x, _y, _rk)
+    _back_pad(_LG_ROOMS[_rk], "ALOLA_LEAGUE_E4_%d" % (["molayne", "olivia", "acerola", "kahili"].index(_rk) + 1), (_x, _y))
+_cx, _cy = _open_near("ALOLA_LEAGUE_HALL", 22, 16)
+_pad(ALOLA_POKEMON_LEAGUE, _cx, _cy, "champion")
+_back_pad(_cr, "ALOLA_LEAGUE_CHAMPION", (_cx, _cy))
+_bar(ALOLA_POKEMON_LEAGUE, [(_cx, _cy)], E4_FLAGS_13,
+     ["(The platform to the Champion's chamber is dark. Beat all four of the Elite Four first.)"])
+_people(ALOLA_POKEMON_LEAGUE, "ALOLA_LEAGUE_HALL", {1: [
+    _say("Professor Kukui", "Kukui: Four doors, four Elite Four - take them in any order. The middle platform lights up once "
+         "they've all fallen.", _look=_KUKUI, condition=["not:" + ALOLA_CHAMP]),
+    _say("Professor Kukui", "Kukui: Champion! Woo!", _look=_KUKUI, condition=[ALOLA_CHAMP])]})
+MAPS["ALOLA_POKEMON_LEAGUE"] = ALOLA_POKEMON_LEAGUE
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),

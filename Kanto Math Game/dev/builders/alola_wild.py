@@ -59,6 +59,7 @@ PLACES = {
     "DIVIDING_PEAK_TUNNEL": (77, [0, 1, 2]),        # (Kecleon's shadows, Wimpod)
     "ALOLA_ROUTE_8": (71, [7, 8, 9, 10, 11]),       # (the fields: Fletchling, Alolan Rattata, Yungoos, Salandit, Stufful)
     "ALOLA_LUSH_JUNGLE": (87, [0, 1]),              # (Metapod, Paras, Pinsir, Hoothoot, Bonsly, Trumbeak, Fomantis, Morelull...)
+    "ALOLA_MT_LANAKILA": (163, [0, 1]),             # (batch 13: the Upper Reaches' fields - the area's own pool)
     # batch 8a (11-30, main): Malie City's Outer Cape grass (a town: its grass pool), Route 10, the garden, Hokulani
     "MALIE_CITY": (135, [0]),            # (Magnemite, Alolan Grimer, Trubbish, Minccino)
     "ALOLA_ROUTE_10": (136, [0]),        # (Spearow, Ledyba line, Skarmory, Pancham, Gumshoos)
@@ -194,7 +195,10 @@ def write(p):
 # A room of a walked map with its own wild Pokemon (dungeon.py: a room's "wild_tables", src/world/wild_tables.py's shape),
 # Jordan 11-30: Lush Jungle's side areas from their own field sets (106 / 107 / 109: sets 88 / 89 / 91; 108 - set 90 - has no
 # table of its own in the file: the jungle's). Written to dev/builders/town_maps/alola_room_wild.json for alola.py.
-ROOMS = {"LUSH_JUNGLE_NW": (88, [0]), "LUSH_JUNGLE_N": (89, [0, 1]), "LUSH_JUNGLE_E": (87, [0, 1]), "LUSH_JUNGLE_CAVE": (91, [0])}
+ROOMS = {"LUSH_JUNGLE_NW": (88, [0]), "LUSH_JUNGLE_N": (89, [0, 1]), "LUSH_JUNGLE_E": (87, [0, 1]), "LUSH_JUNGLE_CAVE": (91, [0]),
+         # (batch 13: Mount Lanakila's parts - its rooms - each from its own field set; the Crater has no table)
+         "LANAKILA_BASE": (162, [0]), "LANAKILA_REACHES": (163, [0, 1]), "LANAKILA_MIDDLE": (164, [0]),
+         "LANAKILA_ICY_RIGHT": (166, [0]), "LANAKILA_ICY_LEFT": (167, [0]), "LANAKILA_CAVE_206": (168, [0])}
 
 
 def room_tables():
