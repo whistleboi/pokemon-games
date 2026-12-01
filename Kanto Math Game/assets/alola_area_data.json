@@ -1,4 +1,12 @@
 {
+  "HAINA_DESERT_MOON_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
+  "HAINA_DESERT_MOON_NIGHT_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
+  "HAINA_DESERT_MOON_DAY_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
+  "HAINA_DESERT_SUN_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
+  "HAINA_DESERT_SUN_NIGHT_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
+  "HAINA_DESERT_SUN_DAY_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
+  "HAINA_DESERT_NIGHT_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
+  "HAINA_DESERT_DAY_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
   "ALOLA_MT_LANAKILA_MOON_PERCENTAGES": {"2004": 30, "362": 30, "359": 20, "215": 20},
   "ALOLA_MT_LANAKILA_MOON_NIGHT_PERCENTAGES": {"2004": 30, "362": 30, "359": 20, "215": 20},
   "ALOLA_MT_LANAKILA_MOON_DAY_PERCENTAGES": {"2004": 30, "362": 30, "359": 20, "215": 20},
@@ -488,7 +496,7 @@
   "SECLUDED_SHORE_PERCENTAGES": {"456": 26, "129": 15, "746": 15, "779": 15, "72": 11, "279": 11, "739": 7},
   "ULAULA_BEACH_PERCENTAGES": {"739": 100},
   "BLUSH_MOUNTAIN_PERCENTAGES": {"2013": 20, "749": 20, "324": 15, "702": 10, "737": 10, "777": 10, "239": 10, "776": 5},
-  "HAINA_DESERT_PERCENTAGES": {"351": 31, "552": 19, "551": 19, "2009": 17, "328": 7, "444": 7},
+  "HAINA_DESERT_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
   "ULAULA_MEADOW_PERCENTAGES": {"743": 20, "670": 20, "741": 20, "166": 10, "548": 10, "546": 10, "168": 10},
   "EXEGGUTOR_ISLAND_PERCENTAGES": {"351": 35, "102": 23, "279": 10, "2017": 8, "423": 8, "705": 8, "357": 6, "127": 4},
   "PONI_WILDS_PERCENTAGES": {"279": 12, "210": 9, "423": 8, "102": 8, "320": 6, "686": 5, "739": 4, "457": 4, "129": 4, "369": 4, "735": 3, "2002": 3, "73": 3, "131": 3, "676": 2, "767": 2, "321": 2, "722": 6, "725": 6, "728": 6},
@@ -1734,7 +1742,9 @@
     "HAINA_DESERT": {
       "area_type": "dungeon",
       "route_name": "Haina Desert",
+      "weather": "SAND",
       "region": "ALOLA",
+      "version_pools": {"SUN": {"HAINA_DESERT_DAY_PERCENTAGES": "HAINA_DESERT_SUN_DAY_PERCENTAGES", "HAINA_DESERT_NIGHT_PERCENTAGES": "HAINA_DESERT_SUN_NIGHT_PERCENTAGES", "HAINA_DESERT_PERCENTAGES": "HAINA_DESERT_SUN_PERCENTAGES"}, "MOON": {"HAINA_DESERT_DAY_PERCENTAGES": "HAINA_DESERT_MOON_DAY_PERCENTAGES", "HAINA_DESERT_NIGHT_PERCENTAGES": "HAINA_DESERT_MOON_NIGHT_PERCENTAGES", "HAINA_DESERT_PERCENTAGES": "HAINA_DESERT_MOON_PERCENTAGES"}},
       "battle_type": "field",
       "wild_pool_percentages": "HAINA_DESERT_PERCENTAGES",
       "min_rounds": 1,
@@ -3640,11 +3650,12 @@
         {"text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED"},
         {"text": "Akala Outskirts", "action": "EXIT", "target_area": "AKALA_OUTSKIRTS", "condition": "can_exit", "color": "RED"}
       ],
-      "area_boss": { "id": 786, "level": 60, "name": "Tapu Lele", "victory_flag": "RUINS_OF_LIFE_boss_defeated" },
+      "area_boss": { "id": 786, "level": 60, "name": "Tapu Lele", "victory_flag": "RUINS_OF_LIFE_boss_defeated", "moves": ["NATURES-MADNESS", "EXTRASENSORY", "FLATTER", "MOONBLAST"] },
       "next_area": "ALOLA_ROUTE_8"
     },
     "MEGALO_TOWER": {"area_type": "dungeon", "route_name": "Megalo Tower (Ultra Megalopolis)", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "description": "The city beyond the Ultra Wormhole has lost its light. Necrozma waits at the top of Megalo Tower.", "route_menu": [{"text": "FACE ULTRA NECROZMA", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Altar of the Sunne/Moone", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 7003, "name": "Ultra Necrozma", "victory_flag": "beat_ultra_necrozma", "lines": ["Necrozma has taken the light it stole and burns brighter than the sun.", "Ultra Necrozma blazes down from the top of Megalo Tower!"]}, "next_area": "ALTAR_SUNNE_MOONE"},
-    "LAKE_OF_THE_SUNNE_MOONE": {"area_type": "dungeon", "route_name": "Lake of the Sunne and Moone", "region": "ALOLA", "battle_type": "water", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "THE LAKESIDE COSMOG", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_lake_cosmog", "event": {"lines": ["A tiny Pokemon floats over the lake, like a wisp of cloud.", "It drifts over to you and won't leave your side. Cosmog joined you!"], "gift_pokemon": 789, "flag": "got_lake_cosmog"}}, {"text": "Ula'ula Meadow", "action": "EXIT", "target_area": "ULAULA_MEADOW", "condition": "can_exit", "color": "RED"}], "next_area": "ULAULA_MEADOW"},
+    "LAKE_OF_THE_SUNNE_MOONE": {"area_type": "dungeon", "route_name": "Lake of the Sunne", "region": "ALOLA", "battle_type": "water", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Ula'ula Meadow", "action": "EXIT", "target_area": "ULAULA_MEADOW", "condition": "can_exit", "color": "RED"}], "next_area": "ULAULA_MEADOW"},
+    "LAKE_OF_THE_MOONE": {"area_type": "dungeon", "route_name": "Lake of the Moone", "region": "ALOLA", "battle_type": "water", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Ula'ula Meadow", "action": "EXIT", "target_area": "ULAULA_MEADOW", "condition": "can_exit", "color": "RED"}], "next_area": "ULAULA_MEADOW"},
     "PIKACHU_VALLEY": {"area_type": "wild_route", "route_name": "Pikachu Valley", "region": "ALOLA", "battle_type": "grass", "wild_pool_percentages": "PIKACHU_VALLEY_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 4", "action": "EXIT", "target_area": "ALOLA_ROUTE_4", "condition": "can_exit", "color": "RED"}], "next_area": "ALOLA_ROUTE_4", "level": 15},
     "MELEMELE_SEA": {"area_type": "wild_route", "route_name": "Melemele Sea", "region": "ALOLA", "battle_type": "water", "wild_pool_percentages": "MELEMELE_SEA_PERCENTAGES", "min_rounds": 2, "trainer_pool": [
       {"name": "Swimmer Kelsie", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [456], "rewards": {"balls": 2}, "levels": [18]},
@@ -3662,9 +3673,9 @@
     ], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos_pool": "MELEMELE_SEA_SOS_PERCENTAGES", "can_fish": true},
     "FARTHEST_HOLLOW": {"area_type": "wild_route", "route_name": "Farthest Hollow", "region": "ALOLA", "battle_type": "grass", "wild_pool_percentages": "FARTHEST_HOLLOW_PERCENTAGES", "trainer_pool": [], "next_area": "TEN_CARAT_HILL"},
     "TEN_CARAT_HILL": {"area_type": "wild_route", "route_name": "Ten Carat Hill", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": "TEN_CARAT_HILL_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 1", "action": "EXIT", "target_area": "ALOLA_ROUTE_1", "condition": "can_exit", "color": "RED"}], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos_pool": "TEN_CARAT_HILL_SOS_PERCENTAGES"},
-    "RUINS_OF_HOPE": {"area_type": "dungeon", "route_name": "Ruins of Hope", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Fini", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Poni Breaker Coast", "action": "EXIT", "target_area": "PONI_BREAKER_COAST", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 788, "level": 60, "name": "Tapu Fini", "victory_flag": "RUINS_OF_HOPE_boss_defeated"}, "next_area": "PONI_BREAKER_COAST"},
-    "RUINS_OF_ABUNDANCE": {"area_type": "dungeon", "route_name": "Ruins of Abundance", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Bulu", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Haina Desert", "action": "EXIT", "target_area": "HAINA_DESERT", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 787, "level": 60, "name": "Tapu Bulu", "victory_flag": "RUINS_OF_ABUNDANCE_boss_defeated"}, "next_area": "HAINA_DESERT"},
-    "RUINS_OF_CONFLICT": {"area_type": "dungeon", "route_name": "Ruins of Conflict", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Koko", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Mahalo Trail (to Iki Town)", "action": "EXIT", "target_area": "IKI_TOWN", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 785, "level": 60, "name": "Tapu Koko", "victory_flag": "RUINS_OF_CONFLICT_boss_defeated"}, "next_area": "IKI_TOWN"}
+    "RUINS_OF_HOPE": {"area_type": "dungeon", "route_name": "Ruins of Hope", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Fini", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Poni Breaker Coast", "action": "EXIT", "target_area": "PONI_BREAKER_COAST", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 788, "level": 60, "name": "Tapu Fini", "victory_flag": "RUINS_OF_HOPE_boss_defeated", "moves": ["NATURES-MADNESS", "MUDDY-WATER", "AQUA-RING", "HYDRO-PUMP"]}, "next_area": "PONI_BREAKER_COAST"},
+    "RUINS_OF_ABUNDANCE": {"area_type": "dungeon", "route_name": "Ruins of Abundance", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Bulu", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Haina Desert", "action": "EXIT", "target_area": "HAINA_DESERT", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 787, "level": 60, "name": "Tapu Bulu", "victory_flag": "RUINS_OF_ABUNDANCE_boss_defeated", "moves": ["NATURES-MADNESS", "ZEN-HEADBUTT", "MEGAHORN", "SKULL-BASH"]}, "next_area": "HAINA_DESERT"},
+    "RUINS_OF_CONFLICT": {"area_type": "dungeon", "route_name": "Ruins of Conflict", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Koko", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Mahalo Trail (to Iki Town)", "action": "EXIT", "target_area": "MAHALO_BRIDGE", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 785, "level": 60, "name": "Tapu Koko", "victory_flag": "RUINS_OF_CONFLICT_boss_defeated", "moves": ["NATURES-MADNESS", "DISCHARGE", "AGILITY", "ELECTRO-BALL"]}, "next_area": "MAHALO_BRIDGE"}
   },
   "JOURNAL_MISSIONS": [
     {

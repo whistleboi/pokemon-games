@@ -2363102,7 +2363102,7 @@
    "ccccccccccccccccc....ccccccccccccccccccc",
    "ccccccccccccccccc....ccccccccccccccccccc",
    "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc.^cccccccccccccccccccc",
    "ccccccccccccccccc....ccccccccccccccccccc",
    "cccccccccccccccc.....ccccccccccccccccccc",
    "cccccccccccccc........cc..cccccccccccccc",
@@ -2363167,7 +2363167,8 @@
    "cccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
-   "v": "MAHALO_TRAIL"
+   "v": "MAHALO_TRAIL",
+   "^": "RUINS_OF_CONFLICT"
   },
   "buildings": {},
   "roofs": {
@@ -2363259,6 +2363260,25 @@
      "Lillie: Let's go back down to Iki Town, before more Spearow come."
     ],
     "then": "event:sm_sparkling_stone"
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      19,
+      17
+     ]
+    ],
+    "until": {
+     "condition": [
+      "beat_alola_champion"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(The trail on to the Ruins of Conflict is still being mended after the Plank Bridge broke.)"
+    ]
    }
   ]
  },
@@ -2374026,7 +2374046,7 @@
    "cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc..ccccccccccccccccccccc",
+   "ccccccccccccccccc.Dccccccccccccccccccccc",
    "ccccccccccccccccc....ccccccccccccccccccc",
    "ccccccccccccccc...N..ccccccccccccccccccc",
    "ccccccccccccccc......ccccccccccccccccccc",
@@ -2374193,7 +2374213,216 @@
     }
    ]
   ],
-  "edge_to": {}
+  "edge_to": {},
+  "rooms": {
+   "hall": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc.^.ccccccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc.v.ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,10",
+     "^": "ROOM:shrine"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_RUINS_OF_LIFE_95.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Ruins Hall",
+    "barred": [
+     {
+      "tiles": [
+       [
+        13,
+        1
+       ]
+      ],
+      "until": {
+       "condition": [
+        "beat_alola_champion"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(A presence beyond the doorway holds you back. Tapu Lele only receives the Champion of Alola.)"
+      ]
+     }
+    ]
+   },
+   "shrine": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc....c.ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc..N...ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc.^.ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_RUINS_OF_LIFE_96.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(An old stone altar. The air around it hums.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "not:RUINS_OF_LIFE_boss_defeated"
+       ]
+      },
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "RUINS_OF_LIFE_boss_defeated",
+        "not:al_tapunium"
+       ],
+       "event": {
+        "lines": [
+         "Something glints on the altar where Tapu Lele stood...",
+         "{player_name} found the Tapunium Z!"
+        ],
+        "gift_item": {
+         "TAPUNIUM_Z": 1
+        },
+        "flag": "al_tapunium"
+       }
+      },
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The altar is quiet. Tapu Lele has returned to the skies.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "RUINS_OF_LIFE_boss_defeated",
+        "al_tapunium"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Shrine",
+    "parts": true,
+    "boss_spot": [
+     11,
+     20
+    ]
+   }
+  },
+  "inside": {
+   "18,10": "hall"
+  }
  },
  "HANO_GRAND_RESORT": {
   "art": [
@@ -2385112,7 +2385341,7 @@
    "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.f..cccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccc.....cccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccg...hcccc",
    "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccc..............cccc",
    "cccccccccccccccccccccccccccccc....ccccccccccccccccccccccc...................cccc",
    "cccccccccccccccccccccccccccccc....cccccccccccccccccccccc...................ccccc",
@@ -2385185,7 +2385414,9 @@
   ],
   "exits": {
    "e": "ALOLA_ROUTE_16",
-   "f": "ALOLA_ROUTE_17"
+   "f": "ALOLA_ROUTE_17",
+   "g": "LAKE_OF_THE_SUNNE_MOONE",
+   "h": "LAKE_OF_THE_MOONE"
   },
   "roofs": {
    "_picture": {
@@ -2385306,7 +2385537,45 @@
     "d": "u",
     "s": 3
    }
-  }
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      71,
+      10
+     ]
+    ],
+    "until": {
+     "condition": [
+      "beat_alola_champion",
+      "world:alola_story:version_sun"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A tunnel leads east. Something tells you to come back once you're Champion.)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      75,
+      10
+     ]
+    ],
+    "until": {
+     "condition": [
+      "beat_alola_champion",
+      "not:world:alola_story:version_sun"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A tunnel leads east. Something tells you to come back once you're Champion.)"
+    ]
+   }
+  ]
  },
  "ALOLA_ROUTE_17": {
   "art": [
@@ -2390368,5 +2390637,2362 @@
     ]
    }
   ]
+ },
+ "RUINS_OF_CONFLICT": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.cccccccccccccccccccccccccc",
+   "cccccccccccc.Dcccccccccccccccccccccccccc",
+   "ccccccccccc.....cccccccccccccccccccccccc",
+   "ccccccccc........ccccccccccccccccccccccc",
+   "ccccccccc........ccccccccccccccccccccccc",
+   "ccccccccc........ccccccccccccccccccccccc",
+   "cccccccc.........ccccccccccccccccccccccc",
+   "ccccccccc........ccccccccccccccccccccccc",
+   "cccccccccc.......ccccccccccccccccccccccc",
+   "ccccccccccc.....cccccccccccccccccccccccc",
+   "ccccccccccc.....cccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc.....cccccccccccccccccccccccc",
+   "ccccccccccc.....cccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccc...ccccccccccccccccccccccccc",
+   "cccccccccccc...ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccc...ccccccccccccccccccccccccc",
+   "cccccccccccc...ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccc...ccccccccccccccccccccccccc",
+   "ccccccccccc.....cccccccccccccccccccccccc",
+   "cccccccccccc.e.ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "ccccccccccc....ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "MAHALO_BRIDGE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_CONFLICT_FRONT.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "buildings": {},
+  "rooms": {
+   "hall": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc.^.ccccccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc.v.ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:13,5",
+     "^": "ROOM:shrine"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CONFLICT_HALL.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Ruins Hall",
+    "barred": [
+     {
+      "tiles": [
+       [
+        13,
+        1
+       ]
+      ],
+      "until": {
+       "condition": [
+        "beat_alola_champion"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(A presence beyond the doorway holds you back. Tapu Koko only receives the Champion of Alola.)"
+      ]
+     }
+    ]
+   },
+   "shrine": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc....c.ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc..N...ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc.^.ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CONFLICT_SHRINE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(An old stone altar. The air around it hums.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "not:RUINS_OF_CONFLICT_boss_defeated"
+       ]
+      },
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "RUINS_OF_CONFLICT_boss_defeated",
+        "not:al_tapunium"
+       ],
+       "event": {
+        "lines": [
+         "Something glints on the altar where Tapu Koko stood...",
+         "{player_name} found the Tapunium Z!"
+        ],
+        "gift_item": {
+         "TAPUNIUM_Z": 1
+        },
+        "flag": "al_tapunium"
+       }
+      },
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The altar is quiet. Tapu Koko has returned to the skies.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "RUINS_OF_CONFLICT_boss_defeated",
+        "al_tapunium"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Shrine",
+    "parts": true,
+    "boss_spot": [
+     11,
+     20
+    ]
+   }
+  },
+  "inside": {
+   "13,5": "hall"
+  }
+ },
+ "RUINS_OF_ABUNDANCE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.Dccccccccccccccccccccc",
+   "ccccccccccccc.c......ccccccccccccccccccc",
+   "cccccccccccc.........ccccccccccccccccccc",
+   "cccccccccccc............cccccccccccccccc",
+   "cccccccccccc.............ccccccccccccccc",
+   "cccccccccccc.............ccccccccccccccc",
+   "ccccccccccccc...........cccccccccccccccc",
+   "cccccccccccccc..........cccccccccccccccc",
+   "cccccccccccccc..........cccccccccccccccc",
+   "cccccccccccccc.......ccccccccccccccccccc",
+   "ccccccccccccccc.......cccccccccccccccccc",
+   "ccccccccccccccc.........cccccccccccccccc",
+   "ccccccccccccccc.........cccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccc.c.e.cccccccccccccccccccc",
+   "cccccccccccccccc.....ccccccccccccccccccc",
+   "ccccccccccccccc.....cccccccccccccccccccc",
+   "ccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccc....cccccccccccccccccccc",
+   "cccccccccccccccc.....ccccccccccccccccccc",
+   "cccccccccccccccc....cccccccccccccccccccc",
+   "cccccccccccccccc....cccccccccccccccccccc",
+   "cccccccccccccccc....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "HAINA_DESERT"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ABUNDANCE_FRONT.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "buildings": {},
+  "rooms": {
+   "hall": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc..ccccccccccccccccccccccccc",
+     "ccccccccccccc^.ccccccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc..ccc...cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccc........cccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc.v.ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccc...ccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,11",
+     "^": "ROOM:shrine"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ABUNDANCE_HALL.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Ruins Hall",
+    "barred": [
+     {
+      "tiles": [
+       [
+        13,
+        1
+       ]
+      ],
+      "until": {
+       "condition": [
+        "beat_alola_champion"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(A presence beyond the doorway holds you back. Tapu Bulu only receives the Champion of Alola.)"
+      ]
+     }
+    ]
+   },
+   "shrine": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc..ccccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc....c.ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc..N...ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "ccccccccc......ccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc.^.ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccc...ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ABUNDANCE_SHRINE.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(An old stone altar. The air around it hums.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "not:RUINS_OF_ABUNDANCE_boss_defeated"
+       ]
+      },
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "RUINS_OF_ABUNDANCE_boss_defeated",
+        "not:al_tapunium"
+       ],
+       "event": {
+        "lines": [
+         "Something glints on the altar where Tapu Bulu stood...",
+         "{player_name} found the Tapunium Z!"
+        ],
+        "gift_item": {
+         "TAPUNIUM_Z": 1
+        },
+        "flag": "al_tapunium"
+       }
+      },
+      {
+       "text": "Altar",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The altar is quiet. Tapu Bulu has returned to the skies.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "RUINS_OF_ABUNDANCE_boss_defeated",
+        "al_tapunium"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Shrine",
+    "parts": true,
+    "boss_spot": [
+     11,
+     20
+    ]
+   }
+  },
+  "inside": {
+   "18,11": "hall"
+  }
+ },
+ "HAINA_DESERT": {
+  "art": [
+   "ccccccccccc.................cccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "ccccccccccc........1........cccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "cccccccccccc.................ccccccccccc",
+   "cccccccccccc.................ccccccccccc",
+   "ccccccccccccc................ccccccccccc",
+   "cccccccccccccc................cccccccccc",
+   "ccccccccccccccc.........................",
+   "cccccccccccccccc........................",
+   "ccccccc.ccccccccc.......................",
+   "........ccccccccc.......................",
+   "........ccccccccc.cc....................",
+   "..........ccccccccccc..cccc........1....",
+   "...........cccccccccc.cccccc............",
+   "...............ccccc.ccccccc............",
+   ".............N.cccc..cccccc.............",
+   "....1.........cccc......................",
+   "..............cccc......................",
+   "..............ccc.............cccccccccc",
+   ".............ccc............cccccccccccc",
+   "........c..ccccc...........ccccccccccccc",
+   "........ccccccc............ccccccccccccc",
+   ".......cccccccc..........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccc.........ccccccccccccccccc",
+   "cccccccccccccc..........cccccccccccccccc",
+   "cccccccccccccc.........ccccccccccccccccc",
+   "cccccccccccccc........cccccccccccccccccc",
+   "cccccccccccccc.......ccccccccccccccccccc",
+   "cccccccccccccc...e...ccccccccccccccccccc",
+   "cccccccccccccc.......ccccccccccccccccccc",
+   "cccccccccccccc.......ccccccccccccccccccc",
+   "cccccccccccccc.......ccccccccccccccccccc",
+   "cccccccccccccc.......ccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALOLA_ROUTE_13"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_HAINA_177.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_haina177_2781",
+    "event": {
+     "lines": [
+      "You found Max Potion!"
+     ],
+     "gift_item": {
+      "MAX_POTION": 1
+     },
+     "flag": "al_item_haina177_2781"
+    }
+   }
+  ],
+  "edge_to": {},
+  "buildings": {},
+  "rooms": {
+   "178": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc...............ccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "cccccccccccc.......1.......ccccccccccccc",
+     "cccccccccccc................cccccccccccc",
+     "cccccccccccc................cccccccccccc",
+     "ccccccccccc..................ccccccccccc",
+     "ccccccccc.....c...............cccccccccc",
+     "cccccccccc......................cccccccc",
+     "cccccccccc..............................",
+     "cccccccc................................",
+     "ccccccccc...............................",
+     "ccccccccc...............................",
+     "cccccccc...........ccccc................",
+     "cccccccc.........cccccccc...............",
+     "................ccccccccc...............",
+     "...............cccccccccc..........1....",
+     "...............ccccccccc................",
+     "...............ccccccccc................",
+     "...............cccccccc.................",
+     "...............cccccc...................",
+     "................ccccc...................",
+     "....1...................................",
+     ".......................c..c......ccccccc",
+     "..................c...ccccccc....ccccccc",
+     "........c........ccccc.ccccccccccccccccc",
+     "..................cccc..cccccccccccccccc",
+     "....................cc...ccccccccccccccc",
+     "...........................ccccccccccccc",
+     ".............................ccccccccccc",
+     "cccccccccc...................ccccccccccc",
+     "ccccccccccc............c.....ccccccccccc",
+     "ccccccccccc..................ccccccccccc",
+     "cccccccccccc.................ccccccccccc",
+     "cccccccccccc........1........ccccccccccc",
+     "cccccccccccc.................ccccccccccc",
+     "cccccccccccc.................ccccccccccc",
+     "cccccccccccc.................ccccccccccc",
+     "cccccccccccc.................ccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAINA_178.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Haina Desert",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        552,
+        0,
+        2800,
+        32,
+        35
+       ],
+       [
+        2009,
+        0,
+        960,
+        32,
+        35
+       ],
+       [
+        328,
+        0,
+        240,
+        32,
+        35
+       ]
+      ]
+     }
+    },
+    "links": {
+     "20,35": [
+      0,
+      19,
+      6
+     ],
+     "35,17": [
+      "180",
+      10,
+      21
+     ],
+     "19,4": [
+      "179",
+      20,
+      30
+     ],
+     "4,23": [
+      "178",
+      33,
+      17
+     ]
+    }
+   },
+   "179": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc.....1.....cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "cccccccccccccccc...........ccccccccccccc",
+     "cccccccccccccccc...........ccccccccccccc",
+     "cccccccccccccccc...........ccccccccccccc",
+     "cccccccccccccccc...........ccccccccccccc",
+     "cccccccccccccccc....N..cc.cccccccccccccc",
+     "cccccccccccccccc......cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.ccccccccccccccccccccc",
+     "cccccccccccccccc.c.cc....ccccccccccccccc",
+     "ccccccccccccccc..........ccccccccccccccc",
+     "ccccccccccccccc..........ccccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "cccccccccccccc...........ccccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc......1......ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc",
+     "cccccccccccccc.............ccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAINA_179.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_haina179_2783",
+      "event": {
+       "lines": [
+        "You found TM85!"
+       ],
+       "gift_item": {
+        "TM85": 1
+       },
+       "flag": "al_item_haina179_2783"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Haina Desert",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        552,
+        0,
+        2800,
+        32,
+        35
+       ],
+       [
+        2009,
+        0,
+        960,
+        32,
+        35
+       ],
+       [
+        328,
+        0,
+        240,
+        32,
+        35
+       ]
+      ]
+     }
+    },
+    "links": {
+     "20,31": [
+      "178",
+      19,
+      6
+     ],
+     "20,8": [
+      "182",
+      20,
+      33
+     ]
+    }
+   },
+   "180": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc.......1......cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "cccccccccccccc..............cccccccccccc",
+     "ccccccccccccc...............cccccccccccc",
+     "ccccccccccc.................cccccccccccc",
+     "............................cccccccccccc",
+     ".............................ccccccccccc",
+     ".............................ccccccccccc",
+     "...................cc........ccccccccccc",
+     "...................ccc.......ccccccccccc",
+     "...................cc.......cccccccccccc",
+     "........1....................ccccccccccc",
+     "...........................ccccccccccccc",
+     "...........................ccccccccccccc",
+     "...........................ccccccccccccc",
+     "............................cccccccccccc",
+     "............................cccccccccccc",
+     "cccccccccccccc.....c.......ccccccccccccc",
+     "ccccccccccccccccc.cc.....ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAINA_180.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Haina Desert",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        552,
+        0,
+        2800,
+        32,
+        35
+       ],
+       [
+        2009,
+        0,
+        960,
+        32,
+        35
+       ],
+       [
+        328,
+        0,
+        240,
+        32,
+        35
+       ]
+      ]
+     }
+    },
+    "links": {
+     "8,21": [
+      "178",
+      33,
+      17
+     ],
+     "21,8": [
+      "181",
+      20,
+      34
+     ]
+    }
+   },
+   "181": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc......1.......ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "ccccccccccc....c............cccccccccccc",
+     "ccccccccccc...................cccccccccc",
+     "ccccccccccc.....................cccccccc",
+     "ccccccccccc.............................",
+     "ccccccccc.........ccccc.................",
+     "..............cccccccccc................",
+     "..............ccccccccccc......c........",
+     "..............cccccccccccc..............",
+     ".............ccccccccccccc..............",
+     ".............cccccccccccccc.............",
+     ".............cccccccccccccc........1....",
+     ".............cccccccccccccc.............",
+     "....1.......cccccccccccccccccc..........",
+     ".............ccccccccccccccccc..........",
+     ".............cccccccccccccccccc.........",
+     "..............ccccccccccccccccc.........",
+     "..............cccccccccccccccccc........",
+     "........c......ccccccccccccccccc........",
+     "...............cccccccccccccccccc.......",
+     "...............ccccccccccccccccccccccccc",
+     "................cccccccccc...ccccccccccc",
+     "ccccccccc.......cccccccc....cccccccccccc",
+     "ccccccccccc..................ccccccccccc",
+     "cccccccccccc............c..ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc.......1......ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAINA_181.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Haina Desert",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        552,
+        0,
+        2240,
+        32,
+        35
+       ],
+       [
+        2009,
+        0,
+        800,
+        32,
+        35
+       ],
+       [
+        328,
+        0,
+        160,
+        32,
+        35
+       ]
+      ]
+     }
+    },
+    "links": {
+     "20,35": [
+      "180",
+      21,
+      10
+     ],
+     "35,18": [
+      "184",
+      9,
+      19
+     ],
+     "19,4": [
+      "179",
+      20,
+      30
+     ],
+     "4,20": [
+      "181",
+      33,
+      19
+     ]
+    }
+   },
+   "182": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "cccccccccccccc.....f......cccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "ccccccccccc....c............cccccccccccc",
+     "ccccccccccc...................cccccccccc",
+     "ccccccccccc.....................cccccccc",
+     "ccccccccccc.............................",
+     "ccccccccc.........ccccc.................",
+     "..............cccccccccc................",
+     "..............ccccccccccc......c........",
+     "..............cccccccccccc..............",
+     ".............ccccccccccccc..............",
+     ".............cccccccccccccc.............",
+     ".............cccccccccccccc........1....",
+     ".............cccccccccccccc.............",
+     "....1.......cccccccccccccccccc..........",
+     ".............ccccccccccccccccc..........",
+     ".............cccccccccccccccccc.........",
+     "..............ccccccccccccccccc.........",
+     "..............cccccccccccccccccc........",
+     "........c......ccccccccccccccccc........",
+     "...............cccccccccccccccccc.......",
+     "...............ccccccccccccccccccccccccc",
+     "................cccccccccc...ccccccccccc",
+     "ccccccccc.......cccccccc....cccccccccccc",
+     "ccccccccccc..................ccccccccccc",
+     "cccccccccccc............c..ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc.......1......ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc",
+     "ccccccccccccc..............ccccccccccccc"
+    ],
+    "exits": {
+     "f": "RUINS_OF_ABUNDANCE"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAINA_182.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Haina Desert",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        552,
+        0,
+        2240,
+        32,
+        35
+       ],
+       [
+        2009,
+        0,
+        800,
+        32,
+        35
+       ],
+       [
+        328,
+        0,
+        160,
+        32,
+        35
+       ]
+      ]
+     }
+    },
+    "links": {
+     "20,35": [
+      "179",
+      20,
+      10
+     ],
+     "35,18": [
+      "184",
+      9,
+      19
+     ],
+     "4,20": [
+      "183",
+      30,
+      20
+     ]
+    }
+   },
+   "183": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc...........",
+     "cccccccccccccccccccccccccccc............",
+     "ccccccccccccccccccccccccccc.............",
+     "ccccccccccccccccccccccccc...............",
+     "cccccccccccccccccccc.cc.................",
+     "cccccccccccccccccccc....................",
+     "cccccccccccccccccccc....................",
+     "cccccccccccccccccccccc..........1.......",
+     "cccccccccccccccccccccccc................",
+     "cccccccccccccccccccccccc................",
+     "cccccccccccccccccccccccc................",
+     "cccccccccccccccccccccccc................",
+     "cccccccccccccccccccccccccc..............",
+     "cccccccccccccccccccccccccccc............",
+     "ccccccccccccccccccccccccccccc...........",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAINA_183.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Haina Desert",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        552,
+        0,
+        2240,
+        32,
+        35
+       ],
+       [
+        2009,
+        0,
+        800,
+        32,
+        35
+       ],
+       [
+        328,
+        0,
+        160,
+        32,
+        35
+       ]
+      ]
+     }
+    },
+    "links": {
+     "32,20": [
+      "181",
+      6,
+      21
+     ]
+    }
+   },
+   "184": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     ".............ccccccccccccccccccccccccccc",
+     "..............cccccccccccccccccccccccccc",
+     "..............cccccccc.....ccccccccccccc",
+     "...............ccccc.......ccccccccccccc",
+     ".................cccc.......cccccccccccc",
+     ".................cccc...c....ccccccccccc",
+     ".......1...........ccc......cccccccccccc",
+     "...................cccc....ccccccccccccc",
+     "..................cccc....cccccccccccccc",
+     "..........................cccccccccccccc",
+     ".........................ccccccccccccccc",
+     "......................cccccccccccccccccc",
+     "............cccc..cc.ccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAINA_184.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Haina Desert",
+    "parts": true,
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        552,
+        0,
+        2240,
+        32,
+        35
+       ],
+       [
+        2009,
+        0,
+        800,
+        32,
+        35
+       ],
+       [
+        328,
+        0,
+        160,
+        32,
+        35
+       ]
+      ]
+     }
+    },
+    "links": {
+     "7,19": [
+      "182",
+      33,
+      19
+     ]
+    }
+   }
+  },
+  "inside": {},
+  "parts": true,
+  "links": {
+   "35,17": [
+    0,
+    6,
+    21
+   ],
+   "19,4": [
+    "178",
+    20,
+    33
+   ],
+   "4,21": [
+    0,
+    33,
+    17
+   ]
+  }
+ },
+ "LAKE_OF_THE_SUNNE_MOONE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc..D.cccccccccccccccccc",
+   "cccccccccccccc..cc....cc..cccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccc.....cc....cccccc.ccccccccccc",
+   "cccccccccc......cc....cccccc.ccccccccccc",
+   "cccccccccc...................ccccccccccc",
+   "cccccccccc...................ccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccccc..........cccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "ccccccccccccccccccc..ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc..e.cccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ULAULA_MEADOW"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_LAKE_SUNNE_1.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "buildings": {},
+  "rooms": {
+   "lake2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc..^.cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccc..cccccc....ccccc...cccccccccc",
+     "cccccccccc..cccc........ccc...cccccccccc",
+     "cccccccccc...cc...............cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "ccccccccccc.................cccccccccccc",
+     "ccccccccccc.................cccccccccccc",
+     "cccccccccccc..................cccccccccc",
+     "ccccccccccc............cc.....cccccccccc",
+     "cccccccccc............cc......cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc..v.cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:20,28",
+     "^": "ROOM:lake3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LAKE_SUNNE_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Tunnel"
+   },
+   "lake3": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc...<..ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccss....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc.....sccccccccccccccccc",
+     "ccccccccccccccccc.....sccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc...^..ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:lake2",
+     "<": "ROOM:lake4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LAKE_SUNNE_3.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Lakeside"
+   },
+   "lake4": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc..............ccccccccccccc",
+     "cccccccccccc................cccccccccccc",
+     "ccccccccccc..................ccccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "ccccccccc......................ccccccccc",
+     "ccccccccc........cccccc........ccccccccc",
+     "cccccccc.......ccc....ccc.......cccccccc",
+     "cccccccc.......c........c.......cccccccc",
+     "cccccccc.......c........c.......cccccccc",
+     "cccccccc.......c........c.......cccccccc",
+     "cccccccc.......c........c.......cccccccc",
+     "cccccccc.......c....N...c.......cccccccc",
+     "cccccccc.......ccc....ccc.......cccccccc",
+     "ccccccccc........cc..cc........ccccccccc",
+     "ccccccccc.........c..c.........ccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "ccccccccccc..................ccccccccccc",
+     "cccccccccccc......c..c......cccccccccccc",
+     "ccccccccccccc.....c..c.....ccccccccccccc",
+     "ccccccccccccccc...c..c...ccccccccccccccc",
+     "ccccccccccccccccccc..ccccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccc........cccccccccccccccc",
+     "ccccccccccccccc...c..c..cccccccccccccccc",
+     "ccccccccccccccc...c..c..cccccccccccccccc",
+     "ccccccccccccccc...c..c..cccccccccccccccc",
+     "ccccccccccccccc...c..c.ccccccccccccccccc",
+     "cccccccccccccccc..c..c.ccccccccccccccccc",
+     "ccccccccccccccccccc..ccccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc......cccccccccccccccc",
+     "cccccccccc....cc........cccccccccccccccc",
+     "cccccccccc..............cccccccccccccccc",
+     "cccccccccccc.............ccccccccccccccc",
+     "cccccccccccccc...........ccccccccccccccc",
+     "ccccccccccccccc........ccccccccccccccccc",
+     "cccccccccccccc.........ccccccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "ccccccccccccc.............cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "ccccccccccccc.............cccccccccccccc",
+     "cccccccccccc.............ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "cccccccccc.................ccccccccccccc",
+     "cccccccccc.................ccccccccccccc",
+     "cccccccccc.................ccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "cccccccccccccccccc..^.cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:lake3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LAKE_SUNNE_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "The lake",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(Still water, and an altar beyond it. Nothing stirs - not yet.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "not:beat_alola_champion"
+       ]
+      },
+      {
+       "text": "The lake",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "beat_alola_champion",
+        "not:got_lake_cosmog"
+       ],
+       "event": {
+        "lines": [
+         "Your Solgaleo's cry echoes over the lake - and from the far shore, Lunala answers!",
+         "Solgaleo and Lunala meet above the altar. Light gathers between them...",
+         "A tiny Pokemon floats down, like a wisp of cloud. Cosmog joined you!",
+         "Something else shines on the altar. {player_name} found the Lunalium Z!"
+        ],
+        "gift_pokemon": 789,
+        "gift_item": {
+         "LUNALIUM_Z": 1
+        },
+        "flag": "got_lake_cosmog"
+       }
+      },
+      {
+       "text": "The lake",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The lake is still. The altar's light has faded.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "got_lake_cosmog"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "The Lake's Altar",
+    "parts": true
+   }
+  },
+  "inside": {
+   "20,28": "lake2"
+  }
+ },
+ "LAKE_OF_THE_MOONE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc..D.cccccccccccccccccc",
+   "cccccccccccccc..cc....cc..cccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccc.....cc....cccccc.ccccccccccc",
+   "cccccccccc......cc....cccccc.ccccccccccc",
+   "cccccccccc...................ccccccccccc",
+   "cccccccccc...................ccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccccc..........cccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "ccccccccccccccccccc..ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc..e.cccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ULAULA_MEADOW"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_LAKE_MOONE_1.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "buildings": {},
+  "rooms": {
+   "lake2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc..^.cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "ccccccccccccccccccc...cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccc..cccccc....ccccc...cccccccccc",
+     "cccccccccc..cccc........ccc...cccccccccc",
+     "cccccccccc...cc...............cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "ccccccccccc.................cccccccccccc",
+     "ccccccccccc.................cccccccccccc",
+     "cccccccccccc..................cccccccccc",
+     "ccccccccccc............cc.....cccccccccc",
+     "cccccccccc............cc......cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc..v.cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:20,28",
+     "^": "ROOM:lake3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LAKE_MOONE_2.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Tunnel"
+   },
+   "lake3": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc...<..ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccss....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc.....sccccccccccccccccc",
+     "ccccccccccccccccc.....sccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc...^..ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:lake2",
+     "<": "ROOM:lake4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LAKE_MOONE_3.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Lakeside"
+   },
+   "lake4": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc..............ccccccccccccc",
+     "cccccccccccc................cccccccccccc",
+     "ccccccccccc..................ccccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "ccccccccc......................ccccccccc",
+     "ccccccccc........cccccc........ccccccccc",
+     "cccccccc.......ccc....ccc.......cccccccc",
+     "cccccccc.......c........c.......cccccccc",
+     "cccccccc.......c........c.......cccccccc",
+     "cccccccc.......c........c.......cccccccc",
+     "cccccccc.......c........c.......cccccccc",
+     "cccccccc.......c....N...c.......cccccccc",
+     "cccccccc.......ccc....ccc.......cccccccc",
+     "ccccccccc........cc..cc........ccccccccc",
+     "ccccccccc.........c..c.........ccccccccc",
+     "cccccccccc....................cccccccccc",
+     "cccccccccc....................cccccccccc",
+     "ccccccccccc..................ccccccccccc",
+     "cccccccccccc......c..c......cccccccccccc",
+     "ccccccccccccc.....c..c.....ccccccccccccc",
+     "ccccccccccccccc...c..c...ccccccccccccccc",
+     "ccccccccccccccccccc..ccccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccc........cccccccccccccccc",
+     "ccccccccccccccc...c..c..cccccccccccccccc",
+     "ccccccccccccccc...c..c..cccccccccccccccc",
+     "ccccccccccccccc...c..c..cccccccccccccccc",
+     "ccccccccccccccc...c..c.ccccccccccccccccc",
+     "cccccccccccccccc..c..c.ccccccccccccccccc",
+     "ccccccccccccccccccc..ccccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccc......ccccccccccccccccc",
+     "cccccccccccccccccc......cccccccccccccccc",
+     "cccccccccc....cc........cccccccccccccccc",
+     "cccccccccc..............cccccccccccccccc",
+     "cccccccccccc.............ccccccccccccccc",
+     "cccccccccccccc...........ccccccccccccccc",
+     "ccccccccccccccc........ccccccccccccccccc",
+     "cccccccccccccc.........ccccccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "ccccccccccccc.............cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "cccccccccccccc............cccccccccccccc",
+     "ccccccccccccc.............cccccccccccccc",
+     "cccccccccccc.............ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "cccccccccccc...............ccccccccccccc",
+     "cccccccccc.................ccccccccccccc",
+     "cccccccccc.................ccccccccccccc",
+     "cccccccccc.................ccccccccccccc",
+     "ccccccccccccccc...........cccccccccccccc",
+     "cccccccccccccccccc..^.cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccc....cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:lake3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_LAKE_MOONE_4.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "The lake",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(Still water, and an altar beyond it. Nothing stirs - not yet.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "not:beat_alola_champion"
+       ]
+      },
+      {
+       "text": "The lake",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "beat_alola_champion",
+        "not:got_lake_cosmog"
+       ],
+       "event": {
+        "lines": [
+         "Your Lunala's cry echoes over the lake - and from the far shore, Solgaleo answers!",
+         "Solgaleo and Lunala meet above the altar. Light gathers between them...",
+         "A tiny Pokemon floats down, like a wisp of cloud. Cosmog joined you!",
+         "Something else shines on the altar. {player_name} found the Solganium Z!"
+        ],
+        "gift_pokemon": 789,
+        "gift_item": {
+         "SOLGANIUM_Z": 1
+        },
+        "flag": "got_lake_cosmog"
+       }
+      },
+      {
+       "text": "The lake",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The lake is still. The altar's light has faded.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "got_lake_cosmog"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "The Lake's Altar",
+    "parts": true
+   }
+  },
+  "inside": {
+   "20,28": "lake2"
+  }
  }
 }

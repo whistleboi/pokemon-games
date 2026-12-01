@@ -323,4 +323,5 @@ alola_b8               alola    story
 alola_b9               alola    story
 alola_b10              alola    story
 alola_b13              alola    story
+alola_b14              alola    story
 alola_totem            alola    battle

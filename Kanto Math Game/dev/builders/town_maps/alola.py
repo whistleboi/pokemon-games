@@ -3382,6 +3382,138 @@ _people(ALOLA_POKEMON_LEAGUE, "ALOLA_LEAGUE_HALL", {1: [
     _say("Professor Kukui", "Kukui: Champion! Woo!", _look=_KUKUI, condition=[ALOLA_CHAMP])]})
 MAPS["ALOLA_POKEMON_LEAGUE"] = ALOLA_POKEMON_LEAGUE
 
+# ================================================================================ batch 14a (alola-ahead, 12-01)
+# Post-game 1, part a (USUM part 29, part 32's lakes): the four guardians at their ruins once you're Champion - each
+# ruin from Ultra Moon's own zones: the front, the hall (Life's and Abundance's blocks, Machamp Shove in the game, stand
+# aside here), the shrine with its altar; the Tapu waits on the altar's step (the area's boss, Lv. 60, to catch), and the
+# first one fought leaves the Tapunium Z on its altar. The Ruins of Conflict past Mahalo Trail's Plank Bridge (fixed for
+# the post-game), Life's hall + shrine behind batch 4's front, Abundance across Haina Desert - the sandstorm maze of eight
+# rooms (zones 177-184, two field sets) joined by the file's own warps, landing where the game lands you (the wrong ways
+# loop you back, as in the game). The Ruins of Hope's Tapu Fini goes with main's batch 11 (its maps). The Lakes off Ula'ula
+# Meadow's east path: Ultra Sun's Lake of the Sunne for the Sun side, Ultra Moon's Lake of the Moone for the Moon side
+# (two places, one layout); at the far end Solgaleo and Lunala meet - a Cosmog and the other side's Z-Crystal.
+_TAPUNIUM = "al_tapunium"
+
+
+def _ruin(front_key, hall_key, shrine_key, front_zone, exits, tapu, boss_flag, front_people=None):
+    """A ruin: the front (walked), its hall and shrine as rooms; the hall's way on to the shrine opens for the Champion;
+    the Tapu on the altar's step (boss_spot), the altar itself an "N" (the Tapunium Z the first time)."""
+    hall = _room(hall_key, {}, front_zone, {302: "shrine"}, title="Ruins Hall")
+    shrine = _room(shrine_key, {}, None, {301: "hall"}, title="Shrine", parts=True)
+    _hl = next(d for d in GEO[hall_key]["doors"] if d["id"] == 302)
+    _bar(hall, [(_hl["x"], _hl["y"])], [ALOLA_CHAMP], ["(A presence beyond the doorway holds you back. %s only receives "
+                                                         "the Champion of Alola.)" % tapu])
+    _al = next((p for p in GEO[shrine_key]["people"] if p["n"] == 1), None)
+    ax, ay = (_al["x"], _al["y"]) if _al else (11, 19)
+    shrine["boss_spot"] = list(_open_near(shrine_key, ax, ay + 1))
+    _add_person(shrine, ax, ay, [
+        _say("Altar", "(An old stone altar. The air around it hums.)", _look="unseen",
+             condition=["not:" + boss_flag]),
+        {"text": "Altar", "action": "EVENT", "_look": "unseen", "condition": [boss_flag, "not:" + _TAPUNIUM],
+         "event": {"lines": ["Something glints on the altar where %s stood..." % tapu, "{player_name} found the Tapunium Z!"],
+                   "gift_item": {"TAPUNIUM_Z": 1}, "flag": _TAPUNIUM}},
+        _say("Altar", "(The altar is quiet. %s has returned to the skies.)" % tapu, _look="unseen",
+             condition=[boss_flag, _TAPUNIUM])])
+    m = route(front_key, front_people or {}, exits=exits, rooms={"hall": hall, "shrine": shrine})
+    _dx, _dy = _route_door(m, front_key, 302, "hall")
+    _rooms_out(m, {"hall": (_dx, _dy)})
+    return m
+
+
+RUINS_OF_CONFLICT = _ruin("CONFLICT_FRONT", "CONFLICT_HALL", "CONFLICT_SHRINE", 22, {301: ("e", "MAHALO_BRIDGE")},
+                          "Tapu Koko", "RUINS_OF_CONFLICT_boss_defeated")
+RUINS_OF_ABUNDANCE = _ruin("ABUNDANCE_FRONT", "ABUNDANCE_HALL", "ABUNDANCE_SHRINE", 189, {301: ("e", "HAINA_DESERT")},
+                           "Tapu Bulu", "RUINS_OF_ABUNDANCE_boss_defeated")
+for _rm in (RUINS_OF_CONFLICT, RUINS_OF_ABUNDANCE):
+    _items(_rm, "CONFLICT_FRONT" if _rm is RUINS_OF_CONFLICT else "ABUNDANCE_FRONT",
+           "conflict" if _rm is RUINS_OF_CONFLICT else "abundance")
+# the Ruins of Life (batch 4's front): its hall and shrine behind the front's north door
+_lf = _ruin("RUINS_OF_LIFE", "RUINS_OF_LIFE_95", "RUINS_OF_LIFE_96", 94, {}, "Tapu Lele", "RUINS_OF_LIFE_boss_defeated")
+RUINS_OF_LIFE.setdefault("rooms", {}).update(_lf["rooms"])
+_lx, _ly = _route_door(RUINS_OF_LIFE, "RUINS_OF_LIFE", 302, "hall")
+_rooms_out(RUINS_OF_LIFE, {"hall": (_lx, _ly)})
+# Mahalo Trail's Plank Bridge: north to the Ruins of Conflict (the bridge mended once you're Champion)
+_mb = next(d for d in GEO["MAHALO_BRIDGE"]["doors"] if d["id"] == 302)
+_set_ch(MAHALO_BRIDGE, _mb["x"], _mb["y"], "^", "RUINS_OF_CONFLICT")
+_bar(MAHALO_BRIDGE, [(_mb["x"], _mb["y"])], [ALOLA_CHAMP],
+     ["(The trail on to the Ruins of Conflict is still being mended after the Plank Bridge broke.)"])
+
+# ---- Haina Desert: the maze (Ultra Moon's warps: (zone, id) -> (zone, id); you land at the far warp's "arrive" point)
+_HZ = {z: "HAINA_%d" % z for z in range(177, 185)}
+_HW = {(177, 302): (177, 304), (177, 303): (178, 305), (177, 304): (177, 302),
+       (178, 305): (177, 303), (178, 306): (180, 311), (178, 307): (179, 309), (178, 308): (178, 306),
+       (179, 309): (178, 307), (179, 310): (182, 305),
+       (180, 311): (178, 306), (180, 312): (181, 301),
+       (181, 301): (180, 312), (181, 302): (184, 310), (181, 303): (179, 309), (181, 304): (181, 302),
+       (182, 305): (179, 310), (182, 306): (184, 310), (182, 308): (183, 309),
+       (183, 309): (181, 304), (184, 310): (182, 306)}
+_HARRIVE = {(177, 302): (33.8, 17.9), (177, 303): (19.6, 6.2), (177, 304): (6.1, 21.4),
+            (178, 305): (100.3, 33.7), (178, 306): (113.8, 17.2), (178, 307): (99.9, 6.3), (178, 308): (86.2, 23.3),
+            (179, 309): (180.7, 30.0), (179, 310): (180.7, 10.0), (180, 311): (250.0, 21.5), (180, 312): (261.3, 10.0),
+            (181, 301): (20.2, 34.1), (181, 302): (33.8, 19.0), (181, 303): (19.9, 6.3), (181, 304): (6.2, 21.0),
+            (182, 305): (100.2, 33.8), (182, 306): (113.8, 19.0), (182, 307): (99.9, 6.2), (182, 308): (86.2, 21.0),
+            (183, 309): (190.9, 20.8), (184, 310): (249.1, 19.3)}
+
+
+def _haina_land(zone, wid):
+    g = GEO[_HZ[zone]]
+    ax, az = _HARRIVE[(zone, wid)]
+    return _open_near(_HZ[zone], int(ax) - g["origin"][0], int(az) - g["origin"][1])
+
+
+_HAINA_ROOMS = {}
+for _z in range(178, 185):
+    _HAINA_ROOMS[str(_z)] = _room(_HZ[_z], {}, None, title="Haina Desert", parts=True)
+    if _HZ[_z] in _RW13:
+        _HAINA_ROOMS[str(_z)]["wild_tables"] = _RW13[_HZ[_z]]
+HAINA_DESERT = route("HAINA_177", {}, exits={301: ("e", "ALOLA_ROUTE_13")}, rooms=_HAINA_ROOMS, parts=True)
+for (_z, _wid), (_tz, _twid) in _HW.items():
+    _m = HAINA_DESERT if _z == 177 else _HAINA_ROOMS[str(_z)]
+    _d = next(d for d in GEO[_HZ[_z]]["doors"] if d["id"] == _wid)
+    _tx, _ty = _haina_land(_tz, _twid)
+    _m["art"][_d["y"]] = _m["art"][_d["y"]][:_d["x"]] + "1" + _m["art"][_d["y"]][_d["x"] + 1:]
+    _m.setdefault("links", {})["%d,%d" % (_d["x"], _d["y"])] = [0 if _tz == 177 else str(_tz), _tx, _ty]
+_d = next(d for d in GEO["HAINA_182"]["doors"] if d["id"] == 307)   # (the maze's end: north to the Ruins of Abundance)
+_set_ch(_HAINA_ROOMS["182"], _d["x"], _d["y"], "f", "RUINS_OF_ABUNDANCE")
+for _z in range(177, 185):
+    _items(HAINA_DESERT if _z == 177 else _HAINA_ROOMS[str(_z)], _HZ[_z], "haina%d" % _z)
+
+# ---- the Lakes of the Sunne / Moone: Ula'ula Meadow's east path (its warps 303-306, one tile; two tiles here, one a side)
+def _lake(prefix, z1, mine, theirs, z_item):
+    rooms = {"lake2": _room(prefix + "_2", {}, z1, {302: "lake3"}, title="Tunnel"),
+             "lake3": _room(prefix + "_3", {}, None, {301: "lake2", 302: "lake4"}, title="Lakeside"),
+             "lake4": _room(prefix + "_4", {}, None, {301: "lake3"}, title="The Lake's Altar", parts=True)}
+    m = route(prefix + "_1", {}, exits={301: ("e", "ULAULA_MEADOW")}, rooms=rooms)
+    _dx, _dy = _route_door(m, prefix + "_1", 302, "lake2")
+    _rooms_out(m, {"lake2": (_dx, _dy)})
+    _sh = next(p for p in GEO[prefix + "_4"]["people"] if p["n"] == 1)
+    _add_person(rooms["lake4"], *_open_near(prefix + "_4", _sh["x"], _sh["y"] + 2), [
+        _say("The lake", "(Still water, and an altar beyond it. Nothing stirs - not yet.)", _look="unseen",
+             condition=["not:" + ALOLA_CHAMP]),
+        {"text": "The lake", "action": "EVENT", "_look": "unseen", "condition": [ALOLA_CHAMP, "not:got_lake_cosmog"],
+         "event": {"lines": ["Your %s's cry echoes over the lake - and from the far shore, %s answers!" % (mine, theirs),
+                             "Solgaleo and Lunala meet above the altar. Light gathers between them...",
+                             "A tiny Pokemon floats down, like a wisp of cloud. Cosmog joined you!",
+                             "Something else shines on the altar. {player_name} found the %s!" % z_item.replace("_", " ").title()],
+                   "gift_pokemon": 789, "gift_item": {z_item: 1}, "flag": "got_lake_cosmog"}},
+        _say("The lake", "(The lake is still. The altar's light has faded.)", _look="unseen",
+             condition=["got_lake_cosmog"])])
+    return m
+
+
+LAKE_OF_THE_SUNNE_MOONE = _lake("LAKE_SUNNE", 192, "Solgaleo", "Lunala", "LUNALIUM_Z")
+LAKE_OF_THE_MOONE = _lake("LAKE_MOONE", 196, "Lunala", "Solgaleo", "SOLGANIUM_Z")
+_SUN = "world:alola_story:version_sun"
+_mw = [t for t in _open_cells("ULAULA_MEADOW") if t[1] == 10 and 70 <= t[0] <= 76]
+_set_ch(ULAULA_MEADOW, _mw[0][0], _mw[0][1], "g", "LAKE_OF_THE_SUNNE_MOONE")
+_set_ch(ULAULA_MEADOW, _mw[-1][0], _mw[-1][1], "h", "LAKE_OF_THE_MOONE")
+_bar(ULAULA_MEADOW, [_mw[0]], [ALOLA_CHAMP, _SUN], ["(A tunnel leads east. Something tells you to come back once you're Champion.)"])
+_bar(ULAULA_MEADOW, [_mw[-1]], [ALOLA_CHAMP, "not:" + _SUN],
+     ["(A tunnel leads east. Something tells you to come back once you're Champion.)"])
+
+MAPS.update({"RUINS_OF_CONFLICT": RUINS_OF_CONFLICT, "RUINS_OF_ABUNDANCE": RUINS_OF_ABUNDANCE, "HAINA_DESERT": HAINA_DESERT,
+             "LAKE_OF_THE_SUNNE_MOONE": LAKE_OF_THE_SUNNE_MOONE, "LAKE_OF_THE_MOONE": LAKE_OF_THE_MOONE})
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),

@@ -404,7 +404,7 @@ def _upstairs(rooms, floors, names, where):
                 continue
             where[name] = len(floors)
             own = {k: v for k, v in room.items() if k not in ("art", "exits", "links", "land", "enter")}
-            floors.append(dict(own, art=list(room["art"]), exits={}, links={}, boss_spot=None, parts=True, indoors=True,
+            floors.append(dict(own, art=list(room["art"]), exits={}, links={}, boss_spot=room.get("boss_spot"), parts=True, indoors=True,
                                pool="NO_WILD_INDOORS_PERCENTAGES", buildings=room.get("buildings") or {}))
             names.append(str(room.get("title") or name).title())
             grew = True
@@ -462,7 +462,11 @@ def with_rooms(m):
             if name in rooms:
                 doors.setdefault(name, []).append((i, d))
     include = [n for n in rooms if n in doors]   # (and the rooms those lead on to by their own pads: the Battle Maison's
-    k = 0                                         #  corridor and battle room, behind its lobby)
+    for f in floors:                              #  corridor and battle room, behind its lobby; a pad on the map's own
+        for v in (f.get("links") or {}).values():  # floor naming a room: Haina Desert's maze, Alola 12-01)
+            if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in rooms and v[0] not in include:
+                include.append(v[0])
+    k = 0
     while k < len(include):
         for v in (rooms[include[k]].get("links") or {}).values():
             if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in rooms and v[0] not in include:
@@ -470,12 +474,18 @@ def with_rooms(m):
         k += 1
     for idx, name in enumerate(include):
         where[name] = n0 + idx
+    for i in range(n0):   # (the map's own pads into its rooms by name -> their floors)
+        fl = floors[i].get("links") or {}
+        if any(isinstance(v, list) and v and isinstance(v[0], str) for v in fl.values()):
+            floors[i] = dict(floors[i], links={k: ([where[v[0]], v[1], v[2]] if isinstance(v[0], str) else v) for k, v in fl.items()
+                                               if not isinstance(v[0], str) or v[0] in where})
     for name in include:
         room = rooms[name]
         j = where[name]
         art = [list(r) for r in room["art"]]
-        links = {k: [where[v[0]], v[1], v[2]] for k, v in (room.get("links") or {}).items()
-                 if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in where}   # (a pad to another room: its floor)
+        links = {k: [where[v[0]] if isinstance(v[0], str) else v[0], v[1], v[2]] for k, v in (room.get("links") or {}).items()
+                 if isinstance(v, list) and v and (isinstance(v[0], str) and v[0] in where or isinstance(v[0], int) and v[0] < n0)}
+        # (a pad to another room: its floor; a floor number: the map's own - back out to the desert's first room)
         for k in links:   # (its tile a passage, as the mats below: the walk only takes a link from a "1" - the docked Plasma
             lx, ly = (int(v) for v in k.split(","))   #  Frigate's stern pad to Kyurem's room did nothing; Journal, 11-25)
             if 0 <= ly < len(art) and 0 <= lx < len(art[ly]) and art[ly][lx] == ".":
@@ -497,8 +507,9 @@ def with_rooms(m):
                         links[f"{rx},{ry}"] = [back, land[f"{x},{y}"][0], land[f"{x},{y}"][1] + 1] if f"{x},{y}" in land else [back, x, y + 1]
                         mats.setdefault(f"{x},{y}", (rx, ry))
         own = {k: v for k, v in room.items() if k not in ("art", "exits", "links", "land", "enter")}
-        floors.append(dict(own, art=["".join(r) for r in art], exits=keep, links=links, boss_spot=None, parts=True, indoors=True,
-                           pool=None if room.get("wild_tables") else "NO_WILD_INDOORS_PERCENTAGES", buildings=room.get("buildings") or {}))
+        floors.append(dict(own, art=["".join(r) for r in art], exits=keep, links=links, boss_spot=room.get("boss_spot"), parts=True,
+                           indoors=True, pool=None if room.get("wild_tables") else "NO_WILD_INDOORS_PERCENTAGES",
+                           buildings=room.get("buildings") or {}))   # (a room's own "boss_spot": a Tapu at its shrine's altar)
         names.append(str(room.get("title") or name).title())
         for i, d in doors.get(name, []):  # (the door outside: onto the room's mat for it)
             mat = (enter[d][0], enter[d][1] + 1) if d in enter else mats.get(d) or next(iter(mats.values()), None)

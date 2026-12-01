@@ -60,6 +60,7 @@ PLACES = {
     "ALOLA_ROUTE_8": (71, [7, 8, 9, 10, 11]),       # (the fields: Fletchling, Alolan Rattata, Yungoos, Salandit, Stufful)
     "ALOLA_LUSH_JUNGLE": (87, [0, 1]),              # (Metapod, Paras, Pinsir, Hoothoot, Bonsly, Trumbeak, Fomantis, Morelull...)
     "ALOLA_MT_LANAKILA": (163, [0, 1]),             # (batch 13: the Upper Reaches' fields - the area's own pool)
+    "HAINA_DESERT": (145, list(range(10))),         # (batch 14a: the sandstorm's sand - Krokorok, Alolan Dugtrio, Trapinch, Gabite)
     # batch 8a (11-30, main): Malie City's Outer Cape grass (a town: its grass pool), Route 10, the garden, Hokulani
     "MALIE_CITY": (135, [0]),            # (Magnemite, Alolan Grimer, Trubbish, Minccino)
     "ALOLA_ROUTE_10": (136, [0]),        # (Spearow, Ledyba line, Skarmory, Pancham, Gumshoos)
@@ -198,7 +199,11 @@ def write(p):
 ROOMS = {"LUSH_JUNGLE_NW": (88, [0]), "LUSH_JUNGLE_N": (89, [0, 1]), "LUSH_JUNGLE_E": (87, [0, 1]), "LUSH_JUNGLE_CAVE": (91, [0]),
          # (batch 13: Mount Lanakila's parts - its rooms - each from its own field set; the Crater has no table)
          "LANAKILA_BASE": (162, [0]), "LANAKILA_REACHES": (163, [0, 1]), "LANAKILA_MIDDLE": (164, [0]),
-         "LANAKILA_ICY_RIGHT": (166, [0]), "LANAKILA_ICY_LEFT": (167, [0]), "LANAKILA_CAVE_206": (168, [0])}
+         "LANAKILA_ICY_RIGHT": (166, [0]), "LANAKILA_ICY_LEFT": (167, [0]), "LANAKILA_CAVE_206": (168, [0]),
+         # (batch 14a: Haina Desert's maze rooms - the first is the walked map, the area's pool)
+         "HAINA_178": (145, list(range(10))), "HAINA_179": (145, list(range(10))), "HAINA_180": (145, list(range(10))),
+         "HAINA_181": (146, list(range(8))), "HAINA_182": (146, list(range(8))), "HAINA_183": (146, list(range(8))),
+         "HAINA_184": (146, list(range(8)))}
 
 
 def room_tables():
