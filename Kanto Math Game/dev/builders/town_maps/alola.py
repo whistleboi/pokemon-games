@@ -1019,7 +1019,7 @@ for _k, _m in (("ALOLA_ROUTE_2", ALOLA_ROUTE_2), ("ALOLA_ROUTE_3", ALOLA_ROUTE_3
 # stage once Hau's Route 3 battle is done (story events al_hala_trial / al_hala_gifts: the Fightinium Z, the stamp, Tauros
 # on the Ride Pager, Kukui's TM54). Mantine Surf (Jordan 11-30, A): the attendant, once the grand trial is cleared - course 1 to
 # Heahea Beach (src/minigames/mantine_surf.py).
-BIG_WAVE_BEACH = town("BIG_WAVE_BEACH", {}, {}, {}, exits={301: ("e", "ALOLA_ROUTE_2"), 302: ("f", "SANDY_CAVE")})
+BIG_WAVE_BEACH = town("BIG_WAVE_BEACH", {}, {}, {}, exits={301: ("g", "ALOLA_ROUTE_2"), 302: ("h", "SANDY_CAVE")})   # (town exit letters: walk_town MORE_EXIT_CHARS)
 _people(BIG_WAVE_BEACH, "BIG_WAVE_BEACH", {
     4: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png", "condition": ["not:al_bwb_grunts"],
          "event": {"lines": ["Team Skull Grunt: Yo! We're borrowing this Mantine. Got a problem with that?"],
