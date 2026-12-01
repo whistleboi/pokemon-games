@@ -63,6 +63,12 @@ def event(state, ev, lines, show):
         return _wild(state, ev, lines, show)
     if ev.get("kanto_others"):
         return _kanto_others(state, show)
+    if ev.get("toggle"):   # (a switch that flips a flag each press: Snowbelle Gym's turning platforms, batch 15)
+        flags = state.game.story_manager.story_flags
+        flags[ev["toggle"]] = not flags.get(ev["toggle"])
+        if lines:
+            show(lines)
+        return
     if not ev.get("kanto_starter"):
         return False
     from src.states.systems.pick_list import PickListState
