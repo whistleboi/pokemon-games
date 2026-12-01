@@ -2301167,7 +2301167,7 @@
    "cccccccccc.cccccccccccXccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
-   "cccccccccc.cccccccccccNccccccccccc.ccccccc",
+   "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
    "ccccccccccXccccccccccc.............ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccccccccccc",
@@ -2361702,566 +2361702,353 @@
    ]
   ]
  },
- "ALOLA_IKI_TOWN_DECOR": {
+ "MAHALO_TRAIL": {
   "art": [
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTT.^.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTT..=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "..............TT...=..T``TTTTTTTTTTTTTTTTTTTTTTT",
-   "..............``...=......TTTTTTTTTTTTTTTTTTTTTT",
-   "...............```.==.....TTTTTTTTTTTTTTTTTTTTTT",
-   "..................===......TTTTTTTTTTTTTTTTTTTTT",
-   ".................======.....TTTT`TTTTTTTTTTTTTTT",
-   "...AAAAAAAAA...==========............TTTTTTTTTTT",
-   "...AAAAAAAAA==============...........TTTTTTTTTTT",
-   "...AAAAAAAAA===============..........``TTTTTTTTT",
-   "...AAAAAAAAA================...........TTTTTTTTT",
-   "...AAAADDAAA================.............TTTTTTT",
-   ".......=..==================..........f..k`TTTTT",
-   "T......=========FFFFFFFF=====............TTTTTTT",
-   "TT........======FFFFFFFF==========......`TTTTTTT",
-   "TTT........=====FFFFFFFF===========.....kTTTTTTT",
-   "TTT`.f.....=====FFFFFFFF============....cTTTTTTT",
-   "TTT........=================.=======....cTTTTTTT",
-   "TTTT........================.....===.`.ccTTTTTTT",
-   "TTTTTT......================....c===cc.cc.TTTTTT",
-   "TTTTTTT......==============...ccc==.ccccT.TTTTTT",
-   "TTTTTTT`...f..============...cccc===cccT..TTTTTT",
-   "TTTTTTTTT......==========....ccTT.dddTcc.``TTTTT",
-   "TTTTTTTTT`........====......ccT...ddd.....TTTTTT",
-   "TTTTTTTTTTccc.f........ccccccc....ddd..EEEETTTTT",
-   "TTTTTTTTTTcccccccccc.kkccccccc....ddd.`EEEETTTTT",
-   "TTTTTTTTTTcccccccccccTccccccc.....ddd..EEEE.TTTT",
-   "TTTTTTTTTT``cccccccccccc...```....ddd..EEEE..TTT",
-   "TTTTTTTTTT.....CCCCccccc.BBBB.....ddd..EDEE..TTT",
-   "TTTTTTTTTT.....CCCC`````.BBBB.....ddd..ddd..TTTT",
-   "TTTTTTTTTT.....CCCC......BBBB.....ddd..ddd.TTTTT",
-   "TTTTTTTTTT``...CCCC...`..BBBB.....ddddddddTTTTTT",
-   "TTTTTTTTTT.....CDCC......BDBB.....ddddddd.`TTTTT",
-   "TTTTTTTTTT.....ddd.......ddd......dddddd..TTTTTT",
-   "TTTTTTTTTT.....ddd.......ddd.```f.ddd....TTTTTTT",
-   "TTTTTTTTT``....ddd.......ddd.f....ddd....TTTTTTT",
-   "TTTTTTTTTT.....dddddddddddddddddddddd....TTTTTTT",
-   "TTTTTTTTTT.....dddddddddddddddddddddd....TTTTTTT",
-   "TTTTTTTTTTT.....ddddddddddddddddddddd....`TTTTTT",
-   "TTTTTTTTTTTT.....................cdddcccTTTTTTTT",
-   "TTTTTTTTTTTTT...``.``..``.``..cccT===cccTTTTTTTT",
-   "TTTTTTTTTTTTTT...............ccccc===cTcTTTTTTTT",
-   "TTTTTTTTTTTTTTTTT..kkkkkkkkkcccTccdddcTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...``..TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......`TTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.==...TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.vv...TTTTTTTT"
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc..^.ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..v...ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
-  "buildings": {
-   "A": "house",
-   "B": "house",
-   "C": "house",
-   "E": "house",
-   "F": "house"
+  "exits": {
+   "v": "IKI_TOWN",
+   "^": "MAHALO_BRIDGE"
   },
+  "buildings": {},
   "roofs": {
-   "_cliffs": {
-    "set": "rock_bp",
-    "rock": [
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "........................................a.......",
-     "........................................g.......",
-     ".......................................ae.......",
-     "................................abbbbc.gi.......",
-     "..............................abehhhhebe........",
-     ".............................aehhkkkkhh.........",
-     ".............................gh.......kl........",
-     "............................ae..................",
-     "..........bbc..........abbbbei..................",
-     "..........hhebbbbbbc...ghhhhhl..................",
-     "..........kkhhhhhhheb.bekkkkl...................",
-     "............jkkkkkkhhhhi........................",
-     "...................jkkkl........................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     ".................................abbbbbb........",
-     "..............................abb.hhheeh........",
-     ".............................aehhhkkkh.k........",
-     "............................aeh.kl...j..........",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................"
+   "_picture": {
+    "f": "sm_ground/A_MAHALO_TRAIL.png",
+    "at": [
+     0,
+     0
     ],
-    "steps": [
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     ".................................opq............",
-     ".................................rst............",
-     ".................................rst............",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "..................................opq...........",
-     "..................................rst...........",
-     "..................................rst...........",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................"
-    ]
+    "px": 32
    },
-   "A": {
-    "model": "alola:hut_big"
-   },
-   "B": {
-    "model": "alola:hut_small"
-   },
-   "C": {
-    "model": "alola:hut_small"
-   },
-   "E": {
-    "model": "alola:hut_small"
-   },
-   "F": {
-    "model": "alola:stage"
-   },
-   "_objects": [
-    {
-     "k": "alola:bush_green",
-     "at": [
-      14,
-      8
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      7,
-      26
-     ]
-    },
-    {
-     "k": "alola:palm_teal_short",
-     "at": [
-      3,
-      21
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      23,
-      34
-     ]
-    },
-    {
-     "k": "alola:wood_sign",
-     "at": [
-      15,
-      9
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      23,
-      45
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      26,
-      45
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      19,
-      45
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      16,
-      45
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      9,
-      40
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      9,
-      28
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      10,
-      36
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      19,
-      34
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      10,
-      32
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      23,
-      7
-     ]
-    },
-    {
-     "k": "alola:palm_teal_short",
-     "at": [
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "rooms": {},
+  "inside": {},
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
       40,
-      19
+      79,
+      48
      ]
     },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      41,
-      27
-     ]
-    },
-    {
-     "k": "biome:tree_dark",
-     "at": [
-      38,
-      14
-     ]
-    },
-    {
-     "k": "biome:tree_dark",
-     "at": [
-      32,
-      11
-     ]
-    },
-    {
-     "k": "biome:tree_dark",
-     "at": [
-      42,
-      17
-     ]
-    },
-    {
-     "k": "alola:tiki_heads",
-     "at": [
-      37,
-      14
-     ]
-    },
-    {
-     "k": "alola:tiki_heads",
-     "at": [
-      37,
-      23
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      36,
-      50
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      41,
-      43
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      42,
-      37
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      29,
-      32
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      40,
-      51
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      22,
-      36
-     ]
-    },
-    {
-     "k": "biome:tree_dark",
-     "at": [
-      38,
-      30
-     ]
-    },
-    {
-     "k": "tc_kingtapir:117_alola_tile_dump_1_check__7",
-     "at": [
-      29,
-      39
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      27,
-      32
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      21,
-      34
-     ]
-    }
-   ],
-   "_paint": {
-    "key": {
-     "a": "dirt"
-    },
-    "rows": [
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa..aaa......",
-     "..................................aaa..aaa......",
-     "..................................aaaaaaaa......",
-     "..................................aaaaaaa.......",
-     "...............aaa.......aaa......aaaaaa........",
-     "...............aaa.......aaa......aaa...........",
-     "...............aaa.......aaa......aaa...........",
-     "...............aaaaaaaaaaaaaaaaaaaaaa...........",
-     "...............aaaaaaaaaaaaaaaaaaaaaa...........",
-     "................aaaaaaaaaaaaaaaaaaaaa...........",
-     "..................................aaa...........",
-     "................................................",
-     "................................................",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................"
-    ]
-   },
-   "_fences": {
-    "key": {
-     "a": "white_picket"
-    },
-    "rows": [
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     ".........................................a......",
-     "................................................",
-     "................................................",
-     "........................................a.......",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     ".....................aa.........................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "...................aaaaaaaaa....................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................"
+    "condition": [
+     "sm_iki_arrived",
+     "not:sm_lillie_seen"
+    ],
+    "flag": "sm_lillie_seen",
+    "cast": [],
+    "call": [
+     "(A girl in a white hat hurries up the path ahead, whispering to her bag.)",
+     "Girl: Nebby, stay inside! Please... someone might see you!"
     ]
    }
-  },
+  ]
+ },
+ "MAHALO_BRIDGE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccc.....ccccccccccccccccccc",
+   "cccccccccccccc........cc..cccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccc..................cccccccccccc",
+   "ccccccccc...................cccccccccccc",
+   "ccccccccc...................cccccccccccc",
+   "cccccccccc................cccccccccccccc",
+   "ccccccccccc............ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "ccccccccccccccccc...cccccc..cccccccccccc",
+   "ccccccccccccccc........c.....ccccccccccc",
+   "cccccccccccccc.................ccccccccc",
+   "cccccccccccc...................ccccccccc",
+   "ccccccccccc...................cccccccccc",
+   "ccccccccc.....................cccccccccc",
+   "cccccccccc....................cccccccccc",
+   "cccccccccc.................ccccccccccccc",
+   "cccccccccc................cccccccccccccc",
+   "cccccccccccc..........cccccccccccccccccc",
+   "cccccccccccccc..c.v.cccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccc......cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
   "exits": {
-   "^": "RUINS_OF_CONFLICT",
-   "v": "ALOLA_ROUTE_1"
+   "v": "MAHALO_TRAIL"
   },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_MAHALO_BRIDGE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
   "people": [],
-  "signs": []
+  "rooms": {},
+  "inside": {},
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "sm_lillie_seen",
+     "not:sm_bridge_plea"
+    ],
+    "flag": "sm_bridge_plea",
+    "cast": [
+     {
+      "sheet": "al_lillie.png",
+      "from": [
+       17,
+       63
+      ],
+      "to": "player",
+      "heal": true,
+      "lines": [
+       "Girl: Oh no - Nebby! It jumped out onto the bridge, and the Spearow are after it!",
+       "Girl: I'm not a Trainer... I can't battle them. Please, help Nebby!",
+       "Girl: Here - let me make your Pokemon feel better first."
+      ],
+      "stay": true
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      17,
+      54,
+      20,
+      58
+     ]
+    },
+    "condition": [
+     "sm_bridge_plea",
+     "not:sm_spearow_beaten"
+    ],
+    "flag": "sm_spearow_dive",
+    "cast": [],
+    "call": [
+     "(A Spearow dives at you!)"
+    ],
+    "then": "event:sm_spearow"
+   },
+   {
+    "trigger": {
+     "zone": [
+      17,
+      44,
+      20,
+      48
+     ]
+    },
+    "condition": [
+     "sm_spearow_beaten",
+     "not:sm_tapu_koko"
+    ],
+    "flag": "sm_tapu_koko",
+    "shake": true,
+    "cast": [],
+    "call": [
+     "(You shield Nebby from the Spearow - and Nebby glows. The old bridge snaps!)",
+     "(You fall toward the river... and a crackling yellow Pokemon swoops down and catches you both.)",
+     "(Tapu Koko! It looks you over, cries out, and flies away.)",
+     "Girl: Nebby! You mustn't use your power... Thank you so much. I'm Lillie.",
+     "Lillie: Nebby found this when we fell. Please, take it. And please don't tell anyone about Nebby!",
+     "Lillie: Let's go back down to Iki Town, before more Spearow come."
+    ],
+    "then": "event:sm_sparkling_stone"
+   }
+  ]
  },
  "IKI_TOWN": {
   "art": [
@@ -2364755,354 +2364542,6 @@
     "al_nanu_grand_trial"
    ]
   }
- },
- "MAHALO_TRAIL": {
-  "art": [
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc..^.ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc..v...ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-  ],
-  "exits": {
-   "v": "IKI_TOWN",
-   "^": "MAHALO_BRIDGE"
-  },
-  "buildings": {},
-  "roofs": {
-   "_picture": {
-    "f": "sm_ground/A_MAHALO_TRAIL.png",
-    "at": [
-     0,
-     0
-    ],
-    "px": 32
-   },
-   "_buildings_in_picture": true,
-   "_signs_in_picture": true,
-   "_shadows": true
-  },
-  "signs": [],
-  "people": [],
-  "rooms": {},
-  "inside": {},
-  "edge_to": {},
-  "scenes": [
-   {
-    "trigger": {
-     "zone": [
-      0,
-      40,
-      79,
-      48
-     ]
-    },
-    "condition": [
-     "sm_iki_arrived",
-     "not:sm_lillie_seen"
-    ],
-    "flag": "sm_lillie_seen",
-    "cast": [],
-    "call": [
-     "(A girl in a white hat hurries up the path ahead, whispering to her bag.)",
-     "Girl: Nebby, stay inside! Please... someone might see you!"
-    ]
-   }
-  ]
- },
- "MAHALO_BRIDGE": {
-  "art": [
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccc.....ccccccccccccccccccc",
-   "cccccccccccccc........cc..cccccccccccccc",
-   "cccccccccccc...............ccccccccccccc",
-   "cccccccccc..................cccccccccccc",
-   "ccccccccc...................cccccccccccc",
-   "ccccccccc...................cccccccccccc",
-   "cccccccccc................cccccccccccccc",
-   "ccccccccccc............ccccccccccccccccc",
-   "cccccccccccccccccc....cccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "ccccccccccccccccc...cccccc..cccccccccccc",
-   "ccccccccccccccc........c.....ccccccccccc",
-   "cccccccccccccc.................ccccccccc",
-   "cccccccccccc...................ccccccccc",
-   "ccccccccccc...................cccccccccc",
-   "ccccccccc.....................cccccccccc",
-   "cccccccccc....................cccccccccc",
-   "cccccccccc.................ccccccccccccc",
-   "cccccccccc................cccccccccccccc",
-   "cccccccccccc..........cccccccccccccccccc",
-   "cccccccccccccc..c.v.cccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccc......cccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc"
-  ],
-  "exits": {
-   "v": "MAHALO_TRAIL"
-  },
-  "buildings": {},
-  "roofs": {
-   "_picture": {
-    "f": "sm_ground/A_MAHALO_BRIDGE.png",
-    "at": [
-     0,
-     0
-    ],
-    "px": 32
-   },
-   "_buildings_in_picture": true,
-   "_signs_in_picture": true,
-   "_shadows": true
-  },
-  "signs": [],
-  "people": [],
-  "rooms": {},
-  "inside": {},
-  "edge_to": {},
-  "scenes": [
-   {
-    "trigger": "enter",
-    "condition": [
-     "sm_lillie_seen",
-     "not:sm_bridge_plea"
-    ],
-    "flag": "sm_bridge_plea",
-    "cast": [
-     {
-      "sheet": "al_lillie.png",
-      "from": [
-       17,
-       63
-      ],
-      "to": "player",
-      "heal": true,
-      "lines": [
-       "Girl: Oh no - Nebby! It jumped out onto the bridge, and the Spearow are after it!",
-       "Girl: I'm not a Trainer... I can't battle them. Please, help Nebby!",
-       "Girl: Here - let me make your Pokemon feel better first."
-      ],
-      "stay": true
-     }
-    ]
-   },
-   {
-    "trigger": {
-     "zone": [
-      17,
-      54,
-      20,
-      58
-     ]
-    },
-    "condition": [
-     "sm_bridge_plea",
-     "not:sm_spearow_beaten"
-    ],
-    "flag": "sm_spearow_dive",
-    "cast": [],
-    "call": [
-     "(A Spearow dives at you!)"
-    ],
-    "then": "event:sm_spearow"
-   },
-   {
-    "trigger": {
-     "zone": [
-      17,
-      44,
-      20,
-      48
-     ]
-    },
-    "condition": [
-     "sm_spearow_beaten",
-     "not:sm_tapu_koko"
-    ],
-    "flag": "sm_tapu_koko",
-    "shake": true,
-    "cast": [],
-    "call": [
-     "(You shield Nebby from the Spearow - and Nebby glows. The old bridge snaps!)",
-     "(You fall toward the river... and a crackling yellow Pokemon swoops down and catches you both.)",
-     "(Tapu Koko! It looks you over, cries out, and flies away.)",
-     "Girl: Nebby! You mustn't use your power... Thank you so much. I'm Lillie.",
-     "Lillie: Nebby found this when we fell. Please, take it. And please don't tell anyone about Nebby!",
-     "Lillie: Let's go back down to Iki Town, before more Spearow come."
-    ],
-    "then": "event:sm_sparkling_stone"
-   }
-  ]
  },
  "HAUOLI_CITY": {
   "art": [
@@ -2368719,5 +2368158,566 @@
   "hidden": {
    "25,35": "REVIVE"
   }
+ },
+ "ALOLA_IKI_TOWN_DECOR": {
+  "art": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT.^.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT..=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "..............TT...=..T``TTTTTTTTTTTTTTTTTTTTTTT",
+   "..............``...=......TTTTTTTTTTTTTTTTTTTTTT",
+   "...............```.==.....TTTTTTTTTTTTTTTTTTTTTT",
+   "..................===......TTTTTTTTTTTTTTTTTTTTT",
+   ".................======.....TTTT`TTTTTTTTTTTTTTT",
+   "...AAAAAAAAA...==========............TTTTTTTTTTT",
+   "...AAAAAAAAA==============...........TTTTTTTTTTT",
+   "...AAAAAAAAA===============..........``TTTTTTTTT",
+   "...AAAAAAAAA================...........TTTTTTTTT",
+   "...AAAADDAAA================.............TTTTTTT",
+   ".......=..==================..........f..k`TTTTT",
+   "T......=========FFFFFFFF=====............TTTTTTT",
+   "TT........======FFFFFFFF==========......`TTTTTTT",
+   "TTT........=====FFFFFFFF===========.....kTTTTTTT",
+   "TTT`.f.....=====FFFFFFFF============....cTTTTTTT",
+   "TTT........=================.=======....cTTTTTTT",
+   "TTTT........================.....===.`.ccTTTTTTT",
+   "TTTTTT......================....c===cc.cc.TTTTTT",
+   "TTTTTTT......==============...ccc==.ccccT.TTTTTT",
+   "TTTTTTT`...f..============...cccc===cccT..TTTTTT",
+   "TTTTTTTTT......==========....ccTT.dddTcc.``TTTTT",
+   "TTTTTTTTT`........====......ccT...ddd.....TTTTTT",
+   "TTTTTTTTTTccc.f........ccccccc....ddd..EEEETTTTT",
+   "TTTTTTTTTTcccccccccc.kkccccccc....ddd.`EEEETTTTT",
+   "TTTTTTTTTTcccccccccccTccccccc.....ddd..EEEE.TTTT",
+   "TTTTTTTTTT``cccccccccccc...```....ddd..EEEE..TTT",
+   "TTTTTTTTTT.....CCCCccccc.BBBB.....ddd..EDEE..TTT",
+   "TTTTTTTTTT.....CCCC`````.BBBB.....ddd..ddd..TTTT",
+   "TTTTTTTTTT.....CCCC......BBBB.....ddd..ddd.TTTTT",
+   "TTTTTTTTTT``...CCCC...`..BBBB.....ddddddddTTTTTT",
+   "TTTTTTTTTT.....CDCC......BDBB.....ddddddd.`TTTTT",
+   "TTTTTTTTTT.....ddd.......ddd......dddddd..TTTTTT",
+   "TTTTTTTTTT.....ddd.......ddd.```f.ddd....TTTTTTT",
+   "TTTTTTTTT``....ddd.......ddd.f....ddd....TTTTTTT",
+   "TTTTTTTTTT.....dddddddddddddddddddddd....TTTTTTT",
+   "TTTTTTTTTT.....dddddddddddddddddddddd....TTTTTTT",
+   "TTTTTTTTTTT.....ddddddddddddddddddddd....`TTTTTT",
+   "TTTTTTTTTTTT.....................cdddcccTTTTTTTT",
+   "TTTTTTTTTTTTT...``.``..``.``..cccT===cccTTTTTTTT",
+   "TTTTTTTTTTTTTT...............ccccc===cTcTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT..kkkkkkkkkcccTccdddcTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...``..TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......`TTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.==...TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.vv...TTTTTTTT"
+  ],
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house"
+  },
+  "roofs": {
+   "_cliffs": {
+    "set": "rock_bp",
+    "rock": [
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "........................................a.......",
+     "........................................g.......",
+     ".......................................ae.......",
+     "................................abbbbc.gi.......",
+     "..............................abehhhhebe........",
+     ".............................aehhkkkkhh.........",
+     ".............................gh.......kl........",
+     "............................ae..................",
+     "..........bbc..........abbbbei..................",
+     "..........hhebbbbbbc...ghhhhhl..................",
+     "..........kkhhhhhhheb.bekkkkl...................",
+     "............jkkkkkkhhhhi........................",
+     "...................jkkkl........................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     ".................................abbbbbb........",
+     "..............................abb.hhheeh........",
+     ".............................aehhhkkkh.k........",
+     "............................aeh.kl...j..........",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................"
+    ],
+    "steps": [
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     ".................................opq............",
+     ".................................rst............",
+     ".................................rst............",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "..................................opq...........",
+     "..................................rst...........",
+     "..................................rst...........",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................"
+    ]
+   },
+   "A": {
+    "model": "alola:hut_big"
+   },
+   "B": {
+    "model": "alola:hut_small"
+   },
+   "C": {
+    "model": "alola:hut_small"
+   },
+   "E": {
+    "model": "alola:hut_small"
+   },
+   "F": {
+    "model": "alola:stage"
+   },
+   "_objects": [
+    {
+     "k": "alola:bush_green",
+     "at": [
+      14,
+      8
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      7,
+      26
+     ]
+    },
+    {
+     "k": "alola:palm_teal_short",
+     "at": [
+      3,
+      21
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      23,
+      34
+     ]
+    },
+    {
+     "k": "alola:wood_sign",
+     "at": [
+      15,
+      9
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      23,
+      45
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      26,
+      45
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      19,
+      45
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      16,
+      45
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      9,
+      40
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      9,
+      28
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      10,
+      36
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      19,
+      34
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      10,
+      32
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      23,
+      7
+     ]
+    },
+    {
+     "k": "alola:palm_teal_short",
+     "at": [
+      40,
+      19
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      41,
+      27
+     ]
+    },
+    {
+     "k": "biome:tree_dark",
+     "at": [
+      38,
+      14
+     ]
+    },
+    {
+     "k": "biome:tree_dark",
+     "at": [
+      32,
+      11
+     ]
+    },
+    {
+     "k": "biome:tree_dark",
+     "at": [
+      42,
+      17
+     ]
+    },
+    {
+     "k": "alola:tiki_heads",
+     "at": [
+      37,
+      14
+     ]
+    },
+    {
+     "k": "alola:tiki_heads",
+     "at": [
+      37,
+      23
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      36,
+      50
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      41,
+      43
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      42,
+      37
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      29,
+      32
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      40,
+      51
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      22,
+      36
+     ]
+    },
+    {
+     "k": "biome:tree_dark",
+     "at": [
+      38,
+      30
+     ]
+    },
+    {
+     "k": "tc_kingtapir:117_alola_tile_dump_1_check__7",
+     "at": [
+      29,
+      39
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      27,
+      32
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      21,
+      34
+     ]
+    }
+   ],
+   "_paint": {
+    "key": {
+     "a": "dirt"
+    },
+    "rows": [
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa..aaa......",
+     "..................................aaa..aaa......",
+     "..................................aaaaaaaa......",
+     "..................................aaaaaaa.......",
+     "...............aaa.......aaa......aaaaaa........",
+     "...............aaa.......aaa......aaa...........",
+     "...............aaa.......aaa......aaa...........",
+     "...............aaaaaaaaaaaaaaaaaaaaaa...........",
+     "...............aaaaaaaaaaaaaaaaaaaaaa...........",
+     "................aaaaaaaaaaaaaaaaaaaaa...........",
+     "..................................aaa...........",
+     "................................................",
+     "................................................",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................"
+    ]
+   },
+   "_fences": {
+    "key": {
+     "a": "white_picket"
+    },
+    "rows": [
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     ".........................................a......",
+     "................................................",
+     "................................................",
+     "........................................a.......",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     ".....................aa.........................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "...................aaaaaaaaa....................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................"
+    ]
+   }
+  },
+  "exits": {
+   "^": "RUINS_OF_CONFLICT",
+   "v": "ALOLA_ROUTE_1"
+  },
+  "people": [],
+  "signs": []
  }
 }
