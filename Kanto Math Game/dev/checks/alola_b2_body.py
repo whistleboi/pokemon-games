@@ -113,7 +113,7 @@ print("6b) Ilima's trial (Jordan 13-14: the dens walked, the full Totem battle)"
 _V = _tm["VERDANT_CAVERN"]
 _vo = _opts_of(_V["people"])
 _flags = [c["event"].get("flag") for c in _vo if c.get("text") == "Den" and c.get("event")]
-check(all(f in _flags for f in ("al_den1", "al_den2", "al_den_hop", "al_den_hop2", "al_den3")),
+check(all(f in _flags for f in ("al_den1", "al_den2", "al_den3")),
       f"the dens in USUM's order: two battles, the hopper up and west, the cornered third ({sorted(set(f for f in _flags if f))})")
 _db = [c["event"]["battle"] for c in _vo if c.get("text") == "Den" and (c.get("event") or {}).get("battle")]
 check(sorted({tuple(b["team"]) for b in _db}) == [(734,), (735,), (2001,), (2002,)] and all(b["levels"] == [11] for b in _db),
@@ -141,6 +141,28 @@ _ad2 = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
 check(_ad2["STORY_PROGRESSION"]["VERDANT_CAVERN"]["wild_pool_percentages"] == "VERDANT_CAVERN_PERCENTAGES"
       and "2008" in _ad2["VERDANT_CAVERN_PERCENTAGES"] and "92" in _ad2["HAUOLI_CEMETERY_PERCENTAGES"],
       "wild Pokemon from Ultra Sun + Ultra Moon's own tables (Verdant Cavern's Alolan Diglett, the cemetery's Gastly)")
+
+check(all(b.get("held") == ["PECHA_BERRY"] for b in _to), "the Totem holds its Pecha Berry")
+_sc = _V.get("scenes") or []
+check(sum(1 for c in _sc if c.get("flag") == "al_den_hop") == 2 and all(c["cast"][0].get("fly") and len(c["cast"][0]["path"]) >= 4 for c in _sc),
+      "the hopper is seen: two flying scenes between the dens, by side")
+for f in ("al_den1", "al_den2"):
+    story.story_flags[f] = True
+story.story_flags["alola_version"] = "SUN"
+st = walked("VERDANT_CAVERN", (16, 6))
+for _ in range(6):   # (into the upper level's zone a step at a time: a zone scene starts as you step in)
+    if story.story_flags.get("al_den_hop"):
+        break
+    go(1, 0)
+settle(240)
+check(story.story_flags.get("al_den_hop"), f"walking up to the upper den plays the hopper's scene ({type(g.current_state).__name__})")
+st = walked("ALOLA_ROUTE_2", (6, 111))
+for _ in range(10):
+    if type(g.current_state).__name__ in ("TrainerIntroState", "TrainerBattleState"):
+        break
+    settle(60)
+_ek = getattr(getattr(g.current_state, "next_state", None), "opponent_team", None) or getattr(g.current_state, "opponent_team", None) or []
+check([(p.id, p.level) for p in _ek] == [(23, 10)], f"Route 2's first tall grass: the Ekans lunges out ({[(p.id, p.level) for p in _ek]}, {type(g.current_state).__name__})")
 
 print("7) items and music from the file")
 _vb = [p["event"]["gift_item"] for p in _tm["VERDANT_CAVERN"]["people"] if isinstance(p, dict) and p.get("text") == "Poke Ball"]

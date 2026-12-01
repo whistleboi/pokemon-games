@@ -912,10 +912,17 @@ _add_person(VERDANT_CAVERN, 20, 43, _den_battle("al_den1", _DEN_MON, 11, ["(Some
     "al_den3", _DEN_MON3, 11, ["(The last Pokemon is cornered in the first den - it attacks!)"], ["al_trial_grunt"]))
 _add_person(VERDANT_CAVERN, 24, 28, [_den_note(["not:al_den1"], ["(A dark den. Better check the first one first.)"])]
             + _den_battle("al_den2", _DEN_MON, 11, ["(A Pokemon bursts out of the den!)"], ["al_den1"]))
-_add_person(VERDANT_CAVERN, 25, 5, _den_note(["al_den2", "not:al_den_hop"], [
-    "(A Pokemon pops out of the den... and dashes off into a den to the west!)"], "al_den_hop"))
-_add_person(VERDANT_CAVERN, 6, 10, _den_note(["al_den_hop", "not:al_den_hop2"], [
-    "(It darts out again - and races back toward the first den!)"], "al_den_hop2"))
+# (the hopper, seen: Jordan 13 - it pops out of the upper den (902, 25,4) and flies into the west one (901, 2,13); out
+#  again there and back toward the first den (905, 19,43). Two scenes over the map, the den Pokemon by side.)
+VERDANT_CAVERN["scenes"] = [
+    {"trigger": {"zone": [20, 3, 28, 8]}, "condition": ["al_den2", "not:al_den_hop", side], "flag": "al_den_hop",
+     "cast": [{"sheet": "mon:%d" % sid, "from": [25, 5], "path": [[25, 5], [18, 5], [10, 6], [6, 10], [3, 12]], "fly": True,
+               "lines": ["(A Pokemon pops out of the den... and dashes off into a den to the west!)"]}]}
+    for side, sid in ((_SUN, 735), (_MOON, 2002))] + [
+    {"trigger": {"zone": [4, 8, 9, 12]}, "condition": ["al_den_hop", "not:al_den_hop2", side], "flag": "al_den_hop2",
+     "cast": [{"sheet": "mon:%d" % sid, "from": [3, 12], "path": [[3, 12], [7, 20], [12, 28], [17, 36], [20, 42]], "fly": True,
+               "lines": ["(It darts out again - and races back toward the first den!)"]}]}
+    for side, sid in ((_SUN, 735), (_MOON, 2002))]
 _add_person(VERDANT_CAVERN, 19, 16, [
     {"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
      "condition": ["al_den_hop2", "not:al_trial_grunt"],
@@ -932,6 +939,7 @@ _TOTEM = [
                "flag": TRIAL_DONE,
                "battle": {"name": "Totem %s" % name, "class": "POKEMON", "sprite": "hau.png", "team": [sid], "levels": [12],
                           "movesets": {str(sid): moves}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                          "held": ["PECHA_BERRY"],   # (USUM's Totem holds one)
                           "totem": {"aura": {"DEF": 1}, "ally": {"id": ally, "level": 10}},
                           "dialogue": {"player_won": ["(The Totem %s backs down. The Z-Crystal is yours to take!)" % name]}}}}
     for side, name, sid, ally, moves in ((_SUN, "Gumshoos", 735, 734, ["SUPER-FANG", "BITE", "TACKLE", "SCARY-FACE"]),
@@ -950,6 +958,10 @@ _people_den = {1: [_say("Captain Ilima", "Ilima: The Totem Pokemon waits beyond.
 for _p in GEO["VERDANT_CAVERN_DEN"]["people"]:
     if _p["n"] in _people_den:
         _add_person(_den, _p["x"], _p["y"], _people_den[_p["n"]])
+ALOLA_ROUTE_2.setdefault("scenes", []).append(   # (USUM part 3: an Ekans lunges out of the first tall grass, Lv. 10)
+    {"trigger": {"zone": [3, 108, 9, 113]}, "condition": ["not:al_r2_ekans"], "flag": "al_r2_ekans_seen",
+     "cast": [{"sheet": "mon:23", "from": [6, 108], "to": "player", "lines": ["(An Ekans lunges out of the tall grass!)"],
+               "then": "event:al_r2_ekans"}]})
 _add_person(ALOLA_ROUTE_2, 80, 48, _say("Professor Kukui", "Kukui: Woo! A Normalium Z! Let your Z-Ring and your Pokemon "
                                         "share the same feeling, then strike a pose - that's a Z-Move! Now, I've lost "
                                         "track of Lillie on Route 3...", _look=_KUKUI, condition=["al_normalium"]))
