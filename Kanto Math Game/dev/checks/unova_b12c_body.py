@@ -967,7 +967,7 @@ print("45) Liberty Garden two years ago (part 35): the boat after the Hall of Fa
 _cp = tmaps["PAST_CASTELIA_CITY"]["rooms"]["liberty_pier"]
 _sl = [c for o in _cp["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)
        and (c.get("event") or {}).get("travel") == "PAST_LIBERTY_GARDEN"]
-check(_sl and "past_hall_of_fame" in _sl[0]["condition"], "Castelia's Liberty Pier: the boat to Liberty Garden after the Hall of Fame")
+check(_sl and "past_badge_insect" in _sl[0]["condition"], "Castelia's Liberty Pier: the boat to Liberty Garden once Burgh's badge is won (BW's Liberty Pass is early, 12-01)")
 _lg = tmaps["PAST_LIBERTY_GARDEN"]
 check({"tower", "below"} <= set(_lg["rooms"]) and SP["PAST_LIBERTY_GARDEN"].get("era") == "past",
       "Liberty Garden: the island, the lighthouse, the room below - an area of the past")

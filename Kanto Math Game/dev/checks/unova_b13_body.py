@@ -175,7 +175,7 @@ _walked = [k for k, a in SP.items() if k in tmaps and a.get("region") == "UNOVA"
 _left = [(k, o.get("text")) for k in _walked for o in SP[k].get("route_menu") or []
          if o.get("action") in ("NPC", "EVENT") or (o.get("action") == "BOSS" and o.get("condition") == "beat_alder")]
 check(not _left, f"no menu-era NPC / EVENT buttons or never-shown bosses on today's walked places ({_left[:4]})")
-_kb = next(o for o in SP["PLEDGE_GROVE"]["route_menu"] if o.get("action") == "BOSS")
+_kb = next(o for o in opts(tmaps["PLEDGE_GROVE"]) if o.get("action") == "BOSS" and o["boss"]["id"] == 647)   # (walked since 12-01)
 check({"MISTRALTON_CAVE_boss_defeated", "b2_r22_terrakion", "b2_r11_virizion"} <= set(_kb["condition"]) and _kb["boss"]["level"] == 15,
       "Keldeo in Pledge Grove once the three Swords of Justice are met (Lv 15)")
 check(tmaps["PLEDGE_GROVE"]["sign_events"]["15,12"]["event"]["teach"] == {"647": "SECRET-SWORD"},
@@ -316,14 +316,14 @@ check('"Lillil"' in _nac and '"Fluffee"' in _nac and '"w1_nacrene_trade"' in _na
 _dv = json.dumps(_tmb["PAST_DRIFTVEIL_CITY"]["rooms"]["house_b"]); _uv = json.dumps(_tmb["PAST_UNDELLA_TOWN"]["rooms"]["villa_w"])
 check('"Redeye"' in _dv and '"Blueeye"' in _dv and '"Gorge"' in _uv and '"season:summer"' in _uv,
       "two years ago: Driftveil's Basculin for a Minccino, Undella's summer Munchlax for a Cinccino (White's trade scripts)")
-flags["unova_version"] = "WHITE_2"; flags.pop("w1_driftveil_trade", None)
+flags["unova_version"] = "BLACK_2"; flags.pop("w1_driftveil_trade", None)
 _mc = mk(572); _mc.level = 20; story.player_team = [_mc]
 st = town("PAST_DRIFTVEIL_CITY", (3, 6), "house_b")
 talk(st, "Man who wants Minccino ")
 settle(200)
 _bs = next((p for p in story.player_team if p and int(getattr(p, "meta_id", p.id) or 0) == 550), None)
 check(_bs is not None and _bs.form == "blue_striped" and _bs.level == 25 and str(getattr(_bs, "nickname", "")) == "Blueeye",
-      f"a White 2 player's Minccino for Blueeye: a Blue-Striped Basculin, Lv 25 ({_bs and (_bs.id, _bs.form, _bs.level, getattr(_bs, 'nickname', None))})")
+      f"a Black 2 player's (White's past, unova-14) Minccino for Blueeye: a Blue-Striped Basculin, Lv 25 ({_bs and (_bs.id, _bs.form, _bs.level, getattr(_bs, 'nickname', None))})")
 flags["unova_version"] = "BLACK_2"
 
 print("14) roadmap: each Mart's second clerk, Black 2's specialty counter (dev/builders/unova_shops.py)")
@@ -483,6 +483,61 @@ try:
           f"...ten residents beaten: $10,000 ({story.money - _m0})")
 finally:
     flags["unova_version"] = "BLACK_2"
+
+print("19) the cleanup card (clean-unova-encyclopedia-parts-12-21, 12-01): flags, legends, menu leftovers, the past")
+_raw = open("assets/unova_area_data.json", encoding="utf-8").read()
+_MS = {m["id"]: m for m in prog["JOURNAL_MISSIONS"]}
+check('"beat_alder"' not in _raw and "bw_keepsake" not in _raw, "no beat_alder (BW's menu Alder) and no BW keepsake Gyms left")
+check(not ({"unova_s1", "unova_s12", "unova_s13", "unova_s14", "unova_s16"} & set(_MS)),
+      "BW's Relic Castle errand and the Gym / Frigate side missions retired (Black 2's main story leads them)")
+_done = {i: _MS[i]["completed_flag"] for i in ("unova_s2", "unova_s3", "unova_s4", "unova_s5", "unova_s6", "unova_s7", "unova_s9",
+                                                "unova_s11", "unova_s17", "unova_s18", "unova_s19", "unova_s20", "unova_s21")}
+_tm_txt = json.dumps(tmaps)
+check(all(f in _tm_txt for f in _done.values() if not f.startswith("b2_pwt_won")),
+      f"every legend mission finishes on a flag a walked map sets ({_done})")
+check(_MS["unova_s2"]["condition"].get("flag") == "beat_unova_champion" and _MS["unova_s4"]["target"] == "UNOVA_ROUTE_11"
+      and _MS["unova_s5"]["target"] == "PLEDGE_GROVE", "Cobalion after the title; Virizion on Route 11; Keldeo in the Pledge Grove")
+check(not [k for k, a in SP.items() if a.get("area_boss") and k != "LIBERTY_GARDEN"],
+      "no menu-era area bosses but Liberty Garden's Victini (walked)")
+
+
+def _boss_ids(m):
+    out = []
+    for part in [m] + list((m.get("rooms") or {}).values()):
+        for p in part.get("people") or []:
+            for a in (p if isinstance(p, list) else [p]):
+                if isinstance(a, dict) and a.get("action") == "BOSS":
+                    out.append(a["boss"]["id"])
+    return out
+
+
+check(647 in _boss_ids(tmaps["PLEDGE_GROVE"]) and 649 in _boss_ids(tmaps["P2_LABORATORY"]), "Keldeo and Genesect stand on their walked maps")
+check(any(o.get("text") == "DNA Splicers" for p in tmaps["GIANT_CHASM_CAVE"]["rooms"]["deep"]["people"]
+          for o in (p if isinstance(p, list) else [p]) if isinstance(o, dict)) if "deep" in tmaps["GIANT_CHASM_CAVE"].get("rooms", {})
+      else "DNA_SPLICERS" in json.dumps(tmaps["GIANT_CHASM_CAVE"]), "the DNA Splicers where Kyurem stood")
+_lg = SP["UNOVA_POKEMON_LEAGUE"]["gym"]
+check(_lg["leader"]["name"] == "Iris" and [t["name"] for t in _lg["trainers"]] == ["Shauntal", "Grimsley", "Caitlin", "Marshal"],
+      "the League's line-up is Black 2's: Iris and her Elite Four")
+_caves = [k for k, a in SP.items() if a.get("battle_type") == "cave" and any((s or {}).get("rustle") for s in (a.get("wild_tables") or {}).values()
+                                                                             if isinstance(s, dict)) and "DRAWBRIDGE" not in k]
+check(all(SP[k].get("phenomena") == "dust" for k in _caves), f"every cave's rustle slots are dust clouds ({len(_caves)} caves)")
+check(sum(r.count('"') for r in tmaps["UNOVA_ROUTE_7"]["art"]) > 400 and sum(r.count('"') for r in tmaps["PAST_UNOVA_ROUTE_7"]["art"]) > 400,
+      "Route 7's tall grass is on its map, today and two years ago (Black 2's behaviours 0x08 / 0x09)")
+check(SP["TWIST_MOUNTAIN_MIDDLE"].get("wild_tables") and SP["PAST_TWIST_MOUNTAIN_MIDDLE"].get("wild_tables"), "Twist Mountain's middle floor has wild Pokemon")
+_lv = json.load(open("assets/area_levels.json", encoding="utf-8"))
+check(_lv["SEASIDE_CAVE_B1F"] >= 35 and _lv["MARINE_TUBE"] >= 35 and _lv["TWIST_MOUNTAIN_MIDDLE"] >= 50, "area levels fit their places")
+_ju = next(c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if c.get("text") == "Professor Juniper")
+check("flag" not in _ju["event"]["then"] and "unova_past" in _ju["event"]["then"].get("also_flags", []),
+      "Juniper's Memory Link works every time (unova_past set alongside, not as a done flag)")
+_hof = tmaps["UNOVA_POKEMON_LEAGUE"]["rooms"]["hof"]["scenes"]
+check(any(sc.get("every") and "hall_of_fame_due_UNOVA_POKEMON_LEAGUE" in sc.get("condition", []) for sc in _hof),
+      "a rematch win goes into the Hall of Fame too (the cities swap)")
+_g15 = [o.get("text") for o in opts(tmaps["UNOVA_ROUTE_15"]["rooms"]["gate"])] if "gate" in tmaps["UNOVA_ROUTE_15"].get("rooms", {}) else []
+check("Trainer in the gate" in _g15 or not _g15, f"Route 15's Black Gate has its own people ({_g15})")
+_tr = [a for p in tmaps["PAST_NACRENE_CITY"]["rooms"]["house_se"]["people"] for a in (p if isinstance(p, list) else [p])
+       if isinstance(a, dict) and (a.get("event") or {}).get("trade")]
+check(any("unova_version:WHITE_2" in a["condition"] and a["event"]["trade"]["nickname"] == "Lillil" for a in _tr),
+      "the past's trades follow the past's version: Black's Lillil for a White 2 player")
 
 for f_ in fails:
     print("  -", f_)

@@ -289,7 +289,7 @@ flags["visited_RELIC_CASTLE"] = True
 jn.set_tab("SIDE"); jn.draw()
 side = {r["mission"]["id"] for r in jn.rows if r.get("mission")}
 check({"b2_s_r4_trade", "b2_s_join", "b2_s_royal"} <= side, f"SIDE: Route 4's swap, Join Avenue, the Royal Unova ({sorted(side)})")
-check(not side & {"unova_s1", "unova_s6", "unova_s12", "unova_s13"}, "SIDE: menu-era errands for rebuilt places stay hidden (Relic Castle's, Cheren's and Roxie's)")
+check(not side & {"unova_s1", "unova_s12", "unova_s13"}, "SIDE: menu-era errands for rebuilt places stay hidden (Relic Castle's, Cheren's and Roxie's; retired 12-01)")
 pygame.image.save(g.screen, os.path.join(S, "quest_book_unova_side.png"))
 from src.world import medals as _medals
 story.inventory["MEDAL_BOX"] = 1; flags["medal_box"] = True
