@@ -340,6 +340,40 @@ _tms = set(_PMS(g, g.current_state)._shop_items())
 _mt = {e["item"] for e in SP["MISTRALTON_CITY"]["extra_stock"]}
 check(len(_mt) == 4 and _mt <= _tms, f"Mistralton's TM department: Hail, Sunny Day, Rain Dance, Sandstorm on the shelves ({sorted(_mt)})")
 
+print("15) roadmap: Unity Tower walked (Black 2's zones 147-149), by ship from Castelia's pier after the Hall of Fame")
+_ut = tmaps["UNITY_TOWER"]
+_sa = [c for c in opts(tmaps["CASTELIA_CITY"]["rooms"]["unity_pier"]) if (c.get("event") or {}).get("travel") == "UNITY_TOWER"]
+check(_sa and _sa[0]["event"].get("requires") == ["b2_hall_of_fame"], "Castelia's pier: the ship out, once you're in the Hall of Fame")
+check(any((c.get("event") or {}).get("travel") == "CASTELIA_CITY" for c in opts(_ut)), "the sailor on the dock takes you back")
+_lifts = [c for r in ("lobby", "floor") for c in opts(_ut["rooms"][r]) if (c.get("event") or {}).get("lift")]
+check(len(_lifts) == 2, "a lift attendant on each floor")
+_ml = [c for c in opts(_ut["rooms"]["floor"]) if c.get("action") == "BOSS"]
+check(_ml and _ml[0]["boss"]["id"] == 648 and _ml[0]["boss"]["level"] == 50, "Meloetta on the upper floor, Lv 50")
+check(not ({"COLD_STORAGE", "NS_CASTLE", "UNOVA_ROUTE_10", "DRAGONSPIRAL_SUMMIT"} & set(SP)) and not SP["UNITY_TOWER"].get("route_menu")
+      and "Unity Tower" not in json.dumps(SP["CASTELIA_CITY"].get("travel_options")), "the unused menu entries are gone")
+_UTS = os.environ.get("UNITY_SHOTS")   # (set it to a folder to keep the pictures)
+
+
+def _uts(name):
+    if _UTS:
+        g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), os.path.join(_UTS, name))
+
+
+_st = town("CASTELIA_CITY", (12, 11), "unity_pier", face=(0, -1))
+talk(_st, "Ship attendant"); _st = until(("DungeonState",), 300)
+check(type(_st).__name__ == "DungeonState" and story.current_area_key == "UNITY_TOWER"
+      and tuple(_st.run.player) == (21, 26), f"the ship takes you there, off at the dock ({story.current_area_key})")
+_uts("ut_dock.png")
+_st = town("UNITY_TOWER", (11, 11), "lobby")
+check(talk(_st, _lifts[0]["text"]), "the lobby's lift attendant answers")
+_pk = g.current_state
+check([c[0] for c in getattr(_pk, "choices", [])] == ["Upper floor"], f"...the lift's floors ({[c[0] for c in getattr(_pk, 'choices', [])]})")
+if getattr(_pk, "choices", None):
+    _pk.pick(_pk.choices[0][1]); settle(30)
+_st = g.current_state
+check(getattr(_st, "room", None) == "floor" and tuple(_st.player) == (4, 5), f"...up to the upper floor, by Meloetta ({getattr(_st, 'room', None)})")
+_uts("ut_floor.png")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

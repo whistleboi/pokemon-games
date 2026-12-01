@@ -36911,10 +36911,6 @@
           "condition": "has_insect_badge"
         },
         {
-          "text": "Unity Tower",
-          "target_area": "UNITY_TOWER"
-        },
-        {
           "text": "Castelia Sewers",
           "target_area": "CASTELIA_SEWERS"
         },
@@ -46649,47 +46645,6 @@
       },
       "level": 28
     },
-    "COLD_STORAGE": {
-      "area_type": "dungeon",
-      "route_name": "Cold Storage",
-      "region": "UNOVA",
-      "battle_type": "indoor",
-      "wild_pool_percentages": "UNOVA_COLD_STORAGE_PERCENTAGES",
-      "min_rounds": 2,
-      "backgrounds": { "main": "cold_storage.png", "battle": "battle_cold_storage.png" },
-      "trainer_pool": [
-        {
-          "name": "Plasma Grunt",
-          "class": "PLASMA",
-          "sprite": "plasma_grunt.png",
-          "team": [582, 613],
-          "rewards": { "balls": 3 },
-          "dialogue": {
-            "intro": ["Team Plasma is using this facility!"],
-            "player_won": ["Retreat!"],
-            "player_lost": ["Cold enough for you?"]
-          }
-        },
-        {
-          "name": "Commander Zinzolin",
-          "class": "PLASMA",
-          "sprite": "zinzolin.png",
-          "is_boss_battle": true,
-          "team": [582, 613, 615],
-          "rewards": { "balls": 8 },
-          "dialogue": {
-            "intro": ["I am Zinzolin of the Seven Sages. You are far too persistent."],
-            "player_won": ["...My cold logic failed me."],
-            "player_lost": ["Team Plasma's grip on Unova is absolute."]
-          }
-        }
-      ],
-      "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE PLASMA", "action": "TRAINER", "condition": "has_trainers", "color": "GOLD", "flag_condition": "not cold_storage_cleared" },
-        { "text": "Driftveil City", "action": "EXIT", "target_area": "DRIFTVEIL_CITY", "condition": "can_exit", "color": "RED" }
-      ]
-    },
     "CHARGESTONE_CAVE": {
       "area_type": "dungeon",
       "route_name": "Chargestone Cave",
@@ -52527,21 +52482,6 @@
       },
       "surf_pool_percentages": "GIANT_CHASM_CAVE_SURF_PERCENTAGES"
     },
-    "NS_CASTLE": {
-      "area_type": "dungeon",
-      "route_name": "N's Castle",
-      "region": "UNOVA",
-      "battle_type": "indoor",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "backgrounds": { "main": "ns_castle.png", "battle": "battle_ns_castle.png" },
-      "trainer_pool": [
-        {"name": "Plasma Sage Bronius", "class": "PLASMA", "sprite": "plasma_sage.png", "is_boss_battle": true, "team": [563, 609], "rewards": {"balls": 8}},
-        {"name": "Plasma Sage Ryoku", "class": "PLASMA", "sprite": "plasma_sage.png", "is_boss_battle": true, "team": [561, 576], "rewards": {"balls": 8}},
-        {"name": "Plasma Sage Gorm", "class": "PLASMA", "sprite": "plasma_sage.png", "is_boss_battle": true, "team": [538, 534], "rewards": {"balls": 8}, "victory_flag": "plasma_sages_defeated"}
-      ],
-      "route_menu": [{"text": "BATTLE PLASMA SAGE", "action": "TRAINER", "condition": "has_trainers", "color": "GOLD"}, {"text": "CONFRONT N", "action": "EVENT", "color": "GOLD", "flag_condition": "not defeated_n_castle", "event": {"requires": ["beat_alder", "plasma_sages_defeated"], "fail": ["The Seven Sages block the way to N's throne room. Defeat the Plasma Sages first!"], "lines": ["N: {player_name}. You became Champion. But my castle stands.", "Zekrom answers to me — the hero of ideals.", "Face me. And if your truth is real — prove it here."], "battle": {"name": "N", "class": "PKMN_TRAINER", "sprite": "n.png", "team": [644, 584, 565, 601, 571, 598], "rewards": {"balls": 10}, "is_boss_battle": true, "dialogue": {"player_won": ["N: You won. Your truth... it burned through everything I prepared.", "Maybe... ideals and truth don't have to be enemies.", "I need time. Time to understand what I missed."], "player_lost": ["N: Ideals that are unwavering — that is what wins.", "Pokémon liberation will come to Unova."]}}, "flag": "defeated_n_castle"}}, {"text": "STOP GHETSIS", "action": "EVENT", "color": "GOLD", "flag_condition": "not beat_unova_champion", "event": {"requires": ["defeated_n_castle"], "fail": ["N is still waiting in his throne room."], "lines": ["Ghetsis: Hahaha. So N lost to a child.", "No matter. N was never the point.", "I will take that Legendary Pokémon — and with it, I will rule this world!", "No one can stop me now. ABSOLUTELY NO ONE!"], "battle": {"name": "Ghetsis", "class": "ROCKET_LEADER", "sprite": "ghetsis.png", "team": [563, 626, 537, 625, 604, 635], "rewards": {"balls": 15, "MASTER_BALL": 1}, "is_boss_battle": true, "dialogue": {"player_won": ["Ghetsis: Im...possible. A child...defeated me?!", "Looker: Stand down, Ghetsis. International Police — it's over.", "You received the MASTER BALL!"], "player_lost": ["Ghetsis: Pathetic. Not even worthy of witnessing my new world."]}, "movesets": {"563": ["SHADOW-BALL", "PROTECT", "PSYCHIC", "TOXIC"], "626": ["HEAD-CHARGE", "WILD-CHARGE", "EARTHQUAKE", "POISON-JAB"], "537": ["MUDDY-WATER", "RAIN-DANCE", "EARTHQUAKE", "SLUDGE-WAVE"], "625": ["NIGHT-SLASH", "STONE-EDGE", "X-SCISSOR", "METAL-BURST"], "604": ["WILD-CHARGE", "FLAMETHROWER", "ACROBATICS", "CRUNCH"], "635": ["DRAGON-PULSE", "FIRE-BLAST", "SURF", "FOCUS-BLAST"]}}, "flag": "beat_unova_champion"}}, {"text": "Pokémon League", "action": "EXIT", "target_area": "UNOVA_POKEMON_LEAGUE", "condition": "can_exit", "color": "RED"}]
-    },
     "VICTORY_ROAD_UNOVA": {"area_type": "dungeon", "route_name": "Victory Road", "region": "UNOVA", "battle_type": "cave", "wild_pool_percentages": "UNOVA_VICTORY_ROAD_PERCENTAGES", "min_rounds": 3, "backgrounds": {"main": "victory_road_unova.png", "battle": "battle_victory_road_unova.png"}, "trainer_pool": [], "route_menu": []},
     "VICTORY_ROAD_CAVE_1F": {
       "area_type": "dungeon",
@@ -56072,17 +56012,9 @@
       "battle_type": "indoor",
       "wild_pool_percentages": null,
       "min_rounds": 0,
-      "backgrounds": { "main": "unity_tower.png" },
-      "route_menu": [
-        {
-          "text": "Follow the Melody",
-          "action": "BOSS",
-          "condition": ["boss_not_defeated", "beat_unova_champion"],
-          "color": "GOLD"
-        },
-        { "text": "Castelia City", "action": "EXIT", "target_area": "CASTELIA_CITY", "condition": "can_exit", "color": "RED" }
-      ],
-      "area_boss": { "id": 648, "name": "Meloetta", "victory_flag": "UNITY_TOWER_boss_defeated" }
+      "backgrounds": {
+        "main": "unity_tower.png"
+      }
     },
     "PAST_UNOVA_ROUTE_1": {
       "area_type": "wild_route",
@@ -65620,41 +65552,6 @@
         ]
       }
     },
-    "UNOVA_ROUTE_10": {
-      "area_type": "wild_route",
-      "route_name": "Route 10",
-      "region": "UNOVA",
-      "battle_type": "field",
-      "wild_pool_percentages": "UNOVA_ROUTE_10_PERCENTAGES",
-      "min_rounds": 2,
-      "trainer_pool": [
-        {
-          "name": "Ace Trainer Shanta",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "is_boss_battle": true,
-          "team": [587, 537],
-          "rewards": { "balls": 3 }
-        },
-        {
-          "name": "Veteran Edgar",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "is_boss_battle": true,
-          "team": [576, 539],
-          "rewards": { "balls": 5 }
-        }
-      ],
-      "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN" },
-        { "text": "Opelucid City", "action": "EXIT", "target_area": "OPELUCID_CITY", "condition": "can_exit", "color": "RED" },
-        { "text": "Victory Road", "action": "EXIT", "target_area": "VICTORY_ROAD_UNOVA", "condition": "can_exit", "color": "RED" }
-      ],
-      "next_area": "VICTORY_ROAD_UNOVA",
-        "on_enter_event": {"type": "trainer_battle", "trainer": {"who": "cheren", "class": "PKMN_TRAINER", "team": [521, 510, 512, 500], "team_choice": {"495": [521, 510, 512, 500], "498": [521, 510, 514, 503], "501": [521, 510, 516, 497]}, "levels": [43, 43, 43, 45], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"intro": ["Cheren: The League is close. One more battle, to see where we stand."], "player_won": ["Cheren: Go on. You'll reach the Champion."], "player_lost": ["Better luck next time!"]}}, "condition": ["has_legend_badge", "not:beat_alder"], "flag_check": "defeated_cheren_route10"}
-    },
     "UNOVA_ROUTE_11": {
       "area_type": "wild_route",
       "route_name": "Route 11",
@@ -71989,26 +71886,6 @@
       },
       "level": 31
     },
-    "DRAGONSPIRAL_SUMMIT": {
-      "area_type": "dungeon",
-      "route_name": "Dragonspiral Tower Summit",
-      "region": "UNOVA",
-      "battle_type": "mountain",
-      "backgrounds": { "main": "dragonspiral_summit.png" },
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "route_menu": [
-        {
-          "text": "Awaken Reshiram",
-          "action": "BOSS",
-          "condition": ["boss_not_defeated"],
-          "color": "GOLD"
-        },
-        { "text": "Dragonspiral Tower", "action": "EXIT", "target_area": "DRAGONSPIRAL_TOWER", "condition": "can_exit", "color": "RED" }
-      ],
-      "next_area": "DRAGONSPIRAL_TOWER",
-      "area_boss": { "id": 643, "level": 50, "name": "Reshiram", "victory_flag": "DRAGONSPIRAL_SUMMIT_boss_defeated" }
-    },
     "LIBERTY_GARDEN": {
       "area_type": "dungeon",
       "route_name": "Liberty Garden",
@@ -72861,7 +72738,6 @@
     "510": 10,
     "89": 5
   },
-  "UNOVA_ROUTE_10_PERCENTAGES": {"507": 30, "629": 15, "626": 20, "590": 10, "539": 5, "627": 15, "538": 5, "591": 4, "531": 5, "587": 4, "508": 2},
   "UNOVA_ROUTE_11_PERCENTAGES": {
     "55": 20,
     "616": 15,
@@ -72992,7 +72868,6 @@
     "562": 40,
     "27": 20
   },
-  "UNOVA_COLD_STORAGE_PERCENTAGES": {"507": 35, "582": 30, "572": 20, "532": 15, "531": 5, "573": 2, "508": 2},
   "UNOVA_CHARGESTONE_CAVE_PERCENTAGES": {
     "595": 39,
     "599": 24,
