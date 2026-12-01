@@ -17,6 +17,7 @@ GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "k
 # an open tile), but for those in NO_BALL.
 BALLS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_balls.json"), encoding="utf-8"))["balls"]
 NO_BALL = {(285, 7), (285, 8),            # (Route 22 past the river: shut till Surf)
+           (266, 3),                      # (Route 8's HP Up among the ledges by the cave: a tile X's grid shuts)
            (334, 7),                      # (Connecting Cave's TM40, up past its Strength boulder)
            (157, 12), (157, 13),          # (Cyllage's X Defense and X Sp. Atk, on ledges our grid doesn't reach)
            (272, 7), (272, 10), (272, 12)}   # (Route 13's Smooth Rock, Sun Stone, Flame Plate: past grind rails, Rock Smash)
@@ -1349,7 +1350,8 @@ ROUTE_8 = route(
     edges={157: "CYLLAGE_CITY", 45: "AMBRETTE_TOWN"},
     exits={">": ("CONNECTING_CAVE", [(77, 13)]), "v": ("AMBRETTE_TOWN", [(45, y) for y in range(117, 120)])},   # (the Aquarium's back door)
     trainers={16: ("Fisherman Wharton", 3), 17: ("Fisherman Shad", 3), 18: ("Rising Star Rhys", 3), 19: ("Rising Star Paulette", 3),
-              20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3)},
+              20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3),
+              21: ("Swimmer Ramses", 3), 22: ("Swimmer Estaban", 3)},   # (out at sea: Surf)
     split=True, landings=[(76, 13), (44, 1)],   # (two halves, as X: the upper one from Connecting Cave down to Ambrette's east side,
     #  the lower one from Ambrette's west side up to Cyllage)
     scenes=[{"trigger": {"zone": [58, 16, 70, 24]}, "condition": ["not:xy_coastal_dex"], "flag": "xy_coastal_dex",
@@ -1616,9 +1618,8 @@ GEOSENGE = town(
     rooms={
         "center": room(24, {3: {"text": "Nurse", "action": "HEAL"}, 9: {"text": "Shop", "action": "SHOP"},
                             0: _say("Backpacker", "The big stones hardly weather at all. People here say they stand for forever."),
-                            # (X: TM66 Payback from him - a stand-in till the Journal's "Old Rivals" Feat stops paying TM247,
-                            #  card clean-journal-kalos-payback-feat; then back to _gift(..., "TM247", "xy_tm_payback", ...))
-                            1: _say("Monsieur", "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!")}, {}),
+                            1: _gift("Monsieur", ["Payback hits twice as hard if the foe moves first. Take this TM and see for yourself!"],
+                                     "TM247", "xy_tm_payback", ["Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"])}, {}),   # (X's TM66 Payback; the Journal's Old Rivals Feat moved off TM247, main 10910960b)
         "hotel": room(25, {2: _say("Hotel owner", "Welcome to Hotel Marine Snow, in Geosenge - the town of stones!"),
                            5: _say("Backpacker", "I came all this way just to see the stones. Worth it!")},
                       {}, links={26: ("^", "ROOM:hotel_2f")}),
@@ -1952,7 +1953,7 @@ COUMARINE_GYM = room(
                   (70, 72, _gym_trainer6(3, "Pokemon Ranger Twiggy", [44, 103], [29, 31],
                                          "Pokemon Ranger Twiggy: You'll have to get past me first!",
                                          "Pokemon Ranger Twiggy: Snapped like a twig!", girl=True)),
-                  (74, 66, _gym_trainer6(4, "Pokemon Ranger Maurice", [597, 271, 455], [29, 29, 29],
+                  (74, 66, _gym_trainer6(4, "Pokemon Ranger Maurice", [597, 455, 271], [29, 29, 29],
                                          "Pokemon Ranger Maurice: Ramos is just above. Not so fast!",
                                          "Pokemon Ranger Maurice: Go on, he's waiting."))])
 # (X's Gym is a great tree climbed by ropes and swinging vines on several floors, which one flat walk grid can't hold:
@@ -1980,7 +1981,7 @@ COUMARINE = town(
                               3: _say("Attendant", "Welcome. Will you be riding the monorail? The platform's right behind me."),
                               2: _say("Waitress", "Even the movie star Diantha rides the monorail! It's a one-track mind around here!"),
                               4: _say("Boy", "Monorails are cool! You can see really far from the window!")},
-                        {}, stairs={(6, 1): ("r", "ROOM:hill_station")}, scenes=[SYC_FLY]),
+                        {}, stairs={(6, 1): ("t", "ROOM:hill_station")}, scenes=[SYC_FLY]),
         "hill_station": room(193, {0: _gift("Man", ["The monorail going back and forth reminds me of a Metronome. Here - take one!"],
                                             "METRONOME", "xy_metronome",
                                             ["A Pokemon holding a Metronome gets stronger using one move over and over!"]),
@@ -1988,7 +1989,7 @@ COUMARINE = town(
                                    2: _say("Boy", "Which is cooler: Pokemon or monorails? I say both!"),
                                    3: _say("Girl", "The monorail runs all day long!"),
                                    4: _say("Attendant", "Hello! The monorail down to the bay leaves from the platform behind me.")},
-                             {}, links={188: ("v", "ROOM:hillcrest")}, stairs={(6, 1): ("r", "ROOM:seaside")}),
+                             {}, links={188: ("v", "ROOM:hillcrest")}, stairs={(6, 1): ("t", "ROOM:seaside")}),
         "hillcrest": room(188, {0: _say("Girl", "Having lots of Poke Miles will give you a big smile!"),
                                 1: _say("Girl by the steps", "Rain Dance makes Thunder never miss! Drizzle, you're fantastic!"),
                                 2: _say("Tierno", "Tierno: If you've got a Pokemon that knows a cool move, show it to me! It'll take my dancing to the next level!"),
@@ -5904,6 +5905,249 @@ for _p in HQ["rooms"]["chamber"]["people"]:
             _o["action"] = "EVENT"
             _o["event"] = {"world": "kalos_story", "lines": ["(%s stirs, and its eyes open.)" % _b["name"]],
                            "legend": {"id": _b["id"], "name": _b["name"], "level": _b["level"], "victory_flag": _b["victory_flag"]}}
+
+# ======================================================================== batch 14f: Legends Z-A's side missions (11-30)
+# Only those with a content reason (Jordan, questions/KALOS.md: a Mega Stone, a legend or Mythical, a key item or a TM-style
+# unlock): ten that give a TM and one that gives the Galarica Cuff and Wreath - kanto_handoff/kalos_check/ZA_SIDE_LIST.md
+# (Bulbapedia's side mission pages, 11-30; our own words). Bulbapedia names no spots or unlock points: each opens with the
+# main mission at its level band and stands on a street by the kind of place it names. Z-A's TMs given as ours, by move.
+_SM_GO = {"lv30": "za_mm10", "lv36": "za_mm14", "lv45": "za_mm19", "lv50": "za_mm24", "lv55": "za_mm26"}
+
+
+def _sm(no, text, sheet, lines, team, lvls, won, tm, cond, name=None, cls="PKMN_TRAINER", sprite="b2_ace_trainer_f.png", done=None, **kw):
+    """One side mission's battle: its flag za_sm<no>, and its TM (or items) handed over by its own whole-map scene."""
+    flag = "za_sm%03d" % no
+    return _za_fight(text, sheet, lines, flag, _za_battle(name or text, cls, sprite, team, lvls, won, **kw), cond,
+                     done=done or ["(Side Mission %03d complete.)" % no])
+
+
+def _sm_reward(m, no, gift, lines):
+    _gift_scene(m, "za_sm%03d" % no, "za_sm%03d_got" % no, lines, {"gift_item": dict(gift)})
+
+
+def _course(no, stages, tm, cond):
+    """Rintaro's Full Course of Battles at Le Nah: the Gourmets one after another (Z-A's no-healing rule isn't built -
+    each is its own battle). One table, its options in order; the last sets za_sm<no>."""
+    out, prev = [], list(cond)
+    for i, (who, team, lv) in enumerate(stages):
+        flag = "za_sm%03d" % no if i == len(stages) - 1 else "za_sm%03d_%d" % (no, i + 1)
+        out.append(_za_fight("Full Course %s" % ("*" * {29: 1, 60: 2, 94: 3}[no]), "kx_man.png",
+                             ["Rintaro: Full Course of Battles, course %d of %d - %s, at your table." % (i + 1, len(stages), who)],
+                             flag, _za_battle(who, "GOURMET", "b2_waiter.png", team, [lv] * len(team),
+                                              "%s: My compliments to the Trainer." % who,
+                                              **({"mega": 248} if 248 in team else {})),
+                             prev, done=["Rintaro: The full course, finished. Bravo."]))
+        prev = list(cond) + [flag]
+    return out
+
+
+# ---------------------------------------------------------------------- Lv. 30-34 (after Zygarde's test, MM10)
+_sm26 = _street(LUMIOSE_SOUTH, _TAXI[0] + 12, _TAXI[1] + 4)
+_add_person(LUMIOSE_SOUTH, *_sm26, _sm(
+    26, "Armie", "kx_man_2.png", ["Armie: Burn, Litleo, burn! My Fire team never cools down. Want to feel the heat?"],
+    [667, 229, 322], [30, 30, 30], "Armie: Burned out... Here, keep the fire going with this.", "TM107", [_SM_GO["lv30"]]))
+_sm_reward(LUMIOSE_SOUTH, 26, {"TM107": 1, "FIRE_STONE": 1}, ["(Armie hands you TM Will-O-Wisp and a Fire Stone.)"])
+_LENAH = LUMIOSE_SOUTH["rooms"]["le_nah"]
+_add_person(_LENAH, *_near_open(_LENAH, 6, 20), _course(29, [("Gourmet Audrey", [511, 672], 30), ("Gourmet Thomas", [515, 318], 30),
+                                                            ("Gourmet Thierry", [513, 667], 30)], "TM103", [_SM_GO["lv30"]]))
+_sm_reward(_LENAH, 29, {"TM103": 1}, ["Rintaro: One Star, cleared. Your reward: TM Substitute."])
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ[0] - 8, _HZ[1] + 5), _sm(
+    34, "Psychic", "kx_psychic.png", ["Psychic: Light Screen and Reflect - my walls stand firm. Can you break them?"],
+    [666, 64], [34, 34], "Psychic: My walls... crumbled. Take this - build your own.", "TM074", [_SM_GO["lv30"]], sprite="b2_ace_trainer_m.png"))
+_sm_reward(LUMIOSE_PLAZAS, 34, {"TM074": 1}, ["(You receive TM Reflect.)"])
+
+# ---------------------------------------------------------------------- Lv. 36-45 (Rank E, MM14 / Rank D, MM19)
+_add_person(LUMIOSE_SOUTH_W, *_street(LUMIOSE_SOUTH_W, 50, 120), _sm(
+    41, "Hiker", "kx_hiker.png", ["Hiker: Watch your step - this court's full of traps, and I set them."],
+    [95, 323, 569], [36, 36, 37], "Hiker: Sprung my own trap. Here - spikes of your own.", "TM090", [_SM_GO["lv36"]], sprite="b2_veteran_m.png"))
+_sm_reward(LUMIOSE_SOUTH_W, 41, {"TM090": 1}, ["(You receive TM Spikes.)"])
+_add_person(LUMIOSE_NORTH, *_street(LUMIOSE_NORTH, 120, 60), _sm(
+    46, "Bird Keeper", "kx_backpacker.png", ["Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."],
+    [16, 17, 18], [42, 42, 43], "Bird Keeper: Grounded. You've earned your wings - here.", "TM097", [_SM_GO["lv45"]], sprite="b2_ace_trainer_m.png"))
+_sm_reward(LUMIOSE_NORTH, 46, {"TM097": 1}, ["(You receive TM Fly.)"])
+_add_person(_LENAH, *_near_open(_LENAH, 12, 20), _course(60, [("Gourmet Talia", [18, 334, 663], 45), ("Gourmet Georges", [95, 689, 306], 45),
+                                                             ("Gourmet Michelle", [315, 71, 460], 45), ("Gourmet Adeline", [225, 713, 362], 45),
+                                                             ("Gourmet Yannick", [65, 80, 475], 45)], "TM314", [_SM_GO["lv45"], "za_sm029"]))
+_sm_reward(_LENAH, 60, {"TM314": 1}, ["Rintaro: Two Stars, cleared. Your reward: TM Whirlwind."])
+
+# ---------------------------------------------------------------------- Lv. 50-54 (Rank C, MM24)
+_add_person(LUMIOSE_PLAZAS_S, *_street(LUMIOSE_PLAZAS_S, 60, 40), _sm(
+    75, "Girl", "kx_schoolgirl.png", ["Girl: Have you seen Pokemon from Galar? Mine are a little unusual."],
+    [2023, 2030], [50, 50], "Girl: You know your stuff. These are for a Galarian Slowpoke - the Cuff and the Wreath.", None,
+    [_SM_GO["lv50"]], sprite="b2_ace_trainer_f.png"))
+_sm_reward(LUMIOSE_PLAZAS_S, 75, {"GALARICA_CUFF": 1, "GALARICA_WREATH": 1}, ["(You receive the Galarica Cuff and the Galarica Wreath.)"])
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ[0] + 12, _HZ[1] - 4), _sm(
+    79, "Fairy Fan", "kx_woman.png", ["Fairy Fan: My Clefairy only know Metronome. Anything can happen - shall we?"],
+    [35, 35, 36], [51, 51, 52], "Fairy Fan: Fate swung your way. Take the move itself.", "TM080", [_SM_GO["lv50"]],
+    movesets={"35": ["METRONOME"], "36": ["METRONOME"]}))
+_sm_reward(LUMIOSE_PLAZAS, 79, {"TM080": 1}, ["(You receive TM Metronome.)"])
+_add_person(LUMIOSE_SOUTH, *_street(LUMIOSE_SOUTH, _TAXI[0] + 3, _TAXI[1] + 3), _sm(
+    88, "Novice Cabbie", "kx_woman_1.png",
+    ["Cabbie: Taxi? I only know the way to Magenta's Pokemon Center... Hop in.",
+     "(A wobbly ride later, you're at Magenta's Center. The cabbie wants to battle - to settle her nerves.)"],
+    [587, 530, 428], [53, 53, 54], "Cabbie: Faster next time, I promise. Take this - for speed.", "TM004", [_SM_GO["lv50"]], cls="DRIVER"))
+_sm_reward(LUMIOSE_SOUTH, 88, {"TM004": 1}, ["(You receive TM Agility.)"])
+
+# ---------------------------------------------------------------------- Lv. 55-57 (Rank B, after the SBC's invitation, MM26)
+_add_person(_LENAH, *_near_open(_LENAH, 18, 20), _course(94, [
+    ("Gourmet", [71, 545, 569], 55), ("Gourmet", [323, 663, 668], 55), ("Gourmet", [703, 36, 282], 55),
+    ("Gourmet", [713, 302, 715], 55), ("Gourmet", [115, 94, 208], 55), ("Gourmet", [212, 448, 681], 55),
+    ("Gourmet", [142, 121, 478], 55), ("Gourmet", [24, 673, 407], 55), ("Gourmet", [130, 691, 149], 55),
+    ("Gourmet", [780, 227, 248], 55)], "TM181", [_SM_GO["lv55"], "za_sm060"]))
+_sm_reward(_LENAH, 94, {"TM181": 1}, ["Rintaro: Three Stars. Magnifique. Your reward: TM Knock Off."])
+_add_person(CENTRICO, *_street(CENTRICO, 50, 80), _sm(
+    96, "Artist", "kx_artist_f.png", ["Artist: Battle is art - and art is an explosion. Let us create."],
+    [703, 93, 95, 584, 569, 711], [57] * 6, "Artist: A masterpiece. Take this, and make your own.", "TM237", [_SM_GO["lv55"]]))
+_sm_reward(CENTRICO, 96, {"TM237": 1}, ["(You receive TM Self-Destruct.)"])
+
+
+# ======================================================================== the Battle Maison (Kiloude City; 11-30)
+# Jordan 11-30 (questions/KALOS.md "Battle Maison"; it was "dropped" before): X's own Maison building - zone 241, its
+# entrance (the Battle Shop's two counters) and zone 242, the hall (the receptionists) - behind Kiloude's door at (36, 32).
+# The streaks are the Battle Frontier's (src/world/frontier.py, facilities "kmaison" singles with Chatelaine Nita and
+# "kmaison2" doubles with Chatelaine Evelyn; X's Standard teams first, their Super teams after), started from the walked
+# town by kalos_story's "maison" event; Battle Points for each win (battle_points.py), spent at X's shop ("xy_items" /
+# "xy_tms"). Dana's triples and Morgan's rotations aren't in our battles: the two sisters stand in the hall and say so.
+_CHATELAINE = "sheet:kx_lady.png"
+MAISON_LOBBY = room(241, {0: {"text": "Battle Shop: items", "action": "BP_SHOP", "shop": "xy_items", "color": "GOLD"},
+                          1: {"text": "Battle Shop: TMs", "action": "BP_SHOP", "shop": "xy_tms", "color": "GOLD"},
+                          2: _say("Maison fan", "Four sisters run the Battle Maison. Win enough in a row and one of them battles you herself."),
+                          3: _say("Lady", "Every win here earns Battle Points. The shop by the door takes them.")},
+                    {}, links={242: ("^", "ROOM:maison_hall")})
+MAISON_HALL = room(242, {1: {"text": "Receptionist: singles", "action": "EVENT",
+                             "event": {"world": "kalos_story", "maison": "kmaison"}},
+                         2: {"text": "Receptionist: doubles", "action": "EVENT",
+                             "event": {"world": "kalos_story", "maison": "kmaison2"}},
+                         0: _say("Stylist", "The Chatelaines dress for every battle. Win and you'll see why they're the stars here."),
+                         3: _say("Waitress", "Tea between battles? Your Pokemon are healed before every one anyway."),
+                         5: {"text": "Espurr", "action": "EVENT", "_look": "mon:677", "event": {"lines": ["Espurr: Mew?"]}},
+                         9: _say("Gentleman", "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles.")},
+                   {}, links={241: ("v", "ROOM:maison")},
+                   extra_people=[(12, 6, _say("Chatelaine Nita", "Nita: Welcome to the Battle Maison. Single battles are my stage.", _look=_CHATELAINE)),
+                                 (14, 6, _say("Chatelaine Evelyn", "Evelyn: Double battles, darling. Two at once - do keep up.", _look=_CHATELAINE)),
+                                 (18, 6, _say("Chatelaine Dana", "Dana: Triple battles are mine... but they aren't held here. Try my sisters.", _look=_CHATELAINE)),
+                                 (20, 6, _say("Chatelaine Morgan", "Morgan: Rotation battles - spin and strike. Not here, I'm afraid. Nita and Evelyn will see you.", _look=_CHATELAINE))])
+_add_room(KILOUDE, 241, (36, 32), "maison", MAISON_LOBBY)
+KILOUDE["rooms"]["maison_hall"] = MAISON_HALL
+
+
+# (11-30, the playthrough: Ambrette's Aquarium's back door comes out on Route 8's Cyllage half, by its own steps (45, 118), as
+#  in X - without a pairing you landed by the town's east steps, in the half to Connecting Cave)
+_AQ = AMBRETTE["rooms"]["aquarium"]
+_AQ["edge_to"] = {"%d,%d" % (x, y): [45, 118] for y, row in enumerate(_AQ["art"]) for x, c in enumerate(row) if _AQ["exits"].get(c) == "KALOS_ROUTE_8"}
+
+
+# ======================================================================== every species in one playthrough (11-30)
+# Region Checklist "Every species obtainable in one playthrough": the Kalos dex's 457, each met the way X / Y give them
+# (Bulbapedia's species and place pages, 11-30) where our maps had no way yet - the Lost Hotel's shaking trash cans
+# (Trubbish Lv. 35; Rotom Lv. 38 on Tuesdays), the caves' ceilings (Woobat / Ferroseed: Glittering Cave Lv. 15-17,
+# Reflection Cave Lv. 21-23), Route 6's rustling bush (Audino Lv. 10-12), Glittering Cave's Old Amber and Ambrette's lab
+# (Aerodactyl Lv. 20) - and Jordan's two picks (questions/KALOS.md): Shuppet in the Lost Hotel (X: the Friend Safari only),
+# and Sycamore's gift of the two Kanto Pokemon you didn't choose once you're Champion. kalos_story's "wild" / "kanto_others".
+
+
+def _exit_spot(m, x, y):
+    """The open tile nearest (x, y) that you can walk to from the map's ways in (its exit tiles), and that doesn't stand
+    across the only way on (11-30: Glittering Cave's ceiling spot sat in its one-tile corridor, and nobody got past it)."""
+    rows = m["art"]
+    starts = [(a, b) for b, r in enumerate(rows) for a, ch in enumerate(r) if ch in (m.get("exits") or {})]
+    doors = set(starts) | {(a, b) for b, r in enumerate(rows) for a, ch in enumerate(r) if ch in "D^v<>"}
+
+    def walk(shut=None):
+        seen, todo = set(starts), list(starts)
+        while todo:
+            a, b = todo.pop()
+            for n in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if 0 <= n[1] < len(rows) and 0 <= n[0] < len(rows[0]) and n not in seen and n != shut                         and (rows[n[1]][n[0]] in '."X' or n in doors):
+                    seen.add(n)
+                    todo.append(n)
+        return seen
+    seen = walk()
+    near = sorted((t for t in seen if rows[t[1]][t[0]] == "."), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+    return list(next((t for t in near if len(walk(t)) == len(seen) - 1), near[0]))
+
+
+def _wild_spot(text, rows, look, lines, **more):
+    return {"text": text, "action": "EVENT", "_look": look, "event": dict({"world": "kalos_story", "wild": rows, "lines": lines}, **more)}
+
+
+TRASH = "sheet:b2_item_ball.png"
+_add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 12, 20), _wild_spot(
+    "Shaking trash can", [[568, 1, 35, 35]], TRASH, ["(The trash can is shaking... A Pokemon pops out!)"]))
+_add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 26, 20), _wild_spot(
+    "Rattling trash can", [[479, 1, 38, 38]], TRASH, ["(The trash can rattles and sparks... A Pokemon jumps out!)"],
+    weekday=1, quiet=["(The trash can is still. Something rattled in it once - on a Tuesday, someone said.)"]))
+_add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 20, 30), _wild_spot(
+    "Eerie shadow", [[353, 1, 36, 38]], "mon:353", ["(A shadow flickers between the broken walls...)"]))
+for _m, _lo, _hi, _w, _f, _at in ((GLITTERING, 15, 17, 85, 15, (20, 50)), (REFLECTION, 21, 23, 80, 20, (26, 30))):
+    _add_person(_m, *_exit_spot(_m, *_at), _wild_spot("Something on the ceiling", [[527, _w, _lo, _hi], [597, _f, _lo, _hi]],
+                                                      "mon:527", ["(Something drops from the ceiling!)"]))
+_add_person(ROUTE_6, *_exit_spot(ROUTE_6, 36, 40), _wild_spot(
+    "Rustling bush", [[531, 1, 10, 12]], "sheet:b2_item_ball.png", ["(The bush is rustling... A Pokemon leaps out!)"]))
+_GB1 = GLITTERING["rooms"]["b1f"]
+_add_person(_GB1, *_exit_spot(_GB1, 20, 10), {"text": "Cracked rock", "action": "EVENT", "_look": TRASH, "condition": ["not:xy_old_amber"],
+                                               "event": {"lines": ["(You smash the cracked rock. Inside, a piece of amber glows!)"],
+                                                         "gift_item": {"OLD_AMBER": 1}, "flag": "xy_old_amber"}})
+_FL = AMBRETTE["rooms"]["fossil_lab"]
+for _o in _FL["people"]:
+    if isinstance(_o, list) and any(isinstance(c, dict) and c.get("text") == "Fossil restorer" for c in _o):
+        _o.insert(len(_o) - 1, {"text": "Fossil restorer", "action": "EVENT", "condition": ["world:kalos_story:item:OLD_AMBER"], "event": {
+            "lines": ["The lab's restorer: Old Amber! Leave it with us... There! Your Pokemon is alive again!"],
+            "take_item": {"OLD_AMBER": 1}, "gift_pokemon": 142, "gift_level": 20, "flag": "xy_fossil_142"}})
+        _o[-1]["condition"] = list(_o[-1].get("condition") or []) + ["not:world:kalos_story:item:OLD_AMBER"]
+_add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), {"text": "Professor Sycamore ", "action": "EVENT", "_look": "sheet:kx_sycamore.png",
+                                                  "condition": [CHAMPION, "xy_kanto_starter", "not:xy_kanto_others"],
+                                                  "event": {"world": "kalos_story", "kanto_others": True}})
+
+
+# (11-30, the playthrough: Korrina's Gym's skate ramps are X's ledge tags, and a walked town has no ledges - they were walls,
+#  so nobody got past the entrance. On skates the ramps go both ways: plain floor.)
+_SG = SHALOUR["rooms"]["gym"]
+_SG["art"] = [r.replace("_", ".").replace("(", ".").replace(")", ".") for r in _SG["art"]]
+
+
+# ============================================================================ trainer portraits from X's models (11-30)
+# Region Checklist "trainer portraits" (Jordan 11-30: render X's own): every battle on the maps wears the portrait of the
+# model X stands that trainer in - by team and levels, or name - else the one its class and old stand-in now wear
+# (kalos_portraits.json, from kalos_map_tools/xtrainers.py apply; the pictures are assets/sprites/trainers/kx_tp_<model>.png).
+import re  # noqa: E402
+_PORTRAITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_portraits.json"), encoding="utf-8"))
+
+
+def _plain_name(n):
+    return " ".join(str(n or "").replace("é", "e").replace("É", "E").split()).lower()
+
+
+def _portrait(d):
+    if not isinstance(d.get("team"), list) or not isinstance(d.get("sprite"), str) or d.get("class") == "POKEMON":
+        return None
+    for word, spr in _PORTRAITS.get("by_person", {}).items():   # (the story's named people: their own models first)
+        if re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(word), _plain_name(d.get("name"))):
+            return spr
+    k = None
+    if isinstance(d.get("levels"), list):
+        k = "%s|%s" % (",".join(str(int(x)) for x in d["team"] if str(x).isdigit()), ",".join(str(int(x)) for x in d["levels"]))
+    return (_PORTRAITS["by_key"].get(k) or _PORTRAITS["by_name"].get(_plain_name(d.get("name")))
+            or _PORTRAITS["by_class"].get("%s|%s" % (d.get("class"), d["sprite"])))
+
+
+def _dress(o, seen):
+    if id(o) in seen:
+        return
+    seen.add(id(o))
+    if isinstance(o, dict):
+        w = _portrait(o)
+        if w:
+            o["sprite"] = w
+        for v in o.values():
+            _dress(v, seen)
+    elif isinstance(o, list):
+        for v in o:
+            _dress(v, seen)
+
+
+_dress(MAPS, set())
+
 
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)

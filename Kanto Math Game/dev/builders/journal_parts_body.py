@@ -14,7 +14,7 @@ story = g.story_manager
 g.walk_towns = True
 g.dungeon_routes = True
 prog = g.loader.area_data["STORY_PROGRESSION"]
-REGIONS = {"KANTO", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE"}
+REGIONS = {"KANTO", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS"}   # (KALOS 11-30: Route 8, Connecting Cave... the playthrough took the wrong half)
 HMS = ["HM_SURF", "HM_STRENGTH", "HM_CUT", "HM_ROCK_SMASH", "HM_WATERFALL", "HM_ROCK_CLIMB", "HM_DIVE", "HM_WHIRLPOOL",
        "HM_DEFOG", "HM_FLASH", "BICYCLE"]
 hms.usable = lambda st, item: st.inventory.get(item, 0) > 0   # (badges: a kit counts as usable here)

@@ -13,6 +13,7 @@ import os
 import random
 
 FIRST, AGAIN = 5, 10
+MAISONS = {"maison"}   # (the Battle Maisons: a Chatelaine, no Symbol - Hoenn's, and Kalos's two below)
 
 # facility: (its Brain's title and name, sprite, Silver team, Gold team (Emerald's), the Symbol's name)
 # The Factory's Head Noland battles with rental Pokemon in Emerald: here his team is three random strong ones.
@@ -248,11 +249,11 @@ def intro_lines(game, fac):
                     f"Your best so far: {best(game, fac)}. Your team will be healed before every battle. Here comes your first opponent!"]
         return [f"Your streak: {w} win{'s' if w != 1 else ''} (best {best(game, fac)}). Your team has been healed. Here comes the next!"]
     if brain_next(game, fac):
-        if fac == "maison":
+        if fac in MAISONS:
             return [f"{w} wins in a row! The Chatelaine herself, {BRAINS[fac][0]}, will battle you!"]
         return [f"{w} wins in a row! The {name}'s Frontier Brain, {BRAINS[fac][0]}, wants to battle you!"]
-    if w == 0 and fac == "maison":
-        return [f"Welcome to the Battle Maison! Win {g} single battles in a row and the Chatelaine will battle you.",
+    if w == 0 and fac in MAISONS:
+        return [f"Welcome to the Battle Maison! Win {g} {'double' if fac in DOUBLES else 'single'} battles in a row and the Chatelaine will battle you.",
                 "Your team will be healed before every battle. This way to the battle room!"]
     if w == 0:
         return [f"Welcome to the {name}! Win {g} battles in a row to face its Frontier Brain.",
@@ -297,10 +298,10 @@ def after_battle(game, fac, won):
     _bp.add_bp(game.story_manager, _bp.BRAIN_BP if first else _bp.BRAIN_GOLD_BP)
     flags[f"frontier_{fac}_silver" if first else f"frontier_{fac}_gold"] = True
     _mark = "Print" if fac in GEN4 else "Symbol"   # (Platinum / HGSS: Prints)
-    lines = [f"You beat {title}! You earned the {'Silver' if first else 'Gold'} {sym} {_mark}!"] if fac != "maison" else         [f"You beat {title}! Your name goes up on the Maison's wall of {'champions' if first else 'grand champions'}!"]
+    lines = [f"You beat {title}! You earned the {'Silver' if first else 'Gold'} {sym} {_mark}!"] if fac not in MAISONS else         [f"You beat {title}! Your name goes up on the Maison's wall of {'champions' if first else 'grand champions'}!"]
     lines.append(f"You earned {_bp.BRAIN_BP if first else _bp.BRAIN_GOLD_BP} BP! You have {_bp.bp(game.story_manager)} BP.")
     if first:
-        lines.append(f"Next time it's {AGAIN} wins in a row for a battle with the {'Chatelaine' if fac == 'maison' else 'Brain'}'s real team.")
+        lines.append(f"Next time it's {AGAIN} wins in a row for a battle with the {'Chatelaine' if fac in MAISONS else 'Brain'}'s real team.")
     if fac.startswith("j") and all(flags.get(f"frontier_{f}_silver") for f in JOHTO_FIVE) and not flags.get("johto_battle_frontier_cleared"):
         flags["johto_battle_frontier_cleared"] = True
         lines.append("You hold a Silver Print from every facility in the Battle Frontier!")
@@ -318,3 +319,39 @@ def symbols(game):
     f = _flags(game)
     return [(fac, "gold" if f.get(f"frontier_{fac}_gold") else "silver" if f.get(f"frontier_{fac}_silver") else None)
             for fac in FRONTIER_SEVEN]
+
+
+# ---------------------------------------------------------------- Kalos's Battle Maison (Kiloude City; Jordan 11-30)
+# X / Y's own Maison (Serebii's X / Y Battle Maison page, read 11-30): Nita runs the single battles, Evelyn the doubles (Dana's
+# triples and Morgan's rotations aren't in our battles). The first Chatelaine battle is X's standard team (her 20th battle),
+# the Gold one her Super team (the 50th); our streaks are the Frontier's (5, then 10). The Maison's trainers: Gen IV's
+# Frontier trainers (frontier_gen4.json) - X's own Maison trainers aren't read from the game yet.
+BRAINS.update({"kmaison": ("Chatelaine Nita", "lady.png", [40, 432, 326], [645, 641, 642], "Maison"),
+               "kmaison2": ("Chatelaine Evelyn", "lady.png", [57, 53, 417, 457], [245, 244, 243, 381], "Maison")})
+BRAIN_MOVES.update({
+    "kmaison": ({"40": ["DISARMING-VOICE", "THUNDERBOLT", "FOCUS-BLAST", "ROUND"], "432": ["HYPNOSIS", "DREAM-EATER", "SHADOW-BALL", "ROUND"],
+                 "326": ["PSYCHIC", "ENERGY-BALL", "SHADOW-BALL", "POWER-GEM"]},
+                {"645": ["FOCUS-BLAST", "GRASS-KNOT", "EARTH-POWER", "EXTRASENSORY"], "641": ["FOCUS-BLAST", "DOUBLE-TEAM", "SUBSTITUTE", "HURRICANE"],
+                 "642": ["CRUNCH", "SKY-DROP", "U-TURN", "WILD-CHARGE"]}),
+    "kmaison2": ({"57": ["CROSS-CHOP", "STONE-EDGE", "EARTHQUAKE", "REVENGE"], "53": ["FAKE-OUT", "DARK-PULSE", "ROUND", "POWER-GEM"],
+                  "417": ["LIGHT-SCREEN", "VOLT-SWITCH", "U-TURN", "SUPER-FANG"], "457": ["SURF", "ICE-BEAM", "RAIN-DANCE", "SILVER-WIND"]},
+                 {"245": ["ICY-WIND", "SURF", "BLIZZARD", "PROTECT"], "244": ["SACRED-FIRE", "IRON-HEAD", "STONE-EDGE", "PROTECT"],
+                  "243": ["THUNDERBOLT", "VOLT-SWITCH", "SHADOW-BALL", "PROTECT"], "381": ["CALM-MIND", "LUSTER-PURGE", "DRAGON-PULSE", "RECOVER"]})})
+BRAIN_HELD.update({"kmaison": (["SHELL_BELL", "BIG_ROOT", "WISE_GLASSES"], ["CHOICE_SCARF", "YACHE_BERRY", "SITRUS_BERRY"]),
+                   "kmaison2": (["SCOPE_LENS", "LIFE_ORB", "SITRUS_BERRY", "EXPERT_BELT"], ["LUM_BERRY", "LIFE_ORB", "AIR_BALLOON", "LAX_INCENSE"])})
+NAMES.update({"kmaison": "Battle Maison", "kmaison2": "Battle Maison's doubles"})
+MAISONS.update({"kmaison", "kmaison2"})
+GEN4.update({"kmaison", "kmaison2"})   # (their trainers and Pokemon: Gen IV's Frontier sets)
+DOUBLES = {"kmaison2"}
+_next_trainer = next_trainer
+
+
+def next_trainer(game, fac):
+    """As above; the Maison's doubles are double battles, its Chatelaine's four too."""
+    info = _next_trainer(game, fac)
+    if fac in DOUBLES:
+        info["double"] = True
+        if len(info.get("team") or []) < 2:
+            info["team"] = _team(game, _groups(game, fac), 2, fac=fac)
+    return info
+
