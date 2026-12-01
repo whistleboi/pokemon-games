@@ -695,7 +695,9 @@ MAPS["HAUOLI_CITY"] = HAUOLI_CITY
 # (Bulbapedia's Hau'oli page): NANU_DONE is the stand-in till batch 9 sets it.
 NANU_DONE = "al_nanu_grand_trial"
 _ITEM_KEYS = {"Poké Ball": "balls", "TM49": "TM277",   # (Gen 7's TMs by their move in our numbers: 49 Echoed Voice,
-              "TM05": "TM172", "TM31": "TM058", "TM46": "TM018", "TM79": "TM284", "TM83": "TM285", "TM100": "TM288"}
+              "TM05": "TM172", "TM31": "TM058", "TM46": "TM018", "TM79": "TM284", "TM83": "TM285", "TM100": "TM288",
+              "TM23": "TM179", "TM24": "TM126", "TM28": "TM095", "TM29": "TM120", "TM39": "TM036", "TM41": "TM276", "TM57": "TM023", "TM59": "TM261", "TM61": "TM107", "TM64": "TM281", "TM88": "TM070"}   # (11-30 main: 23 Smack Down, 24 Thunderbolt, 28 Leech Life,
+#  29 Psychic, 39 Rock Tomb, 41 Torment, 57 Charge Beam, 59 Brutal Swing, 61 Will-O-Wisp, 64 Explosion, 88 Sleep Talk)
 #  05 Roar, 31 Brick Break, 46 Thief, 79 Frost Breath, 83 Infestation, 100 Confide)
 
 
@@ -1962,6 +1964,79 @@ _spots(HANO_BEACH, "HANO_BEACH", [(12, 44, "Swimmer Chelsea", "u"), (30, 47, "Sw
                                   (45, 40, "Black Belt Ross", "l"), (40, 46, "Swimmer Alicia", "u")])
 _items(HANO_BEACH, "HANO_BEACH", "hano_beach")
 MAPS.update({"HEAHEA_BEACH": HEAHEA_BEACH, "HANO_BEACH": HANO_BEACH})
+
+
+# ===================================================================================================== batch 7 (main)
+# Aether Paradise, first visit (USUM part 14, Bulbapedia; 11-30 main). Faba's ferry from the Hano Grand Resort lands at
+# the B1F docks (zone 305: the walked map - its south edge is the boat back to Hano); the lift up to the 1F entrance
+# (zone 304: the heal counter) and on to the 2F conservation area (zone 307: no warp in the file - the lift, linked here).
+# Story: Faba's tour, Wicke takes over; Lusamine in the garden's north-west clearing; an Ultra Wormhole and the Ultra Beast
+# (Nihilego, Lv. 27, aura +2 Defense; no Poke Balls work here); the Ultra Recon Squad unmask (Dulse and Zossie on the Sun
+# side, Phyco and Soliera on the Moon side); Wicke's TM29 Psychic (our TM120) and the ferry on to Ula'ula (Malie City -
+# batch 8). Zones 306 / 308 (the later visit's states) and 315-317 are batch 10's.
+AETHER_DONE = "al_aether_ub"
+_WICKE, _LUSAMINE = "sheet:al_wicke.png", "sheet:al_lusamine.png"
+AETHER_PARADISE = route("AETHER_DOCKS", {}, doors={302: ("house", "entrance"), 301: ("house", "entrance")},
+                        rooms={"entrance": _room("AETHER_PARADISE", {}, 305),
+                               "conservation": _room("AETHER_CONSERVATION", {}, None)})
+_rooms_out(AETHER_PARADISE, {"entrance": next((x, y) for xy, r in AETHER_PARADISE["inside"].items()
+                                              for x, y in [tuple(int(v) for v in xy.split(","))] if r == "entrance")})
+_shut(AETHER_PARADISE, _rect(0, 57, 79, 79))   # (the sea under the dock: its floor in the file is one flat plane)
+_rows_set(AETHER_PARADISE, [(x, 56) for x in range(44, 80) if AETHER_PARADISE["art"][56][x] in '."s'], "v")
+AETHER_PARADISE["exits"]["v"] = "HANO_GRAND_RESORT"   # (the dock's edge: the ferry back to Hano)
+# the lift: the entrance's lift alcove by its B1F warp (302) <-> the conservation area's landing (the zone's start)
+_ent, _con = AETHER_PARADISE["rooms"]["entrance"], AETHER_PARADISE["rooms"]["conservation"]
+_lx, _ly = _open_near("AETHER_PARADISE", 64, 60)
+_ent["art"][_ly] = _ent["art"][_ly][:_lx] + "k" + _ent["art"][_ly][_lx + 1:]
+_ent["exits"]["k"] = "ROOM:conservation"
+_cx, _cy = _open_near("AETHER_CONSERVATION", 39, 45)
+_con["art"][_cy] = _con["art"][_cy][:_cx] + "k" + _con["art"][_cy][_cx + 1:]
+_con["exits"]["k"] = "ROOM:entrance"
+AETHER_PARADISE["scenes"] = [
+    {"trigger": "enter", "condition": ["al_hano_faba", "not:al_aether_tour"], "flag": "al_aether_tour", "cast": [],
+     "call": ["Faba: Welcome to Aether Paradise! Here we heal injured Pokemon - and study the Ultra Beasts that slip into "
+              "Alola through Ultra Wormholes.",
+              "Wicke: Branch Chief? There's a call for you upstairs.",
+              "Faba: Hmph. Wicke, show our guests the rest. The president is waiting on the second floor.",
+              "Wicke: Hello, you two! I'm Wicke. Let's take the lift up!"]}]
+_people(AETHER_PARADISE, "AETHER_DOCKS", {
+    1: _say("Wicke", "Wicke: The lift's just there - up to the entrance, then on to the conservation area.", _look=_WICKE,
+            condition=["al_aether_tour", "not:" + AETHER_DONE])})
+_add_person(_ent, *_open_near("AETHER_PARADISE", 46, 108), {"text": "Aether Employee", "action": "HEAL",
+                                                             "_look": "sheet:al_aether_f.png"})
+_UB_LINES = ["Lusamine: Welcome, welcome! I'm Lusamine, president of the Aether Foundation. I love all Pokemon - every "
+             "last one of them!",
+             "(The whole facility shudders... The air tears open, and something drifts out of a hole in the sky!)",
+             "Wicke: An Ultra Wormhole?! Poke Balls won't work here - you'll have to drive it back!"]
+AETHER_PARADISE["rooms"]["conservation"]["scenes"] = [
+    {"trigger": {"zone": [28, 14, 50, 32]}, "condition": ["al_aether_tour", "not:" + AETHER_DONE], "flag": "al_aether_ub_seen",
+     "cast": [{"sheet": "al_lusamine.png", "from": list(_open_near("AETHER_CONSERVATION", 38, 20)), "to": "player",
+               "lines": _UB_LINES, "then": "event:al_aether_ub", "stay": True}]}]
+_SQUAD = {SIDE_SUN: ("Dulse", "Zossie"), _SIDE_MOON: ("Phyco", "Soliera")}
+_people(AETHER_PARADISE["rooms"]["conservation"], "AETHER_CONSERVATION", {
+    12: [_say("Lusamine", "Lusamine: That poor creature was an Ultra Beast - lost, and in pain. I will save it and love it, "
+              "just like all the rest.", _look=_LUSAMINE, condition=[AETHER_DONE])] + [
+        _say("Ultra Recon Squad", "%s: We are the Ultra Recon Squad. Our world's light was stolen by Necrozma - the Blinding "
+             "One." % a, "%s: The Ultra Beasts come from our side of the wormholes. We share all we know with Aether." % b,
+             condition=[AETHER_DONE, side]) for side, (a, b) in _SQUAD.items()],
+    2: [_say("Wicke", "Wicke: Our president's just through here, in the garden.", _look=_WICKE,
+             condition=["not:" + AETHER_DONE]),
+        {"text": "Wicke", "action": "EVENT", "_look": _WICKE, "condition": [AETHER_DONE, "not:al_aether_tm"],
+         "event": {"lines": ["Wicke: Thank you for protecting the president! Please, take this.",
+                             "{player_name} received TM29 (Psychic)!",
+                             "Wicke: The ferry will take you on to Ula'ula Island - Malie City. Good luck, you two!"],
+                   "gift_item": {"TM120": 1}, "flag": "al_aether_tm", "travel": "MALIE_CITY"}},
+        _say("Wicke", "Wicke: The ferry to Ula'ula leaves from the docks!", _look=_WICKE, condition=["al_aether_tm"])],
+    1: _say("Hau", "Hau: Whoa... Aether Paradise is huge! And that Ultra Beast - so weird!", _look=_HAU),
+})
+_items(AETHER_PARADISE, "AETHER_DOCKS", "aether_docks")
+MAPS["AETHER_PARADISE"] = AETHER_PARADISE
+_hano_lobby = HANO_GRAND_RESORT["rooms"]["lobby"]   # (Faba's boat lands you on the docks' pier)
+for _p in _hano_lobby["people"]:
+    for _o in (_p if isinstance(_p, list) else [_p]):
+        if isinstance(_o, dict) and (_o.get("event") or {}).get("travel") == "AETHER_PARADISE":
+            _o["event"]["lines"] = ["Faba: Welcome! Aether Paradise awaits - our boat leaves from here. Come along, you two."]
+            _o["event"]["land_floor"] = [0] + list(_open_near("AETHER_DOCKS", 40, 30))   # (the docks' hall)
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):

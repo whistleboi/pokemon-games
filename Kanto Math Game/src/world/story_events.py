@@ -810,6 +810,15 @@ EVENTS.update({   # (Alola batch 6, main 11-30: USUM part 11 - Looker on Route 9
                      "flag": "al_r9_looker"},
 })
 
+EVENTS.update({   # (Alola batch 7, main 11-30: USUM part 14 - the Ultra Beast in Aether Paradise's garden: Nihilego Lv. 27,
+    #  aura +2 Defense (the Totem card's "totem" keys), no Poke Balls - Aether's jamming field)
+    "al_aether_ub": {"flag": "al_aether_ub", "battle": {
+        "name": "???", "class": "POKEMON", "sprite": "lusamine.png", "team": [793], "levels": [27],
+        "movesets": {"793": ["CLEAR-SMOG", "PSYWAVE", "HEADBUTT", "VENOSHOCK"]}, "rewards": {"balls": 0},
+        "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 2}},
+        "dialogue": {"player_won": ["(The creature flickers... and vanishes back through the wormhole.)"]}}},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",

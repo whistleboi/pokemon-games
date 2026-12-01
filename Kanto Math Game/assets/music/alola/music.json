@@ -32,7 +32,8 @@
   "RUINS_OF_LIFE": "nj_ruin",
   "HANO_GRAND_RESORT": "nj_c02",
   "HEAHEA_BEACH": "mj_s02",
-  "HANO_BEACH": "nj_c02"
+  "HANO_BEACH": "nj_c02",
+  "AETHER_PARADISE": "nj_megafloat01"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",

@@ -318,3 +318,4 @@ alola_b3               alola    story
 alola_b4               alola    story
 alola_b5               alola    story
 alola_b6               alola    story
+alola_b7               alola    story
