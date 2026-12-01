@@ -654,7 +654,9 @@ def _run_story_event(state, key, check, show):
             return
         old = story.player_team[mine]
         new = Pokemon(game.loader.fetch_specific(int(tr["give"])), game.assets, size_mult=2.5)
-        new.level = old.level
+        new.level = int(tr["level"]) if tr.get("level") else old.level   # (a trade's own level, as the game's: Black 2's Rotom Lv 60;
+        if isinstance(tr.get("ivs"), dict):                                 #  and its own IVs - 11-30, a/1/6/3)
+            new.ivs = {k: int(tr["ivs"].get(k, v)) for k, v in new.ivs.items()}
         new.current_hp = new.get_max_hp()
         new.caught_region = story.get_current_region()
         if tr.get("item"):

@@ -242,7 +242,7 @@ uused = set(re.findall(r"TM\d{3}", json.dumps([prog[k] for k in uk]) + json.dump
 ugiven = [t[1]["tm"] for f in ft["UNOVA"] for t in f["tiers"] if t[1].get("tm")]
 check(all(k in tms for k in ugiven) and len(ugiven) == len(set(ugiven)), "Unova Feat TMs: real, none twice")
 check(not (set(ugiven) & uused), f"no Unova Feat TM is also on Unova's maps / people ({sorted(set(ugiven) & uused)})")
-check(not (set(ugiven) & set(tutors.tutor_tms(g, "UNOVA"))), "no Unova Feat TM is a Unova tutor's")
+check(not (set(ugiven) & set(tutors.tutor_tms(g, "UNOVA"))), f"no Unova Feat TM is a Unova tutor's ({sorted(set(ugiven) & set(tutors.tutor_tms(g, 'UNOVA')))})")
 check(all(_items.describe(i) for f in ft["UNOVA"] for t in f["tiers"] for i in (t[1].get("items") or {})), "every Unova reward item is real")
 
 print("UNOVA: chapters follow the story, Aspertia to Colress on Route 4 (the order the Journal leads)")

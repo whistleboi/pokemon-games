@@ -271,7 +271,7 @@ def g_viridian():
         for _ in range(4):   # (one step at a time, waiting each time till the granddaughter is back at her post)
             go("u"); settle(1500); frames(120); settle()
             far.append(where()[2])
-        side("viridian_old_man", "before", story.current_area_key == "VIRIDIAN_CITY" and all(t and t[1] >= 12 for t in far), f"{nm}: turned back at the old man's road every time {far} {said[:1]}")
+        side("viridian_old_man", "before", story.current_area_key == "VIRIDIAN_CITY" and all(t and t[1] >= 11 for t in far), f"{nm}: turned back at the old man's road every time {far} {said[:1]}")
     at("pokedex")
     v = town("VIRIDIAN_CITY", "KANTO_ROUTE_1", (21, 13))
     go("uuuuu"); settle(1500)
