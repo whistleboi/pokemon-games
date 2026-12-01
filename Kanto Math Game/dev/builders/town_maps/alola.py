@@ -2198,6 +2198,378 @@ for _k, _gk in (("", "LUSH_JUNGLE"), ("nw", "LUSH_JUNGLE_NW"), ("n", "LUSH_JUNGL
                 ("cave", "LUSH_JUNGLE_CAVE")):
     _items(LUSH_JUNGLE["rooms"][_k] if _k else LUSH_JUNGLE, _gk, _gk.lower())
 MAPS["LUSH_JUNGLE"] = LUSH_JUNGLE
+# ==================================================================================================== batch 8a (main)
+# Ula'ula's west (USUM parts 15-16, Bulbapedia; 11-30 main): Malie City (the ferry from Aether; Hau's battle; the library,
+# Lillie and the legend book; the Outer Cape), Malie Garden (Kukui at the tea shop - Guzma's battle there is 8b's),
+# Route 10 (the bus stop's Skull grunts, the bus up the mountain), Mount Hokulani (Molayne's Steelium Z) and Hokulani
+# Observatory: Sophocles' trial - USUM's Roller puzzle as three math questions (as Kiawe's dances: line up the Charjabug),
+# each drawing a Pokemon to the Pinger: Elekid, Electabuzz, then Totem Togedemaru (aura +2 Defense, allies Skarmory /
+# Dedenne), the Electrium Z. Malie City and Route 10 share world 117's ground on the diagonal between their seam warps
+# (Malie's 301, Route 10's 301): each map shuts the other's part. The Charjabug hunt and the Stufful roundup are left out.
+SOPHOCLES_DONE = "al_sophocles_trial"
+_SOPHOCLES, _MOLAYNE = "sheet:al_sophocles.png", "sheet:kx_scientist_m.png"
+
+# ------------------------------------------------------------------------------------------------------------ Malie City
+# Doors (zone 174): 303 -> 223 the ferry terminal, 309 -> 224 the library (225 2F), 310 -> 229 the community center
+# (230 / 231), 311 -> 226 the apparel shop, 312 -> 227 the sushi restaurant, 313 -> 233 the malasada shop, 304 -> 232 the
+# salon, 308 -> 258 the Pokemon Center, 307 -> Malie Garden; 306 the Kantonian Gym (side batch 16: shut). Seams: 301
+# Route 10, 302 Route 11 (8b), 305 / 314 the Outer Cape (zone 175, on this map).
+MALIE_CITY = town("MALIE_CITY", {}, {
+    303: ("house", "ferry"), 309: ("house", "library"), 310: ("house", "community"), 311: ("house", "boutique"),
+    312: ("house", "sushi"), 313: ("house", "malasada"), 304: ("house", "salon"), 308: ("center", "center"),
+}, {
+    "ferry": _room("MALIE_ROOM_223", {}, 174),
+    "library": _room("MALIE_ROOM_224", {}, 174, {302: "library_2f"}),
+    "library_2f": _room("MALIE_ROOM_225", {}, None, {301: "library"}),
+    "community": _room("MALIE_ROOM_229", {}, 174, {302: "community_class", 303: "community_market"}),
+    "community_class": _room("MALIE_ROOM_230", {}, None, {301: "community"}),
+    "community_market": _room("MALIE_ROOM_231", {}, None, {301: "community"}),
+    "boutique": _room("MALIE_ROOM_226", {}, 174),
+    "sushi": _room("MALIE_ROOM_227", {}, 174),
+    "malasada": _room("MALIE_ROOM_233", {}, 174),
+    "salon": _room("MALIE_ROOM_232", {}, 174),
+    "center": _room("MALIE_ROOM_258", _center_people("MALIE_ROOM_258"), 174),
+}, exits={301: ("g", "ALOLA_ROUTE_10"), 302: ("h", "ALOLA_ROUTE_11"), 307: ("i", "MALIE_GARDEN")})
+_rooms_out(MALIE_CITY, {r: tuple(int(v) for v in xy.split(",")) for xy, r in MALIE_CITY["inside"].items()})
+_shut(MALIE_CITY, _rect(0, 106, 30, 110) + _rect(31, 107, 66, 110))   # (Route 10's diagonal and Route 11's road south)
+_bar(MALIE_CITY, _tiles(MALIE_CITY, "h"), [SOPHOCLES_DONE],
+     ["A Trial Guide: Route 11's gate opens for challengers who've cleared Sophocles' trial at Hokulani Observatory."])
+MALIE_CITY["scenes"] = [
+    {"trigger": {"zone": [108, 94, 136, 110]}, "condition": ["al_aether_tm", "not:al_malie_hau"], "flag": "al_malie_hau_seen",
+     "cast": [{"sheet": HAU, "from": list(_open_near("MALIE_CITY", 122, 104)), "to": "player",
+               "lines": ["Hau: Welcome to Ula'ula! Malie City's got Johto-style everything - and I've got a new Z-Move to show you!"],
+               "then": "event:al_malie_hau"}]}]
+_people(MALIE_CITY, "MALIE_CITY", {
+    2: _town_trainer("Team Skull Grunt", "SKULL", "skull_grunt.png", "al_skull_f.png", [747], [28], "al_malie_grunt",
+                     "Grunt: Ugh, a Mareanie can't do everything!", "Grunt: Skull's got bigger fish to fry, yo.",
+                     ["al_malie_hau"]),
+})
+for _xy, _args in (((26, 30), ("Janitor Shawn", "JANITOR", "b2_worker.png", "kx_worker_1.png", [2016], [28], "al_tr_shawn",
+                               "Shawn: My son's tougher than me - go see him!", "Shawn: The Grimer here eat Alola's garbage.")),
+                   ((28, 30), ("Ace Trainer Chase", "ACE_TRAINER", "acetrainer_m.png", "kx_ace_m.png", [2015], [30], "al_tr_chase",
+                               "Chase: Dad, I'll run the plant - I promise!", "Chase: Thanks for the battle. Here - Dad wants you to have this.")),
+                   ((22, 22), ("Rising Star Nainoa", "ACE_TRAINER", "acetrainer_m.png", "kx_rising_star_m.png", [225, 749], [29, 28],
+                               "al_tr_nainoa", "Nainoa: You're the real deal!", "Nainoa: The cape's breeze is the best in Malie."))):
+    _add_person(MALIE_CITY, *_open_near("MALIE_CITY", *_xy), _town_trainer(*_args))
+_lib = MALIE_CITY["rooms"]["library"]
+_lib.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["al_garden_kukui", "not:al_malie_library"], "flag": "al_malie_library", "cast": [],
+     "call": ["Lillie: You came! I found it - The Light of Alola. An old legend about the Sunne and the Moone...",
+              "Lillie: It says a beast that devours light came down from the sky, and the light of Alola was lost - until "
+              "the island's people and their legendary Pokemon brought it back.",
+              "Lillie: Necrozma... the Blinding One the Ultra Recon Squad spoke of. Nebby and I will keep reading. Go on to "
+              "Route 10 - the bus to Hokulani leaves from its far end!"]})
+_items(MALIE_CITY, "MALIE_CITY", "malie")
+
+# --------------------------------------------------------------------------------------------------------- Malie Garden
+MALIE_GARDEN = route("MALIE_GARDEN", {}, exits={301: ("e", "MALIE_CITY")})
+MALIE_GARDEN["scenes"] = [
+    {"trigger": "enter", "condition": ["al_malie_hau", "not:al_garden_kukui"], "flag": "al_garden_kukui", "cast": [],
+     "call": ["Kukui: Alola, cousin! Pretty garden, yeah? Ula'ula's first trial is up at Hokulani Observatory.",
+              "Kukui: Lillie's at the library, though - she wanted to show you something first. It's just west of here."]}]
+_spots(MALIE_GARDEN, "MALIE_GARDEN", [(30, 50, "Sightseer Mitch", "r"), (24, 40, "Preschooler Nancy", "d"),
+                                      (16, 30, "Sightseer Akali", "r"), (50, 50, "Bellhop Landon", "l"),
+                                      (52, 50, "Sightseer Yuriko", "l")])
+_items(MALIE_GARDEN, "MALIE_GARDEN", "malie_garden")
+
+# --------------------------------------------------------------------------------------------------------------- Route 10
+# Zone 164: 301 -> Malie City; its far (north-west) end is the bus stop, the Exeggutor Express up to Mount Hokulani - a
+# way out once the two Skull grunts trying to steal the sign (Ultra Moon 223 Houndour, 224 Golbat, Lv. 29) are beaten.
+ALOLA_ROUTE_10 = route("ALOLA_ROUTE_10", {}, exits={301: ("e", "MALIE_CITY")})
+_shut(ALOLA_ROUTE_10, _rect(66, 0, 74, 47))   # (Malie's south-west corner, past the seam)
+_bus = _open_near("ALOLA_ROUTE_10", 15, 4)
+_rows_set(ALOLA_ROUTE_10, [_bus], "f")
+ALOLA_ROUTE_10["exits"]["f"] = "MOUNT_HOKULANI"
+_people(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", {
+    1: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+         "condition": ["al_malie_library", "not:al_bus_grunt1"],
+         "event": {"lines": ["Grunt: Yo, this bus stop sign's comin' with us! Skull's takin' it!"], "flag": "al_bus_grunt1",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [228], [29], None,
+                                    "Grunt: Aw, man! My partner'll show you!", balls=2)}}],
+    10: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+          "condition": ["al_bus_grunt1", "not:al_bus_grunts"],
+          "event": {"lines": ["Grunt: Fine! You want the sign? Get through me!"], "flag": "al_bus_grunts",
+                    "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [42], [29], None,
+                                     "Grunt: Forget the sign! Skull out!", balls=2)}}],
+    2: _say("Professor Kukui", "Kukui: Nice work, cousin! If only Team Skull would challenge a real League instead... "
+            "The Exeggutor Express runs up to Hokulani - I'll ride along.", _look=_KUKUI, condition=["al_bus_grunts"]),
+})
+_bar(ALOLA_ROUTE_10, [_bus], ["al_bus_grunts"], ["Two Team Skull grunts are crowding the bus stop sign."])
+_spots(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", [(40, 52, "Firefighter Alex", "l"), (25, 40, "Beauty Andrea", "d"),
+                                          (55, 55, "Police Officer Mitchell", "l")])
+_items(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", "route10")
+
+# ------------------------------------------------------------------------------------------------- Mount Hokulani + the trial
+# Zone 187: the bus stop (way back down), 301 -> 242 the observatory (243 its hall; 245 the trial room, 244 a lab),
+# 302 -> 263 the Pokemon Center. Molayne (person 2) gives the Steelium Z; Sophocles waits in the trial room.
+_sl = (lambda n, flag, q, opts, right, after, need: {
+    "requires": list(need) + ["not:" + flag], "lines": ["(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"],
+    "quiz": [{"q": q, "options": opts, "right": right}], "quiz_flag": flag, "must_be_right": True,
+    "wrong": ["Sophocles: Hmm, that line won't power up. Try again!"], "after": after})
+
+
+def _pinger(flag, need, sid, level, moves, line):
+    return {"requires": list(need), "flag": flag, "lines": [line],
+            "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sophocles.png", "team": [sid], "levels": [level],
+                       "movesets": {str(sid): moves}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                       "dialogue": {"player_won": ["(The Pokemon zaps off into the night sky.)"]}}}
+
+
+_TOTEM_TOGEDEMARU = {"name": "Totem Togedemaru", "class": "POKEMON", "sprite": "sophocles.png", "team": [777], "levels": [33],
+                     "movesets": {"777": ["ZING-ZAP", "SPIKY-SHIELD", "IRON-HEAD", "BOUNCE"]}, "held": ["SITRUS_BERRY"],
+                     "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                     "totem": {"aura": {"DEF": 2},
+                               "ally": {"id": 227, "level": 32, "moves": ["STEALTH-ROCK", "STEEL-WING", "TAILWIND", "TORMENT"]},
+                               "ally2": {"id": 702, "level": 31, "moves": ["SUPER-FANG", "EERIE-IMPULSE", "CHARM", "DISCHARGE"]}},
+                     "dialogue": {"player_won": ["(Totem Togedemaru rolls up in a huff - its aura fades.)"]}}
+_SOPHOCLES_TRIAL = {"text": "Captain Sophocles", "action": "EVENT", "_look": _SOPHOCLES, "event": {"stages": [
+    _sl(1, "al_hoku_l1", "Sophocles: Line up three Charjabug and feed the Pinger! Each Charjabug gives 7 volts. How many "
+        "volts from a line of 3?", ["21", "10", "24"], 0, ["Sophocles: The Pinger's picking something up!"], ["al_steelium"]),
+    _pinger("al_hoku_p1", ["al_hoku_l1"], 239, 29, ["QUICK-ATTACK", "THUNDER-PUNCH", "LOW-KICK", "LEER"],
+            "(An Elekid comes zapping in after the signal!)"),
+    _sl(2, "al_hoku_l2", "Sophocles: Second line! The Pinger needs 40 volts. Two Charjabug give 16. How many volts are still "
+        "missing?", ["24", "56", "26"], 0, ["Sophocles: Signal's even stronger this time!"], ["al_hoku_p1"]),
+    _pinger("al_hoku_p2", ["al_hoku_l2"], 125, 30, ["ELECTRO-BALL", "LIGHT-SCREEN", "SWIFT", "THUNDER-WAVE"],
+            "(An Electabuzz answers the Pinger's call!)"),
+    _sl(3, "al_hoku_l3", "Sophocles: Last line - full power! 9 Charjabug, 3 in each line. How many lines?", ["3", "6", "27"], 0,
+        ["Sophocles: Too much power! The Pinger's cables are tearing loose - Togedemaru, no!",
+         "(A huge Togedemaru bursts in and soaks up the blast with its Lightning Rod... then turns on you!)"], ["al_hoku_p2"]),
+    {"requires": ["al_hoku_l3"], "flag": SOPHOCLES_DONE, "lines": ["Totem Togedemaru's aura flares up!"],
+     "battle": _TOTEM_TOGEDEMARU},
+    {"requires": [SOPHOCLES_DONE, "not:al_electrium"], "flag": "al_electrium",
+     "lines": ["Sophocles: You did it! My trial's complete. The Electrium Z is yours - and here's the pose for Gigavolt Havoc!",
+               "{player_name} received the Electrium Z!",
+               "Molayne: Oh - Kukui left his Professor's Mask here. Would you take it back to him?"],
+     "gift_item": {"ELECTRIUM_Z": 1}},
+    {"requires": ["al_electrium"], "lines": ["Sophocles: Route 11's gate is open for you now - Acerola's trial is south "
+                                             "of Malie!"]},
+]}}
+MOUNT_HOKULANI = route("MOUNT_HOKULANI", {}, doors={301: ("house", "observatory"), 302: ("center", "center")},
+                       rooms={"observatory": _room("HOKULANI_ROOM_242", {}, 187, {302: "observatory_hall"}),
+                              "observatory_hall": _room("HOKULANI_ROOM_243", {}, None, {301: "observatory", 302: "trial_room",
+                                                                                         303: "observatory_lab"}),
+                              "trial_room": _room("HOKULANI_ROOM_245", {}, None, {301: "observatory_hall"}),
+                              "observatory_lab": _room("HOKULANI_ROOM_244", {}, None, {301: "observatory_hall"}),
+                              "center": _room("HOKULANI_ROOM_263", _center_people("HOKULANI_ROOM_263"), 187)})
+_rooms_out(MOUNT_HOKULANI, {r: tuple(int(v) for v in xy.split(",")) for xy, r in MOUNT_HOKULANI["inside"].items()})
+_hbus = _open_near("MOUNT_HOKULANI", 29, 33)
+_rows_set(MOUNT_HOKULANI, [_hbus], "e")
+MOUNT_HOKULANI["exits"]["e"] = "ALOLA_ROUTE_10"   # (the Exeggutor Express back down)
+_people(MOUNT_HOKULANI, "MOUNT_HOKULANI", {
+    2: [{"text": "Molayne", "action": "EVENT", "_look": _MOLAYNE, "condition": ["not:al_steelium"],
+         "event": {"lines": ["Kukui: See that peak through the haze? Mount Lanakila - where I'll build Alola's own Pokemon "
+                             "League!", "Kukui: And this is Molayne, an old friend from my own island challenge.",
+                             "Molayne: Hello! I'm not the captain anymore - I run the PC Storage System now. Here, take this "
+                             "Steelium Z. My cousin Sophocles runs the trial inside.", "{player_name} received the Steelium Z!"],
+                   "gift_item": {"STEELIUM_Z": 1}, "flag": "al_steelium"}},
+        _say("Molayne", "Molayne: Sophocles is inside, through the Captain's Gate behind reception.", _look=_MOLAYNE,
+             condition=["al_steelium"])]})
+_trial = MOUNT_HOKULANI["rooms"]["trial_room"]
+_people(_trial, "HOKULANI_ROOM_245", {3: [_SOPHOCLES_TRIAL]})
+_spots(MOUNT_HOKULANI, "MOUNT_HOKULANI", [(40, 60, "Office Worker Jessica", "l"), (35, 80, "Hiker Thomas", "u"),
+                                          (45, 95, "Golfer Sky", "l"), (55, 105, "Collector Todd", "l"),
+                                          (60, 50, "Veteran Akira", "d")])
+_items(MOUNT_HOKULANI, "MOUNT_HOKULANI", "hokulani")
+
+MAPS.update({"MALIE_CITY": MALIE_CITY, "MALIE_GARDEN": MALIE_GARDEN, "ALOLA_ROUTE_10": ALOLA_ROUTE_10,
+             "MOUNT_HOKULANI": MOUNT_HOKULANI})
+for _p in AETHER_PARADISE["rooms"]["conservation"]["people"]:   # (Wicke's ferry lands you in Malie's terminal)
+    for _o in (_p if isinstance(_p, list) else [_p]):
+        if isinstance(_o, dict) and (_o.get("event") or {}).get("travel") == "MALIE_CITY":
+            _o["event"]["land"] = ["ferry"] + list(_land("MALIE_ROOM_223"))
+
+
+# ==================================================================================================== batch 8b (main)
+# Ula'ula's south (USUM parts 17-18; 11-30 main): Guzma in Malie Garden (Kukui's Z-Crystal by your starter), Route 11,
+# Route 12 (Hapu registers Mudsdale: its rough ground - floor kinds 20 / 22 - is opened on the map, alola_import
+# OPEN_KINDS), Blush Mountain (+ the Geothermal Power Plant), Ula'ula Beach, Route 13 (Gladion asks you to protect Nebby;
+# the motel, the trailer; Haina Desert's gate opens after Acerola's trial - batch 9), Tapu Village (Hau, the Ultra Recon
+# Squad; Mount Lanakila's stairs - batch 13), Route 15's start + the Aether House (Acerola; the grunt at Lillie), Route
+# 14 and the Thrifty Megamart: Acerola's trial - the Poke Finder's three photos (Gastly at the conveyor, Haunter in a
+# cart, Gengar among the dolls), the false Acerola at the back door, then Totem Mimikyu in the back room (aura +1 to
+# every stat, allies Banette / Jellicent), the Ghostium Z and ten Dusk Balls. Each pair of maps sharing world 117's
+# ground is cut at its seam (Route 11 / 12, Route 12 / 13, Tapu / Route 15 / Route 14).
+ACEROLA_DONE = "al_acerola_trial"
+_ACEROLA, _GUZMA, _HAPU = "sheet:al_acerola.png", "sheet:al_guzma.png", "sheet:al_olivia.png"
+_HAPU = "sheet:kx_hiker.png"   # (no Hapu sheet yet: a stand-in look)
+
+# ------------------------------------------------------------------------------------------------ Malie Garden: Guzma
+MALIE_GARDEN.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": [SOPHOCLES_DONE, "not:al_guzma_garden"], "flag": "al_guzma_garden_seen",
+     "cast": [{"sheet": "al_guzma.png", "from": list(_open_near("MALIE_GARDEN", 40, 64)), "to": "player",
+               "lines": ["Guzma: Well, well. Kukui's little pet project, with a Z-Ring and everything.",
+                         "Guzma: The island challenge? A League? Neither of 'em ever did a thing for me. I'm the strongest "
+                         "there is - big bad Guzma, the one destruction in human form!",
+                         "Kukui: Then show us, Guzma. Battle my cousin here."],
+               "then": "event:al_guzma_garden"}]})
+_add_person(MALIE_GARDEN, *_open_near("MALIE_GARDEN", 42, 62), [
+    {"text": "Professor Kukui", "action": "EVENT", "_look": _KUKUI,
+     "condition": ["al_guzma_garden", "not:al_kukui_z", "world:alola_starter:%d" % yours],
+     "event": {"lines": ["Kukui: Woo! You showed him! Here - a Z-Crystal made for your partner's evolved form.",
+                         "{player_name} received the %s!" % name.replace("_", " ").title(),
+                         "Lillie: There you are! And this is Acerola - she says the next trial is past Route 11!"],
+               "gift_item": {name: 1}, "flag": "al_kukui_z"}}
+    for yours, name in ((722, "DECIDIUM_Z"), (725, "INCINIUM_Z"), (728, "PRIMARIUM_Z"))] + [
+    _say("Professor Kukui", "Kukui: Route 11 runs south out of Malie. Acerola's trial waits beyond!", _look=_KUKUI,
+         condition=["al_kukui_z"])])
+
+# ------------------------------------------------------------------------------------------------ Routes 11 / 12 / 13
+ALOLA_ROUTE_11 = route("ALOLA_ROUTE_11", {}, exits={301: ("e", "MALIE_CITY"), 302: ("f", "ALOLA_ROUTE_12")})
+_shut(ALOLA_ROUTE_11, _rect(47, 0, 80, 1))   # (Malie's ferry road, past the seam)
+_spots(ALOLA_ROUTE_11, "ALOLA_ROUTE_11", [(30, 15, "Preschooler Hayden", "r"), (50, 20, "Black Belt Alvaro", "l"),
+                                          (65, 12, "Black Belt Clayton", "d")])
+_items(ALOLA_ROUTE_11, "ALOLA_ROUTE_11", "route11")
+MALIE_CITY["exits"]["h"] = "ALOLA_ROUTE_11"
+
+ALOLA_ROUTE_12 = route("ALOLA_ROUTE_12", {}, exits={301: ("e", "ALOLA_ROUTE_11"), 302: ("f", "ALOLA_ROUTE_13"),
+                                                    304: ("^", "ULAULA_BEACH"), 303: (">", "BLUSH_MOUNTAIN")})
+_shut(ALOLA_ROUTE_12, _rect(0, 0, 13, 30) + _rect(0, 95, 40, 105))   # (Route 11's end; Route 13's road)
+_add_person(ALOLA_ROUTE_12, *_open_near("ALOLA_ROUTE_12", 18, 9), [
+    {"text": "Hapu", "action": "EVENT", "_look": _HAPU, "condition": ["not:al_ride_mudsdale"],
+     "event": {"lines": ["???: You're the challenger? I've been looking for you since Akala. I'm Hapu.",
+                         "Hapu: Ula'ula's rough ground is no place to walk on foot. Take my Mudsdale - it'll gallop over the "
+                         "rocks for you.", "(Mudsdale Gallop was registered to the Ride Pager!)"], "flag": "al_ride_mudsdale"}},
+    _say("Hapu", "Hapu: Mudsdale doesn't mind the rocks. Neither should you.", _look=_HAPU, condition=["al_ride_mudsdale"])])
+_spots(ALOLA_ROUTE_12, "ALOLA_ROUTE_12", [(30, 20, "Rising Star Leilani", "l"), (62, 40, "Rising Star Matthew", "d"),
+                                          (70, 60, "Scientist Jayson", "l"), (80, 70, "Surfer Robert", "l"),
+                                          (75, 85, "Swimmer Sara", "u"), (50, 90, "Collector Andrew", "r")])
+_items(ALOLA_ROUTE_12, "ALOLA_ROUTE_12", "route12")
+
+ALOLA_ROUTE_13 = route("ALOLA_ROUTE_13", {}, exits={301: ("e", "ALOLA_ROUTE_12"), 303: ("^", "HAINA_DESERT")},
+                       doors={306: ("house", "motel"), 307: ("house", "trailer"), 304: ("house", "motel_249"),
+                              305: ("house", "motel_250")},
+                       rooms={"motel": _room("ALOLA_R13_ROOM_237", {}, 167), "trailer": _room("ALOLA_R13_ROOM_238", {}, 167),
+                              "motel_249": _room("ALOLA_R13_ROOM_249", {}, 167), "motel_250": _room("ALOLA_R13_ROOM_250", {}, 167)})
+_rooms_out(ALOLA_ROUTE_13, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_13["inside"].items()})
+_shut(ALOLA_ROUTE_13, _rect(64, 0, 115, 56))   # (the road on to Route 12, past the seam)
+_tx = next((d["x"], d["y"]) for d in GEO["ALOLA_ROUTE_13"]["doors"] if d["id"] == 303)
+_tv = _open_near("ALOLA_ROUTE_13", 0, 34)   # (the road west to Tapu Village: its seam warp lies just past the crop)
+_rows_set(ALOLA_ROUTE_13, [_tv], "<")
+ALOLA_ROUTE_13["exits"]["<"] = "TAPU_VILLAGE"
+_bar(ALOLA_ROUTE_13, [_tx], [ACEROLA_DONE], ["A barricade blocks the way into Haina Desert. (It opens after Acerola's trial.)"])
+_people(ALOLA_ROUTE_13, "ALOLA_ROUTE_13", {
+    2: [_say("Gladion", "Gladion: ...Cosmog - Nebby. Lillie's Pokemon. Team Skull wants it, and so does someone worse. "
+             "Protect them.", _look=_GLADION, condition=["not:" + ACEROLA_DONE]),
+        _say("Gladion", "Gladion: Keep an eye on Lillie.", _look=_GLADION, condition=[ACEROLA_DONE])],
+    1: _say("Hau", "Hau: Gladion's kinda scary... but I think he's worried about Lillie!", _look=_HAU)})
+_items(ALOLA_ROUTE_13, "ALOLA_ROUTE_13", "route13")
+
+# --------------------------------------------------------------------------------------- Ula'ula Beach / Blush Mountain
+ULAULA_BEACH = route("ULAULA_BEACH", {}, exits={301: ("e", "ALOLA_ROUTE_12")})
+_items(ULAULA_BEACH, "ULAULA_BEACH", "ulaula_beach")
+BLUSH_MOUNTAIN = route("BLUSH_MOUNTAIN", {}, exits={301: ("e", "ALOLA_ROUTE_12")}, doors={302: ("house", "plant")},
+                       rooms={"plant": _room("BLUSH_ROOM_246", {}, 188)})
+_rooms_out(BLUSH_MOUNTAIN, {r: tuple(int(v) for v in xy.split(",")) for xy, r in BLUSH_MOUNTAIN["inside"].items()})
+_spots(BLUSH_MOUNTAIN, "BLUSH_MOUNTAIN", [(35, 40, "Office Worker Shane", "d")])
+_items(BLUSH_MOUNTAIN, "BLUSH_MOUNTAIN", "blush")
+
+# ------------------------------------------------------------------------------------------- Tapu Village / Route 15
+TAPU_VILLAGE = town("TAPU_VILLAGE", {}, {304: ("center", "center")},
+                    {"center": _room("TAPU_ROOM_259", _center_people("TAPU_ROOM_259"), 168)},
+                    exits={301: ("g", "ALOLA_ROUTE_13"), 302: ("h", "ALOLA_ROUTE_15"), 305: ("i", "ALOLA_ROUTE_14"),
+                           303: ("j", "MOUNT_LANAKILA")})
+_rooms_out(TAPU_VILLAGE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in TAPU_VILLAGE["inside"].items()})
+_shut(TAPU_VILLAGE, _rect(0, 0, 58, 33) + _rect(92, 0, 105, 44))   # (Route 15's ground; the road on to Route 13)
+_bar(TAPU_VILLAGE, _tiles(TAPU_VILLAGE, "j"), ["al_lanakila_open"],
+     ["Workers: The Pokemon League up on Mount Lanakila isn't finished yet. Come back later!"])
+_people(TAPU_VILLAGE, "TAPU_VILLAGE", {
+    1: _say("Hau", "Hau: That's Mount Lanakila up there - Kukui's building the League on top!", _look=_HAU),
+    4: [_say("Ultra Recon Squad", "%s: The Blinding One, Necrozma, stole our world's light. We fear it may come to Alola."
+             % a, condition=[side]) for side, (a, b) in _SQUAD.items()],
+})
+_add_person(TAPU_VILLAGE, *_open_near("TAPU_VILLAGE", 82, 37), _town_trainer(
+    "Veteran Angus", "VETERAN", "veteran.png", "kx_veteran_m.png", [372, 705, 444], [36, 36, 36], "al_tr_angus",
+    "Angus: Hah! Tapu Bulu itself would tip its hat.", "Angus: This village was flattened by the guardian's anger."))
+_items(TAPU_VILLAGE, "TAPU_VILLAGE", "tapu")
+
+ALOLA_ROUTE_15 = route("ALOLA_ROUTE_15", {}, exits={301: ("e", "TAPU_VILLAGE")}, doors={302: ("house", "aether_house")},
+                       rooms={"aether_house": _room("AETHER_HOUSE", {}, 170, {303: "aether_house_236"}),
+                              "aether_house_236": _room("AETHER_HOUSE_236", {}, None, {305: "aether_house"})})
+_rooms_out(ALOLA_ROUTE_15, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_15["inside"].items()})
+_shut(ALOLA_ROUTE_15, _rect(0, 47, 44, 47))   # (Tapu's ground, past the seam)
+_people(ALOLA_ROUTE_15["rooms"]["aether_house"], "AETHER_HOUSE", {
+    2: [{"text": "Acerola", "action": "EVENT", "_look": _ACEROLA, "condition": ["not:al_acerola_met"],
+         "event": {"lines": ["???: Hiya! Looking for the captain? Surprise - it's me, Acerola!",
+                             "Acerola: My trial isn't here, though. Head south to the old Thrifty Megamart on Route 14. "
+                             "Spooky stuff happens there!"], "flag": "al_acerola_met"}},
+        _say("Acerola", "Acerola: The Thrifty Megamart - Route 14, south of Tapu Village. I'll be at the door!", _look=_ACEROLA,
+             condition=["al_acerola_met"])]})
+_people(ALOLA_ROUTE_15, "ALOLA_ROUTE_15", {
+    2: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+         "condition": ["al_acerola_met", "not:al_r15_grunt"],
+         "event": {"lines": ["Lillie: Please, leave Nebby alone!", "Grunt: Hand over that weird Pokemon, girlie! ...Huh? "
+                             "You wanna fight instead?"], "flag": "al_r15_grunt",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [568], [35], None,
+                                    "Grunt: Tch! You'll regret this - the boss'll hear about you!", balls=2)}}],
+    12: _say("Lillie", "Lillie: Thank you... Nebby and I are all right. Go on - Acerola's trial is waiting!", _look=_LILLIE,
+             condition=["al_r15_grunt"]),
+})
+_items(ALOLA_ROUTE_15, "ALOLA_ROUTE_15", "route15")
+
+# ------------------------------------------------------------------------------------- Route 14 / the Thrifty Megamart
+ALOLA_ROUTE_14 = route("ALOLA_ROUTE_14", {}, exits={308: ("e", "TAPU_VILLAGE"), 306: ("f", "THRIFTY_MEGAMART")})
+_mart_door = next((x, y) for y, r in enumerate(ALOLA_ROUTE_14["art"]) for x, c in enumerate(r) if c == "f")
+_bar(ALOLA_ROUTE_14, [_mart_door], ["al_acerola_met"], ["The Thrifty Megamart's doors are chained shut."])
+_add_person(ALOLA_ROUTE_14, *_open_near("ALOLA_ROUTE_14", _mart_door[0] - 2, _mart_door[1] + 1), [
+    _say("Acerola", "Acerola: Ready? The ghosts in there are pranksters. Find the one in charge and snap its picture with the "
+         "Poke Finder!", _look=_ACEROLA, condition=["al_acerola_met", "not:" + ACEROLA_DONE]),
+    {"text": "Acerola", "action": "EVENT", "_look": _ACEROLA, "condition": [ACEROLA_DONE, "not:al_ghostium"],
+     "event": {"lines": ["Acerola: Let's see your photo... eek! A back room? This place never had a back room...",
+                         "Acerola: W-well, you cleared my trial! The Ghostium Z is yours - and ten Dusk Balls!",
+                         "{player_name} received the Ghostium Z and 10 Dusk Balls!"],
+               "gift_item": {"GHOSTIUM_Z": 1, "DUSK_BALL": 10}, "flag": "al_ghostium"}},
+    _say("Acerola", "Acerola: Kahuna Nanu's grand trial is next... wherever he's wandered off to!", _look=_ACEROLA,
+         condition=["al_ghostium"])])
+_spots(ALOLA_ROUTE_14, "ALOLA_ROUTE_14", [(70, 20, "Fisherman Hisato", "r"), (80, 18, "Collector Kawika", "d"),
+                                          (88, 26, "Veteran Brone", "l"), (68, 28, "Swimmer Keoni", "u")])
+_items(ALOLA_ROUTE_14, "ALOLA_ROUTE_14", "route14")
+
+
+def _ghost(flag, need, sid, level, moves, lines):
+    return [{"text": "Something", "action": "EVENT", "_look": "unseen", "no_tag": True,
+             "condition": list(need) + ["not:" + flag],
+             "event": {"lines": lines, "flag": flag,
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "acerola.png", "team": [sid],
+                                  "levels": [level], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
+                                  "is_boss_battle": True, "no_catch": True,
+                                  "dialogue": {"player_won": ["(The ghost vanishes with a giggle.)"]}}}}]
+
+
+THRIFTY_MEGAMART = route("MEGAMART", {}, exits={301: ("e", "ALOLA_ROUTE_14")}, doors={302: ("house", "back_room")},
+                         rooms={"back_room": _room("MEGAMART_BACK", {}, 220)})
+_rooms_out(THRIFTY_MEGAMART, {r: tuple(int(v) for v in xy.split(",")) for xy, r in THRIFTY_MEGAMART["inside"].items()})
+for _xy, _args in (((18, 20), ("al_mega_gastly", [], 92, 30, ["CURSE", "CONFUSE-RAY", "MEAN-LOOK", "HYPNOSIS"],
+                               ["(The conveyor belt starts moving by itself... You raise the Poke Finder - snap!)",
+                                "(A Gastly was hiding there!)"])),
+                   ((6, 14), ("al_mega_haunter", ["al_mega_gastly"], 93, 30, ["LICK", "NIGHT-SHADE", "SUCKER-PUNCH", "HYPNOSIS"],
+                              ["(A shopping cart rattles to life... snap!)", "(A Haunter!)"])),
+                   ((16, 8), ("al_mega_gengar", ["al_mega_haunter"], 94, 30, ["NIGHT-SHADE", "SHADOW-PUNCH", "SHADOW-BALL",
+                                                                              "HYPNOSIS"],
+                              ["(A heap of dolls floats into the air... snap!)", "(A Gengar was pulling the strings!)"]))):
+    _add_person(THRIFTY_MEGAMART, *_open_near("MEGAMART", *_xy), _ghost(*_args))
+_back = next((x, y) for y, r in enumerate(THRIFTY_MEGAMART["art"]) for x, c in enumerate(r) if c == "D")
+_bar(THRIFTY_MEGAMART, [_back], ["al_mega_fake"], ["(The back door is locked.)"])
+_add_person(THRIFTY_MEGAMART, *_open_near("MEGAMART", _back[0], _back[1] + 2), [
+    {"text": "Acerola?", "action": "EVENT", "_look": _ACEROLA, "condition": ["al_mega_gengar", "not:al_mega_fake"],
+     "event": {"lines": ["Acerola?: Leave. Leave. Leave...", "(Something's wrong with her face... You raise the Poke Finder - "
+                         "snap!)", "(The false Acerola vanishes. The back door clicks open.)"], "flag": "al_mega_fake"}}])
+_back_room = THRIFTY_MEGAMART["rooms"]["back_room"]
+_add_person(_back_room, *_open_near("MEGAMART_BACK", 4, 4), [
+    {"text": "Something", "action": "EVENT", "_look": "mon:778", "no_tag": True, "condition": ["not:" + ACEROLA_DONE],
+     "event": {"lines": ["(The Poke Finder switches itself on... You turn around. A Mimikyu stands right behind you.)",
+                         "(Snap! Totem Mimikyu's aura flares up!)"], "flag": ACEROLA_DONE,
+               "battle": {"name": "Totem Mimikyu", "class": "POKEMON", "sprite": "acerola.png", "team": [778], "levels": [35],
+                          "movesets": {"778": ["SHADOW-CLAW", "PLAY-ROUGH", "LEECH-LIFE", "SLASH"]}, "held": ["LUM_BERRY"],
+                          "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                          "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1},
+                                    "ally": {"id": 354, "level": 32, "moves": ["SCREECH", "WILL-O-WISP", "FEINT-ATTACK", "CURSE"]},
+                                    "ally2": {"id": 593, "level": 33, "moves": ["WATER-PULSE", "SNORE", "SPITE", "NIGHT-SHADE"]}},
+                          "dialogue": {"player_won": ["(The Mimikyu slips away into the dark... and you find yourself outside.)"]}}}}])
+_items(THRIFTY_MEGAMART, "MEGAMART", "megamart")
+
+MAPS.update({"ALOLA_ROUTE_11": ALOLA_ROUTE_11, "ALOLA_ROUTE_12": ALOLA_ROUTE_12, "ALOLA_ROUTE_13": ALOLA_ROUTE_13,
+             "ULAULA_BEACH": ULAULA_BEACH, "BLUSH_MOUNTAIN": BLUSH_MOUNTAIN, "TAPU_VILLAGE": TAPU_VILLAGE,
+             "ALOLA_ROUTE_15": ALOLA_ROUTE_15, "ALOLA_ROUTE_14": ALOLA_ROUTE_14, "THRIFTY_MEGAMART": THRIFTY_MEGAMART})
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):

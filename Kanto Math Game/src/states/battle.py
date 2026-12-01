@@ -1179,7 +1179,58 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         from src.states.overworld import evolve_ready_party
         return evolve_ready_party(self.game, next_state)
 
+    # ---- Totem Pokemon (Sun/Moon, Ultra Sun/Ultra Moon trials; Jordan 11-30, kanto_handoff/questions/ALOLA.md 14) ----
+    # A story battle's "totem": {"aura": {"DEF": 2, ...}, "ally": {"id", "level", "moves"}, "ally2": {...}}. The Totem opens
+    # cloaked in its aura (stat stages); on its first turn it calls its ally, and a second ally once it's down to two
+    # thirds of its HP. The battle stays one on one, as the wild S.O.S. calls do (_try_sos_call): each ally waits and
+    # steps in after the Totem. Story battles are fought like a trainer's, so the Totem can't be caught.
+    TOTEM_STATS = {"ATK": "ATTACK", "DEF": "DEFENSE", "SPA": "SPATK", "SPD": "SPDEF", "SPE": "SPEED", "ACC": "ACCURACY",
+                   "EVA": "EVASION"}
+
+    def _totem_open(self):
+        """The Totem's aura as the battle opens: its lines, once (None otherwise)."""
+        t = getattr(self, "totem", None)
+        if not t or getattr(self, "_totem_opened", False) or not self.opponent_team:
+            return None
+        self._totem_opened = True
+        mon = self.opponent_team[0]
+        changes = [[self.TOTEM_STATS.get(str(k).upper(), str(k).upper()), int(n)] for k, n in (t.get("aura") or {}).items()]
+        return [f"{self._label(mon)} is cloaked in a mysterious power!"] + (self.change_stages(mon, changes) if changes else [])
+
+    def _totem_ally(self, info):
+        from src.pokemon.data import Pokemon
+        ally = Pokemon(self.game.loader.fetch_specific(int(info["id"])), self.game.assets, size_mult=3.125)
+        forms.mark_trainer_team([ally], {"movesets": {str(ally.id): info["moves"]}} if info.get("moves") else {})
+        levels.set_team([ally], [int(info.get("level") or 5)], exact=True)
+        return ally
+
+    def _status_stops_silently_totem(self):
+        foe = self.opponent_pokemon
+        return getattr(foe, "status", None) in ("sleep", "freeze") or id(foe) in getattr(self, "_flinched", ())
+
+    def _totem_call(self):
+        """The Totem's turn spent calling an ally (turn 1; the second once it's at two thirds of its HP or less).
+        Returns the lines, or None (it attacks)."""
+        t = getattr(self, "totem", None)
+        if not t or self.opponent_hp <= 0 or self.current_opponent_idx != 0:
+            return None
+        called = self.__dict__.setdefault("_totem_called", [])
+        key = "ally" if "ally" not in called else "ally2" if ("ally2" not in called and t.get("ally2")
+                                                             and self.opponent_hp <= self.opp_max_hp * 2 / 3) else None
+        if not key or not t.get(key):
+            return None
+        called.append(key)
+        ally = self._totem_ally(t[key])
+        self.opponent_team.insert(len(called), ally)
+        name = self.opponent_pokemon.display_name.upper()
+        return [f"Foe {name} called its ally Pokemon!", f"A {ally.display_name.upper()} appeared!",
+                f"It's waiting to step in when {name} is done."]
+
     def return_to_menu(self):
+        lines = self._totem_open()   # (a Totem's aura, as the battle opens: USUM)
+        if lines:
+            self.show_message(lines, callback=self.return_to_menu)
+            return
         self.phase = "MENU"
         self.action_menu.set_visibility(True)
         self.dialogue_box.set_visibility(False)
@@ -2163,6 +2214,13 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def opponent_attack(self):
         if self.player_hp <= 0 or self.opponent_hp <= 0:
             return
+        if not self._status_stops_silently_totem():
+            lines = self._totem_call()   # (a Totem calls its ally instead of attacking: USUM)
+            if lines:
+                self.dialogue_box.reset(lines)
+                self.dialogue_box.set_visibility(True)
+                self.feedback_timer = 30
+                return
         foe = self.opponent_pokemon
         label = f"Foe {foe.display_name.upper()}"
         stopped, pre = self._status_stops(foe, label)

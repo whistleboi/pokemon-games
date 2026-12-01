@@ -827,6 +827,33 @@ EVENTS.update({   # (Alola batch 7, main 11-30: USUM part 14 - the Ultra Beast i
         "dialogue": {"player_won": ["(The creature flickers... and vanishes back through the wormhole.)"]}}},
 })
 
+EVENTS.update({   # (Alola batch 8a, main 11-30: USUM part 15 - Hau's battle off the ferry in Malie City, Ultra Moon 217-219: his
+    #  starter strong against yours (its Z-Crystal left off: one held list for all three teams), a Vaporeon / Flareon / Leafeon, Noibat, Tauros, Alolan Raichu;
+    #  the Lycanium Z after)
+    "al_malie_hau": {"flag": "al_malie_hau", "battle": {
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [729, 136, 714, 128, 2003],
+        "levels": [30, 28, 28, 28, 29],
+        "team_choice": {"722": [729, 136, 714, 128, 2003], "725": [723, 134, 714, 128, 2003], "728": [726, 470, 714, 128, 2003]},
+        "movesets": {"729": ["BUBBLE-BEAM", "DISARMING-VOICE"], "723": ["RAZOR-LEAF", "PLUCK"], "726": ["FIRE-FANG", "BITE"],
+                     "136": ["FIRE-FANG", "QUICK-ATTACK"], "134": ["WATER-PULSE", "QUICK-ATTACK"], "470": ["GIGA-DRAIN", "QUICK-ATTACK"],
+                     "714": ["WING-ATTACK", "BITE"], "128": ["PURSUIT", "HORN-ATTACK"],
+                     "2003": ["ELECTRO-BALL", "QUICK-ATTACK", "PSYCHIC"]},
+        "rewards": {"balls": 3, "LYCANIUM_Z": 1}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Hau: Aww, you're still stronger! Here, take this Lycanium Z - I'm off to find Kukui in "
+                                    "Malie Garden!"],
+                     "player_lost": ["Hau: Yes! I'm catching up! Let's both keep going!"]}}},
+})
+
+EVENTS.update({   # (Alola batch 8b, main 11-30: USUM part 17 - Guzma in Malie Garden, Ultra Moon 138: Golisopod, Masquerain Lv. 34)
+    "al_guzma_garden": {"flag": "al_guzma_garden", "battle": {
+        "name": "Team Skull Boss Guzma", "class": "SKULL", "sprite": "guzma.png", "team": [768, 284], "levels": [34, 34],
+        "movesets": {"768": ["SUCKER-PUNCH", "RAZOR-SHELL", "FIRST-IMPRESSION"], "284": ["AIR-SLASH", "BUG-BUZZ", "ICY-WIND"]},
+        "rewards": {"balls": 4}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Guzma: ...Tch. I'll remember this. And you, Hau - don't bother with the challenge just "
+                                    "'cause your gramps is a kahuna."],
+                     "player_lost": ["Guzma: Heh. Big bad Guzma, the one destruction in human form!"]}}},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",
