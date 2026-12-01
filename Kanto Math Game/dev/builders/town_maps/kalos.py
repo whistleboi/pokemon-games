@@ -6335,6 +6335,55 @@ for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__
     _m["art"] = ["".join(r) for r in _rows]
 
 
+# ----------------------------------------------------------------------- Hyperspace Lumiose, walked (Jordan 12-01)
+# (questions/KALOS.md: a walkable hub room) Hyperspace Lumiose (dev/builders/build_hyperspace.py; Z-A's Mega Dimension as
+# our dungeons) is a room of its own now: X's Battle Institute floor (zone 110, borrowed as Z-A's buildings borrow X's),
+# entered by a portal on South Boulevard West once you hold the Voltage Badge. Inside: Ansha's Donut Shop, the guide, five
+# rift portals (each opens for the donut of its taste and stars: kalos_story "rift") and the portal home. The rifts are
+# hyperspace.py's dungeons as before; each sends you back here.
+RIFTS = ["HYPERSPACE_VERDANT", "HYPERSPACE_EMBER", "HYPERSPACE_TIDAL", "HYPERSPACE_FROST", "HYPERSPACE_VOLT"]
+_HS_STREET = LUMIOSE_SOUTH_W
+_hx, _hy = _door_spot(_HS_STREET, 64, 125)   # (by Cafe Soleil - not the station, where EX3's portal opens)
+_hx, _hy = _near_open(_HS_STREET, _hx + 5, _hy + 1)
+_add_person(_HS_STREET, _hx, _hy, {"text": "Hyperspace portal", "action": "EVENT", "_look": "mon:720",
+                                   "condition": ["has_voltage_badge"],
+                                   "event": {"lines": ["(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
+                                                       "(You step through!)"], "travel": "HYPERSPACE_LUMIOSE"}})
+_hs_back = _near_open(_HS_STREET, _hx, _hy + 1)
+HYPERSPACE = room(110, {}, {})
+HYPERSPACE["exits"] = {}
+HYPERSPACE["art"] = [r.replace("v", "c") for r in HYPERSPACE["art"]]
+for _i, (_k, _x) in enumerate(zip(RIFTS, (2, 4, 6, 8, 10))):
+    _add_person(HYPERSPACE, _x, 2, {"text": "Rift %d" % (_i + 1), "action": "EVENT", "_look": "sheet:b2_item_ball.png",
+                                    "event": {"world": "kalos_story", "rift": _k}})
+_add_person(HYPERSPACE, 2, 6, {"text": "Ansha", "action": "DONUT", "color": "GOLD", "_look": "sheet:kx_waitress.png"})
+_add_person(HYPERSPACE, 10, 6, {"text": "Hyperspace guide", "action": "NPC", "target": "hyperspace_guide", "_look": "sheet:kx_scientist_f.png"})
+_add_person(HYPERSPACE, 6, 12, {"text": "Portal to Lumiose", "action": "EVENT", "_look": "mon:720",
+                                "event": {"lines": ["(You step back through the ring of light...)"], "travel": "LUMIOSE_SOUTH_WEST",
+                                          "land": [None] + list(_hs_back)}})
+HYPERSPACE["rooms"] = {}   # (a place of one room, as X's gates are: walked as a town)
+HYPERSPACE["landings"] = [[6, 7]]   # (no road out: you arrive by a portal, from Lumiose or back from a rift)
+MAPS["HYPERSPACE_LUMIOSE"] = HYPERSPACE
+
+# ------------------------------------------------------------ Diancie, Hoopa, Volcanion: post-game events (Jordan 12-01)
+# (questions/KALOS.md: walk them as post-game events. None is in X / Y: their old menu area_boss and buttons went.) Each
+# waits once you're Champion - a sparkle among Reflection Cave's mirrors, a ring in the Parfum Palace's gardens, steam on
+# Route 18's badlands - and starts a battle you can catch it in (kalos_story "legend"; back the next day if it got away).
+# The Journal's kalos_s10 / s11 / s12 end on their flags.
+for _m, _xy, (_pid, _name, _lv, _flag, _what) in (
+        (REFLECTION, (len(REFLECTION["art"][0]) // 2, len(REFLECTION["art"]) // 2),
+         (719, "Diancie", 50, "xy_diancie", "(Something sparkles among the mirrors... a Pokemon made of jewels!)")),
+        (PALACE, (len(PALACE["art"][0]) // 2, len(PALACE["art"]) * 3 // 4),
+         (720, "Hoopa", 50, "xy_hoopa", "(A golden ring floats over the gardens. A mischievous Pokemon pops out of it!)")),
+        (ROUTE_18, (len(ROUTE_18["art"][0]) // 2, len(ROUTE_18["art"]) // 2),
+         (721, "Volcanion", 70, "xy_volcanion", "(Hot steam billows across the badlands... a Pokemon of fire and water!)"))):
+    _x, _y = _near_open(_m, *_xy)
+    _add_person(_m, _x, _y, {"text": _name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % _pid,
+                             "condition": [CHAMPION, {"any": ["not:" + _flag, "legend_back:" + _flag]}],
+                             "event": {"world": "kalos_story", "lines": [_what],
+                                       "legend": {"id": _pid, "name": _name, "level": _lv, "victory_flag": _flag}}})
+
+
 # (12-01, the encyclopedia card's looks: a few of X's people models stand for both men and women (model 55: Monsieur,
 #  Chairman, Lady, Woman...), so the model table gives some the wrong walking sheet - set here by who they are. Also
 #  everyone the tables left with no sheet at all, and the Labs' two masked defenders (Dexio is the man, Sina the woman).)

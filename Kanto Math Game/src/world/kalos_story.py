@@ -49,6 +49,8 @@ def event(state, ev, lines, show):
         return _za_starter(state, ev, lines, show)
     if ev.get("legend"):
         return _legend(state, ev, lines)
+    if ev.get("rift"):
+        return _rift(state, ev, show)
     if ev.get("maison"):
         return _maison(state, ev)
     if ev.get("wild"):
@@ -188,6 +190,29 @@ def _legend(state, ev, lines):
         battle.back_to_town = True
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
+    return True
+
+
+def _rift(state, ev, show):
+    """{"rift": area}: one of Hyperspace Lumiose's five rift portals (Jordan 12-01, the walked hub): it opens for the donut
+    of its taste with the stars it needs (donuts.zone_for), and in you go - hyperspace.py eats the donut on the way in."""
+    from src.world import donuts
+    game = state.game
+    key = ev["rift"]
+    area = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(key) or {}
+    hs = area.get("hyperspace") or {}
+    theme, taste, stars = hs.get("theme", "rift"), str(hs.get("taste", "")).lower(), int(hs.get("stars", 0))
+    donut = game.story_manager.story_flags.get(donuts.FLAG) or None
+    need = "a %s donut" % taste + (" with %d star%s" % (stars, "" if stars == 1 else "s") if stars else "")
+    if not donut:
+        show(["(A swirling rift: the %s. It smells %s...)" % (theme, taste),
+              "(It needs %s to open. Ansha's Donut Shop is right here.)" % need])
+        return True
+    if donuts.zone_for(game, donut) != key:
+        show(["(The %s shimmers, but your %s doesn't open it.)" % (theme, donut.get("name", "donut")),
+              "(It needs %s.)" % need])
+        return True
+    state.go_to_area(key, "You took a bite of the %s... the %s opens up around you!" % (donut.get("name", "donut"), theme))
     return True
 
 

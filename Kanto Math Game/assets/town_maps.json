@@ -2290830,7 +2290830,7 @@
    "cccccccccccccccccccBD........................ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc..........................NDEcccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc...........................Ncccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..........................NNcccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccc..........................Ncccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccc",
@@ -2291085,6 +2291085,21 @@
      "done": [
       "Canari: Go - Zygarde's waiting!"
      ]
+    }
+   },
+   {
+    "text": "Hyperspace portal",
+    "action": "EVENT",
+    "_look": "mon:720",
+    "condition": [
+     "has_voltage_badge"
+    ],
+    "event": {
+     "lines": [
+      "(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
+      "(You step through!)"
+     ],
+     "travel": "HYPERSPACE_LUMIOSE"
     }
    },
    {
@@ -2295810,7 +2295825,7 @@
    "cc............................................ccccccccccccccc",
    "cc............................................ccccccccccccccc",
    "cc............................................ccccccccccccccc",
-   "cc............................................ccccccccccccccc",
+   "cc............................N...............ccccccccccccccc",
    "ccc...ccccccc.....ccccccc...cccccc...cccccc.....cccccccc...cc",
    "ccc...ccccccc.....ccccccc...cccccc...cccccc.....cccccccc...cc",
    "cccvvvccccccc.....ccccccc...ccccccccccccccccccccccccccccccccc",
@@ -2295921,6 +2295936,33 @@
      ]
     },
     "_look": "sheet:kx_tourist_m.png"
+   },
+   {
+    "text": "Hoopa",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:720",
+    "condition": [
+     "beat_kalos_champion",
+     {
+      "any": [
+       "not:xy_hoopa",
+       "legend_back:xy_hoopa"
+      ]
+     }
+    ],
+    "event": {
+     "world": "kalos_story",
+     "lines": [
+      "(A golden ring floats over the gardens. A mischievous Pokemon pops out of it!)"
+     ],
+     "legend": {
+      "id": 720,
+      "name": "Hoopa",
+      "level": 50,
+      "victory_flag": "xy_hoopa"
+     }
+    }
    }
   ],
   "rooms": {
@@ -2305379,7 +2305421,7 @@
    "ccc...ccccccccccccc...............(....cccc......ccc",
    "ccc...ccccccccccccc...............(....cccc......ccc",
    "ccc...ccccccccccccc.......N.......(....cccc......ccc",
-   "ccc...ccccccccccccc...............(....cccc........c",
+   "ccc...ccccccccccccc.......N.......(....cccc........c",
    "ccc...ccccccccccccc....cccccccccccccccccccc..ccccccc",
    "ccc...ccccccccccccc....ccccccccccccccccccc...ccccccc",
    "cc.....cccccccccccc....ccccccccccccccccccc...ccccccc",
@@ -2305495,6 +2305537,33 @@
      "lines": [
       "(Something drops from the ceiling!)"
      ]
+    }
+   },
+   {
+    "text": "Diancie",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:719",
+    "condition": [
+     "beat_kalos_champion",
+     {
+      "any": [
+       "not:xy_diancie",
+       "legend_back:xy_diancie"
+      ]
+     }
+    ],
+    "event": {
+     "world": "kalos_story",
+     "lines": [
+      "(Something sparkles among the mirrors... a Pokemon made of jewels!)"
+     ],
+     "legend": {
+      "id": 719,
+      "name": "Diancie",
+      "level": 50,
+      "victory_flag": "xy_diancie"
+     }
     }
    },
    {
@@ -2345313,7 +2345382,7 @@
    "ccccc....cccccc..ccccccccccccccccc..............\"\".....ccccccccccc",
    "ccccc......X.....ccccccccccccccccc..............\"\".....ccccccccccc",
    "ccccc............ccccccccccccccccc..............\"\".....ccccccccccc",
-   "ccccc............ccccccccccccccccc......cccccccDcc...ccccccccccccc",
+   "ccccc............cccccccccccccccccN.....cccccccDcc...ccccccccccccc",
    "ccccc....cccc\"\"\"\"ccccccccccccccccc........(......c...cccNccccccccc",
    "ccccccccccccc\"\"\"\"ccccccccccccccccc........(......Xc.cccc.ccccccccc",
    "ccccc....cccc\"\"\"\"ccccccccccccccccc........(..........ccc.ccccccccc",
@@ -2345388,6 +2345457,33 @@
      ]
     },
     "_look": "sheet:kx_worker_1.png"
+   },
+   {
+    "text": "Volcanion",
+    "action": "EVENT",
+    "color": "RED",
+    "_look": "mon:721",
+    "condition": [
+     "beat_kalos_champion",
+     {
+      "any": [
+       "not:xy_volcanion",
+       "legend_back:xy_volcanion"
+      ]
+     }
+    ],
+    "event": {
+     "world": "kalos_story",
+     "lines": [
+      "(Hot steam billows across the badlands... a Pokemon of fire and water!)"
+     ],
+     "legend": {
+      "id": 721,
+      "name": "Volcanion",
+      "level": 70,
+      "victory_flag": "xy_volcanion"
+     }
+    }
    },
    {
     "text": "Poke Ball near the mine",
@@ -2369594,5 +2369690,122 @@
   },
   "people": [],
   "signs": []
+ },
+ "HYPERSPACE_LUMIOSE": {
+  "theme": "room",
+  "art": [
+   "ccccccccccccc",
+   "ccc.......ccc",
+   "c.N.N.N.N.N.c",
+   "c...........c",
+   "c...........c",
+   "c...........c",
+   "c.N.......N.c",
+   "c...........c",
+   "cccccc.cccccc",
+   "c.......c...c",
+   "c...........c",
+   "c..........cc",
+   "c.....N...c.c",
+   "ccccccccccccc",
+   "ccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K110.png",
+    "at": [
+     2,
+     5
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "people": [
+   {
+    "text": "Rift 1",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_VERDANT"
+    }
+   },
+   {
+    "text": "Rift 2",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_EMBER"
+    }
+   },
+   {
+    "text": "Rift 3",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_TIDAL"
+    }
+   },
+   {
+    "text": "Rift 4",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_FROST"
+    }
+   },
+   {
+    "text": "Rift 5",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_VOLT"
+    }
+   },
+   {
+    "text": "Ansha",
+    "action": "DONUT",
+    "color": "GOLD",
+    "_look": "sheet:kx_waitress.png"
+   },
+   {
+    "text": "Hyperspace guide",
+    "action": "NPC",
+    "target": "hyperspace_guide",
+    "_look": "sheet:kx_scientist_f.png"
+   },
+   {
+    "text": "Portal to Lumiose",
+    "action": "EVENT",
+    "_look": "mon:720",
+    "event": {
+     "lines": [
+      "(You step back through the ring of light...)"
+     ],
+     "travel": "LUMIOSE_SOUTH_WEST",
+     "land": [
+      null,
+      48,
+      87
+     ]
+    }
+   }
+  ],
+  "rooms": {},
+  "landings": [
+   [
+    6,
+    7
+   ]
+  ]
  }
 }
