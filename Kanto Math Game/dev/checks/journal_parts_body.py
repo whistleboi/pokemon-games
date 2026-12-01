@@ -147,6 +147,11 @@ for _b in ("trio", "basic", "insect", "bolt", "quake", "jet", "freeze", "legend"
     story.story_flags.pop("past_badge_" + _b, None)
 print("Past Twist Mountain: its floors are pockets; the marker looks ahead part by part (11-29)")
 guide.WALKED_REGIONS |= {"UNOVA"}
+import datetime as _dt
+from src.world import seasons as _seasons
+_real_today = _seasons._today
+_seasons._today = lambda: _dt.date(2026, 1, 15)   # (12-01: Unova's seasons turn by the month - spring: the plain maps' pockets;
+#                                                     the winter map is checked after them)
 for _b in ("trio", "basic", "insect", "bolt", "quake", "jet"):
     story.story_flags["past_badge_" + _b] = True
 _tracked = getattr(story, "tracked_mission", None)
@@ -162,6 +167,12 @@ for _area, _came, _at, _want, _why in (
     _hit = _tw._guide_spot()
     check(_hit and tuple(_hit[0]) == _want, f"{_why} ({_hit})")
 story.tracked_mission = _tracked
+_seasons._today = lambda: _dt.date(2026, 12, 15)   # (winter: the middle floor's own winter walls, journal_parts "seasons")
+_wg = guide.place_groups(g, "PAST_TWIST_MOUNTAIN_MIDDLE")
+check(_wg is not None and _wg != guide._GROUPS["table"]["PAST_TWIST_MOUNTAIN_MIDDLE"]["sets"][""] and any(
+    [0, 33, 52, "PAST_TWIST_MOUNTAIN"] in grp and [0, 13, 45, "PAST_TWIST_MOUNTAIN"] in grp for grp in _wg),
+    f"in winter the middle floor goes by its winter walls: both ways down join ({len(_wg or [])} parts)")
+_seasons._today = lambda: _dt.date(2026, 1, 15)
 story.story_flags["past_badge_freeze"] = story.story_flags["w1_dt_reshiram"] = True   # (w1_m10: back south to Relic Castle)
 story.tracked_mission = "w1_m10"
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
@@ -179,6 +190,7 @@ for _i in range(24):
     _came, _area, _at = _area, _to, tuple(_land)
 check(_to == "PAST_UNOVA_ROUTE_7" or _area == "PAST_TWIST_MOUNTAIN_ENTRANCE", f"back south from Icirrus (w1_m10), the marker leads through every pocket to the entrance, not round a dead end or home by the C-Gear ({len(_went)} floors: {_went}, then {_to})")
 story.story_flags.pop("past_badge_freeze", None); story.story_flags.pop("w1_dt_reshiram", None)
+_seasons._today = _real_today
 _cas = walk_town("PAST_CASTELIA_CITY", None, play=False)
 _cas.player = (31, 68)
 _hit = _cas._guide_toward({("gym_street", (23, 48))}, "Cheren")

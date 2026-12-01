@@ -36,6 +36,7 @@ class StoryManager:
     """Tracks the player's progress through the story."""
 
     def __init__(self):
+        __import__("src.world.game_clock", fromlist=["bind"]).bind(self)   # (the game's clock reads the region / Moon side)
         # Each region keeps its own party, PC and bag (see "Regional storage" below).
         self.region_stores = {}
         self.linked_regions = set()
@@ -395,7 +396,7 @@ class StoryManager:
             return int(i) in today
         if condition.startswith("time:"):  # (the real clock: "time:night" 8pm-6am, "time:day" otherwise - Platinum's night patrol on Routes 212 and 222, 11-19)
             import datetime
-            hour = datetime.datetime.now().hour
+            hour = __import__("src.world.game_clock", fromlist=["now"]).now().hour   # (the game's clock)
             night = hour < 6 or hour >= 20
             return night if condition.split(":", 1)[1].strip().lower() == "night" else not night
         if condition.startswith("caught_kanto:"):  # (kinds of Kanto Pokemon caught: Route 2's aide wants ten before HM Flash, FireRed)
@@ -1188,6 +1189,9 @@ class StoryManager:
                              ("{friend_name}", getattr(game, "friend_name", None) or "your friend")):
             m_copy["desc"] = m_copy["desc"].replace(token, str(value))
             m_copy["text"] = m_copy["text"].replace(token, str(value))
+        from src.world.guide import mission_words   # (a White 2 player's past names its own dragons: Unova-14, 12-01)
+        m_copy["desc"] = mission_words(self, mission.get("id"), m_copy["desc"])
+        m_copy["text"] = mission_words(self, mission.get("id"), m_copy["text"])
         m_copy["details"] = m_copy["desc"]
 
         cond = mission.get("condition", {})

@@ -539,6 +539,8 @@ def _wild(key):
     if fishable(key):
         lo, hi = water_band(key)
         for rod, need, label in (("OLD_ROD", 5, "Old Rod"), ("GOOD_ROD", 10, "Good Rod"), ("SUPER_ROD", 15, "Super Rod")):
+            if region_of(key) == "ALOLA" and rod != "SUPER_ROD":
+                continue   # (Alola's one rod is Lana's Super Rod: its places keep only a SUPER_ROD table, 12-01)
             n, pool = fish_pool(key, rod)
             if not pool:
                 continue

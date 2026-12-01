@@ -137,7 +137,7 @@ class BagState(GameState):
                     or (key in pplib.PP_ITEMS and "ups" not in pplib.PP_ITEMS[key]))
         from src.pokemon import tms, zpower
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
-                or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in ("GRACIDEA", "REVEAL_GLASS")
+                or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
                 or key == "EVERSTONE" or key in self.evo_keys or key in POKEBLOCKS or tms.is_tm(key)
                 or bool(zpower.shard_type(key)) or key in zpower.CRYSTAL_TYPE or key in itemlib.HELD)
 
@@ -309,6 +309,10 @@ class BagState(GameState):
         if item_key == "REVEAL_GLASS":  # (ORAS / B2W2: the Forces of Nature, Incarnate <-> Therian)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_reveal_glass))
+            return
+        if item_key in self.NECTARS:  # (Oricorio's style: the nectar of its meadow's flowers - Alola batch 17)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_nectar))
             return
         if item_key == "GRACIDEA":  # Shaymin's Sky Forme (in the daytime), and back
             self.game.change_state(PokemonPartyMenuState(
@@ -620,7 +624,7 @@ class BagState(GameState):
             self._back_to_bag(["It won't have any effect."])
             return
         sky = str(getattr(p, "form", "normal")) != "sky"
-        if sky and not 6 <= datetime.datetime.now().hour < 20:
+        if sky and not 6 <= __import__("src.world.game_clock", fromlist=["now"]).now().hour < 20:
             self._back_to_bag(["Nothing happened... Shaymin changes in the daytime."])
             return
         rec = story._pokemon_record(p)
@@ -629,6 +633,26 @@ class BagState(GameState):
         self._back_to_bag([f"{p.display_name} changed its form!", "It's in its Sky Forme now!" if sky else "It's back in its Land Forme."])
 
     FORCES_OF_NATURE = (641, 642, 645)   # Tornadus, Thundurus, Landorus
+    NECTARS = {"RED_NECTAR": 741, "YELLOW_NECTAR": 7041, "PINK_NECTAR": 7042, "PURPLE_NECTAR": 7043}   # (Oricorio's styles)
+
+    def on_pokemon_select_nectar(self, slot_index):
+        """A nectar: Oricorio drinks it and dances in that flower's style (USUM); the nectar is used up."""
+        story = self.game.story_manager
+        party = story.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        p, item = party[slot_index], self.selected_item
+        to = self.NECTARS.get(item)
+        if int(getattr(p, "id", 0) or 0) not in self.NECTARS.values() or int(p.id) == to:
+            self._back_to_bag(["It won't have any effect."])
+            return
+        rec = story._pokemon_record(p)
+        rec["id"] = to
+        rec["form"] = ((self.game.loader.area_data.get("FORM_MAP") or {}).get(str(to)) or {}).get("form", "normal")
+        party[slot_index] = story._load_pokemon(rec, self.game.loader)
+        self._take(item)
+        style = {741: "Baile", 7041: "Pom-Pom", 7042: "Pa'u", 7043: "Sensu"}[to]
+        self._back_to_bag([f"{p.display_name} drank the {item.replace('_', ' ').title()}!", f"It changed to the {style} Style!"])
 
     def on_pokemon_select_reveal_glass(self, slot_index):
         """The Reveal Glass: Tornadus, Thundurus or Landorus switches between Incarnate and Therian Forme (any time)."""
@@ -743,6 +767,8 @@ class BagState(GameState):
             return int(getattr(p, "id", 0) or 0) == 492
         if item == "REVEAL_GLASS":
             return int(getattr(p, "id", 0) or 0) in self.FORCES_OF_NATURE
+        if item in self.NECTARS:
+            return int(getattr(p, "id", 0) or 0) in self.NECTARS.values() and int(p.id) != self.NECTARS[item]
         if item in zpower.CRYSTAL_TYPE or (itemlib.holdable(item) and item not in itemlib.MEDICINE and item not in self.evo_keys):
             return True  # (give it, or take it back)
         if zpower.shard_type(item):
