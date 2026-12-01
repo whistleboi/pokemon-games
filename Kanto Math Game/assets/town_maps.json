@@ -2470006,7 +2470006,8 @@
         ]
        }
       }
-     }
+     },
+     "_look": "sheet:al_dulse.png"
     },
     {
      "text": "Ultra Recon Squad",
@@ -2470041,7 +2470042,8 @@
         ]
        }
       }
-     }
+     },
+     "_look": "sheet:al_phyco.png"
     }
    ],
    {
@@ -2481486,7 +2481488,8 @@
        "condition": [
         "al_aether_ub",
         "world:alola_story:version_sun"
-       ]
+       ],
+       "_look": "sheet:al_dulse.png"
       },
       {
        "text": "Ultra Recon Squad",
@@ -2481500,7 +2481503,8 @@
        "condition": [
         "al_aether_ub",
         "not:world:alola_story:version_sun"
-       ]
+       ],
+       "_look": "sheet:al_phyco.png"
       }
      ],
      [
@@ -2482195,7 +2482199,7 @@
       {
        "text": "Dulse",
        "action": "EVENT",
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_dulse.png",
        "condition": [
         "world:alola_story:version_sun",
         "not:al_a2_squad"
@@ -2482233,7 +2482237,7 @@
       {
        "text": "Soliera",
        "action": "EVENT",
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_soliera.png",
        "condition": [
         "not:world:alola_story:version_sun",
         "not:al_a2_squad"
@@ -2482278,7 +2482282,8 @@
        },
        "condition": [
         "al_a2_squad"
-       ]
+       ],
+       "_look": "sheet:al_dulse.png"
       }
      ]
     ],
@@ -2482717,7 +2482722,8 @@
      },
      "condition": [
       "world:alola_story:version_sun"
-     ]
+     ],
+     "_look": "sheet:al_dulse.png"
     },
     {
      "text": "Ultra Recon Squad",
@@ -2482729,7 +2482735,8 @@
      },
      "condition": [
       "not:world:alola_story:version_sun"
-     ]
+     ],
+     "_look": "sheet:al_soliera.png"
     }
    ]
   ],
@@ -2483167,7 +2483174,7 @@
          "Looker: UB-01 is in Wela Volcano Park or Diglett's Tunnel. Walk the wild places till it shows itself!"
         ]
        },
-       "_look": "sheet:pt_policeman.png",
+       "_look": "sheet:al_looker.png",
        "condition": [
         "al_ub1",
         "not:world:beast_hunt:own_793"
@@ -2483359,7 +2483366,7 @@
          "Looker: Xurkitree - Lush Jungle, or Memorial Hill. Bring it back in one of those Beast Balls!"
         ]
        },
-       "_look": "sheet:pt_policeman.png",
+       "_look": "sheet:al_looker.png",
        "condition": [
         "al_ub3",
         "not:world:beast_hunt:own_796"
@@ -2483373,7 +2483380,7 @@
          "Looker: The Task Force has moved on to the Route 13 motel, on Ula'ula!"
         ]
        },
-       "_look": "sheet:pt_policeman.png",
+       "_look": "sheet:al_looker.png",
        "condition": [
         "al_ub3",
         "world:beast_hunt:own_796"
@@ -2488896,7 +2488903,7 @@
       {
        "text": "Looker",
        "action": "EVENT",
-       "_look": "sheet:pt_policeman.png",
+       "_look": "sheet:al_looker.png",
        "condition": [
         "beat_alola_champion",
         "al_ub3",
@@ -2488917,7 +2488924,7 @@
       {
        "text": "Looker",
        "action": "EVENT",
-       "_look": "sheet:pt_policeman.png",
+       "_look": "sheet:al_looker.png",
        "condition": [
         "beat_alola_champion",
         "al_ub3",
@@ -2489121,7 +2489128,7 @@
          "Looker: Guzzlord waits in Resolution Cave's inner chamber. The last mission, Champion!"
         ]
        },
-       "_look": "sheet:pt_policeman.png",
+       "_look": "sheet:al_looker.png",
        "condition": [
         "al_ub5",
         "not:world:beast_hunt:own_799"
@@ -2489135,7 +2489142,7 @@
          "Looker: Every Ultra Beast caught! Wicke wants to thank you herself - Aether Paradise, Secret Lab B."
         ]
        },
-       "_look": "sheet:pt_policeman.png",
+       "_look": "sheet:al_looker.png",
        "condition": [
         "al_ub5",
         "world:beast_hunt:own_799"
@@ -2489681,7 +2489688,8 @@
      },
      "condition": [
       "world:alola_story:version_sun"
-     ]
+     ],
+     "_look": "sheet:al_dulse.png"
     },
     {
      "text": "Ultra Recon Squad",
@@ -2489693,7 +2489701,8 @@
      },
      "condition": [
       "not:world:alola_story:version_sun"
-     ]
+     ],
+     "_look": "sheet:al_phyco.png"
     }
    ],
    [
@@ -2504868,7 +2504877,8 @@
         ]
        }
       }
-     }
+     },
+     "_look": "sheet:al_dulse.png"
     },
     {
      "text": "Soliera",
@@ -2504910,7 +2504920,8 @@
         ]
        }
       }
-     }
+     },
+     "_look": "sheet:al_soliera.png"
     }
    ],
    [
@@ -2506741,7 +2506752,7 @@
     {
      "text": "Looker",
      "action": "EVENT",
-     "_look": "sheet:pt_policeman.png",
+     "_look": "sheet:al_looker.png",
      "condition": [
       "beat_alola_champion",
       "not:al_red_card"
@@ -2506765,7 +2506776,7 @@
        "Looker: The Battle Tree is past Poni Coast and the Gauntlet. Anabel awaits!"
       ]
      },
-     "_look": "sheet:pt_policeman.png",
+     "_look": "sheet:al_looker.png",
      "condition": [
       "al_red_card"
      ]
@@ -2507948,7 +2507959,8 @@
          31,
          13
         ]
-       }
+       },
+       "_look": "sheet:al_dulse.png"
       },
       {
        "text": "Lusamine",
@@ -2508069,7 +2508081,8 @@
       "gift_pokemon": 803,
       "gift_level": 40,
       "flag": "al_poipole"
-     }
+     },
+     "_look": "sheet:al_dulse.png"
     },
     {
      "text": "Ultra Recon Squad",
@@ -2508087,7 +2508100,8 @@
        23,
        58
       ]
-     }
+     },
+     "_look": "sheet:al_dulse.png"
     }
    ],
    [
