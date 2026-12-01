@@ -256,6 +256,22 @@ g.change_state(CityState(g)); settle()
 t = g.current_state
 check(t.room == "center" and t._reaches_out(tuple(t.player)), f"a spot saved shut in behind the Mart counter: back at the Center's door ({t.player})")
 
+# 11-30: every walked Unova place - today's and two years ago's, any zone number (the check below skips zones under 427) - has
+#  its zone's live 3D scene (export3d.py: b2_3d / w1_3d). Batches 12c and 13 had left 60 out, drawn flat.
+import re as _re3
+_all_unova = set(_json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
+_NOT_YET_3D = {}   # (11-30: Route 18 was here till its slopes were read: the map's "slopes")
+_need = []
+for _area, _m in _json.load(open("assets/town_maps.json", encoding="utf-8")).items():
+    if not isinstance(_m, dict) or not (_area.startswith("PAST_") or _area in _all_unova):
+        continue
+    for _rn, _r in [(None, _m)] + list((_m.get("rooms") or {}).items()):
+        _f = str(((_r.get("roofs") or {}).get("_picture") or {}).get("f") or "") if isinstance(_r, dict) else ""
+        _mm = _re3.match(r"(b2|w1)_ground/(\d+)\.png$", _f)
+        if _mm and _mm.group(1) + ":" + _mm.group(2) not in _NOT_YET_3D and not os.path.isfile(os.path.join("assets", _mm.group(1) + "_3d", _mm.group(2) + ".npz")):
+            _need.append(_area + ("/" + _rn if _rn else "") + ":" + _mm.group(2))
+check(not _need, f"every walked Unova place has its zone's live 3D scene, today's and the past's ({len(_need)}: {_need[:6]})")
+
 # 11-21 (Jordan: "Do the three live 3D todos for the earlier Unova places"): every Unova place built before Castelia
 import os as _os
 import numpy as _np

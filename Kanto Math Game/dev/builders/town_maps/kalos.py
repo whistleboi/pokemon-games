@@ -17,6 +17,7 @@ GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "k
 # an open tile), but for those in NO_BALL.
 BALLS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_balls.json"), encoding="utf-8"))["balls"]
 NO_BALL = {(285, 7), (285, 8),            # (Route 22 past the river: shut till Surf)
+           (266, 3),                      # (Route 8's HP Up among the ledges by the cave: a tile X's grid shuts)
            (334, 7),                      # (Connecting Cave's TM40, up past its Strength boulder)
            (157, 12), (157, 13),          # (Cyllage's X Defense and X Sp. Atk, on ledges our grid doesn't reach)
            (272, 7), (272, 10), (272, 12)}   # (Route 13's Smooth Rock, Sun Stone, Flame Plate: past grind rails, Rock Smash)
@@ -1349,7 +1350,8 @@ ROUTE_8 = route(
     edges={157: "CYLLAGE_CITY", 45: "AMBRETTE_TOWN"},
     exits={">": ("CONNECTING_CAVE", [(77, 13)]), "v": ("AMBRETTE_TOWN", [(45, y) for y in range(117, 120)])},   # (the Aquarium's back door)
     trainers={16: ("Fisherman Wharton", 3), 17: ("Fisherman Shad", 3), 18: ("Rising Star Rhys", 3), 19: ("Rising Star Paulette", 3),
-              20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3)},
+              20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3),
+              21: ("Swimmer Ramses", 3), 22: ("Swimmer Estaban", 3)},   # (out at sea: Surf)
     split=True, landings=[(76, 13), (44, 1)],   # (two halves, as X: the upper one from Connecting Cave down to Ambrette's east side,
     #  the lower one from Ambrette's west side up to Cyllage)
     scenes=[{"trigger": {"zone": [58, 16, 70, 24]}, "condition": ["not:xy_coastal_dex"], "flag": "xy_coastal_dex",
@@ -1951,7 +1953,7 @@ COUMARINE_GYM = room(
                   (70, 72, _gym_trainer6(3, "Pokemon Ranger Twiggy", [44, 103], [29, 31],
                                          "Pokemon Ranger Twiggy: You'll have to get past me first!",
                                          "Pokemon Ranger Twiggy: Snapped like a twig!", girl=True)),
-                  (74, 66, _gym_trainer6(4, "Pokemon Ranger Maurice", [597, 271, 455], [29, 29, 29],
+                  (74, 66, _gym_trainer6(4, "Pokemon Ranger Maurice", [597, 455, 271], [29, 29, 29],
                                          "Pokemon Ranger Maurice: Ramos is just above. Not so fast!",
                                          "Pokemon Ranger Maurice: Go on, he's waiting."))])
 # (X's Gym is a great tree climbed by ropes and swinging vines on several floors, which one flat walk grid can't hold:
@@ -6102,6 +6104,50 @@ _add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), {"text": "Professor Sycamore ", 
 #  so nobody got past the entrance. On skates the ramps go both ways: plain floor.)
 _SG = SHALOUR["rooms"]["gym"]
 _SG["art"] = [r.replace("_", ".").replace("(", ".").replace(")", ".") for r in _SG["art"]]
+
+
+# ============================================================================ trainer portraits from X's models (11-30)
+# Region Checklist "trainer portraits" (Jordan 11-30: render X's own): every battle on the maps wears the portrait of the
+# model X stands that trainer in - by team and levels, or name - else the one its class and old stand-in now wear
+# (kalos_portraits.json, from kalos_map_tools/xtrainers.py apply; the pictures are assets/sprites/trainers/kx_tp_<model>.png).
+import re  # noqa: E402
+_PORTRAITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_portraits.json"), encoding="utf-8"))
+
+
+def _plain_name(n):
+    return " ".join(str(n or "").replace("é", "e").replace("É", "E").split()).lower()
+
+
+def _portrait(d):
+    if not isinstance(d.get("team"), list) or not isinstance(d.get("sprite"), str) or d.get("class") == "POKEMON":
+        return None
+    for word, spr in _PORTRAITS.get("by_person", {}).items():   # (the story's named people: their own models first)
+        if re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(word), _plain_name(d.get("name"))):
+            return spr
+    k = None
+    if isinstance(d.get("levels"), list):
+        k = "%s|%s" % (",".join(str(int(x)) for x in d["team"] if str(x).isdigit()), ",".join(str(int(x)) for x in d["levels"]))
+    return (_PORTRAITS["by_key"].get(k) or _PORTRAITS["by_name"].get(_plain_name(d.get("name")))
+            or _PORTRAITS["by_class"].get("%s|%s" % (d.get("class"), d["sprite"])))
+
+
+def _dress(o, seen):
+    if id(o) in seen:
+        return
+    seen.add(id(o))
+    if isinstance(o, dict):
+        w = _portrait(o)
+        if w:
+            o["sprite"] = w
+        for v in o.values():
+            _dress(v, seen)
+    elif isinstance(o, list):
+        for v in o:
+            _dress(v, seen)
+
+
+_dress(MAPS, set())
+
 
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)

@@ -12893,3 +12893,7 @@ for (_k, _rn), _ps in CANON_W1_PEOPLE.items():
 _reach_item(MAPS["PAST_TWIST_MOUNTAIN_MIDDLE"], 47, 31)
 _reach_item(MAPS["VIRBANK_CITY"], 13, 1)   # (Virbank's Rare Candy, the file's north path ball: two wall tiles; our grid
 #  shuts its ledge off)
+# Route 18's slopes (11-30): its north corridor (sand, Black 2's walk code 0x19) and the crossing south of the shack (0x03) climb
+# five levels in a tile or two - the 3D ground and Black 2's heights both read a cliff, but they are the only ways to the Iron
+# and the Star Piece: walked up and down as the game does (both walkers' _level_edge skip a map's "slopes")
+TODAY_IS["r18"]["slopes"] = ["%d,%d" % (x, y) for x in (33, 34, 35) for y in (10, 11, 12)] +     ["%d,%d" % (x, y) for x in range(22, 28) for y in (41, 42)]

@@ -712,6 +712,10 @@ def region_opening_state(game, region):
     if _kv.needs_choice(story):  # Pokemon X or Pokemon Y comes first (Jordan 11-29: "like Hoenn is Ruby or Sapphire")
         from src.states.kalos import KalosVersionState
         return KalosVersionState(game, arrive)
+    from src.world import alola_version as _av
+    if _av.needs_choice(story):  # the Sun side or the Moon side comes first (Jordan 11-30, questions/ALOLA.md 1)
+        from src.states.alola import AlolaVersionState
+        return AlolaVersionState(game, arrive)
     return arrive()
 
 
