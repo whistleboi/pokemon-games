@@ -323,6 +323,7 @@ alola_b8               alola    story
 alola_b9               alola    story
 alola_b11              alola    story
 alola_b12              alola    story
+alola_played           alola    battle
 alola_b10              alola    story
 alola_b13              alola    story
 alola_b14              alola    story
