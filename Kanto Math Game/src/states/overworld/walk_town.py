@@ -1221,7 +1221,8 @@ class WalkTownState(TownWalkUps, CityState):
             return self._town_smash(tuple(to))
         if grid and 0 <= to[0] < self.w and 0 <= to[1] < self.h and grid[to[1]][to[0]] in "207":
             self.walk_goal = None
-            return self.flash({"2": "A small tree is in the way. CUT could cut it down!", "0": "A cracked rock is in the way. ROCK SMASH could break it!",
+            _rw = __import__("src.world.hms", fromlist=["ride_words"]).ride_words(self.game.story_manager, "HM_ROCK_SMASH")   # (Alola: Tauros Charge)
+            return self.flash({"2": "A small tree is in the way. CUT could cut it down!", "0": " ".join(_rw) if _rw else "A cracked rock is in the way. ROCK SMASH could break it!",
                                "7": "A steep, muddy slope. A BICYCLE could ride up it!"}[grid[to[1]][to[0]]], 110)
         if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "/" and not self._has("HM_ROCK_CLIMB"):
             self.walk_goal = None  # (a rock wall in town, on a map with "rock_climb": Acuity Lakefront's lumpy rocks)

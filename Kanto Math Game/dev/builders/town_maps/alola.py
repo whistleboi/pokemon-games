@@ -1517,12 +1517,10 @@ _people(HAUOLI_CITY["rooms"]["mall_gracidea"], "HAUOLI_ROOM_65", {
                                "done": ["Clerk: The Gracidea is a flower of thanks. Give it to someone special!"]}}],
 })
 _people(HAUOLI_CITY["rooms"]["mall_buffet"], "HAUOLI_ROOM_64", {
-    MALL_BUFFET: {"text": "Battle Buffet", "action": "EVENT",
-                  "event": {"lines": ["Waitress: Welcome to the Battle Buffet! Battle for your dishes - $1,200, once a day."],
-                            "daily": True, "flag": "al_battle_buffet", "pay": 1200,
-                            "done": ["Waitress: That's all for today! Come back hungry tomorrow."],
-                            "battle": _fight("Battle Buffet", "WAITRESS", "b2_waitress.png", [764, 739, 734], [15, 15, 15], None,
-                                             "Waitress: What an appetite! Here's a little something for dessert.", balls=5)}},
+    MALL_BUFFET: {"text": "Battle Buffet", "action": "EVENT",   # (USUM's 10-turn dish game: src/world/battle_buffet.py, 12-01)
+                  "event": {"lines": ["Waitress: Welcome to the Battle Buffet! $1,200 a meal, once a day - battle for every dish!"],
+                            "daily": True, "flag": "al_battle_buffet", "pay": 1200, "world": "battle_buffet",
+                            "done": ["Waitress: That's all for today! Come back hungry tomorrow."]}},
 })
 _people(HAUOLI_CITY["rooms"]["city_hall"], "HAUOLI_ROOM_71", {
     HALL_REGINALD: [{"text": "Gentleman Reginald", "action": "EVENT", "condition": [GT_DONE, "not:al_reginald"],
@@ -2590,7 +2588,7 @@ MAPS.update({"ALOLA_ROUTE_11": ALOLA_ROUTE_11, "ALOLA_ROUTE_12": ALOLA_ROUTE_12,
 PLUMERIA_DONE, GUZMA_DONE, GLADION_DONE = "al_plumeria_r15", "al_guzma_shady", "al_gladion_house"
 PO_NANU, SHADY_PASS, GATE_A, GATE_B = "al_po_nanu", "al_shady_pass", "al_r17_gate_a", "al_r17_gate_b"
 _GUZMA, _SKULL = "sheet:al_guzma.png", "sheet:al_skull_m.png"
-_NANU, _GRIMSLEY = "sheet:al_nanu.png", "sheet:kx_gentleman.png"   # (Nanu: PurpleZaffre's sheet, alola_fan_sheets.py; Grimsley: none found yet)
+_NANU, _GRIMSLEY = "sheet:al_nanu.png", "sheet:al_grimsley.png"   # (Nanu: PurpleZaffre's sheet; Grimsley: the sheet Jordan sent - alola_fan_sheets.py)
 
 
 def _sea_seam(a_key, a, b_key, b):
@@ -3775,7 +3773,7 @@ MAPS.update({"RESOLUTION_CAVE": RESOLUTION_CAVE, "BATTLE_TREE": BATTLE_TREE})
 # Cavern); 3 Xurkitree (Lush Jungle, Memorial Hill); 4 Kartana (Sun: Malie Garden, Route 17) / Celesteela (Moon: Malie
 # Garden, Haina Desert); 5 Guzzlord (Resolution Cave). (Nanu's last briefing is at Seafolk Village's restaurant in the
 # game: here in the Route 13 motel, as Seafolk is main's batch 11.) After: Wicke's thanks in Aether's Lab B.
-_LOOKER, _ANABEL = "sheet:pt_policeman.png", "sheet:al_anabel.png"   # (Anabel: ShiningStar5022's sheet; Looker: a stand-in yet)
+_LOOKER, _ANABEL = "sheet:al_looker.png", "sheet:al_anabel.png"   # (maicerochico's Looker, ShiningStar5022's Anabel: alola_fan_sheets.py)
 _OWN = lambda pid: "world:beast_hunt:own_%d" % pid   # noqa: E731
 _BB = {"BEAST_BALL": 10}
 
@@ -5025,6 +5023,31 @@ for _fm, _nec, _col in ((MELEMELE_MEADOW, "YELLOW_NECTAR", "yellow"), (ROYAL_AVE
         "event": {"lines": ["(The %s flowers sparkle... A little nectar has gathered in them.)" % _col,
                             "{player_name} found %s!" % _nec.replace("_", " ").title()],
                   "gift_item": {_nec: 1}}})
+# - (12-01) the Ultra Recon Squad's own sheets (mid117's, alola_fan_sheets.py): the one who speaks first by name, else
+#   the side's spokesman - Dulse on the Sun side, Phyco on the Moon side - and Dulse where the side doesn't matter.
+_URS_LOOK = {"Dulse": "sheet:al_dulse.png", "Zossie": "sheet:al_zossie.png", "Phyco": "sheet:al_phyco.png", "Soliera": "sheet:al_soliera.png"}
+
+
+def _urs_looks(o):
+    if isinstance(o, list):
+        for v in o:
+            _urs_looks(v)
+    elif isinstance(o, dict):
+        t = str(o.get("text", ""))
+        if t in _URS_LOOK or t.startswith("Ultra Recon Squad"):
+            ev = o.get("event") if isinstance(o.get("event"), dict) else {}
+            first = str((ev.get("lines") or [""])[0])
+            who = t if t in _URS_LOOK else next((n for n in _URS_LOOK if first.startswith(n + ":")), None)
+            cond = [str(c) for c in (o.get("condition") or [])]
+            who = who or ("Phyco" if "not:world:alola_story:version_sun" in cond else "Dulse")
+            o["_look"] = _URS_LOOK[who]
+        for v in o.values():
+            if isinstance(v, (list, dict)):
+                _urs_looks(v)
+
+
+for _um in MAPS.values():
+    _urs_looks(_um)
 _ITEMS_FIXED = _items_missing({"ULTRA_PLANT", "LAKE_SUNNE_2", "LAKE_MOONE_2", "PONI_GAUNTLET"} |
                               {k for k in GEO if str(k).startswith("CASTLE_3")})
 # - The Shady House's password grunts: the first two only talked, so the Journal had no way-point for them (the balcony
@@ -5092,6 +5115,44 @@ for _mm, _key in ((ALOLA_ROUTE_10, "ALOLA_ROUTE_10"), (ALOLA_ROUTE_14, "ALOLA_RO
     _bs = _open_spot(_mm, _key)
     if _bs:
         _mm["boss_spot"] = list(_bs)
+
+
+# ==================================================================================================== batch 18a (main)
+# The Ride Pager's obstacles (12-01, Jordan via the hub: "make the open spots real obstacles"), from Ultra Moon's own
+# placed models (kanto_handoff/alola_rom_tools/ride_obstacles.py -> alola_ride_spots.json): the ride rocks (model 0x0c) are
+# cracked rocks ("0") that Tauros Charge smashes, the boulders (0x0b) are boulders ("b") that Machamp Shove moves
+# (hms.RIDE_FLAGS: al_ride_tauros from Hala after the grand trial, al_ride_machamp from Hapu's grandmother); Route 12's
+# rough ground (floor kinds 20 / 22, smgrid) is barred till Hapu registers Mudsdale Gallop (al_ride_mudsdale). The Ruins
+# of Life's and Abundance's halls: the file has no placed blocks there (their blocks are scripted), so two boulders across
+# each hall's lower lanes stand in for them - shoved aside to reach the shrine's corridor.
+_RIDE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_ride_spots.json"), encoding="utf-8"))
+
+
+def _by_picture(geo_key):
+    """The map or room whose picture is this field crop's (sm_ground/A_<key>.png)."""
+    want = "A_%s.png" % geo_key
+    for _mk, _mv in MAPS.items():
+        if str((_mv.get("roofs") or {}).get("_picture", {}).get("f", "")).endswith(want):
+            return _mv
+        for _rv in (_mv.get("rooms") or {}).values():
+            if str((_rv.get("roofs") or {}).get("_picture", {}).get("f", "")).endswith(want):
+                return _rv
+    return None
+
+
+RIDE_PLACED = {"rocks": 0, "boulders": 0}
+for _kind, _ch in (("rocks", "0"), ("boulders", "b")):
+    for _gk, _tiles in _RIDE[_kind].items():
+        _m = _by_picture(_gk)
+        if _m is None:
+            continue
+        _ok = [(x, y) for x, y in _tiles if 0 <= y < len(_m["art"]) and 0 <= x < len(_m["art"][0]) and _m["art"][y][x] in '."']
+        _rows_set(_m, _ok, _ch)
+        RIDE_PLACED[_kind] += len(_ok)
+for _hk in ("RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE"):
+    _rows_set(MAPS[_hk]["rooms"]["hall"], [(10, 24), (11, 24), (15, 24), (16, 24), (17, 24)], "b")
+_r12 = [(x, y) for x, y in _RIDE["rough"]["ALOLA_ROUTE_12"] if ALOLA_ROUTE_12["art"][y][x] in '."']
+_bar(ALOLA_ROUTE_12, _r12, ["al_ride_mudsdale"], ["(Rough, rocky ground. Mudsdale Gallop could cross it.)"])
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):

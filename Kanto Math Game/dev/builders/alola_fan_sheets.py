@@ -13,6 +13,12 @@ Sources (credited in CREDITS.md; downloaded with Jordan's OK 12-01 into pokemon-
                          left, front step, back step, left step(s) - doubled (nearest) into the 4 x 4: right is left mirrored,
                          the second step of front / back their first mirrored
   (Dexio and Sina: Kalos's own kx_dexio / kx_sina, from Taiga's Trainer Collection.)
+  maicerochico_looker_platinum.png  maicerochico, "Platinum Looker Overworld Sprites (Ripped)" (DeviantArt; "free for
+                         public use, no credit needed"; Jordan sent it 12-01): already a 4 x 4 of 64 px cells - copied
+  mid117_ultra_recon_squad.png  mid117, "[COM] PKMN USUM - UltraReconSquad OverworldSprites" (DeviantArt, a commission
+                         from bigboykrow; "Give Credit If Used"; Jordan sent it 12-01): four blocks of 3 x 4 frames in
+                         21 x 29 cells on white - Dulse, Zossie (her ginger braid), Phyco, Soliera (her light blue, as
+                         mid117's own Soliera sheet) - each frame's white cleared, doubled; the middle frame standing
 
     python dev/builders/alola_fan_sheets.py
 """
@@ -111,6 +117,48 @@ def ds_row(img, boxes):
     return sheet
 
 
+# mid117's Ultra Recon Squad: the grid's cells (x0, x1) per block, rows (y0, y1) down / left / right / up
+URS_HEIGHT = 42   # (px: the squad's tallest frame, as tall as the other walkers)
+URS_ROWS = [(179, 207), (209, 237), (239, 267), (269, 297)]
+URS_BLOCKS = {"al_dulse": [(2, 22), (24, 44), (46, 66)], "al_zossie": [(70, 90), (92, 112), (114, 134)],
+              "al_phyco": [(138, 158), (160, 180), (182, 202)], "al_soliera": [(206, 226), (228, 248), (250, 270)]}
+
+
+def block_grid(img, cols):
+    """One of mid117's 3 x 4 blocks as an Essentials 4 x 4: columns stand (the middle frame), step, stand, other step."""
+    sheet = pygame.Surface((CELL * 4, CELL * 4), pygame.SRCALPHA)
+    raw = []
+    for y0, y1 in URS_ROWS:
+        row = []
+        for x0, x1 in cols:
+            cell = _clear_edges(img.subsurface(pygame.Rect(x0, y0, x1 - x0 + 1, y1 - y0 + 1)).copy())
+            row.append(cell.subsurface(cell.get_bounding_rect()).copy())
+        raw.append(row)
+    k = URS_HEIGHT / max(f.get_height() for row in raw for f in row)   # (one scale for the block: its tallest frame as tall
+    for r, row in enumerate(raw):                                       #  as the other walkers - doubled, they towered)
+        frames = [pygame.transform.scale(f, (max(1, round(f.get_width() * k)), max(1, round(f.get_height() * k)))) for f in row]
+        for c, f in enumerate([frames[1], frames[0], frames[1], frames[2]]):
+            sheet.blit(f, (c * CELL + (CELL - f.get_width()) // 2, r * CELL + CELL - 4 - f.get_height()))
+    return sheet
+
+
+def grimsley(img):
+    """01wjmf74.webp (Jordan sent it 12-01; artist not named with the file): Grimsley as a 3 x 4 of 32 px cells - rows
+    down, up, left, left again; columns stand, step, other step. As the Essentials 4 x 4: right is left mirrored, the
+    figure scaled to the walkers' height (URS_HEIGHT)."""
+    sheet = pygame.Surface((CELL * 4, CELL * 4), pygame.SRCALPHA)
+    cells = [[img.subsurface(pygame.Rect(c * 32, r * 32, 32, 32)).copy() for c in range(3)] for r in range(4)]
+    figs = [[f.subsurface(f.get_bounding_rect()).copy() for f in row] for row in cells]
+    k = URS_HEIGHT / max(f.get_height() for row in figs for f in row)
+    size = lambda f: pygame.transform.scale(f, (max(1, round(f.get_width() * k)), max(1, round(f.get_height() * k))))   # noqa: E731
+    down, up, left = [[size(f) for f in figs[r]] for r in (0, 1, 2)]
+    right = [pygame.transform.flip(f, True, False) for f in left]
+    for r, row in enumerate((down, left, right, up)):
+        for c, f in enumerate([row[0], row[1], row[0], row[2]]):
+            sheet.blit(f, (c * CELL + (CELL - f.get_width()) // 2, r * CELL + CELL - 4 - f.get_height()))
+    return sheet
+
+
 def main():
     pygame.display.init()
     pygame.display.set_mode((1, 1))
@@ -121,7 +169,16 @@ def main():
     ss = pygame.image.load(os.path.join(SRC, "shiningstar5022_sm_overworlds_v2.png")).convert_alpha()
     for name, boxes in DS_ROWS.items():
         pygame.image.save(ds_row(ss, boxes), os.path.join(OUT, name + ".png"))
-    print("al_nanu.png, al_faba.png, " + ", ".join(DS_ROWS))
+    looker = pygame.image.load(os.path.join(SRC, "maicerochico_looker_platinum.png")).convert_alpha()
+    assert looker.get_size() == (CELL * 4, CELL * 4)
+    pygame.image.save(looker, os.path.join(OUT, "al_looker.png"))
+    urs = pygame.image.load(os.path.join(SRC, "mid117_ultra_recon_squad.png")).convert_alpha()
+    for name, cols in URS_BLOCKS.items():
+        pygame.image.save(block_grid(urs, cols), os.path.join(OUT, name + ".png"))
+    from PIL import Image   # (the sheet came as WebP: read through Pillow)
+    g = Image.open(os.path.join(SRC, "01wjmf74.webp")).convert("RGBA")
+    pygame.image.save(grimsley(pygame.image.fromstring(g.tobytes(), g.size, "RGBA").convert_alpha()), os.path.join(OUT, "al_grimsley.png"))
+    print("al_nanu.png, al_faba.png, " + ", ".join(list(DS_ROWS) + ["al_looker"] + list(URS_BLOCKS) + ["al_grimsley"]))
 
 
 if __name__ == "__main__":
