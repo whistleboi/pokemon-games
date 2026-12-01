@@ -147,7 +147,7 @@ check(getattr(g.current_state, "room", None) == "temple" and flags.get("hall_of_
       f"back in the temple after her, the walkway to the Hall of Fame open (11-30: it went straight to the screen and home, so "
       f"b2_hall_of_fame - the post-game's key - was never set) ({type(g.current_state).__name__}, {getattr(g.current_state, 'room', None)})")
 story.current_area_key = "UNOVA_POKEMON_LEAGUE"
-check("b2_m46" not in mains(), f"the Journal: the League done ({mains()})")
+check("b2_m46" in mains(), f"the Journal: on up the walkway to the Hall of Fame (11-30: b2_m46 ends there) ({mains()})")
 
 print("4) the Hall of Fame: the team recorded, then home to Aspertia (the roadmap's M7, 11-30)")
 flags["beat_unova_champion"] = True
@@ -170,6 +170,9 @@ settle(200)
 check(flags.get("b2_hall_of_fame") and not flags.get("hall_of_fame_due_UNOVA_POKEMON_LEAGUE") and story.current_area_key == "ASPERTIA_CITY"
       and getattr(g.current_state, "room", None) == "home",
       f"then home to Aspertia, into the house ({story.current_area_key}, {getattr(g.current_state, 'room', None)})")
+
+story.current_area_key = "UNOVA_POKEMON_LEAGUE"
+check("b2_m46" not in mains(), f"the Journal: the League done once the Hall of Fame is ({mains()})")
 
 print("5) the rematches after the Hall of Fame: their own teams at Black 2's levels, whatever yours (no level scaling)")
 story.player_team[0].level = 100
