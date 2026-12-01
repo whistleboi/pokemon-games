@@ -1,0 +1,85 @@
+# Alola batch 1 (alola-ahead, 11-30): Hau'oli City walkable from Ultra Moon's own floor, walls and 3D scene, its rooms,
+# the way across to Route 1, and Route 1's Trainers' School + Pokemon Center rooms.
+# Screenshots: dev/checks/out/alola_b1_*.png. Glue after harness_head.py:
+#   bash dev/checks/run.sh alola_b1
+import json
+import os as _os
+from src.states.overworld.walk_town import WalkTownState as _WTS
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
+
+fails = []
+said = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
+story.starting_region = "ALOLA"
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
+
+print("1) the maps and their scenes")
+H = _tm.get("HAUOLI_CITY") or {}
+pic = (H.get("roofs") or {}).get("_picture", {}).get("f", "")
+check(len(H.get("art", [])) == _geo["HAUOLI_CITY"]["h"] and pic == "sm_ground/A_HAUOLI_CITY.png"
+      and _os.path.exists("assets/sm_3d/A_HAUOLI_CITY.npz"), f"Hau'oli City: {_geo['HAUOLI_CITY']['w']} x {_geo['HAUOLI_CITY']['h']}, scene {pic}")
+_want = {"tourist_bureau", "boutique", "salon", "center", "city_hall", "malasada", "police", "ilima", "ilima_2f",
+         "ilima_room", "marina"}
+check(_want <= set(H.get("rooms", {})), f"Hau'oli's rooms: {sorted(H.get('rooms', {}))}")
+_scenes = [r["roofs"]["_picture"]["f"] for r in H.get("rooms", {}).values()]
+check(all(_os.path.exists("assets/sm_3d/" + _os.path.basename(f)[:-4] + ".npz") for f in _scenes),
+      f"every Hau'oli room has its own Ultra Moon scene ({len(_scenes)})")
+R1 = _tm["ALOLA_ROUTE_1"]
+_school = {"school", "school_hall", "school_58", "school_2f", "school_59", "school_60", "school_2f_east", "school_61", "center"}
+check(_school <= set(R1.get("rooms", {})) and set(R1.get("inside", {}).values()) == {"school", "center"},
+      f"Route 1's rooms: the Trainers' School (8) and the Pokemon Center ({sorted(R1.get('rooms', {}))})")
+_nurse = [p for p in H["rooms"]["center"]["people"] if isinstance(p, dict) and p.get("action") == "HEAL"]
+_shop = [p for p in H["rooms"]["center"]["people"] if isinstance(p, dict) and p.get("action") == "SHOP"]
+check(len(_nurse) == 1 and len(_shop) == 2, "Hau'oli's Pokemon Center: the nurse heals, two clerks sell")
+check(H["exits"].get(">") == "ALOLA_ROUTE_1" and R1["exits"].get("<") == "HAUOLI_CITY" and len(H["edge_to"]) >= 3,
+      f"Hau'oli and Route 1 meet on the file's own line ({len(H['edge_to'])} ways east, Route 1 back west)")
+check(H["exits"].get("^") == "ALOLA_ROUTE_2", "the north road leads to Route 2")
+
+print("2) walking Hau'oli City")
+t = town("HAUOLI_CITY", (94, 26), face=(0, -1))
+check(isinstance(t, _WTS) and t.area_key == "HAUOLI_CITY", f"in Hau'oli City on its own map ({type(t).__name__})")
+if isinstance(t, _WTS):
+    check(t._live() is not None, "Hau'oli draws live from Ultra Moon's own 3D scene")
+    t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b1_01_hauoli.png")
+    t.step(0, -1); settle(40); t.step(0, -1); settle(40)
+    check(getattr(t, "room", None) == "tourist_bureau", f"into the Tourist Bureau by its door ({getattr(t, 'room', None)}, {t.player})")
+    if getattr(t, "room", None):
+        t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b1_02_bureau.png")
+        for _ in range(4):
+            t.step(0, 1); settle(30)
+        check(getattr(t, "room", None) is None, f"back out onto the street ({getattr(t, 'room', None)}, {t.player})")
+
+print("3) the Pokemon Center")
+t = town("HAUOLI_CITY", (36, 27), face=(0, -1))
+if isinstance(t, _WTS):
+    t.step(0, -1); settle(40); t.step(0, -1); settle(40)
+    check(getattr(t, "room", None) == "center", f"into the Pokemon Center ({getattr(t, 'room', None)}, {t.player})")
+    if getattr(t, "room", None) == "center":
+        t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b1_03_center.png")
+
+print("4) east onto Route 1")
+_e = sorted(H["edge_to"])[0]
+ex, ey = (int(v) for v in _e.split(","))
+t = town("HAUOLI_CITY", (ex - 1, ey), face=(1, 0))
+if isinstance(t, _WTS):
+    t.step(1, 0); settle(40); t.step(1, 0); settle(60)
+    t = g.current_state
+    check(getattr(t, "area_key", None) == "ALOLA_ROUTE_1", f"Hau'oli's east road leads onto Route 1 ({getattr(t, 'area_key', None)}, {getattr(t, 'player', None)})")
+
+print("5) Route 1's rooms in the route walker")
+from src.states.overworld import dungeon as _dg
+_m = _dg.with_rooms(dict(R1, floors=None)) if hasattr(_dg, "with_rooms") else {}
+_n = len((_m or {}).get("floors") or [])
+check(_n >= 1 + len(_school), f"Route 1 takes its school and Center as floors ({_n} floors)")
+
+print(f"\n##### {len(fails)} failures")
