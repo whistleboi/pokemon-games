@@ -6474,10 +6474,11 @@ _dress(MAPS, set())
 #  line; Inver's own option is in Route 18's house above. Added last, once every map edit is done, before the holes step.)
 # Sky Trainers: X's Sky Battles - each stands where X has them (its people models 108 / 109), with X's
 # team and levels (Bulbapedia's Sky Battle page); src/world/sky_battle.py has the rules, kalos_story's "sky" event starts
-# one (none of yours can fly: they say so). Route 8's two men: Howe on the mountain side (24, 64), Colm by the sea (77, 94).
+# one (none of yours can fly: they say so). Route 8's two men (X's table names Howe "mountain level", Colm "coastal"):
+# Colm on X's western shore spot (24, 64), Howe under the eastern cliffs (77, 94) - the encyclopedia's look, 12-01.
 SKY_TRAINERS = {
-    (266, 13): ("Howe", "m", [425, 17], [15, 18]), (266, 14): ("Aveza", "f", [188, 528], [19, 22]),
-    (266, 12): ("Colm", "m", [458, 189], [28, 29]), (267, 17): ("Orion", "m", [166], [21]),
+    (266, 12): ("Howe", "m", [425, 17], [15, 18]), (266, 14): ("Aveza", "f", [188, 528], [19, 22]),
+    (266, 13): ("Colm", "m", [458, 189], [28, 29]), (267, 17): ("Orion", "m", [166], [21]),
     (269, 6): ("Yvette", "f", [587, 278, 397], [23, 23, 24]), (357, 13): ("Indra", "m", [561], [31]),
     (357, 14): ("Elata", "f", [662, 279], [28, 29]), (276, 13): ("Clara", "f", [587, 277], [38, 40]),
     (276, 12): ("Gavin", "m", [358, 329, 663], [37, 37, 39]), (313, 5): ("Celso", "m", [455, 581], [41, 44]),

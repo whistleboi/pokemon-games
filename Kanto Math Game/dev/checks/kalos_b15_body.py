@@ -100,7 +100,16 @@ flags[kalos_story.INVER_DAY] = (datetime.date.today() - datetime.timedelta(days=
 run(inver["event"])
 cur = until(BATTLES, 800)
 check(type(cur).__name__ in BATTLES, "the next day, another")
+lb = battle_of(cur)
+lb.player_won = False
+lb.exit_battle(lost=True); settle(200)
+check(flags.get(kalos_story.INVER_DAY) != datetime.date.today().isoformat(), "lost: the day isn't used up")
+walked("KALOS_ROUTE_18", (44, 21))
+run(inver["event"])
+cur = until(BATTLES, 800)
+check(type(cur).__name__ in BATTLES, "so try again the same day")
 win(battle_of(cur))
+check(flags.get(kalos_story.INVER_DAY) == datetime.date.today().isoformat(), "a win uses it up")
 flags.pop(kalos_story.INVER_DUE, None)
 
 print("3) Sky Battles: who can fly")

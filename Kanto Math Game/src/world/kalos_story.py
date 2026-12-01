@@ -223,9 +223,11 @@ def inver_reward(score, rng=None):
 
 
 def _inverse_after(battle, won):
-    if not won:
+    if not won:   # (lost: try again today - only a win uses up the day; the encyclopedia, 12-01)
         return
+    import datetime
     story = battle.game.story_manager
+    story.story_flags[INVER_DAY] = datetime.date.today().isoformat()
     word, item = inver_reward(int(getattr(battle, "inverse_score", 0)))
     whole = all(p is None or p.current_hp > 0 for p in (story.player_team or []))
     story.story_flags[INVER_DUE] = {"word": word, "item": item, "n": 3 if whole else 1}
@@ -263,7 +265,6 @@ def _inverse(state, show):
     intro = _start_event_battle(game, getattr(state, "area_key", None) or story.current_area_key, info, None)
     battle = getattr(intro, "next_state", None) or intro
     battle.after_battle = _inverse_after
-    story.story_flags[INVER_DAY] = today
     _say_then(state, ["Inver: Shall we have a rather strange Pokemon battle? I call it an Inverse Battle."],
               lambda: game.change_state(intro))
     return True

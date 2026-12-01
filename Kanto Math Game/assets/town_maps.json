@@ -2408695,54 +2408695,6 @@
    },
    [
     {
-     "text": "Sky Trainer Howe",
-     "action": "EVENT",
-     "_look": "sheet:kx_sky_trainer_m.png",
-     "condition": [
-      "not:xy_sky_howe"
-     ],
-     "event": {
-      "world": "kalos_story",
-      "flag": "xy_sky_howe",
-      "sky": {
-       "name": "Sky Trainer Howe",
-       "class": "SKY_TRAINER",
-       "sprite": "sky_trainer_m.png",
-       "team": [
-        425,
-        17
-       ],
-       "levels": [
-        15,
-        18
-       ],
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Howe: We were beaten fair and square, up there in the sky."
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Sky Trainer Howe",
-     "action": "EVENT",
-     "_look": "sheet:kx_sky_trainer_m.png",
-     "condition": [
-      "xy_sky_howe"
-     ],
-     "event": {
-      "lines": [
-       "Howe: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
-      ]
-     }
-    }
-   ],
-   [
-    {
      "text": "Sky Trainer Colm",
      "action": "EVENT",
      "_look": "sheet:kx_sky_trainer_m.png",
@@ -2408785,6 +2408737,54 @@
      "event": {
       "lines": [
        "Colm: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sky Trainer Howe",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_howe"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_howe",
+      "sky": {
+       "name": "Sky Trainer Howe",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        425,
+        17
+       ],
+       "levels": [
+        15,
+        18
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Howe: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Howe",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_howe"
+     ],
+     "event": {
+      "lines": [
+       "Howe: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
       ]
      }
     }
