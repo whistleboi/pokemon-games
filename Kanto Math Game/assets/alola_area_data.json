@@ -2726,7 +2726,7 @@
       "region": "ALOLA",
       "backgrounds": { "main": "iki_town.png", "mom_home": "alola_mom_home.png", "kahuna": "iki_trial_grounds.png" },
       "has_gym": true,
-      "travel_options": [{"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}, 
+      "travel_options": [{"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}, {"text": "Route 3", "target_area": "ALOLA_ROUTE_3"}, 
         {"text": "Route 1 (to Hau'oli)", "target_area": "ALOLA_ROUTE_1"},
         {"text": "Ruins of Conflict", "target_area": "RUINS_OF_CONFLICT", "condition": "beat_alola_champion"}
       ],

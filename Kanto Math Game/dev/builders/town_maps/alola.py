@@ -738,6 +738,82 @@ HAUOLI_OUTSKIRTS["rooms"]["center"].setdefault("scenes", []).append(
               "Lillie: The PC on the counter keeps the Pokemon you catch, and the Poke Mart sells Potions and Poke Balls.",
               "Lillie: There's even a cafe! ...The Trainers' School is just up the road. Good luck!"]})
 
+# ===================================================================================================== batch 2 (alola-ahead)
+# Route 2 (field set 5) from Hau'oli's north exit to Route 3; Route 3 (field set 4) the cliff loop above Iki Town (whose
+# map holds the path down); Kala'e Bay east of it (the shore only: the bay is for a Poke Ride); places of their own:
+# Hau'oli Cemetery, the Berry Fields (+ the farmhouse), Melemele Meadow, Seaward Cave, Verdant Cavern (+ the Totem's den).
+# Ways by the file's warps ("dest"): Route 2 301 Berry Fields, 302 Verdant Cavern, 304 the motel (+ upstairs), 305 / 306
+# houses, 307 the Pokemon Center, 309 the cemetery; Route 3 302 the Meadow; the Meadow 301 Seaward Cave; Seaward Cave 302
+# Kala'e Bay. Big Wave Beach (west of Route 2, x < 60) is batch 3: a menu edge till then.
+
+
+def _center_people(key):
+    """A Pokemon Center's nurse and Mart clerks by their scripts (66 the nurse, 64 the clerks: every USUM Center)."""
+    out, shop = {}, 0
+    for p in GEO[key]["people"]:
+        if p["script"] == 66:
+            out[p["n"]] = dict(_CENTER[1])
+        elif p["script"] == 64:
+            out[p["n"]] = {"text": "Shop" + " " * shop, "action": "SHOP"}
+            shop += 1
+    return out
+
+
+ALOLA_ROUTE_2 = route("ALOLA_ROUTE_2", {}, exits={302: ("e", "VERDANT_CAVERN"), 309: ("f", "HAUOLI_CEMETERY")},
+                      doors={301: ("house", "berry_fields"), 304: ("house", "motel"), 305: ("house", "house_72"),
+                             306: ("house", "house_73"), 307: ("center", "center")},
+                      rooms={"berry_fields": _room("BERRY_FIELDS", {}, 7, {302: "berry_house"}),
+                             "berry_house": _room("BERRY_FIELDS_HOUSE", {}, None, {301: "berry_fields"}),
+                             "motel": _room("ALOLA_R2_ROOM_49", {}, 7, {302: "motel_2f"}),
+                             "motel_2f": _room("ALOLA_R2_ROOM_50", {}, None, {303: "motel"}),
+                             "house_72": _room("ALOLA_R2_ROOM_72", {}, 7),
+                             "house_73": _room("ALOLA_R2_ROOM_73", {}, 7),
+                             "center": _room("ALOLA_R2_ROOM_79", _center_people("ALOLA_R2_ROOM_79"), 7)})
+_rooms_out(ALOLA_ROUTE_2, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_2["inside"].items()})
+_edge(ALOLA_ROUTE_2, "s", "HAUOLI_CITY")      # (Hau'oli's north exit, warp 302, leads here: its crop ends at z 145)
+_edge(ALOLA_ROUTE_2, "w", "BIG_WAVE_BEACH")   # (batch 3)
+
+ALOLA_ROUTE_3 = route("ALOLA_ROUTE_3", {}, exits={302: ("e", "MELEMELE_MEADOW")})
+KALAE_BAY = route("KALAE_BAY", {}, exits={304: ("e", "SEAWARD_CAVE")})
+HAUOLI_CEMETERY = route("HAUOLI_CEMETERY", {}, exits={301: ("e", "ALOLA_ROUTE_2")})
+MELEMELE_MEADOW = route("MELEMELE_MEADOW", {}, exits={302: ("e", "ALOLA_ROUTE_3"), 301: ("f", "SEAWARD_CAVE")})
+MELEMELE_MEADOW["art"][25] = MELEMELE_MEADOW["art"][25][:11] + '"' + MELEMELE_MEADOW["art"][25][12:]   # (the hidden
+#  tunnel: the gap in the rock wall at the meadow's south-west corner, 10,25 - its walls close it in the file)
+SEAWARD_CAVE = route("SEAWARD_CAVE", {}, exits={301: ("e", "MELEMELE_MEADOW"), 302: ("f", "KALAE_BAY")})
+VERDANT_CAVERN = route("VERDANT_CAVERN", {}, exits={301: ("e", "ALOLA_ROUTE_2")}, doors={302: ("house", "den")},
+                       rooms={"den": _room("VERDANT_CAVERN_DEN", {}, 33)})
+_rooms_out(VERDANT_CAVERN, {r: tuple(int(v) for v in xy.split(",")) for xy, r in VERDANT_CAVERN["inside"].items()})
+
+_link_near("ALOLA_ROUTE_2", ALOLA_ROUTE_2, "ALOLA_ROUTE_3", ALOLA_ROUTE_3)
+_link_near("ALOLA_ROUTE_3", ALOLA_ROUTE_3, "KALAE_BAY", KALAE_BAY)
+
+
+def _link_down(a_key, a, b_key, b, ca, cb):
+    """_link for a above b with exit characters of its own (ca on a's bottom edge, cb on b's top edge): Iki Town's top
+    edge already has "^" to Mahalo Trail."""
+    ga, gb = GEO[a_key], GEO[b_key]
+    assert ga["origin"][1] + ga["h"] == gb["origin"][1]
+    ra, rb = [list(r) for r in a["art"]], [list(r) for r in b["art"]]
+    off = ga["origin"][0] - gb["origin"][0]
+    n = 0
+    for x in range(ga["w"]):
+        x2 = x + off
+        if 0 <= x2 < gb["w"] and ra[ga["h"] - 1][x] in '.",s' and rb[0][x2] in '.",s':
+            ra[ga["h"] - 1][x], rb[0][x2] = ca, cb
+            a["edge_to"]["%d,%d" % (x, ga["h"] - 1)] = [x2, 0]
+            b["edge_to"]["%d,%d" % (x2, 0)] = [x, ga["h"] - 1]
+            n += 1
+    if n:
+        a["exits"][ca], b["exits"][cb] = b_key, a_key
+    a["art"], b["art"] = ["".join(r) for r in ra], ["".join(r) for r in rb]
+    return n
+
+
+_link_down("ALOLA_ROUTE_3", ALOLA_ROUTE_3, "IKI_TOWN", IKI_TOWN, "v", "u")   # (Route 3's cliff path down to Iki's east trail)
+MAPS.update({"ALOLA_ROUTE_2": ALOLA_ROUTE_2, "ALOLA_ROUTE_3": ALOLA_ROUTE_3, "KALAE_BAY": KALAE_BAY,
+             "HAUOLI_CEMETERY": HAUOLI_CEMETERY, "MELEMELE_MEADOW": MELEMELE_MEADOW, "SEAWARD_CAVE": SEAWARD_CAVE,
+             "VERDANT_CAVERN": VERDANT_CAVERN})
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),

@@ -310,3 +310,4 @@ alias recheck_orre orre_recheck
 alias unovab10a unova_b10a
 alola_pilot            alola    story,start
 alola_b1               alola    story
+alola_b2               alola    story
