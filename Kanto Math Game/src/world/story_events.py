@@ -758,6 +758,14 @@ EVENTS.update({
                      "flag": "sm_mom_money"},   # (USUM: Mom's $30,000 as Lillie takes you to the lab)
 })
 
+EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 - the Ekans that lunges out of Route 2's
+    #  first tall grass, Lv. 10)
+    "al_r2_ekans": {"flag": "al_r2_ekans", "battle": {
+        "name": "Ekans", "class": "POKEMON", "sprite": "hau.png", "team": [23], "levels": [10], "rewards": {"balls": 0},
+        "is_boss_battle": True,
+        "dialogue": {"player_won": ["(The Ekans slithers back into the grass.)"]}}},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",

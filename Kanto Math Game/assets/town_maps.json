@@ -2362913,6 +2362913,36 @@
     ]
    }
   ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      3,
+      108,
+      9,
+      113
+     ]
+    },
+    "condition": [
+     "not:al_r2_ekans"
+    ],
+    "flag": "al_r2_ekans_seen",
+    "cast": [
+     {
+      "sheet": "mon:23",
+      "from": [
+       6,
+       108
+      ],
+      "to": "player",
+      "lines": [
+       "(An Ekans lunges out of the tall grass!)"
+      ],
+      "then": "event:al_r2_ekans"
+     }
+    ]
+   }
+  ],
   "trainer_spots": [
    "Lass Isabella",
    "Pokemon Breeder Jay",
@@ -2363951,12 +2363981,12 @@
    "ccccccccc...ccccccccccccccccccccc",
    "ccccccccc.D.ccccccccc.ccccccccccc",
    "cccccccc..........c.....ccccccccc",
-   "cccccccc.................N.cccccc",
+   "cccccccc...................cccccc",
    "ccccccc....................cccccc",
    "ccccccc....cccccc.....ccccccccccc",
    "ccccccc...ccccccc.....ccccccccccc",
    "cccccc....cccccccc...cccccccccccc",
-   "ccccccN..ccccccccc...cccccccccccc",
+   "cccccc...ccccccccc...cccccccccccc",
    "cccccccccccccccccc..ccccccccccccc",
    "cccccccccccccccccc..ccccccccccccc",
    "ccccccccccccccccc....cc...ccccccc",
@@ -2364029,38 +2364059,6 @@
   },
   "signs": [],
   "people": [
-   {
-    "text": "Den",
-    "action": "EVENT",
-    "_look": "unseen",
-    "no_tag": true,
-    "condition": [
-     "al_den2",
-     "not:al_den_hop"
-    ],
-    "event": {
-     "lines": [
-      "(A Pokemon pops out of the den... and dashes off into a den to the west!)"
-     ],
-     "flag": "al_den_hop"
-    }
-   },
-   {
-    "text": "Den",
-    "action": "EVENT",
-    "_look": "unseen",
-    "no_tag": true,
-    "condition": [
-     "al_den_hop",
-     "not:al_den_hop2"
-    ],
-    "event": {
-     "lines": [
-      "(It darts out again - and races back toward the first den!)"
-     ],
-     "flag": "al_den_hop2"
-    }
-   },
    [
     {
      "text": "Team Skull Grunt",
@@ -2364575,6 +2364573,9 @@
          },
          "is_boss_battle": true,
          "no_catch": true,
+         "held": [
+          "PECHA_BERRY"
+         ],
          "totem": {
           "aura": {
            "DEF": 1
@@ -2364631,6 +2364632,9 @@
          },
          "is_boss_battle": true,
          "no_catch": true,
+         "held": [
+          "PECHA_BERRY"
+         ],
          "totem": {
           "aura": {
            "DEF": 1
@@ -2364709,6 +2364713,212 @@
   "inside": {
    "10,3": "den"
   },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      20,
+      3,
+      28,
+      8
+     ]
+    },
+    "condition": [
+     "al_den2",
+     "not:al_den_hop",
+     "world:alola_story:version_sun"
+    ],
+    "flag": "al_den_hop",
+    "cast": [
+     {
+      "sheet": "mon:735",
+      "from": [
+       25,
+       5
+      ],
+      "path": [
+       [
+        25,
+        5
+       ],
+       [
+        18,
+        5
+       ],
+       [
+        10,
+        6
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        3,
+        12
+       ]
+      ],
+      "fly": true,
+      "lines": [
+       "(A Pokemon pops out of the den... and dashes off into a den to the west!)"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      20,
+      3,
+      28,
+      8
+     ]
+    },
+    "condition": [
+     "al_den2",
+     "not:al_den_hop",
+     "not:world:alola_story:version_sun"
+    ],
+    "flag": "al_den_hop",
+    "cast": [
+     {
+      "sheet": "mon:2002",
+      "from": [
+       25,
+       5
+      ],
+      "path": [
+       [
+        25,
+        5
+       ],
+       [
+        18,
+        5
+       ],
+       [
+        10,
+        6
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        3,
+        12
+       ]
+      ],
+      "fly": true,
+      "lines": [
+       "(A Pokemon pops out of the den... and dashes off into a den to the west!)"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      4,
+      8,
+      9,
+      12
+     ]
+    },
+    "condition": [
+     "al_den_hop",
+     "not:al_den_hop2",
+     "world:alola_story:version_sun"
+    ],
+    "flag": "al_den_hop2",
+    "cast": [
+     {
+      "sheet": "mon:735",
+      "from": [
+       3,
+       12
+      ],
+      "path": [
+       [
+        3,
+        12
+       ],
+       [
+        7,
+        20
+       ],
+       [
+        12,
+        28
+       ],
+       [
+        17,
+        36
+       ],
+       [
+        20,
+        42
+       ]
+      ],
+      "fly": true,
+      "lines": [
+       "(It darts out again - and races back toward the first den!)"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      4,
+      8,
+      9,
+      12
+     ]
+    },
+    "condition": [
+     "al_den_hop",
+     "not:al_den_hop2",
+     "not:world:alola_story:version_sun"
+    ],
+    "flag": "al_den_hop2",
+    "cast": [
+     {
+      "sheet": "mon:2002",
+      "from": [
+       3,
+       12
+      ],
+      "path": [
+       [
+        3,
+        12
+       ],
+       [
+        7,
+        20
+       ],
+       [
+        12,
+        28
+       ],
+       [
+        17,
+        36
+       ],
+       [
+        20,
+        42
+       ]
+      ],
+      "fly": true,
+      "lines": [
+       "(It darts out again - and races back toward the first den!)"
+      ]
+     }
+    ]
+   }
+  ],
   "hidden": {
    "25,35": "REVIVE"
   }
