@@ -389,8 +389,9 @@ check(story.inventory.get("GREAT_BALL", 0) == _gb + 5, "the list full: 5 Great B
 d = route("VIRBANK_COMPLEX", "VIRBANK_COMPLEX_OUTSIDE", (8, 29, (0, 1)))
 step(0, 1, 5)
 check(pos() == (8, 34) and d.run.deck, f"down the raised walkway over the grass, on top ({pos()}, deck {d.run.deck})")
-put(7, 32, (1, 0)); d.run.deck = True
-step(1, 0)
+d.run.floor.movers = [m for m in d.run.floor.movers if getattr(m, "kind", None) != "wild"]   # (11-30: the flake 11-20 / 11-21 -
+put(7, 32, (1, 0)); d.run.deck = True                                                           #  a wild one walking the grass took the
+step(1, 0)                                                                                        #  tile or the step; 9 clean runs since)
 check(pos() == (8, 32) and not d.run.deck, f"across it through the grass: underneath ({pos()}, deck {d.run.deck})")
 from src.world import wild_tables as _wt
 _cx = _sp["VIRBANK_COMPLEX"]
