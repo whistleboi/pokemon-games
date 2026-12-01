@@ -5015,6 +5015,16 @@ def _items_missing(zones):
     return placed
 
 
+# - (Alola batch 17, 12-01) Oricorio's nectars: a patch of sparkling flowers in each style's place gives its nectar - as
+#   often as you like, as USUM's flowers do - Yellow in Melemele Meadow (Pom-Pom), Pink on Royal Avenue (Pa'u), Red in
+#   Ula'ula Meadow (Baile), Purple in Poni Meadow (Sensu). The Bag's nectar changes an Oricorio's style (bag.py).
+for _fm, _nec, _col in ((MELEMELE_MEADOW, "YELLOW_NECTAR", "yellow"), (ROYAL_AVENUE, "PINK_NECTAR", "pink"),
+                        (ULAULA_MEADOW, "RED_NECTAR", "red"), (PONI_MEADOW, "PURPLE_NECTAR", "purple")):
+    _add_person(_fm, *_art_near(_fm, len(_fm["art"][0]) // 2, len(_fm["art"]) // 2), {
+        "text": "Sparkling flowers", "action": "EVENT", "_look": "unseen",
+        "event": {"lines": ["(The %s flowers sparkle... A little nectar has gathered in them.)" % _col,
+                            "{player_name} found %s!" % _nec.replace("_", " ").title()],
+                  "gift_item": {_nec: 1}}})
 _ITEMS_FIXED = _items_missing({"ULTRA_PLANT", "LAKE_SUNNE_2", "LAKE_MOONE_2", "PONI_GAUNTLET"} |
                               {k for k in GEO if str(k).startswith("CASTLE_3")})
 # - The Shady House's password grunts: the first two only talked, so the Journal had no way-point for them (the balcony

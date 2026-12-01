@@ -91,6 +91,16 @@ PLACES = {
 }
 
 
+ORICORIO_STYLES = {1: 7041, 2: 7042, 3: 7043}   # (the file's Oricorio forms: 1 Pom-Pom, 2 Pa'u, 3 Sensu - Alola batch 17)
+
+
+def _form_pid(alolan, slot):
+    """Our id for a table slot: Oricorio's style by its form; else form 1 is the Alolan form."""
+    if slot["species"] == 741 and slot["form"] in ORICORIO_STYLES:
+        return ORICORIO_STYLES[slot["form"]]
+    return alolan.get(slot["species"], slot["species"]) if slot["form"] == 1 else slot["species"]
+
+
 def _ids():
     sd = json.load(open(os.path.join(GAME, "assets", "species_data.json"), encoding="utf-8"))
     out = {}
@@ -122,7 +132,7 @@ def _table(fset, parts, versions, alolan):
                 for slot, rate in zip((t.get("rows") or {}).get("normal") or [], t.get("rates") or []):
                     if not slot or not rate:
                         continue
-                    pid = alolan.get(slot["species"], slot["species"]) if slot["form"] == 1 else slot["species"]
+                    pid = _form_pid(alolan, slot)
                     acc[half][pid] = acc[half].get(pid, 0) + rate
     res = {}
     for half in ("day", "night"):
@@ -296,7 +306,7 @@ def room_tables():
                     for slot, rate in zip((t.get("rows") or {}).get("normal") or [], t.get("rates") or []):
                         if not slot or not rate:
                             continue
-                        pid = alolan.get(slot["species"], slot["species"]) if slot["form"] == 1 else slot["species"]
+                        pid = _form_pid(alolan, slot)
                         a = acc.setdefault(pid, [0, lo, hi])
                         a[0] += rate
                         a[1], a[2] = min(a[1], lo), max(a[2], hi)
