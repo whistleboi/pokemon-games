@@ -93,7 +93,7 @@ class HyperspaceState(DungeonState):
     # hyperspace, so the camera follows the player from behind as if it were a 3d model") - on by default here; V switches
     # back to the usual view. The camera sits low behind you and swings round as you turn; the arrows go by where you face
     # (up: on; left / right: turn that way and go; down: turn round), and you're seen from behind.
-    THIRD = {"pitch": 22.0, "dist": 6.5, "lift": 1.1, "fov": 52.0, "turn": 0.14}
+    THIRD = {"pitch": 32.0, "dist": 7.0, "lift": 1.1, "fov": 52.0, "turn": 0.14}   # (12-01: a little higher, Jordan)
 
     def _third(self):
         return getattr(self, "third_person", True) and bool(self._dl_live())
@@ -131,10 +131,22 @@ class HyperspaceState(DungeonState):
         finally:
             self.facing = keep
 
-    def follower(self):
-        if self._third():   # (a step behind you is right in front of the camera: your lead waits in its ball here)
-            return None
-        return super().follower()
+    def step(self, dx, dy):
+        """(12-01, Jordan: "Could the follower keep up alongside the player and hop behind only when forced to?") In third
+        person your lead walks beside you - your right, else your left - and drops in behind only when both sides are shut
+        (behind you is where the camera looks from)."""
+        before = tuple(self.run.player)
+        super().step(dx, dy)
+        if not self._third() or tuple(self.run.player) == before:
+            return
+        x, y = self.run.player
+        fx, fy = self.facing if any(self.facing) else (dx, dy)
+        f = self.run.floor
+        for sx, sy in ((-fy, fx), (fy, -fx)):   # (your right, then your left)
+            t = (x + sx, y + sy)
+            if 0 <= t[0] < f.w and 0 <= t[1] < f.h and f.walkable(*t) and not f.occupied(*t):
+                self.partner = t
+                return
 
     def _map_event(self, e):
         if e.type == pygame.KEYDOWN and e.key == pygame.K_v:
