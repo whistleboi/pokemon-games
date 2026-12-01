@@ -238,6 +238,14 @@ kalos_b14c             kalos    story
 kalos_b14e             kalos    story
 kalos_b14g             kalos    story
 kalos_b14d             kalos    story
+kalos_b14f             kalos    story
+kalos_maison           kalos    story
+kalos_league_rematch   kalos    story
+kalos_battle_bg        kalos    ui
+kalos_played           kalos    story,battle
+kalos_canon            kalos    canon,report
+kalos_portraits        kalos    look
+canon_species_kalos    kalos    dex
 
 
 

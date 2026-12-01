@@ -76,12 +76,14 @@ SHEETS = {
     # batch 13 (11-30): the Looker Bureau
     "emma": ("taiga/XY", "NPCEmma.png"), "essentia": ("taiga/XY", "trEssentia.png"), "xerosic": ("taiga/XY", "trTeamFlareXerosic.png"),
     "malva": ("taiga/XY", "trEliteFourMalva.png"), "butler": ("taiga/XY", "trButler.png"),
+    # 11-30 (Region Checklist: no stand-ins): the rest of the Elite Four, Taiga's own sheets (they were stand-ins)
+    "drasna": ("taiga/XY", "trEliteFourDrasna.png"), "siebold": ("taiga/XY", "trEliteFourSiebold.png"),
+    "wikstrom": ("taiga/XY", "trEliteFourWikstrom.png"),
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")
-MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1"), "malva": ("Malva (Elite Four)", "lady"),
-           "drasna": ("Drasna (Elite Four)", "woman"), "siebold": ("Siebold (Elite Four: Zender's sheet won't split)", "gentleman"),
-           "wikstrom": ("Wikstrom (Elite Four: Zender's sheet won't split)", "veteran_m")}   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
+MISSING = {}   # (11-30: Alexa, the last one, is drawn below - _alexa)
+# (11-30: Malva, Drasna, Siebold and Wikstrom have Taiga's sheets above; Malva's had been overwritten by her stand-in here)   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
 
 
 # Zender1752's DeviantArt sheets (sources/kalos, credited): a big 3 x 4 grid of 48 x 64 cells on flat green (rows up,
@@ -236,6 +238,37 @@ def _za_cast(src, out):
                 sheet.blit(fig, (cc * 64 + (64 - fig.get_width()) // 2, rr * 64 + 56 - 44))
     pygame.image.save(sheet, os.path.join(out, "kx_corbeau.png"))
 
+# Alexa (Jordan 11-30, through the hub: "draw Alexa from sources/kalos/Reporter_OD.png with a palette swap to Alexa's colours"):
+# Reporter_OD.png is one front frame of Diamond / Pearl's Reporter; her whole walking sheet is the game's own pt_reporter.png
+# (the same drawing, every direction), so that sheet is recoloured - the teal hair to Alexa's ash brown, the navy dress to
+# her black jacket, the red trim to her crimson top, the lavender to grey (her X art and X overworld sprite, Bulbapedia) -
+# and set in a kx_ sheet's 64 px cells, 2 x (48 px tall, as Taiga's adults), feet on their line (y 60).
+ALEXA_COLOURS = {(65, 123, 106): (166, 136, 100), (82, 172, 148): (210, 186, 142), (65, 74, 74): (106, 82, 62),
+                 (57, 57, 74): (42, 38, 42), (90, 90, 115): (78, 72, 78), (123, 65, 65): (178, 46, 78),
+                 (90, 49, 57): (124, 28, 54), (255, 139, 98): (214, 82, 110), (172, 82, 82): (178, 46, 78),
+                 (172, 164, 205): (176, 176, 170)}
+
+
+def _alexa(out):
+    import pygame
+    src = pygame.image.load(os.path.join(out, "pt_reporter.png"))
+    sheet = pygame.Surface((256, 256), pygame.SRCALPHA)
+    for r in range(4):
+        for c in range(4):
+            cell = src.subsurface((c * 32, r * 48, 32, 48)).copy()
+            for y in range(48):
+                for x in range(32):
+                    p = cell.get_at((x, y))
+                    if p.a and (p.r, p.g, p.b) in ALEXA_COLOURS:
+                        cell.set_at((x, y), ALEXA_COLOURS[(p.r, p.g, p.b)] + (p.a,))
+            big = pygame.transform.scale(cell, (64, 96))
+            bb = big.get_bounding_rect()
+            if bb.h:
+                fig = big.subsurface(bb)
+                sheet.blit(fig, (c * 64 + (64 - fig.get_width()) // 2, r * 64 + 60 - fig.get_height()))
+    pygame.image.save(sheet, os.path.join(out, "kx_alexa.png"))
+
+
 def main():
     src = _sources()
     out = os.path.join(GAME, "assets", "dungeon", "characters")
@@ -244,6 +277,7 @@ def main():
     for name, f in ZENDER.items():
         _zender(os.path.join(src, f), os.path.join(out, "kx_%s.png" % name))
     _za_cast(src, out)
+    _alexa(out)
     for name, (_who, stand_in) in MISSING.items():
         shutil.copyfile(os.path.join(out, "kx_%s.png" % stand_in), os.path.join(out, "kx_%s.png" % name))
     print("wrote %d sheets (%d stand-ins: %s)" % (len(SHEETS) + len(MISSING), len(MISSING), ", ".join(w for w, _ in MISSING.values())))

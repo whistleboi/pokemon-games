@@ -49,6 +49,12 @@ def event(state, ev, lines, show):
         return _za_starter(state, ev, lines, show)
     if ev.get("legend"):
         return _legend(state, ev, lines)
+    if ev.get("maison"):
+        return _maison(state, ev)
+    if ev.get("wild"):
+        return _wild(state, ev, lines, show)
+    if ev.get("kanto_others"):
+        return _kanto_others(state, show)
     if not ev.get("kanto_starter"):
         return False
     from src.states.systems.pick_list import PickListState
@@ -78,6 +84,76 @@ def event(state, ev, lines, show):
 
 
 ZA = {152: "Chikorita", 498: "Tepig", 158: "Totodile"}
+
+
+def _kanto_others(state, show):
+    """{"world": "kalos_story", "kanto_others": true}: once you're Champion, Sycamore gives the two Kanto Pokemon you didn't
+    pick (Jordan 11-30, questions/KALOS.md: X gives one; as Elm does in our Johto), Lv. 10, so the Kalos Pokedex can be
+    finished in one playthrough."""
+    from src.world import story_events
+    game = state.game
+    story = game.story_manager
+    if story.story_flags.get("xy_kanto_others"):
+        show(["Sycamore: How are they getting along with you? Splendidly, I'd wager."])
+        return True
+    mine = story.story_flags.get("xy_kanto_starter")
+    rest = [pid for pid in KANTO if pid != mine] if mine else list(KANTO)[1:]
+    got = ["Sycamore: Champion! Then you'll take good care of these two as well - the Kanto Pokemon you didn't choose."]
+    for pid in rest:
+        got.append(story_events.gift_pokemon(game, pid, 10, None))
+    story.story_flags["xy_kanto_others"] = True
+    show(got)
+    return True
+
+
+def _wild(state, ev, lines, show):
+    """{"world": "kalos_story", "wild": [[species, share, lo, hi], ...], "weekday": n?, "quiet": [...]}: a wild Pokemon met
+    at a spot on a map, X's way (the Lost Hotel's shaking trash cans, a cave's ceiling, Route 6's rustling bush): a wild
+    battle you can catch it in, again each time. "weekday" (0 Monday): only that day (X's Rotom, Tuesdays); other days,
+    the "quiet" lines."""
+    import datetime
+    import random
+    from src.pokemon.data import Pokemon
+    from src.states.battle import WildBattleState
+    from src.states.overworld.common import _say_then
+    game = state.game
+    if ev.get("weekday") is not None and datetime.date.today().weekday() != int(ev["weekday"]):
+        show(list(ev.get("quiet") or ["Nothing happens."]))
+        return True
+    rows = ev["wild"]
+    pid, _share, lo, hi = random.choices(rows, weights=[r[1] for r in rows])[0]
+    mon = Pokemon(game.loader.fetch_specific(int(pid)), game.assets, size_mult=3.125)
+    mon.level = random.randint(int(lo), int(hi))
+    mon.current_hp = mon.get_max_hp()
+
+    def go():
+        battle = WildBattleState(game, mon, game.story_manager.current_area_key)
+        if hasattr(state, "_play_data"):   # (a walked route or cave: back to it as it was)
+            battle.play_state_data = state._play_data()
+        else:
+            battle.back_to_town = True
+        game.change_state(battle)
+    _say_then(state, list(lines or []), go)
+    return True
+
+
+def _maison(state, ev):
+    """{"world": "kalos_story", "maison": "kmaison" | "kmaison2"}: Kiloude's Battle Maison receptionist - the streak's next
+    battle (src/world/frontier.py's Kalos facilities), from a walked town (towns have no FRONTIER button): healed first, no
+    whiting out, BP for each win, the Chatelaine after the streak."""
+    from src.world import frontier
+    from src.states.overworld.common import _say_then, _start_event_battle
+    game, fac = state.game, ev["maison"]
+    able = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
+    if fac in frontier.DOUBLES and len(able) < 2:
+        return _say_then(state, ["Double battles take at least two Pokemon. Bring more, then come back."], lambda: None) or True
+    frontier.heal(game)
+    info = frontier.next_trainer(game, fac)
+    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.frontier = fac
+    _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
+    return True
 
 
 def _legend(state, ev, lines):
