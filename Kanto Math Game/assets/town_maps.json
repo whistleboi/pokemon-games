@@ -585438,7 +585438,18 @@
        ],
        "trade": {
         "want": 546,
-        "give": 548
+        "give": 548,
+        "level": 20,
+        "item": "POWER_ANKLET",
+        "ivs": {
+         "HP": 20,
+         "ATTACK": 20,
+         "DEFENSE": 20,
+         "SPEED": 20,
+         "SPATK": 31,
+         "SPDEF": 20
+        },
+        "nickname": "Petulia"
        },
        "flag": "b2_r4_trade",
        "fail": [
@@ -598349,7 +598360,18 @@
           ],
           "trade": {
            "want": 548,
-           "give": 546
+           "give": 546,
+           "level": 20,
+           "item": "POWER_WEIGHT",
+           "ivs": {
+            "HP": 20,
+            "ATTACK": 20,
+            "DEFENSE": 20,
+            "SPEED": 20,
+            "SPATK": 31,
+            "SPDEF": 20
+           },
+           "nickname": "Fluffee"
           },
           "flag": "b2_r4_trade",
           "fail": [
@@ -870801,7 +870823,17 @@
        "trade": {
         "want": 587,
         "give": 526,
-        "item": "LEPPA_BERRY"
+        "item": "LEPPA_BERRY",
+        "level": 35,
+        "ivs": {
+         "HP": 20,
+         "ATTACK": 31,
+         "DEFENSE": 20,
+         "SPEED": 20,
+         "SPATK": 20,
+         "SPDEF": 20
+        },
+        "nickname": "Gigalith"
        },
        "flag": "b2_r7_trade",
        "fail": [
@@ -1044036,7 +1044068,18 @@
        ],
        "trade": {
         "want": 226,
-        "give": 465
+        "give": 465,
+        "level": 45,
+        "item": "SITRUS_BERRY",
+        "ivs": {
+         "HP": 31,
+         "ATTACK": 20,
+         "DEFENSE": 20,
+         "SPEED": 20,
+         "SPATK": 20,
+         "SPDEF": 20
+        },
+        "nickname": "Tangles"
        },
        "flag": "b2_humilau_trade",
        "fail": [
@@ -1301925,7 +1301968,18 @@
         ],
         "trade": {
          "want": 530,
-         "give": 424
+         "give": 424,
+         "level": 40,
+         "item": "SITRUS_BERRY",
+         "ivs": {
+          "HP": 20,
+          "ATTACK": 20,
+          "DEFENSE": 20,
+          "SPEED": 31,
+          "SPATK": 20,
+          "SPDEF": 20
+         },
+         "nickname": "Ambidexter"
         },
         "flag": "b2_acc_trade_1",
         "fail": [
@@ -1301947,7 +1302001,18 @@
         ],
         "trade": {
          "want": 450,
-         "give": 65
+         "give": 65,
+         "level": 40,
+         "item": "LUM_BERRY",
+         "ivs": {
+          "HP": 20,
+          "ATTACK": 20,
+          "DEFENSE": 20,
+          "SPEED": 31,
+          "SPATK": 20,
+          "SPDEF": 20
+         },
+         "nickname": "Beardy"
         },
         "flag": "b2_acc_trade_2",
         "fail": [
@@ -1369766,7 +1369831,7 @@
     "art": [
      "cccccccccccccc",
      "ccccc.......cc",
-     "ccc........vcc",
+     "cccN.......vcc",
      "c...........cc",
      "cccccc.ccccccc",
      "c....c.c...ccc",
@@ -1370088,6 +1370153,78 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Girl who wants Cottonee",
+       "action": "EVENT",
+       "condition": [
+        "unova_version:BLACK_2"
+       ],
+       "event": {
+        "lines": [
+         "Hi! Do you have a Pokemon called Cottonee? Would you like to trade your Cottonee for my Petilil?",
+         "Wow. Thanks! Then, let's trade!"
+        ],
+        "trade": {
+         "want": 546,
+         "give": 548,
+         "level": 15,
+         "item": "CHERI_BERRY",
+         "ivs": {
+          "HP": 20,
+          "ATTACK": 20,
+          "DEFENSE": 20,
+          "SPEED": 20,
+          "SPATK": 31,
+          "SPDEF": 20
+         },
+         "nickname": "Lillil"
+        },
+        "flag": "w1_nacrene_trade",
+        "fail": [
+         "I'd like to trade for a Cottonee..."
+        ],
+        "done": [
+         "Yay! Please take good care of my Petilil! I will take good care of your Cottonee!"
+        ]
+       }
+      },
+      {
+       "text": "Girl who wants Petilil",
+       "action": "EVENT",
+       "condition": [
+        "unova_version:WHITE_2"
+       ],
+       "event": {
+        "lines": [
+         "Hi! Do you have a Pokemon called Petilil? Would you like to trade your Petilil for my Cottonee?",
+         "Wow. Thanks! Then, let's trade!"
+        ],
+        "trade": {
+         "want": 548,
+         "give": 546,
+         "level": 15,
+         "item": "CHERI_BERRY",
+         "ivs": {
+          "HP": 20,
+          "ATTACK": 20,
+          "DEFENSE": 20,
+          "SPEED": 20,
+          "SPATK": 31,
+          "SPDEF": 20
+         },
+         "nickname": "Fluffee"
+        },
+        "flag": "w1_nacrene_trade",
+        "fail": [
+         "I'd like to trade for a Petilil..."
+        ],
+        "done": [
+         "Yay! Please take good care of my Cottonee! I will take good care of your Petilil!"
+        ]
+       }
+      }
+     ],
      {
       "text": "Boy in the house",
       "action": "EVENT",
@@ -1604584,7 +1604721,18 @@
        ],
        "trade": {
         "want": 525,
-        "give": 587
+        "give": 587,
+        "level": 30,
+        "item": "LUM_BERRY",
+        "ivs": {
+         "HP": 20,
+         "ATTACK": 20,
+         "DEFENSE": 31,
+         "SPEED": 20,
+         "SPATK": 20,
+         "SPDEF": 20
+        },
+        "nickname": "Minipete"
        },
        "flag": "w1_r7_trade",
        "fail": [
@@ -1819958,7 +1820106,17 @@
        "trade": {
         "want": 132,
         "give": 479,
-        "level": 30
+        "level": 60,
+        "item": "MAX_ELIXIR",
+        "ivs": {
+         "HP": 20,
+         "ATTACK": 20,
+         "DEFENSE": 20,
+         "SPEED": 20,
+         "SPATK": 20,
+         "SPDEF": 31
+        },
+        "nickname": "Eeks"
        },
        "flag": "w1_r15_trade",
        "done": [
@@ -2223077,7 +2223235,17 @@
        "trade": {
         "want": 132,
         "give": 479,
-        "level": 30
+        "level": 60,
+        "item": "MAX_ELIXIR",
+        "ivs": {
+         "HP": 20,
+         "ATTACK": 20,
+         "DEFENSE": 20,
+         "SPEED": 20,
+         "SPATK": 20,
+         "SPDEF": 31
+        },
+        "nickname": "Bucky"
        },
        "done": [
         "How's Rotom doing? Take it to Shopping Mall Nine: it likes the appliances there."
@@ -2226658,7 +2226826,17 @@
           "trade": {
            "want": 132,
            "give": 479,
-           "level": 30
+           "level": 60,
+           "item": "MAX_ELIXIR",
+           "ivs": {
+            "HP": 20,
+            "ATTACK": 20,
+            "DEFENSE": 20,
+            "SPEED": 20,
+            "SPATK": 20,
+            "SPDEF": 31
+           },
+           "nickname": "Bucky"
           },
           "done": [
            "How's Rotom doing? Take it to Shopping Mall Nine: it likes the appliances there."

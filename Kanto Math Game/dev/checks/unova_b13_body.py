@@ -295,6 +295,24 @@ check(_turns >= 1 and g.current_state is not b and 507 not in [] and (story.defe
 check(_turns >= 2 and _foe_moves and _foe_moves <= {"TACKLE", "BITE", "ODOR SLEUTH", "WORK UP"},
       f"turn after turn, his Herdier using its own moves ({_turns} turns: {sorted(_foe_moves)})")
 
+print("13) roadmap: the in-game trades from the file (a/1/6/3: level, held item, IVs, nickname - Bulbapedia's table agrees)")
+flags["unova_version"] = "BLACK_2"
+flags.pop("b2_acc_trade_1", None)
+_ex = mk(530); _ex.level = 33; _ex.current_hp = _ex.get_max_hp()
+story.player_team = [_ex]
+st = town("ACCUMULA_TOWN", (6, 5), "house_w")
+talk(st, "Lass with an Ambipom")
+settle(200)
+_am = next((p for p in story.player_team if p and p.id == 424), None)
+check(_am is not None and _am.level == 40 and getattr(_am, "held_item", None) == "SITRUS_BERRY"
+      and str(getattr(_am, "nickname", "")) == "Ambidexter" and _am.ivs.get("SPEED") == 31,
+      f"Accumula: an Excadrill (Lv 33) for Ambidexter the Ambipom - Lv 40, a Sitrus Berry, perfect Speed, as Black 2 "
+      f"({_am and (_am.level, getattr(_am, 'held_item', None), getattr(_am, 'nickname', None), _am.ivs.get('SPEED'))})")
+_tmb = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_nac = json.dumps(_tmb["PAST_NACRENE_CITY"]["rooms"]["house_se"])
+check('"Lillil"' in _nac and '"Fluffee"' in _nac and '"w1_nacrene_trade"' in _nac,
+      "two years ago: Nacrene's Cottonee / Petilil trade (White's zone 23 person 1) by your version")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
