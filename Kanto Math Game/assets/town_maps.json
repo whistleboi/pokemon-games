@@ -2403483,7 +2403483,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c....N..c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2403511,6 +2403511,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:1"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 1,
+       "lines": [
+        "Tourist: Every Tuesday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Guest",
       "action": "EVENT",
@@ -2409941,7 +2409956,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2409969,6 +2409984,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:0"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 0,
+       "lines": [
+        "Tourist: Every Monday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Mr. Bonding",
       "action": "EVENT",
@@ -2411421,7 +2411451,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c.......c",
      "cccc.....cccc....c....cccc",
@@ -2411465,6 +2411495,21 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:5"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 5,
+       "lines": [
+        "Tourist: Every Saturday I stay in this very room."
+       ]
+      }
      }
     ]
    },
@@ -2413095,7 +2413140,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2413123,6 +2413168,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:2"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 2,
+       "lines": [
+        "Tourist: Every Wednesday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Mr. Bonding",
       "action": "EVENT",
@@ -2413615,7 +2413675,7 @@
         "ccccc...ccccc...ccc...cccc",
         "ccccc...ccccc...ccc...cccc",
         "c........c.......c.......c",
-        "c........c.......c.......c",
+        "c........c...N...c.......c",
         "c........c.......c.......c",
         "cccc.....c.......c....N..c",
         "cccc.....cccc....c....cccc",
@@ -2413643,6 +2413703,21 @@
         "_shadows": true
        },
        "people": [
+        {
+         "text": "Tourist",
+         "action": "EVENT",
+         "_look": "sheet:kx_woman.png",
+         "condition": [
+          "world:kalos_story:weekday:2"
+         ],
+         "event": {
+          "world": "kalos_story",
+          "ribbon": 2,
+          "lines": [
+           "Tourist: Every Wednesday I stay in this very room."
+          ]
+         }
+        },
         {
          "text": "Mr. Bonding",
          "action": "EVENT",
@@ -2414155,7 +2414230,7 @@
         "ccccc...ccccc...ccc...cccc",
         "ccccc...ccccc...ccc...cccc",
         "c........c.......c.......c",
-        "c........c.......c.......c",
+        "c........c...N...c.......c",
         "c........c.......c.......c",
         "cccc.....c.......c....N..c",
         "cccc.....cccc....c....cccc",
@@ -2414183,6 +2414258,21 @@
         "_shadows": true
        },
        "people": [
+        {
+         "text": "Tourist",
+         "action": "EVENT",
+         "_look": "sheet:kx_woman.png",
+         "condition": [
+          "world:kalos_story:weekday:2"
+         ],
+         "event": {
+          "world": "kalos_story",
+          "ribbon": 2,
+          "lines": [
+           "Tourist: Every Wednesday I stay in this very room."
+          ]
+         }
+        },
         {
          "text": "Mr. Bonding",
          "action": "EVENT",
@@ -2416041,7 +2416131,7 @@
      "c..c.ccc......ccc",
      "c......c.......cc",
      "c......c.....N.cc",
-     "c..........c...cc",
+     "c....N.....c...cc",
      "c..ccc.....c....c",
      "c.ccccc.N..c....c",
      "c..ccc.....c..ccc",
@@ -2416077,6 +2416167,16 @@
        ]
       },
       "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Old man",
+      "action": "EVENT",
+      "_look": "sheet:kx_gentleman.png",
+      "event": {
+       "world": "kalos_story",
+       "ribbon": "footprint",
+       "lines": []
+      }
      },
      {
       "text": "Rising Star",
@@ -2419912,7 +2420012,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...NN..c.......c",
      "c........c.......c...N...c",
      "cccc.....c....N..c.......c",
      "cccc.....cccc....c....cccc",
@@ -2419940,6 +2420040,36 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:3"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 3,
+       "lines": [
+        "Tourist: Every Thursday I stay in this very room."
+       ]
+      }
+     },
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:6"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 6,
+       "lines": [
+        "Tourist: Every Sunday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Game Director",
       "action": "EVENT",
@@ -2435124,9 +2435254,8 @@
       "text": "Stylist",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Bienvenue! This is Friseur Furfrou. Heart, Star, Diamond - a Furfrou's trim says everything about its Trainer!"
-       ]
+       "world": "kalos_story",
+       "groom": true
       },
       "_look": "sheet:kx_stylist_1.png"
      },
@@ -2442287,7 +2442416,7 @@
      "c....ccc..ccc",
      "c.......N.ccc",
      "cN..........c",
-     "c....c......c",
+     "c....cN.....c",
      "c.....NN....c",
      "c...N.......c",
      "cccc.....cccc",
@@ -2442337,6 +2442466,18 @@
        ]
       },
       "_look": "mon:676"
+     },
+     {
+      "text": "Fan Club member",
+      "action": "EVENT",
+      "_look": "sheet:kx_pokefan_f.png",
+      "event": {
+       "world": "kalos_story",
+       "ribbon": "effort",
+       "lines": [
+        "A Pokemon that's trained as hard as it possibly can is something special."
+       ]
+      }
      },
      {
       "text": "Chairman",
@@ -2457179,7 +2457320,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c....N..c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2457207,6 +2457348,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:4"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 4,
+       "lines": [
+        "Tourist: Every Friday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Tourist",
       "action": "EVENT",
@@ -2470645,7 +2470801,7 @@
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
-   "cccccccccccccccccFDFccGDGccccc.............cccccccccccccccc",
+   "cccccccccccccccccFDFccGDGccccc.............ccccccccccccDccc",
    "cccccccccccccccc........................................!.c",
    "cccccccccccccccc..........................................c",
    "cccccccccccccccc..........................................c",
@@ -2471164,7 +2471320,8 @@
       "event": {
        "lines": [
         "I'm the Judge. I've seen countless Pokemon pass through this Center. Every one of them had potential."
-       ]
+       ],
+       "judge": true
       },
       "_look": "sheet:kx_ace_m.png"
      },
@@ -2471969,6 +2472126,53 @@
       }
      }
     ]
+   },
+   "safari": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccc.ccccccc",
+     "cccc..........c",
+     "c.............c",
+     "c.............c",
+     "c......N......c",
+     "c.............c",
+     "c.............c",
+     "c...........c.c",
+     "c..........cccc",
+     "c.........ccccc",
+     "cc.........cccc",
+     "ccccccvvvcccccc",
+     "ccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:55,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K355.png",
+      "at": [
+       1,
+       5
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_story",
+       "safari": true
+      },
+      "_look": "sheet:kx_clerk.png"
+     }
+    ]
    }
   },
   "inside": {
@@ -2471979,7 +2472183,8 @@
    "18,18": "house_skydrop",
    "23,18": "house_punks",
    "44,44": "house_cannon",
-   "36,32": "maison"
+   "36,32": "maison",
+   "55,18": "safari"
   },
   "edge_to": {},
   "hidden": {
@@ -2526296,5 +2526501,121 @@
   },
   "people": [],
   "signs": []
+ },
+ "FRIEND_SAFARI": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"...\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "KILOUDE_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K354.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "19,26": [
+    55,
+    19
+   ],
+   "20,26": [
+    55,
+    19
+   ],
+   "21,26": [
+    55,
+    19
+   ]
+  }
  }
 }

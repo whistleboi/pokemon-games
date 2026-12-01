@@ -6543,6 +6543,56 @@ for (_z, _n), _t in SKY_TRAINERS.items():
     _add_person(_m, *_sky_spot(_rows, _p["x"], _p["y"], _seeds), _sky_trainer(_z, _n))
 
 
+# ======================================================================== batch 15: Systems (helper's line)
+# Friseur Furfrou (Jordan 12-01: "Import + salon as X"): the Stylist trims your Furfrou - kalos_story "groom" (X's $500,
+# its trims opening with style, five days); the nine trims' sprites from Everlasting X Devastating Y (FORM_MAP 6006-6014).
+for _o in MAPS["LUMIOSE_PLAZAS_SOUTH"]["rooms"]["friseur"]["people"]:
+    for _c in (_o if isinstance(_o, list) else [_o]):
+        if isinstance(_c, dict) and str(_c.get("text", "")).strip() == "Stylist":
+            _c["event"] = {"world": "kalos_story", "groom": True}
+
+
+# The Friend Safari (Jordan 12-01: "A few zones a day"): X's lobby (zone 355) behind Kiloude's door, its receptionist
+# opening one of today's three friends' Safaris (kalos_story "safari", src/world/friend_safari.py), and X's field (zone 354)
+# cut to its meadow - the rest of X's zone is filler - with its way out back to Kiloude.
+OUTSIDE[355] = 233   # (the lobby's door out to Kiloude, as its other rooms)
+_add_room(KILOUDE, 355, (55, 18), "safari", room(355, {0: {"text": "Receptionist", "action": "EVENT",
+                                                         "event": {"world": "kalos_story", "safari": True}}}, {}))
+FRIEND_SAFARI = route(354, {}, {}, exits={"v": ("KILOUDE_CITY", [(19, 26), (20, 26), (21, 26)])})
+FRIEND_SAFARI["art"] = ["".join(c if 14 <= x <= 26 and 13 <= y <= 26 else "c" for x, c in enumerate(r))
+                        for y, r in enumerate(FRIEND_SAFARI["art"])]
+_land = _near_open(KILOUDE, 55, 19)
+FRIEND_SAFARI["edge_to"] = {"%d,26" % x: list(_land) for x in (19, 20, 21)}
+MAPS["FRIEND_SAFARI"] = FRIEND_SAFARI
+
+
+# Ribbons (X): the hotels' Tourist on her day (the second guest room upstairs), the Fan Club's Effort Ribbon, Shalour's
+# Footprint Ribbon - kalos_story "ribbon".
+_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+for _town, _days in ((AMBRETTE, [0]), (CAMPHRIER, [1]), (GEOSENGE, [2]), (COUMARINE, [3, 6]), (COURIWAY, [4]), (CYLLAGE, [5])):
+    _rm = _town["rooms"]["hotel_2f"]
+    for _i, _d in enumerate(_days):
+        _add_person(_rm, *_near_open(_rm, 13 + _i, 10), {"text": "Tourist", "action": "EVENT", "_look": "sheet:kx_woman.png",
+                                                         "condition": ["world:kalos_story:weekday:%d" % _d],
+                                                         "event": {"world": "kalos_story", "ribbon": _d,
+                                                                   "lines": ["Tourist: Every %s I stay in this very room." % _DAYS[_d]]}})
+_FC = LAVERRE["rooms"]["fan_club"]
+_add_person(_FC, *_near_open(_FC, 6, 5), {"text": "Fan Club member", "action": "EVENT", "_look": "sheet:kx_pokefan_f.png",
+                                          "event": {"world": "kalos_story", "ribbon": "effort",
+                                                    "lines": ["A Pokemon that's trained as hard as it possibly can is something special."]}})
+_SH = SHALOUR["rooms"]["house_far"]
+_add_person(_SH, *_near_open(_SH, 5, 5), {"text": "Old man", "action": "EVENT", "_look": "sheet:kx_gentleman.png",
+                                          "event": {"world": "kalos_story", "ribbon": "footprint", "lines": []}})
+
+
+# The IV Judge (X: Kiloude's Pokemon Center): your first Pokemon's potential, from its IVs - the game's own "judge" event
+# (ORAS's words, as X's).
+for _o in KILOUDE["rooms"]["center"]["people"]:
+    for _c in (_o if isinstance(_o, list) else [_o]):
+        if isinstance(_c, dict) and _c.get("text") == "The Judge":
+            _c["event"] = dict(_c["event"], judge=True)
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),

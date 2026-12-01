@@ -2132,6 +2132,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """A wild Pokemon from the area's "wild_tables" (src/world/wild_tables.py): on the water its surfing slots, in dark
         grass its dark grass slots, at a phenomenon its own (rustling grass, rippling water), else the tall grass's."""
         from src.world import wild_tables as _wt
+        if self.area_data.get("friend_safari"):   # (Kiloude's Friend Safari: today's picked friend's three - friend_safari.py)
+            from src.world import friend_safari as _fs
+            _fs.apply(self.game, self.area_data)
         on_water = core.CURRENT_TILE in (core.SURF, getattr(core, "WATER", None))
         kind = getattr(self, "_phenom_kind", None) or ("surf" if on_water else self._patch_kind() or
                                                        ("dark" if getattr(self, "_wild_spot", None) in self._dark_tiles() else "grass"))
@@ -2147,6 +2150,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         p = Pokemon(raw, self.game.assets, size_mult=3.125)
         p.level = level
+        if self.area_data.get("friend_safari"):
+            from src.world import friend_safari as _fs
+            _fs.dress(p)
         p.current_hp = p.get_max_hp()
         return p
 

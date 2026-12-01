@@ -1687,6 +1687,10 @@ class StoryManager:
         form = p_data.get("form", "normal")
         if form in self.TEMPORARY_FORMS:  # (an older save made mid-battle, Mega Evolved: it's back to normal)
             form = "normal"
+        if int(p_data.get("id", 0) or 0) == 676 and form != "normal":   # (a Furfrou's trim grows back after five days, X;
+            import datetime                                             #  kalos_story's Friseur Furfrou, Batch 15)
+            if int((p_data.get("counters") or {}).get("trim_until", 0) or 0) < datetime.date.today().toordinal():
+                form = "normal"
         raw = loader.fetch_specific(p_data["id"], form="normal" if form == "gmax" else form,
                                     is_shiny=p_data.get("shiny", False))
         pokemon = Pokemon(raw, loader.game.assets, size_mult=2.5)
