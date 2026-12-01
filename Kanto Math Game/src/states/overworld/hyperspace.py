@@ -105,6 +105,7 @@ class HyperspaceState(DungeonState):
             r = max(0, int(size * k / 2 - 0.3))   # (the tiles it stands on: its middle, and a ring more for a big one)
             if not odd and not all(f.walkable(x + a, y + b) and (x + a, y + b) not in f.exits and (x + a, y + b) not in self.gaps
                                    and abs(x + a - self.run.player[0]) + abs(y + b - self.run.player[1]) > 2
+                                   and f.mover_at(x + a, y + b) is None and (x + a, y + b) not in f.items   # (never on a Pokemon or an item)
                                    for a in range(-r - 1, r + 2) for b in range(-r - 1, r + 2)):
                 continue
             used.add((x, y))
@@ -113,7 +114,7 @@ class HyperspaceState(DungeonState):
                                 "spin": rng.choice((-1, 1)) * rng.uniform(8, 20) if odd else 0.0})
             for a in range(-r, r + 1):
                 for b in range(-r, r + 1):
-                    if not odd and f.mover_at(x + a, y + b) is None and (x + a, y + b) not in f.items:
+                    if not odd:
                         f.tiles[y + b][x + a] = _core.WALL   # (a piece on the street stands in your way)
 
     def _piece(self, name):
