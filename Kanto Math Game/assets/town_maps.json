@@ -2362254,12 +2362254,12 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc....>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccc.......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccc.c.......cccc..........>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc..c....cccccccccc........................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..c..X.cccccccccc........................>",
    "cccccccccccccccccccccccccccccccccccccccccccc......cc...cccccccc.cc...\"\"\".....c...........>",
    "ccccccccccccccccccccccccccccccccccccccccccc........c...ccccccc...c\"\"\"\"\"\"\"................>",
-   "ccccccccccccccccccccccccccccccccccccccccc..............ccccccc...c\"\"\"\"\"\"\"................c",
+   "ccccccccccccccccccccccccccccccccccccccccc.......N......ccccccc...c\"\"\"\"\"\"\"................c",
    "ccccccccccccccccccccccccccccccccccccccc............c....ccccc....c\"\"\"\"\"\"..............cccc",
-   "cccccccccccccccccccccccccccccccccccccc.............c.......D......\"\"\"\"\"............ccccccc",
+   "cccccccccccccccccccccccccccccccccccccc.............c.......D....X.\"\"\"\"\"............ccccccc",
    "ccccccccccccccccccccccccccccccccccccc............c................\"\"\"............ccccccccc",
    "cccccccccccccccccccccccccccccccccccc..........cc....c.............c............ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc........c........cc........cc.............ccccccccccccc",
@@ -2362271,7 +2362271,7 @@
    "ccccccccccccccccccccccccccccccccc........\"\"..............................ccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....\"c\"\"\"\"\"..............................cccccccccccccccc",
    "cccccccccccccccccccccccccccccccc..c\"\"\"\"\"\"\"\"\"\".........ccccc.................cccccccccccccc",
-   "ccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\".......cccccccc....cccc..........cccccccccccc",
+   "ccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\".......cccccccc....cccc........N.cccccccccccc",
    "cccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccc....ccccc............ccccccccc",
    "ccccccccccccccccccccccc.c.......\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccccccc...cccccc..c............ccccc",
    "cccccccccccccccccccc.............\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccc...ccccccccc........e...ccccc",
@@ -2362279,7 +2362279,7 @@
    "ccccccccccccc.....................\"\"\"\"\"\"cccccccccc.....cccccc....ccccccccccc....cccccccccc",
    "cccccccccccc.......................\"\"\"\"\"cccccccc..\"\"\"...cccc.....cccccccccccc.cccccccccccc",
    "ccccccccccc.........................\"\"\"\".cccccc..\"\"\"\"\"..cccc.....ccccccccccccccccccccccccc",
-   "cccccccccc..............ccccccc..........ccccc...\"\"\"\"\"....c.....cccccccccccccccccccccccccc",
+   "cccccccccc..............ccccccc..........ccccc...\"\"\"\"\"...Nc.....cccccccccccccccccccccccccc",
    "cccccccccc...........cccccccccccc..cc...........\"\"\"\"\"\"\".........cccccccccccccccccccccccccc",
    "ccccccccc...........ccccccccccccccccccc........\"\"\"\"\"\"\".........ccccccccccccccccccccccccccc",
    "ccccccccc...........ccccccccccccccccccccc.....\"\"\"\"\"\"\"\"\".......cccccccccccccccccccccccccccc",
@@ -2362328,8 +2362328,8 @@
    "cccccccccc...cc\"\"\"\"\".c\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c\"\"cccc\"cc...ccc\"\"\"\".cc\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c\"\"\"\"\"\"\"cc...ccc\"\"\"...c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "c\"\"\"\"\"\"\"\"....ccc\"\"\"...c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "c\"\"\"\"\"\"\"\"....cccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c\"\"\"\"\"\"\"\"....ccc\"\"\"...c.N...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "c\"\"\"\"\"\"\"\"....cccc.....X.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "c\"\"\"\"\"\"\"\"\"....ccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc\"\"\"\"\"\"\".....cccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc\"\"\"\"\"\"\"\"....cccccc...........f....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2362340,7 +2362340,7 @@
    "cccc\"\"\"\"\".........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccX.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2362375,7 +2362375,81 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_alola_route_2_2534",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "al_item_alola_route_2_2534"
+    }
+   },
+   [
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ilima: My trial waits inside Verdant Cavern. The Pokemon in there are fierce - stock up on Potions first!"
+      ]
+     },
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "not:al_ilima_trial"
+     ]
+    },
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ilima: The barricade is open. Route 3 is just ahead - Kukui was asking after you."
+      ]
+     },
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "al_ilima_trial"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_alola_route_2_2535",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "al_item_alola_route_2_2535"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_alola_route_2_2537",
+    "event": {
+     "lines": [
+      "You found Heal Ball!"
+     ],
+     "gift_item": {
+      "HEAL_BALL": 1
+     },
+     "flag": "al_item_alola_route_2_2537"
+    }
+   }
+  ],
   "edge_to": {
    "89,22": [
     0,
@@ -2362437,7 +2362511,7 @@
      "ccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccc",
      "ccccccc..cccc.........ccccccccc..cc",
-     "ccccccc..cccc....c....ccccccccc..cc",
+     "ccccccc..cccc....c....cccccccccN.cc",
      "cc..ccc..ccc.............cccccc..cc",
      "cc...cc..................c..ccc..cc",
      "cc.......................c..ccc..cc",
@@ -2362453,7 +2362527,7 @@
      "cc..ccc..ccc..cccc.....ccc..cccc.cc",
      "cc..ccc..ccc..cccc.....ccc..cccc.cc",
      "cc..ccc..ccc..cccc.....ccc..cccc.cc",
-     "cc...........cc..................cc",
+     "cc.N.........cc..................cc",
      "ccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccc"
@@ -2362476,8 +2362550,42 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
-    "signs": []
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_berry_fields_2585",
+      "event": {
+       "lines": [
+        "You found Silver Powder!"
+       ],
+       "gift_item": {
+        "SILVER_POWDER": 1
+       },
+       "flag": "al_item_berry_fields_2585"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_berry_fields_2586",
+      "event": {
+       "lines": [
+        "You found Big Mushroom!"
+       ],
+       "gift_item": {
+        "BIG_MUSHROOM": 1
+       },
+       "flag": "al_item_berry_fields_2586"
+      }
+     }
+    ],
+    "signs": [],
+    "hidden": {
+     "29,12": "REPEL"
+    }
    },
    "berry_house": {
     "theme": "room",
@@ -2362732,6 +2362840,93 @@
    "5,77": "house_72",
    "0,70": "house_73",
    "59,35": "center"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      89,
+      22
+     ],
+     [
+      89,
+      23
+     ],
+     [
+      89,
+      24
+     ],
+     [
+      89,
+      25
+     ],
+     [
+      89,
+      26
+     ],
+     [
+      89,
+      27
+     ],
+     [
+      89,
+      28
+     ],
+     [
+      89,
+      29
+     ],
+     [
+      89,
+      30
+     ],
+     [
+      89,
+      31
+     ],
+     [
+      89,
+      32
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_ilima_trial"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "A barricade blocks the way to Route 3. Ilima's trial in Verdant Cavern comes first."
+    ]
+   }
+  ],
+  "trainer_spots": [
+   "Lass Isabella",
+   "Pokemon Breeder Jay",
+   "Beauty Krystal",
+   "Preschooler Dylan"
+  ],
+  "moves": {
+   "9,116": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "22,105": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "64,35": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "53,30": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
   }
  },
  "ALOLA_ROUTE_3": {
@@ -2362753,7 +2362948,7 @@
    "cccccccccc..\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc",
    "cccccccccc.\"\"\"\"\"...\"\"\"\"cccccccccccccccccccccccccccccccc",
    "cccccccccc.\"\"\"\"\"...c\"\"\"..cccccccccccccccccccccccccccccc",
-   "cccccccccc.\"\"\"\"c...c\"\"....ccccccccccccccccccccccccccccc",
+   "cccccccccc.\"\"\"\"c...c\"\"..N.ccccccccccccccccccccccccccccc",
    "cccccccccc..cccc....ccc...ccccccccccccccccccccccccccccc",
    "ccccccccccccc.........ccccccccccccccccccccccccccccccccc",
    "cccccccccc...............cccccccccccccccccccccccccccccc",
@@ -2362766,25 +2362961,25 @@
    "<......ccccccccccccccccccc......ccccccccccccccccccccccc",
    "<....ccccccccc...cccccccccc......cccccccccccccccccccccc",
    "<....cccccc........cccccccc......cccccccccccccccccccccc",
-   "<..ccc.................ccccccc....ccccccccccccccccccccc",
+   "<..ccc........X........ccccccc....ccccccccccccccccccccc",
    "<.cccc.....cccc..........ccccc....ccccccccccccccccccccc",
    "<.ccccc...cccccc..ccc.....ccccc....cccccccccccccccccccc",
    "<.cccc....cccccccccccc....ccccc....cccccccccccccccccccc",
    "<..........cccccccccccc...ccccc.....ccccccccccccccccccc",
-   "<...........ccccccc.ccccc.ccccc....cccccccccccccccccccc",
+   "<...........cccccccNccccc.ccccc....cccccccccccccccccccc",
    "<....................ccccc.ccc....ccccccccccccccccccccc",
    "<ccccc..cccc.........ccccc........ccccccccccccccccccccc",
    "ccccccccccccccccccc...ccc........cccccccccccccccccccccc",
    "ccccccccccccccccccccc.cc.........cccccccccccccccccccccc",
-   "cccccccccccccccccccccc............ccccccccccccccccccccc",
+   "cccccccccccccccccccccc......X.....ccccccccccccccccccccc",
    "cccccccccccccccccccccccc.c........cccccccccccc.......cc",
-   "cccccccccccccccccccccccccccc.......ccccccccccc.........",
+   "cccccccccccccccccccccccccccc.......ccccccccccc.N.......",
    "ccccccccccccccccccccccccccccc........ccccccccc.........",
    "ccccccccccccccccccccccccccccc........cccccccccc.......\"",
-   "cccccccccccccccccccccccccccccc........cccccccccc....\"\"\"",
-   "ccccccccccccccccccccccccccccc.........cccccccccc....\"\"\"",
+   "ccccccccccccccccccccccccccccccN.......cccccccccc....\"\"\"",
+   "ccccccccccccccccccccccccccccc........Xcccccccccc....\"\"\"",
    "cccccccccccccccccccccccccccc..........cccccccccc....\"\"\"",
-   "ccccccccccccccccccccccccccc.....ccc....ccccccccc....\"\"\"",
+   "ccccccccccccccccccccccccccc...N.ccc....ccccccccc....\"\"\"",
    "cccccccccccccccccccccccccc..e..cccc....cccccccccc....\"\"",
    "ccccccccccccccccccccccccc....cccccc.....ccccccccc....\"\"",
    "cccccccccccccccccccccccccc..ccccccc.....cccccccccc....\"",
@@ -2362794,7 +2362989,7 @@
    "cccccccccccccccccccccccccccccccccc.........cccccccc....",
    "cccccccccccccccccccccccccccccccccc.........ccccccc.....",
    "cccccccccccccccccccccccccccccccccc.........ccccccc.....",
-   "ccccccccccccccccccccccccccccccccccc.........ccccc.....>",
+   "ccccccccccccccccccccccccccccccccccc...X.....ccccc.....>",
    "ccccccccccccccccccccccccccccccccccc...................>",
    "ccccccccccccccccccccccccccccccccccc...................c",
    "ccccccccccccccccccccccccccccccccccc................cccc",
@@ -2362821,7 +2363016,151 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_alola_route_3_2541",
+    "event": {
+     "lines": [
+      "You found Heal Ball!"
+     ],
+     "gift_item": {
+      "HEAL_BALL": 1
+     },
+     "flag": "al_item_alola_route_3_2541"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_alola_route_3_2540",
+    "event": {
+     "lines": [
+      "You found Sharp Beak!"
+     ],
+     "gift_item": {
+      "SHARP_BEAK": 1
+     },
+     "flag": "al_item_alola_route_3_2540"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_alola_route_3_2539",
+    "event": {
+     "lines": [
+      "You found TM83!"
+     ],
+     "gift_item": {
+      "TM285": 1
+     },
+     "flag": "al_item_alola_route_3_2539"
+    }
+   },
+   [
+    {
+     "text": "Hau",
+     "action": "EVENT",
+     "_look": "sheet:al_hau.png",
+     "condition": [
+      "al_nebby_found",
+      "not:al_r3_hau"
+     ],
+     "event": {
+      "lines": [
+       "Hau: There you are! You found Nebby? Awesome! Now let's see how strong you've gotten!"
+      ],
+      "flag": "al_r3_hau",
+      "battle": {
+       "name": "Pokemon Trainer Hau",
+       "class": "PKMN_TRAINER",
+       "sprite": "hau.png",
+       "team": [
+        728,
+        714,
+        25
+       ],
+       "levels": [
+        13,
+        11,
+        12
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Hau: Whoa! You're getting really tough!"
+        ]
+       },
+       "team_choice": {
+        "722": [
+         728,
+         714,
+         25
+        ],
+        "725": [
+         722,
+         714,
+         25
+        ],
+        "728": [
+         725,
+         714,
+         25
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hau",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hau: Grandpa's grand trial is next! I can't wait to see you take it on!"
+      ]
+     },
+     "_look": "sheet:al_hau.png",
+     "condition": [
+      "al_r3_hau"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Professor Kukui",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kukui: Have you seen Lillie? She ran off after Nebby. Try the side path past the bridge - it leads into Melemele Meadow."
+      ]
+     },
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "not:al_nebby_found"
+     ]
+    },
+    {
+     "text": "Professor Kukui",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kukui: You found Nebby! Now it's time for the kahuna himself - head back to Iki Town for Hala's grand trial!"
+      ]
+     },
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "al_nebby_found"
+     ]
+    }
+   ]
+  ],
   "edge_to": {
    "0,26": [
     89,
@@ -2362891,6 +2363230,37 @@
     63,
     0
    ]
+  },
+  "trainer_spots": [
+   "Rising Star Tatiana",
+   "Rising Star Joshua",
+   "Rising Star Ian",
+   "Ace Trainer Makana"
+  ],
+  "moves": {
+   "37,46": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "14,30": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "28,40": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "38,58": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "16,32": "STARDUST"
   }
  },
  "KALAE_BAY": {
@@ -2362946,7 +2363316,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccN.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2363029,7 +2363399,23 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_kalae_bay_2547",
+    "event": {
+     "lines": [
+      "You found Dive Ball!"
+     ],
+     "gift_item": {
+      "DIVE_BALL": 1
+     },
+     "flag": "al_item_kalae_bay_2547"
+    }
+   }
+  ],
   "edge_to": {
    "0,62": [
     54,
@@ -2363039,6 +2363425,9 @@
     54,
     59
    ]
+  },
+  "hidden": {
+   "10,86": "PEARL"
   }
  },
  "HAUOLI_CEMETERY": {
@@ -2363057,20 +2363446,20 @@
    "cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccX.N...............ccccccccccc",
    "ccccccccccccc..................ccccccccccc",
    "ccccccccccccc..................ccccccccccc",
-   "ccccccccccccc..................ccccccccccc",
-   "ccccccccccccc..................ccccccccccc",
-   "cccccccccccccc...ccccccc...ccccc.ccccccccc",
-   "ccccccccccc....................c..cccccccc",
+   "ccccccccccccc................N.ccccccccccc",
+   "cccccccccccccc...ccccccc...cccccNccccccccc",
+   "ccccccccccc.......X............c..cccccccc",
    "ccccccccccc\"\"..................c..cccccccc",
    "cccccccccc\"\"\"\".................c..cccccccc",
    "cccccccccc\"\"\"\"ccccccc....ccccccc..cccccccc",
    "cccccccccc\"\"\"\"ccccccc....ccccccc..cccccccc",
+   "cccccccccc\"\"\"\"c.............X..c..cccccccc",
    "cccccccccc\"\"\"\"c................c..cccccccc",
    "cccccccccc\"\"\"\"c................c..cccccccc",
-   "cccccccccc\"\"\"\"c................c..cccccccc",
-   "cccccccccc\"\"\"\"c................c\"..ccccccc",
+   "cccccccccc\"\"\"\"cN...............c\"..ccccccc",
    "cccccccccc.\"\"\"cccccc.....cccccc\"\"\"\"ccccccc",
    "cc............c.............\"\"\"\"\"\"\"ccccccc",
    "cc....e....................\"\"\"\"\"\"\"\"ccccccc",
@@ -2363103,8 +2363492,95 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
-  "edge_to": {}
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_hauoli_cemetery_2568",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "al_item_hauoli_cemetery_2568"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_hauoli_cemetery_2569",
+    "event": {
+     "lines": [
+      "You found Big Mushroom!"
+     ],
+     "gift_item": {
+      "BIG_MUSHROOM": 1
+     },
+     "flag": "al_item_hauoli_cemetery_2569"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_hauoli_cemetery_2566",
+    "event": {
+     "lines": [
+      "You found TM100!"
+     ],
+     "gift_item": {
+      "TM288": 1
+     },
+     "flag": "al_item_hauoli_cemetery_2566"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_hauoli_cemetery_2567",
+    "event": {
+     "lines": [
+      "You found Paralyze Heal!"
+     ],
+     "gift_item": {
+      "PARALYZE_HEAL": 1
+     },
+     "flag": "al_item_hauoli_cemetery_2567"
+    }
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Office Worker Jeremy",
+   "Pokemon Breeder Ikue",
+   "Preschooler Malia"
+  ],
+  "moves": {
+   "13,14": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "18,19": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "28,24": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "10,28": "GREAT_BALL",
+   "23,25": "ETHER"
+  }
  },
  "MELEMELE_MEADOW": {
   "art": [
@@ -2363131,10 +2363607,10 @@
    "cccccccccccc....c\"\"\"\"\"\"\"\"\"\"c\".....ccccccccccc",
    "cccccccccccc...c\"\"\"\"\"\"\"\"\"\"\"\".....cccccccccccc",
    "ccccccccccccc...c\"\"\"\"\"\"\"\"........cccccccccccc",
-   "cccccccccccccc..\"\"\"\"\"\"..........ccccccccccccc",
-   "cccccccccccc\"\"\"\"\"\"\"\"\"\"cc........ccccccccccccc",
+   "cccccccccccccc.N\"\"\"\"\"\"..........ccccccccccccc",
+   "cccccccccccc\"N\"\"\"\"\"\"\"\"cc........ccccccccccccc",
    "ccccccccccf\"\"\"\"\"\"\"\"\"\"ccc.......cccccccccccccc",
-   "ccccccccccc\"\"\"\"\"\"\"\"\"\"ccc.cccccccccccccccccccc",
+   "ccccccccccc\"\"\"\"\"\"\"\"\"\"cccNcccccccccccccccccccc",
    "cccccccccc\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
    "cccccccccc\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccc",
    "cccccccccc\"\"\"\"\"\"\"cccccccccccccccccccccccccccc",
@@ -2363173,14 +2363649,62 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
-  "edge_to": {}
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_melemele_meadow_2573",
+    "event": {
+     "lines": [
+      "You found Net Ball!"
+     ],
+     "gift_item": {
+      "NET_BALL": 1
+     },
+     "flag": "al_item_melemele_meadow_2573"
+    }
+   },
+   {
+    "text": "Lillie",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lillie: Nebby flew into that gap in the rocks... It's a tunnel! Could you go after it, please?"
+     ]
+    },
+    "_look": "sheet:al_lillie.png",
+    "condition": [
+     "not:al_nebby_found"
+    ]
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_melemele_meadow_2574",
+    "event": {
+     "lines": [
+      "You found Great Ball!"
+     ],
+     "gift_item": {
+      "GREAT_BALL": 1
+     },
+     "flag": "al_item_melemele_meadow_2574"
+    }
+   }
+  ],
+  "edge_to": {},
+  "hidden": {
+   "26,19": "HONEY",
+   "15,26": "HONEY"
+  }
  },
  "SEAWARD_CAVE": {
   "art": [
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..Nccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc.....cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "cccccccccccccccccccccc.......ccccccccccccccccccccccccccc",
@@ -2363190,9 +2363714,9 @@
    "ccccccccc...ccc..cc......ccccccccccccccccccccccccccccccc",
    "ccccccc...........cc....cccccccccccccccccccccccccccccccc",
    "cccc...................ccccccccccccccccccccccccccccccccc",
-   "ccc...........cc.......ccccccccccccccccccccccccccccccccc",
+   "ccc..........Ncc...N...ccccccccccccccccccccccccccccccccc",
    "ccc..........cccc.......cccccccccccccccccccccccccccccccc",
-   "cccccccc......cc..........cccccccccccccccccccccccccccccc",
+   "cccccccc......cc.N........cccccccccccccccccccccccccccccc",
    "cccccccccc.................ccccccccccccccccccccccccccccc",
    "ccccccccccccc........cc.....cccccccccccccccccccccccccccc",
    "cccccccccccccc.....ccccc......cccccccccccccccccccccccccc",
@@ -2363213,14 +2363737,14 @@
    "cccccccccccccccccccccc........cccccccccccccccccc.....ccc",
    "ccccccccccccccccccccc..........ccccccc...ccccc......cccc",
    "cccccccccccccccc.........ccc....ccc..........cc.......cc",
-   "ccccccccccccccc........ccccc.................c......f.cc",
+   "ccccccccccccccc........ccccc...............N.c......f.cc",
    "ccccccccccccc.........ccccccc.......ccccccc.cc........cc",
    "cccccccccccccc......cccccccccc.....cccccccccc......ccccc",
    "ccccccccccccccccccccccccccccc.....ccccccccccc......ccccc",
    "ccccccccccccccccccccccccc........ccccccccccc.....ccccccc",
    "cccccccccccccccccccccccccc......ccccccccccc.....cccccccc",
    "cccccccccccccccccccccccccc......cccccccccc.....ccccccccc",
-   "ccccccccccccccccccccccccc.....ccccccccccc.....cccccccccc",
+   "cccccccccccccccccccccccccN....ccccccccccc.....cccccccccc",
    "cccccccccccccccccccccccccc....ccccccccc......ccccccccccc",
    "ccccccccccccccccccccccccccc......cccc......ccccccccccccc",
    "cccccccccccccccccccccccccccc..............cccccccccccccc",
@@ -2363254,8 +2363778,158 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
-  "edge_to": {}
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_seaward_cave_2580",
+    "event": {
+     "lines": [
+      "You found Escape Rope!"
+     ],
+     "gift_item": {
+      "ESCAPE_ROPE": 1
+     },
+     "flag": "al_item_seaward_cave_2580"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_seaward_cave_2581",
+    "event": {
+     "lines": [
+      "You found Heal Ball!"
+     ],
+     "gift_item": {
+      "HEAL_BALL": 1
+     },
+     "flag": "al_item_seaward_cave_2581"
+    }
+   },
+   {
+    "text": "Lillie",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Lillie: Thank you for finding Nebby! Let's head back to Route 3."
+     ]
+    },
+    "_look": "sheet:al_lillie.png",
+    "condition": [
+     "al_nebby_found"
+    ]
+   },
+   [
+    {
+     "text": "Ultra Recon Squad",
+     "action": "EVENT",
+     "condition": [
+      "not:al_nebby_found",
+      "world:alola_starter:side:SUN"
+     ],
+     "event": {
+      "lines": [
+       "Lillie: Nebby! There you are!",
+       "A strange pair stands by the water - the Ultra Recon Squad. They are searching for someone strong enough to protect what they call the Blinding One.",
+       "Dulse: Show us how strong your Poke Ball's partner is."
+      ],
+      "flag": "al_nebby_found",
+      "battle": {
+       "name": "Ultra Recon Squad Dulse",
+       "class": "PKMN_TRAINER",
+       "sprite": "acetrainer_m.png",
+       "team": [
+        676
+       ],
+       "levels": [
+        13
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Dulse: So this is how Alola's Trainers battle. Keep the little one safe."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Ultra Recon Squad",
+     "action": "EVENT",
+     "condition": [
+      "not:al_nebby_found",
+      "not:world:alola_starter:side:SUN"
+     ],
+     "event": {
+      "lines": [
+       "Lillie: Nebby! There you are!",
+       "A strange pair stands by the water - the Ultra Recon Squad. They are searching for someone strong enough to protect what they call the Blinding One.",
+       "Soliera: Show us how strong your Poke Ball's partner is."
+      ],
+      "flag": "al_nebby_found",
+      "battle": {
+       "name": "Ultra Recon Squad Soliera",
+       "class": "PKMN_TRAINER",
+       "sprite": "acetrainer_f.png",
+       "team": [
+        676
+       ],
+       "levels": [
+        13
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Soliera: So this is how Alola's Trainers battle. Keep the little one safe."
+        ]
+       }
+      }
+     }
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_seaward_cave_2579",
+    "event": {
+     "lines": [
+      "You found Never-Melt Ice!"
+     ],
+     "gift_item": {
+      "NEVER_MELT_ICE": 1
+     },
+     "flag": "al_item_seaward_cave_2579"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_seaward_cave_2553",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "al_item_seaward_cave_2553"
+    }
+   }
+  ],
+  "edge_to": {},
+  "hidden": {
+   "25,39": "STARDUST",
+   "31,54": "STAR_PIECE"
+  }
  },
  "VERDANT_CAVERN": {
   "art": [
@@ -2363298,14 +2363972,14 @@
    "cccccccc.....ccccccccc.......cccc",
    "cccccccc.....ccccccccc......ccccc",
    "ccccccc......ccccccccc......ccccc",
-   "ccccccc......ccccccccc......ccccc",
+   "ccccccc....N.ccccccccc......ccccc",
    "ccccccc......ccccccccc......ccccc",
    "ccccccc......ccccccccc......ccccc",
    "ccccccc......cccccccc.......ccccc",
    "ccccccc........ccccc........ccccc",
    "ccccccc....................cccccc",
    "cccccccc...................cccccc",
-   "ccccccccccc...............ccccccc",
+   "ccccccccccc..............Nccccccc",
    "ccccccccccc............cccccccccc",
    "cccccccccccc.........cccccccccccc",
    "cccccccccccc......ccccccccccccccc",
@@ -2363341,7 +2364015,38 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_verdant_cavern_2589",
+    "event": {
+     "lines": [
+      "You found TM31!"
+     ],
+     "gift_item": {
+      "TM058": 1
+     },
+     "flag": "al_item_verdant_cavern_2589"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_verdant_cavern_2588",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "al_item_verdant_cavern_2588"
+    }
+   }
+  ],
   "edge_to": {},
   "buildings": {
    "A": "house"
@@ -2363354,7 +2364059,7 @@
      "ccccccccccccccccccc",
      "ccccccccc...ccccccc",
      "cccc..........ccccc",
-     "cccc.............cc",
+     "cccc.N...........cc",
      "cccccccc.........cc",
      "cccc...cccc......cc",
      "cccc...c..c..c...cc",
@@ -2363405,12 +2364110,34 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
-    "signs": []
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_verdant_cavern_den_2593",
+      "event": {
+       "lines": [
+        "You found TM46!"
+       ],
+       "gift_item": {
+        "TM018": 1
+       },
+       "flag": "al_item_verdant_cavern_den_2593"
+      }
+     }
+    ],
+    "signs": [],
+    "hidden": {
+     "11,6": "ENERGY_ROOT"
+    }
    }
   },
   "inside": {
    "10,3": "den"
+  },
+  "hidden": {
+   "25,35": "REVIVE"
   }
  }
 }
