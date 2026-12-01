@@ -183,6 +183,7 @@ unova_b12a              unova    story,batch
 unova_b12b              unova    story,batch
 unova_b12c              unova    story,batch
 unova_b13               unova    story,batch
+unova_canon            unova    canon,report
 unova_start            unova    story,start
 
 # orre
