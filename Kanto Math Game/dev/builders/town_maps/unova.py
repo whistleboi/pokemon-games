@@ -13038,3 +13038,70 @@ for _o in _UP["people"]:
                          "It sails for Champions of Unova only. Come back after you've entered the Hall of Fame!"],
                 "lines": ["This is the ship for Unity Tower, where Trainers from around the world gather. All aboard!"],
                 "travel": "UNITY_TOWER", "land_floor": [0, 21, 26]}})
+
+# ======================================================================================================== 12-01: the last two
+# Challenger's Cave: Black and White's, reached today from the Zoroark's cave (Jordan 11-25, questions/UNOVA.md 18). Black 2
+# keeps the zones (352-354) but empty, so the floors are Pokemon White's own (GEO_W1, as the past is built): Backpacker Toru
+# by the way in, Ace Trainers Terry and Beverly on B1F, Veterans Julia and Shaun on B2F (White's teams, Lv 62-65, from
+# unova_trainers.py --white), White's balls and hidden items, its wild tables (unova_wild.py --white).
+_CC_KEYS = {352: "CHALLENGERS_CAVE", 353: "CHALLENGERS_CAVE_B1F", 354: "CHALLENGERS_CAVE_B2F", 348: "N_CASTLE"}
+
+
+def _challengers_cave():
+    def floor(z, people, trainers, hidden, title):
+        exits, edge_to = _zone_ways(z, _CC_KEYS)
+        m = route(z, people, {}, exits=exits, trainers=trainers, hidden=hidden, title=title)
+        m["edge_to"] = edge_to
+        for it in GEO[str(z)].get("items", []):
+            _reach_item(m, it["x"], it["y"])
+        return m
+    out = {"cc": floor(352, {}, {0: "Backpacker Toru"}, {}, "Challenger's Cave")}
+    out["cc"]["edge_to"]["12,18"] = [2, 3]   # (back out into the Zoroark's cave, under its west way in)
+    out["b1"] = floor(353, {3: _ball("Poke Ball in the north", "PP_UP", "cc_pp_up", name="a PP Up"),
+                            2: _ball("Poke Ball in the south", "NUGGET", "cc_nugget", name="a Nugget")},
+                      {0: "Ace Trainer Terry", 1: "Ace Trainer Beverly"}, {"5,15": "MAX_POTION", "10,25": "ETHER"},
+                      "Challenger's Cave B1F")
+    out["b2"] = floor(354, {3: _ball("Poke Ball by the middle", "OVAL_STONE", "cc_oval_stone", name="an Oval Stone"),
+                            6: _ball("Poke Ball in the west", "TM150", "cc_tm150", name="TM150 Stone Edge"),
+                            2: _ball("Poke Ball in the far west", "PROTEIN", "cc_protein", name="a Protein"),
+                            5: _ball("Poke Ball in the east", "BLACK_BELT", "cc_black_belt", name="a Black Belt"),
+                            4: _ball("Poke Ball in the south-east", "TIMER_BALL", "cc_timer_ball", name="a Timer Ball")},
+                      {0: "Veteran Julia", 1: "Veteran Shaun"},
+                      {"58,17": "FULL_RESTORE", "6,41": "RARE_CANDY", "26,41": "HEART_SCALE", "6,54": "STAR_PIECE",
+                       "51,55": "MAX_ETHER"}, "Challenger's Cave B2F")
+    return out
+
+
+_CC = _past(_challengers_cave)
+MAPS["CHALLENGERS_CAVE"], MAPS["CHALLENGERS_CAVE_B1F"], MAPS["CHALLENGERS_CAVE_B2F"] = _CC["cc"], _CC["b1"], _CC["b2"]
+N_CAVE["edge_to"]["2,2"] = [12, 17]   # (into Challenger's Cave, by its way out)
+
+# The Entralink (Black 2's zone 279): the island round the Entree, reached by the C-Gear. Here a lab aide in Nuvema links it
+# (as Juniper links the Memory Link); its own guide sends you back. Its people say Black 2's own lines (the zone's text);
+# Funfest Missions, Pass Powers and the Entree Forest's Game Sync dreams are online features, left out (ROADMAP_UNOVA).
+_ENTRALINK_HOME = {"text": "Guide by the way home", "action": "EVENT", "event": {
+    "lines": ["You can go back to your own world from here. Do you want to go back?", "Your C-Gear hums... You're back in Nuvema."],
+    "travel": "NUVEMA_TOWN", "land": ["lab", 4, 9]}}
+ENTRALINK = route(279, {
+    3: _say("Man by the Entree", "Welcome to the Entralink. Hmm? Judging by your expression, you don't seem to know where you are.",
+            "This place is called the Entralink... It's a mysterious place that links people. It is also a place where you can "
+            "hone your skills by helping out nearby adventurers.",
+            "...Hmm. It's a bit hard to explain with words. As an adventurer, you should test yourself to learn what it is..."),
+    0: _say("Guide of the Entree Forest", "The Entree Forest connects dreams and reality. People say dreams come true here.",
+            "The Entree Forest is a place where dreams come true. When a dreaming Pokemon wakes up in Game Sync, its dream will "
+            "come true in this forest.", "When your Pokemon wakes up from a dream, please come to this forest."),
+    1: _say("Guide in the west", "The Entralink is an island where adventurers are linked... Meet many adventurers and hone your skills.",
+            "Missions test adventurers. Complete these missions and you'll receive helpful things like Pass Orbs and Pass Powers."),
+    2: _say("Guide in the east", "Pass Powers are mysterious powers. You can register up to three of them in your C-Gear.",
+            "The Entree grows little by little, as if it responds to people's wishes."),
+    5: _say("Guide by the Entree", "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass "
+            "Powers, which help adventurers.", "It seems that the more adventurers you gather, the more power you bring to the "
+            "Entralink."),
+    4: _ENTRALINK_HOME},
+    {0: ["The Entree. It gathers wishes from people, and grows little by little."]}, exits={}, title="Entralink")
+ENTRALINK["landings"] = [[32, 42]]   # (an island reached only by the C-Gear: you arrive by the guide home)
+MAPS["ENTRALINK"] = ENTRALINK
+_add_person(NUVEMA["rooms"]["lab"], 2, 8, {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "event": {
+    "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
+              "Your C-Gear hums... The Entralink unfolds around you!"],
+    "travel": "ENTRALINK", "land_floor": [0, 32, 42]}})
