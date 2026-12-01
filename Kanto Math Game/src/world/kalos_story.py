@@ -426,7 +426,8 @@ def _pick(state, lines, title, rows, done):
 def _cab(state, ev, lines, show):
     """{"cab": [[label, area, x, y], ...], "fare": base}: a Lumi Cab (X): pick a stop, pay the fare - a stop on another
     street costs more, a gate more again, and half with 140 style (Bulbapedia) - and the cab sets you down there.
-    "free": Alexa's rides from Lumiose Press."""
+    "free": Alexa's rides from Lumiose Press. "flat": one fare to any stop - the Gogoat Shuttle ($200 along one boulevard,
+    batch 15), its stops the boulevard's own."""
     from src.states.overworld import AreaTransitionState
     game = state.game
     story = game.story_manager
@@ -436,6 +437,8 @@ def _cab(state, ev, lines, show):
     def fare(s):
         if ev.get("free"):
             return 0
+        if ev.get("flat"):
+            return int(ev["flat"])
         f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "gate" in str(s[0]).lower() else 2)   # (a Route gate stop, by its name: every stop's area is a boulevard; 12-01)
         return f // 2 if style(story) >= 140 else f
     rows = [("%s  $%d" % (s[0], fare(s)) if fare(s) else s[0], i) for i, s in enumerate(stops)][:12]
@@ -452,7 +455,8 @@ def _cab(state, ev, lines, show):
         add_style(story, 1)
         game.walk_town_pos = (s[1], (int(s[2]), int(s[3])), (0, 1))
         game.walk_town_room = None
-        game.change_state(AreaTransitionState(game, s[1], initial_message=["You were set down: %s." % s[0]]))
+        game.change_state(AreaTransitionState(game, s[1], initial_message=[
+            ("The Gogoat trotted along the boulevard to %s." if ev.get("flat") else "You were set down: %s.") % s[0]]))
     _pick(state, lines or ["Driver: Lumi Cab, at your service! Where to?"], "WHERE TO?", rows, go)
     return True
 

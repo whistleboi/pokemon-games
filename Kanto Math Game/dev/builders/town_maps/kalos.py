@@ -6648,6 +6648,205 @@ for (_z, _n), _t in SKY_TRAINERS.items():
     _add_person(_m, *_sky_spot(_rows, _p["x"], _p["y"], _seeds), _sky_trainer(_z, _n))
 
 
+# ===== batch 15: rides and map mechanics (12-01)
+# ROADMAP_KALOS batch 15 "Ride Pokemon and field rides" and "Map mechanics", as X plays them (Bulbapedia's route pages and
+# the walkthrough), on X's own walk grid: X's ride ground and grind rails are read off its tile grids
+# (kanto_handoff/kalos_map_tools/xrides.py -> kalos_rides.json). A ride is a story flag: set when you get on (a scene as
+# you come onto the route, or talking to the Pokemon), cleared where you get off; the ground only it crosses is barred
+# "until" that flag, so the Journal's marker and the playthrough read it as they read any bar.
+_RIDES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_rides.json"), encoding="utf-8"))
+
+
+def _b15r_rocks(m, z, model):
+    """X's rocks a ride smashes (its people of this model) as cracked rocks: walked into while riding, they break
+    (hms.RIDE_FLAGS: the ride does Rock Smash's job; "smash_words" says who did it, and no Pokemon hides inside)."""
+    _b15_set(m, [(p["x"], p["y"]) for p in GEO[str(z)]["people"] if p["model"] == model and m["art"][p["y"]][p["x"]] == "."], "0")
+    m["smash_wild"] = True
+
+
+def _b15r_mount(flag, lines):
+    return {"trigger": "enter", "every": True, "condition": ["not:" + flag], "cast": [], "call": list(lines), "mark": flag}
+
+
+def _b15r_dismount(m, flag, lines):
+    """Off the ride as you go into the next place (its gate, its cave): the ride stays behind on its route."""
+    m["scenes"] = list(m.get("scenes") or []) + [{"trigger": "enter", "every": True, "condition": [flag], "cast": [],
+                                                  "call": list(lines), "then": "event:xy_ride_off"}]
+
+
+def _b15r_person(m, text, fn):
+    m["people"] = [fn(o) if isinstance(o, dict) and o.get("text") == text else o for o in m["people"]]
+
+
+# ---------------------------------------------------------------------------------------- 1. Route 9's Rhyhorn
+# X: "much of the terrain is very rough and can only be traversed on Rhyhorn-back. Big boulders block various parts of the
+# route, but they can be easily smashed apart by Rhyhorn" - you climb on at the route's start and ride to Glittering Cave.
+# Here: X's rough ground (kind 0x25, and its rocky rims 0x20 / 0x31) is barred till you ride; the Rhyhorn kneels for you
+# as you come onto the route (from the gate or the cave), and you get off going into the gate or the cave. X's ten rocks
+# (model 8205) are cracked rocks Rhyhorn smashes. Not X-exact: X mounts by talking to Rhyhorn and lets you get off on
+# plain ground anywhere; there's no rider sheet, so you're drawn on foot.
+_R9 = ROUTE_9
+_R9["barred"] = list(_R9.get("barred") or []) + [{
+    "tiles": [[x, y] for x, y in _RIDES["route9_rough"] if _R9["art"][y][x] == "."], "look": "unseen",
+    "until": {"flag_condition": "xy_ride_rhyhorn"},
+    "lines": ["The ground here is far too rough to cross on foot. Only a Rhyhorn could carry you over it."]}]
+_R9["slopes"] = ["%d,%d" % (x, y) for x, y in _RIDES["route9_rims"] if _R9["art"][y][x] == "."]   # (X's rims: the slopes
+#  down off the gate's strip and up to the cave mouth - the live walk's level edges let you ride over them)
+_b15r_rocks(_R9, 267, 8205)
+_R9["smash_words"] = ["Rhyhorn charged the rock and smashed it to pieces!"]
+_R9["scenes"] = list(_R9.get("scenes") or []) + [_b15r_mount("xy_ride_rhyhorn", [
+    "Rhyhorn: Groooh! (A Rhyhorn kneels down for you.)", "{player_name} climbed onto Rhyhorn's back!"])]
+_b15r_person(_R9, "Rhyhorn", lambda o: dict(o, condition=["not:xy_ride_rhyhorn"], event={
+    "lines": ["Rhyhorn: Groo... (It kneels down.)", "{player_name} climbed onto Rhyhorn's back!"],
+    "flag_values": {"xy_ride_rhyhorn": True}}))
+for _m in (GATE_AMBRETTE, GLITTERING):
+    _b15r_dismount(_m, "xy_ride_rhyhorn", ["{player_name} hopped down from Rhyhorn's back."])
+
+# ---------------------------------------------------------------------------------------- 4. Route 17's Mamoswine
+# X: "Due to constant snowstorms and heavy snowfall, humans have no hope of traversing this road on foot"; once Frost Cavern
+# is calm, Mamoswine "is happy to help you navigate through the deep snow. Like the Rhyhorn on Route 9, this Pokemon can
+# easily clear out any wayward boulders". Here: X's deep snow (its rough patch, kind 0x25 / 0x05) is barred till you
+# ride; Mamoswine kneels as you come on (Dendemille's east gate opens only after Frost Cavern), you get off at either
+# gate, and X's ten snow-covered rocks (model 8245) are cracked rocks it smashes.
+_R17 = ROUTE_17
+_R17["barred"] = list(_R17.get("barred") or []) + [{
+    "tiles": [[x, y] for x, y in _R17["wild_patches"]["rough"] if _R17["art"][y][x] == "."], "look": "unseen",
+    "until": {"flag_condition": "xy_ride_mamoswine"},
+    "lines": ["The snow is far too deep to wade through on foot. Only a Mamoswine could plow through it."]}]
+_b15r_rocks(_R17, 278, 8245)
+_R17["smash_words"] = ["Mamoswine plowed into the snow-covered rock and smashed it!"]
+_R17["scenes"] = list(_R17.get("scenes") or []) + [_b15r_mount("xy_ride_mamoswine", [
+    "Mamoswine: Swiii! (Mamoswine lowers its head for you.)", "{player_name} climbed onto Mamoswine's back!"])]
+_b15r_person(_R17, "Mamoswine", lambda o: dict(o, condition=["not:xy_ride_mamoswine"]))
+for _m in (DENDEMILLE_GATE_EAST, ANISTAR_GATE_WEST):
+    _b15r_dismount(_m, "xy_ride_mamoswine", ["{player_name} hopped down from Mamoswine's back."])
+
+# ---------------------------------------------------------------------------------------- 2. Route 12's Skiddo
+# X: "There are several Skiddo roaming the pen outside. Approach one and hop on its back to ride around. Skiddo can leap up
+# small ledges, which lets you reach the Shiny Stone to the northeast and Whipped Dream to the south" - and the ranch hand:
+# you can't pick things up while riding. Here: talk to an awake Skiddo to ride it (talk to one again to get off); while you
+# ride, the route's ledges are level ground both ways (the map's "ride_ledges"); a Poke Ball while riding: you get off
+# first. Coming back onto the route you're on foot (the Skiddo stay at the ranch).
+_R12 = ROUTE_12
+_R12["ride_ledges"] = [{"flag": "xy_ride_skiddo",
+                        "tiles": [[x, y] for y, r in enumerate(_R12["art"]) for x, c in enumerate(r) if c in "()_"]}]
+
+
+def _b15r_skiddo(o):
+    if "Baa" not in str(o["event"].get("lines")) and "Meeeh" not in str(o["event"].get("lines")):
+        return o   # (the sleeping ones stay asleep)
+    return [dict(o, condition=["not:xy_ride_skiddo"], event={
+                "lines": ["Skiddo: Baaah! (It lets you climb onto its back.)",
+                          "{player_name} is riding Skiddo! It can leap up the little ledges."],
+                "flag_values": {"xy_ride_skiddo": True}}),
+            dict(o, condition=["xy_ride_skiddo"], event={"lines": ["{player_name} hopped down off Skiddo."],
+                                                       "unset_flags": ["xy_ride_skiddo"]})]
+
+
+_b15r_person(_R12, "Skiddo", _b15r_skiddo)
+_R12["people"] = [[dict(o, condition=["xy_ride_skiddo"], event={
+                       "lines": ["You can't pick things up while riding Skiddo.", "{player_name} hopped down off Skiddo first."],
+                       "unset_flags": ["xy_ride_skiddo"]}), o]
+                  if isinstance(o, dict) and str(o.get("text", "")).startswith("Poke Ball") and (o.get("event") or {}).get("gift_item")
+                  else o for o in _R12["people"]]
+_R12["scenes"] = list(_R12.get("scenes") or []) + [{"trigger": "enter", "every": True, "condition": ["xy_ride_skiddo"],
+                                                    "cast": [], "call": ["(Your Skiddo trotted back to the ranch.)"],
+                                                    "then": "event:xy_ride_off"}]
+
+# ---------------------------------------------------------------------------------------- 3. The Gogoat Shuttle
+# X: "Gogoat Shuttle is a service where the player can travel between many stops around Lumiose City for a flat fee of $200
+# ... around North Boulevard or South Boulevard ... cannot cross between boulevards" (Bulbapedia, Lumiose City). X runs it
+# in Lumiose, not Coumarine (Coumarine's way between the bay and Hillcrest is the monorail, built in batch 6), so it is
+# built where X has it: a Gogoat waits at each stop (X's stops, east to west, where a door names them; the two avenue
+# stops have no door and are left out), and takes you to any other stop on its boulevard for $200 (X goes stop by stop,
+# east or west; here you pick the stop). After the blackout, as the cabs.
+_SHUTTLE = {"south": [("South Blvd. East Stop", LUMIOSE_SOUTH, 63, 83), ("Route 4 Gate Stop", LUMIOSE_SOUTH, 63, 70),
+                      ("Video Studio Stop", LUMIOSE_SOUTH, 63, 107), ("Cafe Soleil Stop", LUMIOSE_SOUTH_W, 64, 125),
+                      ("South Blvd. West Stop", LUMIOSE_SOUTH_W, 64, 71)],
+            "north": [("North Blvd. East Stop", LUMIOSE_NORTH_E, 66, 76), ("Route 16 Gate Stop", LUMIOSE_NORTH_E, 66, 74),
+                      ("Richissime Stop", LUMIOSE_NORTH_E, 66, 135), ("Route 14 Gate Stop", LUMIOSE_NORTH, 65, 73),
+                      ("North Blvd. West Stop", LUMIOSE_NORTH, 65, 72)]}
+for _blvd, _stops in _SHUTTLE.items():
+    _at = [[label, LUMI[z]] + _door_spot(m, z, rz) for label, m, z, rz in _stops]
+    for _k, (_label, _m, _z, _rz) in enumerate(_stops):
+        _x, _y = _door_spot(_m, _z, _rz)
+        _x, _y = _near_open(_m, _x - 2, _y + 1)
+        _add_person(_m, _x, _y, {"text": "Gogoat Shuttle", "action": "EVENT", "_look": "mon:673", "condition": [POWER],
+                                 "event": {"world": "kalos_story", "flat": 200, "cab": [s for j, s in enumerate(_at) if j != _k],
+                                           "lines": ["Gogoat Shuttle: %s. Ride a Gogoat to any stop on this boulevard - $200!" % _label]}})
+
+
+# ---------------------------------------------------------------------------------------- 5. Route 5's grind rails
+# X: "a skate park with grind rails leading out either side to areas exited using a ledge ... A long grind rail on the top
+# of the hill allows the player to get a shortcut back down" - with Roller Skates on, skating onto a rail's end grinds you
+# along it. X's five rails (tag 0x8c rail tiles, 0x8b ends: xrides.py) are rides here: step on a rail's end with Roller
+# Skates and you're carried along it, over the gap, and off past its far end (both ways where X has an end at each side;
+# the hill's long rail and the northwest one only from their end, as their far tips drop onto open ground).
+def _b15r_steps(pts):
+    """A path a tile at a time (X's rails bend diagonally: each diagonal step goes round its corner)."""
+    out = [tuple(pts[0])]
+    for p in pts[1:]:
+        p = tuple(p)
+        if abs(p[0] - out[-1][0]) + abs(p[1] - out[-1][1]) == 2:
+            out.append((p[0], out[-1][1]))
+        out.append(p)
+    return out
+
+
+def _b15r_beyond(t, frm):
+    """The tile past t, coming to it from frm."""
+    return (2 * t[0] - frm[0], 2 * t[1] - frm[1])
+
+
+_SKATES = "world:kalos_story:item:ROLLER_SKATES"
+_R5 = ROUTE_5
+for _rail in _RIDES["route5_rails"]:
+    _path, _ends = [tuple(t) for t in _rail["path"]], [tuple(t) for t in _rail["ends"]]
+    _a = next(e for e in _ends if abs(e[0] - _path[0][0]) + abs(e[1] - _path[0][1]) == 1)
+    _b = next((e for e in _ends if e != _a), None)
+    _rides = [(_a, _path + ([_b] if _b else []), _b15r_beyond(_b, _path[-1]) if _b else _b15r_beyond(_path[-1], _path[-2]))]
+    if _b:
+        _rides.append((_b, _path[::-1] + [_a], _b15r_beyond(_a, _path[0])))
+    for _on, _via, _off in _rides:
+        assert _R5["art"][_off[1]][_off[0]] in '."', ("Route 5 rail lands on", _off)
+        _R5["scenes"].append({"trigger": {"zone": [_on[0], _on[1], _on[0], _on[1]]}, "every": True, "condition": [_SKATES],
+                              "cast": [{"you": [list(t) for t in _b15r_steps([_on] + _via + [_off])[1:]]}]})
+
+# ---------------------------------------------------------------------------------------- 6. The Lost Hotel's flip
+# X (walkthrough part 9): "Head to the northwest corner, and a Punk Guy stops you. Impress him with your Roller Skate
+# tricks; if you've learned the Backflip and the 360, he will let you continue north to meet 'the boss'", the Twirling
+# Whirlwind, who teaches the cosmic flip. Here the Punk Guy (X's 1, at 4,11) holds the only way north (5-6,11) till you
+# know both tricks (Lumiose's skaters teach them: xy_trick_backflip, xy_trick_360).
+_LH = LOST_HOTEL
+_LH["barred"] = list(_LH.get("barred") or []) + [{
+    "tiles": [[5, 11], [6, 11]], "look": "unseen", "until": {"condition": ["xy_trick_backflip", "xy_trick_360"]},
+    "lines": ["Punk Guy: Whoa, hold up! Nobody sees the boss without some style. Show me a backflip and a 360 first!"]}]
+_b15r_person(_LH, "Punk Guy", lambda o: [
+    _say("Punk Guy", "Punk Guy: Nobody gets past me to the boss unless they can skate. Backflip, 360 - got 'em? Didn't think so.",
+         condition=[{"any": ["not:xy_trick_backflip", "not:xy_trick_360"]}]),
+    dict(o, condition=["xy_trick_backflip", "xy_trick_360"])])
+
+# ---------------------------------------------------------------------------------------- 7. The Poke Ball Factory's belts
+# X: "two conveyor belts run through the building, allowing the player to move around. The direction of the conveyor
+# belts can be temporarily reversed from a computer at the southwest corner" (Bulbapedia); X's belt triggers (script 6)
+# run up the hall's lane at 15,20-16, west along row 16, and over the stairwell on row 3 (9,3 to 17,3). Here two belts
+# (the map's "belts", src/states/overworld/dungeon.py): the first carries you from the entry hall north and west to 10,16,
+# the second east over the stairwell from the northwest walkway to 14,3 (X's belt model spans the gap at 13,3: opened).
+# The computer at 4,22 turns both round; coming back onto the floor they run their own way again ("temporarily").
+# Not X-exact: X's belts run longer (its triggers also stand at 9,15 / 9,11 / 27,18 - belts our one floor can't hold
+# without cutting the switch's room and the stairs off), and X's two floors are one here.
+_FF = POKEBALL_FACTORY["rooms"]["floor"]
+_b15_set(_FF, [(13, 3)], ".")
+_FF["belts"] = [{"flag": "xy_factory_belts", "path": [[15, y] for y in range(20, 15, -1)] + [[x, 16] for x in range(14, 9, -1)]},
+                {"flag": "xy_factory_belts", "path": [[x, 3] for x in range(9, 15)]}]
+_FF["sign_events"] = {"4,22": {"text": "Conveyor switch", "action": "EVENT", "event": {
+    "world": "kalos_story", "toggle": "xy_factory_belts",
+    "lines": ["{player_name} pressed the conveyor switch.", "Ka-chunk! The conveyor belts are running the other way!"]}}}
+_FF["scenes"] = list(_FF.get("scenes") or []) + [{"trigger": "enter", "every": True, "condition": ["xy_factory_belts"], "cast": [],
+                                                  "call": ["(The conveyor belts are back to running their usual way.)"],
+                                                  "then": "event:xy_factory_belts_reset"}]
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),

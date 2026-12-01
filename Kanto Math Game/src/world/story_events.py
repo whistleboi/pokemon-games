@@ -83,6 +83,8 @@ EVENTS = {
     "xy_snowbelle_switch_1": {"world": "kalos_story", "toggle": "xy_snowbelle_turn_1"},   # (Snowbelle Gym's platform switches, batch 15)
     "xy_snowbelle_switch_2": {"world": "kalos_story", "toggle": "xy_snowbelle_turn_2"},   # (Snowbelle Gym's platform switches, batch 15)
     "xy_snowbelle_switch_3": {"world": "kalos_story", "toggle": "xy_snowbelle_turn_3"},   # (Snowbelle Gym's platform switches, batch 15)
+    "xy_ride_off": {"unset_flags": ["xy_ride_rhyhorn", "xy_ride_mamoswine", "xy_ride_skiddo"]},   # (off your ride: batch 15 rides)
+    "xy_factory_belts_reset": {"unset_flags": ["xy_factory_belts"]},   # (the factory's belts back to their own way: batch 15)
     "xy_r5_tierno_battle": {"flag": "xy_r5_tierno_battled", "battle": {   # (X's trainer 573: Corphish, Lv. 12)
         "name": "Pokemon Trainer Tierno", "class": "PKMN_TRAINER", "sprite": "tierno.png", "team": [341], "levels": [12],
         "movesets": {"341": ["VICE-GRIP", "SWORDS-DANCE"]}, "rewards": {"balls": 2},
