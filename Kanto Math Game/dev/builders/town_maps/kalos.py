@@ -6029,6 +6029,11 @@ _add_room(KILOUDE, 241, (36, 32), "maison", MAISON_LOBBY)
 KILOUDE["rooms"]["maison_hall"] = MAISON_HALL
 
 
+# (11-30, the playthrough: Ambrette's Aquarium's back door comes out on Route 8's Cyllage half, by its own steps (45, 118), as
+#  in X - without a pairing you landed by the town's east steps, in the half to Connecting Cave)
+_AQ = AMBRETTE["rooms"]["aquarium"]
+_AQ["edge_to"] = {"%d,%d" % (x, y): [45, 118] for y, row in enumerate(_AQ["art"]) for x, c in enumerate(row) if _AQ["exits"].get(c) == "KALOS_ROUTE_8"}
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
