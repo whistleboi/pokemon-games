@@ -425,12 +425,12 @@
       "A golden envelope arrives — Alola Tourism Board letterhead.",
       "'Congratulations, Champion! Two first-class cruise tickets — compliments of Alola.'",
       "'Professor Kukui is building Alola's first-ever Pokémon League. We'd be honored if you competed.'",
-      "Mom: 'Two tickets! One for you and one for me. I already have a bungalow near Iki Town.'",
+      "Mom: 'Two tickets! One for you and one for me. I already have a house in Hau'oli Outskirts, near Kukui's lab.'",
       "Mom: 'The Kalos winnings went further than expected in tropical real estate!'"
     ],
     "alola_mom_home_1": [
       "Mom: {player_name}! The weather here is absolutely perfect every single day.",
-      "I used your Kalos Champion earnings to buy this little bungalow near Iki Town.",
+      "I used your Kalos Champion earnings to buy this little house in Hau'oli Outskirts, near Kukui's lab.",
       "Professor Kukui's wife Burnet stops by sometimes — she studies wormholes! Isn't that something?",
       "Go do your Island Challenge, dear. I'll be right here, enjoying paradise."
     ],
@@ -542,7 +542,7 @@
     "alola_newgame_intro": [
       "Warm wind and ocean spray greet you at your new home on Melemele Island.",
       "Mom: Welcome to Alola, {player_name}! Isn't it beautiful?",
-      "Mom: Professor Kukui says there's a festival in Iki Town today. Let's go!"
+      "Mom: Professor Kukui's lab is just down the road - he wants to meet you. The festival in Iki Town is tomorrow!"
     ],
     "alola_kukui_starter": [
       "Professor Kukui: Woo! That's a great pick, cousin!",
@@ -1329,8 +1329,7 @@
           "color": "RED"
         }
       ],
-      "next_area": "ALOLA_ROUTE_15",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{friend_name}", "class": "RIVAL", "sprite": "{friend_character}", "is_boss_battle": true, "team": [42, 571, 772], "levels": [42, 42, 43], "rewards": {"balls": 6}, "victory_flag": "defeated_gladion_aether_house", "dialogue": {"intro": ["{friend_name}: ...You. Battle me. I need to see how strong I really am."], "player_won": ["{friend_name}: Hmph. Not bad."], "player_lost": ["{friend_name}: Is that all?"]}}, "flag_check": "defeated_gladion_aether_house", "condition": "has_rockium_z_badge"}]
+      "next_area": "ALOLA_ROUTE_15"
     },
     "HOKULANI_OBSERVATORY": {
       "area_type": "town",
@@ -1501,7 +1500,7 @@
           "target_area": "PONI_WILDS",
           "condition": [
             "can_exit",
-            "has_darkinium_z_badge"
+            "al_darkinium"
           ],
           "color": "RED"
         }
@@ -1827,7 +1826,7 @@
           "target_area": "ULAULA_BEACH",
           "condition": [
             "can_exit",
-            "has_rockium_z_badge"
+            "al_rockium"
           ],
           "color": "RED"
         }
@@ -2151,7 +2150,7 @@
         {
           "text": "Heahea Beach",
           "target_area": "HEAHEA_BEACH",
-          "condition": "has_rockium_z_badge"
+          "condition": "al_rockium"
         }
       ],
       "explore_options": [
@@ -2377,15 +2376,14 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_1",
-        "sos_pool": "ALOLA_ROUTE_3_SOS_PERCENTAGES",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [728, 714, 25], "levels": [13, 11, 12], "team_choice": {"725": [728, 714, 25], "728": [722, 714, 25], "722": [725, 714, 25]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hau_route3", "dialogue": {"intro": ["{rival_name}: Hey, {player_name}! Let's see whose Pokemon have grown more!"], "player_won": ["{rival_name}: Aw, you're so strong! I'm going to keep at it!"], "player_lost": ["{rival_name}: Yes! I did it! Let's both keep going!"]}}, "flag_check": "defeated_hau_route3", "condition": "has_normalium_z_badge"}]
+        "sos_pool": "ALOLA_ROUTE_3_SOS_PERCENTAGES"
     },
     "IKI_TOWN": {
       "area_type": "town",
       "route_name": "Iki Town",
       "region": "ALOLA",
       "backgrounds": { "main": "iki_town.png", "mom_home": "alola_mom_home.png", "kahuna": "iki_trial_grounds.png" },
-      "has_gym": true,
+      "has_gym": false,
       "travel_options": [{"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}, {"text": "Route 3", "target_area": "ALOLA_ROUTE_3"}, 
         {"text": "Route 1 (to Hau'oli)", "target_area": "ALOLA_ROUTE_1"},
         {"text": "Ruins of Conflict", "target_area": "RUINS_OF_CONFLICT", "condition": "beat_alola_champion"}
@@ -2397,17 +2395,14 @@
         {"text": "Meet Professor Kukui", "action": "NPC", "target": "alola_kukui_intro", "flag_condition": "not met_kukui"},
         {"text": "Meet {rival_name}", "action": "NPC", "target": "alola_hau_intro", "flag_condition": "not met_hau"}
       ],
-      "next_area": "ALOLA_ROUTE_1",
-      
-        "gym": {"trainers": [], "leader": {"name": "Hala (Kahuna — Melemele Grand Trial)", "class": "GYM_LEADER", "sprite": "sm_hala.png", "team": [66, 296, 739], "levels": [15, 15, 16], "dialogue": {"intro": ["Hala: Ho ho! You've cleared Ilima's trial. Now for the grand trial of Melemele Island!", "I'm Hala, its Kahuna. Show me what you and your Pokemon have built together!"], "player_won": ["Hala: Splendid! You've earned the Fightinium Z. The ferry to Akala Island is yours to take!"], "player_lost": ["Hala: Not yet! Train a little more and come back to the trial grounds."]}, "rewards": {"balls": 6, "FIGHTINIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "FIGHTINIUM_Z", "movesets": {"66": ["LOW-KICK", "LEER", "FOCUS-ENERGY"], "296": ["ARM-THRUST", "FAKE-OUT", "SAND-ATTACK"], "739": ["BUBBLE", "ROCK-SMASH", "LEER"]}}, "requirements": {"badges": 1, "fail_text": ["Hala: The grand trial comes after your first trial.", "Clear Verdant Cavern and beat Captain Ilima in Hau'oli City first!"]}}
+      "next_area": "ALOLA_ROUTE_1"
     },
     "HAUOLI_CITY": {
       "area_type": "town",
       "route_name": "Hau'oli City",
       "region": "ALOLA",
       "backgrounds": { "main": "hauoli_city.png", "pokecenter": "hauoli_center.png", "marina": "hauoli_marina.png" },
-      "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Ilima (Trial Captain)", "class": "GYM_LEADER", "sprite": "sm_ilima.png", "team": [734, 235], "levels": [9, 10], "dialogue": {"intro": ["Ilima: You've completed Verdant Cavern. Now face me — the trial captain — in a proper battle!"], "player_won": ["Ilima: Wonderful! You've earned the Normalium Z! Use Z-Moves wisely."], "player_lost": ["Ilima: Not quite. Train more and return — I'll be here."]}, "rewards": {"balls": 5, "NORMALIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "NORMALIUM_Z", "movesets": {"734": ["TACKLE", "PURSUIT", "LEER"], "235": ["EMBER", "TACKLE"]}}, "requirements": {"badges": 0, "fail_text": "Complete your first trial at Verdant Cavern!", "flag": "VERDANT_CAVERN_boss_defeated"}},
+      "has_gym": false,
       "travel_options": [{"text": "Hau'oli Outskirts", "target_area": "HAUOLI_OUTSKIRTS"}, 
         {"text": "Route 1 (to Iki Town)", "target_area": "ALOLA_ROUTE_1"},
         {"text": "Route 2 (to Hau'oli Outskirts)", "target_area": "ALOLA_ROUTE_2"},
@@ -2431,15 +2426,14 @@
       "route_name": "Heahea City",
       "region": "ALOLA",
       "backgrounds": { "main": "heahea_city.png", "pokecenter": "heahea_center.png", "aether": "aether_paradise_entry.png" },
-      "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Olivia (Kahuna — Akala Grand Trial)", "class": "GYM_LEADER", "sprite": "sm_olivia.png", "team": [299, 525, 745], "levels": [27, 27, 28], "dialogue": {"intro": ["Olivia: You've done well on your trials. Now face the Grand Trial of Akala Island!", "I am Olivia, its Kahuna. Let us see if your bond with your Pokémon is as strong as stone."], "player_won": ["Olivia: Beautiful. You've earned Rockium Z! Take the ferry to Ula'ula Island!"], "player_lost": ["Olivia: Not quite rock-solid yet. Keep training!"]}, "rewards": {"balls": 8, "ROCKIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "ROCKIUM_Z", "movesets": {"299": ["ROCK-SLIDE", "SPARK", "THUNDER-WAVE"], "525": ["ROCK-BLAST", "MUD-SLAP", "HEADBUTT"], "745": ["BITE", "ROCK-THROW"]}}, "requirements": {"badges": 2, "fail_text": ["Olivia is waiting at the ruins.", "Finish Lana's Water Trial, Mallow's Grass Trial", "and Kiawe's Fire Trial on Akala Island first!"], "flags": ["BROOKLET_HILL_boss_defeated", "LUSH_JUNGLE_boss_defeated", "WELA_VOLCANO_boss_defeated"]}},
+      "has_gym": false,
       "travel_options": [
         { "text": "Route 4 (to Paniola Town)", "target_area": "ALOLA_ROUTE_4" },
         { "text": "Route 5 (to Lush Jungle)", "target_area": "ALOLA_ROUTE_5" },
         { "text": "Aether Paradise", "target_area": "AETHER_PARADISE" },
         { "text": "Hau'oli City", "target_area": "HAUOLI_CITY" },
         { "text": "Diglett's Tunnel (to Konikoni City)", "target_area": "DIGLETTS_TUNNEL" },
-        { "text": "Malie City (ferry)", "target_area": "MALIE_CITY", "condition": "has_rockium_z_badge" },
+        { "text": "Malie City (ferry)", "target_area": "MALIE_CITY", "condition": "al_rockium" },
         {"text": "Route 6", "target_area": "ALOLA_ROUTE_6"},
         {"text": "Hano Grand Resort", "target_area": "HANO_GRAND_RESORT"},
         {"text": "Heahea Beach", "target_area": "HEAHEA_BEACH"}
@@ -2480,8 +2474,8 @@
         { "text": "Route 11 (south)", "target_area": "ALOLA_ROUTE_11" },
         { "text": "Mount Hokulani", "target_area": "MOUNT_HOKULANI" },
         { "text": "Heahea City (ferry)", "target_area": "HEAHEA_CITY" },
-        { "text": "Seafolk Village", "target_area": "SEAFOLK_VILLAGE", "condition": "has_darkinium_z_badge" },
-        { "text": "Mount Lanakila (Victory Road Alola)", "target_area": "MOUNT_LANAKILA", "condition": "has_groundium_z_badge" },
+        { "text": "Seafolk Village", "target_area": "SEAFOLK_VILLAGE", "condition": "al_darkinium" },
+        { "text": "Mount Lanakila (Victory Road Alola)", "target_area": "MOUNT_LANAKILA", "condition": "al_groundium" },
         { "text": "Route 17", "target_area": "ALOLA_ROUTE_17" },
         {"text": "Malie Garden", "target_area": "MALIE_GARDEN"}
       ],
@@ -2493,7 +2487,7 @@
           "text": "Confront Team Skull",
           "action": "NPC",
           "target": "alola_guzma_intro",
-          "condition": "has_rockium_z_badge",
+          "condition": "al_rockium",
           "flag_condition": "not malie_skull_cleared",
           "victory_flag": "malie_skull_cleared",
           "color": "GOLD"
@@ -2524,8 +2518,7 @@
       "route_name": "Seafolk Village",
       "region": "ALOLA",
       "backgrounds": { "main": "seafolk_village.png", "pokecenter": "seafolk_center.png" },
-      "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Hapu (Kahuna — Poni Grand Trial)", "class": "GYM_LEADER", "sprite": "sm_hapu.png", "team": [2009, 423, 330, 750], "levels": [53, 53, 53, 54], "dialogue": {"intro": ["Hapu: You've come far. You remind me of someone who walked this path before.", "The Grand Trial of Poni Island — show me what you're made of!"], "player_won": ["Hapu: You are worthy. Groundium Z is yours. The path to the Altar awaits."], "player_lost": ["Hapu: The earth says you're not ready. Train more."]}, "rewards": {"balls": 10, "GROUNDIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "GROUNDIUM_Z", "movesets": {"2009": ["IRON-HEAD", "EARTHQUAKE", "SUCKER-PUNCH", "SANDSTORM"], "423": ["MUDDY-WATER", "MUD-BOMB", "RECOVER"], "330": ["EARTH-POWER", "DRAGON-BREATH"], "750": ["HEAVY-SLAM", "EARTHQUAKE", "DOUBLE-KICK", "COUNTER"]}}, "requirements": {"badges": 4, "fail_text": ["Hapu is at the Vast Poni Canyon.", "Finish the trial there first!"], "flags": ["VAST_PONI_boss_defeated"]}},
+      "has_gym": false,
       "travel_options": [
         { "text": "Route 16 (to Ula'ula / ferry)", "target_area": "ALOLA_ROUTE_16" },
         { "text": "Vast Poni Canyon", "target_area": "VAST_PONI_CANYON" },
@@ -2574,8 +2567,7 @@
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "text": "Route 2", "action": "EXIT", "target_area": "ALOLA_ROUTE_2", "condition": "can_exit", "color": "RED" },
         { "text": "HAU'OLI CITY", "action": "EXIT", "target_area": "HAUOLI_CITY", "condition": "can_exit", "color": "RED" }
-      ],
-      "area_boss": { "id": 735, "name": "Totem Gumshoos", "victory_flag": "VERDANT_CAVERN_boss_defeated" }
+      ]
     },
     "BROOKLET_HILL": {
       "area_type": "dungeon",
@@ -2596,8 +2588,7 @@
         {"name": "Fisherman Carl", "class": "FISHERMAN", "sprite": "sm_fisherman_gen7.png", "team": [129, 129, 129], "levels": [16, 16, 16], "rewards": {"balls": 2}}
       ],
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 5 (south)", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED"}],
-      "area_boss": {"id": 752, "name": "Totem Araquanid", "victory_flag": "BROOKLET_HILL_boss_defeated"},
-        "sos_pool": "BROOKLET_HILL_SOS_PERCENTAGES"
+      "sos_pool": "BROOKLET_HILL_SOS_PERCENTAGES"
     },
     "WELA_VOLCANO_PARK": {"beast_hunt": [{"id": 793, "level": 55, "when": ["beat_alola_champion", "al_ub1"]}], 
       "area_type": "dungeon",
@@ -2617,8 +2608,7 @@
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "text": "Route 7 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_7", "condition": "can_exit", "color": "RED" }
       ],
-      "area_boss": { "id": 105, "name": "Totem Marowak (Alolan)", "victory_flag": "WELA_VOLCANO_boss_defeated" },
-        "sos_pool": "WELA_VOLCANO_PARK_SOS_PERCENTAGES"
+      "sos_pool": "WELA_VOLCANO_PARK_SOS_PERCENTAGES"
     },
     "LUSH_JUNGLE": {"beast_hunt": [{"id": 796, "level": 65, "when": ["beat_alola_champion", "al_ub3"]}], 
       "area_type": "dungeon",
@@ -2633,9 +2623,7 @@
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "text": "Route 5", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED" }
       ],
-      "area_boss": { "id": 754, "name": "Totem Lurantis", "victory_flag": "LUSH_JUNGLE_boss_defeated" },
-        "sos_pool": "LUSH_JUNGLE_SOS_PERCENTAGES",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "Captain Mallow", "class": "CAPTAIN", "sprite": "sm_mallow.png", "is_boss_battle": true, "team": [708, 756, 762], "levels": [26, 26, 27], "rewards": {"balls": 6}, "victory_flag": "defeated_mallow_jungle", "dialogue": {"intro": ["Mallow: You've cleared my trial, but how about a real battle?"], "player_won": ["Mallow: That was great! Keep going on your island challenge!"]}}, "flag_check": "defeated_mallow_jungle", "condition": "has_rockium_z_badge"}]
+      "sos_pool": "LUSH_JUNGLE_SOS_PERCENTAGES"
     },
     "AETHER_PARADISE": {
       "area_type": "dungeon",
@@ -2693,8 +2681,7 @@
       "night_pool_percentages": "MOUNT_HOKULANI_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 10 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_10", "condition": "can_exit", "color": "RED"}, {"text": "MALIE CITY", "action": "EXIT", "target_area": "MALIE_CITY", "condition": "can_exit", "color": "RED"}],
-      "area_boss": {"id": 777, "name": "Totem Togedemaru", "victory_flag": "MT_HOKULANI_boss_defeated"},
-        "sos_pool": "MOUNT_HOKULANI_SOS_PERCENTAGES"
+      "sos_pool": "MOUNT_HOKULANI_SOS_PERCENTAGES"
     },
     "THRIFTY_MEGAMART": {
       "area_type": "dungeon",
@@ -2704,8 +2691,7 @@
       "wild_pool_percentages": "ALOLA_THRIFTY_MEGAMART_PERCENTAGES",
       "min_rounds": 2,
       "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 14", "action": "EXIT", "target_area": "ALOLA_ROUTE_14", "condition": "can_exit", "color": "RED"}],
-      "area_boss": { "id": 778, "name": "Totem Mimikyu", "victory_flag": "THRIFTY_MEGAMART_boss_defeated" },
-        "sos_pool": "THRIFTY_MEGAMART_SOS_PERCENTAGES"
+      "sos_pool": "THRIFTY_MEGAMART_SOS_PERCENTAGES"
     },
     "VAST_PONI_CANYON": {
       "area_type": "dungeon",
@@ -2899,16 +2885,7 @@
       "min_rounds": 2,
       "trainer_pool": [
       ],
-      "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Wela Volcano Park", "action": "EXIT", "target_area": "WELA_VOLCANO_PARK", "condition": "can_exit", "color": "RED" },
-        { "text": "Konikoni City", "action": "EXIT", "target_area": "KONIKONI_CITY", "condition": "can_exit", "color": "RED" },
-        { "text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED" },
-        {"text": "Royal Avenue", "action": "EXIT", "target_area": "ROYAL_AVENUE", "condition": "can_exit", "color": "RED"},
-        {"text": "Dividing Peak Tunnel", "action": "EXIT", "target_area": "DIVIDING_PEAK_TUNNEL", "condition": "can_exit", "color": "RED"}
-      ],
+      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"}, {"text": "Wela Volcano Park", "action": "EXIT", "target_area": "WELA_VOLCANO_PARK", "condition": "can_exit", "color": "RED"}, {"text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED"}, {"text": "Royal Avenue", "action": "EXIT", "target_area": "ROYAL_AVENUE", "condition": "can_exit", "color": "RED"}, {"text": "Dividing Peak Tunnel", "action": "EXIT", "target_area": "DIVIDING_PEAK_TUNNEL", "condition": "can_exit", "color": "RED"}],
       "next_area": "KONIKONI_CITY",
         "sos_pool": "ALOLA_ROUTE_7_SOS_PERCENTAGES"
     },
@@ -2957,7 +2934,7 @@
         {"name": "Beauty Andrea", "class": "BEAUTY", "sprite": "sm_beauty_gen7.png", "team": [180], "levels": [29], "rewards": {"balls": 2}},
         {"name": "Police Officer Mitchell", "class": "POLICEMAN", "sprite": "sm_policeman_gen7.png", "team": [58], "levels": [30], "rewards": {"balls": 2}}
       ],
-      "route_menu": [
+      "route_menu": [{"text": "Something Mechanical", "action": "BOSS", "condition": ["boss_not_defeated", "beat_alola_champion"], "color": "GOLD"}, 
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
@@ -3052,14 +3029,7 @@
         {"name": "Preschooler Kindra", "class": "PRESCHOOLER", "sprite": "sm_preschoolerf.png", "team": [778], "levels": [34], "rewards": {"balls": 2}},
         {"name": "Scientist Reid", "class": "SCIENTIST", "sprite": "sm_scientist_gen7.png", "team": [737, 2016], "levels": [35, 35], "rewards": {"balls": 2}}
       ],
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "Seafolk Village", "action": "EXIT", "target_area": "SEAFOLK_VILLAGE", "condition": "can_exit", "color": "RED"},
-        {"text": "Ula'ula Meadow", "action": "EXIT", "target_area": "ULAULA_MEADOW", "condition": "can_exit", "color": "RED"},
-        {"text": "Route 15", "action": "EXIT", "target_area": "ALOLA_ROUTE_15", "condition": ["can_exit"], "color": "RED"}
-      ],
+      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Ula'ula Meadow", "action": "EXIT", "target_area": "ULAULA_MEADOW", "condition": "can_exit", "color": "RED"}, {"text": "Route 15", "action": "EXIT", "target_area": "ALOLA_ROUTE_15", "condition": ["can_exit"], "color": "RED"}],
       "next_area": "SEAFOLK_VILLAGE",
         "sos_pool": "ALOLA_ROUTE_16_SOS_PERCENTAGES"
     },

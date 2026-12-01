@@ -2440284,7 +2440284,7 @@
        ],
        "event": {
         "lines": [
-         "Joseph: It's TM01 - Work Up. It raises Attack and Sp. Atk!",
+         "Joseph: It's TM230 - Work Up. It raises Attack and Sp. Atk!",
          "{player_name} received TM230 (Work Up)!",
          "(Over the PA:) Will the new student please come to the second floor?"
         ],
@@ -2444156,7 +2444156,7 @@
     "flag_condition": "not al_item_alola_route_3_2539",
     "event": {
      "lines": [
-      "You found TM83!"
+      "You found TM285!"
      ],
      "gift_item": {
       "TM285": 1
@@ -2444635,7 +2444635,7 @@
     "flag_condition": "not al_item_hauoli_cemetery_2566",
     "event": {
      "lines": [
-      "You found TM100!"
+      "You found TM288!"
      ],
      "gift_item": {
       "TM288": 1
@@ -2445361,7 +2445361,7 @@
     "flag_condition": "not al_item_verdant_cavern_2589",
     "event": {
      "lines": [
-      "You found TM31!"
+      "You found TM058!"
      ],
      "gift_item": {
       "TM058": 1
@@ -2445666,7 +2445666,7 @@
       "flag_condition": "not al_item_verdant_cavern_den_2593",
       "event": {
        "lines": [
-        "You found TM46!"
+        "You found TM018!"
        ],
        "gift_item": {
         "TM018": 1
@@ -2448554,7 +2448554,7 @@
     "flag_condition": "not al_item_route5_2624",
     "event": {
      "lines": [
-      "You found TM41!"
+      "You found TM276!"
      ],
      "gift_item": {
       "TM276": 1
@@ -2450276,7 +2450276,7 @@
     "flag_condition": "not al_item_farthest_hollow_2560",
     "event": {
      "lines": [
-      "You found TM23!"
+      "You found TM179!"
      ],
      "gift_item": {
       "TM179": 1
@@ -2450727,7 +2450727,7 @@
        "event": {
         "lines": [
          "Hypno?: Hyp... I mean, er, HYPNO! A donation of $1,000 for the sleepy Hypno?",
-         "Hypno?: Hyp-nooo... Take this! It's TM44, Rest!"
+         "Hypno?: Hyp-nooo... Take this! It's TM085, Rest!"
         ],
         "pay": 1000,
         "gift_item": {
@@ -2451912,7 +2451912,7 @@
     "flag_condition": "not al_item_konikoni_2649",
     "event": {
      "lines": [
-      "You found TM61!"
+      "You found TM107!"
      ],
      "gift_item": {
       "TM107": 1
@@ -2452847,7 +2452847,11 @@
    "17,17": "ADRENALINE_ORB",
    "18,4": "REVIVAL_HERB",
    "19,14": "SUPER_REPEL"
-  }
+  },
+  "boss_spot": [
+   23,
+   13
+  ]
  },
  "AKALA_OUTSKIRTS": {
   "art": [
@@ -2452973,7 +2452977,7 @@
     "flag_condition": "not al_item_outskirts_akala_2690",
     "event": {
      "lines": [
-      "You found TM28!"
+      "You found TM095!"
      ],
      "gift_item": {
       "TM095": 1
@@ -2456554,7 +2456558,7 @@
        "event": {
         "lines": [
          "Wicke: Thank you for protecting the president! Please, take this.",
-         "{player_name} received TM29 (Psychic)!",
+         "{player_name} received TM120 (Psychic)!",
          "Wicke: The ferry will take you on to Ula'ula Island - Malie City. Good luck, you two!"
         ],
         "gift_item": {
@@ -2459907,7 +2459911,11 @@
   "hidden": {
    "37,56": "TINY_MUSHROOM",
    "30,47": "ZYGARDE_CELL"
-  }
+  },
+  "boss_spot": [
+   26,
+   34
+  ]
  },
  "MOUNT_HOKULANI": {
   "art": [
@@ -2460202,10 +2460210,10 @@
     "flag_condition": "not al_item_hokulani_2779",
     "event": {
      "lines": [
-      "You found TM72!"
+      "You found TM048!"
      ],
      "gift_item": {
-      "TM72": 1
+      "TM048": 1
      },
      "flag": "al_item_hokulani_2779"
     }
@@ -2460947,10 +2460955,10 @@
     "flag_condition": "not al_item_route11_2695",
     "event": {
      "lines": [
-      "You found TM74!"
+      "You found TM180!"
      ],
      "gift_item": {
-      "TM74": 1
+      "TM180": 1
      },
      "flag": "al_item_route11_2695"
     }
@@ -2462678,7 +2462686,7 @@
     "flag_condition": "not al_item_route15_2802",
     "event": {
      "lines": [
-      "You found TM62!"
+      "You found TM014!"
      ],
      "gift_item": {
       "TM014": 1
@@ -2463245,6 +2463253,20 @@
         ],
         "flag": "al_petal_purple"
        }
+      },
+      {
+       "text": "Kahuna Nanu",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nanu: Go on, kid. Mina's waiting."
+        ]
+       },
+       "_look": "sheet:al_nanu.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "al_petal_purple"
+       ]
       }
      ]
     ],
@@ -2463585,7 +2463607,11 @@
    "66,14": "TOTEM_STICKER",
    "91,18": "ZYGARDE_CELL",
    "80,27": "ZYGARDE_CELL"
-  }
+  },
+  "boss_spot": [
+   70,
+   23
+  ]
  },
  "THRIFTY_MEGAMART": {
   "art": [
@@ -2464260,7 +2464286,7 @@
       "lines": [
        "Scientist: Ah, a Trainer! I study the bonds between people and Pokemon. I'm Colress.",
        "Colress: Strength draws out a Pokemon's potential... take this, and show me yours.",
-       "{player_name} received TM43 (Flame Charge)!"
+       "{player_name} received TM038 (Flame Charge)!"
       ],
       "gift_item": {
        "TM038": 1
@@ -2464303,10 +2464329,10 @@
     "flag_condition": "not al_item_route8_2646",
     "event": {
      "lines": [
-      "You found TM53!"
+      "You found TM119!"
      ],
      "gift_item": {
-      "TM53": 1
+      "TM119": 1
      },
      "flag": "al_item_route8_2646"
     }
@@ -2465442,7 +2465468,7 @@
         "{player_name} received the Grassium Z!",
         "Mallow: And ten Nest Balls!",
         "Kukui: Woo! Every trial on Akala, cleared! Here's a TM from me, cousin.",
-        "{player_name} received TM67 (Smart Strike)!",
+        "{player_name} received TM053 (Smart Strike)!",
         "Kukui: Meet me at the Dimensional Research Lab in Heahea City. Then it's Olivia's grand trial!"
        ],
        "gift_item": {
@@ -2465537,10 +2465563,10 @@
       "flag_condition": "not al_item_lush_jungle_nw_2611",
       "event": {
        "lines": [
-        "You found TM86!"
+        "You found TM081!"
        ],
        "gift_item": {
-        "TM86": 1
+        "TM081": 1
        },
        "flag": "al_item_lush_jungle_nw_2611"
       }
@@ -2466426,7 +2466452,7 @@
     "flag_condition": "not al_item_route16_2709",
     "event": {
      "lines": [
-      "You found TM81!"
+      "You found TM105!"
      ],
      "gift_item": {
       "TM105": 1
@@ -2468406,7 +2468432,7 @@
       "flag_condition": "not al_item_shady215_2813",
       "event": {
        "lines": [
-        "You found TM36!"
+        "You found TM148!"
        ],
        "gift_item": {
         "TM148": 1
@@ -2473595,10 +2473621,10 @@
       "flag_condition": "not al_item_haina179_2783",
       "event": {
        "lines": [
-        "You found TM85!"
+        "You found TM270!"
        ],
        "gift_item": {
-        "TM85": 1
+        "TM270": 1
        },
        "flag": "al_item_haina179_2783"
       }
@@ -2475979,13 +2476005,29 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Mina: Petals, please! Ilima at Hau'oli Cemetery, Mallow and Lana at Lush Jungle, Kiawe at Wela, Sophocles at Hokulani, and Nanu at the Aether House."
+         "Mina: Petals, please! Ilima at Hau'oli Cemetery, Mallow at Lush Jungle (Lana's with her), Kiawe at Wela, Sophocles at Hokulani, and Nanu at the Aether House."
         ]
        },
        "_look": "sheet:al_mina.png",
        "condition": [
         "al_mina_battle",
-        "not:al_mina_trial"
+        "not:al_mina_trial",
+        "world:alola_story:version_sun"
+       ]
+      },
+      {
+       "text": "Mina",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mina: Petals, please! Ilima at Hau'oli Cemetery, Lana at Lush Jungle (Mallow's with her), Kiawe at Wela, Sophocles at Hokulani, and Nanu at the Aether House."
+        ]
+       },
+       "_look": "sheet:al_mina.png",
+       "condition": [
+        "al_mina_battle",
+        "not:al_mina_trial",
+        "not:world:alola_story:version_sun"
        ]
       },
       {
