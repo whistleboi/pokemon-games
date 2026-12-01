@@ -2301174,7 +2301174,7 @@
    "cccccccccc.ccccccccccc.ccccccccccccccccccc",
    "cccccccccc.ccccccccccc.ccccccccccccccccccc",
    "cccccccccc.ccccccccccc.ccccccccccccccccccc",
-   "cccccccccc.ccccccccccc.ccccccccccccccccccc",
+   "ccccccccccNccccccccccc.ccccccccccccccccccc",
    "ccccccccccNccccccccccc.ccccccccccccccccccc",
    "cccccccccccccccccccccc.ccccccccccccccccccc",
    "cccccccccccccccccccccc.ccccccccccccccccccc",
@@ -2306337,9 +2306337,9 @@
      "cccccccccccccccc....................cccccccccccccccccccccccccccc",
      "ccccccccccccccc................................ccccccccccccccccc",
      "cccccccccccccc..................................cccccccccccccccc",
-     "ccccccccccccc......(.......................(.....ccccccccccccccc",
-     "cccccccccccc.......(.......................(......cccccccccccccc",
-     "ccccccccccc........(.......................(.......ccccccccccccc",
+     "ccccccccccccc....................................ccccccccccccccc",
+     "cccccccccccc......................................cccccccccccccc",
+     "ccccccccccc........................................ccccccccccccc",
      "cccccccccc..........................................cccccccccccc",
      "ccccccccc............................................ccccccccccc",
      "cccccccc.............c...c..ccccccc......ccc..........cccccccccc",
@@ -2306354,7 +2306354,7 @@
      "c......................ccccccccccccccccc......................cc",
      "c.....................ccccccccccccccccccc.....................cc",
      "c.............N......ccccccccccccccccccccc....................cc",
-     "c___....ccccccccccccccccccccc.....ccccccccccccccccccccc....ccccc",
+     "c.......ccccccccccccccccccccc.....ccccccccccccccccccccc....ccccc",
      "c.......cccccccccccccccccccc.......cccccccccccccccccccc.......cc",
      "c.......ccccccccccccccccccc.........ccccccccccccccccccc.......cc",
      "c.......cccccccccccccccccc.....N.....cccccccccccccccccc.......cc",
@@ -2306363,7 +2306363,7 @@
      "c........cccccccccccccccc.............cccccccccccccccc.........c",
      "c.......cccccccccccccccccc...........cccccccccccccccccc........c",
      "c.......ccccccccccccccccccc.........ccccccccccccccccccc........c",
-     "c....___cccccccccccccccccccc.......ccccccccccccccccccccccc.....c",
+     "c.......cccccccccccccccccccc.......ccccccccccccccccccccccc.....c",
      "c.......ccccccccccccccccccccc.....ccccccccccccccccccccc.......cc",
      "c........ccccccccccccccccccccc...ccccccccccccccccccccc........cc",
      "c....................ccccccccccccccccccccc....................cc",
@@ -2306378,12 +2306378,12 @@
      "cccccccc...............ccccccccccccccccc...............c..c..ccc",
      "ccccccccc...............ccccccccccccccc...............cc..c..ccc",
      "cccccccccc.......................N...................ccc..c..ccc",
-     "ccccccccccc.............)...........................cccc..c..ccc",
-     "cccccccccccc............)..........................ccccc..c..ccc",
-     "ccccccccccccc.....................................cccccc__c__ccc",
-     "cccccccccccccc........................)..........ccccccc.....ccc",
-     "ccccccccccccccc.......................).........cccccccc.....ccc",
-     "cccccccccccccccc......................)........ccccccccc.....ccc",
+     "ccccccccccc.........................................cccc..c..ccc",
+     "cccccccccccc.......................................ccccc..c..ccc",
+     "ccccccccccccc.....................................cccccc..c..ccc",
+     "cccccccccccccc...................................ccccccc.....ccc",
+     "ccccccccccccccc.................................cccccccc.....ccc",
+     "cccccccccccccccc...............................ccccccccc.....ccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc",
@@ -2308901,7 +2308901,7 @@
     "theme": "room",
     "art": [
      "cccccccccccc",
-     "ccc...r...cc",
+     "ccc...t...cc",
      "c.........cc",
      "c....N....cc",
      "c..........c",
@@ -2308920,7 +2308920,7 @@
     ],
     "exits": {
      "v": "OUT:58,32",
-     "r": "ROOM:hill_station"
+     "t": "ROOM:hill_station"
     },
     "buildings": {},
     "roofs": {
@@ -2309019,7 +2309019,7 @@
     "theme": "room",
     "art": [
      "cccccccccccc",
-     "cc....r..ccc",
+     "cc....t..ccc",
      "cc.........c",
      "cc....N....c",
      "c..........c",
@@ -2309038,7 +2309038,7 @@
     ],
     "exits": {
      "v": "ROOM:hillcrest",
-     "r": "ROOM:seaside"
+     "t": "ROOM:seaside"
     },
     "buildings": {},
     "roofs": {

@@ -521,6 +521,10 @@ def settle(limit=9000):
                     _say(f"[list: {st.title}: answered {st.choices[0][0]}]")
                     st.pick(st.choices[0][1])
                     continue
+                if str(st.title) == "WHICH POKEMON?" and st.choices and all(isinstance(v, int) for _l, v in st.choices):   # (a Pokemon to be given:
+                    _say(f"[list: {st.title}: {st.choices[0][0]}]")                                                     #  Sycamore's Kanto starter, X - no
+                    st.pick(st.choices[0][1])                                                                            #  going on without one; 11-30)
+                    continue
                 _say(f"[list: {st.title}: BACK]")
                 st.pick(None)
                 continue

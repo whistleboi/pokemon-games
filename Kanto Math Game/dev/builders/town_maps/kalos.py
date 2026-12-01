@@ -1981,7 +1981,7 @@ COUMARINE = town(
                               3: _say("Attendant", "Welcome. Will you be riding the monorail? The platform's right behind me."),
                               2: _say("Waitress", "Even the movie star Diantha rides the monorail! It's a one-track mind around here!"),
                               4: _say("Boy", "Monorails are cool! You can see really far from the window!")},
-                        {}, stairs={(6, 1): ("r", "ROOM:hill_station")}, scenes=[SYC_FLY]),
+                        {}, stairs={(6, 1): ("t", "ROOM:hill_station")}, scenes=[SYC_FLY]),
         "hill_station": room(193, {0: _gift("Man", ["The monorail going back and forth reminds me of a Metronome. Here - take one!"],
                                             "METRONOME", "xy_metronome",
                                             ["A Pokemon holding a Metronome gets stronger using one move over and over!"]),
@@ -1989,7 +1989,7 @@ COUMARINE = town(
                                    2: _say("Boy", "Which is cooler: Pokemon or monorails? I say both!"),
                                    3: _say("Girl", "The monorail runs all day long!"),
                                    4: _say("Attendant", "Hello! The monorail down to the bay leaves from the platform behind me.")},
-                             {}, links={188: ("v", "ROOM:hillcrest")}, stairs={(6, 1): ("r", "ROOM:seaside")}),
+                             {}, links={188: ("v", "ROOM:hillcrest")}, stairs={(6, 1): ("t", "ROOM:seaside")}),
         "hillcrest": room(188, {0: _say("Girl", "Having lots of Poke Miles will give you a big smile!"),
                                 1: _say("Girl by the steps", "Rain Dance makes Thunder never miss! Drizzle, you're fantastic!"),
                                 2: _say("Tierno", "Tierno: If you've got a Pokemon that knows a cool move, show it to me! It'll take my dancing to the next level!"),
@@ -6047,17 +6047,24 @@ _AQ["edge_to"] = {"%d,%d" % (x, y): [45, 118] for y, row in enumerate(_AQ["art"]
 
 
 def _exit_spot(m, x, y):
-    """The open tile nearest (x, y) that you can walk to from the map's ways in (its exit tiles)."""
+    """The open tile nearest (x, y) that you can walk to from the map's ways in (its exit tiles), and that doesn't stand
+    across the only way on (11-30: Glittering Cave's ceiling spot sat in its one-tile corridor, and nobody got past it)."""
     rows = m["art"]
     starts = [(a, b) for b, r in enumerate(rows) for a, ch in enumerate(r) if ch in (m.get("exits") or {})]
-    seen, todo = set(starts), list(starts)
-    while todo:
-        a, b = todo.pop()
-        for n in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
-            if 0 <= n[1] < len(rows) and 0 <= n[0] < len(rows[0]) and n not in seen and rows[n[1]][n[0]] in '."':
-                seen.add(n)
-                todo.append(n)
-    return list(min((t for t in seen if rows[t[1]][t[0]] == "."), key=lambda t: abs(t[0] - x) + abs(t[1] - y)))
+    doors = set(starts) | {(a, b) for b, r in enumerate(rows) for a, ch in enumerate(r) if ch in "D^v<>"}
+
+    def walk(shut=None):
+        seen, todo = set(starts), list(starts)
+        while todo:
+            a, b = todo.pop()
+            for n in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if 0 <= n[1] < len(rows) and 0 <= n[0] < len(rows[0]) and n not in seen and n != shut                         and (rows[n[1]][n[0]] in '."X' or n in doors):
+                    seen.add(n)
+                    todo.append(n)
+        return seen
+    seen = walk()
+    near = sorted((t for t in seen if rows[t[1]][t[0]] == "."), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+    return list(next((t for t in near if len(walk(t)) == len(seen) - 1), near[0]))
 
 
 def _wild_spot(text, rows, look, lines, **more):
@@ -6091,6 +6098,12 @@ for _o in _FL["people"]:
 _add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), {"text": "Professor Sycamore ", "action": "EVENT", "_look": "sheet:kx_sycamore.png",
                                                   "condition": [CHAMPION, "xy_kanto_starter", "not:xy_kanto_others"],
                                                   "event": {"world": "kalos_story", "kanto_others": True}})
+
+
+# (11-30, the playthrough: Korrina's Gym's skate ramps are X's ledge tags, and a walked town has no ledges - they were walls,
+#  so nobody got past the entrance. On skates the ramps go both ways: plain floor.)
+_SG = SHALOUR["rooms"]["gym"]
+_SG["art"] = [r.replace("_", ".").replace("(", ".").replace(")", ".") for r in _SG["art"]]
 
 
 # ============================================================================ trainer portraits from X's models (11-30)
