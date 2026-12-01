@@ -3268,7 +3268,7 @@ _add_person(MOUNT_LANAKILA, *_open_near("LANAKILA_CRATER", 31, 29), [
                          "{player_name} received the Ultranecrozium Z!"],
                "gift_item": {"ULTRANECROZIUM_Z": 1}, "flag": "al_colress_crater"}},
     _say("Colress", "Colress: Necrozma, weakened... It lost its light. Perhaps a Trainer can give some back.",
-         condition=["not:MOUNT_LANAKILA_boss_defeated"]),
+         condition=["beat_alola_champion", "not:MOUNT_LANAKILA_boss_defeated"]),   # (Necrozma comes after the title)
     _say("Colress", "Colress: The bond between people and Pokemon... a fascinating force.", condition=["al_colress_crater"])])
 _items(MOUNT_LANAKILA, "LANAKILA_CRATER", "lanakila_crater")
 for _rk, _gk in (("base", "LANAKILA_BASE"), ("reaches", "LANAKILA_REACHES"), ("cave206", "LANAKILA_CAVE_206"),
