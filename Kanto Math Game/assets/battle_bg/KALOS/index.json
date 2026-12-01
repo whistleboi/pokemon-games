@@ -1,0 +1,224 @@
+{
+ "_about": "Pokemon X's own battle scenes (a/1/4/6), rendered by kanto_handoff/kalos_map_tools/xbattlebg.py (Jordan 11-30: render X's own), placed the way X uses them: each Gym its own, the Elite Four by room, Diantha's stained glass, caves by kind, forests, snow, beach, autumn, the sea and rivers.",
+ "terrain": {
+  "grass": "kusa.png",
+  "cave": "do_0.png",
+  "water": "sea.png",
+  "inside": "heya.png",
+  "snow": "yuki.png",
+  "sand": "hama.png"
+ },
+ "areas": {
+  "SANTALUNE_CITY": {
+   "trainer": "city.png",
+   "wild": "city.png",
+   "gym": "gym1.png",
+   "leader": "gym1.png"
+  },
+  "CYLLAGE_CITY": {
+   "trainer": "city.png",
+   "wild": "city.png",
+   "gym": "gym2.png",
+   "leader": "gym2.png"
+  },
+  "SHALOUR_CITY": {
+   "trainer": "city.png",
+   "wild": "city.png",
+   "gym": "gym3.png",
+   "leader": "gym3.png"
+  },
+  "COUMARINE_CITY": {
+   "trainer": "city.png",
+   "wild": "city.png",
+   "gym": "gym4.png",
+   "leader": "gym4.png"
+  },
+  "LUMIOSE_CENTRICO": {
+   "trainer": "city.png",
+   "wild": "city.png",
+   "gym": "gym5.png",
+   "leader": "gym5.png"
+  },
+  "LAVERRE_CITY": {
+   "trainer": "city.png",
+   "wild": "city.png",
+   "gym": "gym6.png",
+   "leader": "gym6.png"
+  },
+  "ANISTAR_CITY": {
+   "trainer": "city.png",
+   "wild": "city.png",
+   "gym": "gym7.png",
+   "leader": "gym7.png"
+  },
+  "SNOWBELLE_CITY": {
+   "trainer": "city.png",
+   "wild": "city.png",
+   "gym": "gym8.png",
+   "leader": "gym8.png"
+  },
+  "AQUACORDE_TOWN": "t02.png",
+  "VANIVILLE_TOWN": "town.png",
+  "CAMPHRIER_TOWN": "town.png",
+  "AMBRETTE_TOWN": "town.png",
+  "GEOSENGE_TOWN": "town.png",
+  "DENDEMILLE_TOWN": "town.png",
+  "COURIWAY_TOWN": "town.png",
+  "KILOUDE_CITY": "town.png",
+  "LUMIOSE_CITY": "city.png",
+  "LUMIOSE_SOUTH_WEST": "city.png",
+  "LUMIOSE_NORTH": "city.png",
+  "LUMIOSE_NORTH_EAST": "city.png",
+  "LUMIOSE_PLAZAS": "city.png",
+  "LUMIOSE_PLAZAS_SOUTH": "city.png",
+  "LUMIOSE_VERT_DISTRICT": "city.png",
+  "LUMIOSE_ROUGE_DISTRICT": "city.png",
+  "LUMIOSE_MAGENTA_DISTRICT": "city.png",
+  "LUMIOSE_BLEU_DISTRICT": "city.png",
+  "KALOS_POKEMON_LEAGUE": {
+   "trainer": "4hi.png",
+   "wild": "4hi.png",
+   "elite": [
+    "4hi.png",
+    "4miz.png",
+    "4hag.png",
+    "4dor.png"
+   ],
+   "leader": "cham.png",
+   "gym": "cham.png"
+  },
+  "KALOS_ROUTE_1": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_2": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_3": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_4": {
+   "wild": "siba.png",
+   "trainer": "siba.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_5": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_6": {
+   "wild": "namk.png",
+   "trainer": "namk.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_7": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_8": {
+   "wild": "hama.png",
+   "trainer": "hama.png",
+   "water": "sea.png"
+  },
+  "KALOS_ROUTE_9": {
+   "wild": "akai.png",
+   "trainer": "akai.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_10": {
+   "wild": "yama.png",
+   "trainer": "yama.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_11": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_12": {
+   "wild": "hama.png",
+   "trainer": "hama.png",
+   "water": "sea.png"
+  },
+  "KALOS_ROUTE_13": {
+   "wild": "yama.png",
+   "trainer": "yama.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_14": {
+   "wild": "aki.png",
+   "trainer": "aki.png",
+   "water": "ak_m.png"
+  },
+  "KALOS_ROUTE_15": {
+   "wild": "aki.png",
+   "trainer": "aki.png",
+   "water": "ak_m.png"
+  },
+  "KALOS_ROUTE_16": {
+   "wild": "aki.png",
+   "trainer": "aki.png",
+   "water": "ak_m.png"
+  },
+  "KALOS_ROUTE_17": {
+   "wild": "yuki.png",
+   "trainer": "yuki.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_18": {
+   "wild": "yama.png",
+   "trainer": "yama.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_19": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_20": {
+   "wild": "s_mo.png",
+   "trainer": "s_mo.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_21": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "KALOS_ROUTE_22": {
+   "wild": "kusa.png",
+   "trainer": "kusa.png",
+   "water": "mizu.png"
+  },
+  "AZURE_BAY": "sea.png",
+  "SANTALUNE_FOREST": "mori.png",
+  "POKEMON_VILLAGE": "mori.png",
+  "GLITTERING_CAVE": "do_k.png",
+  "REFLECTION_CAVE": "do_m.png",
+  "FROST_CAVERN": "do_y.png",
+  "CONNECTING_CAVE": "do_0.png",
+  "TERMINUS_CAVE": "do_0.png",
+  "TERMINUS_DEPTHS": "do_0.png",
+  "VICTORY_ROAD_KALOS": "do_0.png",
+  "SEA_SPIRITS_DEN": "do_0.png",
+  "UNKNOWN_DUNGEON": "do_k.png",
+  "CHAMBER_OF_EMPTINESS": "do_0.png",
+  "PARFUM_PALACE": "pala.png",
+  "POKEBALL_FACTORY": "fact.png",
+  "KALOS_POWER_PLANT": "fact.png",
+  "LOST_HOTEL": "kura.png",
+  "LYSANDRE_LABS": "himi.png",
+  "XEROSIC_HIDEOUT": "himi.png",
+  "GEOSENGE_FLARE_HQ": "himi.png",
+  "FLARE_HQ_INNER_CHAMBER": "himi.png",
+  "TOWER_OF_MASTERY": "mega.png",
+  "BATTLE_CHATEAU": "pala.png"
+ }
+}
