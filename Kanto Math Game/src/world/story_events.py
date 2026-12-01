@@ -769,6 +769,16 @@ EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 
                       "gift_item": {"FIGHTINIUM_Z": 1, "TM057": 1}, "flag": "al_ride_tauros"},
 })
 
+EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 - the Battle Royal Dome's demonstration round.
+    #  USUM's is a four-way Battle Royal (you, Gladion, Hau, the Masked Royal); our battles are one-on-one, so the round
+    #  is the Masked Royal's own team (Ultra Moon trainer 81: Rockruff Lv. 20); USUM moves on win or lose - here you win it to move on)
+    "al_battle_royal": {"flag": "al_battle_royal", "battle": {
+        "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "kukui.png", "team": [744], "levels": [20],
+        "movesets": {"744": ["ROCK-THROW", "BITE", "PROTECT"]}, "rewards": {"balls": 3},
+        "dialogue": {"player_won": ["The Royal: WOOOO! That's the spirit of the Battle Royal, cousin!"],
+                     "player_lost": ["The Royal: A fine showing! Battle Royals are all about the thrill!"]}}},
+})
+
 EVENTS.update({   # (Alola batch 4, main 11-30: Bulbapedia's USUM part 7 - Dexio (Ultra Sun) / Sina (Ultra Moon) in Heahea City,
     #  Ultra Moon trainers 74 / 75, a Full Restore for the win; Hau's fourth battle in Paniola Town, trainers 76-78: his
     #  starter strong against yours, holding the Normalium Z; a Dire Hit after)

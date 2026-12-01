@@ -1522,6 +1522,95 @@ _people(HAUOLI_CITY["rooms"]["city_hall"], "HAUOLI_ROOM_71", {
                                "done": ["Delibird: Deli! (It's hard at work delivering the mail.)"]}}],
 })
 
+# ================================================================================== batch 5 (alola-ahead, 11-30)
+# USUM parts 8-10. Ultra Moon's world 58 again (alola_import PLACES): Route 6 (set 69), Royal Avenue (75), Route 7 (70)
+# - their crops meet on world column 211 / row 187, so no ground is shared; Route 6's crop holds Paniola Town's fenced
+# corner (world 184-195 x 220-229, Paniola's warp 303 at its gate), walked from Route 6 (Paniola shuts it on its own map).
+KIAWE_DONE = "al_kiawe_trial"
+B5_ROYAL = "al_battle_royal"
+
+# ------------------------------------------------------------------------------------------------------------ Route 6
+# 301 north: Paniola Ranch's south gate; 302 south: Heahea City's seam; 304 east: Royal Avenue (both towns bar their side
+# till Lana's trial). Two Skull grunts harass Hapu by Royal Avenue's gate (the file's people 4 / 5, script 18; Hapu and
+# her Mudsdale 1-3): beat one (Ultra Moon trainer 80, Drowzee Lv. 17) and they run, and the way east opens.
+ALOLA_ROUTE_6 = route("ALOLA_ROUTE_6", {
+    4: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png", "condition": ["not:al_r6_grunt"],
+         "event": {"lines": ["Grunt: Yo, this girl's Mudsdale is lookin' real nice. Hand it over - or else!",
+                             "Grunt: Huh? Who're you? You wanna get schooled too?"],
+                   "flag": "al_r6_grunt",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [96], [17], None,
+                                    "Grunt: Not again! This island's full of tough kids! We're outta here!", balls=2)}}],
+    5: _say("Team Skull Grunt", "Grunt: Talk to my bro, yo. He's the one doin' the talkin'.", _look="sheet:al_skull_f.png",
+            condition=["not:al_r6_grunt"]),
+    1: [_say("Girl", "Girl: ...These two won't leave me be. Mudsdale and I don't want any trouble.", condition=["not:al_r6_grunt"]),
+        _say("Hapu", "Hapu: Thank you kindly. I'm Hapu. Mudsdale and I were just passing through - Royal Avenue's that way.",
+             condition=["al_r6_grunt"])],
+    2: _say("Mudsdale", "Mudsdale: Hrrrrm. (It stands firm.)", _look="mon:750", no_tag=True),
+}, exits={301: ("^", "PANIOLA_RANCH"), 302: ("v", "HEAHEA_CITY"), 304: (">", "ROYAL_AVENUE")})
+_bar(ALOLA_ROUTE_6, _tiles(ALOLA_ROUTE_6, ">"), ["al_r6_grunt"],
+     ["Team Skull grunts are crowding the way to Royal Avenue."])
+_spots(ALOLA_ROUTE_6, "ALOLA_ROUTE_6", [(17, 10, "Office Worker Jen", "r"), (24, 12, "Preschooler Fumiko", "l"),
+                                        (20, 46, "Pokemon Breeder William", "d"), (18, 58, "Beauty Brittney", "u"),
+                                        (12, 66, "Dancer Maika", "r")])
+_items(ALOLA_ROUTE_6, "ALOLA_ROUTE_6", "route6")
+
+# ------------------------------------------------------------------------------------------------------------ Royal Avenue
+# Doors (zone 92): 303 -> 159 the Pokemon Center, 305 -> 147 the Battle Royal Dome, 306 / 307 -> 140 the Thrifty
+# Megamart, 304 / 308 -> houses 155 / 143; 301 west: Route 6, 302 north-east: Route 7. The Dome (USUM part 9): Gladion
+# goes in ahead of you; inside the Masked Royal (Kukui in a mask: his sheet) holds a demonstration round (story event
+# al_battle_royal), then Kiawe in the lobby sends you on to his trial at Wela Volcano Park - the way to Route 7 opens.
+_DOME = {
+    2: _say("Gladion", "Gladion: ...Battle Royal. Four Trainers, no allies. Suits me.", _look=_GLADION),
+    12: _say("Hau", "Hau: A Battle Royal! Everybody against everybody - that sounds awesome!", _look="sheet:al_hau.png"),
+    4: [_say("Kiawe", "Kiawe: You fought well in there! My trial is at the top of Wela Volcano Park - up Route 7. "
+                      "Bring that same fire!", _look="sheet:al_kiawe.png", condition=[B5_ROYAL]),
+        _say("Kiawe", "Kiawe: Watch the Battle Royal first. You'll learn a lot about reading a battle.",
+             _look="sheet:al_kiawe.png", condition=["not:" + B5_ROYAL])],
+}
+_MEGAMART = {p_["n"]: {"text": "Shop" + " " * i, "action": "SHOP"}
+             for i, p_ in enumerate(q for q in GEO["ROYAL_MEGAMART"]["people"] if q["script"] == 64)}
+_MEGAMART[12] = [{"text": "Hypno?", "action": "EVENT", "condition": ["not:al_megamart_rest"],
+                  "event": {"lines": ["Hypno?: Hyp... I mean, er, HYPNO! A donation of $1,000 for the sleepy Hypno?",
+                                      "Hypno?: Hyp-nooo... Take this! It's TM44, Rest!"],
+                            "pay": 1000, "gift_item": {"TM085": 1}, "flag": "al_megamart_rest",
+                            "fail": ["Hypno?: ...Hyp. (It seems you need $1,000.)"]}},
+                 _say("Hypno?", "Hypno?: Hyp... noooo. (Someone in a Hypno costume sways side to side.)",
+                      condition=["al_megamart_rest"])]
+ROYAL_AVENUE = town("ROYAL_AVENUE", {}, {
+    303: ("center", "center"), 305: ("house", "dome"), 306: ("house", "megamart"), 307: ("house", "megamart"),
+    304: ("house", "house_155"), 308: ("house", "house_143"),
+}, {
+    "center": _room("ROYAL_CENTER", _center_people("ROYAL_CENTER"), 92),
+    "dome": _room("BATTLE_ROYAL_DOME", _DOME, 92, scenes=[
+        {"trigger": {"zone": [8, 8, 30, 26]}, "condition": [LANA_DONE, "not:" + B5_ROYAL], "flag": "al_battle_royal_seen",
+         "cast": [{"sheet": KUKUI, "from": list(_open_near("BATTLE_ROYAL_DOME", 18, 17)), "to": "player",
+                   "lines": ["???: WOOOO! Welcome to the Battle Royal Dome! I am... the Masked Royal!",
+                             "The Royal: Four Trainers, three Pokemon each, all in at once - that's a Battle Royal! "
+                             "Let's have a practice round, you and me!"],
+                   "then": "event:al_battle_royal"}]}]),
+    "megamart": _room("ROYAL_MEGAMART", _MEGAMART, 92),
+    "house_155": _room("ROYAL_ROOM_155", {}, 92),
+    "house_143": _room("ROYAL_ROOM_143", {}, 92),
+}, exits={301: ("<", "ALOLA_ROUTE_6"), 302: ("^", "ALOLA_ROUTE_7")})
+_rooms_out(ROYAL_AVENUE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ROYAL_AVENUE["inside"].items()})
+_bar(ROYAL_AVENUE, _tiles(ROYAL_AVENUE, "^"), [B5_ROYAL],
+     ["A crowd's heading into the Battle Royal Dome. Better see what all the fuss is about first!"])
+_add_person(ROYAL_AVENUE, *_open_near("ROYAL_AVENUE", 29, 16), [
+    _say("Gladion", "Gladion: ...The Battle Royal Dome. Strong Trainers gather here. That's all I need.", _look=_GLADION,
+         condition=["not:" + B5_ROYAL])])
+_items(ROYAL_AVENUE, "ROYAL_AVENUE", "royal")
+MAPS["ROYAL_AVENUE"] = ROYAL_AVENUE
+
+# ------------------------------------------------------------------------------------------------------------ Route 7
+# Its beach (zone 83): 301 south: Royal Avenue; 302 west: Wela Volcano Park; 303 north: the Dividing Peak Tunnel - shut
+# till Kiawe's trial (USUM: on to Route 8 after Wela). The sea east waits for the Lapras Paddle (its swimmers, items).
+ALOLA_ROUTE_7 = route("ALOLA_ROUTE_7", {}, exits={301: ("v", "ROYAL_AVENUE"), 302: ("e", "WELA_VOLCANO_PARK"),
+                                                  303: ("f", "DIVIDING_PEAK_TUNNEL")})
+_bar(ALOLA_ROUTE_7, _tiles(ALOLA_ROUTE_7, "f"), [KIAWE_DONE],
+     ["The tunnel north leads on to Route 8. Kiawe's trial at Wela Volcano Park comes first!"])
+_items(ALOLA_ROUTE_7, "ALOLA_ROUTE_7", "route7")
+MAPS.update({"ALOLA_ROUTE_6": ALOLA_ROUTE_6, "ALOLA_ROUTE_7": ALOLA_ROUTE_7})
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
