@@ -542,6 +542,8 @@
     "KALOS_ROUTE_6:Poke Ball in the west": {"sheet": "b2_item_ball.png"},
     "KALOS_ROUTE_6:Poke Ball south-west": {"sheet": "b2_item_ball.png"},
     "KALOS_ROUTE_6:Rustling bush": {"sheet": "obj_bush.png"},
+    "KALOS_ROUTE_7:Berry plot": {"sheet": "obj_berry_sprout.png"},
+    "KALOS_ROUTE_7:Composter": {"sheet": "obj_trash_can.png"},
     "KALOS_ROUTE_7:Day Care lady": {"sheet": "kx_breeder_m.png"},
     "KALOS_ROUTE_7:Day Care man": {"sheet": "kx_man_1.png"},
     "KALOS_ROUTE_7:Girl": {"sheet": "kx_preschooler_f.png"},

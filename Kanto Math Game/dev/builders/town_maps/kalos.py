@@ -6649,6 +6649,29 @@ for _i, _o in enumerate(_BI["people"]):
         _BI["people"][_i] = [dict(_o, condition=[CHAMPION], event={"world": "kalos_story", "battle_test": True}), _o]
 
 
+# Berry planting and blending (Jordan 12-01: "Planting + blending"; src/world/berry_farm.py): Route 7's Berry fields are
+# six rows of six plots on X's own beds (the six bed runs of the walked half, six plots each), each looking as far
+# as it has grown (conditions plot:<n>:<stage>), the composter by the gate, and the Juice Shoppe's Berry blender.
+_BF = ROUTE_7["rooms"]["berry_fields"]
+_BEDS = [(9, 5), (9, 21), (13, 5), (13, 21), (17, 5), (17, 21)]
+_LOOKS = [("ripe", "sheet:obj_berry_ripe.png"), ("growing", "sheet:obj_berry_plant.png"), ("sprout", "sheet:obj_berry_sprout.png")]
+for _r in range(6):
+    for _c in range(6):
+        _y, _x0 = _BEDS[_r]
+        _n = _r * 6 + _c
+        _ev = {"world": "kalos_story", "plot": _n}
+        _add_person(_BF, _x0 + 1 + 2 * _c, _y,
+                    [{"text": "Berry plot", "action": "EVENT", "no_tag": True, "_look": _lk,
+                      "condition": ["world:kalos_story:plot:%d:%s" % (_n, _st)], "event": _ev} for _st, _lk in _LOOKS]
+                    + [{"text": "Berry plot", "action": "EVENT", "no_tag": True, "_look": "unseen", "event": _ev}])
+_add_person(_BF, *_near_open(_BF, 30, 21), {"text": "Composter", "action": "EVENT", "_look": "sheet:obj_trash_can.png",
+                                            "event": {"world": "kalos_story", "composter": True}})
+for _o in _PLAZA_ROOMS["juice"]["people"]:
+    for _c in (_o if isinstance(_o, list) else [_o]):
+        if isinstance(_c, dict) and _c.get("text") == "Berry blender":
+            _c["event"] = {"world": "kalos_story", "blend": True}
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),

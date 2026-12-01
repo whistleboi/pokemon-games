@@ -3,6 +3,9 @@
 - "female_player" / "male_player": X / Y's rival is Serena for a boy and Calem for a girl (our characters, by look:
   unova_story.female).
 - "version_x" / "version_y": the version picked at the start (src/world/kalos_version.py)."""
+import random
+import time
+
 from src.world.unova_story import female
 
 
@@ -23,6 +26,10 @@ def condition(story, arg):
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
     if arg.startswith("mountain_seen:"):   # (at least this many of the Mountain Kalos Pokedex seen: Dendemille's Shell Bell, X)
         return len(mountain_seen(story)) >= int(arg[14:])
+    if arg.startswith("plot:"):   # (a Berry plot's stage, plot:<n>:<stage>: its look, Route 7's Berry fields - Batch 15)
+        from src.world import berry_farm
+        _p, n, st = arg.split(":")
+        return berry_farm.stage(story, int(n)) == st
     if arg.startswith("weekday:"):   # (that day of the week by the real clock, 0 Monday: the hotels' ribbon Tourists, Batch 15)
         import datetime
         return datetime.date.today().weekday() == int(arg[8:])
@@ -90,6 +97,12 @@ def event(state, ev, lines, show):
         return _safari(state, show)
     if ev.get("battle_test"):
         return _battle_test(state, show)
+    if ev.get("plot") is not None:
+        return _plot(state, int(ev["plot"]), show)
+    if ev.get("composter"):
+        return _composter(state, show)
+    if ev.get("blend"):
+        return _blend(state, show)
     if ev.get("wild"):
         return _wild(state, ev, lines, show)
     if ev.get("kanto_others"):
@@ -418,6 +431,141 @@ def _battle_test(state, show):
              "Five battles in a row, every Pokemon at Lv. 50. Your best: singles %d, doubles %d points."
              % (int(best.get("single", 0) or 0), int(best.get("double", 0) or 0))]
     _pick(state, hello, "WHICH TEST?", rows, picked)
+    return True
+
+
+def _label(item):
+    from src.pokemon import forms
+    return forms.item_label(item)
+
+
+def _plot(state, i, show):
+    """A Berry plot in Route 7's fields (src/world/berry_farm.py): plant, water, weed, shoo a bug, or pick (X)."""
+    from src.world import berry_farm as bf
+    game = state.game
+    story = game.story_manager
+    bf._tick(story, i)
+    st = bf.stage(story, i)
+    p = bf.plots(story).get(str(i))
+    if st == "empty":
+        seeds = bf.bag_berries(story, plantable=True)
+        if not seeds:
+            return show(["It's soft, loamy soil. You have no Berries to plant."]) or True
+
+        def chosen(item):
+            if item is None:
+                return show(["You left the soil as it was."])
+            mulch = [m for m in bf.MULCH if story.inventory.get(m, 0) > 0]
+
+            def put(m):
+                bf.plant(story, i, item, None if m in (None, "none") else m)
+                show(["You planted a %s%s." % (_label(item), "" if m in (None, "none") else " with %s" % _label(m)),
+                      "It'll grow in about %d hours. Keep the soil watered!" % bf.BERRIES[bf.berry_key(item)][0]])
+            if mulch:
+                return _pick(state, ["Use some Mulch?"], "MULCH?", [("NO MULCH", "none")] + [(_label(m).upper(), m) for m in mulch], put)
+            put(None)
+        return _pick(state, ["It's soft, loamy soil. Plant a Berry?"], "WHICH BERRY?",
+                     [("%s x%d" % (_label(b).upper(), story.inventory.get(b, 0)), b) for b in seeds], chosen) or True
+    name = _label(bf.item_of(p["berry"]))
+    if st == "ripe":
+        got = bf.harvest(story, i)
+        lines = ["You picked %d %s!" % (got[0][1], name)]
+        if len(got) > 1:
+            lines.append("Something new grew beside it... %d %s!" % (got[1][1], _label(got[1][0])))
+        return show(lines) or True
+    if p.get("pest"):
+        from src.pokemon.data import Pokemon
+        from src.states.battle import WildBattleState
+        pid = bf.PESTS[bf.BERRIES[p["berry"]][3]]
+        raw = game.loader.fetch_specific(pid, "plant" if pid == 412 else "normal")
+        mon = Pokemon(raw, game.assets, size_mult=2.0)
+        mon.level = random.choice((14, 15))
+        mon.current_hp = mon.get_max_hp()
+        bf.care(story, i, "pest")
+        from src.states.overworld.common import _say_then
+        _say_then(state, ["A wild Pokemon is nibbling at the %s plant!" % name],
+                  lambda: game.change_state(WildBattleState(game, mon, getattr(state, "area_key", None) or story.current_area_key)))
+        return True
+    lines = []
+    if p.get("weeds"):
+        bf.care(story, i, "weeds")
+        lines.append("You pulled the weeds round the %s plant." % name)
+    if bf.dry(story, i):
+        bf.care(story, i, "water")
+        lines.append("You watered the %s plant with the Sprinklotad." % name)
+    left = max(0, bf.BERRIES[p["berry"]][0] * 3600 - (time.time() - p["planted"]))
+    lines.append("The %s plant is %s. About %d hours to go." % (name, "sprouting" if st == "sprout" else "growing well", int(left // 3600) + 1))
+    return show(lines) or True
+
+
+def _composter(state, show):
+    """The Berry fields' composter (X): three Berries -> three Mulch."""
+    from src.world import berry_farm as bf
+    story = state.game.story_manager
+    picked = []
+
+    def one(item):
+        if item is None:
+            return show(["You left the composter alone."])
+        picked.append(item)
+        if len(picked) < 3:
+            return ask()
+        kind = bf.compost(story, picked)
+        show(["The composter whirred... You got 3 %s!" % _label(kind)] if kind else ["You don't have those Berries."])
+
+    def ask():
+        have = [b for b in bf.bag_berries(story) if story.inventory.get(b, 0) - picked.count(b) > 0]
+        if len(have) == 0:
+            return show(["You need three Berries to make Mulch."])
+        _pick(state, ["Berry %d of 3 for the composter:" % (len(picked) + 1)], "WHICH BERRY?",
+              [("%s x%d" % (_label(b).upper(), story.inventory.get(b, 0) - picked.count(b)), b) for b in have], one)
+    if sum(story.inventory.get(b, 0) for b in bf.bag_berries(story)) < 3:
+        show(["A composter. Three Berries in, three Mulch out - you need three Berries."])
+        return True
+    ask()
+    return True
+
+
+def _blend(state, show):
+    """The Juice Shoppe's blender (X): two of your Berries into a juice, drunk at once - once a day."""
+    from src.world import berry_farm as bf
+    game = state.game
+    story = game.story_manager
+    if story.story_flags.get("xy_blend_day") == bf.today():
+        show(["One fresh blend a day - come back tomorrow!"])
+        return True
+    team = [p for p in story.player_team if p and not getattr(p, "is_egg", False)]
+    picked = []
+
+    def one(item):
+        if item is None:
+            return show(["Come back with some Berries!"])
+        picked.append(item)
+        if len(picked) < 2:
+            return ask()
+        juice = bf.blend(*picked)
+
+        def give(k):
+            if k is None:
+                return show(["Another time, then!"])
+            for b in picked:
+                story.inventory[b] -= 1
+            story.story_flags["xy_blend_day"] = bf.today()
+            add_style(story, 2)
+            show(["One %s, freshly blended!" % juice[0], bf.drink(team[k], juice)])
+        _pick(state, ["That makes a %s! Who drinks it?" % juice[0]], "WHO DRINKS IT?",
+              [(getattr(p, "display_name", "?"), n) for n, p in enumerate(team)], give)
+
+    def ask():
+        have = [b for b in bf.bag_berries(story) if story.inventory.get(b, 0) - picked.count(b) > 0]
+        if not have:
+            return show(["You'll need two Berries for a blend."])
+        _pick(state, ["Berry %d of 2 for the blender:" % (len(picked) + 1)], "WHICH BERRY?",
+              [("%s x%d" % (_label(b).upper(), story.inventory.get(b, 0) - picked.count(b)), b) for b in have], one)
+    if sum(story.inventory.get(b, 0) for b in bf.bag_berries(story)) < 2:
+        show(["I blend juice from two of your Berries - bring me two!"])
+        return True
+    ask()
     return True
 
 
