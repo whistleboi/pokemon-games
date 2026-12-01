@@ -229,7 +229,8 @@ def item_name(key):
         return "HM " + key[3:].replace("_", " ").title()
     named = {"POKE_BALL": "Poké Ball", "POKE_BALLS": "Poké Ball", "POKE_DOLL": "Poké Doll", "PP_UP": "PP Up",
              "PP_MAX": "PP Max", "HP_UP": "HP Up", "X_SP_ATK": "X Sp. Atk", "OAKS_PARCEL": "Oak's Parcel",
-             "KINGS_ROCK": "King's Rock", "UPGRADE": "Up-Grade", "GUARD_SPEC": "Guard Spec.", "TM_CASE": "TM Case"}
+             "KINGS_ROCK": "King's Rock", "UPGRADE": "Up-Grade", "GUARD_SPEC": "Guard Spec.", "TM_CASE": "TM Case",
+             "DNA_SPLICERS": "DNA Splicers", "XY_ELEVATOR_KEY": "Elevator Key"}
     if re.match(r"^BATTLE_CD_\d+$", key):
         return "Battle CD " + key.rsplit("_", 1)[1]   # (Orre's Battle CDs)
     return named.get(key, key.replace("_", " ").title())
