@@ -1908,6 +1908,4467 @@
 "edges": {},
 "patches": {}
 },
+"HAUOLI_CITY": {
+"name": "HAUOLI_CITY",
+"world": 3,
+"origin": [
+45,
+145
+],
+"w": 115,
+"h": 105,
+"outdoor": true,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc........ccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc............c",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc.............",
+"cccc..........................ccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc.............",
+"cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc.............",
+"cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc.............",
+"cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc............c",
+"cccc..........................ccccccccccccccccccccccc....ccccccccccccccc.cc............ccccccccc..................c",
+"cccc..........................cccccccccccccccc.................ccccc...................c.........................cc",
+"cccc................c.........cc.cccccccccccccc................cccccc............................................cc",
+"cccc................c.........cc..cccc..ccccccc................cccccc...........................................ccc",
+"cccc................cc........c..........cccccc................cccccc...........................................ccc",
+"cccc.................c........ccc......ccccccc.................ccccc.............................................cc",
+"cccc...............c.c....................................................................................ccccc....",
+"cccc.............cc..c.......................................................................................c.....",
+"cccc.............ccccc.............................................................................................",
+"cccc.................ccc...........................................................................................",
+"cccc.................c.............................................................................................",
+"cccc.................c.............................................................................................",
+"cccc.................c............................................ccccccccccccccccccccccccc........................",
+"cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc............cccc....................",
+"cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc......cccc..cccccc..................",
+"cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc......cccc..cccccccc................",
+"cccc.................c........cccccccccccccccccccccccccccccccccccc..........ccc............cccccccccc..............",
+"cccc.................c........cccccccccccccccccccccccccccccccccccc.........................cccccccccccc............",
+"cccc.................c........cccccccccccccccccc...ccccccccccccccc.........................ccccccccccccc...........",
+"cccc.................c........cccccccccccccccccc...ccccccccccccccc.................ccccc...ccccccccccccccc.........",
+"cccc.................c........cccccccccccccccccc...c...ccccccccccc...ccc..........ccccccc..ccccccccccccccccc.......",
+"cccc.................c........cccccccccccccccccc...c...ccccccccccc...cccc.........ccccccc..ccccccccccccccccccc....c",
+"cccc.................c........cccccccccccccccccc.......cccccccccc....ccccccc......ccccccc..cccccccccccccccccccc...c",
+"cccc.................c........cccccccccccccccccc.......cccccccccc....ccccccc......ccccccc..cccccccccccccccccccccccc",
+"cccc..........................cccccccccccccccccc...c...cccccccccc....ccccccc......ccccccc..cccccccccccccccccccccccc",
+"cccc..........................ccccccccccccccc.....cc...cccccccccc....ccccccc.......cccccc..cccccccccccccccccccccccc",
+"cccc..........................ccccccccc....c......cc...cccccccccc....ccccc.c........ccccc..cccccccccccccccccccccccc",
+"cccc..........................ccccccccc....c......cc...cccccccc.c.......c..c........cc.cc..cccccccccccccccccccccccc",
+"cccc..........................ccccccccc....c....cccc.......................................cccccccccccccccccccccccc",
+"cccc..........................ccccccccc....ccccccccc.......................................cccccccccccccccccccccccc",
+"cccc........................................................................................\"\"\"...ccccccccccccccccc",
+"cccc..............................................................................................ccccccccccccccccc",
+"cccc..............................................................................................ccccccccccccccccc",
+"cccccccccccccccccccccc............................................................................ccccccccccccccccc",
+"cccccccccccccccccccccccc..........................................................................ccccccccccccccccc",
+"cccccccccccccccccccccc............................................................................ccccccccccccccccc",
+"cccccccccccccccccccccc...................................................................c........ccccccccccccccccc",
+"cccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_CITY",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 88,
+"y": 87,
+"w": 1,
+"h": 1,
+"id": 313,
+"to": 301,
+"face": "right",
+"arrive": [
+88.8,
+87.5
+],
+"dest": 68,
+"type": 1
+},
+{
+"x": 112,
+"y": 38,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "left",
+"arrive": [
+111.6,
+37.5
+],
+"dest": 12,
+"type": 0
+},
+{
+"x": 26,
+"y": 8,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 303,
+"face": "down",
+"arrive": [
+26.4,
+10.4
+],
+"dest": 7,
+"type": 0
+},
+{
+"x": 94,
+"y": 24,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 301,
+"face": "down",
+"arrive": [
+94.3,
+26.0
+],
+"dest": 48,
+"type": 1
+},
+{
+"x": 79,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 307,
+"to": 301,
+"face": "down",
+"arrive": [
+79.7,
+23.4
+],
+"dest": 66,
+"type": 1
+},
+{
+"x": 72,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 308,
+"to": 301,
+"face": "down",
+"arrive": [
+72.5,
+23.1
+],
+"dest": 67,
+"type": 1
+},
+{
+"x": 54,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 309,
+"to": 301,
+"face": "down",
+"arrive": [
+54.8,
+24.0
+],
+"dest": 63,
+"type": 8
+},
+{
+"x": 36,
+"y": 26,
+"w": 1,
+"h": 1,
+"id": 310,
+"to": 301,
+"face": "down",
+"arrive": [
+36.2,
+27.0
+],
+"dest": 78,
+"type": 1
+},
+{
+"x": 40,
+"y": 48,
+"w": 1,
+"h": 1,
+"id": 311,
+"to": 301,
+"face": "down",
+"arrive": [
+41.0,
+48.9
+],
+"dest": 71,
+"type": 1
+},
+{
+"x": 63,
+"y": 49,
+"w": 1,
+"h": 1,
+"id": 312,
+"to": 301,
+"face": "down",
+"arrive": [
+63.1,
+50.5
+],
+"dest": 74,
+"type": 1
+},
+{
+"x": 86,
+"y": 49,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+86.6,
+50.1
+],
+"dest": 70,
+"type": 1
+},
+{
+"x": 15,
+"y": 47,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "right",
+"arrive": [
+16.1,
+47.8
+],
+"dest": 51,
+"type": 1
+},
+{
+"x": 74,
+"y": 48,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 301,
+"face": "down",
+"arrive": [
+74.8,
+50.1
+],
+"dest": 75,
+"type": 1
+}
+],
+"people": [
+{
+"n": 26,
+"x": 100,
+"y": 76,
+"model": 872,
+"script": 5,
+"flag": 10,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 27,
+"x": 99,
+"y": 82,
+"model": 875,
+"script": 219,
+"flag": 11,
+"move": 5,
+"dir": 3,
+"h": -11.43
+},
+{
+"n": 32,
+"x": 97,
+"y": 78,
+"model": 874,
+"script": 177,
+"flag": 13,
+"move": 5,
+"dir": 3,
+"h": -10.48
+},
+{
+"n": 33,
+"x": 98,
+"y": 77,
+"model": 873,
+"script": 2,
+"flag": 12,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 34,
+"x": 96,
+"y": 94,
+"model": 0,
+"script": 79,
+"flag": 1,
+"move": 3,
+"dir": 3,
+"h": -10.48
+},
+{
+"n": 35,
+"x": 89,
+"y": 76,
+"model": 0,
+"script": 54,
+"flag": 2,
+"move": 3,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 36,
+"x": 94,
+"y": 87,
+"model": 899,
+"script": 20,
+"flag": 6,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 37,
+"x": 94,
+"y": 85,
+"model": 901,
+"script": 18,
+"flag": 7,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 38,
+"x": 93,
+"y": 85,
+"model": 901,
+"script": 18,
+"flag": 8,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 28,
+"x": 96,
+"y": 96,
+"model": 0,
+"script": 157,
+"flag": 5,
+"move": 3,
+"dir": 3,
+"h": -10.48
+},
+{
+"n": 29,
+"x": 89,
+"y": 90,
+"model": 0,
+"script": 73,
+"flag": 3,
+"move": 9,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 30,
+"x": 89,
+"y": 92,
+"model": 0,
+"script": 74,
+"flag": 4,
+"move": 9,
+"dir": 0,
+"h": -10.48
+},
+{
+"n": 31,
+"x": 93,
+"y": 77,
+"model": 1315,
+"script": 3,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 1,
+"x": 25,
+"y": 59,
+"model": 0,
+"script": 86,
+"flag": 17,
+"move": 3,
+"dir": 3,
+"h": -9.51
+},
+{
+"n": 10,
+"x": 34,
+"y": 27,
+"model": 0,
+"script": 73,
+"flag": 16,
+"move": 3,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 24,
+"x": 71,
+"y": 24,
+"model": 0,
+"script": 54,
+"flag": 2,
+"move": 3,
+"dir": 3,
+"h": -9.52
+},
+{
+"n": 25,
+"x": 87,
+"y": 30,
+"model": 893,
+"script": 219,
+"flag": 11,
+"move": 5,
+"dir": 3,
+"h": -9.52
+},
+{
+"n": 2,
+"x": 76,
+"y": 26,
+"model": 894,
+"script": 2,
+"flag": 12,
+"move": 5,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 3,
+"x": 26,
+"y": 10,
+"model": 902,
+"script": 153,
+"flag": 31521,
+"move": 4,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 4,
+"x": 26,
+"y": 14,
+"model": 902,
+"script": 27,
+"flag": 13,
+"move": 5,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 5,
+"x": 77,
+"y": 26,
+"model": 914,
+"script": 177,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": -9.51
+},
+{
+"n": 6,
+"x": 22,
+"y": 35,
+"model": 0,
+"script": 86,
+"flag": 14,
+"move": 9,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 7,
+"x": 22,
+"y": 36,
+"model": 0,
+"script": 87,
+"flag": 15,
+"move": 9,
+"dir": 0,
+"h": -9.51
+},
+{
+"n": 8,
+"x": 48,
+"y": 25,
+"model": 0,
+"script": 78,
+"flag": 7,
+"move": 9,
+"dir": 2,
+"h": -9.51
+},
+{
+"n": 9,
+"x": 77,
+"y": 23,
+"model": 0,
+"script": 78,
+"flag": 10,
+"move": 3,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 11,
+"x": 43,
+"y": 58,
+"model": 0,
+"script": 88,
+"flag": 5,
+"move": 3,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 12,
+"x": 103,
+"y": 30,
+"model": 0,
+"script": 63,
+"flag": 4,
+"move": 3,
+"dir": 1,
+"h": -9.32
+},
+{
+"n": 13,
+"x": 58,
+"y": 23,
+"model": 0,
+"script": 54,
+"flag": 9,
+"move": 3,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 14,
+"x": 69,
+"y": 50,
+"model": 0,
+"script": 146,
+"flag": 19,
+"move": 5,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 15,
+"x": 83,
+"y": 51,
+"model": 0,
+"script": 88,
+"flag": 21,
+"move": 3,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 16,
+"x": 79,
+"y": 26,
+"model": 1830,
+"script": 5,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 17,
+"x": 39,
+"y": 26,
+"model": 1634,
+"script": 20,
+"flag": 23,
+"move": 5,
+"dir": 2,
+"h": -9.52
+},
+{
+"n": 18,
+"x": 62,
+"y": 53,
+"model": 1642,
+"script": 18,
+"flag": 24,
+"move": 5,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 19,
+"x": 62,
+"y": 55,
+"model": 1642,
+"script": 18,
+"flag": 25,
+"move": 5,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 20,
+"x": 71,
+"y": 54,
+"model": 1657,
+"script": 323,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 21,
+"x": 72,
+"y": 55,
+"model": 1657,
+"script": 325,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 22,
+"x": 71,
+"y": 56,
+"model": 1657,
+"script": 327,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 23,
+"x": 26,
+"y": 59,
+"model": 0,
+"script": 143,
+"flag": 18,
+"move": 3,
+"dir": 2,
+"h": -9.51
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_62": {
+"name": "ALOLA_SCHOOL_62",
+"world": 47,
+"origin": [
+2,
+2
+],
+"w": 47,
+"h": 39,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccc......ccccccccccccccccccccccccccccc..cccc",
+"cccccc......ccccccccccccccccccccccccccccc....cc",
+"cc..........ccccccccccccccccccccccccccccc....cc",
+"cc..........ccccccccccccccccccccccccccccc....cc",
+"cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+"cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+"cc\"\"\"\"\"\"....ccccccccccccccccccccccccccccc....cc",
+"cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+"cc.\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+"cccc...c....ccccccccccccccccccccccccccccc....cc",
+"cc..\"...........................c.cc.........cc",
+"cc.\"\"\"\"\".........c.................c...c.....cc",
+"cc\"\"\"\"\"\"...........................c.........cc",
+"cc.\"\"\"\"\".....................................cc",
+"cc\"\"\"\"\"\".....................................cc",
+"cc\"\"\".........................c..............cc",
+"cc\"\"\"\".......................................cc",
+"cc\"\"\"\"\"\".....................................cc",
+"cc\"\"\".\"\".....................................cc",
+"cc\"\"\"\"\"\"............................cc.......cc",
+"cc\"\"\"\"\"\"............................ccc......cc",
+"cc\"\"\"\"\"\"............................ccc......cc",
+"cc\"\".\"\"\".....................................cc",
+"cc\"\"..\"\".....................................cc",
+"cc...........................................cc",
+"cc.......c.........c.........c...............cc",
+"cc...........................................cc",
+"cc...................................cccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_62",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 34,
+"y": 29,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 305,
+"face": "up",
+"arrive": [
+34.4,
+27.9
+],
+"dest": 0,
+"type": 8
+},
+{
+"x": 33,
+"y": 12,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+33.7,
+13.2
+],
+"dest": 55,
+"type": 1
+},
+{
+"x": 11,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 302,
+"face": "left",
+"arrive": [
+11.3,
+10.5
+],
+"dest": 55,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 34,
+"y": 25,
+"model": 885,
+"script": 2,
+"flag": 3,
+"move": 5,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 32,
+"y": 24,
+"model": 886,
+"script": 5,
+"flag": 4,
+"move": 5,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 5,
+"y": 26,
+"model": 0,
+"script": 67,
+"flag": 7,
+"move": 3,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 41,
+"y": 9,
+"model": 0,
+"script": 104,
+"flag": 8,
+"move": 3,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 20,
+"y": 21,
+"model": 0,
+"script": 69,
+"flag": 6,
+"move": 3,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 34,
+"y": 22,
+"model": 887,
+"script": 87,
+"flag": 5,
+"move": 3,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 13,
+"x": 32,
+"y": 26,
+"model": 892,
+"script": 95,
+"flag": 2,
+"move": 3,
+"dir": 3,
+"h": 0.04
+},
+{
+"n": 14,
+"x": 19,
+"y": 15,
+"model": 1381,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 15,
+"y": 13,
+"model": 0,
+"script": 49,
+"flag": 52380,
+"move": 5,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 14,
+"y": 13,
+"model": 0,
+"script": 50,
+"flag": 52380,
+"move": 5,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 36,
+"y": 25,
+"model": 1873,
+"script": 95,
+"flag": 52721,
+"move": 5,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 37,
+"y": 25,
+"model": 1873,
+"script": 163,
+"flag": 52722,
+"move": 5,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 39,
+"y": 25,
+"model": 1347,
+"script": 98,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 43,
+"y": 4,
+"model": 17171,
+"script": 104,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_55": {
+"name": "ALOLA_SCHOOL_55",
+"world": 40,
+"origin": [
+1,
+12
+],
+"w": 32,
+"h": 17,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccc.....cccc",
+"ccccccccccccccccccccccc.....cccc",
+"ccccccccccccccccccccccc..c..cccc",
+"ccccccccccccccccc...ccc..c..cccc",
+"cccccccccccccccc......c..c..cccc",
+"cccccccccccccccc.c............cc",
+"cccccccccccccccc..............cc",
+"cccc........ccc...............cc",
+"cccc..........................cc",
+"cccc..........................cc",
+"cccccccccccccccccccccccc......cc",
+"ccccccccccccccccccccccccc.....cc",
+"cccccccccccccccccccccccccc...ccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_55",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 26,
+"y": 14,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+26.6,
+13.8
+],
+"dest": 62,
+"type": 9
+},
+{
+"x": 4,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 303,
+"face": "right",
+"arrive": [
+4.8,
+10.9
+],
+"dest": 62,
+"type": 1
+},
+{
+"x": 8,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+8.5,
+10.0
+],
+"dest": 58,
+"type": 1
+},
+{
+"x": 26,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "up",
+"arrive": [
+26.9,
+3.6
+],
+"dest": 56,
+"type": 0
+}
+],
+"people": [
+{
+"n": 1,
+"x": 19,
+"y": 5,
+"model": 0,
+"script": 94,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 20,
+"y": 5,
+"model": 0,
+"script": 143,
+"flag": 3,
+"move": 3,
+"dir": 2,
+"h": 0.02
+},
+{
+"n": 3,
+"x": 18,
+"y": 8,
+"model": 0,
+"script": 80,
+"flag": 4,
+"move": 3,
+"dir": 1,
+"h": -0.04
+},
+{
+"n": 4,
+"x": 16,
+"y": 7,
+"model": 0,
+"script": 94,
+"flag": 5,
+"move": 8,
+"dir": 3,
+"h": -0.04
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_56": {
+"name": "ALOLA_SCHOOL_56",
+"world": 41,
+"origin": [
+1,
+10
+],
+"w": 33,
+"h": 17,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccc.....ccccc",
+"ccccccccccccccccccccccc.....ccccc",
+"ccccccccccccccccccccccc..c..ccccc",
+"ccccccccccccccccccccccc..c..ccccc",
+"ccccccccccccccccccccccc..c..ccccc",
+"ccccccccccccccccccccccc.....ccccc",
+"ccccccccccccccccccccccc.....ccccc",
+"cccccccc.cccccccccc.ccc.....ccccc",
+"cccc.........................cccc",
+"cccc.........................cccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_56",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 26,
+"y": 7,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "down",
+"arrive": [
+26.9,
+7.9
+],
+"dest": 55,
+"type": 0
+},
+{
+"x": 19,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+19.9,
+10.1
+],
+"dest": 60,
+"type": 1
+},
+{
+"x": 8,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+8.6,
+10.1
+],
+"dest": 59,
+"type": 1
+},
+{
+"x": 26,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "up",
+"arrive": [
+26.9,
+3.7
+],
+"dest": 57,
+"type": 0
+},
+{
+"x": 26,
+"y": 7,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 306,
+"face": "down",
+"arrive": [
+26.9,
+7.9
+],
+"dest": 56,
+"type": 0
+},
+{
+"x": 26,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 305,
+"face": "up",
+"arrive": [
+26.9,
+3.7
+],
+"dest": 56,
+"type": 0
+}
+],
+"people": [
+{
+"n": 1,
+"x": 23,
+"y": 7,
+"model": 890,
+"script": 87,
+"flag": 2,
+"move": 3,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 26,
+"y": 7,
+"model": 888,
+"script": 5,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 27,
+"y": 7,
+"model": 889,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_57": {
+"name": "ALOLA_SCHOOL_57",
+"world": 42,
+"origin": [
+3,
+14
+],
+"w": 34,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc.cccc..cccccccc",
+"cccccccccccccc......cccc..cccccccc",
+"cccccccccccccc..ccc.cccc..cccccccc",
+"cccccccccccccc..ccc.......cccccccc",
+"cccccc.ccccccc..ccc.......cccccccc",
+"cc.........................ccccccc",
+"cc.........................ccccccc",
+"cc.........................ccccccc",
+"cccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_57",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 24,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "down",
+"arrive": [
+24.8,
+5.2
+],
+"dest": 56,
+"type": 0
+},
+{
+"x": 6,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+6.5,
+7.5
+],
+"dest": 61,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 26,
+"y": 8,
+"model": 1400,
+"script": 78,
+"flag": 50336,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 6,
+"y": 7,
+"model": 0,
+"script": 81,
+"flag": 2,
+"move": 5,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 12,
+"y": 8,
+"model": 1347,
+"script": 77,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 12,
+"y": 9,
+"model": 1347,
+"script": 149,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 14,
+"y": 5,
+"model": 1347,
+"script": 163,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_58": {
+"name": "ALOLA_SCHOOL_58",
+"world": 43,
+"origin": [
+14,
+14
+],
+"w": 12,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"ccc......ccc",
+"ccc..cc..ccc",
+"ccc......ccc",
+"ccc.....cccc",
+"ccc......ccc",
+"cccc.c..cccc",
+"ccc......ccc",
+"ccc......ccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_58",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+6.7,
+10.0
+],
+"dest": 55,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 2,
+"model": 0,
+"script": 86,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 3,
+"y": 8,
+"model": 0,
+"script": 94,
+"flag": 4,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 5,
+"y": 8,
+"model": 0,
+"script": 94,
+"flag": 3,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 8,
+"y": 3,
+"model": 0,
+"script": 95,
+"flag": 5,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 6,
+"y": 5,
+"model": 0,
+"script": 95,
+"flag": 6,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 3,
+"y": 3,
+"model": 995,
+"script": 95,
+"flag": 30569,
+"move": 9,
+"dir": 1,
+"h": -0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_59": {
+"name": "ALOLA_SCHOOL_59",
+"world": 44,
+"origin": [
+14,
+14
+],
+"w": 12,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"ccc......ccc",
+"ccc..cc..ccc",
+"ccc......ccc",
+"ccc......ccc",
+"ccc......ccc",
+"ccc..c.c.ccc",
+"ccc......ccc",
+"ccc......ccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_59",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+6.7,
+10.0
+],
+"dest": 56,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 2,
+"model": 0,
+"script": 76,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 6,
+"y": 8,
+"model": 0,
+"script": 69,
+"flag": 3,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 4,
+"y": 8,
+"model": 0,
+"script": 70,
+"flag": 4,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 5,
+"y": 5,
+"model": 0,
+"script": 49,
+"flag": 5,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 6,
+"y": 5,
+"model": 0,
+"script": 67,
+"flag": 6,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 5,
+"y": 2,
+"model": 21,
+"script": 87,
+"flag": 52845,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 5,
+"y": 5,
+"model": 21,
+"script": 52,
+"flag": 52841,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 6,
+"y": 5,
+"model": 21,
+"script": 67,
+"flag": 52843,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 4,
+"y": 8,
+"model": 21,
+"script": 94,
+"flag": 52842,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 6,
+"y": 8,
+"model": 21,
+"script": 95,
+"flag": 52844,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 5,
+"y": 2,
+"model": 1347,
+"script": 150,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_60": {
+"name": "ALOLA_SCHOOL_60",
+"world": 45,
+"origin": [
+14,
+13
+],
+"w": 12,
+"h": 14,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"cccc....cccc",
+"ccc..c...ccc",
+"ccc......ccc",
+"ccc......ccc",
+"ccc..cc..ccc",
+"ccc.cc...ccc",
+"ccc......ccc",
+"ccc......ccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_60",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+6.7,
+11.0
+],
+"dest": 56,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 7,
+"y": 5,
+"model": 0,
+"script": 63,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 8,
+"y": 4,
+"model": 0,
+"script": 147,
+"flag": 3,
+"move": 7,
+"dir": 3,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_61": {
+"name": "ALOLA_SCHOOL_61",
+"world": 46,
+"origin": [
+14,
+14
+],
+"w": 12,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"ccc......ccc",
+"ccc......ccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_61",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+6.7,
+10.0
+],
+"dest": 57,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 4,
+"y": 5,
+"model": 0,
+"script": 85,
+"flag": 50346,
+"move": 9,
+"dir": 2,
+"h": 0.1
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R1_ROOM_77": {
+"name": "ALOLA_R1_ROOM_77",
+"world": 62,
+"origin": [
+4,
+4
+],
+"w": 32,
+"h": 26,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc........c...................cc",
+"cc.......cc...................cc",
+"cc.......cc...................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_R1_ROOM_77",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+16.0,
+22.0
+],
+"dest": 0,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 16,
+"y": 16,
+"model": 0,
+"script": 66,
+"flag": 5030,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 18,
+"y": 19,
+"model": 884,
+"script": 2,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 9,
+"y": 13,
+"model": 0,
+"script": 61,
+"flag": 5290,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 5,
+"x": 22,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5400,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 6,
+"x": 18,
+"y": 15,
+"model": 0,
+"script": 69,
+"flag": 2,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 21,
+"y": 18,
+"model": 0,
+"script": 61,
+"flag": 3,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 22,
+"y": 15,
+"model": 0,
+"script": 48,
+"flag": 4,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 9,
+"y": 18,
+"model": 0,
+"script": 76,
+"flag": 5,
+"move": 8,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 14,
+"y": 16,
+"model": 1232,
+"script": 184,
+"flag": 5755,
+"move": 9,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_48": {
+"name": "HAUOLI_ROOM_48",
+"world": 36,
+"origin": [
+0,
+2
+],
+"w": 22,
+"h": 16,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccc",
+"cccccccccccccccccccccc",
+"cc...........c......cc",
+"cc...........c......cc",
+"cc..................cc",
+"cc..................cc",
+"cc.....ccccc........cc",
+"cc..................cc",
+"cc..................cc",
+"cc.....cc...cc......cc",
+"cc..................cc",
+"cc..................cc",
+"cc..................cc",
+"cc..................cc",
+"cccccccccccccccccccccc",
+"cccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_48",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 10,
+"y": 12,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 306,
+"face": "up",
+"arrive": [
+10.7,
+12.2
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 10,
+"model": 0,
+"script": 76,
+"flag": 50060,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 10,
+"y": 8,
+"model": 895,
+"script": 219,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 10,
+"y": 5,
+"model": 0,
+"script": 55,
+"flag": 1,
+"move": 3,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 8,
+"y": 5,
+"model": 0,
+"script": 55,
+"flag": 5170,
+"move": 3,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 15,
+"y": 9,
+"model": 0,
+"script": 74,
+"flag": 3,
+"move": 3,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 5,
+"y": 5,
+"model": 0,
+"script": 73,
+"flag": 2,
+"move": 3,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 7,
+"x": 9,
+"y": 3,
+"model": 0,
+"script": 55,
+"flag": 51760,
+"move": 7,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_51": {
+"name": "HAUOLI_ROOM_51",
+"world": 38,
+"origin": [
+6,
+11
+],
+"w": 29,
+"h": 17,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc",
+"cc.........................cc",
+"cc.........................cc",
+"cc...........cc............cc",
+"cc.........................cc",
+"cc.........................cc",
+"cc.........................cc",
+"cc...............cc.c.cc...cc",
+"cc..............cccc.......cc",
+"cc.........................cc",
+"cc.........................cc",
+"cc.........................cc",
+"cc.........................cc",
+"cc.........................cc",
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_51",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 14,
+"y": 13,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "up",
+"arrive": [
+14.0,
+12.3
+],
+"dest": 13,
+"type": 9
+},
+{
+"x": 14,
+"y": 8,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 303,
+"face": "down",
+"arrive": [
+14.0,
+8.8
+],
+"dest": 52,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 24,
+"y": 10,
+"model": 0,
+"script": 55,
+"flag": 6,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 24,
+"y": 10,
+"model": 0,
+"script": 163,
+"flag": 7,
+"move": 7,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 15,
+"y": 8,
+"model": 0,
+"script": 79,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 24,
+"y": 4,
+"model": 0,
+"script": 59,
+"flag": 3,
+"move": 9,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 9,
+"y": 10,
+"model": 0,
+"script": 55,
+"flag": 4,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 11,
+"y": 10,
+"model": 0,
+"script": 146,
+"flag": 5,
+"move": 7,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_52": {
+"name": "HAUOLI_ROOM_52",
+"world": 38,
+"origin": [
+89,
+12
+],
+"w": 21,
+"h": 12,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc",
+"cccccccccccccc....ccc",
+"cccccccccccccc....ccc",
+"ccccccccccccccc...ccc",
+"cccccccccccccc....ccc",
+"cccccc.ccccccc....ccc",
+"ccc...............ccc",
+"cccc..............ccc",
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_52",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 15,
+"y": 3,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 302,
+"face": "right",
+"arrive": [
+16.3,
+3.1
+],
+"dest": 51,
+"type": 8
+},
+{
+"x": 6,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 305,
+"face": "down",
+"arrive": [
+6.0,
+7.4
+],
+"dest": 53,
+"type": 1
+}
+],
+"people": [],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_53": {
+"name": "HAUOLI_ROOM_53",
+"world": 38,
+"origin": [
+173,
+14
+],
+"w": 14,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccccc",
+"cccccccccccccc",
+"cccccccccccccc",
+"cccccccccccccc",
+"ccc........ccc",
+"ccc.....cccccc",
+"ccc..cc.cccccc",
+"cccc....cccccc",
+"cccc.......ccc",
+"ccccccc.cccccc",
+"cccccccccccccc",
+"cccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_53",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 7,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 304,
+"face": "up",
+"arrive": [
+7.3,
+8.5
+],
+"dest": 52,
+"type": 9
+}
+],
+"people": [
+{
+"n": 7,
+"x": 5,
+"y": 4,
+"model": 1382,
+"script": 20,
+"flag": 1,
+"move": 9,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_63": {
+"name": "HAUOLI_ROOM_63",
+"world": 48,
+"origin": [
+2,
+0
+],
+"w": 40,
+"h": 32,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc..ccc.........ccccccc",
+"cc.....cccccccc......................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"cc...............c...ccccccccccccc...ccc",
+"cc......c.cc.....c...ccccccccccccc...ccc",
+"cc.....c.....c...c...ccccccccccccc...ccc",
+"cc....c.......cccc...ccccccccccccc...ccc",
+"cc....c..ccc..cccc....ccccccccccc....ccc",
+"cc.....c.....cccc.....ccccccccccc....ccc",
+"cc......ccccc........................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"ccccccccccccccccc.....cccccccccccccccccc",
+"cccccccccccccccccc...ccccccccccccccccccc",
+"cccccccccccccccccc...ccccccccccccccccccc",
+"cccccccccccccccccc...ccccccccccccccccccc",
+"cccccccccccccccccc...ccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_63",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 19,
+"y": 29,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 309,
+"face": "up",
+"arrive": [
+19.7,
+28.5
+],
+"dest": 13,
+"type": 9
+},
+{
+"x": 19,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+19.7,
+10.6
+],
+"dest": 64,
+"type": 8
+},
+{
+"x": 29,
+"y": 20,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+29.4,
+21.0
+],
+"dest": 65,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 25,
+"y": 7,
+"model": 0,
+"script": 61,
+"flag": 5477,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 2,
+"x": 28,
+"y": 7,
+"model": 0,
+"script": 85,
+"flag": 5475,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 13,
+"x": 26,
+"y": 7,
+"model": 999,
+"script": 57,
+"flag": 5655,
+"move": 5,
+"dir": 1,
+"h": 1.67
+},
+{
+"n": 20,
+"x": 9,
+"y": 12,
+"model": 1423,
+"script": 98,
+"flag": 50225,
+"move": 3,
+"dir": 1,
+"h": 1.67
+},
+{
+"n": 21,
+"x": 10,
+"y": 12,
+"model": 1424,
+"script": 149,
+"flag": 50224,
+"move": 3,
+"dir": 0,
+"h": 1.68
+},
+{
+"n": 22,
+"x": 14,
+"y": 11,
+"model": 1411,
+"script": 83,
+"flag": 8,
+"move": 5,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 23,
+"x": 9,
+"y": 21,
+"model": 0,
+"script": 74,
+"flag": 3,
+"move": 3,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 24,
+"x": 10,
+"y": 9,
+"model": 1413,
+"script": 153,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 2.14
+},
+{
+"n": 25,
+"x": 10,
+"y": 9,
+"model": 1414,
+"script": 175,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 2.14
+},
+{
+"n": 3,
+"x": 10,
+"y": 9,
+"model": 1416,
+"script": 146,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 4,
+"x": 8,
+"y": 11,
+"model": 1412,
+"script": 89,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 1.67
+},
+{
+"n": 5,
+"x": 11,
+"y": 21,
+"model": 0,
+"script": 73,
+"flag": 4,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 12,
+"y": 11,
+"model": 1412,
+"script": 89,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 1.67
+},
+{
+"n": 7,
+"x": 9,
+"y": 8,
+"model": 1412,
+"script": 80,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 8,
+"x": 11,
+"y": 8,
+"model": 1412,
+"script": 77,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 9,
+"x": 23,
+"y": 19,
+"model": 0,
+"script": 65,
+"flag": 2,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 9,
+"y": 18,
+"model": 0,
+"script": 60,
+"flag": 5,
+"move": 8,
+"dir": 0,
+"h": 1.68
+},
+{
+"n": 11,
+"x": 14,
+"y": 16,
+"model": 0,
+"script": 49,
+"flag": 6,
+"move": 8,
+"dir": 0,
+"h": 1.68
+},
+{
+"n": 12,
+"x": 13,
+"y": 16,
+"model": 0,
+"script": 113,
+"flag": 7,
+"move": 3,
+"dir": 0,
+"h": 1.73
+},
+{
+"n": 14,
+"x": 30,
+"y": 7,
+"model": 0,
+"script": 65,
+"flag": 50660,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 15,
+"x": 32,
+"y": 7,
+"model": 0,
+"script": 79,
+"flag": 50661,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 16,
+"x": 31,
+"y": 9,
+"model": 1469,
+"script": 184,
+"flag": 51100,
+"move": 3,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 17,
+"x": 9,
+"y": 9,
+"model": 1558,
+"script": 335,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 18,
+"x": 12,
+"y": 9,
+"model": 1558,
+"script": 335,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 19,
+"x": 13,
+"y": 9,
+"model": 1558,
+"script": 335,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_64": {
+"name": "HAUOLI_ROOM_64",
+"world": 49,
+"origin": [
+1,
+5
+],
+"w": 23,
+"h": 20,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccc",
+"ccccccccccccccccccccccc",
+"cccccccccccccccc....ccc",
+"ccc...ccccccc..ccc..ccc",
+"ccc............ccc..ccc",
+"cccc...........c....ccc",
+"cccc.ccc...cc..ccc..ccc",
+"cccc...........ccc..ccc",
+"ccccccc.....cccc....ccc",
+"cc...............c..ccc",
+"cc..................ccc",
+"cc........ccc..c.c..ccc",
+"cc........ccc.......ccc",
+"cc...cccc......c.c..ccc",
+"cc...............c..ccc",
+"cc..................ccc",
+"cc..................ccc",
+"cc..................ccc",
+"ccccccccccccccccccccccc",
+"ccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_64",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 11,
+"y": 16,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+11.1,
+15.7
+],
+"dest": 63,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 11,
+"y": 11,
+"model": 0,
+"script": 55,
+"flag": 50301,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 6,
+"y": 2,
+"model": 0,
+"script": 93,
+"flag": 50296,
+"move": 5,
+"dir": 1,
+"h": -0.48
+},
+{
+"n": 13,
+"x": 8,
+"y": 2,
+"model": 0,
+"script": 93,
+"flag": 50297,
+"move": 5,
+"dir": 1,
+"h": -0.48
+},
+{
+"n": 18,
+"x": 10,
+"y": 2,
+"model": 0,
+"script": 93,
+"flag": 50298,
+"move": 5,
+"dir": 1,
+"h": -0.48
+},
+{
+"n": 19,
+"x": 12,
+"y": 2,
+"model": 0,
+"script": 93,
+"flag": 50299,
+"move": 5,
+"dir": 1,
+"h": -0.48
+},
+{
+"n": 20,
+"x": 13,
+"y": 13,
+"model": 1398,
+"script": 92,
+"flag": 50310,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 21,
+"x": 18,
+"y": 9,
+"model": 1398,
+"script": 53,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 0.21
+},
+{
+"n": 22,
+"x": 19,
+"y": 15,
+"model": 1,
+"script": 83,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 23,
+"x": 19,
+"y": 15,
+"model": 2,
+"script": 79,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 24,
+"x": 19,
+"y": 15,
+"model": 3,
+"script": 93,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 19,
+"y": 15,
+"model": 4,
+"script": 78,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 19,
+"y": 15,
+"model": 5,
+"script": 81,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 19,
+"y": 15,
+"model": 6,
+"script": 91,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 19,
+"y": 15,
+"model": 7,
+"script": 86,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 19,
+"y": 15,
+"model": 8,
+"script": 87,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 19,
+"y": 15,
+"model": 9,
+"script": 73,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 19,
+"y": 15,
+"model": 10,
+"script": 74,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 19,
+"y": 15,
+"model": 11,
+"script": 67,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 19,
+"y": 15,
+"model": 12,
+"script": 95,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 19,
+"y": 15,
+"model": 13,
+"script": 69,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 14,
+"x": 19,
+"y": 15,
+"model": 14,
+"script": 80,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 15,
+"x": 19,
+"y": 15,
+"model": 15,
+"script": 68,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 16,
+"x": 6,
+"y": 7,
+"model": 0,
+"script": 56,
+"flag": 50300,
+"move": 5,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 17,
+"x": 12,
+"y": 7,
+"model": 16,
+"script": 92,
+"flag": 50302,
+"move": 0,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_65": {
+"name": "HAUOLI_ROOM_65",
+"world": 50,
+"origin": [
+0,
+1
+],
+"w": 19,
+"h": 20,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccc",
+"ccccccccccccccccccc",
+"ccccccccccccccccccc",
+"ccccc.ccccccccccccc",
+"ccccc.c.......ccccc",
+"cccc..........ccccc",
+"cccc..........ccccc",
+"cccc....c..c..ccccc",
+"cccc....c..c..ccccc",
+"cccc...........cccc",
+"cccc...........cccc",
+"cccc....c..c.c.cccc",
+"cccc....c..c.c.cccc",
+"cccc....c..c...cccc",
+"cccc...........cccc",
+"cccccc........ccccc",
+"cccccc........ccccc",
+"ccccccccc.ccccccccc",
+"ccccccccccccccccccc",
+"ccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_65",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 9,
+"y": 17,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+9.8,
+16.8
+],
+"dest": 63,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 14,
+"y": 8,
+"model": 0,
+"script": 65,
+"flag": 1,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 14,
+"y": 7,
+"model": 1397,
+"script": 65,
+"flag": 2,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 10,
+"y": 12,
+"model": 0,
+"script": 80,
+"flag": 3,
+"move": 3,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 4,
+"y": 10,
+"model": 0,
+"script": 86,
+"flag": 4,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 13,
+"y": 4,
+"model": 0,
+"script": 78,
+"flag": 5,
+"move": 3,
+"dir": 0,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_66": {
+"name": "HAUOLI_ROOM_66",
+"world": 51,
+"origin": [
+1,
+0
+],
+"w": 18,
+"h": 16,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccc",
+"cccccccccccccccccc",
+"cc..............cc",
+"cc..............cc",
+"cc..............cc",
+"cc..............cc",
+"cc..............cc",
+"cc..............cc",
+"cc....cc..ccc...cc",
+"cc....cc..ccc...cc",
+"cc..............cc",
+"cc..............cc",
+"cc..............cc",
+"cc..............cc",
+"cccccccccccccccccc",
+"cccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_66",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 9,
+"y": 12,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 307,
+"face": "up",
+"arrive": [
+9.2,
+12.0
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 14,
+"y": 5,
+"model": 0,
+"script": 80,
+"flag": 2,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 4,
+"y": 11,
+"model": 0,
+"script": 53,
+"flag": 7,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 12,
+"y": 4,
+"model": 0,
+"script": 70,
+"flag": 6,
+"move": 9,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 9,
+"y": 8,
+"model": 0,
+"script": 68,
+"flag": 3,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 14,
+"y": 9,
+"model": 0,
+"script": 73,
+"flag": 4,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 14,
+"y": 10,
+"model": 0,
+"script": 170,
+"flag": 5,
+"move": 7,
+"dir": 0,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_67": {
+"name": "HAUOLI_ROOM_67",
+"world": 52,
+"origin": [
+0,
+0
+],
+"w": 20,
+"h": 25,
+"outdoor": false,
+"rows": [
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".....c...........ccc",
+".....c...........ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+"cccccccccccccccccccc",
+"cccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_67",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 10,
+"y": 18,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 308,
+"face": "up",
+"arrive": [
+10.7,
+17.7
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 10,
+"y": 13,
+"model": 0,
+"script": 68,
+"flag": 5160,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 8,
+"y": 16,
+"model": 0,
+"script": 59,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 4,
+"y": 14,
+"model": 0,
+"script": 86,
+"flag": 3,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 6,
+"y": 11,
+"model": 0,
+"script": 80,
+"flag": 5605,
+"move": 9,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_68": {
+"name": "HAUOLI_ROOM_68",
+"world": 53,
+"origin": [
+7,
+9
+],
+"w": 26,
+"h": 21,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccc..cc..cccccccccc",
+"cccccccccc..cc..cccccccccc",
+"cc.....................ccc",
+"cc......................cc",
+"cc.....................ccc",
+"cc.....................ccc",
+"cc..c.cc.c......c.cc...ccc",
+"cc....................cccc",
+"cc....................cccc",
+"ccccccccccc....ccccccccccc",
+"cccccccccccc..cccccccccccc",
+"ccccccccccc....ccccccccccc",
+"ccccccccccccc.cccccccccccc",
+"cccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_68",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 13,
+"y": 19,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 313,
+"face": "up",
+"arrive": [
+13.0,
+18.6
+],
+"dest": 14,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 22,
+"y": 15,
+"model": 0,
+"script": 64,
+"flag": 2,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 21,
+"y": 9,
+"model": 0,
+"script": 54,
+"flag": 3,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 11,
+"y": 12,
+"model": 0,
+"script": 73,
+"flag": 4,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 10,
+"y": 11,
+"model": 0,
+"script": 74,
+"flag": 5,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 13,
+"y": 8,
+"model": 0,
+"script": 65,
+"flag": 5175,
+"move": 9,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_70": {
+"name": "HAUOLI_ROOM_70",
+"world": 55,
+"origin": [
+14,
+12
+],
+"w": 12,
+"h": 16,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"ccc......ccc",
+"ccc..ccccccc",
+"cccc.ccccccc",
+"cccc.ccccccc",
+"cccc.ccccccc",
+"ccc..ccccccc",
+"cccc.ccccccc",
+"ccc.....cccc",
+"ccc.....cccc",
+"cccc....cccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_70",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 13,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+6.0,
+12.8
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 6,
+"y": 8,
+"model": 0,
+"script": 88,
+"flag": 2,
+"move": 8,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 7,
+"y": 11,
+"model": 1347,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 5,
+"y": 10,
+"model": 1347,
+"script": 150,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 6,
+"y": 10,
+"model": 1347,
+"script": 150,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 7,
+"y": 10,
+"model": 1347,
+"script": 150,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_71": {
+"name": "HAUOLI_ROOM_71",
+"world": 56,
+"origin": [
+0,
+8
+],
+"w": 38,
+"h": 21,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc",
+"c...................................cc",
+"c...................................cc",
+"c...................................cc",
+"c...................................cc",
+"c...................................cc",
+"c...................................cc",
+"c...................................cc",
+"cccc................................cc",
+"cccc................................cc",
+"cccc.....c..........................cc",
+"cccc....c..c........................cc",
+"cccc....c..c.cc...cc.cc.cc.c..c.....cc",
+"cccc......cc.........cc.............cc",
+"cccc................................cc",
+"cccc................................cc",
+"cccc................................cc",
+"cccc................................cc",
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_71",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 17,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 311,
+"face": "up",
+"arrive": [
+16.7,
+17.2
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 27,
+"y": 14,
+"model": 0,
+"script": 59,
+"flag": 8,
+"move": 8,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 13,
+"x": 32,
+"y": 16,
+"model": 0,
+"script": 76,
+"flag": 3,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 14,
+"x": 7,
+"y": 6,
+"model": 0,
+"script": 63,
+"flag": 4,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 15,
+"x": 8,
+"y": 6,
+"model": 0,
+"script": 148,
+"flag": 5,
+"move": 7,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 16,
+"x": 25,
+"y": 11,
+"model": 0,
+"script": 60,
+"flag": 6,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 20,
+"y": 12,
+"model": 0,
+"script": 170,
+"flag": 7,
+"move": 7,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 19,
+"y": 13,
+"model": 0,
+"script": 58,
+"flag": 2,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 9,
+"y": 16,
+"model": 0,
+"script": 62,
+"flag": 50398,
+"move": 9,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 16,
+"y": 9,
+"model": 0,
+"script": 78,
+"flag": 50670,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 16,
+"y": 14,
+"model": 1386,
+"script": 158,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 7,
+"x": 13,
+"y": 9,
+"model": 0,
+"script": 79,
+"flag": 9,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 32,
+"y": 11,
+"model": 0,
+"script": 53,
+"flag": 10,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 31,
+"y": 10,
+"model": 0,
+"script": 54,
+"flag": 11,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 16,
+"y": 13,
+"model": 1847,
+"script": 79,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 11,
+"x": 16,
+"y": 14,
+"model": 1847,
+"script": 54,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 12,
+"x": 17,
+"y": 14,
+"model": 1847,
+"script": 53,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_74": {
+"name": "HAUOLI_ROOM_74",
+"world": 59,
+"origin": [
+0,
+0
+],
+"w": 18,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccc",
+"cccccccccccccccccc",
+"ccc.cccccccccccccc",
+"ccc..ccccccccccccc",
+"ccc........ccccccc",
+"ccc........ccccccc",
+"ccc........ccccccc",
+"ccc...ccc..ccccccc",
+"ccc............ccc",
+"ccc............ccc",
+"cccccccccccc.ccccc",
+"cccccccccccccccccc",
+"cccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_74",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 12,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 312,
+"face": "up",
+"arrive": [
+12.6,
+10.1
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 9,
+"y": 3,
+"model": 0,
+"script": 86,
+"flag": 2,
+"move": 8,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 10,
+"y": 4,
+"model": 0,
+"script": 144,
+"flag": 3,
+"move": 7,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 12,
+"y": 6,
+"model": 0,
+"script": 55,
+"flag": 5530,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 14,
+"y": 6,
+"model": 0,
+"script": 55,
+"flag": 5750,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 3,
+"y": 6,
+"model": 0,
+"script": 63,
+"flag": 4,
+"move": 8,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 3,
+"y": 3,
+"model": 0,
+"script": 87,
+"flag": 5,
+"move": 8,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_75": {
+"name": "HAUOLI_ROOM_75",
+"world": 60,
+"origin": [
+1,
+9
+],
+"w": 16,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccccccc",
+"cccccccccccccccc",
+"cccccccccccccccc",
+"cc......cccccccc",
+"cc.......cccc.cc",
+"cc............cc",
+"ccc...........cc",
+"ccc...........cc",
+"cccccccc......cc",
+"ccccccccccc.cccc",
+"cccccccccccccccc",
+"cccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_75",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 11,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 305,
+"face": "up",
+"arrive": [
+11.6,
+8.9
+],
+"dest": 13,
+"type": 9
+},
+{
+"x": 5,
+"y": 3,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+5.1,
+3.8
+],
+"dest": 76,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 10,
+"y": 4,
+"model": 0,
+"script": 55,
+"flag": 5930,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 7,
+"y": 3,
+"model": 0,
+"script": 80,
+"flag": 5931,
+"move": 9,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_76": {
+"name": "HAUOLI_ROOM_76",
+"world": 61,
+"origin": [
+4,
+6
+],
+"w": 17,
+"h": 16,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccc",
+"ccccccccccccccccc",
+"ccccccccccccccccc",
+"cccccc.....cccccc",
+"ccccc.......ccccc",
+"ccccc........cccc",
+"cccc.........cccc",
+"cccc....c....cccc",
+"cccc.........cccc",
+"ccccc........cccc",
+"ccccc.......ccccc",
+"ccccccc...ccccccc",
+"cccccccc.cccccccc",
+"cccccccc.cccccccc",
+"ccccccccccccccccc",
+"ccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_76",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 8,
+"y": 13,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+8.6,
+12.6
+],
+"dest": 75,
+"type": 9
+}
+],
+"people": [],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_78": {
+"name": "HAUOLI_ROOM_78",
+"world": 63,
+"origin": [
+4,
+4
+],
+"w": 32,
+"h": 26,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cc........c...................cc",
+"cc.......cc...................cc",
+"cc.......cc...................cc",
+"cc............................cc",
+"cc............................cc",
+"cc............................cc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_78",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 310,
+"face": "up",
+"arrive": [
+16.0,
+22.0
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 16,
+"y": 16,
+"model": 0,
+"script": 66,
+"flag": 5030,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 9,
+"y": 13,
+"model": 0,
+"script": 61,
+"flag": 5291,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 8,
+"x": 21,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5400,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 9,
+"x": 22,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5402,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 10,
+"x": 20,
+"y": 19,
+"model": 0,
+"script": 52,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 12,
+"y": 14,
+"model": 0,
+"script": 56,
+"flag": 3,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 22,
+"y": 16,
+"model": 0,
+"script": 60,
+"flag": 5060,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 9,
+"y": 18,
+"model": 0,
+"script": 53,
+"flag": 4,
+"move": 8,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 14,
+"y": 16,
+"model": 1232,
+"script": 184,
+"flag": 5755,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 8,
+"y": 16,
+"model": 0,
+"script": 80,
+"flag": 51051,
+"move": 9,
+"dir": 3,
+"h": 0.04
+},
+{
+"n": 6,
+"x": 11,
+"y": 19,
+"model": 0,
+"script": 312,
+"flag": 5,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 12,
+"y": 20,
+"model": 0,
+"script": 313,
+"flag": 6,
+"move": 9,
+"dir": 2,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
 "HAUOLI_OUTSKIRTS": {
 "name": "HAUOLI_OUTSKIRTS",
 "world": 0,

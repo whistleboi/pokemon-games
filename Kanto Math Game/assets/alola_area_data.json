@@ -2722,7 +2722,7 @@
       "region": "ALOLA",
       "backgrounds": { "main": "iki_town.png", "mom_home": "alola_mom_home.png", "kahuna": "iki_trial_grounds.png" },
       "has_gym": true,
-      "travel_options": [
+      "travel_options": [{"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}, 
         {"text": "Route 1 (to Hau'oli)", "target_area": "ALOLA_ROUTE_1"},
         {"text": "Ruins of Conflict", "target_area": "RUINS_OF_CONFLICT", "condition": "beat_alola_champion"}
       ],
@@ -2744,7 +2744,7 @@
       "backgrounds": { "main": "hauoli_city.png", "pokecenter": "hauoli_center.png", "marina": "hauoli_marina.png" },
       "has_gym": true,
       "gym": {"trainers": [], "leader": {"name": "Ilima (Trial Captain)", "class": "GYM_LEADER", "sprite": "ilima_trial_captain.png", "team": [734, 235], "levels": [9, 10], "dialogue": {"intro": ["Ilima: You've completed Verdant Cavern. Now face me — the trial captain — in a proper battle!"], "player_won": ["Ilima: Wonderful! You've earned the Normalium Z! Use Z-Moves wisely."], "player_lost": ["Ilima: Not quite. Train more and return — I'll be here."]}, "rewards": {"balls": 5, "NORMALIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "NORMALIUM_Z", "movesets": {"734": ["TACKLE", "PURSUIT", "LEER"], "235": ["EMBER", "TACKLE"]}}, "requirements": {"badges": 0, "fail_text": "Complete your first trial at Verdant Cavern!", "flag": "VERDANT_CAVERN_boss_defeated"}},
-      "travel_options": [
+      "travel_options": [{"text": "Hau'oli Outskirts", "target_area": "HAUOLI_OUTSKIRTS"}, 
         {"text": "Route 1 (to Iki Town)", "target_area": "ALOLA_ROUTE_1"},
         {"text": "Route 2 (to Hau'oli Outskirts)", "target_area": "ALOLA_ROUTE_2"},
         {"text": "Verdant Cavern", "target_area": "VERDANT_CAVERN"},
@@ -3107,7 +3107,7 @@
         "sos_pool": "MOUNT_LANAKILA_SOS_PERCENTAGES",
         "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{friend_name}", "class": "RIVAL", "sprite": "{friend_character}", "is_boss_battle": true, "team": [169, 461, 448, 773], "levels": [52, 52, 52, 53], "rewards": {"balls": 6}, "victory_flag": "defeated_gladion_lanakila", "dialogue": {"intro": ["{friend_name}: ...You. Battle me. I need to see how strong I really am."], "player_won": ["{friend_name}: Hmph. Not bad."], "player_lost": ["{friend_name}: Is that all?"]}}, "flag_check": "defeated_gladion_lanakila", "condition": "has_groundium_z_badge"}]
     },
-    "MAHALO_TRAIL": {"area_type": "town", "route_name": "Mahalo Trail", "region": "ALOLA", "travel_options": [{"text": "Iki Town", "target_area": "IKI_TOWN"}], "next_area": "IKI_TOWN"},
+    "MAHALO_TRAIL": {"area_type": "town", "route_name": "Mahalo Trail", "region": "ALOLA", "travel_options": [{"text": "Iki Town", "target_area": "IKI_TOWN"}, {"text": "Plank Bridge", "target_area": "MAHALO_BRIDGE"}], "next_area": "IKI_TOWN"},
     "MAHALO_BRIDGE": {"area_type": "town", "route_name": "Plank Bridge", "region": "ALOLA", "travel_options": [{"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}], "next_area": "MAHALO_TRAIL"},
     "HAUOLI_OUTSKIRTS": {"area_type": "town", "route_name": "Hau'oli Outskirts", "region": "ALOLA", "grass_pool_percentages": "ALOLA_ROUTE_1_PERCENTAGES", "travel_options": [{"text": "Route 1", "target_area": "ALOLA_ROUTE_1"}, {"text": "Hau'oli City", "target_area": "HAUOLI_CITY"}], "next_area": "ALOLA_ROUTE_1"},
     "ALOLA_ROUTE_1": {

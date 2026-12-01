@@ -2359110,7 +2359110,7 @@
    "cccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccc\"\"\"\"............ccccccc",
    "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc...............ccccccc\"\"\"\"\"\"\".....\"\"\"....cccccc",
    "ccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.............ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cccccc",
-   "cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccc",
+   "cc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccD...................cccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccc",
    "cc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................c....cccc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....ccccc",
    "c.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccc....cccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...csccc",
    "c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c..............ccccccc....c.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..cssscc",
@@ -2359119,7 +2359119,7 @@
    "<.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc..................\"\"\"\"\"\"\"\"\"\"....oooosss",
    "<......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccc..................\"\"\"\"\"\"\"\"\"\"...coooosss",
    "<....ccc................cccccccccccccccccccccccccccccccccccccccccccccc...cc.............ccccccccccccc...............c.\"\"\"\"\"\"\"\"\"\"...cooooosss",
-   "cc....ccc..................ccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccc...............c\"\"\"\"\"\"\"\"\"...coooooosss",
+   "cc....ccc..................ccccccccccccccccccccccccccccccccccccccccccc.D..............cccccccccccccccc...............c\"\"\"\"\"\"\"\"\"...coooooosss",
    "ccc....cc...................cccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccc............c...\"\"\"\"\"\"\"....cooooooosss",
    "cccco........................cccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccc........c......\"\"\"\"\"...oooooooooosss",
    "cccoooc.......................ccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccc.....c.........\"\"\"\"ooooooooooooosss",
@@ -2359133,12 +2359133,12 @@
    "cooooooooooccooc.........c..................cccccccc.............cccccccccccccccccccccccccccccccccccccccccc......oooocccccccoooooooosssscccc",
    "coooooooooocooo......o........................cccc.............cccccccccccccccccccccccccccccccccccccccccccc......ooocccccccoooooooossssscccc",
    "ooooooooooooooo.....cooc.....................................cccccccccccccccccccccccccccccccccccccccccccccc......oooccccccoooooooosssssccccc",
-   "<oooooooooooooooo...oooocc.................................ccccccccccccccccccccccccccccccccccccccccccccccccc\"....oooccccccooooooossssscccccc",
-   "<ssoooooooooooooooocoooooooc.............................cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
-   "<ssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
-   "<sssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
-   "<ssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ooooosssscccccccccc",
-   "<sssssssoooooooooooooooooooossssoo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"...ooooooooooossssccccccccccc",
+   "soooooooooooooooo...oooocc.................................ccccccccccccccccccccccccccccccccccccccccccccccccc\"....oooccccccooooooossssscccccc",
+   "sssoooooooooooooooocoooooooc.............................cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
+   "sssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
+   "ssssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
+   "sssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ooooosssscccccccccc",
+   "ssssssssoooooooooooooooooooossssoo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"...ooooooooooossssccccccccccc",
    "osssssssssooooooooooooooooossssooooc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooooooooooossssccccccccccc",
    "ooossssssssssssoooooooooooosssoooooooc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"...oooooooooossscccccccccccc",
    "ooooosssssssssssoooooooooossssooooooooo....coocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"\"...oooooooosssscccccccccccc",
@@ -2359464,11 +2359464,824 @@
     },
     "people": [],
     "signs": []
+   },
+   "school": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccc......ccccccccccccccccccccccccccccc..cccc",
+     "cccccc......ccccccccccccccccccccccccccccc....cc",
+     "cc..........ccccccccccccccccccccccccccccc....cc",
+     "cc..........ccccccccccccccccccccccccccccc....cc",
+     "cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+     "cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+     "cc\"\"\"\"\"\"....ccccccccccccccccccccccccccccc....cc",
+     "cc\"\"\"\"\".....cccccccccccccccccccccccccccccN...cc",
+     "cc.\"\"\"\"....^ccccccccccccccccccccccccccccc....cc",
+     "cccc...c....ccccccccccccccccccccccccccccc....cc",
+     "cc..\"...........................c^cc.........cc",
+     "cc.\"\"\"\"\".........c.................c...c.....cc",
+     "cc\"\"\"\"\"\"...........................c.........cc",
+     "cc.\"\"\"\"\".....................................cc",
+     "cc\"\"\"\"\"\".....................................cc",
+     "cc\"\"\".........................c..............cc",
+     "cc\"\"\"\".......................................cc",
+     "cc\"\"\"\"\"\".....................................cc",
+     "cc\"\"\".\"\".....................................cc",
+     "cc\"\"\"\"\"\"............N...............cc.......cc",
+     "cc\"\"\"\"\"\"..........................N.ccc......cc",
+     "cc\"\"\"\"\"\"............................ccc......cc",
+     "cc\"\".\"\"\"........................N............cc",
+     "cc\"\"..\"\"..........................N..........cc",
+     "cc...N.......................................cc",
+     "cc.......c.........c.........c...............cc",
+     "cc...........................................cc",
+     "cc................................v..cccccccccc",
+     "cc....................................ccccccccc",
+     "cc....................................ccccccccc",
+     "cc....................................ccccccccc",
+     "cc....................................ccccccccc",
+     "cc....................................ccccccccc",
+     "cc....................................ccccccccc",
+     "cc....................................ccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:71,27",
+     "^": "ROOM:school_hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_SCHOOL_62.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Youth Athlete Hiromi",
+       "action": "EVENT",
+       "_look": "sheet:kx_rising_star_f.png",
+       "condition": [
+        "sm_day1_done",
+        "not:al_school_hiromi"
+       ],
+       "event": {
+        "lines": [
+         "Hiromi: Teacher said to battle you! I'm fast, you know."
+        ],
+        "flag": "al_school_hiromi",
+        "battle": {
+         "name": "Youth Athlete Hiromi",
+         "class": "ATHLETE",
+         "sprite": "triathlete_f.png",
+         "team": [
+          438
+         ],
+         "levels": [
+          7
+         ],
+         "rewards": {
+          "balls": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Hiromi: Aww... I'll run off my frustration!"
+          ]
+         },
+         "movesets": {
+          "438": [
+           "FAKE-TEARS",
+           "FLAIL"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Youth Athlete Hiromi",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hiromi: The incinerator's hot - I train by it to get used to tough spots!"
+        ]
+       },
+       "_look": "sheet:kx_rising_star_f.png",
+       "condition": [
+        "al_school_hiromi"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Rising Star Joseph",
+       "action": "EVENT",
+       "_look": "sheet:kx_rising_star_m.png",
+       "condition": [
+        "sm_day1_done",
+        "not:al_school_joseph",
+        "not:al_school_hiromi",
+        "not:al_school_joey",
+        "not:al_school_mia"
+       ],
+       "event": {
+        "lines": [
+         "Joseph: Beat Hiromi, Joey and Mia first. Then I'll take you on!"
+        ]
+       }
+      },
+      {
+       "text": "Rising Star Joseph",
+       "action": "EVENT",
+       "_look": "sheet:kx_rising_star_m.png",
+       "condition": [
+        "sm_day1_done",
+        "not:al_school_joseph",
+        "al_school_hiromi",
+        "al_school_joey",
+        "al_school_mia"
+       ],
+       "event": {
+        "lines": [
+         "Joseph: You beat the others? Then you face the top student!"
+        ],
+        "flag": "al_school_joseph",
+        "battle": {
+         "name": "Rising Star Joseph",
+         "class": "ACE_TRAINER",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          23
+         ],
+         "levels": [
+          8
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "dialogue": {
+          "player_won": [
+           "Joseph: You're the real deal. Take this!"
+          ]
+         },
+         "movesets": {
+          "23": [
+           "WRAP",
+           "BITE"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Rising Star Joseph",
+       "action": "EVENT",
+       "_look": "sheet:kx_rising_star_m.png",
+       "condition": [
+        "al_school_joseph",
+        "not:al_school_tm"
+       ],
+       "event": {
+        "lines": [
+         "Joseph: It's TM01 - Work Up. It raises Attack and Sp. Atk!",
+         "{player_name} received TM230 (Work Up)!",
+         "(Over the PA:) Will the new student please come to the second floor?"
+        ],
+        "gift_item": {
+         "TM230": 1
+        },
+        "flag": "al_school_tm"
+       }
+      },
+      {
+       "text": "Rising Star Joseph",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Joseph: Emily's on the second floor. Good luck!"
+        ]
+       },
+       "_look": "sheet:kx_rising_star_m.png",
+       "condition": [
+        "al_school_tm"
+       ]
+      }
+     ],
+     {
+      "text": "Teacher Emily",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Emily: Battle four of my students: by the incinerator, in the west grass, in the west classroom, and the Rising Star on the courts. Then come and find me!"
+       ]
+      },
+      "_look": "sheet:hg_middlewoman1.png",
+      "condition": [
+       "sm_day1_done",
+       "not:al_school_joseph"
+      ]
+     },
+     {
+      "text": "Lillie",
+      "action": "HEAL",
+      "_look": "sheet:al_lillie.png",
+      "condition": [
+       "sm_day1_done"
+      ]
+     },
+     [
+      {
+       "text": "Professor Kukui",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kukui: Welcome to the Trainers' School! You'll learn plenty here, cousin.",
+         "Kukui: Your Pokemon share what they learn - Exp. Share is in your Options, yeah?"
+        ]
+       },
+       "_look": "sheet:al_kukui.png",
+       "condition": [
+        "sm_day1_done",
+        "not:al_school_done"
+       ]
+      },
+      {
+       "text": "Professor Kukui",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kukui: Woo! Beating Emily on your first day! Hau'oli City's just west - go see it!"
+        ]
+       },
+       "_look": "sheet:al_kukui.png",
+       "condition": [
+        "al_school_done"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Youngster Joey",
+       "action": "EVENT",
+       "_look": "sheet:kx_youngster.png",
+       "condition": [
+        "sm_day1_done",
+        "not:al_school_joey"
+       ],
+       "event": {
+        "lines": [
+         "Joey: You're the new kid! Let's see what you've got!"
+        ],
+        "flag": "al_school_joey",
+        "battle": {
+         "name": "Youngster Joey",
+         "class": "YOUNGSTER",
+         "sprite": "youngster.png",
+         "team": [
+          2015
+         ],
+         "levels": [
+          7
+         ],
+         "rewards": {
+          "balls": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Joey: My Grimer... it's still the best!"
+          ]
+         },
+         "movesets": {
+          "2015": [
+           "POUND",
+           "POISON-GAS"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Youngster Joey",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Joey: Alolan Grimer have crystals in their mouths, from the toxins they eat."
+        ]
+       },
+       "_look": "sheet:kx_youngster.png",
+       "condition": [
+        "al_school_joey"
+       ]
+      }
+     ]
+    ],
+    "signs": []
+   },
+   "school_hall": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc.....cccc",
+     "ccccccccccccccccccccccc.....cccc",
+     "ccccccccccccccccccccccc..c>.cccc",
+     "ccccccccccccccccc...ccc..c..cccc",
+     "cccccccccccccccc......c..c..cccc",
+     "cccccccccccccccc.c............cc",
+     "cccccccccccccccc..............cc",
+     "cccc....<...ccc...............cc",
+     "cccc^.........................cc",
+     "cccc..........................cc",
+     "cccccccccccccccccccccccc......cc",
+     "ccccccccccccccccccccccccc.....cc",
+     "cccccccccccccccccccccccccc^..ccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:school",
+     "<": "ROOM:school_58",
+     ">": "ROOM:school_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_SCHOOL_55.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "school_58": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccc..N...ccc",
+     "ccc..cc..ccc",
+     "ccc......ccc",
+     "ccc.....cccc",
+     "ccc......ccc",
+     "cccc.c..cccc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "cccccc^ccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:school_hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_SCHOOL_58.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Preschooler Mia",
+       "action": "EVENT",
+       "_look": "sheet:kx_preschooler_f.png",
+       "condition": [
+        "sm_day1_done",
+        "not:al_school_mia"
+       ],
+       "event": {
+        "lines": [
+         "Mia: I'm the class helper! Battle me!"
+        ],
+        "flag": "al_school_mia",
+        "battle": {
+         "name": "Preschooler Mia",
+         "class": "PRESCHOOLER",
+         "sprite": "preschooler_f.png",
+         "team": [
+          11
+         ],
+         "levels": [
+          7
+         ],
+         "rewards": {
+          "balls": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Mia: My Metapod tried its best..."
+          ]
+         },
+         "movesets": {
+          "11": [
+           "HARDEN",
+           "TACKLE"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Preschooler Mia",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mia: Metapod just hardens. But one day it'll be a Butterfree!"
+        ]
+       },
+       "_look": "sheet:kx_preschooler_f.png",
+       "condition": [
+        "al_school_mia"
+       ]
+      }
+     ]
+    ],
+    "signs": []
+   },
+   "school_2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc.....ccccc",
+     "ccccccccccccccccccccccc.....ccccc",
+     "ccccccccccccccccccccccc..cg.ccccc",
+     "ccccccccccccccccccccccc..c..ccccc",
+     "ccccccccccccccccccccccc..c..ccccc",
+     "cccccccccccccccccccccccN..NNccccc",
+     "ccccccccccccccccccccccc.....ccccc",
+     "cccccccc>cccccccccc<ccc.....ccccc",
+     "cccc.........................cccc",
+     "cccc.........................cccc",
+     "ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:school_hall",
+     "<": "ROOM:school_60",
+     ">": "ROOM:school_59",
+     "g": "ROOM:school_2f_east"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_SCHOOL_56.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Teacher Emily",
+       "action": "EVENT",
+       "_look": "sheet:hg_middlewoman1.png",
+       "condition": [
+        "al_school_tm",
+        "not:al_school_done"
+       ],
+       "event": {
+        "lines": [
+         "Emily: You beat all four of my students! Now a test from the teacher herself!"
+        ],
+        "flag": "al_school_done",
+        "battle": {
+         "name": "Teacher Emily",
+         "class": "TEACHER",
+         "sprite": "ss_teacher.png",
+         "team": [
+          728
+         ],
+         "levels": [
+          10
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Emily: Top marks! You're ready for the island challenge."
+          ]
+         },
+         "movesets": {
+          "722": [
+           "TACKLE",
+           "LEAFAGE"
+          ],
+          "725": [
+           "SCRATCH",
+           "EMBER"
+          ],
+          "728": [
+           "POUND",
+           "WATER-GUN"
+          ]
+         },
+         "team_choice": {
+          "725": [
+           728
+          ],
+          "728": [
+           722
+          ],
+          "722": [
+           725
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Teacher Emily",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Emily: Captain Ilima came by - he's looking forward to your trial in Verdant Cavern!"
+        ]
+       },
+       "_look": "sheet:hg_middlewoman1.png",
+       "condition": [
+        "al_school_done"
+       ]
+      }
+     ],
+     {
+      "text": "Lillie",
+      "action": "HEAL",
+      "_look": "sheet:al_lillie.png",
+      "condition": [
+       "sm_day1_done"
+      ]
+     },
+     {
+      "text": "Professor Kukui",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kukui: Lillie wants to show you Hau'oli City. It's just west along the road!"
+       ]
+      },
+      "_look": "sheet:al_kukui.png",
+      "condition": [
+       "al_school_done"
+      ]
+     }
+    ],
+    "signs": []
+   },
+   "school_59": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccc......ccc",
+     "ccc..cc..ccc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "ccc..c.c.ccc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "cccccc^ccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:school_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_SCHOOL_59.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "school_60": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccc....cccc",
+     "ccc..c...ccc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "ccc..cc..ccc",
+     "ccc.cc...ccc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "cccccc^ccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:school_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_SCHOOL_60.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "school_2f_east": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc.cccc..cccccccc",
+     "cccccccccccccc......cccc..cccccccc",
+     "cccccccccccccc..ccc.cccc^.cccccccc",
+     "cccccccccccccc..ccc.......cccccccc",
+     "cccccc<ccccccc..ccc.......cccccccc",
+     "cc.........................ccccccc",
+     "cc.........................ccccccc",
+     "cc.........................ccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:school_2f",
+     "<": "ROOM:school_61"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_SCHOOL_57.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "school_61": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccc.....ccc",
+     "cccc.....ccc",
+     "cccc.....ccc",
+     "cccc.....ccc",
+     "cccc.....ccc",
+     "cccc.....ccc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "cccccc^ccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:school_2f_east"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_SCHOOL_61.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc....................N.......cc",
+     "cc..............N.............cc",
+     "cc............................cc",
+     "cc.......Nc...................cc",
+     "cc.......cc...................cc",
+     "cc.......cc...................cc",
+     "cc............................cc",
+     "cc..............v.............cc",
+     "cc............................cc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:85,18"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R1_ROOM_77.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     }
+    ],
+    "signs": []
    }
   },
   "inside": {
    "107,6": "home",
-   "120,42": "lab"
+   "120,42": "lab",
+   "71,27": "school",
+   "85,18": "center"
   },
   "edge_to": {
    "86,0": [
@@ -2359506,6 +2360319,26 @@
    "120,0": [
     120,
     29
+   ],
+   "0,22": [
+    114,
+    42
+   ],
+   "0,23": [
+    114,
+    42
+   ],
+   "0,24": [
+    114,
+    42
+   ],
+   "0,25": [
+    114,
+    42
+   ],
+   "0,26": [
+    114,
+    42
    ]
   },
   "scenes": [
@@ -2359908,5 +2360741,869 @@
     "then": "event:sm_sparkling_stone"
    }
   ]
+ },
+ "HAUOLI_CITY": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc..............^...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc........ccccc",
+   "cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc............c",
+   "cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc.............",
+   "cccc..........................ccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc.............",
+   "cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc.............",
+   "cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc.............",
+   "cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc............c",
+   "cccc..........................ccccccccccccccccccccccc....ccccccccccccccEDEc....D.......ccccccccc..................c",
+   "cccc..........................cccccccccccccccc.................ccccc...................c.........................cc",
+   "cccc................c.........cc.cccccccccccccc................cccccc.........................D..................cc",
+   "cccc................c.........cc..cccc..ccccccc................cccccc...........................................ccc",
+   "cccc................cc........c.....D....cccccc................cccccc...........................................ccc",
+   "cccc.................c........ccc......ccccccc.................ccccc.............................................cc",
+   "cccc...............c.c....................................................................................ccccc....",
+   "cccc.............cc..c.......................................................................................c.....",
+   "cccc.............ccccc.............................................................................................",
+   "cccc.................ccc...........................................................................................",
+   "cccc.................c.............................................................................................",
+   "cccc.................c.............................................................................................",
+   "cccc.................c............................................ccccccccccccccccccccccccc........................",
+   "cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc............cccc....................",
+   "cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc......cccc..cccccc..................",
+   "cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc......cccc..cccccccc................",
+   "cccc.................c........cccccccccccccccccccccccccccccccccccc..........ccc............cccccccccc.............>",
+   "cccc.................c........cccccccccccccccccccccccccccccccccccc.........................cccccccccccc...........>",
+   "cccc.................c........cccccccccccccccccc...ccccccccccccccc.........................ccccccccccccc..........>",
+   "cccc.................c........cccccccccccccccccc...ccccccccccccccc.................ccccc...ccccccccccccccc........>",
+   "cccc.................c........cccccccccccccccccc...c...ccccccccccc...ccc..........ccccccc..ccccccccccccccccc......>",
+   "cccc.................c........cccccccccccccccccc...c...ccccccccccc...cccc.........ccccccc..ccccccccccccccccccc....c",
+   "cccc.................c........cccccccccccccccccc.......cccccccccc....ccccccc......ccccccc..cccccccccccccccccccc...c",
+   "cccc.................c........cccccccccccccccccc.......cccccccccc....ccccccc......ccccccc..cccccccccccccccccccccccc",
+   "cccc..........................cccccccccccccccccc...c...cccccccccc....ccccccc......ccccccc..cccccccccccccccccccccccc",
+   "cccc...........D..............ccccccccccccccc.....cc...cccccccccc....ccccccc.......cccccc..cccccccccccccccccccccccc",
+   "cccc..........................ccccccccc.D..c......cc...cccccccccc....ccccc.c........ccccc..cccccccccccccccccccccccc",
+   "cccc..........................ccccccccc....c......cc...cccccccHDH.......c..c........cIDIc..cccccccccccccccccccccccc",
+   "cccc..........................ccccccccc....c....cccc.......................................cccccccccccccccccccccccc",
+   "cccc..........................ccccccccc....ccccccccc.......................................cccccccccccccccccccccccc",
+   "cccc..........................................................N.N...........................\"\"\"...ccccccccccccccccc",
+   "cccc..............................................................................................ccccccccccccccccc",
+   "cccc..............................................................................................ccccccccccccccccc",
+   "cccccccccccccccccccccc............................................................................ccccccccccccccccc",
+   "cccccccccccccccccccccccc..........................................................................ccccccccccccccccc",
+   "cccccccccccccccccccccc............................................................................ccccccccccccccccc",
+   "cccccccccccccccccccccc...................................................................c........ccccccccccccccccc",
+   "cccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccAD............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "ALOLA_ROUTE_2",
+   ">": "HAUOLI_OUTSKIRTS"
+  },
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "center",
+   "G": "house",
+   "H": "house",
+   "I": "house",
+   "J": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_HAUOLI_CITY.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Hau",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Hau: Malasadas! After all that battling we've earned some, right?"
+     ]
+    },
+    "_look": "sheet:al_hau.png",
+    "condition": [
+     "al_hauoli_skull"
+    ]
+   },
+   [
+    {
+     "text": "Team Skull Grunt",
+     "action": "EVENT",
+     "_look": "sheet:al_skull_m.png",
+     "condition": [
+      "al_school_done",
+      "not:al_hauoli_skull"
+     ],
+     "event": {
+      "lines": [
+       "Hau: Those are the malasadas I told you about - huh?",
+       "Team Skull Grunt: Yo yo! Hand over those island challenge amulets!",
+       "Hau: Two of them? I'll take this one - you get the other!"
+      ],
+      "flag": "al_hauoli_skull",
+      "battle": {
+       "name": "Team Skull Grunt",
+       "class": "SKULL",
+       "sprite": "skull_grunt.png",
+       "team": [
+        41
+       ],
+       "levels": [
+        9
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Grunt: Ugh... We're outta here! Skull out!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "al_hauoli_skull",
+      "not:al_ilima_battled",
+      "world:alola_starter:722"
+     ],
+     "event": {
+      "lines": [
+       "Ilima: Bravo! Team Skull is no match for you. I'll heal your Pokemon - then show me what you can do before my trial!"
+      ],
+      "heal": true,
+      "flag": "al_ilima_battled",
+      "battle": {
+       "name": "Captain Ilima",
+       "class": "TRIAL_CAPTAIN",
+       "sprite": "ilima_trial_captain.png",
+       "team": [
+        734,
+        235
+       ],
+       "levels": [
+        10,
+        11
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Ilima: Superb! I'll be waiting in Verdant Cavern, past Route 2."
+        ]
+       },
+       "movesets": {
+        "734": [
+         "TACKLE",
+         "PURSUIT",
+         "LEER"
+        ],
+        "235": [
+         "EMBER",
+         "TACKLE"
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "al_hauoli_skull",
+      "not:al_ilima_battled",
+      "world:alola_starter:725"
+     ],
+     "event": {
+      "lines": [
+       "Ilima: Bravo! Team Skull is no match for you. I'll heal your Pokemon - then show me what you can do before my trial!"
+      ],
+      "heal": true,
+      "flag": "al_ilima_battled",
+      "battle": {
+       "name": "Captain Ilima",
+       "class": "TRIAL_CAPTAIN",
+       "sprite": "ilima_trial_captain.png",
+       "team": [
+        734,
+        235
+       ],
+       "levels": [
+        10,
+        11
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Ilima: Superb! I'll be waiting in Verdant Cavern, past Route 2."
+        ]
+       },
+       "movesets": {
+        "734": [
+         "TACKLE",
+         "PURSUIT",
+         "LEER"
+        ],
+        "235": [
+         "WATER-GUN",
+         "TACKLE"
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "al_hauoli_skull",
+      "not:al_ilima_battled",
+      "world:alola_starter:728"
+     ],
+     "event": {
+      "lines": [
+       "Ilima: Bravo! Team Skull is no match for you. I'll heal your Pokemon - then show me what you can do before my trial!"
+      ],
+      "heal": true,
+      "flag": "al_ilima_battled",
+      "battle": {
+       "name": "Captain Ilima",
+       "class": "TRIAL_CAPTAIN",
+       "sprite": "ilima_trial_captain.png",
+       "team": [
+        734,
+        235
+       ],
+       "levels": [
+        10,
+        11
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Ilima: Superb! I'll be waiting in Verdant Cavern, past Route 2."
+        ]
+       },
+       "movesets": {
+        "734": [
+         "TACKLE",
+         "PURSUIT",
+         "LEER"
+        ],
+        "235": [
+         "LEAFAGE",
+         "TACKLE"
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ilima: My trial waits in Verdant Cavern - north up Route 2. Good luck!"
+      ]
+     },
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "al_ilima_battled"
+     ]
+    }
+   ]
+  ],
+  "rooms": {
+   "tourist_bureau": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccc",
+     "cccccccccccccccccccccc",
+     "cc...........c......cc",
+     "cc...........c......cc",
+     "cc..................cc",
+     "cc..................cc",
+     "cc.....ccccc........cc",
+     "cc..................cc",
+     "cc..................cc",
+     "cc.....cc...cc......cc",
+     "cc..................cc",
+     "cc..................cc",
+     "cc........v.........cc",
+     "cc..................cc",
+     "cccccccccccccccccccccc",
+     "cccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:94,24"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_48.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "boutique": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cc..............cc",
+     "cc..............cc",
+     "cc..............cc",
+     "cc..............cc",
+     "cc..............cc",
+     "cc..............cc",
+     "cc....cc..ccc...cc",
+     "cc....cc..ccc...cc",
+     "cc..............cc",
+     "cc..............cc",
+     "cc.......v......cc",
+     "cc..............cc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:79,22"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_66.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "salon": {
+    "theme": "room",
+    "art": [
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".....c...........ccc",
+     ".....c...........ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     "..........v......ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     ".................ccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:72,22"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_67.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc...................NN.......cc",
+     "cc............................cc",
+     "cc............................cc",
+     "cc..............N.............cc",
+     "cc............................cc",
+     "cc........c...................cc",
+     "cc.......cc...................cc",
+     "cc.......cc...................cc",
+     "cc............................cc",
+     "cc..............v.............cc",
+     "cc............................cc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:36,26"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_78.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     }
+    ],
+    "signs": []
+   },
+   "city_hall": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccc",
+     "c...................................cc",
+     "c...................................cc",
+     "c...................................cc",
+     "c...................................cc",
+     "c...................................cc",
+     "c...................................cc",
+     "c...................................cc",
+     "cccc................................cc",
+     "cccc................................cc",
+     "cccc.....c..........................cc",
+     "cccc....c..c........................cc",
+     "cccc....c..c.cc...cc.cc.cc.c..c.....cc",
+     "cccc......cc.........cc.............cc",
+     "cccc................................cc",
+     "cccc................................cc",
+     "cccc............v...................cc",
+     "cccc................................cc",
+     "cccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:40,48"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_71.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "malasada": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "ccc.cccccccccccccc",
+     "ccc..ccccccccccccc",
+     "ccc........ccccccc",
+     "ccc........ccccccc",
+     "ccc........ccccccc",
+     "ccc...ccc..ccccccc",
+     "ccc............ccc",
+     "ccc............ccc",
+     "ccccccccccccvccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:63,49"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_74.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "police": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccc......ccc",
+     "ccc..ccccccc",
+     "cccc.ccccccc",
+     "cccc.ccccccc",
+     "cccc.ccccccc",
+     "ccc..ccccccc",
+     "cccc.ccccccc",
+     "ccc.....cccc",
+     "ccc.....cccc",
+     "cccc....cccc",
+     "ccccccvccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:86,49"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_70.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "ilima": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "cc.........................cc",
+     "cc.........................cc",
+     "cc...........cc............cc",
+     "cc.........................cc",
+     "cc.........................cc",
+     "cc.........................cc",
+     "cc............^..cc.c.cc...cc",
+     "cc..............cccc.......cc",
+     "cc.........................cc",
+     "cc.........................cc",
+     "cc.........................cc",
+     "cc............v............cc",
+     "cc.........................cc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:15,47",
+     "^": "ROOM:ilima_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_51.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "ilima_2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "cccccccccccccc....ccc",
+     "cccccccccccccc.^..ccc",
+     "ccccccccccccccc...ccc",
+     "cccccccccccccc....ccc",
+     "cccccc<ccccccc....ccc",
+     "ccc...............ccc",
+     "cccc..............ccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:ilima",
+     "<": "ROOM:ilima_room"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_52.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "ilima_room": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "ccc........ccc",
+     "ccc.....cccccc",
+     "ccc..cc.cccccc",
+     "cccc....cccccc",
+     "cccc.......ccc",
+     "ccccccc^cccccc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:ilima_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_53.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "marina": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccc..cc..cccccccccc",
+     "cccccccccc..cc..cccccccccc",
+     "cc.....................ccc",
+     "cc......................cc",
+     "cc.....................ccc",
+     "cc.....................ccc",
+     "cc..c.cc.c......c.cc...ccc",
+     "cc....................cccc",
+     "cc....................cccc",
+     "ccccccccccc....ccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "ccccccccccc....ccccccccccc",
+     "cccccccccccccvcccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:88,87"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_68.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   }
+  },
+  "inside": {
+   "88,87": "marina",
+   "94,24": "tourist_bureau",
+   "79,22": "boutique",
+   "72,22": "salon",
+   "36,26": "center",
+   "40,48": "city_hall",
+   "63,49": "malasada",
+   "86,49": "police",
+   "15,47": "ilima"
+  },
+  "edge_to": {
+   "114,38": [
+    0,
+    22
+   ],
+   "114,39": [
+    0,
+    22
+   ],
+   "114,40": [
+    0,
+    22
+   ],
+   "114,41": [
+    0,
+    22
+   ],
+   "114,42": [
+    0,
+    22
+   ]
+  }
  }
 }
