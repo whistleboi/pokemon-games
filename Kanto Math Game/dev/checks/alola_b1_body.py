@@ -82,4 +82,50 @@ _m = _dg.with_rooms(dict(R1, floors=None)) if hasattr(_dg, "with_rooms") else {}
 _n = len((_m or {}).get("floors") or [])
 check(_n >= 1 + len(_school), f"Route 1 takes its school and Center as floors ({_n} floors)")
 
+print("6) the Trainers' School's challenge (Ultra Moon's trainers 21, 22, 24, 436, 485-487)")
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_R = _tm["ALOLA_ROUTE_1"]["rooms"]
+
+
+def _battles(people):
+    out = {}
+    for o in people:
+        for c in (o if isinstance(o, list) else [o]):
+            b = ((c.get("event") or {}).get("battle")) if isinstance(c, dict) else None
+            if b:
+                out[b["name"]] = b
+    return out
+
+
+_sb = _battles(_R["school"]["people"]) | _battles(_R["school_58"]["people"]) | _battles(_R["school_2f"]["people"])
+_want = {"Youth Athlete Hiromi": ([438], [7]), "Youngster Joey": ([2015], [7]), "Preschooler Mia": ([11], [7]),
+         "Rising Star Joseph": ([23], [8]), "Teacher Emily": ([728], [10])}
+for n, (team, lv) in _want.items():
+    b = _sb.get(n) or {}
+    check(b.get("team") == team and b.get("levels") == lv, f"{n}: {b.get('team')} Lv. {b.get('levels')} (the file's)")
+check((_sb.get("Teacher Emily") or {}).get("team_choice") == {"725": [728], "728": [722], "722": [725]},
+      "Emily's starter beats yours (team_choice)")
+_jo = [c for o in _R["school"]["people"] for c in (o if isinstance(o, list) else [o])
+       if isinstance(c, dict) and (c.get("event") or {}).get("gift_item")]
+check(any(c["event"]["gift_item"].get("TM230") for c in _jo), "Joseph gives TM01 Work Up (our TM230)")
+
+print("7) Hau'oli: Team Skull, then Ilima")
+for f in ("alola_pilot_done", "al_school_hiromi", "al_school_joey", "al_school_mia", "al_school_joseph", "al_school_tm",
+          "al_school_done"):
+    story.story_flags[f] = True
+story.story_flags["starter_alola"] = 725
+t = town("HAUOLI_CITY", (64, 53), face=(0, -1))
+if isinstance(t, _WTS):
+    ok = talk(t, "Team Skull Grunt")
+    st = until(("TrainerIntroState", "TrainerBattleState"), 200)
+    check(ok and type(st).__name__ in ("TrainerIntroState", "TrainerBattleState"), f"the Skull grunt battles ({type(st).__name__})")
+    _team = getattr(getattr(st, "next_state", None), "opponent_team", None) or getattr(st, "opponent_team", None) or []
+    check(len(_team) == 1 and _team[0].id == 41 and _team[0].level == 9, f"his Zubat, Lv. 9 ({[(p.id, p.level) for p in _team]})")
+story.story_flags["al_hauoli_skull"] = True
+t = town("HAUOLI_CITY", (64, 53), face=(0, -1))
+if isinstance(t, _WTS):
+    _il = [c for o in t.people.values() for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Captain Ilima" and t._shown(c)]
+    _mv = [((c.get("event") or {}).get("battle") or {}).get("movesets", {}).get("235") for c in _il]
+    check(len(_il) == 1 and _mv == [["WATER-GUN", "TACKLE"]], f"with Litten, Ilima's Smeargle knows Water Gun ({_mv})")
+
 print(f"\n##### {len(fails)} failures")

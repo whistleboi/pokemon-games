@@ -286,6 +286,148 @@ def _link_near(a_key, a, b_key, b, reach=4):
 
 
 _link_near("HAUOLI_CITY", HAUOLI_CITY, "ALOLA_ROUTE_1", ALOLA_ROUTE_1)
+
+
+# ------------------------------------------------------------------------------------------------ batch 1: the story
+# USUM part 2 (Bulbapedia's walkthrough): Kukui brings you to the Trainers' School; Teacher Emily's challenge - beat
+# four students (Hiromi by the incinerator, Joey in the west grass, Mia in the west classroom, then Rising Star Joseph on
+# the courts, who gives TM01 Work Up = our TM230), then Emily herself on 2F (her starter beats yours). In Hau'oli: Team
+# Skull at the malasada shop (you and Hau one grunt each), then Ilima's battle (his Smeargle's move beats your starter:
+# trainers 52 / 215 / 216, one person option each, shown by world:alola_starter). Teams, levels and moves: Ultra Moon's
+# trainers (smcontent: 21 Hiromi, 22 Joey, 24 Mia, 436 Joseph, 485-487 Emily, 47 / 19 the grunts, 52 / 215 / 216 Ilima).
+# B0_DONE: the stand-in for the pilot's end (Hau's festival battle, Tapu Koko) - main's real flag goes here.
+B0_DONE = "alola_pilot_done"
+_SCHOOL_KIDS = ("al_school_hiromi", "al_school_joey", "al_school_mia")
+
+
+def _fight(name, cls, sprite, team, levels, moves, won, balls=1, **kw):
+    b = {"name": name, "class": cls, "sprite": sprite, "team": team, "levels": levels, "rewards": {"balls": balls},
+         "dialogue": {"player_won": [won]}}
+    if moves:
+        b["movesets"] = {str(s): m for s, m in moves.items()}
+    b.update(kw)
+    return b
+
+
+def _student(text, look, flag, cond, lines, battle, after):
+    """A trainer who battles once (a person option: the battle, then what they say after)."""
+    return [{"text": text, "action": "EVENT", "_look": look, "condition": [B0_DONE, "not:" + flag] + list(cond),
+             "event": {"lines": lines, "flag": flag, "battle": battle}},
+            _say(text, after, _look=look, condition=[flag])]
+
+
+def _people(m, key, people):
+    """The file's people (by their number in key's geo) onto a map already built (its exits kept)."""
+    rows, ppl = _place(GEO[key], people)
+    art = [list(r) for r in m["art"]]
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c == "N":
+                art[y][x] = "N"
+    m["art"], m["people"] = ["".join(r) for r in art], ppl
+
+
+_KUKUI, _LILLIE = "sheet:al_kukui.png", "sheet:al_lillie.png"
+_school = ALOLA_ROUTE_1["rooms"]["school"]
+_people(_school, "ALOLA_SCHOOL_62", {
+    1: [_say("Professor Kukui", "Kukui: Welcome to the Trainers' School! You'll learn plenty here, cousin.",
+             "Kukui: Your Pokemon share what they learn - Exp. Share is in your Options, yeah?",
+             _look=_KUKUI, condition=[B0_DONE, "not:al_school_done"]),
+        _say("Professor Kukui", "Kukui: Woo! Beating Emily on your first day! Hau'oli City's just west - go see it!",
+             _look=_KUKUI, condition=["al_school_done"])],
+    2: {"text": "Lillie", "action": "HEAL", "_look": _LILLIE, "condition": [B0_DONE]},
+    12: _say("Teacher Emily", "Emily: Battle four of my students: by the incinerator, in the west grass, in the west "
+             "classroom, and the Rising Star on the courts. Then come and find me!",
+             _look="sheet:hg_middlewoman1.png", condition=[B0_DONE, "not:al_school_joseph"]),
+    10: _student("Youth Athlete Hiromi", "sheet:kx_rising_star_f.png", "al_school_hiromi", (),
+                 ["Hiromi: Teacher said to battle you! I'm fast, you know."],
+                 _fight("Youth Athlete Hiromi", "ATHLETE", "triathlete_f.png", [438], [7],
+                        {438: ["FAKE-TEARS", "FLAIL"]}, "Hiromi: Aww... I'll run off my frustration!"),
+                 "Hiromi: The incinerator's hot - I train by it to get used to tough spots!"),
+    9: _student("Youngster Joey", "sheet:kx_youngster.png", "al_school_joey", (),
+                ["Joey: You're the new kid! Let's see what you've got!"],
+                _fight("Youngster Joey", "YOUNGSTER", "youngster.png", [2015], [7],
+                       {2015: ["POUND", "POISON-GAS"]}, "Joey: My Grimer... it's still the best!"),
+                "Joey: Alolan Grimer have crystals in their mouths, from the toxins they eat."),
+    11: [{"text": "Rising Star Joseph", "action": "EVENT", "_look": "sheet:kx_rising_star_m.png",
+          "condition": [B0_DONE, "not:al_school_joseph"] + ["not:" + f for f in _SCHOOL_KIDS],
+          "event": {"lines": ["Joseph: Beat Hiromi, Joey and Mia first. Then I'll take you on!"]}},
+         {"text": "Rising Star Joseph", "action": "EVENT", "_look": "sheet:kx_rising_star_m.png",
+          "condition": [B0_DONE, "not:al_school_joseph"] + list(_SCHOOL_KIDS),
+          "event": {"lines": ["Joseph: You beat the others? Then you face the top student!"], "flag": "al_school_joseph",
+                    "battle": _fight("Rising Star Joseph", "ACE_TRAINER", "acetrainer_m.png", [23], [8],
+                                     {23: ["WRAP", "BITE"]}, "Joseph: You're the real deal. Take this!", balls=2)}},
+         {"text": "Rising Star Joseph", "action": "EVENT", "_look": "sheet:kx_rising_star_m.png",
+          "condition": ["al_school_joseph", "not:al_school_tm"],
+          "event": {"lines": ["Joseph: It's TM01 - Work Up. It raises Attack and Sp. Atk!",
+                              "{player_name} received TM230 (Work Up)!",
+                              "(Over the PA:) Will the new student please come to the second floor?"],
+                    "gift_item": {"TM230": 1}, "flag": "al_school_tm"}},
+         _say("Rising Star Joseph", "Joseph: Emily's on the second floor. Good luck!", _look="sheet:kx_rising_star_m.png",
+              condition=["al_school_tm"])],
+})
+_c58 = ALOLA_ROUTE_1["rooms"]["school_58"]
+_people(_c58, "ALOLA_SCHOOL_58", {
+    1: _student("Preschooler Mia", "sheet:kx_preschooler_f.png", "al_school_mia", (),
+                ["Mia: I'm the class helper! Battle me!"],
+                _fight("Preschooler Mia", "PRESCHOOLER", "preschooler_f.png", [11], [7], {11: ["HARDEN", "TACKLE"]},
+                       "Mia: My Metapod tried its best..."),
+                "Mia: Metapod just hardens. But one day it'll be a Butterfree!")})
+_EMILY = {"725": [728], "728": [722], "722": [725]}   # (yours -> hers: Ultra Moon 485-487, the starter that beats yours)
+_2f = ALOLA_ROUTE_1["rooms"]["school_2f"]
+_people(_2f, "ALOLA_SCHOOL_56", {
+    1: [{"text": "Teacher Emily", "action": "EVENT", "_look": "sheet:hg_middlewoman1.png",
+         "condition": ["al_school_tm", "not:al_school_done"],
+         "event": {"lines": ["Emily: You beat all four of my students! Now a test from the teacher herself!"],
+                   "flag": "al_school_done",
+                   "battle": _fight("Teacher Emily", "TEACHER", "ss_teacher.png", [728], [10],
+                                    {722: ["TACKLE", "LEAFAGE"], 725: ["SCRATCH", "EMBER"], 728: ["POUND", "WATER-GUN"]},
+                                    "Emily: Top marks! You're ready for the island challenge.", balls=3,
+                                    team_choice=_EMILY)}},
+        _say("Teacher Emily", "Emily: Captain Ilima came by - he's looking forward to your trial in Verdant Cavern!",
+             _look="sheet:hg_middlewoman1.png", condition=["al_school_done"])],
+    2: {"text": "Lillie", "action": "HEAL", "_look": _LILLIE, "condition": [B0_DONE]},
+    3: _say("Professor Kukui", "Kukui: Lillie wants to show you Hau'oli City. It's just west along the road!",
+            _look=_KUKUI, condition=["al_school_done"]),
+})
+
+# Hau'oli: the Skull grunts outside the malasada shop, then Ilima (his house is the city's south-west corner).
+_ILIMA = "sheet:al_ilima.png"
+_ILIMA_TEAM = ([734, 235], [10, 11])
+_HAU_SKULL = [
+    {"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+     "condition": ["al_school_done", "not:al_hauoli_skull"],
+     "event": {"lines": ["Hau: Those are the malasadas I told you about - huh?",
+                         "Team Skull Grunt: Yo yo! Hand over those island challenge amulets!",
+                         "Hau: Two of them? I'll take this one - you get the other!"],
+               "flag": "al_hauoli_skull",
+               "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [41], [9], None,
+                                "Grunt: Ugh... We're outta here! Skull out!", balls=2)}},
+] + [
+    {"text": "Captain Ilima", "action": "EVENT", "_look": _ILIMA,
+     "condition": ["al_hauoli_skull", "not:al_ilima_battled", "world:alola_starter:%d" % yours],
+     "event": {"lines": ["Ilima: Bravo! Team Skull is no match for you. I'll heal your Pokemon - then show me what "
+                         "you can do before my trial!"], "heal": True, "flag": "al_ilima_battled",
+               "battle": _fight("Captain Ilima", "TRIAL_CAPTAIN", "ilima_trial_captain.png", *_ILIMA_TEAM,
+                                {734: ["TACKLE", "PURSUIT", "LEER"], 235: [move, "TACKLE"]},
+                                "Ilima: Superb! I'll be waiting in Verdant Cavern, past Route 2.", balls=3,
+                                is_boss_battle=True)}}
+    for yours, move in ((722, "EMBER"), (725, "WATER-GUN"), (728, "LEAFAGE"))
+] + [_say("Captain Ilima", "Ilima: My trial waits in Verdant Cavern - north up Route 2. Good luck!",
+          _look=_ILIMA, condition=["al_ilima_battled"])]
+
+
+def _add_person(m, x, y, opt):
+    """Someone more on a built map: an "N" at (x, y), its option slotted in the reading order the walker pairs them by."""
+    ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
+    i = sum(1 for t in ns if t < (y, x))
+    m["art"][y] = m["art"][y][:x] + "N" + m["art"][y][x + 1:]
+    m["people"].insert(i, opt)
+
+
+_add_person(HAUOLI_CITY, 64, 52, _HAU_SKULL)   # (the street in front of the malasada shop, door 312 at 63,49)
+_add_person(HAUOLI_CITY, 62, 52, _say("Hau", "Hau: Malasadas! After all that battling we've earned some, right?",
+                                      _look="sheet:al_hau.png", condition=["al_hauoli_skull"]))
 MAPS["HAUOLI_CITY"] = HAUOLI_CITY
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
