@@ -14,7 +14,7 @@ import facts as F
 QB = F.load("quest_book.json")
 FEATS = F.load("quest_feats.json")
 TITLES = {"KANTO": "Kanto + Sevii Islands", "JOHTO": "Johto", "ORANGE": "Orange Islands", "HOENN": "Hoenn",
-          "SINNOH": "Sinnoh", "UNOVA": "Unova", "ORRE": "Orre", "KALOS": "Kalos"}   # (Orre: no Quest Book yet; its missions in order)
+          "SINNOH": "Sinnoh", "UNOVA": "Unova", "ORRE": "Orre", "KALOS": "Kalos", "ALOLA": "Alola"}   # (Orre: no Quest Book yet; its missions in order)
 ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"]
 
 
@@ -181,10 +181,10 @@ def region_page(region, slug, parts):
 def mission_parts(here):
     """{mission id: (region key, part n)}: the walkthrough part whose text carries the mission's Journal box."""
     out = {}
-    for reg in ("kanto", "johto", "orange", "hoenn", "sinnoh", "unova", "kalos"):
+    for reg in ("kanto", "johto", "orange", "hoenn", "sinnoh", "unova", "kalos", "alola"):
         d = os.path.join(here, reg)
-        if not os.path.isdir(d):
-            continue
+        if not os.path.isdir(d) or (reg == "alola" and not F.ALOLA_READY):
+            continue   # (Alola's parts wait for its file on the branch)
         for fn in sorted(os.listdir(d)):
             m = re.match(r"part(\d+)\.html$", fn)
             if m:
