@@ -6505,7 +6505,7 @@ _CG["landings"] = [[62, 81], [70, 74], [75, 68], [76, 66], [78, 63], [76, 52], [
 # fixed spine (the middle hubs and corridor) joins only the two bands' inner walkways; the platforms join the rest.
 _SB = SNOWBELLE["rooms"]["gym"]
 _b15_set(_SB, [(x, 51) for x in range(10, 13)] + [(x, 35) for x in range(10, 13)], "c")
-_SB["people"] = [dict(o, event=dict(o["event"], lines=["Each platform has a switch on it. Step on it and the platform turns!"]))
+_SB["people"] = [dict(o, event=dict(o["event"], lines=["What's the dice, chunk of ice? This Gym's all Ice types!", "Each platform has a switch on it. Step on it and the platform turns!"]))
                  if isinstance(o, dict) and o.get("text") == "Gym guide" else o for o in _SB["people"]]
 _SB["barred"] = []
 _SB["scenes"] = list(_SB.get("scenes") or [])
