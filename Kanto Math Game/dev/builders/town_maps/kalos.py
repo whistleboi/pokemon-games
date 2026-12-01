@@ -4374,6 +4374,11 @@ DIANTHA_FIRST = {"name": "Champion Diantha", "class": "CHAMPION", "sprite": "dia
                  "dialogue": {"player_won": ["Diantha: Witnessing the noble spirits of you and your Pokemon in battle has really touched my heart...",
                                              "Diantha: Now I see why the professor wanted Lumiose ready for a new Champion. Come - the Hall of Fame awaits."]}}
 LEAGUE_ROOMS7["radiant_hall"] = room(255, {}, {}, links={246: ("v", "ROOM:hall"), 256: ("^", "ROOM:radiant")})
+_rh = LEAGUE_ROOMS7["radiant_hall"]   # (X's Radiant Chamber: the square platform at the top of the hall - its ring of step
+_rh["art"] = [("".join("c" if c == "^" else c for c in r)) if y == 15 else r for y, r in enumerate(_rh["art"])]   # triggers,
+_rh["art"] = [r[:9] + "^" + r[10:] if y == 18 else r for y, r in enumerate(_rh["art"])]   # (6-12, 15-21) - lifts you up to
+#  the Champion's chamber: its middle (9, 18) is the way up. X's door warp to 256 at (28, 15) lies in the walled-off part
+#  of the zone, so no one could reach it: playthrough STUCK kalos_m20, 11-30.)
 LEAGUE_ROOMS7["radiant"] = room(256, {0: [{"text": "Diantha", "action": "EVENT", "_look": "sheet:kx_diantha.png", "condition": ["not:" + CHAMP],
                                            "event": {"lines": ["Diantha: Ah, you've made it! Welcome. I so enjoyed our talk at Cafe Soleil.",
                                                                "Diantha: Now let me see what you and your Pokemon can do - as the Champion of Kalos!"],
@@ -4407,7 +4412,8 @@ LEAGUE_ROOMS7["hall"] = room(246, {0: _say("Malva", "Malva: Welcome to the Pokem
                                            condition=["not:xy_e4_malva"], _look="sheet:kx_lady.png")},
                              {}, links={247: ("1", "ROOM:malva_hall"), 248: ("j", "ROOM:siebold_hall"),
                                         249: ("k", "ROOM:wikstrom_hall"), 250: ("l", "ROOM:drasna_hall"), 255: ("q", "ROOM:radiant_hall")})
-LEAGUE_ROOMS7["hall"]["barred"] = [{"tiles": [[d["x"], d["y"]] for d in GEO["246"]["doors"] if d["to"] == 255],
+LEAGUE_ROOMS7["hall"]["barred"] = [{"tiles": [[d["x"] + k, d["y"]] for d in GEO["246"]["doors"] if d["to"] == 255   # (the great
+                                              for k in range(max(1, d["w"]))],   # door is 7 tiles wide: only its first was shut)
                                     "until": {"condition": E4_FLAGS}, "look": "unseen",
                                     "lines": ["The great door is shut. Beat all four of the Elite Four first."]}]
 LEAGUE_ROOMS7["walk_up"] = room(245, {0: _say("Guard", "The Elite Four specialise in Fire, Water, Steel and Dragon. Take them in any order."),
@@ -4524,6 +4530,30 @@ _door(VICTORY_ROAD, 4, 0, "c1")
 _cave_floors(VICTORY_ROAD, "VICTORY_ROAD_KALOS", list(VR_ROOMS.values()))
 for _rn in VR_ROOMS.values():   # (X's caves come in parts, each reached by its own warp from another cave)
     VICTORY_ROAD["rooms"][_rn]["parts"] = True
+# (X's warps between two caves pair one mouth with one mouth - c3 has two ways to c4, each to its own part of c4. As
+#  letters they all led to the middle mouth of the other cave, so the far parts - and c6, c7 and the League - could
+#  never be reached: playthrough STUCK kalos_m20, 11-30. Each mouth is now a panel to the tile inside its own partner.)
+_VR_NAME = {z: n for z, n in VR_ROOMS.items()}
+for _z, _rn in VR_ROOMS.items():
+    _rm = VICTORY_ROAD["rooms"][_rn]
+    _rows = [list(r) for r in _rm["art"]]
+    for _d in GEO[str(_z)]["doors"]:
+        if _d["to"] not in VR_ROOMS or _d["to"] == _z:
+            continue
+        _far = next(e for e in GEO[str(_d["to"])]["doors"] if e["to"] == _z and e["warp"] == _d["to_warp"])
+        _fr = VICTORY_ROAD["rooms"][VR_ROOMS[_d["to"]]]["art"]
+        _ft = [(_far["x"] + k, _far["y"] + j) for k in range(max(1, _far["w"])) for j in range(max(1, _far["h"]))]
+        _mid = _ft[len(_ft) // 2]
+        _land = next(((_mid[0] + dx, _mid[1] + dy) for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0))
+                      if 0 <= _mid[1] + dy < len(_fr) and 0 <= _mid[0] + dx < len(_fr[0]) and (_mid[0] + dx, _mid[1] + dy) not in _ft
+                      and _fr[_mid[1] + dy][_mid[0] + dx] in ".X"), _mid)
+        for k in range(max(1, _d["w"])):
+            for j in range(max(1, _d["h"])):
+                _rows[_d["y"] + j][_d["x"] + k] = "1"
+                _rm.setdefault("links", {})["%d,%d" % (_d["x"] + k, _d["y"] + j)] = [VR_ROOMS[_d["to"]], _land[0], _land[1]]
+    _rm["art"] = ["".join(r) for r in _rows]
+    for _ch in [c for c, t in _rm["exits"].items() if str(t).startswith("ROOM:c")]:
+        del _rm["exits"][_ch]
 LEAGUE_ROOMS7["radiant_hall"]["parts"] = True
 
 # Route 22's south side (open now: Surf), the Chamber of Emptiness, the two Ace Trainers past the river; its east door is

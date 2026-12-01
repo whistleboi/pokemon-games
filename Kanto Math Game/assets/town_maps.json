@@ -2356345,7 +2356345,7 @@
      "cccccccccccccccccccccccccccccccccccccccccccccc",
      "cc.....ccccccccccccccccccccccccccccccccccccccc",
      "cc......cccccccccccccccccccccccccccccccccccccc",
-     "ch...N..cccccccccccccccccccccccccccccccccccccc",
+     "c1...N..cccccccccccccccccccccccccccccccccccccc",
      "cc......cccccccccccccccccccccccccccccccccccccc",
      "cc......cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2356366,7 +2356366,7 @@
      "cccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccc......cccc",
-     "ccccccccccccccccccccccccccccccccccci......cccc",
+     "ccccccccccccccccccccccccccccccccccc1......cccc",
      "cccccccccccccccccccccccccccccccccccc......cccc",
      "cccccccccccccccccccccccccccccccccccc......cccc",
      "cccccccccccccccccccccccccccccccccccc......cccc",
@@ -2356388,7 +2356388,7 @@
      "ccccccccc......ccccc......cccccccccccccc..cccc",
      "cc...c...X.....ccccc......cccccccccccccc..cccc",
      "c..............ccccc......cccccccccccccc..cccc",
-     "h..............ccccc.............ccccccc..cccc",
+     "1..............ccccc.............ccccccc..cccc",
      "c..........cc..ccccccc....oooooo......cc..cccc",
      "cc......c..cc..ccccccc....ooooooooooo......ccc",
      "ccccccccccccc..ccccccc....ooooooooooo......ccc",
@@ -2356417,9 +2356417,7 @@
      "cccccccccccccccccccccccccccccccccccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:4,1",
-     "h": "ROOM:c2",
-     "i": "ROOM:c3"
+     "v": "OUT:4,1"
     },
     "buildings": {},
     "roofs": {
@@ -2356496,7 +2356494,24 @@
       "s": 3
      }
     },
-    "parts": true
+    "parts": true,
+    "links": {
+     "0,46": [
+      "c2",
+      20,
+      60
+     ],
+     "1,3": [
+      "c2",
+      29,
+      46
+     ],
+     "35,24": [
+      "c3",
+      50,
+      60
+     ]
+    }
    },
    "c2": {
     "theme": "room",
@@ -2356504,19 +2356519,19 @@
      "ccccccccccccccccccccccccccccccc",
      "cc...cccccccccccccccccccccccccc",
      "cc...cccccccccccccccccccccccccc",
-     "cc...iccccccccccccccccccccccccc",
+     "cc...1ccccccccccccccccccccccccc",
      "cc.cccccccccccccccccccccccccccc",
      "ccNcccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccc",
-     "ccccccccccccicccccccccccccccccc",
+     "cccccccccccc1cccccccccccccccccc",
      "c...............ccccccccccccccc",
      "c...............ccccccccccccccc",
      "c...............ccccccccccccccc",
      "c...............ccccccccccccccc",
-     "c...............ccccccccccciccc",
+     "c...............ccccccccccc1ccc",
      "c...............ccccccccccc..cc",
      "c...............ccccccccccc..cc",
      "c....c.......cccccccccccccc..cc",
@@ -2356547,7 +2356562,7 @@
      "ccccccccccccccc.....cccccccc..c",
      "ccccccccccccccc.....cccccccc..c",
      "ccccccccccccccc.....cccccccc..c",
-     "ccccccccccccccc.....cccccccc..g",
+     "ccccccccccccccc.....cccccccc..1",
      "ccccccccccccccc.....ccccccccccc",
      "ccccccccccccccc.....ccccccccccc",
      "ccccccccccccccc.....ccccccccccc",
@@ -2356561,15 +2356576,12 @@
      "ccccccccccccccc......cccccccccc",
      "ccccccccccccccc......cccccccccc",
      "ccccccccccccccc......cccccccccc",
-     "ccccccccccccccc......gccccccccc",
+     "ccccccccccccccc......1ccccccccc",
      "ccccccccccccccc......cccccccccc",
      "ccccccccccccccc......cccccccccc",
      "ccccccccccccccccccccccccccccccc"
     ],
-    "exits": {
-     "g": "ROOM:c1",
-     "i": "ROOM:c3"
-    },
+    "exits": {},
     "buildings": {},
     "roofs": {
      "_picture": {
@@ -2356612,7 +2356624,34 @@
       "s": 3
      }
     },
-    "parts": true
+    "parts": true,
+    "links": {
+     "21,60": [
+      "c1",
+      1,
+      46
+     ],
+     "30,46": [
+      "c1",
+      2,
+      3
+     ],
+     "12,10": [
+      "c3",
+      15,
+      58
+     ],
+     "5,3": [
+      "c3",
+      1,
+      9
+     ],
+     "27,15": [
+      "c3",
+      39,
+      66
+     ]
+    }
    },
    "c3": {
     "theme": "room",
@@ -2356624,9 +2356663,9 @@
      "cccccccccccccccN........ccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccc........ccccccccc.....ccccccccccccccccccccccc",
      "cccccccccccccccccc...ccccccccc.........cccccccccccccccccccccc",
-     "cccccccccccccccccc...cccccc............jccccccccccccccccccccc",
+     "cccccccccccccccccc...cccccc............1ccccccccccccccccccccc",
      "c..ccccccccccccccc...cccccc............cccccccccccccccccccccc",
-     "h...cccccccccccccc...cccccc.....c.....ccccccccccccccccccccccc",
+     "1...cccccccccccccc...cccccc.....c.....ccccccccccccccccccccccc",
      "c...cccccccccccccc...cccccc...ccccccccccccccccccccccccccccccc",
      "cc..cccccccccccccc.X.cccccc...ccccccccccccccccccccccccccccccc",
      "ccc.cccccccccccccc..ccccccc...ccccccccccccccccccccccccccccccc",
@@ -2356664,7 +2356703,7 @@
      "cccccccccccc....c........cccccccccccccccccccccccccccccccccccc",
      "ccccccccccc..................c..........ccccccccccccccccccccc",
      "ccccccccccc...c.....c....c...c...........ccccccc............c",
-     "ccccccccccc..............cc..c...........cccccc.............j",
+     "ccccccccccc..............cc..c...........cccccc.............1",
      "ccccccccccc.............ccccccc.c...ccc.ccccccc.............c",
      "ccccccccccc..................cccc...cc..ccccccc........cccccc",
      "cccccccccccc........................cc..ccccccc........cccccc",
@@ -2356676,21 +2356715,17 @@
      "ccccccccccc.........cccccccccccccccccc...cccccc...ccccccccccc",
      "ccccccccccc.........cccccccccccccccccc...cccccc...ccccccccccc",
      "ccccccccccccc.....cccccccccccccccccccc...cccccc...ccccccccccc",
-     "ccccccccccccccchcccccccccccccccccccccc...cccccc....cccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccc..cccccc....gccccccccc",
+     "ccccccccccccccc1cccccccccccccccccccccc...cccccc....cccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc..cccccc....1ccccccccc",
      "ccccccccccccccccccccccccccccccccccccccc..cccccc....cccccccccc",
      "cccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccchccccccccccccccccccccc"
+     "ccccccccccccccccccccccccccccccccccccccc1ccccccccccccccccccccc"
     ],
-    "exits": {
-     "g": "ROOM:c1",
-     "h": "ROOM:c2",
-     "j": "ROOM:c4"
-    },
+    "exits": {},
     "buildings": {},
     "roofs": {
      "_picture": {
@@ -2356751,7 +2356786,39 @@
       "s": 3
      }
     },
-    "parts": true
+    "parts": true,
+    "links": {
+     "51,60": [
+      "c1",
+      36,
+      24
+     ],
+     "15,59": [
+      "c2",
+      12,
+      11
+     ],
+     "0,9": [
+      "c2",
+      4,
+      3
+     ],
+     "39,67": [
+      "c2",
+      27,
+      16
+     ],
+     "39,7": [
+      "c4",
+      1,
+      25
+     ],
+     "60,47": [
+      "c4",
+      13,
+      35
+     ]
+    }
    },
    "c4": {
     "theme": "room",
@@ -2356781,26 +2356848,23 @@
      "c..........ccc........c.......c...............cccc...cc..c",
      "c....................c........................cccc.......c",
      "c.....................c.......................cccc.......c",
-     "i.....................c.......................kccc.......c",
+     "1.....................c.......................1ccc.......c",
      "c.....................cc......................cccc..c....c",
      "c....................ccc......................cccc.....ccc",
      "c....................ccc......................cccc....cccc",
      "ccccccccccccccccccc..ccccccccccccccccccccccccccccc..cccccc",
      "ccccccccccccc.....c..cccc...........ccccccccccccc.......cc",
      "ccccccccccccc.........c....c.......cccccccccccccc........c",
-     "ccccccccccccc...c.....c............ccccccccccccccc.......k",
+     "ccccccccccccc...c.....c............ccccccccccccccc.......1",
      "ccccccccccccc.........cc...........cccccccccccccc........c",
      "ccccccccccccc......................cccccccccccccc....c...c",
-     "cccccccccccci......................kcccccccccccccccccccccc",
+     "cccccccccccc1......................1cccccccccccccccccccccc",
      "ccccccccccccc.........c....cc......ccccccccccccccccccccccc",
      "ccccccccccccccc.......c....cc.....cccccccccccccccccccccccc",
      "ccccccccccccccc......ccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
     ],
-    "exits": {
-     "i": "ROOM:c3",
-     "k": "ROOM:c5"
-    },
+    "exits": {},
     "buildings": {},
     "roofs": {
      "_picture": {
@@ -2356972,7 +2357036,34 @@
       "s": 3
      }
     },
-    "parts": true
+    "parts": true,
+    "links": {
+     "0,25": [
+      "c3",
+      38,
+      7
+     ],
+     "12,35": [
+      "c3",
+      59,
+      47
+     ],
+     "46,25": [
+      "c5",
+      5,
+      4
+     ],
+     "35,35": [
+      "c5",
+      1,
+      41
+     ],
+     "57,32": [
+      "c5",
+      7,
+      18
+     ]
+    }
    },
    "c5": {
     "theme": "room",
@@ -2356981,7 +2357072,7 @@
      "cccccccccccccccccccccccc.......X....cccccccccccccccccccccccccccccc",
      "cccccc......c......ccccc............cccccccccccccccccccccccccccccc",
      "ccccc...............................cc.....c...........Xcccccccccc",
-     "ccccj...............................cc......................cccccc",
+     "cccc1...............................cc......................cccccc",
      "ccccc...............................cc......................cccccc",
      "cccccc.............ccc..............ccccc.....ccc...........cccccc",
      "ccccccccccccc..cccccccccccccccccccccccccc.....ccc...cccc....cccccc",
@@ -2356995,12 +2357086,12 @@
      "cccccccccccccccccc..cccccc...c......cc...ccccccccccc........cccccc",
      "cccccccccccccccccc..cccccc...c......cc...cc...ccccc.........cccccc",
      "ccccccc....ccccccc.......c...c......cc...cc....cccc.........cccccc",
-     "ccccccj.....cccccc.......c...ccccccccc...cc...ccccc.....cccccccccc",
+     "cccccc1.....cccccc.......c...ccccccccc...cc...ccccc.....cccccccccc",
      "ccccccc.......cccc.......c...cccc...cc...cc...ccccc.....cccccccccc",
      "cccccccccc....ccccccccccccccccccc...ccccccccccccccc..ccccccccccccc",
      "cccccccccc....ccccccccccccccccccc...c.....c...cccccc..ccccccc...cc",
      "cccccccccc....cccccccccccccccccc....c.....c................X.....c",
-     "cccccccccc....ccccccccc..ccccccc....c.....c......................l",
+     "cccccccccc....ccccccccc..ccccccc....c.....c......................1",
      "ccccccccccc........cc....ccccccc...cccccccc......................c",
      "ccccccccccc........cc....cccccccccccccccccccccccc.....cc........cc",
      "ccccccccccc........cc....cccc......cccccccccccccc.....ccccc.cccccc",
@@ -2357018,16 +2357109,13 @@
      "cc...ccccccccccccccccccccccc...ccccccccccccccccccccccccccc..cccccc",
      "c....ccccccccccccccccccccccc.c.cccccc....cc.....cccccc......cccccc",
      "c..............................cccccc....cc.................cccccc",
-     "j...........................................................cccccc",
+     "1...........................................................cccccc",
      "c..................................c.........c.............ccccccc",
      "c....ccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
     ],
-    "exits": {
-     "j": "ROOM:c4",
-     "l": "ROOM:c6"
-    },
+    "exits": {},
     "buildings": {},
     "roofs": {
      "_picture": {
@@ -2357088,7 +2357176,29 @@
       "s": 3
      }
     },
-    "parts": true
+    "parts": true,
+    "links": {
+     "4,4": [
+      "c4",
+      45,
+      25
+     ],
+     "0,41": [
+      "c4",
+      34,
+      35
+     ],
+     "6,18": [
+      "c4",
+      56,
+      32
+     ],
+     "65,23": [
+      "c6",
+      27,
+      19
+     ]
+    }
    },
    "c6": {
     "theme": "room",
@@ -2357112,7 +2357222,7 @@
      "cccccccccccccoooooccccccccc......c",
      "cccccccccccccoooooccccccccc......c",
      "cccccccccccccooooocccccccccc.....c",
-     "cccccccccccccooooocccccccck......c",
+     "cccccccccccccooooocccccccc1......c",
      "cccccccccccccoooooccccccccc......c",
      "cccccccccccccoooooccccccccc......c",
      "cccccccccccccoooooccccccccc......c",
@@ -2357122,7 +2357232,7 @@
      "cccccccccccccoooooccccccc.X......c",
      "cccccccccccccoooooccccccc........c",
      "cccccccccccccoooooccccc..........c",
-     "cccccccqqqccc.....ccccc..........c",
+     "ccccccc111ccc.....ccccc..........c",
      "cooooocooocoooooooooccc..c......cc",
      "coooooooooooooooooooccc.c.......cc",
      "coooooooooooooooooooccc.........cc",
@@ -2357147,10 +2357257,7 @@
      "cccoocc.................X.....cccc",
      "cccccccccccccccccccccccccccccccccc"
     ],
-    "exits": {
-     "k": "ROOM:c5",
-     "q": "ROOM:c7"
-    },
+    "exits": {},
     "buildings": {},
     "roofs": {
      "_picture": {
@@ -2357204,7 +2357311,29 @@
       "s": 3
      }
     },
-    "parts": true
+    "parts": true,
+    "links": {
+     "26,19": [
+      "c5",
+      64,
+      23
+     ],
+     "7,29": [
+      "c7",
+      11,
+      65
+     ],
+     "8,29": [
+      "c7",
+      11,
+      65
+     ],
+     "9,29": [
+      "c7",
+      11,
+      65
+     ]
+    }
    },
    "c7": {
     "theme": "room",
@@ -2357274,10 +2357403,9 @@
      "ccooooo.o.ooo.o.oooooccc",
      "ccoooo.ccc.o.ccc.ooooccc",
      "ccccccccccoooccccccccccc",
-     "cccccccccclllccccccccccc"
+     "cccccccccc111ccccccccccc"
     ],
     "exits": {
-     "l": "ROOM:c6",
      "n": "KALOS_POKEMON_LEAGUE"
     },
     "buildings": {},
@@ -2357317,7 +2357445,24 @@
       "s": 3
      }
     },
-    "parts": true
+    "parts": true,
+    "links": {
+     "10,65": [
+      "c6",
+      8,
+      29
+     ],
+     "11,65": [
+      "c6",
+      8,
+      29
+     ],
+     "12,65": [
+      "c6",
+      8,
+      29
+     ]
+    }
    }
   },
   "inside": {
@@ -2358629,10 +2358774,10 @@
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
-     "c.................cccccccccc^^^^^ccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+     "c........^........cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.................cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
@@ -2359212,6 +2359357,30 @@
       "tiles": [
        [
         6,
+        5
+       ],
+       [
+        7,
+        5
+       ],
+       [
+        8,
+        5
+       ],
+       [
+        9,
+        5
+       ],
+       [
+        10,
+        5
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        12,
         5
        ]
       ],
