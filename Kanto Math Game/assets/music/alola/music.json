@@ -30,7 +30,9 @@
   "MEMORIAL_HILL": "nj_r_03",
   "AKALA_OUTSKIRTS": "nj_r_03",
   "RUINS_OF_LIFE": "nj_ruin",
-  "HANO_GRAND_RESORT": "nj_c02"
+  "HANO_GRAND_RESORT": "nj_c02",
+  "HEAHEA_BEACH": "mj_s02",
+  "HANO_BEACH": "nj_c02"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",

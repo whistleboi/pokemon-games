@@ -2367429,7 +2367429,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc...cccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccch..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2374384,5 +2374384,336 @@
    "35,14": "lobby"
   },
   "edge_to": {}
+ },
+ "HEAHEA_BEACH": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccssccccccc",
+   "ccccccccccccccccccccccccccccccccccsssssssscccc",
+   "ccccccccccccccccccccccccccccccccsssssssssssccc",
+   "cccccccccccccccccccccccccccccccssssssssssssssc",
+   "cccccccccccccccccccccccccccccccccsssssssssssss",
+   "ccccccccccccccccccccccccccccccccccssssssssssss",
+   "cccccccccccccccccccccccccccccccccssssssssssssN",
+   "ccccccccccccccccccccccccccccccccccssssssssssss",
+   "ccccccccccccccccccccccscccccccccccssssssssssss",
+   "cccccccccccccccccccccsscccccccccccsssssssssssc",
+   "cccccccccccccccccccccsscccccccccccsssssssssccc",
+   "cccccccccccccccccccccsssscccccccccsssssssccccc",
+   "cccccccccccccccccccccsssscccccccccsssssscccccc",
+   "cccccccccccccccccccccssssssssssssssssscccccccc",
+   "ccccccccccccccccccccsssssssssssssssscccccccccc",
+   "ccccccccccccccccccccsssssssssssssssscccccccccc",
+   "cccccccccccccccccccsssNssssssssssssscccccccccc",
+   "ccccccccccccccsccssssssssssssssssssscccccccccc",
+   "ccccccccccccssssssssssNssssssssssssccccccccccc",
+   "ccccccccccsssssssssssssssssssssssscccccccccccc",
+   "ccccccccccsssssssssssssssssssssssscccccccccccc",
+   "cccccccccssssssssssssssssssssssssssccccccccccc",
+   "ccccccccsssssssssssssssssssssssssssccccccccccc",
+   "ccccccccsssssssssNsssssssssssssssssccccccccccc",
+   "cccccccssssssssssssssssssssssssssssscccccccccc",
+   "cccccccssssssssssssssssssssssssssssscccccccccc",
+   "cccccccssssssssssssssssssssssssssssscccccccccc",
+   "cccccccccssssssssssssssssssssssssssscccccccccc",
+   "cccccccccssssssssssssssssssssssssssscccccccccc",
+   "ccccccccccsssssssssssssssssssssssssscccccccccc",
+   "cccccccccccssssssssssssssssssssssssscccccccccc",
+   "ccccccccccccsssssssssssssssssssssNsscccccccccc",
+   "cccccccccccccsssssssssssssssssssssNsccc...cccc",
+   "cccccccccccccsssssssssssssssssssssss..........",
+   "cccccccccccccccssssccsssccccssssssNs..........",
+   "cccccccccccccccccccccccccccccssssssN..........",
+   "ccccccccccccccccccccccccccccccsssssscccc......",
+   "ccccccccccccccccccccccccccccccssssssccccccc...",
+   "ccccccccccccccccccccccccccccccsssssscccccccccc",
+   "ccccccccccccccccccccccccccccccs.....cccccccccc",
+   "cccccccccccccccccccccccccccccc..e...cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "HEAHEA_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_HEAHEA_BEACH.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_heahea_beach_2936",
+    "event": {
+     "lines": [
+      "You found Soda Pop!"
+     ],
+     "gift_item": {
+      "SODA_POP": 1
+     },
+     "flag": "al_item_heahea_beach_2936"
+    }
+   },
+   [
+    {
+     "text": "Mantine Surf attendant",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Attendant: The course to Ula'ula Island opens after Akala's grand trial!"
+      ]
+     },
+     "_look": "sheet:kx_swimmer_f.png",
+     "condition": [
+      "not:al_olivia_trial"
+     ]
+    },
+    {
+     "text": "Mantine Surf attendant",
+     "action": "EVENT",
+     "_look": "sheet:kx_swimmer_f.png",
+     "condition": [
+      "al_olivia_trial"
+     ],
+     "event": {
+      "lines": [
+       "Attendant: Off to Ula'ula Beach? The waves are big on this course - good luck!"
+      ],
+      "minigame": "mantine_surf",
+      "course": 2,
+      "travel": "ULAULA_BEACH"
+     }
+    }
+   ],
+   [
+    {
+     "text": "Mantine Surf attendant",
+     "action": "EVENT",
+     "_look": "sheet:kx_swimmer_f.png",
+     "condition": [
+      "al_grand_trial"
+     ],
+     "event": {
+      "lines": [
+       "Attendant: Mantine Surf back to Big Wave Beach on Melemele? Hop on!"
+      ],
+      "minigame": "mantine_surf",
+      "course": 1,
+      "travel": "BIG_WAVE_BEACH"
+     }
+    }
+   ],
+   {
+    "text": "Samson Oak",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Samson Oak: Alola! I'm Samson Oak. Find the Totem Stickers hidden round the islands, and I'll trade you something special!"
+     ]
+    },
+    "_look": "sheet:al_kukui.png"
+   },
+   {
+    "text": "Pyukumuku",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pyukumuku: Pyuuu... (It's lying across the stairs and won't budge.)"
+     ]
+    },
+    "_look": "mon:771",
+    "no_tag": true
+   },
+   {
+    "text": "Pyukumuku",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pyukumuku: Pyuuu... (It's lying across the stairs and won't budge.)"
+     ]
+    },
+    "_look": "mon:771",
+    "no_tag": true
+   },
+   {
+    "text": "Pyukumuku",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pyukumuku: Pyuuu... (It's lying across the stairs and won't budge.)"
+     ]
+    },
+    "_look": "mon:771",
+    "no_tag": true
+   },
+   {
+    "text": "Pyukumuku",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Pyukumuku: Pyuuu... (It's lying across the stairs and won't budge.)"
+     ]
+    },
+    "_look": "mon:771",
+    "no_tag": true
+   }
+  ],
+  "edge_to": {},
+  "hidden": {
+   "19,22": "PEARL",
+   "23,32": "REVIVE"
+  }
+ },
+ "HANO_BEACH": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccssssccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccssssccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccssscccssssccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccsssscccssssscc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssscc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssscc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssssc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssssc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssssc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssXsssssssc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccsssssssssssssssc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccsssssssssssssssc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssssc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssscc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssssccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssssscccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccsssssssssscccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccsssssssssscccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccsssssssssccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccssssssssscccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccsssssssssXcccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccssssssssssscccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.sssssssssssssssscccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.sssssssssssssssccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....sssssssssssssscccccccccccc",
+   "cccccccccccccccccccccccccccccc..c.....sssssssssssssccccccccccccc",
+   "ccccccccccccccccccccccccccccc.........sssssssssssscccccccccccccc",
+   "cccccccccccccccccccccccccccc.........ssssssssssssccccccccccccccc",
+   "ccccc<ccccccccccccccccccccss........sssssssssssscccccccccccccccc",
+   "ccccc<scccssccccccccccccssccc......ssssssssssssscccccccccccccccc",
+   "ccccc<sscsssssssscccsssssscccss..ssssssssssssssccccccccccccccccc",
+   "ccccc<sssssssssccssssccsssccsssssssssssssssssssccccccccccccccccc",
+   "ccccc<sssssssscccsssscccsssssssssssssssssssssscccccccccccccccccc",
+   "ccccc<sssssssssccssssccsssssssssccsssssssssssXcccccccccccccccccc",
+   "ccccc<ssssssssssssssssssssssssscccsssssssssssccccccccccccccccccc",
+   "ccccc<ssssssssssssssssssssssssssccsssssssssscccccccccccccccccccc",
+   "ccccc<ssssssssssssssssssssscsssssssssssssscccccccccccccccccccccc",
+   "ccccc<ssscccsssssssssssssscccsssssssssssXccccccccccccccccccccccc",
+   "ccccc<ssscccssssssccsssssscccssssssssssscccccccccccccccccccccccc",
+   "ccccc<ssssccsssssccccsssssscsssssssssssccccccccccccccccccccccccc",
+   "ccccc<ssssssXsssssccsssssssssssssssssscccccccccccccccccccccccccc",
+   "ccccc<sssssssssssssssssssssssssssssssccccccccccccccccccccccccccc",
+   "ccccc<sssssssssssssssssssssssssssscccccccccccccccccccccccccccccc",
+   "ccccc<ssssssssssssssssssssssssXssccccccccccccccccccccccccccccccc",
+   "ccccc<sssssssssssssssssssssssssscccccccccccccccccccccccccccccccc",
+   "ccccc<sssssssssssssssssssssssssccccccccccccccccccccccccccccccccc",
+   "cccccccssssssssssssssssssssscccccccccccccccccccccccccccccccccccc",
+   "cccccccccsscccsssssssssscccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccsccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "HANO_GRAND_RESORT"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_HANO_BEACH.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "trainer_spots": [
+   "Swimmer Laura",
+   "Swimmer Lawrence",
+   "Black Belt Ross",
+   "Swimmer Alicia",
+   "Swimmer Chelsea",
+   "Swimmer Roddy"
+  ],
+  "moves": {
+   "12,44": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "30,47": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "55,12": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "57,24": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "45,37": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "40,41": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "50,8": "HEART_SCALE",
+   "55,22": "HEART_SCALE",
+   "28,38": "PEARL",
+   "9,49": "PEARL",
+   "10,34": "SODA_POP"
+  }
  }
 }

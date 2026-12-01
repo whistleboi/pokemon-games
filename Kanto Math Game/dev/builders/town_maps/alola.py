@@ -1176,7 +1176,7 @@ HEAHEA_CITY = town("HEAHEA_CITY", {}, {
     "gamefreak_office": _room("HEAHEA_ROOM_134", {}, None, {301: "gamefreak_2f"}),
     "aether_office": _room("HEAHEA_ROOM_135", {}, None, {301: "gamefreak_3f"}),
     "lab": _room("HEAHEA_ROOM_136", {}, 90),
-}, exits={301: ("g", "ALOLA_ROUTE_4"), 305: ("h", "HEAHEA_BEACH"), 306: ("h", "HEAHEA_BEACH"), 302: (">", "ALOLA_ROUTE_6")})
+}, exits={301: ("g", "ALOLA_ROUTE_4"), 305: ("h", "HEAHEA_BEACH"), 302: (">", "ALOLA_ROUTE_6")})   # (306, the beach's stairs: Pyukumuku)
 _rooms_out(HEAHEA_CITY, {r: tuple(int(v) for v in xy.split(",")) for xy, r in HEAHEA_CITY["inside"].items()})
 _shut(HEAHEA_CITY, _rect(0, 0, 38, 36) + _geo_cells("ALOLA_ROUTE_4", "HEAHEA_CITY") + _rect(118, 0, 145, 25)
       + _rect(139, 34, 145, 66))   # (the beach, Route 4, Route 6, the road to Hano)
@@ -1818,6 +1818,46 @@ _items(HANO_GRAND_RESORT, "HANO_GRAND_RESORT", "hano")
 MAPS.update({"DIGLETTS_TUNNEL": DIGLETTS_TUNNEL, "ALOLA_ROUTE_9": ALOLA_ROUTE_9, "KONIKONI_CITY": KONIKONI_CITY,
              "MEMORIAL_HILL": MEMORIAL_HILL, "AKALA_OUTSKIRTS": AKALA_OUTSKIRTS, "RUINS_OF_LIFE": RUINS_OF_LIFE,
              "HANO_GRAND_RESORT": HANO_GRAND_RESORT})
+
+
+# ------------------------------------------------------------------------------------------------ the beaches (batch 6)
+# Heahea Beach (zone 88, set 76) and Hano Beach (87, set 73): floor kind 6 is their sand (alola_import KIND6_SAND).
+# Heahea Beach: in from the city's road (warp 301); its stairs up to the hotel loop (302) are blocked by a line of
+# Pyukumuku (USUM part 7: the file's people 1, 2, 10, 12). Mantine Surf from here (alola-2's src/minigames/mantine_surf.py):
+# course 1 back to Big Wave Beach, course 2 on to Ula'ula Beach after Akala's grand trial. Samson Oak (person 7): his
+# Totem Sticker swaps are side batch 16.
+_SURF = "sheet:kx_swimmer_f.png"
+_PYUK = _say("Pyukumuku", "Pyukumuku: Pyuuu... (It's lying across the stairs and won't budge.)", _look="mon:771", no_tag=True)
+HEAHEA_BEACH = route("HEAHEA_BEACH", {
+    1: _PYUK, 2: _PYUK, 10: _PYUK, 12: _PYUK,
+    7: _say("Samson Oak", "Samson Oak: Alola! I'm Samson Oak. Find the Totem Stickers hidden round the islands, and "
+            "I'll trade you something special!", _look="sheet:al_kukui.png"),
+}, exits={301: ("e", "HEAHEA_CITY")})
+_shut(HEAHEA_BEACH, _rect(0, 45, 45, 57))   # (the road on down: Heahea City's own, past the seam)
+# (the attendants: the file stands them out on the Mantine pier, off the walk grid - on the sand by it)
+_add_person(HEAHEA_BEACH, *_open_near("HEAHEA_BEACH", 22, 20), [
+    _say("Mantine Surf attendant", "Attendant: The course to Ula'ula Island opens after Akala's grand trial!", _look=_SURF,
+         condition=["not:" + AKALA_DONE]),
+    {"text": "Mantine Surf attendant", "action": "EVENT", "_look": _SURF, "condition": [AKALA_DONE],
+     "event": {"lines": ["Attendant: Off to Ula'ula Beach? The waves are big on this course - good luck!"],
+               "minigame": "mantine_surf", "course": 2, "travel": "ULAULA_BEACH"}}])
+_add_person(HEAHEA_BEACH, *_open_near("HEAHEA_BEACH", 22, 22), [
+    {"text": "Mantine Surf attendant", "action": "EVENT", "_look": _SURF, "condition": [GRAND_DONE],
+     "event": {"lines": ["Attendant: Mantine Surf back to Big Wave Beach on Melemele? Hop on!"],
+               "minigame": "mantine_surf", "course": 1, "travel": "BIG_WAVE_BEACH"}}])
+_items(HEAHEA_BEACH, "HEAHEA_BEACH", "heahea_beach")
+
+# Hano Beach: east of the resort - their crops share world columns 246-250 (the resort's: shut here); the beach's west
+# column is the way back. Its trainers (smpools 6: the swimmers stand by the water till the sea is walked).
+HANO_BEACH = route("HANO_BEACH", {})
+_shut(HANO_BEACH, _rect(0, 0, 4, 56))
+_rows_set(HANO_BEACH, [(5, y) for y, r in enumerate(HANO_BEACH["art"]) if r[5] in '."s'], "<")
+HANO_BEACH["exits"]["<"] = "HANO_GRAND_RESORT"
+_spots(HANO_BEACH, "HANO_BEACH", [(12, 44, "Swimmer Chelsea", "u"), (30, 47, "Swimmer Roddy", "u"),
+                                  (55, 12, "Swimmer Laura", "l"), (58, 30, "Swimmer Lawrence", "l"),
+                                  (45, 40, "Black Belt Ross", "l"), (40, 46, "Swimmer Alicia", "u")])
+_items(HANO_BEACH, "HANO_BEACH", "hano_beach")
+MAPS.update({"HEAHEA_BEACH": HEAHEA_BEACH, "HANO_BEACH": HANO_BEACH})
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):

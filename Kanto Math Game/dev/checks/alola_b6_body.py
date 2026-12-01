@@ -163,6 +163,18 @@ try:
 except Exception as e:
     check(False, f"Olivia's battle starts ({e!r})")
 
+print("5b) the beaches (floor kind 6 is their sand)")
+for key in ("HEAHEA_BEACH", "HANO_BEACH"):
+    sand = sum(r.count("s") for r in _tm[key]["art"])
+    check(sand > 500 and _os.path.exists("assets/sm_3d/A_%s.npz" % key), f"{key}: {sand} tiles of sand to walk, its scene")
+HB = _tm["HEAHEA_BEACH"]
+check(set(HB["exits"].values()) == {"HEAHEA_CITY"} and sum(1 for c in _opts_of(HB["people"]) if c.get("text") == "Pyukumuku") == 4,
+      "Heahea Beach: in from the city's road; four Pyukumuku block the stairs to the hotel loop")
+_ms = sorted((c["event"]["course"], c["event"]["travel"]) for c in _opts_of(HB["people"]) if (c.get("event") or {}).get("minigame") == "mantine_surf")
+check(_ms == [(1, "BIG_WAVE_BEACH"), (2, "ULAULA_BEACH")], f"Mantine Surf from Heahea Beach: back to Big Wave Beach, on to Ula'ula ({_ms})")
+check(_tm["HANO_BEACH"]["exits"] == {"<": "HANO_GRAND_RESORT"} and len(_tm["HANO_BEACH"].get("trainer_spots") or []) == 6,
+      "Hano Beach: from the resort, its six trainers")
+
 print("6) wild Pokemon and music from the file")
 for key, sid in (("DIGLETTS_TUNNEL", "2008"), ("MEMORIAL_HILL", "708"), ("AKALA_OUTSKIRTS", "759")):
     a = _sp[key]
