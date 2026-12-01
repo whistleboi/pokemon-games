@@ -7299,6 +7299,8 @@ LEAGUE_HOF["exits"] = {"v": "ROOM:temple"}
 LEAGUE_HOF["scenes"] = [{"trigger": "enter", "condition": ["beat_unova_champion", "not:b2_hall_of_fame"], "flag": "b2_hall_of_fame",
                          "cast": [], "call": ["Iris: This is the Hall of Fame. Your team will be recorded here forever!"],
                          "event": {"scene": "hall_of_fame", "travel": "ASPERTIA_CITY", "land": ["home", 2, 2],   # (13c: down from your room)
+                                   "clear": ["hall_of_fame_due_UNOVA_POKEMON_LEAGUE"],   # (11-30: Iris's win brings you back here)
+                                   "flag": "b2_hall_of_fame",   # (set as it runs, as the past's: the travel home ends the scene before its own flag)
                                    "lines": ["...The new Champion headed for home."]}}]
 LEAGUE_CENTER = room(146, {0: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
                            2: _say("Clerk ", "Stock up! Past here there's no turning back till it's over."),
