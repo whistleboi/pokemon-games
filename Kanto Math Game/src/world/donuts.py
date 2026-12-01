@@ -4,10 +4,11 @@
   Rawst bitter.
 - Star berries (found only in Hyperspace, in the Bag): Pinap spicy, Watmel sweet, Belue sour, Nanab dry,
   Durin bitter. Each one adds a star.
-- The donut's taste (the one most of its berries have) picks the zone; its stars say how deep you can go
-  (each zone needs some: Verdant and Ember none, Tidal 1, Frost 2, Voltage 3).
+- The donut's taste (the one most of its berries have) picks the rift; its stars must reach the rift's need
+  (Verdant and Ember none, Tidal 1, Frost 2, Voltage 3). A rift is one Hyperspace city with a rift core,
+  on a 600-second clock.
 - Recipes: three of one taste is a PERFECT donut (one more star); three different tastes a RAINBOW donut
-  (30 more seconds on each floor's clock).
+  (30 s x BONUS_X = 90 s more on the clock, in a rift of the donut's taste).
 
 The donut you bake is kept (story flag "hyperspace_donut") until you go in with it."""
 

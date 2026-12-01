@@ -53,7 +53,7 @@ class DonutShopState(_MenuState):
                         "Plain berries are free from the basket. Star berries, the shiny ones, you find in Hyperspace.",
                         "Each star berry adds a star, and deeper zones need more stars.",
                         "Secret recipes: 3 of the same taste makes a PERFECT donut (+1 star),",
-                        "and 3 different tastes makes a RAINBOW donut (more time on each floor)!"] if first else None
+                        "and 3 different tastes makes a RAINBOW donut (more time in a rift of its taste)!"] if first else None
 
     # -- picking
     def star_berries(self):

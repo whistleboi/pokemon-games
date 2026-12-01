@@ -137,7 +137,7 @@
     "HYPERSPACE_EMBER": {"area_type": "route", "route_name": "Hyperspace: Ember Rift", "region": "KALOS", "battle_type": "distortion", "level": 42, "backgrounds": {"main": "lumiose_city.png"}, "wild_pool_percentages": "HYPERSPACE_EMBER_PERCENTAGES", "hyperspace": {"theme": "Ember Rift", "taste": "SPICY", "stars": 0, "seconds": 600, "star_berry": "BELUE_BERRY", "tint": [245, 110, 50], "start": "HYPERSPACE_LUMIOSE_PLAZAS_SOUTH", "gaps": 8, "props": ["xyc_tree", "xyc_topiary", "xyc_crystal_green"]}, "trainer_pool": [{"name": "Hiker Bram", "class": "HIKER", "sprite": "exdy_hiker.png", "team": [529, 322], "rewards": {"balls": 2}}, {"name": "Veteran Coll", "class": "VETERAN", "sprite": "exdy_veteran_m.png", "team": [499, 559], "rewards": {"balls": 2}}, {"name": "Ace Trainer Jun", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_m.png", "team": [667, 701], "rewards": {"balls": 2}}, {"name": "Ace Trainer Odette", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_f.png", "team": [654, 667, 499], "rewards": {"balls": 2}}]},
     "HYPERSPACE_TIDAL": {"area_type": "route", "route_name": "Hyperspace: Tidal Rift", "region": "KALOS", "battle_type": "distortion", "level": 46, "backgrounds": {"main": "lumiose_city.png"}, "wild_pool_percentages": "HYPERSPACE_TIDAL_PERCENTAGES", "hyperspace": {"theme": "Tidal Rift", "taste": "SOUR", "stars": 1, "seconds": 600, "star_berry": "NANAB_BERRY", "tint": [70, 190, 235], "start": "HYPERSPACE_LUMIOSE_CITY", "gaps": 6, "props": ["xyc_fountain", "xyc_fountain_small", "xyc_ice"]}, "trainer_pool": [{"name": "Swimmer Nils", "class": "SWIMMER", "sprite": "exdy_swimmer_m.png", "team": [159, 120], "rewards": {"balls": 2}}, {"name": "Swimmer Coralie", "class": "SWIMMER", "sprite": "exdy_swimmer_f.png", "team": [690, 688], "rewards": {"balls": 2}}, {"name": "Psychic Yann", "class": "PSYCHIC", "sprite": "exdy_psychic_m.png", "team": [686, 121], "rewards": {"balls": 2}}, {"name": "Ace Trainer Maelle", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_f.png", "team": [657, 159, 690], "rewards": {"balls": 2}}]},
     "HYPERSPACE_FROST": {"area_type": "route", "route_name": "Hyperspace: Frost Rift", "region": "KALOS", "battle_type": "distortion", "level": 50, "backgrounds": {"main": "lumiose_city.png"}, "wild_pool_percentages": "HYPERSPACE_FROST_PERCENTAGES", "hyperspace": {"theme": "Frost Rift", "taste": "DRY", "stars": 2, "seconds": 600, "star_berry": "DURIN_BERRY", "tint": [200, 230, 255], "start": "HYPERSPACE_LUMIOSE_NORTH_EAST", "gaps": 7, "props": ["xyc_ice", "xyc_crystal_blue", "xyc_tree"]}, "trainer_pool": [{"name": "Skier Ines", "class": "SKIER", "sprite": "skier.png", "team": [361, 712], "rewards": {"balls": 2}}, {"name": "Psychic Lior", "class": "PSYCHIC", "sprite": "exdy_psychic_f.png", "team": [608, 355], "rewards": {"balls": 2}}, {"name": "Veteran Ysolde", "class": "VETERAN", "sprite": "exdy_veteran_f.png", "team": [227, 459], "rewards": {"balls": 2}}, {"name": "Ace Trainer Pascal", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_m.png", "team": [362, 609, 227], "rewards": {"balls": 2}}]},
-    "HYPERSPACE_VOLT": {"area_type": "route", "route_name": "Hyperspace: Voltage Core", "region": "KALOS", "battle_type": "distortion", "level": 55, "backgrounds": {"main": "lumiose_city.png"}, "wild_pool_percentages": "HYPERSPACE_VOLT_PERCENTAGES", "hyperspace": {"theme": "Voltage Core", "taste": "BITTER", "stars": 3, "seconds": 600, "star_berry": "DURIN_BERRY", "tint": [255, 225, 40], "start": "HYPERSPACE_LUMIOSE_CENTRICO", "gaps": 9, "props": ["xyc_crystal_blue", "xyc_crystal_green", "xyc_fountain"]}, "trainer_pool": [{"name": "Scientist Remy", "class": "SCIENTIST", "sprite": "exdy_scientist_m.png", "team": [603, 694], "rewards": {"balls": 2}}, {"name": "Dragon Tamer Ada", "class": "DRAGON_TAMER", "sprite": "dragon_tamer.png", "team": [148, 705], "rewards": {"balls": 2}}, {"name": "Veteran Gael", "class": "VETERAN", "sprite": "exdy_veteran_m.png", "team": [870, 707], "rewards": {"balls": 2}}, {"name": "Ace Trainer Noor", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_f.png", "team": [149, 604, 706], "rewards": {"balls": 2}}]}
+    "HYPERSPACE_VOLT": {"area_type": "route", "route_name": "Hyperspace: Voltage Core", "region": "KALOS", "battle_type": "distortion", "level": 55, "backgrounds": {"main": "lumiose_city.png"}, "wild_pool_percentages": "HYPERSPACE_VOLT_PERCENTAGES", "hyperspace": {"theme": "Voltage Core", "taste": "BITTER", "stars": 3, "seconds": 600, "star_berry": "WATMEL_BERRY", "tint": [255, 225, 40], "start": "HYPERSPACE_LUMIOSE_CENTRICO", "gaps": 9, "props": ["xyc_crystal_blue", "xyc_crystal_green", "xyc_fountain"]}, "trainer_pool": [{"name": "Scientist Remy", "class": "SCIENTIST", "sprite": "exdy_scientist_m.png", "team": [603, 694], "rewards": {"balls": 2}}, {"name": "Dragon Tamer Ada", "class": "DRAGON_TAMER", "sprite": "dragon_tamer.png", "team": [148, 705], "rewards": {"balls": 2}}, {"name": "Veteran Gael", "class": "VETERAN", "sprite": "exdy_veteran_m.png", "team": [870, 707], "rewards": {"balls": 2}}, {"name": "Ace Trainer Noor", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_f.png", "team": [149, 604, 706], "rewards": {"balls": 2}}]}
   },
   "STORY_PROGRESSION": {
     "HYPERSPACE_LUMIOSE_CITY": {"area_type": "route", "route_name": "Hyperspace Lumiose: South Boulevard", "region": "KALOS", "battle_type": "distortion", "level": 38, "wild_pool_percentages": null, "trainer_pool": [], "hyperspace": {"city": true}},
@@ -190,135 +190,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": null,
       "min_rounds": 0,
-      "trainer_pool": [
-        {
-          "name": "Baron Moray",
-          "class": "NOBILITY",
-          "sprite": "sd_gentleman-gen6xy.png",
-          "team": [
-            661
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Baroness Francine",
-          "class": "NOBILITY",
-          "sprite": "sd_madame-gen6.png",
-          "team": [
-            669
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Viscount Braine",
-          "class": "NOBILITY",
-          "sprite": "sd_gentleman-gen6xy.png",
-          "team": [
-            690
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Viscountess Beatrice",
-          "class": "NOBILITY",
-          "sprite": "sd_madame-gen6.png",
-          "team": [
-            72
-          ],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Earl Glen",
-          "class": "NOBILITY",
-          "sprite": "sd_gentleman-gen6xy.png",
-          "team": [
-            702,
-            397
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Countess Patricia",
-          "class": "NOBILITY",
-          "sprite": "sd_madame-gen6.png",
-          "team": [
-            324,
-            679
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Marquis Grant",
-          "class": "NOBILITY",
-          "sprite": "grant.png",
-          "team": [
-            697,
-            699
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Marchioness Armandine",
-          "class": "NOBILITY",
-          "sprite": "sd_madame-gen6.png",
-          "team": [
-            470,
-            713
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Duke Wiksttrom",
-          "class": "NOBILITY",
-          "sprite": "sd_gentleman-gen6xy.png",
-          "team": [
-            212,
-            476,
-            681
-          ],
-          "rewards": {
-            "balls": 5
-          }
-        },
-        {
-          "name": "Duchess Malva",
-          "class": "NOBILITY",
-          "sprite": "malva.png",
-          "team": [
-            668,
-            663,
-            609
-          ],
-          "rewards": {
-            "balls": 10
-          },
-          "is_boss_battle": true,
-          "victory_flag": "battle_chateau_cleared"
-        }
-      ],
       "route_menu": [
-        {
-          "text": "ENTER THE CHATEAU",
-          "action": "GALACTIC_GAUNTLET",
-          "flag_condition": "not battle_chateau_cleared",
-          "color": "GOLD"
-        },
         {
           "text": "Route 7",
           "action": "EXIT",
@@ -1395,7 +1267,7 @@
     {"id": "kalos_za38", "type": "MAIN", "title": "Rogue Mega Froslass", "description": "Icicles are falling on North Boulevard: a Rogue Froslass.", "condition": {"required_region": "KALOS", "flag": "za_mm26_dinner", "flag_not": "za_rogue_froslass"}, "completed_flag": "za_rogue_froslass", "target": "LUMIOSE_NORTH"},
     {"id": "kalos_za39", "type": "MAIN", "title": "Rogue Mega Altaria", "description": "An Altaria wheels over Centrico, pink and wild.", "condition": {"required_region": "KALOS", "flag": "za_mm26_dinner", "flag_not": "za_rogue_altaria"}, "completed_flag": "za_rogue_altaria", "target": "LUMIOSE_CENTRICO"},
     {"id": "kalos_za40", "type": "MAIN", "title": "Rogue Mega Venusaur", "description": "Thorns cover a square on South Boulevard's west side.", "condition": {"required_region": "KALOS", "flag": "za_mm26_dinner", "flag_not": "za_rogue_venusaur"}, "completed_flag": "za_rogue_venusaur", "target": "LUMIOSE_SOUTH_WEST"},
-    {"id": "kalos_za41", "type": "MAIN", "title": "The Jacinthe Zone", "description": "The street outside Hotel Z has turned purple. Jacinthe won't let you go until you come to her tournament.", "condition": {"required_region": "KALOS", "flag": ["za_rogue_froslass", "za_rogue_altaria", "za_rogue_venusaur"], "flag_not": "za_mm26"}, "completed_flag": "za_mm26", "target": "LUMIOSE_PLAZAS"},
+    {"id": "kalos_za41", "type": "MAIN", "title": "The Jacinthe Zone", "description": "Jacinthe's Society blocks the street outside Hotel Z. She won't let you go until you come to her tournament.", "condition": {"required_region": "KALOS", "flag": ["za_rogue_froslass", "za_rogue_altaria", "za_rogue_venusaur"], "flag_not": "za_mm26"}, "completed_flag": "za_mm26", "target": "LUMIOSE_PLAZAS"},
     {"id": "kalos_za50", "type": "MAIN", "title": "Rank B: The Tournament", "description": "Lady Jacinthe's crew tournament is on at Hotel Richissime, second floor. DYN4MO's Canari is your first match.", "condition": {"required_region": "KALOS", "flag": "za_mm26", "flag_not": "za_mm30_canari"}, "completed_flag": "za_mm30_canari", "target": "LUMIOSE_NORTH_EAST"},
     {"id": "kalos_za51", "type": "MAIN", "title": "The Fist of Justice", "description": "Round two of Jacinthe's tournament: Ivor, leader of the Fist of Justice.", "condition": {"required_region": "KALOS", "flag": "za_mm30_canari", "flag_not": "za_mm30_ivor"}, "completed_flag": "za_mm30_ivor", "target": "LUMIOSE_NORTH_EAST"},
     {"id": "kalos_za52", "type": "MAIN", "title": "The Rust Syndicate", "description": "Round three: Corbeau, boss of the Rust Syndicate, and his Scolipede.", "condition": {"required_region": "KALOS", "flag": "za_mm30_ivor", "flag_not": "za_mm30_corbeau"}, "completed_flag": "za_mm30_corbeau", "target": "LUMIOSE_NORTH_EAST"},
@@ -1443,7 +1315,7 @@
     {"id": "kalos_za96", "type": "MAIN", "title": "Xerneas", "description": "Xerneas is out on North Boulevard's east side. Catch it, and keep it safe.", "condition": {"required_region": "KALOS", "flag": "za_mm40_report", "flag_not": "za_xerneas"}, "completed_flag": "za_xerneas", "target": "LUMIOSE_NORTH_EAST"},
     {"id": "kalos_za97", "type": "MAIN", "title": "The One That Takes", "description": "Grisham, by the Nouveau Cafe truck, says Vinnie has been tracking something in the sky. Go to Quasartico Inc.", "condition": {"required_region": "KALOS", "flag": "za_mm40a", "flag_not": "za_mm41_vinnie"}, "completed_flag": "za_mm41_vinnie", "target": "LUMIOSE_NORTH"},
     {"id": "kalos_za98", "type": "MAIN", "title": "The Simulator", "description": "Vinnie's battle simulator has three Rogue Megas ready: Victreebel, Hawlucha and Tyranitar.", "condition": {"required_region": "KALOS", "flag": "za_mm41_vinnie", "flag_not": "za_mm41_call"}, "completed_flag": "za_mm41_call", "target": "LUMIOSE_NORTH"},
-    {"id": "kalos_za99", "type": "MAIN", "title": "Galerie de la Lune", "description": "Yveltal is heading for the roof of the Galerie de la Lune, in Rouge.", "condition": {"required_region": "KALOS", "flag": "za_mm41_call", "flag_not": "za_yveltal"}, "completed_flag": "za_yveltal", "target": "LUMIOSE_PLAZAS"},
+    {"id": "kalos_za99", "type": "MAIN", "title": "Galerie de la Lune", "description": "Yveltal is coming down in the street by the Galerie de la Lune, in Rouge.", "condition": {"required_region": "KALOS", "flag": "za_mm41_call", "flag_not": "za_yveltal"}, "completed_flag": "za_yveltal", "target": "LUMIOSE_PLAZAS"},
     {"id": "kalos_za100", "type": "MAIN", "title": "To Keep the World in Balance", "description": "Xerneas and Yveltal are both safe. L is waiting at Hotel Z.", "condition": {"required_region": "KALOS", "flag": ["za_xerneas", "za_yveltal"], "flag_not": "za_mm42_l"}, "completed_flag": "za_mm42_l", "target": "LUMIOSE_PLAZAS"},
     {"id": "kalos_za101", "type": "MAIN", "title": "Zygarde", "description": "Zygarde is waiting at the top of Prism Tower.", "condition": {"required_region": "KALOS", "flag": "za_mm42_l", "flag_not": "za_zygarde"}, "completed_flag": "za_zygarde", "target": "LUMIOSE_CENTRICO"},
     {"id": "kalos_za200", "type": "SIDE", "title": "Burn, Litleo, Burn", "description": "Armie's Fire team is spoiling for a battle on South Boulevard, past the taxi lot.", "condition": {"required_region": "KALOS", "flag": "za_mm10", "flag_not": "za_sm026"}, "completed_flag": "za_sm026", "target": "LUMIOSE_CITY"},
