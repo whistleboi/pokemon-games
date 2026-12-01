@@ -3277,10 +3277,10 @@ for _bb in TAPU_VILLAGE.get("barred", []):   # (Tapu Village's stairway: open on
 
 # ---- the League: the main chamber, the Elite Four's chambers, the Champion's
 _E4_13 = [
-    ("Molayne", "ALOLA_LEAGUE_E4_1", "molayne.png", [707, 625, 462, 376, 2010], [56, 56, 56, 56, 57],
+    ("Molayne", "ALOLA_LEAGUE_E4_1", "molayne.png", [707, 625, 462, 376, 2009], [56, 56, 56, 56, 57],
      {"707": ["SPIKES", "THUNDER-WAVE", "FLASH-CANNON", "REFLECT"], "625": ["NIGHT-SLASH", "IRON-HEAD", "X-SCISSOR", "METAL-SOUND"],
       "462": ["FLASH-CANNON", "THUNDERBOLT", "TRI-ATTACK", "SCREECH"], "376": ["HAMMER-ARM", "METEOR-MASH", "BULLET-PUNCH", "ZEN-HEADBUTT"],
-      "2010": ["EARTHQUAKE", "IRON-HEAD", "SUCKER-PUNCH", "FISSURE"]}, "STEELIUM_Z",
+      "2009": ["EARTHQUAKE", "IRON-HEAD", "SUCKER-PUNCH", "FISSURE"]}, "STEELIUM_Z",
      "Molayne: I'm Molayne of the Elite Four. My Steel-types and I will test you properly!"),
     ("Olivia", "ALOLA_LEAGUE_E4_2", "olivia.png", [348, 346, 526, 476, 745], [56, 56, 56, 56, 57],
      {"348": ["CRUSH-CLAW", "X-SCISSOR", "ROCK-BLAST"], "346": ["ROCK-TOMB", "ENERGY-BALL", "STEALTH-ROCK"],
@@ -4056,7 +4056,7 @@ MAPS["VAST_PONI_CANYON"] = VAST_PONI_CANYON
 # its seam (z 159-167), the Coast from z 58 to 98
 # east of x 278, the Gauntlet north of that, the Plains the rest; none keeps ground main's Breaker Coast / Ancient Poni
 # Path walk (their built maps). Ways across are the seam warps themselves. Trainers: the areas' pools, stood along each
-# map. Dexio on the Plains (Ultra Moon 623), Looker and Anabel there too (the Red Card); the Grove's Ultra Beast hunt
+# map. Dexio on the Plains (Ultra Moon 412), Looker and Anabel there too (the Red Card); the Grove's Ultra Beast hunt
 # (Blacephalon / Stakataka) is 14c's.
 def _wcells(m, key):
     x0, z0 = GEO[key]["origin"]
@@ -4115,11 +4115,11 @@ _dx = next(p for p in GEO["PONI_PLAINS"]["people"] if p["n"] == 2)
 _add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _dx["x"], _dx["y"] + 2), _t13(
     "al_dexio", "sheet:kx_dexio.png",
     ["Dexio: The Champion! Sina and I studied the Z-Ring and Mega Evolution - easier to show you. A battle!"],
-    {"name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "dexio.png", "team": [196, 2003, 199, 376, 65, 718],
-     "levels": [63] * 6, "held": [None, None, None, None, "ALAKAZITE", None], "is_boss_battle": True, "rewards": {"balls": 5, "ALAKAZITE": 1},
+    {"name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "dexio.png", "team": [196, 2003, 199, 376, 65],   # (Ultra Moon 412)
+     "levels": [60] * 5, "held": [None, None, None, None, "ALAKAZITE"], "is_boss_battle": True, "rewards": {"balls": 5, "ALAKAZITE": 1},
      "movesets": {"196": ["PSYCHIC", "SHADOW-BALL", "DAZZLING-GLEAM", "POWER-SWAP"], "2003": ["PSYCHIC", "THUNDERBOLT", "LIGHT-SCREEN", "REFLECT"],
-                  "199": ["PSYCHIC", "POWER-GEM", "ICE-BEAM", "FLAMETHROWER"], "376": ["ZEN-HEADBUTT", "METEOR-MASH", "BULLET-PUNCH", "EARTHQUAKE"],
-                  "65": ["PSYCHIC", "SHADOW-BALL", "FOCUS-BLAST", "ENERGY-BALL"], "718": ["THOUSAND-ARROWS", "DRAGON-PULSE", "EXTREME-SPEED", "COIL"]},
+                  "199": ["PSYCHIC", "POWER-GEM", "ICE-BEAM", "FLAMETHROWER"], "376": ["METEOR-MASH", "ZEN-HEADBUTT", "BULLET-PUNCH", "BRICK-BREAK"],
+                  "65": ["PSYCHIC", "PSYSHOCK", "FOCUS-BLAST", "ENERGY-BALL"]},
      "dialogue": {"player_won": ["Dexio: Magnificent. Keep that Alakazite - Mega Evolution suits you."]}},
     "Dexio: Sina's off chasing Zygarde Cells again. Good luck, Champion!", cond=[ALOLA_CHAMP]))
 _lk = next(p for p in GEO["PONI_PLAINS"]["people"] if p["n"] == 4)
@@ -4549,6 +4549,359 @@ _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 66, 28), _rr_fight(
 _cd = next(d for d in GEO["CASTLE_COURT"]["doors"] if d["id"] == 301)
 _bar(ROCKET_CASTLE, [(_cd["x"], _cd["y"])], ["al_rr_faba2"], ["(Faba stands in the way of the castle's door.)"])
 MAPS["ROCKET_CASTLE"] = ROCKET_CASTLE
+
+# ================================================================================ batch 16a (alola-ahead, 12-01)
+# Side content, part a (questions/ALOLA.md 6; USUM parts 7, 13, 19, 22, 34): Pikachu Valley off Route 4; the Kantonian
+# Gym behind Malie City's door 306 (Ultra Moon's own trainers, alola_side_teams.json: 547-550 + the Leader 555 then
+# Ryuki 630; after the title their rematch teams 551-554 / 556 / 583); Mantine Surf's last two courses (Ula'ula Beach ->
+# Poni Beach, Poni Beach -> Big Wave Beach) and the Surf Spot's Comet Shard; Ula'ula Beach's BP tent; Seafolk Village's
+# Aerodactyl, the Shellos trade, the Z-Noodles and the Center's two tutors; Route 15's Sandygast boy (Moon side) and
+# Route 14's sand girl. (The Battle Agency: Royal Avenue's counter, src/world/frontier.py "agency".)
+_KG_TEAMS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_side_teams.json"), encoding="utf-8"))
+_SUN16 = "world:alola_story:version_sun"
+
+
+def _k16(tid, name, cls, sprite, **kw):
+    t = _KG_TEAMS[str(tid)]
+    b = {"name": name, "class": cls, "sprite": sprite, "team": t["team"], "levels": t["levels"], "rewards": {"balls": 2},
+         "movesets": t["movesets"]}
+    if t.get("held"):
+        b["held"] = t["held"]
+    b.update(kw)
+    return b
+
+
+def _art_near(m, x, y):
+    """The nearest open tile of a built map (or room) to (x, y), not someone's."""
+    return min(((a, b) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c in '."s'),
+               key=lambda t: (abs(t[0] - x) + abs(t[1] - y), t[1], t[0]))
+
+
+# ---- Pikachu Valley (zone 157): in from Route 4's top edge
+PIKACHU_VALLEY = route("PIKACHU_VALLEY", {}, exits={301: ("e", "ALOLA_ROUTE_4")})
+_add_person(PIKACHU_VALLEY, *_art_near(PIKACHU_VALLEY, 24, 33), [
+    {"text": "Trial Guide", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["not:al_pikachu_quiz"],
+     "event": {"lines": ["Guide: A Pikachu quiz! Answer them all and the Pikachu Cap and Shirt are yours."],
+               "quiz": [{"q": "Which type is Pikachu?", "options": ["Electric", "Fairy", "Normal"], "right": "Electric"},
+                        {"q": "What does Pikachu evolve from?", "options": ["Pichu", "Plusle", "Togedemaru"], "right": "Pichu"},
+                        {"q": "Which stone evolves Pikachu?", "options": ["Thunder Stone", "Moon Stone", "Fire Stone"],
+                         "right": "Thunder Stone"}],
+               "must_be_right": True, "quiz_flag": "al_pikachu_quiz", "after": ["Guide: All right! Talk to me again for your prize."]}},
+    {"text": "Trial Guide", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_pikachu_quiz", "not:al_pikachu_cap"],
+     "event": {"lines": ["Guide: The Pikachu Cap and Shirt - and this capped Pikachu wants to travel with you!",
+                         "{player_name} received a Pikachu in a cap, holding a Pretty Wing!"],
+               "gift_pokemon": 25, "gift_level": 21, "gift_held": "PRETTY_WING", "gift_item": {"PIKACHU_CAP": 1}, "flag": "al_pikachu_cap"}},
+    _say("Trial Guide", "Guide: Show the Pikachu over there your capped Pikachu - she has something for you.",
+         _look="sheet:kx_ace_f.png", condition=["al_pikachu_cap"])])
+_add_person(PIKACHU_VALLEY, *_art_near(PIKACHU_VALLEY, 22, 34), [
+    {"text": "Pikachu", "action": "EVENT", "_look": "mon:25", "condition": ["al_pikachu_cap", "not:al_pikashunium"],
+     "event": {"lines": ["Pika pika! (It sees your capped Pikachu and brings you something shiny.)",
+                         "{player_name} received the Pikashunium Z!"], "gift_item": {"PIKASHUNIUM_Z": 1}, "flag": "al_pikashunium"}},
+    _say("Pikachu", "Pika! (It's playing happily.)", _look="mon:25")])
+_add_person(PIKACHU_VALLEY, *_art_near(PIKACHU_VALLEY, 35, 31), _say(
+    "Trial Guide", "Guide: Every time someone opens the trailer, Pikachu pour out! I've counted over 900 of them.",
+    _look="sheet:kx_ace_m.png"))
+_items(PIKACHU_VALLEY, "PIKACHU_VALLEY", "pikachu_valley")
+_r4x = min((x for x, c in enumerate(ALOLA_ROUTE_4["art"][0]) if c in '."s'), key=lambda x: abs(x - 7))
+ALOLA_ROUTE_4["art"][0] = ALOLA_ROUTE_4["art"][0][:_r4x] + "g" + ALOLA_ROUTE_4["art"][0][_r4x + 1:]
+ALOLA_ROUTE_4["exits"]["g"] = "PIKACHU_VALLEY"   # (Route 4's warp 303 sits a row past its crop: the top edge's nearest tile)
+
+# ---- the Kantonian Gym (zone 247): Malie City's door 306
+_KG = _room("KANTONIAN_GYM", {}, 174, title="Kantonian Gym")
+_kgp = {p["n"]: (p["x"], p["y"]) for p in GEO["KANTONIAN_GYM"]["people"]}
+_KG4, _KG4b = [], []
+for _n, (_nm, _t1, _t2) in zip((1, 2, 5, 6), (("Adrian", 547, 551), ("Blair", 548, 552), ("Lee", 549, 553), ("Dallas", 550, 554))):
+    _f1, _f2 = "al_kg_" + _nm.lower(), "al_kg2_" + _nm.lower()
+    _KG4.append(_f1)
+    _KG4b.append(_f2)
+    _add_person(_KG, *_art_near(_KG, *_kgp[_n]), [
+        {"text": "Kantonian Gym " + _nm, "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["not:" + _f1],
+         "event": {"lines": ["%s: Welcome to the Kantonian Gym! A Kanto-style Gym battle - ready?" % _nm], "flag": _f1,
+                   "battle": _k16(_t1, "Kantonian Gym " + _nm, "KANTONIAN_GYM", "acetrainer_f.png")}},
+        {"text": "Kantonian Gym " + _nm, "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": [ALOLA_CHAMP, _f1, "not:" + _f2],
+         "event": {"lines": ["%s: We've trained hard since then. Again!" % _nm], "flag": _f2,
+                   "battle": _k16(_t2, "Kantonian Gym " + _nm, "KANTONIAN_GYM", "acetrainer_f.png")}},
+        _say("Kantonian Gym " + _nm, "%s: The Leader's at the back. Good luck!" % _nm, _look="sheet:kx_ace_f.png", condition=[_f1])])
+_add_person(_KG, *_art_near(_KG, *_kgp[7]), [
+    {"text": "Kantonian Gym Leader", "action": "EVENT", "_look": "sheet:kx_blackbelt.png", "condition": _KG4 + ["not:al_kg_leader"],
+     "event": {"lines": ["Leader: You beat all four? Then face the Kantonian Gym's Leader!"], "flag": "al_kg_leader",
+               "battle": _k16(555, "Kantonian Gym Leader", "KANTONIAN_GYM", "blackbelt.png", is_boss_battle=True)}},
+    {"text": "Kantonian Gym Leader", "action": "EVENT", "_look": "sheet:kx_blackbelt.png",
+     "condition": [ALOLA_CHAMP, "al_kg_leader"] + _KG4b + ["not:al_kg2_leader"],
+     "event": {"lines": ["Leader: The Champion! My Machamp's been waiting."], "flag": "al_kg2_leader",
+               "battle": _k16(556, "Kantonian Gym Leader", "KANTONIAN_GYM", "blackbelt.png", is_boss_battle=True)}},
+    _say("Kantonian Gym Leader", "Leader: Beat my four Trainers first!", _look="sheet:kx_blackbelt.png")])
+_add_person(_KG, *_art_near(_KG, *_kgp[4]), [
+    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["al_kg_leader", "not:al_ryuki1"],
+     "event": {"lines": ["Ryuki: The dragon rocker Ryuki's in the house! You beat the Leader? Rock with me!"], "flag": "al_ryuki1",
+               "battle": _k16(630, "Pokemon Trainer Ryuki", "PKMN_TRAINER", "ryuki.png", is_boss_battle=True)}},
+    {"text": "Ryuki", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": [ALOLA_CHAMP, "al_kg2_leader", "not:al_ryuki2"],
+     "event": {"lines": ["Ryuki: The Champion at my Gym? This'll be the loudest battle ever!"], "flag": "al_ryuki2",
+               "battle": _k16(583, "Pokemon Trainer Ryuki", "PKMN_TRAINER", "ryuki.png", is_boss_battle=True)}},
+    _say("Ryuki", "Ryuki: Kanto's Gyms rock! Beat the Leader and I'm next.", _look="sheet:kx_punk_m.png")])
+MALIE_CITY["rooms"]["kantonian_gym"] = _KG
+_kgd = next(d for d in GEO["MALIE_CITY"]["doors"] if d["id"] == 306)
+MALIE_CITY["art"][_kgd["y"]] = MALIE_CITY["art"][_kgd["y"]][:_kgd["x"]] + "D" + MALIE_CITY["art"][_kgd["y"]][_kgd["x"] + 1:]
+MALIE_CITY["inside"]["%d,%d" % (_kgd["x"], _kgd["y"])] = "kantonian_gym"
+_rooms_out(MALIE_CITY, {"kantonian_gym": (_kgd["x"], _kgd["y"])})
+
+# ---- Mantine Surf: Ula'ula Beach -> Poni Beach (course 3), Poni Beach -> Big Wave Beach (course 4); the Surf Spot
+_ub = next(((p["x"], p["y"]) for p in GEO["ULAULA_BEACH"]["people"] if p["n"] == 3), (19, 29))
+_add_person(ULAULA_BEACH, *_art_near(ULAULA_BEACH, _ub[0], _ub[1] + 1), [
+    {"text": "Mantine Surf attendant", "action": "EVENT", "_look": _SURF, "condition": ["al_darkinium"],
+     "event": {"lines": ["Attendant: The course to Poni Island! Ride the waves and land those tricks!"],
+               "minigame": "mantine_surf", "course": 3, "travel": "PONI_WILDS"}},
+    _say("Mantine Surf attendant", "Attendant: The course to Poni opens after Ula'ula's grand trial!", _look=_SURF)])
+_add_person(ULAULA_BEACH, *_art_near(ULAULA_BEACH, 31, 23), [
+    {"text": "Surf Spot", "action": "EVENT", "_look": "sheet:kx_swimmer_m.png",
+     "condition": ["world:alola_side:surf_top", "not:al_surf_comet"],
+     "event": {"lines": ["Surf Spot: Top of the scoreboard! Here's your prize.", "{player_name} received a Comet Shard!"],
+               "gift_item": {"COMET_SHARD": 1}, "flag": "al_surf_comet"}},
+    _say("Surf Spot", "Surf Spot: Score 3,000 on any course to top the board - the prize is a Comet Shard!",
+         _look="sheet:kx_swimmer_m.png")])
+_add_person(PONI_WILDS, *_art_near(PONI_WILDS, 30, 51), {
+    "text": "Mantine Surf attendant", "action": "EVENT", "_look": _SURF,
+    "event": {"lines": ["Attendant: The course back to Big Wave Beach on Melemele - the longest one!"],
+              "minigame": "mantine_surf", "course": 4, "travel": "BIG_WAVE_BEACH"}})
+# ---- Ula'ula Beach's BP tent (USUM: moves for Battle Points; our tutors sell their TMs - for BP here)
+_add_person(ULAULA_BEACH, *_art_near(ULAULA_BEACH, 39, 12), {
+    "text": "BP tent", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+    "event": {"lines": ["Tent: Moves for Battle Points! Pick one."],
+              "tutor": {"choices": ["SUPERPOWER", "IRON-HEAD", "ZEN-HEADBUTT", "DRILL-RUN", "HYPER-VOICE", "STEALTH-ROCK"],
+                        "bp": 16, "price": "tm"}}})
+
+# ---- Seafolk Village: the Huntail ship's Aerodactyl, the Veteran's Shellos, the Z-Noodles, the Center's tutors
+_sv = SEAFOLK_VILLAGE["rooms"]
+_add_person(_sv["huntail"], *_art_near(_sv["huntail"], 6, 6), [
+    {"text": "Ace Trainer", "action": "EVENT", "_look": "sheet:kx_ace_m.png", "condition": ["not:al_seafolk_aero"],
+     "event": {"lines": ["Ace Trainer: This Aerodactyl was revived from Old Amber. Would you take it travelling?",
+                         "{player_name} received an Aerodactyl!"], "gift_pokemon": 142, "gift_level": 40, "flag": "al_seafolk_aero"}},
+    _say("Ace Trainer", "Ace Trainer: Aerodactyl loves the sky over Poni.", _look="sheet:kx_ace_m.png")])
+_add_person(SEAFOLK_VILLAGE, *_art_near(SEAFOLK_VILLAGE, 60, 20), [
+    {"text": "Veteran", "action": "EVENT", "_look": "sheet:kx_veteran_f.png", "condition": ["not:al_seafolk_shellos"],
+     "event": {"requires": ["party_has:422"], "fail": ["Veteran: My Shellos is from the West Sea. Bring me a Shellos and we'll swap!"],
+               "lines": ["Veteran: A Shellos! Shall we swap? Mine's from the West Sea."],
+               "trade": {"want": 422, "give": 422, "nickname": "Westy"}, "flag": "al_seafolk_shellos"}},
+    _say("Veteran", "Veteran: Look after my West Sea Shellos!", _look="sheet:kx_veteran_f.png", condition=["al_seafolk_shellos"])])
+_add_person(_sv["restaurant"], *_art_near(_sv["restaurant"], 8, 6), {
+    "text": "Z-Noodles", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+    "event": {"lines": ["Chef: A bowl of Z-Noodles! Every bowl comes with a Heart Scale.", "{player_name} received a Heart Scale!"],
+              "pay": 500, "gift_item": {"HEART_SCALE": 1}}})
+_add_person(_sv["center"], *_art_near(_sv["center"], 4, 6), [
+    {"text": "Draco Meteor tutor", "action": "EVENT", "_look": "sheet:kx_veteran_m.png",
+     "event": {"lines": ["Tutor: Draco Meteor - the ultimate Dragon move, for a Dragon-type that loves you."],
+               "tutor": {"choices": ["DRACO-METEOR"], "min_friend": 255, "price": "tm"}}}])
+_add_person(_sv["center"], *_art_near(_sv["center"], 12, 6), [
+    {"text": "Dragon Ascent tutor", "action": "EVENT", "_look": "sheet:kx_veteran_f.png",
+     "event": {"lines": ["Tutor: Dragon Ascent... only Rayquaza can learn it. Have you one with you?"],
+               "tutor": {"choices": ["DRAGON-ASCENT"], "price": "tm"}}}])
+
+# ---- Route 15's Sandygast boy (Ultra Moon: the Moon side) and Route 14's sand girl
+_add_person(ALOLA_ROUTE_15, *_art_near(ALOLA_ROUTE_15, 40, 8), [
+    {"text": "Boy", "action": "EVENT", "_look": "sheet:kx_youngster.png", "condition": ["not:" + _SUN16, "not:al_r15_sandygast"],
+     "event": {"lines": ["Boy: Help me build my sandcastle? ...H-hey! The sand's moving!", "The sandcastle was a Sandygast!"],
+               "flag": "al_r15_sandygast", "battle": {"name": "Sandygast", "class": "WILD", "sprite": "youngster.png",
+                                                      "team": [769], "levels": [30], "rewards": {"balls": 2}}}},
+    _say("Boy", "Boy: Building sandcastles is fun!", _look="sheet:kx_youngster.png")])
+_add_person(ALOLA_ROUTE_14, *_art_near(ALOLA_ROUTE_14, 20, 20), [
+    {"text": "Girl", "action": "EVENT", "_look": "sheet:kx_lass.png", "condition": ["not:al_r14_sand"],
+     "event": {"requires": ["party_has:769"], "fail": ["Girl: My Sandygast wants good sand. Bring a Sandygast and help me find some!"],
+               "lines": ["Girl: Your Sandygast found the perfect sand! Thank you!", "{player_name} received Stardust!"],
+               "gift_item": {"STARDUST": 1}, "flag": "al_r14_sand"}},
+    _say("Girl", "Girl: This sand's just right.", _look="sheet:kx_lass.png")])
+
+# ---- the Battle Agency (Festival Plaza's, left out: questions 6 - it stands as Royal Avenue's counter)
+_add_person(ROYAL_AVENUE, *_art_near(ROYAL_AVENUE, 40, 30), {
+    "text": "Battle Agency", "action": "FRONTIER", "facility": "agency", "_look": "sheet:kx_clerk.png"})
+MAPS["PIKACHU_VALLEY"] = PIKACHU_VALLEY
+
+# ================================================================================ batch 16b (alola-ahead, 12-01)
+# Side content, part b. (1) Sun and Moon's seven Totems as rematches in their dens after the title (questions/ALOLA.md 5;
+# Bulbapedia's SM walkthrough: their own levels, auras and allies - SM's Gumshoos / Raticate by side, Wishiwashi, Salazzle,
+# Lurantis, Vikavolt, Mimikyu, Kommo-o). (2) Totem Stickers: Ultra Moon's own 98 (placed model 39, alola_stickers.json),
+# each picked up where the file puts it on the walked map that holds it; Samson Oak on Heahea Beach trades them for
+# Totem-sized Pokemon (USUM part 7: 20 / 40 / 50 / 70 / 80 / 100). (3) Zygarde Cells: the place-by-place list from Jordan's
+# saved Bulbapedia pages (Sun and Moon's 81 Cells + 5 Cores - USUM's own list isn't in them), so many on each walked map,
+# spread over its ground (the pages say where in words); Dexio and Sina at Route 16's Aether Base after you catch
+# Zygarde in Resolution Cave (Ultra Moon 623: Dexio's battle; Zygarde 10% Forme, the Zygarde Cube, 40 Cells), and the
+# Cube's Zygarde for 50 / 100 Cells.
+_SUN16b = "world:alola_story:version_sun"
+
+
+def _totem(name, sp, lv, aura, ally, ally_lv, sprite="trialguide.png"):
+    return {"name": "Totem " + name, "class": "POKEMON", "sprite": sprite, "team": [sp], "levels": [lv], "is_boss_battle": True,
+            "rewards": {"balls": 3}, "totem": {"aura": aura, "ally": {"id": ally, "level": ally_lv}}}
+
+
+_ALL1 = {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1}
+_SM_TOTEMS = [   # (map, room, flag, battle(s) - by side where SM had two)
+    ("VERDANT_CAVERN", "den", "al_smt_gumshoos", [(_SUN16b, _totem("Gumshoos", 735, 12, {"DEF": 1}, 734, 10)),
+                                                  ("not:" + _SUN16b, _totem("Raticate", 2002, 12, {"DEF": 1}, 2001, 10))]),
+    ("BROOKLET_HILL", "den", "al_smt_wishiwashi", [(None, _totem("Wishiwashi", 746, 20, {"DEF": 1}, 746, 18))]),
+    ("WELA_VOLCANO_PARK", "summit", "al_smt_salazzle", [(None, _totem("Salazzle", 758, 22, {"SPD": 1}, 757, 20))]),
+    ("LUSH_JUNGLE", None, "al_smt_lurantis", [(None, _totem("Lurantis", 754, 24, {"SPE": 2}, 732, 22))]),
+    ("MOUNT_HOKULANI", "trial_room", "al_smt_vikavolt", [(None, _totem("Vikavolt", 738, 29, dict(_ALL1), 737, 28))]),
+    ("THRIFTY_MEGAMART", "back_room", "al_smt_mimikyu", [(None, _totem("Mimikyu", 778, 33, dict(_ALL1), 93, 27))]),
+    ("VAST_PONI_CANYON", "trial", "al_smt_kommoo", [(None, _totem("Kommo-o", 784, 45, dict(_ALL1), 783, 32))]),
+]
+for _mk, _rk, _f, _bs in _SM_TOTEMS:
+    _m = MAPS[_mk]["rooms"][_rk] if _rk else MAPS[_mk]
+    _h, _w = len(_m["art"]), len(_m["art"][0])
+    _opts = []
+    for _cond, _b in _bs:
+        _opts.append({"text": "Totem's den", "action": "EVENT", "_look": "mon:%d" % _b["team"][0],
+                      "condition": [ALOLA_CHAMP] + ([_cond] if _cond else []) + ["not:" + _f],
+                      "event": {"lines": ["(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"],
+                                "flag": _f, "battle": _b}})
+    _opts.append(_say("Totem's den", "(The den is quiet now.)", _look="unseen", condition=[_f]))
+    _add_person(_m, *_art_near(_m, _w // 2, _h // 3), _opts)
+
+# ---- Totem Stickers: where Ultra Moon puts them, on whichever walked map holds the spot
+_STK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_stickers.json"), encoding="utf-8"))["stickers"]
+_SCENE_GEO = {g.get("scene"): k for k, g in GEO.items()}
+
+
+def _walked_parts():
+    """(map key, room or None, the map dict, its geo) for every walked map and room."""
+    for mk, m in MAPS.items():
+        for rk, r in [(None, m)] + list((m.get("rooms") or {}).items()):
+            f = ((r.get("roofs") or {}).get("_picture") or {}).get("f", "")
+            gk = _SCENE_GEO.get(f.split("/")[-1].rsplit(".", 1)[0])
+            if gk:
+                yield mk, rk, r, GEO[gk]
+
+
+_PARTS = list(_walked_parts())
+_stk_placed = 0
+for _k, _z, _x, _y in _STK:
+    for _mk, _rk, _r, _g in _PARTS:
+        _lx, _ly = int(_x) - _g["origin"][0], int(_y) - _g["origin"][1]
+        if _g.get("world") != _k or not (0 <= _lx < _g["w"] and 0 <= _ly < _g["h"]):
+            continue
+        _near = [(a, b) for b in range(max(0, _ly - 2), min(len(_r["art"]), _ly + 3)) for a in range(max(0, _lx - 2), min(len(_r["art"][0]), _lx + 3))
+                 if _r["art"][b][a] in '."s' and "%d,%d" % (a, b) not in (_r.get("hidden") or {})]
+        if not _near:
+            continue
+        _a, _b2 = min(_near, key=lambda t: abs(t[0] - _lx) + abs(t[1] - _ly))
+        _r.setdefault("hidden", {})["%d,%d" % (_a, _b2)] = "TOTEM_STICKER"
+        _stk_placed += 1
+        break
+_SAMSON = [(20, "al_samson20", [(_SUN16b, 735), ("not:" + _SUN16b, 2002)]), (40, "al_samson40", [(None, 2018), (None, 752)]),
+           (50, "al_samson50", [(None, 754), (None, 758)]), (70, "al_samson70", [(None, 738), (None, 777)]),
+           (80, "al_samson80", [(None, 778)]), (100, "al_samson100", [(None, 743), (None, 784)])]
+_so = []
+for _n, _f, _gifts in _SAMSON:
+    for _i, (_cond, _sp) in enumerate(_gifts):
+        _ff = _f + ("" if len(_gifts) == 1 or _cond else "_%d" % _i)
+        _so.append({"text": "Samson Oak", "action": "EVENT", "_look": "sheet:kx_gentleman.png",
+                    "condition": ["world:alola_side:stickers_%d" % _n] + ([_cond] if _cond else []) + ["not:" + _ff],
+                    "event": {"lines": ["Samson Oak: %d Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!" % _n],
+                              "gift_pokemon": _sp, "gift_level": 30, "flag": _ff}})
+_so.append(_say("Samson Oak", "Samson Oak: Totem Stickers, scattered all over Alola! Bring me 20, 40, 50, 70, 80 and 100 - "
+                "Totem-sized Pokemon for each! Alola-la!", _look="sheet:kx_gentleman.png"))
+_add_person(HEAHEA_BEACH, *_art_near(HEAHEA_BEACH, 20, 20), _so)
+
+# ---- Zygarde Cells and Cores (Sun and Moon's places, from the saved Bulbapedia pages) and the Cube
+_ZC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_zygarde_cells.json"), encoding="utf-8"))["cells"]
+_AREAS16 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "alola_area_data.json"),
+                          encoding="utf-8"))["STORY_PROGRESSION"]
+_BY_NAME = {}
+for _ak, _av in _AREAS16.items():
+    if _ak in MAPS:
+        _BY_NAME.setdefault(str(_av.get("route_name", "")).replace("’", "'").lower(), _ak)
+_zc_placed, _zc_missed = 0, []
+_per = {}
+for _c in _ZC:
+    _nm = _c["place"].replace("Alola Route", "Route").replace(" (Alola)", "").replace("’", "'").lower()
+    _per.setdefault(_BY_NAME.get(_nm), []).append(_c)
+_ZC_ALIAS = {"mount lanakila": ("MOUNT_LANAKILA", None), "aether house": ("ALOLA_ROUTE_15", "aether_house"),
+             "tide song hotel": ("HEAHEA_CITY", "hotel"), "trainers' school": ("HAUOLI_OUTSKIRTS", "school")}
+for _c in _per.pop(None, []):   # (the pages' names our areas don't use: a room of a walked map)
+    _per.setdefault(_ZC_ALIAS.get(_c["place"].replace(" (Alola)", "").replace("’", "'").lower()), []).append(_c)
+for _ak, _cs in _per.items():
+    if _ak is None:
+        _zc_missed += [c["place"] for c in _cs]
+        continue
+    _m = MAPS[_ak[0]]["rooms"][_ak[1]] if isinstance(_ak, tuple) and _ak[1] else MAPS[_ak[0] if isinstance(_ak, tuple) else _ak]
+    _cells = sorted(((x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '."s'
+                     and "%d,%d" % (x, y) not in (_m.get("hidden") or {})), key=lambda t: (t[1], t[0]))
+    for _i, _c in enumerate(_cs):
+        _x, _y = _cells[int((_i + 0.5) * len(_cells) / len(_cs))]
+        _m.setdefault("hidden", {})["%d,%d" % (_x, _y)] = "ZYGARDE_CORE" if _c["kind"] == "Core" else "ZYGARDE_CELL"
+        _zc_placed += 1
+_ab = ALOLA_ROUTE_16["rooms"]["aether_base"]
+_add_person(_ab, *_art_near(_ab, 6, 6), [
+    {"text": "Dexio", "action": "EVENT", "_look": "sheet:kx_dexio.png", "condition": ["RESOLUTION_CAVE_boss_defeated", "not:al_dexio_cube"],
+     "event": {"lines": ["Dexio: You caught Zygarde! We've a Zygarde of our own for you - if you can beat me. Sina, the Cube!"],
+               "flag": "al_dexio_cube",
+               "battle": {"name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "dexio.png",
+                          "team": [196, 2003, 199, 376, 65, 6001], "levels": [63] * 6, "is_boss_battle": True, "rewards": {"balls": 5},
+                          "movesets": {"196": ["PSYCHIC", "SHADOW-BALL", "DAZZLING-GLEAM", "POWER-SWAP"],
+                                       "2003": ["PSYCHIC", "THUNDERBOLT", "LIGHT-SCREEN", "REFLECT"],
+                                       "199": ["PSYCHIC", "POWER-GEM", "ICE-BEAM", "FLAMETHROWER"],
+                                       "376": ["METEOR-MASH", "ZEN-HEADBUTT", "BULLET-PUNCH", "BRICK-BREAK"],
+                                       "65": ["PSYCHIC", "PSYSHOCK", "FOCUS-BLAST", "ENERGY-BALL"],
+                                       "6001": ["CRUNCH", "EARTHQUAKE", "CAMOUFLAGE", "DRAGON-PULSE"]}}}},
+    _say("Dexio", "Dexio: Gather Cells all over Alola - Sina's Cube will do the rest.", _look="sheet:kx_dexio.png",
+         condition=["al_dexio_cube"])])
+_add_person(_ab, *_art_near(_ab, 9, 6), [
+    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_dexio_cube", "not:al_sina_cube"],
+     "event": {"lines": ["Sina: The Zygarde Cube - with 40 Cells already inside! And our Zygarde, the 10% Forme.",
+                         "{player_name} received the Zygarde Cube, 40 Zygarde Cells and Zygarde!"],
+               "gift_pokemon": 6001, "gift_level": 50, "gift_item": {"ZYGARDE_CUBE": 1, "ZYGARDE_CELL": 40}, "flag": "al_sina_cube"}},
+    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_sina_cube", "world:alola_side:cells_50", "not:al_cube50"],
+     "event": {"lines": ["Sina: 50 Cells! The Cube made a new Zygarde - its 50% Forme!"], "gift_pokemon": 718, "gift_level": 60,
+               "flag": "al_cube50"}},
+    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_sina_cube", "world:alola_side:cells_100", "not:al_cube100"],
+     "event": {"lines": ["Sina: All 100! A Zygarde that knows Power Construct - its Complete Forme waits inside!"],
+               "gift_pokemon": 6002, "gift_level": 70, "flag": "al_cube100"}},
+    _say("Sina", "Sina: Zygarde Cells glow green - day or night, look all around Alola!", _look="sheet:kx_ace_f.png")])
+
+print("  (batch 16b: %d Totem Stickers, %d Zygarde Cells / Cores placed; cells' places not walked: %s)" % (_stk_placed, _zc_placed, sorted(set(_zc_missed))))
+
+# ================================================================================ batch 16c (alola-ahead, 12-01)
+# Side content, part c. Island Scan (questions/ALOLA.md 10): a scanner in every Pokemon Center after Melemele's grand
+# trial - once a real day, the island's Pokemon for today's weekday (src/world/alola_scan.py; the list from Jordan's saved
+# Bulbapedia pages, alola_scan_data.py), waiting in its own place for an hour. Battle Bond Greninja (questions 8): after
+# the title, a traveller from Kalos in Hau'oli City - his Greninja has gone wild by the shore since losing him in a storm;
+# calm it (a Totem-sized battle: the aura, a Froakie at its side), and he trusts it to you: Greninja with Battle Bond.
+import sys as _sys16
+_sys16.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+from src.world.alola_scan_data import ISLAND_OF as _ISLAND_OF   # noqa: E402
+_scan_n = 0
+for _mk, _m in MAPS.items():
+    for _rk, _r in (_m.get("rooms") or {}).items():
+        if _rk != "center" or _mk not in _ISLAND_OF:
+            continue
+        _add_person(_r, *_art_near(_r, len(_r["art"][0]) - 4, 4), [
+            {"text": "Island Scan", "action": "EVENT", "_look": "unseen", "condition": ["al_hala_gifts"],
+             "event": {"lines": ["(The Pokemon Center's scanner hums. Scan the island?)"], "world": "alola_scan"}},
+            _say("Island Scan", "(The scanner wakes once Melemele's grand trial is done.)", _look="unseen")])
+        _scan_n += 1
+_hc = HAUOLI_CITY
+_hh2, _hw2 = len(_hc["art"]), len(_hc["art"][0])
+_GREN_TOTEM = {"name": "Totem-sized Greninja", "class": "POKEMON", "sprite": "trialguide.png", "team": [658], "levels": [50],
+               "is_boss_battle": True, "rewards": {"balls": 5},
+               "movesets": {"658": ["WATER-SHURIKEN", "NIGHT-SLASH", "AERIAL-ACE", "DOUBLE-TEAM"]},
+               "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1}, "ally": {"id": 656, "level": 30}}}
+_add_person(_hc, *_art_near(_hc, _hw2 // 2, _hh2 // 2), [
+    {"text": "Traveller", "action": "EVENT", "_look": "sheet:kx_backpacker.png", "condition": [ALOLA_CHAMP, "not:al_gren_start"],
+     "event": {"lines": ["Traveller: You're Alola's Champion? Please - my Greninja and I were split up in a storm on the way here.",
+                         "Traveller: It's been scaring people by the shore, and it won't come back to me. Could you calm it down?"],
+               "flag": "al_gren_start"}},
+    {"text": "Traveller", "action": "EVENT", "_look": "sheet:kx_backpacker.png", "condition": ["al_gren_calm", "not:al_gren_done"],
+     "event": {"lines": ["Traveller: You calmed it! It trusts you now - more than me, I think. Take it with you; it'll grow even stronger.",
+                         "{player_name} received Greninja! Its bond with you is something special: Battle Bond."],
+               "gift_pokemon": 658, "gift_level": 36, "gift_ability": "BATTLEBOND", "flag": "al_gren_done"}},
+    _say("Traveller", "Traveller: The shore's that way. Be careful - it's strong!", _look="sheet:kx_backpacker.png",
+         condition=["al_gren_start", "not:al_gren_calm"]),
+    _say("Traveller", "Traveller: Look after Greninja for me!", _look="sheet:kx_backpacker.png", condition=["al_gren_done"])])
+_add_person(_hc, *_art_near(_hc, _hw2 // 2, _hh2 - 4), [
+    {"text": "Greninja", "action": "EVENT", "_look": "mon:658", "condition": ["al_gren_start", "not:al_gren_calm"],
+     "event": {"lines": ["(A huge Greninja blocks the shore - water swirls into a giant shuriken on its back!)"],
+               "flag": "al_gren_calm", "battle": _GREN_TOTEM}}])
+
+print("  (batch 16c: Island Scan in %d Centers)" % _scan_n)
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)

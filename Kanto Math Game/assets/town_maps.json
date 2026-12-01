@@ -2360960,7 +2360960,12 @@
     "then": "event:al_hala_gifts"
    }
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "33,44": "TOTEM_STICKER",
+   "40,22": "ZYGARDE_CELL",
+   "70,38": "ZYGARDE_CORE"
+  }
  },
  "ALOLA_ROUTE_1": {
   "art": [
@@ -2361161,7 +2361166,13 @@
      }
     ]
    }
-  ]
+  ],
+  "hidden": {
+   "110,2": "ZYGARDE_CELL",
+   "7,9": "ZYGARDE_CELL",
+   "29,14": "ZYGARDE_CORE",
+   "36,23": "ZYGARDE_CELL"
+  }
  },
  "HAUOLI_OUTSKIRTS": {
   "art": [
@@ -2362235,7 +2362246,8 @@
     "hidden": {
      "13,21": "GREAT_BALL",
      "43,25": "POKE_BALLS",
-     "42,2": "FLAME_PLATE"
+     "42,2": "FLAME_PLATE",
+     "2,22": "ZYGARDE_CELL"
     },
     "hidden_when": {
      "42,2": [
@@ -2362686,7 +2362698,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...ccccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc....N.cccccccc",
+     "ccccccccc.....cccc....NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2362720,6 +2362732,32 @@
       "text": "Shop",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2363356,7 +2363394,7 @@
    "cccc..........................ccccccccc....c......cc...cccccccHDH.......c..c........cIDIc..cccccccccccccccccccccccc",
    "cccc..........................ccccccccc....c....cccc.......................................cccccccccccccccccccccccc",
    "cccc..........................ccccccccc....ccccccccc.......................................cccccccccccccccccccccccc",
-   "cccc..........................................................N.N...........................\"\"\"...ccccccccccccccccc",
+   "cccc.....................................................N....N.N...........................\"\"\"...ccccccccccccccccc",
    "cccc..............................................................................................ccccccccccccccccc",
    "cccc..............................................................................................ccccccccccccccccc",
    "cccccccccccccccccccccc............................................................................ccccccccccccccccc",
@@ -2363401,7 +2363439,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........N.cccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...........ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2363456,6 +2363494,70 @@
      "flag": "al_item_hauoli_2555"
     }
    },
+   [
+    {
+     "text": "Traveller",
+     "action": "EVENT",
+     "_look": "sheet:kx_backpacker.png",
+     "condition": [
+      "beat_alola_champion",
+      "not:al_gren_start"
+     ],
+     "event": {
+      "lines": [
+       "Traveller: You're Alola's Champion? Please - my Greninja and I were split up in a storm on the way here.",
+       "Traveller: It's been scaring people by the shore, and it won't come back to me. Could you calm it down?"
+      ],
+      "flag": "al_gren_start"
+     }
+    },
+    {
+     "text": "Traveller",
+     "action": "EVENT",
+     "_look": "sheet:kx_backpacker.png",
+     "condition": [
+      "al_gren_calm",
+      "not:al_gren_done"
+     ],
+     "event": {
+      "lines": [
+       "Traveller: You calmed it! It trusts you now - more than me, I think. Take it with you; it'll grow even stronger.",
+       "{player_name} received Greninja! Its bond with you is something special: Battle Bond."
+      ],
+      "gift_pokemon": 658,
+      "gift_level": 36,
+      "gift_ability": "BATTLEBOND",
+      "flag": "al_gren_done"
+     }
+    },
+    {
+     "text": "Traveller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Traveller: The shore's that way. Be careful - it's strong!"
+      ]
+     },
+     "_look": "sheet:kx_backpacker.png",
+     "condition": [
+      "al_gren_start",
+      "not:al_gren_calm"
+     ]
+    },
+    {
+     "text": "Traveller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Traveller: Look after Greninja for me!"
+      ]
+     },
+     "_look": "sheet:kx_backpacker.png",
+     "condition": [
+      "al_gren_done"
+     ]
+    }
+   ],
    {
     "text": "Hau",
     "action": "EVENT",
@@ -2363684,7 +2363786,60 @@
      },
      "flag": "al_item_hauoli_2556"
     }
-   }
+   },
+   [
+    {
+     "text": "Greninja",
+     "action": "EVENT",
+     "_look": "mon:658",
+     "condition": [
+      "al_gren_start",
+      "not:al_gren_calm"
+     ],
+     "event": {
+      "lines": [
+       "(A huge Greninja blocks the shore - water swirls into a giant shuriken on its back!)"
+      ],
+      "flag": "al_gren_calm",
+      "battle": {
+       "name": "Totem-sized Greninja",
+       "class": "POKEMON",
+       "sprite": "trialguide.png",
+       "team": [
+        658
+       ],
+       "levels": [
+        50
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5
+       },
+       "movesets": {
+        "658": [
+         "WATER-SHURIKEN",
+         "NIGHT-SLASH",
+         "AERIAL-ACE",
+         "DOUBLE-TEAM"
+        ]
+       },
+       "totem": {
+        "aura": {
+         "ATK": 1,
+         "DEF": 1,
+         "SPA": 1,
+         "SPD": 1,
+         "SPE": 1
+        },
+        "ally": {
+         "id": 656,
+         "level": 30
+        }
+       }
+      }
+     }
+    }
+   ]
   ],
   "rooms": {
    "tourist_bureau": {
@@ -2363834,7 +2363989,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2363872,6 +2364027,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2364034,7 +2364215,10 @@
       }
      ]
     ],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "8,15": "TOTEM_STICKER"
+    }
    },
    "malasada": {
     "theme": "room",
@@ -2364226,7 +2364410,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "10,8": "TOTEM_STICKER"
+    }
    },
    "marina": {
     "theme": "room",
@@ -2364650,7 +2364837,18 @@
    "69,23": "INSECT_PLATE",
    "23,58": "MEADOW_PLATE",
    "31,16": "TOXIC_PLATE",
-   "87,39": "DRACO_PLATE"
+   "87,39": "DRACO_PLATE",
+   "88,89": "TOTEM_STICKER",
+   "97,98": "TOTEM_STICKER",
+   "79,36": "TOTEM_STICKER",
+   "38,25": "TOTEM_STICKER",
+   "45,47": "TOTEM_STICKER",
+   "75,22": "TOTEM_STICKER",
+   "65,45": "TOTEM_STICKER",
+   "16,46": "TOTEM_STICKER",
+   "14,34": "TOTEM_STICKER",
+   "81,26": "ZYGARDE_CELL",
+   "4,53": "ZYGARDE_CELL"
   },
   "hidden_when": {
    "69,23": [
@@ -2365063,7 +2365261,8 @@
     ],
     "signs": [],
     "hidden": {
-     "29,12": "REPEL"
+     "29,12": "REPEL",
+     "30,10": "TOTEM_STICKER"
     }
    },
    "berry_house": {
@@ -2365099,7 +2365298,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "12,5": "TOTEM_STICKER"
+    }
    },
    "motel": {
     "theme": "room",
@@ -2365141,7 +2365343,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "11,12": "TOTEM_STICKER"
+    }
    },
    "motel_2f": {
     "theme": "room",
@@ -2365341,7 +2365546,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2365379,6 +2365584,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2365571,6 +2365802,11 @@
     "d": "d",
     "s": 3
    }
+  },
+  "hidden": {
+   "54,31": "TOTEM_STICKER",
+   "18,83": "TOTEM_STICKER",
+   "11,57": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_3": {
@@ -2365904,7 +2366140,9 @@
    }
   },
   "hidden": {
-   "16,32": "STARDUST"
+   "16,32": "STARDUST",
+   "21,24": "ZYGARDE_CELL",
+   "38,49": "ZYGARDE_CELL"
   }
  },
  "KALAE_BAY": {
@@ -2366071,7 +2366309,8 @@
    ]
   },
   "hidden": {
-   "10,86": "PEARL"
+   "10,86": "PEARL",
+   "4,88": "ZYGARDE_CELL"
   }
  },
  "HAUOLI_CEMETERY": {
@@ -2366301,7 +2366540,8 @@
   },
   "hidden": {
    "10,28": "GREAT_BALL",
-   "23,25": "ETHER"
+   "23,25": "ETHER",
+   "15,26": "ZYGARDE_CELL"
   }
  },
  "MELEMELE_MEADOW": {
@@ -2367153,7 +2367393,7 @@
      "ccc.............ccc",
      "ccc.........c...ccc",
      "cc..........c...ccc",
-     "cc..........c...ccc",
+     "cc.......N..c...ccc",
      "cc..........c...ccc",
      "cc..........c...ccc",
      "ccc.............ccc",
@@ -2367330,6 +2367570,101 @@
          }
         }
        }
+      }
+     ],
+     [
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "_look": "mon:735",
+       "condition": [
+        "beat_alola_champion",
+        "world:alola_story:version_sun",
+        "not:al_smt_gumshoos"
+       ],
+       "event": {
+        "lines": [
+         "(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"
+        ],
+        "flag": "al_smt_gumshoos",
+        "battle": {
+         "name": "Totem Gumshoos",
+         "class": "POKEMON",
+         "sprite": "trialguide.png",
+         "team": [
+          735
+         ],
+         "levels": [
+          12
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 3
+         },
+         "totem": {
+          "aura": {
+           "DEF": 1
+          },
+          "ally": {
+           "id": 734,
+           "level": 10
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "_look": "mon:2002",
+       "condition": [
+        "beat_alola_champion",
+        "not:world:alola_story:version_sun",
+        "not:al_smt_gumshoos"
+       ],
+       "event": {
+        "lines": [
+         "(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"
+        ],
+        "flag": "al_smt_gumshoos",
+        "battle": {
+         "name": "Totem Raticate",
+         "class": "POKEMON",
+         "sprite": "trialguide.png",
+         "team": [
+          2002
+         ],
+         "levels": [
+          12
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 3
+         },
+         "totem": {
+          "aura": {
+           "DEF": 1
+          },
+          "ally": {
+           "id": 2001,
+           "level": 10
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The den is quiet now.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "al_smt_gumshoos"
+       ]
       }
      ],
      [
@@ -2367599,7 +2367934,8 @@
    }
   ],
   "hidden": {
-   "25,35": "REVIVE"
+   "25,35": "REVIVE",
+   "18,29": "ZYGARDE_CELL"
   }
  },
  "HEAHEA_CITY": {
@@ -2367847,7 +2368183,11 @@
       }
      ]
     ],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "9,13": "TOTEM_STICKER",
+     "17,15": "ZYGARDE_CELL"
+    }
    },
    "hotel_3f": {
     "theme": "room",
@@ -2368042,7 +2368382,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "3,8": "TOTEM_STICKER"
+    }
    },
    "hotel_129": {
     "theme": "room",
@@ -2368211,7 +2368554,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2368249,6 +2368592,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2368411,7 +2368780,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "2,7": "TOTEM_STICKER"
+    }
    },
    "gamefreak_office": {
     "theme": "room",
@@ -2368452,7 +2368824,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "12,7": "TOTEM_STICKER"
+    }
    },
    "aether_office": {
     "theme": "room",
@@ -2368764,12 +2369139,19 @@
    }
   ],
   "hidden": {
-   "120,43": "SUPER_REPEL"
+   "120,43": "SUPER_REPEL",
+   "4,43": "TOTEM_STICKER",
+   "44,17": "TOTEM_STICKER",
+   "61,3": "TOTEM_STICKER",
+   "112,32": "TOTEM_STICKER",
+   "107,39": "TOTEM_STICKER",
+   "81,43": "TOTEM_STICKER",
+   "70,44": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_4": {
   "art": [
-   "cccccc......cc..c..........cccccc^^^^^cccccccc",
+   "cccccc.g....cc..c..........cccccc^^^^^cccccccc",
    "cccccc......cc..............ccccc.....cccccccc",
    "ccccc......ccc...\"\"\"ccccc....cccc.....cccccccc",
    "ccccc....cccc...c\"\"\"cccccc....cccc....cccccccc",
@@ -2368815,7 +2369197,8 @@
   ],
   "exits": {
    "e": "HEAHEA_CITY",
-   "^": "PANIOLA_TOWN"
+   "^": "PANIOLA_TOWN",
+   "g": "PIKACHU_VALLEY"
   },
   "roofs": {
    "_picture": {
@@ -2368952,7 +2369335,8 @@
   "hidden": {
    "11,1": "DIRE_HIT",
    "45,8": "BIG_MUSHROOM",
-   "13,18": "SUPER_POTION"
+   "13,18": "SUPER_POTION",
+   "36,13": "ZYGARDE_CELL"
   }
  },
  "PANIOLA_TOWN": {
@@ -2369127,7 +2369511,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "10,4": "TOTEM_STICKER"
+    }
    },
    "kiawe_2f": {
     "theme": "room",
@@ -2369213,7 +2369600,10 @@
       }
      ]
     ],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "12,9": "TOTEM_STICKER"
+    }
    },
    "kiawe_112": {
     "theme": "room",
@@ -2369254,7 +2369644,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "13,9": "TOTEM_STICKER"
+    }
    },
    "kiawe_113": {
     "theme": "room",
@@ -2369315,7 +2369708,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2369353,6 +2369746,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2369421,7 +2369840,8 @@
    }
   ],
   "hidden": {
-   "11,23": "FRESH_WATER"
+   "11,23": "FRESH_WATER",
+   "7,13": "TOTEM_STICKER"
   }
  },
  "PANIOLA_RANCH": {
@@ -2369827,7 +2370247,10 @@
    "40,30": "X_SP__DEF",
    "17,41": "SUPER_REPEL",
    "29,38": "SODA_POP",
-   "51,32": "BIG_MUSHROOM"
+   "51,32": "BIG_MUSHROOM",
+   "31,32": "TOTEM_STICKER",
+   "10,29": "ZYGARDE_CELL",
+   "33,41": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_5": {
@@ -2370075,7 +2370498,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2370113,6 +2370536,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2370189,6 +2370638,10 @@
     "d": "u",
     "s": 3
    }
+  },
+  "hidden": {
+   "21,22": "TOTEM_STICKER",
+   "41,23": "ZYGARDE_CELL"
   }
  },
  "BROOKLET_HILL": {
@@ -2370710,7 +2371163,7 @@
      "cccccccccccccccccccccccccccccccccccccccssccsscc",
      "ccccccccccccccccccccccccccccccccccccccssscssscc",
      "ccccccccccccccccccccccccccccccccccsssssoooooocc",
-     "ccccccccccccccccccccccccccccccccsssssoooooooccc",
+     "ccccccccccccccccccccccccccccccccNssssoooooooccc",
      "ccccccccccccccccccccccccccccccccsssNooooooooccc",
      "ccccccccccccccccccccccccccccccccsssoooooooooccc",
      "ccccccccccccccccccccccccccccccccssooooNoooooccc",
@@ -2370743,6 +2371196,60 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "_look": "mon:746",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_smt_wishiwashi"
+       ],
+       "event": {
+        "lines": [
+         "(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"
+        ],
+        "flag": "al_smt_wishiwashi",
+        "battle": {
+         "name": "Totem Wishiwashi",
+         "class": "POKEMON",
+         "sprite": "trialguide.png",
+         "team": [
+          746
+         ],
+         "levels": [
+          20
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 3
+         },
+         "totem": {
+          "aura": {
+           "DEF": 1
+          },
+          "ally": {
+           "id": 746,
+           "level": 18
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The den is quiet now.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "al_smt_wishiwashi"
+       ]
+      }
+     ],
      [
       {
        "text": "Captain Lana",
@@ -2371578,7 +2372085,7 @@
    "cccc...................................................................cc",
    "cccc..................................................................ccc",
    "cccc..................................................................ccc",
-   "cccc..................................................................ccc",
+   "cccc....................................N.............................ccc",
    "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc.....cccc",
    "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc...cccccc",
    "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc.cccccccc",
@@ -2371675,6 +2372182,12 @@
      },
      "flag": "al_item_royal_2653"
     }
+   },
+   {
+    "text": "Battle Agency",
+    "action": "FRONTIER",
+    "facility": "agency",
+    "_look": "sheet:kx_clerk.png"
    }
   ],
   "rooms": {
@@ -2371696,7 +2372209,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2371734,6 +2372247,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2371877,7 +2372416,11 @@
        }
       ]
      }
-    ]
+    ],
+    "hidden": {
+     "6,8": "TOTEM_STICKER",
+     "28,9": "TOTEM_STICKER"
+    }
    },
    "megamart": {
     "theme": "room",
@@ -2372095,7 +2372638,11 @@
    }
   ],
   "hidden": {
-   "64,32": "SODA_POP"
+   "64,32": "SODA_POP",
+   "62,0": "TOTEM_STICKER",
+   "36,50": "TOTEM_STICKER",
+   "30,21": "ZYGARDE_CELL",
+   "14,43": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_6": {
@@ -2372466,7 +2373013,8 @@
    }
   ],
   "hidden": {
-   "19,35": "NET_BALL"
+   "19,35": "NET_BALL",
+   "10,27": "ZYGARDE_CELL"
   }
  },
  "DIGLETTS_TUNNEL": {
@@ -2372776,6 +2373324,9 @@
     "d": "d",
     "s": 3
    }
+  },
+  "hidden": {
+   "41,35": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_9": {
@@ -2373200,7 +2373751,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2373238,6 +2373789,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2373560,7 +2374137,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "3,12": "TOTEM_STICKER"
+    }
    },
    "restaurant": {
     "theme": "room",
@@ -2373602,7 +2374182,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "13,12": "TOTEM_STICKER"
+    }
    },
    "restaurant_2": {
     "theme": "room",
@@ -2373766,7 +2374349,11 @@
   "edge_to": {},
   "split": true,
   "hidden": {
-   "30,12": "BIG_PEARL"
+   "30,12": "BIG_PEARL",
+   "18,16": "TOTEM_STICKER",
+   "5,52": "TOTEM_STICKER",
+   "10,24": "ZYGARDE_CORE",
+   "17,55": "ZYGARDE_CELL"
   }
  },
  "MEMORIAL_HILL": {
@@ -2374204,7 +2374791,8 @@
   "hidden": {
    "5,21": "BIG_MUSHROOM",
    "14,24": "TINY_MUSHROOM",
-   "6,31": "TINY_MUSHROOM"
+   "6,31": "TINY_MUSHROOM",
+   "11,26": "ZYGARDE_CELL"
   }
  },
  "RUINS_OF_LIFE": {
@@ -2374784,13 +2375372,20 @@
       }
      ]
     ],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "13,39": "TOTEM_STICKER",
+     "25,8": "TOTEM_STICKER"
+    }
    }
   },
   "inside": {
    "35,14": "lobby"
   },
-  "edge_to": {}
+  "edge_to": {},
+  "hidden": {
+   "21,39": "TOTEM_STICKER"
+  }
  },
  "HEAHEA_BEACH": {
   "art": [
@@ -2374814,7 +2375409,7 @@
    "cccccccccccccccccccccssssssssssssssssscccccccc",
    "ccccccccccccccccccccsssssssssssssssscccccccccc",
    "ccccccccccccccccccccsssssssssssssssscccccccccc",
-   "cccccccccccccccccccsssNssssssssssssscccccccccc",
+   "cccccccccccccccccccsNsNssssssssssssscccccccccc",
    "ccccccccccccccsccssssssssssssssssssscccccccccc",
    "ccccccccccccssssssssssNssssssssssssccccccccccc",
    "ccccccccccsssssssssssssssssssssssscccccccccccc",
@@ -2374886,6 +2375481,207 @@
      "flag": "al_item_heahea_beach_2936"
     }
    },
+   [
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_20",
+      "world:alola_story:version_sun",
+      "not:al_samson20"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 20 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 735,
+      "gift_level": 30,
+      "flag": "al_samson20"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_20",
+      "not:world:alola_story:version_sun",
+      "not:al_samson20"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 20 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 2002,
+      "gift_level": 30,
+      "flag": "al_samson20"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_40",
+      "not:al_samson40_0"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 40 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 2018,
+      "gift_level": 30,
+      "flag": "al_samson40_0"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_40",
+      "not:al_samson40_1"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 40 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 752,
+      "gift_level": 30,
+      "flag": "al_samson40_1"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_50",
+      "not:al_samson50_0"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 50 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 754,
+      "gift_level": 30,
+      "flag": "al_samson50_0"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_50",
+      "not:al_samson50_1"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 50 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 758,
+      "gift_level": 30,
+      "flag": "al_samson50_1"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_70",
+      "not:al_samson70_0"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 70 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 738,
+      "gift_level": 30,
+      "flag": "al_samson70_0"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_70",
+      "not:al_samson70_1"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 70 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 777,
+      "gift_level": 30,
+      "flag": "al_samson70_1"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_80",
+      "not:al_samson80"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 80 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 778,
+      "gift_level": 30,
+      "flag": "al_samson80"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_100",
+      "not:al_samson100_0"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 100 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 743,
+      "gift_level": 30,
+      "flag": "al_samson100_0"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "world:alola_side:stickers_100",
+      "not:al_samson100_1"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 100 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 784,
+      "gift_level": 30,
+      "flag": "al_samson100_1"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Samson Oak: Totem Stickers, scattered all over Alola! Bring me 20, 40, 50, 70, 80 and 100 - Totem-sized Pokemon for each! Alola-la!"
+      ]
+     },
+     "_look": "sheet:kx_gentleman.png"
+    }
+   ],
    [
     {
      "text": "Mantine Surf attendant",
@@ -2375120,7 +2375916,11 @@
    "55,22": "HEART_SCALE",
    "28,38": "PEARL",
    "9,49": "PEARL",
-   "10,34": "SODA_POP"
+   "10,34": "SODA_POP",
+   "24,33": "TOTEM_STICKER",
+   "51,19": "TOTEM_STICKER",
+   "57,23": "ZYGARDE_CELL",
+   "31,42": "ZYGARDE_CELL"
   }
  },
  "WELA_VOLCANO_PARK": {
@@ -2375398,7 +2376198,7 @@
      "cccccccc....................cccccccc",
      "cccccccc....c..........c....cccccccc",
      "ccccccccc...c.....N....c...ccccccccc",
-     "ccccccccc....c........c....ccccccccc",
+     "ccccccccc....c....N...c....ccccccccc",
      "ccccccccc.....c......c.....ccccccccc",
      "cccccccccc.....c....c.....cccccccccc",
      "cccccccccc.....c....c....ccccccccccc",
@@ -2375724,7 +2376524,61 @@
         "Kiawe: Mallow's trial is next, in Lush Jungle. Head north from Route 7, through the tunnel to Route 8."
        ]
       }
-     }
+     },
+     [
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "_look": "mon:758",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_smt_salazzle"
+       ],
+       "event": {
+        "lines": [
+         "(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"
+        ],
+        "flag": "al_smt_salazzle",
+        "battle": {
+         "name": "Totem Salazzle",
+         "class": "POKEMON",
+         "sprite": "trialguide.png",
+         "team": [
+          758
+         ],
+         "levels": [
+          22
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 3
+         },
+         "totem": {
+          "aura": {
+           "SPD": 1
+          },
+          "ally": {
+           "id": 757,
+           "level": 20
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The den is quiet now.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "al_smt_salazzle"
+       ]
+      }
+     ]
     ],
     "signs": []
    }
@@ -2375858,6 +2376712,10 @@
     "d": "u",
     "s": 3
    }
+  },
+  "hidden": {
+   "49,65": "TOTEM_STICKER",
+   "31,43": "ZYGARDE_CELL"
   }
  },
  "AETHER_PARADISE": {
@@ -2378423,7 +2379281,14 @@
      ]
     }
    }
-  ]
+  ],
+  "hidden": {
+   "40,8": "ZYGARDE_CELL",
+   "39,22": "ZYGARDE_CELL",
+   "44,31": "ZYGARDE_CELL",
+   "39,40": "ZYGARDE_CELL",
+   "45,51": "ZYGARDE_CELL"
+  }
  },
  "MALIE_CITY": {
   "art": [
@@ -2378494,7 +2379359,7 @@
    "ccccccccccccccccccccc..........cccccccc.......ccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc..........cccccccc.......ccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc..........cccccccc.......ccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc.........................ccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc..............D..........ccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc..................c.....c........c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc......................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc......................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2379048,7 +2379913,10 @@
        "Lillie: Necrozma... the Blinding One the Ultra Recon Squad spoke of. Nebby and I will keep reading. Go on to Route 10 - the bus to Hokulani leaves from its far end!"
       ]
      }
-    ]
+    ],
+    "hidden": {
+     "17,12": "TOTEM_STICKER"
+    }
    },
    "library_2f": {
     "theme": "room",
@@ -2379091,7 +2379959,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "8,15": "TOTEM_STICKER"
+    }
    },
    "community": {
     "theme": "room",
@@ -2379172,7 +2380043,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "5,4": "TOTEM_STICKER"
+    }
    },
    "community_market": {
     "theme": "room",
@@ -2379393,7 +2380267,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2379431,6 +2380305,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2379438,6 +2380338,610 @@
      }
     ],
     "signs": []
+   },
+   "kantonian_gym": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc........ccccccccccccccccc",
+     "ccccccccccccccc........ccccccccccccccccc",
+     "ccccccccccccccc....N...ccccccccccccccccc",
+     "ccccccccccccccc........ccccccccccccccccc",
+     "ccccccccccccccc........ccccccccccccccccc",
+     "ccccccccccccccc........ccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc....ccccccccccccccccccc",
+     "ccccccccccccccccc...Nccccccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "ccccccccccccc...N...N....ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "ccccccccccccc.N......N...ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "ccccccccccccc............ccccccccccccccc",
+     "ccccccccccccc....c..c....ccccccccccccccc",
+     "ccccccc........................ccccccccc",
+     "ccccccc........................ccccccccc",
+     "ccccccc........................ccccccccc",
+     "ccccccc............v...........ccccccccc",
+     "ccccccc........................ccccccccc",
+     "ccccccc........................ccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:35,67"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_KANTONIAN_GYM.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Kantonian Gym Leader",
+       "action": "EVENT",
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "al_kg_adrian",
+        "al_kg_blair",
+        "al_kg_lee",
+        "al_kg_dallas",
+        "not:al_kg_leader"
+       ],
+       "event": {
+        "lines": [
+         "Leader: You beat all four? Then face the Kantonian Gym's Leader!"
+        ],
+        "flag": "al_kg_leader",
+        "battle": {
+         "name": "Kantonian Gym Leader",
+         "class": "KANTONIAN_GYM",
+         "sprite": "blackbelt.png",
+         "team": [
+          67
+         ],
+         "levels": [
+          29
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "67": []
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Leader",
+       "action": "EVENT",
+       "_look": "sheet:kx_blackbelt.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_kg_leader",
+        "al_kg2_adrian",
+        "al_kg2_blair",
+        "al_kg2_lee",
+        "al_kg2_dallas",
+        "not:al_kg2_leader"
+       ],
+       "event": {
+        "lines": [
+         "Leader: The Champion! My Machamp's been waiting."
+        ],
+        "flag": "al_kg2_leader",
+        "battle": {
+         "name": "Kantonian Gym Leader",
+         "class": "KANTONIAN_GYM",
+         "sprite": "blackbelt.png",
+         "team": [
+          68
+         ],
+         "levels": [
+          56
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "68": []
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Leader",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Leader: Beat my four Trainers first!"
+        ]
+       },
+       "_look": "sheet:kx_blackbelt.png"
+      }
+     ],
+     [
+      {
+       "text": "Kantonian Gym Lee",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "not:al_kg_lee"
+       ],
+       "event": {
+        "lines": [
+         "Lee: Welcome to the Kantonian Gym! A Kanto-style Gym battle - ready?"
+        ],
+        "flag": "al_kg_lee",
+        "battle": {
+         "name": "Kantonian Gym Lee",
+         "class": "KANTONIAN_GYM",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          572
+         ],
+         "levels": [
+          29
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "572": []
+         }
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Lee",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_kg_lee",
+        "not:al_kg2_lee"
+       ],
+       "event": {
+        "lines": [
+         "Lee: We've trained hard since then. Again!"
+        ],
+        "flag": "al_kg2_lee",
+        "battle": {
+         "name": "Kantonian Gym Lee",
+         "class": "KANTONIAN_GYM",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          573
+         ],
+         "levels": [
+          55
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "573": []
+         }
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Lee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lee: The Leader's at the back. Good luck!"
+        ]
+       },
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "al_kg_lee"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Kantonian Gym Adrian",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "not:al_kg_adrian"
+       ],
+       "event": {
+        "lines": [
+         "Adrian: Welcome to the Kantonian Gym! A Kanto-style Gym battle - ready?"
+        ],
+        "flag": "al_kg_adrian",
+        "battle": {
+         "name": "Kantonian Gym Adrian",
+         "class": "KANTONIAN_GYM",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          238
+         ],
+         "levels": [
+          29
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "238": []
+         }
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Adrian",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_kg_adrian",
+        "not:al_kg2_adrian"
+       ],
+       "event": {
+        "lines": [
+         "Adrian: We've trained hard since then. Again!"
+        ],
+        "flag": "al_kg2_adrian",
+        "battle": {
+         "name": "Kantonian Gym Adrian",
+         "class": "KANTONIAN_GYM",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          124
+         ],
+         "levels": [
+          55
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "124": []
+         }
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Adrian",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Adrian: The Leader's at the back. Good luck!"
+        ]
+       },
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "al_kg_adrian"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Ryuki",
+       "action": "EVENT",
+       "_look": "sheet:kx_punk_m.png",
+       "condition": [
+        "al_kg_leader",
+        "not:al_ryuki1"
+       ],
+       "event": {
+        "lines": [
+         "Ryuki: The dragon rocker Ryuki's in the house! You beat the Leader? Rock with me!"
+        ],
+        "flag": "al_ryuki1",
+        "battle": {
+         "name": "Pokemon Trainer Ryuki",
+         "class": "PKMN_TRAINER",
+         "sprite": "ryuki.png",
+         "team": [
+          776,
+          780,
+          444
+         ],
+         "levels": [
+          29,
+          29,
+          29
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "776": [
+           "FLAMETHROWER",
+           "DRAGON-TAIL",
+           "IRON-DEFENSE"
+          ],
+          "780": [
+           "GLARE",
+           "ECHOED-VOICE",
+           "DRAGON-BREATH"
+          ],
+          "444": [
+           "DUAL-CHOP",
+           "TAKE-DOWN",
+           "SAND-TOMB"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Ryuki",
+       "action": "EVENT",
+       "_look": "sheet:kx_punk_m.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_kg2_leader",
+        "not:al_ryuki2"
+       ],
+       "event": {
+        "lines": [
+         "Ryuki: The Champion at my Gym? This'll be the loudest battle ever!"
+        ],
+        "flag": "al_ryuki2",
+        "battle": {
+         "name": "Pokemon Trainer Ryuki",
+         "class": "PKMN_TRAINER",
+         "sprite": "ryuki.png",
+         "team": [
+          445,
+          780,
+          776,
+          149,
+          784
+         ],
+         "levels": [
+          58,
+          58,
+          58,
+          58,
+          58
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "445": [
+           "DRAGON-CLAW",
+           "CRUNCH",
+           "EARTHQUAKE",
+           "POISON-JAB"
+          ],
+          "780": [
+           "DRAGON-PULSE",
+           "HYPER-VOICE",
+           "BLIZZARD",
+           "THUNDER"
+          ],
+          "776": [
+           "OVERHEAT",
+           "DRAGON-PULSE",
+           "FIRE-BLAST",
+           "FOCUS-BLAST"
+          ],
+          "149": [
+           "HURRICANE",
+           "DRAGON-RUSH",
+           "FIRE-PUNCH",
+           "THUNDER-PUNCH"
+          ],
+          "784": [
+           "CLANGING-SCALES",
+           "FOCUS-BLAST",
+           "FLASH-CANNON",
+           "FLAMETHROWER"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Ryuki",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ryuki: Kanto's Gyms rock! Beat the Leader and I'm next."
+        ]
+       },
+       "_look": "sheet:kx_punk_m.png"
+      }
+     ],
+     [
+      {
+       "text": "Kantonian Gym Dallas",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "not:al_kg_dallas"
+       ],
+       "event": {
+        "lines": [
+         "Dallas: Welcome to the Kantonian Gym! A Kanto-style Gym battle - ready?"
+        ],
+        "flag": "al_kg_dallas",
+        "battle": {
+         "name": "Kantonian Gym Dallas",
+         "class": "KANTONIAN_GYM",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          753
+         ],
+         "levels": [
+          29
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "753": []
+         }
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Dallas",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_kg_dallas",
+        "not:al_kg2_dallas"
+       ],
+       "event": {
+        "lines": [
+         "Dallas: We've trained hard since then. Again!"
+        ],
+        "flag": "al_kg2_dallas",
+        "battle": {
+         "name": "Kantonian Gym Dallas",
+         "class": "KANTONIAN_GYM",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          754
+         ],
+         "levels": [
+          55
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "754": []
+         }
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Dallas",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Dallas: The Leader's at the back. Good luck!"
+        ]
+       },
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "al_kg_dallas"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Kantonian Gym Blair",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "not:al_kg_blair"
+       ],
+       "event": {
+        "lines": [
+         "Blair: Welcome to the Kantonian Gym! A Kanto-style Gym battle - ready?"
+        ],
+        "flag": "al_kg_blair",
+        "battle": {
+         "name": "Kantonian Gym Blair",
+         "class": "KANTONIAN_GYM",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          742
+         ],
+         "levels": [
+          29
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "742": []
+         }
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Blair",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_kg_blair",
+        "not:al_kg2_blair"
+       ],
+       "event": {
+        "lines": [
+         "Blair: We've trained hard since then. Again!"
+        ],
+        "flag": "al_kg2_blair",
+        "battle": {
+         "name": "Kantonian Gym Blair",
+         "class": "KANTONIAN_GYM",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          743
+         ],
+         "levels": [
+          55
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "743": []
+         }
+        }
+       }
+      },
+      {
+       "text": "Kantonian Gym Blair",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Blair: The Leader's at the back. Good luck!"
+        ]
+       },
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "al_kg_blair"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Kantonian Gym"
    }
   },
   "inside": {
@@ -2379448,7 +2380952,8 @@
    "35,95": "sushi",
    "51,94": "malasada",
    "123,98": "ferry",
-   "36,81": "salon"
+   "36,81": "salon",
+   "35,67": "kantonian_gym"
   },
   "edge_to": {},
   "barred": [
@@ -2379500,7 +2381005,13 @@
      }
     ]
    }
-  ]
+  ],
+  "hidden": {
+   "39,66": "TOTEM_STICKER",
+   "126,97": "TOTEM_STICKER",
+   "48,82": "TOTEM_STICKER",
+   "9,9": "TOTEM_STICKER"
+  }
  },
  "MALIE_GARDEN": {
   "art": [
@@ -2379817,7 +2381328,8 @@
    }
   },
   "hidden": {
-   "16,46": "RARE_BONE"
+   "16,46": "RARE_BONE",
+   "57,32": "TOTEM_STICKER"
   }
  },
  "ALOLA_ROUTE_10": {
@@ -2380066,7 +2381578,8 @@
    }
   },
   "hidden": {
-   "37,56": "TINY_MUSHROOM"
+   "37,56": "TINY_MUSHROOM",
+   "30,47": "ZYGARDE_CELL"
   }
  },
  "MOUNT_HOKULANI": {
@@ -2380443,7 +2381956,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "5,3": "TOTEM_STICKER"
+    }
    },
    "observatory_hall": {
     "theme": "room",
@@ -2380483,7 +2381999,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "4,9": "TOTEM_STICKER"
+    }
    },
    "trial_room": {
     "theme": "room",
@@ -2380494,7 +2382013,7 @@
      "ccccccccccccccccc",
      "ccc...cc...cccccc",
      "cc.......N.cccccc",
-     "cc.........cccccc",
+     "cc......N..cccccc",
      "cc.........cccccc",
      "cc.........cccccc",
      "cc.........cccccc",
@@ -2380787,6 +2382306,64 @@
         ]
        }
       }
+     ],
+     [
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "_look": "mon:738",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_smt_vikavolt"
+       ],
+       "event": {
+        "lines": [
+         "(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"
+        ],
+        "flag": "al_smt_vikavolt",
+        "battle": {
+         "name": "Totem Vikavolt",
+         "class": "POKEMON",
+         "sprite": "trialguide.png",
+         "team": [
+          738
+         ],
+         "levels": [
+          29
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 3
+         },
+         "totem": {
+          "aura": {
+           "ATK": 1,
+           "DEF": 1,
+           "SPA": 1,
+           "SPD": 1,
+           "SPE": 1
+          },
+          "ally": {
+           "id": 737,
+           "level": 28
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The den is quiet now.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "al_smt_vikavolt"
+       ]
+      }
      ]
     ],
     "signs": []
@@ -2380828,7 +2382405,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "8,4": "TOTEM_STICKER"
+    }
    },
    "center": {
     "theme": "room",
@@ -2380848,7 +2382428,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2380886,6 +2382466,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2380934,7 +2382540,9 @@
    }
   },
   "hidden": {
-   "76,77": "RARE_CANDY"
+   "76,77": "RARE_CANDY",
+   "51,14": "TOTEM_STICKER",
+   "65,91": "TOTEM_STICKER"
   }
  },
  "ALOLA_ROUTE_11": {
@@ -2381077,7 +2382685,8 @@
   "hidden": {
    "39,1": "STAR_PIECE",
    "22,6": "STARDUST",
-   "33,10": "STARDUST"
+   "33,10": "STARDUST",
+   "73,8": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_12": {
@@ -2381342,6 +2382951,10 @@
     "d": "r",
     "s": 3
    }
+  },
+  "hidden": {
+   "50,36": "ZYGARDE_CELL",
+   "63,84": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_13": {
@@ -2381917,7 +2383530,11 @@
    }
   ],
   "hidden": {
-   "41,19": "RARE_CANDY"
+   "41,19": "RARE_CANDY",
+   "10,31": "TOTEM_STICKER",
+   "49,19": "TOTEM_STICKER",
+   "61,25": "ZYGARDE_CELL",
+   "10,40": "ZYGARDE_CELL"
   }
  },
  "ULAULA_BEACH": {
@@ -2381934,7 +2383551,7 @@
    "c.................ssssscccccccccccccc........sssssscccccccccccccc",
    "........cc........cssssccccccccccccccc.....sssssssccccccccccccccc",
    ".......cccc........sssssccccccccccccccssssssssssssccccccccccccccc",
-   ".....ccccccc\"\"\"\"\"\"\"\"ssessssccccccccccccsssssssssssccccccccccccccc",
+   ".....ccccccc\"\"\"\"\"\"\"\"ssessssccccccccccccNssssssssssccccccccccccccc",
    "....cccccccc\"\"\"\"\"\"\"\"cssssssssccccccccccsssssssssscccccccccccccccc",
    "...cccccccccc\"\"\"\"\"\"\"cssssssssssccccccccsssssssssscccccccccccccccc",
    ".ccccccccccc\"\"\"\"\"\"\"cssssssssssssccscccssssssssssccccccccccccccccc",
@@ -2381944,7 +2383561,7 @@
    "ccccccccc....cccccccccssssssssssssssssssssscccccccccccccccccccccc",
    "cccccccccc..ccccccccccssssssssssssssssssssccccccccccccccccccccccc",
    "ccccccccccc.ccccccccccssssssssssssssssssccccccccccccccccccccccccc",
-   "cccccccccccccccccccccsssssssssssccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccssssssssssNccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccssssssssssccccccccccccccccccccccccccccccccccc",
    "ccccccccNscccccccccsssssssssccccccccccccccccccccccccccccccccccccc",
    "cccccccssccccccccsssssssssscccccccccccccccccccccccccccccccccccccc",
@@ -2381952,7 +2383569,7 @@
    "ccccccsssssssccsssssssssssccccccccccccccccccccccccccccccccccccccc",
    "cccccsssssssssssssssssssssccccccccccccccccccccccccccccccccccccccc",
    "ccccccssssssssssssssssssscccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccssssssssssssssssscccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccsssssssssssNssssscccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccssssssssssssssscccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccssssssssscccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccssssssccccccccccccccccccccccccccccccccccccccccccc",
@@ -2381987,6 +2383604,59 @@
   "signs": [],
   "people": [
    {
+    "text": "BP tent",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "event": {
+     "lines": [
+      "Tent: Moves for Battle Points! Pick one."
+     ],
+     "tutor": {
+      "choices": [
+       "SUPERPOWER",
+       "IRON-HEAD",
+       "ZEN-HEADBUTT",
+       "DRILL-RUN",
+       "HYPER-VOICE",
+       "STEALTH-ROCK"
+      ],
+      "bp": 16,
+      "price": "tm"
+     }
+    }
+   },
+   [
+    {
+     "text": "Surf Spot",
+     "action": "EVENT",
+     "_look": "sheet:kx_swimmer_m.png",
+     "condition": [
+      "world:alola_side:surf_top",
+      "not:al_surf_comet"
+     ],
+     "event": {
+      "lines": [
+       "Surf Spot: Top of the scoreboard! Here's your prize.",
+       "{player_name} received a Comet Shard!"
+      ],
+      "gift_item": {
+       "COMET_SHARD": 1
+      },
+      "flag": "al_surf_comet"
+     }
+    },
+    {
+     "text": "Surf Spot",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Surf Spot: Score 3,000 on any course to top the board - the prize is a Comet Shard!"
+      ]
+     },
+     "_look": "sheet:kx_swimmer_m.png"
+    }
+   ],
+   {
     "text": "Poke Ball",
     "action": "EVENT",
     "no_tag": true,
@@ -2382000,7 +2383670,35 @@
      },
      "flag": "al_item_ulaula_beach_2873"
     }
-   }
+   },
+   [
+    {
+     "text": "Mantine Surf attendant",
+     "action": "EVENT",
+     "_look": "sheet:kx_swimmer_f.png",
+     "condition": [
+      "al_darkinium"
+     ],
+     "event": {
+      "lines": [
+       "Attendant: The course to Poni Island! Ride the waves and land those tricks!"
+      ],
+      "minigame": "mantine_surf",
+      "course": 3,
+      "travel": "PONI_WILDS"
+     }
+    },
+    {
+     "text": "Mantine Surf attendant",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Attendant: The course to Poni opens after Ula'ula's grand trial!"
+      ]
+     },
+     "_look": "sheet:kx_swimmer_f.png"
+    }
+   ]
   ],
   "edge_to": {},
   "hidden": {
@@ -2382008,7 +2383706,9 @@
    "38,16": "PEARL",
    "23,25": "PEARL",
    "15,29": "BIG_PEARL",
-   "21,18": "DIVE_BALL"
+   "21,18": "DIVE_BALL",
+   "3,8": "ZYGARDE_CELL",
+   "33,20": "ZYGARDE_CELL"
   }
  },
  "BLUSH_MOUNTAIN": {
@@ -2382188,7 +2383888,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "8,5": "TOTEM_STICKER"
+    }
    }
   },
   "inside": {
@@ -2382205,7 +2383908,9 @@
    }
   },
   "hidden": {
-   "33,42": "ZINC"
+   "33,42": "ZINC",
+   "27,30": "TOTEM_STICKER",
+   "24,41": "ZYGARDE_CELL"
   }
  },
  "TAPU_VILLAGE": {
@@ -2382388,7 +2384093,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2382426,6 +2384131,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2382464,7 +2384195,7 @@
    "uuuuuuuuuuuuuuuuccccuuuuuuuuuuuuuucccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooccccooooooooooooooocccccccccccccccccsooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooccccoooooooooooooooosccccccccccccooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "oooooooooooooooooocoooooooooooooooooooooccccssoooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooocoooooooooooooooooooooccccNsoooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2382571,6 +2384302,48 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "_look": "sheet:kx_youngster.png",
+     "condition": [
+      "not:world:alola_story:version_sun",
+      "not:al_r15_sandygast"
+     ],
+     "event": {
+      "lines": [
+       "Boy: Help me build my sandcastle? ...H-hey! The sand's moving!",
+       "The sandcastle was a Sandygast!"
+      ],
+      "flag": "al_r15_sandygast",
+      "battle": {
+       "name": "Sandygast",
+       "class": "WILD",
+       "sprite": "youngster.png",
+       "team": [
+        769
+       ],
+       "levels": [
+        30
+       ],
+       "rewards": {
+        "balls": 2
+       }
+      }
+     }
+    },
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Boy: Building sandcastles is fun!"
+      ]
+     },
+     "_look": "sheet:kx_youngster.png"
+    }
+   ],
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2383148,7 +2384921,10 @@
       }
      ]
     ],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "8,5": "ZYGARDE_CELL"
+    }
    },
    "aether_house_236": {
     "theme": "room",
@@ -2383227,6 +2385003,10 @@
     "d": "u",
     "s": 3
    }
+  },
+  "hidden": {
+   "60,51": "TOTEM_STICKER",
+   "96,70": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_14": {
@@ -2383251,7 +2385031,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooooc....ccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccssoooooc....cccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsoooooc.....ccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooocc....Xccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccNooooocc....Xccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooocc.......cccccc.X...c............ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooocc.......N..cc.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccssooooocc..........c.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2383356,6 +2385136,42 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Girl",
+     "action": "EVENT",
+     "_look": "sheet:kx_lass.png",
+     "condition": [
+      "not:al_r14_sand"
+     ],
+     "event": {
+      "requires": [
+       "party_has:769"
+      ],
+      "fail": [
+       "Girl: My Sandygast wants good sand. Bring a Sandygast and help me find some!"
+      ],
+      "lines": [
+       "Girl: Your Sandygast found the perfect sand! Thank you!",
+       "{player_name} received Stardust!"
+      ],
+      "gift_item": {
+       "STARDUST": 1
+      },
+      "flag": "al_r14_sand"
+     }
+    },
+    {
+     "text": "Girl",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Girl: This sand's just right."
+      ]
+     },
+     "_look": "sheet:kx_lass.png"
+    }
+   ],
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2383422,7 +2385238,11 @@
   },
   "hidden": {
    "75,31": "BIG_PEARL",
-   "52,5": "PEARL"
+   "52,5": "PEARL",
+   "84,23": "TOTEM_STICKER",
+   "66,14": "TOTEM_STICKER",
+   "91,18": "ZYGARDE_CELL",
+   "80,27": "ZYGARDE_CELL"
   }
  },
  "THRIFTY_MEGAMART": {
@@ -2383648,7 +2385468,7 @@
      "cccccccc",
      "cccccccc",
      "cc...ccc",
-     "cc...ccc",
+     "cc..Nccc",
      "cc..Nccc",
      "ccc.cccc",
      "cccvcccc",
@@ -2383673,6 +2385493,64 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "_look": "mon:778",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_smt_mimikyu"
+       ],
+       "event": {
+        "lines": [
+         "(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"
+        ],
+        "flag": "al_smt_mimikyu",
+        "battle": {
+         "name": "Totem Mimikyu",
+         "class": "POKEMON",
+         "sprite": "trialguide.png",
+         "team": [
+          778
+         ],
+         "levels": [
+          33
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 3
+         },
+         "totem": {
+          "aura": {
+           "ATK": 1,
+           "DEF": 1,
+           "SPA": 1,
+           "SPD": 1,
+           "SPE": 1
+          },
+          "ally": {
+           "id": 93,
+           "level": 27
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The den is quiet now.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "al_smt_mimikyu"
+       ]
+      }
+     ],
      [
       {
        "text": "Something",
@@ -2384637,7 +2386515,8 @@
     ],
     "signs": [],
     "hidden": {
-     "21,13": "AWAKENING"
+     "21,13": "AWAKENING",
+     "22,9": "TOTEM_STICKER"
     }
    },
    "center": {
@@ -2384658,7 +2386537,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2384696,6 +2386575,32 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2384772,7 +2386677,10 @@
    }
   },
   "hidden": {
-   "49,6": "ADRENALINE_ORB"
+   "49,6": "ADRENALINE_ORB",
+   "89,6": "TOTEM_STICKER",
+   "42,12": "ZYGARDE_CELL",
+   "4,46": "ZYGARDE_CELL"
   }
  },
  "LUSH_JUNGLE": {
@@ -2384795,7 +2386703,7 @@
    "ccccc.ccccccccccccc.....ccccccccccccccccccccccccccc",
    "cccc...cccccccccccc.....ccccccccccccccccccccccccccc",
    "cccc....ccccccccccc......cccccccccccccccccccccccccc",
-   "ccc.......ccccccccc.....\"\"\"\"\"........Nccccccccccccc",
+   "ccc.......ccccccccc.....\"N\"\"\"........Nccccccccccccc",
    "cccc......ccccc.........\"\"\"\"\"ccccccc..ccccccccccccc",
    "ccccc......cccc.N.......\"\"\"\"\"cccccccccccccccccccccc",
    "cccccc......ccccccc.....\"\"\"\"\"cccccccccccccccccccccc",
@@ -2384850,6 +2386758,60 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Totem's den",
+     "action": "EVENT",
+     "_look": "mon:754",
+     "condition": [
+      "beat_alola_champion",
+      "not:al_smt_lurantis"
+     ],
+     "event": {
+      "lines": [
+       "(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"
+      ],
+      "flag": "al_smt_lurantis",
+      "battle": {
+       "name": "Totem Lurantis",
+       "class": "POKEMON",
+       "sprite": "trialguide.png",
+       "team": [
+        754
+       ],
+       "levels": [
+        24
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 3
+       },
+       "totem": {
+        "aura": {
+         "SPE": 2
+        },
+        "ally": {
+         "id": 732,
+         "level": 22
+        }
+       }
+      }
+     }
+    },
+    {
+     "text": "Totem's den",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(The den is quiet now.)"
+      ]
+     },
+     "_look": "unseen",
+     "condition": [
+      "al_smt_lurantis"
+     ]
+    }
+   ],
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2386046,7 +2388008,8 @@
   ],
   "hidden": {
    "28,24": "BIG_MUSHROOM",
-   "9,36": "TINY_MUSHROOM"
+   "9,36": "TINY_MUSHROOM",
+   "42,28": "ZYGARDE_CELL"
   }
  },
  "ALOLA_ROUTE_16": {
@@ -2386346,7 +2388309,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...ccccccccccc",
      "cccccccccc....cccc...Ncccccccccc",
-     "ccccccccc..N..cccc......cccccccc",
+     "ccccccccc..N..cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc..c...........cccccccccc",
@@ -2386428,6 +2388391,32 @@
        ]
       }
      ],
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2386448,7 +2388437,7 @@
      "cccccccccccccc",
      "cccccccccccccc",
      "cccccccccccccc",
-     "cccccccc..cccc",
+     "ccccccccNNcccc",
      "ccccccc...cccc",
      "ccc.....c.cccc",
      "ccc.....c.cccc",
@@ -2386479,6 +2388468,169 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Dexio",
+       "action": "EVENT",
+       "_look": "sheet:kx_dexio.png",
+       "condition": [
+        "RESOLUTION_CAVE_boss_defeated",
+        "not:al_dexio_cube"
+       ],
+       "event": {
+        "lines": [
+         "Dexio: You caught Zygarde! We've a Zygarde of our own for you - if you can beat me. Sina, the Cube!"
+        ],
+        "flag": "al_dexio_cube",
+        "battle": {
+         "name": "Pokemon Trainer Dexio",
+         "class": "PKMN_TRAINER",
+         "sprite": "dexio.png",
+         "team": [
+          196,
+          2003,
+          199,
+          376,
+          65,
+          6001
+         ],
+         "levels": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "movesets": {
+          "196": [
+           "PSYCHIC",
+           "SHADOW-BALL",
+           "DAZZLING-GLEAM",
+           "POWER-SWAP"
+          ],
+          "2003": [
+           "PSYCHIC",
+           "THUNDERBOLT",
+           "LIGHT-SCREEN",
+           "REFLECT"
+          ],
+          "199": [
+           "PSYCHIC",
+           "POWER-GEM",
+           "ICE-BEAM",
+           "FLAMETHROWER"
+          ],
+          "376": [
+           "METEOR-MASH",
+           "ZEN-HEADBUTT",
+           "BULLET-PUNCH",
+           "BRICK-BREAK"
+          ],
+          "65": [
+           "PSYCHIC",
+           "PSYSHOCK",
+           "FOCUS-BLAST",
+           "ENERGY-BALL"
+          ],
+          "6001": [
+           "CRUNCH",
+           "EARTHQUAKE",
+           "CAMOUFLAGE",
+           "DRAGON-PULSE"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Dexio",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Dexio: Gather Cells all over Alola - Sina's Cube will do the rest."
+        ]
+       },
+       "_look": "sheet:kx_dexio.png",
+       "condition": [
+        "al_dexio_cube"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Sina",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "al_dexio_cube",
+        "not:al_sina_cube"
+       ],
+       "event": {
+        "lines": [
+         "Sina: The Zygarde Cube - with 40 Cells already inside! And our Zygarde, the 10% Forme.",
+         "{player_name} received the Zygarde Cube, 40 Zygarde Cells and Zygarde!"
+        ],
+        "gift_pokemon": 6001,
+        "gift_level": 50,
+        "gift_item": {
+         "ZYGARDE_CUBE": 1,
+         "ZYGARDE_CELL": 40
+        },
+        "flag": "al_sina_cube"
+       }
+      },
+      {
+       "text": "Sina",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "al_sina_cube",
+        "world:alola_side:cells_50",
+        "not:al_cube50"
+       ],
+       "event": {
+        "lines": [
+         "Sina: 50 Cells! The Cube made a new Zygarde - its 50% Forme!"
+        ],
+        "gift_pokemon": 718,
+        "gift_level": 60,
+        "flag": "al_cube50"
+       }
+      },
+      {
+       "text": "Sina",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "al_sina_cube",
+        "world:alola_side:cells_100",
+        "not:al_cube100"
+       ],
+       "event": {
+        "lines": [
+         "Sina: All 100! A Zygarde that knows Power Construct - its Complete Forme waits inside!"
+        ],
+        "gift_pokemon": 6002,
+        "gift_level": 70,
+        "flag": "al_cube100"
+       }
+      },
+      {
+       "text": "Sina",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sina: Zygarde Cells glow green - day or night, look all around Alola!"
+        ]
+       },
+       "_look": "sheet:kx_ace_f.png"
+      }
+     ],
      {
       "text": "Aether Scientist",
       "action": "EVENT",
@@ -2386544,7 +2388696,9 @@
   },
   "hidden": {
    "7,29": "NORMAL_GEM",
-   "40,38": "PEARL"
+   "40,38": "PEARL",
+   "52,25": "TOTEM_STICKER",
+   "39,29": "ZYGARDE_CELL"
   }
  },
  "ULAULA_MEADOW": {
@@ -2386793,7 +2388947,11 @@
      "(A tunnel leads east. Something tells you to come back once you're Champion.)"
     ]
    }
-  ]
+  ],
+  "hidden": {
+   "39,18": "ZYGARDE_CELL",
+   "44,38": "ZYGARDE_CELL"
+  }
  },
  "ALOLA_ROUTE_17": {
   "art": [
@@ -2387065,7 +2389223,10 @@
      }
     ],
     "signs": [],
-    "title": "Police Station"
+    "title": "Police Station",
+    "hidden": {
+     "5,5": "TOTEM_STICKER"
+    }
    }
   },
   "inside": {
@@ -2387093,7 +2389254,12 @@
   ],
   "hidden": {
    "56,55": "X_ATTACK",
-   "51,19": "DIRE_HIT"
+   "51,19": "DIRE_HIT",
+   "24,60": "TOTEM_STICKER",
+   "34,30": "TOTEM_STICKER",
+   "46,22": "ZYGARDE_CORE",
+   "67,44": "ZYGARDE_CELL",
+   "18,65": "ZYGARDE_CELL"
   }
  },
  "PO_TOWN": {
@@ -2387464,6 +2389630,9 @@
       9,
       7
      ]
+    },
+    "hidden": {
+     "26,8": "TOTEM_STICKER"
     }
    },
    "shady_n": {
@@ -2388318,7 +2390487,10 @@
       18,
       3
      ]
-    ]
+    ],
+    "hidden": {
+     "3,6": "TOTEM_STICKER"
+    }
    },
    "center": {
     "theme": "room",
@@ -2388337,7 +2390509,7 @@
      "cccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc",
-     "cccccccccc.c.cccccc...cccccccccc",
+     "cccccccccc.c.cccccc..Ncccccccccc",
      "ccccccccc.....cccc.....ccccccccc",
      "cccccccc......cNcc......cccccccc",
      "cccccccc.........N...c..cccccccc",
@@ -2388368,6 +2390540,32 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Grunt at the counter",
       "action": "HEAL",
@@ -2388384,7 +2390582,10 @@
      }
     ],
     "signs": [],
-    "title": "Po Town Pokemon Center"
+    "title": "Po Town Pokemon Center",
+    "hidden": {
+     "12,14": "TOTEM_STICKER"
+    }
    }
   },
   "inside": {
@@ -2388548,7 +2390749,12 @@
    }
   ],
   "hidden": {
-   "10,12": "RARE_CANDY"
+   "10,12": "RARE_CANDY",
+   "9,75": "TOTEM_STICKER",
+   "14,13": "TOTEM_STICKER",
+   "25,13": "TOTEM_STICKER",
+   "13,13": "TOTEM_STICKER",
+   "17,13": "TOTEM_STICKER"
   }
  },
  "MOUNT_LANAKILA": {
@@ -2390822,7 +2393028,11 @@
     19
    ]
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "23,23": "ZYGARDE_CELL",
+   "29,39": "ZYGARDE_CELL"
+  }
  },
  "ALOLA_POKEMON_LEAGUE": {
   "art": [
@@ -2391119,7 +2393329,7 @@
           625,
           462,
           376,
-          2010
+          2009
          ],
          "levels": [
           56,
@@ -2391153,7 +2393363,7 @@
            "BULLET-PUNCH",
            "ZEN-HEADBUTT"
           ],
-          "2010": [
+          "2009": [
            "EARTHQUAKE",
            "IRON-HEAD",
            "SUCKER-PUNCH",
@@ -2392502,6 +2394712,9 @@
   },
   "inside": {
    "13,5": "hall"
+  },
+  "hidden": {
+   "11,17": "ZYGARDE_CELL"
   }
  },
  "RUINS_OF_ABUNDANCE": {
@@ -2392775,6 +2394988,9 @@
   },
   "inside": {
    "18,11": "hall"
+  },
+  "hidden": {
+   "14,20": "ZYGARDE_CELL"
   }
  },
  "HAINA_DESERT": {
@@ -2393631,6 +2395847,9 @@
     33,
     17
    ]
+  },
+  "hidden": {
+   "0,18": "ZYGARDE_CELL"
   }
  },
  "LAKE_OF_THE_SUNNE_MOONE": {
@@ -2394621,7 +2396840,7 @@
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
    "ccccccccccccccc...................cccc..................cccccccccccccccccc",
-   "ccccccccccc..D....................cccc....................Dccccccccccccccc",
+   "ccccccccccc..D....................cccc...................NDccccccccccccccc",
    "ccccccccccc.......................cccc.....................ccccccccccccccc",
    "ccccccccccccccc...................ccc...................c..ccccccDcccccccc",
    "ccccccccccccccccccccccccccccc.............cccccccccccccccccccccc...ccccccc",
@@ -2394727,6 +2396946,46 @@
    },
    [
     {
+     "text": "Veteran",
+     "action": "EVENT",
+     "_look": "sheet:kx_veteran_f.png",
+     "condition": [
+      "not:al_seafolk_shellos"
+     ],
+     "event": {
+      "requires": [
+       "party_has:422"
+      ],
+      "fail": [
+       "Veteran: My Shellos is from the West Sea. Bring me a Shellos and we'll swap!"
+      ],
+      "lines": [
+       "Veteran: A Shellos! Shall we swap? Mine's from the West Sea."
+      ],
+      "trade": {
+       "want": 422,
+       "give": 422,
+       "nickname": "Westy"
+      },
+      "flag": "al_seafolk_shellos"
+     }
+    },
+    {
+     "text": "Veteran",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Veteran: Look after my West Sea Shellos!"
+      ]
+     },
+     "_look": "sheet:kx_veteran_f.png",
+     "condition": [
+      "al_seafolk_shellos"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Seafolk Chief",
      "action": "EVENT",
      "event": {
@@ -2394779,9 +2397038,9 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccc...cccc...NNccccccccccccc",
-     "cccccccccccccc....cccc....cccccccccccccc",
-     "ccccccccccccc.....cccc......cccccccccccc",
+     "cccccccccccccccN..cccc...NNccccccccccccc",
+     "ccccccccccccccN...cccc....cccccccccccccc",
+     "ccccccccccccc.....cccc.....Ncccccccccccc",
      "cccccccccccc......ccNc......cccccccccccc",
      "cccccccccccc................cccccccccccc",
      "cccccccccccc..c...........cccccccccccccc",
@@ -2394821,6 +2397080,25 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Draco Meteor tutor",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_m.png",
+       "event": {
+        "lines": [
+         "Tutor: Draco Meteor - the ultimate Dragon move, for a Dragon-type that loves you."
+        ],
+        "tutor": {
+         "choices": [
+          "DRACO-METEOR"
+         ],
+         "min_friend": 255,
+         "price": "tm"
+        }
+       }
+      }
+     ],
      {
       "text": "Shop",
       "action": "SHOP"
@@ -2394829,6 +2397107,50 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Dragon Ascent tutor",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_f.png",
+       "event": {
+        "lines": [
+         "Tutor: Dragon Ascent... only Rayquaza can learn it. Have you one with you?"
+        ],
+        "tutor": {
+         "choices": [
+          "DRAGON-ASCENT"
+         ],
+         "price": "tm"
+        }
+       }
+      }
+     ],
+     [
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "al_hala_gifts"
+       ],
+       "event": {
+        "lines": [
+         "(The Pokemon Center's scanner hums. Scan the island?)"
+        ],
+        "world": "alola_scan"
+       }
+      },
+      {
+       "text": "Island Scan",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The scanner wakes once Melemele's grand trial is done.)"
+        ]
+       },
+       "_look": "unseen"
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2394846,7 +2397168,7 @@
      "cc..........cccccccccccccccccccccccccccc",
      "cc..cc..cc..cccccccccccccccccccccccccccc",
      "cc..cc..cc..ccccccc.cccccccccccccccccccc",
-     "cc..cc..cc..ccccccc.cccccccccccccccccccc",
+     "cc..cc.Ncc..ccccccc.cccccccccccccccccccc",
      "cc..cc..cc..ccccccc.cccccccccccccccccccc",
      "cc..cc..cc..........cccccccccccccccccccc",
      "cc..................cccccccccccccccccccc",
@@ -2394898,8 +2397220,27 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
-    "signs": []
+    "people": [
+     {
+      "text": "Z-Noodles",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "event": {
+       "lines": [
+        "Chef: A bowl of Z-Noodles! Every bowl comes with a Heart Scale.",
+        "{player_name} received a Heart Scale!"
+       ],
+       "pay": 500,
+       "gift_item": {
+        "HEART_SCALE": 1
+       }
+      }
+     }
+    ],
+    "signs": [],
+    "hidden": {
+     "8,10": "TOTEM_STICKER"
+    }
    },
    "huntail": {
     "theme": "room",
@@ -2394910,7 +2397251,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccc....cccccccccccccccccccccccccccccc",
-     "ccccv....ccccccccccccccccccccccccccccccc",
+     "ccccv.N..ccccccccccccccccccccccccccccccc",
      "cccc.....ccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2394962,8 +2397303,41 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
-    "signs": []
+    "people": [
+     [
+      {
+       "text": "Ace Trainer",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_m.png",
+       "condition": [
+        "not:al_seafolk_aero"
+       ],
+       "event": {
+        "lines": [
+         "Ace Trainer: This Aerodactyl was revived from Old Amber. Would you take it travelling?",
+         "{player_name} received an Aerodactyl!"
+        ],
+        "gift_pokemon": 142,
+        "gift_level": 40,
+        "flag": "al_seafolk_aero"
+       }
+      },
+      {
+       "text": "Ace Trainer",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ace Trainer: Aerodactyl loves the sky over Poni."
+        ]
+       },
+       "_look": "sheet:kx_ace_m.png"
+      }
+     ]
+    ],
+    "signs": [],
+    "hidden": {
+     "6,5": "TOTEM_STICKER"
+    }
    },
    "steelix": {
     "theme": "room",
@@ -2395027,7 +2397401,10 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "13,10": "TOTEM_STICKER"
+    }
    },
    "houseboat": {
     "theme": "room",
@@ -2395285,7 +2397662,10 @@
      ]
     ],
     "signs": [],
-    "title": "Mina's Houseboat"
+    "title": "Mina's Houseboat",
+    "hidden": {
+     "6,6": "TOTEM_STICKER"
+    }
    }
   },
   "inside": {
@@ -2395319,7 +2397699,12 @@
      "(The houseboat's door is shut. Mina's still painting.)"
     ]
    }
-  ]
+  ],
+  "hidden": {
+   "48,43": "TOTEM_STICKER",
+   "10,50": "TOTEM_STICKER",
+   "48,12": "TOTEM_STICKER"
+  }
  },
  "PONI_WILDS": {
   "art": [
@@ -2395375,7 +2397760,7 @@
    "ccccsoooooooooo.......ccccccccc.......\"\"\"\"ccccc\"\"\"\"\".c..c......ccccc",
    "ccccsooocooooooc...\"\"ccccccccccc.....\"\"\"\"\"\"cccc\"\"\"\"\"........X..ccccc",
    "ccccsooocooooooc.\"\"\"\"\"cccccccccc......\"\"\"\"\"c.N..\"\"\"\"...........ccccc",
-   "cccccsoooooooooc.\"\"\"\"\"\"\"\"..................c.....\"\"\"...........ccccc",
+   "cccccsoooooooooc.\"\"\"\"\"\"\"\".....N............c.....\"\"\"...........ccccc",
    "ccccccssooooooss.\"\"\"\"\"\"\"...................c......\".............cccc",
    "ccccccccsssssccccc\"\"\"\"\"............X.....................\"\"\"\"...cccc",
    "ccccccccccccccccccc\"\"..............ccccccccccccc........\"\"\"\"\"\"..cccc",
@@ -2395490,6 +2397875,19 @@
      },
      "flag": "al_item_poni_wilds_2882"
     }
+   },
+   {
+    "text": "Mantine Surf attendant",
+    "action": "EVENT",
+    "_look": "sheet:kx_swimmer_f.png",
+    "event": {
+     "lines": [
+      "Attendant: The course back to Big Wave Beach on Melemele - the longest one!"
+     ],
+     "minigame": "mantine_surf",
+     "course": 4,
+     "travel": "BIG_WAVE_BEACH"
+    }
    }
   ],
   "edge_to": {
@@ -2395571,6 +2397969,12 @@
     "d": "d",
     "s": 3
    }
+  },
+  "hidden": {
+   "66,78": "TOTEM_STICKER",
+   "12,27": "ZYGARDE_CELL",
+   "30,44": "ZYGARDE_CELL",
+   "60,55": "ZYGARDE_CELL"
   }
  },
  "ANCIENT_PONI_PATH": {
@@ -2396012,7 +2398416,10 @@
      }
     ],
     "signs": [],
-    "title": "Hapu's House"
+    "title": "Hapu's House",
+    "hidden": {
+     "12,7": "TOTEM_STICKER"
+    }
    },
    "hapu_back": {
     "theme": "room",
@@ -2396077,7 +2398484,10 @@
     },
     "people": [],
     "signs": [],
-    "title": "Hapu's House"
+    "title": "Hapu's House",
+    "hidden": {
+     "15,12": "TOTEM_STICKER"
+    }
    }
   },
   "inside": {
@@ -2396128,7 +2398538,11 @@
   },
   "hidden": {
    "9,61": "REVIVAL_HERB",
-   "41,46": "MAX_POTION"
+   "41,46": "MAX_POTION",
+   "35,47": "ZYGARDE_CORE",
+   "6,63": "ZYGARDE_CELL",
+   "30,71": "ZYGARDE_CELL",
+   "29,78": "ZYGARDE_CELL"
   }
  },
  "PONI_BREAKER_COAST": {
@@ -2396251,7 +2398665,9 @@
   "hidden": {
    "16,10": "PP_UP",
    "29,30": "CALCIUM",
-   "34,21": "PEARL_STRING"
+   "34,21": "PEARL_STRING",
+   "16,17": "ZYGARDE_CELL",
+   "19,28": "ZYGARDE_CELL"
   },
   "barred": [
    {
@@ -2396578,6 +2398994,9 @@
   },
   "inside": {
    "23,10": "hall"
+  },
+  "hidden": {
+   "27,17": "ZYGARDE_CELL"
   }
  },
  "EXEGGUTOR_ISLAND": {
@@ -2396986,7 +2399405,8 @@
   ],
   "edge_to": {},
   "hidden": {
-   "14,37": "BIG_PEARL"
+   "14,37": "BIG_PEARL",
+   "29,36": "TOTEM_STICKER"
   },
   "landings": [
    [
@@ -2397297,6 +2399717,11 @@
   },
   "inside": {
    "54,48": "inner"
+  },
+  "hidden": {
+   "61,17": "ZYGARDE_CELL",
+   "33,36": "ZYGARDE_CELL",
+   "24,52": "ZYGARDE_CELL"
   }
  },
  "BATTLE_TREE": {
@@ -2399931,7 +2402356,7 @@
      "ccccccccccccccc..............ccccccccccc",
      "ccccccccccccccc...............cccccccccc",
      "ccccccccccccccccc............ccccccccccc",
-     "ccccccccccccccccc............ccccccccccc",
+     "ccccccccccccccccc...N........ccccccccccc",
      "cccccccccccccccc.............ccccccccccc",
      "cccccccccccccccc............cccccccccccc",
      "ccccccccccccccccc...........cccccccccccc",
@@ -2400114,6 +2402539,64 @@
         },
         "flag": "al_dragonium"
        }
+      }
+     ],
+     [
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "_look": "mon:784",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_smt_kommoo"
+       ],
+       "event": {
+        "lines": [
+         "(A Totem from another time stirs in its den - Sun and Moon's own. It wants a rematch!)"
+        ],
+        "flag": "al_smt_kommoo",
+        "battle": {
+         "name": "Totem Kommo-o",
+         "class": "POKEMON",
+         "sprite": "trialguide.png",
+         "team": [
+          784
+         ],
+         "levels": [
+          45
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 3
+         },
+         "totem": {
+          "aura": {
+           "ATK": 1,
+           "DEF": 1,
+           "SPA": 1,
+           "SPD": 1,
+           "SPE": 1
+          },
+          "ally": {
+           "id": 783,
+           "level": 32
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Totem's den",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The den is quiet now.)"
+        ]
+       },
+       "_look": "unseen",
+       "condition": [
+        "al_smt_kommoo"
+       ]
       }
      ],
      [
@@ -2400513,7 +2402996,9 @@
    }
   },
   "hidden": {
-   "37,35": "MAX_ELIXIR"
+   "37,35": "MAX_ELIXIR",
+   "36,33": "ZYGARDE_CELL",
+   "78,44": "ZYGARDE_CELL"
   }
  },
  "PONI_PLAINS": {
@@ -2400686,24 +2403171,21 @@
         2003,
         199,
         376,
-        65,
-        718
+        65
        ],
        "levels": [
-        63,
-        63,
-        63,
-        63,
-        63,
-        63
+        60,
+        60,
+        60,
+        60,
+        60
        ],
        "held": [
         null,
         null,
         null,
         null,
-        "ALAKAZITE",
-        null
+        "ALAKAZITE"
        ],
        "is_boss_battle": true,
        "rewards": {
@@ -2400730,22 +2403212,16 @@
          "FLAMETHROWER"
         ],
         "376": [
-         "ZEN-HEADBUTT",
          "METEOR-MASH",
+         "ZEN-HEADBUTT",
          "BULLET-PUNCH",
-         "EARTHQUAKE"
+         "BRICK-BREAK"
         ],
         "65": [
          "PSYCHIC",
-         "SHADOW-BALL",
+         "PSYSHOCK",
          "FOCUS-BLAST",
          "ENERGY-BALL"
-        ],
-        "718": [
-         "THOUSAND-ARROWS",
-         "DRAGON-PULSE",
-         "EXTREME-SPEED",
-         "COIL"
         ]
        },
        "dialogue": {
@@ -2400932,7 +2403408,10 @@
    }
   },
   "hidden": {
-   "67,62": "PP_MAX"
+   "67,62": "PP_MAX",
+   "42,30": "ZYGARDE_CELL",
+   "37,50": "ZYGARDE_CELL",
+   "64,67": "ZYGARDE_CELL"
   }
  },
  "PONI_COAST": {
@@ -2401098,7 +2403577,9 @@
    }
   },
   "hidden": {
-   "33,31": "MAX_REVIVE"
+   "33,31": "MAX_REVIVE",
+   "33,24": "ZYGARDE_CELL",
+   "56,46": "ZYGARDE_CELL"
   }
  },
  "PONI_GAUNTLET": {
@@ -2401296,7 +2403777,10 @@
    }
   },
   "hidden": {
-   "29,33": "PP_UP"
+   "29,33": "PP_UP",
+   "7,27": "TOTEM_STICKER",
+   "43,28": "ZYGARDE_CELL",
+   "70,41": "ZYGARDE_CELL"
   }
  },
  "PONI_MEADOW": {
@@ -2401513,6 +2403997,9 @@
     "d": "d",
     "s": 3
    }
+  },
+  "hidden": {
+   "29,58": "ZYGARDE_CELL"
   }
  },
  "ALTAR_SUNNE_MOONE": {
@@ -2407406,5 +2409893,249 @@
     ]
    }
   ]
+ },
+ "PIKACHU_VALLEY": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccNcccccccc.....ccccc...cccc",
+   "cccccccccccccc.ccccccccc...........Ncccc",
+   "ccccccccccccc..ccccc.ccc............cccc",
+   "ccccccccccccc.....cc.cc.N............ccc",
+   "ccccccccccccc.........N.............cccc",
+   "ccccccccccccc.......................cccc",
+   "ccccccccccccc.......................cccc",
+   "cccccccccccccc.....................ccccc",
+   "cccccccccccccc.....................ccccc",
+   "ccccccccccccccc...................cccccc",
+   "ccccccccccccccccc................ccccccc",
+   "cccccccccccccccccccccc.........ccccccccc",
+   "cccccccccccccccccccccccc......cccccccccc",
+   "ccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccc.e..ccccccccccc",
+   "ccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccc.....cccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALOLA_ROUTE_4"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_PIKACHU_VALLEY.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_pikachu_valley_2937",
+    "event": {
+     "lines": [
+      "You found Magnet!"
+     ],
+     "gift_item": {
+      "MAGNET": 1
+     },
+     "flag": "al_item_pikachu_valley_2937"
+    }
+   },
+   {
+    "text": "Trial Guide",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Guide: Every time someone opens the trailer, Pikachu pour out! I've counted over 900 of them."
+     ]
+    },
+    "_look": "sheet:kx_ace_m.png"
+   },
+   [
+    {
+     "text": "Trial Guide",
+     "action": "EVENT",
+     "_look": "sheet:kx_ace_f.png",
+     "condition": [
+      "not:al_pikachu_quiz"
+     ],
+     "event": {
+      "lines": [
+       "Guide: A Pikachu quiz! Answer them all and the Pikachu Cap and Shirt are yours."
+      ],
+      "quiz": [
+       {
+        "q": "Which type is Pikachu?",
+        "options": [
+         "Electric",
+         "Fairy",
+         "Normal"
+        ],
+        "right": "Electric"
+       },
+       {
+        "q": "What does Pikachu evolve from?",
+        "options": [
+         "Pichu",
+         "Plusle",
+         "Togedemaru"
+        ],
+        "right": "Pichu"
+       },
+       {
+        "q": "Which stone evolves Pikachu?",
+        "options": [
+         "Thunder Stone",
+         "Moon Stone",
+         "Fire Stone"
+        ],
+        "right": "Thunder Stone"
+       }
+      ],
+      "must_be_right": true,
+      "quiz_flag": "al_pikachu_quiz",
+      "after": [
+       "Guide: All right! Talk to me again for your prize."
+      ]
+     }
+    },
+    {
+     "text": "Trial Guide",
+     "action": "EVENT",
+     "_look": "sheet:kx_ace_f.png",
+     "condition": [
+      "al_pikachu_quiz",
+      "not:al_pikachu_cap"
+     ],
+     "event": {
+      "lines": [
+       "Guide: The Pikachu Cap and Shirt - and this capped Pikachu wants to travel with you!",
+       "{player_name} received a Pikachu in a cap, holding a Pretty Wing!"
+      ],
+      "gift_pokemon": 25,
+      "gift_level": 21,
+      "gift_held": "PRETTY_WING",
+      "gift_item": {
+       "PIKACHU_CAP": 1
+      },
+      "flag": "al_pikachu_cap"
+     }
+    },
+    {
+     "text": "Trial Guide",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Guide: Show the Pikachu over there your capped Pikachu - she has something for you."
+      ]
+     },
+     "_look": "sheet:kx_ace_f.png",
+     "condition": [
+      "al_pikachu_cap"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pikachu",
+     "action": "EVENT",
+     "_look": "mon:25",
+     "condition": [
+      "al_pikachu_cap",
+      "not:al_pikashunium"
+     ],
+     "event": {
+      "lines": [
+       "Pika pika! (It sees your capped Pikachu and brings you something shiny.)",
+       "{player_name} received the Pikashunium Z!"
+      ],
+      "gift_item": {
+       "PIKASHUNIUM_Z": 1
+      },
+      "flag": "al_pikashunium"
+     }
+    },
+    {
+     "text": "Pikachu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Pika! (It's playing happily.)"
+      ]
+     },
+     "_look": "mon:25"
+    }
+   ]
+  ],
+  "edge_to": {}
  }
 }

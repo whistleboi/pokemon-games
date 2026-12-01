@@ -102,6 +102,10 @@ BRAIN_HELD["tree"] = (["LIGHT_BALL", None, None, None, None, None], ["LIGHT_BALL
 NAMES.update({"tree": "Battle Tree", "tree_double": "Battle Tree's Double Battles"})
 TREE = {"tree", "tree_double"}
 DOUBLES = {"tree_double"}   # (four a side, two out at once)
+# Alola's Battle Agency (Festival Plaza's, left out - questions/ALOLA.md 6: it stands as Royal Avenue's counter; Alola
+# batch 16a): three Pokemon a side at Lv. 50, an endless streak, its best kept, BP for each win (no Brain, as Orre's Tower).
+ENDLESS["agency"] = (3, 50, False)
+NAMES["agency"] = "Battle Agency"
 NAMES.update({"tower_double": "Battle Tower's Double Battle Room", "tower_multi": "Battle Tower's Multi Battle Room"})
 _LC = None
 

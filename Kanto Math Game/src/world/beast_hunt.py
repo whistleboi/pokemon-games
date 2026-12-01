@@ -56,13 +56,17 @@ def _make(game, pid, level, shiny=False):
 
 
 def visitor(game, area_key):
-    """The Ultra Warp Ride's landing (src/minigames/ultra_warp_ride.py, story flag "al_warp_visitor"): the one Pokemon
+    """The Ultra Warp Ride's landing (or the Island Scan's Pokemon: story flag "al_scan_visitor", while its hour lasts) (src/minigames/ultra_warp_ride.py, story flag "al_warp_visitor"): the one Pokemon
     waiting in the world you dived into - once a visit (then it's gone, caught, beaten or run from)."""
+    import time
     story = game.story_manager
-    v = story.story_flags.get("al_warp_visitor")
-    if not isinstance(v, dict) or v.get("area") != area_key:
+    for key in ("al_warp_visitor", "al_scan_visitor"):   # (the Island Scan's Pokemon too: within its hour - alola_scan.py)
+        v = story.story_flags.get(key)
+        if isinstance(v, dict) and v.get("area") == area_key and float(v.get("until", time.time() + 1)) > time.time():
+            break
+    else:
         return None
-    story.story_flags.pop("al_warp_visitor", None)
+    story.story_flags.pop(key, None)
     p = _make(game, v["id"], v.get("level", 60), v.get("shiny"))
     if p is not None and v.get("legend"):
         p.warp_legend = True

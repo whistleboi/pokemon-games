@@ -70,7 +70,7 @@ check(any(b.get("until", {}).get("condition") == ["al_lanakila_gladion"] for b i
 _tr = [c for r in ("reaches", "cave206", "r204", "r205") for c in _opts_of(R[r]["people"])
        if str((c.get("event") or {}).get("flag", "")).startswith("al_lk_")]
 check(len(_tr) == 15, f"the mountain's fifteen trainers, as people ({len(_tr)})")
-for nm, want in (("molayne", [707, 625, 462, 376, 2010]), ("olivia", [348, 346, 526, 476, 745]),
+for nm, want in (("molayne", [707, 625, 462, 376, 2009]), ("olivia", [348, 346, 526, 476, 745]),
                  ("acerola", [354, 426, 781, 478, 770]), ("kahili", [628, 701, 741, 630, 733])):
     b = _ev(LR[nm]["people"], "al_e4_" + nm)["event"]["battle"]
     t = _team(b, "al_e4_" + nm, "ALOLA_POKEMON_LEAGUE")
