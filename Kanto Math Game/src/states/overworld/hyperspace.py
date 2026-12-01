@@ -89,6 +89,61 @@ class HyperspaceState(DungeonState):
         if self.mode == "MAP":
             self._floor_check()
 
+    # ---------------------------------------------------------------- third person (Jordan 12-01: "try a 3rd person POV in
+    # hyperspace, so the camera follows the player from behind as if it were a 3d model") - on by default here; V switches
+    # back to the usual view. The camera sits low behind you and swings round as you turn; the arrows go by where you face
+    # (up: on; left / right: turn that way and go; down: turn round), and you're seen from behind.
+    THIRD = {"pitch": 22.0, "dist": 6.5, "lift": 1.1, "fov": 52.0, "turn": 0.14}
+
+    def _third(self):
+        return getattr(self, "third_person", True) and bool(self._dl_live())
+
+    def _grav_way(self, way):
+        if not self._third() or not way:
+            return super()._grav_way(way)
+        fx, fy = self.facing if any(self.facing) else (0, -1)
+        return {(0, -1): (fx, fy), (0, 1): (-fx, -fy), (-1, 0): (fy, -fx), (1, 0): (-fy, fx)}.get(tuple(way), way)
+
+    def _dl_cam(self):
+        if not self._third():
+            return super()._dl_cam()
+        import math
+        from src.dungeon import live3d
+        fx, fy = self._dl_feet()
+        sc, _cam = self._dl_live()
+        px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5
+        py = self._dl_height(fx, fy)
+        f = self.facing if any(self.facing) else (0, -1)
+        goal = math.degrees(math.atan2(-f[0], -f[1]))   # (behind you: yaw 0 looks north, as the DS camera does)
+        cur = getattr(self, "_tp_yaw", None)
+        cur = goal if cur is None else cur + ((goal - cur + 540) % 360 - 180) * self.THIRD["turn"]
+        self._tp_yaw = cur
+        t = self.THIRD
+        return live3d.follow(px, py + t["lift"], pz, t["pitch"], t["dist"], cur, t["fov"])
+
+    def _player_img(self):
+        if not self._third():
+            return super()._player_img()
+        keep = self.facing
+        self.facing = (0, -1)   # (the camera's behind you: your back, whichever way you face)
+        try:
+            return super()._player_img()
+        finally:
+            self.facing = keep
+
+    def follower(self):
+        if self._third():   # (a step behind you is right in front of the camera: your lead waits in its ball here)
+            return None
+        return super().follower()
+
+    def _map_event(self, e):
+        if e.type == pygame.KEYDOWN and e.key == pygame.K_v:
+            self.third_person = not getattr(self, "third_person", True)
+            self._tp_yaw = None
+            self.flash("Camera: behind you" if self.third_person else "Camera: from above", 60)
+            return
+        return super()._map_event(e)
+
     def _draw_rest(self, screen, view, fonts, at):
         """(Jordan 12-01) Hyperspace's iridescence: rainbow bands drift over the rift's floor, leaning to its donut's colour."""
         from src.vfx import sheen
