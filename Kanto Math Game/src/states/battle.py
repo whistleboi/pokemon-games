@@ -2634,8 +2634,13 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         elif getattr(self, "frontier", None):  # a Battle Frontier streak's battle: the streak goes on, ends, or a Symbol
             from src.world import frontier
             said = frontier.after_battle(self.game, self.frontier, bool(self.player_won and not lost))
-            if said and next_state is not None:
-                (next_state.say if hasattr(next_state, "say") else next_state.show_dialogue)(said)
+            if said and next_state is not None:   # (a menu place says it with show_dialogue; a walked town - Kiloude's Maison - with npc_say)
+                if hasattr(next_state, "say"):
+                    next_state.say(said)
+                elif hasattr(next_state, "npc_say"):
+                    next_state.npc_say(said, lambda: None)
+                else:
+                    next_state.show_dialogue(said)
 
         if next_state and hasattr(next_state, "check_for_evolution"):
             if next_state.check_for_evolution():

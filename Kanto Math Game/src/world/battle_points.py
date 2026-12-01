@@ -97,3 +97,19 @@ def buy(game, item, cost):
 
 SHOPS["plat_items"] = ("Exchange Service Corner", list(SHOPS["hgss_items"][1]))
 SHOPS["plat_tms"] = ("Exchange Service Corner (TMs)", [t for t in SHOPS["hgss_tms"][1] if t[0] != "TM:U-TURN"])
+
+# X / Y's Battle Maison shop (Kiloude City; Serebii's X / Y Battle Maison page, 11-30), price for price. Left out as above:
+# the items whose battle effect isn't built (Absorb Bulb, Cell Battery, Red Card, Eject Button, Weakness Policy, Binding Band,
+# Assault Vest, Air Balloon) and the Ability Capsule (no Ability swapping here).
+SHOPS["xy_items"] = ("Battle Maison: items", [(k, 2) for k, _n in VITAMINS] + [(k, 16) for k, _n in POWERS] + [
+    ("TOXIC_ORB", 16), ("FLAME_ORB", 16),
+    ("WHITE_HERB", 32), ("POWER_HERB", 32), ("RING_TARGET", 32), ("PROTECTOR", 32), ("WHIPPED_DREAM", 32), ("SACHET", 32),
+    ("ELECTIRIZER", 32), ("MAGMARIZER", 32), ("REAPER_CLOTH", 32), ("UP_GRADE", 32), ("DUBIOUS_DISC", 32),
+    ("WISE_GLASSES", 48), ("CHOICE_SPECS", 48), ("CHOICE_SCARF", 48), ("SCOPE_LENS", 48), ("ZOOM_LENS", 48), ("WIDE_LENS", 48),
+    ("MUSCLE_BAND", 48), ("FOCUS_BAND", 48), ("CHOICE_BAND", 48), ("FOCUS_SASH", 48), ("RAZOR_CLAW", 48), ("RAZOR_FANG", 48),
+    ("BRIGHT_POWDER", 48), ("LIFE_ORB", 48), ("IRON_BALL", 48), ("SAFETY_GOGGLES", 48), ("RARE_CANDY", 48)])
+SHOPS["xy_tms"] = ("Battle Maison: TMs", [
+    ("TM:ROUND", 16), ("TM:INCINERATE", 16), ("TM:SWAGGER", 24), ("TM:QUASH", 24), ("TM:ROAR", 24), ("TM:SMACK-DOWN", 32),
+    ("TM:SLUDGE-WAVE", 32), ("TM:STEEL-WING", 32), ("TM:EXPLOSION", 48), ("TM:RETALIATE", 48), ("TM:VOLT-SWITCH", 48),
+    ("TM:DREAM-EATER", 48)])
+
