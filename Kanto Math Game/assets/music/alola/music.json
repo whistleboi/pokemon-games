@@ -63,7 +63,8 @@
   "ANCIENT_PONI_PATH": "nj_r_06",
   "PONI_BREAKER_COAST": "nj_r_06",
   "EXEGGUTOR_ISLAND": "nj_r_06",
-  "RUINS_OF_HOPE": "nj_ruin"
+  "RUINS_OF_HOPE": "nj_ruin",
+  "VAST_PONI_CANYON": "nj_canyon"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",

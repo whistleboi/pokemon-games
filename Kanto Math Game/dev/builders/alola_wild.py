@@ -81,6 +81,7 @@ PLACES = {
     "PONI_WILDS": (224, [0, 4, 5, 6, 7, 8, 9, 10]),   # (Granbull, Pelipper, Gastrodon, Furfrou, Inkay)
     "ANCIENT_PONI_PATH": (225, [8, 9, 10]),          # (the same grass as the wilds)
     "EXEGGUTOR_ISLAND": (248, [0, 1]),               # (Exeggcute, Alolan Exeggutor, Pinsir, Pelipper, Tropius, Gastrodon)
+    "VAST_PONI_CANYON": (232, [0, 1, 2, 3]),         # (batch 11b: Machoke, Skarmory, Boldore, Mienfoo, Carbink, Lycanroc, Jangmo-o)
 }
 
 
@@ -208,7 +209,9 @@ ROOMS = {"LUSH_JUNGLE_NW": (88, [0]), "LUSH_JUNGLE_N": (89, [0, 1]), "LUSH_JUNGL
          # (batch 14a: Haina Desert's maze rooms - the first is the walked map, the area's pool)
          "HAINA_178": (145, list(range(10))), "HAINA_179": (145, list(range(10))), "HAINA_180": (145, list(range(10))),
          "HAINA_181": (146, list(range(8))), "HAINA_182": (146, list(range(8))), "HAINA_183": (146, list(range(8))),
-         "HAINA_184": (146, list(range(8))), "RESOLUTION_INNER": (246, [0])}
+         "HAINA_184": (146, list(range(8))), "RESOLUTION_INNER": (246, [0]),
+         # (batch 11b, main: Vast Poni Canyon's caves - rooms of the canyon)
+         "PONI_CAVE_276": (234, [0]), "PONI_CAVE_275": (233, [0, 1]), "PONI_CAVE_277": (235, [0]), "PONI_CAVE_278": (236, [0, 1, 2, 6])}
 
 
 def room_tables():

@@ -1,4 +1,4 @@
-# Alola batch 11 (main, 12-01) - Poni. Part a: Seafolk Village (+ the Center and three ships), Poni Wilds (with its
+# Alola batch 11 (main, 12-01) - Poni. Part b (section 7): Vast Poni Canyon, its caves and the trial. Part a: Seafolk Village (+ the Center and three ships), Poni Wilds (with its
 # beach), Ancient Poni Path (+ Hapu's house), Poni Breaker Coast, the Ruins of Hope, Exeggutor Island; USUM parts 22-24:
 # Gladion's ship from Aether, Mina, Hapu and Machamp Shove, Hapu made kahuna, the Pinsir and the second flute, the path's
 # grunts and Plumeria's Poisonium Z. Glue after harness_head.py:
@@ -109,4 +109,34 @@ for key, sid in (("PONI_WILDS", "676"), ("EXEGGUTOR_ISLAND", "2017")):
 _mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("SEAFOLK_VILLAGE") == "nj_t04" and _mu["areas"].get("PONI_WILDS") == "nj_r_06"
       and all(_os.path.exists("assets/music/alola/%s.ogg" % n) for n in ("nj_t04", "nj_r_06")), "Seafolk's and Poni's own tracks")
+print("7) part b: Vast Poni Canyon")
+V = _tm["VAST_PONI_CANYON"]
+pic = (V.get("roofs") or {}).get("_picture", {}).get("f", "")
+check(pic == "sm_ground/A_VAST_PONI_CANYON.png" and _os.path.exists("assets/sm_3d/A_VAST_PONI_CANYON.npz"), "the canyon: walkable, its scene")
+check({"cave1", "cave2", "cave2b", "cave3", "trial"} <= set(V.get("rooms", {})), "its three caves (the second's east end) and the trial site")
+_outs_n = sum(1 for r in V["rooms"].values() for t in r["exits"].values() if str(t).startswith("OUT:"))
+check(_outs_n == 8, f"the caves' eight doors back onto the canyon, each its own ({_outs_n})")
+check(len(V.get("warps", [])) == 4 and len(V["rooms"]["cave1"].get("warps", [])) == 2 and len(V["rooms"]["cave3"].get("warps", [])) == 2,
+      "the canyon's ledges, the first cave's gap, the third cave's slide")
+check(all(V["rooms"][r].get("wild_tables") for r in ("cave1", "cave2", "cave2b", "cave3")), "each cave its own wild table")
+check(set(V["exits"].values()) == {"ANCIENT_PONI_PATH"}, "the canyon's way back to the path (the altar's stairs: batch 12)")
+_urs = _ev(V["people"], "al_canyon_urs")
+check(len(_urs) == 2 and all(c["event"]["battle"]["team"] == [803] and c["event"]["battle"]["levels"] == [49] for c in _urs),
+      "Dulse / Soliera's Poipole Lv. 49 by side")
+check(len(_ev(V["people"], "al_canyon_lillie")) == 1, "Lillie's Max Revive")
+_k = [c["event"]["battle"] for c in _ev(V["rooms"]["trial"]["people"], "al_kommoo_trial")]
+check(len(_k) == 1 and _k[0]["team"] == [784] and _k[0]["levels"] == [49] and len(_k[0]["totem"]["aura"]) == 5
+      and _k[0]["totem"]["ally"]["id"] == 715 and _k[0]["totem"]["ally2"]["id"] == 212,
+      "Totem Kommo-o Lv. 49 (aura +1 all, Noivern then Scizor)")
+check(len(_ev(V["rooms"]["trial"]["people"], "al_trial_jangmoo")) == 1 and len(_ev(V["rooms"]["trial"]["people"], "al_dragonium")) == 1,
+      "the Jangmo-o, the Hakamo-o, the Dragonium Z")
+_all = list(V.get("trainer_spots") or []) + [n for r in V["rooms"].values() for n in (r.get("trainer_spots") or [])]
+check(sorted(_all) == sorted(e["name"] for e in _sp["VAST_PONI_CANYON"]["trainer_pool"]),
+      f"the canyon's {len(_all)} trainers, cave by cave")
+check(not _sp["VAST_PONI_CANYON"].get("area_boss") and _sp["VAST_PONI_CANYON"].get("day_pool_percentages") == "VAST_PONI_CANYON_DAY_PERCENTAGES"
+      and _mu["areas"].get("VAST_PONI_CANYON") == "nj_canyon", "the menu-era boss gone; its own wild table and track")
+st = walked("VAST_PONI_CANYON", (67, 108))
+check(getattr(st, "area_key", None) == "VAST_PONI_CANYON", f"the canyon walks ({type(st).__name__})")
+if hasattr(st, "draw"):
+    st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b11_02_canyon.png")
 print(f"\n##### {len(fails)} failures")

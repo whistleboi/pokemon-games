@@ -2628,6 +2628,9 @@ def _pad(room_a, key_a, warp_a, name_b, key_b, warp_b):
     room_a.setdefault("links", {})["%d,%d" % (da["x"], da["y"])] = [name_b, tx, ty]
 
 
+_pad_rooms = _pad   # (batch 11b uses it by this name: a later _pad of alola-2's takes the short one)
+
+
 # ---------------------------------------------------------------------------------- Route 15: Plumeria, Grimsley, the sea
 _add_person(ALOLA_ROUTE_15, *_open_near("ALOLA_ROUTE_15", 115, 66), [
     {"text": "Plumeria", "action": "EVENT", "_look": _PLUMERIA, "condition": ["al_ghostium", "not:" + PLUMERIA_DONE],
@@ -3922,6 +3925,128 @@ _cr["people"][_hau_i] = [{"text": "Challenger", "action": "EVENT", "_look": "she
 _cr.setdefault("scenes", []).append(
     {"trigger": "enter", "condition": ["world:alola_title:pending"], "cast": [], "call": [],
      "event": {"world": "alola_title", "after": True, "lines": ["Kukui: Woo! The Champion holds on to the title!"]}})
+
+# ==================================================================================================== batch 11b (main)
+# Vast Poni Canyon, USUM part 24: past the path's grunts, Dulse (Ultra Sun) / Soliera (Ultra Moon) test you with Poipole,
+# Lillie's Max Revive; three caves (the first, the second with its east end, the third) joined to the canyon by the
+# file's own warps, the canyon's trainers cave by cave; the captainless trial at the top: a Jangmo-o, a Hakamo-o, then
+# Totem Kommo-o (Lv. 49, +1 to every stat, Noivern then Scizor) and the Dragonium Z. The stairs up to the altar: batch 12.
+# Left: the third cave's Machamp Shove puzzle and the Mudsdale Gallop / Tauros Charge spots (walked open here), the dirt
+# clouds' Dugtrio.
+KOMMOO_DONE = "al_kommoo_trial"
+
+
+def _canyon_room(key, outside, links, title):
+    r = _room(key, {}, outside, links, title=title)
+    if outside is not None:
+        _outs(r, key, "VAST_PONI_CANYON")
+    return r
+
+
+def _same_map(m, key, pairs, kind="ledge", lines=None):
+    """A place's own same-map warps (the file's type 7 / 3 / 4: a hole you squeeze through, a slide) as warps."""
+    dd = {d["id"]: (d["x"], d["y"]) for d in GEO[key]["doors"]}
+    m.setdefault("warps", [])
+    for a, b in pairs:
+        ax, ay = dd[a]
+        bx, by = dd[b]
+        _rows_set(m, [(ax, ay)], ".")
+        m["warps"].append(_lift((ax, ay), _open_near(key, bx, by + 1), kind, lines))
+
+
+_cv = {
+    "cave1": _canyon_room("PONI_CAVE_276", 274, {303: "cave2"}, "Vast Poni Canyon - First Cave"),
+    "cave2": _canyon_room("PONI_CAVE_275", None, {301: "cave1", 304: "cave3"}, "Vast Poni Canyon - Second Cave"),
+    "cave2b": _canyon_room("PONI_CAVE_277", 274, {}, "Vast Poni Canyon - Second Cave"),
+    "cave3": _canyon_room("PONI_CAVE_278", 274, {302: "cave2"}, "Vast Poni Canyon - Third Cave"),
+    "trial": _canyon_room("PONI_TRIAL", 274, {}, "The Trial Site"),
+}
+_pad_rooms(_cv["cave2"], "PONI_CAVE_275", 302, "cave2b", "PONI_CAVE_277", 301)
+_pad_rooms(_cv["cave2"], "PONI_CAVE_275", 303, "cave2b", "PONI_CAVE_277", 303)
+_pad_rooms(_cv["cave2b"], "PONI_CAVE_277", 301, "cave2", "PONI_CAVE_275", 302)
+_pad_rooms(_cv["cave2b"], "PONI_CAVE_277", 303, "cave2", "PONI_CAVE_275", 303)
+for _c in _cv.values():   # (each cave in parts, its ledges and the canyon's doors joining them as in the game)
+    _c["split"] = True
+_RW11 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_room_wild.json"), encoding="utf-8"))
+for _rk, _gk in (("cave1", "PONI_CAVE_276"), ("cave2", "PONI_CAVE_275"), ("cave2b", "PONI_CAVE_277"), ("cave3", "PONI_CAVE_278")):
+    _cv[_rk]["wild_tables"] = _RW11[_gk]   # (each cave its own table: alola_wild.py ROOMS)
+for _nm, _c in _cv.items():   # (and where the pads from the other caves set you down: the build's reach check starts
+    _c["landings"] = [[l[1], l[2]] for _o in _cv.values() for l in (_o.get("links") or {}).values() if l[0] == _nm]   # there too)
+_same_map(_cv["cave1"], "PONI_CAVE_276", ((304, 305), (305, 304)), "hole", ["(You squeeze through the gap.)"])
+_same_map(_cv["cave3"], "PONI_CAVE_278", ((305, 306), (306, 305)), "slide", ["(Down the slide!)"])
+
+_TOTEM_KOMMOO = {"name": "Totem Kommo-o", "class": "POKEMON", "sprite": "hapu_kahuna_poni_grand_trial.png", "team": [784], "levels": [49],
+                 "movesets": {"784": ["DRAIN-PUNCH", "DRAGON-CLAW", "THUNDER-PUNCH", "POISON-JAB"]}, "held": ["ROSELI_BERRY"],
+                 "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                 "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1},
+                           "ally": {"id": 715, "level": 48, "moves": ["BOOMBURST", "SCREECH", "DRAGON-PULSE", "AIR-SLASH"]},
+                           "ally2": {"id": 212, "level": 46, "moves": ["LIGHT-SCREEN", "PURSUIT", "BULLET-PUNCH", "X-SCISSOR"]}},
+                 "dialogue": {"player_won": ["(Totem Kommo-o lowers its head and climbs away up the cliffs.)"]}}
+
+
+def _dragon(flag, need, sid, level, moves, lines):
+    return [{"text": "Something", "action": "EVENT", "_look": "unseen", "no_tag": True, "condition": list(need) + ["not:" + flag],
+             "event": {"lines": lines, "flag": flag,
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "hapu_kahuna_poni_grand_trial.png", "team": [sid],
+                                  "levels": [level], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
+                                  "is_boss_battle": True, "no_catch": True,
+                                  "dialogue": {"player_won": ["(It bounds off up the rocks.)"]}}}}]
+
+
+_tr = _cv["trial"]
+_add_person(_tr, *_open_near("PONI_TRIAL", 25, 66), [
+    _say("Stone tablet", "(This trial has no captain. It is said to be the first trial of all, from long ago. Go forward.)",
+         _look="unseen")])
+_add_person(_tr, *_open_near("PONI_TRIAL", 22, 52), _dragon("al_trial_jangmoo", [], 782, 42, ["BIDE", "TACKLE", "LEER", "HEADBUTT"],
+                                                          ["(A Jangmo-o drops down from the rocks above!)"]))
+_add_person(_tr, *_open_near("PONI_TRIAL", 22, 40), _dragon("al_trial_hakamoo", ["al_trial_jangmoo"], 783, 44,
+                                                          ["HEADBUTT", "AUTOTOMIZE", "WORK-UP", "SKY-UPPERCUT"],
+                                                          ["(A Hakamo-o blocks the path!)"]))
+_add_person(_tr, *_open_near("PONI_TRIAL", 22, 22), [
+    {"text": "Pedestal", "action": "EVENT", "_look": "unseen", "condition": ["al_trial_hakamoo", "not:" + KOMMOO_DONE],
+     "event": {"lines": ["(A Z-Crystal glints on the pedestal. As you reach for it, the ground shakes...)",
+                         "(Totem Kommo-o crashes down in front of you, its aura blazing!)"], "flag": KOMMOO_DONE,
+               "battle": _TOTEM_KOMMOO}},
+    {"text": "Pedestal", "action": "EVENT", "_look": "unseen", "condition": [KOMMOO_DONE, "not:al_dragonium"],
+     "event": {"lines": ["{player_name} took the Dragonium Z from the pedestal!",
+                         "Lillie: You did it! The altar is just up these stairs..."],
+               "gift_item": {"DRAGONIUM_Z": 1}, "flag": "al_dragonium"}}])
+_items(_tr, "PONI_TRIAL", "poni_trial")
+
+VAST_PONI_CANYON = route("VAST_PONI_CANYON", {
+    2: [{"text": a, "action": "EVENT", "condition": [side, "not:al_canyon_urs"],
+         "event": {"lines": ["%s: You've come. Lusamine went into Ultra Space, and the Blinding One is close. You may be the "
+                             "only one who can stop it." % a, "%s: Show us. One more battle!" % a], "flag": "al_canyon_urs",
+                   "battle": _fight("Ultra Recon Squad %s" % a, "PKMN_TRAINER", sp, [803], [49],
+                                    {803: ["NASTY-PLOT", "POISON-JAB", "TOXIC", "FELL-STINGER"]},
+                                    "%s: ...Yes. When the time comes, we leave it to you." % a, balls=3)}}
+        for side, a, sp in ((SIDE_SUN, "Dulse", "acetrainer_m.png"), (_SIDE_MOON, "Soliera", "acetrainer_f.png"))],
+    1: [{"text": "Lillie", "action": "EVENT", "_look": _LILLIE, "condition": ["al_canyon_urs", "not:al_canyon_lillie"],
+         "event": {"lines": ["Lillie: Please, take this. A Max Revive - for whatever's waiting up there."],
+                   "gift_item": {"MAX_REVIVE": 1}, "flag": "al_canyon_lillie"}},
+        _say("Lillie", "Lillie: The trial site is at the top of the canyon. Then the altar...", _look=_LILLIE,
+             condition=["al_canyon_lillie"])],
+}, exits={312: ("e", "ANCIENT_PONI_PATH")},
+    doors={301: ("house", "cave1"), 302: ("house", "cave1"), 306: ("house", "cave2b"), 307: ("house", "cave2b"),
+           308: ("house", "cave3"), 309: ("house", "cave3"), 310: ("house", "cave3"), 311: ("house", "trial")},
+    rooms=_cv)
+_same_map(VAST_PONI_CANYON, "VAST_PONI_CANYON", ((313, 303), (303, 313), (304, 305), (305, 304)), "ledge")
+_vp = VAST_PONI_CANYON
+_vp["split"] = True   # (the canyon's ledges: its upper parts are reached through the caves, as in the game)
+_spots(_vp, "VAST_PONI_CANYON", [(70, 40, "Punk Girl Anna", "l"), (60, 34, "Punk Guy Adam", "r"), (88, 20, "Black Belt Curtis", "d"),
+                                 (96, 22, "Team Skull Grunt", "l"), (30, 33, "Ace Trainer Hiroshi", "d"),
+                                 (89, 12, "Veteran Heather", "d"), (70, 20, "Veteran Eric", "r")])
+_spots(_cv["cave1"], "PONI_CAVE_276", [(20, 20, "Veteran Harry", "d"), (35, 28, "Backpacker Perdy", "l"),
+                                       (45, 25, "Ace Trainer Kent", "d")])
+_spots(_cv["cave2"], "PONI_CAVE_275", [(55, 60, "Hiker Zachary", "u"), (60, 82, "Veteran Lynn", "l"),
+                                       (45, 40, "Ace Trainer Junko", "d")])
+_spots(_cv["cave3"], "PONI_CAVE_278", [(30, 20, "Scientist Ikaika", "d"), (25, 45, "Black Belt Terry", "r"),
+                                       (15, 46, "Surfer Joshah", "r")])
+for _rk, _gk in (("cave1", "PONI_CAVE_276"), ("cave2", "PONI_CAVE_275"), ("cave2b", "PONI_CAVE_277"), ("cave3", "PONI_CAVE_278")):
+    _items(_cv[_rk], _gk, _gk.lower(), water=_rk != "cave2")   # (cave2's shelf ball sits past the walk grid)
+_items(_vp, "VAST_PONI_CANYON", "canyon")
+MAPS["VAST_PONI_CANYON"] = VAST_PONI_CANYON
+
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
