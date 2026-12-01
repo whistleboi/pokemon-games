@@ -154,7 +154,10 @@ def arcs(game, region=None):
                     st = "unknown"
                 taken.add(c.get("mission"))
             title = c.get("title") or (entry or {}).get("text") or "?"
-            ch = {"title": _words(story, title), "say": _words(story, c.get("say") or (entry or {}).get("desc", "")),
+            from src.world.guide import mission_words as _mw
+            _mid = c.get("mission")   # (a White 2 player's past: its own dragons and stone - guide.mission_words, Unova-14)
+            ch = {"title": _mw(story, _mid, _words(story, title)),
+                  "say": _mw(story, _mid, _words(story, c.get("say") or (entry or {}).get("desc", ""))),
                   "state": st, "mission": entry, "arc": len(out)}
             chs.append(ch)
             flat.append(ch)

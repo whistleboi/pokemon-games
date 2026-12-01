@@ -165,4 +165,22 @@ check(guide._ok(_st, "unova_version:WHITE_2") and not guide._ok(_st, "unova_vers
 check(guide._ok(_st, ["unova_version:WHITE_2", "not:unova_version:BLACK_2"]), "and inside lists and not:")
 _st.story_flags["unova_version"] = _old
 
+print("A White 2 player's past names its own dragons (Unova-14, 12-01: Black's past - Zekrom woken by N, the Light Stone)")
+_old = _st.story_flags.get("unova_version")
+_w12 = missions.get("w1_m12") or {}
+_dark = next((s for s in _w12.get("steps") or [] if "Dark Stone" in str(s.get("label"))), None)
+_st.story_flags["unova_version"] = "WHITE_2"
+check(guide.mission_words(_st, "w1_m10", "N has woken Reshiram; the Dark Stone, the white dragon") ==
+      "N has woken Zekrom; the Light Stone, the black dragon", "White 2: Reshiram / Zekrom, the stones and the dragons swap in a past mission")
+check(guide.mission_words(_st, "b2_m44", "Reshiram") == "Reshiram", "only the past's missions (w1_*) swap")
+if _dark:
+    check(guide.current_step(g, dict(_w12, steps=[dict(_dark, done=None, when=None)]))["label"] == _dark["label"].replace("Dark", "Light"),
+          f"White 2: w1_m12's '{_dark['label']}' step shows as the Light Stone")
+_page = next((c for a in book.get("UNOVA") or [] for c in a.get("chapters") or [] if c.get("mission") == "w1_m12"), None)
+if _page and "Dark Stone" in _page.get("say", ""):
+    check("Light Stone" in guide.mission_words(_st, "w1_m12", _page["say"]), "White 2: N's Castle's page names the Light Stone")
+_st.story_flags["unova_version"] = "BLACK_2"
+check(guide.mission_words(_st, "w1_m10", "Reshiram, the Dark Stone") == "Reshiram, the Dark Stone", "Black 2: the past as written")
+_st.story_flags["unova_version"] = _old
+
 print(f"##### {fails} failures")

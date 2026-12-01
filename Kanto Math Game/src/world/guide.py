@@ -69,6 +69,24 @@ def mission_target(game, mission):
     return next((k for k in best if story.area_region(k) == region), best[0])
 
 
+# Unova-14 (Jordan 12-01): a White 2 player's "two years ago" is Pokemon Black's - N wakes Zekrom and the Light Stone wakes
+# Reshiram. The past missions (w1_*) are written as a Black 2 player's past; the Journal swaps the pair as it shows them.
+_PAST_SWAP = {"Reshiram": "Zekrom", "Zekrom": "Reshiram", "Dark Stone": "Light Stone", "Light Stone": "Dark Stone",
+              "dark stone": "light stone", "light stone": "dark stone", "DARK STONE": "LIGHT STONE", "LIGHT STONE": "DARK STONE",
+              "white dragon": "black dragon", "black dragon": "white dragon", "White dragon": "Black dragon",
+              "Black dragon": "White dragon"}
+_PAST_RE = re.compile("|".join(re.escape(k) for k in sorted(_PAST_SWAP, key=len, reverse=True)))
+
+
+def mission_words(story, mission_id, text):
+    """A mission's words as this save sees them: a White 2 player's past (w1_*) names its own dragons and stone."""
+    if not isinstance(text, str) or not str(mission_id or "").startswith("w1_"):
+        return text
+    if str((getattr(story, "story_flags", None) or {}).get("unova_version") or "").upper() != "WHITE_2":
+        return text
+    return _PAST_RE.sub(lambda m: _PAST_SWAP[m.group(0)], text)
+
+
 def current_step(game, mission):
     """A mission's next way-point: the first of its "steps" ({"area", "room" / "floor", "at", "label", "done", "when"})
     not done yet and, if it has a "when", whose time has come. None: no steps, or all done. (11-17: towns and their
@@ -79,7 +97,8 @@ def current_step(game, mission):
             continue
         if s.get("when") and not _ok(story, s["when"]):
             continue
-        return s
+        label = mission_words(story, (mission or {}).get("id"), s.get("label"))
+        return dict(s, label=label) if label != s.get("label") else s
     return None
 
 
