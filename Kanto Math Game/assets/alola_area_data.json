@@ -2900,7 +2900,6 @@
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "Lana's Water Trial (Totem Araquanid)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
         {"text": "Battle Captain Lana", "action": "EVENT", "color": "GOLD", "flag_condition": "not captain_rematch_lana", "event": {"lines": ["Lana: The Champion, here? Let's battle!"], "flag": "captain_rematch_lana", "battle": {"name": "Captain Lana", "class": "CAPTAIN", "sprite": "lana.png", "is_boss_battle": true, "team": [171, 91, 752], "levels": [60, 60, 60], "rewards": {"balls": 10}, "dialogue": {"intro": ["Lana: The Champion, here? Let's battle!"], "player_won": ["Lana: As expected of Alola's Champion!"]}}}, "condition": "beat_alola_champion"},
         {"text": "Route 5 (south)", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED"}
       ],
@@ -2952,15 +2951,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": "ALOLA_AETHER_PARADISE_PERCENTAGES",
       "min_rounds": 0,
-      "trainer_pool": [
-        {"name": "Aether Employee Dana", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [758, 763], "rewards": {"balls": 3}},
-        {"name": "Aether Foundation Employee", "class": "AETHER_FOUNDATION", "sprite": "scientist.png", "team": [705], "rewards": {"balls": 2}, "levels": [37]},
-        {"name": "Team Skull Grunt", "class": "TEAM_SKULL", "sprite": "skull_grunt.png", "team": [42], "rewards": {"balls": 2}, "levels": [37]},
-        {"name": "{friend_name}", "class": "RIVAL", "sprite": "{friend_character}", "is_boss_battle": true, "team": [772, 42, 571], "levels": [44, 43, 43], "rewards": {"balls": 6}, "dialogue": {"intro": ["{friend_name}: Let me test you once more before we go in."]}},
-        {"name": "Aether Branch Chief Faba", "class": "AETHER", "sprite": "faba.png", "is_boss_battle": true, "team": [80, 779, 97], "levels": [39, 39, 40], "rewards": {"balls": 6}, "dialogue": {"intro": ["Faba: You think you can walk into Aether Paradise uninvited?"]}},
-        {"name": "Team Skull Boss Guzma", "class": "TEAM_SKULL", "sprite": "guzma.png", "is_boss_battle": true, "team": [768, 168, 284, 127], "levels": [41, 40, 40, 40], "rewards": {"balls": 6}, "dialogue": {"intro": ["Guzma: The President's busy. You'll have to go through me."]}},
-        {"name": "Lusamine", "class": "RIVAL", "sprite": "lusamine.png", "is_boss_battle": true, "team": [763, 778, 40, 756, 778, 769], "rewards": {"balls": 15}, "victory_flag": "aether_paradise_cleared", "dialogue": {"intro": ["alola_lusamine_villain"], "player_won": ["Lusamine: ...I see. You love your Pokémon. Perhaps I forgot what that feels like."], "player_lost": ["Lusamine: Perfect. Everything will be perfect, forever."]}}
-      ],
+      "trainer_pool": [],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -3515,8 +3506,8 @@
       "min_rounds": 0,
       "trainer_pool": [],
       "route_menu": [
-        { "text": "Meet Tapu Lele", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
-        { "text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED" },
+        {"text": "Meet Tapu Lele", "action": "BOSS", "condition": ["boss_not_defeated", "beat_alola_champion"], "color": "GOLD"},
+        {"text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED"},
         {"text": "Akala Outskirts", "action": "EXIT", "target_area": "AKALA_OUTSKIRTS", "condition": "can_exit", "color": "RED"}
       ],
       "area_boss": { "id": 786, "level": 60, "name": "Tapu Lele", "victory_flag": "RUINS_OF_LIFE_boss_defeated" },
