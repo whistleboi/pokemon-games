@@ -89,6 +89,12 @@ class HyperspaceState(DungeonState):
         if self.mode == "MAP":
             self._floor_check()
 
+    def _draw_rest(self, screen, view, fonts, at):
+        """(Jordan 12-01) Hyperspace's iridescence: rainbow bands drift over the rift's floor, leaning to its donut's colour."""
+        from src.vfx import sheen
+        sheen.draw(self, screen, view, tint=donuts.TASTE_COLOR.get(self.hs.get("taste")))
+        super()._draw_rest(screen, view, fonts, at)
+
     def _draw_hud(self, screen):
         super()._draw_hud(screen)
         if not hasattr(self, "clock"):

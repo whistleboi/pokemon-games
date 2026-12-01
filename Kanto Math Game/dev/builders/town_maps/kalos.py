@@ -6363,7 +6363,7 @@ _add_person(HYPERSPACE, 6, 12, {"text": "Portal to Lumiose", "action": "EVENT", 
                                 "event": {"lines": ["(You step back through the ring of light...)"], "travel": "LUMIOSE_SOUTH_WEST",
                                           "land": [None] + list(_hs_back)}})
 HYPERSPACE["rooms"] = {}   # (a place of one room, as X's gates are: walked as a town)
-HYPERSPACE["sheen"] = "iridescent"   # (Jordan 12-01: an animated rainbow sheen over Lumiose's own floor - walk_town._sheen)
+# (Jordan 12-01: the iridescence belongs inside the rifts - hyperspace.py - not on the hub; a map can still ask for it: "sheen")
 HYPERSPACE["landings"] = [[6, 7]]   # (no road out: you arrive by a portal, from Lumiose or back from a rift)
 MAPS["HYPERSPACE_LUMIOSE"] = HYPERSPACE
 

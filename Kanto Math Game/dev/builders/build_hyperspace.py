@@ -81,7 +81,7 @@ def main():
         "backgrounds": {"main": "lumiose_city.png"},
         "explore_options": [{"text": "Donut Shop", "action": "DONUT", "color": "GOLD"},
                             {"text": "About Hyperspace", "action": "NPC", "target": "hyperspace_guide"}],
-        "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_CITY"}]}) + ",")
+        "travel_options": [{"text": "South Boulevard West", "target_area": "LUMIOSE_SOUTH_WEST"}]}) + ",")
     first = text.index(nl) + len(nl)
     text = text[:first] + nl.join(pools) + nl + text[first:]
     anchor = '"STORY_PROGRESSION": {' + nl

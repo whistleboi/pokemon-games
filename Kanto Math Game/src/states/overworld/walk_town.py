@@ -2799,33 +2799,11 @@ class WalkTownState(TownWalkUps, CityState):
         self._draw_tags(screen, view, fonts, at, people, me_at.center)
 
     def _sheen(self, screen, view):
-        """A map's "sheen": "iridescent" (Jordan 12-01, Hyperspace Lumiose): slow rainbow bands drift across the view over
-        the place's own floor and people, under the name tags - a strip of hues drawn once, cut diagonally, and blitted at
-        a moving offset with a gently pulsing see-through-ness."""
-        m = getattr(self, "town_map", None) or {}
-        if m.get("sheen") != "iridescent":
-            return
-        import colorsys
-        import math
-        period = 360
-        key = (view.w, view.h)
-        if getattr(self, "_sheen_key", None) != key:
-            strip = pygame.Surface((period, 1))
-            for x in range(period):
-                r, g, b = colorsys.hsv_to_rgb(x / period, 0.65, 1.0)
-                strip.set_at((x, 0), (int(r * 255), int(g * 255), int(b * 255)))
-            wide = pygame.transform.scale(pygame.Surface.copy(strip), (period, 1))
-            surf = pygame.Surface((view.w + period * 2, view.h))
-            row = pygame.Surface((view.w + period * 2, 1))
-            for i in range(0, view.w + period * 2, period):
-                row.blit(wide, (i, 0))
-            for y in range(view.h):   # (each row a little further along: the bands lean)
-                surf.blit(row, (-(y // 2) % period - period, y))
-            self._sheen_surf, self._sheen_key = surf.convert(), key
-        t = pygame.time.get_ticks() / 1000.0
-        self._sheen_surf.set_alpha(int(72 + 22 * math.sin(t * 1.3)))
-        off = int(t * 40) % period
-        screen.blit(self._sheen_surf, view.topleft, pygame.Rect(off, 0, view.w, view.h))
+        """A map's "sheen": "iridescent" - drifting rainbow bands over its floor and people, under the tags (src/vfx/sheen.py;
+        Hyperspace's rifts wear it)."""
+        if ((getattr(self, "town_map", None) or {}).get("sheen")) == "iridescent":
+            from src.vfx import sheen
+            sheen.draw(self, screen, view)
 
     def _draw_tags(self, screen, view, fonts, at, people, centre):
         """Over the map: the buildings' names, the ways out, who people are, gates, the dark, the weather, the guide (at(tile):
