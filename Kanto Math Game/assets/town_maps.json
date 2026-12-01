@@ -2324590,6 +2324590,31 @@
      ]
     },
     "condition": [
+     "za_rogue_starmie",
+     "not:za_got_starmie"
+    ],
+    "flag": "za_got_starmie",
+    "cast": [],
+    "call": [
+     "(The pink glow fades. Something glitters where it stood: the Starminite!)",
+     "Lida: Keep it. Starmie and I will earn our own."
+    ],
+    "event": {
+     "gift_item": {
+      "STARMINITE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
      "za_mm39_battle",
      "not:za_mm39"
     ],

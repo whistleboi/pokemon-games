@@ -13,10 +13,10 @@ import json
 MAP = [  # area, stone, who (None: it lies on the ground)
     ("FROST_CAVERN", "ABOMASITE", None), ("FROST_CAVERN", "SCIZORITE", None),
     ("REFLECTION_CAVE", "ALAKAZITE", None), ("AZURE_BAY", "AMPHAROSITE", "AN OLD MAN"),
-    ("CHAMBER_OF_EMPTINESS", "BANETTITE", None), ("VICTORY_ROAD_KALOS", "GARCHOMPITE", None),
+    ("VICTORY_ROAD_KALOS", "GARCHOMPITE", None),
     ("SANTALUNE_FOREST", "HERACRONITE", None), ("SANTALUNE_FOREST", "PINSIRITE", None),
     ("KALOS_ROUTE_16", "HOUNDOOMINITE", None), ("KALOS_ROUTE_16", "MANECTITE", None),
-    ("GLITTERING_CAVE", "KANGASKHANITE", None), ("TOWER_OF_MASTERY", "LUCARIONITE", "KORRINA"),
+    ("GLITTERING_CAVE", "KANGASKHANITE", None),
     ("KALOS_ROUTE_7", "MAWILITE", None), ("POKEMON_VILLAGE", "MEWTWONITE_X", None),
     ("POKEMON_VILLAGE", "MEWTWONITE_Y", None),
 ]
@@ -31,16 +31,9 @@ TOWN = [  # area, stone, button, line
     ("LAVERRE_CITY", "GENGARITE", "A Black-Haired Woman", "Woman: This stone gives me shivers. You take it!"),
     ("LAVERRE_CITY", "MEDICHAMITE", "By the Well", None),
     ("COURIWAY_TOWN", "GYARADOSITE", "Waterfall: Gyaradosite", None),
-    # Legends: Z-A's
-    ("LUMIOSE_VERT_DISTRICT", "BEEDRILLITE", "Vert Sector 5", None),
-    ("LUMIOSE_VERT_DISTRICT", "DRAGONINITE", "Vert Sector 3", None),
-    ("LUMIOSE_BLEU_DISTRICT", "BARBARACITE", "Bleu Sector 5", None),
-    ("LUMIOSE_BLEU_DISTRICT", "FROSLASSITE", "Aymlis Park: Froslassite", None),
-    ("LUMIOSE_BLEU_DISTRICT", "SLOWBRONITE", "Aymlis Park: Slowbronite", None),
-    ("LUMIOSE_BLEU_DISTRICT", "STARMINITE", "Bleu Sector 9", None),
-    ("LUMIOSE_MAGENTA_DISTRICT", "ALTARIANITE", "Magenta Sector 4", None),
-    ("LUMIOSE_MAGENTA_DISTRICT", "HAWLUCHANITE", "Magenta Sector 3", None),
-    ("LUMIOSE_MAGENTA_DISTRICT", "VICTREEBELITE", "Magenta Sector 9", None),
+    # Legends: Z-A's (12-01: the menu-era districts are gone - their stones are the walked Lumiose's Rogue Megas'
+    #  (dev/builders/town_maps/kalos.py _rogue), the Starminite the Rogue Mega Starmie's; the Banettite likewise, and
+    #  the Lucarionite comes with Korrina's Lucario on the walked Tower of Mastery: kanto_handoff/kalos_check/klegacy_clear.py)
     ("LUMIOSE_CITY", "CAMERUPTITE", "Jaune Sector 3", None),
     ("LUMIOSE_CITY", "ZYGARDITE", "Centrico Plaza", None),
     ("LUMIOSE_CITY", "LATIASITE", "Siblings of the Sky", "A girl: Two stones fell from the sky! Take one... no, take both!"),

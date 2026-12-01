@@ -7621,9 +7621,6 @@
     "AZURE_BAY:AN OLD MAN": {
       "sheet": "NPC 11.png"
     },
-    "CHAMBER_OF_EMPTINESS:BANETTITE": {
-      "item": "BANETTITE"
-    },
     "VICTORY_ROAD_KALOS:GARCHOMPITE": {
       "item": "GARCHOMPITE"
     },
@@ -7641,9 +7638,6 @@
     },
     "GLITTERING_CAVE:KANGASKHANITE": {
       "item": "KANGASKHANITE"
-    },
-    "TOWER_OF_MASTERY:KORRINA": {
-      "sheet": "NPC 11.png"
     },
     "KALOS_ROUTE_7:MAWILITE": {
       "item": "MAWILITE"

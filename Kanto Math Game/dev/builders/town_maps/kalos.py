@@ -5593,6 +5593,13 @@ _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_BLEU), {
               "battle": _za_battle("Rogue Mega Starmie", "POKEMON", "b2_clerk_f.png", [121], [58 + int(ROGUE_UP / 0.3)],
                                    "(The Starmie's core dims to a calm red. Lida: Starmie... you're all right now.)",
                                    mega=121, is_boss_battle=True)}})
+# (12-01: Z-A hands its Starminite to Lida (MM25); the menu-era Bleu District's button was the player's only one, and
+#  that district is gone - so the stone glints where the Starmie stood, as every other Rogue Mega's does)
+LUMIOSE_PLAZAS.setdefault("scenes", []).append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": [ZA_ROGUE["starmie"], "not:za_got_starmie"],
+                                                "flag": "za_got_starmie", "cast": [],
+                                                "call": ["(The pink glow fades. Something glitters where it stood: the Starminite!)",
+                                                         "Lida: Keep it. Starmie and I will earn our own."],
+                                                "event": {"gift_item": {"STARMINITE": 1}}})
 
 # --------------------------------------------------------------------------- Main Mission 35: Reaching Rank A (MM35)
 HOTEL_Z["scenes"].append({"trigger": "enter", "condition": [ZA_ROGUE["dragonite"], ZA_ROGUE["tyranitar"], ZA_ROGUE["starmie"],
