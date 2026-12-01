@@ -191,15 +191,40 @@ HOME_MOM = [
     _say("Mom", "What a day! You both look worn out. Get some rest - tomorrow's the festival in Iki Town!",
          _look="sheet:" + MOM, condition=["sm_hala_met"]),
 ]
+LAB_SCENES = [   # (day 3: USUM's Pokemon Research Lab)
+    {"trigger": "enter", "condition": ["sm_cosmog_secret", "not:sm_rotom_dex"], "flag": "sm_lab_visit",
+     "cast": [{"sheet": KUKUI, "from": [10, 13], "to": "player",
+               "lines": ["Kukui: Alola! Welcome to my lab, cousin. Mind lending me your Pokedex? I've got new parts for it.",
+                         "(Kukui fits the parts - and the Pokedex buzzes to life. A Rotom has moved in!)",
+                         "Rotom Dex: Bzzt! Hello! I'm the Rotom Dex, at your service, zzt!"],
+               "then": "event:sm_rotom_dex", "stay": True},
+              {"sheet": HAU, "from": [10, 18], "to": "player",
+               "lines": ["Hau: Alola! Ooh, what's up in the loft?",
+                         "Lillie: That's... where I'm staying. Please don't go up there!",
+                         "Kukui: Head over to the Trainers' School, cousins - it's the place to learn the basics.",
+                         "(Outside, the sky goes dark for a moment. Lillie: An eclipse? Kukui: There wasn't one forecast today...)"],
+               "leave": [10, 18]}]},
+]
 BEDROOM_SCENES = [   # (zone 35, your own room off the main room: USUM wakes you here)
     {"trigger": "enter", "condition": ["not:sm_home_morning"], "flag": "sm_home_morning", "cast": [],
      "call": ["Mrrowr! (Meowth pads in and nudges you awake.)",
               "Mom: Alola, sleepyhead! Our first day in Alola - come and see!"]},
 ]
-HOME_SCENES = [
+HOME_SCENES = [   # (in order: each plays once, the next day's on the next visit home)
     {"trigger": "enter", "condition": ["sm_hala_met", "not:sm_day1_done"], "flag": "sm_day1_done", "cast": [],
      "call": ["Mom: Welcome home! So this is your partner... Meowth, be nice!",
               "Mom: You both look worn out. Off to bed - the festival's tomorrow!"]},
+    {"trigger": "enter", "condition": ["sm_day1_done", "not:sm_day2_start"], "flag": "sm_day2_start", "cast": [],
+     "call": ["(The next day. The doorbell rings - and Professor Kukui lets himself in.)",
+              "Kukui: Alola! Ready for the festival, cousin? Before we head to Iki Town, there's something I want to show you.",
+              "Kukui: I'll wait for you outside!"]},
+    {"trigger": "enter", "condition": ["sm_z_ring", "not:sm_day2_done"], "flag": "sm_day2_done", "cast": [],
+     "call": ["Mom: A Z-Ring from the kahuna himself? And an island challenge! Oh, sweetie, I'm so proud of you.",
+              "Mom: Get some sleep. Something tells me tomorrow's going to be a big day too."]},
+    {"trigger": "enter", "condition": ["sm_day2_done", "not:sm_lillie_guide"], "flag": "sm_lillie_guide", "cast": [],
+     "call": ["(The next day. The doorbell rings again - this time it's Lillie.)",
+              "Lillie: Good morning! The professor asked me to show you the way to his Pokemon Research Lab.",
+              "Mom: Oh, so you're Lillie! Thank you for looking after my child. Have fun, you two!"]},
 ]
 OUTSKIRTS_SCENES = [
     {"trigger": {"zone": [86, 1, 91, 4]}, "condition": ["sm_home_morning", "not:" + STARTED], "flag": "sm_yungoos",
@@ -213,8 +238,24 @@ OUTSKIRTS_SCENES = [
     {"trigger": "enter", "condition": [STARTED, "not:sm_kukui_iki"], "flag": "sm_kukui_iki", "cast": [],
      "call": ["Kukui: Great choice! Your partner's a gift from the kahuna, so let's go and thank him properly.",
               "Kukui: Iki Town's up the hill to the north, along Route 1. I'll meet you there!"]},
+    {"trigger": "enter", "condition": ["sm_day2_start", "not:sm_catch_lesson"], "flag": "sm_catch_lesson",
+     "cast": [{"sheet": KUKUI, "from": [107, 9], "to": "player",
+               "lines": ["Kukui: Now that you've got a partner, you can catch wild Pokemon too! Watch me and Rockruff.",
+                         "(Rockruff weakens a wild Pokemon, and Kukui's Poke Ball catches it.)",
+                         "Kukui: Woo! Weaken it first, then throw. Here - these'll get you started."],
+               "then": "event:sm_catch_gift", "leave": [113, 0]}]},
+    {"trigger": "enter", "condition": ["sm_lillie_guide", "not:sm_cosmog_secret"], "flag": "sm_cosmog_secret",
+     "cast": [{"sheet": LILLIE, "from": [107, 9], "to": "player",
+               "lines": ["Lillie: About Nebby... it's a Pokemon called Cosmog. It's very rare, from somewhere very far away.",
+                         "Lillie: Nebby saved me from people who wanted its power. Please - keep it a secret, and what happened on the bridge.",
+                         "Lillie: The lab is down on the beach, to the south. I'll go on ahead!"],
+               "leave": [120, 40]}]},
 ]
 ROUTE_1_SCENES = [
+    {"trigger": {"zone": [13, 0, 19, 6]}, "condition": ["sm_catch_lesson", "not:sm_strangers"], "flag": "sm_strangers",
+     "cast": [], "call": ["(Two strangers in strange suits stand at the top of the stairs.)",
+                          "Stranger: ...So this is Alola. The light here is so very bright.",
+                          "Stranger: We must find it - the Blinding One. ...Oh! Alola to you. Excuse us."]},
     {"trigger": {"zone": [13, 0, 19, 6]}, "condition": [STARTED, "not:sm_hau_battled"], "flag": "sm_hau_meet",
      "cast": [{"sheet": HAU, "from": [16, 1], "to": "player",
                "lines": ["Boy: Alola! Hey, you've got a Pokemon! I'm Hau - Tutu's the kahuna here!",
@@ -223,6 +264,22 @@ ROUTE_1_SCENES = [
                "heal": True, "then": "event:sm_hau_battle", "stay": True}]},
 ]
 IKI_SCENES = [
+    {"trigger": "enter", "condition": ["sm_catch_lesson", "not:sm_festival"], "flag": "sm_festival",
+     "cast": [{"sheet": HALA, "from": [23, 24], "to": "player",
+               "lines": ["Hala: Alola! Welcome to the festival. Alola is four islands, each with a guardian deity.",
+                         "Hala: Tonight we give thanks to Melemele's guardian, Tapu Koko, with a battle in its honour!"],
+               "stay": True},
+              {"sheet": HAU, "from": [44, 46], "to": "player", "heal": True,
+               "lines": ["Hau: There you are! We're the ones battling on the stage tonight!",
+                         "Kukui: Battle with everything you've got, cousins - Tapu Koko's watching!",
+                         "Hau: Me and my partner have been training all day. Let's go!"],
+               "then": "event:sm_hau_battle2", "stay": True}]},
+    {"trigger": {"zone": [0, 0, 79, 50]}, "condition": ["sm_hau_battled2", "not:sm_z_ring"], "flag": "sm_z_ring_scene", "cast": [],
+     "call": ["(From somewhere far off, Tapu Koko cries out over the crowd.)",
+              "Hala: Hear that? The guardian approves! And that stone you found... I made it into something for you.",
+              "Hala: A Z-Ring. With a Z-Crystal it draws out a Pokemon's deepest power - its Z-Power.",
+              "Hala: Tapu Koko must have a mission for you. Take on the island challenge!",
+              "Kukui: I'll explain everything soon. For now, let's get you home."], "then": "event:sm_z_ring"},
     {"trigger": "enter", "condition": ["sm_hau_battled", "not:sm_iki_arrived"], "flag": "sm_iki_arrived", "cast": [],
      "call": ["Kukui: Huh, no kahuna. He must be out on his rounds.",
               "Kukui: While we wait, why not head up Mahalo Trail? Tapu Koko's ruins are at the top - up the stairs, past the stage."]},
@@ -298,7 +355,8 @@ OUTSKIRTS_ROOMS = {
     "bedroom": room("ALOLA_R1_ROOM_35", {}, (0, ""), links={301: ("v", "ROOM:home")}, scenes=BEDROOM_SCENES),
     "home_37": room("ALOLA_R1_ROOM_37", {}, (0, ""), links={307: ("v", "ROOM:home")}),
     "home_38": room("ALOLA_R1_ROOM_38", {}, (0, ""), links={308: ("v", "ROOM:home")}),
-    "lab": room("ALOLA_R1_ROOM_46", {}, (301, _out("HAUOLI_OUTSKIRTS", 302)), links={302: ("3", "ROOM:lab_b1")}),
+    "lab": room("ALOLA_R1_ROOM_46", {}, (301, _out("HAUOLI_OUTSKIRTS", 302)), links={302: ("3", "ROOM:lab_b1")},
+                scenes=LAB_SCENES),
     "lab_b1": room("ALOLA_R1_ROOM_47", {}, (0, ""), links={301: ("3", "ROOM:lab")}),
 }
 HAUOLI_OUTSKIRTS = town("HAUOLI_OUTSKIRTS", {}, {301: ("house", "home"), 302: ("house", "lab")}, OUTSKIRTS_ROOMS,
@@ -456,7 +514,7 @@ _link_near("HAUOLI_CITY", HAUOLI_CITY, "HAUOLI_OUTSKIRTS", HAUOLI_OUTSKIRTS)
 # trainers 52 / 215 / 216, one person option each, shown by world:alola_starter). Teams, levels and moves: Ultra Moon's
 # trainers (smcontent: 21 Hiromi, 22 Joey, 24 Mia, 436 Joseph, 485-487 Emily, 47 / 19 the grunts, 52 / 215 / 216 Ilima).
 # B0_DONE: the stand-in for the pilot's end (Hau's festival battle, Tapu Koko) - main's real flag goes here.
-B0_DONE = "sm_day1_done"   # (11-30 main: the pilot's last flag - home to Mom after Iki Town)
+B0_DONE = "sm_rotom_dex"   # (11-30 main: the pilot's last flag - the Rotom Dex at Kukui's lab, day 3)
 _SCHOOL_KIDS = ("al_school_hiromi", "al_school_joey", "al_school_mia")
 
 

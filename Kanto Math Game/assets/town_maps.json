@@ -2358882,6 +2358882,69 @@
    {
     "trigger": "enter",
     "condition": [
+     "sm_catch_lesson",
+     "not:sm_festival"
+    ],
+    "flag": "sm_festival",
+    "cast": [
+     {
+      "sheet": "al_hala.png",
+      "from": [
+       23,
+       24
+      ],
+      "to": "player",
+      "lines": [
+       "Hala: Alola! Welcome to the festival. Alola is four islands, each with a guardian deity.",
+       "Hala: Tonight we give thanks to Melemele's guardian, Tapu Koko, with a battle in its honour!"
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "al_hau.png",
+      "from": [
+       44,
+       46
+      ],
+      "to": "player",
+      "heal": true,
+      "lines": [
+       "Hau: There you are! We're the ones battling on the stage tonight!",
+       "Kukui: Battle with everything you've got, cousins - Tapu Koko's watching!",
+       "Hau: Me and my partner have been training all day. Let's go!"
+      ],
+      "then": "event:sm_hau_battle2",
+      "stay": true
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      79,
+      50
+     ]
+    },
+    "condition": [
+     "sm_hau_battled2",
+     "not:sm_z_ring"
+    ],
+    "flag": "sm_z_ring_scene",
+    "cast": [],
+    "call": [
+     "(From somewhere far off, Tapu Koko cries out over the crowd.)",
+     "Hala: Hear that? The guardian approves! And that stone you found... I made it into something for you.",
+     "Hala: A Z-Ring. With a Z-Crystal it draws out a Pokemon's deepest power - its Z-Power.",
+     "Hala: Tapu Koko must have a mission for you. Take on the island challenge!",
+     "Kukui: I'll explain everything soon. For now, let's get you home."
+    ],
+    "then": "event:sm_z_ring"
+   },
+   {
+    "trigger": "enter",
+    "condition": [
      "sm_hau_battled",
      "not:sm_iki_arrived"
     ],
@@ -2359055,6 +2359118,27 @@
    ]
   },
   "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      13,
+      0,
+      19,
+      6
+     ]
+    },
+    "condition": [
+     "sm_catch_lesson",
+     "not:sm_strangers"
+    ],
+    "flag": "sm_strangers",
+    "cast": [],
+    "call": [
+     "(Two strangers in strange suits stand at the top of the stairs.)",
+     "Stranger: ...So this is Alola. The light here is so very bright.",
+     "Stranger: We must find it - the Blinding One. ...Oh! Alola to you. Excuse us."
+    ]
+   },
    {
     "trigger": {
      "zone": [
@@ -2359305,6 +2359389,47 @@
        "Mom: Welcome home! So this is your partner... Meowth, be nice!",
        "Mom: You both look worn out. Off to bed - the festival's tomorrow!"
       ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "sm_day1_done",
+       "not:sm_day2_start"
+      ],
+      "flag": "sm_day2_start",
+      "cast": [],
+      "call": [
+       "(The next day. The doorbell rings - and Professor Kukui lets himself in.)",
+       "Kukui: Alola! Ready for the festival, cousin? Before we head to Iki Town, there's something I want to show you.",
+       "Kukui: I'll wait for you outside!"
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "sm_z_ring",
+       "not:sm_day2_done"
+      ],
+      "flag": "sm_day2_done",
+      "cast": [],
+      "call": [
+       "Mom: A Z-Ring from the kahuna himself? And an island challenge! Oh, sweetie, I'm so proud of you.",
+       "Mom: Get some sleep. Something tells me tomorrow's going to be a big day too."
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "sm_day2_done",
+       "not:sm_lillie_guide"
+      ],
+      "flag": "sm_lillie_guide",
+      "cast": [],
+      "call": [
+       "(The next day. The doorbell rings again - this time it's Lillie.)",
+       "Lillie: Good morning! The professor asked me to show you the way to his Pokemon Research Lab.",
+       "Mom: Oh, so you're Lillie! Thank you for looking after my child. Have fun, you two!"
+      ]
      }
     ]
    },
@@ -2359474,7 +2359599,52 @@
      "_shadows": true
     },
     "people": [],
-    "signs": []
+    "signs": [],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "sm_cosmog_secret",
+       "not:sm_rotom_dex"
+      ],
+      "flag": "sm_lab_visit",
+      "cast": [
+       {
+        "sheet": "al_kukui.png",
+        "from": [
+         10,
+         13
+        ],
+        "to": "player",
+        "lines": [
+         "Kukui: Alola! Welcome to my lab, cousin. Mind lending me your Pokedex? I've got new parts for it.",
+         "(Kukui fits the parts - and the Pokedex buzzes to life. A Rotom has moved in!)",
+         "Rotom Dex: Bzzt! Hello! I'm the Rotom Dex, at your service, zzt!"
+        ],
+        "then": "event:sm_rotom_dex",
+        "stay": true
+       },
+       {
+        "sheet": "al_hau.png",
+        "from": [
+         10,
+         18
+        ],
+        "to": "player",
+        "lines": [
+         "Hau: Alola! Ooh, what's up in the loft?",
+         "Lillie: That's... where I'm staying. Please don't go up there!",
+         "Kukui: Head over to the Trainers' School, cousins - it's the place to learn the basics.",
+         "(Outside, the sky goes dark for a moment. Lillie: An eclipse? Kukui: There wasn't one forecast today...)"
+        ],
+        "leave": [
+         10,
+         18
+        ]
+       }
+      ]
+     }
+    ]
    },
    "lab_b1": {
     "theme": "room",
@@ -2359588,7 +2359758,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_rising_star_f.png",
        "condition": [
-        "sm_day1_done",
+        "sm_rotom_dex",
         "not:al_school_hiromi"
        ],
        "event": {
@@ -2359703,7 +2359873,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_rising_star_m.png",
        "condition": [
-        "sm_day1_done",
+        "sm_rotom_dex",
         "not:al_school_joseph",
         "not:al_school_hiromi",
         "not:al_school_joey",
@@ -2359720,7 +2359890,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_rising_star_m.png",
        "condition": [
-        "sm_day1_done",
+        "sm_rotom_dex",
         "not:al_school_joseph",
         "al_school_hiromi",
         "al_school_joey",
@@ -2359802,7 +2359972,7 @@
       },
       "_look": "sheet:hg_middlewoman1.png",
       "condition": [
-       "sm_day1_done",
+       "sm_rotom_dex",
        "not:al_school_joseph"
       ]
      },
@@ -2359811,7 +2359981,7 @@
       "action": "HEAL",
       "_look": "sheet:al_lillie.png",
       "condition": [
-       "sm_day1_done"
+       "sm_rotom_dex"
       ]
      },
      [
@@ -2359826,7 +2359996,7 @@
        },
        "_look": "sheet:al_kukui.png",
        "condition": [
-        "sm_day1_done",
+        "sm_rotom_dex",
         "not:al_school_done"
        ]
       },
@@ -2359850,7 +2360020,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_youngster.png",
        "condition": [
-        "sm_day1_done",
+        "sm_rotom_dex",
         "not:al_school_joey"
        ],
        "event": {
@@ -2359996,7 +2360166,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_preschooler_f.png",
        "condition": [
-        "sm_day1_done",
+        "sm_rotom_dex",
         "not:al_school_mia"
        ],
        "event": {
@@ -2360169,7 +2360339,7 @@
       "action": "HEAL",
       "_look": "sheet:al_lillie.png",
       "condition": [
-       "sm_day1_done"
+       "sm_rotom_dex"
       ]
      },
      {
@@ -2360514,6 +2360684,61 @@
     "call": [
      "Kukui: Great choice! Your partner's a gift from the kahuna, so let's go and thank him properly.",
      "Kukui: Iki Town's up the hill to the north, along Route 1. I'll meet you there!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "sm_day2_start",
+     "not:sm_catch_lesson"
+    ],
+    "flag": "sm_catch_lesson",
+    "cast": [
+     {
+      "sheet": "al_kukui.png",
+      "from": [
+       107,
+       9
+      ],
+      "to": "player",
+      "lines": [
+       "Kukui: Now that you've got a partner, you can catch wild Pokemon too! Watch me and Rockruff.",
+       "(Rockruff weakens a wild Pokemon, and Kukui's Poke Ball catches it.)",
+       "Kukui: Woo! Weaken it first, then throw. Here - these'll get you started."
+      ],
+      "then": "event:sm_catch_gift",
+      "leave": [
+       113,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "sm_lillie_guide",
+     "not:sm_cosmog_secret"
+    ],
+    "flag": "sm_cosmog_secret",
+    "cast": [
+     {
+      "sheet": "al_lillie.png",
+      "from": [
+       107,
+       9
+      ],
+      "to": "player",
+      "lines": [
+       "Lillie: About Nebby... it's a Pokemon called Cosmog. It's very rare, from somewhere very far away.",
+       "Lillie: Nebby saved me from people who wanted its power. Please - keep it a secret, and what happened on the bridge.",
+       "Lillie: The lab is down on the beach, to the south. I'll go on ahead!"
+      ],
+      "leave": [
+       120,
+       40
+      ]
+     }
     ]
    }
   ],

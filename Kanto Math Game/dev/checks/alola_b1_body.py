@@ -112,7 +112,7 @@ _jo = [c for o in _R["school"]["people"] for c in (o if isinstance(o, list) else
 check(any(c["event"]["gift_item"].get("TM230") for c in _jo), "Joseph gives TM01 Work Up (our TM230)")
 
 print("7) Hau'oli: Team Skull, then Ilima")
-for f in ("sm_day1_done", "al_school_hiromi", "al_school_joey", "al_school_mia", "al_school_joseph", "al_school_tm",
+for f in ("sm_rotom_dex", "al_school_hiromi", "al_school_joey", "al_school_mia", "al_school_joseph", "al_school_tm",
           "al_school_done"):
     story.story_flags[f] = True
 story.story_flags["starter_alola"] = 725
