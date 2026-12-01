@@ -61,6 +61,7 @@ PLACES = {
     "ALOLA_LUSH_JUNGLE": (87, [0, 1]),              # (Metapod, Paras, Pinsir, Hoothoot, Bonsly, Trumbeak, Fomantis, Morelull...)
     "ALOLA_MT_LANAKILA": (163, [0, 1]),             # (batch 13: the Upper Reaches' fields - the area's own pool)
     "HAINA_DESERT": (145, list(range(10))),         # (batch 14a: the sandstorm's sand - Krokorok, Alolan Dugtrio, Trapinch, Gabite)
+    "RESOLUTION_CAVE": (245, [0]),                  # (batch 14b: Golbat, Alolan Dugtrio, Noivern, Druddigon)
     # batch 8a (11-30, main): Malie City's Outer Cape grass (a town: its grass pool), Route 10, the garden, Hokulani
     "MALIE_CITY": (135, [0]),            # (Magnemite, Alolan Grimer, Trubbish, Minccino)
     "ALOLA_ROUTE_10": (136, [0]),        # (Spearow, Ledyba line, Skarmory, Pancham, Gumshoos)
@@ -203,7 +204,7 @@ ROOMS = {"LUSH_JUNGLE_NW": (88, [0]), "LUSH_JUNGLE_N": (89, [0, 1]), "LUSH_JUNGL
          # (batch 14a: Haina Desert's maze rooms - the first is the walked map, the area's pool)
          "HAINA_178": (145, list(range(10))), "HAINA_179": (145, list(range(10))), "HAINA_180": (145, list(range(10))),
          "HAINA_181": (146, list(range(8))), "HAINA_182": (146, list(range(8))), "HAINA_183": (146, list(range(8))),
-         "HAINA_184": (146, list(range(8)))}
+         "HAINA_184": (146, list(range(8))), "RESOLUTION_INNER": (246, [0])}
 
 
 def room_tables():

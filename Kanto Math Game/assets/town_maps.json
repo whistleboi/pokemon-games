@@ -2365130,7 +2365130,7 @@
      "cccccccccc",
      "cccccccccc",
      "cccc...ccc",
-     "ccc....ccc",
+     "ccc..N.ccc",
      "ccc..ccccc",
      "ccc.^ccccc",
      "cccccccccc",
@@ -2365153,7 +2365153,82 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Anabel",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Anabel: Our new base. Catch UB-01 first - Wela Volcano Park, Diglett's Tunnel."
+        ]
+       },
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub1",
+        "not:world:beast_hunt:own_793"
+       ]
+      },
+      {
+       "text": "Anabel",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub1",
+        "world:beast_hunt:own_793",
+        "world:alola_story:version_sun",
+        "not:al_ub2"
+       ],
+       "event": {
+        "lines": [
+         "Anabel: Well done. Nanu says the next sighting is more than one - UB-02, Absorption: Buzzwole.",
+         "Looker: Two of them, in Melemele Meadow! Ten more Beast Balls, from Wicke."
+        ],
+        "flag": "al_ub2",
+        "gift_item": {
+         "BEAST_BALL": 10
+        }
+       }
+      },
+      {
+       "text": "Anabel",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub1",
+        "world:beast_hunt:own_793",
+        "not:world:alola_story:version_sun",
+        "not:al_ub2"
+       ],
+       "event": {
+        "lines": [
+         "Anabel: Well done. Nanu says the next sighting is more than one - UB-02, Beauty: Pheromosa.",
+         "Looker: Four of them, in Verdant Cavern! Ten more Beast Balls, from Wicke."
+        ],
+        "flag": "al_ub2",
+        "gift_item": {
+         "BEAST_BALL": 10
+        }
+       }
+      },
+      {
+       "text": "Anabel",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Anabel: Report to Looker at the Route 8 motel - another sighting came in on Akala."
+        ]
+       },
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "al_ub2"
+       ]
+      }
+     ]
+    ],
     "signs": []
    },
    "house_72": {
@@ -2377568,7 +2377643,7 @@
      "cccccccccccccccccccccccccccccc",
      "ccccccccc..ccccccccccccccccccc",
      "cccccccc...ccccccccccccccccccc",
-     "cccc...N.c.ccccccccccccccccccc",
+     "cccc..NN.c.ccccccccccccccccccc",
      "cccc.....c.ccccccccccccccccccc",
      "ccccN......ccccccccccccccccccc",
      "cccc....c..ccccccccccccccccccc",
@@ -2377605,6 +2377680,30 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Wicke",
+       "action": "EVENT",
+       "_look": "sheet:al_wicke.png",
+       "condition": [
+        "al_ub5",
+        "world:beast_hunt:own_799",
+        "not:al_ub_done"
+       ],
+       "event": {
+        "lines": [
+         "Wicke: Every Ultra Beast safe and sound - on behalf of the Aether Foundation, thank you!",
+         "Anabel: Looker and I are off on our paid leave. HQ asked me to pass this on.",
+         "{player_name} received a Big Nugget and ten Beast Balls!"
+        ],
+        "flag": "al_ub_done",
+        "gift_item": {
+         "BIG_NUGGET": 1,
+         "BEAST_BALL": 10
+        }
+       }
+      }
+     ],
      [
       {
        "text": "Aether Employee",
@@ -2381191,7 +2381290,7 @@
      "ccccccccccccc",
      "ccccccccccccc",
      "cccc....ccccc",
-     "cccc......ccc",
+     "cccc.N....ccc",
      "ccccccccvcccc",
      "ccccccccccccc",
      "ccccccccccccc"
@@ -2381213,7 +2381312,258 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "_look": "sheet:pt_policeman.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub3",
+        "world:beast_hunt:own_796",
+        "world:alola_story:version_sun",
+        "not:al_ub4"
+       ],
+       "event": {
+        "lines": [
+         "Looker: UB-04, Blade - Kartana! In Malie Garden and on Route 17. Beast Balls, as always!"
+        ],
+        "flag": "al_ub4",
+        "gift_item": {
+         "BEAST_BALL": 10
+        }
+       }
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "_look": "sheet:pt_policeman.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub3",
+        "world:beast_hunt:own_796",
+        "not:world:alola_story:version_sun",
+        "not:al_ub4"
+       ],
+       "event": {
+        "lines": [
+         "Looker: UB-04, Blaster - Celesteela! In Malie Garden and Haina Desert. Beast Balls, as always!"
+        ],
+        "flag": "al_ub4",
+        "gift_item": {
+         "BEAST_BALL": 10
+        }
+       }
+      },
+      {
+       "text": "Nanu",
+       "action": "EVENT",
+       "_look": "sheet:hg_policeman.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub4",
+        "world:beast_hunt:own_798",
+        "world:alola_story:version_sun",
+        "not:al_ub5"
+       ],
+       "event": {
+        "lines": [
+         "Nanu: The last one's the toughest. Let's see if you can handle it.",
+         "Looker: UB-05, Glutton - Guzzlord. Nanu is leading it into Resolution Cave, past Poni Meadow!"
+        ],
+        "flag": "al_ub5",
+        "gift_item": {
+         "BEAST_BALL": 10
+        },
+        "battle": {
+         "name": "Island Kahuna Nanu",
+         "class": "KAHUNA",
+         "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+         "team": [
+          302,
+          359,
+          430,
+          553,
+          2011
+         ],
+         "levels": [
+          63,
+          63,
+          63,
+          63,
+          63
+         ],
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "DARKINIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "movesets": {
+          "302": [
+           "POWER-GEM",
+           "DARK-PULSE",
+           "SHADOW-BALL",
+           "TOXIC"
+          ],
+          "359": [
+           "NIGHT-SLASH",
+           "PSYCHO-CUT",
+           "SUCKER-PUNCH",
+           "AERIAL-ACE"
+          ],
+          "430": [
+           "AERIAL-ACE",
+           "SUCKER-PUNCH",
+           "SNARL",
+           "PSYCHIC"
+          ],
+          "553": [
+           "CRUNCH",
+           "DRAGON-CLAW",
+           "AERIAL-ACE",
+           "EARTHQUAKE"
+          ],
+          "2011": [
+           "POWER-GEM",
+           "FAKE-OUT",
+           "DARK-PULSE",
+           "THUNDERBOLT"
+          ]
+         },
+         "dialogue": {
+          "player_won": [
+           "Nanu: ...Yeah. You'll do. The last one's the worst of 'em."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Nanu",
+       "action": "EVENT",
+       "_look": "sheet:hg_policeman.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub4",
+        "world:beast_hunt:own_797",
+        "not:world:alola_story:version_sun",
+        "not:al_ub5"
+       ],
+       "event": {
+        "lines": [
+         "Nanu: The last one's the toughest. Let's see if you can handle it.",
+         "Looker: UB-05, Glutton - Guzzlord. Nanu is leading it into Resolution Cave, past Poni Meadow!"
+        ],
+        "flag": "al_ub5",
+        "gift_item": {
+         "BEAST_BALL": 10
+        },
+        "battle": {
+         "name": "Island Kahuna Nanu",
+         "class": "KAHUNA",
+         "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+         "team": [
+          302,
+          359,
+          430,
+          553,
+          2011
+         ],
+         "levels": [
+          63,
+          63,
+          63,
+          63,
+          63
+         ],
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "DARKINIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "movesets": {
+          "302": [
+           "POWER-GEM",
+           "DARK-PULSE",
+           "SHADOW-BALL",
+           "TOXIC"
+          ],
+          "359": [
+           "NIGHT-SLASH",
+           "PSYCHO-CUT",
+           "SUCKER-PUNCH",
+           "AERIAL-ACE"
+          ],
+          "430": [
+           "AERIAL-ACE",
+           "SUCKER-PUNCH",
+           "SNARL",
+           "PSYCHIC"
+          ],
+          "553": [
+           "CRUNCH",
+           "DRAGON-CLAW",
+           "AERIAL-ACE",
+           "EARTHQUAKE"
+          ],
+          "2011": [
+           "POWER-GEM",
+           "FAKE-OUT",
+           "DARK-PULSE",
+           "THUNDERBOLT"
+          ]
+         },
+         "dialogue": {
+          "player_won": [
+           "Nanu: ...Yeah. You'll do. The last one's the worst of 'em."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Looker: Guzzlord waits in Resolution Cave's inner chamber. The last mission, Champion!"
+        ]
+       },
+       "_look": "sheet:pt_policeman.png",
+       "condition": [
+        "al_ub5",
+        "not:world:beast_hunt:own_799"
+       ]
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Looker: Every Ultra Beast caught! Wicke wants to thank you herself - Aether Paradise, Secret Lab B."
+        ]
+       },
+       "_look": "sheet:pt_policeman.png",
+       "condition": [
+        "al_ub5",
+        "world:beast_hunt:own_799"
+       ]
+      }
+     ]
+    ],
     "signs": []
    },
    "motel_250": {
@@ -2383468,7 +2383818,7 @@
      "cccccccccccc",
      "ccc.cccccccc",
      "ccc..ccccccc",
-     "ccc......ccc",
+     "ccc..N...ccc",
      "ccc......ccc",
      "ccc.....cccc",
      "cc........cc",
@@ -2383493,7 +2383843,310 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Anabel",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_f.png",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_ub1"
+       ],
+       "event": {
+        "lines": [
+         "Looker: Ah! The Champion! I am Looker, of the International Police. This is my boss, Anabel.",
+         "Anabel: Ultra Beasts came through Lusamine's wormhole - more than one. We'd rather catch them than harm them, and we need help. First, a battle.",
+         "Looker: Take these Beast Balls. A Symbiont - UB-01, Nihilego - was seen in Wela Volcano Park and Diglett's Tunnel!"
+        ],
+        "flag": "al_ub1",
+        "gift_item": {
+         "BEAST_BALL": 10
+        },
+        "battle": {
+         "name": "Pokemon Trainer Anabel",
+         "class": "PKMN_TRAINER",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          65,
+          461,
+          429,
+          373,
+          143
+         ],
+         "levels": [
+          61,
+          61,
+          61,
+          61,
+          61
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "movesets": {
+          "65": [
+           "PSYCHIC",
+           "FOCUS-BLAST",
+           "PSYSHOCK",
+           "DISABLE"
+          ],
+          "461": [
+           "NIGHT-SLASH",
+           "QUICK-ATTACK",
+           "X-SCISSOR",
+           "BRICK-BREAK"
+          ],
+          "429": [
+           "SHADOW-BALL",
+           "DAZZLING-GLEAM",
+           "ENERGY-BALL",
+           "THUNDERBOLT"
+          ],
+          "373": [
+           "DRAGON-CLAW",
+           "ZEN-HEADBUTT",
+           "FIRE-FANG",
+           "THUNDER-FANG"
+          ],
+          "143": [
+           "BODY-SLAM",
+           "CRUNCH",
+           "HEAVY-SLAM",
+           "YAWN"
+          ]
+         },
+         "dialogue": {
+          "player_won": [
+           "Anabel: You're as strong as they say. Welcome to the UB Task Force."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Looker: UB-01 is in Wela Volcano Park or Diglett's Tunnel. Walk the wild places till it shows itself!"
+        ]
+       },
+       "_look": "sheet:pt_policeman.png",
+       "condition": [
+        "al_ub1",
+        "not:world:beast_hunt:own_793"
+       ]
+      },
+      {
+       "text": "Captain Mina",
+       "action": "EVENT",
+       "_look": "sheet:al_mina.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub2",
+        "world:beast_hunt:own_794",
+        "world:alola_story:version_sun",
+        "not:al_ub3"
+       ],
+       "event": {
+        "lines": [
+         "Mina: Hi! I'm an informant - and whoever sent me said to have a serious battle with you.",
+         "Looker: UB-03, Lighting - Xurkitree - in Lush Jungle and at Memorial Hill! More Beast Balls for you."
+        ],
+        "flag": "al_ub3",
+        "gift_item": {
+         "BEAST_BALL": 10
+        },
+        "battle": {
+         "name": "Captain Mina",
+         "class": "CAPTAIN",
+         "sprite": "mina.png",
+         "team": [
+          707,
+          210,
+          756,
+          40,
+          743
+         ],
+         "levels": [
+          61,
+          61,
+          61,
+          61,
+          61
+         ],
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "FAIRIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "movesets": {
+          "707": [
+           "DAZZLING-GLEAM",
+           "FLASH-CANNON",
+           "LIGHT-SCREEN",
+           "REFLECT"
+          ],
+          "210": [
+           "CRUNCH",
+           "PLAY-ROUGH",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "756": [
+           "SPORE",
+           "MOONBLAST",
+           "DREAM-EATER",
+           "GIGA-DRAIN"
+          ],
+          "40": [
+           "DAZZLING-GLEAM",
+           "HYPER-VOICE",
+           "FLAMETHROWER",
+           "ICE-BEAM"
+          ],
+          "743": [
+           "POLLEN-PUFF",
+           "DAZZLING-GLEAM",
+           "PSYCHIC",
+           "ENERGY-BALL"
+          ]
+         },
+         "dialogue": {
+          "player_won": [
+           "Mina: Fun! Whoever sent me said you'd be worth a real battle. They were right."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Captain Mina",
+       "action": "EVENT",
+       "_look": "sheet:al_mina.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_ub2",
+        "world:beast_hunt:own_795",
+        "not:world:alola_story:version_sun",
+        "not:al_ub3"
+       ],
+       "event": {
+        "lines": [
+         "Mina: Hi! I'm an informant - and whoever sent me said to have a serious battle with you.",
+         "Looker: UB-03, Lighting - Xurkitree - in Lush Jungle and at Memorial Hill! More Beast Balls for you."
+        ],
+        "flag": "al_ub3",
+        "gift_item": {
+         "BEAST_BALL": 10
+        },
+        "battle": {
+         "name": "Captain Mina",
+         "class": "CAPTAIN",
+         "sprite": "mina.png",
+         "team": [
+          707,
+          210,
+          756,
+          40,
+          743
+         ],
+         "levels": [
+          61,
+          61,
+          61,
+          61,
+          61
+         ],
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "FAIRIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 5
+         },
+         "movesets": {
+          "707": [
+           "DAZZLING-GLEAM",
+           "FLASH-CANNON",
+           "LIGHT-SCREEN",
+           "REFLECT"
+          ],
+          "210": [
+           "CRUNCH",
+           "PLAY-ROUGH",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "756": [
+           "SPORE",
+           "MOONBLAST",
+           "DREAM-EATER",
+           "GIGA-DRAIN"
+          ],
+          "40": [
+           "DAZZLING-GLEAM",
+           "HYPER-VOICE",
+           "FLAMETHROWER",
+           "ICE-BEAM"
+          ],
+          "743": [
+           "POLLEN-PUFF",
+           "DAZZLING-GLEAM",
+           "PSYCHIC",
+           "ENERGY-BALL"
+          ]
+         },
+         "dialogue": {
+          "player_won": [
+           "Mina: Fun! Whoever sent me said you'd be worth a real battle. They were right."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Looker: Xurkitree - Lush Jungle, or Memorial Hill. Bring it back in one of those Beast Balls!"
+        ]
+       },
+       "_look": "sheet:pt_policeman.png",
+       "condition": [
+        "al_ub3",
+        "not:world:beast_hunt:own_796"
+       ]
+      },
+      {
+       "text": "Looker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Looker: The Task Force has moved on to the Route 13 motel, on Ula'ula!"
+        ]
+       },
+       "_look": "sheet:pt_policeman.png",
+       "condition": [
+        "al_ub3",
+        "world:beast_hunt:own_796"
+       ]
+      }
+     ]
+    ],
     "signs": []
    },
    "fossil": {
@@ -2389589,6 +2390242,7 @@
    "27,60": "r204",
    "62,19": "r205"
   },
+  "style": "snow",
   "boss_spot": [
    27,
    25
@@ -2389802,6 +2390456,88 @@
        "action": "EVENT",
        "_look": "sheet:kx_scientist_m.png",
        "condition": [
+        "beat_alola_champion",
+        "not:al_e4r_molayne"
+       ],
+       "event": {
+        "lines": [
+         "Molayne: The Champion returns! Show me you still deserve that title."
+        ],
+        "flag": "al_e4r_molayne",
+        "battle": {
+         "name": "Elite Four Molayne",
+         "class": "ELITE_FOUR",
+         "sprite": "molayne.png",
+         "team": [
+          707,
+          625,
+          462,
+          376,
+          2009
+         ],
+         "levels": [
+          66,
+          66,
+          66,
+          66,
+          66
+         ],
+         "movesets": {
+          "707": [
+           "SPIKES",
+           "THUNDER-WAVE",
+           "FLASH-CANNON",
+           "REFLECT"
+          ],
+          "625": [
+           "NIGHT-SLASH",
+           "IRON-HEAD",
+           "X-SCISSOR",
+           "POISON-JAB"
+          ],
+          "462": [
+           "FLASH-CANNON",
+           "THUNDERBOLT",
+           "TRI-ATTACK",
+           "SIGNAL-BEAM"
+          ],
+          "376": [
+           "HAMMER-ARM",
+           "METEOR-MASH",
+           "BULLET-PUNCH",
+           "ZEN-HEADBUTT"
+          ],
+          "2009": [
+           "EARTHQUAKE",
+           "IRON-HEAD",
+           "SUCKER-PUNCH",
+           "STONE-EDGE"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "STEELIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Molayne: Well done. The platform behind you will take you back."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Elite Four Molayne",
+       "action": "EVENT",
+       "_look": "sheet:kx_scientist_m.png",
+       "condition": [
         "not:al_e4_molayne"
        ],
        "event": {
@@ -2389950,6 +2390686,88 @@
     },
     "people": [
      [
+      {
+       "text": "Elite Four Olivia",
+       "action": "EVENT",
+       "_look": "sheet:al_olivia.png",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_e4r_olivia"
+       ],
+       "event": {
+        "lines": [
+         "Olivia: The Champion returns! Show me you still deserve that title."
+        ],
+        "flag": "al_e4r_olivia",
+        "battle": {
+         "name": "Elite Four Olivia",
+         "class": "ELITE_FOUR",
+         "sprite": "olivia.png",
+         "team": [
+          348,
+          346,
+          526,
+          476,
+          7007
+         ],
+         "levels": [
+          66,
+          66,
+          66,
+          66,
+          66
+         ],
+         "movesets": {
+          "348": [
+           "CRUSH-CLAW",
+           "X-SCISSOR",
+           "STONE-EDGE",
+           "LIQUIDATION"
+          ],
+          "346": [
+           "STONE-EDGE",
+           "SEED-BOMB",
+           "SLUDGE-WAVE",
+           "EARTH-POWER"
+          ],
+          "526": [
+           "STONE-EDGE",
+           "EARTHQUAKE",
+           "IRON-HEAD",
+           "THROAT-CHOP"
+          ],
+          "476": [
+           "EARTH-POWER",
+           "POWER-GEM",
+           "DAZZLING-GLEAM",
+           "FLASH-CANNON"
+          ],
+          "7007": [
+           "CRUNCH",
+           "STONE-EDGE",
+           "FIRE-PUNCH",
+           "ROCK-CLIMB"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "ROCKIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Olivia: Well done. The platform behind you will take you back."
+          ]
+         }
+        }
+       }
+      },
       {
        "text": "Elite Four Olivia",
        "action": "EVENT",
@@ -2390105,6 +2390923,88 @@
        "action": "EVENT",
        "_look": "sheet:al_acerola.png",
        "condition": [
+        "beat_alola_champion",
+        "not:al_e4r_acerola"
+       ],
+       "event": {
+        "lines": [
+         "Acerola: The Champion returns! Show me you still deserve that title."
+        ],
+        "flag": "al_e4r_acerola",
+        "battle": {
+         "name": "Elite Four Acerola",
+         "class": "ELITE_FOUR",
+         "sprite": "acerola.png",
+         "team": [
+          354,
+          426,
+          781,
+          478,
+          770
+         ],
+         "levels": [
+          66,
+          66,
+          66,
+          66,
+          66
+         ],
+         "movesets": {
+          "354": [
+           "SHADOW-CLAW",
+           "SUCKER-PUNCH",
+           "INFESTATION",
+           "SHADOW-SNEAK"
+          ],
+          "426": [
+           "SHADOW-BALL",
+           "THUNDERBOLT",
+           "PSYCHIC",
+           "WILL-O-WISP"
+          ],
+          "781": [
+           "PHANTOM-FORCE",
+           "HEAVY-SLAM",
+           "EARTHQUAKE",
+           "POWER-WHIP"
+          ],
+          "478": [
+           "BLIZZARD",
+           "SHADOW-BALL",
+           "THUNDERBOLT",
+           "ICE-SHARD"
+          ],
+          "770": [
+           "SHADOW-BALL",
+           "EARTH-POWER",
+           "SLUDGE-BOMB",
+           "GIGA-DRAIN"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "GHOSTIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Acerola: Well done. The platform behind you will take you back."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Elite Four Acerola",
+       "action": "EVENT",
+       "_look": "sheet:al_acerola.png",
+       "condition": [
         "not:al_e4_acerola"
        ],
        "event": {
@@ -2390253,6 +2391153,88 @@
     },
     "people": [
      [
+      {
+       "text": "Elite Four Kahili",
+       "action": "EVENT",
+       "_look": "sheet:kx_lady.png",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_e4r_kahili"
+       ],
+       "event": {
+        "lines": [
+         "Kahili: The Champion returns! Show me you still deserve that title."
+        ],
+        "flag": "al_e4r_kahili",
+        "battle": {
+         "name": "Elite Four Kahili",
+         "class": "ELITE_FOUR",
+         "sprite": "kahili.png",
+         "team": [
+          628,
+          701,
+          741,
+          630,
+          733
+         ],
+         "levels": [
+          66,
+          66,
+          66,
+          66,
+          66
+         ],
+         "movesets": {
+          "628": [
+           "CRUSH-CLAW",
+           "BRAVE-BIRD",
+           "SUPERPOWER",
+           "SCARY-FACE"
+          ],
+          "701": [
+           "FLYING-PRESS",
+           "THROAT-CHOP",
+           "DUAL-CHOP",
+           "POISON-JAB"
+          ],
+          "741": [
+           "REVELATION-DANCE",
+           "TEETER-DANCE",
+           "AIR-SLASH",
+           "FEATHER-DANCE"
+          ],
+          "630": [
+           "SNARL",
+           "AIR-SLASH",
+           "ROOST",
+           "TOXIC"
+          ],
+          "733": [
+           "BULLET-SEED",
+           "ROCK-BLAST",
+           "BEAK-BLAST",
+           "BRICK-BREAK"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          null,
+          null,
+          "FLYINIUM_Z"
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Kahili: Well done. The platform behind you will take you back."
+          ]
+         }
+        }
+       }
+      },
       {
        "text": "Elite Four Kahili",
        "action": "EVENT",
@@ -2390423,6 +2391405,25 @@
     "people": [
      [
       {
+       "text": "Challenger",
+       "action": "EVENT",
+       "_look": "sheet:kx_ace_m.png",
+       "condition": [
+        "beat_alola_champion",
+        "al_e4r_molayne",
+        "al_e4r_olivia",
+        "al_e4r_acerola",
+        "al_e4r_kahili",
+        "not:world:alola_title:pending"
+       ],
+       "event": {
+        "lines": [
+         "A challenger has come for your title!"
+        ],
+        "world": "alola_title"
+       }
+      },
+      {
        "text": "Hau",
        "action": "EVENT",
        "_look": "sheet:al_hau.png",
@@ -2390552,19 +2391553,6 @@
          }
         }
        }
-      },
-      {
-       "text": "Hau",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "Hau: The first Champion of Alola... and it's my best friend!"
-        ]
-       },
-       "_look": "sheet:al_hau.png",
-       "condition": [
-        "beat_alola_champion"
-       ]
       }
      ]
     ],
@@ -2390603,6 +2391591,21 @@
         "(Team Skull disbands. Gladion sets out to train abroad - and his mother is there at the marina to see him off.)"
        ]
       }
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:alola_title:pending"
+      ],
+      "cast": [],
+      "call": [],
+      "event": {
+       "world": "alola_title",
+       "after": true,
+       "lines": [
+        "Kukui: Woo! The Champion holds on to the title!"
+       ]
+      }
      }
     ]
    }
@@ -2390634,6 +2391637,31 @@
     "look": "unseen",
     "lines": [
      "(The platform to the Champion's chamber is dark. Beat all four of the Elite Four first.)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      22,
+      16
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_e4r_molayne",
+      "al_e4r_olivia",
+      "al_e4r_acerola",
+      "al_e4r_kahili"
+     ]
+    },
+    "when": {
+     "condition": [
+      "beat_alola_champion"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(The platform is dark. To defend your title, beat all four of the Elite Four again.)"
     ]
    }
   ]
@@ -2392021,6 +2393049,7 @@
   },
   "inside": {},
   "parts": true,
+  "style": "desert",
   "links": {
    "35,17": [
     0,
@@ -2392994,5 +2394023,1751 @@
   "inside": {
    "20,28": "lake2"
   }
+ },
+ "RESOLUTION_CAVE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc...............c.....ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc........................ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..........................c.cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc............................cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..............................cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc....cc.............ccc.....e...ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc....cc.........cccccccc.......cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc.............cccccccccccccc...cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc....c........ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.......c...cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......c.....cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc........cccc....cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......ccccccccc..ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc......ccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc......ccccccccccccccccc...cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc......cccccccccccccccccc...cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc........cccccccccccccccccc.D.cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc............ccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.................cccccccc.c.......cccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.....................................cccccccccccccccccccc",
+   "cccccccccccccccccccccc....c.ccc.............................cccccccccccccccccccc",
+   "cccccccccccccccccccccc....ccccccc.c.........................cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc....................c.cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "PONI_MEADOW"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_RESOLUTION_CAVE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "inner": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccc.....cccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccc",
+     "ccccccc..........ccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccc",
+     "ccccccc...N......ccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc",
+     "ccccccc...........cccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc",
+     "cccccc............cccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccc",
+     "ccccccc...........ccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccc",
+     "cccccccc..........cccccccccccccccccccccccccccccccccccccccc......cccccccccccccccc",
+     "ccccccccc.......cccccccccccccccccccccc....cccccccccccccccc......cccccccccccccccc",
+     "ccccccccc.....ccccccccccccccccccccc.........ccccccccccccccc.....cccccccccccccccc",
+     "cccccccccc....cccccccccccccccccccc...........cccccccccccccc....ccccccccccccccccc",
+     "ccccccccccc....cccccccccccccccccc............cccccccccccccc....ccccccccccccccccc",
+     "ccccccccccc....ccccccccccccccccc..............cccccccccccc.....ccccccccccccccccc",
+     "cccccccccc......cccccccccccccccc................ccccccccc......ccccccccccccccccc",
+     "cccccccccccc......cccccccccccccc.................ccccccc.....ccccccccccccccccccc",
+     "cccccccccccc......cccccccccccccc.................cccccc.....cccccccccccccccccccc",
+     "cccccccccccccc.............c.ccc.................ccccc......cccccccccccccccccccc",
+     "ccccccccccccccc..............ccc.................cccc......ccccccccccccccccccccc",
+     "cccccccccccccccc..............cc.................cc.......cccccccccccccccccccccc",
+     "cccccccccccccccccc.............cc...............cc.......ccccccccccccccccccccccc",
+     "ccccccccccccccccccc.............cc............cc........cccccccccccccccccccccccc",
+     "ccccccccccccccccccccc............cc..........ccc.......ccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc........c...c...c..c........cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc......cc..c...c..c.......ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc......c..c...c........ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc........c...ccc.....cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc......cc....cc......cccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc.....cc...............cccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc.....cccc.....ccc......cccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc......cccc.....ccc........cccccccccccccc.ccccccccccc",
+     "ccccccccccccccccccccccccccc.......cccc.....cccc.......ccccccccccc....ccccccccccc",
+     "ccccccccccccccccccccccc..........ccccc.....ccccc.......cccccc.........cccccccccc",
+     "cccccccccccccccccccccc..........cccccc.....cccccc.......ccccc.........cccccccccc",
+     "cccccccccccccccccccccc.........ccccccc.....ccccccc........c.............cccccccc",
+     "ccccccccccccccccccccc........cccccccc.....ccccccccc................N.....ccccccc",
+     "cccccccccccccccccccc.......cccccccccc.....cccccccccc.....................ccccccc",
+     "cccccccccccccccccccc......ccccccccccc.....cccccccccccc........cc........cccccccc",
+     "ccccccccccccccccccc.......ccccccccccc.....ccccccccccccccc...ccccc......ccccccccc",
+     "ccccccccccccccccccc.....cccccccccccccc....ccccccccccccccccccccccccccc.cccccccccc",
+     "ccccccccccccccccccc.....cccccccccccccc....cccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc......cccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc........ccccccccccccccc....ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc.......cccccccccccccccc....ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.......ccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc........ccccccccccccccccc....ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc....N...cccccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc........cccccccccccccccc....cccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc........ccccccccccccccc......ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.......ccccccccccccccc......ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc......cccccccccccccccc........ccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc..cccccccccccccccc.........ccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc.v.cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:54,48"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_RESOLUTION_INNER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_resolution_in_2825",
+      "event": {
+       "lines": [
+        "You found Adrenaline Orb!"
+       ],
+       "gift_item": {
+        "ADRENALINE_ORB": 1
+       },
+       "flag": "al_item_resolution_in_2825"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_resolution_in_2827",
+      "event": {
+       "lines": [
+        "You found Toxic Orb!"
+       ],
+       "gift_item": {
+        "TOXIC_ORB": 1
+       },
+       "flag": "al_item_resolution_in_2827"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_resolution_in_2826",
+      "event": {
+       "lines": [
+        "You found Light Ball!"
+       ],
+       "gift_item": {
+        "LIGHT_BALL": 1
+       },
+       "flag": "al_item_resolution_in_2826"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Resolution Cave",
+    "parts": true,
+    "boss_spot": [
+     40,
+     23
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        715,
+        0,
+        160,
+        56,
+        59
+       ],
+       [
+        2009,
+        0,
+        80,
+        56,
+        59
+       ],
+       [
+        42,
+        0,
+        80,
+        56,
+        59
+       ],
+       [
+        621,
+        0,
+        80,
+        56,
+        59
+       ]
+      ]
+     }
+    },
+    "hidden": {
+     "59,11": "BIG_NUGGET"
+    }
+   }
+  },
+  "inside": {
+   "54,48": "inner"
+  }
+ },
+ "BATTLE_TREE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccc",
+   "cccccccccccccccccccccc.......ccccccccccc",
+   "cccccccccccccccccccc........cccccccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccc",
+   "ccccccccccccccccccc..ccccccccccccccccccc",
+   "ccccccccccccccccccc..ccccccccccccccccccc",
+   "ccccccccccccccccccc..ccccccccccccccccccc",
+   "cccccccccc....ccc.c..c.ccccccccccccccccc",
+   "cccccccccc....ccc......ccccccccccccccccc",
+   "cccccccccc.....cc......ccccccccccccccccc",
+   "ccccccccc..............ccccccccccccccccc",
+   "ccccccccc.........c..c.ccccccccccccccccc",
+   "cccccccccc......ccc..ccc.ccccccccccccccc",
+   "ccccccccccc......N.....N.ccccccccccccccc",
+   "ccccccccccc..............ccccccccccccccc",
+   "ccccccccccccc...........Nccccccccccccccc",
+   "ccccccccccccccc.........cccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc.N..cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc.v.cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "PONI_GAUNTLET"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_BATTLE_TREE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Red",
+     "action": "EVENT",
+     "_look": "sheet:hg_red.png",
+     "condition": [
+      "beat_alola_champion",
+      "not:al_tree_met"
+     ],
+     "event": {
+      "lines": [
+       "Blue: So you're Alola's new Champion. Red and I came to run this place - the Battle Tree.",
+       "Blue: Pick one of us. Red's the quiet one - you'll see why he's a legend.",
+       "Red: ...!"
+      ],
+      "flag": "al_tree_red",
+      "heal": true,
+      "also_flags": [
+       "al_tree_met"
+      ],
+      "battle": {
+       "name": "Pokemon Trainer Red",
+       "class": "PKMN_TRAINER",
+       "sprite": "red.png",
+       "team": [
+        25,
+        131,
+        143,
+        3,
+        6,
+        9
+       ],
+       "levels": [
+        74,
+        69,
+        69,
+        70,
+        70,
+        70
+       ],
+       "movesets": {
+        "25": [
+         "VOLT-TACKLE",
+         "QUICK-ATTACK",
+         "LIGHT-SCREEN",
+         "NUZZLE"
+        ],
+        "131": [
+         "SURF",
+         "BLIZZARD",
+         "ICE-SHARD",
+         "PSYCHIC"
+        ],
+        "143": [
+         "BODY-SLAM",
+         "HEAVY-SLAM",
+         "CRUNCH",
+         "HIGH-HORSEPOWER"
+        ],
+        "3": [
+         "LEAF-STORM",
+         "LEECH-SEED",
+         "SLUDGE-BOMB",
+         "EARTHQUAKE"
+        ],
+        "6": [
+         "FIRE-BLAST",
+         "AIR-SLASH",
+         "FOCUS-BLAST",
+         "WILL-O-WISP"
+        ],
+        "9": [
+         "HYDRO-PUMP",
+         "FLASH-CANNON",
+         "DARK-PULSE",
+         "ICE-BEAM"
+        ]
+       },
+       "held": [
+        "LIGHT_BALL",
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 10
+       },
+       "dialogue": {
+        "player_won": [
+         "Red: ...Not bad at all. The Battle Tree's all yours - we'll be waiting at the top."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Red",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Red: Climb the Tree - win your streak and I'll be waiting."
+      ]
+     },
+     "_look": "sheet:hg_red.png",
+     "condition": [
+      "al_tree_met"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Single Battles",
+     "action": "FRONTIER",
+     "facility": "tree",
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "al_tree_met"
+     ]
+    },
+    {
+     "text": "Single Battles",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Welcome to the Battle Tree! Red and Blue would like a word with you first."
+      ]
+     },
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "not:al_tree_met"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Double Battles",
+     "action": "FRONTIER",
+     "facility": "tree_double",
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "al_tree_met"
+     ]
+    },
+    {
+     "text": "Double Battles",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Double Battles, four Pokemon each. Talk to Red and Blue first!"
+      ]
+     },
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "not:al_tree_met"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Blue",
+     "action": "EVENT",
+     "_look": "sheet:hg_leader8.png",
+     "condition": [
+      "beat_alola_champion",
+      "not:al_tree_met"
+     ],
+     "event": {
+      "lines": [
+       "Blue: So you're Alola's new Champion. Red and I came to run this place - the Battle Tree.",
+       "Blue: Pick one of us - me, the greatest Trainer you'll ever meet. Smell ya later if you lose!"
+      ],
+      "flag": "al_tree_blue",
+      "heal": true,
+      "also_flags": [
+       "al_tree_met"
+      ],
+      "battle": {
+       "name": "Pokemon Trainer Blue",
+       "class": "PKMN_TRAINER",
+       "sprite": "blue.png",
+       "team": [
+        65,
+        68,
+        142,
+        103,
+        59,
+        130
+       ],
+       "levels": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+       ],
+       "movesets": {
+        "65": [
+         "PSYCHIC",
+         "FUTURE-SIGHT",
+         "SHADOW-BALL",
+         "REFLECT"
+        ],
+        "68": [
+         "CROSS-CHOP",
+         "BULK-UP",
+         "KNOCK-OFF",
+         "POISON-JAB"
+        ],
+        "142": [
+         "ROCK-SLIDE",
+         "CRUNCH",
+         "IRON-HEAD",
+         "SKY-DROP"
+        ],
+        "103": [
+         "LEAF-STORM",
+         "PSYCHIC",
+         "SLUDGE-BOMB",
+         "HYPNOSIS"
+        ],
+        "59": [
+         "EXTREME-SPEED",
+         "FLARE-BLITZ",
+         "THUNDER-FANG",
+         "BULLDOZE"
+        ],
+        "130": [
+         "AQUA-TAIL",
+         "CRUNCH",
+         "ICE-FANG",
+         "DRAGON-DANCE"
+        ]
+       },
+       "held": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 10
+       },
+       "dialogue": {
+        "player_won": [
+         "Blue: ...Not bad at all. The Battle Tree's all yours - we'll be waiting at the top."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Blue",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Blue: Climb the Tree - win your streak and I'll be waiting."
+      ]
+     },
+     "_look": "sheet:hg_leader8.png",
+     "condition": [
+      "al_tree_met"
+     ]
+    }
+   ]
+  ],
+  "rooms": {},
+  "inside": {},
+  "edge_to": {}
+ },
+ "ULTRA_SPACE_CLIFF": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccc.........cccccccccccccccc",
+   "ccccccccccccccc.........cccccccccccccccc",
+   "ccccccccccccccc.........cccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccccc.........ccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc.....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccccccc.......cccccccccccccccccc",
+   "cccccccccccccc........cccccccccccccccccc",
+   "cccccccccc............cccccccccccccccccc",
+   "cccccccccc............cccccccccccccccccc",
+   "cccccccccc.............ccccccccccccccccc",
+   "cccccccccc....e........ccccccccccccccccc",
+   "ccccccccccc............ccccccccccccccccc",
+   "ccccccccccccc........ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_WILDS_1.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_SPACE_WATER": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "cccccccccccccccccssssssscccccccccccccccc",
+   "ccccccccccccccccsssssssscccccccccccccccc",
+   "cccccccccccccccssssssssssccccccccccccccc",
+   "cccccccccccccccssssssssssccccccccccccccc",
+   "cccccccccccccccssssssssssccccccccccccccc",
+   "cccccccccccccccssssssssssccccccccccccccc",
+   "cccccccccccccccssssssssssccccccccccccccc",
+   "ccccccccccccccccsssssssscccccccccccccccc",
+   "ccccccccccccccccsssssssscccccccccccccccc",
+   "cccccccccccccccccssssssccccccccccccccccc",
+   "cccccccccccccccccssssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "ccccccccccccccccccsssscccccccccccccccccc",
+   "cccccccccccccccccssssscccccccccccccccccc",
+   "ccccccccccccccsssssssscccccccccccccccccc",
+   "ccccccccccsssssssssssscccccccccccccccccc",
+   "ccccccccccsssssssssssscccccccccccccccccc",
+   "ccccccccccsssssssssssscccccccccccccccccc",
+   "ccccccccccssssessssssssccccccccccccccccc",
+   "cccccccccccssssssssssssccccccccccccccccc",
+   "cccccccccccccssssssssscccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_WILDS_4.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_SPACE_ROCKY": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccccccccc.....cccccccccccccccccc",
+   "cccccccccccccc........cccccccccccccccccc",
+   "cccccccccc............cccccccccccccccccc",
+   "cccccccccc............cccccccccccccccccc",
+   "cccccccccc.............ccccccccccccccccc",
+   "cccccccccc.....e.......ccccccccccccccccc",
+   "ccccccccccc............ccccccccccccccccc",
+   "ccccccccccccccc......ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_WILDS_2.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_SPACE_CAVE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "cccccccccccccccccc.......ccccccccccccccc",
+   "ccccccccccccccccc........ccccccccccccccc",
+   "cccccccccccccccc.........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccc",
+   "ccccccccccccccccccc..ccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccc........cccccccccccccccccc",
+   "cccccccccc..cc........cccccccccccccccccc",
+   "cccccccccc............cccccccccccccccccc",
+   "ccccccccccc...........cccccccccccccccccc",
+   "ccccccccccc..........ccccccccccccccccccc",
+   "ccccccccccc....e....cccccccccccccccccccc",
+   "ccccccccccccc......ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_WILDS_3.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_DEEP_SEA": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc..ccccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccc......c.....cccccccccccccc",
+   "cccccccccccccc.....cc.....cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "ccccccccccccc.............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "cccccccccccccccccc.e..cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccc.........cccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccc.........ccccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccc",
+   "ccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccc........ccccccccccccccc",
+   "ccccccccccccccccc........ccccccccccccccc",
+   "ccccccccccccccccc.........cccccccccccccc",
+   "cccccccccccccccc..........cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_DEEP_SEA.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_PLANT": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccc",
+   "cccccccccccccccccc.ccc...ccccccccccccccc",
+   "cccccccccccccc.cc.........cccccccccccccc",
+   "ccccccccccccc..c............cccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "ccccccccccc.................cccccccccccc",
+   "cccccccccccc.....ccccc.......ccccccccccc",
+   "cccccccccccc.....ccccc.......ccccccccccc",
+   "cccccccccccc....cccccc.......ccccccccccc",
+   "ccccccccccc......ccccc.......ccccccccccc",
+   "ccccccccc........cccc.......cccccccccccc",
+   "cccccccccc.................ccccccccccccc",
+   "cccccccccc..................cccccccccccc",
+   "cccccccccc....................cccccccccc",
+   "cccccccccc....................cccccccccc",
+   "ccccccccccc...................cccccccccc",
+   "ccccccccccc..................ccccccccccc",
+   "cccccccccccc.................ccccccccccc",
+   "ccccccccccccc...............cccccccccccc",
+   "cccccccccccccccc......cc..cccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccccccc",
+   "ccccccccccccccccc..ccccccccccccccccccccc",
+   "cccccccccccccccc...ccccccccccccccccccccc",
+   "cccccccccccccccc..cccccccccccccccccccccc",
+   "ccccccccccccccc...cccccccccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccccccccccc",
+   "cccccccccccccc...ccccccccccccccccccccccc",
+   "cccccccccccccc...ccccccccccccccccccccccc",
+   "cccccccccccccc...ccccccccccccccccccccccc",
+   "cccccccccccccc...c...ccccccccccccccccccc",
+   "ccccccccccc.cc........cccccccccccccccccc",
+   "cccccccccc............cccccccccccccccccc",
+   "cccccccccc............cccccccccccccccccc",
+   "cccccccccccc..........cccccccccccccccccc",
+   "cccccccccccc..........cccccccccccccccccc",
+   "cccccccccc...........ccccccccccccccccccc",
+   "ccccccccccc........ccccccccccccccccccccc",
+   "ccccccccccc........ccccccccccccccccccccc",
+   "ccccccccccc.........cccccccccccccccccccc",
+   "cccccccccc..........cccccccccccccccccccc",
+   "cccccccccc..........cccccccccccccccccccc",
+   "cccccccccccc......cccccccccccccccccccccc",
+   "ccccccccccccc....ccccccccccccccccccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccccc...ccccccccccccccccccccccc",
+   "cccccccccccccc...ccccccccccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccccccccccc",
+   "ccccccccccccccc...cccccccccccccccccccccc",
+   "cccccccccccccccc..cccccccccccccccccccccc",
+   "cccccccccccccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccc..ccccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "ccccccccccccccc.cc....cc...ccccccccccccc",
+   "cccccccccccccc..cc........cccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc..............cccccccccccccc",
+   "ccccccccccccc..............ccccccccccccc",
+   "ccccccccccccc..............ccccccccccccc",
+   "ccccccccccccc................ccccccccccc",
+   "ccccccccccccc...............cccccccccccc",
+   "cccccccccccc.....e..........cccccccccccc",
+   "ccccccccccc................ccccccccccccc",
+   "ccccccccccc...............cccccccccccccc",
+   "cccccccccccc.............ccccccccccccccc",
+   "cccccccccccc...c.........ccccccccccccccc",
+   "ccccccccccccc.cc.......ccccccccccccccccc",
+   "cccccccccccccccc...ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_PLANT.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_CRATER": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.......c.....ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc.....ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccc...cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccccccccc.ccccccccccccccccccccccc..ccccccccccccccc...ccccccccccccccc",
+   "ccccccccccccccccccccc...cccccccccccccccccccc...cccccccccccccccc.cccccccccccccccc",
+   "ccccccccccccccccccccc...cccccccccccccccccccc..cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..ccccccccccccccccccc...cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...cccccccccccccccccc..ccccccccccccccccccc..cccccccccccccc",
+   "cccccccccccccccccccccc...cccccccccccccccccc..ccccccccccccccccccc..cccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccccccccccc...cccccccccc............ccccccccccccc",
+   "cccccccccccccccccccccccc.........c........................ccccccc..ccccccccccccc",
+   "ccccccccccccccccccccccccc......................ccccccccccccccccc...ccccccccccccc",
+   "ccccccccccccccccccccccccccc...................cccccccccccccccccc..cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccc..cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccc...ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccc...cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccc...ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc...ccc.ccc....cccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..c..ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.cc..ccc.ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc..cc......ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc...c......ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc...c...e...cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_CRATER.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_DESERT": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc..........c...c.......ccccccccc",
+   "cccccccccccccccccccc...ccccccccccccccccc",
+   "cccccccccccccccccccc...ccccccccccccccccc",
+   "cccccccccccccccccccc...ccccccccccccccccc",
+   "c...............cccc...ccccccccccccccccc",
+   "c...............cccc........cccccccccccc",
+   "c...............cccc........cccccccccccc",
+   "c...............cccc........cccccccccccc",
+   "c...............cccc........cccccccccccc",
+   "c...............cccc........cccccccccccc",
+   "c...............cccc...ccccccccccccccccc",
+   "c...............cccc.........ccccccccccc",
+   "c.............cccccc.........ccccccccccc",
+   "c...........cccccccc.........ccccccccccc",
+   "c..............ccccc.........ccccccccccc",
+   "c..............ccccc.........ccccccccccc",
+   "c..............ccccc.........ccccccccccc",
+   "c........cc..................ccccccccccc",
+   "c.......ccc..................ccccccccccc",
+   "c.......ccc..................ccccccccccc",
+   "c.....ccccc......ccc.........ccccccccccc",
+   "c....ccccccccc...ccc.........ccccccccccc",
+   "c....ccccccccc...ccc.........ccccccccccc",
+   "c....ccc.....................ccccccccccc",
+   "c....ccc.....................ccccccccccc",
+   "c.....ccc....................ccccccccccc",
+   "c.............c..............ccccccccccc",
+   "c............cc..............ccccccccccc",
+   "c............cc..............ccccccccccc",
+   "c............cc..............ccccccccccc",
+   "c............cc..............ccccccccccc",
+   "c............cc..............ccccccccccc",
+   "c............cc..............ccccccccccc",
+   "c............cc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..............ccccccccccc",
+   "ccccccccccccccc..o...........ccccccccccc",
+   "ccccccccccccccc.oooo..........cccccccccc",
+   "ccccccccccccccc.oooooooo........cccccccc",
+   "ccccccccccccccc..ooooooo.........ccccccc",
+   "ccccccccccccccc..oooooo...........cccccc",
+   "ccccccccccccccc..oooooo............ccccc",
+   "ccccccccccccccc..oooooo............ccccc",
+   "ccccccccccccccc...ooooo............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc...oooo.............ccccc",
+   "ccccccccccccccc..ooooooo...........ccccc",
+   "ccccccccccccccc..ooooooooo.........ccccc",
+   "ccccccccccccccc..oooooooooo........ccccc",
+   "ccccccccccccccc..oooooooooooooo....ccccc",
+   "ccccccccccccccc..oooooooooooooo....ccccc",
+   "ccccccccccccccc...ooooooooooooo....ccccc",
+   "ccccccccccccccc...ooooooooooooo....ccccc",
+   "ccccccccccccccc....ooooooooooo.....ccccc",
+   "ccccccccccccccc.......oooooe.......ccccc",
+   "ccccccccccccccc....................ccccc",
+   "ccccccccccccccc....................ccccc",
+   "ccccccccccccccc....................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_DESERT.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_FOREST": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc.........ccccccccccccc",
+   "ccccccccccccccccc...ooooo...cccccccccccc",
+   "ccccccccccccccccc..oooooooo.cccccccccccc",
+   "cccccccccccccccc.ooooooooooo.ccccccccccc",
+   "cccccccccccccccc.oooooooooooo.cccccccccc",
+   "ccccccccccccccc.ooooooooooooo..ccccccccc",
+   "ccccccccccccccc.ooooooooooooo..ccccccccc",
+   "ccccccccccccccc.ooooooooooooo..ccccccccc",
+   "ccccccccccccccc.oooooooooooooo.ccccccccc",
+   "ccccccccccccccc.oooooooooooooo.ccccccccc",
+   "ccccccccccccccc.oooooooooooooo.ccccccccc",
+   "ccccccccccccccc.ooooooooooooo..ccccccccc",
+   "ccccccccccccccc..oooooooooooo..ccccccccc",
+   "ccccccccccccccc..ooooooooooo...ccccccccc",
+   "ccccccccccccccc....oooooooo...cccccccccc",
+   "ccccccccccccccc....oooooooo...cccccccccc",
+   "cccccccccccccccc....ooooo.....cccccccccc",
+   "cccccccccccccccc....oooo......cccccccccc",
+   "cccccccccccccccc....oooo......cccccccccc",
+   "cccccccccccccccc....oooo......cccccccccc",
+   "cccccccccccccccc....oooo......cccccccccc",
+   "cccccccccccccccc....oooo......cccccccccc",
+   "ccccccccccccccc.....oooo......cccccccccc",
+   "cccccccccccccc.....ooooo......cccccccccc",
+   "ccccccccccccc.....oooooo......cccccccccc",
+   "cccccccccccc.....ooooooo......cccccccccc",
+   "ccccccccccc......oooooo.......cccccccccc",
+   "ccccccccccc.....ooooooo.......cccccccccc",
+   "ccccccccccc.....oooooo........cccccccccc",
+   "ccccccccccc....ooooooo........cccccccccc",
+   "ccccccccccc....oooooo........ccccccccccc",
+   "ccccccccccc....oooooo......ccccccccccccc",
+   "ccccccccccc....ooooo......cccccccccccccc",
+   "ccccccccccc....ooooo......cccccccccccccc",
+   "ccccccccccc....ooooo......cccccccccccccc",
+   "cccccccccc.....ooooo......cccccccccccccc",
+   "cccccccccc.....ooooo......cccccccccccccc",
+   "cccccccccc.....oooooo......ccccccccccccc",
+   "cccccccccc......oooooo......cccccccccccc",
+   "cccccccccc......oooooo........cccccccccc",
+   "cccccccccc.......oooooo.......cccccccccc",
+   "cccccccccc........ooooo.......cccccccccc",
+   "cccccccccccc.......ooooo......cccccccccc",
+   "ccccccccccccc.......oooo......cccccccccc",
+   "ccccccccccccccc.....ooooo.....cccccccccc",
+   "cccccccccccccccc.....oooo.....cccccccccc",
+   "cccccccccccccccc.....oooo......ccccccccc",
+   "cccccccccccccccc.....oooo......ccccccccc",
+   "cccccccccccccccc.....oooo......ccccccccc",
+   "ccccccccccccccc......oooo......ccccccccc",
+   "cccccccccccccc.....ooooooo.....ccccccccc",
+   "ccccccccccccc....ooooooooo......cccccccc",
+   "cccccccccccc.....ooooooooo......cccccccc",
+   "ccccccccccc......oooooooooo.....cccccccc",
+   "ccccccccccc......oooooooooo.....cccccccc",
+   "ccccccccccc......oooooooooo.....cccccccc",
+   "ccccccccccc....oooooooooooo.....cccccccc",
+   "ccccccccccc....ooooooooooooe....cccccccc",
+   "ccccccccccc....ooo.ooooooo.....ccccccccc",
+   "ccccccccccc.....oooooooooo.....ccccccccc",
+   "cccccccccccc....ooooooooo.....cccccccccc",
+   "cccccccccccc......ooooo......ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_FOREST.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_JUNGLE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.......e.....ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...c........cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc.ccc......ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_JUNGLE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
+ },
+ "ULTRA_RUIN": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc......ccccccccccccccccccc",
+   "ccccccccccccccc......ccccccccccccccccccc",
+   "ccccccccccccccc......ccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "ccccccccccccccc.......cccccccccccccccccc",
+   "ccccccccccccccc........ccccccccccccccccc",
+   "ccccccccccccccc.........cccccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "ccccccccccccc........ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccccc......cccccccccccccc",
+   "ccccccccccccccccccccc.....cccccccccccccc",
+   "cccccccccccccccccccccccc.....ccccccccccc",
+   "ccccccccccc....ccccccccc.....ccccccccccc",
+   "ccccccccccc....ccccc....ccc..ccccccccccc",
+   "ccccccccccc..c.ccc......ccc..ccccccccccc",
+   "ccccccccccc..c.ccc.....cccc..ccccccccccc",
+   "ccccccccccc..c.......cccccc..ccccccccccc",
+   "ccccccccccc..c.......cccccc..ccccccccccc",
+   "ccccccccccc..c.......cccccc..ccccccccccc",
+   "ccccccc..cc..ccccc.....cccc..ccccccccccc",
+   "ccccccc......ccccc......ccc..ccccccccccc",
+   "ccccccc...c..c............c..ccccccccccc",
+   "ccccccc...cccc.......ccc..c..ccccccccccc",
+   "ccccccc...cccc.......ccc.....ccccccccccc",
+   "ccccccccc.cccc.......ccc....cccccccccccc",
+   "ccccccccc.cc.ccccc........cccccccccccccc",
+   "ccccccccc.c..ccccc........cccccccccccccc",
+   "ccccccccc....c............cccccccccccccc",
+   "ccccccccccc..ccccccccccccccccccccccccccc",
+   "cccccccccccc.ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..cccccccccccc",
+   "ccccccccccccccccccccccccccc..ccccccccccc",
+   "ccccccccccccccccccccccccccc..ccccccccccc",
+   "cccccccccccccc.......cccccc..ccccccccccc",
+   "cccccccccccccc.......cccccc..ccccccccccc",
+   "cccccccccccccc.......cccccc..ccccccccccc",
+   "cccccccccccccccccc........c..ccccccccccc",
+   "cccccccccccccccccc........c..ccccccccccc",
+   "cccccccccccc.ccccc........c..ccccccccccc",
+   "cccccccccccc.........ccc..c..ccccccccccc",
+   "cccccccccccccc.......ccc..c.cccccccccccc",
+   "cccccccccccccc.......ccc..c.cccccccccccc",
+   "cccccccccccccccccc.......cc.cccccccccccc",
+   "cccccccccccccccccc.......cc.cccccccccccc",
+   "cccccccccccccccccc.......cc..ccccccccccc",
+   "cccccccccccccc.......cccccc..ccccccccccc",
+   "ccccccccccccccc......cccccc..ccccccccccc",
+   "ccccccccccccccc......cccc....ccccccccccc",
+   "cccccccccccccccccc......c.c..ccccccccccc",
+   "cccccccccccccccccc......c.c..ccccccccccc",
+   "ccccccccccccccc.........c.c.cccccccccccc",
+   "cccccccccccccc...c...ccc..cccccccccccccc",
+   "cccccccccccccc.......ccc..cccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "cccccccccccccc.......ccc..cccccccccccccc",
+   "cccccccccccccc.......ccc..cccccccccccccc",
+   "cccccccccccccc.......ccc..cccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccc......e..ccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALTAR_SUNNE_MOONE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULTRA_RUIN.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "split": true
  }
 }

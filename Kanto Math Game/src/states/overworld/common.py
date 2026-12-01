@@ -1036,6 +1036,20 @@ def _run_story_event(state, key, check, show):
             game.change_state(state)
         _say_then(state, list(lines), lambda: game.change_state(MantineSurf(game, surfed, course=ev.get("course", 1))))
         return
+    if ev.get("minigame") == "ultra_warp_ride":   # (USUM's Ultra Warp Ride, from the Ultra Wormhole: src/minigames/ultra_warp_ride.py;
+        from src.minigames.ultra_warp_ride import UltraWarpRide, FLAG as _WR   #  Alola batch 14c)
+
+        def rode(won):
+            land = game.story_manager.story_flags.get(_WR)
+            if won and isinstance(land, dict) and land.get("area"):   # (the ride is the trip: in the world you dived into)
+                from src.states.overworld import AreaTransitionState
+                game.change_state(AreaTransitionState(game, land["area"], initial_message=["You came out of the warp hole..."]))
+                return
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        _say_then(state, list(lines), lambda: game.change_state(UltraWarpRide(game, rode)))
+        return
     if ev.get("choose"):   # (pick one, kept as a story flag: {"flag", "ask", "choices": [{"text", "value"}], "done": [...]} - the Johto
         from src.states.systems.pick_list import PickListState   #  Safari Zone's Area Setup, which of its twelve layouts you walk into; 11-16)
         ch = ev["choose"]
