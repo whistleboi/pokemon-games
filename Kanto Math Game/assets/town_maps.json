@@ -2359106,7 +2359106,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccc.................cccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc................ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccccc....ccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccc\".............ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccc\".....N.......ccccccc",
    "cccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccc\"\"\"\"............ccccccc",
    "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc...............ccccccc\"\"\"\"\"\"\".....\"\"\"....cccccc",
    "ccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.............ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cccccc",
@@ -2359185,7 +2359185,23 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_outskirts_2525",
+    "event": {
+     "lines": [
+      "You found Awakening!"
+     ],
+     "gift_item": {
+      "AWAKENING": 1
+     },
+     "flag": "al_item_outskirts_2525"
+    }
+   }
+  ],
   "rooms": {
    "home": {
     "theme": "room",
@@ -2359517,15 +2359533,15 @@
      "cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
      "cc\"\"\"\"\"\"....ccccccccccccccccccccccccccccc....cc",
      "cc\"\"\"\"\".....cccccccccccccccccccccccccccccN...cc",
-     "cc.\"\"\"\"....^ccccccccccccccccccccccccccccc....cc",
+     "ccN\"\"\"\"....^ccccccccccccccccccccccccccccc....cc",
      "cccc...c....ccccccccccccccccccccccccccccc....cc",
      "cc..\"...........................c^cc.........cc",
-     "cc.\"\"\"\"\".........c.................c...c.....cc",
+     "cc.\"\"\"\"\".........c.....N...........c...cN....cc",
      "cc\"\"\"\"\"\"...........................c.........cc",
      "cc.\"\"\"\"\".....................................cc",
      "cc\"\"\"\"\"\".....................................cc",
      "cc\"\"\".........................c..............cc",
-     "cc\"\"\"\".......................................cc",
+     "ccN\"\"\".......................................cc",
      "cc\"\"\"\"\"\".....................................cc",
      "cc\"\"\".\"\".....................................cc",
      "cc\"\"\"\"\"\"............N...............cc.......cc",
@@ -2359621,6 +2359637,66 @@
        ]
       }
      ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_school_2596",
+      "event": {
+       "lines": [
+        "You found Antidote!"
+       ],
+       "gift_item": {
+        "ANTIDOTE": 1
+       },
+       "flag": "al_item_school_2596"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_school_2595",
+      "event": {
+       "lines": [
+        "You found Potion!"
+       ],
+       "gift_item": {
+        "POTION": 1
+       },
+       "flag": "al_item_school_2595"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_school_2597",
+      "event": {
+       "lines": [
+        "You found Potion!"
+       ],
+       "gift_item": {
+        "POTION": 1
+       },
+       "flag": "al_item_school_2597"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_school_2666",
+      "event": {
+       "lines": [
+        "You found Paralyze Heal!"
+       ],
+       "gift_item": {
+        "PARALYZE_HEAL": 1
+       },
+       "flag": "al_item_school_2666"
+      }
+     },
      [
       {
        "text": "Rising Star Joseph",
@@ -2359824,7 +2359900,17 @@
       }
      ]
     ],
-    "signs": []
+    "signs": [],
+    "hidden": {
+     "13,21": "GREAT_BALL",
+     "43,25": "POKE_BALLS",
+     "42,2": "FLAME_PLATE"
+    },
+    "hidden_when": {
+     "42,2": [
+      "al_nanu_grand_trial"
+     ]
+    }
    },
    "school_hall": {
     "theme": "room",
@@ -2360431,7 +2360517,20 @@
     ]
    }
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "118,55": "PEARL",
+   "133,30": "EARTH_PLATE",
+   "100,8": "MIND_PLATE"
+  },
+  "hidden_when": {
+   "133,30": [
+    "al_nanu_grand_trial"
+   ],
+   "100,8": [
+    "al_nanu_grand_trial"
+   ]
+  }
  },
  "MAHALO_TRAIL": {
   "art": [
@@ -2360814,7 +2360913,7 @@
    "cccc...............c.c....................................................................................ccccc....",
    "cccc.............cc..c.......................................................................................c.....",
    "cccc.............ccccc.............................................................................................",
-   "cccc.................ccc...........................................................................................",
+   "cccc...............N.ccc...........................................................................................",
    "cccc.................c.............................................................................................",
    "cccc.................c.............................................................................................",
    "cccc.................c............................................ccccccccccccccccccccccccc........................",
@@ -2360879,7 +2360978,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........N.cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
@@ -2360919,6 +2361018,21 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_hauoli_2555",
+    "event": {
+     "lines": [
+      "You found Ether!"
+     ],
+     "gift_item": {
+      "ETHER": 1
+     },
+     "flag": "al_item_hauoli_2555"
+    }
+   },
    {
     "text": "Hau",
     "action": "EVENT",
@@ -2361132,7 +2361246,22 @@
       "al_ilima_battled"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_hauoli_2556",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "al_item_hauoli_2556"
+    }
+   }
   ],
   "rooms": {
    "tourist_bureau": {
@@ -2361642,6 +2361771,27 @@
    "114,42": [
     0,
     22
+   ]
+  },
+  "hidden": {
+   "45,50": "STARDUST",
+   "69,23": "INSECT_PLATE",
+   "23,58": "MEADOW_PLATE",
+   "31,16": "TOXIC_PLATE",
+   "87,39": "DRACO_PLATE"
+  },
+  "hidden_when": {
+   "69,23": [
+    "al_nanu_grand_trial"
+   ],
+   "23,58": [
+    "al_nanu_grand_trial"
+   ],
+   "31,16": [
+    "al_nanu_grand_trial"
+   ],
+   "87,39": [
+    "al_nanu_grand_trial"
    ]
   }
  }
