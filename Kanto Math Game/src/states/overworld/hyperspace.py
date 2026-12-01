@@ -33,7 +33,11 @@ def _run(game):
     return run
 
 
+PIECES = 7   # (a theme's pieces in each district)
+
+
 class HyperspaceState(DungeonState):
+    _PIECES = {}   # (name: (prop, size) - loaded once)
 
     def __init__(self, game, restore_data=None, classic=False):
         if getattr(self, "_hs_ready", False):  # back from a battle's exit: the zone goes on as it was
@@ -52,6 +56,7 @@ class HyperspaceState(DungeonState):
         self.hs = dict(theme.get("hyperspace") or {})
         self.clock = int(self.hs_run.get("left", self.hs.get("seconds", 600))) * FPS
         self._tear_gaps()
+        self._place_pieces()
         self.banner = 150
 
     # ---------------------------------------------------------------- the city's holes and the core
@@ -66,11 +71,78 @@ class HyperspaceState(DungeonState):
                 and abs(x - self.run.player[0]) + abs(y - self.run.player[1]) > 4 and (core is None or abs(x - core[0]) + abs(y - core[1]) > 3)]
         self.gaps = set(rng.sample(wide, min(len(wide), int(self.hs.get("gaps", 0)))))
         from src.dungeon import core as _core
-        for x, y in self.gaps:
+        for x, y in list(self.gaps):
             if f.mover_at(x, y) is None and (x, y) not in f.items:
                 f.tiles[y][x] = _core.WALL
             else:
                 self.gaps.discard((x, y))
+
+    def _place_pieces(self):
+        """The theme's pieces (its "props": models cut from X's own zone scenes - kanto_handoff/kalos_map_tools/
+        xsceneprop.py) stood about this district's open squares, seeded like the holes: most on the street, sized to two to
+        four tiles across and in the way like any statue; every third one out of place - floating, tipped and slowly turning."""
+        names = [n for n in self.hs.get("props", []) if self._piece(n)]
+        self.pieces = []
+        if not names:
+            return
+        f = self.run.floor
+        core = self._core_here()
+        rng = random.Random("%s:%s:pieces" % (self.hs_run.get("seed", 0), self.area_key))
+        wide = [(x, y) for y in range(2, f.h - 2) for x in range(2, f.w - 2)
+                if all(f.walkable(x + a, y + b) and (x + a, y + b) not in f.exits for a in (-1, 0, 1) for b in (-1, 0, 1))
+                and abs(x - self.run.player[0]) + abs(y - self.run.player[1]) > 3 and (core is None or abs(x - core[0]) + abs(y - core[1]) > 3)
+                and (x, y) not in getattr(self, "gaps", ())]
+        rng.shuffle(wide)
+        from src.dungeon import core as _core
+        used = set()
+        for x, y in wide:
+            if len(self.pieces) >= PIECES or any(abs(x - a) + abs(y - b) < 8 for a, b in used):
+                continue
+            name = rng.choice(names)
+            odd = len(self.pieces) % 3 == 2
+            size = max(self._piece(name)[1])
+            k = (4.0 / size if size > 4.0 else max(1.0, 2.0 / size)) * (rng.uniform(0.8, 1.2) if odd else 1.0)
+            r = max(0, int(size * k / 2 - 0.3))   # (the tiles it stands on: its middle, and a ring more for a big one)
+            if not odd and not all(f.walkable(x + a, y + b) and (x + a, y + b) not in f.exits and (x + a, y + b) not in self.gaps
+                                   and abs(x + a - self.run.player[0]) + abs(y + b - self.run.player[1]) > 2
+                                   for a in range(-r - 1, r + 2) for b in range(-r - 1, r + 2)):
+                continue
+            used.add((x, y))
+            self.pieces.append({"name": name, "at": (x, y), "odd": odd, "scale": k, "yaw": rng.uniform(0, 360),
+                                "tilt": rng.uniform(25, 70) if odd else 0.0, "lift": rng.uniform(1.2, 2.6) if odd else 0.0,
+                                "spin": rng.choice((-1, 1)) * rng.uniform(8, 20) if odd else 0.0})
+            for a in range(-r, r + 1):
+                for b in range(-r, r + 1):
+                    if not odd and f.mover_at(x + a, y + b) is None and (x + a, y + b) not in f.items:
+                        f.tiles[y + b][x + a] = _core.WALL   # (a piece on the street stands in your way)
+
+    def _piece(self, name):
+        """(the live3d prop, its (width, depth) in tiles) or None."""
+        cache = HyperspaceState._PIECES
+        if name not in cache:
+            from src.dungeon import live3d
+            pr = live3d.prop(self.game, name)
+            size = None
+            if pr is not None:
+                import os
+                import numpy as np
+                d = np.load(os.path.join(self.game.assets.assets_dir or "assets", "b2_3d", "prop_%s.npz" % name))
+                v = np.concatenate([d[k][:, :3] for k in d.files if k.startswith("v")])
+                size = (float(np.ptp(v[:, 0])) or 1.0, float(np.ptp(v[:, 2])) or 1.0)
+            cache[name] = (pr, size) if pr is not None else None
+        return cache[name]
+
+    def _dl_props(self, sc, h):
+        t = pygame.time.get_ticks() / 1000.0
+        out = []
+        for p in getattr(self, "pieces", ()):
+            got = self._piece(p["name"])
+            if not got:
+                continue
+            x, y = p["at"]
+            up = p["lift"] + (0.25 * __import__("math").sin(t * 1.1 + x) if p["odd"] else 0.0)
+            out.append((got[0], (x + 0.5, h(x, y) + up, sc.wz(x, y) + 0.5), False, (p["yaw"] + p["spin"] * t, p["tilt"], p["scale"])))
+        return out
 
     def _core_here(self):
         c = self.hs_run.get("core")

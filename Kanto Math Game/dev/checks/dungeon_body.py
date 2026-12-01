@@ -266,6 +266,11 @@ check(type(_h).__name__ == "HyperspaceState" and _h.run.fog is False and _h.run.
       "into Hyperspace Lumiose: a whole district, the Verdant Rift's own trainers and Pokemon")
 check(not _h._stairs_blocked() and _h.hs_run.get("left") == 600 and _h.clock > 0 and getattr(_h, "gaps", None) is not None,
       f"no floor to clear: the core's the goal; tears in the street ({len(_h.gaps)})")
+_pc = getattr(_h, "pieces", [])
+check(len(_pc) >= 3 and all(_h._piece(p["name"]) for p in _pc) and any(p["odd"] for p in _pc)
+      and all(not _h.run.floor.walkable(*p["at"]) for p in _pc if not p["odd"])
+      and {p["name"] for p in _pc} <= set(_dn.themes(g)["HYPERSPACE_VERDANT"]["hyperspace"]["props"]),
+      f"the theme's pieces cut from X's scenes stand about ({len(_pc)}: in the way, some floating out of place)")
 _w = next(m for m in _h.run.floor.movers if m.kind == "wild")
 _h._meet_wild(_w)
 check(_h.mode == "CHOICE", "a wild one: the usual catch-or-battle choice (battles are turn-based, Jordan 11-07)")

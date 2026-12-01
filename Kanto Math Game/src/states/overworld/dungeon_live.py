@@ -58,6 +58,10 @@ class RouteLive:
         self._dl_yaw = None
         return self._dl_got
 
+    def _dl_props(self, sc, h):
+        """Models a state stands in the live scene each frame: [(prop, (x, y, z), flip[, (yaw, tilt, scale)])]."""
+        return []
+
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
         sc, cam = self._dl_live()
@@ -278,6 +282,7 @@ class RouteLive:
         put(me, mfx, mfy, hop)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []
+        sc.props += self._dl_props(sc, h)   # (a state's own models: Hyperspace's rift pieces)
         screen.blit(sc.render(size, cam, sprites, shadows=shadows if getattr(self, "shadows", False) else (), you=me), view.topleft)
 
         def at(x, y):
