@@ -191,10 +191,12 @@ HOME_MOM = [
     _say("Mom", "What a day! You both look worn out. Get some rest - tomorrow's the festival in Iki Town!",
          _look="sheet:" + MOM, condition=["sm_hala_met"]),
 ]
-HOME_SCENES = [
+BEDROOM_SCENES = [   # (zone 35, your own room off the main room: USUM wakes you here)
     {"trigger": "enter", "condition": ["not:sm_home_morning"], "flag": "sm_home_morning", "cast": [],
      "call": ["Mrrowr! (Meowth pads in and nudges you awake.)",
               "Mom: Alola, sleepyhead! Our first day in Alola - come and see!"]},
+]
+HOME_SCENES = [
     {"trigger": "enter", "condition": ["sm_hala_met", "not:sm_day1_done"], "flag": "sm_day1_done", "cast": [],
      "call": ["Mom: Welcome home! So this is your partner... Meowth, be nice!",
               "Mom: You both look worn out. Off to bed - the festival's tomorrow!"]},
@@ -290,8 +292,10 @@ IKI_TOWN = town("IKI_TOWN", {}, {306: ("house", "hala"), 303: ("house", "house_4
 ALOLA_ROUTE_1 = route("ALOLA_ROUTE_1", {}, scenes=ROUTE_1_SCENES)
 OUTSKIRTS_ROOMS = {
     "home": room("ALOLA_R1_ROOM_36", {}, (302, _out("HAUOLI_OUTSKIRTS", 301)),
-                 links={305: ("1", "ROOM:home_37"), 304: ("3", "ROOM:home_38")}, extra_people=[(11, 8, HOME_MOM)],
+                 links={305: ("1", "ROOM:home_37"), 304: ("3", "ROOM:home_38"), 303: ("4", "ROOM:bedroom")},
+                 extra_people=[(11, 8, HOME_MOM)],
                  scenes=HOME_SCENES),
+    "bedroom": room("ALOLA_R1_ROOM_35", {}, (0, ""), links={301: ("v", "ROOM:home")}, scenes=BEDROOM_SCENES),
     "home_37": room("ALOLA_R1_ROOM_37", {}, (0, ""), links={307: ("v", "ROOM:home")}),
     "home_38": room("ALOLA_R1_ROOM_38", {}, (0, ""), links={308: ("v", "ROOM:home")}),
     "lab": room("ALOLA_R1_ROOM_46", {}, (301, _out("HAUOLI_OUTSKIRTS", 302)), links={302: ("3", "ROOM:lab_b1")}),
