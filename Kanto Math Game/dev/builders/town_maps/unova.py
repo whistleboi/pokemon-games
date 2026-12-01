@@ -12115,7 +12115,7 @@ def _past_chasm():
         7: _pball("Poke Ball in the south-east", "MAX_REVIVE", "gc_max_revive", "a Max Revive")},
         {}, exits={"v": ("PAST_GIANT_CHASM_CAVE", [(26, 79)])},
         rooms={"kyurem": room(234, {0: {"text": "Kyurem", "action": "BOSS", "color": "RED", "_look": "sheet:w1_c121.png",
-                                        "condition": ["not:w1_kyurem"],
+                                        "condition": ["past_hall_of_fame", "not:w1_kyurem"],   # (BW: after the Hall of Fame)
                                         "boss": {"id": 646, "name": "Kyurem", "level": 75, "victory_flag": "w1_kyurem",
                                                  "is_shiny": True, "lines": ["The cave grows bitterly cold... Kyurem!"]}}},
                               {}, (62, 21))},
