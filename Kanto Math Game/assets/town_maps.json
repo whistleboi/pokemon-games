@@ -2376022,7 +2376022,7 @@
    "cccccccccccccccccccccc..........ccccccc.......ccccGDGc.....cccccccccccccc..........cc...ccccc..cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc...........ccFDFcc.........cc...c.....c.....ccccccc..............c..ADA..ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc..................c.....c....................cccccc..............cc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccc...................................................................................ccccccccccccccccccccccccccc.cccccccccc",
+   "cccccccccccccccc.............................................................................N.....ccccccccccccccccccccccccccc.cccccccccc",
    "cccccccccccccccc...................................................................................cccccccccccccc......cccHDHc.........cc",
    "ccccccccccccccccc......................................................................................................................cc",
    "ccccccccccccccccc......................................................................................................................cc",
@@ -2376255,6 +2376255,106 @@
      "_look": "sheet:kx_ace_m.png",
      "condition": [
       "al_tr_chase"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Kahuna Nanu",
+     "action": "EVENT",
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "al_nanu_call",
+      "not:al_nanu_grand_trial"
+     ],
+     "event": {
+      "lines": [
+       "Nanu: ...You came. Figures. Grand trial of Ula'ula Island. Let's get this over with."
+      ],
+      "flag": "al_nanu_grand_trial",
+      "heal": true,
+      "battle": {
+       "name": "Island Kahuna Nanu",
+       "class": "KAHUNA",
+       "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+       "team": [
+        302,
+        552,
+        2011
+       ],
+       "levels": [
+        43,
+        43,
+        44
+       ],
+       "rewards": {
+        "balls": 8
+       },
+       "dialogue": {
+        "player_won": [
+         "Nanu: ...Yeah. You passed."
+        ]
+       },
+       "movesets": {
+        "302": [
+         "POWER-GEM",
+         "SHADOW-BALL",
+         "FAKE-OUT"
+        ],
+        "552": [
+         "CRUNCH",
+         "ASSURANCE",
+         "SWAGGER",
+         "EARTHQUAKE"
+        ],
+        "2011": [
+         "POWER-GEM",
+         "FAKE-OUT",
+         "DARK-PULSE"
+        ]
+       },
+       "held": [
+        null,
+        null,
+        "DARKINIUM_Z"
+       ],
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Kahuna Nanu",
+     "action": "EVENT",
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "al_nanu_grand_trial",
+      "not:al_darkinium"
+     ],
+     "event": {
+      "lines": [
+       "Nanu: The Darkinium Z. Black Hole Eclipse - try not to hurt yourself.",
+       "{player_name} received the Darkinium Z!",
+       "Nanu stamped your Trainer Passport: the Ula'ula Trial Completion stamp!",
+       "Gladion: ...We go to Aether Paradise. Now. The ferry leaves from Malie's terminal."
+      ],
+      "gift_item": {
+       "DARKINIUM_Z": 1
+      },
+      "give_badge": "ULAULA_STAMP",
+      "flag": "al_darkinium"
+     }
+    },
+    {
+     "text": "Kahuna Nanu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nanu: Go get the girl back, kid."
+      ]
+     },
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "al_darkinium"
      ]
     }
    ],
@@ -2379489,57 +2379589,100 @@
  },
  "ALOLA_ROUTE_15": {
   "art": [
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccc\"..cccccccccccccccccccccccccccccccccccccc",
-   "cN\"\"\"\"\"cccccccccccccccccccccccccccccccccccccc",
-   "\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccc",
-   "\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccc",
-   "\"\"\"\"\"\"\"ccccccccccccc.DAcccccccccccccccccccccc",
-   "\"\"\"\"\"\"\"ccccccccccccc..ccccccccccccccccccccccc",
-   "\"\"\"\"\"\"\".cccccccccccc..ccccccccccccccccccccccc",
-   "\"\"\"\"\"\"..cccccccccccc..ccccccccccccccccccccccc",
-   "c\"\"\".....ccccccccccc..ccccccccccccccccccccccc",
-   "...........ccccccccc...cccccccccccccccccccccc",
-   "...............ccccc...cccccccccccccccccccccc",
-   "................c.....Ncccccccccccccccccccccc",
-   ".......................cccccccccccccccccccccc",
-   "...................N...cccccccccccccccccccccc",
-   ".......................cccccccccccccccccccccc",
-   ".......................cccccccccccccccccccccc",
-   "......................ccccccccccccccccccccccc",
-   "c.....................ccccccccccccccccccccccc",
-   "c.....................ccccccccccccccccccccccc",
-   "cccccc...............cccccccccccccccccccccccc",
-   "ccccccc.c...........ccccccccccccccccccccccccc",
-   "ccccccc............cccccccccccccccccccccccccc",
-   "ccccccc...........ccccccccccccccccccccccccccc",
-   "ccccccc..........cccccccccccccccccccccccccccc",
-   "cccccc..........ccccccccccccccccccccccccccccc",
-   "cccccc.........cccccccccccccccccccccccccccccc",
-   "ccccc........cccccccccccccccccccccccccccccccc",
-   "cccc........ccccccccccccccccccccccccccccccccc",
-   "ccc....e...cccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc"
+   "uuuuuuuuuuuuuuuuccccuuuuuuuuuuuuuucccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooccccooooooooooooooocccccccccccccccccsooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooccccoooooooooooooooosccccccccccccooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooocoooooooooooooooooooooccccssoooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooccoooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooocccooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooocooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooccccccoooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooccccccccccccoooooocccccccoooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooocccccccccccccooccccccccccccoooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooocccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooosccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccooooococoooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooccccccccccccccccccccccccccccccccccccccccccccooooXocccccooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooccccccccccccccccccccccccccccccccccccccccooooooooooooccoooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooocccccccccccccccccccccccccccooocccccccoooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccccccccccccccccccccccccccooooocccccooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccccccccccccccccccccccoooooooooccoooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooccccccccoocooccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooocccccccooooooooocoooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccoccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooccoccccoooooooooooooooXooooooooooooooooooooooooooooooooooXooooooooooooooccccccccccoocccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooocccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccooccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooocccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccooccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooocooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccooocccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccoocccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccocccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccooooooooccccccccccocccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccoooooocccccccccccocccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooocccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccoooocooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccccooooooooooooooooooooooooooooooooooooooooooooooooooooooocccocccccccccoocccoccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccccoooooooooooooooooooooooooooooooooooccccccccccoooooooooccccccccccccccoooccoccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccccoooooooooooooooooooooooooooooooooccccccccccccccooooooocccccccccccccccococcocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooocccooooooooooooooooccccooooooooooooooccccccccccccccoooooocccccoccccccccccococcocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooocooooooooooooocccccccccooooooooooocccccccccccccccccooooccccccooccccccccooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccoooooooooooocccccccccccoooooooooccccccccccccccccccocccccccooooocccccccooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccoooooooooooocccccccccccoooooooocccccccccccccccccccoccoccooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccoooooooooooccccccccccccoooooooocccccccccccccccccccooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooccccccccccccoooooooccccccccccccccccccccooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooccccoooooooooooccccccccccccoooooooccccccccccccccccccccooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooccccoooooooooooccccccccccccoooooooccccccccccccccccccccooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooccccoooooooooooccccccccccccooooooocccccccccc.ccccccccoooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooccccccccccccccoooooooccccccc.......cccccoooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooocccooooooooooccccccccccccccoooooooccccccc.c...ccc..cccooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooocccccoooooooooccccccccccccccooooooocccccc...........cccooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooocccccooooooooooccccccccccccoooooooccccccc..........ccccooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooccccccoooooooooooocccccccoooooooooocccccc.N........cccoooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooccccccooooooooooooocccccoooooooooooccccccc..........cccoooooooooooooooooooooooccsccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooccccoooooooooooooocccccoooooooooooccccccc..........cccoooooooooooooooooocsssssssccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooocccoooooooooooooooocooooooooooooocccccccc\"\"\"\"\"\"...cccoooooooooooooooosssssssoooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooocccoooooooooooooooooooooooooooooooccccccccc\"\"\"\"\"...ccooooooooooooooosssoooooooocccccc\"..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooocccoooooooooooooXooooooooooooooooooocccccccc\"\"\"\"...cccooooooooooooossoooooooooocccN\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooccoooooooooooooooooooooooooooooooooooccccccc\"\"\"\"..cccoooooooooooossoooooooooocc\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccoooooooooooooooooooooooooooooooooccccccc\"\"\"\"..cccooooooooooosssooooooooooc\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccooooooooooooooooooooooooooooooooooccccccc\"\"\"...ccooooooooooossoooooooooooc\"\"\"\"\"\"\"\"\"ccccccccccccc.DAcccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccooooooooooooooooooooooooooooooooooooccccc\"\"....ccoooooooooocsNoooooooooocc\"\"\"\"\"\"\"\"\"ccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooooooooccccoooooooooooooooooooooocccc......ccoooooooooossooooooooooocc\"\"\"\"\"\"\"\"\".cccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccooooooooooccccccccccooooooooooooooooocccc.......coooooooooossooooooooooccc.\"X\"\"\"\"\"..ccccccccccccN.ccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooocccooooooooocccccccccccoooooooccccooooooccc.......ccooooooooossoooooooooooccc.c\"\"\".....ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooccccccccccccoooooocccccoooooocc........cooooooooossooooooooooo...............ccccccccc...cccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooocccoooooooooccccccccccccoooooccccccooooooooo.......coooooooooossoooooooooo...................ccccc...cccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooccccoooooooocccccccccccccoooooccccccooooosoooo.......cooooooooocssooooooooo....................c.....Ncccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooocccoooooooocccccccccccccooooocccccccoooosoooo.....cccoooooooooossooooooooo..cc.......................cccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooccooooooocccccccccccccoooooocccccccooosooooo...cccccoooooooooossooooooooccc....................N...cccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooccooooooooccccccccccccoooooooccccccooosoooooo..cccccoooooooooocssoooooooccc........................cccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooocccccccccccoooooocccccccooosoooooo.ccccccooooooooooossooooooocc........X................cccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooocooooooooooccccccccccoooooocccccccoooosooooo.ccccccoooooooooooossoooooooccc......................ccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooocccooooooooocccccccccooooooooccccccoooosooooocccccccooooooooooooosssooooocccc.....................ccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooocooooooooooocccccoooooooooooooccccooooosooooccccccccooooooccooooossssssocccc.....................ccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooccooooooooooccccooooooooooooooccccoooooosoocccccccccoooooocooooooooocsssccccccccc...............cccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooocccooooooooooooooooooooooooooooooooooooosoccccccccccoooooooooooooooooooocccccccccc.c...........ccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooccccooooooooooooooooooooooooooooooooooooooccccccccccccooooooooooooooooooocccccccccc............cccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooocccooooooooooooooooooooooooooooooooooooooccccccccccccooooooooooooooooooccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooocooooooooooooooooooooooooooooooooooooooccccccccccccooooooooooooooooooocccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccoooooooooooooooooocccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooocccoooooooooooooooooooooocccccooooooooocccccccccccoooooooooocccoccoooccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooocoooooooooooooooooooooocccccccoooooooccccccccccccooooooooccccccccccocccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooooccooooooooooooooooooooccccccccoooooocccccccccccccocccocccoocccccccoccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ooooooooooooooooooooooooccccoooooooooooooooooooccccccccoooooocccccccccccccocccoooooooccccccocccccc....e...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooooooooocccccccoooooooooooooooocccccccccooooocccccccccccccoccoooooooooccccoocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
   "exits": {
-   "e": "TAPU_VILLAGE"
+   "e": "TAPU_VILLAGE",
+   "u": "ALOLA_ROUTE_16",
+   "^": "ALOLA_ROUTE_16"
   },
   "roofs": {
    "_picture": {
@@ -2379560,6 +2379703,21 @@
     "text": "Poke Ball",
     "action": "EVENT",
     "no_tag": true,
+    "flag_condition": "not al_item_route15_2802",
+    "event": {
+     "lines": [
+      "You found TM62!"
+     ],
+     "gift_item": {
+      "TM014": 1
+     },
+     "flag": "al_item_route15_2802"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
     "flag_condition": "not al_item_route15_2707",
     "event": {
      "lines": [
@@ -2379571,6 +2379729,103 @@
      "flag": "al_item_route15_2707"
     }
    },
+   [
+    {
+     "text": "Man in a kimono",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "al_plumeria_r15",
+      "not:al_ride_sharpedo"
+     ],
+     "event": {
+      "lines": [
+       "Man in a kimono: ...Heads, I help you. Tails, I don't. (He flips a coin.) ...Tails.",
+       "Man in a kimono: Hmph. Take it anyway - luck isn't everything. My Sharpedo will carry you across the sea, and smash any rock in its way.",
+       "Sharpedo Jet was registered to the Ride Pager!"
+      ],
+      "flag": "al_ride_sharpedo"
+     }
+    },
+    {
+     "text": "Man in a kimono",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Man in a kimono: Life is a gamble. Win or lose, you keep going."
+      ]
+     },
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "al_ride_sharpedo"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Plumeria",
+     "action": "EVENT",
+     "_look": "sheet:al_plumeria.png",
+     "condition": [
+      "al_ghostium",
+      "not:al_plumeria_r15"
+     ],
+     "event": {
+      "lines": [
+       "Plumeria: So you're the kid my grunts keep crying about. Hau and the little captain can deal with my escort - you're mine.",
+       "Plumeria: Let's see how tough you really are!"
+      ],
+      "flag": "al_plumeria_r15",
+      "battle": {
+       "name": "Team Skull Admin Plumeria",
+       "class": "SKULL",
+       "sprite": "plumeria.png",
+       "team": [
+        42,
+        758
+       ],
+       "levels": [
+        37,
+        38
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Plumeria: Tch... Want that Yungoos back? Come and get it in Po Town. If you dare."
+        ]
+       },
+       "movesets": {
+        "42": [
+         "WING-ATTACK",
+         "POISON-FANG"
+        ],
+        "758": [
+         "DRAGON-PULSE",
+         "FLAMETHROWER",
+         "SLUDGE-BOMB"
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Acerola",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Acerola: They stole a little girl's Yungoos! Po Town's past Route 17 - and someone on the beach wants to see you first."
+      ]
+     },
+     "_look": "sheet:al_acerola.png",
+     "condition": [
+      "al_plumeria_r15",
+      "not:al_guzma_shady"
+     ]
+    }
+   ],
    [
     {
      "text": "Team Skull Grunt",
@@ -2379622,7 +2379877,128 @@
     ]
    }
   ],
-  "edge_to": {},
+  "edge_to": {
+   "0,0": [
+    0,
+    40
+   ],
+   "1,0": [
+    0,
+    40
+   ],
+   "2,0": [
+    0,
+    40
+   ],
+   "3,0": [
+    0,
+    40
+   ],
+   "4,0": [
+    0,
+    40
+   ],
+   "5,0": [
+    0,
+    40
+   ],
+   "6,0": [
+    0,
+    40
+   ],
+   "7,0": [
+    0,
+    40
+   ],
+   "8,0": [
+    0,
+    40
+   ],
+   "9,0": [
+    0,
+    40
+   ],
+   "10,0": [
+    0,
+    40
+   ],
+   "11,0": [
+    0,
+    40
+   ],
+   "12,0": [
+    0,
+    40
+   ],
+   "13,0": [
+    0,
+    40
+   ],
+   "14,0": [
+    0,
+    40
+   ],
+   "15,0": [
+    0,
+    40
+   ],
+   "20,0": [
+    0,
+    40
+   ],
+   "21,0": [
+    0,
+    40
+   ],
+   "22,0": [
+    0,
+    40
+   ],
+   "23,0": [
+    0,
+    40
+   ],
+   "24,0": [
+    0,
+    40
+   ],
+   "25,0": [
+    0,
+    40
+   ],
+   "26,0": [
+    1,
+    40
+   ],
+   "27,0": [
+    2,
+    40
+   ],
+   "28,0": [
+    3,
+    40
+   ],
+   "29,0": [
+    4,
+    40
+   ],
+   "30,0": [
+    5,
+    40
+   ],
+   "31,0": [
+    6,
+    40
+   ],
+   "32,0": [
+    7,
+    39
+   ],
+   "33,0": [
+    8,
+    40
+   ]
+  },
   "buildings": {
    "A": "house"
   },
@@ -2379635,9 +2380011,9 @@
      "cccc.ccccccc^ccccc",
      "cc.....ccc.....ccc",
      "cc.............ccc",
-     "cc........N....ccc",
+     "cc.......NN....ccc",
      "ccc...........cccc",
-     "ccc...........cccc",
+     "ccc.....N.....cccc",
      "ccccccc...cccccccc",
      "ccccccccv.cccccccc",
      "cccccccc.ccccccccc",
@@ -2379645,7 +2380021,7 @@
      "cccccccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:21,22",
+     "v": "OUT:116,63",
      "^": "ROOM:aether_house_236"
     },
     "buildings": {},
@@ -2379663,6 +2380039,78 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Gladion",
+       "action": "EVENT",
+       "_look": "sheet:al_gladion.png",
+       "condition": [
+        "al_po_nanu",
+        "not:al_gladion_house"
+       ],
+       "event": {
+        "lines": [
+         "Hau: You're back! It's bad - Plumeria took Lillie and Nebby! Stealing the Yungoos was just to get you away from here!",
+         "Gladion: ...Lillie. She hid that Pokemon from everyone - even me.",
+         "Gladion: You're coming with me. But first, show me you're strong enough!"
+        ],
+        "flag": "al_gladion_house",
+        "battle": {
+         "name": "Team Skull Gladion",
+         "class": "SKULL",
+         "sprite": "gladion.png",
+         "team": [
+          42,
+          571,
+          772
+         ],
+         "levels": [
+          42,
+          42,
+          43
+         ],
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Gladion: ...Fine. You'll do."
+          ]
+         },
+         "movesets": {
+          "42": [
+           "ACROBATICS",
+           "POISON-FANG",
+           "VENOSHOCK"
+          ],
+          "571": [
+           "SNARL",
+           "HYPER-VOICE"
+          ],
+          "772": [
+           "PURSUIT",
+           "CRUSH-CLAW",
+           "X-SCISSOR"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Gladion",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gladion: Lillie's at Aether Paradise. We go as soon as you've seen the kahuna."
+        ]
+       },
+       "_look": "sheet:al_gladion.png",
+       "condition": [
+        "al_gladion_house"
+       ]
+      }
+     ],
      [
       {
        "text": "Acerola",
@@ -2379691,6 +2380139,24 @@
        "condition": [
         "al_acerola_met"
        ]
+      }
+     ],
+     [
+      {
+       "text": "Nanu",
+       "action": "EVENT",
+       "_look": "sheet:hg_policeman.png",
+       "condition": [
+        "al_gladion_house",
+        "not:al_nanu_call"
+       ],
+       "event": {
+        "lines": [
+         "Nanu: Hold it. Before you go running off... I'm Ula'ula's kahuna. Yeah, me.",
+         "Nanu: You want to finish your island challenge, come see me in Malie City. I'll be by the Pokemon Center. Grand trial."
+        ],
+        "flag": "al_nanu_call"
+       }
       }
      ]
     ],
@@ -2379732,7 +2380198,47 @@
    }
   },
   "inside": {
-   "21,22": "aether_house"
+   "116,63": "aether_house"
+  },
+  "trainer_spots": [
+   "Swimmer Jared",
+   "Surfer Jennis",
+   "Swimmer Kyra",
+   "Swimmer Alexandria",
+   "Ace Trainer Yuki",
+   "Ace Trainer Karla"
+  ],
+  "moves": {
+   "40,30": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "62,22": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "30,60": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "101,74": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "95,66": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "75,30": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
   }
  },
  "ALOLA_ROUTE_14": {
@@ -2381764,6 +2382270,2468 @@
   "hidden": {
    "28,24": "BIG_MUSHROOM",
    "9,36": "TINY_MUSHROOM"
+  }
+ },
+ "ALOLA_ROUTE_16": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.e..cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccc.ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc........cccccccccccc.ccccccccccccccccccccccccccccccccc",
+   "ccccccccccc...c.........cccccccccccc.ccccccccccccccccccccccccccccccccc",
+   "ccccccccccc...cc........cccccccccccc.ccccccccccccccccccccccccccccccccc",
+   "cccccccccc..\"\"c.........cccccccccccc.ccccccccccccccccccccccccccccccccc",
+   "cccccccccc.\"\"\"..........cccccccccccc.ccccccccccccccccccccccccccccccccc",
+   "cccccccccc\"\"\"\"\".........c..ccccccc...cccccccccccc.cccccccccccccccccccc",
+   "cccccoocc.\"\"\"\"\"\"........c....ADAc....ccccccccccccccccccccccccccccccccc",
+   "ccccooocc\"\"\"\"\"\"\"........c............ccccccccccccccccccccccccccccccccc",
+   "ccccooocc\"\"\"\"\"\"\"........c.X..........ccccNccccccccc........ccccccccccc",
+   "ccooooocc\"\"\"\"\"\"\"\".......ccccc...c..........cccccccc........ccccccccccc",
+   "ooooooccc.\"\"\"\"\"\"\"..........................cccccc..........ccccccccccc",
+   "oooooosocc\"\"\"\"\"\"\"\".........................DBc.c............cccccccccc",
+   "ooooossoocc\"\"\"\"\"\"............................................ccccccccc",
+   "ooooosooooc.\"\"\"\"\".c.................................X..\"\".....cccccccc",
+   "oooossoooocc\"\"\"\"\".c...................................\"\"\"\"....cccccccc",
+   "oooossooooocc....c....c.....ccc......................\"\"\"\"\"...Ncccccccc",
+   "oooossooooocccccco....c....cccccc...................\"\"\"\"\"\"\"...cccccccc",
+   "oooossooooooooccoo....c...ccooocccc................\"\"\"\"\"\"\"\"...cccccccc",
+   "oooossoooooooooooooo...cccoooooooccc..............\"\"\"\"\"\"\"\"\"\"..cccccccc",
+   "oooocssooooooooooooooooooooooooooooccccc..........\"\"\"\"\"\"\"\"\"\"..cccccccc",
+   "ooooossoooooooooooooooooooooooooooocccccccc........\"\"\"\"\"\"\"\"...cccccccc",
+   "oooooossoooooooooooooooooooooooooooooooooccc......\"\"\"\"\"\"\"\".....ccccccc",
+   "oooooocssoooooooooooooooooooooooooooooooooocc.......\"\"\"\"...ccccccccccc",
+   "ooooooocssoooooooooooooooooooooooooooooooooccc...........ccccccccccccc",
+   "wwwwwwwwcvvvwwwwwwwwwwwwwwwvvvvvvvvwwwwwwwwcccccvvcccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ULAULA_MEADOW",
+   "w": "ALOLA_ROUTE_15",
+   "v": "ALOLA_ROUTE_15"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_ROUTE_16.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route16_2709",
+    "event": {
+     "lines": [
+      "You found TM81!"
+     ],
+     "gift_item": {
+      "TM105": 1
+     },
+     "flag": "al_item_route16_2709"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route16_2803",
+    "event": {
+     "lines": [
+      "You found PP Up!"
+     ],
+     "gift_item": {
+      "PP_UP": 1
+     },
+     "flag": "al_item_route16_2803"
+    }
+   }
+  ],
+  "edge_to": {
+   "0,41": [
+    25,
+    1
+   ],
+   "1,41": [
+    26,
+    1
+   ],
+   "2,41": [
+    27,
+    1
+   ],
+   "3,41": [
+    28,
+    1
+   ],
+   "4,41": [
+    29,
+    1
+   ],
+   "5,41": [
+    30,
+    1
+   ],
+   "6,41": [
+    31,
+    1
+   ],
+   "7,41": [
+    32,
+    1
+   ],
+   "9,41": [
+    34,
+    1
+   ],
+   "10,41": [
+    34,
+    1
+   ],
+   "11,41": [
+    36,
+    2
+   ],
+   "12,41": [
+    36,
+    2
+   ],
+   "13,41": [
+    38,
+    3
+   ],
+   "14,41": [
+    39,
+    3
+   ],
+   "15,41": [
+    39,
+    3
+   ],
+   "16,41": [
+    39,
+    3
+   ],
+   "17,41": [
+    44,
+    3
+   ],
+   "18,41": [
+    44,
+    3
+   ],
+   "19,41": [
+    44,
+    3
+   ],
+   "20,41": [
+    45,
+    3
+   ],
+   "21,41": [
+    46,
+    3
+   ],
+   "22,41": [
+    47,
+    3
+   ],
+   "23,41": [
+    49,
+    2
+   ],
+   "24,41": [
+    49,
+    2
+   ],
+   "25,41": [
+    50,
+    2
+   ],
+   "26,41": [
+    52,
+    1
+   ],
+   "27,41": [
+    52,
+    1
+   ],
+   "28,41": [
+    53,
+    1
+   ],
+   "29,41": [
+    54,
+    1
+   ],
+   "30,41": [
+    55,
+    1
+   ],
+   "31,41": [
+    56,
+    1
+   ],
+   "32,41": [
+    57,
+    1
+   ],
+   "33,41": [
+    58,
+    1
+   ],
+   "34,41": [
+    59,
+    1
+   ],
+   "35,41": [
+    59,
+    1
+   ],
+   "36,41": [
+    61,
+    2
+   ],
+   "37,41": [
+    61,
+    2
+   ],
+   "38,41": [
+    63,
+    3
+   ],
+   "39,41": [
+    63,
+    3
+   ],
+   "40,41": [
+    63,
+    3
+   ],
+   "41,41": [
+    63,
+    3
+   ],
+   "42,41": [
+    63,
+    3
+   ],
+   "48,41": [
+    63,
+    3
+   ],
+   "49,41": [
+    63,
+    3
+   ]
+  },
+  "buildings": {
+   "A": "center",
+   "B": "house"
+  },
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccc...cccc...ccccccccccc",
+     "cccccccccc....cccc...Ncccccccccc",
+     "ccccccccc..N..cccc......cccccccc",
+     "cccccccc......ccNc......cccccccc",
+     "cccccccc................cccccccc",
+     "cccccccc..c...........cccccccccc",
+     "cccccccc.cc..........ccccccccccc",
+     "cccccccccccc........cccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.v.cccccccccccccc",
+     "ccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:30,23"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R16_ROOM_261.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     [
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "_look": "sheet:al_skull_m.png",
+       "condition": [
+        "not:al_r16_cafe"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Yo, barkeep! Where's my free drink?! ...What're YOU lookin' at?"
+        ],
+        "flag": "al_r16_cafe",
+        "battle": {
+         "name": "Team Skull Grunt",
+         "class": "SKULL",
+         "sprite": "skull_grunt.png",
+         "team": [
+          568
+         ],
+         "levels": [
+          35
+         ],
+         "rewards": {
+          "balls": 2,
+          "MOOMOO_MILK": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Grunt: Fine, fine! I'm goin'!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Barista",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Barista: Thank you for chasing that grunt off. Enjoy the Moomoo Milk - it's on the house."
+        ]
+       },
+       "condition": [
+        "al_r16_cafe"
+       ]
+      }
+     ],
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     }
+    ],
+    "signs": []
+   },
+   "aether_base": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccc..cccc",
+     "ccccccc...cccc",
+     "ccc.....c.cccc",
+     "ccc.....c.cccc",
+     "ccc.......cccc",
+     "ccc....c.Ncccc",
+     "cccc..cccccccc",
+     "cccc..cccccccc",
+     "ccccv.cccccccc",
+     "cccc.ccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:43,28"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R16_ROOM_240.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Aether Scientist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Scientist: This is the Aether Base. Our Reassembly Unit works with a certain Cube... Not that we have one yet."
+       ]
+      }
+     }
+    ],
+    "signs": []
+   }
+  },
+  "inside": {
+   "30,23": "center",
+   "43,28": "aether_base"
+  },
+  "warps": [
+   {
+    "at": [
+     51,
+     25
+    ],
+    "to": [
+     49,
+     22
+    ],
+    "kind": "crawl",
+    "lines": [
+     "(You crawl under the trailer...)"
+    ]
+   },
+   {
+    "at": [
+     49,
+     22
+    ],
+    "to": [
+     51,
+     26
+    ],
+    "kind": "crawl",
+    "lines": [
+     "(You crawl back out.)"
+    ]
+   }
+  ],
+  "trainer_spots": [
+   "Preschooler Kindra",
+   "Scientist Reid"
+  ],
+  "moves": {
+   "26,25": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "52,30": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "7,29": "NORMAL_GEM",
+   "40,38": "PEARL"
+  }
+ },
+ "ULAULA_MEADOW": {
+  "art": [
+   "ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.f..cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccc.....cccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccc..............cccc",
+   "cccccccccccccccccccccccccccccc....ccccccccccccccccccccccc...................cccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccccc...................ccccc",
+   "cccccccccccccccccccccccccccccc....cccccccccccccccccccc\".................cccccccc",
+   "ccccccccccccccccccccccccccccc.....Xccccccccccccccccc\"\"............cccccccccccccc",
+   "ccccccccccccccccccccccccccccc.......ccccccccccccccc\"\"\".......ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccN............cccccccccc\"\"\"......cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc..............cccccccc\"\"\"\"\"....ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc\"\"\".c..cccc......cccccc\"\"\"\"\"\"\"..cccccccccccccccccccccc",
+   "cccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"c..ccccccc.....cccc\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+   "ccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\".c..cccccccc...........\"\"\"\"\"\"cccccccccccccccccccccc",
+   "cccccccccccccccc...\"\"\"\"\"\"\"\"\"..c..ccccccccc...........\"\"\"\"\"cccccccccccccccccccccc",
+   "cccccccccccccccc.N.\"\"\"\"\"\"\"\"......cccccccccccc.........\"\"\"ccccccccccccccccccccccc",
+   "cccccccccccccccc...\"\"\"\"\"\"\"\"......cccccccccccccc.......cccccccccccccccccccccccccc",
+   "cccccccccccccccc..c..............ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc......X..........ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc......cccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc........ccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.........cccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc........cccccccccccccccc............ccccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"ccccccccccccccccc.........X...cccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"ccccccccccccccccc..............ccccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"cccccccccccccccccc..ccccccccc....\"ccccccccccccccccccccccccccccccccc",
+   "cccccc\"\"N..cccccccccccccccccccc..c\"\"\"\"\"\"\".cc...ccccccccccccccccccccccccccccccccc",
+   "cccccccc.cccccccccccccccccccccc..c.\"\"\"\"\"\"\"Nc...ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....\"\"\"\"\"\".c...ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....\"\"\"\"\"\".c...ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......\"\"\".c.....ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc...ccccccc....ccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccX.ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc\".......cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc\"..ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc\"..ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.e..cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALOLA_ROUTE_16",
+   "f": "ALOLA_ROUTE_17"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ULAULA_MEADOW.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Faba",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "not:al_meadow_faba"
+     ],
+     "event": {
+      "lines": [
+       "Faba: Well, if it isn't the trial-goer. Off to Po Town, are we? Team Skull's den - how reckless.",
+       "Faba: Should you see a girl with a strange Pokemon... no matter. The Aether Foundation will handle everything. As always."
+      ],
+      "flag": "al_meadow_faba"
+     }
+    },
+    {
+     "text": "Faba",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Faba: Run along. Po Town is north, past Route 17."
+      ]
+     },
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_meadow_faba"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_meadow_2840",
+    "event": {
+     "lines": [
+      "You found Adrenaline Orb!"
+     ],
+     "gift_item": {
+      "ADRENALINE_ORB": 1
+     },
+     "flag": "al_item_meadow_2840"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_meadow_2714",
+    "event": {
+     "lines": [
+      "You found X Sp. Def!"
+     ],
+     "gift_item": {
+      "X_SP__DEF": 1
+     },
+     "flag": "al_item_meadow_2714"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_meadow_2841",
+    "event": {
+     "lines": [
+      "You found Repeat Ball!"
+     ],
+     "gift_item": {
+      "REPEAT_BALL": 1
+     },
+     "flag": "al_item_meadow_2841"
+    }
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Lass Rylee",
+   "Dancer Mireille",
+   "Office Worker Michelle",
+   "Golfer Dean"
+  ],
+  "moves": {
+   "22,26": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "40,33": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "34,15": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "31,44": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  }
+ },
+ "ALOLA_ROUTE_17": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\".ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"..cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"...ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\"..cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\"\"\"\"\"\"\"\"\"\"....cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"\"....ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"\"\"\"cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc....\"\"\"\"\"\"cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"\"ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc...ccc\"\"\"\"\"ccccccccccc\"\"cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc....cccc.\"\"\"\"ccccccccc\"\"\"\"\".cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccfX...cccc.\"\"\"\"cccccccc.\"\"\"\"\"\"Nccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccNX.....cc.....cccccccc..\"\"\"\"\"\"\"\"\"\"\"ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.......cc....ccccccccc...\"\"\"\"\"\"\"\"\"\"\"cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc....\"\"\"\"\"\"\"\"\"\"\"cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccc....\"\"\"\"\"\"\"\"\"\"\"ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccc....\"\"\"\"\"\"\"\"cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccc.....\"\"\"\"\"\"cccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccc............ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc.............cccccccccccccccccc............ccccccc",
+   "cccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccc..........\"\"\"ccccccc",
+   "ccccccccccccccccccccccccccccccccccccc.............cccccccccccccccccccc....ccc.\"\"\"\"\"\"\"ccccc",
+   "cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccc...cccc.\"\"\"\"\"\"\"ccccc",
+   "ccccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccc..cccccc\"\"\"\"\"\"\"\"cccc",
+   "cccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccc...cccccc\"\"\"\"\"\"\"ccccc",
+   "cccccccccccccccccccccccccccccccc...............cccccccccccccccccccccc..ccccccc\"\"\"\"\"\"\"ccccc",
+   "cccccccccccccccccccccccccccccccc..............cccccccccccccccccccccc....ccccc\"\"\"\"\"\"\"\"ccccc",
+   "cccccccccccccccccccccccccccccccc........X.....cccccccccccccccccccccc.....c..\"\"\"\"\"\"\"\"cccccc",
+   "ccccccccccccccccccccccccccccccc...............ccccccccccccccccccccc.\"\"\"\"\"...\"\"\"\"\"\"cccccccc",
+   "cccccccccccccccccccccccccccccc................cccccccccccccccccccc.\"\"\"\"\"\"\"..\"\"\"\"\"ccccccccc",
+   "cccccccccccccccccccccccccccccc...............ccccccccccccccccccccc.\"\"\"\"\"\"\"\"..\"\"\"cccccccccc",
+   "cccccccccccccccccccccccccccccc...............ccccccccccccccccccccN.\"\"\"\"\"\"\"\"..ccccccccccccc",
+   "cccccccccccccccccccccccccccccc..............ccccccccccccccccc..cc.c\"\"\"\"\"\"\"\".cccccccccccccc",
+   "cccccccccccccccccccccccccccccc.............cccccccccccccccccc\"\"cccc.\"\"\"\"\"\".ccccccccccccccc",
+   "ccccccccccccccccccccccccccccc.............cccccccccccccccccc\"\"\"cccc.......cccccccccccccccc",
+   "ccccccccccccccccccccccccccccc............ccccccccccccccccccc\"\"\"cccc....ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc............cccccccccccccccccccc\"\"cccc....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc..........c.cccccccccccccccccccc\"\"\"cc....ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc............ccccccccccccccccccc\"\"\"\"\"....cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc..........ccccccccccccccccccc..\"\"\"....ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc..........ccccccccccccccccccc..\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc...........ccc..ccccccccccccc\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc.................ccccccccccc.\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc...................cccccccc..\"\"\"\"\"\"\"\"cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc....................ccccccc..\"\"\"\"\"\"\"\"cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc.....................ccccc....\"\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc........ccc.....ccc..cccccc.....\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc........ccccccccccccccccccc......\"\"\"\"ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc........ccccccccccccccccccc......\"\"\"cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccX.......ccccccccccccccccccc......\"\"\"cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.........ccccccccccccccccccc.c...\"\"\"cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...........cccccccccccc....ccc...ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..................................ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"\"................ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.c.........\"\"\"\"\"\"\"\"\"\"\"\"..............ccccccccccccccccccccccccccccc",
+   "ccccccccccccccc.X.ccccc...........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......cccccccccccccccccccccccccccccccccc",
+   "ccccccccc.........cAD.............\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....cccccccccccccccccccccccccccccccccccc",
+   "ccccccccc........................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.........................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.........................\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.........................\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc..........................\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc..........................\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc...........................\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc......................cccccc\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc..e..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....cccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ULAULA_MEADOW",
+   "f": "PO_TOWN"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_ROUTE_17.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route17_2710",
+    "event": {
+     "lines": [
+      "You found Full Heal!"
+     ],
+     "gift_item": {
+      "FULL_HEAL": 1
+     },
+     "flag": "al_item_route17_2710"
+    }
+   },
+   [
+    {
+     "text": "Scruffy man",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Man: ...Grunts in the way? Not my problem, kid."
+      ]
+     },
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "not:al_r17_gate_a"
+     ]
+    },
+    {
+     "text": "Scruffy man",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Man: One down. Still one more in the way, kid."
+      ]
+     },
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "al_r17_gate_a",
+      "not:al_r17_gate_b"
+     ]
+    },
+    {
+     "text": "Scruffy man",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Man: Huh. You actually beat 'em. ...Fine, go on in. Don't say I didn't warn you."
+      ]
+     },
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "al_r17_gate_a",
+      "al_r17_gate_b"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route17_2834",
+    "event": {
+     "lines": [
+      "You found Lemonade!"
+     ],
+     "gift_item": {
+      "LEMONADE": 1
+     },
+     "flag": "al_item_route17_2834"
+    }
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Team Skull Grunt 4",
+   "Team Skull Grunt 5",
+   "Team Skull Grunt 3",
+   "Team Skull Grunt 2",
+   "Team Skull Grunt 1"
+  ],
+  "moves": {
+   "48,17": {
+    "m": "face",
+    "d": "d",
+    "s": 2
+   },
+   "47,18": {
+    "m": "face",
+    "d": "r",
+    "s": 2
+   },
+   "16,61": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "28,55": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "40,33": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   }
+  },
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "police": {
+    "theme": "room",
+    "art": [
+     "ccccccccccc",
+     "ccccccccccc",
+     "ccccccccccc",
+     "cccc....ccc",
+     "cccc..ccccc",
+     "ccc...ccccc",
+     "ccc.....ccc",
+     "ccc..N..ccc",
+     "ccc.....ccc",
+     "cccc....ccc",
+     "cc.....cccc",
+     "cc.....cccc",
+     "ccc.....ccc",
+     "cccccvccccc",
+     "ccccccccccc",
+     "ccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:20,62"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R17_ROOM_239.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Officer",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Officer: ...Po Town police station. Yeah, it's just me. And the Meowth. Don't touch the Meowth."
+       ]
+      },
+      "_look": "sheet:hg_policeman.png"
+     }
+    ],
+    "signs": [],
+    "title": "Police Station"
+   }
+  },
+  "inside": {
+   "20,62": "police"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      47,
+      17
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_r17_gate_a",
+      "al_r17_gate_b"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Grunt: Po Town's off limits, yo! Get past us first!"
+    ]
+   }
+  ],
+  "hidden": {
+   "56,55": "X_ATTACK",
+   "51,19": "DIRE_HIT"
+  }
+ },
+ "PO_TOWN": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccc......cccccccccccccccccccccccccccccc",
+   "cccccc...ccccccccccccccccccccccccccccccc",
+   "cccccccc..cccccccccccccccccccccccccccccc",
+   "cccc.ccc..cccccccccccccccccccccccccccccc",
+   "cccc.ccc..cccccccccccccccccccccccccccccc",
+   "cccc....X.cccccccccccccccccccccccccccccc",
+   "cccc......cccccccccccccccccccccccccccccc",
+   "cccc......BDBccccccccccccccccccccccccccc",
+   "cccc......cccccccccccccccccccccccccccccc",
+   "cccc......cccccccccccccccccccccccccccccc",
+   "cccc......cccccccccccccccccccccccccccccc",
+   "cccc.........ccccccccccccccccccccccccccc",
+   "ccccX..........cc.cADAc...cccccccccccccc",
+   "ccccc.c.c...c.ccc.........cccc.......ccc",
+   "ccccccccccccccccc.......ccc..........ccc",
+   "ccccccccc...c..cc.......cc...X.......ccc",
+   "ccccccccccc....cc.......c.....cc.....ccc",
+   "ccccXccccccc...cc...N...cc...ccc.....ccc",
+   "cccc.cc..cc....cc.......cc...cc....ccccc",
+   "cccc.....X.....cc.......cc...cc...cccccc",
+   "cccc...........cc.......cc........cccccc",
+   "ccccc..........cc.......cc........cccccc",
+   "ccccc..........cc.......cc.........ccccc",
+   "cccccc.........cc.......cc.........ccccc",
+   "ccccccc.............................cccc",
+   "cccc.................................ccc",
+   "cccc.................................ccc",
+   "cccc.................................ccc",
+   "cccc.................................ccc",
+   "cccc....................X............ccc",
+   "ccccc................................ccc",
+   "ccccc.......c.......................cccc",
+   "cccc....ccc.ccccc........cccccccccc.cccc",
+   "ccccccccccccccccc.......cccccccc.....ccc",
+   "cccccccccc..c...c.cc...cccccccccc.....cc",
+   "cccccccccc....................ccccc.N.cc",
+   "ccccccccccc...................X.cc....cc",
+   "cccccccccc......................cccccccc",
+   "cccccccccc......c.......c......ccccccccc",
+   "cccccccccccc.........c..cccccc.ccccccccc",
+   "cccccccccccccccc....ccc.cccccc.ccccccccc",
+   "ccccccccccccccccc..ccc..cccccc..cccccccc",
+   "ccccccccccccccccc..cc....ccccccccccccccc",
+   "ccccccccccccccccc........ccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccc.c.......cc..c.Nccccccccc",
+   "ccccccccccccc...c.......cc.....ccccccccc",
+   "cccccccccc.....................ccccccccc",
+   "cccccccccc.....................ccccccccc",
+   "cccccccccc..............c......ccccccccc",
+   "cccccccccc......c.......cc.....ccccccccc",
+   "ccccccccccccc.ccc.......cc.....ccccccccc",
+   "cccccccccccccccc.........ccccccccccccccc",
+   "ccccccccccccc.ccc.......ccc.cccccccccccc",
+   "cccccccccc......cccccccccc.....ccccccccc",
+   "cccccccccc.....................ccccccccc",
+   "ccccccccccc....................ccccccccc",
+   "ccccccccccc....................ccccccccc",
+   "cccccccccc......c..............ccccccccc",
+   "cccccccccc......c.......cc.....ccccccccc",
+   "cccccccccc.cccc.c.......cc.ccccccccccccc",
+   "cccccccccc.cccc.c.......cc.ccccccccccccc",
+   "ccccccccccccccccc.......cccccccccccccccc",
+   "cccccccccccccccc.........ccccccccccccccc",
+   "ccccccccccccccccc.........cc..cccccccccc",
+   "ccccccccccccccccc.......cccc..cccccccccc",
+   "ccccccccccccccccc.......cccc...ccccccccc",
+   "ccccccccccccccccc........c....cccccccccc",
+   "ccccccccccccc.ccc.............cccccccccc",
+   "cccccccccc...................ccccccccccc",
+   "cccccccccc...................DCccccccccc",
+   "cccccccccc...................ccccccccccc",
+   "cccccccccc....................cccccccccc",
+   "ccccccccc......................ccccccccc",
+   "ccccccccc.....................cccccccccc",
+   "cccccccccc.cccccc..N.N........cccccccccc",
+   "cccccccccc.cccccc..........c.ccccccccccc",
+   "ccccccccc..cccccc.........cccccccccccccc",
+   "cccc....................................",
+   "cc......................................",
+   "cc......................................",
+   "cc....................................N.",
+   "cc......................................",
+   "cc......................c..............c",
+   "cccc.cc..cc.cc..cc.....ccc.cc..cc.cc.ccc",
+   "cccc.cc..cc..c..cc.....ccc.cc..cc.cc..cc",
+   "cc.............ccc.....ccc.............c",
+   "cc..............cc.....cc..............c",
+   "cc..............cc.....cc..............c",
+   "cc............ccccc.e.ccccc............c",
+   "cccccccccccccccccccc..cccccccccccccccccc",
+   "cccccccccccccccccccc..cccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALOLA_ROUTE_17"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_PO_TOWN.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Scruffy man",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Man: ..."
+      ]
+     },
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "not:al_guzma_shady"
+     ]
+    },
+    {
+     "text": "Nanu",
+     "action": "EVENT",
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "al_guzma_shady",
+      "not:al_po_nanu"
+     ],
+     "event": {
+      "lines": [
+       "Man: So you got the Yungoos back. Not bad, kid. The name's Nanu - I'm a cop, believe it or not.",
+       "Nanu: Here, let me patch your team up.",
+       "(Your Pokemon were fully healed!)",
+       "Acerola: Uncle Nanu! And you got the Yungoos back! I'll take it home - meet me at the Aether House!"
+      ],
+      "heal": true,
+      "flag": "al_po_nanu"
+     }
+    },
+    {
+     "text": "Nanu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Nanu: Acerola's waiting at the Aether House on Route 15."
+      ]
+     },
+     "_look": "sheet:hg_policeman.png",
+     "condition": [
+      "al_po_nanu"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_potown_2808",
+    "event": {
+     "lines": [
+      "You found Smoke Ball!"
+     ],
+     "gift_item": {
+      "SMOKE_BALL": 1
+     },
+     "flag": "al_item_potown_2808"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_potown_2807",
+    "event": {
+     "lines": [
+      "You found Full Restore!"
+     ],
+     "gift_item": {
+      "FULL_RESTORE": 1
+     },
+     "flag": "al_item_potown_2807"
+    }
+   },
+   {
+    "text": "Team Skull Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Nobody gets through the front gate, yo! Ain't movin'!"
+     ]
+    },
+    "_look": "sheet:al_skull_m.png"
+   },
+   {
+    "text": "Team Skull Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Hah! Try the hedges if you're so desperate."
+     ]
+    },
+    "_look": "sheet:al_skull_m.png"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_potown_2806",
+    "event": {
+     "lines": [
+      "You found Max Repel!"
+     ],
+     "gift_item": {
+      "MAX_REPEL": 1
+     },
+     "flag": "al_item_potown_2806"
+    }
+   }
+  ],
+  "edge_to": {},
+  "trainer_spots": [
+   "Team Skull Grunt 12",
+   "Team Skull Grunt 10",
+   "Team Skull Grunt 7",
+   "Team Skull Grunt 11",
+   "Team Skull Grunt 9",
+   "Office Worker Royce",
+   "Team Skull Grunt 6"
+  ],
+  "moves": {
+   "30,37": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "29,16": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "9,20": {
+    "m": "face",
+    "d": "d",
+    "s": 2
+   },
+   "4,13": {
+    "m": "face",
+    "d": "d",
+    "s": 2
+   },
+   "4,18": {
+    "m": "face",
+    "d": "u",
+    "s": 2
+   },
+   "8,6": {
+    "m": "face",
+    "d": "r",
+    "s": 2
+   },
+   "24,30": {
+    "m": "face",
+    "d": "l",
+    "s": 1
+   }
+  },
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "center"
+  },
+  "rooms": {
+   "shady": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccc....cccccccccc.....ccc",
+     "cccccccccch...cccccccccc....>.cc",
+     "cccccccccc....cccccccccc......cc",
+     "cccccccccc....cccccccccc......cc",
+     "cccccccccc....cccccccccc....cccc",
+     "ccccccccccg...c<ccccccccccc.cccc",
+     "cccccccccc...c...c..cc....cccccc",
+     "cccccccccc..........ccc..ccccccc",
+     "cccccccccc..........cccc.ccccccc",
+     "cccc..........c....^...c..cccccc",
+     "ccccz...X.....c..........ccccccc",
+     "cccc............X.........c.cccc",
+     "cccccccccc..................cccc",
+     "cccccccccc..................cccc",
+     "cccccccccccccccccc.v.ccccccccccc",
+     "cccccccccccccccccc...ccccccccccc",
+     "cccccccccccccccccc...ccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:20,13",
+     "^": "ROOM:shady_2f",
+     "<": "ROOM:shady_n",
+     ">": "ROOM:shady_e",
+     "g": "ROOM:shady_w",
+     "h": "ROOM:shady_nw",
+     "z": "OUT:11,8"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_208.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Shady House",
+    "links": {
+     "24,5": [
+      "shady_n",
+      17,
+      7
+     ]
+    },
+    "trainer_spots": [
+     "Team Skull Grunt 0",
+     "Team Skull Grunt 3"
+    ],
+    "moves": {
+     "16,15": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     },
+     "8,14": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     }
+    },
+    "split": true,
+    "land": {
+     "11,8": [
+      9,
+      7
+     ]
+    }
+   },
+   "shady_n": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "ccccccccccc.......cccccc",
+     "ccccccccc..........ccccc",
+     "cccccccX.......N...ccccc",
+     "cccccc.......ccc...ccccc",
+     "cccccc.......ccccccccccc",
+     "ccccccc.^.cccccccccccccc",
+     "ccccccc...cccccccccccccc",
+     "ccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_211.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Team Skull Grunt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: The second password? Ha! As if... it's POSSE. Oops."
+       ]
+      },
+      "_look": "sheet:al_skull_m.png"
+     }
+    ],
+    "signs": [],
+    "title": "Shady House",
+    "links": {
+     "17,8": [
+      "shady",
+      24,
+      4
+     ]
+    },
+    "trainer_spots": [
+     "Team Skull Grunt 1"
+    ],
+    "moves": {
+     "7,9": {
+      "m": "face",
+      "d": "r",
+      "s": 3
+     }
+    }
+   },
+   "shady_e": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "ccc......ccccc",
+     "cc.^.....ccccc",
+     "cc....c..ccccc",
+     "cc....c..ccccc",
+     "cccc..c..ccccc",
+     "ccccccN..ccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_212.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_shady212_2811",
+      "event": {
+       "lines": [
+        "You found Heal Powder!"
+       ],
+       "gift_item": {
+        "HEAL_POWDER": 1
+       },
+       "flag": "al_item_shady212_2811"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Shady House"
+   },
+   "shady_w": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccc.Ncccccc",
+     "ccccc.ccccccc",
+     "cccN......ccc",
+     "ccc......^.cc",
+     "ccc........cc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_213.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Team Skull Grunt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: ...zzz... password number 1... SKULL... zzz"
+       ]
+      },
+      "_look": "sheet:al_skull_m.png"
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_shady213_2812",
+      "event": {
+       "lines": [
+        "You found Max Revive!"
+       ],
+       "gift_item": {
+        "MAX_REVIVE": 1
+       },
+       "flag": "al_item_shady213_2812"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Shady House"
+   },
+   "shady_nw": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "ccccccc..cccccc",
+     "ccccc......cccc",
+     "ccccc.....^.ccc",
+     "cccc........ccc",
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "ccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_214.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Shady House"
+   },
+   "shady_2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccc...ccccccccccccccccccc",
+     "cccccc<...ccccccccccccccccccc",
+     "cccccc....cccccccccccchcccccc",
+     "cccccc....cccccccccc.....cccc",
+     "cccccc..........cc.......cccc",
+     "cccccc..........cc.......cccc",
+     "cccccc>..ccccc.^ccccc....cccc",
+     "cccccc...ccccc..ccccc...ccccc",
+     "cccccc...ccccc..ccccc...ccccc",
+     "cccccc....cccc..cccc...Xccccc",
+     "cccccc.....cccccccc......cccc",
+     "ccccccg..........c.......cccc",
+     "cccccc............c......cccc",
+     "ccccccccccc........cc...ccccc",
+     "cccccccccccc......ccc...ccccc",
+     "cccccccccccc......ccc...ccccc",
+     "ccccccccccccccN.ccccccccccccc",
+     "ccccccccccccccc.ccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady",
+     "<": "ROOM:shady_nw2",
+     ">": "ROOM:shady_w2",
+     "g": "ROOM:shady_sw2",
+     "h": "ROOM:shady_boss"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_210.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "_look": "sheet:al_skull_m.png",
+       "condition": [
+        "not:al_shady_pass"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Nobody goes out on the balcony without the passwords, yo. Three of 'em!"
+        ],
+        "quiz": [
+         {
+          "q": "Password one?",
+          "options": [
+           "SKULL",
+           "GRUNT",
+           "PO TOWN"
+          ],
+          "right": 0
+         },
+         {
+          "q": "Password two?",
+          "options": [
+           "CREW",
+           "POSSE",
+           "GANG"
+          ],
+          "right": 1
+         },
+         {
+          "q": "Password three?",
+          "options": [
+           "BOSS",
+           "KING",
+           "CHIEF"
+          ],
+          "right": 0
+         }
+        ],
+        "quiz_flag": "al_shady_pass",
+        "must_be_right": true,
+        "wrong": [
+         "Grunt: Wrong! Go ask around the house, yo."
+        ],
+        "after": [
+         "Grunt: ...All three. Ugh. Fine, the balcony's open."
+        ]
+       }
+      },
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: Big Bro Guzma's room is round the roof, on the far side."
+        ]
+       },
+       "_look": "sheet:al_skull_m.png",
+       "condition": [
+        "al_shady_pass"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Shady House 2F",
+    "links": {
+     "15,22": [
+      "roof",
+      9,
+      6
+     ],
+     "22,18": [
+      "roof",
+      18,
+      2
+     ]
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        22
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_shady_pass"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "Grunt: Hey! Passwords first, yo!"
+      ]
+     }
+    ],
+    "trainer_spots": [
+     "Team Skull Grunt 4"
+    ],
+    "moves": {
+     "23,14": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    },
+    "split": true
+   },
+   "shady_nw2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccNc..ccc",
+     "ccccc....ccc",
+     "ccc.......cc",
+     "ccc......^cc",
+     "ccc.......cc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_215.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_shady215_2813",
+      "event": {
+       "lines": [
+        "You found TM36!"
+       ],
+       "gift_item": {
+        "TM148": 1
+       },
+       "flag": "al_item_shady215_2813"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Shady House 2F"
+   },
+   "shady_w2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccN..cc",
+     "ccc.ccN..^cc",
+     "ccc.......cc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_216.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "_look": "sheet:al_skull_f.png",
+       "condition": [
+        "not:al_shady_216b"
+       ],
+       "event": {
+        "flag": "al_shady_216b",
+        "lines": [
+         "Grunt: Hey! You're a Trainer too? Let's battle!"
+        ],
+        "battle": {
+         "name": "Team Skull Grunt",
+         "class": "SKULL",
+         "sprite": "skull_grunt.png",
+         "team": [
+          2002
+         ],
+         "levels": [
+          38
+         ],
+         "rewards": {
+          "balls": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Grunt: My Raticate... noooo!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: The roof's the only way to the boss's room."
+        ]
+       },
+       "_look": "sheet:al_skull_f.png",
+       "condition": [
+        "al_shady_216b"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "_look": "sheet:al_skull_m.png",
+       "condition": [
+        "not:al_shady_216a"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! Get 'em!"
+        ],
+        "flag": "al_shady_216a",
+        "battle": {
+         "name": "Team Skull Grunt",
+         "class": "SKULL",
+         "sprite": "skull_grunt.png",
+         "team": [
+          2001
+         ],
+         "levels": [
+          38
+         ],
+         "rewards": {
+          "balls": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Grunt: Aw man... the last password's BOSS. Don't tell Guzma!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: Password three's BOSS, yo. Shh."
+        ]
+       },
+       "_look": "sheet:al_skull_m.png",
+       "condition": [
+        "al_shady_216a"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Shady House 2F"
+   },
+   "shady_sw2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccccc..ccccc",
+     "cccN...ccccc",
+     "ccc...X..ccc",
+     "ccccc...^.cc",
+     "cc........cc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_217.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_shady217_2814",
+      "event": {
+       "lines": [
+        "You found Iron!"
+       ],
+       "gift_item": {
+        "IRON": 1
+       },
+       "flag": "al_item_shady217_2814"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Shady House 2F",
+    "trainer_spots": [
+     "Team Skull Grunt 5"
+    ],
+    "moves": {
+     "6,6": {
+      "m": "face",
+      "d": "d",
+      "s": 3
+     }
+    }
+   },
+   "shady_boss": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccN.ccccc",
+     "ccccc..Ncccc",
+     "ccccc...cccc",
+     "ccccc..N..cc",
+     "ccc......ccc",
+     "ccccc.^ccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:shady_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_218.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Guzma",
+       "action": "EVENT",
+       "_look": "sheet:al_guzma.png",
+       "condition": [
+        "not:al_guzma_shady"
+       ],
+       "event": {
+        "lines": [
+         "Guzma: Well, well. You came all the way into my house, huh? That Yungoos? It's ours now.",
+         "Guzma: You know what's scarier than me? NOTHING. Guzma is the hardest-hitting dude around!"
+        ],
+        "flag": "al_guzma_shady",
+        "battle": {
+         "name": "Team Skull Boss Guzma",
+         "class": "SKULL",
+         "sprite": "guzma.png",
+         "team": [
+          768,
+          284,
+          127
+         ],
+         "levels": [
+          41,
+          41,
+          41
+         ],
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Guzma: ...Give the kid the Yungoos. Whatever. I'll beat you someday."
+          ]
+         },
+         "movesets": {
+          "768": [
+           "SUCKER-PUNCH",
+           "RAZOR-SHELL",
+           "FIRST-IMPRESSION"
+          ],
+          "284": [
+           "AIR-SLASH",
+           "BUG-BUZZ",
+           "ICY-WIND"
+          ],
+          "127": [
+           "THROAT-CHOP",
+           "STORM-THROW",
+           "X-SCISSOR"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Guzma",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Guzma: Get outta my room."
+        ]
+       },
+       "_look": "sheet:al_guzma.png",
+       "condition": [
+        "al_guzma_shady",
+        "not:al_buginium"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Yungoos",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Yungoos squeaks happily and scampers out the door.)"
+        ]
+       },
+       "_look": "mon:734",
+       "condition": [
+        "al_guzma_shady"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Chest",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "condition": [
+        "al_guzma_shady",
+        "not:al_buginium"
+       ],
+       "event": {
+        "lines": [
+         "(Guzma left something in the chest by his chair...)",
+         "{player_name} found the Buginium Z!"
+        ],
+        "gift_item": {
+         "BUGINIUM_Z": 1
+        },
+        "flag": "al_buginium"
+       }
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Guzma's Room"
+   },
+   "roof": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.cccccccc",
+     "cccccccccccccccccc.cccccccc",
+     "ccccccccccccccc..........cc",
+     "ccccccccccccccccc....X..ccc",
+     "ccc..ccc..ccccc.........ccc",
+     "ccc...cc..cc....ccccccccccc",
+     "cccc..........ccccccccccccc",
+     "ccccc........cccccccccccccc",
+     "ccccccc....cccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SHADY_219.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Shady House Roof",
+    "links": {
+     "9,7": [
+      "shady_2f",
+      15,
+      21
+     ],
+     "18,3": [
+      "shady_2f",
+      22,
+      17
+     ]
+    },
+    "trainer_spots": [
+     "Team Skull Grunt 2"
+    ],
+    "moves": {
+     "21,5": {
+      "m": "face",
+      "d": "l",
+      "s": 3
+     }
+    },
+    "landings": [
+     [
+      9,
+      7
+     ],
+     [
+      18,
+      3
+     ]
+    ]
+   },
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccc.c.cccccc...cccccccccc",
+     "ccccccccc.....cccc.....ccccccccc",
+     "cccccccc......cNcc......cccccccc",
+     "cccccccc.........N...c..cccccccc",
+     "ccccccccc............ccccccccccc",
+     "cccccccccccc.........ccccccccccc",
+     "ccccccccccccc.......cccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.v.cccccccccccccc",
+     "ccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:29,72"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_PO_ROOM_260.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Grunt at the counter",
+      "action": "HEAL",
+      "_look": "sheet:al_skull_m.png"
+     },
+     {
+      "text": "Team Skull Grunt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: This Center's ours now. The Mart? Closed. Forever. Heh."
+       ]
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Po Town Pokemon Center"
+   }
+  },
+  "inside": {
+   "20,13": "shady",
+   "11,8": "shady",
+   "29,72": "center"
+  },
+  "back_doors": [
+   [
+    11,
+    8
+   ]
+  ],
+  "warps": [
+   {
+    "at": [
+     10,
+     78
+    ],
+    "to": [
+     10,
+     76
+    ],
+    "kind": "hedge",
+    "lines": [
+     "(You squeeze through a hole in the hedge.)"
+    ]
+   },
+   {
+    "at": [
+     10,
+     77
+    ],
+    "to": [
+     10,
+     79
+    ],
+    "kind": "hedge",
+    "lines": [
+     "(You squeeze through a hole in the hedge.)"
+    ]
+   },
+   {
+    "at": [
+     13,
+     55
+    ],
+    "to": [
+     13,
+     52
+    ],
+    "kind": "hedge",
+    "lines": [
+     "(You squeeze through a hole in the hedge.)"
+    ]
+   },
+   {
+    "at": [
+     13,
+     53
+    ],
+    "to": [
+     13,
+     56
+    ],
+    "kind": "hedge",
+    "lines": [
+     "(You squeeze through a hole in the hedge.)"
+    ]
+   },
+   {
+    "at": [
+     27,
+     55
+    ],
+    "to": [
+     27,
+     52
+    ],
+    "kind": "hedge",
+    "lines": [
+     "(You squeeze through a hole in the hedge.)"
+    ]
+   },
+   {
+    "at": [
+     27,
+     53
+    ],
+    "to": [
+     27,
+     56
+    ],
+    "kind": "hedge",
+    "lines": [
+     "(You squeeze through a hole in the hedge.)"
+    ]
+   },
+   {
+    "at": [
+     35,
+     33
+    ],
+    "to": [
+     35,
+     32
+    ],
+    "kind": "hedge",
+    "lines": [
+     "(You squeeze through a hole in the hedge.)"
+    ]
+   },
+   {
+    "at": [
+     35,
+     33
+    ],
+    "to": [
+     35,
+     34
+    ],
+    "kind": "hedge",
+    "lines": [
+     "(You squeeze through a hole in the hedge.)"
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      17,
+      77
+     ],
+     [
+      18,
+      77
+     ],
+     [
+      20,
+      77
+     ],
+     [
+      22,
+      77
+     ],
+     [
+      23,
+      77
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_guzma_shady"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Grunts: Ain't nobody comin' through this gate! Find another way, yo!"
+    ]
+   }
+  ],
+  "hidden": {
+   "10,12": "RARE_CANDY"
   }
  }
 }

@@ -170,7 +170,7 @@ check(any(b["until"]["condition"] == ["al_acerola_trial"] for b in _tm["ALOLA_RO
 for area, n in (("ALOLA_ROUTE_12", "Collector Andrew"), ("ALOLA_ROUTE_14", "Veteran Brone"), ("BLUSH_MOUNTAIN", "Office Worker Shane")):
     pool = {e["name"] for e in _sp[area]["trainer_pool"]}
     check(n in pool and sorted(_tm[area].get("trainer_spots") or []) == sorted(pool), f"{area}: Ultra Moon's trainers on the map ({n})")
-check(_sp["ALOLA_ROUTE_15"]["trainer_pool"] == [] and not _sp["ALOLA_ROUTE_15"].get("on_enter_event"),
-      "Route 15's menu-era pool and battle cleared (its own trainers over the water: batch 9)")
+check(not _sp["ALOLA_ROUTE_15"].get("on_enter_event"),
+      "Route 15's menu-era battle cleared (its own trainers over the water: batch 9's suite)")
 
 print(f"\n##### {len(fails)} failures")

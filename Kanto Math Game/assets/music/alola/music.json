@@ -53,7 +53,11 @@
   "ALOLA_ROUTE_15": "nj_r_05",
   "BLUSH_MOUNTAIN": "nj_r_05",
   "ULAULA_BEACH": "mj_s02",
-  "THRIFTY_MEGAMART": "nj_market02"
+  "THRIFTY_MEGAMART": "nj_market02",
+  "ALOLA_ROUTE_16": "nj_r_05",
+  "ALOLA_ROUTE_17": "nj_r_05",
+  "ULAULA_MEADOW": "nj_r_05",
+  "PO_TOWN": "nj_t03"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",

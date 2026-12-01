@@ -696,7 +696,9 @@ MAPS["HAUOLI_CITY"] = HAUOLI_CITY
 NANU_DONE = "al_nanu_grand_trial"
 _ITEM_KEYS = {"Poké Ball": "balls", "TM49": "TM277",   # (Gen 7's TMs by their move in our numbers: 49 Echoed Voice,
               "TM05": "TM172", "TM31": "TM058", "TM46": "TM018", "TM79": "TM284", "TM83": "TM285", "TM100": "TM288",
-              "TM23": "TM179", "TM24": "TM126", "TM28": "TM095", "TM29": "TM120", "TM39": "TM036", "TM41": "TM276", "TM57": "TM023", "TM59": "TM261", "TM61": "TM107", "TM64": "TM281", "TM88": "TM070"}   # (11-30 main: 23 Smack Down, 24 Thunderbolt, 28 Leech Life,
+              "TM23": "TM179", "TM24": "TM126", "TM28": "TM095", "TM29": "TM120", "TM39": "TM036", "TM41": "TM276", "TM57": "TM023", "TM59": "TM261", "TM61": "TM107", "TM64": "TM281", "TM88": "TM070",
+              "TM36": "TM148", "TM62": "TM014", "TM80": "TM086", "TM81": "TM105", "TM03": "TM054"}   # (batch 9: 36 Sludge Bomb,
+#  62 Acrobatics, 80 Rock Slide, 81 X-Scissor, 03 Psyshock)   # (11-30 main: 23 Smack Down, 24 Thunderbolt, 28 Leech Life,
 #  29 Psychic, 39 Rock Tomb, 41 Torment, 57 Charge Beam, 59 Brutal Swing, 61 Will-O-Wisp, 64 Explosion, 88 Sleep Talk)
 #  05 Roar, 31 Brick Break, 46 Thief, 79 Frost Breath, 83 Infestation, 100 Confide)
 
@@ -1123,14 +1125,14 @@ def _bar(m, tiles, cond, lines, look="unseen"):
                                        "lines": list(lines)})
 
 
-def _spots(m, key, wanted, sight=3):
+def _spots(m, key, wanted, sight=3, ok=_OPEN):
     """Route trainers at chosen spots, each moved to the nearest open tile (the file's people don't say who's a trainer):
-    [(x, y, pool name, facing)]."""
+    [(x, y, pool name, facing)]; ok '."so' lets a swimmer stand out on the sea (Route 15, batch 9)."""
     rows = [list(r) for r in m["art"]]
     moves = dict(m.get("moves") or {})
     have = []
     for x, y, name, face in wanted:
-        x, y = _open_near(key, x, y)
+        x, y = _open_near(key, x, y, ok)
         rows[y][x] = "X"
         moves["%d,%d" % (x, y)] = {"m": "face", "d": face, "s": sight}
         have.append((y, x, name))
@@ -2462,7 +2464,7 @@ ALOLA_ROUTE_15 = route("ALOLA_ROUTE_15", {}, exits={301: ("e", "TAPU_VILLAGE")},
                        rooms={"aether_house": _room("AETHER_HOUSE", {}, 170, {303: "aether_house_236"}),
                               "aether_house_236": _room("AETHER_HOUSE_236", {}, None, {305: "aether_house"})})
 _rooms_out(ALOLA_ROUTE_15, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_15["inside"].items()})
-_shut(ALOLA_ROUTE_15, _rect(0, 47, 44, 47))   # (Tapu's ground, past the seam)
+_shut(ALOLA_ROUTE_15, _rect(95, 88, 139, 88))   # (Tapu's ground, past the seam; batch 9 widened the crop to the sea)
 _people(ALOLA_ROUTE_15["rooms"]["aether_house"], "AETHER_HOUSE", {
     2: [{"text": "Acerola", "action": "EVENT", "_look": _ACEROLA, "condition": ["not:al_acerola_met"],
          "event": {"lines": ["???: Hiya! Looking for the captain? Surprise - it's me, Acerola!",
@@ -2546,6 +2548,309 @@ _items(THRIFTY_MEGAMART, "MEGAMART", "megamart")
 MAPS.update({"ALOLA_ROUTE_11": ALOLA_ROUTE_11, "ALOLA_ROUTE_12": ALOLA_ROUTE_12, "ALOLA_ROUTE_13": ALOLA_ROUTE_13,
              "ULAULA_BEACH": ULAULA_BEACH, "BLUSH_MOUNTAIN": BLUSH_MOUNTAIN, "TAPU_VILLAGE": TAPU_VILLAGE,
              "ALOLA_ROUTE_15": ALOLA_ROUTE_15, "ALOLA_ROUTE_14": ALOLA_ROUTE_14, "THRIFTY_MEGAMART": THRIFTY_MEGAMART})
+
+
+# ===================================================================================================== batch 9 (main)
+# Ula'ula's north, USUM parts 19-20 (Bulbapedia, in our words): with Acerola's trial done, Plumeria waits at the Aether House
+# on Route 15 and battles you; Grimsley on the beach registers Sharpedo Jet; Route 15's sea and islands, Route 16 (the
+# Center's cafe grunt, the Aether Base trailer), Ula'ula Meadow's walkways (Faba's warning), Route 17's rain and its
+# police station (Nanu), the two gate grunts, then Po Town (Team Skull's town: walls from its own placed models,
+# topwalls.py; the hedge holes are the file's same-map warps) and the Shady House: three passwords for the grunt at the
+# balcony door, round the roof to Guzma's throne room (Ultra Moon 235: Golisopod, Masquerain, Pinsir Lv. 41), the
+# Buginium Z. Nanu waits outside; at the Aether House Hau tells you Plumeria took Lillie and Nebby, Gladion battles you
+# (UM 239), and Nanu calls you to his grand trial in Malie City (UM 154; the Darkinium Z, the Ula'ula stamp). Then
+# Aether Paradise again: batch 10. Left for later: Route 15's island house (zone 248, the Mantine Surf building), the
+# Lakes of the Sunne / Moone (post-game), Dexio / Sina in the Aether Base (Zygarde, post-game), the Ultra Moon Sandygast boy.
+PLUMERIA_DONE, GUZMA_DONE, GLADION_DONE = "al_plumeria_r15", "al_guzma_shady", "al_gladion_house"
+PO_NANU, SHADY_PASS, GATE_A, GATE_B = "al_po_nanu", "al_shady_pass", "al_r17_gate_a", "al_r17_gate_b"
+_GUZMA, _SKULL = "sheet:al_guzma.png", "sheet:al_skull_m.png"
+_NANU, _GRIMSLEY = "sheet:hg_policeman.png", "sheet:kx_gentleman.png"   # (no Sun/Moon sheet for them among the 25 yet)
+
+
+def _sea_seam(a_key, a, b_key, b):
+    """a's crop sits right above b's (one world): each open tile of a's bottom row and of b's top row a way across, onto
+    the other map's nearest open tile off its own edge (land "v" / "^", sea "w" / "u" - surfed onto). Route 16 / Route 15:
+    the two crops' sea doesn't line up tile for tile at the seam, so each side lands on the other's nearest."""
+    ga, gb = GEO[a_key], GEO[b_key]
+    dx = ga["origin"][0] - gb["origin"][0]
+    for m, g, row, ch_land, ch_sea, other, og, odx, edge in (
+            (a, ga, ga["h"] - 1, "v", "w", b, gb, dx, 0), (b, gb, 0, "^", "u", a, ga, -dx, ga["h"] - 1)):
+        rows = [list(r) for r in m["art"]]
+        orows = other["art"]
+        cand = [(x, y) for y, r in enumerate(orows) for x, c in enumerate(r) if c in '."so' and abs(y - edge) in (1, 2, 3)]
+        n = 0
+        for x, c in enumerate(rows[row]):
+            if c not in '."so' or not cand:
+                continue
+            tx, ty = min(cand, key=lambda t: (abs(t[0] - (x + odx)) + abs(t[1] - edge), t[1], t[0]))
+            rows[row][x] = ch_sea if c == "o" else ch_land
+            m["edge_to"]["%d,%d" % (x, row)] = [tx, ty]
+            n += 1
+        if n:
+            m["exits"][ch_sea] = m["exits"][ch_land] = b_key if m is a else a_key
+        m["art"] = ["".join(r) for r in rows]
+
+
+def _pad(room_a, key_a, warp_a, name_b, key_b, warp_b):
+    """One of two doors between the same two rooms (the Shady House's): warp_a's tile a pad onto the tile beside warp_b."""
+    da = next(d for d in GEO[key_a]["doors"] if d["id"] == warp_a)
+    db = next(d for d in GEO[key_b]["doors"] if d["id"] == warp_b)
+    rows = [list(r) for r in room_a["art"]]
+    rows[da["y"]][da["x"]] = "."
+    room_a["art"] = ["".join(r) for r in rows]
+    tx, ty = min(((x, y) for y, r in enumerate(GEO[key_b]["rows"]) for x, c in enumerate(r)
+                  if c in '."' and (x, y) != (db["x"], db["y"])),
+                 key=lambda t: (abs(t[0] - db["x"]) + abs(t[1] - db["y"]), t[1], t[0]))
+    room_a.setdefault("links", {})["%d,%d" % (da["x"], da["y"])] = [name_b, tx, ty]
+
+
+# ---------------------------------------------------------------------------------- Route 15: Plumeria, Grimsley, the sea
+_add_person(ALOLA_ROUTE_15, *_open_near("ALOLA_ROUTE_15", 115, 66), [
+    {"text": "Plumeria", "action": "EVENT", "_look": _PLUMERIA, "condition": ["al_ghostium", "not:" + PLUMERIA_DONE],
+     "event": {"lines": ["Plumeria: So you're the kid my grunts keep crying about. Hau and the little captain can deal with "
+                         "my escort - you're mine.", "Plumeria: Let's see how tough you really are!"], "flag": PLUMERIA_DONE,
+               "battle": _fight("Team Skull Admin Plumeria", "SKULL", "plumeria.png", [42, 758], [37, 38],
+                                {42: ["WING-ATTACK", "POISON-FANG"], 758: ["DRAGON-PULSE", "FLAMETHROWER", "SLUDGE-BOMB"]},
+                                "Plumeria: Tch... Want that Yungoos back? Come and get it in Po Town. If you dare.",
+                                balls=4, is_boss_battle=True)}},
+    _say("Acerola", "Acerola: They stole a little girl's Yungoos! Po Town's past Route 17 - and someone on the beach wants "
+         "to see you first.", _look=_ACEROLA, condition=[PLUMERIA_DONE, "not:" + GUZMA_DONE])])
+_add_person(ALOLA_ROUTE_15, *_open_near("ALOLA_ROUTE_15", 82, 64), [
+    {"text": "Man in a kimono", "action": "EVENT", "_look": _GRIMSLEY, "condition": [PLUMERIA_DONE, "not:al_ride_sharpedo"],
+     "event": {"lines": ["Man in a kimono: ...Heads, I help you. Tails, I don't. (He flips a coin.) ...Tails.",
+                         "Man in a kimono: Hmph. Take it anyway - luck isn't everything. My Sharpedo will carry you across "
+                         "the sea, and smash any rock in its way.", "Sharpedo Jet was registered to the Ride Pager!"],
+               "flag": "al_ride_sharpedo"}},
+    _say("Man in a kimono", "Man in a kimono: Life is a gamble. Win or lose, you keep going.", _look=_GRIMSLEY,
+         condition=["al_ride_sharpedo"])])
+_spots(ALOLA_ROUTE_15, "ALOLA_ROUTE_15", [(40, 30, "Surfer Jennis", "l"), (62, 22, "Swimmer Jared", "d"),
+                                          (30, 60, "Swimmer Alexandria", "r"), (101, 74, "Ace Trainer Karla", "l"),
+                                          (95, 66, "Ace Trainer Yuki", "d"), (75, 30, "Swimmer Kyra", "u")], ok='."so')
+_items(ALOLA_ROUTE_15, "ALOLA_ROUTE_15", "route15", water=True)
+
+# ---------------------------------------------------------------------------- Route 16: the Center's grunt, the Aether Base
+ALOLA_ROUTE_16 = route("ALOLA_ROUTE_16", {}, exits={304: ("e", "ULAULA_MEADOW")},
+                       doors={305: ("center", "center"), 306: ("house", "aether_base")},
+                       rooms={"center": _room("ALOLA_R16_ROOM_261", {k: v for k, v in _center_people("ALOLA_R16_ROOM_261").items()
+                                                                     if k != 5}, 171),   # (its Mart clerk is walled in behind
+                                                                                          #  the counter: in front of it instead)
+                              "aether_base": _room("ALOLA_R16_ROOM_240", {
+                                  1: _say("Aether Scientist", "Scientist: This is the Aether Base. Our Reassembly Unit "
+                                          "works with a certain Cube... Not that we have one yet.")}, 171)})
+_rooms_out(ALOLA_ROUTE_16, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_16["inside"].items()})
+_add_person(ALOLA_ROUTE_16["rooms"]["center"], *_open_near("ALOLA_R16_ROOM_261", 11, 15), [
+    {"text": "Team Skull Grunt", "action": "EVENT", "_look": _SKULL, "condition": ["not:al_r16_cafe"],
+     "event": {"lines": ["Grunt: Yo, barkeep! Where's my free drink?! ...What're YOU lookin' at?"], "flag": "al_r16_cafe",
+               "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [568], [35], None,
+                                "Grunt: Fine, fine! I'm goin'!", rewards={"balls": 2, "MOOMOO_MILK": 1})}},
+    _say("Barista", "Barista: Thank you for chasing that grunt off. Enjoy the Moomoo Milk - it's on the house.",
+         condition=["al_r16_cafe"])])
+_add_person(ALOLA_ROUTE_16["rooms"]["center"], 21, 14, {"text": "Shop", "action": "SHOP"})
+_w307, _w308 = (next((d["x"], d["y"]) for d in GEO["ALOLA_ROUTE_16"]["doors"] if d["id"] == i) for i in (307, 308))
+ALOLA_ROUTE_16["warps"] = [
+    _lift(_w307, _open_near("ALOLA_ROUTE_16", _w308[0], _w308[1] - 1), "crawl", ["(You crawl under the trailer...)"]),
+    _lift(_w308, _open_near("ALOLA_ROUTE_16", _w307[0], _w307[1] + 1), "crawl", ["(You crawl back out.)"])]
+_spots(ALOLA_ROUTE_16, "ALOLA_ROUTE_16", [(26, 26, "Preschooler Kindra", "r"), (52, 30, "Scientist Reid", "l")])
+_items(ALOLA_ROUTE_16, "ALOLA_ROUTE_16", "route16", water=True)
+_sea_seam("ALOLA_ROUTE_16", ALOLA_ROUTE_16, "ALOLA_ROUTE_15", ALOLA_ROUTE_15)
+
+# ------------------------------------------------------------------------------------------------- Ula'ula Meadow: Faba
+ULAULA_MEADOW = route("ULAULA_MEADOW", {
+    3: [{"text": "Faba", "action": "EVENT", "_look": _FABA, "condition": ["not:al_meadow_faba"],
+         "event": {"lines": ["Faba: Well, if it isn't the trial-goer. Off to Po Town, are we? Team Skull's den - how reckless.",
+                             "Faba: Should you see a girl with a strange Pokemon... no matter. The Aether Foundation will "
+                             "handle everything. As always."], "flag": "al_meadow_faba"}},
+        _say("Faba", "Faba: Run along. Po Town is north, past Route 17.", _look=_FABA, condition=["al_meadow_faba"])],
+}, exits={301: ("e", "ALOLA_ROUTE_16"), 302: ("f", "ALOLA_ROUTE_17")})
+_spots(ULAULA_MEADOW, "ULAULA_MEADOW", [(22, 26, "Dancer Mireille", "d"), (40, 33, "Office Worker Michelle", "l"),
+                                        (36, 15, "Lass Rylee", "d"), (30, 44, "Golfer Dean", "u")])
+_items(ULAULA_MEADOW, "ULAULA_MEADOW", "meadow")
+
+# ------------------------------------------------------------------------------- Route 17: the police station, the gate
+_R17_NANU = [_say("Scruffy man", "Man: ...Grunts in the way? Not my problem, kid.", _look=_NANU,
+             condition=["not:" + GATE_A]),
+        _say("Scruffy man", "Man: One down. Still one more in the way, kid.", _look=_NANU,
+             condition=[GATE_A, "not:" + GATE_B]),
+        _say("Scruffy man", "Man: Huh. You actually beat 'em. ...Fine, go on in. Don't say I didn't warn you.", _look=_NANU,
+             condition=[GATE_A, GATE_B])]   # (the file stands him on the gate's own tile: beside it here)
+ALOLA_ROUTE_17 = route("ALOLA_ROUTE_17", {}, exits={301: ("e", "ULAULA_MEADOW"), 302: ("f", "PO_TOWN")}, doors={303: ("house", "police")},
+    trainers={4: ("Team Skull Grunt 1", 3), 1: ("Team Skull Grunt 4", 2), 2: ("Team Skull Grunt 5", 2)},
+    extra_trainers=[_open_near("ALOLA_ROUTE_17", 28, 55) + ("Team Skull Grunt 2", "u", 3),
+                    _open_near("ALOLA_ROUTE_17", 40, 33) + ("Team Skull Grunt 3", "l", 3)],
+    rooms={"police": _room("ALOLA_R17_ROOM_239", {
+        10: _say("Officer", "Officer: ...Po Town police station. Yeah, it's just me. And the Meowth. Don't touch the Meowth.",
+                 _look=_NANU)}, 172, title="Police Station")})
+_rooms_out(ALOLA_ROUTE_17, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_17["inside"].items()})
+_add_person(ALOLA_ROUTE_17, *_open_near("ALOLA_ROUTE_17", 45, 18), _R17_NANU)
+_bar(ALOLA_ROUTE_17, _tiles(ALOLA_ROUTE_17, "f"), [GATE_A, GATE_B],
+     ["Grunt: Po Town's off limits, yo! Get past us first!"])
+_items(ALOLA_ROUTE_17, "ALOLA_ROUTE_17", "route17")
+
+# ------------------------------------------------------------------------------------------- Po Town and the Shady House
+# Po Town: a route map (its hedge holes are warps). The Shady House (zones 208-219): 1F hall 208 (front door 301, the
+# southwest door 308 out to the pool yard at Po Town's 305), its rooms 211 (two doors), 212, 213, 214, the stairs (302)
+# to 2F 210: rooms 215 / 216 / 217, the balcony door (306) out onto the roof 219, round it and in by 307 to the east
+# end of 2F, and Guzma's room 218 off it (305).
+_SHADY_WORDS = ("SKULL", "POSSE", "BOSS")
+_pw = lambda n, word: _say("Team Skull Grunt", "Grunt: ...zzz... password number %d... %s... zzz" % (n, word), _look=_SKULL)  # noqa: E731
+_shady_rooms = {
+    "shady": _room("SHADY_208", {}, 176, {302: "shady_2f", 303: "shady_n", 305: "shady_e", 306: "shady_w", 307: "shady_nw"},
+                   title="Shady House"),
+    "shady_n": _room("SHADY_211", {
+        1: _say("Team Skull Grunt", "Grunt: The second password? Ha! As if... it's %s. Oops." % _SHADY_WORDS[1], _look=_SKULL)},
+        None, {301: "shady"}, title="Shady House"),
+    "shady_e": _room("SHADY_212", {}, None, {301: "shady"}, title="Shady House"),
+    "shady_w": _room("SHADY_213", {1: _pw(1, _SHADY_WORDS[0])}, None, {301: "shady"}, title="Shady House"),
+    "shady_nw": _room("SHADY_214", {}, None, {301: "shady"}, title="Shady House"),
+    "shady_2f": _room("SHADY_210", {
+        1: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": _SKULL, "condition": ["not:" + SHADY_PASS],
+             "event": {"lines": ["Grunt: Nobody goes out on the balcony without the passwords, yo. Three of 'em!"],
+                       "quiz": [{"q": "Password one?", "options": ["SKULL", "GRUNT", "PO TOWN"], "right": 0},
+                                {"q": "Password two?", "options": ["CREW", "POSSE", "GANG"], "right": 1},
+                                {"q": "Password three?", "options": ["BOSS", "KING", "CHIEF"], "right": 0}],
+                       "quiz_flag": SHADY_PASS, "must_be_right": True,
+                       "wrong": ["Grunt: Wrong! Go ask around the house, yo."],
+                       "after": ["Grunt: ...All three. Ugh. Fine, the balcony's open."]}},
+            _say("Team Skull Grunt", "Grunt: Big Bro Guzma's room is round the roof, on the far side.", _look=_SKULL,
+                 condition=[SHADY_PASS])]},
+        None, {301: "shady", 302: "shady_nw2", 303: "shady_w2", 304: "shady_sw2", 305: "shady_boss"}, title="Shady House 2F"),
+    "shady_nw2": _room("SHADY_215", {}, None, {301: "shady_2f"}, title="Shady House 2F"),
+    "shady_w2": _room("SHADY_216", {
+        1: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": _SKULL, "condition": ["not:al_shady_216a"],
+             "event": {"lines": ["Grunt: Intruder! Get 'em!"], "flag": "al_shady_216a",
+                       "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [2001], [38], None,
+                                        "Grunt: Aw man... the last password's %s. Don't tell Guzma!" % _SHADY_WORDS[2])}},
+            _say("Team Skull Grunt", "Grunt: Password three's %s, yo. Shh." % _SHADY_WORDS[2], _look=_SKULL,
+                 condition=["al_shady_216a"])],
+        2: _town_trainer("Team Skull Grunt", "SKULL", "skull_grunt.png", "al_skull_f.png", [2002], [38], "al_shady_216b",
+                         "Grunt: My Raticate... noooo!", "Grunt: The roof's the only way to the boss's room.")},
+        None, {301: "shady_2f"}, title="Shady House 2F"),
+    "shady_sw2": _room("SHADY_217", {}, None, {301: "shady_2f"}, title="Shady House 2F"),
+    "shady_boss": _room("SHADY_218", {
+        1: [{"text": "Guzma", "action": "EVENT", "_look": _GUZMA, "condition": ["not:" + GUZMA_DONE],
+             "event": {"lines": ["Guzma: Well, well. You came all the way into my house, huh? That Yungoos? It's ours now.",
+                                 "Guzma: You know what's scarier than me? NOTHING. Guzma is the hardest-hitting dude around!"],
+                       "flag": GUZMA_DONE,
+                       "battle": _fight("Team Skull Boss Guzma", "SKULL", "guzma.png", [768, 284, 127], [41, 41, 41],
+                                        {768: ["SUCKER-PUNCH", "RAZOR-SHELL", "FIRST-IMPRESSION"],
+                                         284: ["AIR-SLASH", "BUG-BUZZ", "ICY-WIND"],
+                                         127: ["THROAT-CHOP", "STORM-THROW", "X-SCISSOR"]},
+                                        "Guzma: ...Give the kid the Yungoos. Whatever. I'll beat you someday.",
+                                        balls=6, is_boss_battle=True)}},
+            _say("Guzma", "Guzma: Get outta my room.", _look=_GUZMA, condition=[GUZMA_DONE, "not:al_buginium"])],
+        3: [_say("Yungoos", "(The Yungoos squeaks happily and scampers out the door.)", _look="mon:734",
+                 condition=[GUZMA_DONE])]},
+        None, {301: "shady_2f"}, title="Guzma's Room"),
+    "roof": _room("SHADY_219", {}, None, {}, title="Shady House Roof"),
+}
+_add_person(_shady_rooms["shady_boss"], *_open_near("SHADY_218", 7, 7), [
+    {"text": "Chest", "action": "EVENT", "no_tag": True, "_look": "unseen", "condition": [GUZMA_DONE, "not:al_buginium"],
+     "event": {"lines": ["(Guzma left something in the chest by his chair...)", "{player_name} found the Buginium Z!"],
+               "gift_item": {"BUGINIUM_Z": 1}, "flag": "al_buginium"}}])
+# the 1F hall's two doors into 211, 2F's balcony door and the roof's two ends: each its own pad
+_pad(_shady_rooms["shady"], "SHADY_208", 304, "shady_n", "SHADY_211", 302)
+_pad(_shady_rooms["shady_n"], "SHADY_211", 302, "shady", "SHADY_208", 304)
+_pad(_shady_rooms["shady_2f"], "SHADY_210", 306, "roof", "SHADY_219", 301)
+_pad(_shady_rooms["shady_2f"], "SHADY_210", 307, "roof", "SHADY_219", 302)
+_pad(_shady_rooms["roof"], "SHADY_219", 301, "shady_2f", "SHADY_210", 306)
+_pad(_shady_rooms["roof"], "SHADY_219", 302, "shady_2f", "SHADY_210", 307)
+_rows_set(_shady_rooms["roof"], [(14, 7), (15, 7), (15, 6), (16, 6), (17, 6), (17, 5)], ".")   # (the roof's steps: the
+#  walk grid reads them as a gap between the balcony's two halves)
+_d306 = next((d["x"], d["y"]) for d in GEO["SHADY_210"]["doors"] if d["id"] == 306)
+_bar(_shady_rooms["shady_2f"], [_d306], [SHADY_PASS], ["Grunt: Hey! Passwords first, yo!"])
+_spots(_shady_rooms["shady"], "SHADY_208", [(16, 15, "Team Skull Grunt 3", "d"), (8, 14, "Team Skull Grunt 0", "r")])
+_spots(_shady_rooms["shady_n"], "SHADY_211", [(7, 9, "Team Skull Grunt 1", "r")])
+_spots(_shady_rooms["shady_2f"], "SHADY_210", [(23, 14, "Team Skull Grunt 4", "l")])
+_spots(_shady_rooms["shady_sw2"], "SHADY_217", [(6, 6, "Team Skull Grunt 5", "d")])
+_spots(_shady_rooms["roof"], "SHADY_219", [(21, 5, "Team Skull Grunt 2", "l")])
+for _rk, _gk, _pf in (("shady_e", "SHADY_212", "shady212"), ("shady_w", "SHADY_213", "shady213"),
+                      ("shady_nw2", "SHADY_215", "shady215"), ("shady_sw2", "SHADY_217", "shady217"),
+                      ("roof", "SHADY_219", "shady219")):
+    _items(_shady_rooms[_rk], _gk, _pf)
+
+PO_TOWN = route("PO_TOWN", {
+    1: [_say("Scruffy man", "Man: ...", _look=_NANU, condition=["not:" + GUZMA_DONE]),
+        {"text": "Nanu", "action": "EVENT", "_look": _NANU, "condition": [GUZMA_DONE, "not:" + PO_NANU],
+         "event": {"lines": ["Man: So you got the Yungoos back. Not bad, kid. The name's Nanu - I'm a cop, believe it or not.",
+                             "Nanu: Here, let me patch your team up.", "(Your Pokemon were fully healed!)",
+                             "Acerola: Uncle Nanu! And you got the Yungoos back! I'll take it home - meet me at the Aether "
+                             "House!"], "heal": True, "flag": PO_NANU}},
+        _say("Nanu", "Nanu: Acerola's waiting at the Aether House on Route 15.", _look=_NANU, condition=[PO_NANU])],
+    10: _say("Team Skull Grunt", "Grunt: Nobody gets through the front gate, yo! Ain't movin'!", _look=_SKULL),
+    11: _say("Team Skull Grunt", "Grunt: Hah! Try the hedges if you're so desperate.", _look=_SKULL),
+}, exits={301: ("e", "ALOLA_ROUTE_17")}, doors={302: ("house", "shady"), 305: ("house", "shady"), 306: ("center", "center")},
+    trainers={12: ("Team Skull Grunt 6", 3), 13: ("Team Skull Grunt 7", 3), 14: ("Team Skull Grunt 9", 2),
+              15: ("Team Skull Grunt 10", 2), 4: ("Team Skull Grunt 11", 2)},
+    extra_trainers=[_open_near("PO_TOWN", 8, 6) + ("Team Skull Grunt 12", "r", 2),
+                    _open_near("PO_TOWN", 24, 30) + ("Office Worker Royce", "l", 1)],
+    rooms=dict(_shady_rooms, center=_room("PO_ROOM_260", {
+        3: {"text": "Grunt at the counter", "action": "HEAL", "_look": _SKULL},
+        2: _say("Team Skull Grunt", "Grunt: This Center's ours now. The Mart? Closed. Forever. Heh."),
+    }, 176, title="Po Town Pokemon Center")))
+_rooms_out(PO_TOWN, {"shady": (20, 13), "center": next((d["x"], d["y"]) for d in GEO["PO_TOWN"]["doors"] if d["id"] == 306)})
+_shady_out = PO_TOWN["rooms"]["shady"]
+_shady_out["split"] = True   # (its northeast corner is reached through room 211's second door, as in the game)
+PO_TOWN["rooms"]["shady_2f"]["split"] = True   # (its east end, Guzma's door, only round the roof)
+_roof = PO_TOWN["rooms"]["roof"]
+_roof["landings"] = [list(map(int, k.split(","))) for k in _roof["links"]]   # (no way out but its two doors back in:
+#  the build's reach check starts from them)
+_d308 = next((d["x"], d["y"]) for d in GEO["SHADY_208"]["doors"] if d["id"] == 308)
+_rows_set(_shady_out, [_d308], "z")   # (its southwest door: out to the pool yard, in at Po Town's door 305)
+_shady_out["exits"]["z"] = "OUT:11,8"
+_yx, _yy = _open_near("PO_TOWN", 9, 8)
+_shady_out["land"] = {"11,8": [_yx, _yy - 1]}   # (with_rooms sets you down one below "land")
+_rows_set(PO_TOWN, [(20, 14)], ".")   # (the Shady House's front step: a low model the wall finder took for a wall)
+PO_TOWN["back_doors"] = [[11, 8]]   # (the pool yard: only through the Shady House's southwest door)
+_po_d = {d["id"]: (d["x"], d["y"]) for d in GEO["PO_TOWN"]["doors"]}
+PO_TOWN["warps"] = [
+    _lift(_po_d[a], _open_near("PO_TOWN", _po_d[b][0], _po_d[b][1] + dy), "hedge", ["(You squeeze through a hole in the hedge.)"])
+    for a, b, dy in ((307, 308, -1), (308, 307, 1), (309, 310, -1), (310, 309, 1), (311, 312, -1), (312, 311, 1),
+                     (303, 304, -1), (304, 303, 1))]
+_bar(PO_TOWN, [(x, 77) for x in range(17, 24) if PO_TOWN["art"][77][x] in '."'], [GUZMA_DONE],   # (the front gate's
+     ["Grunts: Ain't nobody comin' through this gate! Find another way, yo!"])   #  barricade, till Guzma's beaten)
+_items(PO_TOWN, "PO_TOWN", "potown")
+
+# -------------------------------------------------------------------- the Aether House: Lillie taken; Gladion; Nanu's call
+_ah = ALOLA_ROUTE_15["rooms"]["aether_house"]
+_add_person(_ah, *_open_near("AETHER_HOUSE", 9, 5), [
+    {"text": "Gladion", "action": "EVENT", "_look": _GLADION, "condition": [PO_NANU, "not:" + GLADION_DONE],
+     "event": {"lines": ["Hau: You're back! It's bad - Plumeria took Lillie and Nebby! Stealing the Yungoos was just to get "
+                         "you away from here!", "Gladion: ...Lillie. She hid that Pokemon from everyone - even me.",
+                         "Gladion: You're coming with me. But first, show me you're strong enough!"], "flag": GLADION_DONE,
+               "battle": _fight("Team Skull Gladion", "SKULL", "gladion.png", [42, 571, 772], [42, 42, 43],
+                                {42: ["ACROBATICS", "POISON-FANG", "VENOSHOCK"], 571: ["SNARL", "HYPER-VOICE"],
+                                 772: ["PURSUIT", "CRUSH-CLAW", "X-SCISSOR"]},
+                                "Gladion: ...Fine. You'll do.", balls=5, is_boss_battle=True)}},
+    _say("Gladion", "Gladion: Lillie's at Aether Paradise. We go as soon as you've seen the kahuna.", _look=_GLADION,
+         condition=[GLADION_DONE])])
+_add_person(_ah, *_open_near("AETHER_HOUSE", 8, 7), [
+    {"text": "Nanu", "action": "EVENT", "_look": _NANU, "condition": [GLADION_DONE, "not:al_nanu_call"],
+     "event": {"lines": ["Nanu: Hold it. Before you go running off... I'm Ula'ula's kahuna. Yeah, me.",
+                         "Nanu: You want to finish your island challenge, come see me in Malie City. I'll be by the Pokemon "
+                         "Center. Grand trial."], "flag": "al_nanu_call"}}])
+
+# -------------------------------------------------------------------------------- Malie City: Nanu's grand trial (UM 154)
+_mc = next((d["x"], d["y"]) for d in GEO["MALIE_CITY"]["doors"] if d["id"] == 308)
+_add_person(MALIE_CITY, *_open_near("MALIE_CITY", _mc[0] + 3, _mc[1] + 2), [
+    {"text": "Kahuna Nanu", "action": "EVENT", "_look": _NANU, "condition": ["al_nanu_call", "not:" + NANU_DONE],
+     "event": {"lines": ["Nanu: ...You came. Figures. Grand trial of Ula'ula Island. Let's get this over with."],
+               "flag": NANU_DONE, "heal": True,
+               "battle": _fight("Island Kahuna Nanu", "KAHUNA", "nanu_kahuna_ula_ula_grand_trial.png", [302, 552, 2011],
+                                [43, 43, 44], {302: ["POWER-GEM", "SHADOW-BALL", "FAKE-OUT"],
+                                               552: ["CRUNCH", "ASSURANCE", "SWAGGER", "EARTHQUAKE"],
+                                               2011: ["POWER-GEM", "FAKE-OUT", "DARK-PULSE"]},
+                                "Nanu: ...Yeah. You passed.", balls=8, held=[None, None, "DARKINIUM_Z"],
+                                is_boss_battle=True)}},
+    {"text": "Kahuna Nanu", "action": "EVENT", "_look": _NANU, "condition": [NANU_DONE, "not:al_darkinium"],
+     "event": {"lines": ["Nanu: The Darkinium Z. Black Hole Eclipse - try not to hurt yourself.",
+                         "{player_name} received the Darkinium Z!",
+                         "Nanu stamped your Trainer Passport: the Ula'ula Trial Completion stamp!",
+                         "Gladion: ...We go to Aether Paradise. Now. The ferry leaves from Malie's terminal."],
+               "gift_item": {"DARKINIUM_Z": 1}, "give_badge": "ULAULA_STAMP", "flag": "al_darkinium"}},
+    _say("Kahuna Nanu", "Nanu: Go get the girl back, kid.", _look=_NANU, condition=["al_darkinium"])])
+
+MAPS.update({"ALOLA_ROUTE_16": ALOLA_ROUTE_16, "ULAULA_MEADOW": ULAULA_MEADOW, "ALOLA_ROUTE_17": ALOLA_ROUTE_17,
+             "PO_TOWN": PO_TOWN})
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):

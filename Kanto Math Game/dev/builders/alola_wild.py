@@ -68,8 +68,12 @@ PLACES = {
     "ALOLA_ROUTE_11": (142, [0]),        # (Paras line, Ledian, Pancham, Trumbeak, Bounsweet)
     "ALOLA_ROUTE_12": (137, [0]),        # (Alolan Graveler, Manectric, Torkoal, Mudbray)
     "TAPU_VILLAGE": (139, [0]),          # (Alolan Sandshrew, Pelipper, Absol, Snorunt, Gumshoos: the village's grass)
-    "ALOLA_ROUTE_15": (140, [0]),        # (Slowpoke, Pelipper, Gumshoos: the grass by the Aether House)
+    "ALOLA_ROUTE_15": (140, [0, 5]),     # (Pelipper, Gumshoos: the grass by the Aether House and the islands' - batch 9)
     "BLUSH_MOUNTAIN": (150, [0]),        # (Alolan Graveler, Elekid, Torkoal, Dedenne, Charjabug, Mudbray, Togedemaru)
+    # batch 9 (11-30, main): Ula'ula's north
+    "ALOLA_ROUTE_16": (140, [6, 7]),     # (Gumshoos, Scraggy, Pelipper, Alolan Grimer...)
+    "ALOLA_ROUTE_17": (141, [0, 2, 3, 4, 5, 6, 7, 8]),  # (Fearow, Scraggy, Gumshoos, Alolan Raticate... the grass by Po Town)
+    "ULAULA_MEADOW": (147, [0, 1, 2, 3]),  # (Ribombee, Petilil, Floette, Cottonee...)
 }
 
 

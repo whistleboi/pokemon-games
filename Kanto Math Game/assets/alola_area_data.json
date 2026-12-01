@@ -1,4 +1,10 @@
 {
+  "ULAULA_MEADOW_NIGHT_PERCENTAGES": {"743": 20, "670": 20, "741": 20, "168": 20, "548": 10, "546": 10},
+  "ULAULA_MEADOW_DAY_PERCENTAGES": {"743": 20, "670": 20, "741": 20, "166": 20, "548": 10, "546": 10},
+  "ALOLA_ROUTE_17_NIGHT_PERCENTAGES": {"559": 25, "2002": 20, "22": 20, "2013": 15, "227": 11, "168": 5, "625": 4},
+  "ALOLA_ROUTE_17_DAY_PERCENTAGES": {"559": 25, "735": 20, "22": 20, "2013": 15, "227": 11, "166": 5, "625": 4},
+  "ALOLA_ROUTE_16_NIGHT_PERCENTAGES": {"559": 30, "279": 30, "2002": 20, "79": 20},
+  "ALOLA_ROUTE_16_DAY_PERCENTAGES": {"559": 30, "279": 30, "735": 20, "79": 20},
   "ALOLA_LUSH_JUNGLE_NIGHT_PERCENTAGES": {"753": 20, "163": 20, "438": 10, "11": 10, "762": 10, "755": 10, "764": 10, "127": 4, "765": 2, "766": 2, "732": 1},
   "ALOLA_LUSH_JUNGLE_DAY_PERCENTAGES": {"732": 21, "753": 20, "438": 10, "11": 10, "762": 10, "46": 10, "764": 10, "127": 4, "765": 2, "766": 2},
   "ALOLA_ROUTE_8_NIGHT_PERCENTAGES": {"2001": 30, "732": 30, "757": 15, "661": 15, "759": 10},
@@ -247,7 +253,7 @@
   "ULAULA_BEACH_PERCENTAGES": {"739": 100},
   "BLUSH_MOUNTAIN_PERCENTAGES": {"2013": 20, "749": 20, "324": 15, "702": 10, "737": 10, "777": 10, "239": 10, "776": 5},
   "HAINA_DESERT_PERCENTAGES": {"351": 31, "552": 19, "551": 19, "2009": 17, "328": 7, "444": 7},
-  "ULAULA_MEADOW_PERCENTAGES": {"741": 21, "166": 17, "743": 17, "168": 17, "670": 10, "546": 9, "548": 9},
+  "ULAULA_MEADOW_PERCENTAGES": {"743": 20, "670": 20, "741": 20, "166": 10, "548": 10, "546": 10, "168": 10},
   "EXEGGUTOR_ISLAND_PERCENTAGES": {"351": 35, "102": 23, "279": 10, "2017": 8, "423": 8, "705": 8, "357": 6, "127": 4},
   "PONI_WILDS_PERCENTAGES": {"279": 12, "210": 9, "423": 8, "102": 8, "320": 6, "686": 5, "739": 4, "457": 4, "129": 4, "369": 4, "735": 3, "2002": 3, "73": 3, "131": 3, "676": 2, "767": 2, "321": 2, "722": 6, "725": 6, "728": 6},
   "ANCIENT_PONI_PATH_PERCENTAGES": {"279": 20, "210": 20, "102": 18, "423": 13, "686": 11, "735": 7, "2002": 7, "676": 4},
@@ -1425,60 +1431,18 @@
       "route_name": "Ula'ula Meadow",
       "region": "ALOLA",
       "battle_type": "field",
-      "wild_pool_percentages": "ULAULA_MEADOW_PERCENTAGES",
+      "wild_pool_percentages": "ULAULA_MEADOW_PERCENTAGES", "day_pool_percentages": "ULAULA_MEADOW_DAY_PERCENTAGES", "night_pool_percentages": "ULAULA_MEADOW_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Office Worker Michelle",
-          "class": "GENTLEMAN",
-          "sprite": "gentleman.png",
-          "team": [324, 547],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Dancer Mireille",
-          "class": "BEAUTY",
-          "sprite": "beauty.png",
-          "team": [670],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Lass Rylee",
-          "class": "LASS",
-          "sprite": "lass.png",
-          "team": [215, 775],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Golfer Dean",
-          "class": "GENTLEMAN",
-          "sprite": "gentleman.png",
-          "team": [297, 65],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Actor Meredith",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [741],
-          "rewards": {
-            "balls": 3
-          }
-        }
+        {"name": "Dancer Mireille", "class": "DANCER", "sprite": "b2_dancer.png", "team": [670], "levels": [36], "rewards": {"balls": 2}},
+        {"name": "Office Worker Michelle", "class": "OFFICE_WORKER", "sprite": "lady.png", "team": [324, 547], "levels": [36, 36], "rewards": {"balls": 2}, "movesets": {"324": ["FLAME-WHEEL", "RAPID-SPIN"], "547": ["ENERGY-BALL", "DAZZLING-GLEAM"]}},
+        {"name": "Lass Rylee", "class": "LASS", "sprite": "lass.png", "team": [215, 775], "levels": [35, 35], "rewards": {"balls": 2}},
+        {"name": "Golfer Dean", "class": "GOLFER", "sprite": "gentleman.png", "team": [297, 65], "levels": [39, 39], "rewards": {"balls": 2, "FLAME_ORB": 1}, "movesets": {"297": ["KNOCK-OFF", "FAKE-OUT", "ARM-THRUST"], "65": ["RECOVER", "PSYBEAM", "TRICK"]}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "SEARCH THE FLOWERS", "action": "EVENT", "color": "GOLD", "flag_condition": "not ulaula_meadow_flame_orb", "event": {"lines": ["Something is tucked among the red flowers..."], "gift_item": {"FLAME_ORB": 1}, "flag": "ulaula_meadow_flame_orb"}},
         {"text": "Route 17", "action": "EXIT", "target_area": "ALOLA_ROUTE_17", "condition": "can_exit", "color": "RED"},
         {"text": "Route 16", "action": "EXIT", "target_area": "ALOLA_ROUTE_16", "condition": "can_exit", "color": "RED"},
         {"text": "Lake of the Sunne and Moone", "action": "EXIT", "target_area": "LAKE_OF_THE_SUNNE_MOONE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}
@@ -2691,8 +2655,8 @@
       "region": "ALOLA",
       "grass_pool_percentages": "MALIE_CITY_PERCENTAGES",
       "backgrounds": { "main": "malie_city.png", "pokecenter": "malie_center.png" },
-      "has_gym": true,
-      "gym": {"trainers": [], "leader": {"name": "Nanu (Kahuna — Ula'ula Grand Trial)", "class": "GYM_LEADER", "sprite": "nanu_kahuna_ula_ula_grand_trial.png", "team": [302, 552, 2011], "levels": [43, 43, 44], "dialogue": {"intro": ["Nanu: ...You again. Fine. Grand Trial of Ula'ula Island. Let's just get this over with."], "player_won": ["Nanu: ...I was holding back. Take the Darkinium Z. Go."], "player_lost": ["Nanu: ...Told you. You're not ready."]}, "rewards": {"balls": 8, "DARKINIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "DARKINIUM_Z", "movesets": {"302": ["POWER-GEM", "SHADOW-BALL", "FAKE-OUT"], "552": ["CRUNCH", "ASSURANCE", "SWAGGER", "EARTHQUAKE"], "2011": ["POWER-GEM", "FAKE-OUT", "DARK-PULSE"]}}, "requirements": {"badges": 3, "fail_text": ["Nanu won't battle yet.", "Finish Sophocles' and Acerola's trials and deal with Team Skull", "in Po Town first!"], "flags": ["MT_HOKULANI_boss_defeated", "THRIFTY_MEGAMART_boss_defeated", "po_town_cleared"]}},
+      "has_gym": false,
+      
       "travel_options": [
         { "text": "Route 10 (to Mount Hokulani)", "target_area": "ALOLA_ROUTE_10" },
         { "text": "Route 11 (south)", "target_area": "ALOLA_ROUTE_11" },
@@ -2882,14 +2846,23 @@
       "wild_pool_percentages": null,
       "min_rounds": 0,
       "trainer_pool": [
-        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [754, 758], "rewards": {"balls": 3}, "dialogue": {"intro": ["Yo yo yo! Team Skull don't play!"], "player_won": ["Ugh, whatever..."], "player_lost": ["SKULL SKULL SKULL!"]}},
-        {"name": "Guzma", "class": "RIVAL", "sprite": "guzma.png", "is_boss_battle": true, "team": [768, 768, 752], "rewards": {"balls": 10}, "victory_flag": "po_town_cleared", "dialogue": {"intro": ["alola_guzma_intro"], "player_won": ["alola_guzma_won"], "player_lost": ["Guzma: That's what I'm talking about! That's the power of Guzma!"]}, "movesets": {"768": ["SUCKER-PUNCH", "RAZOR-SHELL", "FIRST-IMPRESSION"]}},
-        {"name": "Office Worker Royce", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [605, 375], "rewards": {"balls": 2}, "levels": [40, 40]}
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [757, 753], "levels": [38, 38], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 0"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [568, 228], "levels": [38, 38], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 1"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [167, 624, 42], "levels": [38, 38, 38], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 2"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [96], "levels": [38], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 3"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [559], "levels": [38], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 4"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [93, 2015], "levels": [38, 38], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 5"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [23, 757], "levels": [37, 37], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 6"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [753, 747], "levels": [37, 37], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 7"},
+        {"name": "Office Worker Royce", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [605, 375], "levels": [40, 40], "rewards": {"balls": 2}, "when_flags": ["al_guzma_shady"]},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [624], "levels": [36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 9"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [167], "levels": [36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 10"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [568], "levels": [36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 11"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [559], "levels": [36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 12"}
       ],
       "route_menu": [
-        { "text": "BATTLE TEAM SKULL", "action": "TRAINER", "condition": "has_trainers", "color": "GOLD", "flag_condition": "not po_town_cleared" },
-        { "text": "Route 17", "action": "EXIT", "target_area": "ALOLA_ROUTE_17", "condition": "can_exit", "color": "RED" },
-        { "text": "ROUTE 15", "action": "EXIT", "target_area": "ALOLA_ROUTE_15", "condition": "can_exit", "color": "RED" }
+        {"text": "Route 17", "action": "EXIT", "target_area": "ALOLA_ROUTE_17", "condition": "can_exit", "color": "RED"},
+        {"text": "ROUTE 15", "action": "EXIT", "target_area": "ALOLA_ROUTE_15", "condition": "can_exit", "color": "RED"}
       ],
       "weather": "RAIN"
     },
@@ -3254,15 +3227,13 @@
       "day_pool_percentages": "ALOLA_ROUTE_15_DAY_PERCENTAGES",
       "night_pool_percentages": "ALOLA_ROUTE_15_NIGHT_PERCENTAGES",
       "min_rounds": 2,
-      "trainer_pool": [],
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "Tapu Village", "action": "EXIT", "target_area": "TAPU_VILLAGE", "condition": "can_exit", "color": "RED"},
-        {"text": "Po Town (Team Skull HQ)", "action": "EXIT", "target_area": "PO_TOWN", "condition": "can_exit", "color": "RED"},
-        {"text": "Aether House", "action": "EXIT", "target_area": "AETHER_HOUSE", "condition": "can_exit", "color": "RED"},
-        {"text": "Route 16", "action": "EXIT", "target_area": "ALOLA_ROUTE_16", "condition": ["can_exit"], "color": "RED"}
+      "trainer_pool": [
+        {"name": "Surfer Jennis", "class": "SURFER", "sprite": "swimmer_m.png", "team": [226], "levels": [36], "rewards": {"balls": 2}, "movesets": {"226": ["AIR-SLASH", "SURF"]}},
+        {"name": "Swimmer Jared", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [73], "levels": [35], "rewards": {"balls": 2}},
+        {"name": "Swimmer Alexandria", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [779], "levels": [36], "rewards": {"balls": 2}},
+        {"name": "Ace Trainer Karla", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [2004, 93, 40], "levels": [36, 36, 37], "rewards": {"balls": 2}, "movesets": {"2004": ["IRON-HEAD", "ICE-BALL"], "93": ["SHADOW-BALL", "DARK-PULSE"], "40": ["HYPER-VOICE", "DAZZLING-GLEAM"]}},
+        {"name": "Ace Trainer Yuki", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [443, 2018], "levels": [34, 35], "rewards": {"balls": 2}, "movesets": {"443": ["DRAGON-CLAW", "SLASH"], "2018": ["SHADOW-BONE", "BONEMERANG", "FLAME-WHEEL"]}},
+        {"name": "Swimmer Kyra", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [119, 457], "levels": [35, 35], "rewards": {"balls": 2}}
       ],
       "next_area": "PO_TOWN",
         "sos_pool": "ALOLA_ROUTE_15_SOS_PERCENTAGES"
@@ -3272,13 +3243,11 @@
       "route_name": "Route 16",
       "region": "ALOLA",
       "battle_type": "field",
-      "wild_pool_percentages": "ALOLA_ROUTE_16_PERCENTAGES",
+      "wild_pool_percentages": "ALOLA_ROUTE_16_PERCENTAGES", "day_pool_percentages": "ALOLA_ROUTE_16_DAY_PERCENTAGES", "night_pool_percentages": "ALOLA_ROUTE_16_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Veteran Sina", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "is_boss_battle": true, "team": [730, 745, 748], "rewards": {"balls": 5}},
-        {"name": "Scientist Reid", "class": "SCIENTIST", "sprite": "scientist.png", "team": [737], "rewards": {"balls": 2}, "levels": [32]},
-        {"name": "Preschooler Kindra", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [778], "rewards": {"balls": 2}, "levels": [34]},
-        {"name": "Team Skull Grunt", "class": "TEAM_SKULL", "sprite": "skull_grunt.png", "team": [568], "rewards": {"balls": 2}, "levels": [35]}
+        {"name": "Preschooler Kindra", "class": "PRESCHOOLER", "sprite": "preschooler_f.png", "team": [778], "levels": [34], "rewards": {"balls": 2}},
+        {"name": "Scientist Reid", "class": "SCIENTIST", "sprite": "scientist.png", "team": [737, 2016], "levels": [35, 35], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -3296,16 +3265,14 @@
       "route_name": "Route 17",
       "region": "ALOLA",
       "battle_type": "field",
-      "wild_pool_percentages": "ALOLA_ROUTE_17_PERCENTAGES",
+      "wild_pool_percentages": "ALOLA_ROUTE_17_PERCENTAGES", "day_pool_percentages": "ALOLA_ROUTE_17_DAY_PERCENTAGES", "night_pool_percentages": "ALOLA_ROUTE_17_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Team Skull Grunt",
-          "class": "SKULL",
-          "sprite": "skull_grunt.png",
-          "team": [757, 760],
-          "rewards": { "balls": 2 }
-        }
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [23], "levels": [36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 1"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [747, 2015], "levels": [36, 36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 2"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [2001, 93], "levels": [36, 36], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 3"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [42], "levels": [37], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 4", "victory_flag": "al_r17_gate_a"},
+        {"name": "Team Skull Grunt", "class": "SKULL", "sprite": "skull_grunt.png", "team": [2002], "levels": [37], "rewards": {"balls": 2}, "spot_name": "Team Skull Grunt 5", "victory_flag": "al_r17_gate_b"}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3537,8 +3504,8 @@
   "ALOLA_ROUTE_11_PERCENTAGES": {"775": 30, "732": 20, "674": 20, "166": 10, "168": 10, "47": 5, "756": 5},
   "ALOLA_ROUTE_14_PERCENTAGES": {"456": 25, "129": 16, "746": 16, "779": 16, "279": 12, "73": 6, "72": 6, "592": 4},
   "ALOLA_ROUTE_15_PERCENTAGES": {"279": 50, "79": 20, "735": 15, "2002": 15},
-  "ALOLA_ROUTE_16_PERCENTAGES": {"279": 30, "79": 28, "456": 10, "559": 8, "735": 7, "2002": 7, "739": 6, "73": 4},
-  "ALOLA_ROUTE_17_PERCENTAGES": {"22": 14, "351": 12, "559": 11, "227": 10, "2013": 8, "166": 7, "735": 7, "168": 7, "2002": 7, "674": 7, "625": 4, "739": 3, "704": 3},
+  "ALOLA_ROUTE_16_PERCENTAGES": {"559": 30, "279": 30, "79": 20, "735": 10, "2002": 10},
+  "ALOLA_ROUTE_17_PERCENTAGES": {"559": 25, "22": 20, "2013": 15, "227": 11, "735": 10, "2002": 10, "625": 4, "166": 2, "168": 2},
   "ALOLA_VERDANT_CAVERN_PERCENTAGES": {"41": 45, "2008": 28, "714": 14, "734": 7, "2001": 7},
   "ALOLA_BROOKLET_HILL_PERCENTAGES": {"54": 20, "60": 15, "278": 11, "751": 7, "283": 7, "129": 7, "456": 6, "46": 4, "755": 4, "118": 3, "349": 3, "746": 3, "594": 3, "72": 2, "550": 2, "506": 2},
   "ALOLA_WELA_VOLCANO_PERCENTAGES": {"757": 30, "661": 30, "104": 24, "240": 15, "115": 1},
