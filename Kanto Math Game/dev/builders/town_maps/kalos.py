@@ -6188,7 +6188,8 @@ def _course(no, stages, tm, cond):
 _sm26 = _street(LUMIOSE_SOUTH, _TAXI[0] + 12, _TAXI[1] + 4)
 _add_person(LUMIOSE_SOUTH, *_sm26, _sm(
     26, "Armie", "kx_man_2.png", ["Armie: Burn, Litleo, burn! My Fire team never cools down. Want to feel the heat?"],
-    [667, 229, 322], [30, 30, 30], "Armie: Burned out... Here, keep the fire going with this.", "TM107", [_SM_GO["lv30"]]))
+    [667, 229, 322], [30, 30, 30], "Armie: Burned out... Here, keep the fire going with this.", "TM107", [_SM_GO["lv30"]],
+    sprite="exdy_punktrainer_m.png"))
 _sm_reward(LUMIOSE_SOUTH, 26, {"TM107": 1, "FIRE_STONE": 1}, ["(Armie hands you TM Will-O-Wisp and a Fire Stone.)"])
 _LENAH = LUMIOSE_SOUTH["rooms"]["le_nah"]
 _add_person(_LENAH, *_near_open(_LENAH, 6, 20), _course(29, [("Gourmet Audrey", [511, 672], 30), ("Gourmet Thomas", [515, 318], 30),
@@ -6196,17 +6197,23 @@ _add_person(_LENAH, *_near_open(_LENAH, 6, 20), _course(29, [("Gourmet Audrey", 
 _sm_reward(_LENAH, 29, {"TM103": 1}, ["Rintaro: One Star, cleared. Your reward: TM Substitute."])
 _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ[0] - 8, _HZ[1] + 5), _sm(
     34, "Psychic", "kx_psychic.png", ["Psychic: Light Screen and Reflect - my walls stand firm. Can you break them?"],
-    [666, 64], [34, 34], "Psychic: My walls... crumbled. Take this - build your own.", "TM074", [_SM_GO["lv30"]], sprite="b2_ace_trainer_m.png"))
+    [666, 64], [34, 34], "Psychic: My walls... crumbled. Take this - build your own.", "TM074", [_SM_GO["lv30"]],
+    name="Psychic Mireille", cls="PSYCHIC", sprite="exdy_psychic_f.png",   # (12-01, the encyclopedia card: the walls it promises)
+    movesets={"666": ["LIGHT-SCREEN", "BUG-BUZZ", "PSYBEAM", "SLEEP-POWDER"], "64": ["REFLECT", "PSYBEAM", "RECOVER", "DAZZLING-GLEAM"]}))
 _sm_reward(LUMIOSE_PLAZAS, 34, {"TM074": 1}, ["(You receive TM Reflect.)"])
 
 # ---------------------------------------------------------------------- Lv. 36-45 (Rank E, MM14 / Rank D, MM19)
 _add_person(LUMIOSE_SOUTH_W, *_street(LUMIOSE_SOUTH_W, 50, 120), _sm(
     41, "Hiker", "kx_hiker.png", ["Hiker: Watch your step - this court's full of traps, and I set them."],
-    [95, 323, 569], [36, 36, 37], "Hiker: Sprung my own trap. Here - spikes of your own.", "TM090", [_SM_GO["lv36"]], sprite="b2_veteran_m.png"))
+    [95, 323, 569], [36, 36, 37], "Hiker: Sprung my own trap. Here - spikes of your own.", "TM090", [_SM_GO["lv36"]],
+    name="Hiker Gaston", cls="HIKER", sprite="exdy_hiker.png",   # (12-01: the traps he set - pointed stones, poison spikes)
+    movesets={"95": ["STEALTH-ROCK", "ROCK-SLIDE", "DIG", "IRON-TAIL"], "323": ["EARTH-POWER", "FLAMETHROWER", "YAWN", "ROCK-SLIDE"],
+              "569": ["TOXIC-SPIKES", "SLUDGE-BOMB", "BODY-SLAM", "STOCKPILE"]}))
 _sm_reward(LUMIOSE_SOUTH_W, 41, {"TM090": 1}, ["(You receive TM Spikes.)"])
 _add_person(LUMIOSE_NORTH, *_street(LUMIOSE_NORTH, 120, 60), _sm(
-    46, "Bird Keeper", "kx_backpacker.png", ["Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."],
-    [16, 17, 18], [42, 42, 43], "Bird Keeper: Grounded. You've earned your wings - here.", "TM097", [_SM_GO["lv45"]], sprite="b2_ace_trainer_m.png"))
+    46, "Bird Keeper", "orre_trainer_birdkeeper.png", ["Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."],
+    [16, 17, 18], [42, 42, 43], "Bird Keeper: Grounded. You've earned your wings - here.", "TM097", [_SM_GO["lv45"]],
+    name="Bird Keeper Roland", cls="BIRD_KEEPER", sprite="exdy_birdkeeper.png"))
 _sm_reward(LUMIOSE_NORTH, 46, {"TM097": 1}, ["(You receive TM Fly.)"])
 _add_person(_LENAH, *_near_open(_LENAH, 12, 20), _course(60, [("Gourmet Talia", [18, 334, 663], 45), ("Gourmet Georges", [95, 689, 306], 45),
                                                              ("Gourmet Michelle", [315, 71, 460], 45), ("Gourmet Adeline", [225, 713, 362], 45),
@@ -6217,18 +6224,26 @@ _sm_reward(_LENAH, 60, {"TM314": 1}, ["Rintaro: Two Stars, cleared. Your reward:
 _add_person(LUMIOSE_PLAZAS_S, *_street(LUMIOSE_PLAZAS_S, 60, 40), _sm(
     75, "Girl", "kx_schoolgirl.png", ["Girl: Have you seen Pokemon from Galar? Mine are a little unusual."],
     [2023, 2030], [50, 50], "Girl: You know your stuff. These are for a Galarian Slowpoke - the Cuff and the Wreath.", None,
-    [_SM_GO["lv50"]], sprite="b2_ace_trainer_f.png"))
+    [_SM_GO["lv50"]], name="School Kid Elodie", cls="SCHOOL_KID", sprite="exdy_schoolgirl.png"))
 _sm_reward(LUMIOSE_PLAZAS_S, 75, {"GALARICA_CUFF": 1, "GALARICA_WREATH": 1}, ["(You receive the Galarica Cuff and the Galarica Wreath.)"])
 _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ[0] + 12, _HZ[1] - 4), _sm(
     79, "Fairy Fan", "kx_woman.png", ["Fairy Fan: My Clefairy only know Metronome. Anything can happen - shall we?"],
     [35, 35, 36], [51, 51, 52], "Fairy Fan: Fate swung your way. Take the move itself.", "TM080", [_SM_GO["lv50"]],
-    movesets={"35": ["METRONOME"], "36": ["METRONOME"]}))
+    movesets={"35": ["METRONOME"], "36": ["METRONOME"]}, name="Pokefan Clemence", cls="POKEFAN", sprite="exdy_pokefan_f.png"))
 _sm_reward(LUMIOSE_PLAZAS, 79, {"TM080": 1}, ["(You receive TM Metronome.)"])
-_add_person(LUMIOSE_SOUTH, *_street(LUMIOSE_SOUTH, _TAXI[0] + 3, _TAXI[1] + 3), _sm(
+_cab_opt = _sm(
     88, "Novice Cabbie", "kx_woman_1.png",
-    ["Cabbie: Taxi? I only know the way to Magenta's Pokemon Center... Hop in.",
-     "(A wobbly ride later, you're at Magenta's Center. The cabbie wants to battle - to settle her nerves.)"],
-    [587, 530, 428], [53, 53, 54], "Cabbie: Faster next time, I promise. Take this - for speed.", "TM004", [_SM_GO["lv50"]], cls="DRIVER"))
+    ["Cabbie: Taxi? I'm new... I only know one way - to the Pokemon Center at Magenta Plaza. And my hands won't stop shaking.",
+     "Cabbie: A battle would settle my nerves. Then I'll drive you, promise."],
+    [587, 530, 428], [53, 53, 54], "Cabbie: Nerves settled. Take this - for speed.", "TM004", [_SM_GO["lv50"]],
+    name="Novice Cabbie", cls="DRIVER", sprite="sd_cabbie.png")
+# (12-01, the encyclopedia card: the ride she promised was only words - you never moved. Now her battle comes first, at
+#  the lot, and after it she drives you to Magenta Plaza's Pokemon Center whenever you ask.)
+_cab_opt["event"] = {"flag": _cab_opt["event"]["flag"], "stages": [_cab_opt["event"]],
+                     "then": {"lines": ["Cabbie: Magenta Plaza, the only way I know. Hop in!",
+                                        "(A wobbly ride later, you're at Magenta Plaza's Pokemon Center.)"],
+                              "travel": "LUMIOSE_PLAZAS", "land": [None, *_door_spot(LUMIOSE_PLAZAS, 67, 359)]}}
+_add_person(LUMIOSE_SOUTH, *_street(LUMIOSE_SOUTH, _TAXI[0] + 3, _TAXI[1] + 3), _cab_opt)
 _sm_reward(LUMIOSE_SOUTH, 88, {"TM004": 1}, ["(You receive TM Agility.)"])
 
 # ---------------------------------------------------------------------- Lv. 55-57 (Rank B, after the SBC's invitation, MM26)
@@ -6240,7 +6255,8 @@ _add_person(_LENAH, *_near_open(_LENAH, 18, 20), _course(94, [
 _sm_reward(_LENAH, 94, {"TM181": 1}, ["Rintaro: Three Stars. Magnifique. Your reward: TM Knock Off."])
 _add_person(CENTRICO, *_street(CENTRICO, 50, 80), _sm(
     96, "Artist", "kx_artist_f.png", ["Artist: Battle is art - and art is an explosion. Let us create."],
-    [703, 93, 95, 584, 569, 711], [57] * 6, "Artist: A masterpiece. Take this, and make your own.", "TM237", [_SM_GO["lv55"]]))
+    [703, 93, 95, 584, 569, 711], [57] * 6, "Artist: A masterpiece. Take this, and make your own.", "TM237", [_SM_GO["lv55"]],
+    name="Artist Margaux", cls="ARTIST", sprite="exdy_artistf.png"))
 _sm_reward(CENTRICO, 96, {"TM237": 1}, ["(You receive TM Self-Destruct.)"])
 
 
@@ -6314,7 +6330,7 @@ def _wild_spot(text, rows, look, lines, **more):
     return {"text": text, "action": "EVENT", "_look": look, "event": dict({"world": "kalos_story", "wild": rows, "lines": lines}, **more)}
 
 
-TRASH = "sheet:b2_item_ball.png"
+TRASH = "sheet:obj_trash_can.png"   # (12-01, the encyclopedia card: drawn as a trash can, not an item ball)
 _add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 12, 20), _wild_spot(
     "Shaking trash can", [[568, 1, 35, 35]], TRASH, ["(The trash can is shaking... A Pokemon pops out!)"]))
 _add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 26, 20), _wild_spot(
@@ -6326,9 +6342,9 @@ for _m, _lo, _hi, _w, _f, _at in ((GLITTERING, 15, 17, 85, 15, (20, 50)), (REFLE
     _add_person(_m, *_exit_spot(_m, *_at), _wild_spot("Something on the ceiling", [[527, _w, _lo, _hi], [597, _f, _lo, _hi]],
                                                       "mon:527", ["(Something drops from the ceiling!)"]))
 _add_person(ROUTE_6, *_exit_spot(ROUTE_6, 36, 40), _wild_spot(
-    "Rustling bush", [[531, 1, 10, 12]], "sheet:b2_item_ball.png", ["(The bush is rustling... A Pokemon leaps out!)"]))
+    "Rustling bush", [[531, 1, 10, 12]], "sheet:obj_bush.png", ["(The bush is rustling... A Pokemon leaps out!)"]))
 _GB1 = GLITTERING["rooms"]["b1f"]
-_add_person(_GB1, *_exit_spot(_GB1, 20, 10), {"text": "Cracked rock", "action": "EVENT", "_look": TRASH, "condition": ["not:xy_old_amber"],
+_add_person(_GB1, *_exit_spot(_GB1, 20, 10), {"text": "Cracked rock", "action": "EVENT", "_look": "sheet:obj_cracked_rock.png", "condition": ["not:xy_old_amber"],
                                                "event": {"lines": ["(You smash the cracked rock. Inside, a piece of amber glows!)"],
                                                          "gift_item": {"OLD_AMBER": 1}, "flag": "xy_old_amber"}})
 _FL = AMBRETTE["rooms"]["fossil_lab"]

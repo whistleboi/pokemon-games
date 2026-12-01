@@ -122,4 +122,39 @@ for no, label, n, gate, move, last in ((29, "Full Course *", 3, "za_mm10", "SUBS
           f"SM{no:03d}: {n} Gourmets back to back, the last {t}; {tm} {move.title()}")
 shot("02_le_nah")
 
+print("5) the encyclopedia card (12-01): promises kept, real classes and looks")
+_ev = {}
+for _area in ("LUMIOSE_CITY", "LUMIOSE_PLAZAS", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH", "LUMIOSE_PLAZAS_SOUTH", "LUMIOSE_CENTRICO"):
+    for _o in _tm[_area]["people"]:
+        for _c in (_o if isinstance(_o, list) else [_o]):
+            if isinstance(_c, dict) and isinstance(_c.get("event"), dict):
+                _e = _c["event"]
+                _b = _e.get("battle") or (((_e.get("stages") or [{}])[0]).get("battle"))
+                if _b and str(_e.get("flag", "")).startswith("za_sm"):
+                    _ev[_e["flag"]] = (_c, _e, _b)
+_ps = _ev.get("za_sm034", (None, None, {}))[2]
+check(_ps.get("class") == "PSYCHIC" and "LIGHT-SCREEN" in _ps.get("movesets", {}).get("666", []) and "REFLECT" in _ps.get("movesets", {}).get("64", []),
+      "SM034's Psychic hides behind Light Screen and Reflect, as promised")
+_hk = _ev.get("za_sm041", (None, None, {}))[2]
+check(_hk.get("class") == "HIKER" and "STEALTH-ROCK" in _hk.get("movesets", {}).get("95", []) and "TOXIC-SPIKES" in _hk.get("movesets", {}).get("569", []),
+      "SM041's Hiker sets his traps: Stealth Rock, Toxic Spikes")
+_bad = {f: b.get("class") for f, (_c, _e, b) in _ev.items() if f in ("za_sm034", "za_sm041", "za_sm046", "za_sm075", "za_sm079", "za_sm096")
+        and (b.get("class") == "PKMN_TRAINER" or str(b.get("sprite", "")).startswith("b2_"))}
+check(len(_ev) >= 8 and not _bad, f"the side missions' trainers have their own classes and Kalos portraits ({len(_ev)} met; wrong: {_bad})")
+check(not any("backpacker" in str(c.get("_look")) for f, (c, _e, _b) in _ev.items() if f == "za_sm046"), "the Bird Keeper doesn't walk as a Backpacker")
+_cab = _ev.get("za_sm088", (None, {}, None))[1]
+check((_cab.get("then") or {}).get("travel") == "LUMIOSE_PLAZAS", "the Novice Cabbie's ride is a real one, after her battle")
+at = near("LUMIOSE_CITY", None, "Novice Cabbie")
+st = town("LUMIOSE_CITY", at)
+talk(st, "Novice Cabbie")
+settle(900)
+check(story.current_area_key == "LUMIOSE_PLAZAS", f"talk to her after the battle: off to Magenta Plaza ({story.current_area_key})")
+shot("03_cab_ride")
+_looks = json.dumps([_tm["LOST_HOTEL"], _tm["KALOS_ROUTE_6"], _tm["GLITTERING_CAVE"]])
+check("obj_trash_can.png" in _looks and "obj_bush.png" in _looks and "obj_cracked_rock.png" in _looks,
+      "the Lost Hotel's trash cans, Route 6's bush and the cracked rock look like what they are, not item balls")
+_lg = json.dumps(_tm["KALOS_POKEMON_LEAGUE"])
+check("xy_e4r_" in _lg and "Hennessy" in json.dumps(_tm["BATTLE_CHATEAU"]) and "battle_chateau_cleared" in json.dumps(_tm["BATTLE_CHATEAU"]),
+      "town_maps.json carries the League rematch and the Chateau's ladder (a merge once dropped them)")
+
 print(f"##### {len(fails)} failures")
