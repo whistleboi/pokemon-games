@@ -2290319,7 +2290319,7 @@
        "battle": {
         "name": "Philippe",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_veteran.png",
+        "sprite": "px_philippe.png",
         "team": [
          208,
          212,
@@ -2312992,7 +2312992,7 @@
        "battle": {
         "name": "Vinnie",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_clerk_f.png",
+        "sprite": "px_vinnie.png",
         "team": [
          229,
          319,
@@ -2319820,7 +2319820,7 @@
      "battle": {
       "name": "Philippe",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_veteran_m.png",
+      "sprite": "px_philippe.png",
       "team": [
        208,
        212,
@@ -2327891,7 +2327891,7 @@
       "battle": {
        "name": "Philippe",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_veteran.png",
+       "sprite": "px_philippe.png",
        "team": [
         208,
         212,
@@ -2328027,7 +2328027,7 @@
       "battle": {
        "name": "Vinnie",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_clerk_f.png",
+       "sprite": "px_vinnie.png",
        "team": [
         229,
         319,
@@ -2342810,7 +2342810,7 @@
         "flag": "xy_celosia_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "da_celosia.png",
          "name": "Celosia",
          "team": [
           310,
