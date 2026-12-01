@@ -463,9 +463,15 @@ class Scene:
             if kind == 4:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
-        for prop, (px_, py_, pz_), flip in getattr(self, "props", ()) or ():   # (models stood at run time: Join Avenue's
-            T = np.eye(4, dtype="f4")                                          #  storefronts on their lots, 11-21)
+        for item in getattr(self, "props", ()) or ():   # (models stood at run time: Join Avenue's storefronts on their lots,
+            prop, (px_, py_, pz_), flip = item[:3]      #  11-21; a 4th (yaw, tilt, scale) in degrees turns, tips and sizes
+            T = np.eye(4, dtype="f4")                   #  one - Hyperspace's out-of-place pieces, 12-01)
             T[0, 0] = -1.0 if flip else 1.0
+            if len(item) > 3:
+                yaw, tilt, k = (math.radians(item[3][0]), math.radians(item[3][1]), float(item[3][2]))
+                cy, sy, ct, st = math.cos(yaw), math.sin(yaw), math.cos(tilt), math.sin(tilt)
+                R = np.array([[cy, 0, sy, 0], [0, 1, 0, 0], [-sy, 0, cy, 0], [0, 0, 0, 1]], "f4") @                     np.array([[1, 0, 0, 0], [0, ct, -st, 0], [0, st, ct, 0], [0, 0, 0, 1]], "f4")
+                T = (R @ np.diag([k, k, k, 1.0]).astype("f4") @ T).astype("f4")
             T[0, 3], T[1, 3], T[2, 3] = px_, py_, pz_
             prog["mvp"].write((mvp @ T).T.astype("f4").tobytes())
             if flip:

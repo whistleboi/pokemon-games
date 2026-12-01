@@ -8,6 +8,10 @@ as text (the files keep their own layout). Run once: a second run changes nothin
     python dev/builders/build_hyperspace.py
 """
 import json
+import sys
+
+sys.exit("(12-01) Superseded: the rifts are themes over one Hyperspace Lumiose now - kalos_area_data's HYPERSPACE_THEMES, "
+         "made by kanto_handoff/kalos_check/khyperspace_city.py. This builder would undo that; it stays only as the record.")
 
 HUB = "HYPERSPACE_LUMIOSE"
 # key, name, style, level, taste, stars needed, wild {dex: %}, trainers [(name, class, sprite, team)], stones
@@ -71,7 +75,7 @@ def main():
             "area_type": "route", "route_name": f"Hyperspace: {name}", "region": "KALOS", "battle_type": "distortion",
             "level": level, "backgrounds": {"main": "lumiose_city.png"},
             "wild_pool_percentages": f"{key}_PERCENTAGES",
-            "hyperspace": {"theme": name, "taste": taste, "stars": stars, "stones": stones, "seconds": 180,
+            "hyperspace": {"theme": name, "taste": taste, "stars": stars, "stones": stones, "seconds": 300,
                            "star_berry": STAR_BERRY[NEXT_TASTE[taste]]},
             "trainer_pool": [{"name": n, "class": c, "sprite": s, "team": t, "rewards": {"balls": 2}} for n, c, s, t in trainers],
             "route_menu": [{"text": "HYPERSPACE LUMIOSE", "action": "EXIT", "target_area": HUB, "condition": "can_exit"}],
@@ -81,7 +85,7 @@ def main():
         "backgrounds": {"main": "lumiose_city.png"},
         "explore_options": [{"text": "Donut Shop", "action": "DONUT", "color": "GOLD"},
                             {"text": "About Hyperspace", "action": "NPC", "target": "hyperspace_guide"}],
-        "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_CITY"}]}) + ",")
+        "travel_options": [{"text": "South Boulevard West", "target_area": "LUMIOSE_SOUTH_WEST"}]}) + ",")
     first = text.index(nl) + len(nl)
     text = text[:first] + nl.join(pools) + nl + text[first:]
     anchor = '"STORY_PROGRESSION": {' + nl
