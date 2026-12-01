@@ -61,4 +61,15 @@ check(getattr(t, "area_key", None) == "ALOLA_ROUTE_1", f"Iki Town's south gate l
 if getattr(t, "area_key", None) == "ALOLA_ROUTE_1":
     t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_03_route1.png")
 
+print("4) the rooms: the file's own interiors behind the doors")
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+check(set(_tm["IKI_TOWN"].get("rooms", {})) >= {"hala", "hala_40", "hala_41", "hala_42", "house_43", "house_44", "house_45"},
+      f"Iki Town's rooms ({sorted(_tm['IKI_TOWN'].get('rooms', {}))})")
+check(set(_tm["ALOLA_ROUTE_1"].get("rooms", {})) >= {"home", "home_37", "home_38", "lab", "lab_b1", "house_35"},
+      f"Route 1's rooms ({sorted(_tm['ALOLA_ROUTE_1'].get('rooms', {}))})")
+for _k, _r in (("IKI_TOWN", "hala"), ("IKI_TOWN", "house_44")):
+    t = town(_k, (1, 1), room=_r)
+    check(getattr(t, "room", None) == _r and t._live() is not None, f"{_k} {_r}: walked inside, live from its own scene")
+    t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_04_{_r}.png")
+
 print(f"\n##### {len(fails)} failures")
