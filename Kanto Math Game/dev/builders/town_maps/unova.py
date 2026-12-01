@@ -13152,13 +13152,19 @@ def _swap_text(t):
     return t
 
 
+def _swap_key(k):
+    if k in ("643", "644"):
+        return str(1287 - int(k))
+    return _swap_text(k) if isinstance(k, str) else k
+
+
 def _swap_dragons(o, key=None):
     if isinstance(o, str):
         return _swap_text(o)
     if isinstance(o, list):
         return [_swap_dragons(v, key) for v in o]
     if isinstance(o, dict):
-        return {(_swap_text(k) if isinstance(k, str) else k): _swap_dragons(v, k) for k, v in o.items()}   # (keys too: gift_item's stone)
+        return {_swap_key(k): _swap_dragons(v, k) for k, v in o.items()}   # (keys too: gift_item's stone, movesets' "643")
     if isinstance(o, int) and not isinstance(o, bool) and key in ("id", "team") and o in (643, 644):
         return 1287 - o
     return o
@@ -13249,14 +13255,14 @@ _BC_RES = [   # (name, class, picture, [(species, level)...]) - Black's resident
     ("Backpacker Herman", "BACKPACKER", "b2_backpacker_m.png", [(474, 30)])]
 
 
-def _bc_battle(name, cls, pic, team, lines, double=False):
+def _bc_battle(name, cls, pic, team, lines, double=False, tag="w1bc_win_"):
     first = name.split(" ")[-1]
     b = {"name": name, "class": cls, "sprite": pic, "team": [sp for sp, _l in team], "levels": [lv for _s, lv in team],
          "rewards": {"balls": 3}, "dialogue": {"player_won": ["%s: You're tough! Black City suits you." % first]}}
     if double:
         b["battle_options"] = {"double": True}
     return {"text": name, "action": "EVENT", "event": {
-        "lines": lines, "battle": b, "flag": "w1bc_win_" + first.lower(),
+        "lines": lines, "battle": b, "flag": tag + first.lower(),
         "done": ["%s: Strength is worth something here, and you've got plenty!" % first]}}
 
 
@@ -13274,17 +13280,19 @@ _BC_GOODS = ["FRESH_WATER", "BERRY_JUICE", "YELLOW_SHARD", "GREEN_SHARD", "BLUE_
 _PBC_CENTER = room(1, {4: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
                        2: _say("Clerk ", "Specialty Poke Balls are over here!"),
                        3: _say("Clerk  ", "The counter on the left sells everyday items."),
-                       7: _say("Woman by the PC", "People come to Black City from all over. Some get rich. Some just leave.")},
-                   {}, (42, 37))
+                       7: _say("Woman by the PC", "People come to Black City from all over. Some get rich. Some just leave."),
+                       9: _say("Man by the bench", "I came to Black City with nothing. Now I've got a little less than nothing!"),
+                       8: _say("Girl by the bench", "My Pokemon and I are saving up for something from the Market!")},
+                   {}, (42, 37), extra_people=[(2, 13, PAST_HOME)])   # (two years ago: no Medal Rally; the C-Gear trainer home)
 _PBC_CENTER["title"] = "Pokémon Center"
 _PBC_HOUSE = room(2, {0: _say("Man", "Making money's fine! Just make it the honest way."),
                       1: _say("Woman", "How far would you go to get what you want?")}, {}, (42, 46))
 _PBC_HOUSE["title"] = "House"
 _PBC_MARKET = room(5, {
     0: _bc_battle("Roughneck Johnny", "ROUGHNECK", "b2_roughneck.png", [(576, 65), (553, 65), (596, 65)],
-                  ["Johnny: The Market's for winners. Show me you're one!"], double=True),
+                  ["Johnny: The Market's for winners. Show me you're one!"], double=True, tag="w1bc_market_"),
     1: _bc_battle("Backpacker Kiyo", "BACKPACKER", "b2_backpacker_m.png", [(614, 65), (530, 65), (631, 65)],
-                  ["Kiyo: I came to Black City to trade up. Let's see what you're worth!"], double=True),
+                  ["Kiyo: I came to Black City to trade up. Let's see what you're worth!"], double=True, tag="w1bc_market_"),
     2: {"text": "Market clerk", "action": "EVENT", "event": {
         "lines": ["Welcome to the Black City Market! The rarest goods, for those who can pay!"], "stock": _BC_GOODS}},
     3: {"text": "Man at the back", "action": "EVENT", "event": {

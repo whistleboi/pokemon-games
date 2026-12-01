@@ -440,6 +440,8 @@ check(any(_ver(a, "BLACK_2") and "DARK_STONE" in a["event"]["gift_item"] for a i
       and any(_ver(a, "WHITE_2") and "LIGHT_STONE" in a["event"]["gift_item"] for a in _len),
       "Lenora: the Dark Stone for a Black 2 player, the Light Stone for a White 2 player")
 _n = [a for a in _alts("PAST_N_CASTLE", "throne") if a.get("text") == "N"]
+check(all(str(a["event"]["battle"]["team"][0]) in (a["event"]["battle"].get("movesets") or {}) for a in _n if a["event"]["battle"].get("movesets")),
+      "N's lead dragon has its own moves in either past (the movesets' key swapped too)")
 check(any(_ver(a, "BLACK_2") and a["event"]["battle"]["team"][0] == 643 for a in _n)
       and any(_ver(a, "WHITE_2") and a["event"]["battle"]["team"][0] == 644 for a in _n),
       "N's castle: N leads with Reshiram (White's past) or Zekrom (Black's)")
@@ -463,6 +465,17 @@ try:
     check(len(_shown) == 8, f"eight residents out today ({_shown})")
     _st = town("PAST_BLACK_CITY", (27, 41), "market", face=(0, -1))
     _m0 = story.money
+    _cl = next(o for o in _alts("PAST_BLACK_CITY", "market") if o.get("text") == "Market clerk")
+    from src.states.systems.mart import PokeMartState as _PMS2
+    _mk = _PMS2(g, g.current_state, stock=list(_cl["event"]["stock"]))
+    _items = _mk._shop_items()
+    check(len(_items) == len(_cl["event"]["stock"]) and all(_mk._price(i) > 0 for i in _items),
+          f"the Market's clerk: a shop of its {len(_items)} goods, each priced ({[(i, _mk._price(i)) for i in _items[:4]]}...)")
+    _cc = [o.get("text") for o in _alts("PAST_BLACK_CITY", "center")]
+    check("Medal Box painter" not in _cc and not any("Medal" in str(t) for t in _cc) and "Trainer with a C-Gear" in _cc,
+          "the Center two years ago: no Medal Rally, the C-Gear trainer home")
+    flags["w1bc_market_johnny"] = flags["w1bc_market_kiyo"] = True
+    check(not story.special_condition("world:unova_city:past_wins:1"), "the Market's two don't count toward the man's ten")
     check(not story.special_condition("world:unova_city:past_wins:10"), "the Market's man: nothing before ten wins")
     for _r in ("dave", "karenna", "ken", "marie", "piper", "collin", "eliza", "emi", "lena", "molly"):
         flags["w1bc_win_" + _r] = True
