@@ -643,7 +643,6 @@ _people(_2f, "ALOLA_SCHOOL_56", {
                                     team_choice=_EMILY)}},
         _say("Teacher Emily", "Emily: Captain Ilima came by - he's looking forward to your trial in Verdant Cavern!",
              _look="sheet:hg_middlewoman1.png", condition=["al_school_done"])],
-    2: {"text": "Lillie", "action": "HEAL", "_look": _LILLIE, "condition": [B0_DONE]},
     3: _say("Professor Kukui", "Kukui: Lillie wants to show you Hau'oli City. It's just west along the road!",
             _look=_KUKUI, condition=["al_school_done"]),
 })
@@ -4902,6 +4901,68 @@ _add_person(_hc, *_art_near(_hc, _hw2 // 2, _hh2 - 4), [
                "flag": "al_gren_calm", "battle": _GREN_TOTEM}}])
 
 print("  (batch 16c: Island Scan in %d Centers)" % _scan_n)
+
+# ================================================================== the Alola playthrough's map fixes (alola-ahead, 12-01)
+# Found by dev/checks/alola_playthrough (kanto_handoff/alola_check/make_aplaythrough.py), fixed here on the maps.
+# - Kukui's lab (Hau'oli Outskirts' door 302, the shack on the beach): the walk grid read the beach in front of it as sea
+#   (floor kind 6 is both, as Big Wave Beach's), so the shack stood on an island - its sand east to the beach opened.
+_ho = [list(r) for r in HAUOLI_OUTSKIRTS["art"]]
+for _x in range(121, 126):
+    if _ho[45][_x] == "o":
+        _ho[45][_x] = "s"
+HAUOLI_OUTSKIRTS["art"] = ["".join(r) for r in _ho]
+# - The Trainers' School 2F: the file's person 2 (Lillie) stands on the stairs down (door 301, 26,7), so 2F had no way
+#   down - her spot moved one tile off.
+_add_person(HAUOLI_OUTSKIRTS["rooms"]["school_2f"], 24, 8, {"text": "Lillie", "action": "HEAL", "_look": _LILLIE, "condition": [B0_DONE]})
+# - Big Wave Beach: the bay's west sand band was cut off from the south beach by three of the file's shore tiles at
+#   (30-31, 43-44), so the north beach - the Skull grunts (35, 20) whose battle moves Route 2's Crabrawler - couldn't be
+#   reached at all. The sand runs on round the bay, as in USUM.
+_bw = [list(r) for r in BIG_WAVE_BEACH["art"]]
+for _x, _y in ((30, 43), (30, 44), (31, 44)):
+    _bw[_y][_x] = "s"
+BIG_WAVE_BEACH["art"] = ["".join(r) for r in _bw]
+# - Brooklet Hill: the sand by the first lake (between the grass path down to Lana's lake, x 49-52, and the strip by the
+#   water) is the file's shore sea (kind 6), as Big Wave Beach's was - the picture shows sand. Shut, the entrance didn't
+#   reach Lana at the lake (44, 41), who gives the Lapras Paddle. Open sand from x 53 to the strip, rows 10-23.
+_bh = [list(r) for r in BROOKLET_HILL["art"]]
+for _y in range(10, 24):
+    for _x in range(53, 59):
+        if _bh[_y][_x] == "o":
+            _bh[_y][_x] = "s"
+BROOKLET_HILL["art"] = ["".join(r) for r in _bh]
+# - Lush Jungle's east room has two doors to the jungle floor, (37, 29) and (43, 39), but both its mats led out by
+#   (43, 39) - a pocket of the floor with no way on but back in. The mat you come in on from (37, 29) (row 16) goes back
+#   out there.
+_le = LUSH_JUNGLE["rooms"]["e"]
+assert "u" not in "".join(_le["art"]) and _le["art"][16].count("v") == 1
+_le["art"][16] = _le["art"][16].replace("v", "u")
+_le["exits"]["u"] = "OUT:37,29"
+# - Konikoni City: the lighthouse path from Diglett's Tunnel runs down past the end of the ridge into town (the picture),
+#   but two of the file's tiles there, (19, 22) and (20, 23), shut it - the town below, Olivia's house, unreachable.
+_kk = [list(r) for r in KONIKONI_CITY["art"]]
+for _x, _y in ((19, 22), (20, 23)):
+    if _kk[_y][_x] == "c":
+        _kk[_y][_x] = "."
+KONIKONI_CITY["art"] = ["".join(r) for r in _kk]
+# - Mount Hokulani: Molayne (the file's spot) stood on the one tile below the observatory's door (39, 10) - after his
+#   Steelium Z there was no way in to Sophocles. Two tiles east, same row (so the people keep their order).
+_mh = [list(r) for r in MOUNT_HOKULANI["art"]]
+assert _mh[11][39] == "N" and _mh[11][41] == "." and "N" not in _mh[11][40:42]
+_mh[11][39], _mh[11][41] = ".", "N"
+MOUNT_HOKULANI["art"] = ["".join(r) for r in _mh]
+# - The Shady House's password grunts: the first two only talked, so the Journal had no way-point for them (the balcony
+#   grunt's three passwords). Each sets a flag once heard: al_shady_pw1 (shady_w), al_shady_pw2 (shady_n); the third is
+#   the shady_w2 grunt's battle, al_shady_216a.
+# - Mount Lanakila's left Icy Cave (Ultra Moon zone 205) is cropped 30 rows down (its origin (0, 30)): the crater's side
+#   (the mat at (7, 14)) and the Upper Reaches' side (42, 70) each run up to the room's top edge, where the cut-off part
+#   joined them - so the crater led nowhere and the League couldn't be reached. The two top openings join.
+_r205 = MOUNT_LANAKILA["rooms"]["r205"]
+assert _r205["art"][0][6] == "." and _r205["art"][0][36] == "." and _r205["art"][1][6] == "." and _r205["art"][1][36] == "."
+_r205.setdefault("links", {}).update({"6,0": ["r205", 36, 1], "36,0": ["r205", 6, 1]})
+for _rn, _fl in (("shady_w", "al_shady_pw1"), ("shady_n", "al_shady_pw2")):
+    _pp = PO_TOWN["rooms"][_rn]["people"][0]
+    assert "password" in _pp["event"]["lines"][0]
+    _pp["event"]["flag"] = _fl
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)

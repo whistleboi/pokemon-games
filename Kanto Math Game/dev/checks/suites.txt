@@ -328,4 +328,5 @@ alola_b13              alola    story
 alola_b14              alola    story
 alola_b15              alola    story
 alola_b16              alola    story
+alola_playthrough      alola    long,playthrough
 alola_totem            alola    battle

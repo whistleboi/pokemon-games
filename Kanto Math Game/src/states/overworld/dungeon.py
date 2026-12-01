@@ -621,6 +621,7 @@ def art_recipe(m):
                     legend[ch] = {"figure": [w.get("text") if isinstance(w, dict) else w for w in who]}
                 else:
                     legend[ch] = {"figure": who.get("text") if isinstance(who, dict) else who}
+                legend[ch]["who"] = [w for w in (who if isinstance(who, list) else [who]) if isinstance(w, dict)]   # (each person's own tile)
                 out.append(ch)
             elif c == "D":  # a door: a way out (the building's own, or a gatehouse's), else walked into
                 letter = doors.get((x, y))
@@ -6213,6 +6214,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             t = run.made(i).exits.get((x, y))
             if isinstance(t, str) and t in prog and (i, x, y) != start:
                 outs.setdefault(t, []).append((i, x, y))
+        if str(story.area_region(self.area_key)).upper() in guide.PEOPLE_LINKS:   # (someone who takes you there - Aether
+            for i in {n[0] for n in reach}:                                       #  Paradise's dock, Gladion's boat to Poni:
+                for m in run.made(i).movers:                                      #  the guide's way on, so the marker's too;
+                    ev = m.payload.get("event") if m.kind == "figure" and isinstance(m.payload, dict) else None   # Alola 12-01)
+                    t = ev.get("travel") if isinstance(ev, dict) else None
+                    if isinstance(t, str) and t in prog and t != self.area_key and (i, m.x, m.y) in reach:
+                        outs.setdefault(t, []).append((i, m.x, m.y))
         if not outs:
             return None
         came = getattr(story, "last_area_key", None)
@@ -6600,6 +6608,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 return (to, *spot) if spot and above.tile(*spot) == core.SURF and spot not in above.exits else None
             return None
 
+        warps = [{tuple(w["at"]): tuple(w["to"]) for w in (plan_of(i).get("warps") or ()) if w.get("at") and w.get("to")}
+                 for i in range(len(floors))]   # (a floor's tunnels and drops, walked onto: Wela Volcano Park's; Alola 12-01)
+        warped = {}
         first = (*start, frozenset())
         prev, q, passed = {first: None}, deque([first]), set()
         while q:
@@ -6638,6 +6649,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                         if n2 not in prev:
                             rides[n2] = ((x + dx, y + dy), lab)
                             nxt.append(n2)
+            if not through and cur != first and (x, y) in warps[i]:   # (on a warp's tile: carried to its far end)
+                n2 = (i, *warps[i][(x, y)], tog)
+                if n2 not in prev:
+                    warped[n2] = (x, y)
+                nxt = [n2]
             if not through and statue(i, x, y) is not None:  # (press it: every gate of its flag swings)
                 nxt.append((i, x, y, tog ^ {press[i]}))
             if not through and secrets[i]:   # (a secret switch beside you, not yet pressed: press it once)
@@ -6646,9 +6662,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     if sf and sf not in tog and not story.story_flags.get(sf):
                         nxt.append((i, x, y, tog | {sf}))
             for n in nxt:
-                if n is not None and not through and n[0] == i == self.run.index and self._level_edge((x, y), (n[1], n[2])):
+                _hop = n is not None and warped.get(n) == (x, y)   # (a warp's ride isn't a step across a level's edge)
+                if n is not None and not through and not _hop and n[0] == i == self.run.index and self._level_edge((x, y), (n[1], n[2])):
                     continue   # (no route off one level onto another: dungeon_live._level_edge)
-                if n is not None and not through and n[0] == i and self._height_edge((x, y), (n[1], n[2]), i):
+                if n is not None and not through and not _hop and n[0] == i and self._height_edge((x, y), (n[1], n[2]), i):
                     continue   # (nor up or down a Gen 3 cliff: _height_edge)
                 if n is not None and n not in prev:
                     prev[n] = cur
@@ -6691,6 +6708,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 return (spot, "Switch") if a[0] == self.run.index else None
             if a in passed and prev.get(b) == a:
                 return ((a[1], a[2]), "To " + self._floor_name(b[0]) if b[0] != a[0] else "Warp") if a[0] == self.run.index else None
+            if warped.get(b) == (a[1], a[2]) and prev.get(b) == a:   # (a tunnel or a drop: its tile)
+                return ((a[1], a[2]), "Tunnel") if a[0] == self.run.index else None
             if b[0] != a[0] and dives.get(b) and prev.get(b) == a:   # (Dive / come up: the tile to do it on)
                 return (dives[b][0], dives[b][1]) if a[0] == self.run.index else None
             if b[0] != a[0] and a not in passed and rides.get(b) and prev.get(b) == a:   # (a lift ride: its panel, and the floor to pick)

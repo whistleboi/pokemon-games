@@ -2361221,7 +2361221,7 @@
    "sssoooooooooooooooocoooooooc...................N.........cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
    "sssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
    "ssssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
-   "sssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ooooosssscccccccccc",
+   "sssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ssssssssscccccccccc",
    "ssssssssoooooooooooooooooooossssoo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"...ooooooooooossssccccccccccc",
    "osssssssssooooooooooooooooossssooooc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooooooooooossssccccccccccc",
    "ooossssssssssssoooooooooooosssoooooooc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"...oooooooooossscccccccccccc",
@@ -2362401,8 +2362401,8 @@
      "ccccccccccccccccccccccc..cg.ccccc",
      "ccccccccccccccccccccccc..c..ccccc",
      "ccccccccccccccccccccccc..c..ccccc",
-     "cccccccccccccccccccccccN..NNccccc",
-     "ccccccccccccccccccccccc.....ccccc",
+     "cccccccccccccccccccccccN..^Nccccc",
+     "ccccccccccccccccccccccc.N...ccccc",
      "cccccccc>cccccccccc<ccc.....ccccc",
      "cccc.........................cccc",
      "cccc.........................cccc",
@@ -2362508,14 +2362508,6 @@
       }
      ],
      {
-      "text": "Lillie",
-      "action": "HEAL",
-      "_look": "sheet:al_lillie.png",
-      "condition": [
-       "sm_rotom_dex"
-      ]
-     },
-     {
       "text": "Professor Kukui",
       "action": "EVENT",
       "event": {
@@ -2362526,6 +2362518,14 @@
       "_look": "sheet:al_kukui.png",
       "condition": [
        "al_school_done"
+      ]
+     },
+     {
+      "text": "Lillie",
+      "action": "HEAL",
+      "_look": "sheet:al_lillie.png",
+      "condition": [
+       "sm_rotom_dex"
       ]
      }
     ],
@@ -2370656,20 +2370656,20 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccc.....cccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccoo...........................N..........ccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccoooo.................................e....ccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc.c..oooo......................................ccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc.....ooooossoooooooooooooooo....cccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc......ooooossoooooooooooooooooooccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc......ooooosssooooooooooooooooooccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc....ccccoooossooooooooooooooooooccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccoooossooooooooooooooooooccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccoooossooooooooooooooooooocccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccNooossooooooooooooooooooccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc...Xcccccccooossooooooooooooooooocccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccoosssoooooooooccccNoccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccooossooooooooccccccoccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccsssssccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccss...........................N..........ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccssss.................................e....ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.c..ssss......................................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.....sssssssoooooooooooooooo....cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc......sssssssoooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc......ssssssssooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc....ccccssssssooooooooooooooooooccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccssssssooooooooooooooooooccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccssssssooooooooooooooooooocccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccNsssssooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc...Xcccccccsssssooooooooooooooooocccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccsssssoooooooooccccNoccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccssossooooooooccccccoccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc\"\".ccccccccooossoooooooocccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc\"\"\"ccccccccccccccooooccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"cccccccccccccoccccccccccccccccccccccccccccccccccc",
@@ -2371506,8 +2371506,8 @@
    "ccccccccccccccccccccccccsssssoocccoooooooooooocccccccccccccccccccccccc..........",
    "cccccccccccccccccccccccccsssssccccooooooss.g.ccccccccccccccccccccccccc..........",
    "cccccccccccccccccccccccccccsssccccooooooss...cccccccccccccccccccccccc...........",
-   "ccccccccccccccccccccccccccccsscccoooooooss...cccccccccccccccccccccccc...........",
-   "ccccccccccccccccccccccccccccccccssooooooss...cccccccccccccccccccccccc.......cccc",
+   "ccccccccccccccccccccccccccccsssccoooooooss...cccccccccccccccccccccccc...........",
+   "ccccccccccccccccccccccccccccccssssooooooss...cccccccccccccccccccccccc.......cccc",
    "cccccccccccccccccccccccccccccccssssoooooss...cccccccccccccccccccccccc.......cccc",
    "cccccccccccccccccccccccccccccccccsssooocss...cccccccccccccccccccccccc.......cccc",
    "cccccccccccccccccccccccccccccccccssssossss...cccccccccccccccccccccccc.......cccc",
@@ -2373554,8 +2373554,8 @@
    "cccccc...........c..........cccccccccccccccccccccccccccccccccccccc",
    "cccccc............cc........cccccccccccccccccccccccccccccccccccccc",
    "cccccc............c....c....cccccccccccccccccccccccccccccccccccccc",
-   "cccccc.............c.ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc.............cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc...............ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc..............ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc............cccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc.............ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc............ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2381595,7 +2381595,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccADAccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc...N....cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc.....N..cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc..cccccccc........cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc..ccccccc.........cccccccc....cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc..ccccccc..........cccccc......ccccccccccccccccccccccc",
@@ -2387623,7 +2387623,7 @@
      "cccccccccccccccccccccccccc.........ccccccccccccccc",
      "cc..................................cccccccccccccc",
      "cc..................................cccccccccccccc",
-     "cc......v...........................cccccccccccccc",
+     "cc......u...........................cccccccccccccc",
      "cc...................N..............cccccccccccccc",
      "cc.ccccccc.ccccccccccc.........c...ccccccccccccccc",
      "cccccccccccccccccccccccc.....ccc...ccccccccccccccc",
@@ -2387650,7 +2387650,8 @@
     ],
     "exits": {
      "v": "OUT:43,39",
-     "^": "ROOM:cave"
+     "^": "ROOM:cave",
+     "u": "OUT:37,29"
     },
     "buildings": {},
     "roofs": {
@@ -2389680,7 +2389681,8 @@
       "event": {
        "lines": [
         "Grunt: The second password? Ha! As if... it's POSSE. Oops."
-       ]
+       ],
+       "flag": "al_shady_pw2"
       },
       "_look": "sheet:al_skull_m.png"
      }
@@ -2389801,7 +2389803,8 @@
       "event": {
        "lines": [
         "Grunt: ...zzz... password number 1... SKULL... zzz"
-       ]
+       ],
+       "flag": "al_shady_pw1"
       },
       "_look": "sheet:al_skull_m.png"
      },
@@ -2392548,6 +2392551,18 @@
        ]
       ]
      }
+    },
+    "links": {
+     "6,0": [
+      "r205",
+      36,
+      1
+     ],
+     "36,0": [
+      "r205",
+      6,
+      1
+     ]
     }
    },
    "middle": {
