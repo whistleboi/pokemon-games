@@ -1,4 +1,20 @@
 {
+  "VERDANT_CAVERN_PERCENTAGES": {"41": 35, "2008": 35, "714": 30},
+  "VERDANT_CAVERN_NIGHT_PERCENTAGES": {"41": 35, "2008": 35, "714": 30},
+  "VERDANT_CAVERN_DAY_PERCENTAGES": {"41": 35, "2008": 35, "714": 30},
+  "SEAWARD_CAVE_NIGHT_PERCENTAGES": {"54": 30, "238": 30, "225": 20, "41": 20},
+  "SEAWARD_CAVE_DAY_PERCENTAGES": {"54": 30, "238": 30, "225": 20, "41": 20},
+  "MELEMELE_MEADOW_NIGHT_PERCENTAGES": {"742": 20, "669": 20, "741": 20, "548": 10, "10": 10, "546": 10, "11": 9, "12": 1},
+  "MELEMELE_MEADOW_DAY_PERCENTAGES": {"742": 20, "669": 20, "741": 20, "548": 10, "10": 10, "546": 10, "11": 9, "12": 1},
+  "HAUOLI_CEMETERY_NIGHT_PERCENTAGES": {"92": 40, "198": 40, "41": 20},
+  "HAUOLI_CEMETERY_DAY_PERCENTAGES": {"92": 40, "425": 40, "41": 20},
+  "KALAE_BAY_NIGHT_PERCENTAGES": {"278": 40, "2001": 30, "79": 20, "371": 10},
+  "KALAE_BAY_DAY_PERCENTAGES": {"278": 40, "734": 30, "79": 20, "371": 10},
+  "ALOLA_ROUTE_3_NIGHT_PERCENTAGES": {"742": 30, "56": 30, "21": 30, "701": 10, "371": 1},
+  "ALOLA_ROUTE_3_DAY_PERCENTAGES": {"742": 30, "56": 30, "21": 30, "701": 10, "371": 1},
+  "HAUOLI_OUTSKIRTS_PERCENTAGES": {"731": 20, "736": 15, "734": 10, "165": 10, "427": 10, "10": 10, "2001": 10, "167": 10, "172": 5},
+  "HAUOLI_OUTSKIRTS_NIGHT_PERCENTAGES": {"2001": 20, "731": 20, "167": 20, "736": 15, "427": 10, "10": 10, "172": 5},
+  "HAUOLI_OUTSKIRTS_DAY_PERCENTAGES": {"734": 20, "731": 20, "165": 20, "736": 15, "427": 10, "10": 10, "172": 5},
   "ALOLA_OLD_ROD_POOL_PERCENTAGES": {"129": 50, "746": 30, "72": 20},
   "ALOLA_GOOD_ROD_POOL_PERCENTAGES": {"746": 30, "320": 20, "456": 20, "90": 15, "170": 15},
   "ALOLA_SUPER_ROD_POOL_PERCENTAGES": {"746": 25, "779": 15, "320": 15, "456": 15, "130": 10, "222": 10, "171": 10},
@@ -155,11 +171,11 @@
       "Mom: Say alola to everyone you meet. That's how they say hello here!"
     ]
   },
-  "ALOLA_ROUTE_3_PERCENTAGES": {"21": 36, "56": 20, "742": 14, "371": 6, "701": 4, "739": 4, "225": 4, "734": 4, "2001": 4, "627": 2, "629": 2, "373": 1},
-  "MELEMELE_MEADOW_PERCENTAGES": {"741": 18, "11": 18, "742": 15, "10": 12, "12": 12, "669": 9, "546": 8, "548": 8},
-  "SEAWARD_CAVE_PERCENTAGES": {"41": 45, "129": 12, "339": 12, "54": 10, "238": 6, "225": 6, "86": 4, "2008": 4, "124": 1, "440": 1},
-  "KALAE_BAY_PERCENTAGES": {"278": 19, "79": 17, "456": 8, "371": 7, "746": 7, "129": 7, "90": 7, "734": 5, "2001": 5, "72": 5, "458": 4, "223": 3, "80": 4, "199": 2},
-  "HAUOLI_CEMETERY_PERCENTAGES": {"41": 38, "92": 35, "425": 13, "198": 8, "200": 6},
+  "ALOLA_ROUTE_3_PERCENTAGES": {"742": 30, "56": 30, "21": 30, "701": 10, "371": 1},
+  "MELEMELE_MEADOW_PERCENTAGES": {"742": 20, "669": 20, "741": 20, "548": 10, "10": 10, "546": 10, "11": 9, "12": 1},
+  "SEAWARD_CAVE_PERCENTAGES": {"54": 30, "238": 30, "225": 20, "41": 20},
+  "KALAE_BAY_PERCENTAGES": {"278": 40, "79": 20, "734": 15, "2001": 15, "371": 10},
+  "HAUOLI_CEMETERY_PERCENTAGES": {"92": 40, "425": 20, "41": 20, "198": 20},
   "SANDY_CAVE_PERCENTAGES": {"41": 75, "54": 25},
   "PANIOLA_RANCH_PERCENTAGES": {"749": 31, "506": 24, "241": 21, "128": 14, "179": 10},
   "ALOLA_ROUTE_6_PERCENTAGES": {"731": 22, "133": 19, "506": 17, "736": 13, "174": 8, "749": 6, "734": 6, "2001": 6, "39": 2},
@@ -204,6 +220,7 @@
   "DIGLETTS_TUNNEL_SOS_PERCENTAGES": {"246": 31, "42": 23, "2008": 23, "41": 23},
   "HAINA_DESERT_SOS_PERCENTAGES": {"552": 33, "622": 23, "343": 23, "2009": 15, "328": 6},
   "HANO_BEACH_SOS_PERCENTAGES": {"771": 23, "769": 18, "456": 14, "72": 14, "278": 14, "121": 9, "120": 9},
+  "HAUOLI_CITY_PERCENTAGES": {"278": 23, "676": 20, "63": 15, "439": 15, "81": 10, "2010": 10, "2015": 7},
   "HAUOLI_CITY_SOS_PERCENTAGES": {"63": 15, "278": 14, "676": 12, "2010": 11, "81": 11, "2015": 11, "440": 4, "439": 4, "72": 2, "456": 2, "734": 2, "25": 2, "172": 2, "2001": 2, "223": 2, "458": 2, "122": 2},
   "KALAE_BAY_SOS_PERCENTAGES": {"278": 22, "80": 12, "79": 8, "734": 7, "2001": 7, "746": 6, "90": 6, "372": 5, "371": 5, "199": 4, "223": 4, "130": 3, "129": 2, "72": 2, "456": 2, "458": 2, "224": 2},
   "LUSH_JUNGLE_SOS_PERCENTAGES": {"732": 18, "764": 13, "753": 11, "10": 8, "127": 7, "46": 7, "755": 7, "762": 6, "438": 4, "12": 3, "185": 3, "440": 3, "163": 2, "761": 2, "169": 2, "2009": 2, "757": 1, "164": 1, "42": 1, "758": 1, "636": 1},
@@ -2453,11 +2470,9 @@
       "wild_pool_percentages": "HAUOLI_CEMETERY_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Office Worker Jeremy", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [731], "rewards": {"balls": 3}},
-        {"name": "Preschooler Malia", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [440], "rewards": {"balls": 3}},
-        {"name": "Pokemon Breeder Ikue", "class": "POKEFAN", "sprite": "pokefan_m.png", "team": [25], "rewards": {"balls": 3}},
-        {"name": "Umbreon User Braiden", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [197], "rewards": {"balls": 3}},
-        {"name": "Gentleman Stanley", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [296], "rewards": {"balls": 2}, "levels": [9]}
+        {"name": "Pokemon Breeder Ikue", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [25], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Office Worker Jeremy", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [731], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Preschooler Malia", "class": "PRESCHOOLER", "sprite": "preschooler_f.png", "team": [440], "levels": [8], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -2634,42 +2649,10 @@
       "wild_pool_percentages": "ALOLA_ROUTE_3_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Rising Star Ian",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [54],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Rising Star Tatiana",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [546],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Rising Star Joshua",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [58],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Ace Trainer Makana",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [79, 12],
-          "rewards": {
-            "balls": 4
-          }
-        }
+        {"name": "Rising Star Ian", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [54], "levels": [12], "rewards": {"balls": 2}, "movesets": {"54": ["WATER-GUN"]}},
+        {"name": "Rising Star Tatiana", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [546], "levels": [12], "rewards": {"balls": 2}, "movesets": {"546": ["MEGA-DRAIN"]}},
+        {"name": "Rising Star Joshua", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [58], "levels": [12], "rewards": {"balls": 2}, "movesets": {"58": ["EMBER"]}},
+        {"name": "Ace Trainer Makana", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [79, 12], "levels": [14, 14], "rewards": {"balls": 2}, "movesets": {"79": ["CONFUSION", "WATER-GUN", "YAWN"], "12": ["SILVER-WIND", "ROOST"]}}
       ],
       "route_menu": [
         {
@@ -2722,7 +2705,7 @@
       "region": "ALOLA",
       "backgrounds": { "main": "iki_town.png", "mom_home": "alola_mom_home.png", "kahuna": "iki_trial_grounds.png" },
       "has_gym": true,
-      "travel_options": [
+      "travel_options": [{"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}, {"text": "Route 3", "target_area": "ALOLA_ROUTE_3"}, 
         {"text": "Route 1 (to Hau'oli)", "target_area": "ALOLA_ROUTE_1"},
         {"text": "Ruins of Conflict", "target_area": "RUINS_OF_CONFLICT", "condition": "beat_alola_champion"}
       ],
@@ -2734,25 +2717,7 @@
         {"text": "Meet {rival_name}", "action": "NPC", "target": "alola_hau_intro", "flag_condition": "not met_hau"}
       ],
       "next_area": "ALOLA_ROUTE_1",
-      "on_enter_event": {
-        "type": "trainer_battle",
-        "trainer": {
-          "name": "{rival_name}",
-          "class": "PKMN_TRAINER",
-          "sprite": "{rival_character}",
-          "team": [729],
-          "team_choice": { "722": [725], "725": [728], "728": [722] },
-          "rewards": { "balls": 5 },
-          "victory_flag": "defeated_hau_iki",
-          "dialogue": {
-            "intro": ["{rival_name}: I've been wanting to battle you since I first saw you! Let's go!"],
-            "player_won": ["alola_hau_rival_won"],
-            "player_lost": ["alola_hau_rival_lost"]
-          }
-        },
-        "condition": "has_alola_starter",
-        "flag_check": "defeated_hau_iki"
-      },
+      
         "gym": {"trainers": [], "leader": {"name": "Hala (Kahuna — Melemele Grand Trial)", "class": "GYM_LEADER", "sprite": "hala.png", "team": [66, 296, 739], "levels": [15, 15, 16], "dialogue": {"intro": ["Hala: Ho ho! You've cleared Ilima's trial. Now for the grand trial of Melemele Island!", "I'm Hala, its Kahuna. Show me what you and your Pokemon have built together!"], "player_won": ["Hala: Splendid! You've earned the Fightinium Z. The ferry to Akala Island is yours to take!"], "player_lost": ["Hala: Not yet! Train a little more and come back to the trial grounds."]}, "rewards": {"balls": 6, "FIGHTINIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "FIGHTINIUM_Z", "movesets": {"66": ["LOW-KICK", "LEER", "FOCUS-ENERGY"], "296": ["ARM-THRUST", "FAKE-OUT", "SAND-ATTACK"], "739": ["BUBBLE", "ROCK-SMASH", "LEER"]}}, "requirements": {"badges": 1, "fail_text": ["Hala: The grand trial comes after your first trial.", "Clear Verdant Cavern and beat Captain Ilima in Hau'oli City first!"]}}
     },
     "HAUOLI_CITY": {
@@ -2762,7 +2727,7 @@
       "backgrounds": { "main": "hauoli_city.png", "pokecenter": "hauoli_center.png", "marina": "hauoli_marina.png" },
       "has_gym": true,
       "gym": {"trainers": [], "leader": {"name": "Ilima (Trial Captain)", "class": "GYM_LEADER", "sprite": "ilima_trial_captain.png", "team": [734, 235], "levels": [9, 10], "dialogue": {"intro": ["Ilima: You've completed Verdant Cavern. Now face me — the trial captain — in a proper battle!"], "player_won": ["Ilima: Wonderful! You've earned the Normalium Z! Use Z-Moves wisely."], "player_lost": ["Ilima: Not quite. Train more and return — I'll be here."]}, "rewards": {"balls": 5, "NORMALIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "NORMALIUM_Z", "movesets": {"734": ["TACKLE", "PURSUIT", "LEER"], "235": ["EMBER", "TACKLE"]}}, "requirements": {"badges": 0, "fail_text": "Complete your first trial at Verdant Cavern!", "flag": "VERDANT_CAVERN_boss_defeated"}},
-      "travel_options": [
+      "travel_options": [{"text": "Hau'oli Outskirts", "target_area": "HAUOLI_OUTSKIRTS"}, 
         {"text": "Route 1 (to Iki Town)", "target_area": "ALOLA_ROUTE_1"},
         {"text": "Route 2 (to Hau'oli Outskirts)", "target_area": "ALOLA_ROUTE_2"},
         {"text": "Verdant Cavern", "target_area": "VERDANT_CAVERN"},
@@ -2777,7 +2742,8 @@
       ],
       "next_area": "ALOLA_ROUTE_2",
       "department_store": true,
-        "sos_pool": "HAUOLI_CITY_SOS_PERCENTAGES"
+        "sos_pool": "HAUOLI_CITY_SOS_PERCENTAGES",
+        "grass_pool_percentages": "HAUOLI_CITY_PERCENTAGES"
     },
     "HEAHEA_CITY": {
       "area_type": "town",
@@ -2918,7 +2884,7 @@
       "route_name": "Verdant Cavern",
       "region": "ALOLA",
       "battle_type": "cave",
-      "wild_pool_percentages": "ALOLA_VERDANT_CAVERN_PERCENTAGES",
+      "wild_pool_percentages": "VERDANT_CAVERN_PERCENTAGES",
       "min_rounds": 2,
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3125,6 +3091,9 @@
         "sos_pool": "MOUNT_LANAKILA_SOS_PERCENTAGES",
         "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{friend_name}", "class": "RIVAL", "sprite": "{friend_character}", "is_boss_battle": true, "team": [169, 461, 448, 773], "levels": [52, 52, 52, 53], "rewards": {"balls": 6}, "victory_flag": "defeated_gladion_lanakila", "dialogue": {"intro": ["{friend_name}: ...You. Battle me. I need to see how strong I really am."], "player_won": ["{friend_name}: Hmph. Not bad."], "player_lost": ["{friend_name}: Is that all?"]}}, "flag_check": "defeated_gladion_lanakila", "condition": "has_groundium_z_badge"}]
     },
+    "MAHALO_TRAIL": {"area_type": "town", "route_name": "Mahalo Trail", "region": "ALOLA", "travel_options": [{"text": "Iki Town", "target_area": "IKI_TOWN"}, {"text": "Plank Bridge", "target_area": "MAHALO_BRIDGE"}], "next_area": "IKI_TOWN"},
+    "MAHALO_BRIDGE": {"area_type": "town", "route_name": "Plank Bridge", "region": "ALOLA", "travel_options": [{"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}], "next_area": "MAHALO_TRAIL"},
+    "HAUOLI_OUTSKIRTS": {"area_type": "town", "route_name": "Hau'oli Outskirts", "region": "ALOLA", "grass_pool_percentages": "HAUOLI_OUTSKIRTS_PERCENTAGES", "travel_options": [{"text": "Route 1", "target_area": "ALOLA_ROUTE_1"}, {"text": "Hau'oli City", "target_area": "HAUOLI_CITY"}], "next_area": "ALOLA_ROUTE_1"},
     "ALOLA_ROUTE_1": {
       "area_type": "wild_route",
       "route_name": "Route 1",
@@ -3132,15 +3101,7 @@
       "battle_type": "grass",
       "wild_pool_percentages": "ALOLA_ROUTE_1_PERCENTAGES",
       "min_rounds": 2,
-      "trainer_pool": [
-        {"name": "Youngster Koharu", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [722], "rewards": {"balls": 2}},
-        {"name": "Lass Audrey", "class": "LASS", "sprite": "lass.png", "team": [10], "rewards": {"balls": 2}, "levels": [3]},
-        {"name": "Preschooler Oliver", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [734], "rewards": {"balls": 2}, "levels": [4]},
-        {"name": "Youngster Kevin", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [736], "rewards": {"balls": 2}, "levels": [6]},
-        {"name": "Lass Madison", "class": "LASS", "sprite": "lass.png", "team": [278], "rewards": {"balls": 2}, "levels": [6]},
-        {"name": "Youngster Jimmy", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [10], "rewards": {"balls": 2}, "levels": [3]},
-        {"name": "Swimmer Natasha", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [278], "rewards": {"balls": 2}, "levels": [7]}
-      ],
+      "trainer_pool": [{"name": "Lass Audrey", "class": "LASS", "sprite": "lass.png", "team": [427], "levels": [3], "rewards": {"balls": 1}}, {"name": "Youngster Jimmy", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [10], "levels": [3], "rewards": {"balls": 1}}, {"name": "Preschooler Oliver", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [2001], "levels": [3], "rewards": {"balls": 1}}],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -3164,13 +3125,11 @@
       "wild_pool_percentages": "ALOLA_ROUTE_2_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Youngster Hiroshi", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [734, 735], "rewards": {"balls": 2}},
-        {"name": "Beauty Krystal", "class": "BEAUTY", "sprite": "beauty.png", "team": [92], "rewards": {"balls": 2}, "levels": [9]},
-        {"name": "Preschooler Kaleb", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [21], "rewards": {"balls": 2}, "levels": [8]},
-        {"name": "Backpacker Ashley", "class": "BACKPACKER", "sprite": "camper.png", "team": [546], "rewards": {"balls": 2}, "levels": [10]},
-        {"name": "Preschooler Malia", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [742], "rewards": {"balls": 2}, "levels": [9]},
-        {"name": "Pokemon Breeder Jay", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [12], "rewards": {"balls": 2}, "levels": [10]},
-        {"name": "Lass Isabella", "class": "LASS", "sprite": "lass.png", "team": [200], "rewards": {"balls": 2}, "levels": [9]}
+        {"name": "Beauty Krystal", "class": "BEAUTY", "sprite": "beauty.png", "team": [742], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Preschooler Dylan", "class": "PRESCHOOLER", "sprite": "preschooler_m.png", "team": [425], "levels": [8], "rewards": {"balls": 2}},
+        {"name": "Gentleman Stanley", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [198], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Jay", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [744], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Lass Isabella", "class": "LASS", "sprite": "lass.png", "team": [669], "levels": [9], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3658,8 +3617,8 @@
       "reward": "Necrozma encounter"
     }
   ],
-  "ALOLA_ROUTE_1_PERCENTAGES": {"10": 12, "731": 10, "734": 8, "2001": 8, "165": 6, "167": 6, "438": 6, "278": 5, "79": 5, "427": 4, "172": 4, "446": 4, "736": 4, "2010": 4, "81": 3, "11": 3, "744": 2, "2015": 2, "686": 1, "570": 1},
-  "ALOLA_ROUTE_2_PERCENTAGES": {"21": 13, "235": 12, "296": 11, "96": 11, "734": 8, "2001": 8, "63": 7, "742": 7, "23": 6, "58": 6, "2010": 5, "676": 2, "206": 2, "739": 2},
+  "ALOLA_ROUTE_1_PERCENTAGES": {"10": 35, "427": 30, "734": 18, "2001": 18},
+  "ALOLA_ROUTE_2_PERCENTAGES": {"23": 20, "296": 15, "96": 15, "235": 10, "676": 6, "2010": 6, "63": 6, "734": 5, "2001": 5, "58": 4, "742": 4, "21": 4},
   "ALOLA_ROUTE_4_PERCENTAGES": {"731": 20, "133": 17, "506": 16, "749": 11, "736": 11, "174": 7, "734": 6, "2001": 6, "739": 6},
   "ALOLA_ROUTE_5_PERCENTAGES": {"753": 16, "11": 14, "736": 13, "10": 12, "12": 12, "506": 7, "731": 5, "732": 5, "438": 5, "2008": 5, "739": 5},
   "ALOLA_ROUTE_7_PERCENTAGES": {"771": 18, "129": 14, "746": 14, "120": 14, "456": 11, "72": 11, "278": 11, "2008": 7},
@@ -3684,7 +3643,9 @@
     "ALOLA": {
       "order": 7,
       "subtitle": "GEN 7 / SUN / MOON",
-      "start_area": "IKI_TOWN",
+      "start_area": "HAUOLI_OUTSKIRTS",
+      "starter_in_town": true,
+      "start_room": ["bedroom", 5, 6],
       "starters": [722, 725, 728],
       "professor": "Professor Kukui",
       "intro_text": "alola_kukui_intro",
@@ -3704,8 +3665,8 @@
   },
   "ALOLA_AETHER_PARADISE_PERCENTAGES": {"749": 34, "771": 33, "777": 33},
   "ALOLA_ULTRA_SPACE_PERCENTAGES": { "793": 10, "794": 10, "795": 10, "796": 10, "797": 10, "798": 10, "799": 10, "805": 10, "806": 10, "803": 10 },
-  "ALOLA_ROUTE_1_DAY_PERCENTAGES": {"734": 19, "165": 15, "10": 14, "731": 12, "438": 7, "427": 5, "172": 5, "446": 5, "736": 4, "278": 4, "79": 4, "11": 3, "744": 2},
-  "ALOLA_ROUTE_1_NIGHT_PERCENTAGES": {"2001": 19, "167": 15, "10": 14, "731": 12, "438": 7, "427": 5, "172": 5, "446": 5, "736": 4, "278": 4, "79": 4, "11": 3, "744": 2},
-  "ALOLA_ROUTE_2_DAY_PERCENTAGES": {"734": 15, "96": 12, "21": 12, "235": 11, "296": 8, "63": 7, "742": 7, "23": 6, "58": 6, "2010": 5, "676": 2, "206": 2, "2001": 4, "2002": 4},
-  "ALOLA_ROUTE_2_NIGHT_PERCENTAGES": {"2001": 14, "296": 11, "21": 11, "235": 10, "96": 8, "63": 7, "742": 7, "23": 6, "58": 6, "2010": 5, "739": 4, "676": 2, "206": 2, "734": 4, "735": 4}
+  "ALOLA_ROUTE_1_DAY_PERCENTAGES": {"734": 35, "10": 35, "427": 30},
+  "ALOLA_ROUTE_1_NIGHT_PERCENTAGES": {"2001": 35, "10": 35, "427": 30},
+  "ALOLA_ROUTE_2_DAY_PERCENTAGES": {"296": 20, "23": 20, "235": 10, "734": 10, "96": 10, "676": 6, "2010": 6, "63": 6, "58": 4, "742": 4, "21": 4},
+  "ALOLA_ROUTE_2_NIGHT_PERCENTAGES": {"96": 20, "23": 20, "235": 10, "2001": 10, "296": 10, "676": 6, "2010": 6, "63": 6, "58": 4, "742": 4, "21": 4}
 }

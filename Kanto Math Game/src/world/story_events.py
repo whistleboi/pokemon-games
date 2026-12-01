@@ -711,6 +711,48 @@ EVENTS.update({
     "xy_vs_recorder": {"lines": [], "gift_item": {"VS_RECORDER": 1}, "flag": "xy_vs_recorder_got"},
 })
 
+# ---------------- Alola (the walked pilot, 11-30: USUM's opening - the outskirts, Route 1, Iki Town, Mahalo Trail; the
+# scenes: dev/builders/town_maps/alola.py; teams and levels from Ultra Moon's own trainers, alola_rom_tools/smcontent.py)
+EVENTS.update({
+    "sm_starter": {"starter": "ALOLA"},
+    "sm_hau_battle": {"flag": "sm_hau_battled", "battle": {   # (USUM's first battle: Hau's starter, Lv. 5, the one weak to yours)
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [728], "level": 5,
+        "team_choice": {"722": [728], "725": [722], "728": [725]},
+        "movesets": {"728": ["POUND", "WATER-GUN", "GROWL"], "722": ["TACKLE", "LEAFAGE", "GROWL"],
+                     "725": ["SCRATCH", "EMBER", "GROWL"]},
+        "rewards": {"balls": 0},
+        "dialogue": {"player_won": ["Hau: Whoa! That was awesome! You and your Pokemon are amazing!"],
+                     "player_lost": ["Hau: We did it! That was so much fun!"]}}},
+    "sm_spearow": {"flag": "sm_spearow_beaten", "battle": {   # (the Spearow on Plank Bridge: USUM's Lv. 4, Leer + Pursuit)
+        "name": "Spearow", "class": "POKEMON", "sprite": "hau.png", "team": [21], "levels": [4],
+        "movesets": {"21": ["LEER", "PURSUIT"]}, "rewards": {"balls": 0}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["(The Spearow flaps away, and the old bridge sways under your feet.)"]}}},
+    "sm_sparkling_stone": {"lines": ["{player_name} received the Sparkling Stone!"], "flag": "sm_sparkling_stone"},
+    "sm_pokedex": {"lines": ["{player_name} received the Pokedex!", "{player_name} received the Trainer Passport!"],
+                   "flag": "received_pokedex_alola"},
+    "sm_catch_gift": {"gift_item": {"balls": 10, "POTION": 5}, "flag": "sm_catch_gift"},   # (USUM: Kukui's 10 Poke Balls, 5 Potions)
+    "sm_hau_battle2": {"flag": "sm_hau_battled2", "battle": {   # (the festival, on Iki Town's stage: Ultra Moon's trainers 9-11)
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [172, 728], "levels": [6, 7],
+        "team_choice": {"722": [172, 728], "725": [172, 722], "728": [172, 725]},
+        "movesets": {"172": ["THUNDER-SHOCK", "CHARM", "TAIL-WHIP"], "728": ["POUND", "WATER-GUN", "GROWL"],
+                     "722": ["TACKLE", "LEAFAGE", "GROWL"], "725": ["SCRATCH", "EMBER", "GROWL"]},
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Hau: Aww, I lost again! But that was the best battle ever!"],
+                     "player_lost": ["Hau: Yeah! Tapu Koko, did you see that?"]}}},
+    "sm_z_ring": {"gift_item": {"Z_RING": 1}, "flag": "sm_z_ring"},   # (made from the Sparkling Stone: zpower.Z_RING)
+    "sm_rotom_dex": {"lines": ["Your Pokedex became the Rotom Dex!"], "flag": "sm_rotom_dex"},
+    "sm_mom_money": {"lines": ["Mom: Here, sweetie - a little something for your travels."], "gift_item": {"money": 30000},
+                     "flag": "sm_mom_money"},   # (USUM: Mom's $30,000 as Lillie takes you to the lab)
+})
+
+EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 - the Ekans that lunges out of Route 2's
+    #  first tall grass, Lv. 10)
+    "al_r2_ekans": {"flag": "al_r2_ekans", "battle": {
+        "name": "Ekans", "class": "POKEMON", "sprite": "hau.png", "team": [23], "levels": [10], "rewards": {"balls": 0},
+        "is_boss_battle": True,
+        "dialogue": {"player_won": ["(The Ekans slithers back into the grass.)"]}}},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",
