@@ -12897,3 +12897,76 @@ _reach_item(MAPS["VIRBANK_CITY"], 13, 1)   # (Virbank's Rare Candy, the file's n
 # five levels in a tile or two - the 3D ground and Black 2's heights both read a cliff, but they are the only ways to the Iron
 # and the Star Piece: walked up and down as the game does (both walkers' _level_edge skip a map's "slopes")
 TODAY_IS["r18"]["slopes"] = ["%d,%d" % (x, y) for x in (33, 34, 35) for y in (10, 11, 12)] +     ["%d,%d" % (x, y) for x in range(22, 28) for y in (41, 42)]
+
+# ---- Black 2's in-game trades from the file (11-30: a/1/6/3, records 24-30 - u32 species, form, level, six IVs (HP, Atk, Def,
+# Spe, SpA, SpD), ability slot, nature, gender, OT id, ..., held item, ..., the species wanted, nickname / OT text lines in
+# system text 37): each trade's Pokemon at its own level, holding its item, with its IVs and nickname (records 0-23 are the
+# Xtransceiver friend's). Keyed by the species given.
+def _ivs(hp, at, df, sp, sa, sd):
+    return {"HP": hp, "ATTACK": at, "DEFENSE": df, "SPEED": sp, "SPATK": sa, "SPDEF": sd}
+
+
+B2_TRADES = {548: {"level": 20, "item": "POWER_ANKLET", "ivs": _ivs(20, 20, 20, 20, 31, 20), "nickname": "Petulia"},   # (Route 4, Black 2)
+             546: {"level": 20, "item": "POWER_WEIGHT", "ivs": _ivs(20, 20, 20, 20, 31, 20), "nickname": "Fluffee"},   # (Route 4, White 2)
+             526: {"level": 35, "item": "LEPPA_BERRY", "ivs": _ivs(20, 31, 20, 20, 20, 20), "nickname": "Gigalith"},   # (Route 7)
+             465: {"level": 45, "item": "SITRUS_BERRY", "ivs": _ivs(31, 20, 20, 20, 20, 20), "nickname": "Tangles"},   # (Humilau)
+             479: {"level": 60, "item": "MAX_ELIXIR", "ivs": _ivs(20, 20, 20, 20, 20, 31), "nickname": "Bucky"},   # (Route 15's house)
+             424: {"level": 40, "item": "SITRUS_BERRY", "ivs": _ivs(20, 20, 20, 31, 20, 20), "nickname": "Ambidexter"},   # (Accumula)
+             65: {"level": 40, "item": "LUM_BERRY", "ivs": _ivs(20, 20, 20, 31, 20, 20), "nickname": "Beardy"}}   # (Accumula)
+
+
+def _with_trades(o):
+    if isinstance(o, dict):
+        tr = (o.get("event") or {}).get("trade") if isinstance(o.get("event"), dict) else None
+        if isinstance(tr, dict) and int(tr.get("give", 0)) in B2_TRADES:
+            tr.update(B2_TRADES[int(tr["give"])])
+        for v in o.values():
+            _with_trades(v)
+    elif isinstance(o, list):
+        for v in o:
+            _with_trades(v)
+
+
+for _k, _m in MAPS.items():
+    if not _k.startswith("PAST_"):
+        _with_trades(_m)
+
+# ...and two years ago, Pokemon White's own (a/1/6/5 records 0, 1, 4, 6; nicknames from Bulbapedia's BW in-game trade table,
+# which matches the file's levels, items and IVs): Route 7's Emolga, Route 15's Rotom, and Nacrene's Cottonee / Petilil trade
+# (its house, White's zone 23 person 1 - Black 2 players get the Petilil, White 2 players the Cottonee, as Route 4 today).
+# Driftveil's Basculin-for-Minccino and Undella's summer Munchlax-for-Cinccino: their traders not found in White's zone text
+# yet (ROADMAP_UNOVA).
+W1_TRADES = {587: {"level": 30, "item": "LUM_BERRY", "ivs": _ivs(20, 20, 31, 20, 20, 20), "nickname": "Minipete"},
+             479: {"level": 60, "item": "MAX_ELIXIR", "ivs": _ivs(20, 20, 20, 20, 20, 31), "nickname": "Eeks"}}
+
+
+def _with_w1_trades(o):
+    if isinstance(o, dict):
+        tr = (o.get("event") or {}).get("trade") if isinstance(o.get("event"), dict) else None
+        if isinstance(tr, dict) and int(tr.get("give", 0)) in W1_TRADES:
+            tr.update(W1_TRADES[int(tr["give"])])
+        for v in o.values():
+            _with_w1_trades(v)
+    elif isinstance(o, list):
+        for v in o:
+            _with_w1_trades(v)
+
+
+for _k, _m in MAPS.items():
+    if _k.startswith("PAST_"):
+        _with_w1_trades(_m)
+
+
+def _w1_nacrene_trade(version, want, give, nick, wname, gname):
+    return {"text": "Girl who wants %s" % wname, "action": "EVENT", "condition": ["unova_version:" + version], "event": {
+        "lines": ["Hi! Do you have a Pokemon called %s? Would you like to trade your %s for my %s?" % (wname, wname, gname),
+                  "Wow. Thanks! Then, let's trade!"],
+        "trade": {"want": want, "give": give, "level": 15, "item": "CHERI_BERRY", "ivs": _ivs(20, 20, 20, 20, 31, 20),
+                  "nickname": nick}, "flag": "w1_nacrene_trade",
+        "fail": ["I'd like to trade for a %s..." % wname],
+        "done": ["Yay! Please take good care of my %s! I will take good care of your %s!" % (gname, wname)]}}
+
+
+_add_person(MAPS["PAST_NACRENE_CITY"]["rooms"]["house_se"], 3, 2,
+            [_w1_nacrene_trade("BLACK_2", 546, 548, "Lillil", "Cottonee", "Petilil"),
+             _w1_nacrene_trade("WHITE_2", 548, 546, "Fluffee", "Petilil", "Cottonee")])

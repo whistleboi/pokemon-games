@@ -304,8 +304,8 @@ check(mi["exits"].get("^") == "PAST_UNOVA_ROUTE_7" and set(r7["exits"].values())
       and r7["edge_to"].get("20,63") == [52, 33] and mi["edge_to"].get("52,32") == [20, 62],
       "Mistralton -> Route 7 -> Celestial Tower and Twist Mountain")
 trade = r7["rooms"]["house_w"]["people"]
-check(any(isinstance(c, dict) and (c.get("event") or {}).get("trade") == {"want": 525, "give": 587} for o in trade
-          for c in (o if isinstance(o, list) else [o])), "the west house's hiker: his Emolga for your Boldore, as BW")
+check(any(isinstance(c, dict) and {k: (c.get("event") or {}).get("trade", {}).get(k) for k in ("want", "give", "level", "nickname")} == {"want": 525, "give": 587, "level": 30, "nickname": "Minipete"} for o in trade
+          for c in (o if isinstance(o, list) else [o])), "the west house's hiker: his Emolga for your Boldore, as BW (White's file: Minipete, Lv 30)")
 cts = [tmaps[k] for k in ("PAST_CELESTIAL_TOWER", "PAST_CELESTIAL_TOWER_2F", "PAST_CELESTIAL_TOWER_3F", "PAST_CELESTIAL_TOWER_4F",
                           "PAST_CELESTIAL_TOWER_ROOF")]
 check(all(c["exits"] for c in cts) and cts[4]["exits"] == {"v": "PAST_CELESTIAL_TOWER_4F"} and "16,10" in cts[4].get("sign_events", {}),
