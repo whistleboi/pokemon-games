@@ -94,6 +94,8 @@ def at(flags=(), items=(), badges=0, late=False, drop=()):
     story.player_team = [ace(), ace()]
     for f in (list(STORY) if late else []) + list(flags):
         story.story_flags[f] = True
+    if story.story_flags.get("got_poketch"):   # (Platinum's order: Barry's Parcel at the Trainers' School comes first; 11-30)
+        story.story_flags["sinnoh_got_parcel"] = story.story_flags["sinnoh_parcel_delivered"] = True
     for i in (ITEMS if late else []) + list(items):
         story.inventory[i] = 1
     for d_ in drop:
@@ -156,7 +158,7 @@ SORTED = {
     "T01R0202": ("not a gate", "Barry's 'There you are!' cutscene in his house"),
     "R201": ("R1", "Route 201 to Sandgem waits on your starter"),
     "R202": ("J0", "Dawn's catching lesson plays across Route 202"),
-    "C01|trigger, script 3": ("J1", "Looker stops you at Jubilife's north exit until you have the Pokétch"),
+    "C01|trigger, script 3": ("J1", "Looker stops you at Jubilife's east exit until the Trainers' School and the Pokétch"),
     "C01|trigger, script 19": ("J2", "the Global Terminal guide turns you away with no badge"),
     "C01|trigger, script 28": ("kept", "Looker's Pal Pad talk: no Pal Pad (wireless play) in ours"),
     "C01|person": ("J1", "Looker himself (ours: he walks out at the north exit)"),
@@ -286,8 +288,10 @@ def _j0():
 title("J0", "Route 202: Dawn's catching lesson")
 guarded("J0", _j0)
 
-title("J1", "Jubilife: Looker stops you at the north exit until you have the Pokétch")
-guarded("J1", lambda: (at(flags=STORY[:5]), cross("J1", "BEFORE", "JUBILIFE_CITY", (60, 22), (59, 22), False, what="no Pokétch"),
+title("J1", "Jubilife: Looker stops you at the east exit until you've been to the Trainers' School and have the Pokétch")
+guarded("J1", lambda: (at(flags=STORY[:5] + ["sinnoh_got_parcel"]), cross("J1", "SCHOOL", "JUBILIFE_CITY", (60, 22), (59, 22), False, what="the Parcel not delivered"),
+                       at(flags=STORY[:5] + ["sinnoh_got_parcel", "sinnoh_parcel_delivered"]),
+                       cross("J1", "BEFORE", "JUBILIFE_CITY", (60, 22), (59, 22), False, what="the School, no Pokétch"),
                        at(flags=STORY[:6]), cross("J1", "AFTER", "JUBILIFE_CITY", (60, 22), (59, 22), True, what="the Pokétch")))
 
 title("J2", "Jubilife: the Global Terminal guide turns you away with no badge")
