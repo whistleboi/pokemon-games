@@ -98,8 +98,8 @@ check(type(cur).__name__ == "WildBattleState" and getattr(cur, "victory_flag", "
 
 print("4) EX3: Zeraora")
 flags.update({"za_ex1": True, "za_ex2": True})
-meet("LUMIOSE_NORTH_EAST", None, "Boy on the roof"); settle(300)
-check(flags.get("za_ex3_candy"), "the Popping Candy, the Plasma Donut, the portal")
+meet("LUMIOSE_NORTH_EAST", None, "Boy"); settle(300)
+check(flags.get("za_ex3_candy"), "the boy by the station, his Popping Candy, the portal (12-01: no bread trade or donut - neither is built)")
 meet("LUMIOSE_NORTH_EAST", None, "Portal")
 t = fight()
 check(flags.get("za_ex3_rogue") and t and t[0][0] == 807, f"the Rogue Zeraora ({t})")

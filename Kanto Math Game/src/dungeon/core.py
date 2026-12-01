@@ -355,6 +355,8 @@ def drawn_floor(recipe, index, entrance=None, figures=()):
                 if fig not in floor.spots:   # (a list: several people for one spot, one at a time: Route 20's Hiker Jerome)
                     floor.spots[fig] = (x, y)
                 floor.__dict__.setdefault("spot_queue", {}).setdefault(fig, []).append((x, y))   # (several trainers of one name: each its own spot, in reading order)
+            for _w in what.get("who") or ():
+                floor.__dict__.setdefault("spot_who", []).append((_w, (x, y)))
     for t in map(tuple, plan.get("exit_order") or ()):  # (several mouths to one place that pair up out of reading order: these come last, in this order: Mt. Mortar's four)
         if t in exits:
             exits[t] = exits.pop(t)
@@ -393,8 +395,13 @@ def drawn_floor(recipe, index, entrance=None, figures=()):
         floor.start = min(((x, y) for y in range(h) for x in range(w)
                            if floor.walkable(x, y) and (x, y) not in exits),
                           key=lambda t: abs(t[0] - cx) + abs(t[1] - cy), default=(1, 1))
+    _who = getattr(floor, "spot_who", None) or []
     for payload in figures:
-        spot = floor.spots.get(payload.get("text") if isinstance(payload, dict) else payload)
+        _key = payload.get("text") if isinstance(payload, dict) else payload
+        spot = floor.spots.get(_key)
+        if isinstance(payload, dict) and len({xy for w, xy in _who if w.get("text") == _key}) > 1:   # (several people of one
+            _me = {k: v for k, v in payload.items() if k != "_floor"}   #  name - Verdant Cavern's two dens, two Poke Balls: each
+            spot = next((xy for w, xy in _who if w == _me), spot)       #  on its own tile, not all on the first; Alola 12-01)
         if spot is None and (recipe.get("image") or recipe.get("art")):  # (the route's people: on open ground)
             name = payload.get("text") if isinstance(payload, dict) else str(payload)
             spot = _free_tile(floor, random.Random(f"{recipe.get('seed')}:{name}"), far_from=floor.start, min_dist=4)
@@ -904,6 +911,9 @@ class Run:
         if index < len(self.floors):
             f = self.floors[index]
             spot = f.spots.get(payload.get("text") if isinstance(payload, dict) else payload)
+            if isinstance(payload, dict):   # (several people of one name: this one's own tile - Brooklet Hill's two Lanas, 12-01)
+                _me = {k: v for k, v in payload.items() if k != "_floor"}
+                spot = next((xy for w, xy in (getattr(f, "spot_who", None) or ()) if w == _me), spot)
             if spot is not None and f.occupied(*spot):   # (a wild Pokemon wandered onto its own spot: it moves, not the figure.
                 wild = next((m for m in f.movers if m.kind == "wild" and (m.x, m.y) == tuple(spot)), None)   # Mt. Moon's fossils)
                 if wild is not None:

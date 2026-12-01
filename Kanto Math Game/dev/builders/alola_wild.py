@@ -91,6 +91,16 @@ PLACES = {
 }
 
 
+ORICORIO_STYLES = {1: 7041, 2: 7042, 3: 7043}   # (the file's Oricorio forms: 1 Pom-Pom, 2 Pa'u, 3 Sensu - Alola batch 17)
+
+
+def _form_pid(alolan, slot):
+    """Our id for a table slot: Oricorio's style by its form; else form 1 is the Alolan form."""
+    if slot["species"] == 741 and slot["form"] in ORICORIO_STYLES:
+        return ORICORIO_STYLES[slot["form"]]
+    return alolan.get(slot["species"], slot["species"]) if slot["form"] == 1 else slot["species"]
+
+
 def _ids():
     sd = json.load(open(os.path.join(GAME, "assets", "species_data.json"), encoding="utf-8"))
     out = {}
@@ -122,7 +132,7 @@ def _table(fset, parts, versions, alolan):
                 for slot, rate in zip((t.get("rows") or {}).get("normal") or [], t.get("rates") or []):
                     if not slot or not rate:
                         continue
-                    pid = alolan.get(slot["species"], slot["species"]) if slot["form"] == 1 else slot["species"]
+                    pid = _form_pid(alolan, slot)
                     acc[half][pid] = acc[half].get(pid, 0) + rate
     res = {}
     for half in ("day", "night"):
@@ -205,6 +215,64 @@ def write(p):
     open(path, "w", encoding="utf-8", newline="").write(s)
 
 
+def fish_tables():
+    """{area: table} - each walked Alola place's fishing from its own field set (12-01, the encyclopedia's Alola card: the
+    region's shared Old / Good / Super rod pools were all it had, and Alola has one rod). The field set is the place's
+    walked map's (its picture's geo, alola_geo.json "world"); its fishing parts are the EA parts of kind 6, the plain spots
+    (the bubbling spots - the parts with the higher top level - left out). Both versions summed, as the grass tables."""
+    alolan = _ids()
+    tm = json.load(open(os.path.join(GAME, "assets", "town_maps.json"), encoding="utf-8"))
+    geo = json.load(open(os.path.join(GAME, "dev", "builders", "town_maps", "alola_geo.json"), encoding="utf-8"))
+    areas = json.load(open(os.path.join(GAME, "assets", "alola_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
+    out = {}
+    for area in areas:
+        m = tm.get(area)
+        if not m:
+            continue
+        pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
+        g = geo.get(os.path.splitext(os.path.basename(pic))[0][2:])
+        if not g:
+            continue
+        fset = g["world"]
+        parts = []
+        for ver in VERSIONS:
+            for item in json.load(open(os.path.join(CONTENT, ver + ".json"), encoding="utf-8"))["wild"].get(str(fset)) or []:
+                d = item.get("day") or {}
+                fished = {x["species"] for x in (d.get("rows") or {}).get("normal") or [] if x}
+                if d.get("kind") == 6 and 129 in fished:   # (kind 6 is also the trees' Pikipek: a rod's parts have Magikarp)
+                    parts.append((item["part"], d.get("max", 0)))
+        if not parts:
+            continue
+        low = min(mx for _p, mx in parts)
+        t = _table(fset, sorted({p for p, mx in parts if mx == low}), VERSIONS, alolan)["all"]
+        if t:
+            out[area] = t
+    return out
+
+
+def write_fish(ft):
+    path = os.path.join(GAME, "assets", "alola_area_data.json")
+    s = open(path, encoding="utf-8", newline="").read()
+    nl = "\r\n" if "\r\n" in s else "\n"
+    # (Alola has one rod - Lana's Super Rod - so only its table; Old / Good rows and places with no rod parts go)
+    s = re.sub(r'^  "[A-Z0-9_]+_(?:OLD|GOOD)_ROD_PERCENTAGES": \{[^\n]*\},?\r?\n', "", s, flags=re.M)
+    s = re.sub(r'^  "([A-Z0-9_]+)_SUPER_ROD_PERCENTAGES": \{[^\n]*\},?\r?\n',
+               lambda m: m.group(0) if m.group(1) in ft else "", s, flags=re.M)
+    for area, pool in ft.items():
+        for rod in ("SUPER_ROD",):
+            name = "%s_%s_PERCENTAGES" % (area, rod)
+            line = '  "%s": %s,' % (name, json.dumps(pool))
+            pat = re.compile(r'^  "%s": \{[^\n]*\},?\r?$' % re.escape(name), re.M)
+            hit = pat.search(s)
+            if hit:
+                ln = line if hit.group(0).rstrip("\r").endswith(",") else line[:-1]
+                s = s[:hit.start()] + ln + ("\r" if hit.group(0).endswith("\r") else "") + s[hit.end():]
+            else:
+                at = re.search(r'^  "[A-Z0-9_]+_PERCENTAGES": \{', s, re.M).start()
+                s = s[:at] + line + nl + s[at:]
+    json.loads(s)
+    open(path, "w", encoding="utf-8", newline="").write(s)
+
 # A room of a walked map with its own wild Pokemon (dungeon.py: a room's "wild_tables", src/world/wild_tables.py's shape),
 # Jordan 11-30: Lush Jungle's side areas from their own field sets (106 / 107 / 109: sets 88 / 89 / 91; 108 - set 90 - has no
 # table of its own in the file: the jungle's). Written to dev/builders/town_maps/alola_room_wild.json for alola.py.
@@ -238,7 +306,7 @@ def room_tables():
                     for slot, rate in zip((t.get("rows") or {}).get("normal") or [], t.get("rates") or []):
                         if not slot or not rate:
                             continue
-                        pid = alolan.get(slot["species"], slot["species"]) if slot["form"] == 1 else slot["species"]
+                        pid = _form_pid(alolan, slot)
                         a = acc.setdefault(pid, [0, lo, hi])
                         a[0] += rate
                         a[1], a[2] = min(a[1], lo), max(a[2], hi)
@@ -253,5 +321,8 @@ if __name__ == "__main__":
     p = pools()
     write(p)
     write_versions()
+    ft = fish_tables()
+    write_fish(ft)
+    print(len(ft), "places with their own fishing:", sorted(ft))
     for k, v in p.items():
         print(k, "day", v["day"], "night", v["night"])

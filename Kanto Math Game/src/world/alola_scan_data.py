@@ -25,7 +25,13 @@ SCAN = [['AKALA', 2, 'AKALA_OUTSKIRTS', 679, 23, 'SM'], ['AKALA', 2, 'AKALA_OUTS
  ['PONI', 0, 'PONI_PLAINS', 534, 57, 'SM'], ['PONI', 0, 'PONI_PLAINS', 306, 57, 'USUM'],
  ['PONI', 4, 'PONI_WILDS', 503, 43, 'SM'], ['PONI', 4, 'PONI_WILDS', 658, 44, 'USUM'],
  ['MELEMELE', 1, 'TEN_CARAT_HILL', 633, 13, 'SM'], ['MELEMELE', 1, 'TEN_CARAT_HILL', 95, 14, 'USUM'],
- ['ULAULA', 2, 'ULAULA_MEADOW', 315, 34, 'SM'], ['ULAULA', 2, 'ULAULA_MEADOW', 388, 36, 'USUM']]
+ ['ULAULA', 2, 'ULAULA_MEADOW', 315, 34, 'SM'], ['ULAULA', 2, 'ULAULA_MEADOW', 388, 36, 'USUM'],
+ # (Alola batch 17, 12-01: the three days the saved pages lacked, from Jordan's USUM Island Scan table - Melemele Monday
+ #  Squirtle in Seaward Cave, Ula'ula Monday Swinub in Tapu Village (the same in Sun and Moon), Poni Thursday Chesnaught on
+ #  Exeggutor Island; the table gives no levels: each place's own level + 2, as the island's other USUM scans run)
+ ['MELEMELE', 0, 'SEAWARD_CAVE', 7, 12, 'USUM'],
+ ['ULAULA', 0, 'TAPU_VILLAGE', 220, 29, 'SM'], ['ULAULA', 0, 'TAPU_VILLAGE', 220, 29, 'USUM'],
+ ['PONI', 3, 'EXEGGUTOR_ISLAND', 652, 46, 'USUM']]
 # the island of each Alola area (by its name), for the Center you scan at
 ISLAND_OF = {'AKALA_OUTSKIRTS': 'AKALA',
  'ALOLA_ROUTE_1': 'MELEMELE',

@@ -186,7 +186,16 @@ FORMS = DATA.get("FORM_MAP", {})   # (every region's forms: Kanto's regional one
 TMS = load("tms.json")
 
 SPECIAL = {"mr-mime": "Mr. Mime", "nidoran-f": "Nidoran♀", "nidoran-m": "Nidoran♂", "farfetchd": "Farfetch'd",
-           "ho-oh": "Ho-Oh", "mime-jr": "Mime Jr.", "porygon-z": "Porygon-Z", "porygon2": "Porygon2"}
+           "ho-oh": "Ho-Oh", "mime-jr": "Mime Jr.", "porygon-z": "Porygon-Z", "porygon2": "Porygon2",
+           "zygarde-50": "Zygarde"}   # (718 is the 50% Forme; its 10% and Complete Formes are FORM_MAP entries)
+
+
+def form_id(pid, form):
+    """A battle's "forms" slot (src/pokemon/forms.py _apply_forms: "ten_percent", "alolan"...) as its FORM_MAP number, so the
+    box names and draws that form; the species itself when the form has no entry."""
+    if not form or form == "normal":
+        return pid
+    return next((int(k) for k, v in FORMS.items() if str(v.get("id")) == str(pid) and str(v.get("form")) == str(form)), pid)
 FORM_WORD = {"alolan": "Alolan", "galarian": "Galarian", "hisuian": "Hisuian", "paldean": "Paldean"}
 
 
@@ -539,6 +548,8 @@ def _wild(key):
     if fishable(key):
         lo, hi = water_band(key)
         for rod, need, label in (("OLD_ROD", 5, "Old Rod"), ("GOOD_ROD", 10, "Good Rod"), ("SUPER_ROD", 15, "Super Rod")):
+            if region_of(key) == "ALOLA" and rod != "SUPER_ROD":
+                continue   # (Alola's one rod is Lana's Super Rod: its places keep only a SUPER_ROD table, 12-01)
             n, pool = fish_pool(key, rod)
             if not pool:
                 continue
@@ -707,7 +718,9 @@ def _team(t, where):
                 m["alt"] = {"id": asr[i], "name": mon_name(asr[i]), "icon": f"{base_id(asr[i])}.png"}
             members.append(m)
     else:
-        members = [mon(pid, lv) for pid, lv in zip(t.get("team") or [], t.get("levels") or [None] * len(t.get("team") or []))]
+        tm = t.get("team") or []
+        fm = list(t.get("forms") or []) + [None] * len(tm)
+        members = [mon(form_id(pid, f), lv) for pid, lv, f in zip(tm, t.get("levels") or [None] * len(tm), fm)]
     return {"name": VILLAIN_NAMES[role] if villain else (fix(t.get("name")) or "").strip(),
             "class": "TEAM_VILLAIN" if villain and role != "leader" else ("ROCKET_LEADER" if villain else t.get("class")),
             "villain": role, "where": where, "sprite": t.get("sprite"),

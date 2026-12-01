@@ -563,7 +563,7 @@
       {"mission": "kalos_za38", "title": "Rogue Mega Froslass", "say": "Icicles are falling on North Boulevard: a Rogue Froslass."},
       {"mission": "kalos_za39", "title": "Rogue Mega Altaria", "say": "An Altaria wheels over Centrico, pink and wild."},
       {"mission": "kalos_za40", "title": "Rogue Mega Venusaur", "say": "Thorns cover a square on South Boulevard's west side."},
-      {"mission": "kalos_za41", "title": "The Jacinthe Zone", "say": "The street outside Hotel Z has turned purple. Jacinthe won't let you go until you come to her tournament."}
+      {"mission": "kalos_za41", "title": "The Jacinthe Zone", "say": "Jacinthe's Society blocks the street outside Hotel Z. She won't let you go until you come to her tournament."}
     ]},
     {"title": "Rank B", "chapters": [
       {"mission": "kalos_za50", "title": "Rank B: The Tournament", "say": "Lady Jacinthe's crew tournament is on at Hotel Richissime, second floor. DYN4MO's Canari is your first match."},
@@ -625,7 +625,7 @@
       {"mission": "kalos_za96", "title": "Xerneas", "say": "Xerneas is out on North Boulevard's east side. Catch it, and keep it safe."},
       {"mission": "kalos_za97", "title": "The One That Takes", "say": "Grisham, by the Nouveau Cafe truck, says Vinnie has been tracking something in the sky. Go to Quasartico Inc."},
       {"mission": "kalos_za98", "title": "The Simulator", "say": "Vinnie's battle simulator has three Rogue Megas ready: Victreebel, Hawlucha and Tyranitar."},
-      {"mission": "kalos_za99", "title": "Galerie de la Lune", "say": "Yveltal is heading for the roof of the Galerie de la Lune, in Rouge."},
+      {"mission": "kalos_za99", "title": "Galerie de la Lune", "say": "Yveltal is coming down in the street by the Galerie de la Lune, in Rouge."},
       {"mission": "kalos_za100", "title": "To Keep the World in Balance", "say": "Xerneas and Yveltal are both safe. L is waiting at Hotel Z."},
       {"mission": "kalos_za101", "title": "Zygarde", "say": "Zygarde is waiting at the top of Prism Tower."}
     ]},
@@ -638,7 +638,7 @@
       {"mission": "kalos_za205", "title": "Full Course: Two Stars", "say": "Rintaro's second course: five Gourmets back to back at Le Nah."},
       {"mission": "kalos_za206", "title": "Some Unusual Pokémon", "say": "A girl in the southern plazas battles with Pokémon from Galar."},
       {"mission": "kalos_za207", "title": "A Fateful Swing of a Metronome", "say": "A Fairy Fan near Hotel Z battles with nothing but Metronome."},
-      {"mission": "kalos_za208", "title": "The Nervous Novice Cabbie", "say": "A new cabbie at South Boulevard's taxi lot only knows one way. Take a ride."},
+      {"mission": "kalos_za208", "title": "The Nervous Novice Cabbie", "say": "A new cabbie at South Boulevard's taxi lot only knows one way, and her nerves need settling first. Battle her, then take a ride."},
       {"mission": "kalos_za209", "title": "Full Course: Three Stars", "say": "Rintaro's hardest course: ten Gourmets in a row at Le Nah."},
       {"mission": "kalos_za210", "title": "Let Us Battle Artistically", "say": "An Artist in Centrico Plaza says battle is art, and art is an explosion."}
     ]}

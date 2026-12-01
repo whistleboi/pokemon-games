@@ -82,7 +82,7 @@ class PokemonLoader:
     # base Pokemon's picture for these). Own Tempo Rockruff and Burn Drive Genesect look like the
     # base in the games too.
     FORM_ART = {6001: "718_10.png", 6002: "718_full.png", 7001: "800_dusk.png", 7002: "800_dawn.png",
-                7004: "746.png", 8005: "892_rapid_strike.png", 8006: "898_ice.png", 8007: "898_ghost.png"}
+                7004: "746.png", 7041: "741_pompom.png", 7042: "741_pau.png", 7043: "741_sensu.png", 8005: "892_rapid_strike.png", 8006: "898_ice.png", 8007: "898_ghost.png"}
 
     # Regional forms keep their species' own name, as in the games (an Alolan Rattata is "RATTATA";
     # the Pokedex shows the form beside its number). Other forms keep their label.

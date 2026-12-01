@@ -269,10 +269,13 @@ def mark_trainer_team(team, trainer_info):
     _apply_forms(team, (trainer_info or {}).get("forms"))   # (forms by slot, first: everything below marks the rebuilt ones)
     mega = (trainer_info or {}).get("mega")
     megas = {int(m) for m in (mega if isinstance(mega, list) else [mega] if mega else [])}
+    every = (trainer_info or {}).get("mega_all")   # (every flagged one, not just the first: Z-A's Rogue Mega pairs)
     for p in team:
         if p and p.id in megas:
             p.mega_ready = True
-            break
+            if not every:
+                break
+            p.mega_any = True
     sets = (trainer_info or {}).get("movesets") or {}
     for p in team:
         if p and str(p.id) in sets:

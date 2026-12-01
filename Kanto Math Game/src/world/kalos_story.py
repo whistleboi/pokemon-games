@@ -21,6 +21,8 @@ def condition(story, arg):
         return line.get(int(sid or 0)) == int(arg[8:])
     if arg.startswith("za_starter:"):   # (your Legends Z-A starter: Chikorita / Tepig / Totodile, batch 14)
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
+    if arg == "e4_again":   # (all four Elite Four beaten in this round of League rematches: Diantha's rematch opens, 12-01)
+        return all((story.story_flags or {}).get("xy_e4r_" + n) for n in ("malva", "siebold", "wikstrom", "drasna"))
     if arg.startswith("hof_with:"):   # (a Kalos Hall of Fame team with this species in it: Sycamore's other Charizardite, 12-01)
         want = int(arg[9:])
         return any(str(r.get("region")).upper() == "KALOS" and any(int(p.get("id") or 0) == want for p in r.get("team") or [])
@@ -174,14 +176,14 @@ def _maison(state, ev):
 
 
 def _legend(state, ev, lines):
-    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag"}}: a legendary met on a walked Lumiose map
+    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag", "form"?}}: a legendary met on a walked Lumiose map
     (Legends: Z-A's Xerneas, Yveltal, Zygarde; batch 14d) - a wild boss battle you can catch it in, as a route's BOSS button
     gives (a beaten, uncaught one is back the next day: legend_back), then back to the map. Towns have no BOSS button."""
     from src.pokemon.data import Pokemon
     from src.states.battle import WildBattleState
     from src.states.overworld.common import _say_then
     b, game = ev["legend"], state.game
-    raw = game.loader.fetch_specific(int(b["id"]))
+    raw = game.loader.fetch_specific(int(b["id"]), b.get("form") or "normal")   # (Zygarde's Complete Forme)
     raw["name"] = raw["display_name"] = b.get("name") or raw.get("name")
     mon = Pokemon(raw, game.assets, size_mult=2.0)
     mon.level = int(b["level"])
@@ -203,7 +205,7 @@ def _rift(state, ev, show):
     from src.world import donuts
     game = state.game
     key = ev["rift"]
-    area = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(key) or {}
+    area = donuts.themes(game).get(key) or {}
     hs = area.get("hyperspace") or {}
     theme, taste, stars = hs.get("theme", "rift"), str(hs.get("taste", "")).lower(), int(hs.get("stars", 0))
     donut = game.story_manager.story_flags.get(donuts.FLAG) or None
@@ -216,7 +218,9 @@ def _rift(state, ev, show):
         show(["(The %s shimmers, but your %s doesn't open it.)" % (theme, donut.get("name", "donut")),
               "(It needs %s.)" % need])
         return True
-    state.go_to_area(key, "You took a bite of the %s... the %s opens up around you!" % (donut.get("name", "donut"), theme))
+    name = donut.get("name", "donut")
+    start = donuts.start_run(game, key, donut)   # (12-01: one Hyperspace Lumiose, the rift its theme; find its core)
+    state.go_to_area(start, "You took a bite of the %s... the %s opens up around you! Find the rift core!" % (name, theme))
     return True
 
 

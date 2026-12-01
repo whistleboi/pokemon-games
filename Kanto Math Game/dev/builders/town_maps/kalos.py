@@ -4484,12 +4484,23 @@ E4_FLAGS = ["xy_e4_" + n.lower() for n, *_r in E4]
 
 def _e4(name, z, hall_z, sheet, team, levels, moves, intro, won):
     flag = "xy_e4_" + name.lower()
+    again = "xy_e4r_" + name.lower()   # (this round of rematches: cleared when the Hall of Fame records your team again)
     ch = room(z, {0: [{"text": name, "action": "EVENT", "_look": "sheet:" + sheet, "condition": ["not:" + CHAMP, "not:" + flag],
                        "event": {"lines": intro, "flag": flag,
                                  "battle": {"name": "Elite Four " + name, "class": "ELITE_FOUR", "sprite": name.lower() + ".png",
                                             "team": team, "levels": levels, "movesets": moves, "is_boss_battle": True,
                                             "rewards": {"balls": 6}, "dialogue": {"player_won": [won]}}}},
-                      _say(name + " ", "%s: Go on - the others, and the Champion, await." % name, condition=[flag], _look="sheet:" + sheet)]},
+                      _say(name + " ", "%s: Go on - the others, and the Champion, await." % name, condition=[flag, "not:" + CHAMP],
+                           _look="sheet:" + sheet),
+                      # (12-01, the encyclopedia's final pass: after the title the Four only talked - the walked League rematch.
+                      #  X has no rematch teams: X's own, raised as gym_lobby's League rematch, +17 and at least Lv 70)
+                      {"text": name + "  ", "action": "EVENT", "_look": "sheet:" + sheet, "condition": [CHAMP, "not:" + again],
+                       "event": {"lines": ["%s: Back again, Champion? Then this time, nothing held back!" % name], "flag": again,
+                                 "battle": {"name": "Elite Four " + name, "class": "ELITE_FOUR", "sprite": name.lower() + ".png",
+                                            "team": team, "levels": [max(70, lv + 17) for lv in levels], "movesets": moves,
+                                            "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": [won]}}}},
+                      _say(name + "   ", "%s: Go on, Champion - the others, and Diantha, are waiting." % name, condition=[CHAMP, again],
+                           _look="sheet:" + sheet)]},
               {}, links={hall_z: ("v", "ROOM:" + name.lower() + "_hall")})
     hall = room(hall_z, {}, {}, links={246: ("v", "ROOM:hall"), z: ("^", "ROOM:" + name.lower())})
     return ch, hall
@@ -4520,7 +4531,19 @@ LEAGUE_ROOMS7["radiant"] = room(256, {0: [{"text": "Diantha", "action": "EVENT",
                                                                "Diantha: Now let me see what you and your Pokemon can do - as the Champion of Kalos!"],
                                                      "battle": DIANTHA_FIRST, "flag": CHAMP}},
                                           _say("Diantha ", "Diantha: The Hall of Fame is up the lift behind me. After you, Champion!",
-                                               condition=[CHAMP], _look="sheet:kx_diantha.png")]},
+                                               condition=[CHAMP, "not:xy_hall_of_fame"], _look="sheet:kx_diantha.png"),
+                                          {"text": "Diantha  ", "action": "EVENT", "_look": "sheet:kx_diantha.png",
+                                           "condition": [CHAMP, "xy_home_champion", "world:kalos_story:e4_again", "not:xy_diantha_again"],
+                                           "event": {"lines": ["Diantha: You beat all four of them again? Then let's see if you're still the Champion!"],
+                                                     "flag": "xy_diantha_again",
+                                                     "battle": dict(DIANTHA_FIRST, levels=[max(70, lv + 17) for lv in DIANTHA_FIRST["levels"]],
+                                                                    dialogue={"player_won": ["Diantha: Still the Champion - and still wonderful.",
+                                                                                             "Diantha: Up the lift with you: the Hall of Fame will record this team too."]})}},
+                                          _say("Diantha   ", "Diantha: The Hall of Fame is waiting to record your team, Champion. Up the lift!",
+                                               condition=[CHAMP, "xy_diantha_again"], _look="sheet:kx_diantha.png"),
+                                          _say("Diantha    ", "Diantha: Beat the Elite Four again, and I'll be glad to battle you once more.",
+                                               condition=[CHAMP, "xy_hall_of_fame", "not:world:kalos_story:e4_again", "not:xy_diantha_again"],
+                                               _look="sheet:kx_diantha.png")]},
                                   {}, links={255: ("v", "ROOM:radiant_hall")})
 _rr = LEAGUE_ROOMS7["radiant"]
 HOF_DUE = "hall_of_fame_due_KALOS_POKEMON_LEAGUE"   # (the move-region call waits on it: X's ending - the Hall of Fame, the
@@ -4543,7 +4566,12 @@ _hr["exits"]["v"] = "ROOM:radiant"
 _hr["scenes"] = [{"trigger": "enter", "condition": [CHAMP, "not:xy_hall_of_fame"], "flag": "xy_hall_of_fame", "cast": [],
                   "call": ["Diantha: Here we are. This grand chamber is the Kalos region's Hall of Fame.",
                            "Diantha: Your love for your Pokemon, and how they gave everything for you - we'll record it all, right here."],
-                  "event": {"scene": "hall_of_fame", "travel": "LUMIOSE_CENTRICO", "lines": ["A few days later... Lumiose City holds a parade."]}}]
+                  "event": {"scene": "hall_of_fame", "travel": "LUMIOSE_CENTRICO", "lines": ["A few days later... Lumiose City holds a parade."],
+                            "flag": "xy_hall_of_fame"}},   # (12-01: set as it runs, as Unova's - the travel ends the scene before
+                 #  its own flag, so the parade (it waits on xy_hall_of_fame) never came: no AZ, no way home, no Z-A)
+                 {"trigger": "enter", "every": True, "condition": ["xy_diantha_again"], "cast": [],   # (each League rematch won: your
+                  "call": ["Diantha: Once more, the Hall of Fame records a Champion's team."],          #  team recorded again - SIDE kalos_s15's
+                  "event": {"scene": "hall_of_fame", "clear": ["xy_diantha_again"] + ["xy_e4r_" + n.lower() for n, *_r in E4]}}]   # Charizard)
 LEAGUE_ROOMS7["hall"] = room(246, {0: _say("Malva", "Malva: Welcome to the Pokemon League. Beat the four of us, and the Champion will see you.",
                                            condition=["not:xy_e4_malva"], _look="sheet:kx_lady.png")},
                              {}, links={247: ("1", "ROOM:malva_hall"), 248: ("j", "ROOM:siebold_hall"),
@@ -5160,8 +5188,16 @@ def _za_battle(name, cls, sprite, team, levels, won, **kw):
 
 
 def _za_fight(text, sheet, lines, flag, battle, cond, done=None):
-    return {"text": text, "action": "EVENT", "_look": "sheet:" + sheet, "condition": list(cond) + ["not:" + flag],
-            "event": {"lines": list(lines), "flag": flag, "battle": battle, "done": done or ["..."]}}
+    """Someone to battle once cond holds. With done lines they stay after and say them (12-01: the encyclopedia card - their
+    next-step hints never showed); without, they go. (_za_stay_fix, at the end, sends them away where another option at
+    their spot takes over once they're beaten.)"""
+    global _ZA_SEQ
+    _ZA_SEQ += 1
+    return {"text": text, "action": "EVENT", "_look": "sheet:" + sheet, "condition": list(cond) + ([] if done else ["not:" + flag]),
+            "_zaseq": _ZA_SEQ, "event": {"lines": list(lines), "flag": flag, "battle": battle, "done": list(done or ["..."])}}
+
+
+_ZA_SEQ = 0   # (the order the Z-A battlers were written in: story order - _za_stay_fix reads it)
 
 
 def _mz(fn):
@@ -5321,7 +5357,9 @@ _add_person(HOTEL_Z_2F, *_near_open(HOTEL_Z_2F, 14, 10), _za_fight(
     ["za_mm07"], done=["Lida: Rintaro at Restaurant Le Nah is next. His monkeys all know Protect."]))
 _add_person(LUMIOSE_SOUTH["rooms"]["le_nah"], *_near_open(LUMIOSE_SOUTH["rooms"]["le_nah"], 8, 8), _za_fight(
     "Waiter Rintaro", "kx_man.png", ["Rintaro: Your table is ready - and so is my trio. Rank V, served!"], "za_mm08",
-    _za_battle("Waiter Rintaro", "WAITER", "b2_waiter.png", [512, 516, 514], [24, 24, 24], "Rintaro: Compliments to the Trainer."),
+    _za_battle("Waiter Rintaro", "WAITER", "b2_waiter.png", [512, 516, 514], [24, 24, 24], "Rintaro: Compliments to the Trainer.",
+               movesets={"512": ["PROTECT", "SEED-BOMB", "BITE", "FURY-SWIPES"], "516": ["PROTECT", "SCALD", "BITE", "FURY-SWIPES"],
+                         "514": ["PROTECT", "FLAME-BURST", "BITE", "FURY-SWIPES"]}),   # (Lida: "his monkeys all know Protect")
     ["za_lida"], done=["Rintaro: Come back hungry."]))
 
 # ----------------------------------------------------------- Main Mission 9: Chase That Mysterious Pokemon! (MM09)
@@ -5354,13 +5392,13 @@ def forms_label(stone):
 
 _rogue(LUMIOSE_SOUTH, (_NAH[0] + 2, _NAH[1] + 2), "absol", 359, "Absol", 28, "ABSOLITE", ["za_mm08"],
        ["(A black, four-legged Pokemon waits by Le Nah. It runs - you follow - and it whisks you onto a rooftop.)",
-        "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down with a Mega Ring...)",
+        "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down beside you...)",
         "(Your own Pokemon will have to do. Here it comes!)"],
        "(The Absol calms. Emma: wild Pokemon are Mega Evolving on their own - and it hurts them.)",
        gift={"gift_pokemon": 359, "gift_level": ZL(28)})
 for _o in LUMIOSE_SOUTH["people"]:
     if isinstance(_o, dict) and _o.get("text") == "Rogue Mega Absol":
-        _o["text"], _o["_look"] = "Zygarde", "mon:718"   # (Zygarde leads you to it: the person by Le Nah is Zygarde)
+        _o["text"], _o["_look"] = "Black Pokemon", "mon:718"   # (Zygarde, not yet named, leads you to it by Le Nah)
 
 # ------------------------------------------------------- Main Mission 10: The Secrets of Mega Evolution (MM10)
 _QUA = _door_spot(LUMIOSE_NORTH, 65, 114)
@@ -5371,7 +5409,7 @@ _add_person(LUMIOSE_NORTH, *_near_open(LUMIOSE_NORTH, _QUA[0] + 2, _QUA[1] + 1),
 QUASARTICO = room(114, {0: _za_fight("Vinnie", "kx_vinnie.png", ["Vinnie: Jett's secretary. Rogue Megas are my department - so let's see if you can handle a Mega."],
                                      "za_vinnie", _za_battle("Vinnie", "PKMN_TRAINER", "b2_clerk_f.png", [229, 319, 427, 780], [30, 30, 30, 32],
                                                              mega=780, won="Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."),
-                                     ["za_dedenne"], done=["Vinnie: The Mega Shard shop at reception is open to Team MZ now."])}, {})
+                                     ["za_dedenne"], done=["Vinnie: Rogue Megas come through this office first. When one turns up, Team MZ will hear about it."])}, {})
 LUMIOSE_NORTH["rooms"]["office2"]["people"] = [dict(o, condition=list(o.get("condition") or []) + ["not:" + ZA_GO])
                                                if isinstance(o, dict) else o for o in LUMIOSE_NORTH["rooms"]["office2"]["people"]]
 _add_person(LUMIOSE_NORTH["rooms"]["office2"], *_near_open(LUMIOSE_NORTH["rooms"]["office2"], 9, 7), dict(QUASARTICO["people"][0]))
@@ -5397,7 +5435,8 @@ _rogue(LUMIOSE_NORTH, (90, 60), "victreebel", 71, "Victreebel", 34, "VICTREEBELI
 _add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _HZ[0] - 3, _HZ[1] + 3), dict(_za_fight(
     "Zygarde", "kx_clerk.png", ["(Zygarde waits outside Hotel Z. It wants to test you.)"], "za_mm10",
     _za_battle("Zygarde", "POKEMON", "b2_clerk_f.png", [718], [33],
-               "(Zygarde drops a small stone at your feet: a Pebble. A man in a long coat - L - watches from the shadows.)"),
+               "(Zygarde leaves a tiny glowing speck on your sleeve - one of its Cells. A man in a long coat - L - watches from the shadows.)",
+               forms=["ten_percent"]),   # (Z-A: the black, four-legged 10% Forme)
     ["za_mm10_meet"] + [ZA_ROGUE[k] for k in ("slowbro", "camerupt", "victreebel")],
     done=["L: Zygarde has noticed you. Will you protect Lumiose? ...And AZ must face his sins."]), _look="mon:718"))
 
@@ -5418,6 +5457,9 @@ _borrow_room(LUMIOSE_SOUTH_W, _door_spot(LUMIOSE_SOUTH_W, 64, 124), "racine", RA
 _borrow_room(LUMIOSE_NORTH_E, _door_spot(LUMIOSE_NORTH_E, 66, 120), "dojo", DOJO)
 _borrow_room(LUMIOSE_SOUTH, _door_spot(LUMIOSE_SOUTH, 63, 107), "rust", RUST)
 _borrow_room(LUMIOSE_PLAZAS_S, _door_spot(LUMIOSE_PLAZAS_S, 68, 133), "sewers", SEWERS)
+_SEW_DOOR = next(k for k, v in LUMIOSE_PLAZAS_S["inside"].items() if v == "sewers")   # (12-01: shut till Canari's riddle sends you down)
+LUMIOSE_PLAZAS_S.setdefault("barred", []).append({"tiles": [[int(v) for v in _SEW_DOOR.split(",")]], "until": {"condition": ["za_mm19_canari"]},
+                                                  "look": "unseen", "lines": ["(A maintenance door to the sewers. It's locked.)"]})
 
 
 def _at(m, base, dx, dy):
@@ -5448,7 +5490,7 @@ _add_person(RACINE, 6, 6, _za_fight(
 _add_person(RACINE, 10, 6, _za_fight(
     "Tarragon", "kx_tarragon.png", ["Tarragon: Racine's foreman, and DYN4MO's muscle. Nobody bothers Canari without getting past me."],
     "za_mm14_tarragon", _za_battle("Tarragon", "WORKER", "b2_worker.png", [450, 660, 530], [36, 36, 37], "Tarragon: Ha! Go on up.", mega=530),
-    ["za_mm14_fan"], done=["Tarragon: Collect Colorful Screws and I'll make you a charm."]))
+    ["za_mm14_fan"], done=["Tarragon: Racine builds Lumiose. Mind the scaffolding on your way out."]))
 _add_person(RACINE, 14, 6, _za_fight(
     "Canari", "kx_canari.png", ["Canari: You beat my fan AND Tarragon? Okay, chat - stream's on. Rank E match, let's GO!"],
     "za_mm14", _za_battle("Canari", "PKMN_TRAINER", "b2_ace_trainer_f.png", [695, 181, 618, 604], [37, 38, 38, 39],
@@ -5477,13 +5519,13 @@ _add_person(DOJO, 6, 6, _za_fight(
     "Josee ", "kx_josee.png", ["Josee: Welcome to the Justice Dojo! Our leader Ivor's out... looking for his sister again."], "za_mm19_josee",
     _za_battle("Josee", "BATTLE_GIRL", "b2_battle_girl.png", [67, 308], [43, 43], "Josee: Gwynn handles Ivor's schedule - and she's vanished."),
     _ROGUES_15, done=["Josee: Emma at the Looker Bureau finds people. Ask her."]))
-_add_person(BUREAU, *_near_open(BUREAU, 8, 6), _say("Emma ", "Emma: Gwynn? City Hall saw her at the fountain; the cafe saw her with Canari. Ask Canari.",
+_add_person(BUREAU, *_near_open(BUREAU, 8, 6), _say("Emma ", "Emma: Gwynn? She was seen by a fountain - and with Canari. Ask Canari.",
                                                     condition=["za_mm19_josee", "not:za_mm19"], _look="sheet:kx_emma_za.png"))
 _add_person(RACINE, 11, 10, _za_fight(
     "Canari ", "kx_canari.png", ["Canari: Gwynn? Beat me and I'll give you her riddle!"], "za_mm19_canari",
     _za_battle("Canari", "PKMN_TRAINER", "b2_ace_trainer_f.png", [695, 181, 618, 604], [42, 43, 43, 44],
                "Canari: \"A fountain of a Pokemon that beats Chandelure.\" Water... a Clawitzer! Bleu Plaza's fountain.", mega=604),
-    ["za_mm19_josee"], done=["Canari: The Clawitzer Fountain. Freeze the water and look underneath!"]))
+    ["za_mm19_josee"], done=["Canari: The Clawitzer Fountain - Gwynn's hiding under it. The way down's in Vernal Avenue."]))
 _add_person(SEWERS, 12, 20, _za_fight(
     "Gwynn", "kx_gwynn.png", ["(Past a locked gate - Ivor punches it open - Chandelure leads you through a fake wall.)",
                               "Gwynn: You found me. I'm hiding from my brother's schedule. ...Fine, battle me."],
@@ -5527,7 +5569,7 @@ _add_person(CENTRICO, *_at(CENTRICO, _CRT, 5, 2), _za_fight(
     _za_battle("Connoisseur Vivica", "LADY", "b2_lady.png", [683, 685], [48, 48], "Vivica: Hmph!"),
     ["za_mm20_francois"], done=["Vivica: Jacinthe will hear of this."]))
 _add_person(CENTRICO, *_at(CENTRICO, _CRT, 7, 3), _za_fight(
-    "Safety Group Rep", "kx_man_2.png", ["(A mob blames Quasartico for the wild Pokemon. Your partner gets Jett out; Corbeau stands with you.)",
+    "Safety Group Rep", "kx_man_2.png", ["(A mob blames Quasartico for the wild Pokemon. Your partner gets Jett out; Corbeau keeps the rest of the mob back.)",
                                          "Rep: The Lumiose Safety Group won't let this stand!"], "za_mm20",
     _za_battle("Safety Group Rep", "OFFICE_WORKER", "b2_clerk_m.png", [127, 95, 362], [47, 48, 48],
                "(The mob breaks up.) Corbeau: L is Lysandre, you know. He helped me when I was small. ...The interest is cleared."),
@@ -5554,16 +5596,16 @@ _add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, 8, 5), _za_fight(
 _COU = LUMIOSE_PLAZAS_S["rooms"]["couture"]
 _add_person(_COU, *_near_open(_COU, 6, 6), _za_fight(
     "Asami", "kx_furisode_1.png", ["(Lebanne, the SBC's maid, invites you to dinner at Hotel Richissime. The suit here costs too much...)",
-                                   "Asami: Beat me with a Mega Evolved Pokemon and the suit is yours."], "za_mm26_asami",
-    _za_battle("Asami", "FURISODE_GIRL", "b2_lady.png", [671], [50], "Asami: Lovely. The suit is yours."),
-    ["za_mm25"], done=["Asami: Wear it to the dinner."]))
+                                   "Asami: A dinner with the SBC? Then show me you battle like you belong there."], "za_mm26_asami",
+    _za_battle("Asami", "FURISODE_GIRL", "b2_lady.png", [671], [50], "Asami: Lovely. You'll fit right in."),
+    ["za_mm25"], done=["Asami: Enjoy the dinner. Hotel Richissime, fifth floor."]))
 _RICH = LUMIOSE_NORTH_E["rooms"]["hotel_5f"]
 _RICH.setdefault("scenes", []).append({"trigger": "enter", "condition": ["za_mm26_asami", "not:za_mm26_dinner"], "flag": "za_mm26_dinner", "cast": [],
                                         "call": ["Jacinthe: Welcome. Two aces from each crew - DYN4MO, the Fist of Justice, the Rust Syndicate, Team MZ - for my tournament.",
                                                  "(Vinnie calls: Rogue Megas - a Froslass, an Altaria, a Venusaur. Your partner refuses Jacinthe.)",
                                                  "Jacinthe: Refuse ME? We shall see."]})
 _rogue(LUMIOSE_NORTH, (_QUA[0] + 6, _QUA[1] + 2), "froslass", 478, "Froslass", 53, "FROSLASSITE", ["za_mm26_dinner"],
-       ["(Icicles rain on the street - a Froslass glows pink, a Rogue Mega! Shelter behind the ones that stay.)"], "(The Froslass drifts away. Jacinthe's hologram watches.)")
+       ["(Icicles rain on the street - a Froslass glows pink, a Rogue Mega!)"], "(The Froslass drifts away. Jacinthe's hologram watches.)")
 _rogue(CENTRICO, (_CRT[0] - 3, _CRT[1] + 2), "altaria", 334, "Altaria", 53, "ALTARIANITE", ["za_mm26_dinner"],
        ["(An Altaria wheels above Centrico, pink and wild - a Rogue Mega that never lands!)"], "(The Altaria glides down, calm.)")
 _VEN = _door_spot(LUMIOSE_SOUTH_W, 64, 125)
@@ -5571,18 +5613,18 @@ _rogue(LUMIOSE_SOUTH_W, (_VEN[0] + 3, _VEN[1] + 2), "venusaur", 3, "Venusaur", 5
        ["(Thorns cover the square: a Venusaur glows pink - a Rogue Mega!)"], "(The thorns wither. The Venusaur rests.)")
 _ROGUES_27 = [ZA_ROGUE[k] for k in ("froslass", "altaria", "venusaur")]
 _add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -5, 2), _za_fight(
-    "SBC member", "kx_gentleman.png", ["(Outside Hotel Z the street glows purple: a Jacinthe Zone! Jacinthe's hologram: Come to my tournament.)",
+    "SBC member", "kx_gentleman.png", ["(Outside Hotel Z, Jacinthe's Society blocks the street. Her hologram: Come to my tournament.)",
                                        "SBC member: Lady Jacinthe insists."], "za_mm26_sbc1",
     _za_battle("SBC member", "GENTLEMAN", "gentleman.png", [303, 707], [52, 52], "SBC member: Pardon me."),
-    _ROGUES_27, done=["SBC member: The Zone stands."]))
+    _ROGUES_27, done=["SBC member: The street stays ours."]))
 _add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -7, 3), _za_fight(
     "SBC member ", "kx_lady.png", ["SBC member: Dragons, darling."], "za_mm26_sbc2",
     _za_battle("SBC member", "LADY", "b2_lady.png", [148, 372], [52, 52], "SBC member: Hmph."),
     ["za_mm26_sbc1"], done=["SBC member: Lebanne is the last of us."]))
 _add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -9, 2), _za_fight(
-    "Lebanne", "kx_lebanne.png", ["Lebanne: I heal my lady's guests between battles. And then I battle them."], "za_mm26",
+    "Lebanne", "kx_lebanne.png", ["Lebanne: I see to my lady's guests. And then I battle them."], "za_mm26",
     _za_battle("Lebanne", "MAID", "b2_waitress.png", [715, 697, 445, 691], [53, 53, 53, 54],
-               "Lebanne: The Zone lifts. My lady awaits you at Hotel Richissime.", mega=691),
+               "Lebanne: The street is yours. My lady awaits you at Hotel Richissime.", mega=691),
     ["za_mm26_sbc2"], done=["Lebanne: Hotel Richissime. The tournament."]))
 
 
@@ -5617,10 +5659,11 @@ def _street(m, x, y):
 
 def _za_pair(text, sheet, lines, flag, cond, foes, partner, won, done=None):
     """A street wave of MM37: you and a crew's ace (partner: name, sprite, team, Z-A levels, its Mega) against Rogue Megas
-    side by side (foes: two lists of (species, Z-A level)), each foe Mega Evolved as in Z-A."""
+    side by side (foes: two lists of (species, Z-A level)), every foe Mega Evolved as in Z-A (mega_all: both of a pair)."""
     def foe(group):
         return _za_battle("Rogue Mega " + " and ".join(_ZA_NAMES.get(s, str(s)) for s, _l in group), "POKEMON", "b2_clerk_f.png",
-                          [s for s, _l in group], [lv for _s, lv in group], won, mega=group[0][0], is_boss_battle=True)
+                          [s for s, _l in group], [lv for _s, lv in group], won, mega=[s for s, _l in group], mega_all=True,
+                          is_boss_battle=True)
     first = foe(foes[0])
     pname, psprite, pteam, plv, pmega = partner
     first["battle_options"] = {"double": True,
@@ -5667,7 +5710,7 @@ _add_person(_RICH, *_near_open(_RICH, 20, 20), dict(_za_fight(
                                 "L: It wants to measure you again. Show it everything."], "za_mm30_zygarde",
     _za_battle("Zygarde", "POKEMON", "b2_clerk_f.png", [718], [57], is_boss_battle=True,
                won="(Zygarde steadies, satisfied, and slips away with L.)"),
-    ["za_mm30_corbeau"], done=["L: When the time comes, it will need your Cell."]), _look="mon:718"))
+    ["za_mm30_corbeau"]), _look="mon:718"))   # (no done lines: it goes with L, as the line says)
 _add_person(_RICH, *_near_open(_RICH, 20, 26), _za_fight(
     "Jacinthe", "kx_jacinthe.png", ["Jacinthe: What a commotion. Still - a tournament needs its final. The Society of Battle Connoisseurs awaits you."],
     "za_mm30", _za_battle("Lady Jacinthe", "PKMN_TRAINER", "b2_lady.png", [703, 303, 699, 282, 36], [57, 58, 58, 58, 59], mega=36,
@@ -5700,7 +5743,7 @@ _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _BLEU[0] - 4, _BLEU[1]), _z
     "Philippe", "kx_philippe.png", ["Rust Grunt: Bleu District's closed, kid.",
                                     "Philippe: Let them through - if they can get past me. The Syndicate doesn't hand its business to weaklings."],
     "za_philippe", _za_battle("Philippe", "PKMN_TRAINER", "b2_veteran_m.png", [208, 212, 306, 227], [56, 56, 56, 57], mega=227,
-                              won="Philippe: Fine. The Starmie's yours - Lida's already in there."),
+                              won="Philippe: Fine. The Starmie's yours - go on through."),
     ["za_mm31"], done=["Philippe: Corbeau will hear you did the Syndicate a favour."]))
 ZA_ROGUE.setdefault("starmie", "za_rogue_starmie")
 _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_BLEU), {
@@ -5742,14 +5785,14 @@ _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_NOUV), _say(
 _LCAFE = LUMIOSE_PLAZAS["rooms"]["lysandre_cafe"]
 _add_person(_LCAFE, *_near_open(_LCAFE, 6, 6), _za_fight(
     "Griselle", "kx_griselle.png", ["Griselle: Team Flare Nouveau's base. Grisham says you may come in. I say prove it."],
-    "za_mm35_griselle", _za_battle("Griselle", "PKMN_TRAINER", "b2_waiter.png", [663, 323, 142, 376, 668], [59, 59, 60, 60, 61], mega=668,
+    "za_mm35_griselle", _za_battle("Griselle", "PKMN_TRAINER", "b2_waitress.png", [663, 323, 142, 376, 668], [59, 59, 60, 60, 61], mega=668,
                                    won="Griselle: ...Go on, then. The Labs are below. The power's out - switch it on, zone by zone."),
     ["za_mm35_mable"], done=["Griselle: Three key cards, three zones. Then the lift to B3F."]))
 # Lysandre Labs as Z-A has them: three power zones (a key card in each), the Alpha Aegislash's gate, then B3F's story.
 for _rm, _card, _flag, _need in (("lab_ne", "A", "za_card_a", ["za_mm35_griselle"]), ("reports", "B", "za_card_b", ["za_card_a"]),
                                  ("rest", "C", "za_card_c", ["za_card_b"])):
     _r = LABS["rooms"][_rm]
-    _add_person(_r, *_near_open(_r, 5, 5), {"text": "Power panel", "action": "EVENT", "_look": "sheet:kx_scientist_m.png",
+    _add_person(_r, *_near_open(_r, 5, 5), {"text": "Power panel", "action": "EVENT", "_look": "sheet:obj_power_panel.png", "no_tag": True,
                                              "condition": list(_need) + ["not:" + _flag],
                                              "event": {"lines": ["(You switch on the zone's power panel. The lights hum back to life.)",
                                                                  "(On the console: Lab Key Card %s.)" % _card], "flag": _flag}})
@@ -5757,9 +5800,12 @@ _add_person(LABS["rooms"]["reports"], *_near_open(LABS["rooms"]["reports"], 5, 1
     "text": "Something sparkling", "action": "EVENT", "condition": ["za_card_b", "not:za_got_dawn_stone"],
     "event": {"lines": ["(A Dawn Stone, left among the old reports.)"], "gift_item": {"DAWN_STONE": 1}, "flag": "za_got_dawn_stone"}})
 _DEF = LABS["rooms"]["defenders"]
+for _o in _DEF["people"]:   # (12-01: X's masked pair are five years gone by Z-A's visit)
+    if isinstance(_o, dict) and _o.get("text") in ("Masked man", "Masked woman"):
+        _o["condition"] = list(_o.get("condition") or []) + ["not:" + ZA_GO]
 _add_person(_DEF, *_near_open(_DEF, 5, 9), dict(_za_fight(
     "Aegislash", "kx_clerk.png", ["(Key Card C opens the last door. An Alpha Aegislash and two Honedge stand guard.)"], "za_aegislash",
-    dict(_za_battle("Alpha Aegislash", "POKEMON", "b2_clerk_f.png", [681], [60], "(The blades fall still. Behind them: the elevator key.)",
+    dict(_za_battle("Alpha Aegislash", "POKEMON", "b2_clerk_f.png", [681], [60], "(The blades fall still. The way to the lift is clear.)",
                     is_boss_battle=True),
          battle_options={"double": True, "second_trainer": _za_battle("Honedge", "POKEMON", "b2_clerk_f.png", [679, 679], [58, 58], "...")}),
     ["za_card_c"]), _look="mon:681"))
@@ -5819,10 +5865,10 @@ CENTRICO["scenes"].append({"trigger": "enter", "condition": ["za_mm36", "not:za_
 _WAVES = [
     (LUMIOSE_PLAZAS, (_HZ[0] + 2, _HZ[1] + 6), "Lida", "kx_lida.png", "za_mm37_1", "za_mm37a",
      [[(214, 62)], [(94, 62)]], ("Lida", "b2_ace_trainer_f.png", [121], [62], 121),
-     "Lida: Naveen and I have your back - Heracross and Gengar, both Rogue!"),
+     "Lida: I've got your back - Heracross and Gengar, both Rogue!"),
     (LUMIOSE_NORTH, (100, 70), "Ivor", "kx_ivor.png", "za_mm37_2", "za_mm37_1",
      [[(445, 62)], [(18, 62), (115, 62)]], ("Ivor", "b2_black_belt.png", [870], [62], 870),
-     "Ivor: The Fist of Justice clears the road! Gwynn's on the left - three of them, all at once!"),
+     "Ivor: The Fist of Justice clears the road! Three of them, all at once!"),
     (LUMIOSE_SOUTH_W, (50, 80), "Canari", "kx_canari.png", "za_mm37_3", "za_mm37_2",
      [[(9, 62)], [(208, 62)]], ("Canari", "b2_ace_trainer_f.png", [604], [62], 604),
      "Canari: Up the Racine scaffolding - DYN4MO's live! Blastoise and Steelix in the way!"),
@@ -5833,7 +5879,7 @@ _WAVES = [
      [[(282, 62)], [(475, 62)]], ("Corbeau", "b2_gentleman.png", [545], [62], 545),
      "Corbeau: The Syndicate's ladder goes up to the roofs. Gardevoir and Gallade first."),
     (LUMIOSE_SOUTH, (90, 40), "Grisham", "kx_grisham.png", "za_mm37_6", "za_mm37_5",
-     [[(142, 62)], [(376, 62), (65, 62)]], ("Griselle", "b2_waiter.png", [668], [62], 668),
+     [[(142, 62)], [(376, 62), (65, 62)]], ("Griselle", "b2_waitress.png", [668], [62], 668),
      "Grisham: Team Flare Nouveau holds the last street. Griselle - with them!"),
 ]
 for _m, _at, _who, _sheet, _flag, _after, _foes, _partner, _line in _WAVES:
@@ -5843,16 +5889,17 @@ for _m, _at, _who, _sheet, _flag, _after, _foes, _partner, _line in _WAVES:
 # The finale on the rooftops facing Prism Tower: L has 99 of 100 Cells; yours is the last.
 CENTRICO["scenes"].append({"trigger": "enter", "condition": ["za_mm37_6", "not:za_mm37_cell"], "flag": "za_mm37_cell", "cast": [],
                            "call": ["L: Ninety-nine Cells. The hundredth has travelled with you since the day you arrived.",
-                                    "(The Cell slips out of your bag and joins the others. Zygarde rises in its Complete Forme.)",
+                                    "(The speck on your sleeve glows: the last Cell drifts off and joins the others. Zygarde rises in its Complete Forme.)",
                                     "L: It will fight beside you. Command it well."]})
-ZYGARDE_ALLY = {"name": "Zygarde", "class": "POKEMON", "sprite": "lysandre.png", "team": [718], "levels": [ZL(70)]}
+ZYGARDE_ALLY = {"name": "L", "class": "PKMN_TRAINER", "sprite": "lysandre.png", "team": [718], "levels": [ZL(70)],
+                "forms": ["complete"]}   # (L commands Zygarde in its Complete Forme beside you)
 _add_person(CENTRICO, *_street(CENTRICO, 60, 60), {
     "text": "Ange Floette", "action": "EVENT", "_look": "mon:670", "color": "RED", "condition": ["za_mm37_cell", "not:za_mm37"],
     "event": {"lines": ["(Ange Floette hangs over Prism Tower, red and blue flowers blazing. Light of Ruin gathers.)",
                         "(Zygarde's shield rises over you. Together, then!)"],
               "flag": "za_mm37",
               "battle": dict(_za_battle("Ange Floette", "POKEMON", "b2_clerk_f.png", [670], [65],
-                                        "(One last super-charged Light of Ruin - you grip the Pebble, and it turns into the Zygardite.)",
+                                        "(One last super-charged Light of Ruin - Zygarde's light gathers in your hand and hardens into a Mega Stone.)",
                                         mega=670, is_boss_battle=True),
                              battle_options={"double": True, "partner": ZYGARDE_ALLY})}})   # (Z-A gives no level: the street waves' 62 + 3)
 _gift_scene(CENTRICO, "za_mm37", "za_got_zygardite",
@@ -5874,7 +5921,7 @@ HOTEL_Z["scenes"].append({"trigger": "enter", "condition": ["za_got_zygardite", 
                                    "Lida: Rank A, and you still haven't claimed your wish.",
                                    "(Your partner found AZ's will: Hotel Z and Floette are left to Team MZ.)",
                                    "Naveen: Hotel Z stays open, then. And I'm redoing the uniforms. Obviously.",
-                                   "(Vinnie calls: meet him at Centrico, where Prism Tower stood - and bring your wish.)"],
+                                   "(Vinnie calls: meet him at Centrico, by Prism Tower - and bring your wish.)"],
                           "event": {"gift_pokemon": 448, "gift_level": ZL(70)}})
 _add_person(CENTRICO, *_street(CENTRICO, _CRT[0] - 2, _CRT[1] + 3), {
     "text": "Jett", "action": "EVENT", "_look": "sheet:kx_jett.png", "condition": ["za_mm38a", "not:za_mm38"],
@@ -5901,7 +5948,7 @@ LUMIOSE_PLAZAS.setdefault("scenes", []).append({
 # ======================================================================== batch 14d: Legends Z-A after the credits (11-30)
 # Main Missions 40-42 (Serebii's Z-A main mission pages, read 11-30; Bulbapedia's Parts 27+ refuse fetches), our own words:
 # "The One That Gives" (Mable, three Anomalous Alphas, Xerneas), "The One That Takes" (Grisham, Vinnie's simulator of the
-# Rogue Mega Victreebel / Hawlucha / Tyranitar, Yveltal on Galerie de la Lune's roof in Rouge) and "To Keep the World in
+# Rogue Mega Victreebel / Hawlucha / Tyranitar, Yveltal in the street by the Galerie de la Lune in Rouge) and "To Keep the World in
 # Balance" (L's six, then Zygarde at Prism Tower). Starts at za_mm39 (MM38-39: the Infinite Royale, Taunie / Urbain and
 # Floette's gift). The legends are bosses you can catch, each with its own victory flag, back until caught (legend_back),
 # apart from batch 13's (Lumiose's Wild Zones aren't built: the Alphas and Xerneas stand in the streets by Mable's markers).
@@ -5909,14 +5956,15 @@ ZA_14D = "za_mm39"
 ZA_LEGEND = {"xerneas": "za_xerneas", "yveltal": "za_yveltal", "zygarde": "za_zygarde"}
 
 
-def _za_legend(pid, name, zlv, key, cond, lines=()):
+def _za_legend(pid, name, zlv, key, cond, lines=(), form=None):
     """A legend on a walked Lumiose map: a wild boss battle you can catch it in (kalos_story's "legend" event - towns have
     no BOSS button), its own victory flag, back the next day until caught."""
     flag = ZA_LEGEND[key]
     return {"text": name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % pid,
             "condition": list(cond) + [{"any": ["not:" + flag, "legend_back:" + flag]}],
             "event": {"world": "kalos_story", "lines": list(lines),
-                      "legend": {"id": pid, "name": name, "level": ZL(zlv), "victory_flag": flag}}}
+                      "legend": dict({"id": pid, "name": name, "level": ZL(zlv), "victory_flag": flag},
+                                     **({"form": form} if form else {}))}}
 
 
 def _za_after(m, flag, key, lines):
@@ -5947,7 +5995,7 @@ for _m, _at, _pid, _nm in ZA_ALPHA:
         _za_battle("Alpha " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [70], "(The %s settles, and the strange light fades.)" % _nm,
                    is_boss_battle=True), ["za_mm40_mable"]), _look="mon:%d" % _pid, color="RED"))
 _add_person(_LAB3, *_near_open(_LAB3, 16, 8), {
-    "text": "Mable ", "action": "EVENT", "_look": "sheet:kx_mable.png",
+    "text": "Mable ", "action": "EVENT", "_look": "sheet:kx_mable_za.png",
     "condition": ["za_alpha_steelix", "za_alpha_gallade", "za_alpha_pangoro", "not:za_mm40_report"],
     "event": {"lines": ["Mable: Calm, all three. And the readings point to one place now: Xerneas, out on North Boulevard's east side.",
                         "Mable: Catch it. Keep it safe this time."], "flag": "za_mm40_report"}})
@@ -5970,11 +6018,11 @@ for _n, (_pid, _nm) in enumerate(((71, "Victreebel"), (701, "Hawlucha"), (248, "
         _za_battle("Rogue Mega " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [70], "(The simulation ends.)", mega=_pid, is_boss_battle=True),
         ["za_mm41_vinnie"] + (["za_sim_%d" % (_n - 1)] if _n > 1 else [])), _look="mon:%d" % _pid))
 _Q2.setdefault("scenes", []).append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": ["za_sim_3", "not:za_mm41_call"], "flag": "za_mm41_call",
-                                     "cast": [], "call": ["Vinnie: It's crossed into the city - heading for the roof of the Galerie de la Lune, in Rouge. Go!"]})
+                                     "cast": [], "call": ["Vinnie: It's crossed into the city - heading for the Galerie de la Lune, in Rouge. Go!"]})
 _GAL = (_BUR[0] + 10, _BUR[1] - 6)
-_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_GAL), _za_legend(717, "Yveltal", 75, "yveltal", ["za_mm41_call"], ["(Yveltal sweeps down onto the Galerie de la Lune's roof and spreads its wings.)"]))
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_GAL), _za_legend(717, "Yveltal", 75, "yveltal", ["za_mm41_call"], ["(Yveltal sweeps down in front of the Galerie de la Lune and spreads its wings.)"]))
 _za_after(LUMIOSE_PLAZAS, ZA_LEGEND["yveltal"], "za_mm41",
-            ["(Grisham and Griselle climb up to the roof.)", "Grisham: Well done. I think we've earned a coffee break."])
+            ["(Grisham and Griselle catch up.)", "Grisham: Well done. I think we've earned a coffee break."])
 
 # -------------------------------------------------------------- Main Mission 42: To Keep the World in Balance (MM42)
 _add_person(HOTEL_Z, *_near_open(HOTEL_Z, 20, 6), _za_fight(
@@ -5988,7 +6036,8 @@ _ROOF = CENTRICO["rooms"]["roof"]
 _ROOF.setdefault("scenes", []).append({"trigger": "enter", "condition": ["za_mm42_l", "not:za_mm42_rise"], "flag": "za_mm42_rise", "cast": [],
                                        "call": ["(Zygarde waits at the top of Prism Tower as a small 10% Forme.)",
                                                 "(It draws in its Cells - 50% Forme - and then all of them: its Complete Forme.)"]})
-_add_person(_ROOF, *_near_open(_ROOF, 40, 30), _za_legend(718, "Zygarde", 84, "zygarde", ["za_mm42_rise"], ["(Zygarde in its Complete Forme turns to face you.)"]))
+_add_person(_ROOF, *_near_open(_ROOF, 40, 30), _za_legend(718, "Zygarde", 84, "zygarde", ["za_mm42_rise"], ["(Zygarde in its Complete Forme turns to face you.)"],
+                                                   form="complete"))
 _za_after(_ROOF, ZA_LEGEND["zygarde"], "za_mm42",
             ["L: Together you're stronger than anything I ever built. That gives me hope for this city.",
              "L: I'll travel, and look for ways to make the world better. It may take me three thousand years.",
@@ -6002,7 +6051,7 @@ _za_after(_ROOF, ZA_LEGEND["zygarde"], "za_mm42",
 # (the mission hands you the Diancite / the Mewtwonites) and open after MM42; EX3's Hyperspace (the Mega Dimension DLC)
 # is a portal outside the station leading to one battle, and Zeraora has no Mega form in our data yet (a plain boss).
 ROYALE = [("Driver Zach", "DRIVER", "b2_clerk_m.png", [79, 16, 25], [9, 10, 10], None),
-          ("Griselle", "PKMN_TRAINER", "b2_waiter.png", [663, 323, 142, 376, 668], [69, 69, 70, 70, 71], 668),
+          ("Griselle", "PKMN_TRAINER", "b2_waitress.png", [663, 323, 142, 376, 668], [69, 69, 70, 70, 71], 668),
           ("Lida", "PKMN_TRAINER", "b2_ace_trainer_f.png", [693, 584, 587, 134, 121], [69, 69, 69, 69, 70], 121),
           ("Tarragon", "WORKER", "b2_worker.png", [450, 618, 660, 553, 530], [69, 69, 69, 69, 71], 530),
           ("Grade-Schooler Xavi", "SCHOOL_KID", "b2_school_kid_m.png", [545, 199, 407, 65, 676], [68, 68, 68, 68, 69], None),
@@ -6012,7 +6061,7 @@ ROYALE = [("Driver Zach", "DRIVER", "b2_clerk_m.png", [79, 16, 25], [9, 10, 10],
           ("Office Worker Yvon", "OFFICE_WORKER", "b2_clerk_m.png", [683, 80, 685, 709, 666], [68, 68, 68, 68, 69], None),
           ("Waiter Rintaro", "WAITER", "b2_waiter.png", [512, 197, 516, 196, 514], [69, 69, 69, 69, 69], None),
           ("Canari", "PKMN_TRAINER", "b2_ace_trainer_f.png", [695, 181, 618, 310, 702, 604], [69, 70, 70, 70, 70, 71], 604),
-          ("Mani", "PKMN_TRAINER", "b2_ace_trainer_m.png", [695, 587, 26, 135, 26], [68, 68, 68, 68, 69], None),   # (Alolan Raichu: our Raichu)
+          ("Mani", "PKMN_TRAINER", "b2_ace_trainer_m.png", [695, 587, 26, 135, 26], [68, 68, 68, 68, 69], None),   # (his ace: Alolan Raichu, below)
           ("Detective Emma", "PKMN_TRAINER", "b2_ace_trainer_f.png", [181, 303, 428, 460, 448, 687], [70, 70, 70, 70, 70, 71], 687),
           ("Corbeau", "PKMN_TRAINER", "b2_veteran.png", [24, 689, 407, 130, 569, 545], [69, 70, 70, 70, 70, 71], 545),
           None,   # (15: your partner, outside Hotel Z - MM39's end)
@@ -6028,11 +6077,13 @@ for _n, _r in enumerate(ROYALE, 1):
     _who, _cls, _spr, _team, _lv, _mega = _r
     _prev = "za_mm38" if _n == 1 else ("za_mm39" if _n == 16 else "za_royale_%d" % (_n - 1))
     _kw = {"mega": _mega} if _mega else {}
+    if _who == "Mani":
+        _kw["forms"] = [None, None, None, None, "alolan"]   # (Mani's ace, Alolan Raichu)
     _desk.append({"text": "Royale desk", "action": "EVENT", "_look": "sheet:kx_clerk.png",
                   "condition": [_prev, "not:za_royale_%d" % _n],
-                  "event": {"lines": ["Desk: Infinite Z-A Royale, reward match %d. Your opponent tonight: %s." % (_n, _who)],
+                  "event": {"lines": ["Desk: Infinite Z-A Royale, reward match %d. Your opponent: %s." % (_n, _who)],
                             "flag": "za_royale_%d" % _n,
-                            "battle": _za_battle(_who, _cls, _spr, _team, _lv, "Desk: Reward match %d - yours! A rare prize is on its way." % _n,
+                            "battle": _za_battle(_who, _cls, _spr, _team, _lv, "Desk: Reward match %d - yours! Your reward: 4 Poke Balls." % _n,
                                                  is_boss_battle=True, **_kw)}})
 _desk.append(_say("Royale desk", "Desk: Reward match fifteen is your partner's, outside Hotel Z.", _look="sheet:kx_clerk.png",
                   condition=["za_royale_14", "not:za_mm39"]))
@@ -6046,12 +6097,12 @@ _add_person(BUREAU, *_near_open(BUREAU, 4, 8), {
     "text": "Mimi", "action": "EVENT", "_look": "mon:677", "condition": [ZA_EX_OPEN, "not:za_ex1_go"],
     "event": {"lines": ["(Emma's Espurr, Mimi, twitches: an unusual psychic energy, somewhere in the city.)",
                         "(You follow Emma and Mimi to a bakery stall - Emma was only hungry. You eat. Mimi isn't done.)",
-                        "(Across town, a Holovator up to the rooftops. Mega Crystals everywhere - far more than usual.)",
+                        "(Across town, Mega Crystals glitter on the street - far more than usual.)",
                         "(A sparkling stone lies among them: the Diancite.)"],
               "gift_item": {"DIANCITE": 1}, "flag": "za_ex1_go"}})
 _DIA = (_BUR[0] + 14, _BUR[1] + 4)
 _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_DIA), dict(_za_fight(
-    "Carbink", "kx_clerk.png", ["(Two Carbink drop onto the roof, shining. Something brighter follows them...)"], "za_ex1_carbink",
+    "Carbink", "kx_clerk.png", ["(Two Carbink tumble out among the crystals, shining. Something brighter follows them...)"], "za_ex1_carbink",
     dict(_za_battle("Carbink", "POKEMON", "b2_clerk_f.png", [703], [66], "(The Carbink step aside.)"),
          battle_options={"double": True, "second_trainer": _za_battle("Carbink", "POKEMON", "b2_clerk_f.png", [703], [66], "...")}),
     ["za_ex1_go"]), _look="mon:703"))
@@ -6078,16 +6129,16 @@ _za_after(_B3, ZA_LEGEND["mewtwo"], "za_ex2",
 # ----------------------------------------------------------------------- EX3: Raging Lightning (Zeraora)
 ZA_LEGEND.setdefault("zeraora", "za_zeraora")
 _add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, _ST_OUT[0] + 6, _ST_OUT[1] - 2), {
-    "text": "Boy on the roof", "action": "EVENT", "_look": "sheet:kx_youngster.png", "condition": ["za_ex1", "za_ex2", "not:za_ex3_candy"],
-    "event": {"lines": ["Boy: Trade? Your Canari Bread for my Popping Candy. Deal!",
-                        "(Ansha, the donut maker, tastes it and invents a new donut: the Plasma Donut. It crackles.)",
+    "text": "Boy", "action": "EVENT", "_look": "sheet:kx_youngster.png", "condition": ["za_ex1", "za_ex2", "not:za_ex3_candy"],
+    "event": {"lines": ["Boy: Want some Popping Candy? Go on - it crackles like lightning!",
+                        "(It does. Somewhere nearby, the air crackles back.)",
                         "(Emma calls: a strange portal has opened in front of the station.)"],
               "flag": "za_ex3_candy"}})
 _add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, _ST_OUT[0] - 6, _ST_OUT[1] + 3), [
     dict(_za_fight("Portal", "kx_korrina.png", ["(Korrina skates up - Corbeau sent her. Through the portal: a Rogue Zeraora, crackling with Plasma Fists!)"],
-                   "za_ex3_rogue", _za_battle("Rogue Zeraora", "POKEMON", "b2_clerk_f.png", [807], [85], "(The lightning dies down. Zeraora stands, panting.)",
+                   "za_ex3_rogue", _za_battle("Rogue Zeraora", "POKEMON", "b2_clerk_f.png", [807], [87], "(The lightning dies down. Zeraora stands, panting.)",
                                               is_boss_battle=True), ["za_ex3_candy"]), _look="mon:807"),
-    _za_legend(807, "Zeraora", 85, "zeraora", ["za_ex3_rogue"], ["(Zeraora crouches, ready - catch it!)"])])
+    _za_legend(807, "Zeraora", 87, "zeraora", ["za_ex3_rogue"], ["(Zeraora crouches, ready - catch it!)"])])
 _za_after(LUMIOSE_NORTH_E, ZA_LEGEND["zeraora"], "za_ex3", ["Korrina: Now THAT was a battle! Lumiose is never boring."])
 
 # (11-30, found by batch 14d: a walked town has no BOSS button, so a BOSS person there never starts a battle - batch 10's
@@ -6140,7 +6191,8 @@ def _course(no, stages, tm, cond):
 _sm26 = _street(LUMIOSE_SOUTH, _TAXI[0] + 12, _TAXI[1] + 4)
 _add_person(LUMIOSE_SOUTH, *_sm26, _sm(
     26, "Armie", "kx_man_2.png", ["Armie: Burn, Litleo, burn! My Fire team never cools down. Want to feel the heat?"],
-    [667, 229, 322], [30, 30, 30], "Armie: Burned out... Here, keep the fire going with this.", "TM107", [_SM_GO["lv30"]]))
+    [667, 229, 322], [30, 30, 30], "Armie: Burned out... Here, keep the fire going with this.", "TM107", [_SM_GO["lv30"]],
+    sprite="exdy_punktrainer_m.png"))
 _sm_reward(LUMIOSE_SOUTH, 26, {"TM107": 1, "FIRE_STONE": 1}, ["(Armie hands you TM Will-O-Wisp and a Fire Stone.)"])
 _LENAH = LUMIOSE_SOUTH["rooms"]["le_nah"]
 _add_person(_LENAH, *_near_open(_LENAH, 6, 20), _course(29, [("Gourmet Audrey", [511, 672], 30), ("Gourmet Thomas", [515, 318], 30),
@@ -6148,17 +6200,23 @@ _add_person(_LENAH, *_near_open(_LENAH, 6, 20), _course(29, [("Gourmet Audrey", 
 _sm_reward(_LENAH, 29, {"TM103": 1}, ["Rintaro: One Star, cleared. Your reward: TM Substitute."])
 _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ[0] - 8, _HZ[1] + 5), _sm(
     34, "Psychic", "kx_psychic.png", ["Psychic: Light Screen and Reflect - my walls stand firm. Can you break them?"],
-    [666, 64], [34, 34], "Psychic: My walls... crumbled. Take this - build your own.", "TM074", [_SM_GO["lv30"]], sprite="b2_ace_trainer_m.png"))
+    [666, 64], [34, 34], "Psychic: My walls... crumbled. Take this - build your own.", "TM074", [_SM_GO["lv30"]],
+    name="Psychic Mireille", cls="PSYCHIC", sprite="exdy_psychic_f.png",   # (12-01, the encyclopedia card: the walls it promises)
+    movesets={"666": ["LIGHT-SCREEN", "BUG-BUZZ", "PSYBEAM", "SLEEP-POWDER"], "64": ["REFLECT", "PSYBEAM", "RECOVER", "DAZZLING-GLEAM"]}))
 _sm_reward(LUMIOSE_PLAZAS, 34, {"TM074": 1}, ["(You receive TM Reflect.)"])
 
 # ---------------------------------------------------------------------- Lv. 36-45 (Rank E, MM14 / Rank D, MM19)
 _add_person(LUMIOSE_SOUTH_W, *_street(LUMIOSE_SOUTH_W, 50, 120), _sm(
     41, "Hiker", "kx_hiker.png", ["Hiker: Watch your step - this court's full of traps, and I set them."],
-    [95, 323, 569], [36, 36, 37], "Hiker: Sprung my own trap. Here - spikes of your own.", "TM090", [_SM_GO["lv36"]], sprite="b2_veteran_m.png"))
+    [95, 323, 569], [36, 36, 37], "Hiker: Sprung my own trap. Here - spikes of your own.", "TM090", [_SM_GO["lv36"]],
+    name="Hiker Gaston", cls="HIKER", sprite="exdy_hiker.png",   # (12-01: the traps he set - pointed stones, poison spikes)
+    movesets={"95": ["STEALTH-ROCK", "ROCK-SLIDE", "DIG", "IRON-TAIL"], "323": ["EARTH-POWER", "FLAMETHROWER", "YAWN", "ROCK-SLIDE"],
+              "569": ["TOXIC-SPIKES", "SLUDGE-BOMB", "BODY-SLAM", "STOCKPILE"]}))
 _sm_reward(LUMIOSE_SOUTH_W, 41, {"TM090": 1}, ["(You receive TM Spikes.)"])
 _add_person(LUMIOSE_NORTH, *_street(LUMIOSE_NORTH, 120, 60), _sm(
-    46, "Bird Keeper", "kx_backpacker.png", ["Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."],
-    [16, 17, 18], [42, 42, 43], "Bird Keeper: Grounded. You've earned your wings - here.", "TM097", [_SM_GO["lv45"]], sprite="b2_ace_trainer_m.png"))
+    46, "Bird Keeper", "orre_trainer_birdkeeper.png", ["Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."],
+    [16, 17, 18], [42, 42, 43], "Bird Keeper: Grounded. You've earned your wings - here.", "TM097", [_SM_GO["lv45"]],
+    name="Bird Keeper Roland", cls="BIRD_KEEPER", sprite="exdy_birdkeeper.png"))
 _sm_reward(LUMIOSE_NORTH, 46, {"TM097": 1}, ["(You receive TM Fly.)"])
 _add_person(_LENAH, *_near_open(_LENAH, 12, 20), _course(60, [("Gourmet Talia", [18, 334, 663], 45), ("Gourmet Georges", [95, 689, 306], 45),
                                                              ("Gourmet Michelle", [315, 71, 460], 45), ("Gourmet Adeline", [225, 713, 362], 45),
@@ -6169,18 +6227,26 @@ _sm_reward(_LENAH, 60, {"TM314": 1}, ["Rintaro: Two Stars, cleared. Your reward:
 _add_person(LUMIOSE_PLAZAS_S, *_street(LUMIOSE_PLAZAS_S, 60, 40), _sm(
     75, "Girl", "kx_schoolgirl.png", ["Girl: Have you seen Pokemon from Galar? Mine are a little unusual."],
     [2023, 2030], [50, 50], "Girl: You know your stuff. These are for a Galarian Slowpoke - the Cuff and the Wreath.", None,
-    [_SM_GO["lv50"]], sprite="b2_ace_trainer_f.png"))
+    [_SM_GO["lv50"]], name="School Kid Elodie", cls="SCHOOL_KID", sprite="exdy_schoolgirl.png"))
 _sm_reward(LUMIOSE_PLAZAS_S, 75, {"GALARICA_CUFF": 1, "GALARICA_WREATH": 1}, ["(You receive the Galarica Cuff and the Galarica Wreath.)"])
 _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ[0] + 12, _HZ[1] - 4), _sm(
     79, "Fairy Fan", "kx_woman.png", ["Fairy Fan: My Clefairy only know Metronome. Anything can happen - shall we?"],
     [35, 35, 36], [51, 51, 52], "Fairy Fan: Fate swung your way. Take the move itself.", "TM080", [_SM_GO["lv50"]],
-    movesets={"35": ["METRONOME"], "36": ["METRONOME"]}))
+    movesets={"35": ["METRONOME"], "36": ["METRONOME"]}, name="Pokefan Clemence", cls="POKEFAN", sprite="exdy_pokefan_f.png"))
 _sm_reward(LUMIOSE_PLAZAS, 79, {"TM080": 1}, ["(You receive TM Metronome.)"])
-_add_person(LUMIOSE_SOUTH, *_street(LUMIOSE_SOUTH, _TAXI[0] + 3, _TAXI[1] + 3), _sm(
+_cab_opt = _sm(
     88, "Novice Cabbie", "kx_woman_1.png",
-    ["Cabbie: Taxi? I only know the way to Magenta's Pokemon Center... Hop in.",
-     "(A wobbly ride later, you're at Magenta's Center. The cabbie wants to battle - to settle her nerves.)"],
-    [587, 530, 428], [53, 53, 54], "Cabbie: Faster next time, I promise. Take this - for speed.", "TM004", [_SM_GO["lv50"]], cls="DRIVER"))
+    ["Cabbie: Taxi? I'm new... I only know one way - to the Pokemon Center at Magenta Plaza. And my hands won't stop shaking.",
+     "Cabbie: A battle would settle my nerves. Then I'll drive you, promise."],
+    [587, 530, 428], [53, 53, 54], "Cabbie: Nerves settled. Take this - for speed.", "TM004", [_SM_GO["lv50"]],
+    name="Novice Cabbie", cls="DRIVER", sprite="sd_cabbie.png")
+# (12-01, the encyclopedia card: the ride she promised was only words - you never moved. Now her battle comes first, at
+#  the lot, and after it she drives you to Magenta Plaza's Pokemon Center whenever you ask.)
+_cab_opt["event"] = {"flag": _cab_opt["event"]["flag"], "stages": [_cab_opt["event"]],
+                     "then": {"lines": ["Cabbie: Magenta Plaza, the only way I know. Hop in!",
+                                        "(A wobbly ride later, you're at Magenta Plaza's Pokemon Center.)"],
+                              "travel": "LUMIOSE_PLAZAS", "land": [None, *_door_spot(LUMIOSE_PLAZAS, 67, 359)]}}
+_add_person(LUMIOSE_SOUTH, *_street(LUMIOSE_SOUTH, _TAXI[0] + 3, _TAXI[1] + 3), _cab_opt)
 _sm_reward(LUMIOSE_SOUTH, 88, {"TM004": 1}, ["(You receive TM Agility.)"])
 
 # ---------------------------------------------------------------------- Lv. 55-57 (Rank B, after the SBC's invitation, MM26)
@@ -6192,7 +6258,8 @@ _add_person(_LENAH, *_near_open(_LENAH, 18, 20), _course(94, [
 _sm_reward(_LENAH, 94, {"TM181": 1}, ["Rintaro: Three Stars. Magnifique. Your reward: TM Knock Off."])
 _add_person(CENTRICO, *_street(CENTRICO, 50, 80), _sm(
     96, "Artist", "kx_artist_f.png", ["Artist: Battle is art - and art is an explosion. Let us create."],
-    [703, 93, 95, 584, 569, 711], [57] * 6, "Artist: A masterpiece. Take this, and make your own.", "TM237", [_SM_GO["lv55"]]))
+    [703, 93, 95, 584, 569, 711], [57] * 6, "Artist: A masterpiece. Take this, and make your own.", "TM237", [_SM_GO["lv55"]],
+    name="Artist Margaux", cls="ARTIST", sprite="exdy_artistf.png"))
 _sm_reward(CENTRICO, 96, {"TM237": 1}, ["(You receive TM Self-Destruct.)"])
 
 
@@ -6266,7 +6333,7 @@ def _wild_spot(text, rows, look, lines, **more):
     return {"text": text, "action": "EVENT", "_look": look, "event": dict({"world": "kalos_story", "wild": rows, "lines": lines}, **more)}
 
 
-TRASH = "sheet:b2_item_ball.png"
+TRASH = "sheet:obj_trash_can.png"   # (12-01, the encyclopedia card: drawn as a trash can, not an item ball)
 _add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 12, 20), _wild_spot(
     "Shaking trash can", [[568, 1, 35, 35]], TRASH, ["(The trash can is shaking... A Pokemon pops out!)"]))
 _add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 26, 20), _wild_spot(
@@ -6278,9 +6345,9 @@ for _m, _lo, _hi, _w, _f, _at in ((GLITTERING, 15, 17, 85, 15, (20, 50)), (REFLE
     _add_person(_m, *_exit_spot(_m, *_at), _wild_spot("Something on the ceiling", [[527, _w, _lo, _hi], [597, _f, _lo, _hi]],
                                                       "mon:527", ["(Something drops from the ceiling!)"]))
 _add_person(ROUTE_6, *_exit_spot(ROUTE_6, 36, 40), _wild_spot(
-    "Rustling bush", [[531, 1, 10, 12]], "sheet:b2_item_ball.png", ["(The bush is rustling... A Pokemon leaps out!)"]))
+    "Rustling bush", [[531, 1, 10, 12]], "sheet:obj_bush.png", ["(The bush is rustling... A Pokemon leaps out!)"]))
 _GB1 = GLITTERING["rooms"]["b1f"]
-_add_person(_GB1, *_exit_spot(_GB1, 20, 10), {"text": "Cracked rock", "action": "EVENT", "_look": TRASH, "condition": ["not:xy_old_amber"],
+_add_person(_GB1, *_exit_spot(_GB1, 20, 10), {"text": "Cracked rock", "action": "EVENT", "_look": "sheet:obj_cracked_rock.png", "condition": ["not:xy_old_amber"],
                                                "event": {"lines": ["(You smash the cracked rock. Inside, a piece of amber glows!)"],
                                                          "gift_item": {"OLD_AMBER": 1}, "flag": "xy_old_amber"}})
 _FL = AMBRETTE["rooms"]["fossil_lab"]
@@ -6306,6 +6373,45 @@ _add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), [{"text": "Professor Sycamore ",
           _look="sheet:kx_sycamore.png", condition=[CHAMPION, "xy_kanto_others", "world:kalos_story:hof_with:6", "world:kalos_story:version_y"]),
     _say("Professor Sycamore ", "Sycamore: Charizard can Mega Evolve two ways, you know. Enter the Hall of Fame with one on your team, and I'll show you the other.",
          _look="sheet:kx_sycamore.png", condition=[CHAMPION, "xy_kanto_others", "not:world:kalos_story:hof_with:6"])])
+
+
+# ============================================================== the Battle Chateau's titles, walked (12-01)
+# (The encyclopedia's final pass: SIDE kalos_s5 waited on battle_chateau_cleared, which only the menu's "ENTER THE CHATEAU"
+#  set - a walked town never shows it. X raises your title by wins against the nobles; here, as Z-A's ranks (Jordan
+#  11-30: one promotion battle each), Hennessy matches you with the menu era's ten nobles in order, a new title every two
+#  wins, and the higher titles wait on your Badges: Baron from the start, Viscount at 3 Badges, Earl at 5, Marquis at 7,
+#  Duke after the League. Duchess Malva at the top: battle_chateau_cleared, and the title of Grand Duke.)
+CHATEAU_LADDER = [
+    ("Baron Moray", "sd_gentleman-gen6xy.png", [661], [22], None),
+    ("Baroness Francine", "sd_madame-gen6.png", [669], [23], None),
+    ("Viscount Braine", "sd_gentleman-gen6xy.png", [690, 688], [31, 32], "has_rumble_badge"),
+    ("Viscountess Beatrice", "sd_madame-gen6.png", [72, 692], [32, 33], "has_rumble_badge"),
+    ("Earl Glen", "sd_gentleman-gen6xy.png", [702, 397, 676], [40, 41, 42], "has_voltage_badge"),
+    ("Countess Patricia", "sd_madame-gen6.png", [324, 679, 683], [41, 42, 43], "has_voltage_badge"),
+    ("Marquis Grant", "grant.png", [697, 699, 698], [50, 51, 52], "has_psychic_badge"),
+    ("Marchioness Armandine", "sd_madame-gen6.png", [470, 713, 471], [51, 52, 53], "has_psychic_badge"),
+    ("Duke Wikstrom", "wikstrom.png", [212, 476, 681, 707], [62, 62, 63, 64], CHAMPION),
+    ("Duchess Malva", "malva.png", [668, 663, 609, 324], [65, 65, 66, 68], CHAMPION)]
+CHATEAU_TITLES = {2: "Viscount", 4: "Earl", 6: "Marquis", 8: "Duke", 10: "Grand Duke"}
+_lad = []
+for _n, (_who, _spr, _team, _lv, _gate) in enumerate(CHATEAU_LADDER, 1):
+    _flag = "battle_chateau_cleared" if _n == len(CHATEAU_LADDER) else "xy_chateau_%d" % _n
+    _cond = (["xy_chateau_%d" % (_n - 1)] if _n > 1 else []) + ["not:" + _flag] + ([_gate] if _gate else [])
+    _won = ["%s: Splendid. You battle with true nobility." % _who]
+    if _n in CHATEAU_TITLES:
+        _won.append("Hennessy: Bravo! I hereby grant you the title of %s!" % CHATEAU_TITLES[_n])
+    _lad.append({"text": "Hennessy", "action": "EVENT", "_look": "sheet:kx_gentleman.png", "condition": _cond,
+                 "event": {"lines": ["Hennessy: Your next opponent awaits: %s." % _who], "flag": _flag,
+                           "battle": {"name": _who, "class": "NOBILITY", "sprite": _spr, "team": _team, "levels": _lv,
+                                      "is_boss_battle": _n == len(CHATEAU_LADDER), "rewards": {"balls": 3 if _n < 5 else 5},
+                                      "dialogue": {"player_won": _won}}}})
+    if _gate:   # (the next title's nobles wait on your Badges: Hennessy says so)
+        _lad.append(_say("Hennessy ", "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!",
+                         condition=(["xy_chateau_%d" % (_n - 1)] if _n > 1 else []) + ["not:" + _flag, "not:" + _gate],
+                         _look="sheet:kx_gentleman.png"))
+_lad.append(_say("Hennessy", "Hennessy: Grand Duke! The Chateau has no higher title to give. Do come and battle for the fun of it!",
+                 condition=["battle_chateau_cleared"], _look="sheet:kx_gentleman.png"))
+_add_person(CHATEAU, *_near_open(CHATEAU, 19, 22), _lad)
 
 
 # (11-30, the playthrough: Korrina's Gym's skate ramps are X's ledge tags, and a walked town has no ledges - they were walls,
@@ -6386,7 +6492,7 @@ RIFTS = ["HYPERSPACE_VERDANT", "HYPERSPACE_EMBER", "HYPERSPACE_TIDAL", "HYPERSPA
 _HS_STREET = LUMIOSE_SOUTH_W
 _hx, _hy = _door_spot(_HS_STREET, 64, 125)   # (by Cafe Soleil - not the station, where EX3's portal opens)
 _hx, _hy = _near_open(_HS_STREET, _hx + 5, _hy + 1)
-_add_person(_HS_STREET, _hx, _hy, {"text": "Hyperspace portal", "action": "EVENT", "_look": "mon:720",
+_add_person(_HS_STREET, _hx, _hy, {"text": "Hyperspace portal", "action": "EVENT", "_look": "sheet:hs_ring_gold.png",
                                    "condition": ["has_voltage_badge"],
                                    "event": {"lines": ["(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
                                                        "(You step through!)"], "travel": "HYPERSPACE_LUMIOSE"}})
@@ -6395,16 +6501,73 @@ HYPERSPACE = room(110, {}, {})
 HYPERSPACE["exits"] = {}
 HYPERSPACE["art"] = [r.replace("v", "c") for r in HYPERSPACE["art"]]
 for _i, (_k, _x) in enumerate(zip(RIFTS, (2, 4, 6, 8, 10))):
-    _add_person(HYPERSPACE, _x, 2, {"text": "Rift %d" % (_i + 1), "action": "EVENT", "_look": "sheet:b2_item_ball.png",
+    _add_person(HYPERSPACE, _x, 2, {"text": "Rift %d" % (_i + 1), "action": "EVENT", "no_tag": True,   # (a ring in its donut's colour)
+                                    "_look": "sheet:hs_ring_%s.png" % ("sweet", "spicy", "sour", "dry", "bitter")[_i],
                                     "event": {"world": "kalos_story", "rift": _k}})
-_add_person(HYPERSPACE, 2, 6, {"text": "Ansha", "action": "DONUT", "color": "GOLD", "_look": "sheet:kx_waitress.png"})
+_add_person(HYPERSPACE, 2, 6, {"text": "Ansha", "action": "DONUT", "color": "GOLD", "_look": "sheet:kx_rising_star_f.png"})
 _add_person(HYPERSPACE, 10, 6, {"text": "Hyperspace guide", "action": "NPC", "target": "hyperspace_guide", "_look": "sheet:kx_scientist_f.png"})
-_add_person(HYPERSPACE, 6, 12, {"text": "Portal to Lumiose", "action": "EVENT", "_look": "mon:720",
+_add_person(HYPERSPACE, 6, 12, {"text": "Portal to Lumiose", "action": "EVENT", "_look": "sheet:hs_ring_gold.png",
                                 "event": {"lines": ["(You step back through the ring of light...)"], "travel": "LUMIOSE_SOUTH_WEST",
                                           "land": [None] + list(_hs_back)}})
 HYPERSPACE["rooms"] = {}   # (a place of one room, as X's gates are: walked as a town)
+# (Jordan 12-01: the iridescence belongs inside the rifts - hyperspace.py - not on the hub; a map can still ask for it: "sheen")
 HYPERSPACE["landings"] = [[6, 7]]   # (no road out: you arrive by a portal, from Lumiose or back from a rift)
 MAPS["HYPERSPACE_LUMIOSE"] = HYPERSPACE
+
+# ------------------------------------------------------- Hyperspace Lumiose: the whole city, twisted (Jordan 12-01)
+# ("For hyperspace, use real lumiose assets, its alleys and streets. Dont draw it" ... "I want the player to have plenty of
+#  space to explore since ZA hyperspace is so large ... keep 1 map but throw different things in it") One Hyperspace
+# Lumiose for every rift: a copy of each of the seven walked Lumiose districts - X's own scenes, streets and alleys - joined
+# as the real city is (each copy's ways into the others kept, its ways out of town walled), emptied of people, doors, rooms
+# and signs, with a portal home in the middle of its biggest stretch of street. The rift you enter by is only a theme
+# (kalos_area_data's HYPERSPACE_THEMES: the sheen's tint, Pokemon, trainers, holes, props); hyperspace.py lays it over the
+# city as you walk, and the goal is the rift core it hides somewhere far off (kanto_handoff/kalos_check/khyperspace_city.py).
+CITY = {"LUMIOSE_CITY": "HYPERSPACE_LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST": "HYPERSPACE_LUMIOSE_SOUTH_WEST",
+        "LUMIOSE_NORTH": "HYPERSPACE_LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST": "HYPERSPACE_LUMIOSE_NORTH_EAST",
+        "LUMIOSE_PLAZAS": "HYPERSPACE_LUMIOSE_PLAZAS", "LUMIOSE_PLAZAS_SOUTH": "HYPERSPACE_LUMIOSE_PLAZAS_SOUTH",
+        "LUMIOSE_CENTRICO": "HYPERSPACE_LUMIOSE_CENTRICO"}
+
+
+def _city_copy(src):
+    import copy as _copy
+    out = {k: _copy.deepcopy(v) for k, v in src.items() if k in ("art", "roofs", "theme", "overheads", "edge_to")}
+    keep = {c: CITY[t] for c, t in src.get("exits", {}).items() if t in CITY and not c.isupper()}   # (its streets into the others)
+    rows = [["." if c in "NX" else c if (c in keep or c in '.c"~wuo') else "c" for c in r] for r in out["art"]]
+    h, w = len(rows), len(rows[0])
+    best, seen = [], set()
+    for y0 in range(h):   # (the biggest stretch of street you can walk: the portal home in its middle)
+        for x0 in range(w):
+            if rows[y0][x0] != "." or (x0, y0) in seen:
+                continue
+            part, todo = [], [(x0, y0)]
+            seen.add((x0, y0))
+            while todo:
+                x, y = todo.pop()
+                part.append((x, y))
+                for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= a < w and 0 <= b < h and (a, b) not in seen and rows[b][a] == ".":
+                        seen.add((a, b))
+                        todo.append((a, b))
+            if len(part) > len(best):
+                best = part
+    cx, cy = sum(x for x, _y in best) / len(best), sum(y for _x, y in best) / len(best)
+    open_ = set(best)
+    px, py = min((t for t in best if all(n in open_ for n in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)))),
+                 key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2)
+    home = next(c for c in "v^<>efjkn" if c not in keep)
+    rows[py][px] = home
+    out["art"] = ["".join(r) for r in rows]
+    out["exits"] = dict(keep, **{home: "HYPERSPACE_LUMIOSE"})
+    out["edge_to"] = {k: v for k, v in (out.get("edge_to") or {}).items()
+                      if out["art"][int(k.split(",")[1])][int(k.split(",")[0])] in keep}
+    out["buildings"] = {}
+    out["people"] = []
+    return out
+
+
+for _src_key, _k in CITY.items():
+    MAPS[_k] = _city_copy(MAPS[_src_key])
+
 
 # ------------------------------------------------------------ Diancie, Hoopa, Volcanion: post-game events (Jordan 12-01)
 # (questions/KALOS.md: walk them as post-game events. None is in X / Y: their old menu area_boss and buttons went.) Each
@@ -6423,6 +6586,53 @@ for _m, _xy, (_pid, _name, _lv, _flag, _what) in (
                              "condition": [CHAMPION, {"any": ["not:" + _flag, "legend_back:" + _flag]}],
                              "event": {"world": "kalos_story", "lines": [_what],
                                        "legend": {"id": _pid, "name": _name, "level": _lv, "victory_flag": _flag}}})
+
+
+# (12-01, the Z-A card: a battler who stays to say their done lines must still step aside where their spot has another
+#  option for after their battle - _za_after's, a list's next one - else that one would never show)
+def _za_stay_fix():
+    for _m in MAPS.values():
+        for _part in [_m] + list((_m.get("rooms") or {}).values()):
+            for _w in _part.get("people") or []:
+                opts = _w.get("any") if isinstance(_w, dict) and "any" in _w else _w if isinstance(_w, list) else None
+                if not opts:
+                    continue
+                for o in opts:
+                    ev = o.get("event") if isinstance(o, dict) else None
+                    f = ev.get("flag") if isinstance(ev, dict) and ev.get("battle") else None
+                    if f and "not:" + f not in (o.get("condition") or []) and any(
+                            q is not o and isinstance(q, dict) and f in (q.get("condition") or []) for q in opts):
+                        o["condition"] = list(o.get("condition") or []) + ["not:" + f]
+
+
+_za_stay_fix()
+
+
+def _za_step_aside():
+    """(12-01) A battler who stays to say their done lines steps aside once the same person's next appearance in the story
+    is due (its first conditions met): Canari in Racine, then Canari at the Royale - never two of them about at once."""
+    fights = []
+    for _m in MAPS.values():
+        for _part in [_m] + list((_m.get("rooms") or {}).values()):
+            for _w in _part.get("people") or []:
+                for o in (_w.get("any") if isinstance(_w, dict) and "any" in _w else _w if isinstance(_w, list) else [_w]):
+                    if isinstance(o, dict) and "_zaseq" in o:
+                        fights.append(o)
+    fights.sort(key=lambda o: o["_zaseq"])
+    for i, o in enumerate(fights):
+        f = o["event"]["flag"]
+        if "not:" + f in o["condition"]:
+            continue
+        who = str(o["text"]).strip()
+        nxt = next((q for q in fights[i + 1:] if str(q["text"]).strip() == who), None)
+        if nxt is not None:
+            o["condition"] += ["not:" + c for c in nxt["condition"]
+                               if isinstance(c, str) and not c.startswith(("not:", "world:", "has_")) and c != f]
+    for o in fights:
+        o.pop("_zaseq", None)
+
+
+_za_step_aside()
 
 
 # (12-01, the encyclopedia card's looks: a few of X's people models stand for both men and women (model 55: Monsieur,

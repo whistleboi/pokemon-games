@@ -483,6 +483,26 @@ class DoubleBattleState(TrainerBattleState):
                                                      on_select=chosen, on_cancel=cancel))
 
     # ================================================================== the turn
+    def _trainer_megas(self):
+        """(12-01) A trainer's flagged Pokemon (its "mega") Mega Evolves at the start of a turn it's out in a Double Battle
+        too - each foe trainer and your partner once each, or every flagged one when the trainer's data says "mega_all"
+        (Z-A's Rogue Mega pairs). The single-battle pick (_foe_form) is left out: it pointed at the focused foe only."""
+        from src.pokemon import forms
+        self._foe_form = None
+        used = self.__dict__.setdefault("_mega_owners", set())
+        for mon in self.battlers("opponent") + [m for m in self.battlers("player") if self.is_partner(m)]:
+            side = self.side_of(mon)
+            owner = (side, self._owner(mon))
+            if owner in used and not getattr(mon, "mega_any", False):
+                continue
+            form = forms.opponent_form(self.game.assets, mon, False)
+            if not form:
+                continue
+            used.add(owner)
+            lines = forms.apply_form(self.game.assets, mon, form)
+            lines = lines if side == "player" else ["Foe " + lines[0]] + lines[1:]
+            self._form_msgs.extend(lines + self._start_form_weather(mon))
+
     def _ai_plan(self, foe):
         """A trainer's Pokemon (or your partner's) picks its move and its target: the strongest hit it has on either
         of the other side's."""
@@ -522,6 +542,7 @@ class DoubleBattleState(TrainerBattleState):
         self._acts_second = None
         self.__dict__.pop("_order_override", None)
         self._note_first_turns()
+        self._trainer_megas()   # (before they pick their moves: a Mega's own type and stats)
         for foe in self.battlers("opponent") + [m for m in self.battlers("player") if self.is_partner(m)]:
             plan = self._ai_plan(foe)
             if plan:

@@ -116,10 +116,10 @@ for area, room_, who, flag, want in (("LUMIOSE_CITY", None, "Driver Zach", "za_m
 shot("03_ranks")
 
 print("5) Zygarde's chase; the Mega meeting")
-meet("LUMIOSE_CITY", None, "Zygarde")
+meet("LUMIOSE_CITY", None, "Black Pokemon")
 t = fight()
-check(flags.get("za_rogue_absol") and t and t[0][0] == 359 and t[0][1] >= 72, f"Zygarde leads you to a Rogue Mega Absol, Lv. 72 ({t})")
-st = town("LUMIOSE_CITY", near("LUMIOSE_CITY", None, "Zygarde"))
+check(flags.get("za_rogue_absol") and t and t[0][0] == 359 and t[0][1] >= 72, f"A black Pokemon (Zygarde) leads you to a Rogue Mega Absol, Lv. 72 ({t})")
+st = town("LUMIOSE_CITY", near("LUMIOSE_CITY", None, "Black Pokemon"))
 settle(600)
 check(story.inventory.get("ABSOLITE", 0) >= 1 and any(p and p.id == 359 for p in story.player_team),
       "the Absolite, and Absol joins you")

@@ -1221,7 +1221,8 @@ class WalkTownState(TownWalkUps, CityState):
             return self._town_smash(tuple(to))
         if grid and 0 <= to[0] < self.w and 0 <= to[1] < self.h and grid[to[1]][to[0]] in "207":
             self.walk_goal = None
-            return self.flash({"2": "A small tree is in the way. CUT could cut it down!", "0": "A cracked rock is in the way. ROCK SMASH could break it!",
+            _rw = __import__("src.world.hms", fromlist=["ride_words"]).ride_words(self.game.story_manager, "HM_ROCK_SMASH")   # (Alola: Tauros Charge)
+            return self.flash({"2": "A small tree is in the way. CUT could cut it down!", "0": " ".join(_rw) if _rw else "A cracked rock is in the way. ROCK SMASH could break it!",
                                "7": "A steep, muddy slope. A BICYCLE could ride up it!"}[grid[to[1]][to[0]]], 110)
         if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "/" and not self._has("HM_ROCK_CLIMB"):
             self.walk_goal = None  # (a rock wall in town, on a map with "rock_climb": Acuity Lakefront's lumpy rocks)
@@ -1280,7 +1281,10 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "gardens", None):
             from src.world import number_garden as _garden
             _garden.step(self, to)
-        if to not in self.exits and (self._surf_wild(to) or self._grass_wild(to) or self._room_wild(to)):
+        _party = any(p is not None and not getattr(p, "is_egg", False) for p in (self.game.story_manager.player_team or []))
+        if to not in self.exits and _party and (self._surf_wild(to) or self._grass_wild(to) or self._room_wild(to)):   # (no Pokemon yet: no
+            #  wild battle - Alola's Hau'oli Outskirts has town grass before Kukui's starter; the battle screen had nothing to send
+            #  out and crashed. Alola playthrough, 12-01)
             return
         if to in self.exits:
             self.walk_goal = None
@@ -2275,7 +2279,14 @@ class WalkTownState(TownWalkUps, CityState):
         5.7's storm over Shamouti during the spheres story; src/world/seasons.py story_weather): a grey sky and falling snow."""
         from src.world import seasons
         w = seasons.story_weather(self.game, self.area_key)
-        if not w or w.get("show") not in ("snow", "rain") or getattr(self, "room", None):
+        if getattr(self, "room", None):
+            return
+        if not w or w.get("show") not in ("snow", "rain"):
+            from src.world import weather_fx   # (12-01: the day's Snow, falling over the town - src/world/weather_fx.py)
+            _l = self._live()
+            if (weather_fx.snowing(self.game, self.area_key) and weather_fx.outdoor_area(self.game, self.area_key)
+                    and not (_l and getattr(_l[0], "indoor", False))):   # (a tower or a cave walked as a town: no sky)
+                weather_fx.draw_snow(screen, view)
             return
         if w.get("show") == "rain":   # (5.7's heavy rain over Shamouti while you look for the Fire Sphere: dark sky, streaks)
             veil = pygame.Surface(view.size, pygame.SRCALPHA)
@@ -2493,6 +2504,7 @@ class WalkTownState(TownWalkUps, CityState):
             screen.blit(img, (ox + bx, oy + by))
         from src.dungeon import art as _art
         _art.over_uncovered(screen, drawn, [(img, at_) for _o, img, at_ in getattr(self, "overheads", [])], (ox, oy))
+        self._sheen(screen, view)
         self._draw_tags(screen, view, fonts, at, people, pr.center)
         screen.set_clip(None)
 
@@ -2812,7 +2824,15 @@ class WalkTownState(TownWalkUps, CityState):
         self._me_drawn = (me_at.copy(), (0, 0))
         if getattr(self, "_ride", None):   # (along the thread: the streaming veil; into and out of a cocoon: its silk winding round, 11-21)
             self._draw_ride_silk(screen, 0, 0, centre=lambda t: (at(t).centerx, at(t).centery + TILE // 4))
+        self._sheen(screen, view)
         self._draw_tags(screen, view, fonts, at, people, me_at.center)
+
+    def _sheen(self, screen, view):
+        """A map's "sheen": "iridescent" - drifting rainbow bands over its floor and people, under the tags (src/vfx/sheen.py;
+        Hyperspace's rifts wear it)."""
+        if ((getattr(self, "town_map", None) or {}).get("sheen")) == "iridescent":
+            from src.vfx import sheen
+            sheen.draw(self, screen, view)
 
     def _draw_tags(self, screen, view, fonts, at, people, centre):
         """Over the map: the buildings' names, the ways out, who people are, gates, the dark, the weather, the guide (at(tile):
@@ -3160,6 +3180,10 @@ class WalkTownState(TownWalkUps, CityState):
             for t, opt in part["people"].items():   # (whoever runs a way out from inside its building: the harbour's sailor and the boats)
                 for o in (opt["any"] if "any" in opt else [opt]):
                     to = guide.leads_to(game, self.area_key, o) if self._shown(o) else None
+                    _tv = (o.get("event") or {}).get("travel") if isinstance(o.get("event"), dict) else None
+                    if not to and isinstance(_tv, str) and _tv != self.area_key and self._shown(o) \
+                            and str(game.story_manager.area_region(self.area_key)).upper() in guide.PEOPLE_LINKS:
+                        to = _tv   # (someone whose event takes you there - Hau'oli's marina ferry to Heahea: the guide's way on; Alola 12-01)
                     if to:
                         ways.setdefault(to, set()).add((room, t))
         if None in reach:
