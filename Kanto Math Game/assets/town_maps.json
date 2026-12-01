@@ -2363286,7 +2363286,7 @@
    "cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc.............",
    "cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc.............",
    "cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc............c",
-   "cccc..........................ccccccccccccccccccccccc....ccccccccccccccEDEc....D.......ccccccccc..................c",
+   "cccc..........................ccccccccccccccccccccccc.D..ccccccccccccccEDEc....D.......ccccccccc..................c",
    "cccc..........................cccccccccccccccc.................ccccc...................c.........................cc",
    "cccc................c.........cc.cccccccccccccc................cccccc.........................D..................cc",
    "cccc................c.........cc..cccc..ccccccc................cccccc...........................................ccc",
@@ -2363383,7 +2363383,8 @@
    "G": "house",
    "H": "house",
    "I": "house",
-   "J": "house"
+   "J": "house",
+   "K": "house"
   },
   "roofs": {
    "_picture": {
@@ -2363852,9 +2363853,9 @@
      "ccccccc.....cccccccccccccccccccccccccc",
      "ccccccc.....cccccccccccccccccccccccccc",
      "ccccccc.....cccccccccccccccccccccccccc",
-     "ccccccc.................cc..cc...ccccc",
-     "ccccccc..c.......................ccccc",
-     "ccccccc.c..c.....................ccccc",
+     "ccccccc.................cc..cc.N.ccccc",
+     "ccccccc..c......................Nccccc",
+     "ccccccc.c..c........N............ccccc",
      "ccccccc.c..c.cc...cc.cc.cc.c..c..ccccc",
      "ccccccc...cc.........cc..........ccccc",
      "ccccccc..........................ccccc",
@@ -2363881,7 +2363882,118 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Gentleman Reginald",
+       "action": "EVENT",
+       "condition": [
+        "al_grand_trial",
+        "not:al_reginald"
+       ],
+       "event": {
+        "lines": [
+         "Reginald: Marry that young fellow? Not while I have breath in me!",
+         "Woman: Grandpa! You there - battle him and knock some sense into him!"
+        ],
+        "flag": "al_reginald",
+        "battle": {
+         "name": "Gentleman Reginald",
+         "class": "GENTLEMAN",
+         "sprite": "gentleman.png",
+         "team": [
+          206
+         ],
+         "levels": [
+          14
+         ],
+         "rewards": {
+          "balls": 2,
+          "NUGGET": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Reginald: Hmph... Perhaps the young are stronger than I give them credit for."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Gentleman Reginald",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Reginald: Very well. If he's half as strong as you, I'll allow it."
+        ]
+       },
+       "condition": [
+        "al_reginald"
+       ]
+      },
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gentleman: Good day. City Hall serves the city's every need, you know."
+        ]
+       },
+       "condition": [
+        "not:al_grand_trial"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Woman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Woman: Thank you! Grandpa finally listened. Now we can get married!"
+        ]
+       },
+       "condition": [
+        "al_reginald"
+       ]
+      },
+      {
+       "text": "Woman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Woman: My grandpa is so stubborn!"
+        ]
+       },
+       "condition": [
+        "not:al_reginald"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Delibird",
+       "action": "EVENT",
+       "_look": "mon:225",
+       "condition": [
+        "al_grand_trial"
+       ],
+       "event": {
+        "lines": [
+         "Delibird: Deli! Deli!",
+         "Delibird delivered a Shell Bell!"
+        ],
+        "gift_item": {
+         "SHELL_BELL": 1
+        },
+        "flag": "al_got_shell_bell",
+        "done": [
+         "Delibird: Deli! (It's hard at work delivering the mail.)"
+        ]
+       }
+      }
+     ]
+    ],
     "signs": []
    },
    "malasada": {
@@ -2364155,6 +2364267,308 @@
      ]
     ],
     "signs": []
+   },
+   "mall": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccNccNcNcNccccccc",
+     "ccccccccccccccccccc^.ccc.........ccccccc",
+     "cc.....cccccccc......................ccc",
+     "cc...................................ccc",
+     "cc...................................ccc",
+     "cc...................................ccc",
+     "cc...............c...ccccccccccccc...ccc",
+     "cc......c.cc.....c...ccccccccccccc...ccc",
+     "cc.....c.....c...c...ccccccccccccc...ccc",
+     "cc....c.......cccc...ccccccccccccc...ccc",
+     "cc....c..ccc..cccc....ccccccccccc....ccc",
+     "cc.....c.....cccc.....ccccccccccc....ccc",
+     "cc......ccccc................<.......ccc",
+     "cc...................................ccc",
+     "cc...................................ccc",
+     "cc...................................ccc",
+     "cc...................................ccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccc",
+     "cccccccccccccccccc...ccccccccccccccccccc",
+     "cccccccccccccccccc.v.ccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:54,22",
+     "^": "ROOM:mall_buffet",
+     "<": "ROOM:mall_gracidea"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_63.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Ultimate move tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tutor: The ultimate moves! Only a fully evolved first partner that adores you can learn one."
+       ],
+       "tutor": {
+        "choices": [
+         "FRENZY-PLANT",
+         "BLAST-BURN",
+         "HYDRO-CANNON"
+        ],
+        "min_friend": 255,
+        "price": "tm"
+       }
+      }
+     },
+     {
+      "text": "Pledge tutor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tutor: Pledge moves! Grass, Fire and Water - each stronger together. A first partner that",
+        "Tutor: loves you with all its heart can learn one."
+       ],
+       "tutor": {
+        "choices": [
+         "GRASS-PLEDGE",
+         "FIRE-PLEDGE",
+         "WATER-PLEDGE"
+        ],
+        "min_friend": 255,
+        "price": "tm"
+       }
+      }
+     },
+     {
+      "text": "Antiques",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk: Antiquities of the Ages. Artifacts of the legends, one of a kind!"
+       ],
+       "stock": [
+        "ADAMANT_ORB",
+        "LUSTROUS_ORB",
+        "GRISEOUS_ORB"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Plates",
+       "action": "EVENT",
+       "condition": [
+        "al_nanu_grand_trial"
+       ],
+       "event": {
+        "lines": [
+         "Clerk: Plates, carved long ago. Each holds the power of a type."
+        ],
+        "stock": [
+         "SKY_PLATE",
+         "ZAP_PLATE",
+         "STONE_PLATE",
+         "IRON_PLATE",
+         "FIST_PLATE",
+         "DREAD_PLATE",
+         "SPLASH_PLATE",
+         "PIXIE_PLATE"
+        ]
+       }
+      },
+      {
+       "text": "Plates",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Clerk: Our Plates are still being catalogued. Come back later!"
+        ]
+       },
+       "condition": [
+        "not:al_nanu_grand_trial"
+       ]
+      }
+     ]
+    ],
+    "signs": []
+   },
+   "mall_buffet": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc",
+     "cccccccccccccccc...cccc",
+     "ccc...ccccccc..ccc.cccc",
+     "ccc............ccc.cccc",
+     "cccc...........c...cccc",
+     "cccc.ccc...cc..ccc.cccc",
+     "cccc...........ccc.cccc",
+     "ccccccc.....cccc...cccc",
+     "cccc.............c.cccc",
+     "ccc................cccc",
+     "ccc.......cNc..c.c.cccc",
+     "ccc.......ccc......cccc",
+     "ccc..cccc......c.c.cccc",
+     "ccc..............c.cccc",
+     "cc..................ccc",
+     "cc.........^........ccc",
+     "cc..................ccc",
+     "ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:mall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_64.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Battle Buffet",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Waitress: Welcome to the Battle Buffet! Battle for your dishes - $1,200, once a day."
+       ],
+       "daily": true,
+       "flag": "al_battle_buffet",
+       "pay": 1200,
+       "done": [
+        "Waitress: That's all for today! Come back hungry tomorrow."
+       ],
+       "battle": {
+        "name": "Battle Buffet",
+        "class": "WAITRESS",
+        "sprite": "b2_waitress.png",
+        "team": [
+         764,
+         739,
+         734
+        ],
+        "levels": [
+         15,
+         15,
+         15
+        ],
+        "rewards": {
+         "balls": 5
+        },
+        "dialogue": {
+         "player_won": [
+          "Waitress: What an appetite! Here's a little something for dessert."
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "signs": []
+   },
+   "mall_gracidea": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccc.ccccccccccccc",
+     "ccccc.c.......ccccc",
+     "cccc..........ccccc",
+     "cccc..........ccccc",
+     "cccc....c..c..Ncccc",
+     "cccc....c..c..Ncccc",
+     "cccc...........cccc",
+     "cccc...........cccc",
+     "cccc....c..c.c.cccc",
+     "cccc....c..c.c.cccc",
+     "cccc....c..c...cccc",
+     "cccc...........cccc",
+     "cccccc........ccccc",
+     "cccccc........ccccc",
+     "ccccccccc^ccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:mall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_65.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk: Welcome to Gracidea. Our fashions are... a little out of most budgets."
+       ]
+      }
+     },
+     [
+      {
+       "text": "Clerk",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Clerk: Our prices are a bit much, aren't they? Here - take a flower at least.",
+         "{player_name} received a Gracidea!"
+        ],
+        "gift_item": {
+         "GRACIDEA": 1
+        },
+        "flag": "al_got_gracidea",
+        "done": [
+         "Clerk: The Gracidea is a flower of thanks. Give it to someone special!"
+        ]
+       }
+      }
+     ]
+    ],
+    "signs": []
    }
   },
   "inside": {
@@ -2364166,7 +2364580,8 @@
    "40,48": "city_hall",
    "63,49": "malasada",
    "86,49": "police",
-   "15,47": "ilima"
+   "15,47": "ilima",
+   "54,22": "mall"
   },
   "edge_to": {
    "114,38": [
@@ -2364210,7 +2364625,28 @@
    "87,39": [
     "al_nanu_grand_trial"
    ]
-  }
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      54,
+      22
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "al_grand_trial"
+     ]
+    },
+    "on_bump": {
+     "lines": [
+      "The shutters are down. The Shopping Mall isn't open yet."
+     ]
+    }
+   }
+  ]
  },
  "ALOLA_ROUTE_2": {
   "art": [

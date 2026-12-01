@@ -139,4 +139,48 @@ if isinstance(mg, _msf.MantineSurf):
     check(type(_tr).__name__ == "AreaTransitionState" and _tr.next_area_key == "HEAHEA_BEACH",
           f"the ride is the trip: off to Heahea Beach ({type(_tr).__name__}, {getattr(_tr, 'next_area_key', None)})")
 
+print("6) Hau'oli after the grand trial: the mall opens, its shops and tutors, City Hall's Reginald")
+_hc = _tm["HAUOLI_CITY"]
+_mall = [b for b in _hc.get("barred", []) if b.get("until", {}).get("condition") == ["al_grand_trial"]]
+check(len(_mall) == 1 and _hc["inside"].get("%d,%d" % tuple(_mall[0]["tiles"][0])) == "mall",
+      "the mall's door (309): shut till the grand trial, then into the mall")
+_rm = _hc["rooms"]
+check(set(_rm["mall"]["exits"].values()) >= {"ROOM:mall_buffet", "ROOM:mall_gracidea"}, "the mall's escalators: the Battle Buffet, Gracidea")
+_mp = _opts_of(_rm["mall"]["people"])
+_tut = {tuple(c["event"]["tutor"]["choices"]) for c in _mp if (c.get("event") or {}).get("tutor")}
+check(_tut == {("GRASS-PLEDGE", "FIRE-PLEDGE", "WATER-PLEDGE"), ("FRENZY-PLANT", "BLAST-BURN", "HYDRO-CANNON")}, "the Move Tutors' booth: the Pledges, the ultimate moves")
+_st = [c for c in _mp if (c.get("event") or {}).get("stock")]
+check(any("ADAMANT_ORB" in c["event"]["stock"] for c in _st)
+      and any("PIXIE_PLATE" in c["event"]["stock"] and "al_nanu_grand_trial" in c.get("condition", []) for c in _st),
+      "Antiquities of the Ages: the orbs, the Plates after Nanu")
+_bf = next(c for c in _opts_of(_rm["mall_buffet"]["people"]) if c.get("text") == "Battle Buffet")
+check(_bf["event"]["daily"] and _bf["event"]["pay"] == 1200 and _bf["event"]["battle"]["team"], "the Battle Buffet: $1,200, once a day")
+check(any((c.get("event") or {}).get("gift_item") == {"GRACIDEA": 1} for c in _opts_of(_rm["mall_gracidea"]["people"])), "Gracidea's clerk: a Gracidea")
+_ch = _opts_of(_rm["city_hall"]["people"])
+_rg = next(c for c in _ch if (c.get("event") or {}).get("flag") == "al_reginald")
+check(_rg["event"]["battle"]["team"] == [206] and _rg["event"]["battle"]["levels"] == [14]
+      and _rg["event"]["battle"]["rewards"].get("NUGGET") == 1 and "al_grand_trial" in _rg["condition"],
+      "Gentleman Reginald: Dunsparce Lv. 14 (trainer 563), a Nugget")
+check(any((c.get("event") or {}).get("gift_item") == {"SHELL_BELL": 1} for c in _ch), "City Hall's Delibird: a Shell Bell")
+try:
+    _rb = _cm._start_event_battle(g, "HAUOLI_CITY", dict(_rg["event"]["battle"]), "al_reginald")
+    _ot = getattr(getattr(_rb, "next_state", None), "opponent_team", None) or []
+    check([(p.id, p.level) for p in _ot] == [(206, 14)], f"Reginald's battle starts ({[(p.id, p.level) for p in _ot]})")
+except Exception as e:
+    check(False, f"Reginald's battle starts ({e!r})")
+story.money = 5000
+_cm._run_story_event(_NS(game=g), dict(_bf["event"], lines=[]), lambda c: True, lambda ls: None)
+check(story.money == 3800, f"the buffet takes its $1,200 ({story.money})")
+_dx, _dy = _mall[0]["tiles"][0]
+for _gt, _want in ((False, "HAUOLI_CITY"), (True, "mall")):
+    if _gt:
+        story.story_flags["al_grand_trial"] = True
+    else:
+        story.story_flags.pop("al_grand_trial", None)
+    t = town("HAUOLI_CITY", (_dx, _dy + 1), face=(0, -1))
+    go(0, -1)
+    settle(40)
+    _now = getattr(g.current_state, "room", None) or getattr(g.current_state, "area_key", None)
+    check(_now == _want, f"walking into the mall {'after' if _gt else 'before'} the grand trial: {_now}")
+
 print(f"\n##### {len(fails)} failures")
