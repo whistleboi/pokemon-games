@@ -764,6 +764,22 @@ EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 
         "name": "Ekans", "class": "POKEMON", "sprite": "hau.png", "team": [23], "levels": [10], "rewards": {"balls": 0},
         "is_boss_battle": True,
         "dialogue": {"player_won": ["(The Ekans slithers back into the grass.)"]}}},
+    # (batch 3: Hala's grand trial on Iki Town's stage - Ultra Moon trainer 23, Lv. 15 / 15 / 16, his Crabrawler holding
+    #  the Fightinium Z; then the Fightinium Z, the trial stamp and Tauros on the Ride Pager, and Kukui's TM54 False Swipe)
+    "al_hala_trial": {"flag": "al_grand_trial", "battle": {
+        "name": "Island Kahuna Hala", "class": "KAHUNA", "sprite": "hala.png", "team": [66, 296, 739], "levels": [15, 15, 16],
+        "movesets": {"66": ["KARATE-CHOP", "REVENGE", "FOCUS-ENERGY"], "296": ["ARM-THRUST", "SAND-ATTACK", "FAKE-OUT"],
+                     "739": ["PURSUIT", "POWER-UP-PUNCH", "LEER"]},
+        "held": [None, None, "FIGHTINIUM_Z"], "rewards": {"balls": 5}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Hala: Hah! I expected nothing less. You've cleared Melemele's grand trial!"],
+                     "player_lost": ["Hala: A fine effort! Rest up and come face me again."]}}},
+    "al_hala_gifts": {"lines": ["{player_name} received the Fightinium Z!",
+                                "Hala stamped your Trainer Passport: the Melemele Trial Completion stamp!",
+                                "Hala: And my Tauros here - it's registered to your Ride Pager now. It can charge through "
+                                "boulders in your way!",
+                                "Kukui: Woo! Here's a little something from me too, cousin.",
+                                "{player_name} received TM54 (False Swipe)!"],
+                      "gift_item": {"FIGHTINIUM_Z": 1, "TM057": 1}, "flag": "al_ride_tauros"},
 })
 
 # Route buttons that already have their own handler in PlayState.

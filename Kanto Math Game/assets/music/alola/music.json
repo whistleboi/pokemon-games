@@ -13,7 +13,11 @@
   "HAUOLI_CEMETERY": "nj_r_02",
   "MELEMELE_MEADOW": "nj_d01",
   "SEAWARD_CAVE": "nj_cave",
-  "VERDANT_CAVERN": "nj_islandfes"
+  "VERDANT_CAVERN": "nj_islandfes",
+  "BIG_WAVE_BEACH": "mj_s02",
+  "TEN_CARAT_HILL": "nj_endcave",
+  "FARTHEST_HOLLOW": "nj_endcave",
+  "SANDY_CAVE": "nj_cave"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",

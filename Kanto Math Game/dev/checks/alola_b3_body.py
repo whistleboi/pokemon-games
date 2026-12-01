@@ -1,0 +1,90 @@
+# Alola batch 3 (alola-ahead, 11-30): Big Wave Beach, Sandy Cave, Ten Carat Hill, the Farthest Hollow from Ultra Moon's own
+# floor, walls and 3D scenes; the beach's Skull grunts and Route 2's Crabrawler, Hala's grand trial on Iki Town's stage.
+# Mantine Surf waits on Jordan. Glue after harness_head.py:
+#   bash dev/checks/run.sh alola_b3
+import json
+import os as _os
+from src.states.overworld.walk_town import WalkTownState as _WTS
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
+
+fails = []
+said = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
+story.starting_region = "ALOLA"
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
+_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+
+
+def _opts_of(people):
+    return [c for o in people for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+
+
+print("1) the maps, their scenes and ways")
+for key in ("BIG_WAVE_BEACH", "SANDY_CAVE", "TEN_CARAT_HILL", "FARTHEST_HOLLOW"):
+    m = _tm.get(key) or {}
+    pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
+    check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key and _os.path.exists("assets/sm_3d/A_%s.npz" % key),
+          f"{key}: field set {_geo[key]['world']}, {_geo[key]['w']} x {_geo[key]['h']}, its scene")
+check({"ALOLA_ROUTE_2", "SANDY_CAVE"} <= set(_tm["BIG_WAVE_BEACH"]["exits"].values()), "Big Wave Beach: Route 2 and Sandy Cave")
+check(_tm["ALOLA_ROUTE_2"]["exits"].get("<") == "BIG_WAVE_BEACH", "Route 2's west edge leads to the beach")
+check(_tm["HAUOLI_OUTSKIRTS"]["exits"].get("k") == "TEN_CARAT_HILL"
+      and "TEN_CARAT_HILL" in [t["target_area"] for t in _ad["STORY_PROGRESSION"]["HAUOLI_OUTSKIRTS"]["travel_options"]],
+      "the outskirts' warp into Ten Carat Hill (and its travel option)")
+check(set(_tm["TEN_CARAT_HILL"]["exits"].values()) == {"HAUOLI_OUTSKIRTS", "FARTHEST_HOLLOW"}
+      and _tm["FARTHEST_HOLLOW"]["exits"].get("e") == "TEN_CARAT_HILL", "Ten Carat Hill <-> the Farthest Hollow")
+
+print("2) the story")
+_bw = _opts_of(_tm["BIG_WAVE_BEACH"]["people"])
+_gr = [c for c in _bw if (c.get("event") or {}).get("flag") == "al_bwb_grunts"]
+check(len(_gr) == 1 and _gr[0]["event"]["battle"]["team"] == [96] and _gr[0]["event"]["battle"]["levels"] == [9],
+      "the beach's Skull grunt: Drowzee Lv. 9 (trainer 19)")
+check(any((c.get("event") or {}).get("gift_item") == {"FRESH_WATER": 1} for c in _bw), "the attendant's Fresh Water")
+_cr = [b for b in _tm["ALOLA_ROUTE_2"].get("barred", []) if b.get("until", {}).get("condition") == ["al_bwb_grunts"]]
+check(sum(len(b["tiles"]) for b in _cr) >= 5 and any(b.get("look") == "mon:739" for b in _cr),
+      "Route 2's Crabrawler blocks the way north till the beach's grunts are beaten")
+_ik = [sc for sc in _tm["IKI_TOWN"].get("scenes", []) if "al_grand_trial" in str(sc.get("condition"))]
+check(len(_ik) == 2, "Hala's grand trial: the stage scene and the gifts after")
+from src.world.story_events import EVENTS
+_h = EVENTS["al_hala_trial"]["battle"]
+check(_h["team"] == [66, 296, 739] and _h["levels"] == [15, 15, 16] and _h["held"][2] == "FIGHTINIUM_Z", "Hala's team: Ultra Moon's trainer 23")
+check(EVENTS["al_hala_gifts"]["gift_item"] == {"FIGHTINIUM_Z": 1, "TM057": 1} and EVENTS["al_hala_gifts"]["flag"] == "al_ride_tauros",
+      "the Fightinium Z, Tauros on the Ride Pager, Kukui's TM54 False Swipe (our TM057)")
+from src.states.overworld import common as _cm
+story.current_area_key = "IKI_TOWN"
+try:
+    st = _cm._start_event_battle(g, "IKI_TOWN", dict(_h), "al_grand_trial")
+    _ot = getattr(getattr(st, "next_state", None), "opponent_team", None) or []
+    check([(p.id, p.level) for p in _ot] == [(66, 15), (296, 15), (739, 16)], f"Hala's battle starts ({[(p.id, p.level) for p in _ot]})")
+except Exception as e:
+    check(False, f"Hala's battle starts ({e!r})")
+check("Gentleman Stanley" in (_tm["ALOLA_ROUTE_2"].get("trainer_spots") or []), "Gentleman Stanley on Route 2")
+
+print("3) wild Pokemon from the file")
+for key, sp in (("TEN_CARAT_HILL", "303"), ("FARTHEST_HOLLOW", "744"), ("SANDY_CAVE", "41")):
+    check(sp in _ad.get(key + "_PERCENTAGES", {}), f"{key}: Ultra Sun + Ultra Moon's table ({sp} in it)")
+check(_ad["STORY_PROGRESSION"]["FARTHEST_HOLLOW"]["wild_pool_percentages"] == "FARTHEST_HOLLOW_PERCENTAGES",
+      "the Farthest Hollow: an area of its own (Rockruff's only Melemele home)")
+
+print("4) walking: the outskirts into Ten Carat Hill")
+_o = _tm["HAUOLI_OUTSKIRTS"]
+k = next((x, y) for y, r in enumerate(_o["art"]) for x, c in enumerate(r) if c == "k")
+t = town("HAUOLI_OUTSKIRTS", (k[0], k[1] + 1), face=(0, -1))
+if isinstance(t, _WTS):
+    for _ in range(3):
+        if getattr(g.current_state, "area_key", None) != "HAUOLI_OUTSKIRTS" or not hasattr(g.current_state, "step"):
+            break
+        go(0, -1)
+    settle(60)
+    check(getattr(g.current_state, "area_key", None) == "TEN_CARAT_HILL", f"into Ten Carat Hill ({getattr(g.current_state, 'area_key', None)})")
+
+print(f"\n##### {len(fails)} failures")

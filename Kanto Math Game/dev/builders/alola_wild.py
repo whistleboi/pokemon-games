@@ -38,6 +38,10 @@ PLACES = {
     "MELEMELE_MEADOW": (23, [0]),            # (the flowers: Cutiefly, Petilil / Cottonee, Flabebe, Oricorio)
     "SEAWARD_CAVE": (24, [0]),               # (Psyduck, Delibird, Smoochum, Zubat)
     "VERDANT_CAVERN": (27, [0]),             # (Zubat, Alolan Diglett, Noibat)
+    # batch 3 (alola-ahead, 11-30)
+    "TEN_CARAT_HILL": (20, [0]),             # (Carbink, Mawile, Psyduck, Roggenrola, Zubat)
+    "FARTHEST_HOLLOW": (21, [0]),            # (Machop, Spinda, Rockruff, Roggenrola, Carbink)
+    "SANDY_CAVE": (26, [0]),                 # (Psyduck, Zubat)
 }
 
 
