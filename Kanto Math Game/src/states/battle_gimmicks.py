@@ -2,7 +2,8 @@
 """The Z-MOVE and TERA buttons (Jordan, 11-03): a mixin for TrainerBattleState. The rules are in
 src/pokemon/zpower.py. Each works once per battle, like Mega Evolution.
 
-- Z-MOVE: the Pokemon holds a Z-Crystal; its next damaging move of that type becomes its Z-Move.
+- Z-MOVE: the Pokemon holds a Z-Crystal; its next damaging move of that type becomes its Z-Move. A species' own
+  crystal (Alola batch 19: the Pikanium Z...) turns that species' own move into its own Z-Move (zpower.SPECIES_Z).
 - TERA (in Paldea only, for now): the Pokemon becomes its Tera Type until the battle ends.
 - Foes: Alola's Kahunas and Captains use a Z-Move; Paldea's Leaders, Elite Four and Champion
   Terastallize their last Pokemon into their Gym's type."""
@@ -19,9 +20,11 @@ class GimmickEffects:
     def _z_moves_for(self, mon):
         """The moves this Pokemon could turn into Z-Moves now (the type of the Z-Crystal it holds)."""
         held = zpower.held_crystal_type(mon)
+        own = zpower.species_z(mon)   # (a species' own crystal: its one move)
         return [m for m in movelib.ensure_moves(self.game, mon)
-                if held and (movelib.info(self.game, m).get("power") or 0) > 0
-                and movelib.info(self.game, m).get("type") == held]
+                if (own and str(m).upper() == own[1])
+                or (held and (movelib.info(self.game, m).get("power") or 0) > 0
+                    and movelib.info(self.game, m).get("type") == held)]
 
     def z_option(self):
         """True if the Z-MOVE button should show."""
@@ -42,10 +45,15 @@ class GimmickEffects:
         self.show_message([f"{self.player_pokemon.display_name.upper()} is surrounded by Z-Power!",
                            "Choose a move: a matching one becomes a Z-Move!"], callback=self.return_to_menu)
 
-    def z_convert(self, attacker, name, d):
+    def z_convert(self, attacker, name, d, defender=None):
         """(d, lines): the Z-Move version of the move, if this Pokemon's Z-Power is armed."""
         g = self._gimmicks()
-        if id(attacker) not in g["z_armed"] or not (d.get("power") or 0):
+        if id(attacker) not in g["z_armed"]:
+            return d, []
+        own = zpower.species_z(attacker, name)
+        if own:
+            return self._species_z(attacker, defender, d, own)
+        if not (d.get("power") or 0):
             return d, []
         story_side = attacker is self.player_pokemon
         if story_side and zpower.held_crystal_type(attacker) != d.get("type"):
@@ -58,6 +66,59 @@ class GimmickEffects:
         label = self._label(attacker)
         return zd, [f"{label} surrounded itself with its Z-Power!", f"{label} unleashes its full-force Z-Move!",
                     f"{zname.upper()}!"]
+
+    def z_species_armed(self, mon, name):
+        """True if this Pokemon's Z-Power is armed and the move is its species' own Z-Move's."""
+        return id(mon) in self._gimmicks()["z_armed"] and bool(zpower.species_z(mon, name))
+
+    def _species_z(self, attacker, defender, d, own):
+        """A species' own Z-Move (zpower.SPECIES_Z): its fixed power and its own effect."""
+        _item, _move, zname, power, cat, fx = own
+        g = self._gimmicks()
+        g["z_armed"].discard(id(attacker))
+        g["z_used"]["player" if attacker is self.player_pokemon else "opponent"] = True
+        label = self._label(attacker)
+        lines = [f"{label} surrounded itself with its Z-Power!", f"{label} unleashes its full-force Z-Move!",
+                 f"{zname.upper()}!"]
+        zd = dict(d, power=power, accuracy=None, ailment="none", ailment_chance=0, flinch=0, stat_chance=0,
+                  stat_changes=[], drain=0, max_hits=None, min_hits=None, crit_rate=0, _z_name=zname)
+        if cat in ("PHYSICAL", "SPECIAL"):
+            zd["category"] = cat
+        if fx == "evoboost":   # (Extreme Evoboost: no hit - two stages up in each stat)
+            zd["_z_done"] = self.change_stages(attacker, [[s, 2] for s in ("ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")])
+        elif fx == "paralyze":
+            zd.update(ailment="paralysis", ailment_chance=100)
+        elif fx == "crit":
+            zd["crit_rate"] = 1
+        elif fx == "raise_all":   # (Clangorous Soulblaze: the user's stats up after the hit)
+            zd.update(category_meta="damage-raise", stat_chance=100,
+                      stat_changes=[[s, 1] for s in ("ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")])
+        elif fx == "three_quarters":   # (Guardian of Alola: three quarters of the HP the target has left)
+            hp = self._hp(defender) if defender is not None else 0
+            zd["_fixed"] = max(1, hp * 3 // 4)
+        elif fx == "best_side":   # (Light That Burns the Sky: the user's higher attacking stat)
+            atk = attacker.get_stat("ATTACK") * self._z_stage_mult(attacker, "ATTACK")
+            spa = attacker.get_stat("SPATK") * self._z_stage_mult(attacker, "SPATK")
+            zd["category"] = "PHYSICAL" if atk > spa else "SPECIAL"
+        zd["_z_fx"] = fx
+        return zd, lines
+
+    def _z_stage_mult(self, mon, stat):
+        try:
+            n = int(self.stages(mon).get(stat, 0) or 0)
+        except Exception:
+            n = 0
+        return (2 + n) / 2 if n >= 0 else 2 / (2 - n)
+
+    def z_after_hit(self, attacker, d):
+        """A species' Z-Move's effect on the field after it lands (Genesis Supernova, Splintered Stormshards)."""
+        fx = d.get("_z_fx")
+        if fx == "psychic_terrain":
+            return self.set_terrain("psychic") if self.terrain() != "psychic" else []
+        if fx == "no_terrain" and self.terrain():
+            self.field().pop("terrain", None)
+            return ["The terrain was shattered!"]
+        return []
 
     def foe_arms_z(self, foe):
         """Alola's Kahunas and Captains use a Z-Move once, with their last Pokemon."""

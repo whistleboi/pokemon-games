@@ -5,7 +5,7 @@ Rules come from the real games, with stand-ins where the real trigger can't happ
 
     level          reaches this level (Charmander -> Charmeleon at 16)
     item           use the item from the Bag (stones; trade items; Linking Cord for plain trades)
-    time           only by day (6:00-20:00) or by night
+    time           only by day (6:00-20:00) or by night; "dusk" 17:00-17:59 (Own Tempo Rockruff), "not_dusk" any other hour
     friendship     5 wild Pokemon caught while it's in the party (or use a Soothe Bell)
     move/move_type has learned that move (or a move of that type) by its level
     party_species/party_type   that Pokemon / a Pokemon of that type is also in the party
@@ -22,6 +22,7 @@ catches and Rare Candies.
 import datetime
 
 FRIENDSHIP_CATCHES = 5
+ROCKRUFF, LYCANROC = 744, 745
 NINCADA, NINJASK, SHEDINJA = 290, 291, 292
 
 
@@ -177,10 +178,30 @@ def _form_item_rules(game):
     return cache
 
 
+def _rockruff_options(game, poke):
+    """Lycanroc's three forms by the game's clock (Ultra Sun / Ultra Moon; Alola batch 19): Midday by day, Midnight by
+    night, and an Own Tempo Rockruff Dusk from 5 to 6 PM (at other hours it evolves as any Rockruff)."""
+    if not evolution_allowed(game, LYCANROC):
+        return []
+    lv = int((_data(game).get("pairs", {}).get(f"{ROCKRUFF}>{LYCANROC}") or {}).get("level") or 25)
+    own_tempo = str(getattr(poke, "form", "") or "").lower() == "own_tempo" or int(getattr(poke, "id", 0) or 0) == 7006
+    out = [("LYCANROC", LYCANROC, dict({"level": lv, "time": "day"}, **({"not_dusk": True} if own_tempo else {}))),
+           ("LYCANROC_MIDNIGHT", LYCANROC, {"level": lv, "time": "night"})]
+    if own_tempo:
+        out.insert(0, ("LYCANROC_DUSK", LYCANROC, {"level": lv, "time": "dusk"}))
+    return out
+
+
+def is_dusk(now=None):
+    return (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour == 17
+
+
 def evolution_options(game, poke):
     """[(entry_name, target_id, rule)] for everything this Pokemon can evolve into."""
     if getattr(poke, "special", None) == "rowdy_pikachu":
         return []   # (Yellow's partner Pikachu refuses to evolve, stones included: src/pokemon/rowdy.py)
+    if base_id(poke) == ROCKRUFF or int(getattr(poke, "id", 0) or 0) == 7006:
+        return _rockruff_options(game, poke)
     evo_map = game.loader.evolution_map
     key = poke.name.upper()
     if poke.form and poke.form != "normal":
@@ -273,6 +294,10 @@ def rule_met(game, poke, rule, party=None, area_key=None):
         return False
     if rule.get("time") == "night" and not is_night():
         return False
+    if rule.get("time") == "dusk" and not is_dusk():
+        return False
+    if rule.get("not_dusk") and is_dusk():
+        return False
     if rule.get("friendship") and poke.friendship < FRIENDSHIP_CATCHES:
         return False
     if rule.get("move") and rule["move"] not in known_moves(game, poke):
@@ -357,7 +382,7 @@ def condition_hint(rule):
     if rule.get("level") and "item" not in rule and not text.startswith("reach"):
         text = f"reach Lv {rule['level']} and {text}"
     if rule.get("time"):  # real clock, so say when (Gliscor, Weavile, Umbreon...)
-        text += {"night": " at night (8 PM-6 AM)", "day": " during the day (6 AM-8 PM)"}.get(
+        text += {"night": " at night (8 PM-6 AM)", "day": " during the day (6 AM-8 PM)", "dusk": " at dusk (5-6 PM)"}.get(
             rule["time"], f" ({rule['time']})")
     if rule.get("weather"):
         text += " while it's raining"

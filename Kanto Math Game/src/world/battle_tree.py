@@ -11,7 +11,11 @@ src/states/battle_double.py: "partner" + "second_trainer"). The partner is picke
   the newest SCOUT_KEEP are kept (story flag "al_tree_scouted").
 The streak is the Tree's (5 to the Battle Legends, 10 after that; BP for each win); at its end Red and Blue battle you
 together - with Red or Blue as your partner, the other Legend comes with one of the Tree's strongest Trainers.
-The map's Multi counter: event {"world": "battle_tree", "multi": true}."""
+The map's Multi counter: event {"world": "battle_tree", "multi": true}.
+
+Batch 19 (Ultra Sun / Ultra Moon): Pokemon Breeder Rada, the Tree's own Multi partner (her Barbaracle and Hawlucha, the
+first two sets of the Tree's list), heads the partner list; and once a format's Battle Legend has fallen in its normal
+course, its counter asks which course - normal or Super (frontier.py SUPER: their own streaks)."""
 import random
 
 SCOUT_KEEP = 10
@@ -24,6 +28,12 @@ LEGENDS = {
             "held": ["LIGHT_BALL", None]},
     "Blue": {"name": "Battle Legend Blue", "class": "PKMN_TRAINER", "sprite": "blue.png", "team": [65, 68]},
 }
+# Pokemon Breeder Rada: the default partner (USUM's Multi Battles; Bulbapedia's Battle Tree page, her two sets).
+RADA = {"name": "Pokemon Breeder Rada", "class": "POKEMON_BREEDER", "sprite": "exdy_pokemonbreeder_f.png", "team": [689, 701],
+        "held": ["BRIGHT_POWDER", "SALAC_BERRY"],
+        "movesets": {"689": ["STONE-EDGE", "RAZOR-SHELL", "SHELL-SMASH", "DOUBLE-TEAM"],
+                     "701": ["ACROBATICS", "HIGH-JUMP-KICK", "FEATHER-DANCE", "TAUNT"]}}
+MULTI = ("tree_multi", "tree_multi_super")
 # Red and Blue together at the end of a Multi streak: two each, first time and after (their Tree teams' halves).
 LEGEND_PAIRS = {"Red": ([25, 131], [3, 6]), "Blue": ([65, 68], [59, 130])}
 
@@ -33,8 +43,8 @@ def _flags(game):
 
 
 def scouted(game):
-    """Partners you can pick: Red, Blue, then the Trainers you scouted (newest first)."""
-    out = []
+    """Partners you can pick: Rada, Red, Blue, then the Trainers you scouted (newest first)."""
+    out = [dict(RADA, key="Rada")]
     for key in ("Red", "Blue"):
         out.append(dict(LEGENDS[key], key=key))
     for t in reversed(list(_flags(game).get(SCOUTED) or [])):
@@ -56,7 +66,7 @@ def _legend_battle(game, fac):
     """Red and Blue together (or, when one is your partner, the other with a strong Tree Trainer)."""
     from src.world import frontier
     flags = _flags(game)
-    gold = 1 if flags.get(f"frontier_{fac}_silver") else 0
+    gold = 1 if flags.get(f"frontier_{fac}_silver") or fac in frontier.SUPER_OF else 0   # (a Super course: the second teams)
     mate = (flags.get(PARTNER) or {}).get("key")
     foes = [k for k in ("Red", "Blue") if k != mate]
 
@@ -87,10 +97,9 @@ def _trainer(game, fac, groups):
             "sprite": t["sprite"], "team": frontier._team(game, groups, 2)}
 
 
-def next_multi(game):
+def next_multi(game, fac="tree_multi"):
     """The Multi streak's next battle: two Tree Trainers (or the Battle Legends), your partner beside you."""
     from src.world import frontier
-    fac = "tree_multi"
     if frontier.brain_next(game, fac):
         return _legend_battle(game, fac)
     groups = frontier._groups(game, fac)
@@ -100,39 +109,52 @@ def next_multi(game):
     return info
 
 
-def intro_multi(game):
+def intro_multi(game, fac="tree_multi"):
     from src.world import frontier
-    fac = "tree_multi"
     w, g = frontier.wins(game, fac), frontier.goal(game, fac)
     if frontier.brain_next(game, fac):
         return [f"{w} wins in a row! The Battle Legends are waiting at the top of the Tree - together!"]
     if w == 0:
-        return [f"Welcome to the Multi Battles! You and your partner take on two Trainers at once. Win {g} in a row and the "
+        return [f"Welcome to the {'Super ' if fac in frontier.SUPER_OF else ''}Multi Battles! You and your partner take on two Trainers at once. Win {g} in a row and the "
                 "Battle Legends will battle you.", "Your team will be healed before every battle. Good luck!"]
     return [f"Your streak: {w} win{'s' if w != 1 else ''}. Battle {w + 1} of {g}. Your team has been healed. Good luck!"]
 
 
-def start(state, fac):
+def _course(game, fac, then):
+    """Normal or Super (once the Super course is open): a pick, then then(facility)."""
+    from src.world import frontier
+    from src.states.systems.pick_list import PickListState
+    sup = frontier.SUPER[fac]
+    rows = [(f"Normal course ({frontier.wins(game, fac)} win streak)", fac),
+            (f"Super course ({frontier.wins(game, sup)} win streak)", sup)]
+    back = game.current_state
+    game.change_state(PickListState(game, back, "WHICH COURSE?", rows,
+                                    lambda pick: then(pick) if pick else None))
+
+
+def start(state, fac, picked=False):
     """A counter's streak: its next battle, from a walked town (or the town menu)."""
     from src.world import frontier
     from src.states.overworld.common import _say_then, _start_event_battle
     game = state.game
     flags = _flags(game)
+    if not picked and frontier.super_open(game, fac):   # (batch 19: the Super course is open - which one?)
+        return _course(game, fac, lambda f: start(state, f, picked=True))
     able = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
     problem = frontier.rule_problem(game, fac)   # (another facility's entry rule, if a town has its counter)
     if problem:
         return _say_then(state, problem, lambda: None)
     if fac in frontier.DOUBLES and len(able) < 2:
         return _say_then(state, ["Double Battles take at least two Pokemon. Bring more, then come back."], lambda: None)
-    if fac == "tree_multi" and partner_info(game) is None:
+    if fac in MULTI and partner_info(game) is None:
         return _say_then(state, ["Please pick a partner first!"], lambda: None)
     frontier.heal(game)
-    if fac == "tree_multi":
-        info, intro = next_multi(game), intro_multi(game)
+    if fac in MULTI:
+        info, intro = next_multi(game, fac), intro_multi(game, fac)
     else:
         info, intro = frontier.next_trainer(game, fac), frontier.intro_lines(game, fac)
     flags.pop(LAST_FOE, None)
-    if fac in ("tree", "tree_double") and not frontier.brain_next(game, fac):   # (one you may scout if you win)
+    if frontier.SUPER_OF.get(fac, fac) in ("tree", "tree_double") and not frontier.brain_next(game, fac):   # (one you may scout if you win)
         flags[LAST_FOE] = {"name": info["name"], "class": info.get("class"), "sprite": info.get("sprite"),
                            "team": list(info.get("team") or [])[:2]}
     battle_intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
@@ -144,9 +166,10 @@ def start(state, fac):
 def scout_then(game, fac, won, back):
     """After a Tree battle (src/states/battle.py): a beaten Trainer of the Single or Double Battles asks to be scouted.
     Returns a function that asks (a Yes / No pick, then back to `back`), or None."""
+    from src.world import frontier
     flags = _flags(game)
     foe = flags.pop(LAST_FOE, None)
-    if not won or fac not in ("tree", "tree_double") or not foe or not foe.get("team"):
+    if not won or frontier.SUPER_OF.get(fac, fac) not in ("tree", "tree_double") or not foe or not foe.get("team"):
         return None
     if any(t.get("name") == foe["name"] for t in flags.get(SCOUTED) or []):
         return None
@@ -195,7 +218,8 @@ def event(state, ev, lines, show):
     from src.states.systems.pick_list import PickListState
     rows = [(f"{t['name']}: {' & '.join(_name(game, p) for p in t['team'][:2])}", t["key"]) for t in scouted(game)]
     said = list(lines or []) + ["Welcome to the Multi Battles! You and a partner take on two Trainers at once.",
-                                "Who will you team up with? Beat Trainers in the Single or Double Battles to scout more partners."]
+                                "Who will you team up with? Rada is always ready - beat Trainers in the Single or Double Battles "
+                                "to scout more partners."]
 
     def chose(key):
         if key is None:

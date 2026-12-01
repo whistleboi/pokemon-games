@@ -61,7 +61,10 @@ def ribbon_id(category, rank):
 SPECIAL_RIBBONS = {"GORGEOUS": "Gorgeous Ribbon", "ROYAL": "Royal Ribbon", "GORGEOUS_ROYAL": "Gorgeous Royal Ribbon",   # (bought,
                    "ALERT": "Alert Ribbon", "SHOCK": "Shock Ribbon", "DOWNCAST": "Downcast Ribbon", "CARELESS": "Careless Ribbon",
                    "RELAX": "Relax Ribbon", "SNOOZE": "Snooze Ribbon", "SMILE": "Smile Ribbon", "FOOTPRINT": "Footprint Ribbon",
-                   "EFFORT": "Effort Ribbon"}   # (given, Platinum's Julia and Dr. Footstep: Sinnoh 11-25; the line below:
+                   "EFFORT": "Effort Ribbon",
+                   # (Alola batch 19, Ultra Sun / Ultra Moon's: src/world/alola_ribbons.py)
+                   "BEST_FRIENDS": "Best Friends Ribbon", "ALOLA_CHAMPION": "Alola Champion Ribbon",
+                   "BATTLE_TREE_GREAT": "Battle Tree Great Ribbon", "BATTLE_TREE_MASTER": "Battle Tree Master Ribbon"}   # (given, Platinum's Julia and Dr. Footstep: Sinnoh 11-25; the line below:
                                                                                     #  not won: Platinum's Ribbon Syndicate, Sinnoh 11-24)
 
 

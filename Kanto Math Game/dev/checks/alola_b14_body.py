@@ -156,13 +156,14 @@ for _k, _m in [("RESOLUTION_CAVE", RC), ("RESOLUTION_CAVE/inner", RC["rooms"]["i
 
 print("7) 14c: Looker and Anabel's Ultra Beasts")
 _flags_at = {}
-for _k, _r in (("ALOLA_ROUTE_8", "motel_142"), ("ALOLA_ROUTE_2", "motel_2f"), ("ALOLA_ROUTE_13", "motel_249"), ("AETHER_PARADISE", "lab_b")):
+for _k, _r in (("ALOLA_ROUTE_8", "motel_142"), ("ALOLA_ROUTE_2", "motel_2f"), ("ALOLA_ROUTE_13", "motel_249"), ("SEAFOLK_VILLAGE", "restaurant"),
+                ("AETHER_PARADISE", "lab_b")):   # (batch 19: Nanu's last briefing at Seafolk's restaurant, as Sun and Moon)
     for c in _opts_of(_tm[_k]["rooms"][_r]["people"]):
         f = (c.get("event") or {}).get("flag")
         if f and f.startswith("al_ub"):
             _flags_at.setdefault(f, set()).add(_k)
 check(_flags_at == {"al_ub1": {"ALOLA_ROUTE_8"}, "al_ub2": {"ALOLA_ROUTE_2"}, "al_ub3": {"ALOLA_ROUTE_8"},
-                    "al_ub4": {"ALOLA_ROUTE_13"}, "al_ub5": {"ALOLA_ROUTE_13"}, "al_ub_done": {"AETHER_PARADISE"}},
+                    "al_ub4": {"ALOLA_ROUTE_13"}, "al_ub5": {"SEAFOLK_VILLAGE"}, "al_ub_done": {"AETHER_PARADISE"}},
       f"the missions, motel by motel ({ {k: sorted(v) for k, v in sorted(_flags_at.items())} })")
 _hunt = {k: [e["id"] for e in v.get("beast_hunt", [])] for k, v in _sp.items() if v.get("beast_hunt")}
 check(_hunt.get("WELA_VOLCANO_PARK") == [793] and _hunt.get("DIGLETTS_TUNNEL") == [793] and _hunt.get("MELEMELE_MEADOW") == [794]

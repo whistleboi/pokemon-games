@@ -264544,6 +264544,820 @@
     ],
     "evolution": null
   },
+  "745_midnight": {
+    "name": "LYCANROC-MIDNIGHT",
+    "types": [
+      "ROCK"
+    ],
+    "stats": {
+      "HP": 85,
+      "ATTACK": 115,
+      "DEFENSE": 75,
+      "SPECIAL-ATTACK": 55,
+      "SPECIAL-DEFENSE": 75,
+      "SPEED": 82
+    },
+    "base_xp": 170,
+    "capture_rate": 90,
+    "moves": [
+      {
+        "name": "SAND-ATTACK",
+        "power": 0,
+        "type": "GROUND",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "TACKLE",
+        "power": 40,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "LEER",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 100,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "BITE",
+        "power": 60,
+        "type": "DARK",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          },
+          {
+            "type": "flinch",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROAR",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": -6,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROCK-THROW",
+        "power": 50,
+        "type": "ROCK",
+        "accuracy": 90,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "QUICK-ATTACK",
+        "power": 40,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 1,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROCK-SLIDE",
+        "power": 75,
+        "type": "ROCK",
+        "accuracy": 90,
+        "category": "PHYSICAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          },
+          {
+            "type": "flinch",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SCARY-FACE",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "CRUNCH",
+        "power": 80,
+        "type": "DARK",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 20,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ODOR-SLEUTH",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "no-type-immunity",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NO-TYPE-IMMUNITY",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROCK-TOMB",
+        "power": 60,
+        "type": "ROCK",
+        "accuracy": 95,
+        "category": "PHYSICAL",
+        "effect_chance": 100,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "HOWL",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SUCKER-PUNCH",
+        "power": 70,
+        "type": "DARK",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 1,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROCK-CLIMB",
+        "power": 90,
+        "type": "NORMAL",
+        "accuracy": 85,
+        "category": "PHYSICAL",
+        "effect_chance": 20,
+        "is_inflicter": false,
+        "ailment": "confusion",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "CONFUSION",
+            "chance": 20
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "STONE-EDGE",
+        "power": 100,
+        "type": "ROCK",
+        "accuracy": 80,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "STEALTH-ROCK",
+        "power": 0,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "QUICK-GUARD",
+        "power": 0,
+        "type": "FIGHTING",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 3,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ACCELEROCK",
+        "power": 40,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 1,
+        "ohko": false,
+        "self_faint": false
+      }
+    ],
+    "evolution": null
+  },
+  "745_dusk": {
+    "name": "LYCANROC-DUSK",
+    "types": [
+      "ROCK"
+    ],
+    "stats": {
+      "HP": 75,
+      "ATTACK": 117,
+      "DEFENSE": 65,
+      "SPECIAL-ATTACK": 55,
+      "SPECIAL-DEFENSE": 65,
+      "SPEED": 110
+    },
+    "base_xp": 170,
+    "capture_rate": 90,
+    "moves": [
+      {
+        "name": "SAND-ATTACK",
+        "power": 0,
+        "type": "GROUND",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "TACKLE",
+        "power": 40,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "LEER",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 100,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "BITE",
+        "power": 60,
+        "type": "DARK",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          },
+          {
+            "type": "flinch",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROAR",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": -6,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROCK-THROW",
+        "power": 50,
+        "type": "ROCK",
+        "accuracy": 90,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "QUICK-ATTACK",
+        "power": 40,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 1,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROCK-SLIDE",
+        "power": 75,
+        "type": "ROCK",
+        "accuracy": 90,
+        "category": "PHYSICAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          },
+          {
+            "type": "flinch",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SCARY-FACE",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "CRUNCH",
+        "power": 80,
+        "type": "DARK",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 20,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ODOR-SLEUTH",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "no-type-immunity",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NO-TYPE-IMMUNITY",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROCK-TOMB",
+        "power": 60,
+        "type": "ROCK",
+        "accuracy": 95,
+        "category": "PHYSICAL",
+        "effect_chance": 100,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "HOWL",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SUCKER-PUNCH",
+        "power": 70,
+        "type": "DARK",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 1,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROCK-CLIMB",
+        "power": 90,
+        "type": "NORMAL",
+        "accuracy": 85,
+        "category": "PHYSICAL",
+        "effect_chance": 20,
+        "is_inflicter": false,
+        "ailment": "confusion",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "CONFUSION",
+            "chance": 20
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "STONE-EDGE",
+        "power": 100,
+        "type": "ROCK",
+        "accuracy": 80,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "STEALTH-ROCK",
+        "power": 0,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "QUICK-GUARD",
+        "power": 0,
+        "type": "FIGHTING",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 3,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ACCELEROCK",
+        "power": 40,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 1,
+        "ohko": false,
+        "self_faint": false
+      }
+    ],
+    "evolution": null
+  },
   "746": {
     "name": "WISHIWASHI-SOLO",
     "types": [

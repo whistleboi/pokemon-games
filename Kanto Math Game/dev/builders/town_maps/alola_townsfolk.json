@@ -1,0 +1,6011 @@
+{
+ "about": "Batch 19 (12-01): Ultra Moon's zone scripts decoded (kanto_handoff/alola_rom_tools/smscripts.py). people: per geo key, the file's person number -> the line(s) they say there, rewritten short in our own words (never the game's text), the look we give them (a generic fan sheet), and where the meaning came from: msgs = the message ids their script entry shows (story text a/0/4/2 entry text_file, the zone's record +0x0C). Story characters, shop and service counters, Pokemon cries and 3DS-only features are left out. trainer: always null - no route trainer's battle id is in the zone scripts (see ALOLA_FINDINGS.md, Zone scripts); trainers: empty for the same reason. Applied by alola_b19_scripts.py.",
+ "people": {
+  "AETHER_CONSERVATION": {
+   "13": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Starmie, the Mysterious Pokemon. Maybe it's a star come down to visit us."
+    ],
+    "trainer": null,
+    "msgs": [
+     10,
+     11
+    ],
+    "zone": 307,
+    "text_file": 1049,
+    "model": 0,
+    "x": 46,
+    "y": 54
+   },
+   "23": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Evolving can change a Pokemon's look a lot. Some can even switch forms."
+    ],
+    "trainer": null,
+    "msgs": [
+     0,
+     1
+    ],
+    "zone": 307,
+    "text_file": 1049,
+    "model": 0,
+    "x": 48,
+    "y": 52
+   },
+   "5": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Regional variants are like a tan from a sunny place - the land changes the Pokemon."
+    ],
+    "trainer": null,
+    "msgs": [
+     16,
+     8,
+     9
+    ],
+    "zone": 307,
+    "text_file": 1049,
+    "model": 0,
+    "x": 19,
+    "y": 36
+   },
+   "6": {
+    "name": "Scientist",
+    "look": "kx_scientist_m.png",
+    "lines": [
+     "Sudowoodo poses as a tree to hide. Shouldn't it copy trees that actually grow here?"
+    ],
+    "trainer": null,
+    "msgs": [
+     12
+    ],
+    "zone": 307,
+    "text_file": 1049,
+    "model": 1281,
+    "x": 39,
+    "y": 32
+   },
+   "8": {
+    "name": "Scientist",
+    "look": "kx_scientist_m.png",
+    "lines": [
+     "PC Boxes were invented by Bill from Kanto. A real Pokemon maniac, they say!"
+    ],
+    "trainer": null,
+    "msgs": [
+     14
+    ],
+    "zone": 307,
+    "text_file": 1049,
+    "model": 1281,
+    "x": 58,
+    "y": 42
+   },
+   "9": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Using a Boxed Pokemon again centuries later... it's a time machine, isn't it?"
+    ],
+    "trainer": null,
+    "msgs": [
+     15
+    ],
+    "zone": 307,
+    "text_file": 1049,
+    "model": 1281,
+    "x": 59,
+    "y": 42
+   }
+  },
+  "AETHER_DOCKS": {
+   "13": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "A good Trainer raises their Pokemon with care. That's a kind of refuge too."
+    ],
+    "trainer": null,
+    "msgs": [
+     20,
+     1
+    ],
+    "zone": 305,
+    "text_file": 1047,
+    "model": 0,
+    "x": 34,
+    "y": 39
+   },
+   "14": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "The president is so kind - she invites trial-goers to tour the foundation."
+    ],
+    "trainer": null,
+    "msgs": [
+     21,
+     2
+    ],
+    "zone": 305,
+    "text_file": 1047,
+    "model": 0,
+    "x": 36,
+    "y": 38
+   },
+   "15": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "We ship greens Farfetch'd love to other regions. They're getting scarce there."
+    ],
+    "trainer": null,
+    "msgs": [
+     4,
+     5,
+     17
+    ],
+    "zone": 305,
+    "text_file": 1047,
+    "model": 0,
+    "x": 45,
+    "y": 10
+   },
+   "16": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "We're here to study the foundation. It's sort of the opposite of a Safari Zone!"
+    ],
+    "trainer": null,
+    "msgs": [
+     18,
+     6
+    ],
+    "zone": 305,
+    "text_file": 1047,
+    "model": 0,
+    "x": 46,
+    "y": 29
+   },
+   "3": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Welcome to Aether Paradise. The Pokemon sanctuary is upstairs."
+    ],
+    "trainer": null,
+    "msgs": [
+     22,
+     0
+    ],
+    "zone": 305,
+    "text_file": 1047,
+    "model": 0,
+    "x": 44,
+    "y": 48
+   }
+  },
+  "AETHER_HOUSE": {
+   "5": {
+    "name": "Little kid",
+    "look": "kx_preschooler_f.png",
+    "lines": [
+     "Someday I'll do the island challenge too!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 234,
+    "text_file": 973,
+    "model": 1055,
+    "x": 9,
+    "y": 4
+   },
+   "6": {
+    "name": "Little kid",
+    "look": "kx_preschooler_m.png",
+    "lines": [
+     "Does the world go on forever? Like, infinity?"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 234,
+    "text_file": 973,
+    "model": 1056,
+    "x": 7,
+    "y": 4
+   }
+  },
+  "AETHER_PARADISE": {
+   "10": {
+    "name": "Scientist",
+    "look": "kx_scientist_m.png",
+    "lines": [
+     "I want our research on ideal Pokemon homes to become something real."
+    ],
+    "trainer": null,
+    "msgs": [
+     9
+    ],
+    "zone": 304,
+    "text_file": 1046,
+    "model": 0,
+    "x": 72,
+    "y": 117
+   },
+   "12": {
+    "name": "Scientist",
+    "look": "kx_scientist_m.png",
+    "lines": [
+     "Just making less garbage helps protect lots of Pokemon homes!"
+    ],
+    "trainer": null,
+    "msgs": [
+     11
+    ],
+    "zone": 304,
+    "text_file": 1046,
+    "model": 0,
+    "x": 23,
+    "y": 95
+   },
+   "13": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "If I hadn't adopted my Meowth, would Aether have taken it in?"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 304,
+    "text_file": 1046,
+    "model": 0,
+    "x": 58,
+    "y": 111
+   },
+   "23": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "My Pelipper's wings were hurt, but it can fly again! I hope it doesn't go too far."
+    ],
+    "trainer": null,
+    "msgs": [
+     16,
+     15
+    ],
+    "zone": 304,
+    "text_file": 1046,
+    "model": 0,
+    "x": 95,
+    "y": 69
+   },
+   "3": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Hurt wild Pokemon hide away to heal somewhere safe."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 304,
+    "text_file": 1046,
+    "model": 0,
+    "x": 58,
+    "y": 109
+   },
+   "4": {
+    "name": "Scientist",
+    "look": "kx_scientist_m.png",
+    "lines": [
+     "The better we predict the waves, the more power we can make from them!"
+    ],
+    "trainer": null,
+    "msgs": [
+     13
+    ],
+    "zone": 304,
+    "text_file": 1046,
+    "model": 0,
+    "x": 94,
+    "y": 103
+   },
+   "8": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "I heard Team Skull catches Pokemon to sell. Lose a species and it's gone forever!"
+    ],
+    "trainer": null,
+    "msgs": [
+     10
+    ],
+    "zone": 304,
+    "text_file": 1046,
+    "model": 0,
+    "x": 23,
+    "y": 97
+   },
+   "9": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "The president's father was rich and loved Pokemon. He built this foundation to protect them."
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 304,
+    "text_file": 1046,
+    "model": 0,
+    "x": 71,
+    "y": 117
+   }
+  },
+  "ALOLA_R13_ROOM_249": {
+   "2": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "Team Skull grew out of a group round an old kahuna. It fell apart after they got beaten."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 249,
+    "text_file": 1002,
+    "model": 0,
+    "x": 7,
+    "y": 4
+   }
+  },
+  "ALOLA_R13_ROOM_250": {
+   "1": {
+    "name": "Hiker",
+    "look": "kx_backpacker.png",
+    "lines": [
+     "The desert changes daily as the winds shift the sand. The Ruins of Abundance hide in there somewhere."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 250,
+    "text_file": 1003,
+    "model": 0,
+    "x": 4,
+    "y": 4
+   }
+  },
+  "ALOLA_R16_ROOM_261": {
+   "10": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "With Receiver, a Pokemon takes on the Ability of an ally that fainted."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 261,
+    "text_file": 992,
+    "model": 0,
+    "x": 12,
+    "y": 14
+   },
+   "11": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "Team Skull is so noisy! All for attention. Are they children?"
+    ],
+    "trainer": null,
+    "msgs": [
+     7,
+     6
+    ],
+    "zone": 261,
+    "text_file": 992,
+    "model": 0,
+    "x": 13,
+    "y": 14
+   },
+   "8": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Mareanie's Merciless Ability lands sure critical hits on poisoned foes. So mean!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 261,
+    "text_file": 992,
+    "model": 0,
+    "x": 19,
+    "y": 18
+   }
+  },
+  "ALOLA_R1_ROOM_38": {
+   "19": {
+    "name": "Worker",
+    "look": "kx_worker_2.png",
+    "lines": [
+     "Wish these moving boxes shrank into balls the way Pokemon do..."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 38,
+    "text_file": 802,
+    "model": 830,
+    "x": 4,
+    "y": 7
+   }
+  },
+  "ALOLA_R1_ROOM_77": {
+   "6": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "You can carry six Pokemon. Catch more and they go to your PC Boxes."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 77,
+    "text_file": 796,
+    "model": 0,
+    "x": 18,
+    "y": 15
+   },
+   "7": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Any Trainer can heal up and use the PC here, free of charge."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 77,
+    "text_file": 796,
+    "model": 0,
+    "x": 21,
+    "y": 18
+   }
+  },
+  "ALOLA_R2_ROOM_49": {
+   "1": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "A journey's good for kids - but my boy ran off without a word! I tried scolding him and he beat me."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 49,
+    "text_file": 813,
+    "model": 0,
+    "x": 5,
+    "y": 11
+   }
+  },
+  "ALOLA_R2_ROOM_72": {
+   "2": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "An island challenge needs the help of lots of different Pokemon."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 72,
+    "text_file": 791,
+    "model": 0,
+    "x": 8,
+    "y": 6
+   }
+  },
+  "ALOLA_R2_ROOM_73": {
+   "2": {
+    "name": "Teen",
+    "look": "kx_roller_f.png",
+    "lines": [
+     "(Sigh...) Nest Balls work better the lower a Pokemon's level. Got it?"
+    ],
+    "trainer": null,
+    "msgs": [
+     0,
+     2,
+     1
+    ],
+    "zone": 73,
+    "text_file": 792,
+    "model": 1286,
+    "x": 3,
+    "y": 7
+   },
+   "3": {
+    "name": "Girl",
+    "look": "kx_schoolgirl.png",
+    "lines": [
+     "My hair's finally perfect... but now my makeup doesn't match. Hmm..."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 73,
+    "text_file": 792,
+    "model": 1286,
+    "x": 7,
+    "y": 7
+   }
+  },
+  "ALOLA_R2_ROOM_79": {
+   "8": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Pokemon can eat a held Berry on their own in battle. Potions don't work that way."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 79,
+    "text_file": 798,
+    "model": 0,
+    "x": 18,
+    "y": 14
+   },
+   "9": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "My Oricorio always sneaks in and falls asleep on my tummy."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 79,
+    "text_file": 798,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   }
+  },
+  "ALOLA_R5_ROOM_163": {
+   "1": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Totem Pokemon hit hard. Prepare well with TMs and healing items!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2,
+     4,
+     3
+    ],
+    "zone": 163,
+    "text_file": 890,
+    "model": 0,
+    "x": 19,
+    "y": 14
+   },
+   "2": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Brooklet Hill is full of Water types. Grass types and Grass moves will help!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 163,
+    "text_file": 890,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "5": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "There's a Totem Pokemon at Brooklet Hill, you know!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 163,
+    "text_file": 890,
+    "model": 0,
+    "x": 18,
+    "y": 15
+   }
+  },
+  "ALOLA_ROUTE_10": {
+   "11": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Buses move lots of people at once. Still, I'd love to see a stampede of Tauros!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 164,
+    "text_file": 906,
+    "model": 0,
+    "x": 25,
+    "y": 33
+   },
+   "12": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "A Pokemon dropped from that tree right onto my head! Lucky? Unlucky?"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 164,
+    "text_file": 906,
+    "model": 0,
+    "x": 61,
+    "y": 50
+   },
+   "9": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Your Pokemon look a bit tired, young challenger. Rest them at a Pokemon Center!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "zone": 164,
+    "text_file": 906,
+    "model": 0,
+    "x": 38,
+    "y": 46
+   }
+  },
+  "ALOLA_ROUTE_11": {
+   "2": {
+    "name": "Hiker",
+    "look": "kx_hiker.png",
+    "lines": [
+     "I evolved from Swimmer to Hiker who swims! Some Pokemon gain a type when they evolve, too."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 165,
+    "text_file": 907,
+    "model": 0,
+    "x": 16,
+    "y": 12
+   },
+   "3": {
+    "name": "Girl",
+    "look": "kx_schoolgirl.png",
+    "lines": [
+     "See these leaves? I hear Kalos has Pokemon that carry leaves like them in their mouths."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 165,
+    "text_file": 907,
+    "model": 0,
+    "x": 44,
+    "y": 10
+   },
+   "4": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Your Pokemon look a bit tired, young challenger. Rest them at a Pokemon Center!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "zone": 165,
+    "text_file": 907,
+    "model": 0,
+    "x": 21,
+    "y": 3
+   }
+  },
+  "ALOLA_ROUTE_12": {
+   "1": {
+    "name": "Hiker",
+    "look": "kx_backpacker.png",
+    "lines": [
+     "This is about the roughest path there is - but a Mudsdale gallops right through."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 173,
+    "text_file": 915,
+    "model": 0,
+    "x": 31,
+    "y": 18
+   }
+  },
+  "ALOLA_ROUTE_13": {
+   "10": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Life in a desert teaches you what an oasis is worth. Same with type weaknesses."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 167,
+    "text_file": 909,
+    "model": 0,
+    "x": 23,
+    "y": 40
+   },
+   "12": {
+    "name": "Hiker",
+    "look": "kx_hiker.png",
+    "lines": [
+     "Haina Desert is nature's maze. Watch the stone stacks and you'll find your way."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 167,
+    "text_file": 909,
+    "model": 0,
+    "x": 28,
+    "y": 24
+   },
+   "13": {
+    "name": "Punk",
+    "look": "kx_punk_f.png",
+    "lines": [
+     "Got a problem, kid? I can stand guard even sitting down!"
+    ],
+    "trainer": null,
+    "msgs": [
+     14
+    ],
+    "zone": 167,
+    "text_file": 909,
+    "model": 0,
+    "x": 8,
+    "y": 37
+   },
+   "14": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "It looks so happy asleep! I want to curl up and nap too!"
+    ],
+    "trainer": null,
+    "msgs": [
+     11
+    ],
+    "zone": 167,
+    "text_file": 909,
+    "model": 0,
+    "x": 43,
+    "y": 19
+   },
+   "4": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_m.png",
+    "lines": [
+     "I was a Fisherman till I hooked a surfboard. Now I'm a Surfer!"
+    ],
+    "trainer": null,
+    "msgs": [
+     16
+    ],
+    "zone": 167,
+    "text_file": 909,
+    "model": 0,
+    "x": 27,
+    "y": 51
+   }
+  },
+  "ALOLA_ROUTE_15": {
+   "14": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "A flashy man in a kimono flips a coin around here. They say he was a famous Unova Trainer."
+    ],
+    "trainer": null,
+    "msgs": [
+     1,
+     0
+    ],
+    "zone": 170,
+    "text_file": 912,
+    "model": 0,
+    "x": 89,
+    "y": 58
+   }
+  },
+  "ALOLA_ROUTE_16": {
+   "18": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_m.png",
+    "lines": [
+     "That kimono-wearing surfer... does he like riding Sharpedo or Mantine more?"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 171,
+    "text_file": 913,
+    "model": 0,
+    "x": 33,
+    "y": 26
+   },
+   "22": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "My Spinda's spots are the best. I could stare at them all day!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 171,
+    "text_file": 913,
+    "model": 0,
+    "x": 45,
+    "y": 32
+   },
+   "23": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "No spin on it: the best-spotted Spinda here is this one on the right!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 171,
+    "text_file": 913,
+    "model": 0,
+    "x": 46,
+    "y": 31
+   },
+   "24": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Each meadow's nectar is different. What would Oricorio become on a new one?"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 171,
+    "text_file": 913,
+    "model": 0,
+    "x": 23,
+    "y": 18
+   }
+  },
+  "ALOLA_ROUTE_2": {
+   "20": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Island challengers see their whole world get bigger!"
+    ],
+    "trainer": null,
+    "msgs": [
+     11
+    ],
+    "zone": 7,
+    "text_file": 744,
+    "model": 916,
+    "x": 76,
+    "y": 31
+   },
+   "21": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Use a TM and a Pokemon learns a new move right away."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 7,
+    "text_file": 744,
+    "model": 1722,
+    "x": 7,
+    "y": 88
+   }
+  },
+  "ALOLA_ROUTE_4": {
+   "1": {
+    "name": "Hiker",
+    "look": "kx_backpacker.png",
+    "lines": [
+     "Winding routes hide little secret spots. Look carefully!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 80,
+    "text_file": 822,
+    "model": 0,
+    "x": 13,
+    "y": 13
+   }
+  },
+  "ALOLA_ROUTE_5": {
+   "12": {
+    "name": "Hiker",
+    "look": "kx_hiker.png",
+    "lines": [
+     "Up this path is a Pokemon Center, and past it the trial site, Brooklet Hill!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 81,
+    "text_file": 823,
+    "model": 0,
+    "x": 15,
+    "y": 32
+   }
+  },
+  "ALOLA_ROUTE_7": {
+   "1": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Now anyone can aim to be Champion, challenge or not. Everyone gets to dream!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 83,
+    "text_file": 825,
+    "model": 0,
+    "x": 10,
+    "y": 12
+   },
+   "3": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Don't miss Captain Kiawe's dancing! Go on up to the volcano!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 83,
+    "text_file": 825,
+    "model": 0,
+    "x": 5,
+    "y": 27
+   }
+  },
+  "ALOLA_ROUTE_8": {
+   "1": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "Wimpod always run before I can catch one! They even drop stuff to distract you."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 84,
+    "text_file": 826,
+    "model": 0,
+    "x": 16,
+    "y": 54
+   },
+   "10": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Some guy near here wants to build a theme park of Pokemon revived from Fossils!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 84,
+    "text_file": 826,
+    "model": 0,
+    "x": 36,
+    "y": 24
+   },
+   "11": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Mallow hunts the best ingredients in Lush Jungle to make Olivia finally praise her cooking."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 84,
+    "text_file": 826,
+    "model": 0,
+    "x": 27,
+    "y": 59
+   }
+  },
+  "ALOLA_ROUTE_9": {
+   "1": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Memorial Hill was built in the shadow of Tapu Lele's ruins, so the dead rest in peace."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 85,
+    "text_file": 827,
+    "model": 0,
+    "x": 29,
+    "y": 51
+   },
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "In Konikoni, visit Kahuna Olivia's shop - she sells evolution stones!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 85,
+    "text_file": 827,
+    "model": 0,
+    "x": 27,
+    "y": 43
+   }
+  },
+  "ALOLA_SCHOOL_55": {
+   "1": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "That Meowth always naps right at the foot of the stairs!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2,
+     0
+    ],
+    "zone": 55,
+    "text_file": 774,
+    "model": 0,
+    "x": 19,
+    "y": 5
+   },
+   "3": {
+    "name": "Teen",
+    "look": "kx_teenager.png",
+    "lines": [
+     "The fastest Pokemon moves first - but a Quick Claw can sometimes jump the line."
+    ],
+    "trainer": null,
+    "msgs": [
+     4,
+     2,
+     5
+    ],
+    "zone": 55,
+    "text_file": 774,
+    "model": 0,
+    "x": 18,
+    "y": 8
+   },
+   "4": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Lots of items do nothing until a Pokemon holds them."
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 55,
+    "text_file": 774,
+    "model": 0,
+    "x": 16,
+    "y": 7
+   }
+  },
+  "ALOLA_SCHOOL_57": {
+   "2": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "Thirty years at this school and I still haven't graduated... I won't budge from this spot!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0,
+     1,
+     2,
+     4,
+     3
+    ],
+    "zone": 57,
+    "text_file": 776,
+    "model": 0,
+    "x": 6,
+    "y": 7
+   }
+  },
+  "ALOLA_SCHOOL_58": {
+   "2": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "Who picks up all the balls that miss? Somebody must!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 58,
+    "text_file": 777,
+    "model": 0,
+    "x": 3,
+    "y": 8
+   },
+   "3": {
+    "name": "Girl",
+    "look": "kx_schoolgirl.png",
+    "lines": [
+     "Moves have PP. When it runs out, the move's gone till a Pokemon Center tops it up."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 58,
+    "text_file": 777,
+    "model": 0,
+    "x": 5,
+    "y": 8
+   },
+   "4": {
+    "name": "Little kid",
+    "look": "kx_preschooler_m.png",
+    "lines": [
+     "I can read! 'A move that matches its user's type gets extra power!'"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 58,
+    "text_file": 777,
+    "model": 0,
+    "x": 8,
+    "y": 3
+   },
+   "5": {
+    "name": "Little kid",
+    "look": "kx_preschooler_f.png",
+    "lines": [
+     "When I pet my Pokemon, I'm happy too!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 58,
+    "text_file": 777,
+    "model": 0,
+    "x": 6,
+    "y": 5
+   }
+  },
+  "ALOLA_SCHOOL_59": {
+   "1": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "Abilities are special skills. Limber, for one, stops paralysis cold."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 59,
+    "text_file": 778,
+    "model": 0,
+    "x": 5,
+    "y": 2
+   },
+   "2": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Once you learn deeper tactics, Abilities really start to matter."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 59,
+    "text_file": 778,
+    "model": 0,
+    "x": 6,
+    "y": 8
+   },
+   "4": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "Even one species can have different Abilities. Pick the one that suits your style."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 59,
+    "text_file": 778,
+    "model": 0,
+    "x": 4,
+    "y": 8
+   },
+   "5": {
+    "name": "Girl",
+    "look": "kx_schoolgirl.png",
+    "lines": [
+     "A Pokemon's summary shows its Ability. Wish the textbook was easier to read..."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 59,
+    "text_file": 778,
+    "model": 0,
+    "x": 5,
+    "y": 5
+   },
+   "6": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "My Lillipup's Ability is Pickup - it finds things even outside battle!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4,
+     2,
+     17,
+     10,
+     8,
+     5
+    ],
+    "zone": 59,
+    "text_file": 778,
+    "model": 0,
+    "x": 6,
+    "y": 5
+   }
+  },
+  "ALOLA_SCHOOL_60": {
+   "1": {
+    "name": "Girl",
+    "look": "kx_schoolgirl.png",
+    "lines": [
+     "Slowpoke's Yawn makes the foe drowsy. A sleeping foe can't fight back!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 60,
+    "text_file": 779,
+    "model": 0,
+    "x": 7,
+    "y": 5
+   }
+  },
+  "BATTLE_ROYAL_DOME": {
+   "10": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Do wrestlers change costumes just to sell new merch?"
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 147,
+    "text_file": 874,
+    "model": 0,
+    "x": 10,
+    "y": 7
+   },
+   "11": {
+    "name": "Little kid",
+    "look": "kx_preschooler_f.png",
+    "lines": [
+     "Granny, please! Buy me a Masked Royal mask!"
+    ],
+    "trainer": null,
+    "msgs": [
+     9,
+     10
+    ],
+    "zone": 147,
+    "text_file": 874,
+    "model": 0,
+    "x": 20,
+    "y": 10
+   },
+   "13": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Moves that hit every foe, like Razor Leaf, lose a bit of power when they spread."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 147,
+    "text_file": 874,
+    "model": 0,
+    "x": 4,
+    "y": 17
+   },
+   "14": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Everyone targets the strongest. But you can't win a Battle Royal just defending!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 147,
+    "text_file": 874,
+    "model": 0,
+    "x": 13,
+    "y": 20
+   },
+   "15": {
+    "name": "Teen",
+    "look": "kx_teenager.png",
+    "lines": [
+     "The fun of a Battle Royal: you never know who's on your side."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 147,
+    "text_file": 874,
+    "model": 0,
+    "x": 19,
+    "y": 9
+   },
+   "16": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Some kid's been winning loads of Battle Royals lately... Gladion, I think?"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 147,
+    "text_file": 874,
+    "model": 0,
+    "x": 27,
+    "y": 16
+   },
+   "7": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Step up to the Battle Royal Dome - who'll be left standing?"
+    ],
+    "trainer": null,
+    "msgs": [
+     11
+    ],
+    "zone": 147,
+    "text_file": 874,
+    "model": 0,
+    "x": 17,
+    "y": 3
+   },
+   "8": {
+    "name": "Ace Trainer",
+    "look": "kx_ace_m.png",
+    "lines": [
+     "If a Pokemon's already been hurt by someone else, finish it off!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 147,
+    "text_file": 874,
+    "model": 0,
+    "x": 20,
+    "y": 21
+   }
+  },
+  "BIG_WAVE_BEACH": {
+   "11": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_f.png",
+    "lines": [
+     "Mantine are so chill. They don't mind riders, or even Remoraid hanging on!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 11,
+    "text_file": 748,
+    "model": 0,
+    "x": 59,
+    "y": 22
+   },
+   "15": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_f.png",
+    "lines": [
+     "Fall off while Mantine Surfing? Don't worry - the Mantine always help you back up."
+    ],
+    "trainer": null,
+    "msgs": [
+     11
+    ],
+    "zone": 11,
+    "text_file": 748,
+    "model": 0,
+    "x": 35,
+    "y": 54
+   }
+  },
+  "BLUSH_MOUNTAIN": {
+   "1": {
+    "name": "Worker",
+    "look": "kx_worker_2.png",
+    "lines": [
+     "Since the power plant opened, Electric Pokemon visit - like the Magnemite I call Henry."
+    ],
+    "trainer": null,
+    "msgs": [
+     1,
+     0
+    ],
+    "zone": 188,
+    "text_file": 927,
+    "model": 0,
+    "x": 21,
+    "y": 36
+   }
+  },
+  "BLUSH_ROOM_246": {
+   "10": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "I'm the teacher, but all I get is that Pokemon and volcanoes are really powerful!"
+    ],
+    "trainer": null,
+    "msgs": [
+     27
+    ],
+    "zone": 246,
+    "text_file": 986,
+    "model": 0,
+    "x": 4,
+    "y": 8
+   },
+   "11": {
+    "name": "Little kid",
+    "look": "kx_preschooler_f.png",
+    "lines": [
+     "Lots of tech gets made with Pokemon helping out, huh?"
+    ],
+    "trainer": null,
+    "msgs": [
+     24
+    ],
+    "zone": 246,
+    "text_file": 986,
+    "model": 0,
+    "x": 10,
+    "y": 11
+   },
+   "12": {
+    "name": "Little kid",
+    "look": "kx_preschooler_m.png",
+    "lines": [
+     "Our class is on a field trip - we rented a whole Exeggutor Express!"
+    ],
+    "trainer": null,
+    "msgs": [
+     23
+    ],
+    "zone": 246,
+    "text_file": 986,
+    "model": 0,
+    "x": 20,
+    "y": 7
+   },
+   "3": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "Did some giant Pokemon make Ula'ula's volcanoes? Then we owe it our homes!"
+    ],
+    "trainer": null,
+    "msgs": [
+     28
+    ],
+    "zone": 246,
+    "text_file": 986,
+    "model": 0,
+    "x": 7,
+    "y": 10
+   },
+   "9": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Welcome to the Geothermal Power Plant! Learning here is electrifying!"
+    ],
+    "trainer": null,
+    "msgs": [
+     21
+    ],
+    "zone": 246,
+    "text_file": 986,
+    "model": 0,
+    "x": 19,
+    "y": 13
+   }
+  },
+  "CASTLE_COURT": {
+   "10": {
+    "name": "Scientist",
+    "look": "kx_scientist_m.png",
+    "lines": [
+     "At least Team Rocket isn't in the lab or the conservation area..."
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 337,
+    "text_file": 1119,
+    "model": 0,
+    "x": 57,
+    "y": 109
+   },
+   "11": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "I want the first interview with Team Rocket's boss! Better train my Pokemon!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 337,
+    "text_file": 1119,
+    "model": 0,
+    "x": 71,
+    "y": 115
+   },
+   "12": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "My camera broke in all the chaos! I'll report every dirty secret Team Rocket has!"
+    ],
+    "trainer": null,
+    "msgs": [
+     7
+    ],
+    "zone": 337,
+    "text_file": 1119,
+    "model": 0,
+    "x": 72,
+    "y": 115
+   },
+   "13": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Team Rocket took over so fast - like, well, a rocket."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 337,
+    "text_file": 1119,
+    "model": 0,
+    "x": 94,
+    "y": 101
+   },
+   "3": {
+    "name": "Worker",
+    "look": "kx_worker_2.png",
+    "lines": [
+     "I thought a janitor could get into the mansion, but they chased me right out!"
+    ],
+    "trainer": null,
+    "msgs": [
+     10
+    ],
+    "zone": 337,
+    "text_file": 1119,
+    "model": 0,
+    "x": 45,
+    "y": 109
+   },
+   "4": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Ms. Wicke asked every island for help. Is that how you heard, Champion?"
+    ],
+    "trainer": null,
+    "msgs": [
+     11
+    ],
+    "zone": 337,
+    "text_file": 1119,
+    "model": 0,
+    "x": 23,
+    "y": 93
+   },
+   "5": {
+    "name": "Teen",
+    "look": "kx_roller_f.png",
+    "lines": [
+     "More Ultra Wormholes opened... Something evil has come to Alola! I can feel it!"
+    ],
+    "trainer": null,
+    "msgs": [
+     12
+    ],
+    "zone": 337,
+    "text_file": 1119,
+    "model": 0,
+    "x": 35,
+    "y": 81
+   },
+   "9": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "The mansion turned into that castle in an instant! What tech could do that?!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 337,
+    "text_file": 1119,
+    "model": 0,
+    "x": 92,
+    "y": 81
+   }
+  },
+  "HANO_BEACH": {
+   "18": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_m.png",
+    "lines": [
+     "I keep this beach safe! Only strong swimmers go out in that water."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 87,
+    "text_file": 829,
+    "model": 0,
+    "x": 13,
+    "y": 47
+   },
+   "19": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Sandygast hardens up nicely when you give it some Fresh Water."
+    ],
+    "trainer": null,
+    "msgs": [
+     1,
+     4,
+     2,
+     3
+    ],
+    "zone": 87,
+    "text_file": 829,
+    "model": 0,
+    "x": 49,
+    "y": 18
+   }
+  },
+  "HANO_GRAND_RESORT": {
+   "13": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "A bellhop is a guest's first impression - as important as a battle's first move."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 86,
+    "text_file": 828,
+    "model": 0,
+    "x": 33,
+    "y": 15
+   },
+   "16": {
+    "name": "Little kid",
+    "look": "kx_preschooler_m.png",
+    "lines": [
+     "Look, look! Pelipper's flying!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 86,
+    "text_file": 828,
+    "model": 0,
+    "x": 24,
+    "y": 31
+   },
+   "17": {
+    "name": "Little kid",
+    "look": "kx_preschooler_f.png",
+    "lines": [
+     "I wanna ride in Pelipper's beak too! Take me somewhere!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 86,
+    "text_file": 828,
+    "model": 0,
+    "x": 26,
+    "y": 33
+   },
+   "2": {
+    "name": "Gentleman",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "I live for pleasure. Maybe I'd find new joy doing the island challenge again."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 86,
+    "text_file": 828,
+    "model": 0,
+    "x": 10,
+    "y": 23
+   },
+   "3": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "That Pelipper... is it wild, or does it belong to the hotel?"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 86,
+    "text_file": 828,
+    "model": 0,
+    "x": 27,
+    "y": 34
+   }
+  },
+  "HANO_ROOM_139": {
+   "16": {
+    "name": "Little kid",
+    "look": "kx_preschooler_m.png",
+    "lines": [
+     "This thing's the spitting image of an Oddish!"
+    ],
+    "trainer": null,
+    "msgs": [
+     15
+    ],
+    "zone": 139,
+    "text_file": 866,
+    "model": 0,
+    "x": 48,
+    "y": 17
+   },
+   "17": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "The Alola breeze feels like a kind hug. Stand still and feel it."
+    ],
+    "trainer": null,
+    "msgs": [
+     9
+    ],
+    "zone": 139,
+    "text_file": 866,
+    "model": 0,
+    "x": 30,
+    "y": 41
+   },
+   "18": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Alola is the home I was born into. Welcome - make yourself at home too!"
+    ],
+    "trainer": null,
+    "msgs": [
+     10
+    ],
+    "zone": 139,
+    "text_file": 866,
+    "model": 0,
+    "x": 34,
+    "y": 41
+   },
+   "19": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "'Alola' means hello and goodbye. May sun and moon shine on you!"
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 139,
+    "text_file": 866,
+    "model": 0,
+    "x": 30,
+    "y": 45
+   },
+   "26": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "I'm a bellhop. Ring the bell and I'll hop to it!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 139,
+    "text_file": 866,
+    "model": 0,
+    "x": 34,
+    "y": 45
+   },
+   "27": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "I'm the hotel detective. Every case solved - because there's never been a case!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 139,
+    "text_file": 866,
+    "model": 0,
+    "x": 49,
+    "y": 36
+   },
+   "29": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Golf swing or battle skills - hard to improve without a teacher."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 139,
+    "text_file": 866,
+    "model": 0,
+    "x": 54,
+    "y": 18
+   },
+   "3": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Miss Kahili has taught me so much about golf. She's a real pro."
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 139,
+    "text_file": 866,
+    "model": 0,
+    "x": 55,
+    "y": 18
+   }
+  },
+  "HAUOLI_CITY": {
+   "1": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Team Skull nearly took my Pokemon! Lucky a captain came along."
+    ],
+    "trainer": null,
+    "msgs": [
+     32,
+     21
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 25,
+    "y": 59
+   },
+   "10": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "Your journey is made by who travels with you. Be kind along the way, young one."
+    ],
+    "trainer": null,
+    "msgs": [
+     19,
+     20
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 34,
+    "y": 27
+   },
+   "11": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Hau'oli keeps grass patches in town so Pokemon can live here too. Ilima keeps the gates neat."
+    ],
+    "trainer": null,
+    "msgs": [
+     12
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 43,
+    "y": 58
+   },
+   "12": {
+    "name": "Ace Trainer",
+    "look": "kx_ace_m.png",
+    "lines": [
+     "I Karate Chopped the wall - felt like someone was behind it! Good for critical hits, too."
+    ],
+    "trainer": null,
+    "msgs": [
+     16
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 103,
+    "y": 30
+   },
+   "13": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "I wanted to shop, but the mall's shut for repairs!"
+    ],
+    "trainer": null,
+    "msgs": [
+     31
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 58,
+    "y": 23
+   },
+   "15": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Some advice: against tough foes, don't be shy about using items."
+    ],
+    "trainer": null,
+    "msgs": [
+     26
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 83,
+    "y": 51
+   },
+   "24": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "A salon AND a clothes shop? I'm going to be a whole new me!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 71,
+    "y": 24
+   },
+   "29": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Attack is everything! An X Attack sharply boosts it mid-battle."
+    ],
+    "trainer": null,
+    "msgs": [
+     4,
+     5
+    ],
+    "zone": 14,
+    "text_file": 740,
+    "model": 0,
+    "x": 89,
+    "y": 90
+   },
+   "30": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Defense is everything! An X Defense makes hits bounce right off."
+    ],
+    "trainer": null,
+    "msgs": [
+     6,
+     7
+    ],
+    "zone": 14,
+    "text_file": 740,
+    "model": 0,
+    "x": 89,
+    "y": 92
+   },
+   "34": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "The sea looks endless, but the ferries hop you to the next island in no time."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 14,
+    "text_file": 740,
+    "model": 0,
+    "x": 96,
+    "y": 94
+   },
+   "35": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "What a sweet face! I bet grannies hand you candy all the time."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 14,
+    "text_file": 740,
+    "model": 0,
+    "x": 89,
+    "y": 76
+   },
+   "6": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Petting a fluffy Pokemon is the best feeling there is. Fact."
+    ],
+    "trainer": null,
+    "msgs": [
+     7
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 22,
+    "y": 35
+   },
+   "7": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "A nice cool Pokemon in this hot Alola sun - perfect match!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 22,
+    "y": 36
+   },
+   "8": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Walk with your Pokemon a lot and they'll grow fonder of you."
+    ],
+    "trainer": null,
+    "msgs": [
+     14
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 48,
+    "y": 25
+   },
+   "9": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Welcome to the scarf - er, the clothes shop! A Silk Scarf powers up Normal moves."
+    ],
+    "trainer": null,
+    "msgs": [
+     10,
+     11
+    ],
+    "zone": 13,
+    "text_file": 739,
+    "model": 0,
+    "x": 77,
+    "y": 23
+   }
+  },
+  "HAUOLI_OUTSKIRTS": {
+   "5": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "All my Pokemon are Grass types. I need a Water type to beat Fire types too."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 0,
+    "text_file": 741,
+    "model": 0,
+    "x": 109,
+    "y": 50
+   }
+  },
+  "HAUOLI_ROOM_48": {
+   "3": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Proud of your photos? Go ahead and show them off!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 48,
+    "text_file": 812,
+    "model": 0,
+    "x": 10,
+    "y": 5
+   },
+   "5": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "'Melemele Meadow - home of wondrous bird Pokemon.' That's what the brochure says!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 48,
+    "text_file": 812,
+    "model": 0,
+    "x": 15,
+    "y": 9
+   },
+   "6": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Ten Carat Hill... Locals only, apparently. What lives in there, I wonder?"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 48,
+    "text_file": 812,
+    "model": 0,
+    "x": 5,
+    "y": 5
+   }
+  },
+  "HAUOLI_ROOM_51": {
+   "1": {
+    "name": "Gentleman",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "They call the young master a prince. Truly, Ilima is simply wild about battling!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 51,
+    "text_file": 815,
+    "model": 0,
+    "x": 24,
+    "y": 10
+   },
+   "4": {
+    "name": "Lady",
+    "look": "kx_lady.png",
+    "lines": [
+     "A treat, dear? It's a pastry from abroad - my Ilima's favorite."
+    ],
+    "trainer": null,
+    "msgs": [
+     2,
+     4,
+     8,
+     3
+    ],
+    "zone": 51,
+    "text_file": 815,
+    "model": 0,
+    "x": 24,
+    "y": 4
+   }
+  },
+  "HAUOLI_ROOM_63": {
+   "11": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "I hear all the Ride Pokemon come here from a ranch somewhere."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 63,
+    "text_file": 782,
+    "model": 0,
+    "x": 14,
+    "y": 16
+   },
+   "23": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "A hidden switch behind this poster? Ha, nope!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 63,
+    "text_file": 782,
+    "model": 0,
+    "x": 9,
+    "y": 21
+   },
+   "5": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "More souvenirs? A Pokemon only holds one item - shouldn't we carry less too?"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 63,
+    "text_file": 782,
+    "model": 0,
+    "x": 11,
+    "y": 21
+   }
+  },
+  "HAUOLI_ROOM_65": {
+   "3": {
+    "name": "Girl",
+    "look": "kx_schoolgirl.png",
+    "lines": [
+     "Is there a bag cute enough that also fits my Pokemon?"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 65,
+    "text_file": 784,
+    "model": 0,
+    "x": 10,
+    "y": 12
+   },
+   "4": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Style goes right down to your toes. Keep those shoes shiny!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 65,
+    "text_file": 784,
+    "model": 0,
+    "x": 4,
+    "y": 10
+   },
+   "5": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "This Alola sun is so bright... I need new sunglasses."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 65,
+    "text_file": 784,
+    "model": 0,
+    "x": 13,
+    "y": 4
+   }
+  },
+  "HAUOLI_ROOM_66": {
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Stuck on an outfit? Pick pieces from one color family. Can't go wrong."
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 66,
+    "text_file": 785,
+    "model": 0,
+    "x": 4,
+    "y": 11
+   },
+   "3": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "The fitting room's the little one with the big mirror - change your look there!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 66,
+    "text_file": 785,
+    "model": 0,
+    "x": 12,
+    "y": 4
+   },
+   "4": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Every clothes shop stocks different things. What will the next island sell?"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 66,
+    "text_file": 785,
+    "model": 0,
+    "x": 9,
+    "y": 8
+   },
+   "5": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "I'm hunting for clothes that go with my Pokemon."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 66,
+    "text_file": 785,
+    "model": 0,
+    "x": 14,
+    "y": 9
+   }
+  },
+  "HAUOLI_ROOM_67": {
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "My son got a Pikipek haircut. I had doubts, but it suits him!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 67,
+    "text_file": 786,
+    "model": 0,
+    "x": 8,
+    "y": 16
+   },
+   "3": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "They say the stylists here use the move Cut. Can that be true?"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 67,
+    "text_file": 786,
+    "model": 0,
+    "x": 4,
+    "y": 14
+   }
+  },
+  "HAUOLI_ROOM_68": {
+   "3": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Alola's great - so many Pokemon let you ride on their backs!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 68,
+    "text_file": 787,
+    "model": 0,
+    "x": 11,
+    "y": 12
+   },
+   "4": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Alola at last! The place I've always dreamed of!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 68,
+    "text_file": 787,
+    "model": 0,
+    "x": 10,
+    "y": 11
+   }
+  },
+  "HAUOLI_ROOM_71": {
+   "1": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Getting papers from City Hall is so tangled, it's like a puzzle game."
+    ],
+    "trainer": null,
+    "msgs": [
+     7
+    ],
+    "zone": 71,
+    "text_file": 790,
+    "model": 0,
+    "x": 27,
+    "y": 14
+   },
+   "13": {
+    "name": "Gentleman",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "I'm planning the Hau'oli of tomorrow - easy living for people and Pokemon alike."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 71,
+    "text_file": 790,
+    "model": 0,
+    "x": 32,
+    "y": 16
+   },
+   "14": {
+    "name": "Worker",
+    "look": "kx_worker_1.png",
+    "lines": [
+     "City Hall keeps the roads in shape, with room for Ride Pokemon too."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 71,
+    "text_file": 790,
+    "model": 0,
+    "x": 7,
+    "y": 6
+   },
+   "16": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Clean streets, help for the Pokemon Center staff... City Hall does it all."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 71,
+    "text_file": 790,
+    "model": 0,
+    "x": 25,
+    "y": 11
+   }
+  },
+  "HAUOLI_ROOM_74": {
+   "5": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "'Malasada' comes from words for 'badly cooked'. Nothing bad about these!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 74,
+    "text_file": 793,
+    "model": 0,
+    "x": 3,
+    "y": 6
+   },
+   "6": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "I'd rather sit here alone and set a malasada-eating record than hear office bragging."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 74,
+    "text_file": 793,
+    "model": 0,
+    "x": 3,
+    "y": 3
+   }
+  },
+  "HAUOLI_ROOM_78": {
+   "10": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Tip: use moves that share your Pokemon's type. They hit harder."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 78,
+    "text_file": 797,
+    "model": 0,
+    "x": 20,
+    "y": 19
+   },
+   "11": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Medicine cures poison and other troubles. Keep some handy!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 78,
+    "text_file": 797,
+    "model": 0,
+    "x": 12,
+    "y": 14
+   },
+   "3": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "Do you know about Totem Pokemon? Take a trial and you'll find out!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0,
+     1,
+     2
+    ],
+    "zone": 78,
+    "text_file": 797,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "6": {
+    "name": "Teen",
+    "look": "kx_teenager.png",
+    "lines": [
+     "Trading Pokemon is so quick these days!"
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 78,
+    "text_file": 797,
+    "model": 0,
+    "x": 11,
+    "y": 19
+   },
+   "7": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "I really want your Psyduck! Trade with me again!"
+    ],
+    "trainer": null,
+    "msgs": [
+     9
+    ],
+    "zone": 78,
+    "text_file": 797,
+    "model": 0,
+    "x": 12,
+    "y": 20
+   }
+  },
+  "HEAHEA_BEACH": {
+   "15": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_f.png",
+    "lines": [
+     "I work at the Tide Song Hotel - when I'm not Mantine Surfing, that is!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 88,
+    "text_file": 830,
+    "model": 0,
+    "x": 34,
+    "y": 26
+   },
+   "16": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_m.png",
+    "lines": [
+     "Big surf tricks need teamwork with your Mantine. Makes me so hungry after!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 88,
+    "text_file": 830,
+    "model": 0,
+    "x": 40,
+    "y": 6
+   },
+   "18": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "A Mantine saved me from drowning when I was little. Pokemon are so kind."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 88,
+    "text_file": 830,
+    "model": 0,
+    "x": 20,
+    "y": 36
+   },
+   "3": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_f.png",
+    "lines": [
+     "Can't chat on a Mantine Surf date. I'm too busy nailing tricks!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 88,
+    "text_file": 830,
+    "model": 0,
+    "x": 19,
+    "y": 36
+   },
+   "8": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Alola! You've reached Akala Island - nature everywhere you look!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 88,
+    "text_file": 830,
+    "model": 1723,
+    "x": 24,
+    "y": 22
+   }
+  },
+  "HEAHEA_CITY": {
+   "11": {
+    "name": "Gentleman",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Akala has one more hotel. Which is finer? I'll leave that to your good taste."
+    ],
+    "trainer": null,
+    "msgs": [
+     20
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 49,
+    "y": 11
+   },
+   "12": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "Heahea was founded by Trainers who had traveled Kanto and Johto long ago."
+    ],
+    "trainer": null,
+    "msgs": [
+     22
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 35,
+    "y": 43
+   },
+   "13": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Maybe the Pokemon brought over from Kanto have spread all over Alola?"
+    ],
+    "trainer": null,
+    "msgs": [
+     21
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 35,
+    "y": 42
+   },
+   "14": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "I walk and exercise our hotel guests' Pokemon. Lovely work!"
+    ],
+    "trainer": null,
+    "msgs": [
+     23
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 100,
+    "y": 50
+   },
+   "16": {
+    "name": "Hiker",
+    "look": "kx_hiker.png",
+    "lines": [
+     "I love tunnels AND resorts! Diglett's Tunnel is that way; the Hano Grand Resort is straight down this road."
+    ],
+    "trainer": null,
+    "msgs": [
+     25,
+     26
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 87,
+    "y": 45
+   },
+   "23": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Stock up in Paniola before your trial. But first you need to get there by Route 4!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 69,
+    "y": 32
+   },
+   "24": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Wait... was Paniola Town down Route 4? Or...um..."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 127,
+    "y": 31
+   },
+   "3": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Not sure what to give your Pokemon? A Z-Crystal works if it knows a move of that type."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 37,
+    "y": 45
+   },
+   "4": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Akala has three captains: one each for Water, Fire and Grass."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 111,
+    "y": 43
+   },
+   "5": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "Pokemon that eat a Rare Candy are so delighted they level up!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2,
+     4,
+     17,
+     10,
+     8,
+     3
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 54,
+    "y": 52
+   },
+   "6": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Funny how 'Alola' is both the region's name and how folks say hello!"
+    ],
+    "trainer": null,
+    "msgs": [
+     7
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 25,
+    "y": 51
+   },
+   "8": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Alola is all blue! Blue sky, blue sea, everywhere!"
+    ],
+    "trainer": null,
+    "msgs": [
+     9
+    ],
+    "zone": 90,
+    "text_file": 819,
+    "model": 0,
+    "x": 70,
+    "y": 43
+   }
+  },
+  "HEAHEA_ROOM_123": {
+   "1": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Plenty of Pokemon in the sea, they say. How many in the whole world, I wonder?"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 123,
+    "text_file": 849,
+    "model": 0,
+    "x": 19,
+    "y": 9
+   },
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Grab a Fresh Water from the machine - Pokemon gulp it right down!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 123,
+    "text_file": 849,
+    "model": 0,
+    "x": 22,
+    "y": 12
+   }
+  },
+  "HEAHEA_ROOM_124": {
+   "2": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "A Trainer's Bag fits anything! I'd tuck myself in one and tag along on an adventure."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 124,
+    "text_file": 850,
+    "model": 0,
+    "x": 32,
+    "y": 18
+   },
+   "4": {
+    "name": "Teen",
+    "look": "kx_roller_m.png",
+    "lines": [
+     "Next stop, the ranch! Just cut through Paniola Town!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 124,
+    "text_file": 850,
+    "model": 0,
+    "x": 21,
+    "y": 17
+   },
+   "7": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Ocean breezes over Heahea, blue roofs as endless as the sea... A poem for you!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 124,
+    "text_file": 850,
+    "model": 0,
+    "x": 5,
+    "y": 9
+   },
+   "8": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Oh, you! Trying to lower my Attack with Charm?"
+    ],
+    "trainer": null,
+    "msgs": [
+     11
+    ],
+    "zone": 124,
+    "text_file": 850,
+    "model": 0,
+    "x": 10,
+    "y": 19
+   },
+   "9": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "I'd love a lovely local to teach me all about Alola."
+    ],
+    "trainer": null,
+    "msgs": [
+     10
+    ],
+    "zone": 124,
+    "text_file": 850,
+    "model": 0,
+    "x": 8,
+    "y": 20
+   }
+  },
+  "HEAHEA_ROOM_125": {
+   "1": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Relax to your heart's content here at the Tide Song Hotel."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 125,
+    "text_file": 851,
+    "model": 0,
+    "x": 21,
+    "y": 7
+   },
+   "2": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Our hotel Corsola gives massages with Spike Cannon. We call it Magic Hands!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6,
+     5
+    ],
+    "zone": 125,
+    "text_file": 851,
+    "model": 0,
+    "x": 10,
+    "y": 19
+   }
+  },
+  "HEAHEA_ROOM_130": {
+   "1": {
+    "name": "Hiker",
+    "look": "kx_backpacker.png",
+    "lines": [
+     "Nothing beats finding one of Alola's hidden treasures."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 130,
+    "text_file": 856,
+    "model": 0,
+    "x": 13,
+    "y": 6
+   },
+   "2": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "You can't rename a traded Pokemon. My Magnemite's stuck as 'Chrome Dome'."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 130,
+    "text_file": 856,
+    "model": 0,
+    "x": 8,
+    "y": 10
+   },
+   "5": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Welcome to the tourist bureau! Alola has sights on every island - enjoy them with your Pokemon!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 130,
+    "text_file": 856,
+    "model": 0,
+    "x": 8,
+    "y": 6
+   }
+  },
+  "HEAHEA_ROOM_131": {
+   "1": {
+    "name": "Worker",
+    "look": "kx_worker_2.png",
+    "lines": [
+     "Get it spotless and I win! Cleaning's a game, you know."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 131,
+    "text_file": 857,
+    "model": 0,
+    "x": 7,
+    "y": 7
+   }
+  },
+  "HEAHEA_ROOM_132": {
+   "2": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "The odds of meeting a Shiny Pokemon are about one in four thousand!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 132,
+    "text_file": 858,
+    "model": 0,
+    "x": 14,
+    "y": 10
+   }
+  },
+  "HEAHEA_ROOM_135": {
+   "2": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Maybe we should fight Team Skull ourselves..."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 135,
+    "text_file": 861,
+    "model": 0,
+    "x": 9,
+    "y": 10
+   },
+   "3": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Team Skull hurts Pokemon for fun. It's awful!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 135,
+    "text_file": 861,
+    "model": 0,
+    "x": 8,
+    "y": 11
+   },
+   "4": {
+    "name": "Teen",
+    "look": "kx_roller_m.png",
+    "lines": [
+     "What makes Pokemon happy? For me it's friends to eat and laugh with."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 135,
+    "text_file": 861,
+    "model": 0,
+    "x": 16,
+    "y": 7
+   },
+   "6": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Another Fresh Water? Your HP must be full by now!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 135,
+    "text_file": 861,
+    "model": 0,
+    "x": 16,
+    "y": 10
+   }
+  },
+  "HEAHEA_ROOM_152": {
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Huh, this shop doesn't dye clothes?"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 152,
+    "text_file": 879,
+    "model": 0,
+    "x": 8,
+    "y": 9
+   },
+   "3": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "To dye clothes, buy something white and take it to a dye shop."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 152,
+    "text_file": 879,
+    "model": 0,
+    "x": 8,
+    "y": 8
+   }
+  },
+  "HEAHEA_ROOM_158": {
+   "10": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Through all of Route 4's twists you'll reach Paniola Town - Captain Kiawe lives there."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 158,
+    "text_file": 885,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "11": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Traded Pokemon earn extra Exp. Points. They're a joy to train!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 158,
+    "text_file": 885,
+    "model": 0,
+    "x": 12,
+    "y": 14
+   },
+   "3": {
+    "name": "Teen",
+    "look": "kx_teenager.png",
+    "lines": [
+     "Should I get the Protect TM? Dodging an attack completely has so many uses."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 158,
+    "text_file": 885,
+    "model": 0,
+    "x": 19,
+    "y": 13
+   },
+   "9": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Picking Berries, a wild Pokemon sometimes jumps out. Nature's little surprise!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 158,
+    "text_file": 885,
+    "model": 0,
+    "x": 11,
+    "y": 19
+   }
+  },
+  "HOKULANI_ROOM_242": {
+   "1": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "We find stars and planets with infrared and radio waves, not just light."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 242,
+    "text_file": 982,
+    "model": 0,
+    "x": 7,
+    "y": 2
+   },
+   "11": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Big telescopes are really giant cameras. We study their pictures more than we peer through them."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 242,
+    "text_file": 982,
+    "model": 0,
+    "x": 14,
+    "y": 3
+   }
+  },
+  "HOKULANI_ROOM_243": {
+   "1": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Molayne and Sophocles play games day and night. Amazing they get any work done!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 243,
+    "text_file": 983,
+    "model": 0,
+    "x": 21,
+    "y": 2
+   }
+  },
+  "HOKULANI_ROOM_263": {
+   "7": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Bill from Kanto made the PC storage system. Alola's is kept running by our own people."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 263,
+    "text_file": 994,
+    "model": 0,
+    "x": 18,
+    "y": 18
+   },
+   "8": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "I relax at the cafe while my partner takes it easy. Ahh, what a life..."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 263,
+    "text_file": 994,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "9": {
+    "name": "Hiker",
+    "look": "kx_backpacker.png",
+    "lines": [
+     "A cafe in the Pokemon Center! Drinks cost a fortune up on the mountain otherwise."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 263,
+    "text_file": 994,
+    "model": 0,
+    "x": 13,
+    "y": 15
+   }
+  },
+  "IKI_TOWN": {
+   "13": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "Tall grass is a treasure chest - you never know which Pokemon will pop out!"
+    ],
+    "trainer": null,
+    "msgs": [
+     41,
+     49,
+     61
+    ],
+    "zone": 16,
+    "text_file": 749,
+    "model": 0,
+    "x": 36,
+    "y": 46
+   },
+   "3": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "The kahuna guides us all - how to live side by side with our Pokemon."
+    ],
+    "trainer": null,
+    "msgs": [
+     47,
+     55,
+     67
+    ],
+    "zone": 16,
+    "text_file": 749,
+    "model": 0,
+    "x": 26,
+    "y": 16
+   },
+   "4": {
+    "name": "Little kid",
+    "look": "kx_preschooler_m.png",
+    "lines": [
+     "My Rockruff rubs its neck stones on me when it's happy. Kind of ouchy, though!"
+    ],
+    "trainer": null,
+    "msgs": [
+     43,
+     51,
+     58,
+     63
+    ],
+    "zone": 16,
+    "text_file": 749,
+    "model": 0,
+    "x": 25,
+    "y": 47
+   },
+   "6": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "Pokemon at your side, sharing meals and play... That's real happiness, dear."
+    ],
+    "trainer": null,
+    "msgs": [
+     42,
+     50,
+     62
+    ],
+    "zone": 16,
+    "text_file": 749,
+    "model": 0,
+    "x": 35,
+    "y": 47
+   },
+   "7": {
+    "name": "Girl",
+    "look": "kx_schoolgirl.png",
+    "lines": [
+     "Iki Town is watched over by Pokemon! My brother comes home as muddy as his partner."
+    ],
+    "trainer": null,
+    "msgs": [
+     45,
+     53,
+     60,
+     65
+    ],
+    "zone": 16,
+    "text_file": 749,
+    "model": 0,
+    "x": 27,
+    "y": 46
+   }
+  },
+  "IKI_TOWN_ROOM_40": {
+   "2": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "Some festival years there's no new kid to battle. Then Hala does sumo for the guardian instead!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 40,
+    "text_file": 804,
+    "model": 0,
+    "x": 4,
+    "y": 13
+   },
+   "3": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Hala trains hard - sumo training, mind you, not just battling!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 40,
+    "text_file": 804,
+    "model": 0,
+    "x": 6,
+    "y": 6
+   },
+   "4": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "Hala's soft on Hau. One angry look once made the boy cry, and he's held back ever since."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 40,
+    "text_file": 804,
+    "model": 0,
+    "x": 8,
+    "y": 12
+   }
+  },
+  "IKI_TOWN_ROOM_41": {
+   "5": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Rest a while and let your Pokemon catch their breath!",
+     "My Slowpoke looks sleepy, but it's strong enough to wrestle Hala!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "zone": 41,
+    "text_file": 805,
+    "model": 0,
+    "x": 4,
+    "y": 6
+   }
+  },
+  "IKI_TOWN_ROOM_43": {
+   "1": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Long ago, people crossed the sea with their Pokemon to settle these islands."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 43,
+    "text_file": 807,
+    "model": 0,
+    "x": 10,
+    "y": 12
+   },
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Some battle beside their Pokemon, some simply live with them. Both are fine ways."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 43,
+    "text_file": 807,
+    "model": 0,
+    "x": 10,
+    "y": 10
+   }
+  },
+  "IKI_TOWN_ROOM_44": {
+   "1": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Our Rockruff was wild once. Now it's family - it plays with my daughter all day."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 44,
+    "text_file": 808,
+    "model": 0,
+    "x": 5,
+    "y": 4
+   },
+   "2": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "My Rockruff guards me everywhere - even sleeps outside my door!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 44,
+    "text_file": 808,
+    "model": 0,
+    "x": 6,
+    "y": 10
+   }
+  },
+  "IKI_TOWN_ROOM_45": {
+   "1": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "Leave the window open and the night creeps in. Makes you drowsy, it does."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 45,
+    "text_file": 809,
+    "model": 0,
+    "x": 9,
+    "y": 6
+   }
+  },
+  "KONIKONI_CITY": {
+   "1": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Olivia's shop is so chic! She's a kahuna, but she seems so normal."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 91,
+    "text_file": 820,
+    "model": 0,
+    "x": 26,
+    "y": 50
+   },
+   "10": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Trumbeak and I fought on our trip, but now we're closer than ever!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 91,
+    "text_file": 820,
+    "model": 0,
+    "x": 37,
+    "y": 64
+   },
+   "15": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Kahuna Olivia uses Rock types, with all their weaknesses. Impressive!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 91,
+    "text_file": 820,
+    "model": 0,
+    "x": 22,
+    "y": 32
+   },
+   "16": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "Past town are Memorial Hill and the Ruins of Life. The old kings of Alola feel close there."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 91,
+    "text_file": 820,
+    "model": 0,
+    "x": 21,
+    "y": 42
+   }
+  },
+  "KONIKONI_ROOM_114": {
+   "1": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "Cast your line where bubbles rise over rocks, dear - rare finds bite there!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 114,
+    "text_file": 895,
+    "model": 0,
+    "x": 3,
+    "y": 9
+   },
+   "2": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "My hubby fishes up Pearls and Heart Scales, but never any Pokemon!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 114,
+    "text_file": 895,
+    "model": 0,
+    "x": 5,
+    "y": 9
+   },
+   "3": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Help me out, Meowth! Dice this with Slash!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 114,
+    "text_file": 895,
+    "model": 0,
+    "x": 8,
+    "y": 6
+   }
+  },
+  "KONIKONI_ROOM_116": {
+   "2": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "I eat till I burst, then battle for exercise. Though my Pokemon do the work..."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 116,
+    "text_file": 897,
+    "model": 0,
+    "x": 8,
+    "y": 12
+   }
+  },
+  "KONIKONI_ROOM_117": {
+   "11": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Captain Kiawe gave me this Magmar. Its fire will make me a master chef!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 117,
+    "text_file": 898,
+    "model": 0,
+    "x": 6,
+    "y": 7
+   }
+  },
+  "KONIKONI_ROOM_144": {
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Would a bluish-purple outfit set off my Pikachu's colors?"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 144,
+    "text_file": 871,
+    "model": 0,
+    "x": 6,
+    "y": 4
+   },
+   "4": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "No old-style clothes to match my Oranguru... Maybe I'll just buy something useful."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 144,
+    "text_file": 871,
+    "model": 0,
+    "x": 13,
+    "y": 9
+   },
+   "6": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "See an outfit you love on someone? Ask where they got it!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 144,
+    "text_file": 871,
+    "model": 0,
+    "x": 11,
+    "y": 10
+   }
+  },
+  "KONIKONI_ROOM_145": {
+   "1": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "I want my Hypno's neck fluff trimmed, but she's so clumsy she keeps putting the stylist to sleep!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 145,
+    "text_file": 872,
+    "model": 0,
+    "x": 8,
+    "y": 7
+   }
+  },
+  "KONIKONI_ROOM_153": {
+   "3": {
+    "name": "Teen",
+    "look": "kx_teenager.png",
+    "lines": [
+     "I flew all the way to Alola for the cutest photo of my Bellossom!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 153,
+    "text_file": 880,
+    "model": 0,
+    "x": 3,
+    "y": 5
+   }
+  },
+  "KONIKONI_ROOM_161": {
+   "10": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "That cute Pokemon looks helpful, but it's really here for cafe leftovers!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 161,
+    "text_file": 888,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "11": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Everything in our lives ties back to our Pokemon. So Kahuna Hala teaches."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 161,
+    "text_file": 888,
+    "model": 0,
+    "x": 20,
+    "y": 19
+   },
+   "3": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Is a Pokemon in a PC Box awake? Aware? Quite a puzzle..."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 161,
+    "text_file": 888,
+    "model": 0,
+    "x": 19,
+    "y": 15
+   }
+  },
+  "LAKE_MOONE_1": {
+   "1": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Ah, the Trainer always at the Pokemon Center! These ruins are fallen, but still spectacular."
+    ],
+    "trainer": null,
+    "msgs": [
+     1,
+     0
+    ],
+    "zone": 196,
+    "text_file": 935,
+    "model": 0,
+    "x": 13,
+    "y": 46
+   }
+  },
+  "LAKE_SUNNE_1": {
+   "1": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Ah, the Trainer always at the Pokemon Center! These ruins are fallen, but still spectacular."
+    ],
+    "trainer": null,
+    "msgs": [
+     1,
+     0
+    ],
+    "zone": 192,
+    "text_file": 931,
+    "model": 0,
+    "x": 13,
+    "y": 46
+   }
+  },
+  "LANAKILA_BASE": {
+   "3": {
+    "name": "Worker",
+    "look": "kx_worker_2.png",
+    "lines": [
+     "Alola! Our Ride Pokemon haul the heavy building materials up here."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 200,
+    "text_file": 939,
+    "model": 1479,
+    "x": 17,
+    "y": 18
+   },
+   "4": {
+    "name": "Worker",
+    "look": "kx_worker_1.png",
+    "lines": [
+     "Alola! We're building an awesome League - so become an awesome Trainer!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 200,
+    "text_file": 939,
+    "model": 1479,
+    "x": 20,
+    "y": 18
+   }
+  },
+  "LANAKILA_CENTER": {
+   "1": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "The Pokemon League: the ultimate place for the ultimate battles!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 262,
+    "text_file": 993,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "The battles ahead are fierce beyond belief. Get as ready as you can here!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 262,
+    "text_file": 993,
+    "model": 0,
+    "x": 19,
+    "y": 16
+   },
+   "7": {
+    "name": "Ace Trainer",
+    "look": "kx_ace_f.png",
+    "lines": [
+     "My Starmie taught me battle basics - and the tactics of love!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 262,
+    "text_file": 993,
+    "model": 0,
+    "x": 10,
+    "y": 17
+   }
+  },
+  "LANAKILA_PEAK": {
+   "18": {
+    "name": "Ace Trainer",
+    "look": "kx_ace_m.png",
+    "lines": [
+     "Professor Kukui called every trial champion here to test themselves at the League."
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 203,
+    "text_file": 942,
+    "model": 0,
+    "x": 24,
+    "y": 99
+   }
+  },
+  "MAHALO_TRAIL": {
+   "3": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Off to honor the guardian? It's moody, but I hope you meet it."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 19,
+    "text_file": 751,
+    "model": 1721,
+    "x": 36,
+    "y": 66
+   }
+  },
+  "MALIE_CITY": {
+   "25": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Hey, whippersnapper! You never know who you'll meet when you link up with Trainers nearby."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 174,
+    "text_file": 904,
+    "model": 0,
+    "x": 49,
+    "y": 96
+   },
+   "3": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Everyone says you have to see the garden in Malie!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 174,
+    "text_file": 904,
+    "model": 0,
+    "x": 78,
+    "y": 92
+   },
+   "31": {
+    "name": "Swimmer",
+    "look": "kx_swimmer_f.png",
+    "lines": [
+     "The sea washes everything away - like Haze clearing stat changes in battle."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 175,
+    "text_file": 905,
+    "model": 0,
+    "x": 29,
+    "y": 1
+   },
+   "4": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Are Alola's bird Pokemon friendly with people... or just pushy?"
+    ],
+    "trainer": null,
+    "msgs": [
+     9
+    ],
+    "zone": 174,
+    "text_file": 904,
+    "model": 0,
+    "x": 21,
+    "y": 100
+   },
+   "5": {
+    "name": "Worker",
+    "look": "kx_worker_2.png",
+    "lines": [
+     "Out of garbage, Grimer start nibbling buildings! We janitors have our hands full."
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 174,
+    "text_file": 904,
+    "model": 0,
+    "x": 29,
+    "y": 58
+   }
+  },
+  "MALIE_GARDEN": {
+   "4": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Come on, Slowpoke, let's take it easy. Not that you ever don't!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 186,
+    "text_file": 925,
+    "model": 0,
+    "x": 65,
+    "y": 64
+   },
+   "9": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "The water's so clear here. Are the Pokemon hiding in the rocks' shadows?"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 186,
+    "text_file": 925,
+    "model": 1449,
+    "x": 22,
+    "y": 53
+   }
+  },
+  "MALIE_ROOM_223": {
+   "2": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "The islands are far apart - too far for your Pokemon. Take the ferry."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 223,
+    "text_file": 962,
+    "model": 0,
+    "x": 3,
+    "y": 9
+   },
+   "5": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "A tourist! Finally I can say it: welcome to Malie City!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 223,
+    "text_file": 962,
+    "model": 0,
+    "x": 16,
+    "y": 14
+   },
+   "6": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Mount Hokulani and Mount Lanakila tower over Ula'ula. Lanakila has snow even in summer!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 223,
+    "text_file": 962,
+    "model": 0,
+    "x": 16,
+    "y": 14
+   }
+  },
+  "MALIE_ROOM_224": {
+   "3": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "The Malie Library is open to all. Read as you like!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 224,
+    "text_file": 963,
+    "model": 0,
+    "x": 7,
+    "y": 20
+   },
+   "4": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "All these books, free! I'd live here if I could."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 224,
+    "text_file": 963,
+    "model": 0,
+    "x": 20,
+    "y": 17
+   },
+   "5": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Somewhere here is a book about the Legendary Pokemon called Alola's moon."
+    ],
+    "trainer": null,
+    "msgs": [
+     5,
+     6
+    ],
+    "zone": 224,
+    "text_file": 963,
+    "model": 0,
+    "x": 13,
+    "y": 9
+   }
+  },
+  "MALIE_ROOM_225": {
+   "3": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Read a few awful books and you learn to spot the good ones!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 225,
+    "text_file": 964,
+    "model": 0,
+    "x": 7,
+    "y": 5
+   },
+   "4": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "Starting a new book is like setting out on a new adventure."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 225,
+    "text_file": 964,
+    "model": 0,
+    "x": 7,
+    "y": 14
+   }
+  },
+  "MALIE_ROOM_226": {
+   "1": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Why do the clothes I want never suit me?"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 226,
+    "text_file": 965,
+    "model": 0,
+    "x": 8,
+    "y": 9
+   },
+   "4": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Jumpsuits are made to get dirty. That's why I love them!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 226,
+    "text_file": 965,
+    "model": 0,
+    "x": 13,
+    "y": 11
+   },
+   "5": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "Too plain! Wear as many colors as a Muk or you'll look old!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 226,
+    "text_file": 965,
+    "model": 0,
+    "x": 8,
+    "y": 4
+   },
+   "6": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Less arguing if my wife just picks my clothes for me..."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 226,
+    "text_file": 965,
+    "model": 0,
+    "x": 9,
+    "y": 4
+   }
+  },
+  "MALIE_ROOM_227": {
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "This place makes everyone feel like a big shot!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 227,
+    "text_file": 966,
+    "model": 0,
+    "x": 8,
+    "y": 4
+   },
+   "3": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "I'm starving... Which Z-Kaiseki set should I order?"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 227,
+    "text_file": 966,
+    "model": 0,
+    "x": 3,
+    "y": 8
+   }
+  },
+  "MALIE_ROOM_229": {
+   "1": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "There's a little flea market in here most days. Have a peek!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 229,
+    "text_file": 968,
+    "model": 0,
+    "x": 25,
+    "y": 10
+   },
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Sun or rain, I just keep swaying to the rhythm."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 229,
+    "text_file": 968,
+    "model": 0,
+    "x": 8,
+    "y": 8
+   },
+   "3": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "A candy I loved as a kid seemed so small today. That's when I knew I'd grown up."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 229,
+    "text_file": 968,
+    "model": 0,
+    "x": 28,
+    "y": 10
+   }
+  },
+  "MALIE_ROOM_230": {
+   "3": {
+    "name": "Hiker",
+    "look": "kx_backpacker.png",
+    "lines": [
+     "A Sand Stream teammate would let my Probopass fight its hardest!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 230,
+    "text_file": 969,
+    "model": 0,
+    "x": 5,
+    "y": 6
+   }
+  },
+  "MALIE_ROOM_231": {
+   "3": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "Lanakila means victory. A fitting name for that peak."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 231,
+    "text_file": 970,
+    "model": 0,
+    "x": 3,
+    "y": 8
+   },
+   "4": {
+    "name": "Fisherman",
+    "look": "kx_fisher.png",
+    "lines": [
+     "I fished a Bottle Cap out of the sea off Poni Island the other day!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 231,
+    "text_file": 970,
+    "model": 0,
+    "x": 4,
+    "y": 8
+   },
+   "5": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "An Amulet Coin would double my prize money... if only I had one."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 231,
+    "text_file": 970,
+    "model": 0,
+    "x": 8,
+    "y": 9
+   }
+  },
+  "MALIE_ROOM_232": {
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "A new hairstyle makes me feel brand new. Not that you can see it under my hat."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 232,
+    "text_file": 971,
+    "model": 0,
+    "x": 8,
+    "y": 11
+   }
+  },
+  "MALIE_ROOM_233": {
+   "1": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Full Pokemon won't touch a malasada. Me, I've always got room!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 233,
+    "text_file": 972,
+    "model": 0,
+    "x": 3,
+    "y": 6
+   },
+   "8": {
+    "name": "Worker",
+    "look": "kx_worker_1.png",
+    "lines": [
+     "Alola's firefighters handle sea rescues too, so we're all expert surfers!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 233,
+    "text_file": 972,
+    "model": 0,
+    "x": 3,
+    "y": 3
+   }
+  },
+  "MALIE_ROOM_258": {
+   "3": {
+    "name": "Teen",
+    "look": "kx_teenager.png",
+    "lines": [
+     "No way! I just got a Shiny Pokemon in a random trade!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 258,
+    "text_file": 989,
+    "model": 0,
+    "x": 12,
+    "y": 13
+   },
+   "7": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Lazing about doing nothing at all... it can be a beautiful thing."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 258,
+    "text_file": 989,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "8": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "When Pokemon evolve, do you think they go 'Yes! Finally!'?"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 258,
+    "text_file": 989,
+    "model": 0,
+    "x": 19,
+    "y": 16
+   },
+   "9": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Ula'ula's so big, riding Pokemon isn't enough for everyone. Lots of us take the bus."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 258,
+    "text_file": 989,
+    "model": 0,
+    "x": 20,
+    "y": 19
+   }
+  },
+  "MOOMOO_PADDOCK": {
+   "13": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "The Rockruff I got in a trade won't listen to me. I need more kahuna stamps!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 151,
+    "text_file": 878,
+    "model": 0,
+    "x": 24,
+    "y": 4
+   },
+   "5": {
+    "name": "Girl",
+    "look": "kx_schoolgirl.png",
+    "lines": [
+     "My Miltank's named Whitney - after a Gym Leader with a super-tough Miltank!"
+    ],
+    "trainer": null,
+    "msgs": [
+     10,
+     9
+    ],
+    "zone": 151,
+    "text_file": 878,
+    "model": 0,
+    "x": 10,
+    "y": 12
+   }
+  },
+  "MOUNT_HOKULANI": {
+   "19": {
+    "name": "Teen",
+    "look": "kx_roller_m.png",
+    "lines": [
+     "Mountain peaks get cold, even in Alola. Good thing I brought my Magmar!"
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 187,
+    "text_file": 926,
+    "model": 0,
+    "x": 65,
+    "y": 112
+   },
+   "20": {
+    "name": "Worker",
+    "look": "kx_worker_1.png",
+    "lines": [
+     "With my Pokemon's help, I can patrol all the way up the mountain!"
+    ],
+    "trainer": null,
+    "msgs": [
+     7
+    ],
+    "zone": 187,
+    "text_file": 926,
+    "model": 0,
+    "x": 50,
+    "y": 61
+   },
+   "21": {
+    "name": "Little kid",
+    "look": "kx_preschooler_f.png",
+    "lines": [
+     "Pokemon live up in space? So cool!"
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 187,
+    "text_file": 926,
+    "model": 0,
+    "x": 44,
+    "y": 23
+   },
+   "22": {
+    "name": "Hiker",
+    "look": "kx_hiker.png",
+    "lines": [
+     "Walking down? The next bus stop is a long way!"
+    ],
+    "trainer": null,
+    "msgs": [
+     9
+    ],
+    "zone": 187,
+    "text_file": 926,
+    "model": 0,
+    "x": 41,
+    "y": 37
+   },
+   "3": {
+    "name": "Scientist",
+    "look": "kx_scientist_f.png",
+    "lines": [
+     "Mount Hokulani's peak is the second-closest spot in Alola to space!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 187,
+    "text_file": 926,
+    "model": 0,
+    "x": 43,
+    "y": 23
+   }
+  },
+  "PANIOLA_RANCH": {
+   "13": {
+    "name": "Worker",
+    "look": "kx_worker_2.png",
+    "lines": [
+     "Ranch hands like us never say no to a battle!"
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 150,
+    "text_file": 877,
+    "model": 0,
+    "x": 5,
+    "y": 41
+   },
+   "14": {
+    "name": "Worker",
+    "look": "kx_worker_1.png",
+    "lines": [
+     "These Sudowoodo have been down since Lana beat them - now they block the path, too scared to move!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 150,
+    "text_file": 877,
+    "model": 0,
+    "x": 45,
+    "y": 45
+   },
+   "2": {
+    "name": "Worker",
+    "look": "kx_worker_1.png",
+    "lines": [
+     "Brooklet Hill is at the end of Route 5 - Captain Lana's trial is there."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 150,
+    "text_file": 877,
+    "model": 0,
+    "x": 46,
+    "y": 10
+   }
+  },
+  "PANIOLA_ROOM_110": {
+   "4": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "My Magmar picks Ember, Flamethrower or Fire Blast for just the right heat. So handy for cooking!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 110,
+    "text_file": 891,
+    "model": 0,
+    "x": 7,
+    "y": 7
+   }
+  },
+  "PANIOLA_ROOM_162": {
+   "4": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Ever feel watched when you're alone? Maybe it's the guardian."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 162,
+    "text_file": 889,
+    "model": 0,
+    "x": 20,
+    "y": 18
+   },
+   "8": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "Paniola's a small town. We get by sharing the work with our Pokemon."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 162,
+    "text_file": 889,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "9": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "The ranch built big ramps in the fields so Pokemon grow strong legs."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 162,
+    "text_file": 889,
+    "model": 0,
+    "x": 20,
+    "y": 16
+   }
+  },
+  "PANIOLA_TOWN": {
+   "10": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "Before this town existed, herds of people and Tauros roamed the plains together."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 89,
+    "text_file": 831,
+    "model": 0,
+    "x": 19,
+    "y": 29
+   },
+   "12": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Grass Knot hits heavy Pokemon harder. Know how much yours weighs!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0,
+     2,
+     1
+    ],
+    "zone": 89,
+    "text_file": 831,
+    "model": 0,
+    "x": 4,
+    "y": 15
+   },
+   "17": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Folks here have ridden Tauros forever. No wonder Ride Pokemon are part of daily life."
+    ],
+    "trainer": null,
+    "msgs": [
+     7
+    ],
+    "zone": 89,
+    "text_file": 831,
+    "model": 0,
+    "x": 24,
+    "y": 9
+   },
+   "18": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Paniola Ranch is up this way. Brooklet Hill is a long way past it."
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 89,
+    "text_file": 831,
+    "model": 0,
+    "x": 24,
+    "y": 10
+   },
+   "2": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "Clear Kiawe's trial and you can fly on a real Charizard!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 89,
+    "text_file": 831,
+    "model": 0,
+    "x": 16,
+    "y": 13
+   }
+  },
+  "PONI_MEADOW": {
+   "1": {
+    "name": "Hiker",
+    "look": "kx_backpacker.png",
+    "lines": [
+     "When I got hurt out here, this Probopass carried me all the way to town!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 273,
+    "text_file": 1018,
+    "model": 0,
+    "x": 32,
+    "y": 70
+   }
+  },
+  "PONI_WILDS": {
+   "2": {
+    "name": "Little kid",
+    "look": "kx_preschooler_m.png",
+    "lines": [
+     "Berry hunting! We'll find the biggest one!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 264,
+    "text_file": 1005,
+    "model": 0,
+    "x": 33,
+    "y": 48
+   }
+  },
+  "PO_ROOM_260": {
+   "1": {
+    "name": "Punk",
+    "look": "kx_punk_f.png",
+    "lines": [
+     "Zzz... That's enough, Grunt... Back in your Ball... Zzz..."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 260,
+    "text_file": 991,
+    "model": 0,
+    "x": 12,
+    "y": 15
+   }
+  },
+  "ROUTE8_CENTER": {
+   "10": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "Masked Royal versus Crasher Wake... who'd win?"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 160,
+    "text_file": 887,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "12": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "Lush Jungle is full of Grass types. Fire, Flying and Bug moves do well there."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 160,
+    "text_file": 887,
+    "model": 0,
+    "x": 12,
+    "y": 13
+   },
+   "9": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Lush Jungle has a Pokemon called Comfey. Clear Mallow's trial and look for it!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 160,
+    "text_file": 887,
+    "model": 0,
+    "x": 19,
+    "y": 19
+   }
+  },
+  "ROUTE8_ROOM_141": {
+   "2": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "My Snubbull's a terrible guard dog - but so cute!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 141,
+    "text_file": 868,
+    "model": 0,
+    "x": 8,
+    "y": 6
+   }
+  },
+  "ROYAL_AVENUE": {
+   "1": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Win at the Battle Royal Dome and feel like royalty!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 31,
+    "y": 21
+   },
+   "11": {
+    "name": "Gentleman",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "That Z-Ring on your wrist! I can't help but admire it."
+    ],
+    "trainer": null,
+    "msgs": [
+     19
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 65,
+    "y": 4
+   },
+   "12": {
+    "name": "Worker",
+    "look": "kx_worker_1.png",
+    "lines": [
+     "Drive safe - Pokemon can leap out in front of you."
+    ],
+    "trainer": null,
+    "msgs": [
+     13
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 52,
+    "y": 22
+   },
+   "13": {
+    "name": "Little kid",
+    "look": "kx_preschooler_f.png",
+    "lines": [
+     "A real Trainer! Here for a Battle Royal?!"
+    ],
+    "trainer": null,
+    "msgs": [
+     14
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 53,
+    "y": 24
+   },
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "You can tell a lot about someone from how they throw a Poke Ball."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 53,
+    "y": 13
+   },
+   "21": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "Some Pokemon love eating what people throw away. Value depends on who's looking!"
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 11,
+    "y": 30
+   },
+   "22": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "The Pokemon Fan Club? More like the Pokemon Fanatic Club!"
+    ],
+    "trainer": null,
+    "msgs": [
+     8
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 26,
+    "y": 50
+   },
+   "23": {
+    "name": "Old man",
+    "look": "kx_gentleman.png",
+    "lines": [
+     "The Battle Royal copies how the four island guardians battle to settle who's strongest."
+    ],
+    "trainer": null,
+    "msgs": [
+     7,
+     6
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 7,
+    "y": 39
+   },
+   "24": {
+    "name": "Fisherman",
+    "look": "kx_fisher.png",
+    "lines": [
+     "Got your first fishing rod? Can't wait to hit the shore, can you!"
+    ],
+    "trainer": null,
+    "msgs": [
+     9
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 37,
+    "y": 39
+   },
+   "6": {
+    "name": "Girl",
+    "look": "kx_lass.png",
+    "lines": [
+     "With Guts, a Pokemon's Attack jumps when it has a bad status. Something bad can turn good!"
+    ],
+    "trainer": null,
+    "msgs": [
+     23,
+     22
+    ],
+    "zone": 92,
+    "text_file": 821,
+    "model": 0,
+    "x": 69,
+    "y": 30
+   }
+  },
+  "ROYAL_CENTER": {
+   "10": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "Hit hard with a strong attacker - but have a plan for when they use Protect."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 159,
+    "text_file": 886,
+    "model": 0,
+    "x": 11,
+    "y": 17
+   },
+   "3": {
+    "name": "Teen",
+    "look": "kx_teenager.png",
+    "lines": [
+     "Take good care of it! Traded Pokemon grow extra fast."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 159,
+    "text_file": 886,
+    "model": 0,
+    "x": 20,
+    "y": 19
+   },
+   "9": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Love Pokemon too much to hold it in? Try the Pokemon Fan Club on Royal Avenue!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 159,
+    "text_file": 886,
+    "model": 0,
+    "x": 19,
+    "y": 15
+   }
+  },
+  "ROYAL_MEGAMART": {
+   "13": {
+    "name": "Hiker",
+    "look": "kx_backpacker.png",
+    "lines": [
+     "I travel cheap. A supermarket like this is a jackpot!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 140,
+    "text_file": 867,
+    "model": 0,
+    "x": 12,
+    "y": 8
+   },
+   "14": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "My Drifloon is so strong I can just drift along without a care!"
+    ],
+    "trainer": null,
+    "msgs": [
+     3,
+     6
+    ],
+    "zone": 140,
+    "text_file": 867,
+    "model": 0,
+    "x": 24,
+    "y": 11
+   },
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "When there's a sale I always buy too much!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 140,
+    "text_file": 867,
+    "model": 0,
+    "x": 11,
+    "y": 15
+   },
+   "3": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "Did I add it up wrong? I can't pay for all this. Not even close!"
+    ],
+    "trainer": null,
+    "msgs": [
+     18
+    ],
+    "zone": 140,
+    "text_file": 867,
+    "model": 0,
+    "x": 16,
+    "y": 18
+   },
+   "6": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "Folks buy snacks here for watching matches at the Battle Royal Dome."
+    ],
+    "trainer": null,
+    "msgs": [
+     21
+    ],
+    "zone": 140,
+    "text_file": 867,
+    "model": 0,
+    "x": 24,
+    "y": 15
+   },
+   "7": {
+    "name": "Clerk",
+    "look": "kx_clerk.png",
+    "lines": [
+     "The first Thrifty Megamart was on another island, but it moved here."
+    ],
+    "trainer": null,
+    "msgs": [
+     22
+    ],
+    "zone": 140,
+    "text_file": 867,
+    "model": 0,
+    "x": 19,
+    "y": 5
+   },
+   "8": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "My house is full of kids and Pokemon. This place saves my wallet!"
+    ],
+    "trainer": null,
+    "msgs": [
+     23
+    ],
+    "zone": 140,
+    "text_file": 867,
+    "model": 0,
+    "x": 17,
+    "y": 9
+   }
+  },
+  "ROYAL_ROOM_143": {
+   "1": {
+    "name": "Woman",
+    "look": "kx_woman_1.png",
+    "lines": [
+     "Sour and Dry Malasadas... an acquired taste, I think."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 143,
+    "text_file": 870,
+    "model": 0,
+    "x": 4,
+    "y": 8
+   },
+   "6": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "That Black Belt's focus is amazing. It's like the world doesn't exist for him."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 143,
+    "text_file": 870,
+    "model": 0,
+    "x": 3,
+    "y": 3
+   }
+  },
+  "SEAFOLK_ROOM_295": {
+   "1": {
+    "name": "Man",
+    "look": "kx_man_1.png",
+    "lines": [
+     "When our daughter starts painting, she eats like a bottomless pit!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 295,
+    "text_file": 1041,
+    "model": 0,
+    "x": 5,
+    "y": 6
+   },
+   "2": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "This Snubbull got our girl into art. It loved the picture she drew of it."
+    ],
+    "trainer": null,
+    "msgs": [
+     4
+    ],
+    "zone": 295,
+    "text_file": 1041,
+    "model": 0,
+    "x": 10,
+    "y": 9
+   }
+  },
+  "SEAFOLK_ROOM_299": {
+   "7": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "I came here to raise my Magikarp - and to stand on my own!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 299,
+    "text_file": 1040,
+    "model": 0,
+    "x": 26,
+    "y": 20
+   },
+   "8": {
+    "name": "Man",
+    "look": "kx_man.png",
+    "lines": [
+     "I got posted here, but there's no police station... Maybe I'll set one up on my Wailord's back."
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 299,
+    "text_file": 1040,
+    "model": 0,
+    "x": 13,
+    "y": 22
+   },
+   "9": {
+    "name": "Woman",
+    "look": "kx_woman.png",
+    "lines": [
+     "Two of the eight trials are on Poni - the very first and the very last!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 299,
+    "text_file": 1040,
+    "model": 0,
+    "x": 16,
+    "y": 21
+   }
+  },
+  "SEAFOLK_VILLAGE": {
+   "12": {
+    "name": "Fisherman",
+    "look": "kx_fisher.png",
+    "lines": [
+     "The Poke Ball I threw is now being thrown about by the waves."
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 272,
+    "text_file": 1013,
+    "model": 0,
+    "x": 37,
+    "y": 34
+   },
+   "14": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "I share my noodles with my sweet Steenee. So happy."
+    ],
+    "trainer": null,
+    "msgs": [
+     5
+    ],
+    "zone": 272,
+    "text_file": 1013,
+    "model": 0,
+    "x": 26,
+    "y": 29
+   },
+   "16": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "I want to catch one, they don't want to be caught. It's a serious contest!"
+    ],
+    "trainer": null,
+    "msgs": [
+     6
+    ],
+    "zone": 272,
+    "text_file": 1013,
+    "model": 0,
+    "x": 64,
+    "y": 33
+   },
+   "23": {
+    "name": "Little kid",
+    "look": "kx_preschooler_f.png",
+    "lines": [
+     "The sea never ends! I want to swim and never stop!"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 272,
+    "text_file": 1013,
+    "model": 0,
+    "x": 19,
+    "y": 11
+   },
+   "6": {
+    "name": "Teen",
+    "look": "kx_teenager.png",
+    "lines": [
+     "A village built of boats! The whole sea is their home!"
+    ],
+    "trainer": null,
+    "msgs": [
+     7
+    ],
+    "zone": 272,
+    "text_file": 1013,
+    "model": 0,
+    "x": 41,
+    "y": 13
+   },
+   "7": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "Poni's nature is harsh, but I have the best partner! Let's go, Slowpoke!"
+    ],
+    "trainer": null,
+    "msgs": [
+     9
+    ],
+    "zone": 272,
+    "text_file": 1013,
+    "model": 0,
+    "x": 50,
+    "y": 29
+   }
+  },
+  "TAPU_ROOM_259": {
+   "11": {
+    "name": "Boy",
+    "look": "kx_schoolboy.png",
+    "lines": [
+     "When a move like Absorb steals HP, does it taste different from each Pokemon?"
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 259,
+    "text_file": 990,
+    "model": 0,
+    "x": 9,
+    "y": 18
+   },
+   "7": {
+    "name": "Man",
+    "look": "kx_tourist_m.png",
+    "lines": [
+     "A scientist named Colress bragged his gadgets are water-cooled to stay comfy."
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 259,
+    "text_file": 990,
+    "model": 0,
+    "x": 20,
+    "y": 19
+   },
+   "8": {
+    "name": "Woman",
+    "look": "kx_pokefan_f.png",
+    "lines": [
+     "Alola has so many professors. Must be the calm weather!"
+    ],
+    "trainer": null,
+    "msgs": [
+     1
+    ],
+    "zone": 259,
+    "text_file": 990,
+    "model": 0,
+    "x": 21,
+    "y": 18
+   }
+  },
+  "TAPU_VILLAGE": {
+   "14": {
+    "name": "Old woman",
+    "look": "kx_veteran_f.png",
+    "lines": [
+     "Folks blame Tapu Bulu for wrecking the old market. I say people brought it on themselves."
+    ],
+    "trainer": null,
+    "msgs": [
+     7,
+     6
+    ],
+    "zone": 168,
+    "text_file": 910,
+    "model": 0,
+    "x": 64,
+    "y": 43
+   },
+   "2": {
+    "name": "Old man",
+    "look": "kx_veteran_m.png",
+    "lines": [
+     "The tapu came here to guard Mount Lanakila, so close to sun and moon. That's how the village got its name."
+    ],
+    "trainer": null,
+    "msgs": [
+     3
+    ],
+    "zone": 168,
+    "text_file": 910,
+    "model": 0,
+    "x": 82,
+    "y": 35
+   }
+  },
+  "ULAULA_BEACH": {
+   "13": {
+    "name": "Worker",
+    "look": "kx_worker_2.png",
+    "lines": [
+     "Look, touch - but no catching! The Slowpoke on this beach are protected."
+    ],
+    "trainer": null,
+    "msgs": [
+     7
+    ],
+    "zone": 166,
+    "text_file": 908,
+    "model": 0,
+    "x": 39,
+    "y": 8
+   },
+   "6": {
+    "name": "Man",
+    "look": "kx_man_2.png",
+    "lines": [
+     "People drop things all along Ula'ula Beach. Search well and you'll find treasures."
+    ],
+    "trainer": null,
+    "msgs": [
+     10
+    ],
+    "zone": 166,
+    "text_file": 908,
+    "model": 0,
+    "x": 27,
+    "y": 13
+   }
+  },
+  "ULAULA_MEADOW": {
+   "2": {
+    "name": "Hiker",
+    "look": "kx_hiker.png",
+    "lines": [
+     "That crumbling old shrine... what happened to it, I wonder?"
+    ],
+    "trainer": null,
+    "msgs": [
+     0
+    ],
+    "zone": 185,
+    "text_file": 924,
+    "model": 0,
+    "x": 67,
+    "y": 11
+   }
+  },
+  "VERDANT_CAVERN": {
+   "4": {
+    "name": "Boy",
+    "look": "kx_youngster.png",
+    "lines": [
+     "I think the totem's proud that you became Alola's Champion!"
+    ],
+    "trainer": null,
+    "msgs": [
+     2
+    ],
+    "zone": 33,
+    "text_file": 772,
+    "model": 0,
+    "x": 10,
+    "y": 4
+   }
+  }
+ },
+ "trainers": {}
+}

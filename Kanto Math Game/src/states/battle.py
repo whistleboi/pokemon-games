@@ -1792,9 +1792,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if blocked:
             return 0, [blocked], False
         self.vol(attacker)["last_move"] = name
-        d, z_lines = self.z_convert(attacker, name, d)  # the Z-MOVE button: this move's Z-Move
+        d, z_lines = self.z_convert(attacker, name, d, defender)  # the Z-MOVE button: this move's Z-Move
         shown = d.get("_z_name") or name.replace("-", " ")
         lines = z_lines + self.ability_protean(attacker, d, name) + [self.game.assets.get_text("used_move", name=att_label, move=shown)]
+        if d.get("_z_done") is not None:   # (a status Z-Move, Extreme Evoboost: done - no hit)
+            return 0, lines + list(d["_z_done"]), False
         if name in movelib.EXPLODE:
             self._exploding = id(attacker)
         self._last_was_crit = False  # fixed-damage/charge/status turns never crit
@@ -2032,7 +2034,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 lines.append("It's not very effective...")
             if self.battle_options.get("inverse") and eff != 1.0 and attacker is getattr(self, "player_pokemon", None):
                 self.inverse_score = getattr(self, "inverse_score", 0) + (1 if eff > 1.0 else -1)   # (Inver's reckoning, X)
-        if damage and name in movelib.RECHARGE:
+        if damage and name in movelib.RECHARGE and not d.get("_z_name"):   # (a Z-Move never needs to recharge)
             self.__dict__.setdefault("_recharging", set()).add(id(attacker))
         flinch = self.ability_flinch(attacker, defender, self.held_flinch(attacker, d.get("flinch") or 0))  # King's Rock; Stench, Inner Focus...
         if damage and damage < defender_hp and flinch \
@@ -2052,6 +2054,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             defender.status = None
             lines.append(f"{def_label} thawed out!")
         lines += self.after_hit(name, d, attacker, defender, att_label, def_label, damage, damage < defender_hp)
+        if damage and d.get("_z_fx"):   # (a species' Z-Move on the field: battle_gimmicks.z_after_hit)
+            lines += self.z_after_hit(attacker, d)
         lines += self.mv_after_damage(name, d, attacker, defender, att_label, def_label, damage, defender_hp)
         lines += self.ability_after_hit(attacker, defender, name, d, damage, damage >= defender_hp, defender_hp)
         if name in movelib.SELF_KO and name not in movelib.EXPLODE and self._hp(attacker) > 0:  # (Explosion's kin: _use_move)

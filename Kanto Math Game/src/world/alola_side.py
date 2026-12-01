@@ -19,7 +19,7 @@ def condition(story, arg):
         return _count(story, "TOTEM_STICKER") >= int(arg[9:])
     if arg.startswith("cells_"):
         return _count(story, "ZYGARDE_CELL", "ZYGARDE_CORE") >= int(arg[6:])
-    return False
+    return bool(condition_b19(story, arg))   # (batch 19: the buyer, a cleared area)
 
 
 # Route 3's pile of Berries by the Berry tree (12-01, ROADMAP_ALOLA 18b; USUM part 4, in our words): once a day you pick
@@ -33,6 +33,9 @@ def event(state, ev, lines, show):
     import random
     game = state.game
     story = game.story_manager
+    for _k, _fn in B19.items():   # (batch 19's keys, below)
+        if ev.get(_k):
+            return _fn(state, ev, lines, show)
     pile = ev.get("berry_pile")
     if not pile:
         return show(list(lines or ["..."]))
@@ -51,3 +54,153 @@ def event(state, ev, lines, show):
     from src.world import kalos_story
     sid, lo, hi = pile.get("crab", [739, 10, 13])
     return kalos_story._wild(state, {"wild": [[sid, 100, lo, hi]]}, _resolve_lines(game, said), show)
+
+
+# ---------------------------------------------------------------------------------------- batch 19 (12-01, the world side)
+# USUM's map-side extras (ROADMAP_ALOLA 19; Bulbapedia's USUM walkthrough, in our words). Each an "alola_side" event key:
+#   wild_flag      {"id", "level", "flag", "nature"?}: a wild Pokemon met on the map, its flag set once it's beaten or
+#                  caught (the Ditto Five: each one a Ditto in disguise, Lv. 29).
+#   buyer          {"key", "items", "price"}: Paniola's old man by the Center - one item he wants today, bought once for the
+#                  price; then he's gone till tomorrow (condition "buyer_here").
+#   daily_berry    {"key", "berries"}: the Thrifty Megamart's free sample, a random Berry once a day.
+#   fossil_shop    {"key", "sun", "moon", "price"}: Olivia's shop's Fossil seller - one of each, by the side you picked.
+#   fossil_restore {"level"}: Route 8's Fossil Restoration Center - a Fossil from the Bag brought back to life.
+# Conditions: "buyer_here"; "cleared:<AREA>" every trainer in the area's pool beaten (Black Belt Greg's battle).
+FOSSIL_MONS = {"HELIX_FOSSIL": 138, "DOME_FOSSIL": 140, "ROOT_FOSSIL": 345, "CLAW_FOSSIL": 347, "SKULL_FOSSIL": 408,
+               "ARMOR_FOSSIL": 410, "COVER_FOSSIL": 564, "PLUME_FOSSIL": 566, "JAW_FOSSIL": 696, "SAIL_FOSSIL": 698}
+
+
+def _today():
+    import datetime
+    return datetime.date.today().isoformat()
+
+
+def _label(item):
+    from src.pokemon import forms
+    return forms.item_label(item)
+
+
+def buyer_wants(key, items):
+    """Today's item the buyer asks for (the same all day)."""
+    import random
+    return random.Random("%s@%s" % (key, _today())).choice(list(items))
+
+
+def condition_b19(story, arg):
+    if arg == "buyer_here":
+        return story.story_flags.get("al_paniola_buyer") != _today()
+    if arg.startswith("cleared:"):
+        area = arg[8:]
+        pool = (story.game.loader.area_data.get("STORY_PROGRESSION", {}).get(area) or {}).get("trainer_pool") or []
+        return bool(pool) and len(story.defeated_trainers.get(area, set())) >= len(pool)
+    return None
+
+
+def _wild_flag(state, ev, lines, show):
+    from src.pokemon.data import Pokemon
+    from src.states.battle import WildBattleState
+    from src.states.overworld.common import _say_then
+    game = state.game
+    w = ev["wild_flag"]
+    mon = Pokemon(game.loader.fetch_specific(int(w["id"])), game.assets, size_mult=3.125)
+    mon.level = int(w.get("level", 29))
+    if w.get("nature") and hasattr(mon, "nature"):
+        mon.nature = w["nature"]
+    mon.current_hp = mon.get_max_hp()
+
+    def go():
+        battle = WildBattleState(game, mon, game.story_manager.current_area_key)
+        battle.victory_flag = w["flag"]   # (set once it's beaten or caught: battle.py's boss win / catch)
+        if hasattr(state, "_play_data"):
+            battle.play_state_data = state._play_data()
+        else:
+            battle.back_to_town = True
+        game.change_state(battle)
+    _say_then(state, list(lines or []), go)
+
+
+def _buyer(state, ev, lines, show):
+    from src.states.systems.pick_list import PickListState
+    from src.states.overworld.common import _say_then
+    game = state.game
+    story = game.story_manager
+    b = ev["buyer"]
+    want, price = buyer_wants(b.get("key", "al_paniola_buyer"), b["items"]), int(b.get("price", 5000))
+    ask = list(lines or []) + ["Old man: Today I'm after a %s. I'll pay $%s for one. Will you sell?" % (_label(want), format(price, ","))]
+
+    def picked(k):
+        if k != "yes":
+            story.story_flags["al_paniola_buyer"] = _today()
+            return show(["Old man: Ah, well. Maybe another day, then."])
+        if story.inventory.get(want, 0) <= 0:
+            return show(["Old man: You don't have one? Never mind - I'll ask again later."])
+        story.inventory[want] -= 1
+        story.money = getattr(story, "money", 0) + price
+        story.story_flags["al_paniola_buyer"] = _today()
+        show(["You handed over the %s and received $%s!" % (_label(want).upper(), format(price, ",")),
+              "Old man: Splendid! That's my shopping done for today."])
+    _say_then(state, ask, lambda: game.change_state(PickListState(game, state, "SELL?", [("YES", "yes"), ("NO", "no")], picked)))
+
+
+def _daily_berry(state, ev, lines, show):
+    import random
+    story = state.game.story_manager
+    d = ev["daily_berry"]
+    key = d.get("key", "al_megamart_berry")
+    if story.story_flags.get(key) == _today():
+        return show(["Shopkeeper: One free sample a day! Come back tomorrow."])
+    story.story_flags[key] = _today()
+    berry = random.choice(list(d["berries"]))
+    story.inventory[berry] = story.inventory.get(berry, 0) + 1
+    show(list(lines or []) + ["%s received a %s!" % (getattr(state.game, "player_name", "You"), _label(berry))])
+
+
+def _fossil_shop(state, ev, lines, show):
+    from src.states.systems.pick_list import PickListState
+    from src.states.overworld.common import _say_then
+    game = state.game
+    story = game.story_manager
+    f = ev["fossil_shop"]
+    side = "sun" if story.special_condition("world:alola_story:version_sun") else "moon"
+    key, price = f.get("key", "al_konikoni_fossil"), int(f.get("price", 7000))
+    left = [x for x in f[side] if not story.story_flags.get("%s_%s" % (key, x))]
+    if not left:
+        return show(["Clerk: You've one of every Fossil we stock. Take good care of them!"])
+
+    def picked(item):
+        if not item:
+            return show(["Clerk: Come back any time."])
+        if getattr(story, "money", 0) < price:
+            return show(["Clerk: That's $%s, I'm afraid - you're a little short." % format(price, ",")])
+        story.money -= price
+        story.story_flags["%s_%s" % (key, item)] = True
+        story.inventory[item] = story.inventory.get(item, 0) + 1
+        show(["%s bought the %s for $%s!" % (getattr(game, "player_name", "You"), _label(item), format(price, ",")),
+              "Clerk: The Fossil Restoration Center on Route 8 can bring it back to life."])
+    rows = [(_label(x).upper(), x) for x in left]
+    _say_then(state, list(lines or []), lambda: game.change_state(PickListState(game, state, "$%s EACH" % format(price, ","), rows, picked)))
+
+
+def _fossil_restore(state, ev, lines, show):
+    from src.states.systems.pick_list import PickListState
+    from src.states.overworld.common import _say_then
+    from src.world import story_events
+    game = state.game
+    story = game.story_manager
+    have = [x for x in FOSSIL_MONS if story.inventory.get(x, 0) > 0]
+    if not have:
+        return show(list(lines or []) + ["Breeder: Bring me a Fossil and I'll bring the Pokemon inside it back to life!"])
+
+    def picked(item):
+        if not item:
+            return show(["Breeder: Whenever you're ready!"])
+        story.inventory[item] -= 1
+        said = story_events.gift_pokemon(game, FOSSIL_MONS[item], int(ev["fossil_restore"].get("level", 15)))
+        show(["Breeder: The %s... Here goes! Whirr, whirr..." % _label(item), "It came back to life!", said])
+    rows = [(_label(x).upper(), x) for x in have]
+    _say_then(state, list(lines or []) + ["Breeder: Which Fossil shall I restore?"],
+              lambda: game.change_state(PickListState(game, state, "RESTORE", rows, picked)))
+
+
+B19 = {"wild_flag": _wild_flag, "buyer": _buyer, "daily_berry": _daily_berry, "fossil_shop": _fossil_shop,
+       "fossil_restore": _fossil_restore}

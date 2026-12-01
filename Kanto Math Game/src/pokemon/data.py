@@ -85,6 +85,9 @@ class Pokemon:
         # The level it was caught at: a level evolution waits until it has levelled up once
         # (Jordan), so a Charmander caught at Lv 20 doesn't turn into Charmeleon on the spot.
         self.caught_level = None
+        # The level it was met at (Alola batch 19: the Footprint Ribbon's thirty levels): set when it's first saved -
+        # the level it was caught at, else the level it is then (src/world/alola_ribbons.py met_level).
+        self.met_level = None
         # Levelled up since its evolution was last checked: evolutions happen at a level-up, as in
         # the games (Jordan, 11-02: a Lickitung that knew Rollout evolved when a Machoke did).
         self.evo_due = False
