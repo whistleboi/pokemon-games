@@ -109,7 +109,12 @@
   "THRIFTY_MEGAMART:back_room": "xy_silence",
   "ALOLA_ROUTE_15:aether_house": "nj_base",
   "ALOLA_ROUTE_15:aether_house_236": "nj_base",
-  "TAPU_VILLAGE:center": "nj_pokecen"
+  "TAPU_VILLAGE:center": "nj_pokecen",
+  "AETHER_PARADISE:b2_lift": "nj_megafloat03",
+  "AETHER_PARADISE:b2_hall": "nj_megafloat03",
+  "AETHER_PARADISE:lab_a": "nj_megafloat03",
+  "AETHER_PARADISE:lab_b": "nj_megafloat03",
+  "AETHER_PARADISE:mansion_room": "nj_megafloat03"
  },
  "kinds": {
   "center": "nj_pokecen",

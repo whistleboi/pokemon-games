@@ -38478,5 +38478,819 @@
 "triggers": [],
 "edges": {},
 "patches": {}
+},
+"AETHER_B2F_LIFT": {
+"name": "AETHER_B2F_LIFT",
+"world": 267,
+"origin": [
+6,
+6
+],
+"w": 28,
+"h": 28,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccc",
+"cccccccccccc.cc.cccccccccccc",
+"cccccccccccc....cccccccccccc",
+"cccccccccccc....cccccccccccc",
+"ccccccccccc......ccccccccccc",
+"ccccccccc.........cccccccccc",
+"cccccccc............cccccccc",
+"ccccccc..............ccccccc",
+"cccccc................cccccc",
+"cccccc................cccccc",
+"cccccc.......cc.......cccccc",
+"cccccc.......ccc.......ccccc",
+"ccccc.......cccc.......ccccc",
+"cc..........ccccc.........cc",
+"cc........................cc",
+"cc........................cc",
+"cc........................cc",
+"cc........................cc",
+"cc........................cc",
+"cc........................cc",
+"cc........................cc",
+"cc........................cc",
+"cc........................cc",
+"cc........................cc",
+"cccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccc"
+],
+"scene": "A_AETHER_B2F_LIFT",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 25,
+"y": 17,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "left",
+"arrive": [
+24.4,
+17.3
+],
+"dest": 312,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 13,
+"y": 14,
+"model": 1076,
+"script": 219,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 15,
+"y": 14,
+"model": 1077,
+"script": 6,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 16,
+"y": 12,
+"model": 1270,
+"script": 182,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 17,
+"y": 13,
+"model": 1270,
+"script": 182,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 23,
+"y": 17,
+"model": 1435,
+"script": 13,
+"flag": 2,
+"move": 5,
+"dir": 2,
+"h": 0.05
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"AETHER_B2F_HALL": {
+"name": "AETHER_B2F_HALL",
+"world": 268,
+"origin": [
+16,
+0
+],
+"w": 53,
+"h": 39,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc...cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccc......cccccccccccccccccccccccccccccccccccccccc",
+"ccccccc.......ccccccccccccccccccccccccccccccccccccccc",
+"ccccccc.........ccccccccccccccccccccccccccccccccccccc",
+"cccccc...........cccccccccccccccccccccccccccccccccccc",
+"cccccc...........cccccccccccccccccccccccccccccccccccc",
+"ccccc...........ccccccccccccccccccccccccccccccccccccc",
+"ccccccc........cccccccccccccccccccccccccccccccccccccc",
+"cccccccc........ccccccccccccccccccccccccccccccccccccc",
+"cccccccccc........ccccccccccccccccccccccccccccccccccc",
+"cccccccccccc.......cccccccccccccccccccccccccccccccccc",
+"cccccccccccccc.......cc.ccccccccccccccccccccccccccccc",
+"ccccccccccccccc.........ccccccccccccccccccccccccccccc",
+"ccccccccccccccccc.......ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc.......ccccccccccccccccccccccccccc",
+"ccccccccccccccccccccc.......ccccccccccccccccccccccccc",
+"cccccccccccccccccccccc........ccccccccccccccccccccccc",
+"cccccccccccccccccccccccc.......cccccccccccccccccccccc",
+"cccccccccccccccccccccccccc.......cccccccccccccccccccc",
+"ccccccccccccccccccccccccccc........cccccccccccccccccc",
+"ccccccccccccccccccccccccccccc........cccccccccccccccc",
+"ccccccccccccccccccccccccccccccc.......ccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.......ccccccccccccc",
+"cccccccccccccccccccccccccccccccccc........ccccccccccc",
+"cccccccccccccccccccccccccccccccccccc.......c.cccccccc",
+"cccccccccccccccccccccccccccccccccccccc.......cccccccc",
+"cccccccccccccccccccccccccccccccccccccccc......ccccccc",
+"ccccccccccccccccccccccccccccccccccccccccc.....ccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccc..cccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_AETHER_B2F_HALL",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 7,
+"y": 7,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "right",
+"arrive": [
+8.0,
+8.0
+],
+"dest": 311,
+"type": 1
+},
+{
+"x": 23,
+"y": 17,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+23.4,
+18.5
+],
+"dest": 313,
+"type": 1
+},
+{
+"x": 44,
+"y": 30,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+44.4,
+30.6
+],
+"dest": 314,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 42,
+"y": 31,
+"model": 1079,
+"script": 219,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": -0.06
+},
+{
+"n": 2,
+"x": 12,
+"y": 11,
+"model": 1080,
+"script": 13,
+"flag": 34662,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 13,
+"y": 11,
+"model": 1080,
+"script": 13,
+"flag": 34663,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 12,
+"y": 13,
+"model": 1080,
+"script": 13,
+"flag": 34664,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 23,
+"y": 18,
+"model": 1269,
+"script": 6,
+"flag": 34666,
+"move": 5,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"AETHER_LAB_A": {
+"name": "AETHER_LAB_A",
+"world": 269,
+"origin": [
+0,
+0
+],
+"w": 30,
+"h": 30,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"ccccccccc..ccccccccccccccccccc",
+"cccccccc...ccccccccccccccccccc",
+"cccc.....c.ccccccccccccccccccc",
+"cccc.....c.ccccccccccccccccccc",
+"cccc.......ccccccccccccccccccc",
+"cccc....c..ccccccccccccccccccc",
+"ccccc..ccccccccccccccccccccccc",
+"ccccc..ccccccccccccccccccccccc",
+"ccccc..ccccccccccccccccccccccc",
+"ccccc.cccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc"
+],
+"scene": "A_AETHER_LAB_A",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 5,
+"y": 18,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+6.0,
+17.9
+],
+"dest": 312,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 4,
+"y": 12,
+"model": 1442,
+"script": 12,
+"flag": 50440,
+"move": 9,
+"dir": 0,
+"h": 0.01
+}
+],
+"items": [
+{
+"x": 10,
+"y": 15,
+"item": 23,
+"name": "Full Restore",
+"flag": 2833,
+"hidden": false,
+"zone": 313
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"AETHER_LAB_B": {
+"name": "AETHER_LAB_B",
+"world": 270,
+"origin": [
+0,
+0
+],
+"w": 30,
+"h": 30,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"ccccccccc..ccccccccccccccccccc",
+"cccccccc...ccccccccccccccccccc",
+"cccc.....c.ccccccccccccccccccc",
+"cccc.....c.ccccccccccccccccccc",
+"cccc.......ccccccccccccccccccc",
+"cccc....c..ccccccccccccccccccc",
+"ccccc..ccccccccccccccccccccccc",
+"ccccc..ccccccccccccccccccccccc",
+"ccccc..ccccccccccccccccccccccc",
+"ccccc.cccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc"
+],
+"scene": "A_AETHER_LAB_B",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 5,
+"y": 18,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+6.0,
+17.9
+],
+"dest": 312,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 4,
+"y": 14,
+"model": 1249,
+"script": 219,
+"flag": 34684,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 8,
+"y": 13,
+"model": 1250,
+"script": 182,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 7,
+"y": 12,
+"model": 1250,
+"script": 183,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"AETHER_MANSION_HALL": {
+"name": "AETHER_MANSION_HALL",
+"world": 271,
+"origin": [
+0,
+0
+],
+"w": 23,
+"h": 15,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccc",
+"ccccccccccccccccccccccc",
+"cccccc..c......cccccccc",
+"cccccc.........cccccccc",
+"cccccc.........cccccccc",
+"cc..c...........c..cccc",
+"ccc...............ccccc",
+"ccc...............ccccc",
+"ccc...............ccccc",
+"cc.................cccc",
+"c....................cc",
+"c....................cc",
+"c....................cc",
+"ccccccccccccccccccccccc",
+"ccccccccccccccccccccccc"
+],
+"scene": "A_AETHER_MANSION_HALL",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 10,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+10.5,
+10.7
+],
+"dest": 304,
+"type": 9
+},
+{
+"x": 10,
+"y": 2,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+10.5,
+2.9
+],
+"dest": 316,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 7,
+"y": 3,
+"model": 1443,
+"script": 9,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 10,
+"y": 3,
+"model": 1516,
+"script": 346,
+"flag": 3,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 11,
+"y": 3,
+"model": 1516,
+"script": 347,
+"flag": 4,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 10,
+"y": 3,
+"model": 1517,
+"script": 349,
+"flag": 6,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 11,
+"y": 3,
+"model": 1517,
+"script": 348,
+"flag": 5,
+"move": 9,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"AETHER_MANSION_ROOM": {
+"name": "AETHER_MANSION_ROOM",
+"world": 273,
+"origin": [
+4,
+0
+],
+"w": 34,
+"h": 40,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc",
+"cccccccc..................cccccccc",
+"ccccccc....................ccccccc",
+"cccccc......................cccccc",
+"ccccc........................ccccc",
+"cccc..........................cccc",
+"ccc............................ccc",
+"cc.............................ccc",
+"cc.......cc............cc......ccc",
+"cc.......cc.................c..ccc",
+"cc.............................ccc",
+"cc..............cc.............ccc",
+"cc..............c..............ccc",
+"cc.............................ccc",
+"cc..........c..........cc......ccc",
+"cc.....................cc......ccc",
+"cc.............................ccc",
+"cc.............................ccc",
+"cc.............................ccc",
+"cc.............................ccc",
+"cc.............................ccc",
+"cc.............................ccc",
+"ccc............................ccc",
+"cccc......ccccc....ccccc......cccc",
+"ccccc.....ccccc....ccccc.....ccccc",
+"cccccc....ccccc....ccccc....cccccc",
+"ccccccc...ccccc....ccccc...ccccccc",
+"ccccccccccccccc....ccccccccccccccc",
+"ccccccccccccccc....ccccccccccccccc",
+"ccccccccccccccc....ccccccccccccccc",
+"cccccccccccccc.....ccccccccccccccc",
+"ccccccccccccc.......cccccccccccccc",
+"ccccccccccccc........ccccccccccccc",
+"ccccccccccccc........ccccccccccccc",
+"ccccccccccccc........ccccccccccccc",
+"ccccccccccccc........ccccccccccccc",
+"cccccccccccccc......cccccccccccccc",
+"cccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_AETHER_MANSION_ROOM",
+"scene_at": [
+0,
+0
+],
+"doors": [],
+"people": [
+{
+"n": 1,
+"x": 15,
+"y": 33,
+"model": 1112,
+"script": 2,
+"flag": 2,
+"move": 5,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 16,
+"y": 14,
+"model": 1113,
+"script": 7,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.1
+},
+{
+"n": 7,
+"x": 15,
+"y": 20,
+"model": 1114,
+"script": 219,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 18,
+"y": 21,
+"model": 1115,
+"script": 6,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 15,
+"y": 15,
+"model": 1116,
+"script": 14,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 16,
+"y": 5,
+"model": 1118,
+"script": 181,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 16,
+"y": 3,
+"model": 1119,
+"script": 178,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -0.03
+},
+{
+"n": 12,
+"x": 16,
+"y": 14,
+"model": 1480,
+"script": 309,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.1
+},
+{
+"n": 3,
+"x": 29,
+"y": 20,
+"model": 1558,
+"script": 44,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 29,
+"y": 18,
+"model": 1558,
+"script": 3,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 29,
+"y": 15,
+"model": 1558,
+"script": 9,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 28,
+"y": 13,
+"model": 1558,
+"script": 15,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
 }
 }

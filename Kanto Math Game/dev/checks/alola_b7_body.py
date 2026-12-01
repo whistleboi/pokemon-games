@@ -37,7 +37,8 @@ pic = (A.get("roofs") or {}).get("_picture", {}).get("f", "")
 check(pic == "sm_ground/A_AETHER_DOCKS.png" and all(_os.path.exists("assets/sm_3d/A_%s.npz" % k)
                                                     for k in ("AETHER_DOCKS", "AETHER_PARADISE", "AETHER_CONSERVATION")),
       "Aether Paradise: the docks walked, the entrance and the conservation area in Ultra Moon's own 3D")
-check(set(A.get("rooms", {})) == {"entrance", "conservation"}, f"its floors ({sorted(A.get('rooms', {}))})")
+check({"entrance", "conservation"} <= set(A.get("rooms", {})),   # (batch 10 adds B2F and the mansion)
+      f"its floors ({sorted(A.get('rooms', {}))})")
 check(A["rooms"]["entrance"]["exits"].get("k") == "ROOM:conservation" and A["rooms"]["conservation"]["exits"].get("k") == "ROOM:entrance",
       "the lift: entrance <-> conservation area")
 check(set(A["exits"].values()) == {"HANO_GRAND_RESORT"}, "the docks' ferry back to Hano")

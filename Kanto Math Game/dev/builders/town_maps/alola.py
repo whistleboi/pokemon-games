@@ -2877,6 +2877,236 @@ MAPS.update({"ALOLA_ROUTE_16": ALOLA_ROUTE_16, "ULAULA_MEADOW": ULAULA_MEADOW, "
              "PO_TOWN": PO_TOWN})
 
 
+# ================================================================================= batch 10 (alola-ahead, 12-01)
+# Aether Paradise again (USUM part 21, Bulbapedia). After Nanu's grand trial (al_darkinium), Gladion's ship from Malie's
+# ferry terminal lands at the docks. The Employees who welcomed you are hostile: six on the docks (Ultra Moon's 258 / 348
+# / 259 / 346 / 347 / 517) hold the lift; Faba (132: Hypno Lv. 43) on 1F, beaten, sends you down to B2F - the lift hall
+# (zone 311), the hallway (312: Employees 137 / 242 / 243), Secret Lab A (313: Gladion's) and B (314: two Employees as a
+# double battle, 134 + 136). Back on 1F Wicke heals you; two multi battles beside Hau (his team by your starter, 450-452)
+# against Employee pairs (453 + 454, 455 + 456); Faba and an Employee (241 + 442) beside Gladion (441); Faba hands over the
+# key. The courtyard north of the entrance (the entrance map's own): Skull grunts 228 / 229, Guzma (236) at the mansion's
+# door; the mansion's hall (zone 315): Dulse (Sun side, 500) / Soliera (Moon side, 498), Poipole Lv. 47; Lusamine's room
+# (zone 317): Lusamine (131), then she opens an Ultra Wormhole and goes through with Guzma; Nebby evolves into Cosmoem;
+# the Ultra Recon Squad; Gladion's Master Ball. The ship on to Poni (batch 11) leaves from the docks: al_aether2_done.
+AETHER2 = "al_aether2"
+AETHER2_DONE = "al_aether2_done"
+_EMPLOYEE_M, _EMPLOYEE_F = "sheet:al_aether_m.png", "sheet:al_aether_f.png"
+
+
+def _ab(name, cls, sprite, team, levels, moves=None, **kw):
+    b = {"name": name, "class": cls, "sprite": sprite, "team": list(team), "levels": list(levels), "rewards": {"balls": 2}}
+    if moves:
+        b["movesets"] = {str(k): v for k, v in moves.items()}
+    b.update(kw)
+    return b
+
+
+def _aether_trainer(flag, look, lines, battle, after, cond=(AETHER2,)):
+    return [{"text": battle["name"], "action": "EVENT", "_look": look, "condition": list(cond) + ["not:" + flag],
+             "event": {"lines": lines, "flag": flag, "battle": battle}},
+            _say(battle["name"], after, _look=look, condition=list(cond) + [flag])]
+
+
+_HAU_PARTNER = {"name": "Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [2003, 136, 715, 128, 730],
+                "levels": [43, 42, 42, 42, 44],
+                "team_choice": {"722": [2003, 136, 715, 128, 730], "725": [2003, 134, 715, 128, 724],
+                                "728": [2003, 470, 715, 128, 727]},
+                "movesets": {"2003": ["THUNDERBOLT", "QUICK-ATTACK", "PSYCHIC"], "136": ["FIRE-FANG", "QUICK-ATTACK"],
+                             "134": ["WATER-PULSE", "QUICK-ATTACK"], "470": ["GIGA-DRAIN", "QUICK-ATTACK"],
+                             "715": ["DRAGON-PULSE", "AIR-CUTTER"], "128": ["PURSUIT", "HORN-ATTACK"],
+                             "730": ["WATER-PULSE", "DISARMING-VOICE"], "724": ["RAZOR-LEAF", "SPIRIT-SHACKLE"],
+                             "727": ["FIRE-FANG", "DARKEST-LARIAT"]}}
+_GLADION_PARTNER = {"name": "Gladion", "class": "SKULL", "sprite": "gladion.png", "team": [772, 42, 571], "levels": [44, 43, 43],
+                    "movesets": {"772": ["PURSUIT", "CRUSH-CLAW", "X-SCISSOR", "IRON-HEAD"],
+                                 "42": ["ACROBATICS", "POISON-FANG", "VENOSHOCK", "STEEL-WING"],
+                                 "571": ["SNARL", "HYPER-VOICE", "GRASS-KNOT"]}}
+
+# ---- the docks: the six Employees (where the file's later-state docks stand them, zone 306)
+_DOCK_FOES = [(6, "al_a2_dock1", [2009, 733], [40, 40], (40, 13)), (7, "al_a2_dock2", [352, 508], [40, 40], (44, 32)),
+              (8, "al_a2_dock3", [24, 754], [40, 40], (37, 32)), (9, "al_a2_dock4", [47, 426, 185], [40, 40, 40], (36, 33)),
+              (10, "al_a2_dock5", [57], [40], (42, 14)), (11, "al_a2_dock6", [59], [41], (39, 14))]   # (zone 306's spots)
+for _n, _f, _t, _l, _at in _DOCK_FOES:
+    _x, _y = _open_near("AETHER_DOCKS", *_at)
+    _add_person(AETHER_PARADISE, _x, _y, _aether_trainer(
+        _f, _EMPLOYEE_M if _n % 2 else _EMPLOYEE_F, ["Employee: Intruders! The president's orders - nobody gets through!"],
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", _t, _l),
+        "Employee: ...Go on, then. You won't get past the Branch Chief."))
+_DOCKS_CLEAR = [f for _n, f, _t, _l, _at in _DOCK_FOES]
+_bar(AETHER_PARADISE, _tiles(AETHER_PARADISE, "D"), _DOCKS_CLEAR, ["Employee: The lift's locked down! Not one step further!"])
+AETHER_PARADISE["barred"][-1]["when"] = {"condition": [AETHER2]}
+AETHER_PARADISE["scenes"].append(
+    {"trigger": "enter", "condition": [AETHER2, "not:al_a2_arrived"], "flag": "al_a2_arrived", "cast": [],
+     "call": ["Gladion: Aether Paradise... The Employees are blocking every way in. We go through them.",
+              "Hau: We'll get Lillie's Nebby back - and find out what Lusamine's up to!"]})
+
+# ---- 1F: Faba by the lift; B2F's lift (zone 311, the "j" lift beside the conservation area's)
+_ent = AETHER_PARADISE["rooms"]["entrance"]
+_add_person(_ent, *_open_near("AETHER_PARADISE", 66, 57), _aether_trainer(
+    "al_faba1", "sheet:al_aether_m.png", ["Faba: You again! Turn back at once - Aether Paradise is closed to children!"],
+    _ab("Aether Branch Chief Faba", "AETHER_BRANCH_CHIEF", "faba.png", [97], [43],
+        {97: ["PSYCHIC", "HYPNOSIS", "DISABLE", "NIGHTMARE"]}, is_boss_battle=True),
+    "Faba: Whatever you're looking for... it's down in the labs. Take the lift to B2F and leave me be."))
+_jx, _jy = _open_near("AETHER_PARADISE", 61, 60)
+_ent["art"][_jy] = _ent["art"][_jy][:_jx] + "j" + _ent["art"][_jy][_jx + 1:]
+_ent["exits"]["j"] = "ROOM:b2_lift"
+_bar(_ent, [(_jx, _jy)], ["al_faba1"], ["(The lift to B2F won't move. Faba has the key.)"])
+_ent["barred"][-1]["when"] = {"condition": [AETHER2]}
+
+AETHER_PARADISE["rooms"].update({
+    "b2_lift": _room("AETHER_B2F_LIFT", {
+        3: _say("Aether Employee", "Employee: These labs are off-limits! ...Not that I can stop you.", _look=_EMPLOYEE_M),}, None, {301: "b2_hall"}),
+    "b2_hall": _room("AETHER_B2F_HALL", {}, None, {301: "b2_lift", 302: "lab_a", 303: "lab_b"}),
+    "lab_a": _room("AETHER_LAB_A", {1: _say("Gladion", "Gladion: ...Type: Null. They made it here, to fight Ultra Beasts. "
+                                            "And my mother called it a failure.", _look=_GLADION)}, None, {301: "b2_hall"}),
+    "lab_b": _room("AETHER_LAB_B", {}, None, {301: "b2_hall"}),
+})
+for _rk, _title in (("b2_lift", "B2F Lift Hall"), ("b2_hall", "B2F Hallway"), ("lab_a", "Secret Lab A"),
+                    ("lab_b", "Secret Lab B")):
+    AETHER_PARADISE["rooms"][_rk]["title"] = _title
+_b2l = AETHER_PARADISE["rooms"]["b2_lift"]
+_shut(_b2l, [(2, 22), (25, 22), (2, 23), (3, 23), (24, 23), (25, 23), (25, 24)])   # (corner tiles over the scene's gaps)
+_add_person(_b2l, *_open_near("AETHER_B2F_LIFT", 13, 16), _say("Hau", "Hau: The labs are this way! Let's look around!",
+                                                                _look=_HAU))
+_kx, _ky = _open_near("AETHER_B2F_LIFT", 13, 4)
+_b2l["art"][_ky] = _b2l["art"][_ky][:_kx] + "k" + _b2l["art"][_ky][_kx + 1:]
+_b2l["exits"]["k"] = "ROOM:entrance"
+_hall = AETHER_PARADISE["rooms"]["b2_hall"]
+for _n, _f, _t, _l in ((2, "al_a2_hall1", [2016], [41]), (3, "al_a2_hall2", [82], [41]), (4, "al_a2_hall3", [233], [41])):
+    _gp = next(p for p in GEO["AETHER_B2F_HALL"]["people"] if p["n"] == _n)
+    _add_person(_hall, *_open_near("AETHER_B2F_HALL", _gp["x"], _gp["y"]), _aether_trainer(
+        _f, _EMPLOYEE_F if _n % 2 else _EMPLOYEE_M, ["Employee: The labs are classified! Halt!"],
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", _t, _l), "Employee: The files... they're in Lab B."))
+_add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 7, 12), _aether_trainer(
+    "al_a2_labb", _EMPLOYEE_M, ["Employees: The Cosmog files are ours! Both of us - get them!"],
+    _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", [367], [41],
+        battle_options={"double": True, "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png",
+                                                               [368], [41])}),
+    "Employee: The files say it all: Cosmog, the Ultra Beasts... the president wants them all."))
+_add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 4, 14), [
+    _say("Hau", "Hau: These files... Cosmog can open Ultra Wormholes! That's why Lusamine wants Nebby!", _look=_HAU,
+         condition=["al_a2_labb"]),
+    _say("Hau", "Hau: Those two are guarding something!", _look=_HAU, condition=["not:al_a2_labb"])])
+_bar(_hall, [tuple(d) for d in [(next(d["x"] for d in GEO["AETHER_B2F_HALL"]["doors"] if d["id"] == 303),
+                                  next(d["y"] for d in GEO["AETHER_B2F_HALL"]["doors"] if d["id"] == 303))]],
+     ["al_a2_hall1", "al_a2_hall2", "al_a2_hall3"], ["Employee: Lab B is classified! You'll have to get past us first!"])
+_items(AETHER_PARADISE["rooms"]["lab_a"], "AETHER_LAB_A", "aether_lab_a")
+
+# ---- back on 1F: Wicke heals you; two multi battles beside Hau; Faba and an Employee beside Gladion; the key
+_add_person(_ent, *_open_near("AETHER_PARADISE", 60, 52), [
+    {"text": "Wicke", "action": "EVENT", "_look": _WICKE, "condition": ["al_a2_labb", "not:al_a2_wicke"],
+     "event": {"lines": ["Wicke: Oh, you're all right! Here, let me see to your Pokemon.", "(Your team was fully healed!)",
+                         "Wicke: The president's mansion is past the north doors. Please - stop her."],
+               "heal": True, "flag": "al_a2_wicke"}},
+    _say("Wicke", "Wicke: The north doors lead to the president's mansion. Be careful!", _look=_WICKE,
+         condition=["al_a2_wicke"])])
+for _xy, _f, (_t1, _l1), (_t2, _l2) in (((58, 44), "al_a2_multi1", ([345], [41]), ([347], [41])),
+                                        ((68, 44), "al_a2_multi2", ([126, 229], [42, 42]), ([125, 310], [42, 42]))):
+    _add_person(_ent, *_open_near("AETHER_PARADISE", *_xy), _aether_trainer(
+        _f, _EMPLOYEE_M, ["Employees: Two of us, two of you? Fine - Hau, is it? You're going down too!"],
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", _t1, _l1,
+            battle_options={"double": True, "partner": _HAU_PARTNER,
+                            "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", _t2, _l2)}),
+        "Employee: ...The Branch Chief still holds the north doors.", cond=(AETHER2, "al_a2_wicke")))
+_add_person(_ent, *_open_near("AETHER_PARADISE", 63, 40), _aether_trainer(
+    "al_faba2", "sheet:al_aether_m.png",
+    ["Faba: Not one step further! I have a new partner - and you'll face us both!",
+     "Gladion: Then you'll face us both too. Go!"],
+    _ab("Aether Branch Chief Faba", "AETHER_BRANCH_CHIEF", "faba.png", [344, 779, 97], [44, 44, 45],
+        {344: ["EARTH-POWER", "EXTRASENSORY", "ANCIENT-POWER", "GRASS-KNOT"],
+         779: ["AQUA-JET", "CRUNCH", "PSYCHIC-FANGS", "WATERFALL"], 97: ["PSYCHIC", "HYPNOSIS", "FOCUS-BLAST", "NIGHTMARE"]},
+        is_boss_battle=True, rewards={"balls": 4},
+        battle_options={"double": True, "partner": _GLADION_PARTNER,
+                        "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", [166, 247], [42, 42],
+                                              {166: ["LIGHT-SCREEN", "REFLECT", "BUG-BUZZ", "AIR-SLASH"], 247: ["SNARL"]})}),
+    "Faba: Fine! Take the key - the president's mansion is yours to fall in. Hmph!",
+    cond=(AETHER2, "al_a2_multi1", "al_a2_multi2")))
+_bar(_ent, [(x, 27) for x in range(58, 70) if _ent["art"][27][x] in '."s'], ["al_faba2"],
+     ["(The doors north are locked. Faba has the key.)"])
+_ent["barred"][-1]["when"] = {"condition": [AETHER2]}
+
+# ---- the courtyard: Skull grunts, Guzma at the mansion door; the mansion
+_add_person(_ent, *_open_near("AETHER_PARADISE", 55, 18), _aether_trainer(
+    "al_a2_grunt1", "sheet:al_skull_m.png", ["Grunt: Yo, Team Skull's workin' with Aether now! Get lost!"],
+    _ab("Team Skull Grunt", "SKULL", "skull_grunt.png", [42], [42]), "Grunt: The Boss is up by the mansion. Good luck, heh."))
+_add_person(_ent, *_open_near("AETHER_PARADISE", 72, 18), _aether_trainer(
+    "al_a2_grunt2", "sheet:al_skull_f.png", ["Grunt: Big Boss Guzma said nobody gets near the mansion!"],
+    _ab("Team Skull Grunt", "SKULL", "skull_grunt.png", [2002], [42]), "Grunt: Ugh... whatever."))
+_add_person(_ent, *_open_near("AETHER_PARADISE", 63, 15), _aether_trainer(
+    "al_a2_guzma", "sheet:al_guzma.png",
+    ["Guzma: Gladion went down like the rest. You think you're any different? Guzma is the name destruction wears!"],
+    _ab("Team Skull Boss Guzma", "SKULL_BOSS", "guzma.png", [768, 284, 127, 738], [45, 45, 45, 45],
+        {768: ["SUCKER-PUNCH", "RAZOR-SHELL", "FIRST-IMPRESSION"], 284: ["AIR-SLASH", "BUG-BUZZ", "ICY-WIND"],
+         127: ["THROAT-CHOP", "STORM-THROW", "X-SCISSOR", "STONE-EDGE"],
+         738: ["FLASH-CANNON", "THUNDERBOLT", "BUG-BUZZ", "ENERGY-BALL"]}, is_boss_battle=True, rewards={"balls": 4}),
+    "Guzma: ...Go on, then. The president's waiting inside.", cond=(AETHER2, "al_faba2")))
+_md = next(d for d in GEO["AETHER_PARADISE"]["doors"] if d["id"] == 303)
+_ent["art"][_md["y"]] = _ent["art"][_md["y"]][:_md["x"]] + "h" + _ent["art"][_md["y"]][_md["x"] + 1:]
+_ent["exits"]["h"] = "ROOM:mansion_hall"
+_bar(_ent, [(_md["x"], _md["y"])], ["al_a2_guzma"], ["(The mansion's doors are shut.)"])
+AETHER_PARADISE["rooms"].update({
+    "mansion_hall": _room("AETHER_MANSION_HALL", {1: [
+        {"text": who, "action": "EVENT", "_look": "sheet:al_aether_m.png", "condition": [side, "not:al_a2_squad"],
+         "event": {"lines": ["%s: Please leave Necrozma to the Ultra Recon Squad. We cannot let you go further." % who],
+                   "flag": "al_a2_squad",
+                   "battle": _ab("Ultra Recon Squad %s" % who, "ULTRA_RECON_SQUAD", spr, [803], [47],
+                                 {803: ["NASTY-PLOT", "POISON-JAB", "TOXIC", "FELL-STINGER"]}, is_boss_battle=True,
+                                 rewards={"balls": 3})}}
+        for side, who, spr in ((SIDE_SUN, "Dulse", "acetrainer_m.png"), (_SIDE_MOON, "Soliera", "acetrainer_f.png"))] + [
+        _say("Ultra Recon Squad", "(The Ultra Recon Squad steps aside.)", condition=["al_a2_squad"])]},
+        None, {302: "mansion_room"}),
+    "mansion_room": _room("AETHER_MANSION_ROOM", {}, None),
+})
+_mh = AETHER_PARADISE["rooms"]["mansion_hall"]
+_mh["title"] = "Lusamine's Mansion"
+AETHER_PARADISE["rooms"]["mansion_room"]["title"] = "Lusamine's Room"
+_mh1 = next(d for d in GEO["AETHER_MANSION_HALL"]["doors"] if d["id"] == 301)
+_mh["art"][_mh1["y"]] = _mh["art"][_mh1["y"]][:_mh1["x"]] + "v" + _mh["art"][_mh1["y"]][_mh1["x"] + 1:]
+_mh["exits"]["v"] = "ROOM:entrance"
+_mh2 = next(d for d in GEO["AETHER_MANSION_HALL"]["doors"] if d["id"] == 302)
+_bar(_mh, [(_mh2["x"], _mh2["y"])], ["al_a2_squad"], ["(The Ultra Recon Squad is blocking the way.)"])
+_mr = AETHER_PARADISE["rooms"]["mansion_room"]
+_vx, _vy = _open_near("AETHER_MANSION_ROOM", 16, 37)
+_mr["art"][_vy] = _mr["art"][_vy][:_vx] + "v" + _mr["art"][_vy][_vx + 1:]
+_mr["exits"]["v"] = "ROOM:mansion_hall"
+_add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 15, 15), [
+    {"text": "Lusamine", "action": "EVENT", "_look": _LUSAMINE, "condition": [AETHER2, "not:al_lusamine1"],
+     "event": {"lines": ["Lusamine: You came all this way for that Cosmog? It's mine - its power opens the way to my "
+                         "beautiful Ultra Beasts!", "Lusamine: Show me your strength, then. I'll show you mine!"],
+               "flag": "al_lusamine1",
+               "battle": _ab("Aether President Lusamine", "AETHER_PRESIDENT", "lusamine.png", [36, 549, 428, 350, 760],
+                             [47, 47, 47, 47, 47],
+                             {36: ["MOONBLAST", "CHARM", "PSYCHIC", "HYPER-VOICE"], 549: ["PETAL-DANCE", "TEETER-DANCE", "STUN-SPORE"],
+                              428: ["DIZZY-PUNCH", "THUNDER-PUNCH", "ICE-PUNCH", "FIRE-PUNCH"],
+                              350: ["HYDRO-PUMP", "ICY-WIND", "FLAIL", "DRAGON-PULSE"],
+                              760: ["ZEN-HEADBUTT", "DRAIN-PUNCH", "TAKE-DOWN", "DUAL-CHOP"]},
+                             is_boss_battle=True, rewards={"balls": 5},
+                             dialogue={"player_won": ["Lusamine: ...How dull. Then I'll go to them myself."]})}}])
+_mr["scenes"] = [
+    {"trigger": "enter", "condition": ["al_lusamine1", "not:al_a2_wormhole"], "flag": "al_a2_wormhole", "cast": [],
+     "call": ["(Lusamine holds up the cube holding Nebby. The air tears open - an Ultra Wormhole!)",
+              "Lusamine: My precious Ultra Beasts are waiting. Guzma - come!",
+              "(Lusamine and Guzma step through the wormhole. It seals shut behind them... The cube drops open.)",
+              "Hau: Nebby! It's... different. It's not a Cosmog anymore!",
+              "(Nebby evolved into Cosmoem!)",
+              "Ultra Recon Squad: She went through for her own reasons... To reach Ultra Megalopolis and Necrozma, you will need "
+              "the power of Alola's legendary Pokemon of the sun and the moon."]}]
+_add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 18, 21), [
+    {"text": "Gladion", "action": "EVENT", "_look": _GLADION, "condition": ["al_a2_wormhole", "not:" + AETHER2_DONE],
+     "event": {"lines": ["Gladion: ...You fought for Lillie, and for Nebby. Take this - it was meant for my mother.",
+                         "{player_name} received a Master Ball!",
+                         "Gladion: Rest here tonight. Tomorrow the ship leaves the docks for Poni Island."],
+               "gift_item": {"MASTER_BALL": 1}, "flag": AETHER2_DONE, "heal": True}},
+    _say("Gladion", "Gladion: The ship to Poni leaves from the docks.", _look=_GLADION, condition=[AETHER2_DONE])])
+_add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 15, 20), _say(
+    "Hau", "Hau: We'll get her back. And Nebby'll help us - right, Nebby?", _look=_HAU, condition=["al_a2_wormhole"]))
+
+# ---- Malie's ferry terminal: Gladion's ship (USUM: he sails you there himself)
+_add_person(MALIE_CITY["rooms"]["ferry"], *_open_near("MALIE_ROOM_223", 12, 8), [
+    {"text": "Gladion", "action": "EVENT", "_look": _GLADION, "condition": ["al_darkinium", "not:" + AETHER2],
+     "event": {"lines": ["Gladion: You're ready? Then we sail for Aether Paradise. Hau's coming too."],
+               "flag": AETHER2, "travel": "AETHER_PARADISE",
+               "land_floor": [0] + list(_open_near("AETHER_DOCKS", 40, 50))}}])
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
