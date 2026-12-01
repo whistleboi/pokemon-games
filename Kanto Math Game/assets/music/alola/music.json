@@ -5,14 +5,28 @@
   "ALOLA_ROUTE_1": "nj_r01",
   "IKI_TOWN": "nj_t01",
   "MAHALO_TRAIL": "nj_d01",
-  "MAHALO_BRIDGE": "nj_d01"
+  "MAHALO_BRIDGE": "nj_d01",
+  "HAUOLI_CITY": "nj_c01"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",
+  "HAUOLI_OUTSKIRTS:bedroom": "nj_e11_02",
   "HAUOLI_OUTSKIRTS:home_37": "nj_e11_02",
   "HAUOLI_OUTSKIRTS:home_38": "nj_e11_02",
   "HAUOLI_OUTSKIRTS:lab": "nj_labo01",
-  "HAUOLI_OUTSKIRTS:lab_b1": "nj_labo01"
+  "HAUOLI_OUTSKIRTS:lab_b1": "nj_labo01",
+  "HAUOLI_OUTSKIRTS:school": "nj_school",
+  "HAUOLI_OUTSKIRTS:school_hall": "nj_school",
+  "HAUOLI_OUTSKIRTS:school_58": "nj_school",
+  "HAUOLI_OUTSKIRTS:school_2f": "nj_school",
+  "HAUOLI_OUTSKIRTS:school_59": "nj_school",
+  "HAUOLI_OUTSKIRTS:school_60": "nj_school",
+  "HAUOLI_OUTSKIRTS:school_2f_east": "nj_school",
+  "HAUOLI_OUTSKIRTS:school_61": "nj_school",
+  "HAUOLI_CITY:boutique": "xy_boutique",
+  "HAUOLI_CITY:salon": "xy_salon",
+  "HAUOLI_CITY:marina": "nj_harbor",
+  "HAUOLI_CITY:malasada": "nj_malasada"
  },
  "kinds": {
   "center": "nj_pokecen",

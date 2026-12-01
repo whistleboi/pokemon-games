@@ -130,4 +130,22 @@ if isinstance(t, _WTS):
     _mv = [((c.get("event") or {}).get("battle") or {}).get("movesets", {}).get("235") for c in _il]
     check(len(_il) == 1 and _mv == [["WATER-GUN", "TACKLE"]], f"with Litten, Ilima's Smeargle knows Water Gun ({_mv})")
 
+print("8) items, wild grass and music from the file")
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_H, _S = _tm["HAUOLI_CITY"], _tm["HAUOLI_OUTSKIRTS"]["rooms"]["school"]
+_hb = [p["event"]["gift_item"] for p in _H["people"] if isinstance(p, dict) and p.get("text") == "Poke Ball"]
+check({"ETHER": 1} in _hb and {"SUPER_POTION": 1} in _hb, f"Hau'oli's item balls: Ultra Moon's EI records ({_hb})")
+check(_H.get("hidden", {}).get("45,50") == "STARDUST" and _H.get("hidden_when", {}).get("69,23") == ["al_nanu_grand_trial"],
+      "Hau'oli's hidden Stardust; its Plates wait for Nanu's grand trial")
+_sb = [p["event"]["gift_item"] for p in _S["people"] if isinstance(p, dict) and p.get("text") == "Poke Ball"]
+check(sorted(map(str, _sb)) == sorted(map(str, [{"ANTIDOTE": 1}, {"POTION": 1}, {"POTION": 1}, {"PARALYZE_HEAL": 1}]))
+      and _S.get("hidden", {}).get("13,21") == "GREAT_BALL", f"the school's balls and hidden Great Ball ({_sb})")
+_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_gp = _ad["STORY_PROGRESSION"]["HAUOLI_CITY"].get("grass_pool_percentages")
+check(_gp and sum(_ad[_gp].values()) == 100 and "676" in _ad[_gp], f"Hau'oli's grass: Ultra Moon's table ({_ad.get(_gp)})")
+_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
+check(_mu["areas"].get("HAUOLI_CITY") == "nj_c01" and _mu["rooms"].get("HAUOLI_OUTSKIRTS:school") == "nj_school"
+      and all(_os.path.exists("assets/music/alola/%s.ogg" % n) for n in ("nj_c01", "nj_school", "nj_harbor", "nj_malasada")),
+      "Hau'oli's and the school's own tracks")
+
 print(f"\n##### {len(fails)} failures")

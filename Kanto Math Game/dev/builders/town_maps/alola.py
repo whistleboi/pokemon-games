@@ -590,6 +590,50 @@ _add_person(HAUOLI_CITY, 62, 52, _say("Hau", "Hau: Malasadas! After all that bat
                                       _look="sheet:al_hau.png", condition=["al_hauoli_skull"]))
 MAPS["HAUOLI_CITY"] = HAUOLI_CITY
 
+
+# ------------------------------------------------------------------------------------------------ batch 1: items
+# Ultra Moon's own: the ED pack's EI records (alola_import "items": the item id, hidden or a ball). A ball on a shut
+# tile is left for its batch (Hau'oli's yards behind the "wet paint" gates: TM49, Tiny Mushroom, Revive; the outskirts'
+# Nest Ball behind the Tauros rocks). The Plates hidden in Hau'oli and the school are found after Nanu's grand trial
+# (Bulbapedia's Hau'oli page): NANU_DONE is the stand-in till batch 9 sets it.
+NANU_DONE = "al_nanu_grand_trial"
+_ITEM_KEYS = {"Poké Ball": "balls", "TM49": "TM277"}   # (Gen 7's TM49 Echoed Voice = our TM277)
+
+
+def _item_key(name):
+    name = name.replace("�", "é")
+    if name in _ITEM_KEYS:
+        return _ITEM_KEYS[name]
+    return "".join(c if c.isalnum() else "_" for c in name.upper().replace("É", "E").replace("'", "")).strip("_")
+
+
+def _items(m, key, prefix):
+    """key's geo items onto map m (a town or a room): balls as people, hidden ones in "hidden"."""
+    rows = m["art"]
+    for it in GEO[key].get("items") or []:
+        x, y, name = it["x"], it["y"], it["name"]
+        if not (0 <= y < len(rows) and 0 <= x < len(rows[0])) or not name:
+            continue
+        k = _item_key(name)
+        if it["hidden"]:
+            if rows[y][x] == "c":
+                continue
+            m.setdefault("hidden", {})["%d,%d" % (x, y)] = "POKE_BALLS" if k == "balls" else k   # (walk_town's word)
+            if name.endswith(" Plate"):
+                m.setdefault("hidden_when", {})["%d,%d" % (x, y)] = [NANU_DONE]
+            continue
+        if rows[y][x] not in '."s':
+            continue
+        flag = "al_item_%s_%d" % (prefix, it["flag"])
+        _add_person(m, x, y, {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not " + flag,
+                              "event": {"lines": ["You found %s!" % ("a Poke Ball" if k == "balls" else name.replace("�", "é"))],
+                                        "gift_item": {k: 1}, "flag": flag}})
+
+
+_items(HAUOLI_CITY, "HAUOLI_CITY", "hauoli")
+_items(HAUOLI_OUTSKIRTS["rooms"]["school"], "ALOLA_SCHOOL_62", "school")
+_items(HAUOLI_OUTSKIRTS, "HAUOLI_OUTSKIRTS", "outskirts")
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
