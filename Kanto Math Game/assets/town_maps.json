@@ -2479751,10 +2479751,10 @@
    "<......ccccccccccccccccccc......ccccccccccccccccccccccc",
    "<....ccccccccc...cccccccccc......cccccccccccccccccccccc",
    "<....cccccc........cccccccc......cccccccccccccccccccccc",
-   "<..ccc........X........ccccccc....ccccccccccccccccccccc",
+   "<..ccc........X.......Nccccccc....ccccccccccccccccccccc",
    "<.cccc.....cccc..........ccccc....ccccccccccccccccccccc",
    "<.ccccc...cccccc..ccc.....ccccc....cccccccccccccccccccc",
-   "<.cccc....cccccccccccc....ccccc....cccccccccccccccccccc",
+   "<.cccc....cccccccccccc...Nccccc....cccccccccccccccccccc",
    "<..........cccccccccccc...ccccc.....ccccccccccccccccccc",
    "<...........cccccccNccccc.ccccc....cccccccccccccccccccc",
    "<....................ccccc.ccc....ccccccccccccccccccccc",
@@ -2479765,9 +2479765,9 @@
    "cccccccccccccccccccccccc.c........cccccccccccc.......cc",
    "cccccccccccccccccccccccccccc.......ccccccccccc.N.......",
    "ccccccccccccccccccccccccccccc........ccccccccc.........",
-   "ccccccccccccccccccccccccccccc........cccccccccc.......\"",
+   "ccccccccccccccccccccccccccccc........ccccccccccN......\"",
    "ccccccccccccccccccccccccccccccN.......cccccccccc....\"\"\"",
-   "ccccccccccccccccccccccccccccc........Xcccccccccc....\"\"\"",
+   "ccccccccccccccccccccccccccccc.N......Xcccccccccc....\"\"\"",
    "cccccccccccccccccccccccccccc..........cccccccccc....\"\"\"",
    "ccccccccccccccccccccccccccc...N.ccc....ccccccccc....\"\"\"",
    "cccccccccccccccccccccccccc..e..cccc....cccccccccc....\"\"",
@@ -2479822,6 +2479822,126 @@
      "flag": "al_item_alola_route_3_2541"
     }
    },
+   [
+    {
+     "text": "Shadow",
+     "action": "EVENT",
+     "_look": "mon:21",
+     "no_tag": true,
+     "condition": [
+      "world:alola_story:version_sun"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "wild": [
+       [
+        21,
+        70,
+        10,
+        13
+       ],
+       [
+        627,
+        30,
+        10,
+        13
+       ]
+      ],
+      "lines": [
+       "(A shadow circling overhead swoops down at you!)"
+      ]
+     }
+    },
+    {
+     "text": "Shadow",
+     "action": "EVENT",
+     "_look": "mon:21",
+     "no_tag": true,
+     "condition": [
+      "not:world:alola_story:version_sun"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "wild": [
+       [
+        21,
+        70,
+        10,
+        13
+       ],
+       [
+        629,
+        30,
+        10,
+        13
+       ]
+      ],
+      "lines": [
+       "(A shadow circling overhead swoops down at you!)"
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Shadow",
+     "action": "EVENT",
+     "_look": "mon:21",
+     "no_tag": true,
+     "condition": [
+      "world:alola_story:version_sun"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "wild": [
+       [
+        21,
+        70,
+        10,
+        13
+       ],
+       [
+        627,
+        30,
+        10,
+        13
+       ]
+      ],
+      "lines": [
+       "(A shadow circling overhead swoops down at you!)"
+      ]
+     }
+    },
+    {
+     "text": "Shadow",
+     "action": "EVENT",
+     "_look": "mon:21",
+     "no_tag": true,
+     "condition": [
+      "not:world:alola_story:version_sun"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "wild": [
+       [
+        21,
+        70,
+        10,
+        13
+       ],
+       [
+        629,
+        30,
+        10,
+        13
+       ]
+      ],
+      "lines": [
+       "(A shadow circling overhead swoops down at you!)"
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2479852,6 +2479972,36 @@
      "flag": "al_item_alola_route_3_2539"
     }
    },
+   [
+    {
+     "text": "Pokemon Breeder",
+     "action": "EVENT",
+     "_look": "sheet:kx_breeder_m.png",
+     "condition": [
+      "not:al_r3_soothe"
+     ],
+     "event": {
+      "lines": [
+       "Breeder: Pokemon that feel loved grow stronger. Here - a bell whose sound soothes them.",
+       "{player_name} received a Soothe Bell!"
+      ],
+      "gift_item": {
+       "SOOTHE_BELL": 1
+      },
+      "flag": "al_r3_soothe"
+     }
+    },
+    {
+     "text": "Pokemon Breeder",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Breeder: Let your Pokemon hold the Soothe Bell. It'll warm to you all the faster."
+      ]
+     },
+     "_look": "sheet:kx_breeder_m.png"
+    }
+   ],
    [
     {
      "text": "Hau",
@@ -2479922,6 +2480072,26 @@
      ]
     }
    ],
+   {
+    "text": "Berry pile",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "event": {
+     "world": "alola_side",
+     "berry_pile": {
+      "key": "al_r3_pile",
+      "crab": [
+       739,
+       10,
+       13
+      ]
+     },
+     "lines": [
+      "(A pile of Berries lies under the Berry tree.)"
+     ]
+    }
+   },
    [
     {
      "text": "Professor Kukui",
@@ -2488348,10 +2488518,10 @@
    "cccccccccc..............c.........cccccccccccccccccccccccccccccccc",
    "cccccccc..c.c..........cc.........DAcccccccccccccccccccccccccccccc",
    "ccccccc...............ccc..........ccccccccccccccccccccccccccccccc",
-   "ccccc...cc..........ccccc............ccccccccccccccccccccccccccccc",
-   "cccc...ccc.........cccccc..D..........cccccccccccccccccccccccccccc",
+   "ccccc...cc..........ccccc...N........ccccccccccccccccccccccccccccc",
+   "cccc...ccc.........cccccc..D......N...cccccccccccccccccccccccccccc",
    "ccccccccccc........cccccc.............cccccccccccccccccccccccccccc",
-   "cccccccccccc..c....cccccc..............ccccccccccccccccccccccccccc",
+   "cccccccccccc..c....cccccc.....N........ccccccccccccccccccccccccccc",
    "cccccccccccc..c....cccccc..............ccccccccccccccccccccccccccc",
    "cccccccccccc......ccccccc...............cccccccccccccccccccccccccc",
    "ccccccccccc...cc.cccccccc................ccccccccccccccccccccccccc",
@@ -2488495,7 +2488665,62 @@
       "al_tr_dugal"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Dancer",
+    "action": "EVENT",
+    "_look": "sheet:hg_dancer.png",
+    "event": {
+     "lines": [
+      "Dancer: A massage for your partner? It's free - once a day!"
+     ],
+     "salon": {
+      "key": "al_konikoni_massage",
+      "gain": 10,
+      "said": "(Rub, rub...) {mon} looks completely relaxed!",
+      "again": [
+       "Dancer: My hands need a rest. Come back tomorrow!"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Hiker",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "event": {
+     "lines": [
+      "Hiker: Herbal medicine! Bitter, but it works. Your Pokemon might not thank you, though."
+     ],
+     "stock": [
+      "HEAL_POWDER",
+      "ENERGY_POWDER",
+      "ENERGY_ROOT",
+      "REVIVAL_HERB"
+     ]
+    }
+   },
+   {
+    "text": "Incense stall",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "event": {
+     "lines": [
+      "Seller: Incense! Hold one while your Pokemon find Eggs, and something rare may hatch."
+     ],
+     "stock": [
+      "SEA_INCENSE",
+      "LAX_INCENSE",
+      "ROSE_INCENSE",
+      "PURE_INCENSE",
+      "ROCK_INCENSE",
+      "ODD_INCENSE",
+      "LUCK_INCENSE",
+      "FULL_INCENSE",
+      "WAVE_INCENSE"
+     ]
+    }
+   }
   ],
   "rooms": {
    "center": {
@@ -2489995,13 +2490220,13 @@
    "cccccccc.......cccccccc........cccccccc",
    "ccccccccc.......cccccccc......ccccccccc",
    "cccccccccc.......ccccccc.......cccccccc",
-   "ccccccccccc.......ccccc.........ccccccc",
+   "ccccccccccc.......ccccc...N.....ccccccc",
    "cccccccccccc.......ccc..........ccccccc",
-   "ccccccccccccc.......c.....cc.....cccccc",
+   "ccccccccccccc.......c...N.cc.N...cccccc",
    "ccccccccc.cccc...........ccccc....ccccc",
    "cccccccc...cccc.........ccccccc....cccc",
    "ccccccc.....ccccc......ccccccccc.....cc",
-   "cccccccc.....cccc.......ccccccccc.....c",
+   "cccccccc.....cccc......Nccccccccc.....c",
    "ccccccccc.....ccc........ccccccccc....>",
    "cccccccccc.....c..........cccccccc....o",
    "ccccccccccc.........c......cccccccc..oo",
@@ -2490041,7 +2490266,147 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   [
+    {
+     "text": "Chuuster",
+     "action": "EVENT",
+     "_look": "mon:25",
+     "no_tag": true,
+     "condition": [
+      "al_hano_rita",
+      "not:al_pikanium"
+     ],
+     "event": {
+      "lines": [
+       "Chuuster: Pika pika! (It hands you a sparkling crystal.)",
+       "{player_name} received a Pikanium Z!"
+      ],
+      "gift_item": {
+       "PIKANIUM_Z": 1
+      },
+      "flag": "al_pikanium"
+     }
+    },
+    {
+     "text": "Chuuster",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Chuuster: Pikachu! (It looks very happy.)"
+      ]
+     },
+     "_look": "mon:25",
+     "no_tag": true
+    }
+   ],
+   [
+    {
+     "text": "Reporter Rita",
+     "action": "EVENT",
+     "_look": "sheet:hg_reporter.png",
+     "condition": [
+      "not:al_hano_rita"
+     ],
+     "event": {
+      "lines": [
+       "Rita: A Trainer at Chuuster's wedding? Then give our viewers a battle to remember!"
+      ],
+      "flag": "al_hano_rita",
+      "battle": {
+       "name": "Reporter Rita",
+       "class": "REPORTER",
+       "sprite": "pt_reporter.png",
+       "team": [
+        241
+       ],
+       "levels": [
+        26
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Rita: What a scoop! Chuuster, I think you've found a new fan."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Reporter Rita",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Rita: Chuuster's wedding is the story of the year!"
+      ]
+     },
+     "_look": "sheet:hg_reporter.png"
+    }
+   ],
+   [
+    {
+     "text": "Gentleman",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "al_pikanium"
+     ],
+     "event": {
+      "lines": [
+       "Gentleman: Chuuster's crystal needs Volt Tackle to shine. Shall I teach it to your Pikachu?"
+      ],
+      "tutor": {
+       "move": "VOLT-TACKLE"
+      },
+      "fail": [
+       "Gentleman: Ah, only a Pikachu can learn Chuuster's move. Bring one by!"
+      ]
+     }
+    },
+    {
+     "text": "Gentleman",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gentleman: A Pikachu wedding! What a fine day."
+      ]
+     },
+     "_look": "sheet:kx_gentleman.png"
+    }
+   ],
+   [
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "_look": "sheet:kx_youngster.png",
+     "condition": [
+      "not:al_hano_incense"
+     ],
+     "event": {
+      "lines": [
+       "Boy: Wasn't the wedding lovely? They gave out these to the guests. You have one!",
+       "{player_name} received a Rose Incense!"
+      ],
+      "gift_item": {
+       "ROSE_INCENSE": 1
+      },
+      "flag": "al_hano_incense"
+     }
+    },
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Boy: I want a Pikachu wedding when I grow up!"
+      ]
+     },
+     "_look": "sheet:kx_youngster.png"
+    }
+   ]
+  ],
   "rooms": {
    "lobby": {
     "theme": "room",
@@ -2490057,7 +2490422,7 @@
      "ccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccc.................cccccccccccccccccccccccccccc",
      "ccccccccccccc......................................cccccccccccccccccc",
-     "ccccccccccccc......................................cccccccccccccccccc",
+     "ccccccccccccc........N.............................cccccccccccccccccc",
      "ccccccccccccc...............ccccccccc..............cccccccccccccccccc",
      "ccccccccccccc..............ccccccccccc.............cccccccccccccccccc",
      "ccccccccccccc............cccccccccccccc............cccccccccccccccccc",
@@ -2490075,20 +2490440,20 @@
      "ccccccccccccccc..................................cccccccccccccccccccc",
      "ccccccccccccccc....ccccc....cc....cc....ccccc.....ccccccccccccccccccc",
      "cccccccccccccc......cccc....cc...........cccc......cccccccccccccccccc",
-     "cccccccccccccc.....................................cccccccccccccccccc",
+     "cccccccccccccc......N..............................cccccccccccccccccc",
      "cccccccccccccc.....................................cccccccccccccccccc",
      "ccccccccccccc...ccc......ccc.........ccc......ccc..cccccccccccccccccc",
      "ccccccccccccc...ccc......ccc.........ccc......ccc..cccccccccccccccccc",
      "ccccccccccccc...ccc......ccc.........ccc......ccc..cccccccccccccccccc",
      "ccccccccccccc........cc...................cc.......cccccccccccccccccc",
      "cccccccccccccc.......cc.........N.........cc.......cccccccccccccccccc",
-     "cccccccccccccc.......cc...................cc.......cccccccccccccccccc",
+     "cccccccccccccc.N.....cc...................cc.......cccccccccccccccccc",
      "cccccccccccccc.......cc...................cc.......cccccccccccccccccc",
      "ccccccccccccc......................................cccccccccccccccccc",
      "ccccccccccccc......................................cccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccN...Ncccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
@@ -2490120,6 +2490485,100 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Veteran Kiara",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_f.png",
+       "condition": [
+        "not:al_hano_kiara"
+       ],
+       "event": {
+        "lines": [
+         "Kiara: I've battled across the world. Show me what Alola's Trainers are made of!"
+        ],
+        "flag": "al_hano_kiara",
+        "battle": {
+         "name": "Veteran Kiara",
+         "class": "VETERAN",
+         "sprite": "sm_veteranf_gen7.png",
+         "team": [
+          732
+         ],
+         "levels": [
+          27
+         ],
+         "rewards": {
+          "balls": 2,
+          "METRONOME": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Kiara: Splendid. Keep this - a Metronome, for steady rhythm in battle."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Veteran Kiara",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kiara: The resort is lovely, but I miss the road."
+        ]
+       },
+       "_look": "sheet:kx_veteran_f.png"
+      }
+     ],
+     [
+      {
+       "text": "Golf Buddies Tara & Tina",
+       "action": "EVENT",
+       "_look": "sheet:hg_dancer.png",
+       "condition": [
+        "not:al_hano_golf"
+       ],
+       "event": {
+        "lines": [
+         "Tara: Fore! Tina: Fore! Two dancers, two styles - take us both on!"
+        ],
+        "flag": "al_hano_golf",
+        "battle": {
+         "name": "Golf Buddies Tara & Tina",
+         "class": "GOLF_BUDDIES",
+         "sprite": "sm_dancer_gen7.png",
+         "team": [
+          7041,
+          7042
+         ],
+         "levels": [
+          26,
+          26
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Tina: A hole in one... for you."
+          ]
+         },
+         "double": true
+        }
+       }
+      },
+      {
+       "text": "Golf Buddies Tara & Tina",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Tara: Golf by day, dancing by night!"
+        ]
+       },
+       "_look": "sheet:hg_dancer.png"
+      }
+     ],
      [
       {
        "text": "Aether Branch Chief Faba",
@@ -2490154,7 +2490613,85 @@
         ]
        }
       }
-     ]
+     ],
+     [
+      {
+       "text": "Machamp costume",
+       "action": "EVENT",
+       "_look": "mon:68",
+       "no_tag": true,
+       "condition": [
+        "al_hano_golf",
+        "not:al_hano_attract"
+       ],
+       "event": {
+        "lines": [
+         "Man in a Machamp costume: Four arms, all clapping for that battle! Take this.",
+         "{player_name} received TM Attract!"
+        ],
+        "gift_item": {
+         "TM240": 1
+        },
+        "flag": "al_hano_attract"
+       }
+      },
+      {
+       "text": "Machamp costume",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Man in a Machamp costume: It's hot in here... but the kids love it!"
+        ]
+       },
+       "_look": "mon:68",
+       "no_tag": true
+      }
+     ],
+     {
+      "text": "Pokemon Breeder",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Breeder: Show me a Pokemon that's grown thirty levels since you met it - now that's a bond! (Ribbons aren't kept in this game.)"
+       ]
+      },
+      "_look": "sheet:kx_breeder_m.png"
+     },
+     {
+      "text": "Dancer Ronda",
+      "action": "EVENT",
+      "_look": "sheet:hg_dancer.png",
+      "event": {
+       "lines": [
+        "Ronda: A Z-Move showdown! Dance with me - once a day!"
+       ],
+       "daily": true,
+       "flag": "al_hano_ronda",
+       "done": [
+        "Ronda: That's my dancing done for today. Again tomorrow!"
+       ],
+       "battle": {
+        "name": "Dancer Ronda",
+        "class": "DANCER",
+        "sprite": "sm_dancer_gen7.png",
+        "team": [
+         739
+        ],
+        "levels": [
+         26
+        ],
+        "rewards": {
+         "balls": 1,
+         "FULL_HEAL": 5
+        },
+        "dialogue": {
+         "player_won": [
+          "Ronda: What moves! Here - five Full Heals, for your encore."
+         ]
+        }
+       }
+      }
+     }
     ],
     "signs": [],
     "hidden": {
@@ -2517986,7 +2518523,7 @@
    "cccccccccc....ccc......ccccccccccccccccc",
    "cccccccccc.....cc......ccccccccccccccccc",
    "ccccccccc..............ccccccccccccccccc",
-   "ccccccccc.........c..c.ccccccccccccccccc",
+   "ccccccccc.........c.Nc.ccccccccccccccccc",
    "cccccccccc......ccc..ccc.ccccccccccccccc",
    "ccccccccccc......N.....N.ccccccccccccccc",
    "ccccccccccc..............ccccccccccccccc",
@@ -2518034,6 +2518571,33 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Multi Battles",
+     "action": "EVENT",
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "al_tree_met"
+     ],
+     "event": {
+      "world": "battle_tree",
+      "multi": true
+     }
+    },
+    {
+     "text": "Multi Battles",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Multi Battles: you and a partner against two Trainers. Talk to Red and Blue first!"
+      ]
+     },
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "not:al_tree_met"
+     ]
+    }
+   ],
    [
     {
      "text": "Red",

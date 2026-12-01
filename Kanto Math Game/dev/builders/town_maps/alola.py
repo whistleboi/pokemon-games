@@ -3695,7 +3695,8 @@ MAPS.update({"SEAFOLK_VILLAGE": SEAFOLK_VILLAGE, "PONI_WILDS": PONI_WILDS, "ANCI
 # when batch 11 lands. Resolution Cave (287): down to its inner chamber (288), Zygarde on its platform (the area's boss,
 # Lv. 60, to catch). The Battle Tree (300): Red and Blue meet you the first time (pick one to battle - Ultra Moon's
 # 159 / 160), then stay on as the Battle Legends: the Single Battle counter (Red at the end of the streak) and the Double
-# Battle counter (Blue's) - src/world/frontier.py "tree" / "tree_double". (The Multi Battles with Rada: left out.)
+# Battle counter (Blue's) - src/world/frontier.py "tree" / "tree_double". Batch 18c: the Multi Battle counter (the file's
+# person 1, by the stairs up) - a partner from the Trainers you scouted, Red and Blue from the start (src/world/battle_tree.py).
 RESOLUTION_CAVE = route("RESOLUTION_CAVE", {}, exits={301: ("e", "PONI_MEADOW")}, doors={302: ("house", "inner")},
                         rooms={"inner": _room("RESOLUTION_INNER", {}, 287, title="Resolution Cave", parts=True)})
 _rooms_out(RESOLUTION_CAVE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in RESOLUTION_CAVE["inside"].items()})
@@ -3760,6 +3761,10 @@ BATTLE_TREE = town("BATTLE_TREE", {
          "condition": ["al_tree_met"]},
         _say("Double Battles", "Double Battles, four Pokemon each. Talk to Red and Blue first!", _look="sheet:al_nurse.png",
              condition=["not:al_tree_met"])],
+    1: [{"text": "Multi Battles", "action": "EVENT", "_look": "sheet:al_nurse.png", "condition": ["al_tree_met"],
+         "event": {"world": "battle_tree", "multi": True}},
+        _say("Multi Battles", "Multi Battles: you and a partner against two Trainers. Talk to Red and Blue first!",
+             _look="sheet:al_nurse.png", condition=["not:al_tree_met"])],
 }, {}, {}, exits={301: ("v", "PONI_GAUNTLET")})
 
 MAPS.update({"RESOLUTION_CAVE": RESOLUTION_CAVE, "BATTLE_TREE": BATTLE_TREE})
@@ -5153,6 +5158,105 @@ for _hk in ("RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE"):
     _rows_set(MAPS[_hk]["rooms"]["hall"], [(10, 24), (11, 24), (15, 24), (16, 24), (17, 24)], "b")
 _r12 = [(x, y) for x, y in _RIDE["rough"]["ALOLA_ROUTE_12"] if ALOLA_ROUTE_12["art"][y][x] in '."']
 _bar(ALOLA_ROUTE_12, _r12, ["al_ride_mudsdale"], ["(Rough, rocky ground. Mudsdale Gallop could cross it.)"])
+
+
+# ==================================================================================================== batch 18b (main)
+# Side people and gifts (12-01, Jordan via the hub; USUM parts 4, 11 and 13 on Bulbapedia, in our words).
+# Route 3: the Pokemon Breeder by the eastern grass north of the bridge gives a Soothe Bell; the pile of Berries by the
+# Berry tree (a Berry a day, a Crabrawler guarding it: alola_side.py); the flying shadows circling the rocky outcrop
+# swoop down - Spearow, or Rufflet (Ultra Sun's side) / Vullaby (Ultra Moon's), Lv. 10-13, again each time.
+_add_person(ALOLA_ROUTE_3, *_open_near("ALOLA_ROUTE_3", 47, 44), [
+    {"text": "Pokemon Breeder", "action": "EVENT", "_look": "sheet:kx_breeder_m.png", "condition": ["not:al_r3_soothe"],
+     "event": {"lines": ["Breeder: Pokemon that feel loved grow stronger. Here - a bell whose sound soothes them.",
+                         "{player_name} received a Soothe Bell!"], "gift_item": {"SOOTHE_BELL": 1}, "flag": "al_r3_soothe"}},
+    _say("Pokemon Breeder", "Breeder: Let your Pokemon hold the Soothe Bell. It'll warm to you all the faster.",
+         _look="sheet:kx_breeder_m.png")])
+_add_person(ALOLA_ROUTE_3, *_open_near("ALOLA_ROUTE_3", 30, 46), {
+    "text": "Berry pile", "action": "EVENT", "_look": "unseen", "no_tag": True,
+    "event": {"world": "alola_side", "berry_pile": {"key": "al_r3_pile", "crab": [739, 10, 13]},
+              "lines": ["(A pile of Berries lies under the Berry tree.)"]}})
+for _sx, _sy in ((22, 30), (26, 33)):
+    _add_person(ALOLA_ROUTE_3, *_open_near("ALOLA_ROUTE_3", _sx, _sy), [
+        {"text": "Shadow", "action": "EVENT", "_look": "mon:21", "no_tag": True, "condition": [_side],
+         "event": {"world": "kalos_story", "wild": [[21, 70, 10, 13], [_bird, 30, 10, 13]],
+                   "lines": ["(A shadow circling overhead swoops down at you!)"]}}
+        for _side, _bird in ((SIDE_SUN, 627), (_SIDE_MOON, 629))])
+
+# The Hano Grand Resort. Outside: Reporter Rita interviews Chuuster, a celebrity Pikachu about to wed - beat her and
+# Chuuster gives you a Pikanium Z (its Z-Move isn't built yet: ROADMAP_ALOLA 19), the Gentleman beside it teaches a
+# Pikachu Volt Tackle, and the boy watching the wedding gives a Rose Incense. Inside: Golf Buddies Tara and Tina (a
+# double battle; the man in the Machamp costume gives TM Attract), Veteran Kiara (a Metronome), the Pokemon Breeder who
+# admires a well-grown Pokemon, and Dancer Ronda's Z-Move showdown (once a day, five Full Heals).
+_HN, _HL = HANO_GRAND_RESORT, HANO_GRAND_RESORT["rooms"]["lobby"]
+_add_person(_HN, *_open_near("HANO_GRAND_RESORT", 24, 26), [
+    {"text": "Reporter Rita", "action": "EVENT", "_look": "sheet:hg_reporter.png", "condition": ["not:al_hano_rita"],
+     "event": {"lines": ["Rita: A Trainer at Chuuster's wedding? Then give our viewers a battle to remember!"],
+               "flag": "al_hano_rita",
+               "battle": _fight("Reporter Rita", "REPORTER", "pt_reporter.png", [241], [26], None,
+                                "Rita: What a scoop! Chuuster, I think you've found a new fan.", balls=2)}},
+    _say("Reporter Rita", "Rita: Chuuster's wedding is the story of the year!", _look="sheet:hg_reporter.png")])
+_add_person(_HN, *_open_near("HANO_GRAND_RESORT", 26, 24), [
+    {"text": "Chuuster", "action": "EVENT", "_look": "mon:25", "no_tag": True, "condition": ["al_hano_rita", "not:al_pikanium"],
+     "event": {"lines": ["Chuuster: Pika pika! (It hands you a sparkling crystal.)", "{player_name} received a Pikanium Z!"],
+               "gift_item": {"PIKANIUM_Z": 1}, "flag": "al_pikanium"}},
+    _say("Chuuster", "Chuuster: Pikachu! (It looks very happy.)", _look="mon:25", no_tag=True)])
+_add_person(_HN, *_open_near("HANO_GRAND_RESORT", 29, 26), [
+    {"text": "Gentleman", "action": "EVENT", "_look": "sheet:kx_gentleman.png", "condition": ["al_pikanium"],
+     "event": {"lines": ["Gentleman: Chuuster's crystal needs Volt Tackle to shine. Shall I teach it to your Pikachu?"],
+               "tutor": {"move": "VOLT-TACKLE"},
+               "fail": ["Gentleman: Ah, only a Pikachu can learn Chuuster's move. Bring one by!"]}},
+    _say("Gentleman", "Gentleman: A Pikachu wedding! What a fine day.", _look="sheet:kx_gentleman.png")])
+_add_person(_HN, *_open_near("HANO_GRAND_RESORT", 27, 30), [
+    {"text": "Boy", "action": "EVENT", "_look": "sheet:kx_youngster.png", "condition": ["not:al_hano_incense"],
+     "event": {"lines": ["Boy: Wasn't the wedding lovely? They gave out these to the guests. You have one!",
+                         "{player_name} received a Rose Incense!"], "gift_item": {"ROSE_INCENSE": 1}, "flag": "al_hano_incense"}},
+    _say("Boy", "Boy: I want a Pikachu wedding when I grow up!", _look="sheet:kx_youngster.png")])
+_add_person(_HL, *_open_near("HANO_ROOM_139", 20, 29), [
+    {"text": "Golf Buddies Tara & Tina", "action": "EVENT", "_look": "sheet:hg_dancer.png", "condition": ["not:al_hano_golf"],
+     "event": {"lines": ["Tara: Fore! Tina: Fore! Two dancers, two styles - take us both on!"], "flag": "al_hano_golf",
+               "battle": _fight("Golf Buddies Tara & Tina", "GOLF_BUDDIES", "sm_dancer_gen7.png", [7041, 7042], [26, 26], None,
+                                "Tina: A hole in one... for you.", balls=3, double=True)}},
+    _say("Golf Buddies Tara & Tina", "Tara: Golf by day, dancing by night!", _look="sheet:hg_dancer.png")])
+_add_person(_HL, *_open_near("HANO_ROOM_139", 15, 36), [
+    {"text": "Machamp costume", "action": "EVENT", "_look": "mon:68", "no_tag": True, "condition": ["al_hano_golf", "not:al_hano_attract"],
+     "event": {"lines": ["Man in a Machamp costume: Four arms, all clapping for that battle! Take this.",
+                         "{player_name} received TM Attract!"], "gift_item": {"TM240": 1}, "flag": "al_hano_attract"}},
+    _say("Machamp costume", "Man in a Machamp costume: It's hot in here... but the kids love it!", _look="mon:68", no_tag=True)])
+_add_person(_HL, *_open_near("HANO_ROOM_139", 21, 11), [
+    {"text": "Veteran Kiara", "action": "EVENT", "_look": "sheet:kx_veteran_f.png", "condition": ["not:al_hano_kiara"],
+     "event": {"lines": ["Kiara: I've battled across the world. Show me what Alola's Trainers are made of!"], "flag": "al_hano_kiara",
+               "battle": _fight("Veteran Kiara", "VETERAN", "sm_veteranf_gen7.png", [732], [27], None,
+                                "Kiara: Splendid. Keep this - a Metronome, for steady rhythm in battle.", balls=2,
+                                rewards={"balls": 2, "METRONOME": 1})}},
+    _say("Veteran Kiara", "Kiara: The resort is lovely, but I miss the road.", _look="sheet:kx_veteran_f.png")])
+_add_person(_HL, *_open_near("HANO_ROOM_139", 30, 42), _say(
+    "Pokemon Breeder", "Breeder: Show me a Pokemon that's grown thirty levels since you met it - now that's a bond! "
+    "(Ribbons aren't kept in this game.)", _look="sheet:kx_breeder_m.png"))
+_add_person(_HL, *_open_near("HANO_ROOM_139", 34, 42), {
+    "text": "Dancer Ronda", "action": "EVENT", "_look": "sheet:hg_dancer.png",
+    "event": {"lines": ["Ronda: A Z-Move showdown! Dance with me - once a day!"], "daily": True, "flag": "al_hano_ronda",
+              "done": ["Ronda: That's my dancing done for today. Again tomorrow!"],
+              "battle": _fight("Dancer Ronda", "DANCER", "sm_dancer_gen7.png", [739], [26], None,
+                               "Ronda: What moves! Here - five Full Heals, for your encore.", balls=1,
+                               rewards={"balls": 1, "FULL_HEAL": 5})}})
+
+# Konikoni City's market street: the incense stall (the nine baby-Pokemon incenses), the Hiker's herbal medicine, and
+# the Dancer's daily massage for your lead Pokemon. (The TM stall's stock isn't in our sources: ROADMAP_ALOLA 19.)
+_add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 30, 54), {
+    "text": "Incense stall", "action": "EVENT", "_look": "sheet:kx_woman.png",
+    "event": {"lines": ["Seller: Incense! Hold one while your Pokemon find Eggs, and something rare may hatch."],
+              "stock": ["SEA_INCENSE", "LAX_INCENSE", "ROSE_INCENSE", "PURE_INCENSE", "ROCK_INCENSE", "ODD_INCENSE",
+                        "LUCK_INCENSE", "FULL_INCENSE", "WAVE_INCENSE"]}})
+_add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 34, 52), {
+    "text": "Hiker", "action": "EVENT", "_look": "sheet:kx_hiker.png",
+    "event": {"lines": ["Hiker: Herbal medicine! Bitter, but it works. Your Pokemon might not thank you, though."],
+              "stock": ["HEAL_POWDER", "ENERGY_POWDER", "ENERGY_ROOT", "REVIVAL_HERB"]}})
+_add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 51), {
+    "text": "Dancer", "action": "EVENT", "_look": "sheet:hg_dancer.png",
+    "event": {"lines": ["Dancer: A massage for your partner? It's free - once a day!"],
+              "salon": {"key": "al_konikoni_massage", "gain": 10,
+                        "said": "(Rub, rub...) {mon} looks completely relaxed!",
+                        "again": ["Dancer: My hands need a rest. Come back tomorrow!"]}}})
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
