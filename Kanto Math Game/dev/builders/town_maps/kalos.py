@@ -6091,6 +6091,11 @@ _add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), {"text": "Professor Sycamore ", 
                                                   "event": {"world": "kalos_story", "kanto_others": True}})
 
 
+# (11-30, the playthrough: Korrina's Gym's skate ramps are X's ledge tags, and a walked town has no ledges - they were walls,
+#  so nobody got past the entrance. On skates the ramps go both ways: plain floor.)
+_SG = SHALOUR["rooms"]["gym"]
+_SG["art"] = [r.replace("_", ".").replace("(", ".").replace(")", ".") for r in _SG["art"]]
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
