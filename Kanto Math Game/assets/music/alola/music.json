@@ -23,7 +23,14 @@
   "PANIOLA_TOWN": "nj_t02",
   "PANIOLA_RANCH": "nj_farm",
   "ALOLA_ROUTE_5": "nj_r_03",
-  "BROOKLET_HILL": "nj_r_03"
+  "BROOKLET_HILL": "nj_r_03",
+  "ALOLA_ROUTE_6": "nj_r_03",
+  "ROYAL_AVENUE": "nj_croyal",
+  "ALOLA_ROUTE_7": "nj_r_03",
+  "WELA_VOLCANO_PARK": "nj_d01",
+  "DIVIDING_PEAK_TUNNEL": "nj_cave",
+  "ALOLA_ROUTE_8": "nj_r_03",
+  "LUSH_JUNGLE": "nj_islandfes"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",
@@ -50,7 +57,12 @@
   "HEAHEA_CITY:center": "nj_pokecen",
   "HEAHEA_CITY:lab": "nj_labo02",
   "PANIOLA_TOWN:center": "nj_pokecen",
-  "ALOLA_ROUTE_5:center": "nj_pokecen"
+  "ALOLA_ROUTE_5:center": "nj_pokecen",
+  "ROYAL_AVENUE:dome": "nj_studium",
+  "ROYAL_AVENUE:megamart": "nj_market01",
+  "ROYAL_AVENUE:center": "nj_pokecen",
+  "ALOLA_ROUTE_8:aether": "nj_base",
+  "ALOLA_ROUTE_8:center": "nj_pokecen"
  },
  "kinds": {
   "center": "nj_pokecen",

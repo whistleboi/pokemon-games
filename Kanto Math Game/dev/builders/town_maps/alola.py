@@ -1593,6 +1593,7 @@ ROYAL_AVENUE = town("ROYAL_AVENUE", {}, {
     "house_143": _room("ROYAL_ROOM_143", {}, 92),
 }, exits={301: ("<", "ALOLA_ROUTE_6"), 302: ("^", "ALOLA_ROUTE_7")})
 _rooms_out(ROYAL_AVENUE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ROYAL_AVENUE["inside"].items()})
+_shut(ROYAL_AVENUE["rooms"]["dome"], [(2, 21), (33, 21)])   # (two tiles over gaps at the lobby's ends: the live scene's holes)
 _bar(ROYAL_AVENUE, _tiles(ROYAL_AVENUE, "^"), [B5_ROYAL],
      ["A crowd's heading into the Battle Royal Dome. Better see what all the fuss is about first!"])
 _add_person(ROYAL_AVENUE, *_open_near("ROYAL_AVENUE", 29, 16), [
@@ -1715,6 +1716,142 @@ _people(_summit, "WELA_SUMMIT", {
     4: _say("Marowak", "Marowak: Rawk rawk! (It keeps the beat.)", _look="mon:2018", no_tag=True),
 })
 MAPS["WELA_VOLCANO_PARK"] = WELA_VOLCANO_PARK
+
+# ------------------------------------------------------------------------------------------------- Dividing Peak Tunnel
+# Its own world (zone 93, set 77): 301 south to Route 7, 302 north to Route 8. Two of the Ultra Recon Squad investigate
+# it (USUM part 10: Dulse and Zossie in Ultra Sun, Phyco and Soliera in Ultra Moon - the file's people 1-4).
+MALLOW_DONE = "al_mallow_trial"
+_URS = [_say("Ultra Recon Squad", "Dulse: ...This tunnel's aura readings are strange. We are the Ultra Recon Squad - "
+             "we come from far away. Please, do not mind us.", condition=[SIDE_SUN]),
+        _say("Ultra Recon Squad", "Soliera: We are the Ultra Recon Squad, here to study this world's light. "
+             "The readings in this tunnel... are unusual.", condition=[_SIDE_MOON])]
+DIVIDING_PEAK_TUNNEL = route("DIVIDING_PEAK_TUNNEL", {1: _URS},
+                             exits={301: ("v", "ALOLA_ROUTE_7"), 302: ("^", "ALOLA_ROUTE_8")})
+MAPS["DIVIDING_PEAK_TUNNEL"] = DIVIDING_PEAK_TUNNEL
+
+# ------------------------------------------------------------------------------------------------------------ Route 8
+# Zone 84 (set 71) with Route 5's north end joined in (set 68: the stretch between Route 8's seam 305 and Lush Jungle's
+# entrance - Route 5's warp 303, here the way "g" into the jungle). 301 east: the Dividing Peak Tunnel; 302: the jungle's
+# cave mouth; doors 303 -> 138 the Aether Foundation building, 306 / 307 -> 141 / 142 the Roadside Motel (Gladion in
+# 141), 304 -> 148 the Fossil Restoration Center's yard, 308 -> 160 the Pokemon Center. Colress by the Aether building:
+# TM43 Flame Charge (our TM038); Hau outside the Center. Trainers: Ultra Moon's teams, Ace Trainer Eileen last.
+_LUSH_GATE = (48, 50)
+ALOLA_ROUTE_8 = route("ALOLA_ROUTE_8", {
+    12: [{"text": "Colress", "action": "EVENT", "condition": ["not:al_r8_colress"],
+          "event": {"lines": ["Scientist: Ah, a Trainer! I study the bonds between people and Pokemon. I'm Colress.",
+                              "Colress: Strength draws out a Pokemon's potential... take this, and show me yours.",
+                              "{player_name} received TM43 (Flame Charge)!"],
+                    "gift_item": {"TM038": 1}, "flag": "al_r8_colress"}},
+         _say("Colress", "Colress: Lush Jungle lies just past Route 5's north end. Fascinating place.",
+              condition=["al_r8_colress"])],
+    9: _say("Hau", "Hau: Mallow's trial is in Lush Jungle - it's said to be full of tasty stuff! Let's go!",
+            _look="sheet:al_hau.png", condition=["not:" + MALLOW_DONE]),
+}, exits={301: ("e", "DIVIDING_PEAK_TUNNEL")},   # (302, the jungle cave's mouth: shut - two ways between one pair of
+#  maps are matched by order, and the jungle's cave floor comes after its main one while Route 8's cave mouth comes first:
+#  arrivals swapped. The south way "f" is the jungle's way; the cave and its pocket here wait - USUM's shortcut)
+    doors={303: ("house", "aether"), 306: ("house", "motel_141"), 307: ("house", "motel_142"), 304: ("house", "fossil"),
+           308: ("center", "center")},
+    rooms={"aether": _room("ROUTE8_AETHER", {1: _say("Aether Employee", "Aether Employee: The Aether Foundation cares for "
+                                                     "Pokemon hurt in the wild - and by people. Welcome!",
+                                                     _look="sheet:al_aether_f.png")}, 84),
+           "motel_141": _room("ROUTE8_ROOM_141", {}, 84),
+           "motel_142": _room("ROUTE8_ROOM_142", {}, 84),
+           "fossil": _room("FOSSIL_CENTER", {1: _say("Pokemon Breeder", "Breeder: Fossils! One day I'll bring ancient "
+                                                    "Pokemon back to life right here.")}, 84),
+           "center": _room("ROUTE8_CENTER", _center_people("ROUTE8_CENTER"), 84)})
+_rooms_out(ALOLA_ROUTE_8, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_8["inside"].items()})
+_r8 = [list(r) for r in ALOLA_ROUTE_8["art"]]
+_r8[_LUSH_GATE[1]][_LUSH_GATE[0]] = "f"
+ALOLA_ROUTE_8["art"] = ["".join(r) for r in _r8]
+ALOLA_ROUTE_8["exits"]["f"] = "LUSH_JUNGLE"
+_shut(ALOLA_ROUTE_8, _rect(76, 26, 86, 42))   # (the cave mouth's pocket, reached only from the jungle's cave: shut with it)
+_add_person(ALOLA_ROUTE_8["rooms"]["motel_141"], *_open_near("ROUTE8_ROOM_141", 6, 6),
+            _say("Gladion", "Gladion: ...What? Get out.", _look=_GLADION))
+_spots(ALOLA_ROUTE_8, "ALOLA_ROUTE_8", [(70, 12, "Backpacker Kiana", "l"), (52, 14, "Rising Star Mikey", "d"),
+                                        (40, 10, "Rising Star Nicki", "r"), (100, 16, "Scientist Tyrone", "l"),
+                                        (24, 30, "Preschooler Kaleb", "r"), (10, 50, "Golfer Maile", "r"),
+                                        (36, 62, "Golfer Alan", "l"), (108, 24, "Ace Trainer Eileen", "u")])
+_items(ALOLA_ROUTE_8, "ALOLA_ROUTE_8", "route8")
+_items(ALOLA_ROUTE_8["rooms"]["fossil"], "FOSSIL_CENTER", "fossil_center")
+MAPS["ALOLA_ROUTE_8"] = ALOLA_ROUTE_8
+
+# ------------------------------------------------------------------------------------------------------------ Lush Jungle
+# Zone 105 (set 87) and its parts as rooms: 302 -> the Mago Berry trees (106, set 88), 303 -> the Honey bushes (107,
+# set 89; 106 <-> 107 by their own way), 304 / 305 -> the Sudowoodo trees (108, set 90), whose 303 leads into the cave
+# (109, set 91) - its way out to Route 8 shut for now, see Route 8). 301 south: Route 5's north end (on Route 8's map). Mallow's trial (USUM part 10): she
+# sends you for the Mallow Special's three ingredients, one area at a time - a Mago Berry (a Fomantis, Lv. 17), Honey (a
+# Comfey, Lv. 21), a Big Root (a Sudowoodo, Lv. 24) - then the dish draws Totem Lurantis (Lv. 24, Power Herb, +2 Speed;
+# allies Kecleon and Comfey; the side areas are rooms, so no wild Pokemon there yet). After: the Grassium Z and ten Nest Balls; Kukui's TM67 Smart Strike (our TM053).
+
+
+def _ingredient(text, flag, need, sid, lv, moves, said, got):
+    return [{"text": text, "action": "EVENT", "no_tag": True, "condition": [need, "not:" + flag],
+             "event": {"lines": said, "flag": flag,
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "mallow.png", "team": [sid],
+                                  "levels": [lv], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
+                                  "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": got}}}},
+            _say(text, "(Nothing more to gather here.)", no_tag=True, condition=[flag])]
+
+
+_LUSH_ROOMS = {
+    "nw": _room("LUSH_JUNGLE_NW", {2: _ingredient(
+        "Mago Berry tree", "al_lush_mago", "al_lush_start", 753, 17, ["RAZOR-LEAF", "LEAFAGE", "FURY-CUTTER", "GROWTH"],
+        ["(You reach for a Mago Berry... it was a Fomantis's stash!)"],
+        ["(The Fomantis backs off. You picked the Mago Berry!)"])}, 105, {302: "n"}),
+    "n": _room("LUSH_JUNGLE_N", {3: _ingredient(
+        "Honey bush", "al_lush_honey", "al_lush_mago", 764, 21, ["VINE-WHIP", "DRAINING-KISS", "SWEET-KISS", "LEECH-SEED"],
+        ["(You reach into the bush for the Honey... a Comfey bursts out!)"],
+        ["(The Comfey flutters away. You gathered the Honey!)"])}, 105, {302: "nw"}),
+    "e": _room("LUSH_JUNGLE_E", {2: _ingredient(
+        "Odd tree", "al_lush_root", "al_lush_honey", 185, 24, ["ROCK-THROW", "ROCK-TOMB", "WOOD-HAMMER", "FLAIL"],
+        ["(You tug at a Big Root among the trees... the tree moves! It's a Sudowoodo!)"],
+        ["(The Sudowoodo stomps off. You pulled up the Big Root!)"])}, 105, {303: "cave"}),
+    "cave": _room("LUSH_JUNGLE_CAVE", {}, None, {301: "e"}),
+}
+for _x, _y in ((16, 13), (16, 14), (15, 14)):   # (the Mago trees' way up north: a gap in the file's floor, two rows)
+    _r = _LUSH_ROOMS["nw"]["art"]
+    _r[_y] = _r[_y][:_x] + "." + _r[_y][_x + 1:]
+_cv = _LUSH_ROOMS["cave"]
+_TOTEM_LURANTIS = {"name": "Totem Lurantis", "class": "POKEMON", "sprite": "mallow.png", "team": [754], "levels": [24],
+                   "movesets": {"754": ["LOW-SWEEP", "X-SCISSOR", "SOLAR-BLADE", "SYNTHESIS"]}, "held": ["POWER_HERB"],
+                   "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                   "totem": {"aura": {"SPE": 2},
+                             "ally": {"id": 352, "level": 22, "moves": ["SUNNY-DAY", "ANCIENT-POWER", "DIZZY-PUNCH", "SCREECH"]},
+                             "ally2": {"id": 764, "level": 22,
+                                       "moves": ["SUNNY-DAY", "FLORAL-HEALING", "FLOWER-SHIELD", "MAGICAL-LEAF"]}},
+                   "dialogue": {"player_won": ["(Totem Lurantis folds its petals and slips back into the jungle.)"]}}
+_MALLOW_TRIAL = {"text": "Captain Mallow", "action": "EVENT", "_look": _MALLOW, "event": {"stages": [
+    {"requires": [KIAWE_DONE], "flag": "al_lush_start",
+     "lines": ["Mallow: Welcome to Lush Jungle! My trial: help me cook the Mallow Special!",
+               "Mallow: I need three ingredients - a Mago Berry from the north-west, Honey from the north, and a Big Root "
+               "from the east. One at a time, please!"]},
+    {"requires": ["al_lush_start", "al_lush_mago", "al_lush_honey", "al_lush_root"], "flag": MALLOW_DONE,
+     "also_flags": ["LUSH_JUNGLE_boss_defeated"],
+     "lines": ["Mallow: Mago Berry, Honey, Big Root - perfect! Into the pot... The Super Mallow Special is done!",
+               "Mallow: Here it comes - the aroma's drawn in the Totem Pokemon!", "Totem Lurantis appears! Its aura flares up!"],
+     "battle": _TOTEM_LURANTIS},
+    {"requires": [MALLOW_DONE], "flag": "al_grassium",
+     "lines": ["Mallow: You did it! My trial is complete. Take the Grassium Z - and the pose for Bloom Doom!",
+               "{player_name} received the Grassium Z!", "Mallow: And ten Nest Balls!",
+               "Kukui: Woo! Every trial on Akala, cleared! Here's a TM from me, cousin.",
+               "{player_name} received TM67 (Smart Strike)!",
+               "Kukui: Meet me at the Dimensional Research Lab in Heahea City. Then it's Olivia's grand trial!"],
+     "gift_item": {"GRASSIUM_Z": 1, "NEST_BALL": 10, "TM053": 1}, "heal": True},
+], "done": ["Mallow: Olivia's grand trial is next! Professor Kukui's waiting at the lab in Heahea City."]}}
+LUSH_JUNGLE = route("LUSH_JUNGLE", {}, exits={301: ("e", "ALOLA_ROUTE_8")},
+                    doors={302: ("house", "nw"), 303: ("house", "n"), 304: ("house", "e"), 305: ("house", "e")},
+                    rooms=_LUSH_ROOMS)
+_rooms_out(LUSH_JUNGLE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in LUSH_JUNGLE["inside"].items()})
+_add_person(LUSH_JUNGLE, *_open_near("LUSH_JUNGLE", 23, 41), _MALLOW_TRIAL)
+_ld = {d["id"]: (d["x"], d["y"]) for d in GEO["LUSH_JUNGLE"]["doors"]}
+_bar(LUSH_JUNGLE, [_ld[302]], ["al_lush_start"], ["Mallow: Talk to me first! The trial starts here at the entrance."])
+_bar(LUSH_JUNGLE, [_ld[303]], ["al_lush_mago"], ["Mallow: The Mago Berry first - the trees to the north-west!"])
+_bar(LUSH_JUNGLE, [_ld[304], _ld[305]], ["al_lush_honey"], ["Mallow: Honey next - the bushes up north!"])
+for _k, _gk in (("", "LUSH_JUNGLE"), ("nw", "LUSH_JUNGLE_NW"), ("n", "LUSH_JUNGLE_N"), ("e", "LUSH_JUNGLE_E"),
+                ("cave", "LUSH_JUNGLE_CAVE")):
+    _items(LUSH_JUNGLE["rooms"][_k] if _k else LUSH_JUNGLE, _gk, _gk.lower())
+MAPS["LUSH_JUNGLE"] = LUSH_JUNGLE
+
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)

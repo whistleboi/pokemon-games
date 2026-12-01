@@ -51,6 +51,9 @@ PLACES = {
     "ALOLA_ROUTE_6": (69, [0, 1, 2]),    # (Eevee, Igglybuff, Mudbray, Pikipek, Yungoos, Grubbin, Oricorio...)
     "ALOLA_ROUTE_7": (70, [7, 8]),       # (the beach's dirt clouds: Alolan Diglett - the sea's wait for the Lapras Paddle)
     "ALOLA_WELA_VOLCANO": (83, [0, 1, 2, 3, 4]),   # (Wela Volcano Park: Cubone, Kangaskhan, Magby, Fletchling, Salandit)
+    "DIVIDING_PEAK_TUNNEL": (77, [0, 1, 2]),        # (Kecleon's shadows, Wimpod)
+    "ALOLA_ROUTE_8": (71, [7, 8, 9, 10, 11]),       # (the fields: Fletchling, Alolan Rattata, Yungoos, Salandit, Stufful)
+    "ALOLA_LUSH_JUNGLE": (87, [0, 1]),              # (Metapod, Paras, Pinsir, Hoothoot, Bonsly, Trumbeak, Fomantis, Morelull...)
 }
 
 

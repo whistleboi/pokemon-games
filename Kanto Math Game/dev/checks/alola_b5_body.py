@@ -180,4 +180,55 @@ settle(80)
 _pl = tuple(getattr(getattr(g.current_state, "run", None), "player", None) or ())
 check(_pl == _w[_a], f"a tunnel carries you across the mountain ({_a} -> {_pl}, want {_w[_a]})")
 
+print("6) the Dividing Peak Tunnel, Route 8 (with Route 5's north end), Lush Jungle and Mallow's trial")
+T8, LJ = _tm["ALOLA_ROUTE_8"], _tm["LUSH_JUNGLE"]
+check(_tm["DIVIDING_PEAK_TUNNEL"]["exits"] == {"v": "ALOLA_ROUTE_7", "^": "ALOLA_ROUTE_8"}, "the tunnel: Route 7 to Route 8")
+check(T8["exits"] == {"e": "DIVIDING_PEAK_TUNNEL", "f": "LUSH_JUNGLE"}
+      and set(T8["rooms"]) == {"aether", "motel_141", "motel_142", "fossil", "center"},
+      "Route 8: the tunnel, the jungle (by Route 5's north end), its five buildings")
+check(len(T8.get("trainer_spots") or []) == 8 and [t["name"] for t in _sp["ALOLA_ROUTE_8"]["trainer_pool"]][-1] == "Ace Trainer Eileen",
+      "Route 8's eight trainers (Ultra Moon's teams)")
+check(any((c.get("event") or {}).get("gift_item") == {"TM038": 1} for c in _opts_of(T8["people"])), "Colress: TM43 Flame Charge")
+check(set(LJ["rooms"]) == {"nw", "n", "e", "cave"}, "Lush Jungle: its four parts")
+_mt = next(c for c in _opts_of(LJ["people"]) if c.get("text") == "Captain Mallow")["event"]["stages"]
+_lt = _mt[1]["battle"]
+check(_lt["team"] == [754] and _lt["levels"] == [24] and _lt["totem"]["ally"]["id"] == 352 and _lt["totem"]["ally2"]["id"] == 764
+      and _lt["held"] == ["POWER_HERB"], "Totem Lurantis Lv. 24 (Power Herb), allies Kecleon and Comfey")
+check(_mt[2]["gift_item"] == {"GRASSIUM_Z": 1, "NEST_BALL": 10, "TM053": 1}, "the Grassium Z, ten Nest Balls, Kukui's TM67 Smart Strike")
+_ing = {r: [c for c in _opts_of(LJ["rooms"][r]["people"]) if (c.get("event") or {}).get("battle")] for r in ("nw", "n", "e")}
+check([_ing[r][0]["event"]["battle"]["team"][0] for r in ("nw", "n", "e")] == [753, 764, 185],
+      "the ingredients: Fomantis (Mago Berry), Comfey (Honey), Sudowoodo (Big Root)")
+check(sum(1 for b in LJ.get("barred", []) if b["until"]["condition"][0].startswith("al_lush_")) == 3,
+      "Mallow sends you to one area at a time")
+for _k, _sid in (("DIVIDING_PEAK_TUNNEL", "352"), ("ALOLA_ROUTE_8", "757"), ("ALOLA_LUSH_JUNGLE", "753")):
+    check(_sid in _ad.get(_k + "_PERCENTAGES", {}), f"{_k}: its table from the file")
+try:
+    st = _cm._start_event_battle(g, "LUSH_JUNGLE", dict(_lt), "al_mallow_trial")
+    _ot = getattr(getattr(st, "next_state", None), "opponent_team", None) or []
+    check([(p.id, p.level) for p in _ot][:1] == [(754, 24)], f"the Totem's battle starts ({[(p.id, p.level) for p in _ot]})")
+except Exception as e:
+    check(False, f"the Totem's battle starts ({e!r})")
+story.story_flags["al_kiawe_trial"] = True
+through("ALOLA_ROUTE_7", "f", "DIVIDING_PEAK_TUNNEL", "05_tunnel")
+through("DIVIDING_PEAK_TUNNEL", "^", "ALOLA_ROUTE_8", "06_route8")
+through("ALOLA_ROUTE_8", "e", "DIVIDING_PEAK_TUNNEL")
+through("ALOLA_ROUTE_8", "f", "LUSH_JUNGLE", "07_lush")
+_pl = tuple(getattr(getattr(g.current_state, "run", None), "player", None) or ())
+_e = next(((x, y) for y, r in enumerate(LJ["art"]) for x, c in enumerate(r) if c == "e"), None)
+check(_e and _pl and abs(_pl[0] - _e[0]) + abs(_pl[1] - _e[1]) <= 2, f"in by the jungle's south way ({_pl}, its 'e' at {_e})")
+through("LUSH_JUNGLE", "e", "ALOLA_ROUTE_8")
+_pl = tuple(getattr(getattr(g.current_state, "run", None), "player", None) or ())
+check(_pl and abs(_pl[0] - 48) + abs(_pl[1] - 50) <= 2, f"out onto Route 5's north end ({_pl})")
+
+print("7) every batch 5 map and room draws live: no walked tile over a gap in its 3D scene")
+from src.dungeon import live3d as _l3
+for _k in ("ALOLA_ROUTE_6", "ROYAL_AVENUE", "ALOLA_ROUTE_7", "WELA_VOLCANO_PARK", "DIVIDING_PEAK_TUNNEL", "ALOLA_ROUTE_8", "LUSH_JUNGLE"):
+    for _rk, _m in [(_k, _tm[_k])] + [(_k + "/" + r, v) for r, v in (_tm[_k].get("rooms") or {}).items()]:
+        _p = (_m.get("roofs") or {}).get("_picture") or {}
+        _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
+        _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s']) if _sc else ["no scene"]
+        if _h:
+            check(False, f"{_rk}: {len(_h)} walked tiles over gaps ({_h[:4]})")
+check(True, "the scenes cover every walked tile (the maps and their rooms)")
+
 print(f"\n##### {len(fails)} failures")
