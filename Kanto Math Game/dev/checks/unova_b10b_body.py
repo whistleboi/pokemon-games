@@ -142,8 +142,60 @@ if type(cur).__name__ in BATTLES:
     win(cur)
 settle(300)
 check(flags.get("beat_unova_champion"), "Champion of Unova")
+check(getattr(g.current_state, "room", None) == "temple" and flags.get("hall_of_fame_due_UNOVA_POKEMON_LEAGUE")
+      and not flags.get("b2_hall_of_fame"),
+      f"back in the temple after her, the walkway to the Hall of Fame open (11-30: it went straight to the screen and home, so "
+      f"b2_hall_of_fame - the post-game's key - was never set) ({type(g.current_state).__name__}, {getattr(g.current_state, 'room', None)})")
 story.current_area_key = "UNOVA_POKEMON_LEAGUE"
 check("b2_m46" not in mains(), f"the Journal: the League done ({mains()})")
+
+print("4) the Hall of Fame: the team recorded, then home to Aspertia (the roadmap's M7, 11-30)")
+flags["beat_unova_champion"] = True
+flags.pop("b2_hall_of_fame", None)
+_recs = len(story.story_flags.get("hall_of_fame_records") or [])
+_hof = tmaps["UNOVA_POKEMON_LEAGUE"]["rooms"]["hof"]
+_spot = next((x, y) for y, r in enumerate(_hof["art"]) for x, c in enumerate(r) if c == ".")
+st = town("UNOVA_POKEMON_LEAGUE", _spot, "hof")
+cur = until(("HallOfFameState",), 400)
+check(type(cur).__name__ == "HallOfFameState", f"entering the Hall: the Hall of Fame plays ({type(cur).__name__})")
+_r = story.story_flags.get("hall_of_fame_records") or []
+check(len(_r) == _recs + 1 and _r[-1]["region"] == "UNOVA" and [m["id"] for m in _r[-1]["team"]] == [p.id for p in story.player_team],
+      f"the team recorded in this save's Hall of Fame ({_r[-1]['team'] if _r else None})")
+for _ in range(60):   # (a tap moves it on: each Pokemon, the group, the phone, Mom's call)
+    if type(g.current_state).__name__ != "HallOfFameState":
+        break
+    g.current_state.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, unicode=chr(13), mod=0)])
+    settle(20)
+settle(200)
+check(flags.get("b2_hall_of_fame") and not flags.get("hall_of_fame_due_UNOVA_POKEMON_LEAGUE") and story.current_area_key == "ASPERTIA_CITY"
+      and getattr(g.current_state, "room", None) == "home",
+      f"then home to Aspertia, into the house ({story.current_area_key}, {getattr(g.current_state, 'room', None)})")
+
+print("5) the rematches after the Hall of Fame: their own teams at Black 2's levels, whatever yours (no level scaling)")
+story.player_team[0].level = 100
+for k in ("b2_e4_shauntal", "b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"):
+    flags.pop(k, None)
+st = town("UNOVA_POKEMON_LEAGUE", (15, 8), "shauntal")
+ok = talk(st, "Shauntal")
+cur = until(BATTLES, 800)
+t = team_of(cur)
+check(ok and [s for s, _l in t] == _TEAMS["143"]["team"] and [l for _s, l in t] == _TEAMS["143"]["levels"],
+      f"Shauntal's rematch: Black 2's rematch team and levels with a Lv 100 lead ({t})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+for k in ("b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"):
+    flags[k] = True
+st = town("UNOVA_POKEMON_LEAGUE", (16, 35), "temple")
+ok = talk(st, "Iris")
+cur = until(BATTLES, 800)
+t = team_of(cur)
+check(ok and [s for s, _l in t] == _TEAMS["536"]["team"] and [l for _s, l in t] == _TEAMS["536"]["levels"],
+      f"Iris's rematch: her rematch team at its own levels ({t})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(300)
+check(flags.get("beat_unova_champion") and len(story.story_flags.get("hall_of_fame_records") or []) >= _recs + 1,
+      "still Champion after the rematch")
 
 for f_ in fails:
     print("  -", f_)

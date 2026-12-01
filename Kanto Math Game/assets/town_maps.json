@@ -1156777,6 +1156777,10 @@
         2,
         2
        ],
+       "clear": [
+        "hall_of_fame_due_UNOVA_POKEMON_LEAGUE"
+       ],
+       "flag": "b2_hall_of_fame",
        "lines": [
         "...The new Champion headed for home."
        ]
