@@ -198,6 +198,34 @@ check(50 < len(_hit) < 110 and all(x[0] == _t[1] and 40 <= x[1] <= 55 for x in _
       f"on that place 40% of grass meetings are the outbreak, Lv 40-55 ({len(_hit)} of 200)")
 check(_sw.news(g, "UNOVA")[0].startswith("The electric bulletin board says"), "told on the gates' electric bulletin boards")
 
+print("11) roadmap: Blue-Striped Basculin (form 5010, its pictures from Black 2's own palettes)")
+from src.world import wild_tables as _wt
+from src.pokemon import breeding as _br
+check(prog["FORM_MAP"].get("5010", {}).get("id") == 550 and prog["FORM_MAP"]["5010"]["form"] == "blue_striped",
+      "Unova's FORM_MAP 5010: Basculin's Blue-Striped Form")
+_sd = json.load(open("assets/species_data.json", encoding="utf-8"))["5010"]
+check(_sd["abilities"][0] == "ROCKHEAD" and _sd["form_of"] == 550, "its ability: Rock Head where the Red-Striped has Reckless")
+import os as _os
+_files = ["assets/sprites/pokemon/5010.png", "assets/sprites/pokemon/back/5010.png", "assets/sprites/pokemon/shiny/5010.png",
+          "assets/sprites/pokemon/back/shiny/5010.png", "assets/dungeon/followers/5010.png", "assets/dungeon/followers/shiny/5010.png",
+          "assets/sprites/icons/5010.png"]
+check(all(_os.path.isfile(f) for f in _files), "its battle, follower and icon pictures (dev/builders/basculin_blue.py)")
+_area = {"wild_tables": {"ALL": {"surf": [[550, 1, 100, 20, 20]], "fish": [[550, 0, 100, 20, 20]]}}}
+check(_wt.pick(_area, "surf", _rnd.Random(1))[0] == 5010 and _wt.pick(_area, "fish", _rnd.Random(1))[0] == 550,
+      "a wild slot's form 1 is the Blue-Striped Basculin, form 0 the Red-Striped")
+_n = sum(1 for a in SP.values() for t in (a.get("wild_tables") or {}).values() for sl in t.values() for r in sl if r[0] == 550 and r[1] == 1)
+check(_n > 100, f"Blue-Striped slots in Unova's tables ({_n})")
+_raw = g.loader._fetch_raw(id_pool=[5010], area_data=SP["UNOVA_ROUTE_1"])
+_bb = Pokemon(_raw, g.assets, size_mult=3.125)
+check(_bb.form == "blue_striped" and int(getattr(_bb, "meta_id", 0) or 0) == 550, f"a wild one is built in its form ({_bb.form}, {getattr(_bb, 'meta_id', None)})")
+check(_br.egg_species(g, _bb) == 5010, "its Egg hatches a Blue-Striped Basculin")
+from src.pokemon import abilities as _ab
+check(_bb.types == ["WATER"] and _bb.base_stats.get("ATTACK") == 92, f"a Water type with Basculin's stats ({_bb.types}, {_bb.base_stats.get('ATTACK')})")
+check(_ab.key_for(g, _bb.id, 0) == "ROCKHEAD", f"its first ability is Rock Head ({_ab.key_for(g, _bb.id, 0)})")
+_red = open("assets/sprites/pokemon/550.png", "rb").read()
+check(_raw["img"] and _raw["img"] != _red and _raw["back_img"] == open("assets/sprites/pokemon/back/5010.png", "rb").read(),
+      "drawn in its blue stripes (its own front and back)")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

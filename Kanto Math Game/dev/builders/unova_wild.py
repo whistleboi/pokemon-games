@@ -105,11 +105,15 @@ def _put(raw, key, val, indent, after=None):
     return raw[:b] + "," + NL + _dump(key, val, indent) + raw[b:]
 
 
+FORM_SPLIT = {550}   # (species whose form numbers are forms we have: Basculin's stripes; another's differing bit - Route 3's
+#  rippling-water Corphish - is no form of ours)
+
+
 def merged(tb, tw):
     """One table for both versions (Jordan 11-20: the version pick changes the story, never the wild Pokemon; every species
     in one playthrough): a slot where White 2 has another species splits in two, Black 2's and White 2's, each at half its
-    chance and at its own levels (the Virbank Complex: Magby and Elekid). A form-only difference (Basculin's stripes) keeps
-    Black 2's: our data has one Basculin."""
+    chance and at its own levels (the Virbank Complex: Magby and Elekid). A form-only difference splits the same way
+    (11-30: Basculin's stripes - White 2 swaps the two forms' slots; Blue-Striped is our 5010, src/world/wild_tables.py)."""
     out = {}
     for season, kinds in tb.items():
         out[season] = {}
@@ -118,7 +122,7 @@ def merged(tb, tw):
             rows = []
             for i, s in enumerate(slots):
                 w = other[i] if i < len(other) else None
-                if w and w[0] != s[0]:
+                if w and (w[0] != s[0] or (w[1] != s[1] and s[0] in FORM_SPLIT)):
                     rows.append([s[0], s[1], s[2] / 2, s[3], s[4]])
                     rows.append([w[0], w[1], w[2] / 2, w[3], w[4]])
                 else:
