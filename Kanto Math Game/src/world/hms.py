@@ -47,11 +47,24 @@ USE_BADGE = {"KANTO": {"HM_CUT": "CASCADE", "HM_FLY": "THUNDER", "HM_SURF": "SOU
 # A region's own key item doing an HM's job on the map (Alola has no HMs - Jordan 11-30, questions/ALOLA.md 9: the Ride
 # Pager's rides as key items, each from where USUM gives it: Lana's Lapras Paddle at Brooklet Hill swims the water).
 RIDE_ITEMS = {"ALOLA": {"HM_SURF": "LAPRAS_PADDLE"}}
+# Rides registered to the Ride Pager by a story flag, doing an HM's job on the map (12-01, ROADMAP_ALOLA 18a): Tauros
+# Charge smashes the ride rocks (Hala, after the grand trial), Machamp Shove moves the boulders (Hapu's grandmother).
+RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ride_machamp"}}
+RIDE_WORDS = {"ALOLA": {"HM_ROCK_SMASH": ("A big rock is in the way.", "Tauros Charge could smash it!"),
+                        "HM_STRENGTH": ("A huge boulder is in the way.", "Machamp Shove could move it!")}}
+
+
+def ride_words(story, item):
+    """This region's own words for what blocks the way (its ride, not the HM), else None."""
+    return RIDE_WORDS.get(str(story.get_current_region()).upper(), {}).get(item)
 
 
 def _carried(story, item):
-    ride = RIDE_ITEMS.get(str(story.get_current_region()).upper(), {}).get(item)
-    return story.inventory.get(item, 0) > 0 or bool(ride and story.inventory.get(ride, 0) > 0)
+    region = str(story.get_current_region()).upper()
+    ride = RIDE_ITEMS.get(region, {}).get(item)
+    flag = RIDE_FLAGS.get(region, {}).get(item)
+    return (story.inventory.get(item, 0) > 0 or bool(ride and story.inventory.get(ride, 0) > 0)
+            or bool(flag and (getattr(story, "story_flags", None) or {}).get(flag)))
 
 
 def usable(story, item):
