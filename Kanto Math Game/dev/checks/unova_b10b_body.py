@@ -181,6 +181,9 @@ cur = until(BATTLES, 800)
 t = team_of(cur)
 check(ok and [s for s, _l in t] == _TEAMS["143"]["team"] and [l for _s, l in t] == _TEAMS["143"]["levels"],
       f"Shauntal's rematch: Black 2's rematch team and levels with a Lv 100 lead ({t})")
+_held = {int(p.id): getattr(p, "held_item", None) for p in (getattr(getattr(cur, "next_state", None) or cur, "opponent_team", None) or [])}
+check(_held.get(426) == "FLYING_GEM" and _held.get(609) == "SITRUS_BERRY",
+      f"...holding Black 2's items: Drifblim's Flying Gem, Chandelure's Sitrus Berry (11-30: the file's held_items were never given out) ({_held})")
 if type(cur).__name__ in BATTLES:
     win(cur)
 for k in ("b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"):

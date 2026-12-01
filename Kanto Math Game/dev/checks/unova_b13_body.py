@@ -226,6 +226,75 @@ _red = open("assets/sprites/pokemon/550.png", "rb").read()
 check(_raw["img"] and _raw["img"] != _red and _raw["back_img"] == open("assets/sprites/pokemon/back/5010.png", "rb").read(),
       "drawn in its blue stripes (its own front and back)")
 
+print("12) roadmap: a battle played turn by turn (the suites end battles as won): Route 4's Policeman Neagle, Black 2's own moves")
+from src.states.battle import TrainerBattleState as _TBS
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+
+
+def _click(pos):
+    for t_ in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP):
+        ev = pygame.event.Event(t_, button=1, pos=pos)
+        if not g.ui_manager.handle_events([ev]):
+            g.current_state.handle_events([ev])
+
+
+def _run(b, frames=900, log=None):
+    """Play frames like the game loop, clicking through what's said; stop when the menu waits (or the battle is over)."""
+    log = log if log is not None else []
+    for _ in range(frames):
+        st_ = g.current_state
+        box = getattr(st_, "dialogue_box", None)
+        if box is not None and box.visible:
+            shown = tuple(box.text_lines)
+            if getattr(_run, "_last", None) != (id(box), shown):
+                _run._last = (id(box), shown)
+                log.extend(shown)
+            _click(box.rect.center)
+        st_.update()
+        if st_ is not b:
+            break
+        if b.phase == "MENU" and not b.dialogue_box.visible and not b.turn_actions:
+            break
+    return log
+
+
+flags["unova_version"] = "BLACK_2"
+story.level_cap_mode = "NONE"
+_ace = mk(502); _ace.level = 26; _ace.preset_moves = ["RAZOR-SHELL", "WATER-GUN"]; _ace.moves = []   # (Dewott, Lv 26 to his Lv 22)
+from src.pokemon import moves as _mvl
+_mvl.ensure_moves(g, _ace) if hasattr(_mvl, "ensure_moves") else None
+_ace.current_hp = _ace.get_max_hp()
+story.player_team = [_ace]
+_money = story.money
+st = walked("UNOVA_ROUTE_4", (43, 21))
+st.trigger_trainer_battle(specific_index=5)
+cur = until(("TrainerIntroState",) + BATTLES, 300)
+b = getattr(cur, "next_state", None) or cur
+g.change_state(b); settle(1)
+_foe = (getattr(b, "opponent_team", None) or [None])[0]
+check(isinstance(b, _TBS) and _foe is not None and _foe.id == 507 and _foe.level == 22
+      and sorted(str(getattr(m_, "name", m_)).upper().replace(" ", "-") for m_ in _foe.moves) == ["BITE", "ODOR-SLEUTH", "TACKLE", "WORK-UP"],
+      f"Neagle's Herdier Lv 22 with Black 2's four moves ({_foe and [getattr(m_, 'name', m_) for m_ in _foe.moves]})")
+_log = _run(b)
+_turns, _foe_moves = 0, set()
+while g.current_state is b and b.phase == "MENU" and _turns < 20:
+    _click(b.action_menu.buttons[0].rect.center)
+    if b.phase != "MOVE_SELECT":
+        break
+    _click(next((x for x in b.move_buttons[:-1] if x.text.upper().startswith("RAZOR")), b.move_buttons[0]).rect.center)
+    b.math_ui.on_click(b.options.index(b.correct_ans))   # (the right answer: your move lands)
+    _turns += 1
+    _log += _run(b)
+for ln in _log:
+    for mv in ("TACKLE", "BITE", "ODOR SLEUTH", "WORK UP"):
+        if ln.upper().startswith("FOE HERDIER USED") and mv in ln.upper().replace("-", " "):
+            _foe_moves.add(mv)
+settle(200)
+check(_turns >= 1 and g.current_state is not b and 507 not in [] and (story.defeated_trainers.get("UNOVA_ROUTE_4") or set()) and story.money > _money,
+      f"played through with Razor Shell, {_turns} turn(s) answered: Neagle beaten, his prize paid (${story.money - _money})")
+check(_turns >= 2 and _foe_moves and _foe_moves <= {"TACKLE", "BITE", "ODOR SLEUTH", "WORK UP"},
+      f"turn after turn, his Herdier using its own moves ({_turns} turns: {sorted(_foe_moves)})")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
