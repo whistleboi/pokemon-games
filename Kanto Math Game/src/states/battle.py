@@ -2745,13 +2745,18 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         elif getattr(self, "frontier", None):  # a Battle Frontier streak's battle: the streak goes on, ends, or a Symbol
             from src.world import frontier
             said = frontier.after_battle(self.game, self.frontier, bool(self.player_won and not lost))
-            if said and next_state is not None:   # (a menu place says it with show_dialogue; a walked town - Kiloude's Maison - with npc_say)
+            then = None
+            if self.frontier in frontier.TREE and next_state is not None:   # (the Battle Tree: the Trainer you beat may be scouted
+                from src.world import battle_tree                            #  for the Multi Battles - asked once the lines are said)
+                then = battle_tree.scout_then(self.game, self.frontier, bool(self.player_won and not lost), next_state)
+            if (said or then) and next_state is not None:   # (a menu place says it with show_dialogue; a walked town - Kiloude's Maison - with npc_say)
+                said = list(said or ["..."])
                 if hasattr(next_state, "say"):
-                    next_state.say(said)
+                    next_state.say(said, then) if then else next_state.say(said)
                 elif hasattr(next_state, "npc_say"):
-                    next_state.npc_say(said, lambda: None)
+                    next_state.npc_say(said, then or (lambda: None))
                 else:
-                    next_state.show_dialogue(said)
+                    next_state.show_dialogue(said, callback=then) if then else next_state.show_dialogue(said)
 
         if next_state and hasattr(next_state, "check_for_evolution"):
             if next_state.check_for_evolution():

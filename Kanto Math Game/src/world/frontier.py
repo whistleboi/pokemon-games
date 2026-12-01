@@ -103,6 +103,11 @@ BRAIN_HELD["tree"] = (["LIGHT_BALL", None, None, None, None, None], ["LIGHT_BALL
 NAMES.update({"tree": "Battle Tree", "tree_double": "Battle Tree's Double Battles"})
 TREE = {"tree", "tree_double"}
 DOUBLES = {"tree_double"}   # (four a side, two out at once)
+# The Tree's Multi Battles (Alola batch 18c; the counter, the partners you scout: src/world/battle_tree.py): you and a
+# partner against two Trainers, two Pokemon each; Red and Blue together at the end of the streak (the same streaks).
+BRAINS["tree_multi"] = ("Battle Legends Red & Blue", "red.png", [25, 131, 65, 68], [3, 6, 59, 130], "Tree")
+NAMES["tree_multi"] = "Battle Tree's Multi Battles"
+TREE.add("tree_multi")
 # Alola's Battle Agency (Festival Plaza's, left out - questions/ALOLA.md 6: it stands as Royal Avenue's counter; Alola
 # batch 16a): three Pokemon a side at Lv. 50, an endless streak, its best kept, BP for each win (no Brain, as Orre's Tower).
 ENDLESS["agency"] = (3, 50, False)

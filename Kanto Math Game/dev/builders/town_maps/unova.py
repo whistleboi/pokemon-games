@@ -6440,7 +6440,7 @@ for _x, _y in ((26, 3), (24, 9), (27, 9), (16, 10), (24, 10), (14, 20), (10, 21)
                (10, 25), (10, 26), (16, 26)):
     _put_char(SEASIDE_B1F, _x, _y, "b")
 SEASIDE_B1F["split"] = True   # (each stairway its own way in: the boulders join them)
-_put_char(SEASIDE_B1F, 24, 16, ".")   # (the Rare Candy's raised platform: our grid shuts it in; opened from below, as Route 13's Red Shard)
+_put_char(SEASIDE_B1F, 24, 16, ".")   # (the Max Repel's raised platform: our grid shuts it in; opened from below, as Route 13's Red Shard)
 
 
 # ======================================================================================================== batch 9b-1 (11-24)
@@ -6959,6 +6959,11 @@ _KYUREM_FUSED.append({"text": "Kyurem  ", "action": "BOSS", "color": "RED", "_lo
                       "condition": ["beat_unova_champion", "not:GIANT_CHASM_boss_defeated"],
                       "boss": {"id": 646, "name": "Kyurem", "level": 70, "victory_flag": "GIANT_CHASM_boss_defeated",
                                "lines": ["Haaahraaan! Kyurem is back in the cold of the chasm!"]}})
+_KYUREM_FUSED.append({"text": "DNA Splicers", "action": "EVENT", "condition": ["GIANT_CHASM_boss_defeated"], "event": {   # (12-01,
+    "lines": ["Something lies where Kyurem stood... the DNA Splicers!",                                        #  walkthrough
+              "{player_name} obtained the DNA Splicers!",                                                       #  part 19: Kyurem
+              "With them, Kyurem can be fused with Zekrom or Reshiram, and split apart again."],               #  drops them once
+    "gift_item": {"DNA_SPLICERS": 1}, "flag": "b2_dna_splicers", "done": ["The cold air hangs still in the chasm."]}})   #  caught)
 DEEP = room(604, {8: _KYUREM_FUSED,
                   0: {"text": "Ghetsis", "action": "EVENT", "condition": ["b2_kyurem_fused", "not:b2_ghetsis_beaten"],
                       "event": {"lines": ["Ghetsis: I can't believe it! The {kyurem} I went to all the trouble of preparing! "
@@ -7316,7 +7321,12 @@ LEAGUE_HOF["scenes"] = [{"trigger": "enter", "condition": ["beat_unova_champion"
                          "event": {"scene": "hall_of_fame", "travel": "ASPERTIA_CITY", "land": ["home", 2, 2],   # (13c: down from your room)
                                    "clear": ["hall_of_fame_due_UNOVA_POKEMON_LEAGUE"],   # (11-30: Iris's win brings you back here)
                                    "flag": "b2_hall_of_fame",   # (set as it runs, as the past's: the travel home ends the scene before its own flag)
-                                   "lines": ["...The new Champion headed for home."]}}]
+                                   "lines": ["...The new Champion headed for home."]}},
+                        {"trigger": "enter", "every": True, "condition": ["b2_hall_of_fame", "hall_of_fame_due_UNOVA_POKEMON_LEAGUE"],
+                         "cast": [], "call": ["Iris: You've done it again! Your team goes into the Hall of Fame once more!"],   # (12-01: a
+                         "event": {"scene": "hall_of_fame", "travel": "ASPERTIA_CITY", "land": ["home", 2, 2],   #  rematch win is
+                                   "clear": ["hall_of_fame_due_UNOVA_POKEMON_LEAGUE"],                            #  recorded too, so
+                                   "lines": ["...The Champion headed for home."]}}]                               #  the cities swap)
 LEAGUE_CENTER = room(146, {0: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
                            2: _say("Clerk ", "Stock up! Past here there's no turning back till it's over."),
                            7: {"text": "Mr. Medal", "action": "EVENT", "event": {"medal_rally": True}},
@@ -7357,12 +7367,16 @@ OUTSIDE.update({375: 374, 376: -1, 377: 376, 378: -1, 379: 378, 381: 378, 382: 3
 _CITY = lambda white: "WHITE_FOREST" if white else "BLACK_CITY"   # (11b: whichever stands now, src/world/unova_city.py: they swap after each League win)
 
 
+_GATE_FOLK = {   # (12-01: each Black Gate's own people and lines, Black 2's zone text - they had shared Route 14's)
+    375: {0: _say("Gate guard", "A town is something that keeps changing..."),
+          2: _say("Man in the gate", "Of course! When you compare different things, it's natural to find good points and bad points!")},
+    379: {0: _say("Gate guard", "If you pass through this gate... Where could it be connected to?"),
+          1: _say("Traveller in the gate", "People come and go from the cities and the country while searching for a place where they belong."),
+          2: _say("Trainer in the gate", "Unova's Challenge... Black Tower or White Treehollow... What in the world are they like?")}}
+
+
 def _black_gate(z, out_door, city_zone, city, side):
-    r = room(z, {0: _say("Gate guard", "Ahead is %s. It's a place that never stays the same for long." % (
-                     "White Forest" if city == "WHITE_FOREST" else "Black City")),
-                 2: _say("Traveller in the gate", "Black City and White Forest... I hear people only ever find one of them."),
-                 1: _say("Backpacker in the gate", "Route 15's cliffs are steep. Mind your step!")},
-             {}, out_door, exits_extra={city_zone: (side, city)})
+    r = room(z, dict(_GATE_FOLK.get(z, {})), {}, out_door, exits_extra={city_zone: (side, city)})
     r["title"] = "Black Gate"
     return r
 
@@ -8536,7 +8550,7 @@ NUV_ROOMS = {
                                     "Professor Juniper: Have you heard of the Memory Link? It lets your C-Gear remember Unova as it "
                                     "was two years ago, the year it all began. Shall I connect it for you?",
                                     "Your C-Gear hums... Unova, two years ago, unfolds around you!"],
-                          "flag": "unova_past", "travel": "PAST_NUVEMA_TOWN", "land": ["lab", 6, 12]}}},
+                          "also_flags": ["unova_past"], "travel": "PAST_NUVEMA_TOWN", "land": ["lab", 6, 12]}}},
                       2: _say("Pokemon in the lab", "Skreet! Skreet!"), 3: _say("Pokemon by the desk", "Pfoooh!")},
                  {}, (9, 4)),
 }
@@ -9314,10 +9328,10 @@ CAS_PEOPLE = {
     35: {},
     36: {0: _say("Person on Liberty Pier 1", "Hahaha! Strength is not in the size of a body. It's in the size of the heart!"),
          1: _say("Person on Liberty Pier 2", "Aren't Pokemon great? Even if they're fightin' someone bigger than them, up and at 'em they go!"),
-         2: [{"text": "Liberty Garden sailor", "action": "EVENT", "condition": ["past_hall_of_fame"], "event": {   # (part 35:
+         2: [{"text": "Liberty Garden sailor", "action": "EVENT", "condition": ["past_badge_insect"], "event": {   # (part 35:
                   "lines": ["Your timing is perfect. The ship to Liberty Garden is about to leave. All aboard!"],      #  BW's Liberty
                   "travel": "PAST_LIBERTY_GARDEN", "land_floor": [0, 8, 12]}},                                         #  Pass boat)
-             _say("Person on Liberty Pier 3", "A ship to Liberty Garden? Not today, I'm afraid.", condition=["not:past_hall_of_fame"])]},
+             _say("Person on Liberty Pier 3", "A ship to Liberty Garden? Not today, I'm afraid.", condition=["not:past_badge_insect"])]},   # (BW's Liberty Pass: early, its Lv 15-18 Plasma and Victini)
     37: {0: _say("Person on Unity Pier 1", 'Both Pokemon and people will meet their destined partner someday! I believe it because my sister who got married said so!')},
     38: {4: _say("Burgh on the pier", "Burgh: Team Plasma took a Pokemon from this girl! I won't let them get away with it!",
                  condition=["w1_cas_called", "not:w1_cas_pier"]),
@@ -10073,7 +10087,7 @@ def _past_storm():
     mc1 = room(333, {3: {"text": "Hiker Clarke", "action": "EVENT", "condition": ["not:w1_mc_clarke"], "event": {
                          "lines": ["Mistralton Cave is a Hiker's dream!"], "battle": _w1(256), "flag": "w1_mc_clarke"}},
                      4: {"text": "Hiker Hugh", "action": "EVENT", "condition": ["not:w1_mc_hugh"], "event": {
-                         "lines": ["Deep in this cave there's a Pokemon nobody's seen up close!"], "battle": _w1(255),
+                         "lines": ["Deep in this cave there's a Pokemon nobody's seen up close!"], "battle": _w1(255, sprite="b2_hiker.png"),
                          "flag": "w1_mc_hugh"}},
                      5: _pball("Poke Ball by the entrance", "MAX_REPEL", "mc_max_repel", "a Max Repel"),
                      6: _pball("Poke Ball in the north", "HYPER_POTION", "mc_hyper_potion", "a Hyper Potion")},
@@ -10267,7 +10281,7 @@ def _past_storm():
         5: _say("Pokemon Ranger", "Pokemon and people worked together to open up desolate land and make a place where everyone "
                 "could live."),
         11: _say("Pilot by the Gym", "Skyla completed her cargo-plane run. She must have gone somewhere after. Maybe to the "
-                 "Celestial Tower on Route 7?", condition=["past_badge_jet"]),
+                 "Celestial Tower on Route 7?", condition=["not:w1_ct_bell"]),   # (BW: before she's back from the tower)
         12: _pball("Poke Ball by the greenhouse", "TM278", "mist_tm278", "TM278 Sky Drop"),
         8: {"text": "The runway kids' treasure", "action": "EVENT", "condition": ["w1_runway_secret", "not:w1_runway_tm027"],
             "_look": "sheet:w1_item_ball.png", "event": {"lines": ["You found the runway kids' treasure: TM027 Aerial Ace!"],
@@ -12260,10 +12274,10 @@ PAST_P["r7"].setdefault("scenes", []).append(
               "\"A storm like this... It's Thundurus, the one who pelts the land with lightning! It wanders all over Unova.\"",
               "Thundurus flashes past overhead - and is gone!", "(Thundurus roams Unova: a different route each day.)"]})
 _add_person(PAST_SH["shrine"], 22, 13, {"text": "Landorus", "action": "BOSS", "color": "RED", "_look": "mon:645",
-                                        "condition": ["party_has:642", "not:w1_landorus"],
+                                        "condition": ["party_has:641", "party_has:642", "not:w1_landorus"],   # (BW: both genies in the party)
                                         "boss": {"id": 645, "name": "Landorus", "level": 70, "victory_flag": "w1_landorus",
                                                  "is_shiny": True,
-                                                 "lines": ["Thundurus stirs in its Poke Ball... The ground rumbles - Landorus!"]}})
+                                                 "lines": ["Tornadus and Thundurus stir in their Poke Balls... The ground rumbles - Landorus!"]}})
 
 # ---- batch 13a (11-29): today's Routes 17 and 18 and the P2 Laboratory on Black 2's own maps (as two years ago's, part 19:
 # every shared edge from the zones' own cells). Route 17's currents (unova_w1_currents.json "b2:423"); Route 18's trainers,
@@ -12620,7 +12634,7 @@ def _ruin_balls(z):
     for n, item in RUIN_ITEMS[z].items():
         nm = item.replace("_", " ").title()
         out[n] = _ball("Poke Ball (%s)" % nm.lower(), item, "b2_ar_%d_%d" % (z, n),
-                       name=("the " if item == "RELIC_CROWN" else "a ") + nm)
+                       name=("the " if item == "RELIC_CROWN" else "an " if nm[0] in "AEIOU" else "a ") + nm)   # (an Insect / Iron / Icicle / Earth Plate)
     return out
 
 
@@ -12991,11 +13005,11 @@ def _w1_nacrene_trade(version, want, give, nick, wname, gname):
 
 
 _add_person(MAPS["PAST_NACRENE_CITY"]["rooms"]["house_se"], 3, 2,
-            [_w1_nacrene_trade("BLACK_2", 546, 548, "Lillil", "Cottonee", "Petilil"),
-             _w1_nacrene_trade("WHITE_2", 548, 546, "Fluffee", "Petilil", "Cottonee")])
+            [_w1_nacrene_trade("WHITE_2", 546, 548, "Lillil", "Cottonee", "Petilil"),   # (unova-14, 12-01: the past's version is the
+             _w1_nacrene_trade("BLACK_2", 548, 546, "Fluffee", "Petilil", "Cottonee")])   #  other one - Black's trade for a White 2 player)
 
-# Driftveil (White's a/1/6/5 records 2 / 3: Red-Striped Redeye for Black 2 players, Blue-Striped Blueeye - our 5010 - for
-# White 2's; Lv 25, a Sitrus Berry, perfect Attack) and Undella in summer (record 5: Gorge the Munchlax, Lv 60, Leftovers,
+# Driftveil (White's a/1/6/5 records 2 / 3, by the past's version since unova-14: Red-Striped Redeye in Black's past (a White 2
+# player), Blue-Striped Blueeye - our 5010 - in White's (a Black 2 player); Lv 25, a Sitrus Berry, perfect Attack) and Undella in summer (record 5: Gorge the Munchlax, Lv 60, Leftovers,
 # perfect HP), each where White stands its trader.
 def _w1_trade(label, cond, want, wname, give, gname, nick, level, item, ivs, flag, extra=()):
     return {"text": label, "action": "EVENT", "condition": list(cond), "event": {
@@ -13006,9 +13020,9 @@ def _w1_trade(label, cond, want, wname, give, gname, nick, level, item, ivs, fla
 
 
 _add_person(MAPS["PAST_DRIFTVEIL_CITY"]["rooms"]["house_b"], 3, 5, [
-    _w1_trade("Man who wants Minccino", ["unova_version:BLACK_2"], 572, "Minccino", 550, "Basculin", "Redeye", 25, "SITRUS_BERRY",
+    _w1_trade("Man who wants Minccino", ["unova_version:WHITE_2"], 572, "Minccino", 550, "Basculin", "Redeye", 25, "SITRUS_BERRY",
               _ivs(20, 31, 20, 20, 20, 20), "w1_driftveil_trade"),
-    _w1_trade("Man who wants Minccino ", ["unova_version:WHITE_2"], 572, "Minccino", 5010, "Basculin", "Blueeye", 25, "SITRUS_BERRY",
+    _w1_trade("Man who wants Minccino ", ["unova_version:BLACK_2"], 572, "Minccino", 5010, "Basculin", "Blueeye", 25, "SITRUS_BERRY",
               _ivs(20, 31, 20, 20, 20, 20), "w1_driftveil_trade")])
 _add_person(MAPS["PAST_UNDELLA_TOWN"]["rooms"]["villa_w"], 4, 5, _w1_trade(
     "Man who wants Cinccino", SUMMER, 573, "Cinccino", 446, "Munchlax", "Gorge", 60, "LEFTOVERS", _ivs(31, 20, 20, 20, 20, 20),
@@ -13333,6 +13347,28 @@ _BC_GUARDS = [("Gate guard", "Ahead is Black City. A city of ambition, where peo
               ("Pokefan in the gate", "People come to Black City from far away. Some stay, some leave in a hurry!")]
 _to_black_city(PAST_WF["r15"], ">", _BC_GUARDS)
 _to_black_city(PAST_SH["r14"], "s", _BC_GUARDS[:2])
+
+
+# ======================================================================================================== 12-01: the cleanup card
+# Menu-era legends given their walked spots (the area data's area_boss / route_menu BOSS are gone): Keldeo in the Pledge
+# Grove at its boss spot once the three Swords of Justice are met (B2W2: Keldeo comes to the grove), and Genesect in the P2
+# Laboratory after the title, its four Drives left by the capsule once it's caught or beaten.
+_add_person(PLEDGE_GROVE, 15, 14, {"text": "Keldeo", "action": "BOSS", "color": "RED", "_look": "mon:647",
+                                    "condition": ["beat_unova_champion", "MISTRALTON_CAVE_boss_defeated", "b2_r22_terrakion",
+                                                  "b2_r11_virizion", "not:pledge_grove_keldeo"],
+                                    "boss": {"id": 647, "name": "Keldeo", "level": 15, "victory_flag": "pledge_grove_keldeo",
+                                             "lines": ["A small Pokemon stands proudly in the grove: Keldeo, the Colt Pokemon!"]}})
+_add_person(MAPS["P2_LABORATORY"]["rooms"]["lab"], 7, 7, [
+    {"text": "Genesect", "action": "BOSS", "color": "RED", "_look": "mon:649",
+     "condition": ["beat_unova_champion", "not:P2_LABORATORY_boss_defeated"],
+     "boss": {"id": 649, "name": "Genesect", "level": 50, "victory_flag": "P2_LABORATORY_boss_defeated",
+              "lines": ["Deep in the lab, a capsule cracks open. An ancient Pokemon, rebuilt by Team Plasma, steps out...",
+                        "Genesect fires up its cannon!"]}},
+    {"text": "Drives by the capsule", "action": "EVENT", "condition": ["P2_LABORATORY_boss_defeated"], "event": {
+        "lines": ["Four cassettes lie beside the open capsule: Drives, made for Genesect's cannon.",
+                  "{player_name} picked up the Burn, Douse, Chill and Shock Drives!"],
+        "gift_item": {"BURN_DRIVE": 1, "DOUSE_DRIVE": 1, "CHILL_DRIVE": 1, "SHOCK_DRIVE": 1}, "flag": "b2_p2_drives",
+        "done": ["The empty capsule hums quietly."]}}])
 
 
 # 12-01: a season's map (route() / _with_seasons: Route 20's autumn, the Sewers' low water, winter Icirrus...) is built

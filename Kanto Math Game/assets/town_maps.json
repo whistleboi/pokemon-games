@@ -457686,7 +457686,7 @@
    "cccccc......ccc.ccc...cc.ccccccc",
    "ccccccccc..c.cc!cc.......ccccccc",
    "cccccooocc..................cccc",
-   "cccccocooc..........cccccccccccc",
+   "cccccocooc.....N....cccccccccccc",
    "cccccoccoc..........cooooooccccc",
    "cccccoooocc.........coccccoccccc",
    "cccccccccc..........coccccoccccc",
@@ -459947,7 +459947,30 @@
     "Three sharp marks are cut deep into the rock."
    ]
   ],
-  "people": [],
+  "people": [
+   {
+    "text": "Keldeo",
+    "action": "BOSS",
+    "color": "RED",
+    "_look": "mon:647",
+    "condition": [
+     "beat_unova_champion",
+     "MISTRALTON_CAVE_boss_defeated",
+     "b2_r22_terrakion",
+     "b2_r11_virizion",
+     "not:pledge_grove_keldeo"
+    ],
+    "boss": {
+     "id": 647,
+     "name": "Keldeo",
+     "level": 15,
+     "victory_flag": "pledge_grove_keldeo",
+     "lines": [
+      "A small Pokemon stands proudly in the grove: Keldeo, the Colt Pokemon!"
+     ]
+    }
+   }
+  ],
   "boss_spot": [
    15,
    14
@@ -868260,61 +868283,61 @@
  "UNOVA_ROUTE_7": {
   "art": [
    "cccccccccccccccccccccccccccccccccccccccc^^^^^^^^^^^^^^^^cccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccc............cccccccc",
-   "ccccccccccccc...cccccccccccccccccccccccccccc............cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccccccc............cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccccccc............cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccccccccccccc......cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccccccccccccc......cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccc................cccccccc",
-   "cccccccc.ccnc...cccccccccccccccccccccccc............X...cccccccc",
-   "cccc............cccccccccccccccccccccccc................cccccccc",
-   "cccccc..........cccccccccccccccccccccccc...........ccccccccccccc",
-   "cccccc...!......cccccccccccccccccccccccc...............ccccccccc",
-   "cccccc............cccccccccccccccccccccc...............ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc.......\"\"\"\"\"cccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccccccc\"\"\"..c|\"\"\"\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccccccc\"\"\"\"\"\".;.;\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"|\"\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccccccccccccc\"\"|\"\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccccccccccccc\"\"|\"\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"|\"\"\"cccccccc",
+   "cccccccc.ccnc...cccccccccccccccccccccccc\".;;;;;.;;;;X\"\"\"cccccccc",
+   "cccc............cccccccccccccccccccccccc\"|\"\"\"\"\"|\"\"\"\"\"\"\"\"cccccccc",
+   "cccccc..........cccccccccccccccccccccccc\"|\"\"\"\"\"|\"\".ccccccccccccc",
+   "cccccc...!......cccccccccccccccccccccccc\".;;;;;.\"\".....ccccccccc",
+   "cccccc............cccccccccccccccccccccc\"|\"\"\"\"\"\"\"\".....ccccccccc",
    "cccccc............cccccccccccccccccccccc...............ccccccccc",
    "cccccc......................ccccccccccccc.cccccccccc...ccccccccc",
-   "cccccc....................N.ccccccccccc................ccccccccc",
-   "cccccc.................X....ccccccccccc................ccccccccc",
-   "cccccc......................cccccccccccc....Xcc...cccccccccccccc",
-   "cccccc..............ccccccccccccccDc...c.....c..........cccccccc",
-   "cccccc..............cccccccccccc.............c..........cccccccc",
-   "cccccc.......................................c........X....Ncccc",
-   "cccccc.......................................c..............cccc",
-   "cccccc...NX...................N........c....................cccc",
-   "cccccc.................................cc....c..............cccc",
-   "cccccc................ccccccccccccccccccc....c..............cccc",
-   "cccccc................cccccccccccccccccccccccc..............cccc",
-   "cccccccc........X.....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccc..............cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc............\"\"\"\"\"\"\".N.ccccccccccc................ccccccccc",
+   "cccccc............\"\"\"\"\"X\"...ccccccccccc................ccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"...cccccccccccc....Xcc...cccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"ccccccccccccccDc...c.....c\"\"\"\"\"\"\"\"\"\"cccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"cccccccccccc.............c\"\"\"\"\"\"\"\"\"\"cccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"................c\".;;;;;;X\"...Ncccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\".;;;;;;;;................c\"|\"\"\"\"\"\"|\"....cccc",
+   "cccccc\"\"\"NX\"\"\"\"...\"\"|\"\"\"\"\"\"\"\".N........c......;.\"\"\"\"\"\".;....cccc",
+   "cccccc\"\"\"..\"\"\"\"...\"\"|\"\"\"\"\"\"\"\"..........cc....c\"|\"\"\"\"\"\"|\"....cccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"|\"ccccccccccccccccccc....c\".;;;;;;.\"....cccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"|\"cccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"....cccc",
+   "cccccccc\"\"\"\"\"\"\".X.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc\"\"\"\"\"\"\".......cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.......c!ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..........cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..........cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..........cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc........cccccccccccccccccccccccccccccccccccccc",
    "cccccccccDcccccccc........cccccccccccccccccccccccccccccccccccccc",
-   "cccccccc...............X..cccccccccccccccccccccccccccccccccccccc",
-   "cccccccc..................cccccccccccccccccccccccccccccccccccccc",
-   "ccccccDc..................cccccccccccccccccccccccccccccccccccccc",
-   "cccc......................cccccccccccccccccccccccccccccccccccccc",
-   "cccccc................cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc................cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....\"\"\"\"\"......X..cccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....;;;;;.........cccccccccccccccccccccccccccccccccccccc",
+   "ccccccDc....\"\"\"\"\".........cccccccccccccccccccccccccccccccccccccc",
+   "cccc........\"\"\"\"\".........cccccccccccccccccccccccccccccccccccccc",
+   "cccccc......\"\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc......\"\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccc................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc....................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc....................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc................N...cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c.........X......cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c..........cc....cccccccccccccccccccccccccccccccccccccccc",
-   "ccccX..c..........cc....cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...ccccc............cccccccccccccccccccccccccccccccccccccccc",
-   "cccc......Nc............cccccccccccccccccccccccccccccccccccccccc",
-   "cccc.......c............cccccccccccccccccccccccccccccccccccccccc",
-   "cccc.......cccccc.......cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc...|\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......|\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......|\"\"\"\"\"\"\"\"..\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......|\"\"\"\"\"\"\"\"N.\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"|\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"|\"\"|\"\"X\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"|\"\"\"\"\"\"cc\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "ccccX..c\"\"\"|\"\"\"\"\"\"cc\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\".;;;;;;;.\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"\"\"\"\"\"\"\"\"|\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...ccccc\"\"\"\"\"\"...\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc......Nc\"\"\"\"\"\"...\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......c\"\"\"\"\"\"...\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......cccccc....\"\"\"cccccccccccccccccccccccccccccccccccccccc",
    "cccccccc...............c!ccccccccccccccccccccccccccccccccccccccc",
    "cccccccc..................cccccccccccccccccccccccccccccccccccccc",
    "cccccc....................cccccccccccccccccccccccccccccccccccccc",
@@ -872817,6 +872840,304 @@
      "Mom: That's why I know: if your Pokemon are hurt, take them to a Center right away! Take care!"
     ]
    }
+  ],
+  "dark_grass": [
+   [
+    46,
+    18
+   ],
+   [
+    47,
+    18
+   ],
+   [
+    48,
+    18
+   ],
+   [
+    49,
+    18
+   ],
+   [
+    50,
+    18
+   ],
+   [
+    51,
+    18
+   ],
+   [
+    52,
+    18
+   ],
+   [
+    53,
+    18
+   ],
+   [
+    54,
+    18
+   ],
+   [
+    55,
+    18
+   ],
+   [
+    46,
+    19
+   ],
+   [
+    47,
+    19
+   ],
+   [
+    48,
+    19
+   ],
+   [
+    49,
+    19
+   ],
+   [
+    50,
+    19
+   ],
+   [
+    51,
+    19
+   ],
+   [
+    52,
+    19
+   ],
+   [
+    53,
+    19
+   ],
+   [
+    54,
+    19
+   ],
+   [
+    55,
+    19
+   ],
+   [
+    46,
+    20
+   ],
+   [
+    48,
+    20
+   ],
+   [
+    49,
+    20
+   ],
+   [
+    50,
+    20
+   ],
+   [
+    51,
+    20
+   ],
+   [
+    52,
+    20
+   ],
+   [
+    53,
+    20
+   ],
+   [
+    55,
+    20
+   ],
+   [
+    46,
+    21
+   ],
+   [
+    47,
+    21
+   ],
+   [
+    48,
+    21
+   ],
+   [
+    49,
+    21
+   ],
+   [
+    50,
+    21
+   ],
+   [
+    51,
+    21
+   ],
+   [
+    52,
+    21
+   ],
+   [
+    53,
+    21
+   ],
+   [
+    54,
+    21
+   ],
+   [
+    55,
+    21
+   ],
+   [
+    46,
+    22
+   ],
+   [
+    48,
+    22
+   ],
+   [
+    49,
+    22
+   ],
+   [
+    50,
+    22
+   ],
+   [
+    51,
+    22
+   ],
+   [
+    52,
+    22
+   ],
+   [
+    53,
+    22
+   ],
+   [
+    55,
+    22
+   ],
+   [
+    46,
+    23
+   ],
+   [
+    47,
+    23
+   ],
+   [
+    48,
+    23
+   ],
+   [
+    49,
+    23
+   ],
+   [
+    50,
+    23
+   ],
+   [
+    51,
+    23
+   ],
+   [
+    52,
+    23
+   ],
+   [
+    53,
+    23
+   ],
+   [
+    54,
+    23
+   ],
+   [
+    55,
+    23
+   ],
+   [
+    46,
+    24
+   ],
+   [
+    48,
+    24
+   ],
+   [
+    49,
+    24
+   ],
+   [
+    50,
+    24
+   ],
+   [
+    51,
+    24
+   ],
+   [
+    52,
+    24
+   ],
+   [
+    53,
+    24
+   ],
+   [
+    55,
+    24
+   ],
+   [
+    46,
+    25
+   ],
+   [
+    47,
+    25
+   ],
+   [
+    48,
+    25
+   ],
+   [
+    49,
+    25
+   ],
+   [
+    50,
+    25
+   ],
+   [
+    51,
+    25
+   ],
+   [
+    52,
+    25
+   ],
+   [
+    53,
+    25
+   ],
+   [
+    54,
+    25
+   ],
+   [
+    55,
+    25
+   ]
   ],
   "rooms": {
    "house_w": {
@@ -1087857,6 +1088178,27 @@
          "Haaahraaan! Kyurem is back in the cold of the chasm!"
         ]
        }
+      },
+      {
+       "text": "DNA Splicers",
+       "action": "EVENT",
+       "condition": [
+        "GIANT_CHASM_boss_defeated"
+       ],
+       "event": {
+        "lines": [
+         "Something lies where Kyurem stood... the DNA Splicers!",
+         "{player_name} obtained the DNA Splicers!",
+         "With them, Kyurem can be fused with Zekrom or Reshiram, and split apart again."
+        ],
+        "gift_item": {
+         "DNA_SPLICERS": 1
+        },
+        "flag": "b2_dna_splicers",
+        "done": [
+         "The cold air hangs still in the chasm."
+        ]
+       }
       }
      ],
      {
@@ -1159148,6 +1159490,33 @@
         "...The new Champion headed for home."
        ]
       }
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "b2_hall_of_fame",
+       "hall_of_fame_due_UNOVA_POKEMON_LEAGUE"
+      ],
+      "cast": [],
+      "call": [
+       "Iris: You've done it again! Your team goes into the Hall of Fame once more!"
+      ],
+      "event": {
+       "scene": "hall_of_fame",
+       "travel": "ASPERTIA_CITY",
+       "land": [
+        "home",
+        2,
+        2
+       ],
+       "clear": [
+        "hall_of_fame_due_UNOVA_POKEMON_LEAGUE"
+       ],
+       "lines": [
+        "...The Champion headed for home."
+       ]
+      }
      }
     ]
    },
@@ -1175463,7 +1175832,7 @@
      "c........cc",
      "c........cc",
      "c........cc",
-     "ccN.......c",
+     "cc........c",
      "cc........c",
      "cc........c",
      "cc........c",
@@ -1175756,21 +1176125,11 @@
     },
     "people": [
      {
-      "text": "Backpacker in the gate",
+      "text": "Man in the gate",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Route 15's cliffs are steep. Mind your step!"
-       ]
-      },
-      "_look": "sheet:b2_c20.png"
-     },
-     {
-      "text": "Traveller in the gate",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Black City and White Forest... I hear people only ever find one of them."
+        "Of course! When you compare different things, it's natural to find good points and bad points!"
        ]
       },
       "_look": "sheet:b2_c18.png"
@@ -1175780,7 +1176139,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ahead is Black City. It's a place that never stays the same for long."
+        "A town is something that keeps changing..."
        ]
       },
       "_look": "sheet:b2_c76.png"
@@ -1182759,7 +1183118,7 @@
         "c........cc",
         "c........cc",
         "c........cc",
-        "ccN.......c",
+        "cc........c",
         "cc........c",
         "cc........c",
         "cc........c",
@@ -1183052,21 +1183411,11 @@
        },
        "people": [
         {
-         "text": "Backpacker in the gate",
+         "text": "Man in the gate",
          "action": "EVENT",
          "event": {
           "lines": [
-           "Route 15's cliffs are steep. Mind your step!"
-          ]
-         },
-         "_look": "sheet:b2_c20.png"
-        },
-        {
-         "text": "Traveller in the gate",
-         "action": "EVENT",
-         "event": {
-          "lines": [
-           "Black City and White Forest... I hear people only ever find one of them."
+           "Of course! When you compare different things, it's natural to find good points and bad points!"
           ]
          },
          "_look": "sheet:b2_c18.png"
@@ -1183076,7 +1183425,7 @@
          "action": "EVENT",
          "event": {
           "lines": [
-           "Ahead is White Forest. It's a place that never stays the same for long."
+           "A town is something that keeps changing..."
           ]
          },
          "_look": "sheet:b2_c76.png"
@@ -1317996,7 +1318345,9 @@
          "Professor Juniper: Have you heard of the Memory Link? It lets your C-Gear remember Unova as it was two years ago, the year it all began. Shall I connect it for you?",
          "Your C-Gear hums... Unova, two years ago, unfolds around you!"
         ],
-        "flag": "unova_past",
+        "also_flags": [
+         "unova_past"
+        ],
         "travel": "PAST_NUVEMA_TOWN",
         "land": [
          "lab",
@@ -1372526,7 +1372877,7 @@
        "text": "Girl who wants Cottonee",
        "action": "EVENT",
        "condition": [
-        "unova_version:BLACK_2"
+        "unova_version:WHITE_2"
        ],
        "event": {
         "lines": [
@@ -1372561,7 +1372912,7 @@
        "text": "Girl who wants Petilil",
        "action": "EVENT",
        "condition": [
-        "unova_version:WHITE_2"
+        "unova_version:BLACK_2"
        ],
        "event": {
         "lines": [
@@ -1416842,7 +1417193,7 @@
        "text": "Liberty Garden sailor",
        "action": "EVENT",
        "condition": [
-        "past_hall_of_fame"
+        "past_badge_insect"
        ],
        "event": {
         "lines": [
@@ -1416866,7 +1417217,7 @@
         ]
        },
        "condition": [
-        "not:past_hall_of_fame"
+        "not:past_badge_insect"
        ],
        "_look": "sheet:w1_c71.png"
       }
@@ -1562578,7 +1562929,7 @@
        "text": "Man who wants Minccino",
        "action": "EVENT",
        "condition": [
-        "unova_version:BLACK_2"
+        "unova_version:WHITE_2"
        ],
        "event": {
         "lines": [
@@ -1562613,7 +1562964,7 @@
        "text": "Man who wants Minccino ",
        "action": "EVENT",
        "condition": [
-        "unova_version:WHITE_2"
+        "unova_version:BLACK_2"
        ],
        "event": {
         "lines": [
@@ -1576201,7 +1576552,7 @@
         "rewards": {
          "balls": 3
         },
-        "sprite": "hugh.png",
+        "sprite": "b2_hiker.png",
         "team": [
          529,
          533
@@ -1598129,7 +1598480,7 @@
      ]
     },
     "condition": [
-     "past_badge_jet"
+     "not:w1_ct_bell"
     ],
     "_look": "sheet:w1_c187.png"
    },
@@ -1602382,61 +1602733,61 @@
  "PAST_UNOVA_ROUTE_7": {
   "art": [
    "cccccccccccccccccccccccccccccccccccccccc^^^^^^^^^^^^^^^^cccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccc............cccccccc",
-   "ccccccccccccc...cccccccccccccccccccccccccccc............cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccccccc............cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccccccc............cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccccccccccccc......cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccccccccccccc......cccccccc",
-   "ccccccccccccc.c.cccccccccccccccccccccccc................cccccccc",
-   "cccccccc.ccnc...cccccccccccccccccccccccc.......X........cccccccc",
-   "cccc............cccccccccccccccccccccccc................cccccccc",
-   "cccccc..........cccccccccccccccccccccccc...........ccccccccccccc",
-   "cccccc..........cccccccccccccccccccccccc...............ccccccccc",
-   "cccccc............cccccccccccccccccccccc...............ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc.......\"\"\"\"\"cccccccc",
+   "ccccccccccccc...cccccccccccccccccccccccccccc\"\"\"..c|\"\"\"\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccccccc\"\"\"\"\"\".;.;\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"|\"\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccccccccccccc\"\"|\"\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccccccccccccc\"\"|\"\"\"cccccccc",
+   "ccccccccccccc.c.cccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"|\"\"\"cccccccc",
+   "cccccccc.ccnc...cccccccccccccccccccccccc\".;;;;;X;;;;.\"\"\"cccccccc",
+   "cccc............cccccccccccccccccccccccc\"|\"\"\"\"\"|\"\"\"\"\"\"\"\"cccccccc",
+   "cccccc..........cccccccccccccccccccccccc\"|\"\"\"\"\"|\"\".ccccccccccccc",
+   "cccccc..........cccccccccccccccccccccccc\".;;;;;.\"\".....ccccccccc",
+   "cccccc............cccccccccccccccccccccc\"|\"\"\"\"\"\"\"\".....ccccccccc",
    "cccccc............cccccccccccccccccccccc...............ccccccccc",
    "cccccc......................ccccccccccccc.cccccccccc...ccccccccc",
-   "cccccc......................ccccccccccc................ccccccccc",
-   "cccccc....................N.ccccccccccc................ccccccccc",
-   "cccccc......................cccccccccccc.....cc...cccccccccccccc",
-   "cccccc.............XccccccccccccccDc...c.....c..........cccccccc",
-   "cccccc..............cccccccccccc.............c..........cccccccc",
-   "cccccc.......................................c.............Ncccc",
-   "cccccc.......................................c..............cccc",
-   "cccccc...N...X.........................c....................cccc",
-   "cccccc.................................cc....c..............cccc",
-   "cccccc................ccccccccccccccccccc....c....X.........cccc",
-   "cccccc................cccccccccccccccccccccccc..............cccc",
-   "cccccccc..............cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccc.........X....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc............\"\"\"\"\"\"\"...ccccccccccc................ccccccccc",
+   "cccccc............\"\"\"\"\"\"\".N.ccccccccccc................ccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"...cccccccccccc.....cc...cccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"XccccccccccccccDc...c.....c\"\"\"\"\"\"\"\"\"\"cccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"cccccccccccc.............c\"\"\"\"\"\"\"\"\"\"cccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"................c\".;;;;;;.\"...Ncccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\".;;;;;;;;................c\"|\"\"\"\"\"\"|\"....cccc",
+   "cccccc\"\"\"N.\"\"X\"...\"\"|\"\"\"\"\"\"\"\"..........c......;.\"\"\"\"\"\".;....cccc",
+   "cccccc\"\"\"..\"\"\"\"...\"\"|\"\"\"\"\"\"\"\"..........cc....c\"|\"\"\"\"\"\"|\"....cccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"|\"ccccccccccccccccccc....c\".;;X;;;.\"....cccc",
+   "cccccc\"\"\"\"\"\"\"\"\"...\"\"|\"cccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"....cccc",
+   "cccccccc\"\"\"\"\"\"\".......cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc\"\"\"\"\"\"\"..X....cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..........cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..........cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..........cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc.....N..cccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc........cccccccccccccccccccccccccccccccccccccc",
-   "cccccccc..................cccccccccccccccccccccccccccccccccccccc",
-   "cccccccc..................cccccccccccccccccccccccccccccccccccccc",
-   "ccccccDc..................cccccccccccccccccccccccccccccccccccccc",
-   "cccc......................cccccccccccccccccccccccccccccccccccccc",
-   "cccccc................cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccc................cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....\"\"\"\"\".........cccccccccccccccccccccccccccccccccccccc",
+   "cccccccc....;;;;;.........cccccccccccccccccccccccccccccccccccccc",
+   "ccccccDc....\"\"\"\"\".........cccccccccccccccccccccccccccccccccccccc",
+   "cccc........\"\"\"\"\".........cccccccccccccccccccccccccccccccccccccc",
+   "cccccc......\"\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc......\"\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccc................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc....................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc................N...cccccccccccccccccccccccccccccccccccccccc",
-   "cccc....................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c........X.......cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c..........cc..X.cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c..........cc....cccccccccccccccccccccccccccccccccccccccc",
-   "ccccX..c................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...c................cccccccccccccccccccccccccccccccccccccccc",
-   "cccc...ccccc............cccccccccccccccccccccccccccccccccccccccc",
-   "cccc.......c......N.....cccccccccccccccccccccccccccccccccccccccc",
-   "cccc.......c............cccccccccccccccccccccccccccccccccccccccc",
-   "cccc.......cccccc.......cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccc...|\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......|\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......|\"\"\"\"\"\"\"\"N.\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......|\"\"\"\"\"\"\"\"..\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"|\"\"\"\"X\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"|\"\"|\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"|\"\"\"\"\"\"cc\"\"X\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"|\"\"\"\"\"\"cc\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "ccccX..c\"\"\".;;;;;;;.\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...c\"\"\"\"\"\"\"\"\"\"\"|\"\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc...ccccc\"\"\"\"\"\"...\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......c\"\"\"\"\"\"N..\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......c\"\"\"\"\"\"...\"\"\"cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.......cccccc....\"\"\"cccccccccccccccccccccccccccccccccccccccc",
    "cccccccc...............ccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc..................cccccccccccccccccccccccccccccccccccccc",
    "cccccc....................cccccccccccccccccccccccccccccccccccccc",
@@ -1606873,6 +1607224,304 @@
     "s": 3
    }
   },
+  "dark_grass": [
+   [
+    46,
+    18
+   ],
+   [
+    47,
+    18
+   ],
+   [
+    48,
+    18
+   ],
+   [
+    49,
+    18
+   ],
+   [
+    50,
+    18
+   ],
+   [
+    51,
+    18
+   ],
+   [
+    52,
+    18
+   ],
+   [
+    53,
+    18
+   ],
+   [
+    54,
+    18
+   ],
+   [
+    55,
+    18
+   ],
+   [
+    46,
+    19
+   ],
+   [
+    47,
+    19
+   ],
+   [
+    48,
+    19
+   ],
+   [
+    49,
+    19
+   ],
+   [
+    50,
+    19
+   ],
+   [
+    51,
+    19
+   ],
+   [
+    52,
+    19
+   ],
+   [
+    53,
+    19
+   ],
+   [
+    54,
+    19
+   ],
+   [
+    55,
+    19
+   ],
+   [
+    46,
+    20
+   ],
+   [
+    48,
+    20
+   ],
+   [
+    49,
+    20
+   ],
+   [
+    50,
+    20
+   ],
+   [
+    51,
+    20
+   ],
+   [
+    52,
+    20
+   ],
+   [
+    53,
+    20
+   ],
+   [
+    55,
+    20
+   ],
+   [
+    46,
+    21
+   ],
+   [
+    47,
+    21
+   ],
+   [
+    48,
+    21
+   ],
+   [
+    49,
+    21
+   ],
+   [
+    50,
+    21
+   ],
+   [
+    51,
+    21
+   ],
+   [
+    52,
+    21
+   ],
+   [
+    53,
+    21
+   ],
+   [
+    54,
+    21
+   ],
+   [
+    55,
+    21
+   ],
+   [
+    46,
+    22
+   ],
+   [
+    48,
+    22
+   ],
+   [
+    49,
+    22
+   ],
+   [
+    50,
+    22
+   ],
+   [
+    51,
+    22
+   ],
+   [
+    52,
+    22
+   ],
+   [
+    53,
+    22
+   ],
+   [
+    55,
+    22
+   ],
+   [
+    46,
+    23
+   ],
+   [
+    47,
+    23
+   ],
+   [
+    48,
+    23
+   ],
+   [
+    49,
+    23
+   ],
+   [
+    50,
+    23
+   ],
+   [
+    51,
+    23
+   ],
+   [
+    52,
+    23
+   ],
+   [
+    53,
+    23
+   ],
+   [
+    54,
+    23
+   ],
+   [
+    55,
+    23
+   ],
+   [
+    46,
+    24
+   ],
+   [
+    48,
+    24
+   ],
+   [
+    49,
+    24
+   ],
+   [
+    50,
+    24
+   ],
+   [
+    51,
+    24
+   ],
+   [
+    52,
+    24
+   ],
+   [
+    53,
+    24
+   ],
+   [
+    55,
+    24
+   ],
+   [
+    46,
+    25
+   ],
+   [
+    47,
+    25
+   ],
+   [
+    48,
+    25
+   ],
+   [
+    49,
+    25
+   ],
+   [
+    50,
+    25
+   ],
+   [
+    51,
+    25
+   ],
+   [
+    52,
+    25
+   ],
+   [
+    53,
+    25
+   ],
+   [
+    54,
+    25
+   ],
+   [
+    55,
+    25
+   ]
+  ],
   "rooms": {
    "house_w": {
     "theme": "room",
@@ -1862790,6 +1863439,7 @@
     "color": "RED",
     "_look": "mon:645",
     "condition": [
+     "party_has:641",
      "party_has:642",
      "not:w1_landorus"
     ],
@@ -1862800,7 +1863450,7 @@
      "victory_flag": "w1_landorus",
      "is_shiny": true,
      "lines": [
-      "Thundurus stirs in its Poke Ball... The ground rumbles - Landorus!"
+      "Tornadus and Thundurus stir in their Poke Balls... The ground rumbles - Landorus!"
      ]
     }
    },
@@ -1925877,7 +1926527,7 @@
      "cccc....cccc",
      "c.ccc...cccc",
      "ccc......ccc",
-     "ccc........c",
+     "ccc....N...c",
      "ccc........c",
      "cccccvvvcccc"
     ],
@@ -1926124,7 +1926774,52 @@
        "flag": "b2_p2_dubious_disc"
       },
       "_look": "sheet:b2_item_ball.png"
-     }
+     },
+     [
+      {
+       "text": "Genesect",
+       "action": "BOSS",
+       "color": "RED",
+       "_look": "mon:649",
+       "condition": [
+        "beat_unova_champion",
+        "not:P2_LABORATORY_boss_defeated"
+       ],
+       "boss": {
+        "id": 649,
+        "name": "Genesect",
+        "level": 50,
+        "victory_flag": "P2_LABORATORY_boss_defeated",
+        "lines": [
+         "Deep in the lab, a capsule cracks open. An ancient Pokemon, rebuilt by Team Plasma, steps out...",
+         "Genesect fires up its cannon!"
+        ]
+       }
+      },
+      {
+       "text": "Drives by the capsule",
+       "action": "EVENT",
+       "condition": [
+        "P2_LABORATORY_boss_defeated"
+       ],
+       "event": {
+        "lines": [
+         "Four cassettes lie beside the open capsule: Drives, made for Genesect's cannon.",
+         "{player_name} picked up the Burn, Douse, Chill and Shock Drives!"
+        ],
+        "gift_item": {
+         "BURN_DRIVE": 1,
+         "DOUSE_DRIVE": 1,
+         "CHILL_DRIVE": 1,
+         "SHOCK_DRIVE": 1
+        },
+        "flag": "b2_p2_drives",
+        "done": [
+         "The empty capsule hums quietly."
+        ]
+       }
+      }
+     ]
     ],
     "title": "P2 Laboratory"
    }
@@ -2310733,27 +2311428,27 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Ahead is Black City. It's a place that never stays the same for long."
+        "If you pass through this gate... Where could it be connected to?"
        ]
       },
       "_look": "sheet:b2_c76.png"
+     },
+     {
+      "text": "Trainer in the gate",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Unova's Challenge... Black Tower or White Treehollow... What in the world are they like?"
+       ]
+      },
+      "_look": "sheet:b2_c24.png"
      },
      {
       "text": "Traveller in the gate",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Black City and White Forest... I hear people only ever find one of them."
-       ]
-      },
-      "_look": "sheet:b2_c24.png"
-     },
-     {
-      "text": "Backpacker in the gate",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Route 15's cliffs are steep. Mind your step!"
+        "People come and go from the cities and the country while searching for a place where they belong."
        ]
       },
       "_look": "sheet:b2_c49.png"
@@ -2314324,27 +2315019,27 @@
          "action": "EVENT",
          "event": {
           "lines": [
-           "Ahead is White Forest. It's a place that never stays the same for long."
+           "If you pass through this gate... Where could it be connected to?"
           ]
          },
          "_look": "sheet:b2_c76.png"
+        },
+        {
+         "text": "Trainer in the gate",
+         "action": "EVENT",
+         "event": {
+          "lines": [
+           "Unova's Challenge... Black Tower or White Treehollow... What in the world are they like?"
+          ]
+         },
+         "_look": "sheet:b2_c24.png"
         },
         {
          "text": "Traveller in the gate",
          "action": "EVENT",
          "event": {
           "lines": [
-           "Black City and White Forest... I hear people only ever find one of them."
-          ]
-         },
-         "_look": "sheet:b2_c24.png"
-        },
-        {
-         "text": "Backpacker in the gate",
-         "action": "EVENT",
-         "event": {
-          "lines": [
-           "Route 15's cliffs are steep. Mind your step!"
+           "People come and go from the cities and the country while searching for a place where they belong."
           ]
          },
          "_look": "sheet:b2_c49.png"
@@ -2351868,7 +2352563,7 @@
     "flag_condition": "not b2_ar_245_8",
     "event": {
      "lines": [
-      "You found a Insect Plate!"
+      "You found an Insect Plate!"
      ],
      "gift_item": {
       "INSECT_PLATE": 1
@@ -2351988,7 +2352683,7 @@
     "flag_condition": "not b2_ar_245_11",
     "event": {
      "lines": [
-      "You found a Iron Plate!"
+      "You found an Iron Plate!"
      ],
      "gift_item": {
       "IRON_PLATE": 1
@@ -2352126,7 +2352821,7 @@
     "flag_condition": "not b2_ar_245_22",
     "event": {
      "lines": [
-      "You found a Icicle Plate!"
+      "You found an Icicle Plate!"
      ],
      "gift_item": {
       "ICICLE_PLATE": 1
@@ -2352186,7 +2352881,7 @@
     "flag_condition": "not b2_ar_245_26",
     "event": {
      "lines": [
-      "You found a Earth Plate!"
+      "You found an Earth Plate!"
      ],
      "gift_item": {
       "EARTH_PLATE": 1
@@ -2481355,10 +2482050,10 @@
    "<......ccccccccccccccccccc......ccccccccccccccccccccccc",
    "<....ccccccccc...cccccccccc......cccccccccccccccccccccc",
    "<....cccccc........cccccccc......cccccccccccccccccccccc",
-   "<..ccc........X........ccccccc....ccccccccccccccccccccc",
+   "<..ccc........X.......Nccccccc....ccccccccccccccccccccc",
    "<.cccc.....cccc..........ccccc....ccccccccccccccccccccc",
    "<.ccccc...cccccc..ccc.....ccccc....cccccccccccccccccccc",
-   "<.cccc....cccccccccccc....ccccc....cccccccccccccccccccc",
+   "<.cccc....cccccccccccc...Nccccc....cccccccccccccccccccc",
    "<..........cccccccccccc...ccccc.....ccccccccccccccccccc",
    "<...........cccccccNccccc.ccccc....cccccccccccccccccccc",
    "<....................ccccc.ccc....ccccccccccccccccccccc",
@@ -2481369,9 +2482064,9 @@
    "cccccccccccccccccccccccc.c........cccccccccccc.......cc",
    "cccccccccccccccccccccccccccc.......ccccccccccc.N.......",
    "ccccccccccccccccccccccccccccc........ccccccccc.........",
-   "ccccccccccccccccccccccccccccc........cccccccccc.......\"",
+   "ccccccccccccccccccccccccccccc........ccccccccccN......\"",
    "ccccccccccccccccccccccccccccccN.......cccccccccc....\"\"\"",
-   "ccccccccccccccccccccccccccccc........Xcccccccccc....\"\"\"",
+   "ccccccccccccccccccccccccccccc.N......Xcccccccccc....\"\"\"",
    "cccccccccccccccccccccccccccc..........cccccccccc....\"\"\"",
    "ccccccccccccccccccccccccccc...N.ccc....ccccccccc....\"\"\"",
    "cccccccccccccccccccccccccc..e..cccc....cccccccccc....\"\"",
@@ -2481426,6 +2482121,126 @@
      "flag": "al_item_alola_route_3_2541"
     }
    },
+   [
+    {
+     "text": "Shadow",
+     "action": "EVENT",
+     "_look": "mon:21",
+     "no_tag": true,
+     "condition": [
+      "world:alola_story:version_sun"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "wild": [
+       [
+        21,
+        70,
+        10,
+        13
+       ],
+       [
+        627,
+        30,
+        10,
+        13
+       ]
+      ],
+      "lines": [
+       "(A shadow circling overhead swoops down at you!)"
+      ]
+     }
+    },
+    {
+     "text": "Shadow",
+     "action": "EVENT",
+     "_look": "mon:21",
+     "no_tag": true,
+     "condition": [
+      "not:world:alola_story:version_sun"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "wild": [
+       [
+        21,
+        70,
+        10,
+        13
+       ],
+       [
+        629,
+        30,
+        10,
+        13
+       ]
+      ],
+      "lines": [
+       "(A shadow circling overhead swoops down at you!)"
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Shadow",
+     "action": "EVENT",
+     "_look": "mon:21",
+     "no_tag": true,
+     "condition": [
+      "world:alola_story:version_sun"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "wild": [
+       [
+        21,
+        70,
+        10,
+        13
+       ],
+       [
+        627,
+        30,
+        10,
+        13
+       ]
+      ],
+      "lines": [
+       "(A shadow circling overhead swoops down at you!)"
+      ]
+     }
+    },
+    {
+     "text": "Shadow",
+     "action": "EVENT",
+     "_look": "mon:21",
+     "no_tag": true,
+     "condition": [
+      "not:world:alola_story:version_sun"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "wild": [
+       [
+        21,
+        70,
+        10,
+        13
+       ],
+       [
+        629,
+        30,
+        10,
+        13
+       ]
+      ],
+      "lines": [
+       "(A shadow circling overhead swoops down at you!)"
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2481456,6 +2482271,36 @@
      "flag": "al_item_alola_route_3_2539"
     }
    },
+   [
+    {
+     "text": "Pokemon Breeder",
+     "action": "EVENT",
+     "_look": "sheet:kx_breeder_m.png",
+     "condition": [
+      "not:al_r3_soothe"
+     ],
+     "event": {
+      "lines": [
+       "Breeder: Pokemon that feel loved grow stronger. Here - a bell whose sound soothes them.",
+       "{player_name} received a Soothe Bell!"
+      ],
+      "gift_item": {
+       "SOOTHE_BELL": 1
+      },
+      "flag": "al_r3_soothe"
+     }
+    },
+    {
+     "text": "Pokemon Breeder",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Breeder: Let your Pokemon hold the Soothe Bell. It'll warm to you all the faster."
+      ]
+     },
+     "_look": "sheet:kx_breeder_m.png"
+    }
+   ],
    [
     {
      "text": "Hau",
@@ -2481526,6 +2482371,26 @@
      ]
     }
    ],
+   {
+    "text": "Berry pile",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "event": {
+     "world": "alola_side",
+     "berry_pile": {
+      "key": "al_r3_pile",
+      "crab": [
+       739,
+       10,
+       13
+      ]
+     },
+     "lines": [
+      "(A pile of Berries lies under the Berry tree.)"
+     ]
+    }
+   },
    [
     {
      "text": "Professor Kukui",
@@ -2489952,10 +2490817,10 @@
    "cccccccccc..............c.........cccccccccccccccccccccccccccccccc",
    "cccccccc..c.c..........cc.........DAcccccccccccccccccccccccccccccc",
    "ccccccc...............ccc..........ccccccccccccccccccccccccccccccc",
-   "ccccc...cc..........ccccc............ccccccccccccccccccccccccccccc",
-   "cccc...ccc.........cccccc..D..........cccccccccccccccccccccccccccc",
+   "ccccc...cc..........ccccc...N........ccccccccccccccccccccccccccccc",
+   "cccc...ccc.........cccccc..D......N...cccccccccccccccccccccccccccc",
    "ccccccccccc........cccccc.............cccccccccccccccccccccccccccc",
-   "cccccccccccc..c....cccccc..............ccccccccccccccccccccccccccc",
+   "cccccccccccc..c....cccccc.....N........ccccccccccccccccccccccccccc",
    "cccccccccccc..c....cccccc..............ccccccccccccccccccccccccccc",
    "cccccccccccc......ccccccc...............cccccccccccccccccccccccccc",
    "ccccccccccc...cc.cccccccc................ccccccccccccccccccccccccc",
@@ -2490099,7 +2490964,62 @@
       "al_tr_dugal"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Dancer",
+    "action": "EVENT",
+    "_look": "sheet:hg_dancer.png",
+    "event": {
+     "lines": [
+      "Dancer: A massage for your partner? It's free - once a day!"
+     ],
+     "salon": {
+      "key": "al_konikoni_massage",
+      "gain": 10,
+      "said": "(Rub, rub...) {mon} looks completely relaxed!",
+      "again": [
+       "Dancer: My hands need a rest. Come back tomorrow!"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Hiker",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "event": {
+     "lines": [
+      "Hiker: Herbal medicine! Bitter, but it works. Your Pokemon might not thank you, though."
+     ],
+     "stock": [
+      "HEAL_POWDER",
+      "ENERGY_POWDER",
+      "ENERGY_ROOT",
+      "REVIVAL_HERB"
+     ]
+    }
+   },
+   {
+    "text": "Incense stall",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "event": {
+     "lines": [
+      "Seller: Incense! Hold one while your Pokemon find Eggs, and something rare may hatch."
+     ],
+     "stock": [
+      "SEA_INCENSE",
+      "LAX_INCENSE",
+      "ROSE_INCENSE",
+      "PURE_INCENSE",
+      "ROCK_INCENSE",
+      "ODD_INCENSE",
+      "LUCK_INCENSE",
+      "FULL_INCENSE",
+      "WAVE_INCENSE"
+     ]
+    }
+   }
   ],
   "rooms": {
    "center": {
@@ -2491599,13 +2492519,13 @@
    "cccccccc.......cccccccc........cccccccc",
    "ccccccccc.......cccccccc......ccccccccc",
    "cccccccccc.......ccccccc.......cccccccc",
-   "ccccccccccc.......ccccc.........ccccccc",
+   "ccccccccccc.......ccccc...N.....ccccccc",
    "cccccccccccc.......ccc..........ccccccc",
-   "ccccccccccccc.......c.....cc.....cccccc",
+   "ccccccccccccc.......c...N.cc.N...cccccc",
    "ccccccccc.cccc...........ccccc....ccccc",
    "cccccccc...cccc.........ccccccc....cccc",
    "ccccccc.....ccccc......ccccccccc.....cc",
-   "cccccccc.....cccc.......ccccccccc.....c",
+   "cccccccc.....cccc......Nccccccccc.....c",
    "ccccccccc.....ccc........ccccccccc....>",
    "cccccccccc.....c..........cccccccc....o",
    "ccccccccccc.........c......cccccccc..oo",
@@ -2491645,7 +2492565,147 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   [
+    {
+     "text": "Chuuster",
+     "action": "EVENT",
+     "_look": "mon:25",
+     "no_tag": true,
+     "condition": [
+      "al_hano_rita",
+      "not:al_pikanium"
+     ],
+     "event": {
+      "lines": [
+       "Chuuster: Pika pika! (It hands you a sparkling crystal.)",
+       "{player_name} received a Pikanium Z!"
+      ],
+      "gift_item": {
+       "PIKANIUM_Z": 1
+      },
+      "flag": "al_pikanium"
+     }
+    },
+    {
+     "text": "Chuuster",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Chuuster: Pikachu! (It looks very happy.)"
+      ]
+     },
+     "_look": "mon:25",
+     "no_tag": true
+    }
+   ],
+   [
+    {
+     "text": "Reporter Rita",
+     "action": "EVENT",
+     "_look": "sheet:hg_reporter.png",
+     "condition": [
+      "not:al_hano_rita"
+     ],
+     "event": {
+      "lines": [
+       "Rita: A Trainer at Chuuster's wedding? Then give our viewers a battle to remember!"
+      ],
+      "flag": "al_hano_rita",
+      "battle": {
+       "name": "Reporter Rita",
+       "class": "REPORTER",
+       "sprite": "pt_reporter.png",
+       "team": [
+        241
+       ],
+       "levels": [
+        26
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Rita: What a scoop! Chuuster, I think you've found a new fan."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Reporter Rita",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Rita: Chuuster's wedding is the story of the year!"
+      ]
+     },
+     "_look": "sheet:hg_reporter.png"
+    }
+   ],
+   [
+    {
+     "text": "Gentleman",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "al_pikanium"
+     ],
+     "event": {
+      "lines": [
+       "Gentleman: Chuuster's crystal needs Volt Tackle to shine. Shall I teach it to your Pikachu?"
+      ],
+      "tutor": {
+       "move": "VOLT-TACKLE"
+      },
+      "fail": [
+       "Gentleman: Ah, only a Pikachu can learn Chuuster's move. Bring one by!"
+      ]
+     }
+    },
+    {
+     "text": "Gentleman",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gentleman: A Pikachu wedding! What a fine day."
+      ]
+     },
+     "_look": "sheet:kx_gentleman.png"
+    }
+   ],
+   [
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "_look": "sheet:kx_youngster.png",
+     "condition": [
+      "not:al_hano_incense"
+     ],
+     "event": {
+      "lines": [
+       "Boy: Wasn't the wedding lovely? They gave out these to the guests. You have one!",
+       "{player_name} received a Rose Incense!"
+      ],
+      "gift_item": {
+       "ROSE_INCENSE": 1
+      },
+      "flag": "al_hano_incense"
+     }
+    },
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Boy: I want a Pikachu wedding when I grow up!"
+      ]
+     },
+     "_look": "sheet:kx_youngster.png"
+    }
+   ]
+  ],
   "rooms": {
    "lobby": {
     "theme": "room",
@@ -2491661,7 +2492721,7 @@
      "ccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccc.................cccccccccccccccccccccccccccc",
      "ccccccccccccc......................................cccccccccccccccccc",
-     "ccccccccccccc......................................cccccccccccccccccc",
+     "ccccccccccccc........N.............................cccccccccccccccccc",
      "ccccccccccccc...............ccccccccc..............cccccccccccccccccc",
      "ccccccccccccc..............ccccccccccc.............cccccccccccccccccc",
      "ccccccccccccc............cccccccccccccc............cccccccccccccccccc",
@@ -2491679,20 +2492739,20 @@
      "ccccccccccccccc..................................cccccccccccccccccccc",
      "ccccccccccccccc....ccccc....cc....cc....ccccc.....ccccccccccccccccccc",
      "cccccccccccccc......cccc....cc...........cccc......cccccccccccccccccc",
-     "cccccccccccccc.....................................cccccccccccccccccc",
+     "cccccccccccccc......N..............................cccccccccccccccccc",
      "cccccccccccccc.....................................cccccccccccccccccc",
      "ccccccccccccc...ccc......ccc.........ccc......ccc..cccccccccccccccccc",
      "ccccccccccccc...ccc......ccc.........ccc......ccc..cccccccccccccccccc",
      "ccccccccccccc...ccc......ccc.........ccc......ccc..cccccccccccccccccc",
      "ccccccccccccc........cc...................cc.......cccccccccccccccccc",
      "cccccccccccccc.......cc.........N.........cc.......cccccccccccccccccc",
-     "cccccccccccccc.......cc...................cc.......cccccccccccccccccc",
+     "cccccccccccccc.N.....cc...................cc.......cccccccccccccccccc",
      "cccccccccccccc.......cc...................cc.......cccccccccccccccccc",
      "ccccccccccccc......................................cccccccccccccccccc",
      "ccccccccccccc......................................cccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccN...Ncccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccc",
@@ -2491724,6 +2492784,100 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Veteran Kiara",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_f.png",
+       "condition": [
+        "not:al_hano_kiara"
+       ],
+       "event": {
+        "lines": [
+         "Kiara: I've battled across the world. Show me what Alola's Trainers are made of!"
+        ],
+        "flag": "al_hano_kiara",
+        "battle": {
+         "name": "Veteran Kiara",
+         "class": "VETERAN",
+         "sprite": "sm_veteranf_gen7.png",
+         "team": [
+          732
+         ],
+         "levels": [
+          27
+         ],
+         "rewards": {
+          "balls": 2,
+          "METRONOME": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Kiara: Splendid. Keep this - a Metronome, for steady rhythm in battle."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Veteran Kiara",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kiara: The resort is lovely, but I miss the road."
+        ]
+       },
+       "_look": "sheet:kx_veteran_f.png"
+      }
+     ],
+     [
+      {
+       "text": "Golf Buddies Tara & Tina",
+       "action": "EVENT",
+       "_look": "sheet:hg_dancer.png",
+       "condition": [
+        "not:al_hano_golf"
+       ],
+       "event": {
+        "lines": [
+         "Tara: Fore! Tina: Fore! Two dancers, two styles - take us both on!"
+        ],
+        "flag": "al_hano_golf",
+        "battle": {
+         "name": "Golf Buddies Tara & Tina",
+         "class": "GOLF_BUDDIES",
+         "sprite": "sm_dancer_gen7.png",
+         "team": [
+          7041,
+          7042
+         ],
+         "levels": [
+          26,
+          26
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "dialogue": {
+          "player_won": [
+           "Tina: A hole in one... for you."
+          ]
+         },
+         "double": true
+        }
+       }
+      },
+      {
+       "text": "Golf Buddies Tara & Tina",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Tara: Golf by day, dancing by night!"
+        ]
+       },
+       "_look": "sheet:hg_dancer.png"
+      }
+     ],
      [
       {
        "text": "Aether Branch Chief Faba",
@@ -2491758,7 +2492912,85 @@
         ]
        }
       }
-     ]
+     ],
+     [
+      {
+       "text": "Machamp costume",
+       "action": "EVENT",
+       "_look": "mon:68",
+       "no_tag": true,
+       "condition": [
+        "al_hano_golf",
+        "not:al_hano_attract"
+       ],
+       "event": {
+        "lines": [
+         "Man in a Machamp costume: Four arms, all clapping for that battle! Take this.",
+         "{player_name} received TM Attract!"
+        ],
+        "gift_item": {
+         "TM240": 1
+        },
+        "flag": "al_hano_attract"
+       }
+      },
+      {
+       "text": "Machamp costume",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Man in a Machamp costume: It's hot in here... but the kids love it!"
+        ]
+       },
+       "_look": "mon:68",
+       "no_tag": true
+      }
+     ],
+     {
+      "text": "Pokemon Breeder",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Breeder: Show me a Pokemon that's grown thirty levels since you met it - now that's a bond! (Ribbons aren't kept in this game.)"
+       ]
+      },
+      "_look": "sheet:kx_breeder_m.png"
+     },
+     {
+      "text": "Dancer Ronda",
+      "action": "EVENT",
+      "_look": "sheet:hg_dancer.png",
+      "event": {
+       "lines": [
+        "Ronda: A Z-Move showdown! Dance with me - once a day!"
+       ],
+       "daily": true,
+       "flag": "al_hano_ronda",
+       "done": [
+        "Ronda: That's my dancing done for today. Again tomorrow!"
+       ],
+       "battle": {
+        "name": "Dancer Ronda",
+        "class": "DANCER",
+        "sprite": "sm_dancer_gen7.png",
+        "team": [
+         739
+        ],
+        "levels": [
+         26
+        ],
+        "rewards": {
+         "balls": 1,
+         "FULL_HEAL": 5
+        },
+        "dialogue": {
+         "player_won": [
+          "Ronda: What moves! Here - five Full Heals, for your encore."
+         ]
+        }
+       }
+      }
+     }
     ],
     "signs": [],
     "hidden": {
@@ -2519590,7 +2520822,7 @@
    "cccccccccc....ccc......ccccccccccccccccc",
    "cccccccccc.....cc......ccccccccccccccccc",
    "ccccccccc..............ccccccccccccccccc",
-   "ccccccccc.........c..c.ccccccccccccccccc",
+   "ccccccccc.........c.Nc.ccccccccccccccccc",
    "cccccccccc......ccc..ccc.ccccccccccccccc",
    "ccccccccccc......N.....N.ccccccccccccccc",
    "ccccccccccc..............ccccccccccccccc",
@@ -2519638,6 +2520870,33 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Multi Battles",
+     "action": "EVENT",
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "al_tree_met"
+     ],
+     "event": {
+      "world": "battle_tree",
+      "multi": true
+     }
+    },
+    {
+     "text": "Multi Battles",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Multi Battles: you and a partner against two Trainers. Talk to Red and Blue first!"
+      ]
+     },
+     "_look": "sheet:al_nurse.png",
+     "condition": [
+      "not:al_tree_met"
+     ]
+    }
+   ],
    [
     {
      "text": "Red",
