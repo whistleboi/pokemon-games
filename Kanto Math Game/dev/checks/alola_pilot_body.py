@@ -65,11 +65,130 @@ print("4) the rooms: the file's own interiors behind the doors")
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 check(set(_tm["IKI_TOWN"].get("rooms", {})) >= {"hala", "hala_40", "hala_41", "hala_42", "house_43", "house_44", "house_45"},
       f"Iki Town's rooms ({sorted(_tm['IKI_TOWN'].get('rooms', {}))})")
-check(set(_tm["ALOLA_ROUTE_1"].get("rooms", {})) >= {"home", "home_37", "home_38", "lab", "lab_b1", "house_35"},
-      f"Route 1's rooms ({sorted(_tm['ALOLA_ROUTE_1'].get('rooms', {}))})")
+check(set(_tm["HAUOLI_OUTSKIRTS"].get("rooms", {})) >= {"home", "home_37", "home_38", "lab", "lab_b1"},
+      f"the Hau'oli Outskirts' rooms: your house, Kukui's lab ({sorted(_tm['HAUOLI_OUTSKIRTS'].get('rooms', {}))})")
 for _k, _r in (("IKI_TOWN", "hala"), ("IKI_TOWN", "house_44")):
     t = town(_k, (1, 1), room=_r)
     check(getattr(t, "room", None) == _r and t._live() is not None, f"{_k} {_r}: walked inside, live from its own scene")
     t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_04_{_r}.png")
+
+print("5) the opening from a new game: the Sun / Moon pick, home, Mom")
+from src.states.menus import StarterSelectionState as _SSS, region_opening_state
+BATTLES = ("TrainerIntroState", "TrainerBattleState")
+flags = story.story_flags
+for _f in [k for k in flags if k.startswith("sm_") or k.endswith("_alola") or k == "alola_version"]:
+    flags.pop(_f, None)
+story.player_team = []
+story.current_area_key = None
+g.walk_town_pos = None; g.walk_town_room = None
+st = region_opening_state(g, "ALOLA")
+g.change_state(st)
+from src.states.alola import AlolaVersionState
+check(isinstance(st, AlolaVersionState), f"first: the Sun side or the Moon side ({type(st).__name__})")
+if isinstance(st, AlolaVersionState):
+    st.choose("SUN")
+from src.world import alola_version as _av
+check(flags.get("alola_version") == "SUN" and _av.words(story)["legend"] == "Solgaleo", "the Sun side picked: Solgaleo's story")
+until(("WalkTownState",), 1500); settle(200)
+t = g.current_state
+check(getattr(t, "area_key", None) == "HAUOLI_OUTSKIRTS" and getattr(t, "room", None) == "home",
+      f"you start at home on the Hau'oli Outskirts ({getattr(t, 'area_key', None)}, {getattr(t, 'room', None)})")
+check(flags.get("sm_home_morning") and any("Meowth" in x for x in said), f"Meowth wakes you; Mom sends you out ({said[:1]})")
+if isinstance(t, _WTS):
+    t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_05_home.png")
+
+
+def _open_in(key, rows, cols=None):
+    art = _tm[key]["art"]
+    for y in rows:
+        for x in (cols or range(len(art[0]))):
+            if art[y][x] == ".":
+                return x, y
+    return None
+
+
+print("6) the outskirts' hill: the Yungoos, Kukui, your partner")
+said.clear()
+st = town("HAUOLI_OUTSKIRTS", (90, 7), face=(0, -1))
+for _ in range(6):
+    if isinstance(g.current_state, _SSS):
+        break
+    if hasattr(g.current_state, "step"):
+        go(0, -1)
+    until(("StarterSelectionState",), 300)
+s = g.current_state
+check(isinstance(s, _SSS) and s.region == "ALOLA" and any("Kukui" in x for x in said),
+      f"a Yungoos, three Pokemon, then Kukui's starter screen ({type(s).__name__}; {said[:2]})")
+if isinstance(s, _SSS):
+    s.load_starters(); s.selected_idx = [p.id for p in s.starters].index(725); s.complete_selection()
+    check(flags.get("received_starter_alola") and story.player_team and story.player_team[0].id == 725, "you choose Litten")
+    s.dialogue_box.callback()
+said.clear()
+settle(400)
+check(flags.get("sm_kukui_iki"), f"Kukui sends you on to Iki Town ({said[:1]})")
+
+print("7) Route 1: Hau's first battle at Iki Town's stairs")
+st = walked("ALOLA_ROUTE_1", (16, 8))
+cur = g.current_state
+for _ in range(8):
+    if type(g.current_state).__name__ in BATTLES:
+        break
+    if hasattr(g.current_state, "step"):
+        go(0, -1)
+    cur = until(BATTLES, 200)
+cur = g.current_state
+check(type(cur).__name__ in BATTLES and team_of(cur) == [(722, 5)], f"Hau battles you with Rowlet, Lv. 5 - weak to your Litten ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(300)
+check(flags.get("sm_hau_battled"), "Hau's battle won")
+
+print("8) Iki Town: no kahuna; up Mahalo Trail; Plank Bridge")
+said.clear()
+t = town("IKI_TOWN", (48, 48), face=(0, -1)); settle(200)
+check(flags.get("sm_iki_arrived") and any("Mahalo" in x for x in said), f"Kukui: the kahuna's away - try Mahalo Trail ({said[:1]})")
+check(_tm["IKI_TOWN"]["exits"].get("^") == "MAHALO_TRAIL" and _tm["MAHALO_TRAIL"]["exits"].get("^") == "MAHALO_BRIDGE",
+      "Iki Town's north stairs lead up Mahalo Trail to Plank Bridge")
+_m = _open_in("MAHALO_TRAIL", range(49, 52))
+said.clear()
+t = town("MAHALO_TRAIL", _m, face=(0, -1))
+for _ in range(4):
+    if flags.get("sm_lillie_seen"):
+        break
+    go(0, -1); settle(60)
+check(flags.get("sm_lillie_seen"), f"a girl hurries up the trail ahead, whispering to her bag ({said[:1]})")
+said.clear()
+t = town("MAHALO_BRIDGE", (19, 66), face=(0, -1)); settle(300)
+check(flags.get("sm_bridge_plea") and any("Nebby" in x for x in said), f"on Plank Bridge the girl begs you to help Nebby ({said[:1]})")
+t = town("MAHALO_BRIDGE", (18, 59), face=(0, -1))
+for _ in range(4):
+    if type(g.current_state).__name__ in BATTLES:
+        break
+    go(0, -1); until(BATTLES, 200)
+cur = g.current_state
+check(type(cur).__name__ in BATTLES and team_of(cur) == [(21, 4)], f"a Spearow dives at you: Lv. 4 ({team_of(cur)})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(300)
+said.clear()
+t = town("MAHALO_BRIDGE", (18, 49), face=(0, -1))
+for _ in range(4):
+    if flags.get("sm_tapu_koko"):
+        break
+    go(0, -1); settle(80)
+settle(300)
+check(flags.get("sm_tapu_koko") and flags.get("sm_sparkling_stone") and any("Tapu Koko" in x for x in said),
+      f"the bridge breaks; Tapu Koko saves you; Lillie gives you the Sparkling Stone ({said[:2]})")
+if isinstance(g.current_state, _WTS):
+    g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_06_bridge.png")
+
+print("9) back in Iki Town: Hala, the Pokedex; home")
+said.clear()
+t = town("IKI_TOWN", (48, 48), face=(0, -1)); settle(600)
+check(flags.get("sm_hala_met") and flags.get("received_pokedex_alola") and any("Hala" in x for x in said),
+      f"Hala comes home; Kukui gives you the Pokedex ({said[:2]})")
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (15, 9), room="home"); settle(300)
+check(flags.get("sm_day1_done"), f"home to Mom and Meowth: the end of the first day ({said[:1]})")
 
 print(f"\n##### {len(fails)} failures")

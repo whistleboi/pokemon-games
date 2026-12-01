@@ -724,6 +724,27 @@ EVENTS.update({
     "xy_vs_recorder": {"lines": [], "gift_item": {"VS_RECORDER": 1}, "flag": "xy_vs_recorder_got"},
 })
 
+# ---------------- Alola (the walked pilot, 11-30: USUM's opening - the outskirts, Route 1, Iki Town, Mahalo Trail; the
+# scenes: dev/builders/town_maps/alola.py; teams and levels from Ultra Moon's own trainers, alola_rom_tools/smcontent.py)
+EVENTS.update({
+    "sm_starter": {"starter": "ALOLA"},
+    "sm_hau_battle": {"flag": "sm_hau_battled", "battle": {   # (USUM's first battle: Hau's starter, Lv. 5, the one weak to yours)
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [728], "level": 5,
+        "team_choice": {"722": [728], "725": [722], "728": [725]},
+        "movesets": {"728": ["POUND", "WATER-GUN", "GROWL"], "722": ["TACKLE", "LEAFAGE", "GROWL"],
+                     "725": ["SCRATCH", "EMBER", "GROWL"]},
+        "rewards": {"balls": 0},
+        "dialogue": {"player_won": ["Hau: Whoa! That was awesome! You and your Pokemon are amazing!"],
+                     "player_lost": ["Hau: We did it! That was so much fun!"]}}},
+    "sm_spearow": {"flag": "sm_spearow_beaten", "battle": {   # (the Spearow on Plank Bridge: USUM's Lv. 4, Leer + Pursuit)
+        "name": "Spearow", "class": "POKEMON", "sprite": "hau.png", "team": [21], "levels": [4],
+        "movesets": {"21": ["LEER", "PURSUIT"]}, "rewards": {"balls": 0}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["(The Spearow flaps away, and the old bridge sways under your feet.)"]}}},
+    "sm_sparkling_stone": {"lines": ["{player_name} received the Sparkling Stone!"], "flag": "sm_sparkling_stone"},
+    "sm_pokedex": {"lines": ["{player_name} received the Pokedex!", "{player_name} received the Trainer Passport!"],
+                   "flag": "received_pokedex_alola"},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",

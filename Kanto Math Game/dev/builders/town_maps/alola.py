@@ -78,7 +78,7 @@ def _doors(g, rows, doors, exits):
     return out, buildings, inside
 
 
-def room(key, people, out, links=None, extra_people=(), signs=()):
+def room(key, people, out, links=None, extra_people=(), signs=(), scenes=None):
     """A building's room (the file's own interior zone): out (warp id in the room, "OUT:x,y" of the outside door it
     pairs with) - its way back out; links {warp id: (char, "ROOM:name")}: its warps to other rooms of the building."""
     g = _geo(key)
@@ -93,8 +93,11 @@ def room(key, people, out, links=None, extra_people=(), signs=()):
             continue
         rows[d["y"]][d["x"]] = ch
         exits[ch] = tgt
-    return {"theme": "room", "art": ["".join(r) for r in rows], "exits": exits, "buildings": {}, "roofs": _picture(g),
-            "people": ppl, "signs": list(signs)}
+    m = {"theme": "room", "art": ["".join(r) for r in rows], "exits": exits, "buildings": {}, "roofs": _picture(g),
+         "people": ppl, "signs": list(signs)}
+    if scenes:
+        m["scenes"] = scenes
+    return m
 
 
 def _out(town_key, warp):
@@ -172,6 +175,90 @@ def _edge(m, side, area):
     m["art"] = ["".join(r) for r in rows]
 
 
+# ---------------------------------------------------------------------------------------------- the opening (USUM, 11-30)
+# Bulbapedia's USUM walkthrough part 1, in our words: Mom sends you out; on the outskirts' hill a Yungoos jumps out and
+# three Pokemon chase it off; Kukui lets you pick one; Hau battles you at Iki Town's stairs; the kahuna is away, so up
+# Mahalo Trail: Lillie, Nebby and the Spearow on Plank Bridge, the fall, Tapu Koko, the Sparkling Stone; back in Iki
+# Town Hala comes home, Kukui gives the Pokedex; home to Mom. Flags sm_*; story events src/world/story_events.py.
+MOM, KUKUI, HAU, HALA, LILLIE = "pm_mom.png", "al_kukui.png", "al_hau.png", "al_hala.png", "al_lillie.png"
+STARTED = "received_starter_alola"
+HOME_MOM = [
+    _say("Mom", "Alola! Our very first morning in our new home. Go on out and explore, sweetie!",
+         "Professor Kukui said the island kahuna lives in Iki Town, up the hill to the north. Say hello for us!",
+         _look="sheet:" + MOM, condition=["not:" + STARTED]),
+    _say("Mom", "You've got a Pokemon! Aren't you two the cutest pair. Meowth, come and say hello!",
+         _look="sheet:" + MOM, condition=[STARTED, "not:sm_hala_met"]),
+    _say("Mom", "What a day! You both look worn out. Get some rest - tomorrow's the festival in Iki Town!",
+         _look="sheet:" + MOM, condition=["sm_hala_met"]),
+]
+HOME_SCENES = [
+    {"trigger": "enter", "condition": ["not:sm_home_morning"], "flag": "sm_home_morning", "cast": [],
+     "call": ["Mrrowr! (Meowth pads in and nudges you awake.)",
+              "Mom: Alola, sleepyhead! Our first day in Alola - come and see!"]},
+    {"trigger": "enter", "condition": ["sm_hala_met", "not:sm_day1_done"], "flag": "sm_day1_done", "cast": [],
+     "call": ["Mom: Welcome home! So this is your partner... Meowth, be nice!",
+              "Mom: You both look worn out. Off to bed - the festival's tomorrow!"]},
+]
+OUTSKIRTS_SCENES = [
+    {"trigger": {"zone": [86, 1, 91, 4]}, "condition": ["sm_home_morning", "not:" + STARTED], "flag": "sm_yungoos",
+     "call": ["(A wild Yungoos leaps out of the tall grass at you!)",
+              "(Three Pokemon dash out and chase it away: a Rowlet, a Litten and a Popplio!)"],
+     "cast": [{"sheet": KUKUI, "from": [90, 8], "to": "player",
+               "lines": ["Professor Kukui: Woo! You OK, cousin? Alola! I'm Professor Kukui. We talked before you moved.",
+                         "Kukui: These three are gifts from Melemele's kahuna, Hala. One of them is going to be your partner.",
+                         "Kukui: Go on - pick the one you like best!"],
+               "then": "event:sm_starter", "stay": True}]},
+    {"trigger": "enter", "condition": [STARTED, "not:sm_kukui_iki"], "flag": "sm_kukui_iki", "cast": [],
+     "call": ["Kukui: Great choice! Your partner's a gift from the kahuna, so let's go and thank him properly.",
+              "Kukui: Iki Town's up the hill to the north, along Route 1. I'll meet you there!"]},
+]
+ROUTE_1_SCENES = [
+    {"trigger": {"zone": [13, 0, 19, 6]}, "condition": [STARTED, "not:sm_hau_battled"], "flag": "sm_hau_meet",
+     "cast": [{"sheet": HAU, "from": [16, 1], "to": "player",
+               "lines": ["Boy: Alola! Hey, you've got a Pokemon! I'm Hau - Tutu's the kahuna here!",
+                         "Hau: Kukui let you pick first? No worries - I'll take this one. It's weak to yours, so it's fair!",
+                         "Hau: Hey, wanna battle? It'll be my first ever!"],
+               "heal": True, "then": "event:sm_hau_battle", "stay": True}]},
+]
+IKI_SCENES = [
+    {"trigger": "enter", "condition": ["sm_hau_battled", "not:sm_iki_arrived"], "flag": "sm_iki_arrived", "cast": [],
+     "call": ["Kukui: Huh, no kahuna. He must be out on his rounds.",
+              "Kukui: While we wait, why not head up Mahalo Trail? Tapu Koko's ruins are at the top - up the stairs, past the stage."]},
+    {"trigger": "enter", "condition": ["sm_tapu_koko", "not:sm_hala_met"], "flag": "sm_hala_met",
+     "cast": [{"sheet": HALA, "from": [23, 24], "to": "player",
+               "lines": ["Big man: Ho ho! I saw Tapu Koko flying about... was it you it came for?",
+                         "Lillie: It saved us on the bridge. Nebby - my Pokemon - and this Trainer fell...",
+                         "Hala: I'm Hala, kahuna of Melemele. Welcome to Alola!",
+                         "Kukui: And here's a gift from me, cousin: a Pokedex, and your Trainer Passport."],
+               "then": "event:sm_pokedex", "stay": True},
+              {"as": 0, "lines": ["Hala: That stone... it's shining. A Sparkling Stone, from Tapu Koko itself!",
+                                  "Hala: May I borrow it for a day? Come to the festival tomorrow - all will be clear."],
+               "leave": [21, 23]}]},
+]
+MAHALO_SCENES = [
+    {"trigger": {"zone": [0, 40, 79, 48]}, "condition": ["sm_iki_arrived", "not:sm_lillie_seen"], "flag": "sm_lillie_seen",
+     "cast": [], "call": ["(A girl in a white hat hurries up the path ahead, whispering to her bag.)",
+                          "Girl: Nebby, stay inside! Please... someone might see you!"]},
+]
+BRIDGE_SCENES = [
+    {"trigger": "enter", "condition": ["sm_lillie_seen", "not:sm_bridge_plea"], "flag": "sm_bridge_plea",
+     "cast": [{"sheet": LILLIE, "from": [17, 63], "to": "player", "heal": True,
+               "lines": ["Girl: Oh no - Nebby! It jumped out onto the bridge, and the Spearow are after it!",
+                         "Girl: I'm not a Trainer... I can't battle them. Please, help Nebby!",
+                         "Girl: Here - let me make your Pokemon feel better first."],
+               "stay": True}]},
+    {"trigger": {"zone": [17, 54, 20, 58]}, "condition": ["sm_bridge_plea", "not:sm_spearow_beaten"], "flag": "sm_spearow_dive",
+     "cast": [], "call": ["(A Spearow dives at you!)"], "then": "event:sm_spearow"},
+    {"trigger": {"zone": [17, 44, 20, 48]}, "condition": ["sm_spearow_beaten", "not:sm_tapu_koko"], "flag": "sm_tapu_koko",
+     "shake": True, "cast": [],
+     "call": ["(You shield Nebby from the Spearow - and Nebby glows. The old bridge snaps!)",
+              "(You fall toward the river... and a crackling yellow Pokemon swoops down and catches you both.)",
+              "(Tapu Koko! It looks you over, cries out, and flies away.)",
+              "Girl: Nebby! You mustn't use your power... Thank you so much. I'm Lillie.",
+              "Lillie: Nebby found this when we fell. Please, take it. And please don't tell anyone about Nebby!",
+              "Lillie: Let's go back down to Iki Town, before more Spearow come."], "then": "event:sm_sparkling_stone"},
+]
+
 # ------------------------------------------------------------------------------------------------------------ Iki Town
 # Ultra Moon world 1 (its own ground: the plaza, the stage, Hala's house, three houses on the terrace below), crop
 # 128,84 .. 208,164. Warps: 301 north (Mahalo Trail), 302 / 307 south (Route 1), 303 / 304 / 305 the houses, 306
@@ -190,29 +277,40 @@ IKI_ROOMS = {
     "house_45": room("IKI_TOWN_ROOM_45", {}, (301, _out("IKI_TOWN", 305))),
 }
 IKI_TOWN = town("IKI_TOWN", {}, {306: ("house", "hala"), 303: ("house", "house_43"), 304: ("house", "house_44"),
-                                 305: ("house", "house_45")}, IKI_ROOMS,
+                                 305: ("house", "house_45")}, IKI_ROOMS, exits={301: ("^", "MAHALO_TRAIL")}, scenes=IKI_SCENES,
                 split=True)   # (split: its east trail is reached from Route 1, as in the game)
 
 # ------------------------------------------------------------------------------------------------------------- Route 1
-# Ultra Moon world 0 (Melemele's big world: Route 1, the Hau'oli outskirts, the beach), crop 160,135 .. 300,235: from
-# Iki Town's south gate to your house and Kukui's lab by the sea. Zones 0 (the outskirts) and 3 (the north). Hau'oli
-# City is still a menu: the road west leads to it.
-# Rooms: your house = zone 36 (warps 302 / 306 out to Route 1's 301; 305 to 37, 304 to 38); Kukui's lab = 46 (301 out
-# to 302; 302 down to 47); zone 35's house (301 out to 303).
-R1_ROOMS = {
-    "home": room("ALOLA_R1_ROOM_36", {}, (302, _out("ALOLA_ROUTE_1", 301)),
-                 links={305: ("1", "ROOM:home_37"), 304: ("3", "ROOM:home_38")}),
+# Ultra Moon field set 0 (Melemele's big world), split as USUM names it (11-30):
+#   ALOLA_ROUTE_1, crop 160,135 .. 300,165: Route 1 proper (zone 3), from Iki Town's south gate down to the outskirts.
+#   HAUOLI_OUTSKIRTS, crop 160,165 .. 300,235: "Route 1 - Hau'oli Outskirts" (zone 0), a town map: your house, Kukui's
+#   lab, the beach, the road west to Hau'oli City (still a menu: batch 1 joins it).
+# Doors (the warps' own destination zones, smevents "dest"): 301 -> 36 your house (37 and 38 off it), 302 -> 46 Kukui's
+# lab (47 below), 303 -> 77 the Pokemon Center, 305 -> 62 the Trainers' School (batch 1), 304 -> 12, 306 -> 26.
+ALOLA_ROUTE_1 = route("ALOLA_ROUTE_1", {}, scenes=ROUTE_1_SCENES)
+OUTSKIRTS_ROOMS = {
+    "home": room("ALOLA_R1_ROOM_36", {}, (302, _out("HAUOLI_OUTSKIRTS", 301)),
+                 links={305: ("1", "ROOM:home_37"), 304: ("3", "ROOM:home_38")}, extra_people=[(11, 8, HOME_MOM)],
+                 scenes=HOME_SCENES),
     "home_37": room("ALOLA_R1_ROOM_37", {}, (0, ""), links={307: ("v", "ROOM:home")}),
     "home_38": room("ALOLA_R1_ROOM_38", {}, (0, ""), links={308: ("v", "ROOM:home")}),
-    "lab": room("ALOLA_R1_ROOM_46", {}, (301, _out("ALOLA_ROUTE_1", 302)), links={302: ("3", "ROOM:lab_b1")}),
+    "lab": room("ALOLA_R1_ROOM_46", {}, (301, _out("HAUOLI_OUTSKIRTS", 302)), links={302: ("3", "ROOM:lab_b1")}),
     "lab_b1": room("ALOLA_R1_ROOM_47", {}, (0, ""), links={301: ("3", "ROOM:lab")}),
-    "house_35": room("ALOLA_R1_ROOM_35", {}, (301, _out("ALOLA_ROUTE_1", 303))),
 }
-ALOLA_ROUTE_1 = route("ALOLA_ROUTE_1", {}, doors={301: ("house", "home"), 302: ("house", "lab"), 303: ("house", "house_35")},
-                      rooms=R1_ROOMS)
+HAUOLI_OUTSKIRTS = town("HAUOLI_OUTSKIRTS", {}, {301: ("house", "home"), 302: ("house", "lab")}, OUTSKIRTS_ROOMS,
+                        scenes=OUTSKIRTS_SCENES,
+                        split=True)   # (split: its parts are reached through Route 1 and Hau'oli, as in the game)
 _link("IKI_TOWN", IKI_TOWN, "ALOLA_ROUTE_1", ALOLA_ROUTE_1)
+_link("ALOLA_ROUTE_1", ALOLA_ROUTE_1, "HAUOLI_OUTSKIRTS", HAUOLI_OUTSKIRTS)   # (Hau'oli City joins the outskirts below: _link_near)
 
-MAPS = {"IKI_TOWN": IKI_TOWN, "ALOLA_ROUTE_1": ALOLA_ROUTE_1}
+# --------------------------------------------------------------------------------------------------------- Mahalo Trail
+# Field set 13 (zone 19): the winding path from Iki Town's north stairs (warp 301) up to Plank Bridge (302 -> zone 20,
+# field set 14: MAHALO_BRIDGE; its 302 north leads on to the Ruins of Conflict, later).
+MAHALO_TRAIL = town("MAHALO_TRAIL", {}, {}, {}, exits={301: ("v", "IKI_TOWN"), 302: ("^", "MAHALO_BRIDGE")},
+                    scenes=MAHALO_SCENES)
+MAHALO_BRIDGE = town("MAHALO_BRIDGE", {}, {}, {}, exits={301: ("v", "MAHALO_TRAIL")}, scenes=BRIDGE_SCENES)
+
+MAPS = {"MAHALO_TRAIL": MAHALO_TRAIL, "MAHALO_BRIDGE": MAHALO_BRIDGE, "IKI_TOWN": IKI_TOWN, "ALOLA_ROUTE_1": ALOLA_ROUTE_1, "HAUOLI_OUTSKIRTS": HAUOLI_OUTSKIRTS}
 
 
 # ===================================================================================================== batch 1 (alola-ahead)
@@ -273,7 +371,8 @@ _CENTER = {1: {"text": "Nurse", "action": "HEAL", "_look": "sheet:al_nurse.png"}
 # ---------------------------------------------------------------------- Route 1: the Trainers' School + the Pokemon Center
 # The school's hall (zone 62) <- Route 1 door 305; its warps 302 / 303 into the west hall (55): classroom 58 off it, the
 # stairs (55's 304) up to the 2F hall (56): classrooms 59 and 60, the east wing (57) and classroom 61 off that.
-ALOLA_ROUTE_1.setdefault("rooms", {}).update({
+# (11-30 main: these doors are on the Hau'oli Outskirts since Route 1 was split as USUM names it - a town map's rooms)
+HAUOLI_OUTSKIRTS["rooms"].update({
     "school": _room("ALOLA_SCHOOL_62", {}, 0, {302: "school_hall", 303: "school_hall"}),
     "school_hall": _room("ALOLA_SCHOOL_55", {}, None, {301: "school", 302: "school", 303: "school_58",
                                                          304: "school_2f"}),
@@ -286,8 +385,8 @@ ALOLA_ROUTE_1.setdefault("rooms", {}).update({
     "school_61": _room("ALOLA_SCHOOL_61", {}, None, {301: "school_2f_east"}),
     "center": _room("ALOLA_R1_ROOM_77", _CENTER, 0),
 })
-_rooms_out(ALOLA_ROUTE_1, {"school": _route_door(ALOLA_ROUTE_1, "ALOLA_ROUTE_1", 305, "school"),
-                           "center": _route_door(ALOLA_ROUTE_1, "ALOLA_ROUTE_1", 303, "center")})
+_rooms_out(HAUOLI_OUTSKIRTS, {"school": _route_door(HAUOLI_OUTSKIRTS, "HAUOLI_OUTSKIRTS", 305, "school"),
+                              "center": _route_door(HAUOLI_OUTSKIRTS, "HAUOLI_OUTSKIRTS", 303, "center")})
 
 # ------------------------------------------------------------------------------------------------------------ Hau'oli City
 # Ultra Moon field set 3, crop 45,145 .. 160,250: the shopping district (zone 13) and the marina's pier (14). Route 1 (its
@@ -342,7 +441,7 @@ def _link_near(a_key, a, b_key, b, reach=4):
     return n
 
 
-_link_near("HAUOLI_CITY", HAUOLI_CITY, "ALOLA_ROUTE_1", ALOLA_ROUTE_1)
+_link_near("HAUOLI_CITY", HAUOLI_CITY, "HAUOLI_OUTSKIRTS", HAUOLI_OUTSKIRTS)
 
 
 # ------------------------------------------------------------------------------------------------ batch 1: the story
@@ -353,7 +452,7 @@ _link_near("HAUOLI_CITY", HAUOLI_CITY, "ALOLA_ROUTE_1", ALOLA_ROUTE_1)
 # trainers 52 / 215 / 216, one person option each, shown by world:alola_starter). Teams, levels and moves: Ultra Moon's
 # trainers (smcontent: 21 Hiromi, 22 Joey, 24 Mia, 436 Joseph, 485-487 Emily, 47 / 19 the grunts, 52 / 215 / 216 Ilima).
 # B0_DONE: the stand-in for the pilot's end (Hau's festival battle, Tapu Koko) - main's real flag goes here.
-B0_DONE = "alola_pilot_done"
+B0_DONE = "sm_day1_done"   # (11-30 main: the pilot's last flag - home to Mom after Iki Town)
 _SCHOOL_KIDS = ("al_school_hiromi", "al_school_joey", "al_school_mia")
 
 
@@ -385,7 +484,7 @@ def _people(m, key, people):
 
 
 _KUKUI, _LILLIE = "sheet:al_kukui.png", "sheet:al_lillie.png"
-_school = ALOLA_ROUTE_1["rooms"]["school"]
+_school = HAUOLI_OUTSKIRTS["rooms"]["school"]
 _people(_school, "ALOLA_SCHOOL_62", {
     1: [_say("Professor Kukui", "Kukui: Welcome to the Trainers' School! You'll learn plenty here, cousin.",
              "Kukui: Your Pokemon share what they learn - Exp. Share is in your Options, yeah?",
@@ -423,7 +522,7 @@ _people(_school, "ALOLA_SCHOOL_62", {
          _say("Rising Star Joseph", "Joseph: Emily's on the second floor. Good luck!", _look="sheet:kx_rising_star_m.png",
               condition=["al_school_tm"])],
 })
-_c58 = ALOLA_ROUTE_1["rooms"]["school_58"]
+_c58 = HAUOLI_OUTSKIRTS["rooms"]["school_58"]
 _people(_c58, "ALOLA_SCHOOL_58", {
     1: _student("Preschooler Mia", "sheet:kx_preschooler_f.png", "al_school_mia", (),
                 ["Mia: I'm the class helper! Battle me!"],
@@ -431,7 +530,7 @@ _people(_c58, "ALOLA_SCHOOL_58", {
                        "Mia: My Metapod tried its best..."),
                 "Mia: Metapod just hardens. But one day it'll be a Butterfree!")})
 _EMILY = {"725": [728], "728": [722], "722": [725]}   # (yours -> hers: Ultra Moon 485-487, the starter that beats yours)
-_2f = ALOLA_ROUTE_1["rooms"]["school_2f"]
+_2f = HAUOLI_OUTSKIRTS["rooms"]["school_2f"]
 _people(_2f, "ALOLA_SCHOOL_56", {
     1: [{"text": "Teacher Emily", "action": "EVENT", "_look": "sheet:hg_middlewoman1.png",
          "condition": ["al_school_tm", "not:al_school_done"],

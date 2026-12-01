@@ -34,15 +34,15 @@ check(_want <= set(H.get("rooms", {})), f"Hau'oli's rooms: {sorted(H.get('rooms'
 _scenes = [r["roofs"]["_picture"]["f"] for r in H.get("rooms", {}).values()]
 check(all(_os.path.exists("assets/sm_3d/" + _os.path.basename(f)[:-4] + ".npz") for f in _scenes),
       f"every Hau'oli room has its own Ultra Moon scene ({len(_scenes)})")
-R1 = _tm["ALOLA_ROUTE_1"]
+R1 = _tm["HAUOLI_OUTSKIRTS"]   # (11-30 main: the school and Center doors are on the Hau'oli Outskirts, Route 1 split as USUM names it)
 _school = {"school", "school_hall", "school_58", "school_2f", "school_59", "school_60", "school_2f_east", "school_61", "center"}
 check(_school <= set(R1.get("rooms", {})) and {"school", "center"} <= set(R1.get("inside", {}).values()),
-      f"Route 1's rooms: the Trainers' School (8) and the Pokemon Center ({sorted(R1.get('rooms', {}))})")
+      f"the outskirts' rooms: the Trainers' School (8) and the Pokemon Center ({sorted(R1.get('rooms', {}))})")
 _nurse = [p for p in H["rooms"]["center"]["people"] if isinstance(p, dict) and p.get("action") == "HEAL"]
 _shop = [p for p in H["rooms"]["center"]["people"] if isinstance(p, dict) and p.get("action") == "SHOP"]
 check(len(_nurse) == 1 and len(_shop) == 2, "Hau'oli's Pokemon Center: the nurse heals, two clerks sell")
-check(H["exits"].get(">") == "ALOLA_ROUTE_1" and R1["exits"].get("<") == "HAUOLI_CITY" and len(H["edge_to"]) >= 3,
-      f"Hau'oli and Route 1 meet on the file's own line ({len(H['edge_to'])} ways east, Route 1 back west)")
+check(H["exits"].get(">") == "HAUOLI_OUTSKIRTS" and R1["exits"].get("<") == "HAUOLI_CITY" and len(H["edge_to"]) >= 3,
+      f"Hau'oli and the outskirts meet on the file's own line ({len(H['edge_to'])} ways east, Route 1 back west)")
 check(H["exits"].get("^") == "ALOLA_ROUTE_2", "the north road leads to Route 2")
 
 print("2) walking Hau'oli City")
@@ -72,19 +72,21 @@ _e = sorted(H["edge_to"])[0]
 ex, ey = (int(v) for v in _e.split(","))
 t = town("HAUOLI_CITY", (ex - 1, ey), face=(1, 0))
 if isinstance(t, _WTS):
-    t.step(1, 0); settle(40); t.step(1, 0); settle(60)
+    for _ in range(3):   # (go(): waits out the arrival's season message first)
+        if getattr(g.current_state, "area_key", None) != "HAUOLI_CITY" or not hasattr(g.current_state, "step"):
+            break
+        go(1, 0)
+    settle(60)
     t = g.current_state
-    check(getattr(t, "area_key", None) == "ALOLA_ROUTE_1", f"Hau'oli's east road leads onto Route 1 ({getattr(t, 'area_key', None)}, {getattr(t, 'player', None)})")
+    check(getattr(t, "area_key", None) == "HAUOLI_OUTSKIRTS", f"Hau'oli's east road leads onto the outskirts ({getattr(t, 'area_key', None)}, {getattr(t, 'player', None)})")
 
-print("5) Route 1's rooms in the route walker")
-from src.states.overworld import dungeon as _dg
-_m = _dg.with_rooms(dict(R1, floors=None)) if hasattr(_dg, "with_rooms") else {}
-_n = len((_m or {}).get("floors") or [])
-check(_n >= 1 + len(_school), f"Route 1 takes its school and Center as floors ({_n} floors)")
+print("5) the outskirts' rooms in the town walker")
+t = town("HAUOLI_OUTSKIRTS", (1, 1), room="center")
+check(getattr(t, "room", None) == "center", f"the outskirts' Pokemon Center is walked in the town walker ({getattr(t, 'room', None)})")
 
 print("6) the Trainers' School's challenge (Ultra Moon's trainers 21, 22, 24, 436, 485-487)")
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_R = _tm["ALOLA_ROUTE_1"]["rooms"]
+_R = _tm["HAUOLI_OUTSKIRTS"]["rooms"]
 
 
 def _battles(people):
@@ -110,7 +112,7 @@ _jo = [c for o in _R["school"]["people"] for c in (o if isinstance(o, list) else
 check(any(c["event"]["gift_item"].get("TM230") for c in _jo), "Joseph gives TM01 Work Up (our TM230)")
 
 print("7) Hau'oli: Team Skull, then Ilima")
-for f in ("alola_pilot_done", "al_school_hiromi", "al_school_joey", "al_school_mia", "al_school_joseph", "al_school_tm",
+for f in ("sm_day1_done", "al_school_hiromi", "al_school_joey", "al_school_mia", "al_school_joseph", "al_school_tm",
           "al_school_done"):
     story.story_flags[f] = True
 story.story_flags["starter_alola"] = 725
