@@ -256,8 +256,22 @@ check(story.current_area_key == "HYPERSPACE_LUMIOSE", "a rift stays shut without
 story.story_flags[_dn.FLAG] = _dn.bake(["PECHA_BERRY", "PECHA_BERRY", "PECHA_BERRY"])
 talk(g.current_state, "Rift 1")
 cur = until(("HyperspaceState",), 1500)
-check(type(cur).__name__ == "HyperspaceState" and story.current_area_key == "HYPERSPACE_VERDANT",
-      f"a sweet donut opens Rift 1: in the Verdant Rift ({type(cur).__name__}, {story.current_area_key})")
+check(type(cur).__name__ == "HyperspaceState" and story.current_area_key == "HYPERSPACE_LUMIOSE_SOUTH_WEST"
+      and (story.story_flags.get(_dn.RUN) or {}).get("theme") == "HYPERSPACE_VERDANT",
+      f"a sweet donut opens Rift 1: the Verdant Rift laid over Hyperspace Lumiose ({type(cur).__name__}, {story.current_area_key})")
+_c = (story.story_flags.get(_dn.RUN) or {}).get("core")
+if _c:   # (12-01: the rift core - step beside it and the rift's cleared, the prize given, back to the hub)
+    _had = story.inventory.get("PINAP_BERRY", 0)
+    story.current_area_key = _c[0]
+    g.dungeon_state = None
+    _cs = PlayState(g); g.change_state(_cs); settle(10)
+    _cs.run.player = (_c[1], _c[2] + 1) if _cs.run.floor.walkable(_c[1], _c[2] + 1) else (_c[1], _c[2])
+    _cs.anim = 0
+    _cs.update(); settle(5)
+    check(story.inventory.get("PINAP_BERRY", 0) > _had and not story.story_flags.get(_dn.RUN),
+          f"the rift core in {_c[0]}: reached, the prize (star berries), the visit over")
+else:
+    check(False, "the run has a core")
 story.story_flags["beat_kalos_champion"] = True
 for _area, _who, _pid in (("REFLECTION_CAVE", "Diancie", 719), ("PARFUM_PALACE", "Hoopa", 720), ("KALOS_ROUTE_18", "Volcanion", 721)):
     team()

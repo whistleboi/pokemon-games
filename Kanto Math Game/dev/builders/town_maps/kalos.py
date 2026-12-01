@@ -6473,7 +6473,7 @@ RIFTS = ["HYPERSPACE_VERDANT", "HYPERSPACE_EMBER", "HYPERSPACE_TIDAL", "HYPERSPA
 _HS_STREET = LUMIOSE_SOUTH_W
 _hx, _hy = _door_spot(_HS_STREET, 64, 125)   # (by Cafe Soleil - not the station, where EX3's portal opens)
 _hx, _hy = _near_open(_HS_STREET, _hx + 5, _hy + 1)
-_add_person(_HS_STREET, _hx, _hy, {"text": "Hyperspace portal", "action": "EVENT", "_look": "mon:720",
+_add_person(_HS_STREET, _hx, _hy, {"text": "Hyperspace portal", "action": "EVENT", "_look": "sheet:hs_ring_gold.png",
                                    "condition": ["has_voltage_badge"],
                                    "event": {"lines": ["(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
                                                        "(You step through!)"], "travel": "HYPERSPACE_LUMIOSE"}})
@@ -6482,16 +6482,73 @@ HYPERSPACE = room(110, {}, {})
 HYPERSPACE["exits"] = {}
 HYPERSPACE["art"] = [r.replace("v", "c") for r in HYPERSPACE["art"]]
 for _i, (_k, _x) in enumerate(zip(RIFTS, (2, 4, 6, 8, 10))):
-    _add_person(HYPERSPACE, _x, 2, {"text": "Rift %d" % (_i + 1), "action": "EVENT", "_look": "sheet:b2_item_ball.png",
+    _add_person(HYPERSPACE, _x, 2, {"text": "Rift %d" % (_i + 1), "action": "EVENT", "no_tag": True,   # (a ring in its donut's colour)
+                                    "_look": "sheet:hs_ring_%s.png" % ("sweet", "spicy", "sour", "dry", "bitter")[_i],
                                     "event": {"world": "kalos_story", "rift": _k}})
-_add_person(HYPERSPACE, 2, 6, {"text": "Ansha", "action": "DONUT", "color": "GOLD", "_look": "sheet:kx_waitress.png"})
+_add_person(HYPERSPACE, 2, 6, {"text": "Ansha", "action": "DONUT", "color": "GOLD", "_look": "sheet:kx_rising_star_f.png"})
 _add_person(HYPERSPACE, 10, 6, {"text": "Hyperspace guide", "action": "NPC", "target": "hyperspace_guide", "_look": "sheet:kx_scientist_f.png"})
-_add_person(HYPERSPACE, 6, 12, {"text": "Portal to Lumiose", "action": "EVENT", "_look": "mon:720",
+_add_person(HYPERSPACE, 6, 12, {"text": "Portal to Lumiose", "action": "EVENT", "_look": "sheet:hs_ring_gold.png",
                                 "event": {"lines": ["(You step back through the ring of light...)"], "travel": "LUMIOSE_SOUTH_WEST",
                                           "land": [None] + list(_hs_back)}})
 HYPERSPACE["rooms"] = {}   # (a place of one room, as X's gates are: walked as a town)
+# (Jordan 12-01: the iridescence belongs inside the rifts - hyperspace.py - not on the hub; a map can still ask for it: "sheen")
 HYPERSPACE["landings"] = [[6, 7]]   # (no road out: you arrive by a portal, from Lumiose or back from a rift)
 MAPS["HYPERSPACE_LUMIOSE"] = HYPERSPACE
+
+# ------------------------------------------------------- Hyperspace Lumiose: the whole city, twisted (Jordan 12-01)
+# ("For hyperspace, use real lumiose assets, its alleys and streets. Dont draw it" ... "I want the player to have plenty of
+#  space to explore since ZA hyperspace is so large ... keep 1 map but throw different things in it") One Hyperspace
+# Lumiose for every rift: a copy of each of the seven walked Lumiose districts - X's own scenes, streets and alleys - joined
+# as the real city is (each copy's ways into the others kept, its ways out of town walled), emptied of people, doors, rooms
+# and signs, with a portal home in the middle of its biggest stretch of street. The rift you enter by is only a theme
+# (kalos_area_data's HYPERSPACE_THEMES: the sheen's tint, Pokemon, trainers, holes, props); hyperspace.py lays it over the
+# city as you walk, and the goal is the rift core it hides somewhere far off (kanto_handoff/kalos_check/khyperspace_city.py).
+CITY = {"LUMIOSE_CITY": "HYPERSPACE_LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST": "HYPERSPACE_LUMIOSE_SOUTH_WEST",
+        "LUMIOSE_NORTH": "HYPERSPACE_LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST": "HYPERSPACE_LUMIOSE_NORTH_EAST",
+        "LUMIOSE_PLAZAS": "HYPERSPACE_LUMIOSE_PLAZAS", "LUMIOSE_PLAZAS_SOUTH": "HYPERSPACE_LUMIOSE_PLAZAS_SOUTH",
+        "LUMIOSE_CENTRICO": "HYPERSPACE_LUMIOSE_CENTRICO"}
+
+
+def _city_copy(src):
+    import copy as _copy
+    out = {k: _copy.deepcopy(v) for k, v in src.items() if k in ("art", "roofs", "theme", "overheads", "edge_to")}
+    keep = {c: CITY[t] for c, t in src.get("exits", {}).items() if t in CITY and not c.isupper()}   # (its streets into the others)
+    rows = [["." if c in "NX" else c if (c in keep or c in '.c"~wuo') else "c" for c in r] for r in out["art"]]
+    h, w = len(rows), len(rows[0])
+    best, seen = [], set()
+    for y0 in range(h):   # (the biggest stretch of street you can walk: the portal home in its middle)
+        for x0 in range(w):
+            if rows[y0][x0] != "." or (x0, y0) in seen:
+                continue
+            part, todo = [], [(x0, y0)]
+            seen.add((x0, y0))
+            while todo:
+                x, y = todo.pop()
+                part.append((x, y))
+                for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= a < w and 0 <= b < h and (a, b) not in seen and rows[b][a] == ".":
+                        seen.add((a, b))
+                        todo.append((a, b))
+            if len(part) > len(best):
+                best = part
+    cx, cy = sum(x for x, _y in best) / len(best), sum(y for _x, y in best) / len(best)
+    open_ = set(best)
+    px, py = min((t for t in best if all(n in open_ for n in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)))),
+                 key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2)
+    home = next(c for c in "v^<>efjkn" if c not in keep)
+    rows[py][px] = home
+    out["art"] = ["".join(r) for r in rows]
+    out["exits"] = dict(keep, **{home: "HYPERSPACE_LUMIOSE"})
+    out["edge_to"] = {k: v for k, v in (out.get("edge_to") or {}).items()
+                      if out["art"][int(k.split(",")[1])][int(k.split(",")[0])] in keep}
+    out["buildings"] = {}
+    out["people"] = []
+    return out
+
+
+for _src_key, _k in CITY.items():
+    MAPS[_k] = _city_copy(MAPS[_src_key])
+
 
 # ------------------------------------------------------------ Diancie, Hoopa, Volcanion: post-game events (Jordan 12-01)
 # (questions/KALOS.md: walk them as post-game events. None is in X / Y: their old menu area_boss and buttons went.) Each

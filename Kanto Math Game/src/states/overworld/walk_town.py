@@ -2493,6 +2493,7 @@ class WalkTownState(TownWalkUps, CityState):
             screen.blit(img, (ox + bx, oy + by))
         from src.dungeon import art as _art
         _art.over_uncovered(screen, drawn, [(img, at_) for _o, img, at_ in getattr(self, "overheads", [])], (ox, oy))
+        self._sheen(screen, view)
         self._draw_tags(screen, view, fonts, at, people, pr.center)
         screen.set_clip(None)
 
@@ -2812,7 +2813,15 @@ class WalkTownState(TownWalkUps, CityState):
         self._me_drawn = (me_at.copy(), (0, 0))
         if getattr(self, "_ride", None):   # (along the thread: the streaming veil; into and out of a cocoon: its silk winding round, 11-21)
             self._draw_ride_silk(screen, 0, 0, centre=lambda t: (at(t).centerx, at(t).centery + TILE // 4))
+        self._sheen(screen, view)
         self._draw_tags(screen, view, fonts, at, people, me_at.center)
+
+    def _sheen(self, screen, view):
+        """A map's "sheen": "iridescent" - drifting rainbow bands over its floor and people, under the tags (src/vfx/sheen.py;
+        Hyperspace's rifts wear it)."""
+        if ((getattr(self, "town_map", None) or {}).get("sheen")) == "iridescent":
+            from src.vfx import sheen
+            sheen.draw(self, screen, view)
 
     def _draw_tags(self, screen, view, fonts, at, people, centre):
         """Over the map: the buildings' names, the ways out, who people are, gates, the dark, the weather, the guide (at(tile):

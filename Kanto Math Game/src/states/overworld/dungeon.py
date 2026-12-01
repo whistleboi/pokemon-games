@@ -941,8 +941,8 @@ def same_kind(new, old):
 
 def person_scale(sheet, cw, ch):
     """The scale for a person-shaped frame (taller than wide) of a known sprite set, else None."""
-    if ch < cw * 1.4:
-        return None
+    if ch < cw * 1.4 and not str(sheet).startswith("kx_"):   # (12-01: Kalos's fan sheets are people in square 64 px cells -
+        return None                                          #  held back by this test, they drew twice the player's height)
     ref = next((r for p, r in SET_ADULT if str(sheet).startswith(p)), None)
     return PERSON_H / ref if ref else None
 
