@@ -63,7 +63,7 @@ for key in sorted(KALOS):
     else:
         st = walked(key, _start(m))
         live = st._dl_live() if hasattr(st, "_dl_live") else None
-        check(type(st).__name__ == "DungeonState" and live is not None, f"{key}: walked on the route maps, live from X's own scene")
+        check(type(st).__name__ in ("DungeonState", "HyperspaceState") and live is not None, f"{key}: walked on the route maps, live from X's own scene")   # (12-01: the rifts are Lumiose maps too)
         ms = _timed(st)
         check(ms < 40, f"{key}: {ms:.1f} ms a frame")
 

@@ -103,7 +103,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self.trainer_index = trainer_index
         # (12-01: a pool's builder note on a name - "Team Flare Grunt (labs 1)", "Team Grunt (lobby)": the note tells
         #  same-named trainers apart in the data and isn't shown; a capitalised one is part of the name - "Ilima (Trial Captain)")
-        self.trainer_name = re.sub(r" \((?=[a-z0-9])[^()]*\)$", "", trainer_name) if isinstance(trainer_name, str) else trainer_name
+        self.trainer_name = re.sub(r" \((?=[a-z0-9])[^()]*\)$", "", trainer_name.rstrip()) if isinstance(trainer_name, str) else trainer_name
         self.custom_dialogue = custom_dialogue
         self.rewards = rewards if rewards else {"balls": 3}
         self.victory_flag = victory_flag

@@ -1517,12 +1517,10 @@ _people(HAUOLI_CITY["rooms"]["mall_gracidea"], "HAUOLI_ROOM_65", {
                                "done": ["Clerk: The Gracidea is a flower of thanks. Give it to someone special!"]}}],
 })
 _people(HAUOLI_CITY["rooms"]["mall_buffet"], "HAUOLI_ROOM_64", {
-    MALL_BUFFET: {"text": "Battle Buffet", "action": "EVENT",
-                  "event": {"lines": ["Waitress: Welcome to the Battle Buffet! Battle for your dishes - $1,200, once a day."],
-                            "daily": True, "flag": "al_battle_buffet", "pay": 1200,
-                            "done": ["Waitress: That's all for today! Come back hungry tomorrow."],
-                            "battle": _fight("Battle Buffet", "WAITRESS", "b2_waitress.png", [764, 739, 734], [15, 15, 15], None,
-                                             "Waitress: What an appetite! Here's a little something for dessert.", balls=5)}},
+    MALL_BUFFET: {"text": "Battle Buffet", "action": "EVENT",   # (USUM's 10-turn dish game: src/world/battle_buffet.py, 12-01)
+                  "event": {"lines": ["Waitress: Welcome to the Battle Buffet! $1,200 a meal, once a day - battle for every dish!"],
+                            "daily": True, "flag": "al_battle_buffet", "pay": 1200, "world": "battle_buffet",
+                            "done": ["Waitress: That's all for today! Come back hungry tomorrow."]}},
 })
 _people(HAUOLI_CITY["rooms"]["city_hall"], "HAUOLI_ROOM_71", {
     HALL_REGINALD: [{"text": "Gentleman Reginald", "action": "EVENT", "condition": [GT_DONE, "not:al_reginald"],

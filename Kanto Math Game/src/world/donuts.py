@@ -47,18 +47,60 @@ def bake(berries, burnt=False):
             "bonus_seconds": RAINBOW_SECONDS if recipe == "rainbow" else 0, "berries": list(berries)}
 
 
+def themes(game):
+    """{rift key: its theme} (kalos_area_data's HYPERSPACE_THEMES, 12-01: the rifts are themes laid over one Hyperspace
+    Lumiose - each the shape the rift areas had: route_name, level, wild_pool_percentages, trainer_pool, "hyperspace")."""
+    return game.loader.area_data.get("HYPERSPACE_THEMES") or {}
+
+
 def zone_for(game, donut):
-    """The Hyperspace zone a donut opens: its taste's, if it has the stars that zone needs; else None."""
-    prog = game.loader.area_data.get("STORY_PROGRESSION", {})
-    for key, area in prog.items():
-        hs = area.get("hyperspace") if isinstance(area, dict) else None
-        if hs and hs.get("taste") == donut.get("taste"):
+    """The rift a donut opens: its taste's, if it has the stars that rift needs; else None."""
+    for key, area in themes(game).items():
+        hs = area.get("hyperspace") or {}
+        if hs.get("taste") == donut.get("taste"):
             return key if donut.get("stars", 0) >= hs.get("stars", 0) else None
     return None
 
 
 def zones(game):
-    """[(area key, area)] of the Hyperspace zones, easiest first."""
-    prog = game.loader.area_data.get("STORY_PROGRESSION", {})
-    out = [(k, a) for k, a in prog.items() if isinstance(a, dict) and a.get("hyperspace")]
+    """[(rift key, theme)] easiest first."""
+    out = list(themes(game).items())
     return sorted(out, key=lambda kv: (kv[1]["hyperspace"].get("stars", 0), kv[1].get("level", 0)))
+
+
+RUN = "hyperspace_run"   # (story flag: the visit under way - its theme, the clock left, where the core waits)
+BONUS_X = 3              # (a Rainbow donut's bonus, scaled to the core's longer clock)
+
+
+def start_run(game, key, donut):
+    """A visit begins (12-01, Jordan's goal "Reach the rift core"): the donut eaten, the clock set (a Rainbow donut of the
+    rift's taste adds more), the core hidden at a random street tile of a district as far from where you arrive as the
+    city allows. Returns the district you arrive in."""
+    import random
+    from collections import deque
+    from src.states.overworld.walk_town import custom
+    story = game.story_manager
+    theme = themes(game)[key]
+    hs = theme["hyperspace"]
+    story.story_flags.pop(FLAG, None)
+    bonus = int(donut.get("bonus_seconds", 0)) * BONUS_X if donut.get("taste") == hs.get("taste") else 0
+    maps = custom(game)
+    start = hs.get("start")
+    city = [k for k, a in (game.loader.area_data.get("STORY_PROGRESSION") or {}).items()
+            if isinstance(a, dict) and (a.get("hyperspace") or {}).get("city") and k in maps]
+    dist, todo = {start: 0}, deque([start])
+    while todo:   # (districts by how many streets away)
+        k = todo.popleft()
+        for t in set((maps.get(k) or {}).get("exits", {}).values()):
+            if t in city and t not in dist:
+                dist[t] = dist[k] + 1
+                todo.append(t)
+    far = max(dist.values()) if dist else 0
+    where = random.choice([k for k, d in dist.items() if d == far] or city or [start])
+    art = maps[where]["art"]
+    tiles = [(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c == "." and all(
+        0 <= y + b < len(art) and 0 <= x + a < len(r) and art[y + b][x + a] == "." for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+    core = random.choice(tiles) if tiles else (len(art[0]) // 2, len(art) // 2)
+    story.story_flags[RUN] = {"theme": key, "left": (int(hs.get("seconds", 600)) + bonus), "core": [where, core[0], core[1]],
+                              "seed": random.randrange(1 << 30)}
+    return start
