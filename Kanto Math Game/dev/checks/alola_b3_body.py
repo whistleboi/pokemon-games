@@ -87,6 +87,21 @@ if isinstance(t, _WTS):
     settle(60)
     check(getattr(g.current_state, "area_key", None) == "TEN_CARAT_HILL", f"into Ten Carat Hill ({getattr(g.current_state, 'area_key', None)})")
 
+print("4b) walking: Big Wave Beach's ways out (town exit letters)")
+_bwm = _tm["BIG_WAVE_BEACH"]
+for _ch, _want in (("g", "ALOLA_ROUTE_2"), ("h", "SANDY_CAVE")):
+    _ex = next(((x, y) for y, r in enumerate(_bwm["art"]) for x, c in enumerate(r) if c == _ch), None)
+    _nb = next(((_ex[0] + dx, _ex[1] + dy, -dx, -dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))
+                if _ex and 0 <= _ex[1] + dy < len(_bwm["art"]) and 0 <= _ex[0] + dx < len(_bwm["art"][0])
+                and _bwm["art"][_ex[1] + dy][_ex[0] + dx] in '.",s'), None) if _ex else None
+    if not _nb:
+        check(False, f"Big Wave Beach: its '{_ch}' way out ({_ex})")
+        continue
+    town("BIG_WAVE_BEACH", _nb[:2], face=_nb[2:])
+    go(*_nb[2:])
+    settle(60)
+    check(getattr(g.current_state, "area_key", None) == _want, f"Big Wave Beach -> {_want} ({getattr(g.current_state, 'area_key', None)})")
+
 print("5) Mantine Surf (Jordan 11-30, A): the attendant after the grand trial, course 1 to Heahea Beach")
 _ms = [c for c in _bw if (c.get("event") or {}).get("minigame") == "mantine_surf"]
 check(len(_ms) == 1 and _ms[0]["condition"] == ["al_bwb_water", "al_grand_trial"] and _ms[0]["event"]["travel"] == "HEAHEA_BEACH"

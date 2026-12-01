@@ -2370751,7 +2370751,7 @@
    "ccccccccccccccccccccccssssoooooooooooooooooooccccccccooooooccccocccccccc........",
    "cccccccccccccccccccccccsssssooooooooooooooooocccccccccccccccccccccccccc.........",
    "ccccccccccccccccccccccccsssssoocccoooooooooooocccccccccccccccccccccccc..........",
-   "cccccccccccccccccccccccccsssssccccoooooooc.e.ccccccccccccccccccccccccc..........",
+   "cccccccccccccccccccccccccsssssccccoooooooc.g.ccccccccccccccccccccccccc..........",
    "cccccccccccccccccccccccccccsssccccoooooooc...cccccccccccccccccccccccc...........",
    "ccccccccccccccccccccccccccccsscccooooooooc...cccccccccccccccccccccccc...........",
    "ccccccccccccccccccccccccccccccccssoooooooc...cccccccccccccccccccccccc.......cccc",
@@ -2370775,7 +2370775,7 @@
    "ccccccccccccccccccccccccccccccccccccsssssc....ccc.cc.......................ccccc",
    "ccccccccccccccccccccccccccccccccccccssssscc...ccc.cc.........................ccc",
    "ccccccccccccccccccccccccccccccccccccsssscccc..ccc.................c..........ccc",
-   "ccccccccccccccccccccccccccccccccccccssssfscc..ccc............................ccc",
+   "ccccccccccccccccccccccccccccccccccccsssshscc..ccc............................ccc",
    "ccccccccccccccccccccccccccccccccccccssssscc...ccc............................ccc",
    "ccccccccccccccccccccccccccccccccccccsssssc.....cc............................ccc",
    "cccccccccccccccccccccccccccccccccccccsssssc.....................................",
@@ -2370792,8 +2370792,8 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c"
   ],
   "exits": {
-   "e": "ALOLA_ROUTE_2",
-   "f": "SANDY_CAVE"
+   "g": "ALOLA_ROUTE_2",
+   "h": "SANDY_CAVE"
   },
   "buildings": {},
   "roofs": {
