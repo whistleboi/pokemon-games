@@ -507,7 +507,8 @@
       {"mission": "kalos_m19", "title": "The Last Gym", "say": "Kalos is safe again. Past Couriway's waterfalls and up Route 19, Wulfric's Gym waits in snowy Snowbelle."}
     ]},
     {"title": "The Kalos League", "chapters": [
-      {"mission": "kalos_m20", "title": "Champion Diantha", "say": "Eight badges. Victory Road climbs to the Pokémon League, where four of Kalos's strongest wait, and then Champion Diantha."}
+      {"mission": "kalos_m20", "title": "Champion Diantha", "say": "Eight badges. Victory Road climbs to the Pokémon League, where four of Kalos's strongest wait, and then Champion Diantha."},
+      {"mission": "kalos_m21", "title": "The Honor of Kalos", "say": "The Hall of Fame records the new Champion's team. Then Lumiose cheers Kalos's defenders, AZ has one question left, and the road leads home to Vaniville."}
     ]},
     {"title": "Five Years Later", "chapters": [
       {"mission": "kalos_za1", "title": "Five Years Later", "say": "A train at Lumiose Station runs to a Lumiose City in the middle of a grand redevelopment."},

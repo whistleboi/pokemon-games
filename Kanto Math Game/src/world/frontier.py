@@ -357,8 +357,8 @@ def symbols(game):
 # triples and Morgan's rotations aren't in our battles). The first Chatelaine battle is X's standard team (her 20th battle),
 # the Gold one her Super team (the 50th); our streaks are the Frontier's (5, then 10). The Maison's trainers: Gen IV's
 # Frontier trainers (frontier_gen4.json) - X's own Maison trainers aren't read from the game yet.
-BRAINS.update({"kmaison": ("Chatelaine Nita", "lady.png", [40, 432, 326], [645, 641, 642], "Maison"),
-               "kmaison2": ("Chatelaine Evelyn", "lady.png", [57, 53, 417, 457], [245, 244, 243, 381], "Maison")})
+BRAINS.update({"kmaison": ("Chatelaine Nita", "sd_nita.png", [40, 432, 326], [645, 641, 642], "Maison"),
+               "kmaison2": ("Chatelaine Evelyn", "sd_evelyn.png", [57, 53, 417, 457], [245, 244, 243, 381], "Maison")})
 BRAIN_MOVES.update({
     "kmaison": ({"40": ["DISARMING-VOICE", "THUNDERBOLT", "FOCUS-BLAST", "ROUND"], "432": ["HYPNOSIS", "DREAM-EATER", "SHADOW-BALL", "ROUND"],
                  "326": ["PSYCHIC", "ENERGY-BALL", "SHADOW-BALL", "POWER-GEM"]},

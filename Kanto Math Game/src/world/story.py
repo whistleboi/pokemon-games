@@ -1511,14 +1511,9 @@ class StoryManager:
                 ("LEGEND_BADGE", "UNOVA_CAVE_MAP"),
             ],
             "KALOS": [
-                ("BUG_BADGE", "KALOS_MAP"),
-                ("RUMBLE_BADGE", "OLD_ROD"),
-                ("PLANT_BADGE", "SUPER_ROD"),
-                ("VOLTAGE_BADGE", "AMULET_COIN"),
-                ("FAIRY_BADGE", "HOLO_CASTER"),
-                ("PSYCHIC_BADGE", "TMV_PASS"),
-                ("ICEBERG_BADGE", "MEGA_RING"),
-            ],
+                ("BUG_BADGE", "KALOS_MAP"),   # (12-01: the walked maps give the rest as X does - the Old Rod the Ambrette
+                ("FAIRY_BADGE", "HOLO_CASTER"),   # Aquarium's, the Super Rod Route 16's fisherman's, the Amulet Coin the Palace's
+            ],                                    # ball, the TMV Pass Sycamore's, the Mega Ring Korrina's)
             "ALOLA": [
                 ("MELEMELE_STAMP", "ALOLA_MAP"),
                 ("AKALA_STAMP", "RIDE_PAGER"),  # Charizard Glide, after Akala's grand trial (Sun/Moon)
