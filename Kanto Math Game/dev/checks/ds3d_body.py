@@ -8,6 +8,7 @@ import glob as _glob
 import json as _json
 import os as _os
 import re as _re
+import numpy as _np
 from src.core import settings as _settings
 from src.states.systems.options import OptionsState as _OS
 
@@ -128,11 +129,28 @@ else:
                 _bad.append(f"{_key} ({type(_e).__name__}: {str(_e)[:60]})")
         print(f"    {_reg}: {_n - len(_bad)} of {_n} maps live")
         check(not _bad, f"{_reg}: every map live in 3D {_bad[:40]}")
-print("6) Unova's season colours (11-25): summer and autumn scenes where Black 2 has its own texture set; winter waits")
+print("6) Unova's season colours (11-25; winter 12-01): a scene per season where Black 2 has its own texture set")
 from src.world import seasons as _seasons
 _sf = {s: _l3.season_file(g, 427, s) for s in ("SPRING", "SUMMER", "AUTUMN", "WINTER")}
 check(_sf["SPRING"] is None and _sf["SUMMER"] and _sf["AUTUMN"], f"Aspertia: summer and autumn scenes of their own, spring the plain one ({ {k: bool(v) for k, v in _sf.items()} })")
 check(_l3.season_file(g, 28, "AUTUMN") is None, "Castelia: no autumn set of its own (Black 2 has one set): the plain scene")
 _n = len([f for f in _os.listdir("assets/b2_3d") if f.endswith(("_summer.npz", "_autumn.npz"))])
 check(_n >= 150, f"{_n} summer and autumn scenes")
+_sz = {f.split("_")[0] for f in _os.listdir("assets/b2_3d") if f.endswith("_summer.npz")}
+_wz = {f.split("_")[0] for f in _os.listdir("assets/b2_3d") if f.endswith("_winter.npz")}
+check(_sf["WINTER"] and _sz <= _wz, f"winter scenes too, wherever summer has one ({len(_wz)}; missing {sorted(_sz - _wz)[:8]})")
+
+
+def _box(path):
+    _d = _np.load(path)
+    _a = _np.concatenate([_d[k] for k in _d.files if k[0] == "v" and k[1:].isdigit()])
+    return _a[:, [0, 2]].min(0), _a[:, [0, 2]].max(0), [int(_d[k]) for k in _d.files if k[0] == "k"], len(_a)
+
+
+_s0, _w0 = _box("assets/b2_3d/337.npz"), _box("assets/b2_3d/337_winter.npz")
+check(_w0[0].min() >= _s0[0].min() - 1 and _w0[1].max() <= _s0[1].max() + 1,
+      "Route 7 in winter: nothing spread past the map (export3d._sea_on took the teal tree crowns for the sea: rings everywhere)")
+check(3 in _w0[2] and 3 not in _s0[2], "...its snow lies over the ground as see-through sheets (kisetu_yuki with its own alpha)")
+check(_box("assets/b2_3d/446_autumn.npz")[3] != _box("assets/b2_3d/446.npz")[3],
+      "Route 20 in autumn: Black 2's own autumn blocks, the leaf piles (its story map walks them)")
 print(f"##### {fails} failures")
