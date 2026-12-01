@@ -146,6 +146,9 @@ check("PAST_VICTORY_ROAD" in (_r10.run.recipe.get("exit_floors_all") or {}),
 for _b in ("trio", "basic", "insect", "bolt", "quake", "jet", "freeze", "legend"):
     story.story_flags.pop("past_badge_" + _b, None)
 print("Past Twist Mountain: its floors are pockets; the marker looks ahead part by part (11-29)")
+from src.world import seasons as _seas
+import datetime as _dt
+_seas._today = lambda: _dt.date(2026, 1, 15)   # (a spring day: in winter the snow tunnels join the pockets, Black 2 / White's winter map, 12-01)
 guide.WALKED_REGIONS |= {"UNOVA"}
 for _b in ("trio", "basic", "insect", "bolt", "quake", "jet"):
     story.story_flags["past_badge_" + _b] = True
