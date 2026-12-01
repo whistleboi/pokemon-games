@@ -111,7 +111,7 @@
     "ALOLA_ROUTE_15:Guzma": {"sheet": "al_guzma.png"},
     "ALOLA_ROUTE_15:Kahuna Nanu": {"sheet": "al_nanu.png"},
     "ALOLA_ROUTE_15:Lillie": {"sheet": "al_lillie.png"},
-    "ALOLA_ROUTE_15:Man in a kimono": {"sheet": "kx_gentleman.png"},
+    "ALOLA_ROUTE_15:Man in a kimono": {"sheet": "al_grimsley.png"},
     "ALOLA_ROUTE_15:Nanu": {"sheet": "al_nanu.png"},
     "ALOLA_ROUTE_15:Plumeria": {"sheet": "al_plumeria.png"},
     "ALOLA_ROUTE_15:Team Skull Grunt": {"sheet": "al_skull_m.png"},

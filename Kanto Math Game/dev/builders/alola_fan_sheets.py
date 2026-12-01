@@ -142,6 +142,23 @@ def block_grid(img, cols):
     return sheet
 
 
+def grimsley(img):
+    """01wjmf74.webp (Jordan sent it 12-01; artist not named with the file): Grimsley as a 3 x 4 of 32 px cells - rows
+    down, up, left, left again; columns stand, step, other step. As the Essentials 4 x 4: right is left mirrored, the
+    figure scaled to the walkers' height (URS_HEIGHT)."""
+    sheet = pygame.Surface((CELL * 4, CELL * 4), pygame.SRCALPHA)
+    cells = [[img.subsurface(pygame.Rect(c * 32, r * 32, 32, 32)).copy() for c in range(3)] for r in range(4)]
+    figs = [[f.subsurface(f.get_bounding_rect()).copy() for f in row] for row in cells]
+    k = URS_HEIGHT / max(f.get_height() for row in figs for f in row)
+    size = lambda f: pygame.transform.scale(f, (max(1, round(f.get_width() * k)), max(1, round(f.get_height() * k))))   # noqa: E731
+    down, up, left = [[size(f) for f in figs[r]] for r in (0, 1, 2)]
+    right = [pygame.transform.flip(f, True, False) for f in left]
+    for r, row in enumerate((down, left, right, up)):
+        for c, f in enumerate([row[0], row[1], row[0], row[2]]):
+            sheet.blit(f, (c * CELL + (CELL - f.get_width()) // 2, r * CELL + CELL - 4 - f.get_height()))
+    return sheet
+
+
 def main():
     pygame.display.init()
     pygame.display.set_mode((1, 1))
@@ -158,7 +175,10 @@ def main():
     urs = pygame.image.load(os.path.join(SRC, "mid117_ultra_recon_squad.png")).convert_alpha()
     for name, cols in URS_BLOCKS.items():
         pygame.image.save(block_grid(urs, cols), os.path.join(OUT, name + ".png"))
-    print("al_nanu.png, al_faba.png, " + ", ".join(list(DS_ROWS) + ["al_looker"] + list(URS_BLOCKS)))
+    from PIL import Image   # (the sheet came as WebP: read through Pillow)
+    g = Image.open(os.path.join(SRC, "01wjmf74.webp")).convert("RGBA")
+    pygame.image.save(grimsley(pygame.image.fromstring(g.tobytes(), g.size, "RGBA").convert_alpha()), os.path.join(OUT, "al_grimsley.png"))
+    print("al_nanu.png, al_faba.png, " + ", ".join(list(DS_ROWS) + ["al_looker"] + list(URS_BLOCKS) + ["al_grimsley"]))
 
 
 if __name__ == "__main__":

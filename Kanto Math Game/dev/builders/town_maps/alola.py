@@ -2588,7 +2588,7 @@ MAPS.update({"ALOLA_ROUTE_11": ALOLA_ROUTE_11, "ALOLA_ROUTE_12": ALOLA_ROUTE_12,
 PLUMERIA_DONE, GUZMA_DONE, GLADION_DONE = "al_plumeria_r15", "al_guzma_shady", "al_gladion_house"
 PO_NANU, SHADY_PASS, GATE_A, GATE_B = "al_po_nanu", "al_shady_pass", "al_r17_gate_a", "al_r17_gate_b"
 _GUZMA, _SKULL = "sheet:al_guzma.png", "sheet:al_skull_m.png"
-_NANU, _GRIMSLEY = "sheet:al_nanu.png", "sheet:kx_gentleman.png"   # (Nanu: PurpleZaffre's sheet, alola_fan_sheets.py; Grimsley: none found yet)
+_NANU, _GRIMSLEY = "sheet:al_nanu.png", "sheet:al_grimsley.png"   # (Nanu: PurpleZaffre's sheet; Grimsley: the sheet Jordan sent - alola_fan_sheets.py)
 
 
 def _sea_seam(a_key, a, b_key, b):
