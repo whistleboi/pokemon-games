@@ -240,6 +240,7 @@ kalos_b14f             kalos    story
 kalos_maison           kalos    story
 kalos_league_rematch   kalos    story
 kalos_battle_bg        kalos    ui
+kalos_played           kalos    story,battle
 
 
 
