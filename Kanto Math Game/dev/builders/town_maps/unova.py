@@ -482,6 +482,21 @@ def route(z, people, signs, exits, hidden=None, scenes=None, trainers=None, extr
     return m
 
 
+def _with_seasons(z, build):
+    """build() made again for each season GEO has a map of its own for zone z (its walk grid, camera and heights from that
+    season's blocks: rmxp_import / camview.SEASONAL), the base map's "story_maps" (12-01: a town, as route() does it)."""
+    m = build()
+    for season, sv in (GEO[str(z)].get("seasons") or {}).items():
+        keep = GEO[str(z)]
+        GEO[str(z)] = dict(keep, rows=sv["rows"], cam=sv["cam"], lift=sv["lift"], dark=sv.get("dark"), seasons=None)
+        try:
+            alt = build()
+        finally:
+            GEO[str(z)] = keep
+        m.setdefault("story_maps", []).append({"when": ["season:" + season], "map": alt})
+    return m
+
+
 def _ball(label, item, flag, count=1, name=None):
     """An item ball (the game's own, read by kanto_handoff/unova_map_tools/uitems.py)."""
     gift = {"balls": count} if item == "balls" else {item: count}
@@ -10535,7 +10550,7 @@ def _past_freeze():
             1: _say("Fan Club member", "Shall I check your Pokemon's mood? ...It looks very happy to be with you!"),
             2: _say("Munna", "Muuun!"), 3: _say("Pokemon in the club", "Glibalugga!")}, {}, (9, 21)),
     }
-    ici = town(113, {
+    _ici = lambda: town(113, {
         19: _say("Man by the tower road", "Always, the tower looms, disdainful of the wind and snow. Perhaps its presence has a "
                  "special meaning for people."),
         6: _say("Dancer", "Dance, dance! Two dragons!"), 7: _say("Dancer ", "Spin! Spin! Turn and spin!"),
@@ -10551,7 +10566,10 @@ def _past_freeze():
         hidden={"34,63": "TINY_MUSHROOM", "37,63": "TINY_MUSHROOM", "39,63": "BIG_MUSHROOM", "13,30": "MAX_POTION",
                 "31,46": "MAX_REVIVE", "60,35": "ULTRA_BALL", "62,36": "TIMER_BALL"},
         title="Icirrus City (two years ago)")
+    ici = _with_seasons(113, _ici)   # (winter: White's own season map, w1_seasons.py, 12-01)
     _wall(ici, 32, 0, 63, 31)   # (Route 8's corner of the canvas)
+    for _sw in ici.get("story_maps") or []:
+        _wall(_sw["map"], 32, 0, 63, 31)
     ici["edge_to"] = {"%d,0" % x: [x, 30] for x in range(17, 23)}
     for r, t in (("center", "Pokémon Center"), ("house_c", "House"), ("aha", "Aha's House"),
                  ("fan_club", "Pokémon Fan Club")):
@@ -12183,21 +12201,6 @@ def _icirrus():
     return m
 
 
-def _with_seasons(z, build):
-    """build() made again for each season GEO has a map of its own for zone z (its walk grid, camera and heights from that
-    season's blocks: rmxp_import / camview.SEASONAL), the base map's "story_maps" (12-01: a town, as route() does it)."""
-    m = build()
-    for season, sv in (GEO[str(z)].get("seasons") or {}).items():
-        keep = GEO[str(z)]
-        GEO[str(z)] = dict(keep, rows=sv["rows"], cam=sv["cam"], lift=sv["lift"], dark=sv.get("dark"), seasons=None)
-        try:
-            alt = build()
-        finally:
-            GEO[str(z)] = keep
-        m.setdefault("story_maps", []).append({"when": ["season:" + season], "map": alt})
-    return m
-
-
 ICIRRUS = _with_seasons(113, _icirrus)
 for _r, _t in (("gym", "Former Icirrus Gym"), ("center", "Pokémon Center"), ("house_c", "House"), ("aha", "Aha's House"),
                ("fan_club", "Pokémon Fan Club")):
@@ -13144,7 +13147,7 @@ def _season_sync(m):
         alt["exits"] = dict(m.get("exits") or {}, **(alt.get("exits") or {}))
         if m.get("inside") and not alt.get("inside"):
             alt["inside"], alt["rooms"] = m["inside"], m.get("rooms", {})
-        keep = set(alt["exits"])
+        keep = set(alt["exits"]) | {"b"}   # (and the file's boulders, placed after the build: Twist Mountain's)
         doors = set((alt.get("inside") or {}))   # (a door only where the season's map keeps it: the Sewers' low water drops four)
         art = [list(r) for r in alt["art"]]
         for y, row in enumerate(m["art"]):
