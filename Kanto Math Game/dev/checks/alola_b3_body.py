@@ -57,8 +57,9 @@ check(len(_ik) == 2, "Hala's grand trial: the stage scene and the gifts after")
 from src.world.story_events import EVENTS
 _h = EVENTS["al_hala_trial"]["battle"]
 check(_h["team"] == [66, 296, 739] and _h["levels"] == [15, 15, 16] and _h["held"][2] == "FIGHTINIUM_Z", "Hala's team: Ultra Moon's trainer 23")
-check(EVENTS["al_hala_gifts"]["gift_item"] == {"FIGHTINIUM_Z": 1, "TM057": 1} and EVENTS["al_hala_gifts"]["flag"] == "al_ride_tauros",
-      "the Fightinium Z, Tauros on the Ride Pager, Kukui's TM54 False Swipe (our TM057)")
+check(EVENTS["al_hala_gifts"]["gift_item"] == {"FIGHTINIUM_Z": 1, "TM057": 1} and EVENTS["al_hala_gifts"]["flag"] == "al_ride_tauros"
+      and EVENTS["al_hala_gifts"]["give_badge"] == "MELEMELE_STAMP",
+      "the Fightinium Z, the Melemele stamp, Tauros on the Ride Pager, Kukui's TM54 False Swipe (our TM057)")
 from src.states.overworld import common as _cm
 story.current_area_key = "IKI_TOWN"
 try:

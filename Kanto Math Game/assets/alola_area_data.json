@@ -2470,7 +2470,6 @@
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "Battle Captain Ilima", "action": "EVENT", "color": "GOLD", "flag_condition": "not captain_rematch_ilima", "event": {"lines": ["Ilima: The Champion, here? Let's battle!"], "flag": "captain_rematch_ilima", "battle": {"name": "Captain Ilima", "class": "CAPTAIN", "sprite": "ilima_trial_captain.png", "is_boss_battle": true, "team": [735, 235, 775], "levels": [51, 51, 51], "rewards": {"balls": 10}, "dialogue": {"intro": ["Ilima: The Champion, here? Let's battle!"], "player_won": ["Ilima: As expected of Alola's Champion!"]}}}, "condition": "beat_alola_champion"},
         {"text": "Route 2", "action": "EXIT", "target_area": "ALOLA_ROUTE_2", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "ALOLA_ROUTE_2"
@@ -2522,24 +2521,6 @@
       "wild_pool_percentages": "SEAWARD_CAVE_PERCENTAGES",
       "min_rounds": 1,
       "trainer_pool": [
-        {
-          "name": "Ultra Recon Squad Dulse",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [676],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Ultra Recon Squad Soliera",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [676],
-          "rewards": {
-            "balls": 3
-          }
-        }
       ],
       "route_menu": [
         {
@@ -2586,15 +2567,6 @@
       "wild_pool_percentages": "MELEMELE_MEADOW_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Actor Meredith",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [741],
-          "rewards": {
-            "balls": 3
-          }
-        }
       ],
       "route_menu": [
         {
@@ -2880,7 +2852,6 @@
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Totem Pokémon Trial (Gumshoos)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
         { "text": "Route 2", "action": "EXIT", "target_area": "ALOLA_ROUTE_2", "condition": "can_exit", "color": "RED" },
         { "text": "HAU'OLI CITY", "action": "EXIT", "target_area": "HAUOLI_CITY", "condition": "can_exit", "color": "RED" }
       ],
@@ -2927,7 +2898,6 @@
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Kiawe's Fire Trial (Totem Marowak)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
         { "text": "Route 7 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_7", "condition": "can_exit", "color": "RED" }
       ],
       "area_boss": { "id": 105, "name": "Totem Marowak (Alolan)", "victory_flag": "WELA_VOLCANO_boss_defeated" },
@@ -2943,7 +2913,6 @@
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Mallow's Grass Trial (Totem Lurantis)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
         { "text": "Route 5", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED" }
       ],
       "area_boss": { "id": 754, "name": "Totem Lurantis", "victory_flag": "LUSH_JUNGLE_boss_defeated" },
@@ -3208,11 +3177,6 @@
       "wild_pool_percentages": "ALOLA_ROUTE_7_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Hiker Kaimana", "class": "HIKER", "sprite": "hiker.png", "team": [757, 758], "rewards": {"balls": 2}},
-        {"name": "Swimmer Dakota", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [283, 751], "rewards": {"balls": 2}, "levels": [19, 19]},
-        {"name": "Swimmer Tiare", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [594], "rewards": {"balls": 2}, "levels": [19]},
-        {"name": "Swimmer Casey", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [747], "rewards": {"balls": 2}, "levels": [19]},
-        {"name": "Swimmer Vanessa", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [90, 222], "rewards": {"balls": 2}, "levels": [18, 19]}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
