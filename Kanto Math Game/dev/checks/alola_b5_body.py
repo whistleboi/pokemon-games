@@ -347,4 +347,23 @@ if isinstance(_b, BattleRoyalState):
     check(story.story_flags.get("al_battle_royal") and _snor.current_hp == _snor.get_max_hp(),
           "the round counts as done whoever wins, and your Pokemon are healed after")
 
+print("9) wild Pokemon by side (main card clean-main-alola-version-wild): the Sun side meets Ultra Sun's, the Moon side Ultra Moon's")
+_lsp = _sp["LUSH_JUNGLE"].get("version_pools") or {}
+check(set(_lsp) == {"SUN", "MOON"} and _lsp["SUN"].get("ALOLA_LUSH_JUNGLE_DAY_PERCENTAGES") == "ALOLA_LUSH_JUNGLE_SUN_DAY_PERCENTAGES",
+      "an area's version_pools name each side's pools")
+story.region = "ALOLA" if hasattr(story, "region") else None
+_lj = walked("LUSH_JUNGLE", (24, 47))
+_got = {}
+for _side in ("SUN", "MOON", None):
+    if _side:
+        story.story_flags["alola_version"] = _side
+    else:
+        story.story_flags.pop("alola_version", None)
+    _pool = _lj._base_wild_pool(_lj.area_data) if hasattr(_lj, "_base_wild_pool") else {}
+    _got[_side] = set(_pool)
+check("766" in _got["SUN"] and "765" not in _got["SUN"] and "765" in _got["MOON"] and "766" not in _got["MOON"],
+      f"Lush Jungle: Passimian on the Sun side, Oranguru on the Moon side ({sorted(_got['SUN'] ^ _got['MOON'])})")
+check({"765", "766"} <= _got[None], "no side picked yet: the shared table (both)")
+story.story_flags.pop("alola_version", None)
+
 print(f"\n##### {len(fails)} failures")
