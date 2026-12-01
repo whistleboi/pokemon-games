@@ -2291090,7 +2291090,7 @@
    {
     "text": "Hyperspace portal",
     "action": "EVENT",
-    "_look": "mon:720",
+    "_look": "sheet:hs_ring_gold.png",
     "condition": [
      "has_voltage_badge"
     ],
@@ -2369729,7 +2369729,8 @@
    {
     "text": "Rift 1",
     "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
+    "no_tag": true,
+    "_look": "sheet:hs_ring_sweet.png",
     "event": {
      "world": "kalos_story",
      "rift": "HYPERSPACE_VERDANT"
@@ -2369738,7 +2369739,8 @@
    {
     "text": "Rift 2",
     "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
+    "no_tag": true,
+    "_look": "sheet:hs_ring_spicy.png",
     "event": {
      "world": "kalos_story",
      "rift": "HYPERSPACE_EMBER"
@@ -2369747,7 +2369749,8 @@
    {
     "text": "Rift 3",
     "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
+    "no_tag": true,
+    "_look": "sheet:hs_ring_sour.png",
     "event": {
      "world": "kalos_story",
      "rift": "HYPERSPACE_TIDAL"
@@ -2369756,7 +2369759,8 @@
    {
     "text": "Rift 4",
     "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
+    "no_tag": true,
+    "_look": "sheet:hs_ring_dry.png",
     "event": {
      "world": "kalos_story",
      "rift": "HYPERSPACE_FROST"
@@ -2369765,7 +2369769,8 @@
    {
     "text": "Rift 5",
     "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
+    "no_tag": true,
+    "_look": "sheet:hs_ring_bitter.png",
     "event": {
      "world": "kalos_story",
      "rift": "HYPERSPACE_VOLT"
@@ -2369775,7 +2369780,7 @@
     "text": "Ansha",
     "action": "DONUT",
     "color": "GOLD",
-    "_look": "sheet:kx_waitress.png"
+    "_look": "sheet:kx_rising_star_f.png"
    },
    {
     "text": "Hyperspace guide",
@@ -2369786,7 +2369791,7 @@
    {
     "text": "Portal to Lumiose",
     "action": "EVENT",
-    "_look": "mon:720",
+    "_look": "sheet:hs_ring_gold.png",
     "event": {
      "lines": [
       "(You step back through the ring of light...)"
@@ -2369801,6 +2369806,7 @@
    }
   ],
   "rooms": {},
+  "sheen": "iridescent",
   "landings": [
    [
     6,

@@ -6345,7 +6345,7 @@ RIFTS = ["HYPERSPACE_VERDANT", "HYPERSPACE_EMBER", "HYPERSPACE_TIDAL", "HYPERSPA
 _HS_STREET = LUMIOSE_SOUTH_W
 _hx, _hy = _door_spot(_HS_STREET, 64, 125)   # (by Cafe Soleil - not the station, where EX3's portal opens)
 _hx, _hy = _near_open(_HS_STREET, _hx + 5, _hy + 1)
-_add_person(_HS_STREET, _hx, _hy, {"text": "Hyperspace portal", "action": "EVENT", "_look": "mon:720",
+_add_person(_HS_STREET, _hx, _hy, {"text": "Hyperspace portal", "action": "EVENT", "_look": "sheet:hs_ring_gold.png",
                                    "condition": ["has_voltage_badge"],
                                    "event": {"lines": ["(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
                                                        "(You step through!)"], "travel": "HYPERSPACE_LUMIOSE"}})
@@ -6354,14 +6354,16 @@ HYPERSPACE = room(110, {}, {})
 HYPERSPACE["exits"] = {}
 HYPERSPACE["art"] = [r.replace("v", "c") for r in HYPERSPACE["art"]]
 for _i, (_k, _x) in enumerate(zip(RIFTS, (2, 4, 6, 8, 10))):
-    _add_person(HYPERSPACE, _x, 2, {"text": "Rift %d" % (_i + 1), "action": "EVENT", "_look": "sheet:b2_item_ball.png",
+    _add_person(HYPERSPACE, _x, 2, {"text": "Rift %d" % (_i + 1), "action": "EVENT", "no_tag": True,   # (a ring in its donut's colour)
+                                    "_look": "sheet:hs_ring_%s.png" % ("sweet", "spicy", "sour", "dry", "bitter")[_i],
                                     "event": {"world": "kalos_story", "rift": _k}})
-_add_person(HYPERSPACE, 2, 6, {"text": "Ansha", "action": "DONUT", "color": "GOLD", "_look": "sheet:kx_waitress.png"})
+_add_person(HYPERSPACE, 2, 6, {"text": "Ansha", "action": "DONUT", "color": "GOLD", "_look": "sheet:kx_rising_star_f.png"})
 _add_person(HYPERSPACE, 10, 6, {"text": "Hyperspace guide", "action": "NPC", "target": "hyperspace_guide", "_look": "sheet:kx_scientist_f.png"})
-_add_person(HYPERSPACE, 6, 12, {"text": "Portal to Lumiose", "action": "EVENT", "_look": "mon:720",
+_add_person(HYPERSPACE, 6, 12, {"text": "Portal to Lumiose", "action": "EVENT", "_look": "sheet:hs_ring_gold.png",
                                 "event": {"lines": ["(You step back through the ring of light...)"], "travel": "LUMIOSE_SOUTH_WEST",
                                           "land": [None] + list(_hs_back)}})
 HYPERSPACE["rooms"] = {}   # (a place of one room, as X's gates are: walked as a town)
+HYPERSPACE["sheen"] = "iridescent"   # (Jordan 12-01: an animated rainbow sheen over Lumiose's own floor - walk_town._sheen)
 HYPERSPACE["landings"] = [[6, 7]]   # (no road out: you arrive by a portal, from Lumiose or back from a rift)
 MAPS["HYPERSPACE_LUMIOSE"] = HYPERSPACE
 
