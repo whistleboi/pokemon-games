@@ -2220,6 +2220,199 @@ for _p in AETHER_PARADISE["rooms"]["conservation"]["people"]:   # (Wicke's ferry
             _o["event"]["land"] = ["ferry"] + list(_land("MALIE_ROOM_223"))
 
 
+# ==================================================================================================== batch 8b (main)
+# Ula'ula's south (USUM parts 17-18; 11-30 main): Guzma in Malie Garden (Kukui's Z-Crystal by your starter), Route 11,
+# Route 12 (Hapu registers Mudsdale: its rough ground - floor kinds 20 / 22 - is opened on the map, alola_import
+# OPEN_KINDS), Blush Mountain (+ the Geothermal Power Plant), Ula'ula Beach, Route 13 (Gladion asks you to protect Nebby;
+# the motel, the trailer; Haina Desert's gate opens after Acerola's trial - batch 9), Tapu Village (Hau, the Ultra Recon
+# Squad; Mount Lanakila's stairs - batch 13), Route 15's start + the Aether House (Acerola; the grunt at Lillie), Route
+# 14 and the Thrifty Megamart: Acerola's trial - the Poke Finder's three photos (Gastly at the conveyor, Haunter in a
+# cart, Gengar among the dolls), the false Acerola at the back door, then Totem Mimikyu in the back room (aura +1 to
+# every stat, allies Banette / Jellicent), the Ghostium Z and ten Dusk Balls. Each pair of maps sharing world 117's
+# ground is cut at its seam (Route 11 / 12, Route 12 / 13, Tapu / Route 15 / Route 14).
+ACEROLA_DONE = "al_acerola_trial"
+_ACEROLA, _GUZMA, _HAPU = "sheet:al_acerola.png", "sheet:al_guzma.png", "sheet:al_olivia.png"
+_HAPU = "sheet:kx_hiker.png"   # (no Hapu sheet yet: a stand-in look)
+
+# ------------------------------------------------------------------------------------------------ Malie Garden: Guzma
+MALIE_GARDEN.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": [SOPHOCLES_DONE, "not:al_guzma_garden"], "flag": "al_guzma_garden_seen",
+     "cast": [{"sheet": "al_guzma.png", "from": list(_open_near("MALIE_GARDEN", 40, 64)), "to": "player",
+               "lines": ["Guzma: Well, well. Kukui's little pet project, with a Z-Ring and everything.",
+                         "Guzma: The island challenge? A League? Neither of 'em ever did a thing for me. I'm the strongest "
+                         "there is - big bad Guzma, the one destruction in human form!",
+                         "Kukui: Then show us, Guzma. Battle my cousin here."],
+               "then": "event:al_guzma_garden"}]})
+_add_person(MALIE_GARDEN, *_open_near("MALIE_GARDEN", 42, 62), [
+    {"text": "Professor Kukui", "action": "EVENT", "_look": _KUKUI,
+     "condition": ["al_guzma_garden", "not:al_kukui_z", "world:alola_starter:%d" % yours],
+     "event": {"lines": ["Kukui: Woo! You showed him! Here - a Z-Crystal made for your partner's evolved form.",
+                         "{player_name} received the %s!" % name.replace("_", " ").title(),
+                         "Lillie: There you are! And this is Acerola - she says the next trial is past Route 11!"],
+               "gift_item": {name: 1}, "flag": "al_kukui_z"}}
+    for yours, name in ((722, "DECIDIUM_Z"), (725, "INCINIUM_Z"), (728, "PRIMARIUM_Z"))] + [
+    _say("Professor Kukui", "Kukui: Route 11 runs south out of Malie. Acerola's trial waits beyond!", _look=_KUKUI,
+         condition=["al_kukui_z"])])
+
+# ------------------------------------------------------------------------------------------------ Routes 11 / 12 / 13
+ALOLA_ROUTE_11 = route("ALOLA_ROUTE_11", {}, exits={301: ("e", "MALIE_CITY"), 302: ("f", "ALOLA_ROUTE_12")})
+_shut(ALOLA_ROUTE_11, _rect(47, 0, 80, 1))   # (Malie's ferry road, past the seam)
+_spots(ALOLA_ROUTE_11, "ALOLA_ROUTE_11", [(30, 15, "Preschooler Hayden", "r"), (50, 20, "Black Belt Alvaro", "l"),
+                                          (65, 12, "Black Belt Clayton", "d")])
+_items(ALOLA_ROUTE_11, "ALOLA_ROUTE_11", "route11")
+MALIE_CITY["exits"]["h"] = "ALOLA_ROUTE_11"
+
+ALOLA_ROUTE_12 = route("ALOLA_ROUTE_12", {}, exits={301: ("e", "ALOLA_ROUTE_11"), 302: ("f", "ALOLA_ROUTE_13"),
+                                                    304: ("^", "ULAULA_BEACH"), 303: (">", "BLUSH_MOUNTAIN")})
+_shut(ALOLA_ROUTE_12, _rect(0, 0, 13, 30) + _rect(0, 95, 40, 105))   # (Route 11's end; Route 13's road)
+_add_person(ALOLA_ROUTE_12, *_open_near("ALOLA_ROUTE_12", 18, 9), [
+    {"text": "Hapu", "action": "EVENT", "_look": _HAPU, "condition": ["not:al_ride_mudsdale"],
+     "event": {"lines": ["???: You're the challenger? I've been looking for you since Akala. I'm Hapu.",
+                         "Hapu: Ula'ula's rough ground is no place to walk on foot. Take my Mudsdale - it'll gallop over the "
+                         "rocks for you.", "(Mudsdale Gallop was registered to the Ride Pager!)"], "flag": "al_ride_mudsdale"}},
+    _say("Hapu", "Hapu: Mudsdale doesn't mind the rocks. Neither should you.", _look=_HAPU, condition=["al_ride_mudsdale"])])
+_spots(ALOLA_ROUTE_12, "ALOLA_ROUTE_12", [(30, 20, "Rising Star Leilani", "l"), (62, 40, "Rising Star Matthew", "d"),
+                                          (70, 60, "Scientist Jayson", "l"), (80, 70, "Surfer Robert", "l"),
+                                          (75, 85, "Swimmer Sara", "u"), (50, 90, "Collector Andrew", "r")])
+_items(ALOLA_ROUTE_12, "ALOLA_ROUTE_12", "route12")
+
+ALOLA_ROUTE_13 = route("ALOLA_ROUTE_13", {}, exits={301: ("e", "ALOLA_ROUTE_12"), 303: ("^", "HAINA_DESERT")},
+                       doors={306: ("house", "motel"), 307: ("house", "trailer"), 304: ("house", "motel_249"),
+                              305: ("house", "motel_250")},
+                       rooms={"motel": _room("ALOLA_R13_ROOM_237", {}, 167), "trailer": _room("ALOLA_R13_ROOM_238", {}, 167),
+                              "motel_249": _room("ALOLA_R13_ROOM_249", {}, 167), "motel_250": _room("ALOLA_R13_ROOM_250", {}, 167)})
+_rooms_out(ALOLA_ROUTE_13, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_13["inside"].items()})
+_shut(ALOLA_ROUTE_13, _rect(64, 0, 115, 56))   # (the road on to Route 12, past the seam)
+_tx = next((d["x"], d["y"]) for d in GEO["ALOLA_ROUTE_13"]["doors"] if d["id"] == 303)
+_tv = _open_near("ALOLA_ROUTE_13", 0, 34)   # (the road west to Tapu Village: its seam warp lies just past the crop)
+_rows_set(ALOLA_ROUTE_13, [_tv], "<")
+ALOLA_ROUTE_13["exits"]["<"] = "TAPU_VILLAGE"
+_bar(ALOLA_ROUTE_13, [_tx], [ACEROLA_DONE], ["A barricade blocks the way into Haina Desert. (It opens after Acerola's trial.)"])
+_people(ALOLA_ROUTE_13, "ALOLA_ROUTE_13", {
+    2: [_say("Gladion", "Gladion: ...Cosmog - Nebby. Lillie's Pokemon. Team Skull wants it, and so does someone worse. "
+             "Protect them.", _look=_GLADION, condition=["not:" + ACEROLA_DONE]),
+        _say("Gladion", "Gladion: Keep an eye on Lillie.", _look=_GLADION, condition=[ACEROLA_DONE])],
+    1: _say("Hau", "Hau: Gladion's kinda scary... but I think he's worried about Lillie!", _look=_HAU)})
+_items(ALOLA_ROUTE_13, "ALOLA_ROUTE_13", "route13")
+
+# --------------------------------------------------------------------------------------- Ula'ula Beach / Blush Mountain
+ULAULA_BEACH = route("ULAULA_BEACH", {}, exits={301: ("e", "ALOLA_ROUTE_12")})
+_items(ULAULA_BEACH, "ULAULA_BEACH", "ulaula_beach")
+BLUSH_MOUNTAIN = route("BLUSH_MOUNTAIN", {}, exits={301: ("e", "ALOLA_ROUTE_12")}, doors={302: ("house", "plant")},
+                       rooms={"plant": _room("BLUSH_ROOM_246", {}, 188)})
+_rooms_out(BLUSH_MOUNTAIN, {r: tuple(int(v) for v in xy.split(",")) for xy, r in BLUSH_MOUNTAIN["inside"].items()})
+_spots(BLUSH_MOUNTAIN, "BLUSH_MOUNTAIN", [(35, 40, "Office Worker Shane", "d")])
+_items(BLUSH_MOUNTAIN, "BLUSH_MOUNTAIN", "blush")
+
+# ------------------------------------------------------------------------------------------- Tapu Village / Route 15
+TAPU_VILLAGE = town("TAPU_VILLAGE", {}, {304: ("center", "center")},
+                    {"center": _room("TAPU_ROOM_259", _center_people("TAPU_ROOM_259"), 168)},
+                    exits={301: ("g", "ALOLA_ROUTE_13"), 302: ("h", "ALOLA_ROUTE_15"), 305: ("i", "ALOLA_ROUTE_14"),
+                           303: ("j", "MOUNT_LANAKILA")})
+_rooms_out(TAPU_VILLAGE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in TAPU_VILLAGE["inside"].items()})
+_shut(TAPU_VILLAGE, _rect(0, 0, 58, 33) + _rect(92, 0, 105, 44))   # (Route 15's ground; the road on to Route 13)
+_bar(TAPU_VILLAGE, _tiles(TAPU_VILLAGE, "j"), ["al_lanakila_open"],
+     ["Workers: The Pokemon League up on Mount Lanakila isn't finished yet. Come back later!"])
+_people(TAPU_VILLAGE, "TAPU_VILLAGE", {
+    1: _say("Hau", "Hau: That's Mount Lanakila up there - Kukui's building the League on top!", _look=_HAU),
+    4: [_say("Ultra Recon Squad", "%s: The Blinding One, Necrozma, stole our world's light. We fear it may come to Alola."
+             % a, condition=[side]) for side, (a, b) in _SQUAD.items()],
+})
+_add_person(TAPU_VILLAGE, *_open_near("TAPU_VILLAGE", 82, 37), _town_trainer(
+    "Veteran Angus", "VETERAN", "veteran.png", "kx_veteran_m.png", [372, 705, 444], [36, 36, 36], "al_tr_angus",
+    "Angus: Hah! Tapu Bulu itself would tip its hat.", "Angus: This village was flattened by the guardian's anger."))
+_items(TAPU_VILLAGE, "TAPU_VILLAGE", "tapu")
+
+ALOLA_ROUTE_15 = route("ALOLA_ROUTE_15", {}, exits={301: ("e", "TAPU_VILLAGE")}, doors={302: ("house", "aether_house")},
+                       rooms={"aether_house": _room("AETHER_HOUSE", {}, 170, {303: "aether_house_236"}),
+                              "aether_house_236": _room("AETHER_HOUSE_236", {}, None, {305: "aether_house"})})
+_rooms_out(ALOLA_ROUTE_15, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_15["inside"].items()})
+_shut(ALOLA_ROUTE_15, _rect(0, 47, 44, 47))   # (Tapu's ground, past the seam)
+_people(ALOLA_ROUTE_15["rooms"]["aether_house"], "AETHER_HOUSE", {
+    2: [{"text": "Acerola", "action": "EVENT", "_look": _ACEROLA, "condition": ["not:al_acerola_met"],
+         "event": {"lines": ["???: Hiya! Looking for the captain? Surprise - it's me, Acerola!",
+                             "Acerola: My trial isn't here, though. Head south to the old Thrifty Megamart on Route 14. "
+                             "Spooky stuff happens there!"], "flag": "al_acerola_met"}},
+        _say("Acerola", "Acerola: The Thrifty Megamart - Route 14, south of Tapu Village. I'll be at the door!", _look=_ACEROLA,
+             condition=["al_acerola_met"])]})
+_people(ALOLA_ROUTE_15, "ALOLA_ROUTE_15", {
+    2: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+         "condition": ["al_acerola_met", "not:al_r15_grunt"],
+         "event": {"lines": ["Lillie: Please, leave Nebby alone!", "Grunt: Hand over that weird Pokemon, girlie! ...Huh? "
+                             "You wanna fight instead?"], "flag": "al_r15_grunt",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [568], [35], None,
+                                    "Grunt: Tch! You'll regret this - the boss'll hear about you!", balls=2)}}],
+    12: _say("Lillie", "Lillie: Thank you... Nebby and I are all right. Go on - Acerola's trial is waiting!", _look=_LILLIE,
+             condition=["al_r15_grunt"]),
+})
+_items(ALOLA_ROUTE_15, "ALOLA_ROUTE_15", "route15")
+
+# ------------------------------------------------------------------------------------- Route 14 / the Thrifty Megamart
+ALOLA_ROUTE_14 = route("ALOLA_ROUTE_14", {}, exits={308: ("e", "TAPU_VILLAGE"), 306: ("f", "THRIFTY_MEGAMART")})
+_mart_door = next((x, y) for y, r in enumerate(ALOLA_ROUTE_14["art"]) for x, c in enumerate(r) if c == "f")
+_bar(ALOLA_ROUTE_14, [_mart_door], ["al_acerola_met"], ["The Thrifty Megamart's doors are chained shut."])
+_add_person(ALOLA_ROUTE_14, *_open_near("ALOLA_ROUTE_14", _mart_door[0] - 2, _mart_door[1] + 1), [
+    _say("Acerola", "Acerola: Ready? The ghosts in there are pranksters. Find the one in charge and snap its picture with the "
+         "Poke Finder!", _look=_ACEROLA, condition=["al_acerola_met", "not:" + ACEROLA_DONE]),
+    {"text": "Acerola", "action": "EVENT", "_look": _ACEROLA, "condition": [ACEROLA_DONE, "not:al_ghostium"],
+     "event": {"lines": ["Acerola: Let's see your photo... eek! A back room? This place never had a back room...",
+                         "Acerola: W-well, you cleared my trial! The Ghostium Z is yours - and ten Dusk Balls!",
+                         "{player_name} received the Ghostium Z and 10 Dusk Balls!"],
+               "gift_item": {"GHOSTIUM_Z": 1, "DUSK_BALL": 10}, "flag": "al_ghostium"}},
+    _say("Acerola", "Acerola: Kahuna Nanu's grand trial is next... wherever he's wandered off to!", _look=_ACEROLA,
+         condition=["al_ghostium"])])
+_spots(ALOLA_ROUTE_14, "ALOLA_ROUTE_14", [(70, 20, "Fisherman Hisato", "r"), (80, 18, "Collector Kawika", "d"),
+                                          (88, 26, "Veteran Brone", "l"), (68, 28, "Swimmer Keoni", "u")])
+_items(ALOLA_ROUTE_14, "ALOLA_ROUTE_14", "route14")
+
+
+def _ghost(flag, need, sid, level, moves, lines):
+    return [{"text": "Something", "action": "EVENT", "_look": "unseen", "no_tag": True,
+             "condition": list(need) + ["not:" + flag],
+             "event": {"lines": lines, "flag": flag,
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "acerola.png", "team": [sid],
+                                  "levels": [level], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
+                                  "is_boss_battle": True, "no_catch": True,
+                                  "dialogue": {"player_won": ["(The ghost vanishes with a giggle.)"]}}}}]
+
+
+THRIFTY_MEGAMART = route("MEGAMART", {}, exits={301: ("e", "ALOLA_ROUTE_14")}, doors={302: ("house", "back_room")},
+                         rooms={"back_room": _room("MEGAMART_BACK", {}, 220)})
+_rooms_out(THRIFTY_MEGAMART, {r: tuple(int(v) for v in xy.split(",")) for xy, r in THRIFTY_MEGAMART["inside"].items()})
+for _xy, _args in (((18, 20), ("al_mega_gastly", [], 92, 30, ["CURSE", "CONFUSE-RAY", "MEAN-LOOK", "HYPNOSIS"],
+                               ["(The conveyor belt starts moving by itself... You raise the Poke Finder - snap!)",
+                                "(A Gastly was hiding there!)"])),
+                   ((6, 14), ("al_mega_haunter", ["al_mega_gastly"], 93, 30, ["LICK", "NIGHT-SHADE", "SUCKER-PUNCH", "HYPNOSIS"],
+                              ["(A shopping cart rattles to life... snap!)", "(A Haunter!)"])),
+                   ((16, 8), ("al_mega_gengar", ["al_mega_haunter"], 94, 30, ["NIGHT-SHADE", "SHADOW-PUNCH", "SHADOW-BALL",
+                                                                              "HYPNOSIS"],
+                              ["(A heap of dolls floats into the air... snap!)", "(A Gengar was pulling the strings!)"]))):
+    _add_person(THRIFTY_MEGAMART, *_open_near("MEGAMART", *_xy), _ghost(*_args))
+_back = next((x, y) for y, r in enumerate(THRIFTY_MEGAMART["art"]) for x, c in enumerate(r) if c == "D")
+_bar(THRIFTY_MEGAMART, [_back], ["al_mega_fake"], ["(The back door is locked.)"])
+_add_person(THRIFTY_MEGAMART, *_open_near("MEGAMART", _back[0], _back[1] + 2), [
+    {"text": "Acerola?", "action": "EVENT", "_look": _ACEROLA, "condition": ["al_mega_gengar", "not:al_mega_fake"],
+     "event": {"lines": ["Acerola?: Leave. Leave. Leave...", "(Something's wrong with her face... You raise the Poke Finder - "
+                         "snap!)", "(The false Acerola vanishes. The back door clicks open.)"], "flag": "al_mega_fake"}}])
+_back_room = THRIFTY_MEGAMART["rooms"]["back_room"]
+_add_person(_back_room, *_open_near("MEGAMART_BACK", 4, 4), [
+    {"text": "Something", "action": "EVENT", "_look": "mon:778", "no_tag": True, "condition": ["not:" + ACEROLA_DONE],
+     "event": {"lines": ["(The Poke Finder switches itself on... You turn around. A Mimikyu stands right behind you.)",
+                         "(Snap! Totem Mimikyu's aura flares up!)"], "flag": ACEROLA_DONE,
+               "battle": {"name": "Totem Mimikyu", "class": "POKEMON", "sprite": "acerola.png", "team": [778], "levels": [35],
+                          "movesets": {"778": ["SHADOW-CLAW", "PLAY-ROUGH", "LEECH-LIFE", "SLASH"]}, "held": ["LUM_BERRY"],
+                          "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                          "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1},
+                                    "ally": {"id": 354, "level": 32, "moves": ["SCREECH", "WILL-O-WISP", "FEINT-ATTACK", "CURSE"]},
+                                    "ally2": {"id": 593, "level": 33, "moves": ["WATER-PULSE", "SNORE", "SPITE", "NIGHT-SHADE"]}},
+                          "dialogue": {"player_won": ["(The Mimikyu slips away into the dark... and you find yourself outside.)"]}}}}])
+_items(THRIFTY_MEGAMART, "MEGAMART", "megamart")
+
+MAPS.update({"ALOLA_ROUTE_11": ALOLA_ROUTE_11, "ALOLA_ROUTE_12": ALOLA_ROUTE_12, "ALOLA_ROUTE_13": ALOLA_ROUTE_13,
+             "ULAULA_BEACH": ULAULA_BEACH, "BLUSH_MOUNTAIN": BLUSH_MOUNTAIN, "TAPU_VILLAGE": TAPU_VILLAGE,
+             "ALOLA_ROUTE_15": ALOLA_ROUTE_15, "ALOLA_ROUTE_14": ALOLA_ROUTE_14, "THRIFTY_MEGAMART": THRIFTY_MEGAMART})
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),

@@ -836,6 +836,16 @@ EVENTS.update({   # (Alola batch 8a, main 11-30: USUM part 15 - Hau's battle off
                      "player_lost": ["Hau: Yes! I'm catching up! Let's both keep going!"]}}},
 })
 
+EVENTS.update({   # (Alola batch 8b, main 11-30: USUM part 17 - Guzma in Malie Garden, Ultra Moon 138: Golisopod, Masquerain Lv. 34)
+    "al_guzma_garden": {"flag": "al_guzma_garden", "battle": {
+        "name": "Team Skull Boss Guzma", "class": "SKULL", "sprite": "guzma.png", "team": [768, 284], "levels": [34, 34],
+        "movesets": {"768": ["SUCKER-PUNCH", "RAZOR-SHELL", "FIRST-IMPRESSION"], "284": ["AIR-SLASH", "BUG-BUZZ", "ICY-WIND"]},
+        "rewards": {"balls": 4}, "is_boss_battle": True,
+        "dialogue": {"player_won": ["Guzma: ...Tch. I'll remember this. And you, Hau - don't bother with the challenge just "
+                                    "'cause your gramps is a kahuna."],
+                     "player_lost": ["Guzma: Heh. Big bad Guzma, the one destruction in human form!"]}}},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",

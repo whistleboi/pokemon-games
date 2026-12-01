@@ -60,7 +60,13 @@ PLACES = {
     "MALIE_CITY": (135, [0]),            # (Magnemite, Alolan Grimer, Trubbish, Minccino)
     "ALOLA_ROUTE_10": (136, [0]),        # (Spearow, Ledyba line, Skarmory, Pancham, Gumshoos)
     "MALIE_GARDEN": (148, [0]),          # (Alolan Meowth, Psyduck, Horsea, Ledian, Petilil, Araquanid)
-    "MOUNT_HOKULANI": (149, [1])         # (Spearow, Ditto, Skarmory, Elekid, Beldum, Elgyem, Minior),
+    "MOUNT_HOKULANI": (149, [1]),        # (Spearow, Ditto, Skarmory, Elekid, Beldum, Elgyem, Minior)
+    # batch 8b (11-30, main): Routes 13 / 14 and Ula'ula Beach have only the sea, fishing and a Berry pile - left out
+    "ALOLA_ROUTE_11": (142, [0]),        # (Paras line, Ledian, Pancham, Trumbeak, Bounsweet)
+    "ALOLA_ROUTE_12": (137, [0]),        # (Alolan Graveler, Manectric, Torkoal, Mudbray)
+    "TAPU_VILLAGE": (139, [0]),          # (Alolan Sandshrew, Pelipper, Absol, Snorunt, Gumshoos: the village's grass)
+    "ALOLA_ROUTE_15": (140, [0]),        # (Slowpoke, Pelipper, Gumshoos: the grass by the Aether House)
+    "BLUSH_MOUNTAIN": (150, [0]),        # (Alolan Graveler, Elekid, Torkoal, Dedenne, Charjabug, Mudbray, Togedemaru)
 }
 
 

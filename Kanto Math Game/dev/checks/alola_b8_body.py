@@ -127,4 +127,50 @@ _mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("MALIE_CITY") == "nj_c05" and all(_os.path.exists("assets/music/alola/%s.ogg" % n)
                                                          for n in ("nj_c05", "nj_r_05", "xy_sushi")), "Malie's and Route 10's own tracks")
 
+print("7) part b: Ula'ula's south")
+PB = ("ALOLA_ROUTE_11", "ALOLA_ROUTE_12", "ALOLA_ROUTE_13", "ULAULA_BEACH", "BLUSH_MOUNTAIN", "TAPU_VILLAGE", "ALOLA_ROUTE_15",
+      "ALOLA_ROUTE_14", "THRIFTY_MEGAMART")
+for key in PB:
+    m = _tm.get(key) or {}
+    gk = "MEGAMART" if key == "THRIFTY_MEGAMART" else key
+    pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
+    check(pic == "sm_ground/A_%s.png" % gk and _os.path.exists("assets/sm_3d/A_%s.npz" % gk), f"{key}: walkable, its scene")
+want = {"ALOLA_ROUTE_11": {"MALIE_CITY", "ALOLA_ROUTE_12"}, "ALOLA_ROUTE_12": {"ALOLA_ROUTE_11", "ALOLA_ROUTE_13", "ULAULA_BEACH",
+        "BLUSH_MOUNTAIN"}, "ALOLA_ROUTE_13": {"ALOLA_ROUTE_12", "TAPU_VILLAGE", "HAINA_DESERT"},
+        "TAPU_VILLAGE": {"ALOLA_ROUTE_13", "ALOLA_ROUTE_15", "ALOLA_ROUTE_14", "MOUNT_LANAKILA"},
+        "ALOLA_ROUTE_14": {"TAPU_VILLAGE", "THRIFTY_MEGAMART"}, "THRIFTY_MEGAMART": {"ALOLA_ROUTE_14"}}
+for key, ways in want.items():
+    got = set(_tm[key]["exits"].values())
+    check(ways <= got, f"{key} leads to {sorted(ways)} ({sorted(got)})")
+tos = {o["target_area"] for o in _sp["TAPU_VILLAGE"].get("travel_options", [])}
+check(set(_tm["TAPU_VILLAGE"]["exits"].values()) <= tos, "Tapu Village's ways are in its travel_options")
+_r12 = sum(r.count(".") + r.count('"') for r in _tm["ALOLA_ROUTE_12"]["art"])
+check(_r12 > 1500 and len(_ev(_tm["ALOLA_ROUTE_12"]["people"], "al_ride_mudsdale")) == 1,
+      f"Route 12 walkable over its rough ground ({_r12} tiles); Hapu's Mudsdale")
+_gz = _se.get("al_guzma_garden")["battle"]
+check(_gz["team"] == [768, 284] and _gz["levels"] == [34, 34]
+      and any((c.get("cast") or [{}])[0].get("then") == "event:al_guzma_garden" for c in _tm["MALIE_GARDEN"].get("scenes", [])),
+      "Malie Garden: Guzma (Golisopod, Masquerain Lv. 34) after Sophocles' trial")
+_kz = sorted(list(c["event"]["gift_item"])[0] for c in _opts_of(_tm["MALIE_GARDEN"]["people"])
+             if (c.get("event") or {}).get("flag") == "al_kukui_z")
+check(_kz == ["DECIDIUM_Z", "INCINIUM_Z", "PRIMARIUM_Z"], "Kukui's Z-Crystal by your starter")
+_ac = _ev(_tm["ALOLA_ROUTE_15"]["rooms"]["aether_house"]["people"], "al_acerola_met")
+check(len(_ac) == 1 and len(_ev(_tm["ALOLA_ROUTE_15"]["people"], "al_r15_grunt")) == 1, "the Aether House: Acerola; the grunt at Lillie")
+MM = _tm["THRIFTY_MEGAMART"]
+_gh = sorted(c["event"]["battle"]["team"][0] for c in _opts_of(MM["people"]) if (c.get("event") or {}).get("battle"))
+check(_gh == [92, 93, 94] and len(_ev(MM["people"], "al_mega_fake")) == 1, "the Megamart: Gastly, Haunter, Gengar photos; the false Acerola")
+_mk = [c["event"]["battle"] for c in _ev(MM["rooms"]["back_room"]["people"], "al_acerola_trial")]
+check(len(_mk) == 1 and _mk[0]["team"] == [778] and _mk[0]["levels"] == [35] and len(_mk[0]["totem"]["aura"]) == 5
+      and _mk[0]["totem"]["ally"]["id"] == 354 and _mk[0]["totem"]["ally2"]["id"] == 593,
+      "Totem Mimikyu Lv. 35 (aura +1 to all, allies Banette / Jellicent)")
+_gm = _ev(_tm["ALOLA_ROUTE_14"]["people"], "al_ghostium")
+check(len(_gm) == 1 and _gm[0]["event"]["gift_item"] == {"GHOSTIUM_Z": 1, "DUSK_BALL": 10}, "Acerola's Ghostium Z and ten Dusk Balls")
+check(any(b["until"]["condition"] == ["al_acerola_trial"] for b in _tm["ALOLA_ROUTE_13"].get("barred", [])),
+      "Haina Desert's barricade after Acerola's trial")
+for area, n in (("ALOLA_ROUTE_12", "Collector Andrew"), ("ALOLA_ROUTE_14", "Veteran Brone"), ("BLUSH_MOUNTAIN", "Office Worker Shane")):
+    pool = {e["name"] for e in _sp[area]["trainer_pool"]}
+    check(n in pool and sorted(_tm[area].get("trainer_spots") or []) == sorted(pool), f"{area}: Ultra Moon's trainers on the map ({n})")
+check(_sp["ALOLA_ROUTE_15"]["trainer_pool"] == [] and not _sp["ALOLA_ROUTE_15"].get("on_enter_event"),
+      "Route 15's menu-era pool and battle cleared (its own trainers over the water: batch 9)")
+
 print(f"\n##### {len(fails)} failures")

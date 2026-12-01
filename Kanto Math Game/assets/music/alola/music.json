@@ -37,7 +37,16 @@
   "MALIE_CITY": "nj_c05",
   "MALIE_GARDEN": "nj_c05",
   "ALOLA_ROUTE_10": "nj_r_05",
-  "MOUNT_HOKULANI": "nj_r_05"
+  "MOUNT_HOKULANI": "nj_r_05",
+  "ALOLA_ROUTE_11": "nj_r_05",
+  "ALOLA_ROUTE_12": "nj_r_05",
+  "ALOLA_ROUTE_13": "nj_r_05",
+  "TAPU_VILLAGE": "nj_r_05",
+  "ALOLA_ROUTE_14": "nj_r_05",
+  "ALOLA_ROUTE_15": "nj_r_05",
+  "BLUSH_MOUNTAIN": "nj_r_05",
+  "ULAULA_BEACH": "mj_s02",
+  "THRIFTY_MEGAMART": "nj_market02"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",
@@ -80,7 +89,11 @@
   "MOUNT_HOKULANI:observatory_hall": "nj_labo02",
   "MOUNT_HOKULANI:trial_room": "nj_labo02",
   "MOUNT_HOKULANI:observatory_lab": "nj_labo02",
-  "MOUNT_HOKULANI:center": "nj_pokecen"
+  "MOUNT_HOKULANI:center": "nj_pokecen",
+  "THRIFTY_MEGAMART:back_room": "xy_silence",
+  "ALOLA_ROUTE_15:aether_house": "nj_base",
+  "ALOLA_ROUTE_15:aether_house_236": "nj_base",
+  "TAPU_VILLAGE:center": "nj_pokecen"
  },
  "kinds": {
   "center": "nj_pokecen",
