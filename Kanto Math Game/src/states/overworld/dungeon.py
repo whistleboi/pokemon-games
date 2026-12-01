@@ -1433,6 +1433,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         boss = self.area_data.get("area_boss") or {}
         if not spot or not boss or self.game.story_manager.story_flags.get(boss.get("victory_flag")):
             return None
+        if boss.get("condition") and not self._check_route_condition(boss["condition"], False):
+            return None   # (not there yet: Mount Lanakila's Necrozma waits for the Champion - the area_boss's own "condition"; Alola 12-01)
         return tuple(spot)
 
     def _sync_boss_spot(self):

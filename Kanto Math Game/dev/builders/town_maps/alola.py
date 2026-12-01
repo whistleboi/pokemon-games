@@ -1608,8 +1608,8 @@ ROYAL_AVENUE = town("ROYAL_AVENUE", {}, {
         {"trigger": {"zone": [8, 8, 30, 26]}, "condition": [LANA_DONE, "not:" + B5_ROYAL], "flag": "al_battle_royal_seen",
          "cast": [{"sheet": KUKUI, "from": list(_open_near("BATTLE_ROYAL_DOME", 18, 17)), "to": "player",
                    "lines": ["???: WOOOO! Welcome to the Battle Royal Dome! I am... the Masked Royal!",
-                             "The Royal: Four Trainers, three Pokemon each, all in at once - that's a Battle Royal! "
-                             "Let's have a practice round, you and me!"],
+                             "The Royal: Four Trainers, all in at once - that's a Battle Royal! Let's have a practice round, "
+                             "one Pokemon each, you and me!"],
                    "then": "event:al_battle_royal"}]}]),
     "megamart": _room("ROYAL_MEGAMART", _MEGAMART, 92),
     "house_155": _room("ROYAL_ROOM_155", {}, 92),
@@ -2252,7 +2252,7 @@ _people(MALIE_CITY, "MALIE_CITY", {
 for _xy, _args in (((26, 30), ("Janitor Shawn", "JANITOR", "sm_janitor_gen7.png", "kx_worker_1.png", [2016], [28], "al_tr_shawn",
                                "Shawn: My son's tougher than me - go see him!", "Shawn: The Grimer here eat Alola's garbage.")),
                    ((28, 30), ("Ace Trainer Chase", "ACE_TRAINER", "sm_acetrainer_gen7.png", "kx_ace_m.png", [2015], [30], "al_tr_chase",
-                               "Chase: Dad, I'll run the plant - I promise!", "Chase: Thanks for the battle. Here - Dad wants you to have this.")),
+                               "Chase: Dad, I'll run the plant - I promise!", "Chase: Thanks for the battle. Dad's proud of this plant - and so am I.")),
                    ((22, 22), ("Rising Star Nainoa", "ACE_TRAINER", "sm_acetrainer_gen7.png", "kx_rising_star_m.png", [225, 749], [29, 28],
                                "al_tr_nainoa", "Nainoa: You're the real deal!", "Nainoa: The cape's breeze is the best in Malie."))):
     _add_person(MALIE_CITY, *_open_near("MALIE_CITY", *_xy), _town_trainer(*_args))
@@ -2343,8 +2343,7 @@ _SOPHOCLES_TRIAL = {"text": "Captain Sophocles", "action": "EVENT", "_look": _SO
      "battle": _TOTEM_TOGEDEMARU},
     {"requires": [SOPHOCLES_DONE, "not:al_electrium"], "flag": "al_electrium",
      "lines": ["Sophocles: You did it! My trial's complete. The Electrium Z is yours - and here's the pose for Gigavolt Havoc!",
-               "{player_name} received the Electrium Z!",
-               "Molayne: Oh - Kukui left his Professor's Mask here. Would you take it back to him?"],
+               "{player_name} received the Electrium Z!"],
      "gift_item": {"ELECTRIUM_Z": 1}},
     {"requires": ["al_electrium"], "lines": ["Sophocles: Route 11's gate is open for you now - Acerola's trial is south "
                                              "of Malie!"]},
@@ -3105,7 +3104,14 @@ _add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 18, 21), [
                "gift_item": {"MASTER_BALL": 1}, "flag": AETHER2_DONE, "heal": True}},
     _say("Gladion", "Gladion: The ship to Poni leaves from the docks.", _look=_GLADION, condition=[AETHER2_DONE])])
 _add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 15, 20), _say(
-    "Hau", "Hau: We'll get her back. And Nebby'll help us - right, Nebby?", _look=_HAU, condition=["al_a2_wormhole"]))
+    "Hau", "Hau: Lillie's safe, and Nebby too! Now we just have to go after them - right, Nebby?", _look=_HAU,
+    condition=["al_a2_wormhole"]))
+# (Lillie, brought here by Guzma, is in her mother's room when you win - USUM: she stays when the wormhole closes, and
+#  sets out for Poni with you; the encyclopedia's Alola card 6: she was never seen at Aether)
+_add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 13, 18), [
+    _say("Lillie", "Lillie: Mother, please - stop this!", _look=_LILLIE, condition=[AETHER2, "not:al_a2_wormhole"]),
+    _say("Lillie", "Lillie: Thank you for coming for me - and for Nebby. Mother went through to the Ultra Beasts... "
+         "I'll go to Poni Island. The legends there might help us reach her.", _look=_LILLIE, condition=["al_a2_wormhole"])])
 
 # ---- Malie's ferry terminal: Gladion's ship (USUM: he sails you there himself)
 _add_person(MALIE_CITY["rooms"]["ferry"], *_open_near("MALIE_ROOM_223", 12, 8), [
@@ -4133,6 +4139,9 @@ _add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _lk["x"], _lk["y"] + 2), [
                          "{player_name} received a Red Card!"], "flag": "al_red_card", "gift_item": {"RED_CARD": 1}}},
     _say("Looker", "Looker: The Battle Tree is past Poni Coast and the Gauntlet. Anabel awaits!", _look=_LOOKER,
          condition=["al_red_card"])])
+_add_person(BATTLE_TREE, *_open_near("BATTLE_TREE", 23, 20), [   # (where
+    _say("Anabel", "Anabel: Looker told you I'd be here? Good. The Battle Tree keeps me sharp between Ultra Beast "   # Looker says:
+         "sightings. Red and Blue are tough - don't hold back.", _look=_ANABEL, condition=[ALOLA_CHAMP])])   # card 11)
 MAPS.update({"PONI_GROVE": PONI_GROVE, "PONI_PLAINS": PONI_PLAINS, "PONI_COAST": PONI_COAST, "PONI_GAUNTLET": PONI_GAUNTLET,
              "PONI_MEADOW": PONI_MEADOW})
 
@@ -4588,14 +4597,14 @@ def _art_near(m, x, y):
 PIKACHU_VALLEY = route("PIKACHU_VALLEY", {}, exits={301: ("e", "ALOLA_ROUTE_4")})
 _add_person(PIKACHU_VALLEY, *_art_near(PIKACHU_VALLEY, 24, 33), [
     {"text": "Trial Guide", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["not:al_pikachu_quiz"],
-     "event": {"lines": ["Guide: A Pikachu quiz! Answer them all and the Pikachu Cap and Shirt are yours."],
-               "quiz": [{"q": "Which type is Pikachu?", "options": ["Electric", "Fairy", "Normal"], "right": "Electric"},
-                        {"q": "What does Pikachu evolve from?", "options": ["Pichu", "Plusle", "Togedemaru"], "right": "Pichu"},
+     "event": {"lines": ["Guide: A Pikachu quiz! Answer them all and the Pikachu Cap is yours."],
+               "quiz": [{"q": "Which type is Pikachu?", "options": ["Electric", "Fairy", "Normal"], "right": 0},
+                        {"q": "What does Pikachu evolve from?", "options": ["Pichu", "Plusle", "Togedemaru"], "right": 0},
                         {"q": "Which stone evolves Pikachu?", "options": ["Thunder Stone", "Moon Stone", "Fire Stone"],
-                         "right": "Thunder Stone"}],
+                         "right": 0}],   # (answers by their place in the list, as _run_quiz reads them: the words never matched - card 19)
                "must_be_right": True, "quiz_flag": "al_pikachu_quiz", "after": ["Guide: All right! Talk to me again for your prize."]}},
     {"text": "Trial Guide", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_pikachu_quiz", "not:al_pikachu_cap"],
-     "event": {"lines": ["Guide: The Pikachu Cap and Shirt - and this capped Pikachu wants to travel with you!",
+     "event": {"lines": ["Guide: The Pikachu Cap - and this capped Pikachu wants to travel with you!",
                          "{player_name} received a Pikachu in a cap, holding a Pretty Wing!"],
                "gift_pokemon": 25, "gift_level": 21, "gift_held": "PRETTY_WING", "gift_item": {"PIKACHU_CAP": 1}, "flag": "al_pikachu_cap"}},
     _say("Trial Guide", "Guide: Show the Pikachu over there your capped Pikachu - she has something for you.",
@@ -4795,18 +4804,21 @@ for _k, _z, _x, _y in _STK:
         break
 _SAMSON = [(20, "al_samson20", [(_SUN16b, 735), ("not:" + _SUN16b, 2002)]), (40, "al_samson40", [(None, 2018), (None, 752)]),
            (50, "al_samson50", [(None, 754), (None, 758)]), (70, "al_samson70", [(None, 738), (None, 777)]),
-           (80, "al_samson80", [(None, 778)]), (100, "al_samson100", [(None, 743), (None, 784)])]
+           (80, "al_samson80", [(None, 778)]), (min(100, _stk_placed), "al_samson100", [(None, 743), (None, 784)])]
+# (the last: every sticker on the walked maps, at most 100 - Ultra Moon's outside our walked places can't be found;
+#  the encyclopedia's Alola card 10)
 _so = []
 for _n, _f, _gifts in _SAMSON:
     for _i, (_cond, _sp) in enumerate(_gifts):
         _ff = _f + ("" if len(_gifts) == 1 or _cond else "_%d" % _i)
-        _so.append({"text": "Samson Oak", "action": "EVENT", "_look": "sheet:kx_gentleman.png",
+        _so.append({"text": "Samson Oak", "action": "EVENT", "_look": "sheet:al_kukui.png",
                     "condition": ["world:alola_side:stickers_%d" % _n] + ([_cond] if _cond else []) + ["not:" + _ff],
                     "event": {"lines": ["Samson Oak: %d Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!" % _n],
                               "gift_pokemon": _sp, "gift_level": 30, "flag": _ff}})
-_so.append(_say("Samson Oak", "Samson Oak: Totem Stickers, scattered all over Alola! Bring me 20, 40, 50, 70, 80 and 100 - "
-                "Totem-sized Pokemon for each! Alola-la!", _look="sheet:kx_gentleman.png"))
-_add_person(HEAHEA_BEACH, *_art_near(HEAHEA_BEACH, 20, 20), _so)
+_so.append(_say("Samson Oak", "Samson Oak: Totem Stickers, scattered all over Alola! Bring me 20, 40, 50, 70, 80 and every last one - "
+                "Totem-sized Pokemon for each! Alola-la!", _look="sheet:al_kukui.png"))
+_hb = next(i for i, p in enumerate(HEAHEA_BEACH["people"]) if isinstance(p, dict) and p.get("text") == "Samson Oak")
+HEAHEA_BEACH["people"][_hb] = _so   # (the file's own Samson Oak trades them - not a second one beside him: card 10)
 
 # ---- Zygarde Cells and Cores (Sun and Moon's places, from the saved Bulbapedia pages) and the Cube
 _ZC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_zygarde_cells.json"), encoding="utf-8"))["cells"]
@@ -4881,7 +4893,7 @@ for _mk, _m in MAPS.items():
         if _rk != "center" or _mk not in _ISLAND_OF:
             continue
         _add_person(_r, *_art_near(_r, len(_r["art"][0]) - 4, 4), [
-            {"text": "Island Scan", "action": "EVENT", "_look": "unseen", "condition": ["al_hala_gifts"],
+            {"text": "Island Scan", "action": "EVENT", "_look": "unseen", "condition": ["al_ride_tauros"],   # (the grand trial's gifts: nothing sets al_hala_gifts itself)
              "event": {"lines": ["(The Pokemon Center's scanner hums. Scan the island?)"], "world": "alola_scan"}},
             _say("Island Scan", "(The scanner wakes once Melemele's grand trial is done.)", _look="unseen")])
         _scan_n += 1
@@ -4958,6 +4970,54 @@ _mh = [list(r) for r in MOUNT_HOKULANI["art"]]
 assert _mh[11][39] == "N" and _mh[11][41] == "." and "N" not in _mh[11][40:42]
 _mh[11][39], _mh[11][41] = ".", "N"
 MOUNT_HOKULANI["art"] = ["".join(r) for r in _mh]
+# - (alola_canon, 12-01) balls and hidden items the file has on open tiles but no map placed: every part built from these
+#   zones (found by its picture's scene) gets each of the zone's items it lacks - Ultra Plant's six hidden Thunder Stones,
+#   the Rainbow Rocket castle's rooms, the Lakes' TM (Psyshock), Poni Gauntlet's Full Restore.
+def _items_missing(zones):
+    scene_of = {g.get("scene"): k for k, g in GEO.items() if isinstance(g, dict) and g.get("scene")}
+    parts = []
+    for _mk, _mm in MAPS.items():
+        for _pm in [_mm] + list((_mm.get("rooms") or {}).values()):
+            _f = str(((_pm.get("roofs") or {}).get("_picture") or {}).get("f") or "")
+            _gk = scene_of.get(os.path.splitext(os.path.basename(_f))[0])
+            if _gk in zones:
+                parts.append((_mk, _pm, _gk))
+    placed = 0
+    for _mk, _pm, _gk in parts:
+        rows = _pm["art"]
+        have = json.dumps(_pm.get("people") or []) + json.dumps(_pm.get("hidden") or {})
+        water = any(c == "o" for r in rows for c in r)
+        for it in GEO[_gk].get("items") or []:
+            x, y, name = it["x"], it["y"], it["name"]
+            k = _item_key(name)
+            if not name or not (0 <= y < len(rows) and 0 <= x < len(rows[0])):
+                continue
+            if it["hidden"]:
+                if "%d,%d" % (x, y) in (_pm.get("hidden") or {}) or rows[y][x] == "c":
+                    continue
+                _pm.setdefault("hidden", {})["%d,%d" % (x, y)] = "POKE_BALLS" if k == "balls" else k
+                placed += 1
+                continue
+            if ("_%d\"" % it["flag"]) in have:
+                continue
+            ok = '."so' if water else '."s'
+            if rows[y][x] not in ok:
+                near = [(abs(a_ - x) + abs(b_ - y), a_, b_) for b_ in range(max(0, y - 2), min(len(rows), y + 3))
+                        for a_ in range(max(0, x - 2), min(len(rows[0]), x + 3)) if rows[b_][a_] in ok]
+                if not near:
+                    continue
+                _d, x, y = min(near)
+            flag = "al_item_%s_%d" % (_gk.lower(), it["flag"])
+            _add_person(_pm, x, y, {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not " + flag,
+                                    "event": {"lines": ["You found %s!" % (k if k.startswith("TM") and k != name else name)],
+                                              "gift_item": {k: 1}, "flag": flag}})
+            rows = _pm["art"]
+            placed += 1
+    return placed
+
+
+_ITEMS_FIXED = _items_missing({"ULTRA_PLANT", "LAKE_SUNNE_2", "LAKE_MOONE_2", "PONI_GAUNTLET"} |
+                              {k for k in GEO if str(k).startswith("CASTLE_3")})
 # - The Shady House's password grunts: the first two only talked, so the Journal had no way-point for them (the balcony
 #   grunt's three passwords). Each sets a flag once heard: al_shady_pw1 (shady_w), al_shady_pw2 (shady_n); the third is
 #   the shady_w2 grunt's battle, al_shady_216a.
@@ -4967,6 +5027,13 @@ MOUNT_HOKULANI["art"] = ["".join(r) for r in _mh]
 _r205 = MOUNT_LANAKILA["rooms"]["r205"]
 assert _r205["art"][0][6] == "." and _r205["art"][0][36] == "." and _r205["art"][1][6] == "." and _r205["art"][1][36] == "."
 _r205.setdefault("links", {}).update({"6,0": ["r205", 36, 1], "36,0": ["r205", 6, 1]})
+# (and the Upper Reaches' middle field - its Max Revive - was off that cut-off part too, door 302: in by the top's east
+#  end, out by its own mat back there; the encyclopedia's Alola card 8)
+_mid = MOUNT_LANAKILA["rooms"]["middle"]
+assert _r205["art"][0][39] == "." and _mid["art"][43][12] == "^" and _mid["art"][42][12] == "."
+assert "m" not in "".join(_r205["art"])
+_r205["art"][0] = _r205["art"][0][:39] + "m" + _r205["art"][0][40:]   # (a mat pair: in at the top's east end, out by middle's own)
+_r205["exits"]["m"] = "ROOM:middle"
 for _rn, _fl in (("shady_w", "al_shady_pw1"), ("shady_n", "al_shady_pw2")):
     _pp = PO_TOWN["rooms"][_rn]["people"][0]
     assert "password" in _pp["event"]["lines"][0]
