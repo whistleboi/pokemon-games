@@ -60,6 +60,7 @@ battle_bg              systems  battle,look
 ds3d                   systems  world,live3d
 drayden_gym            systems  world,live3d,unova
 celestial_tower        systems  world,live3d,unova
+weather_snow           systems  world,walk
 catch_date             systems  saves,quick
 battle_intros          systems  battle,look
 medal_rally            systems  items,quick
