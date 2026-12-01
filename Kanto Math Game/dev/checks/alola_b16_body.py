@@ -109,7 +109,7 @@ check(_hid.count("TOTEM_STICKER") >= 90, f"Totem Stickers where Ultra Moon puts 
 check(_hid.count("ZYGARDE_CELL") >= 80 and _hid.count("ZYGARDE_CORE") == 5,
       f"Zygarde Cells and Cores ({_hid.count('ZYGARDE_CELL')} + {_hid.count('ZYGARDE_CORE')})")
 _so = [c for c in _opts_of(_tm["HEAHEA_BEACH"]["people"]) if c.get("text") == "Samson Oak" and c.get("event")]
-check(len(_so) >= 10 and any("stickers_100" in str(c["condition"]) for c in _so), f"Samson Oak's Totem-sized Pokemon ({len(_so)})")
+check(len(_so) >= 10 and any("al_samson100" in str(c["condition"]) for c in _so) and len([c for c in _opts_of(_tm["HEAHEA_BEACH"]["people"]) if c.get("text") == "Samson Oak" and not c.get("event", {}).get("gift_pokemon")]) == 1, f"Samson Oak's Totem-sized Pokemon ({len(_so)})")
 story.inventory["TOTEM_STICKER"] = 40
 check(story.special_condition("world:alola_side:stickers_40") and not story.special_condition("world:alola_side:stickers_50"),
       "the sticker count: 40, not yet 50")

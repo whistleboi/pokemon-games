@@ -1280,7 +1280,10 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "gardens", None):
             from src.world import number_garden as _garden
             _garden.step(self, to)
-        if to not in self.exits and (self._surf_wild(to) or self._grass_wild(to) or self._room_wild(to)):
+        _party = any(p is not None and not getattr(p, "is_egg", False) for p in (self.game.story_manager.player_team or []))
+        if to not in self.exits and _party and (self._surf_wild(to) or self._grass_wild(to) or self._room_wild(to)):   # (no Pokemon yet: no
+            #  wild battle - Alola's Hau'oli Outskirts has town grass before Kukui's starter; the battle screen had nothing to send
+            #  out and crashed. Alola playthrough, 12-01)
             return
         if to in self.exits:
             self.walk_goal = None
@@ -3155,6 +3158,10 @@ class WalkTownState(TownWalkUps, CityState):
             for t, opt in part["people"].items():   # (whoever runs a way out from inside its building: the harbour's sailor and the boats)
                 for o in (opt["any"] if "any" in opt else [opt]):
                     to = guide.leads_to(game, self.area_key, o) if self._shown(o) else None
+                    _tv = (o.get("event") or {}).get("travel") if isinstance(o.get("event"), dict) else None
+                    if not to and isinstance(_tv, str) and _tv != self.area_key and self._shown(o) \
+                            and str(game.story_manager.area_region(self.area_key)).upper() in guide.PEOPLE_LINKS:
+                        to = _tv   # (someone whose event takes you there - Hau'oli's marina ferry to Heahea: the guide's way on; Alola 12-01)
                     if to:
                         ways.setdefault(to, set()).add((room, t))
         if None in reach:

@@ -2402463,7 +2402463,7 @@
    "sssoooooooooooooooocoooooooc...................N.........cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
    "sssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
    "ssssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
-   "sssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ooooosssscccccccccc",
+   "sssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ssssssssscccccccccc",
    "ssssssssoooooooooooooooooooossssoo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"...ooooooooooossssccccccccccc",
    "osssssssssooooooooooooooooossssooooc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooooooooooossssccccccccccc",
    "ooossssssssssssoooooooooooosssoooooooc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"...oooooooooossscccccccccccc",
@@ -2403668,8 +2403668,8 @@
      "ccccccccccccccccccccccc..cg.ccccc",
      "ccccccccccccccccccccccc..c..ccccc",
      "ccccccccccccccccccccccc..c..ccccc",
-     "cccccccccccccccccccccccN..NNccccc",
-     "ccccccccccccccccccccccc.....ccccc",
+     "cccccccccccccccccccccccN..^Nccccc",
+     "ccccccccccccccccccccccc.N...ccccc",
      "cccccccc>cccccccccc<ccc.....ccccc",
      "cccc.........................cccc",
      "cccc.........................cccc",
@@ -2403775,14 +2403775,6 @@
       }
      ],
      {
-      "text": "Lillie",
-      "action": "HEAL",
-      "_look": "sheet:al_lillie.png",
-      "condition": [
-       "sm_rotom_dex"
-      ]
-     },
-     {
       "text": "Professor Kukui",
       "action": "EVENT",
       "event": {
@@ -2403793,6 +2403785,14 @@
       "_look": "sheet:al_kukui.png",
       "condition": [
        "al_school_done"
+      ]
+     },
+     {
+      "text": "Lillie",
+      "action": "HEAL",
+      "_look": "sheet:al_lillie.png",
+      "condition": [
+       "sm_rotom_dex"
       ]
      }
     ],
@@ -2404005,7 +2404005,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2405348,7 +2405348,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2406905,7 +2406905,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2409913,7 +2409913,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2411067,7 +2411067,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2411857,7 +2411857,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2411971,20 +2411971,20 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccc.....cccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccoo...........................N..........ccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccoooo.................................e....ccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc.c..oooo......................................ccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc.....ooooossoooooooooooooooo....cccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc......ooooossoooooooooooooooooooccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc......ooooosssooooooooooooooooooccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc....ccccoooossooooooooooooooooooccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccoooossooooooooooooooooooccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccoooossooooooooooooooooooocccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccNooossooooooooooooooooooccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc...Xcccccccooossooooooooooooooooocccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccoosssoooooooooccccNoccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccooossooooooooccccccoccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccsssssccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccss...........................N..........ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccssss.................................e....ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.c..ssss......................................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.....sssssssoooooooooooooooo....cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc......sssssssoooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc......ssssssssooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc....ccccssssssooooooooooooooooooccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccssssssooooooooooooooooooccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccssssssooooooooooooooooooocccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccNsssssooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc...Xcccccccsssssooooooooooooooooocccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccsssssoooooooooccccNoccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccssossooooooooccccccoccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc\"\".ccccccccooossoooooooocccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc\"\"\"ccccccccccccccooooccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"cccccccccccccoccccccccccccccccccccccccccccccccccc",
@@ -2412821,8 +2412821,8 @@
    "ccccccccccccccccccccccccsssssoocccoooooooooooocccccccccccccccccccccccc..........",
    "cccccccccccccccccccccccccsssssccccooooooss.g.ccccccccccccccccccccccccc..........",
    "cccccccccccccccccccccccccccsssccccooooooss...cccccccccccccccccccccccc...........",
-   "ccccccccccccccccccccccccccccsscccoooooooss...cccccccccccccccccccccccc...........",
-   "ccccccccccccccccccccccccccccccccssooooooss...cccccccccccccccccccccccc.......cccc",
+   "ccccccccccccccccccccccccccccsssccoooooooss...cccccccccccccccccccccccc...........",
+   "ccccccccccccccccccccccccccccccssssooooooss...cccccccccccccccccccccccc.......cccc",
    "cccccccccccccccccccccccccccccccssssoooooss...cccccccccccccccccccccccc.......cccc",
    "cccccccccccccccccccccccccccccccccsssooocss...cccccccccccccccccccccccc.......cccc",
    "cccccccccccccccccccccccccccccccccssssossss...cccccccccccccccccccccccc.......cccc",
@@ -2413583,7 +2413583,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2413740,7 +2413740,7 @@
         "to": "player",
         "lines": [
          "???: WOOOO! Welcome to the Battle Royal Dome! I am... the Masked Royal!",
-         "The Royal: Four Trainers, three Pokemon each, all in at once - that's a Battle Royal! Let's have a practice round, you and me!"
+         "The Royal: Four Trainers, all in at once - that's a Battle Royal! Let's have a practice round, one Pokemon each, you and me!"
         ],
         "then": "event:al_battle_royal"
        }
@@ -2414899,8 +2414899,8 @@
    "cccccc...........c..........cccccccccccccccccccccccccccccccccccccc",
    "cccccc............cc........cccccccccccccccccccccccccccccccccccccc",
    "cccccc............c....c....cccccccccccccccccccccccccccccccccccccc",
-   "cccccc.............c.ccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc.............cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccc...............ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc..............ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc............cccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc.............ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc............ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2415140,7 +2415140,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2416773,7 +2416773,7 @@
    "cccccccccccccccccccccssssssssssssssssscccccccc",
    "ccccccccccccccccccccsssssssssssssssscccccccccc",
    "ccccccccccccccccccccsssssssssssssssscccccccccc",
-   "cccccccccccccccccccsNsNssssssssssssscccccccccc",
+   "cccccccccccccccccccsssNssssssssssssscccccccccc",
    "ccccccccccccccsccssssssssssssssssssscccccccccc",
    "ccccccccccccssssssssssNssssssssssssccccccccccc",
    "ccccccccccsssssssssssssssssssssssscccccccccccc",
@@ -2416847,207 +2416847,6 @@
    },
    [
     {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_20",
-      "world:alola_story:version_sun",
-      "not:al_samson20"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 20 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 735,
-      "gift_level": 30,
-      "flag": "al_samson20"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_20",
-      "not:world:alola_story:version_sun",
-      "not:al_samson20"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 20 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 2002,
-      "gift_level": 30,
-      "flag": "al_samson20"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_40",
-      "not:al_samson40_0"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 40 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 2018,
-      "gift_level": 30,
-      "flag": "al_samson40_0"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_40",
-      "not:al_samson40_1"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 40 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 752,
-      "gift_level": 30,
-      "flag": "al_samson40_1"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_50",
-      "not:al_samson50_0"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 50 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 754,
-      "gift_level": 30,
-      "flag": "al_samson50_0"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_50",
-      "not:al_samson50_1"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 50 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 758,
-      "gift_level": 30,
-      "flag": "al_samson50_1"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_70",
-      "not:al_samson70_0"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 70 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 738,
-      "gift_level": 30,
-      "flag": "al_samson70_0"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_70",
-      "not:al_samson70_1"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 70 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 777,
-      "gift_level": 30,
-      "flag": "al_samson70_1"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_80",
-      "not:al_samson80"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 80 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 778,
-      "gift_level": 30,
-      "flag": "al_samson80"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_100",
-      "not:al_samson100_0"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 100 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 743,
-      "gift_level": 30,
-      "flag": "al_samson100_0"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
-     "condition": [
-      "world:alola_side:stickers_100",
-      "not:al_samson100_1"
-     ],
-     "event": {
-      "lines": [
-       "Samson Oak: 100 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
-      ],
-      "gift_pokemon": 784,
-      "gift_level": 30,
-      "flag": "al_samson100_1"
-     }
-    },
-    {
-     "text": "Samson Oak",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Samson Oak: Totem Stickers, scattered all over Alola! Bring me 20, 40, 50, 70, 80 and 100 - Totem-sized Pokemon for each! Alola-la!"
-      ]
-     },
-     "_look": "sheet:kx_gentleman.png"
-    }
-   ],
-   [
-    {
      "text": "Mantine Surf attendant",
      "action": "EVENT",
      "event": {
@@ -2417095,16 +2416894,207 @@
      }
     }
    ],
-   {
-    "text": "Samson Oak",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Samson Oak: Alola! I'm Samson Oak. Find the Totem Stickers hidden round the islands, and I'll trade you something special!"
-     ]
+   [
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_20",
+      "world:alola_story:version_sun",
+      "not:al_samson20"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 20 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 735,
+      "gift_level": 30,
+      "flag": "al_samson20"
+     }
     },
-    "_look": "sheet:al_kukui.png"
-   },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_20",
+      "not:world:alola_story:version_sun",
+      "not:al_samson20"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 20 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 2002,
+      "gift_level": 30,
+      "flag": "al_samson20"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_40",
+      "not:al_samson40_0"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 40 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 2018,
+      "gift_level": 30,
+      "flag": "al_samson40_0"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_40",
+      "not:al_samson40_1"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 40 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 752,
+      "gift_level": 30,
+      "flag": "al_samson40_1"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_50",
+      "not:al_samson50_0"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 50 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 754,
+      "gift_level": 30,
+      "flag": "al_samson50_0"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_50",
+      "not:al_samson50_1"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 50 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 758,
+      "gift_level": 30,
+      "flag": "al_samson50_1"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_70",
+      "not:al_samson70_0"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 70 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 738,
+      "gift_level": 30,
+      "flag": "al_samson70_0"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_70",
+      "not:al_samson70_1"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 70 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 777,
+      "gift_level": 30,
+      "flag": "al_samson70_1"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_80",
+      "not:al_samson80"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 80 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 778,
+      "gift_level": 30,
+      "flag": "al_samson80"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_93",
+      "not:al_samson100_0"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 93 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 743,
+      "gift_level": 30,
+      "flag": "al_samson100_0"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "_look": "sheet:al_kukui.png",
+     "condition": [
+      "world:alola_side:stickers_93",
+      "not:al_samson100_1"
+     ],
+     "event": {
+      "lines": [
+       "Samson Oak: 93 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
+      ],
+      "gift_pokemon": 784,
+      "gift_level": 30,
+      "flag": "al_samson100_1"
+     }
+    },
+    {
+     "text": "Samson Oak",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Samson Oak: Totem Stickers, scattered all over Alola! Bring me 20, 40, 50, 70, 80 and every last one - Totem-sized Pokemon for each! Alola-la!"
+      ]
+     },
+     "_look": "sheet:al_kukui.png"
+    }
+   ],
    {
     "text": "Pyukumuku",
     "action": "EVENT",
@@ -2420448,7 +2420438,7 @@
      "cc..........c..N.......cc......ccc",
      "cc.....................cc......ccc",
      "cc.............................ccc",
-     "cc.............................ccc",
+     "cc...........N.................ccc",
      "cc.............................ccc",
      "cc.............N...............ccc",
      "cc................N............ccc",
@@ -2420566,12 +2420556,27 @@
        }
       }
      ],
+     [
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lillie: Thank you for coming for me - and for Nebby. Mother went through to the Ultra Beasts... I'll go to Poni Island. The legends there might help us reach her."
+        ]
+       },
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "al_a2_wormhole"
+       ]
+      }
+     ],
      {
       "text": "Hau",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Hau: We'll get her back. And Nebby'll help us - right, Nebby?"
+        "Hau: Lillie's safe, and Nebby too! Now we just have to go after them - right, Nebby?"
        ]
       },
       "_look": "sheet:al_hau.png",
@@ -2421040,7 +2421045,7 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Chase: Thanks for the battle. Here - Dad wants you to have this."
+       "Chase: Thanks for the battle. Dad's proud of this plant - and so am I."
       ]
      },
      "_look": "sheet:kx_ace_m.png",
@@ -2421735,7 +2421740,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2423023,7 +2423028,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccADAccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc...N....cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc.....N..cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc..cccccccc........cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc..ccccccc.........cccccccc....cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc..ccccccc..........cccccc......ccccccccccccccccccccccc",
@@ -2423716,8 +2423721,7 @@
           "flag": "al_electrium",
           "lines": [
            "Sophocles: You did it! My trial's complete. The Electrium Z is yours - and here's the pose for Gigavolt Havoc!",
-           "{player_name} received the Electrium Z!",
-           "Molayne: Oh - Kukui left his Professor's Mask here. Would you take it back to him?"
+           "{player_name} received the Electrium Z!"
           ],
           "gift_item": {
            "ELECTRIUM_Z": 1
@@ -2423900,7 +2423904,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2425565,7 +2425569,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2428042,7 +2428046,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2429084,7 +2429088,7 @@
      "cccccccccccccccccccccccccc.........ccccccccccccccc",
      "cc..................................cccccccccccccc",
      "cc..................................cccccccccccccc",
-     "cc......v...........................cccccccccccccc",
+     "cc......u...........................cccccccccccccc",
      "cc...................N..............cccccccccccccc",
      "cc.ccccccc.ccccccccccc.........c...ccccccccccccccc",
      "cccccccccccccccccccccccc.....ccc...ccccccccccccccc",
@@ -2429111,7 +2429115,8 @@
     ],
     "exits": {
      "v": "OUT:43,39",
-     "^": "ROOM:cave"
+     "^": "ROOM:cave",
+     "u": "OUT:37,29"
     },
     "buildings": {},
     "roofs": {
@@ -2429858,7 +2429863,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2431141,7 +2431146,8 @@
       "event": {
        "lines": [
         "Grunt: The second password? Ha! As if... it's POSSE. Oops."
-       ]
+       ],
+       "flag": "al_shady_pw2"
       },
       "_look": "sheet:al_skull_m.png"
      }
@@ -2431262,7 +2431268,8 @@
       "event": {
        "lines": [
         "Grunt: ...zzz... password number 1... SKULL... zzz"
-       ]
+       ],
+       "flag": "al_shady_pw1"
       },
       "_look": "sheet:al_skull_m.png"
      },
@@ -2432007,7 +2432014,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2433547,7 +2433554,7 @@
    "r205": {
     "theme": "room",
     "art": [
-     "ccccc...c.cccccccccccccccccccc..cc.......ccccccccccccccccccc",
+     "ccccc...c.cccccccccccccccccccc..cc.....m.ccccccccccccccccccc",
      "ccccc.....cccccccccccccccccccc.............ccccccccccccccccc",
      "cccccc.....ccccccccccccccccccc...........N...ccccccccccccccc",
      "cccccc......cccccccccccccccccc......ccc.......cccccccccccccc",
@@ -2433630,7 +2433637,8 @@
     ],
     "exits": {
      "^": "ROOM:reaches",
-     "v": "OUT:62,19"
+     "v": "OUT:62,19",
+     "m": "ROOM:middle"
     },
     "buildings": {},
     "roofs": {
@@ -2434009,6 +2434017,18 @@
        ]
       ]
      }
+    },
+    "links": {
+     "6,0": [
+      "r205",
+      36,
+      1
+     ],
+     "36,0": [
+      "r205",
+      6,
+      1
+     ]
     }
    },
    "middle": {
@@ -2437442,7 +2437462,7 @@
      "ccccccccccccccccccc...cccccccccccccccccc",
      "cccccccccccccccccc....cccccccccccccccccc",
      "cccccccccc..cccccc....ccccc...cccccccccc",
-     "cccccccccc..cccc........ccc...cccccccccc",
+     "cccccccccc..cccc........ccc..Ncccccccccc",
      "cccccccccc...cc...............cccccccccc",
      "cccccccccc....................cccccccccc",
      "cccccccccc....................cccccccccc",
@@ -2437479,7 +2437499,23 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lake_sunne_2_2719",
+      "event": {
+       "lines": [
+        "You found TM054!"
+       ],
+       "gift_item": {
+        "TM054": 1
+       },
+       "flag": "al_item_lake_sunne_2_2719"
+      }
+     }
+    ],
     "signs": [],
     "title": "Tunnel"
    },
@@ -2437920,7 +2437956,7 @@
      "ccccccccccccccccccc...cccccccccccccccccc",
      "cccccccccccccccccc....cccccccccccccccccc",
      "cccccccccc..cccccc....ccccc...cccccccccc",
-     "cccccccccc..cccc........ccc...cccccccccc",
+     "cccccccccc..cccc........ccc..Ncccccccccc",
      "cccccccccc...cc...............cccccccccc",
      "cccccccccc....................cccccccccc",
      "cccccccccc....................cccccccccc",
@@ -2437957,7 +2437993,23 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_lake_moone_2_2719",
+      "event": {
+       "lines": [
+        "You found TM054!"
+       ],
+       "gift_item": {
+        "TM054": 1
+       },
+       "flag": "al_item_lake_moone_2_2719"
+      }
+     }
+    ],
     "signs": [],
     "title": "Tunnel"
    },
@@ -2438592,7 +2438644,7 @@
        "action": "EVENT",
        "_look": "unseen",
        "condition": [
-        "al_hala_gifts"
+        "al_ride_tauros"
        ],
        "event": {
         "lines": [
@@ -2441243,7 +2441295,7 @@
    "ccccccccccccc...........Nccccccccccccccc",
    "ccccccccccccccc.........cccccccccccccccc",
    "cccccccccccccccc........cccccccccccccccc",
-   "ccccccccccccccccc.......cccccccccccccccc",
+   "ccccccccccccccccc......Ncccccccccccccccc",
    "cccccccccccccccccc.....ccccccccccccccccc",
    "cccccccccccccccccc.....ccccccccccccccccc",
    "cccccccccccccccccc....cccccccccccccccccc",
@@ -2441441,6 +2441493,21 @@
      "_look": "sheet:al_nurse.png",
      "condition": [
       "not:al_tree_met"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Anabel",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anabel: Looker told you I'd be here? Good. The Battle Tree keeps me sharp between Ultra Beast sightings. Red and Blue are tough - don't hold back."
+      ]
+     },
+     "_look": "sheet:kx_ace_f.png",
+     "condition": [
+      "beat_alola_champion"
      ]
     }
    ],
@@ -2442022,7 +2442089,15 @@
   "signs": [],
   "people": [],
   "edge_to": {},
-  "split": true
+  "split": true,
+  "hidden": {
+   "26,66": "THUNDER_STONE",
+   "18,47": "THUNDER_STONE",
+   "12,9": "THUNDER_STONE",
+   "21,5": "THUNDER_STONE",
+   "27,15": "THUNDER_STONE",
+   "14,74": "THUNDER_STONE"
+  }
  },
  "ULTRA_CRATER": {
   "art": [
@@ -2445144,7 +2445219,7 @@
    "ccccccccccccccccccccccccccccccccccccccc........cc.\"cccccccccccccccc\"\"\"\".ccccccc..e...ccc",
    "cccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"cc\"\"\"\"\".cccc\"\"\"\"\"\"cccccccc...ccccc",
    "cccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"\"\"\"\"...c\"\"\"\"X\"\"cccccccc...ccccc",
-   "cccccccccccccccccccccccccccccccccccccccccc........\"\"\"\"..\"\"\"\"......\"\"\"\"\"\"c...cccc...ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc.......N\"\"\"\"..\"\"\"\"......\"\"\"\"\"\"c...cccc...ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2445247,6 +2445322,21 @@
       "METAL_COAT": 1
      },
      "flag": "al_item_poni_gauntlet_2749"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_poni_gauntlet_2778",
+    "event": {
+     "lines": [
+      "You found Guard Spec.!"
+     ],
+     "gift_item": {
+      "GUARD_SPEC": 1
+     },
+     "flag": "al_item_poni_gauntlet_2778"
     }
    }
   ],
@@ -2447861,7 +2447951,7 @@
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
-     "cccc...N.1......cccccccccccccccccccccccc",
+     "cccc...N.1.....Ncccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2448014,7 +2448104,22 @@
         "al_rr_g590"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_343_2886",
+      "event": {
+       "lines": [
+        "You found Full Heal!"
+       ],
+       "gift_item": {
+        "FULL_HEAL": 1
+       },
+       "flag": "al_item_castle_343_2886"
+      }
+     }
     ],
     "signs": [],
     "parts": true,
@@ -2448221,7 +2448326,7 @@
      "cccc....N..ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.....1Nccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2448362,7 +2448467,22 @@
         "al_rr_g595"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_345_2887",
+      "event": {
+       "lines": [
+        "You found X Attack!"
+       ],
+       "gift_item": {
+        "X_ATTACK": 1
+       },
+       "flag": "al_item_castle_345_2887"
+      }
+     }
     ],
     "signs": [],
     "parts": true,
@@ -2448394,7 +2448514,7 @@
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.N...1.ccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2448441,7 +2448561,23 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_341_2888",
+      "event": {
+       "lines": [
+        "You found Full Restore!"
+       ],
+       "gift_item": {
+        "FULL_RESTORE": 1
+       },
+       "flag": "al_item_castle_341_2888"
+      }
+     }
+    ],
     "signs": [],
     "parts": true,
     "title": "East Wing",
@@ -2449259,7 +2449395,7 @@
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.....1Nccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2449306,7 +2449442,23 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_348_2895",
+      "event": {
+       "lines": [
+        "You found Full Restore!"
+       ],
+       "gift_item": {
+        "FULL_RESTORE": 1
+       },
+       "flag": "al_item_castle_348_2895"
+      }
+     }
+    ],
     "signs": [],
     "parts": true,
     "title": "West Wing",
@@ -2449581,7 +2449733,7 @@
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
-     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc......N..ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc..N..1...ccccccccccccccccccccccccccc",
@@ -2449682,6 +2449834,21 @@
        ]
       }
      ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_369_2897",
+      "event": {
+       "lines": [
+        "You found Revive!"
+       ],
+       "gift_item": {
+        "REVIVE": 1
+       },
+       "flag": "al_item_castle_369_2897"
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2449756,7 +2449923,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
-     "cccc.....1...ccccccccccccccccccccccccccc",
+     "cccc.....1.N.ccccccccccccccccccccccccccc",
      "cccc......N..ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2449810,6 +2449977,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_370_2898",
+      "event": {
+       "lines": [
+        "You found Zinc!"
+       ],
+       "gift_item": {
+        "ZINC": 1
+       },
+       "flag": "al_item_castle_370_2898"
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2449934,7 +2450116,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
-     "cccc.....1...ccccccccccccccccccccccccccc",
+     "cccc..N..1...ccccccccccccccccccccccccccc",
      "cccc......N..ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2449988,6 +2450170,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_371_2899",
+      "event": {
+       "lines": [
+        "You found HP Up!"
+       ],
+       "gift_item": {
+        "HP_UP": 1
+       },
+       "flag": "al_item_castle_371_2899"
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2450123,7 +2450320,7 @@
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.N...1.ccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2450170,7 +2450367,23 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_368_2900",
+      "event": {
+       "lines": [
+        "You found Hyper Potion!"
+       ],
+       "gift_item": {
+        "HYPER_POTION": 1
+       },
+       "flag": "al_item_castle_368_2900"
+      }
+     }
+    ],
     "signs": [],
     "parts": true,
     "title": "Northwest Wing",
@@ -2450522,7 +2450735,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1...ccccccccccccccccccccccccccc",
-     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc......N.Nccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2450630,6 +2450843,21 @@
        ]
       }
      ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_375_2902",
+      "event": {
+       "lines": [
+        "You found Calcium!"
+       ],
+       "gift_item": {
+        "CALCIUM": 1
+       },
+       "flag": "al_item_castle_375_2902"
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2450707,7 +2450935,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1...ccccccccccccccccccccccccccc",
-     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc......N.Nccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2450810,6 +2451038,21 @@
        ]
       }
      ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_376_2903",
+      "event": {
+       "lines": [
+        "You found PP Up!"
+       ],
+       "gift_item": {
+        "PP_UP": 1
+       },
+       "flag": "al_item_castle_376_2903"
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2450887,7 +2451130,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1...ccccccccccccccccccccccccccc",
-     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc.N....N..ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2450940,6 +2451183,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_377_2904",
+      "event": {
+       "lines": [
+        "You found Cell Battery!"
+       ],
+       "gift_item": {
+        "CELL_BATTERY": 1
+       },
+       "flag": "al_item_castle_377_2904"
+      }
+     },
      [
       {
        "text": "Team Rainbow Rocket Grunt",
@@ -2451073,7 +2451331,7 @@
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
      "cccc.......ccccccccccccccccccccccccccccc",
-     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.....1Nccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
@@ -2451120,7 +2451378,23 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_castle_374_2905",
+      "event": {
+       "lines": [
+        "You found Max Revive!"
+       ],
+       "gift_item": {
+        "MAX_REVIVE": 1
+       },
+       "flag": "al_item_castle_374_2905"
+      }
+     }
+    ],
     "signs": [],
     "parts": true,
     "title": "Northeast Wing",
@@ -2451558,7 +2451832,7 @@
      ],
      "event": {
       "lines": [
-       "Guide: A Pikachu quiz! Answer them all and the Pikachu Cap and Shirt are yours."
+       "Guide: A Pikachu quiz! Answer them all and the Pikachu Cap is yours."
       ],
       "quiz": [
        {
@@ -2451568,7 +2451842,7 @@
          "Fairy",
          "Normal"
         ],
-        "right": "Electric"
+        "right": 0
        },
        {
         "q": "What does Pikachu evolve from?",
@@ -2451577,7 +2451851,7 @@
          "Plusle",
          "Togedemaru"
         ],
-        "right": "Pichu"
+        "right": 0
        },
        {
         "q": "Which stone evolves Pikachu?",
@@ -2451586,7 +2451860,7 @@
          "Moon Stone",
          "Fire Stone"
         ],
-        "right": "Thunder Stone"
+        "right": 0
        }
       ],
       "must_be_right": true,
@@ -2451606,7 +2451880,7 @@
      ],
      "event": {
       "lines": [
-       "Guide: The Pikachu Cap and Shirt - and this capped Pikachu wants to travel with you!",
+       "Guide: The Pikachu Cap - and this capped Pikachu wants to travel with you!",
        "{player_name} received a Pikachu in a cap, holding a Pretty Wing!"
       ],
       "gift_pokemon": 25,
