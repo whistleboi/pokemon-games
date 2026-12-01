@@ -24,7 +24,7 @@ _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 
 print("1) the maps: Ultra Moon's own walk area, drawn by its own 3D scenes")
-for key in ("IKI_TOWN",):
+for key in ("IKI_TOWN", "ALOLA_ROUTE_1"):
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key
@@ -34,7 +34,7 @@ from src.dungeon import live3d as _l3
 _sc = _l3.scene_of(g, "sm_ground/A_IKI_TOWN.png", at=(0, 0))
 check(_sc is not None and list(_sc.cam)[:3] == [52.0, 22.0, 30.0], "Iki Town draws from Ultra Moon's own 3D scene, with Jordan's camera A")
 _open = sum(r.count(".") + r.count('"') for r in _tm["IKI_TOWN"]["art"])
-check(_open > 1500, f"Iki Town's walk area from the game's floor and walls ({_open} open tiles)")
+check(_open > 1000, f"Iki Town's walk area from the game's floor and walls ({_open} open tiles)")
 
 print("2) walking Iki Town")
 t = town("IKI_TOWN", (48, 48), face=(0, -1))
@@ -47,5 +47,18 @@ if isinstance(t, _WTS):
     t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_01_iki_town.png")
     t.player = (34, 28); t.anim = 0; settle(10); t.draw()
     pygame.image.save(pygame.display.get_surface(), f"{S}/alola_02_iki_plaza.png")
+    _sc_ok = t._live() is not None
+    check(_sc_ok, "the walker draws Iki Town live (ground under every open tile), not the flat tiles")
+
+print("3) south through the gate onto Route 1")
+_iki = _tm["IKI_TOWN"]
+gate = next((x, y) for y, r in enumerate(_iki["art"]) for x, c in enumerate(r) if c == "v")
+_to = _iki["edge_to"]["%d,%d" % gate]
+t = town("IKI_TOWN", (gate[0], gate[1] - 1), face=(0, 1))
+t.step(0, 1); settle(40); t.step(0, 1); settle(60)
+t = g.current_state
+check(getattr(t, "area_key", None) == "ALOLA_ROUTE_1", f"Iki Town's south gate leads onto Route 1 ({getattr(t, 'area_key', None)}, {getattr(t, 'player', None)}, edge_to {_to})")
+if getattr(t, "area_key", None) == "ALOLA_ROUTE_1":
+    t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_03_route1.png")
 
 print(f"\n##### {len(fails)} failures")

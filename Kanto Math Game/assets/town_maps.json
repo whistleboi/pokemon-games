@@ -2358489,14 +2358489,14 @@
    "ccccccccccccccccccccccc...........................cccccccccc.......ccccc...ccccc",
    "cccccccccccccccccccccc............................cccccccccc.......cccc.....cccc",
    "ccccccccccccccccccccccc...........................cccccccccc......cccc.......ccc",
-   "cccccccccccccccccccccccc............................cccccccc......c\"\"\"\"\".c...ccc",
+   "cccccccccccccccccccccccc............................cccccccc.....cc\"\"\"\"\".c...ccc",
    "cccccccccccccccccccccccc..............................cccccc.....c.\"\"\"\"\"......cc",
    "ccccccccccccccccccccc.c................................ccccc.....c.\"\"\"\"\"....\"\".c",
    "ccccccccccccccccccccc.................................cccccc....c..\"\"\"\"\"\"\"\"\"\"\"\"c",
    "cccccccccccccccccc..c...............................c.ccccccc......\"\"\"\"\"\"\"\"\"\"\"\"c",
    "ccccccccccccccccc...................................c.ccccccc.......\"\"\"\"\"\"\"\"\"\"cc",
    "cccccccccccccccc...c..................................ccccccc....c..\"\"\"\"\"\"\"\"\"\"cc",
-   "cccccccccccccccc.....................................cccccccc....c....\"\"\"\"\"\"\"\"\"c",
+   "cccccccccccccccc....................c................cccccccc....c....\"\"\"\"\"\"\"\"\"c",
    "ccccccccccccccccc....................................cccccccc....c......\"\"\"\"\"\"cc",
    "ccccccccccccccccccc..................................cccccccc....c......\"\"\"\".ccc",
    "cccccccccccccccccccc.........................c....ccccccccccc....c.........ccccc",
@@ -2358518,36 +2358518,7 @@
    "ccccccccccccccccccccccc...............................ccccccccccccccc..c...ccccc",
    "ccccccccccccccccccccccc...............................cccccccccccccccc.....ccccc",
    "cccccccccccccccccccccccc..............................cccccccccccccccc......cccc",
-   "ccccccccccccccccccccccccc.......................v...ccccccccccccccccccc.....cccc",
-   "cccccccccccccccccccccccccc..................ccc...ccccccccccccccccccccc......ccc",
-   "ccccccccccccccccccccccccccc................cccc...cccccccccccccc.ccccc.......ccc",
-   "cccccccccccccccccccccccccccccc.........cccccccc...cccccccccccc.................c",
-   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccc.......c..........",
-   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccc..cccc............",
-   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccc.cccccc.c.........",
-   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccc...cccccc...........",
-   "cccccccccccccccccccccccccccccccccccccccccccccc.....ccccc....\"cccccccc..c........",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.....cccc.cccccccccccc..c........",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.....cccc.cccccccccccc..........c",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc......ccc.ccccccccc..............",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.......c....cccc\"................",
-   "ccccccccccccccccccccccccccccccccccccccccccccc\"..............c...................",
-   "cccccccccccccccccccccccccccccccccccccccccccc....................................",
-   "cccccccccccccccccccccccccccccccccccccccccccccc..................................",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc................................",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc...............................",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccc...c..",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccc..cccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"ccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"...cccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....\"ccccccc"
+   "ccccccccccccccccccccccccc....................c.vvvc.cccccccccccccccccccvvvvvcccc"
   ],
   "exits": {
    "v": "ALOLA_ROUTE_1"
@@ -2358570,6 +2358541,197 @@
   "people": [],
   "rooms": {},
   "inside": {},
-  "edge_to": {}
+  "edge_to": {
+   "47,50": [
+    15,
+    0
+   ],
+   "48,50": [
+    16,
+    0
+   ],
+   "49,50": [
+    17,
+    0
+   ],
+   "71,50": [
+    39,
+    0
+   ],
+   "72,50": [
+    40,
+    0
+   ],
+   "73,50": [
+    41,
+    0
+   ],
+   "74,50": [
+    42,
+    0
+   ],
+   "75,50": [
+    43,
+    0
+   ]
+  },
+  "split": true
+ },
+ "ALOLA_ROUTE_1": {
+  "art": [
+   "ccccccccccccccc^^^ccccccccccccccccccccc^^^^^.cccc.ccccccccc...................................\"\"\"\"\"\"\"\"\"......cccc.cccccccccccccccccccccccccc",
+   "ccccccccccccccc...cccccccccccccc.ccccc.......ccc....ccccccc...................................\"\"\"\"\"\"\"\"\".......ccc..ccccccccccccccccccccccccc",
+   "ccccccccccccccc...cccccccccccc.................c..........................cccccccc..........\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\"ccccccccccccccccccccccccc",
+   "cccccccccccccc....cccccccccccc.......c................................cccccccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\".cccccccccccccccccccccccc",
+   "cccccc\"\"\"\"cccc.....ccccccccccc..\"\"\"\"...............................cccccccccccccccccccccccccc\"\"\"\"\"\"\"..........\"\"\"\"\"\"cccccccccccccccccccccccc",
+   "ccccc.\"\"\"\"cccc.....ccccccccccc.\"\"\"\"\"\".c.........................cccccccccccccccccccccccccccccccc\"\"\"\"..........\"\"\"\"\"\"cccccccccccccccccccccccc",
+   "ccccc.\"\"\"\"cccc.....ccccccccc...\"\"\"\"\"\"..............cc.cccccccccccccccccccccccccc.cccccccccccccccccc..........\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+   "cccccc\"\"\"\"ccc\".....ccccc....\"\"\"\"\"\"\"\"\"..c..........c........ccccccccccccccccccc....cccccccccccccccccc......\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\".....cccc.\"\"\"\"\"\"\"\"\"\"cc..c........c..........cccccccccccccccccc......ccccccccccccccccccc..\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\".....cccc.\"\"\"\"\"\"\"\"\"\"cc..........c...........cccccccccccccccccc.....cccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\"......ccc.\"\"\"\"\"\"\"\"\"..................cc.....cccccc\"\"...cccccc.......cccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+   "ccccccc\"\"\"\"\"\"\"\".......c....ccc\"\"...................cccc..cccc..\"\"\"\"................ccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+   "cccccccc\"\"\"\"\"\"..............c........................ccccc....\"\"\"\".................cccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+   "cccccccccc\"\".................................................\"\"\"\"\"..................cccccccccccccccccccccccc\"\"\"\"......cccccccccccccccccccccc",
+   "cccccccccccccc...............................................\"\"\"\"\"...................ccccccccccccccccccccccc\"\"\".......cccccccccccccccccccccc",
+   "cccccccccccccccc..............................................\"\"\"\"...................cccccccccccccccccccccccc\"........cccccccccccccccccccccc",
+   "ccccccccccccccccc............................................\"\"\"\"\"....................cccccccccccccccccccccccc........cccccccccccccccccccccc",
+   "ccccccccccccccccccc..............ccccccccc...c...............\"\"\"\"\"\"......ccc..........ccccccccccccccccccccccccc.......cccccccccccccccccccccc",
+   "ccccccccccccccccccccccc........ccccccccccc..cccccc..........\"\"\"\"\"\"cccccccccccccc.......cccccccccccccccccccccccc.......cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc......cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccc.....cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc.....\"\"ccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc......cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc\"\"......\"\"\"ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc.....cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc\"\"\".....\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc.....cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc\"\"\"\".....\"\"\"\"\"\"\".cccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc.....ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.\"\"\"\"\".....\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc....cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc\"\"\"\"\"\"....\"\"\"\"\"\"\"..ccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc.....ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"...cccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccc.....cccccccccccccccccccc",
+   "ccccccccccccccccccccccccc..\"\"\"\"\"\"\"\"\"....\"\"ccccc...cccccccccccccccccccccccccccccccc........cccccccccccccccccccc...cc......ccccccccccccccccccc",
+   "cccccccccccccccccccccccc...\"\"\"\"\"\"\"\".....c.........ccccccccc.cccccccccccccccccccccc.........ccccccccccccccccccc...cccc....ccccccccccccccccccc",
+   "cccccccccccccccccccccccc..\"\"\"\"\"\"\"\"..........................cccccccccccccccccccccc...c.....ccccccccccccccccccc....cc.....ccccccccccccccccccc",
+   "ccccccccccccccccccccccc...\"\"\"\"ccccc.........................cccccccccccccccccccccccccc......cccccccccccccccccc....cc......cccccccccccccccccc",
+   "cccccccccccccccccccccccc...\"\"\"cccccc........................ccccccccccccccccccccccccccc.....ccccccccccccccccccc....cc.....cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccc.....ccccccccccccccccccc....cc......ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc.....ccccccccc.ccccccc.....cc......ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccc.....cccccc....ccccc....c...cc.....ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc......cccc.......cccc......cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc........c......cc..........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc..........cc.............ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc........c.................cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccc.....................cccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccc.................cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc................ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccccc....ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccc\".............ccccccc",
+   "cccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccc\"\"\"\"............ccccccc",
+   "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc...............ccccccc\"\"\"\"\"\"\".....\"\"\"....cccccc",
+   "ccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.............ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cccccc",
+   "cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccc",
+   "cc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................c....cccc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....ccccc",
+   "c.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccc....cccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...csccc",
+   "c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccc....c.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..cssscc",
+   "<.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccc............\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cosssc",
+   "<..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc................\"\"\"\"\"\"\"\"\"\"..c.cooossc",
+   "<.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc..................\"\"\"\"\"\"\"\"\"\"....oooosss",
+   "<......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccc..................\"\"\"\"\"\"\"\"\"\"...coooosss",
+   "<....ccc................cccccccccccccccccccccccccccccccccccccccccccccc...cc.............ccccccccccccc...............c.\"\"\"\"\"\"\"\"\"\"...cooooosss",
+   "cc....ccc..................ccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccc...............c\"\"\"\"\"\"\"\"\"...coooooosss",
+   "ccc....cc...................cccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccc............c...\"\"\"\"\"\"\"....cooooooosss",
+   "cccco........................cccccccccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccc........c......\"\"\"\"\"...oooooooooosss",
+   "cccoooc.......................ccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccc.....c.........\"\"\"\"ooooooooooooosss",
+   "cccoooooc.......................ccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccc..c...........\"\"\"oooooooooooooosss",
+   "cccooooooo........................ccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccc.c..........oooooooooooooooooosssc",
+   "cccooooooooc.......................cccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccc.........oooooooooooooooooooosssc",
+   "ccccoooooooooc.......................ccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccc.......oooooooooooooooooooossssc",
+   "cccoooooooooooo........................ccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccc.......oooooooooooooooooooosssscc",
+   "ccooooooooooooooc......cc...............cccccccccccccccc.............cccccccccccccccccccccccccccccccccccccc......ooooooooooooooooooooosssscc",
+   "ccoooooooooooooo.......cccc...............cccccccccccc.............cccccccccccccccccccccccccccccccccccccccc......oooocooooccooooooooossssccc",
+   "cooooooooooccooc.........c..................cccccccc.............cccccccccccccccccccccccccccccccccccccccccc......oooocccccccoooooooosssscccc",
+   "coooooooooocooo......o........................cccc.............cccccccccccccccccccccccccccccccccccccccccccc......ooocccccccoooooooossssscccc",
+   "ooooooooooooooo.....cooc.....................................cccccccccccccccccccccccccccccccccccccccccccccc......oooccccccoooooooosssssccccc",
+   "<oooooooooooooooo...oooocc.................................ccccccccccccccccccccccccccccccccccccccccccccccccc\"....oooccccccooooooossssscccccc",
+   "<ssoooooooooooooooocoooooooc.............................cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccc.coooooosssssccccccc",
+   "<ssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
+   "<sssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
+   "<ssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ooooosssscccccccccc",
+   "<sssssssoooooooooooooooooooossssoo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"...ooooooooooossssccccccccccc",
+   "osssssssssooooooooooooooooossssooooc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooooooooooossssccccccccccc",
+   "ooossssssssssssoooooooooooosssoooooooc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"...oooooooooossscccccccccccc",
+   "ooooosssssssssssoooooooooossssooooooooo....coocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"\"...oooooooosssscccccccccccc",
+   "oooooossssssssssssooooooossssooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"..ooooooosssccccccccccccc",
+   "oooooooosssssssssssooooossssooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc\"\"\"\"\"\"\"\"..ooooooosssccccccccccccc",
+   "oooooooooosssssssssssssssssoooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccc........c.\"\"\"\"\"\"\"\"..oooooossssccccccccccccc",
+   "oooooooooooossssssssssssssoooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc............\"\"\"\"\"\"\"..oooooossscccccccccccccc",
+   "ooooooooooooooosssssssssoooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"\"\"..coooosssscccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"\"\"\"\"\"..oooossssccccccccccccccc",
+   "ooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"..ooosssssccccccccccccccc",
+   "oooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\"\"\"\"\"\"\"..cosssssssccccccccccccccc",
+   "coooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"..sssssssscccccccccccccccc",
+   "ccccooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"cccssssssccccccccccccccccc",
+   "cccccccooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccoooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccoooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccoooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccoooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccoooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "IKI_TOWN",
+   "<": "HAUOLI_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_ROUTE_1.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "15,0": [
+    47,
+    50
+   ],
+   "16,0": [
+    48,
+    50
+   ],
+   "17,0": [
+    49,
+    50
+   ],
+   "39,0": [
+    71,
+    50
+   ],
+   "40,0": [
+    72,
+    50
+   ],
+   "41,0": [
+    73,
+    50
+   ],
+   "42,0": [
+    74,
+    50
+   ],
+   "43,0": [
+    75,
+    50
+   ]
+  }
  }
 }
