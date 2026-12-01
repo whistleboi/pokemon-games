@@ -2602,6 +2602,10 @@ class WalkTownState(TownWalkUps, CityState):
         are never edges."""
         if not self._live():
             return False
+        _tm = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
+        _sl = (((_tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tm) or {}).get("slopes") or ()
+        if f"{a[0]},{a[1]}" in _sl or f"{b[0]},{b[1]}" in _sl:   # (a map's "slopes": walked up and down whatever its heights read, 11-30)
+            return False
         for t in (a, b):
             if not (0 <= t[1] < self.h and 0 <= t[0] < self.w) or self.rows[t[1]][t[0]] != "." or t in self.exits or t in self.doors:
                 return False

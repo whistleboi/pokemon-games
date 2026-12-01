@@ -133,6 +133,9 @@ class RouteLive:
         them, ways out, water are never edges (11-21, as walk_town._level_edge)."""
         if not self._dl_live():
             return False
+        _sl = (getattr(self, "_live_map", None) or {}).get("slopes") or ()   # (a map's "slopes" ["x,y"]: ground the game walks up and
+        if f"{a[0]},{a[1]}" in _sl or f"{b[0]},{b[1]}" in _sl:               #  down whatever its heights read - Route 18's, 11-30)
+            return False
         f = self.run.floor
         grid = getattr(self, "_live_grid", None) or []
         for t in (a, b):

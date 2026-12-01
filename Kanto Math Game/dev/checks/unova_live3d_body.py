@@ -260,9 +260,7 @@ check(t.room == "center" and t._reaches_out(tuple(t.player)), f"a spot saved shu
 #  its zone's live 3D scene (export3d.py: b2_3d / w1_3d). Batches 12c and 13 had left 60 out, drawn flat.
 import re as _re3
 _all_unova = set(_json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
-_NOT_YET_3D = {"b2:387": "Route 18: its stairs (Black 2's walk codes 0x19 / 0x03, not read yet) are cliffs to the live view's drop rule -"
-                        " the Iron and the Star Piece were cut off; flat till the stairs are read",
-               "b2:388": "Route 18's house, with it"}
+_NOT_YET_3D = {}   # (11-30: Route 18 was here till its slopes were read: the map's "slopes")
 _need = []
 for _area, _m in _json.load(open("assets/town_maps.json", encoding="utf-8")).items():
     if not isinstance(_m, dict) or not (_area.startswith("PAST_") or _area in _all_unova):
