@@ -185,6 +185,7 @@ unova_b12c              unova    story,batch
 unova_b13               unova    story,batch
 unova_canon            unova    canon,report
 canon_species_unova    unova    dex
+unova_played           unova    story
 unova_start            unova    story,start
 
 # orre
