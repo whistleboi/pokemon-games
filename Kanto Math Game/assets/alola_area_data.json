@@ -1,79 +1,28 @@
 {
   "MELEMELE_SEA_SUPER_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
-  "MELEMELE_SEA_GOOD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
-  "MELEMELE_SEA_OLD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
   "MEMORIAL_HILL_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
-  "MEMORIAL_HILL_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
-  "MEMORIAL_HILL_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
   "ALOLA_ROUTE_16_SUPER_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
-  "ALOLA_ROUTE_16_GOOD_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
-  "ALOLA_ROUTE_16_OLD_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
   "ALOLA_ROUTE_15_SUPER_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
-  "ALOLA_ROUTE_15_GOOD_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
-  "ALOLA_ROUTE_15_OLD_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
   "ALOLA_ROUTE_14_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
-  "ALOLA_ROUTE_14_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
-  "ALOLA_ROUTE_14_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
   "ALOLA_ROUTE_8_SUPER_ROD_PERCENTAGES": {"129": 50, "746": 30, "223": 15, "170": 5},
-  "ALOLA_ROUTE_8_GOOD_ROD_PERCENTAGES": {"129": 50, "746": 30, "223": 15, "170": 5},
-  "ALOLA_ROUTE_8_OLD_ROD_PERCENTAGES": {"129": 50, "746": 30, "223": 15, "170": 5},
   "ALOLA_ROUTE_7_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "120": 5},
-  "ALOLA_ROUTE_7_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "120": 5},
-  "ALOLA_ROUTE_7_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "120": 5},
   "ALOLA_ROUTE_1_SUPER_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
-  "ALOLA_ROUTE_1_GOOD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
-  "ALOLA_ROUTE_1_OLD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
   "HAUOLI_OUTSKIRTS_SUPER_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
-  "HAUOLI_OUTSKIRTS_GOOD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
-  "HAUOLI_OUTSKIRTS_OLD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
   "BROOKLET_HILL_SUPER_ROD_PERCENTAGES": {"129": 44, "118": 30, "5010": 12, "550": 12, "349": 1},
-  "BROOKLET_HILL_GOOD_ROD_PERCENTAGES": {"129": 44, "118": 30, "5010": 12, "550": 12, "349": 1},
-  "BROOKLET_HILL_OLD_ROD_PERCENTAGES": {"129": 44, "118": 30, "5010": 12, "550": 12, "349": 1},
   "SEAFOLK_VILLAGE_SUPER_ROD_PERCENTAGES": {"129": 55, "320": 40, "781": 5},
-  "SEAFOLK_VILLAGE_GOOD_ROD_PERCENTAGES": {"129": 55, "320": 40, "781": 5},
-  "SEAFOLK_VILLAGE_OLD_ROD_PERCENTAGES": {"129": 55, "320": 40, "781": 5},
   "TAPU_VILLAGE_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
-  "TAPU_VILLAGE_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
-  "TAPU_VILLAGE_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
-  "HAUOLI_CITY_SUPER_ROD_PERCENTAGES": {"731": 100},
-  "HAUOLI_CITY_GOOD_ROD_PERCENTAGES": {"731": 100},
-  "HAUOLI_CITY_OLD_ROD_PERCENTAGES": {"731": 100},
   "ALOLA_ROUTE_3_SUPER_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
-  "ALOLA_ROUTE_3_GOOD_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
-  "ALOLA_ROUTE_3_OLD_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
   "SEAWARD_CAVE_SUPER_ROD_PERCENTAGES": {"129": 90, "339": 10},
-  "SEAWARD_CAVE_GOOD_ROD_PERCENTAGES": {"129": 90, "339": 10},
-  "SEAWARD_CAVE_OLD_ROD_PERCENTAGES": {"129": 90, "339": 10},
   "KALAE_BAY_SUPER_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
-  "KALAE_BAY_GOOD_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
-  "KALAE_BAY_OLD_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
   "PANIOLA_TOWN_SUPER_ROD_PERCENTAGES": {"129": 90, "339": 10},
-  "PANIOLA_TOWN_GOOD_ROD_PERCENTAGES": {"129": 90, "339": 10},
-  "PANIOLA_TOWN_OLD_ROD_PERCENTAGES": {"129": 90, "339": 10},
   "ALOLA_ROUTE_9_SUPER_ROD_PERCENTAGES": {"370": 50, "129": 20, "746": 15, "222": 15},
-  "ALOLA_ROUTE_9_GOOD_ROD_PERCENTAGES": {"370": 50, "129": 20, "746": 15, "222": 15},
-  "ALOLA_ROUTE_9_OLD_ROD_PERCENTAGES": {"370": 50, "129": 20, "746": 15, "222": 15},
   "AKALA_OUTSKIRTS_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
-  "AKALA_OUTSKIRTS_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
-  "AKALA_OUTSKIRTS_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
-  "MALIE_GARDEN_SUPER_ROD_PERCENTAGES": {"731": 100},
-  "MALIE_GARDEN_GOOD_ROD_PERCENTAGES": {"731": 100},
-  "MALIE_GARDEN_OLD_ROD_PERCENTAGES": {"731": 100},
+  "MALIE_GARDEN_SUPER_ROD_PERCENTAGES": {"129": 40, "118": 30, "5010": 12, "550": 12, "130": 5},
   "ALOLA_ROUTE_13_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
-  "ALOLA_ROUTE_13_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
-  "ALOLA_ROUTE_13_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
   "ANCIENT_PONI_PATH_SUPER_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
-  "ANCIENT_PONI_PATH_GOOD_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
-  "ANCIENT_PONI_PATH_OLD_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
   "PONI_BREAKER_COAST_SUPER_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
-  "PONI_BREAKER_COAST_GOOD_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
-  "PONI_BREAKER_COAST_OLD_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
   "PONI_MEADOW_SUPER_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
-  "PONI_MEADOW_GOOD_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
-  "PONI_MEADOW_OLD_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
   "PONI_GAUNTLET_SUPER_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
-  "PONI_GAUNTLET_GOOD_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
-  "PONI_GAUNTLET_OLD_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
   "VAST_PONI_CANYON_MOON_PERCENTAGES": {"67": 20, "619": 20, "703": 15, "745": 10, "227": 10, "525": 10, "7007": 10, "782": 5},
   "VAST_PONI_CANYON_MOON_NIGHT_PERCENTAGES": {"67": 20, "7007": 20, "619": 20, "703": 15, "227": 10, "525": 10, "782": 5},
   "VAST_PONI_CANYON_MOON_DAY_PERCENTAGES": {"67": 20, "745": 20, "619": 20, "703": 15, "227": 10, "525": 10, "782": 5},
@@ -2464,11 +2413,6 @@
         {"text": "Ruins of Conflict", "target_area": "RUINS_OF_CONFLICT", "condition": "beat_alola_champion"}
       ],
       "explore_options": [
-        {"text": "Visit Mom", "action": "NPC", "target": "alola_mom_home_1"},
-        {"text": "Chat with Mom (random)", "action": "RANDOM_NPC", "targets": ["alola_mom_home_1", "alola_mom_home_2", "alola_mom_home_3"]},
-        {"text": "Grand Trial (Hala)", "action": "GYM", "color": "GOLD"},
-        {"text": "Meet Professor Kukui", "action": "NPC", "target": "alola_kukui_intro", "flag_condition": "not met_kukui"},
-        {"text": "Meet {rival_name}", "action": "NPC", "target": "alola_hau_intro", "flag_condition": "not met_hau"}
       ],
       "next_area": "ALOLA_ROUTE_1"
     },
@@ -2487,9 +2431,7 @@
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
-        { "text": "Department Store", "action": "SHOP" },
-        { "text": "Ilima Trial Battle", "action": "GYM" },
-        { "text": "Meet Looker", "action": "NPC", "target": "alola_looker", "flag_condition": "not met_alola_looker" }
+        { "text": "Department Store", "action": "SHOP" }
       ],
       "next_area": "ALOLA_ROUTE_2",
       "department_store": true,
@@ -2515,9 +2457,7 @@
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
-        { "text": "Grand Trial (Olivia)", "action": "GYM" },
-        { "text": "Meet Lillie", "action": "NPC", "target": "alola_lillie_intro", "flag_condition": "not met_lillie" }
+        { "text": "Shop", "action": "SHOP" }
       ],
       "next_area": "ALOLA_ROUTE_5"
     },
@@ -2604,9 +2544,7 @@
       ],
       "explore_options": [
         {"text": "Pokémon Center", "action": "HEAL"},
-        {"text": "Shop", "action": "SHOP"},
-        {"text": "Grand Trial (Hapu)", "action": "GYM"},
-        {"text": "Battle Captain Mina", "action": "EVENT", "color": "GOLD", "flag_condition": "not captain_battle_mina", "event": {"lines": ["Mina: The Champion, here? Let's battle!"], "flag": "captain_battle_mina", "battle": {"name": "Captain Mina", "class": "CAPTAIN", "sprite": "sm_mina.png", "is_boss_battle": true, "team": [303, 210, 743], "levels": [51, 51, 51], "rewards": {"balls": 10}, "dialogue": {"intro": ["Mina: The Champion, here? Let's battle!"], "player_won": ["Mina: As expected of Alola's Champion!"]}}}, "condition": "beat_alola_champion"}
+        {"text": "Shop", "action": "SHOP"}
       ],
       "next_area": "VAST_PONI_CANYON",
         "sos_pool": "SEAFOLK_VILLAGE_SOS_PERCENTAGES"
@@ -2621,8 +2559,7 @@
       "explore_options": [
         {"text": "Pokémon Center", "action": "HEAL"},
         {"text": "Shop", "action": "SHOP"},
-        {"text": "CHALLENGE ELITE FOUR", "action": "GYM", "condition": "has_all_alola_z", "color": "GOLD"},
-        {"text": "Title Defense: {rival_name}", "action": "EVENT", "color": "GOLD", "flag_condition": "not alola_title_defense_hau", "event": {"lines": ["{rival_name}: You're the Champion now, so I'm your first challenger! Let's make it a great one!"], "flag": "alola_title_defense_hau", "battle": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [136, 775, 740, 730], "levels": [63, 63, 63, 63], "team_choice": {"725": [136, 775, 740, 730], "728": [134, 775, 740, 724], "722": [470, 775, 740, 727]}, "rewards": {"balls": 15}, "dialogue": {"intro": ["{rival_name}: You're the Champion now, so I'm your first challenger! Let's make it a great one!"], "player_won": ["{rival_name}: Ha ha, you really are the Champion! I'm proud of you!"]}}}, "condition": "beat_alola_champion"}
+        {"text": "CHALLENGE ELITE FOUR", "action": "GYM", "condition": "has_all_alola_z", "color": "GOLD"}
       ],
       "post_champion_events": [
         { "type": "npc_dialogue", "target": "alola_departure_to_galar", "flag_condition": "not left_for_galar", "victory_flag": "left_for_galar" }
@@ -2811,7 +2748,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": null,
       "min_rounds": 0,
-      "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Vast Poni Canyon", "action": "EXIT", "target_area": "VAST_PONI_CANYON", "condition": "can_exit", "color": "RED"}, {"text": "SEAFOLK VILLAGE", "action": "EXIT", "target_area": "SEAFOLK_VILLAGE", "condition": "can_exit", "color": "RED"}, {"text": "Ultra Wormhole (Megalo Tower)", "action": "EXIT", "target_area": "MEGALO_TOWER", "condition": ["can_exit", "ALTAR_boss_defeated"], "color": "RED"}]
+      "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Vast Poni Canyon", "action": "EXIT", "target_area": "VAST_PONI_CANYON", "condition": "can_exit", "color": "RED"}, {"text": "SEAFOLK VILLAGE", "action": "EXIT", "target_area": "SEAFOLK_VILLAGE", "condition": "can_exit", "color": "RED"}, {"text": "Ultra Wormhole (Megalo Tower)", "action": "EXIT", "target_area": "MEGALO_TOWER", "condition": ["can_exit", "al_altar_rite"], "color": "RED"}]
     },
     "MOUNT_LANAKILA": {
       "area_type": "dungeon",

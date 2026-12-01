@@ -938,7 +938,7 @@ VERDANT_CAVERN["scenes"] = [
 _add_person(VERDANT_CAVERN, 19, 16, [
     {"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
      "condition": ["al_den_hop2", "not:al_trial_grunt"],
-     "event": {"lines": ["Team Skull Grunt: Yo! Remember us from the beach? We're here to wreck your trial!"],
+     "event": {"lines": ["Team Skull Grunt: Yo! Team Skull's here to wreck your trial!"],
                "flag": "al_trial_grunt",
                "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [96], [11], {96: ["POUND"]},
                                 "Grunt: Tch... Fine! Then we'll block these dens - see how you like that!", balls=2)}},
@@ -3268,7 +3268,7 @@ _add_person(MOUNT_LANAKILA, *_open_near("LANAKILA_CRATER", 31, 29), [
                          "{player_name} received the Ultranecrozium Z!"],
                "gift_item": {"ULTRANECROZIUM_Z": 1}, "flag": "al_colress_crater"}},
     _say("Colress", "Colress: Necrozma, weakened... It lost its light. Perhaps a Trainer can give some back.",
-         condition=["not:MOUNT_LANAKILA_boss_defeated"]),
+         condition=["beat_alola_champion", "not:MOUNT_LANAKILA_boss_defeated"]),   # (Necrozma comes after the title)
     _say("Colress", "Colress: The bond between people and Pokemon... a fascinating force.", condition=["al_colress_crater"])])
 _items(MOUNT_LANAKILA, "LANAKILA_CRATER", "lanakila_crater")
 for _rk, _gk in (("base", "LANAKILA_BASE"), ("reaches", "LANAKILA_REACHES"), ("cave206", "LANAKILA_CAVE_206"),

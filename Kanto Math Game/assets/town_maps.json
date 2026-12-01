@@ -2470177,7 +2470177,7 @@
      ],
      "event": {
       "lines": [
-       "Team Skull Grunt: Yo! Remember us from the beach? We're here to wreck your trial!"
+       "Team Skull Grunt: Yo! Team Skull's here to wreck your trial!"
       ],
       "flag": "al_trial_grunt",
       "battle": {
@@ -2494254,6 +2494254,7 @@
       ]
      },
      "condition": [
+      "beat_alola_champion",
       "not:MOUNT_LANAKILA_boss_defeated"
      ]
     },
