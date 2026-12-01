@@ -2494212,6 +2494212,7 @@
       ]
      },
      "condition": [
+      "beat_alola_champion",
       "not:MOUNT_LANAKILA_boss_defeated"
      ]
     },

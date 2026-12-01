@@ -16,7 +16,7 @@ DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sun
 
 
 def today_entry(island, date=None):
-    date = date or datetime.date.today()
+    date = date or __import__("src.world.game_clock", fromlist=["now"]).now().date()   # (the game's clock: the Moon side's day moves with its 12 hours, as USUM's)
     rows = [r for r in SCAN if r[0] == island and r[1] == date.weekday()]
     if not rows:
         return None
@@ -39,7 +39,7 @@ def event(state, ev, lines, show):
     game = state.game
     story = game.story_manager
     flags = story.story_flags
-    today = datetime.date.today().isoformat()
+    today = __import__("src.world.game_clock", fromlist=["now"]).now().date().isoformat()
     if flags.get("al_scan_date") == today:
         return show(list(lines or []) + ["Island Scan: one scan a day. Come back tomorrow!"])
     island = ISLAND_OF.get(story.current_area_key)

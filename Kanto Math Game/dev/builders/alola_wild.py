@@ -228,7 +228,8 @@ def fish_tables():
         for ver in VERSIONS:
             for item in json.load(open(os.path.join(CONTENT, ver + ".json"), encoding="utf-8"))["wild"].get(str(fset)) or []:
                 d = item.get("day") or {}
-                if d.get("kind") == 6:
+                fished = {x["species"] for x in (d.get("rows") or {}).get("normal") or [] if x}
+                if d.get("kind") == 6 and 129 in fished:   # (kind 6 is also the trees' Pikipek: a rod's parts have Magikarp)
                     parts.append((item["part"], d.get("max", 0)))
         if not parts:
             continue
@@ -243,8 +244,12 @@ def write_fish(ft):
     path = os.path.join(GAME, "assets", "alola_area_data.json")
     s = open(path, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in s else "\n"
+    # (Alola has one rod - Lana's Super Rod - so only its table; Old / Good rows and places with no rod parts go)
+    s = re.sub(r'^  "[A-Z0-9_]+_(?:OLD|GOOD)_ROD_PERCENTAGES": \{[^\n]*\},?\r?\n', "", s, flags=re.M)
+    s = re.sub(r'^  "([A-Z0-9_]+)_SUPER_ROD_PERCENTAGES": \{[^\n]*\},?\r?\n',
+               lambda m: m.group(0) if m.group(1) in ft else "", s, flags=re.M)
     for area, pool in ft.items():
-        for rod in ("OLD_ROD", "GOOD_ROD", "SUPER_ROD"):   # (one rod in Alola: whichever you hold fishes the place's own table)
+        for rod in ("SUPER_ROD",):
             name = "%s_%s_PERCENTAGES" % (area, rod)
             line = '  "%s": %s,' % (name, json.dumps(pool))
             pat = re.compile(r'^  "%s": \{[^\n]*\},?\r?$' % re.escape(name), re.M)
