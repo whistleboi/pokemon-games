@@ -482,6 +482,21 @@ def route(z, people, signs, exits, hidden=None, scenes=None, trainers=None, extr
     return m
 
 
+def _with_seasons(z, build):
+    """build() made again for each season GEO has a map of its own for zone z (its walk grid, camera and heights from that
+    season's blocks: rmxp_import / camview.SEASONAL), the base map's "story_maps" (12-01: a town, as route() does it)."""
+    m = build()
+    for season, sv in (GEO[str(z)].get("seasons") or {}).items():
+        keep = GEO[str(z)]
+        GEO[str(z)] = dict(keep, rows=sv["rows"], cam=sv["cam"], lift=sv["lift"], dark=sv.get("dark"), seasons=None)
+        try:
+            alt = build()
+        finally:
+            GEO[str(z)] = keep
+        m.setdefault("story_maps", []).append({"when": ["season:" + season], "map": alt})
+    return m
+
+
 def _ball(label, item, flag, count=1, name=None):
     """An item ball (the game's own, read by kanto_handoff/unova_map_tools/uitems.py)."""
     gift = {"balls": count} if item == "balls" else {item: count}
@@ -10535,7 +10550,7 @@ def _past_freeze():
             1: _say("Fan Club member", "Shall I check your Pokemon's mood? ...It looks very happy to be with you!"),
             2: _say("Munna", "Muuun!"), 3: _say("Pokemon in the club", "Glibalugga!")}, {}, (9, 21)),
     }
-    ici = town(113, {
+    _ici = lambda: town(113, {
         19: _say("Man by the tower road", "Always, the tower looms, disdainful of the wind and snow. Perhaps its presence has a "
                  "special meaning for people."),
         6: _say("Dancer", "Dance, dance! Two dragons!"), 7: _say("Dancer ", "Spin! Spin! Turn and spin!"),
@@ -10551,7 +10566,10 @@ def _past_freeze():
         hidden={"34,63": "TINY_MUSHROOM", "37,63": "TINY_MUSHROOM", "39,63": "BIG_MUSHROOM", "13,30": "MAX_POTION",
                 "31,46": "MAX_REVIVE", "60,35": "ULTRA_BALL", "62,36": "TIMER_BALL"},
         title="Icirrus City (two years ago)")
+    ici = _with_seasons(113, _ici)   # (winter: White's own season map, w1_seasons.py, 12-01)
     _wall(ici, 32, 0, 63, 31)   # (Route 8's corner of the canvas)
+    for _sw in ici.get("story_maps") or []:
+        _wall(_sw["map"], 32, 0, 63, 31)
     ici["edge_to"] = {"%d,0" % x: [x, 30] for x in range(17, 23)}
     for r, t in (("center", "Pokémon Center"), ("house_c", "House"), ("aha", "Aha's House"),
                  ("fan_club", "Pokémon Fan Club")):
@@ -12156,29 +12174,34 @@ ICIRRUS_ROOMS = {
                            5: _say("Pokemon in the club", "Glibalugga!"), 6: _say("Ducklett", "Quaa!")},
                       {}, (9, 21)),
 }
-ICIRRUS = town(
-    113, {1: _say("Man by the tower road", "Always, the tower looms over us, disdainful of the wind and snow. Perhaps it tells us "
-                  "not to forget dreams and ideals..."),
-          3: _say("Black Belt in town", "Brycen has trained in the martial arts with Ice-type Pokemon since he was a child. Now "
-                  "he's an action star!"),
-          4: _say("Singer", "Truth! Ideals! Two dragons!"), 5: _say("Singer ", "When one is divided, the world will broaden!"),
-          6: _say("Singer  ", "Fused by splicers. Divided by splicers."),
-          7: _say("Singer   ", "Truth and ideals. Move forward hand in hand!"),
-          8: _say("Parasol Lady in the wetlands", "When the wetlands freeze, it's slippery. I wonder how wetland Pokemon manage?",
-                  "If you walk in the wetlands, you might surprise wild Pokemon into popping out!"),
-          10: _triad(10, "Shadow Triad", 687, False, "b2_triad_1", None),
-          11: _triad(11, "Shadow Triad ", 688, True, "b2_triad_2", "b2_triad_1"),
-          12: _triad(12, "Shadow Triad  ", 689, True, "b2_triad_3", "b2_triad_2"),
-          15: _ball("Poke Ball past the bridge", "PP_UP", "b2_icirrus_pp_up", name="a PP Up")},
-    {}, {114: ("house", "gym"), 115: ("center", "center"), 116: ("house", "house_c"), 117: ("house", "aha"),
-         119: ("house", "fan_club"), 202: ("gate", None, "TWIST_MOUNTAIN_NORTH")},
-    ICIRRUS_ROOMS,
-    edges={"^": ("DRAGONSPIRAL_TOWER", [(x, 0) for x in range(17, 23)]), ">": ("UNOVA_ROUTE_8", [(x, 32) for x in range(48, 54)])},
-    title="Icirrus City")
-_wall(ICIRRUS, 32, 0, 63, 31)   # (Route 8's corner of the canvas; the south-east house 118 and the west Max Elixir sit in parts
-#  that join only past this crop's edges: left out till Icirrus is re-cropped)
-ICIRRUS["edge_to"] = dict({"%d,0" % x: [x, 30] for x in range(17, 23)}, **{"%d,32" % x: [x - 34, 30] for x in range(48, 54)})
-ICIRRUS["gated_exits"] = {"TWIST_MOUNTAIN_NORTH": ["beat_unova_champion"]}
+def _icirrus():
+    m = town(
+        113, {1: _say("Man by the tower road", "Always, the tower looms over us, disdainful of the wind and snow. Perhaps it tells us "
+                      "not to forget dreams and ideals..."),
+              3: _say("Black Belt in town", "Brycen has trained in the martial arts with Ice-type Pokemon since he was a child. Now "
+                      "he's an action star!"),
+              4: _say("Singer", "Truth! Ideals! Two dragons!"), 5: _say("Singer ", "When one is divided, the world will broaden!"),
+              6: _say("Singer  ", "Fused by splicers. Divided by splicers."),
+              7: _say("Singer   ", "Truth and ideals. Move forward hand in hand!"),
+              8: _say("Parasol Lady in the wetlands", "When the wetlands freeze, it's slippery. I wonder how wetland Pokemon manage?",
+                      "If you walk in the wetlands, you might surprise wild Pokemon into popping out!"),
+              10: _triad(10, "Shadow Triad", 687, False, "b2_triad_1", None),
+              11: _triad(11, "Shadow Triad ", 688, True, "b2_triad_2", "b2_triad_1"),
+              12: _triad(12, "Shadow Triad  ", 689, True, "b2_triad_3", "b2_triad_2"),
+              15: _ball("Poke Ball past the bridge", "PP_UP", "b2_icirrus_pp_up", name="a PP Up")},
+        {}, {114: ("house", "gym"), 115: ("center", "center"), 116: ("house", "house_c"), 117: ("house", "aha"),
+             119: ("house", "fan_club"), 202: ("gate", None, "TWIST_MOUNTAIN_NORTH")},
+        ICIRRUS_ROOMS,
+        edges={"^": ("DRAGONSPIRAL_TOWER", [(x, 0) for x in range(17, 23)]), ">": ("UNOVA_ROUTE_8", [(x, 32) for x in range(48, 54)])},
+        title="Icirrus City")
+    _wall(m, 32, 0, 63, 31)   # (Route 8's corner of the canvas; the south-east house 118 and the west Max Elixir sit in parts
+    #  that join only past this crop's edges: left out till Icirrus is re-cropped)
+    m["edge_to"] = dict({"%d,0" % x: [x, 30] for x in range(17, 23)}, **{"%d,32" % x: [x - 34, 30] for x in range(48, 54)})
+    m["gated_exits"] = {"TWIST_MOUNTAIN_NORTH": ["beat_unova_champion"]}
+    return m
+
+
+ICIRRUS = _with_seasons(113, _icirrus)
 for _r, _t in (("gym", "Former Icirrus Gym"), ("center", "Pokémon Center"), ("house_c", "House"), ("aha", "Aha's House"),
                ("fan_club", "Pokémon Fan Club")):
     ICIRRUS["rooms"][_r]["title"] = _t
@@ -12897,3 +12920,242 @@ _reach_item(MAPS["VIRBANK_CITY"], 13, 1)   # (Virbank's Rare Candy, the file's n
 # five levels in a tile or two - the 3D ground and Black 2's heights both read a cliff, but they are the only ways to the Iron
 # and the Star Piece: walked up and down as the game does (both walkers' _level_edge skip a map's "slopes")
 TODAY_IS["r18"]["slopes"] = ["%d,%d" % (x, y) for x in (33, 34, 35) for y in (10, 11, 12)] +     ["%d,%d" % (x, y) for x in range(22, 28) for y in (41, 42)]
+
+# ---- Black 2's in-game trades from the file (11-30: a/1/6/3, records 24-30 - u32 species, form, level, six IVs (HP, Atk, Def,
+# Spe, SpA, SpD), ability slot, nature, gender, OT id, ..., held item, ..., the species wanted, nickname / OT text lines in
+# system text 37): each trade's Pokemon at its own level, holding its item, with its IVs and nickname (records 0-23 are the
+# Xtransceiver friend's). Keyed by the species given.
+def _ivs(hp, at, df, sp, sa, sd):
+    return {"HP": hp, "ATTACK": at, "DEFENSE": df, "SPEED": sp, "SPATK": sa, "SPDEF": sd}
+
+
+B2_TRADES = {548: {"level": 20, "item": "POWER_ANKLET", "ivs": _ivs(20, 20, 20, 20, 31, 20), "nickname": "Petulia"},   # (Route 4, Black 2)
+             546: {"level": 20, "item": "POWER_WEIGHT", "ivs": _ivs(20, 20, 20, 20, 31, 20), "nickname": "Fluffee"},   # (Route 4, White 2)
+             526: {"level": 35, "item": "LEPPA_BERRY", "ivs": _ivs(20, 31, 20, 20, 20, 20), "nickname": "Gigalith"},   # (Route 7)
+             465: {"level": 45, "item": "SITRUS_BERRY", "ivs": _ivs(31, 20, 20, 20, 20, 20), "nickname": "Tangles"},   # (Humilau)
+             479: {"level": 60, "item": "MAX_ELIXIR", "ivs": _ivs(20, 20, 20, 20, 20, 31), "nickname": "Bucky"},   # (Route 15's house)
+             424: {"level": 40, "item": "SITRUS_BERRY", "ivs": _ivs(20, 20, 20, 31, 20, 20), "nickname": "Ambidexter"},   # (Accumula)
+             65: {"level": 40, "item": "LUM_BERRY", "ivs": _ivs(20, 20, 20, 31, 20, 20), "nickname": "Beardy"}}   # (Accumula)
+
+
+def _with_trades(o):
+    if isinstance(o, dict):
+        tr = (o.get("event") or {}).get("trade") if isinstance(o.get("event"), dict) else None
+        if isinstance(tr, dict) and int(tr.get("give", 0)) in B2_TRADES:
+            tr.update(B2_TRADES[int(tr["give"])])
+        for v in o.values():
+            _with_trades(v)
+    elif isinstance(o, list):
+        for v in o:
+            _with_trades(v)
+
+
+for _k, _m in MAPS.items():
+    if not _k.startswith("PAST_"):
+        _with_trades(_m)
+
+# ...and two years ago, Pokemon White's own (a/1/6/5 records 0, 1, 4, 6; nicknames from Bulbapedia's BW in-game trade table,
+# which matches the file's levels, items and IVs): Route 7's Emolga, Route 15's Rotom, and Nacrene's Cottonee / Petilil trade
+# (its house, White's zone 23 person 1 - Black 2 players get the Petilil, White 2 players the Cottonee, as Route 4 today).
+# Driftveil's Basculin-for-Minccino (White's zone 101 person 1) and Undella's summer Munchlax-for-Cinccino (zone 415 person 2)
+# found by their script's trade command (0x1BE, the record in var 0x8020): below.
+W1_TRADES = {587: {"level": 30, "item": "LUM_BERRY", "ivs": _ivs(20, 20, 31, 20, 20, 20), "nickname": "Minipete"},
+             479: {"level": 60, "item": "MAX_ELIXIR", "ivs": _ivs(20, 20, 20, 20, 20, 31), "nickname": "Eeks"}}
+
+
+def _with_w1_trades(o):
+    if isinstance(o, dict):
+        tr = (o.get("event") or {}).get("trade") if isinstance(o.get("event"), dict) else None
+        if isinstance(tr, dict) and int(tr.get("give", 0)) in W1_TRADES:
+            tr.update(W1_TRADES[int(tr["give"])])
+        for v in o.values():
+            _with_w1_trades(v)
+    elif isinstance(o, list):
+        for v in o:
+            _with_w1_trades(v)
+
+
+for _k, _m in MAPS.items():
+    if _k.startswith("PAST_"):
+        _with_w1_trades(_m)
+
+
+def _w1_nacrene_trade(version, want, give, nick, wname, gname):
+    return {"text": "Girl who wants %s" % wname, "action": "EVENT", "condition": ["unova_version:" + version], "event": {
+        "lines": ["Hi! Do you have a Pokemon called %s? Would you like to trade your %s for my %s?" % (wname, wname, gname),
+                  "Wow. Thanks! Then, let's trade!"],
+        "trade": {"want": want, "give": give, "level": 15, "item": "CHERI_BERRY", "ivs": _ivs(20, 20, 20, 20, 31, 20),
+                  "nickname": nick}, "flag": "w1_nacrene_trade",
+        "fail": ["I'd like to trade for a %s..." % wname],
+        "done": ["Yay! Please take good care of my %s! I will take good care of your %s!" % (gname, wname)]}}
+
+
+_add_person(MAPS["PAST_NACRENE_CITY"]["rooms"]["house_se"], 3, 2,
+            [_w1_nacrene_trade("BLACK_2", 546, 548, "Lillil", "Cottonee", "Petilil"),
+             _w1_nacrene_trade("WHITE_2", 548, 546, "Fluffee", "Petilil", "Cottonee")])
+
+# Driftveil (White's a/1/6/5 records 2 / 3: Red-Striped Redeye for Black 2 players, Blue-Striped Blueeye - our 5010 - for
+# White 2's; Lv 25, a Sitrus Berry, perfect Attack) and Undella in summer (record 5: Gorge the Munchlax, Lv 60, Leftovers,
+# perfect HP), each where White stands its trader.
+def _w1_trade(label, cond, want, wname, give, gname, nick, level, item, ivs, flag, extra=()):
+    return {"text": label, "action": "EVENT", "condition": list(cond), "event": {
+        "lines": ["Do you have a %s? Would you trade it for my %s?" % (wname, gname), "Thanks! Then, let's trade!"],
+        "trade": {"want": want, "give": give, "level": level, "item": item, "ivs": ivs, "nickname": nick}, "flag": flag,
+        "fail": ["I'd like to trade for a %s..." % wname],
+        "done": ["Please take good care of %s!" % nick] + list(extra)}}
+
+
+_add_person(MAPS["PAST_DRIFTVEIL_CITY"]["rooms"]["house_b"], 3, 5, [
+    _w1_trade("Man who wants Minccino", ["unova_version:BLACK_2"], 572, "Minccino", 550, "Basculin", "Redeye", 25, "SITRUS_BERRY",
+              _ivs(20, 31, 20, 20, 20, 20), "w1_driftveil_trade"),
+    _w1_trade("Man who wants Minccino ", ["unova_version:WHITE_2"], 572, "Minccino", 5010, "Basculin", "Blueeye", 25, "SITRUS_BERRY",
+              _ivs(20, 31, 20, 20, 20, 20), "w1_driftveil_trade")])
+_add_person(MAPS["PAST_UNDELLA_TOWN"]["rooms"]["villa_w"], 4, 5, _w1_trade(
+    "Man who wants Cinccino", SUMMER, 573, "Cinccino", 446, "Munchlax", "Gorge", 60, "LEFTOVERS", _ivs(31, 20, 20, 20, 20, 20),
+    "w1_undella_trade", ["Because Gorge is by my side, I've trimmed down a little!"]))
+
+# ---- Unity Tower (11-30, Jordan: "build Unity Tower"): Black 2's zones 147 (the island's dock), 148 (the lobby) and 149 (an
+# upper floor), their people and lines from the file (147-149 text). Black 2 sails there only after an international trade over
+# Nintendo's servers (Bulbapedia); offline the Unity Pier ship sails once you've entered the Hall of Fame (as the menu era had it).
+# The lobby lift's 130 country floors fill with players met online; offline there are none, so the lift takes you to the one
+# floor (149) - where Meloetta's melody plays, our own post-game legend (kept from the menu era: Meloetta, Unova's dex).
+OUTSIDE.update({148: 147, 149: -1})
+_UT_LIFT = [["Ground floor", "lobby", 8, 7], ["Upper floor", "floor", 4, 5]]
+UT_LOBBY = room(148, {
+    0: {"text": "Lift attendant", "action": "EVENT", "event": {
+        "lines": ["Hello, and welcome to Unity Tower! Would you like to go upstairs?", "Please select a floor."], "lift": _UT_LIFT}},
+    1: _say("Guide", "This is Unity Tower. Trainers from all over the world cross borders and oceans to gather here.",
+            "Visit whichever floor you like! The more people you know worldwide, the more floors you can visit."),
+    2: _say("Visitor counter", "Right now, the number of visitors in Unity Tower is 0."),
+    3: _say("Lady by the counter", "Wow! I just love meeting Trainers from faraway places!"),
+    4: _say("Gentleman in the lobby", "Trainers from all over the world... It reminds me how big the world really is."),
+    5: _say("Child in the lobby", "Awesome! The ceiling is sooo high! I wonder how many of me you'd have to stack up to reach it?"),
+    6: _say("Girl in the lobby", "Coming to Unity Tower always gets me excited! Being here always reminds me of how big the world really is!")},
+    {}, (11, 10))
+UT_LOBBY["title"] = "Unity Tower"
+UT_FLOOR = room(149, {
+    6: {"text": "Lift attendant ", "action": "EVENT", "event": {"lines": ["Please select a floor."], "lift": _UT_LIFT}},
+    0: _say("Gentleman by the window", "No visitors from other countries yet... But listen. Can you hear someone singing?")},
+    {}, None)
+UT_FLOOR["title"] = "Unity Tower"
+_add_person(UT_FLOOR, 13, 4, {"text": "Meloetta", "action": "BOSS", "color": "RED", "_look": "mon:648",
+                              "condition": ["b2_hall_of_fame", "not:UNITY_TOWER_boss_defeated"],
+                              "boss": {"id": 648, "name": "Meloetta", "level": 50, "victory_flag": "UNITY_TOWER_boss_defeated",
+                                       "lines": ["A beautiful melody fills the floor...", "Meloetta appeared!"]}})
+UNITY_TOWER = route(147, {0: {"text": "Sailor", "action": "EVENT", "event": {
+    "lines": ["Return to Castelia City?", "Well then, please board the ship!"], "travel": "CASTELIA_CITY", "land": ["unity_pier", 13, 11]}}},
+    {}, exits={}, rooms={"lobby": UT_LOBBY, "floor": UT_FLOOR}, inside={"11,10": "lobby"}, title="Unity Tower")
+_doors(UNITY_TOWER, UNITY_TOWER["inside"])
+UT_FLOOR["landings"] = [[4, 5]]   # (reached only by the lift)
+UNITY_TOWER["landings"] = [[21, 26]]   # (the island: in and out by ship, landing by the sailor)
+MAPS["UNITY_TOWER"] = UNITY_TOWER
+# Castelia's Unity Pier: the ship sails once you've entered the Hall of Fame
+_UP = CASTELIA["rooms"]["unity_pier"]
+for _o in _UP["people"]:
+    for _c in (_o if isinstance(_o, list) else [_o]):
+        if isinstance(_c, dict) and _c.get("text") == "Ship attendant":
+            _c.clear()
+            _c.update({"text": "Ship attendant", "action": "EVENT", "event": {
+                "requires": ["b2_hall_of_fame"],
+                "fail": ["This is the ship for Unity Tower, where Trainers from around the world gather.",
+                         "It sails for Champions of Unova only. Come back after you've entered the Hall of Fame!"],
+                "lines": ["This is the ship for Unity Tower, where Trainers from around the world gather. All aboard!"],
+                "travel": "UNITY_TOWER", "land_floor": [0, 21, 26]}})
+
+# ======================================================================================================== 12-01: the last two
+# Challenger's Cave: Black and White's, reached today from the Zoroark's cave (Jordan 11-25, questions/UNOVA.md 18). Black 2
+# keeps the zones (352-354) but empty, so the floors are Pokemon White's own (GEO_W1, as the past is built): Backpacker Toru
+# by the way in, Ace Trainers Terry and Beverly on B1F, Veterans Julia and Shaun on B2F (White's teams, Lv 62-65, from
+# unova_trainers.py --white), White's balls and hidden items, its wild tables (unova_wild.py --white).
+_CC_KEYS = {352: "CHALLENGERS_CAVE", 353: "CHALLENGERS_CAVE_B1F", 354: "CHALLENGERS_CAVE_B2F", 348: "N_CASTLE"}
+
+
+def _challengers_cave():
+    def floor(z, people, trainers, hidden, title):
+        exits, edge_to = _zone_ways(z, _CC_KEYS)
+        m = route(z, people, {}, exits=exits, trainers=trainers, hidden=hidden, title=title)
+        m["edge_to"] = edge_to
+        for it in GEO[str(z)].get("items", []):
+            _reach_item(m, it["x"], it["y"])
+        return m
+    out = {"cc": floor(352, {}, {0: "Backpacker Toru"}, {}, "Challenger's Cave")}
+    out["cc"]["edge_to"]["12,18"] = [2, 3]   # (back out into the Zoroark's cave, under its west way in)
+    out["b1"] = floor(353, {3: _ball("Poke Ball in the north", "PP_UP", "cc_pp_up", name="a PP Up"),
+                            2: _ball("Poke Ball in the south", "NUGGET", "cc_nugget", name="a Nugget")},
+                      {0: "Ace Trainer Terry", 1: "Ace Trainer Beverly"}, {"5,15": "MAX_POTION", "10,25": "ETHER"},
+                      "Challenger's Cave B1F")
+    out["b2"] = floor(354, {3: _ball("Poke Ball by the middle", "OVAL_STONE", "cc_oval_stone", name="an Oval Stone"),
+                            6: _ball("Poke Ball in the west", "TM150", "cc_tm150", name="TM150 Stone Edge"),
+                            2: _ball("Poke Ball in the far west", "PROTEIN", "cc_protein", name="a Protein"),
+                            5: _ball("Poke Ball in the east", "BLACK_BELT", "cc_black_belt", name="a Black Belt"),
+                            4: _ball("Poke Ball in the south-east", "TIMER_BALL", "cc_timer_ball", name="a Timer Ball")},
+                      {0: "Veteran Julia", 1: "Veteran Shaun"},
+                      {"58,17": "FULL_RESTORE", "6,41": "RARE_CANDY", "26,41": "HEART_SCALE", "6,54": "STAR_PIECE",
+                       "51,55": "MAX_ETHER"}, "Challenger's Cave B2F")
+    return out
+
+
+_CC = _past(_challengers_cave)
+MAPS["CHALLENGERS_CAVE"], MAPS["CHALLENGERS_CAVE_B1F"], MAPS["CHALLENGERS_CAVE_B2F"] = _CC["cc"], _CC["b1"], _CC["b2"]
+N_CAVE["edge_to"]["2,2"] = [12, 17]   # (into Challenger's Cave, by its way out)
+
+# The Entralink (Black 2's zone 279): the island round the Entree, reached by the C-Gear. Here a lab aide in Nuvema links it
+# (as Juniper links the Memory Link); its own guide sends you back. Its people say Black 2's own lines (the zone's text);
+# Funfest Missions, Pass Powers and the Entree Forest's Game Sync dreams are online features, left out (ROADMAP_UNOVA).
+_ENTRALINK_HOME = {"text": "Guide by the way home", "action": "EVENT", "event": {
+    "lines": ["You can go back to your own world from here. Do you want to go back?", "Your C-Gear hums... You're back in Nuvema."],
+    "travel": "NUVEMA_TOWN", "land": ["lab", 4, 9]}}
+ENTRALINK = route(279, {
+    3: _say("Man by the Entree", "Welcome to the Entralink. Hmm? Judging by your expression, you don't seem to know where you are.",
+            "This place is called the Entralink... It's a mysterious place that links people. It is also a place where you can "
+            "hone your skills by helping out nearby adventurers.",
+            "...Hmm. It's a bit hard to explain with words. As an adventurer, you should test yourself to learn what it is..."),
+    0: _say("Guide of the Entree Forest", "The Entree Forest connects dreams and reality. People say dreams come true here.",
+            "The Entree Forest is a place where dreams come true. When a dreaming Pokemon wakes up in Game Sync, its dream will "
+            "come true in this forest.", "When your Pokemon wakes up from a dream, please come to this forest."),
+    1: _say("Guide in the west", "The Entralink is an island where adventurers are linked... Meet many adventurers and hone your skills.",
+            "Missions test adventurers. Complete these missions and you'll receive helpful things like Pass Orbs and Pass Powers."),
+    2: _say("Guide in the east", "Pass Powers are mysterious powers. You can register up to three of them in your C-Gear.",
+            "The Entree grows little by little, as if it responds to people's wishes."),
+    5: _say("Guide by the Entree", "The Entree gathers wishes from people. These wishes resonate with each other and turn into Pass "
+            "Powers, which help adventurers.", "It seems that the more adventurers you gather, the more power you bring to the "
+            "Entralink."),
+    4: _ENTRALINK_HOME},
+    {0: ["The Entree. It gathers wishes from people, and grows little by little."]}, exits={}, title="Entralink")
+ENTRALINK["landings"] = [[32, 42]]   # (an island reached only by the C-Gear: you arrive by the guide home)
+MAPS["ENTRALINK"] = ENTRALINK
+_add_person(NUVEMA["rooms"]["lab"], 2, 8, {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "event": {
+    "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
+              "Your C-Gear hums... The Entralink unfolds around you!"],
+    "travel": "ENTRALINK", "land_floor": [0, 32, 42]}})
+
+
+# 12-01: a season's map (route() / _with_seasons: Route 20's autumn, the Sewers' low water, winter Icirrus...) is built
+# before the base map's later touches - doors and ways added by hand, edge links, sign events, gates. Carried over here,
+# once every map is done: the base's ways out and doors land on the same tiles in every season (only the ground changes).
+def _season_sync(m):
+    for sw in m.get("story_maps") or []:
+        if not any(str(w).startswith("season:") for w in sw.get("when") or []):
+            continue
+        alt = sw["map"]
+        for k in ("edge_to", "gated_exits", "sign_events", "split", "landings", "title", "back_doors"):
+            if k in m and k not in alt:
+                alt[k] = m[k]
+        for k in ("edge_to", "gated_exits"):
+            if k in m:
+                alt[k] = dict(m[k], **alt.get(k, {}))
+        alt["exits"] = dict(m.get("exits") or {}, **(alt.get("exits") or {}))
+        if m.get("inside") and not alt.get("inside"):
+            alt["inside"], alt["rooms"] = m["inside"], m.get("rooms", {})
+        keep = set(alt["exits"]) | {"b"}   # (and the file's boulders, placed after the build: Twist Mountain's)
+        doors = set((alt.get("inside") or {}))   # (a door only where the season's map keeps it: the Sewers' low water drops four)
+        art = [list(r) for r in alt["art"]]
+        for y, row in enumerate(m["art"]):
+            for x, ch in enumerate(row):
+                if (ch in keep or (ch == "D" and "%d,%d" % (x, y) in doors)) and y < len(art) and x < len(art[0])                         and art[y][x] != ch and art[y][x] not in "NX!":
+                    art[y][x] = ch
+        alt["art"] = ["".join(r) for r in art]
+
+
+for _m in MAPS.values():
+    _season_sync(_m)

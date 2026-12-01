@@ -35,7 +35,7 @@ check(set(nc["exits"].values()) == {"VICTORY_ROAD_MOUNTAINSIDE", "CHALLENGERS_CA
       "the Zoroark's cave: back to the mountainside, Challenger's Cave inside it; N's Castle's 1F, N's room, 2F, the throne room")
 check("N_CASTLE" in mt["exits"].values() and mt["gated_exits"].get("N_CASTLE") == ["beat_unova_champion", "b2_sister_dream"],
       "Victory Road's mountainside leads to the cave once Hugh's sister has dreamed of it")
-check(SP["CHALLENGERS_CAVE"]["route_menu"][-1]["target_area"] == "N_CASTLE", "Challenger's Cave's way back: the Zoroark's cave")
+check("N_CASTLE" in json.load(open("assets/town_maps.json", encoding="utf-8"))["CHALLENGERS_CAVE"]["exits"].values(), "Challenger's Cave's way back: the Zoroark's cave (walked, 12-01)")
 check(SP["N_CASTLE"].get("wild_tables"), "the cave's wild Pokemon (Black 2's: Druddigon, Zweilous; Excadrill and Onix in the dust)")
 
 print("2) Hugh's sister's dream")

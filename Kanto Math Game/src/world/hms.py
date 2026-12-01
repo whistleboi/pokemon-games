@@ -44,9 +44,19 @@ USE_BADGE = {"KANTO": {"HM_CUT": "CASCADE", "HM_FLY": "THUNDER", "HM_SURF": "SOU
              "JOHTO": {"HM_FLASH": "ZEPHYR", "HM_CUT": "HIVE", "HM_ROCK_SMASH": "ZEPHYR", "HM_SURF": "FOG", "HM_STRENGTH": "PLAIN", "HM_FLY": "STORM", "HM_WHIRLPOOL": "GLACIER", "HM_WATERFALL": "RISING"}}   # (Surf: the Dance Theater's gentleman, HGSS)   # (Rock Smash: the man on Route 36, after Sudowoodo)
 
 
+# A region's own key item doing an HM's job on the map (Alola has no HMs - Jordan 11-30, questions/ALOLA.md 9: the Ride
+# Pager's rides as key items, each from where USUM gives it: Lana's Lapras Paddle at Brooklet Hill swims the water).
+RIDE_ITEMS = {"ALOLA": {"HM_SURF": "LAPRAS_PADDLE"}}
+
+
+def _carried(story, item):
+    ride = RIDE_ITEMS.get(str(story.get_current_region()).upper(), {}).get(item)
+    return story.inventory.get(item, 0) > 0 or bool(ride and story.inventory.get(ride, 0) > 0)
+
+
 def usable(story, item):
     """You have it, and (where the games ask for one) the badge that lets you use it outside battle."""
-    if story.inventory.get(item, 0) <= 0:
+    if not _carried(story, item):
         return False
     need = USE_BADGE.get(str(story.get_current_region()).upper(), {}).get(item)
     return not need or any(_norm(b) == need for b in story.badges.get(str(story.get_current_region()).upper(), []))
@@ -80,7 +90,7 @@ def field(story, item):
         return True   # (Orange 5.7 has no HM for it: a Pokemon that knows the move climbs the falls, Route 62's tutor; 11-18)
     if str(story.get_current_region()).upper() in FIELD_STRICT:
         return usable(story, item)
-    return story.inventory.get(item, 0) > 0
+    return _carried(story, item)
 
 
 def badge_wanted(story, item):

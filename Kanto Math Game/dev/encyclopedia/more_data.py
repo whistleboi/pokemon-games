@@ -168,7 +168,9 @@ def region_dexes():
     """{region: [national ids]} in the region's own order, as the game's Pokedex lists it (pokedex.region_dex)."""
     starts = {}
     for name in ("pokemon_area_data.json", "johto_area_data.json", "orange_area_data.json", "hoenn_area_data.json",
-                 "sinnoh_area_data.json", "unova_area_data.json", "orre_area_data.json", "kalos_area_data.json"):
+                 "sinnoh_area_data.json", "unova_area_data.json", "orre_area_data.json", "kalos_area_data.json", "alola_area_data.json"):
+        if not os.path.exists(os.path.join(F.A, name)):
+            continue   # (Alola: only once its file is on the branch)
         d = load(name)
         rs = d.get("REGION_START") or (d.get("GAME_CONFIG") or {}).get("REGION_START") or {}
         starts.update({k: v for k, v in rs.items() if isinstance(v, dict)})

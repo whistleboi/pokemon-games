@@ -142,6 +142,8 @@ def cap_html():
     nb = len(_table("GYM_ACE", CAP["region"]))
     who = (f"your {['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][n]} badge" if n < nb
            else "the Champion")
+    if CAP["region"] == "ALOLA" and n < nb:   # (levels.py: Alola's "badges" are the four Kahunas' grand-trial stamps)
+        who = f"the {['first', 'second', 'third', 'fourth'][n]} Kahuna's grand trial"
     return (f'<div class="note cap"><b>Level cap: Lv {ace + CAP_OVER}</b> until {who}. Your Pokémon stop gaining Exp. there, '
             f'and Rare Candies stop working. The next Leader\'s best Pokémon is Lv {ace}.</div>')
 
@@ -158,6 +160,8 @@ def captable_html():
             town = (FACTS[order[n]]["name"] if order[n] in FACTS
                     else (F.PLACES.get(order[n]) or {}).get("route_name") or order[n].replace("_", " ").title())
             nxt = f"{leader['name']} ({town})" if leader.get("name") else f"the {town} Gym"
+            if CAP["region"] == "ALOLA":   # (no Gyms: each island's Kahuna, levels.GYM_ORDER's places)
+                nxt = f"{['Hala', 'Olivia', 'Nanu', 'Hapu'][n]}'s grand trial ({town})"
         else:
             nxt = "the Elite Four and the Champion" if nb == 8 else "the League's champion"
         rows.append(f"<tr><td>{n}</td><td><b>Lv {ace + CAP_OVER}</b></td><td>{esc(nxt)}</td><td>Lv {ace}</td></tr>")

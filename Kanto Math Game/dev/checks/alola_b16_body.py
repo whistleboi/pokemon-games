@@ -1,0 +1,149 @@
+# Alola batch 16 (alola-ahead, 12-01): the side content - Pikachu Valley, the Kantonian Gym, Mantine Surf's last courses
+# and the Surf Spot, Ula'ula Beach's BP tent, Seafolk's gifts / trade / Z-Noodles / tutors, Route 15's Sandygast boy and
+# Route 14's sand girl, the Battle Agency; (16b) the SM Totems' rematches, Totem Stickers, Zygarde Cells; (16c) Island
+# Scan, Battle Bond Greninja.
+# Screenshots: dev/checks/out/alola_b16_*.png. Glue after harness_head.py:
+#   bash dev/checks/run.sh alola_b16
+import json
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
+from src.states.overworld import common as _cm
+
+fails = []
+said = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
+story.starting_region = "ALOLA"
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_sp = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+
+
+def _opts_of(people):
+    return [c for o in people for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+
+
+def _find(people, pred):
+    return [c for c in _opts_of(people) if pred(c)]
+
+
+def _team(battle, flag, area):
+    try:
+        st = _cm._start_event_battle(g, area, dict(battle), flag)
+        nxt = getattr(st, "next_state", None) or st
+        return [(p.id, p.level) for p in (getattr(nxt, "opponent_team", None) or [])]
+    except Exception as e:
+        return repr(e)
+
+
+def _scene_ok(key, m):
+    from src.dungeon import live3d as _l3
+    _p = (m.get("roofs") or {}).get("_picture") or {}
+    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
+    _h = _sc.holes([(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
+    check(not _h, f"{key}: its scene covers every walked tile ({_h[:4]})")
+
+
+print("1) 16a: Pikachu Valley, the Kantonian Gym")
+PV = _tm["PIKACHU_VALLEY"]
+check(PV["exits"].get("e") == "ALOLA_ROUTE_4" and _tm["ALOLA_ROUTE_4"]["exits"].get("g") == "PIKACHU_VALLEY",
+      "Pikachu Valley, in from Route 4's north edge (Ultra Moon's zone 157)")
+_q = _find(PV["people"], lambda c: (c.get("event") or {}).get("quiz"))
+_g = _find(PV["people"], lambda c: (c.get("event") or {}).get("gift_pokemon") == 25)
+_z = _find(PV["people"], lambda c: (c.get("event") or {}).get("gift_item") == {"PIKASHUNIUM_Z": 1})
+check(_q and len(_q[0]["event"]["quiz"]) == 3 and _g and _g[0]["condition"][0] == "al_pikachu_quiz" and _z,
+      "the Trial Guide's Pikachu quiz, the capped Pikachu, the Pikashunium Z")
+KG = _tm["MALIE_CITY"]["rooms"].get("kantonian_gym") or {}
+check("kantonian_gym" in _tm["MALIE_CITY"]["inside"].values(), "Malie City's door 306: the Kantonian Gym")
+_kg = {(c["event"]["flag"]): c["event"]["battle"] for c in _opts_of(KG.get("people") or []) if (c.get("event") or {}).get("battle")}
+check(len(_kg) == 12, f"four Gym Trainers, the Leader, Ryuki - and their rematch teams after the title ({len(_kg)})")
+t = _team(_kg.get("al_kg_leader", {}), "al_kg_leader", "MALIE_CITY")
+check(t == [(67, 29)], f"the Leader: Machoke Lv. 29 ({t})")
+t = _team(_kg.get("al_ryuki2", {}), "al_ryuki2", "MALIE_CITY")
+check(isinstance(t, list) and [x[0] for x in t] == [445, 780, 776, 149, 784] and t[0][1] == 58, f"Ryuki after the title ({t})")
+
+print("2) 16a: Mantine Surf, Ula'ula Beach, Seafolk, Routes 14 / 15, the Battle Agency")
+_ms = []
+for k, m in _tm.items():
+    for r in [m] + list((m.get("rooms") or {}).values()):
+        for c in _opts_of(r.get("people") or []):
+            ev = c.get("event") if isinstance(c.get("event"), dict) else {}
+            if ev.get("minigame") == "mantine_surf":
+                _ms.append((k, ev["course"], ev["travel"]))
+check({(c, t) for _k, c, t in _ms} >= {(3, "PONI_WILDS"), (4, "BIG_WAVE_BEACH")}, f"all four courses ({sorted(_ms)})")
+_ss = _find(_tm["ULAULA_BEACH"]["people"], lambda c: (c.get("event") or {}).get("flag") == "al_surf_comet")
+story.story_flags["mantine_surf_best_2"] = 3200
+check(_ss and story.special_condition("world:alola_side:surf_top"), "the Surf Spot's Comet Shard for 3,000 points")
+_bt = _find(_tm["ULAULA_BEACH"]["people"], lambda c: ((c.get("event") or {}).get("tutor") or {}).get("bp"))
+check(len(_bt) == 1, "Ula'ula Beach's BP tent")
+SV = _tm["SEAFOLK_VILLAGE"]
+_sv = [c for r in [SV] + list(SV["rooms"].values()) for c in _opts_of(r.get("people") or [])]
+check(any((c.get("event") or {}).get("gift_pokemon") == 142 for c in _sv) and any((c.get("event") or {}).get("trade") for c in _sv)
+      and any((c.get("event") or {}).get("pay") == 500 for c in _sv)
+      and sum(1 for c in _sv if (c.get("event") or {}).get("tutor")) >= 2,
+      "Seafolk: Aerodactyl, the Shellos trade, the Z-Noodles (Heart Scale), the Draco Meteor / Dragon Ascent tutors")
+_sb = _find(_tm["ALOLA_ROUTE_15"]["people"], lambda c: (c.get("event") or {}).get("flag") == "al_r15_sandygast")
+_sg = _find(_tm["ALOLA_ROUTE_14"]["people"], lambda c: (c.get("event") or {}).get("flag") == "al_r14_sand")
+check(_sb and "not:world:alola_story:version_sun" in _sb[0]["condition"] and _sg, "Route 15's Sandygast boy (Moon side), Route 14's sand girl")
+from src.world import frontier as _fr
+_ag = _find(_tm["ROYAL_AVENUE"]["people"], lambda c: c.get("facility") == "agency")
+_t = _fr.next_trainer(g, "agency")
+check(_ag and len(_t["team"]) == 3 and _t.get("levels") == [50, 50, 50], f"the Battle Agency: three a side at Lv. 50 ({_t.get('levels')})")
+for _k, _m in (("PIKACHU_VALLEY", PV), ("MALIE_CITY/kantonian_gym", KG)):
+    _scene_ok(_k, _m)
+
+print("3) 16b: the SM Totems' rematches, Totem Stickers, Zygarde Cells")
+_parts = [(k, None, m) for k, m in _tm.items()] + [(k, r, v) for k, m in _tm.items() for r, v in (m.get("rooms") or {}).items()]
+_tot = {(k, r) for k, r, m in _parts for c in _opts_of(m.get("people") or [])
+        if str(((c.get("event") or {}) if isinstance(c.get("event"), dict) else {}).get("flag", "")).startswith("al_smt_")
+        and ((c.get("event") or {}).get("battle") or {}).get("totem")}
+check(len({k for k, r in _tot}) == 7, f"Sun and Moon's seven Totems, each in its den after the title ({sorted(_tot)})")
+_hid = [v for k, r, m in _parts for v in (m.get("hidden") or {}).values()]
+check(_hid.count("TOTEM_STICKER") >= 90, f"Totem Stickers where Ultra Moon puts them ({_hid.count('TOTEM_STICKER')} of its 98)")
+check(_hid.count("ZYGARDE_CELL") >= 80 and _hid.count("ZYGARDE_CORE") == 5,
+      f"Zygarde Cells and Cores ({_hid.count('ZYGARDE_CELL')} + {_hid.count('ZYGARDE_CORE')})")
+_so = [c for c in _opts_of(_tm["HEAHEA_BEACH"]["people"]) if c.get("text") == "Samson Oak" and c.get("event")]
+check(len(_so) >= 10 and any("stickers_100" in str(c["condition"]) for c in _so), f"Samson Oak's Totem-sized Pokemon ({len(_so)})")
+story.inventory["TOTEM_STICKER"] = 40
+check(story.special_condition("world:alola_side:stickers_40") and not story.special_condition("world:alola_side:stickers_50"),
+      "the sticker count: 40, not yet 50")
+_ab = _tm["ALOLA_ROUTE_16"]["rooms"]["aether_base"]
+_dx = [c for c in _opts_of(_ab["people"]) if (c.get("event") or {}).get("flag") == "al_dexio_cube"]
+_sn = [c for c in _opts_of(_ab["people"]) if (c.get("event") or {}).get("flag") in ("al_sina_cube", "al_cube50", "al_cube100")]
+check(_dx and _dx[0]["condition"][0] == "RESOLUTION_CAVE_boss_defeated" and 6001 in _dx[0]["event"]["battle"]["team"] and len(_sn) == 3,
+      "the Aether Base: Dexio (Ultra Moon 623, after Zygarde's caught), Sina's Cube, Zygarde for 50 and 100 Cells")
+
+print("4) 16c: Island Scan, Battle Bond Greninja")
+_sc = [k for k, m in _tm.items() for r, v in (m.get("rooms") or {}).items() if r == "center"
+       for c in _opts_of(v.get("people") or []) if (c.get("event") or {}).get("world") == "alola_scan"]
+check(len(_sc) >= 12, f"a scanner in every Alola Center ({len(_sc)})")
+from src.world import alola_scan as _as, alola_scan_data as _asd, beast_hunt as _bh
+import datetime as _dt
+_d = _dt.date(2026, 12, 3)   # (a Thursday)
+_e = _as.today_entry("AKALA", _d)
+check(_e is not None and _e[1] == 3 and _e[2] in _tm, f"Akala's Thursday: {_e}")
+story.current_area_key = "HEAHEA_CITY"
+story.story_flags.pop("al_scan_date", None)
+_shown = []
+from types import SimpleNamespace as _NS
+_as.event(_NS(game=g), {"world": "alola_scan"}, [], lambda ls: _shown.extend(ls))
+_v = story.story_flags.get(_as.FLAG)
+check(isinstance(_v, dict) and _as.ISLAND_OF.get(_v["area"]) == "AKALA" and _as.waiting(story), f"a scan: today's Akala Pokemon, for an hour ({_shown})")
+_shown.clear()
+_as.event(_NS(game=g), {"world": "alola_scan"}, [], lambda ls: _shown.extend(ls))
+check(any("tomorrow" in l for l in _shown), "once a day")
+_p = _bh.roll(g, _v["area"])
+check(_p is not None and _p.id == _v["id"] and _as.FLAG not in story.story_flags, f"it waits in {_v['area']}: met once ({getattr(_p, 'id', None)})")
+_hc = _opts_of(_tm["HAUOLI_CITY"]["people"])
+_gt = [c for c in _hc if (c.get("event") or {}).get("flag") == "al_gren_calm"]
+_gg = [c for c in _hc if (c.get("event") or {}).get("flag") == "al_gren_done"]
+check(_gt and _gt[0]["event"]["battle"].get("totem") and _gg and _gg[0]["event"]["gift_ability"] == "BATTLEBOND",
+      "Hau'oli's traveller: calm his Totem-sized Greninja, and it's yours - with Battle Bond")
+
+print(f"\n##### {len(fails)} failures")

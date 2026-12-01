@@ -1294,9 +1294,6 @@
   "MARINE_TUBE": {
     "style": "building"
   },
-  "DRAGONSPIRAL_SUMMIT": {
-    "style": "mountain"
-  },
   "ASADO_DESERT": {
     "style": "desert"
   },
@@ -1438,9 +1435,6 @@
     "floors": 2,
     "descend": true
   },
-  "NS_CASTLE": {
-    "floors": 3
-  },
   "WELLSPRING_CAVE": {
     "floors": 2,
     "descend": true
@@ -1448,9 +1442,6 @@
   "MISTRALTON_CAVE": {
     "floors": 2,
     "descend": true
-  },
-  "COLD_STORAGE": {
-    "floors": 1
   },
   "ABYSSAL_RUINS": {
     "floors": 3,

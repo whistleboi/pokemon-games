@@ -1517,7 +1517,7 @@ class StoryManager:
             "ALOLA": [
                 ("MELEMELE_STAMP", "ALOLA_MAP"),
                 ("AKALA_STAMP", "RIDE_PAGER"),  # Charizard Glide, after Akala's grand trial (Sun/Moon)
-                ("ULAUA_STAMP", "AMULET_COIN"),
+                ("ULAULA_STAMP", "AMULET_COIN"),   # (Nanu's grand trial; was misspelt ULAUA, main batch 9)
                 ("PONI_STAMP", "Z_RING"),
             ],
             "GALAR": [
@@ -1841,6 +1841,7 @@ class StoryManager:
         self._migrate_hoenn_start()
         self._migrate_kanto_start()
         self._migrate_sinnoh_start()
+        self._migrate_unova_hall_of_fame()
         self._migrate_tm_numbers()
 
     # TMs went to one list in every region on Scarlet/Violet's numbers (Jordan, 11-17). Older saves hold Sword/Shield's
@@ -1939,6 +1940,16 @@ class StoryManager:
                 f[f"gym_progress_{area}"] = n + 1
         if f.get("dojo_gift_1"):
             f["dojo_master_beaten"] = True
+
+    def _migrate_unova_hall_of_fame(self):
+        """A Unova Champion saved before 11-30: Iris's win went straight to the Hall of Fame screen and home, never into the
+        Hall room, so b2_hall_of_fame - the post-game's key (the homecoming and the National Pokedex, Iris's rematch,
+        Undella's Hugh) - was never set. The Hall of Fame's own record says it happened: set it now."""
+        f = self.story_flags
+        if f.get("beat_unova_champion") and not f.get("b2_hall_of_fame") and any(
+                isinstance(r, dict) and str(r.get("region", "")).upper() == "UNOVA" for r in f.get("hall_of_fame_records") or []):
+            f["b2_hall_of_fame"] = True
+            f.pop("hall_of_fame_due_UNOVA_POKEMON_LEAGUE", None)
 
     def _migrate_sinnoh_start(self):
         """The BDSP opening (Lake Verity's briefcase and the Starly, then Rowan's Pokedex before any
