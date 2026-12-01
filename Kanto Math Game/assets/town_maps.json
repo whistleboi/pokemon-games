@@ -2284167,6 +2284167,11 @@
     0
    ]
   },
+  "hidden": {
+   "3,12": "SUPER_POTION",
+   "9,18": "GREAT_BALL",
+   "2,18": "ANTIDOTE"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2284515,6 +2284520,12 @@
     21,
     3
    ]
+  },
+  "hidden": {
+   "6,16": "HONEY",
+   "3,108": "HONEY",
+   "17,42": "HONEY",
+   "25,8": "SUPER_POTION"
   },
   "wild_patches": {
    "yellow": [
@@ -2286631,6 +2286642,9 @@
     59,
     10
    ]
+  },
+  "hidden": {
+   "53,69": "FULL_RESTORE"
   },
   "wild_patches": {
    "yellow": [
@@ -2292823,6 +2292837,10 @@
     19
    ]
   },
+  "hidden": {
+   "94,7": "PARALYZE_HEAL",
+   "62,6": "SUPER_POTION"
+  },
   "wild_patches": {
    "purple": [
     [
@@ -2295338,6 +2295356,10 @@
     0,
     72
    ]
+  },
+  "hidden": {
+   "16,16": "ANTIDOTE",
+   "20,49": "ETHER"
   }
  },
  "KALOS_ROUTE_6": {
@@ -2295602,6 +2295624,10 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "35,15": "ANTIDOTE",
+   "69,28": "TINY_MUSHROOM"
+  },
   "trainer_spots": [
    "Poke Fan Family Jan & Erin",
    "Backpacker Jerome",
@@ -2296798,7 +2296824,12 @@
       },
       "_look": "sheet:kx_gardener.png"
      }
-    ]
+    ],
+    "hidden": {
+     "43,41": "RARE_CANDY",
+     "19,66": "X_SP_ATK",
+     "59,25": "PRETTY_WING"
+    }
    }
   },
   "inside": {
@@ -2299760,6 +2299791,14 @@
     0
    ]
   },
+  "hidden": {
+   "74,8": "SUPER_POTION",
+   "52,73": "PEARL",
+   "51,87": "ULTRA_BALL",
+   "10,28": "HEART_SCALE",
+   "34,80": "STARDUST",
+   "41,91": "HEART_SCALE"
+  },
   "wild_patches": {
    "yellow": [
     [
@@ -2300877,6 +2300916,10 @@
     119
    ]
   },
+  "hidden": {
+   "14,13": "RARE_CANDY",
+   "22,33": "X_ATTACK"
+  },
   "landings": [
    [
     41,
@@ -2301113,7 +2301156,10 @@
     "_look": "sheet:b2_item_ball.png"
    }
   ],
-  "edge_to": {}
+  "edge_to": {},
+  "hidden": {
+   "83,3": "SUPER_REPEL"
+  }
  },
  "GLITTERING_CAVE": {
   "art": [
@@ -2302731,6 +2302777,12 @@
     0
    ]
   },
+  "hidden": {
+   "62,60": "ETHER",
+   "13,33": "PEARL",
+   "59,14": "X_SPEED",
+   "82,75": "PROTEIN"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2302999,6 +2303051,11 @@
     34,
     2
    ]
+  },
+  "hidden": {
+   "35,71": "REVIVE",
+   "26,45": "PARALYZE_HEAL",
+   "26,42": "BURN_HEAL"
   },
   "wild_patches": {
    "yellow": [
@@ -2305116,6 +2305173,10 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "18,19": "SUPER_POTION",
+   "51,18": "THUNDER_STONE"
+  },
   "trainer_spots": [
    "Brains & Brawn Frank & Sly",
    "Psychic Emanuel",
@@ -2307468,6 +2307529,11 @@
    "34,58": "tower"
   },
   "edge_to": {},
+  "hidden": {
+   "2,116": "X_SP_ATK",
+   "27,98": "STARDUST",
+   "42,60": "MAX_REPEL"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2307803,6 +2307869,12 @@
     0,
     28
    ]
+  },
+  "hidden": {
+   "16,19": "HONEY",
+   "36,64": "NET_BALL",
+   "77,21": "WATER_STONE",
+   "90,44": "ICE_HEAL"
   },
   "wild_patches": {
    "yellow": [
@@ -2308706,6 +2308778,11 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "93,87": "STAR_PIECE",
+   "24,140": "HYPER_POTION",
+   "11,79": "HEART_SCALE"
+  },
   "trainer_spots": [
    "Swimmer Isla",
    "Fisherman Ewan",
@@ -2309260,6 +2309337,9 @@
       "_look": "sheet:kx_worker_2.png"
      }
     ],
+    "hidden": {
+     "13,22": "MAX_REPEL"
+    },
     "signs": [
      [
       "COUMARINE CITY POKEMON GYM",
@@ -2310442,6 +2310522,10 @@
     42
    ]
   },
+  "hidden": {
+   "8,7": "ELIXIR",
+   "22,37": "AWAKENING"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2310764,6 +2310848,18 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "32,64": "POWER_PLANT_PASS",
+   "100,47": "GUARD_SPEC",
+   "64,37": "HEAT_ROCK",
+   "86,22": "NEST_BALL",
+   "45,43": "HYPER_POTION",
+   "52,20": "PP_UP",
+   "107,51": "X_ACCURACY",
+   "87,95": "STARDUST",
+   "142,52": "FIRE_STONE",
+   "73,41": "STAR_PIECE"
+  },
   "wild_patches": {
    "rough": [
     [
@@ -2311123,9 +2311219,6 @@
      87
     ]
    ]
-  },
-  "hidden": {
-   "25,85": "POWER_PLANT_PASS"
   },
   "barred": [
    {
@@ -2330739,6 +2330832,11 @@
     56
    ]
   },
+  "hidden": {
+   "8,109": "SUPER_POTION",
+   "22,65": "TINY_MUSHROOM",
+   "8,40": "REVIVE"
+  },
   "trainer_spots": [
    "Fairy Tale Girl Imogen",
    "Pokemon Ranger Reed",
@@ -2332618,6 +2332716,11 @@
     0
    ]
   },
+  "hidden": {
+   "3,43": "TINY_MUSHROOM",
+   "32,12": "LEAF_STONE",
+   "12,26": "ULTRA_BALL"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2332898,6 +2333001,12 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "44,9": "DUSK_BALL",
+   "47,34": "BURN_HEAL",
+   "49,46": "POKE_BALLS",
+   "83,39": "HYPER_POTION"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2333917,6 +2334026,12 @@
     0
    ]
   },
+  "hidden": {
+   "90,32": "HP_UP",
+   "41,1": "ANTIDOTE",
+   "54,12": "TINY_MUSHROOM",
+   "77,65": "PRETTY_WING"
+  },
   "wild_patches": {
    "red": [
     [
@@ -2334840,6 +2334955,11 @@
     104,
     73
    ]
+  },
+  "hidden": {
+   "15,22": "REPEL",
+   "39,67": "RARE_CANDY",
+   "68,72": "BIG_MUSHROOM"
   },
   "wild_patches": {
    "yellow": [
@@ -2336721,6 +2336841,11 @@
    "7,3": "house_gourgeist"
   },
   "edge_to": {},
+  "hidden": {
+   "1,49": "HEAL_BALL",
+   "2,0": "X_SPEED",
+   "23,54": "NUGGET"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2337150,6 +2337275,9 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "56,47": "X_SP_DEF"
+  },
   "trainer_spots": [
    "Artist Salvador",
    "Hiker Ross"
@@ -2337321,6 +2337449,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "21,29": "ICE_HEAL",
+     "49,4": "DUSK_BALL"
+    },
     "links": {
      "43,0": [
       "2f",
@@ -2337690,6 +2337822,12 @@
       }
      }
     ],
+    "hidden": {
+     "48,31": "DIRE_HIT",
+     "14,33": "PEARL",
+     "33,39": "SUPER_POTION",
+     "61,8": "ICE_HEAL"
+    },
     "links": {
      "48,35": [
       "1f",
@@ -2338266,6 +2338404,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "30,52": "ELIXIR",
+     "25,10": "PP_UP"
+    },
     "scenes": [
      {
       "trigger": {
@@ -2339090,6 +2339232,10 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "76,30": "TIMER_BALL",
+   "143,90": "PARALYZE_HEAL"
+  },
   "wild_patches": {
    "rough": [
     [
@@ -2342183,7 +2342329,10 @@
       },
       "_look": "sheet:kx_waitress.png"
      }
-    ]
+    ],
+    "hidden": {
+     "23,0": "SUN_STONE"
+    }
    }
   },
   "inside": {
@@ -2342199,6 +2342348,11 @@
    "34,3": "sundial"
   },
   "edge_to": {},
+  "hidden": {
+   "36,8": "PRETTY_WING",
+   "67,15": "ESCAPE_ROPE",
+   "53,40": "SUPER_REPEL"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2344885,6 +2345039,12 @@
     0
    ]
   },
+  "hidden": {
+   "8,21": "POKE_BALLS",
+   "41,16": "ETHER",
+   "41,47": "HONEY",
+   "48,43": "SUPER_POTION"
+  },
   "wild_patches": {
    "red": [
     [
@@ -2345441,7 +2345601,10 @@
       },
       "_look": "sheet:b2_item_ball.png"
      }
-    ]
+    ],
+    "hidden": {
+     "21,15": "NORMAL_GEM"
+    }
    },
    "tunnel_e": {
     "theme": "room",
@@ -2345756,6 +2345919,12 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "8,34": "DUSK_BALL",
+     "1,22": "HYPER_POTION",
+     "32,2": "MOON_STONE",
+     "73,8": "MAX_REPEL"
+    },
     "links": {
      "61,23": [
       "b1f",
@@ -2346147,6 +2346316,11 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "13,46": "IRON",
+     "54,51": "DIRE_HIT",
+     "46,39": "MAX_POTION"
+    },
     "links": {
      "69,64": [
       "1f",
@@ -2347061,6 +2347235,13 @@
     65
    ]
   },
+  "hidden": {
+   "8,26": "PRETTY_WING",
+   "17,17": "ETHER",
+   "30,37": "BURN_HEAL",
+   "45,45": "PRISM_SCALE",
+   "36,19": "POKE_BALLS"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2347279,6 +2347460,13 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "54,30": "NET_BALL",
+   "70,41": "ANTIDOTE",
+   "43,55": "DAMP_ROCK",
+   "29,43": "ESCAPE_ROPE",
+   "21,43": "TIMER_BALL"
+  },
   "wild_patches": {
    "yellow": [
     [
@@ -2349748,6 +2349936,11 @@
    "59,8": "house_bulkup"
   },
   "edge_to": {},
+  "hidden": {
+   "46,0": "ICY_ROCK",
+   "32,29": "X_SP_ATK",
+   "38,8": "FULL_HEAL"
+  },
   "scenes": []
  },
  "KALOS_ROUTE_20": {
@@ -2349973,6 +2350166,13 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "63,37": "REPEAT_BALL",
+   "83,88": "ANTIDOTE",
+   "142,12": "MENTAL_HERB",
+   "45,92": "TINY_MUSHROOM",
+   "11,6": "BALM_MUSHROOM"
+  },
   "wild_patches": {
    "red": [
     [
@@ -2351128,6 +2351328,11 @@
    ]
   ],
   "edge_to": {},
+  "hidden": {
+   "8,17": "HONEY",
+   "38,35": "PRETTY_WING",
+   "24,22": "HONEY"
+  },
   "wild_patches": {
    "purple": [
     [
@@ -2355274,6 +2355479,12 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "48,32": "GUARD_SPEC",
+   "3,54": "PP_UP",
+   "50,9": "PEARL_STRING",
+   "26,1": "ELIXIR"
+  },
   "wild_patches": {
    "purple": [
     [
@@ -2356476,6 +2356687,9 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "25,42": "X_ATTACK"
+    },
     "trainer_spots": [
      "Ace Trainer Bence",
      "Black Belt Markus",
@@ -2356610,6 +2356824,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "6,10": "FULL_HEAL",
+     "11,33": "HYPER_POTION"
+    },
     "trainer_spots": [
      "Backpacker Farid"
     ],
@@ -2356731,6 +2356949,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "16,31": "ULTRA_BALL",
+     "19,0": "SMOOTH_ROCK"
+    },
     "trainer_spots": [
      "Black Belt Ander",
      "Brains & Brawn Arman & Hugo",
@@ -2356900,6 +2357122,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "16,32": "REVIVE",
+     "49,32": "PRETTY_WING"
+    },
     "scenes": [
      {
       "trigger": {
@@ -2357068,6 +2357294,9 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "57,9": "MAX_REPEL"
+    },
     "trainer_spots": [
      "Pokemon Ranger Petra",
      "Veteran Inga",
@@ -2357190,6 +2357419,10 @@
       }
      }
     ],
+    "hidden": {
+     "24,31": "X_DEFENSE",
+     "30,8": "MAX_ETHER"
+    },
     "trainer_spots": [
      "Hiker Corwin",
      "Artist Vincent",
@@ -2357303,6 +2357536,9 @@
      "_shadows": true
     },
     "people": [],
+    "hidden": {
+     "11,11": "STAR_PIECE"
+    },
     "trainer_spots": [
      "Veteran Gilles",
      "Veteran Catrina",
@@ -2360802,6 +2361038,10 @@
    "36,32": "maison"
   },
   "edge_to": {},
+  "hidden": {
+   "29,2": "MAX_REVIVE",
+   "58,22": "PP_UP"
+  },
   "scenes": [
    {
     "trigger": "enter",
@@ -2360920,6 +2361160,9 @@
    ]
   ],
   "edge_to": {},
+  "hidden": {
+   "3,6": "OVAL_STONE"
+  },
   "boss_spot": [
    8,
    8
@@ -2361061,6 +2361304,9 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "53,9": "BIG_NUGGET"
+  },
   "boss_spot": [
    36,
    22

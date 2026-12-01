@@ -205,4 +205,35 @@ for _slot in (5, 11):
 g.data.data = _new_game
 g.story_manager = story = _story0
 
+print("hidden items (X's own 151, xhidden.py): found on the walked maps")
+_tm2 = json.load(open("assets/town_maps.json", encoding="utf-8"))
+
+
+def _beside(m, spot):
+    """An open tile beside a hidden spot and the step from it onto the spot."""
+    x, y = spot
+    for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+        a, b = x + dx, y + dy
+        if 0 <= b < len(m["art"]) and 0 <= a < len(m["art"][b]) and m["art"][b][a] in '."':
+            return (a, b), (-dx, -dy)
+    return None, None
+
+
+for _area, _walk in (("SANTALUNE_CITY", "town"), ("KALOS_ROUTE_13", "route")):
+    _m = _tm2[_area]
+    _k, _item = next(iter(_m["hidden"].items()))
+    _spot = tuple(map(int, _k.split(",")))
+    _from, (_dx, _dy) = _beside(_m, _spot)
+    _had = story.inventory.get(_item, 0)
+    _st = town(_area, _from, face=(_dx, _dy)) if _walk == "town" else walked(_area, _from)
+    go(_dx, _dy)
+    settle(120)
+    check(story.inventory.get(_item, 0) == _had + 1,
+          f"{_area}: X's hidden {_item} at {_spot}, found by stepping onto it ({_had} -> {story.inventory.get(_item, 0)})")
+    _again = story.inventory.get(_item, 0)
+    _st = town(_area, _from, face=(_dx, _dy)) if _walk == "town" else walked(_area, _from)
+    go(_dx, _dy)
+    settle(120)
+    check(story.inventory.get(_item, 0) == _again, f"{_area}: found once only")
+
 print(f"##### {len(fails)} failures")
