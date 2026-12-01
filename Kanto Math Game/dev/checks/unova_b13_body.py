@@ -313,6 +313,33 @@ _nac = json.dumps(_tmb["PAST_NACRENE_CITY"]["rooms"]["house_se"])
 check('"Lillil"' in _nac and '"Fluffee"' in _nac and '"w1_nacrene_trade"' in _nac,
       "two years ago: Nacrene's Cottonee / Petilil trade (White's zone 23 person 1) by your version")
 
+_dv = json.dumps(_tmb["PAST_DRIFTVEIL_CITY"]["rooms"]["house_b"]); _uv = json.dumps(_tmb["PAST_UNDELLA_TOWN"]["rooms"]["villa_w"])
+check('"Redeye"' in _dv and '"Blueeye"' in _dv and '"Gorge"' in _uv and '"season:summer"' in _uv,
+      "two years ago: Driftveil's Basculin for a Minccino, Undella's summer Munchlax for a Cinccino (White's trade scripts)")
+flags["unova_version"] = "WHITE_2"; flags.pop("w1_driftveil_trade", None)
+_mc = mk(572); _mc.level = 20; story.player_team = [_mc]
+st = town("PAST_DRIFTVEIL_CITY", (3, 6), "house_b")
+talk(st, "Man who wants Minccino ")
+settle(200)
+_bs = next((p for p in story.player_team if p and int(getattr(p, "meta_id", p.id) or 0) == 550), None)
+check(_bs is not None and _bs.form == "blue_striped" and _bs.level == 25 and str(getattr(_bs, "nickname", "")) == "Blueeye",
+      f"a White 2 player's Minccino for Blueeye: a Blue-Striped Basculin, Lv 25 ({_bs and (_bs.id, _bs.form, _bs.level, getattr(_bs, 'nickname', None))})")
+flags["unova_version"] = "BLACK_2"
+
+print("14) roadmap: each Mart's second clerk, Black 2's specialty counter (dev/builders/unova_shops.py)")
+from src.states.systems.mart import PokeMartState as _PMS
+_got = {}
+for _area, _want in (("CASTELIA_CITY", {"HEAL_BALL", "NET_BALL", "NEST_BALL"}), ("ACCUMULA_TOWN", {"REPEAT_BALL", "NEST_BALL", "QUICK_BALL"}),
+                     ("UNDELLA_TOWN", {"LUXURY_BALL", "DIVE_BALL"})):
+    story.current_area_key = _area
+    _m = _PMS(g, g.current_state)
+    _got[_area] = _want - set(_m._shop_items())
+check(not any(_got.values()), f"Castelia's Heal / Net / Nest Balls, Accumula's Repeat / Nest / Quick, Undella's Luxury / Dive on the shelves (missing: {_got})")
+story.current_area_key = "MISTRALTON_CITY"
+_tms = set(_PMS(g, g.current_state)._shop_items())
+_mt = {e["item"] for e in SP["MISTRALTON_CITY"]["extra_stock"]}
+check(len(_mt) == 4 and _mt <= _tms, f"Mistralton's TM department: Hail, Sunny Day, Rain Dance, Sandstorm on the shelves ({sorted(_mt)})")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

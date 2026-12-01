@@ -4352,7 +4352,18 @@
           "badge_reward": "WAVE",
           "victory_flag": "b2_wave_badge"
         }
-      }
+      },
+      "extra_stock": [
+        {
+          "item": "LUXURY_BALL"
+        },
+        {
+          "item": "DIVE_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        }
+      ]
     },
     "STRANGE_HOUSE": {
       "area_type": "dungeon",
@@ -5899,7 +5910,66 @@
           "target_area": "REVERSAL_MOUNTAIN"
         }
       ],
-      "level": 28
+      "level": 28,
+      "extra_stock": [
+        {
+          "item": "POKE_BALLS"
+        },
+        {
+          "item": "GREAT_BALL"
+        },
+        {
+          "item": "ULTRA_BALL"
+        },
+        {
+          "item": "POTION"
+        },
+        {
+          "item": "SUPER_POTION"
+        },
+        {
+          "item": "HYPER_POTION"
+        },
+        {
+          "item": "MAX_POTION"
+        },
+        {
+          "item": "FULL_RESTORE"
+        },
+        {
+          "item": "REVIVE"
+        },
+        {
+          "item": "ANTIDOTE"
+        },
+        {
+          "item": "PARALYZE_HEAL"
+        },
+        {
+          "item": "AWAKENING"
+        },
+        {
+          "item": "BURN_HEAL"
+        },
+        {
+          "item": "ICE_HEAL"
+        },
+        {
+          "item": "FULL_HEAL"
+        },
+        {
+          "item": "ESCAPE_ROPE"
+        },
+        {
+          "item": "REPEL"
+        },
+        {
+          "item": "SUPER_REPEL"
+        },
+        {
+          "item": "MAX_REPEL"
+        }
+      ]
     },
     "TUBELINE_BRIDGE": {
       "area_type": "wild_route",
@@ -11694,7 +11764,15 @@
           ]
         }
       },
-      "surf_pool_percentages": "VIRBANK_CITY_SURF_PERCENTAGES"
+      "surf_pool_percentages": "VIRBANK_CITY_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "HEAL_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        }
+      ]
     },
     "PAST_NUVEMA_TOWN": {"area_type": "town", "route_name": "Nuvema Town (two years ago)", "region": "UNOVA", "era": "past", "travel_options": [{"text": "Route 1", "target_area": "PAST_UNOVA_ROUTE_1"}], "explore_options": [], "on_enter_event": null},
     "NUVEMA_TOWN": {
@@ -11747,7 +11825,18 @@
         }
       ],
       "next_area": "UNOVA_ROUTE_2",
-      "on_enter_event": null
+      "on_enter_event": null,
+      "extra_stock": [
+        {
+          "item": "REPEAT_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        },
+        {
+          "item": "QUICK_BALL"
+        }
+      ]
     },
     "PAST_STRIATON_CITY": {
       "area_type": "town",
@@ -11922,7 +12011,12 @@
           ]
         }
       },
-      "surf_pool_percentages": "PAST_STRIATON_CITY_SURF_PERCENTAGES"
+      "surf_pool_percentages": "PAST_STRIATON_CITY_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "HEAL_BALL"
+        }
+      ]
     },
     "STRIATON_CITY": {
       "area_type": "town",
@@ -12247,9 +12341,42 @@
           ]
         }
       },
-      "surf_pool_percentages": "STRIATON_CITY_SURF_PERCENTAGES"
+      "surf_pool_percentages": "STRIATON_CITY_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "TM129"
+        },
+        {
+          "item": "TM064"
+        }
+      ]
     },
-    "PAST_NACRENE_CITY": {"area_type": "town", "route_name": "Nacrene City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Pinwheel Forest", "target_area": "PAST_PINWHEEL_FOREST_OUTSIDE"}, {"text": "Route 3", "target_area": "PAST_UNOVA_ROUTE_3"}], "explore_options": []},
+    "PAST_NACRENE_CITY": {
+      "area_type": "town",
+      "route_name": "Nacrene City (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "travel_options": [
+        {
+          "text": "Pinwheel Forest",
+          "target_area": "PAST_PINWHEEL_FOREST_OUTSIDE"
+        },
+        {
+          "text": "Route 3",
+          "target_area": "PAST_UNOVA_ROUTE_3"
+        }
+      ],
+      "explore_options": [],
+      "extra_stock": [
+        {
+          "item": "HEAL_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        }
+      ]
+    },
     "NACRENE_CITY": {
       "area_type": "town",
       "route_name": "Nacrene City",
@@ -12348,7 +12475,35 @@
       "on_enter_event": null,
       "bw_chapter": true
     },
-    "PAST_CASTELIA_CITY": {"area_type": "town", "route_name": "Castelia City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Skyarrow Bridge", "target_area": "PAST_SKYARROW_BRIDGE"}, {"text": "Route 4", "target_area": "PAST_UNOVA_ROUTE_4"}], "explore_options": []},
+    "PAST_CASTELIA_CITY": {
+      "area_type": "town",
+      "route_name": "Castelia City (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "travel_options": [
+        {
+          "text": "Skyarrow Bridge",
+          "target_area": "PAST_SKYARROW_BRIDGE"
+        },
+        {
+          "text": "Route 4",
+          "target_area": "PAST_UNOVA_ROUTE_4"
+        }
+      ],
+      "explore_options": [],
+      "extra_stock": [
+        {
+          "item": "HEAL_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        }
+      ]
+    },
     "PAST_SKYARROW_BRIDGE": {"area_type": "dungeon", "route_name": "Skyarrow Bridge (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "battle_type": "cave", "min_rounds": 1, "trainer_pool": [], "route_menu": []},
     "PAST_UNOVA_ROUTE_4": {
       "area_type": "wild_route",
@@ -13318,7 +13473,51 @@
         ]
       }
     },
-    "PAST_NIMBASA_CITY": {"area_type": "town", "route_name": "Nimbasa City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 5", "target_area": "PAST_UNOVA_ROUTE_5"}, {"text": "Route 16", "target_area": "PAST_UNOVA_ROUTE_16"}, {"text": "Route 4", "target_area": "PAST_UNOVA_ROUTE_4"}], "explore_options": []},
+    "PAST_NIMBASA_CITY": {
+      "area_type": "town",
+      "route_name": "Nimbasa City (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "travel_options": [
+        {
+          "text": "Route 5",
+          "target_area": "PAST_UNOVA_ROUTE_5"
+        },
+        {
+          "text": "Route 16",
+          "target_area": "PAST_UNOVA_ROUTE_16"
+        },
+        {
+          "text": "Route 4",
+          "target_area": "PAST_UNOVA_ROUTE_4"
+        }
+      ],
+      "explore_options": [],
+      "extra_stock": [
+        {
+          "item": "TM273"
+        },
+        {
+          "item": "TM274"
+        },
+        {
+          "item": "TM082"
+        },
+        {
+          "item": "TM180"
+        },
+        {
+          "item": "TM075"
+        },
+        {
+          "item": "TM236"
+        },
+        {
+          "item": "TM074"
+        }
+      ]
+    },
     "PAST_UNOVA_ROUTE_5": {
       "area_type": "wild_route",
       "route_name": "Route 5 (two years ago)",
@@ -13973,7 +14172,18 @@
           ]
         }
       },
-      "surf_pool_percentages": "PAST_DRIFTVEIL_CITY_SURF_PERCENTAGES"
+      "surf_pool_percentages": "PAST_DRIFTVEIL_CITY_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        },
+        {
+          "item": "DUSK_BALL"
+        }
+      ]
     },
     "PAST_COLD_STORAGE": {
       "area_type": "wild_route",
@@ -16947,7 +17157,38 @@
         ]
       }
     },
-    "PAST_MISTRALTON_CITY": {"area_type": "town", "route_name": "Mistralton City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Chargestone Cave", "target_area": "PAST_CHARGESTONE_CAVE"}, {"text": "Route 7", "target_area": "PAST_UNOVA_ROUTE_7"}], "explore_options": []},
+    "PAST_MISTRALTON_CITY": {
+      "area_type": "town",
+      "route_name": "Mistralton City (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "travel_options": [
+        {
+          "text": "Chargestone Cave",
+          "target_area": "PAST_CHARGESTONE_CAVE"
+        },
+        {
+          "text": "Route 7",
+          "target_area": "PAST_UNOVA_ROUTE_7"
+        }
+      ],
+      "explore_options": [],
+      "extra_stock": [
+        {
+          "item": "TM241"
+        },
+        {
+          "item": "TM049"
+        },
+        {
+          "item": "TM050"
+        },
+        {
+          "item": "TM051"
+        }
+      ]
+    },
     "PAST_UNOVA_ROUTE_7": {
       "area_type": "wild_route",
       "route_name": "Route 7 (two years ago)",
@@ -22129,7 +22370,18 @@
           33
         ]
       },
-      "surf_pool_percentages": "PAST_ICIRRUS_CITY_SURF_PERCENTAGES"
+      "surf_pool_percentages": "PAST_ICIRRUS_CITY_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "TM143"
+        },
+        {
+          "item": "TM166"
+        },
+        {
+          "item": "TM141"
+        }
+      ]
     },
     "PAST_DRAGONSPIRAL_TOWER": {
       "area_type": "dungeon",
@@ -25218,7 +25470,39 @@
         ]
       }
     },
-    "PAST_OPELUCID_CITY": {"area_type": "town", "route_name": "Opelucid City (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 9", "target_area": "PAST_UNOVA_ROUTE_9"}, {"text": "Route 11", "target_area": "PAST_UNOVA_ROUTE_11"}, {"text": "Route 10", "target_area": "PAST_UNOVA_ROUTE_10"}], "explore_options": []},
+    "PAST_OPELUCID_CITY": {
+      "area_type": "town",
+      "route_name": "Opelucid City (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "travel_options": [
+        {
+          "text": "Route 9",
+          "target_area": "PAST_UNOVA_ROUTE_9"
+        },
+        {
+          "text": "Route 11",
+          "target_area": "PAST_UNOVA_ROUTE_11"
+        },
+        {
+          "text": "Route 10",
+          "target_area": "PAST_UNOVA_ROUTE_10"
+        }
+      ],
+      "explore_options": [],
+      "extra_stock": [
+        {
+          "item": "DUSK_BALL"
+        },
+        {
+          "item": "TIMER_BALL"
+        },
+        {
+          "item": "QUICK_BALL"
+        }
+      ]
+    },
     "PAST_UNOVA_ROUTE_10": {
       "area_type": "wild_route",
       "route_name": "Route 10 (two years ago)",
@@ -25775,7 +26059,50 @@
         ]
       }
     },
-    "PAST_POKEMON_LEAGUE": {"area_type": "town", "route_name": "Pokémon League (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Victory Road", "target_area": "PAST_VICTORY_ROAD"}, {"text": "N's Castle", "target_area": "PAST_N_CASTLE"}], "explore_options": []},
+    "PAST_POKEMON_LEAGUE": {
+      "area_type": "town",
+      "route_name": "Pokémon League (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "travel_options": [
+        {
+          "text": "Victory Road",
+          "target_area": "PAST_VICTORY_ROAD"
+        },
+        {
+          "text": "N's Castle",
+          "target_area": "PAST_N_CASTLE"
+        }
+      ],
+      "explore_options": [],
+      "extra_stock": [
+        {
+          "item": "HEAL_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        },
+        {
+          "item": "QUICK_BALL"
+        },
+        {
+          "item": "DUSK_BALL"
+        },
+        {
+          "item": "TIMER_BALL"
+        },
+        {
+          "item": "REPEAT_BALL"
+        },
+        {
+          "item": "LUXURY_BALL"
+        }
+      ]
+    },
     "PAST_N_CASTLE": {"area_type": "dungeon", "route_name": "N's Castle (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "battle_type": "cave", "min_rounds": 1, "trainer_pool": [], "route_menu": [], "backgrounds": {"main": "victory_road_unova.png", "battle": "battle_victory_road_unova.png"}},
     "PAST_UNOVA_ROUTE_11": {
       "area_type": "wild_route",
@@ -27957,7 +28284,15 @@
           ]
         }
       },
-      "surf_pool_percentages": "PAST_UNDELLA_TOWN_SURF_PERCENTAGES"
+      "surf_pool_percentages": "PAST_UNDELLA_TOWN_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "LUXURY_BALL"
+        },
+        {
+          "item": "DIVE_BALL"
+        }
+      ]
     },
     "PAST_UNDELLA_BAY": {
       "area_type": "wild_route",
@@ -36607,7 +36942,18 @@
       ],
       "next_area": "UNOVA_ROUTE_4",
       "on_enter_event": null,
-      "department_store": true
+      "department_store": true,
+      "extra_stock": [
+        {
+          "item": "HEAL_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        }
+      ]
     },
     "NIMBASA_CITY": {
       "area_type": "town",
@@ -36698,6 +37044,20 @@
         {
           "text": "Join Avenue",
           "target_area": "JOIN_AVENUE"
+        }
+      ],
+      "extra_stock": [
+        {
+          "item": "TM082"
+        },
+        {
+          "item": "TM180"
+        },
+        {
+          "item": "TM075"
+        },
+        {
+          "item": "TM074"
         }
       ]
     },
@@ -36855,7 +37215,18 @@
           "friend:bianca"
         ],
         "flag_check": "defeated_bianca_driftveil"
-      }
+      },
+      "extra_stock": [
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        },
+        {
+          "item": "DUSK_BALL"
+        }
+      ]
     },
     "MISTRALTON_CITY": {
       "area_type": "town",
@@ -36936,7 +37307,21 @@
           "target_area": "CHARGESTONE_CAVE"
         }
       ],
-      "next_area": "UNOVA_ROUTE_7"
+      "next_area": "UNOVA_ROUTE_7",
+      "extra_stock": [
+        {
+          "item": "TM241"
+        },
+        {
+          "item": "TM049"
+        },
+        {
+          "item": "TM050"
+        },
+        {
+          "item": "TM051"
+        }
+      ]
     },
     "ICIRRUS_CITY": {
       "area_type": "town",
@@ -37968,7 +38353,18 @@
           57
         ]
       },
-      "surf_pool_percentages": "ICIRRUS_CITY_SURF_PERCENTAGES"
+      "surf_pool_percentages": "ICIRRUS_CITY_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "DUSK_BALL"
+        },
+        {
+          "item": "TIMER_BALL"
+        },
+        {
+          "item": "QUICK_BALL"
+        }
+      ]
     },
     "LACUNOSA_TOWN": {
       "area_type": "town",
@@ -37983,6 +38379,17 @@
         {
           "text": "Route 13",
           "target_area": "UNOVA_ROUTE_13"
+        }
+      ],
+      "extra_stock": [
+        {
+          "item": "TM143"
+        },
+        {
+          "item": "TM166"
+        },
+        {
+          "item": "TM141"
         }
       ]
     },
@@ -38181,7 +38588,15 @@
           ]
         }
       },
-      "surf_pool_percentages": "UNDELLA_TOWN_SURF_PERCENTAGES"
+      "surf_pool_percentages": "UNDELLA_TOWN_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "LUXURY_BALL"
+        },
+        {
+          "item": "DIVE_BALL"
+        }
+      ]
     },
     "OPELUCID_CITY": {
       "area_type": "town",
@@ -38264,6 +38679,17 @@
         {
           "text": "Route 11",
           "target_area": "UNOVA_ROUTE_11"
+        }
+      ],
+      "extra_stock": [
+        {
+          "item": "DUSK_BALL"
+        },
+        {
+          "item": "TIMER_BALL"
+        },
+        {
+          "item": "QUICK_BALL"
         }
       ]
     },
@@ -38903,6 +39329,32 @@
         {
           "text": "CHALLENGE LEAGUE",
           "action": "GYM"
+        }
+      ],
+      "extra_stock": [
+        {
+          "item": "HEAL_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        },
+        {
+          "item": "QUICK_BALL"
+        },
+        {
+          "item": "DUSK_BALL"
+        },
+        {
+          "item": "TIMER_BALL"
+        },
+        {
+          "item": "REPEAT_BALL"
+        },
+        {
+          "item": "LUXURY_BALL"
         }
       ]
     },
