@@ -1,0 +1,18 @@
+{
+ "BLACK_CITY:THUNDER_STONE:Black City Market": "Area 2 of the Black Tower cleared; weekdays, one a day, $10,000",
+ "BLACK_CITY:PROTECTOR:Black City Market": "Area 2 of the Black Tower cleared; weekends, one a day, $10,000",
+ "BLACK_CITY:FIRE_STONE:Black City Market": "Area 5 of the Black Tower cleared; weekdays, one a day, $20,000",
+ "BLACK_CITY:METAL_COAT:Black City Market": "Area 5 of the Black Tower cleared; weekends, one a day, $20,000",
+ "BLACK_CITY:DUSK_STONE:Black City Market": "Area 8 of the Black Tower cleared; weekdays, one a day, $40,000",
+ "BLACK_CITY:UPGRADE:Black City Market": "Area 8 of the Black Tower cleared; weekends, one a day, $40,000",
+ "BLACK_CITY:DAWN_STONE:Black City Market": "Area 10 of the Black Tower cleared; weekdays, one a day, $60,000",
+ "BLACK_CITY:DUBIOUS_DISC:Black City Market": "Area 10 of the Black Tower cleared; weekends, one a day, $60,000",
+ "WHITE_FOREST:LEAF_STONE:outside": "Area 2 of the White Treehollow cleared; weekdays, one a day, $10,000",
+ "WHITE_FOREST:DEEP_SEA_TOOTH:outside": "Area 2 of the White Treehollow cleared; weekends, one a day, $10,000",
+ "WHITE_FOREST:WATER_STONE:outside": "Area 5 of the White Treehollow cleared; weekdays, one a day, $20,000",
+ "WHITE_FOREST:DEEP_SEA_SCALE:outside": "Area 5 of the White Treehollow cleared; weekends, one a day, $20,000",
+ "WHITE_FOREST:SHINY_STONE:outside": "Area 8 of the White Treehollow cleared; weekdays, one a day, $40,000",
+ "WHITE_FOREST:DRAGON_SCALE:outside": "Area 8 of the White Treehollow cleared; weekends, one a day, $40,000",
+ "WHITE_FOREST:OVAL_STONE:outside": "Area 10 of the White Treehollow cleared; weekdays, one a day, $60,000",
+ "WHITE_FOREST:KINGS_ROCK:outside": "Area 10 of the White Treehollow cleared; weekends, one a day, $60,000"
+}

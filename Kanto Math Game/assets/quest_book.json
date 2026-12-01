@@ -627,6 +627,19 @@
       {"mission": "kalos_za99", "title": "Galerie de la Lune", "say": "Yveltal is heading for the roof of the Galerie de la Lune, in Rouge."},
       {"mission": "kalos_za100", "title": "To Keep the World in Balance", "say": "Xerneas and Yveltal are both safe. L is waiting at Hotel Z."},
       {"mission": "kalos_za101", "title": "Zygarde", "say": "Zygarde is waiting at the top of Prism Tower."}
+    ]},
+    {"title": "Lumiose Side Missions", "chapters": [
+      {"mission": "kalos_za200", "title": "Burn, Litleo, Burn", "say": "Armie's Fire team is spoiling for a battle on South Boulevard, past the taxi lot."},
+      {"mission": "kalos_za201", "title": "Full Course: One Star", "say": "Rintaro serves three Gourmets in a row at Restaurant Le Nah."},
+      {"mission": "kalos_za202", "title": "Moves That Put Up a Wall", "say": "A Psychic near Hotel Z hides behind Reflect and Light Screen."},
+      {"mission": "kalos_za203", "title": "Watch Out for Traps", "say": "A Hiker on South Boulevard's west side has set traps all over the court."},
+      {"mission": "kalos_za204", "title": "Pidgeot Soaring High", "say": "A Bird Keeper on North Boulevard wants to show off a whole flock of Pidgey."},
+      {"mission": "kalos_za205", "title": "Full Course: Two Stars", "say": "Rintaro's second course: five Gourmets back to back at Le Nah."},
+      {"mission": "kalos_za206", "title": "Some Unusual Pokémon", "say": "A girl in the southern plazas battles with Pokémon from Galar."},
+      {"mission": "kalos_za207", "title": "A Fateful Swing of a Metronome", "say": "A Fairy Fan near Hotel Z battles with nothing but Metronome."},
+      {"mission": "kalos_za208", "title": "The Nervous Novice Cabbie", "say": "A new cabbie at South Boulevard's taxi lot only knows one way. Take a ride."},
+      {"mission": "kalos_za209", "title": "Full Course: Three Stars", "say": "Rintaro's hardest course: ten Gourmets in a row at Le Nah."},
+      {"mission": "kalos_za210", "title": "Let Us Battle Artistically", "say": "An Artist in Centrico Plaza says battle is art, and art is an explosion."}
     ]}
   ],
   "ORRE": [
