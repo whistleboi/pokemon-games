@@ -6,6 +6,15 @@
   "FARTHEST_HOLLOW_DAY_PERCENTAGES": {"66": 30, "327": 30, "744": 20, "524": 10, "703": 10},
   "TEN_CARAT_HILL_NIGHT_PERCENTAGES": {"303": 30, "703": 20, "524": 20, "41": 20, "54": 10},
   "TEN_CARAT_HILL_DAY_PERCENTAGES": {"303": 30, "703": 20, "524": 20, "41": 20, "54": 10},
+  "BROOKLET_HILL_PERCENTAGES": {"60": 20, "54": 20, "278": 20, "751": 10, "46": 10, "283": 10, "755": 10},
+  "BROOKLET_HILL_NIGHT_PERCENTAGES": {"283": 20, "60": 20, "54": 20, "278": 20, "755": 20},
+  "BROOKLET_HILL_DAY_PERCENTAGES": {"751": 20, "60": 20, "54": 20, "278": 20, "46": 20},
+  "ALOLA_ROUTE_5_NIGHT_PERCENTAGES": {"506": 20, "731": 20, "736": 20, "753": 20, "10": 10, "11": 9, "12": 1},
+  "ALOLA_ROUTE_5_DAY_PERCENTAGES": {"506": 20, "731": 20, "736": 20, "753": 20, "10": 10, "11": 9, "12": 1},
+  "PANIOLA_RANCH_NIGHT_PERCENTAGES": {"749": 40, "179": 30, "506": 20, "128": 5, "241": 5},
+  "PANIOLA_RANCH_DAY_PERCENTAGES": {"749": 40, "179": 30, "506": 20, "128": 5, "241": 5},
+  "ALOLA_ROUTE_4_NIGHT_PERCENTAGES": {"506": 30, "731": 25, "749": 20, "736": 10, "2001": 10, "133": 5},
+  "ALOLA_ROUTE_4_DAY_PERCENTAGES": {"506": 20, "749": 20, "174": 20, "731": 15, "736": 10, "734": 10, "133": 5},
   "VERDANT_CAVERN_PERCENTAGES": {"41": 35, "2008": 35, "714": 30},
   "VERDANT_CAVERN_NIGHT_PERCENTAGES": {"41": 35, "2008": 35, "714": 30},
   "VERDANT_CAVERN_DAY_PERCENTAGES": {"41": 35, "2008": 35, "714": 30},
@@ -184,7 +193,7 @@
   "KALAE_BAY_PERCENTAGES": {"278": 40, "79": 20, "734": 15, "2001": 15, "371": 10},
   "HAUOLI_CEMETERY_PERCENTAGES": {"92": 40, "425": 20, "41": 20, "198": 20},
   "SANDY_CAVE_PERCENTAGES": {"41": 70, "54": 30},
-  "PANIOLA_RANCH_PERCENTAGES": {"749": 31, "506": 24, "241": 21, "128": 14, "179": 10},
+  "PANIOLA_RANCH_PERCENTAGES": {"749": 40, "179": 30, "506": 20, "128": 5, "241": 5},
   "ALOLA_ROUTE_6_PERCENTAGES": {"731": 22, "133": 19, "506": 17, "736": 13, "174": 8, "749": 6, "734": 6, "2001": 6, "39": 2},
   "HANO_BEACH_PERCENTAGES": {"771": 31, "72": 24, "456": 17, "278": 13, "120": 7, "769": 7},
   "AKALA_OUTSKIRTS_PERCENTAGES": {"278": 23, "759": 17, "299": 15, "129": 10, "746": 10, "170": 10, "735": 6, "2002": 6, "177": 2, "178": 1},
@@ -2317,16 +2326,14 @@
       "region": "ALOLA",
       "battle_type": "field",
       "wild_pool_percentages": "PANIOLA_RANCH_PERCENTAGES",
+      "day_pool_percentages": "PANIOLA_RANCH_DAY_PERCENTAGES",
+      "night_pool_percentages": "PANIOLA_RANCH_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Madame Elizabeth", "class": "BEAUTY", "sprite": "beauty.png", "team": [703], "rewards": {"balls": 3}},
-        {"name": "Pokemon Breeder Wesley", "class": "POKEFAN", "sprite": "pokefan_f.png", "team": [128], "rewards": {"balls": 3}},
-        {"name": "Pokemon Breeder Glenn", "class": "POKEFAN", "sprite": "pokefan_m.png", "team": [749], "rewards": {"balls": 3}},
-        {"name": "Rising Star Micah", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [506, 81], "rewards": {"balls": 4}},
-        {"name": "Gentleman Gerald", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [302], "rewards": {"balls": 3}},
-        {"name": "Ultra Recon Squad Dulse", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [803], "rewards": {"balls": 3}},
-        {"name": "Ultra Recon Squad Soliera", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [803], "rewards": {"balls": 3}},
-        {"name": "Pokemon Breeder Amanda", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [506, 58], "rewards": {"balls": 2}, "levels": [14, 15]}
+        {"name": "Madame Elizabeth", "class": "MADAME", "sprite": "lady.png", "team": [703], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Glenn", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_m.png", "team": [749], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Gentleman Gerald", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [302], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Rising Star Micah", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [506, 81], "levels": [15, 16], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "POKéMON NURSERY", "action": "DAYCARE", "color": "ORANGE" },
@@ -2403,8 +2410,7 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_4",
-        "sos_pool": "PANIOLA_TOWN_SOS_PERCENTAGES",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [729, 25, 714, 133], "levels": [16, 15, 14, 14], "team_choice": {"725": [729, 25, 714, 133], "728": [723, 25, 714, 133], "722": [726, 25, 714, 133]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hau_paniola", "dialogue": {"intro": ["{rival_name}: Akala Island! Let's celebrate with a battle!"], "player_won": ["{rival_name}: Aw, you're so strong! I'm going to keep at it!"], "player_lost": ["{rival_name}: Yes! I did it! Let's both keep going!"]}}, "flag_check": "defeated_hau_paniola", "condition": "has_fightinium_z_badge"}]
+        "sos_pool": "PANIOLA_TOWN_SOS_PERCENTAGES"
     },
     "SANDY_CAVE": {
       "area_type": "dungeon",
@@ -2738,7 +2744,7 @@
         {"text": "Route 1 (to Iki Town)", "target_area": "ALOLA_ROUTE_1"},
         {"text": "Route 2 (to Hau'oli Outskirts)", "target_area": "ALOLA_ROUTE_2"},
         {"text": "Verdant Cavern", "target_area": "VERDANT_CAVERN"},
-        {"text": "Heahea City", "target_area": "HEAHEA_CITY", "condition": "has_fightinium_z_badge"},
+        {"text": "Heahea City", "target_area": "HEAHEA_CITY", "condition": "al_grand_trial"},
         {"text": "Melemele Sea", "target_area": "MELEMELE_SEA"}
       ],
       "explore_options": [
@@ -2907,8 +2913,18 @@
       "route_name": "Brooklet Hill",
       "region": "ALOLA",
       "battle_type": "grass",
-      "wild_pool_percentages": "ALOLA_BROOKLET_HILL_PERCENTAGES",
+      "wild_pool_percentages": "BROOKLET_HILL_PERCENTAGES",
+      "day_pool_percentages": "BROOKLET_HILL_DAY_PERCENTAGES",
+      "night_pool_percentages": "BROOKLET_HILL_NIGHT_PERCENTAGES",
       "min_rounds": 2,
+      "story_weather": [{"when": ["al_bh_wishi1", "al_bh_wishi2", "not:al_lana_trial"], "weather": "RAIN"}],
+      "trainer_pool": [
+        {"name": "Fisherman Ernest", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [339, 118], "levels": [16, 16], "rewards": {"balls": 2}},
+        {"name": "Backpacker Mikiko", "class": "BACKPACKER", "sprite": "b2_backpacker_f.png", "team": [661], "levels": [16], "rewards": {"balls": 2}},
+        {"name": "Fisherman Herbert", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [60], "levels": [16], "rewards": {"balls": 2}},
+        {"name": "Fisherman Hal", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [72], "levels": [16], "rewards": {"balls": 2}},
+        {"name": "Fisherman Carl", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [129, 129, 129], "levels": [16, 16, 16], "rewards": {"balls": 2}}
+      ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -3158,14 +3174,15 @@
       "region": "ALOLA",
       "battle_type": "grass",
       "wild_pool_percentages": "ALOLA_ROUTE_4_PERCENTAGES",
+      "day_pool_percentages": "ALOLA_ROUTE_4_DAY_PERCENTAGES",
+      "night_pool_percentages": "ALOLA_ROUTE_4_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Cook Erwin", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [741, 742], "rewards": {"balls": 2}},
-        {"name": "Bellhop Jody", "class": "BELLHOP", "sprite": "gentleman.png", "team": [425], "rewards": {"balls": 2}, "levels": [14]},
-        {"name": "Collector Bryan", "class": "COLLECTOR", "sprite": "pokemaniac.png", "team": [446, 371], "rewards": {"balls": 2}, "levels": [13, 14]},
-        {"name": "Sightseer Scotty", "class": "SIGHTSEER", "sprite": "pokefan.png", "team": [19], "rewards": {"balls": 2}, "levels": [14]},
-        {"name": "Cook Ernie", "class": "COOK", "sprite": "veteran.png", "team": [742], "rewards": {"balls": 2}, "levels": [14]},
-        {"name": "Sightseer Perdita", "class": "SIGHTSEER", "sprite": "pokefan.png", "team": [52], "rewards": {"balls": 2}, "levels": [14]}
+        {"name": "Bellhop Jody", "class": "BELLHOP", "sprite": "gentleman.png", "team": [753], "levels": [14], "rewards": {"balls": 2}},
+        {"name": "Collector Bryan", "class": "COLLECTOR", "sprite": "pt_collector.png", "team": [446, 371], "levels": [14, 14], "rewards": {"balls": 2}},
+        {"name": "Sightseer Scotty", "class": "SIGHTSEER", "sprite": "b2_backpacker_m.png", "team": [19], "levels": [14], "rewards": {"balls": 2}},
+        {"name": "Sightseer Perdita", "class": "SIGHTSEER", "sprite": "b2_backpacker_f.png", "team": [52], "levels": [14], "rewards": {"balls": 2}},
+        {"name": "Cook Ernie", "class": "COOK", "sprite": "veteran.png", "team": [742], "levels": [14], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -3184,14 +3201,17 @@
       "region": "ALOLA",
       "battle_type": "grass",
       "wild_pool_percentages": "ALOLA_ROUTE_5_PERCENTAGES",
+      "day_pool_percentages": "ALOLA_ROUTE_5_DAY_PERCENTAGES",
+      "night_pool_percentages": "ALOLA_ROUTE_5_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Ace Trainer Makoa", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [741, 754], "rewards": {"balls": 3}},
-        {"name": "Preschooler Isa", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [440], "rewards": {"balls": 2}, "levels": [15]},
-        {"name": "Preschooler Nico", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [174], "rewards": {"balls": 2}, "levels": [15]},
-        {"name": "Pokemon Breeder Yuka", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [755, 165], "rewards": {"balls": 2}, "levels": [15, 16]},
-        {"name": "Rising Star Justin", "class": "RISING_STAR", "sprite": "acetrainer_m.png", "team": [627], "rewards": {"balls": 2}, "levels": [17]},
-        {"name": "Rising Star Lauren", "class": "RISING_STAR", "sprite": "acetrainer_m.png", "team": [629], "rewards": {"balls": 2}, "levels": [17]}
+        {"name": "Preschooler Isa", "class": "TWINS", "sprite": "twins.png", "team": [546], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Preschooler Nico", "class": "TWINS", "sprite": "twins.png", "team": [548], "levels": [15], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Yuka", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_f.png", "team": [755, 165], "levels": [16, 16], "rewards": {"balls": 2}},
+        {"name": "Rising Star Lauren", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [629], "levels": [17], "rewards": {"balls": 2}},
+        {"name": "Rising Star Justin", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [627], "levels": [17], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Cory", "class": "POKEMON_BREEDER", "sprite": "pt_breeder_m.png", "team": [46, 167], "levels": [16, 16], "rewards": {"balls": 2}},
+        {"name": "Trial Guide Bronson", "class": "TRIAL_GUIDE", "sprite": "acetrainer_m.png", "team": [79, 122], "levels": [24, 24], "rewards": {"balls": 2}, "movesets": {"79": ["CONFUSION", "WATER-GUN", "YAWN"], "122": ["PSYWAVE", "DOUBLE-SLAP", "LIGHT-SCREEN", "REFLECT"]}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3204,8 +3224,7 @@
         {"text": "Paniola Ranch", "action": "EXIT", "target_area": "PANIOLA_RANCH", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "BROOKLET_HILL",
-        "sos_pool": "ALOLA_ROUTE_5_SOS_PERCENTAGES",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{friend_name}", "class": "RIVAL", "sprite": "{friend_character}", "is_boss_battle": true, "team": [570, 772, 41], "levels": [17, 18, 17], "rewards": {"balls": 6}, "victory_flag": "defeated_gladion_route5", "dialogue": {"intro": ["{friend_name}: ...You. Battle me. I need to see how strong I really am."], "player_won": ["{friend_name}: Hmph. Not bad."], "player_lost": ["{friend_name}: Is that all?"]}}, "flag_check": "defeated_gladion_route5", "condition": "has_fightinium_z_badge"}]
+        "sos_pool": "ALOLA_ROUTE_5_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_7": {
       "area_type": "wild_route",
@@ -3627,8 +3646,8 @@
   ],
   "ALOLA_ROUTE_1_PERCENTAGES": {"10": 35, "427": 30, "734": 18, "2001": 18},
   "ALOLA_ROUTE_2_PERCENTAGES": {"23": 20, "296": 15, "96": 15, "235": 10, "676": 6, "2010": 6, "63": 6, "734": 5, "2001": 5, "58": 4, "742": 4, "21": 4},
-  "ALOLA_ROUTE_4_PERCENTAGES": {"731": 20, "133": 17, "506": 16, "749": 11, "736": 11, "174": 7, "734": 6, "2001": 6, "739": 6},
-  "ALOLA_ROUTE_5_PERCENTAGES": {"753": 16, "11": 14, "736": 13, "10": 12, "12": 12, "506": 7, "731": 5, "732": 5, "438": 5, "2008": 5, "739": 5},
+  "ALOLA_ROUTE_4_PERCENTAGES": {"506": 25, "749": 20, "731": 20, "174": 10, "736": 10, "734": 5, "133": 5, "2001": 5},
+  "ALOLA_ROUTE_5_PERCENTAGES": {"506": 20, "731": 20, "736": 20, "753": 20, "10": 10, "11": 9, "12": 1},
   "ALOLA_ROUTE_7_PERCENTAGES": {"771": 18, "129": 14, "746": 14, "120": 14, "456": 11, "72": 11, "278": 11, "2008": 7},
   "ALOLA_ROUTE_8_PERCENTAGES": {"757": 11, "732": 10, "456": 8, "759": 8, "129": 7, "746": 7, "170": 7, "734": 6, "72": 5, "278": 5, "661": 5, "662": 5, "458": 4, "2001": 4, "767": 3, "223": 3, "739": 3},
   "ALOLA_ROUTE_10_PERCENTAGES": {"22": 22, "227": 16, "166": 14, "168": 14, "674": 11, "735": 8, "2002": 8, "739": 5, "204": 3},

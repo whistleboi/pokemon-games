@@ -820,7 +820,8 @@ ROUTE_20 = route(
 RANCH_OUTSIDE = route(
     444, {}, {1: ["FLOCCESY RANCH", "Meet lots of Pokemon! Just off Floccesy Town."]},
     exits={"v": ("UNOVA_ROUTE_20", [(x, 31) for x in range(12, 17)]), "^": ("FLOCCESY_RANCH", [(13, 21), (14, 21), (15, 21)])},
-    hidden={"28,31": "balls"},
+    # (11-30, ucanon: the hidden Poke Ball the file has at Route 20's (28, -1) - the row above its top edge - is on Route 20's
+    #  own top tile (28, 0) now; here it stood in a wall)
 )
 RANCH_PEOPLE = {
     0: _say("{rival_name}", "{rival_name}: Let's find that Herdier!", condition=["b2_hugh_ranch", "not:b2_herdier_found"],
@@ -1029,6 +1030,7 @@ VIRBANK_PEOPLE = {
         "gift_item": {"balls": 5}, "flag": "b2_virbank_balls",
         "done": ["A Magnemite from the complex shrugs off Roxie's poison!"]}},
     17: _say("Sailor on the pier", "The sea air's the best! Watch the big ships come in from Castelia."),
+    12: _ball("Poke Ball up the north path", "RARE_CANDY", "b2_virbank_rare_candy", name="a Rare Candy"),   # (11-30, ucanon)
     15: _say("Man at the pier's end", "On a clear day you can see Castelia City from here. Not that it's ever clear!"),
     # Team Plasma at the docks (the game's people 7-11): Roxie, Hugh and three Grunts; talk to the one in the middle
     7: _say("Roxie", "Roxie: Help us out, {player_name}! These creeps are after people's Pokemon!", condition=DOCK),
@@ -5239,7 +5241,7 @@ RM_INSIDE["story_maps"] = [{"when": ["unova_version:WHITE_2"], "map": _rm_inside
     {0: ("Battle Girl Chan", 2), 1: ("Backpacker Kiyo", 5), 2: ("Black Belt Corey", 2), 3: ("Hiker Markus", 5),
      4: ("Pokemon Ranger Lewis", 2), 5: ("Ace Trainer Cora", 4), 6: ("Ace Trainer Ray", 5), 7: ("Doctor Derek", 1),
      14: ("Backpacker Kumiko", 4), 15: ("Hiker Jared", 5)})}]
-RM_INSIDE["rooms"]["lake"]["hidden"] = {"26,12": "WATER_GEM"}
+RM_INSIDE["rooms"]["lake"]["hidden"] = {"25,11": "WATER_GEM"}   # (the file's tile, 11-30 ucanon: found by walking into the rock)
 RM_INSIDE["story_maps"][0]["map"]["rooms"]["lake"]["hidden"] = {"6,6": "FIRE_GEM"}
 
 # --- the Strange House: the ground floor as you find it (462), then as the furniture moves (511, 514), the library below (510,
@@ -7297,6 +7299,8 @@ LEAGUE_HOF["exits"] = {"v": "ROOM:temple"}
 LEAGUE_HOF["scenes"] = [{"trigger": "enter", "condition": ["beat_unova_champion", "not:b2_hall_of_fame"], "flag": "b2_hall_of_fame",
                          "cast": [], "call": ["Iris: This is the Hall of Fame. Your team will be recorded here forever!"],
                          "event": {"scene": "hall_of_fame", "travel": "ASPERTIA_CITY", "land": ["home", 2, 2],   # (13c: down from your room)
+                                   "clear": ["hall_of_fame_due_UNOVA_POKEMON_LEAGUE"],   # (11-30: Iris's win brings you back here)
+                                   "flag": "b2_hall_of_fame",   # (set as it runs, as the past's: the travel home ends the scene before its own flag)
                                    "lines": ["...The new Champion headed for home."]}}]
 LEAGUE_CENTER = room(146, {0: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
                            2: _say("Clerk ", "Stock up! Past here there's no turning back till it's over."),
@@ -9735,7 +9739,7 @@ def _past_east():
                                   )},
                inside={"20,3": "b1f", "4,17": "b1f"}, title="Relic Castle (two years ago)")
     rc["rooms"]["b1f"]["title"] = "Relic Castle B1F"
-    rc["rooms"]["b1f"]["hidden"] = {"10,10": "ELIXIR"}
+    rc["rooms"]["b1f"]["hidden"] = {"4,9": "ELIXIR"}   # (White's tile, 11-30 ucanon)
     rc["rooms"]["b1f"]["split"] = True   # (two parts, each from its own way down)
     _put_char(rc["rooms"]["b1f"], 16, 4, ".")   # (into the stairs' pocket from the way you come in: BW drops you there through
     #  1F's quicksand - the Journal's PT_FULL found no way in, 11-29)
@@ -10131,14 +10135,14 @@ def _past_storm():
                    "<": ("PAST_CHARGESTONE_CAVE_B1F", [(53, 5), (20, 42), (64, 50)])},
         trainers={10: "Scientist Ronald", 11: "Ace Trainer Jared", 12: "Scientist Naoko", 13: "Ace Trainer Corky",
                   14: "Hiker Hardy", 17: "Scientist Orville"},
-        hidden={"25,54": "HP_UP", "40,11": "MAX_POTION", "28,10": "ELIXIR"},
+        hidden={"23,54": "HP_UP", "38,11": "MAX_POTION", "26,10": "ELIXIR"},   # (White's tiles, 11-30 ucanon)
         extra_people=[(7, 45, _say("Bianca", "Bianca: I plan on staying here and catching Pokemon! Traveling is about encounters, "
                                    "you know!"))],   # (the file stands her on the Professor's tile: she steps aside)
         title="Chargestone Cave (two years ago)")
     c2 = route(196, {2: _pball("Poke Ball by the blue rocks", "THUNDER_STONE", "cc_thunder_stone", "a Thunder Stone"),
                      9: _pball("Poke Ball on the east ledge", "TIMER_BALL", "cc_timer_ball", "a Timer Ball")},
                {}, exits={"^": ("PAST_CHARGESTONE_CAVE", [(39, 5), (9, 42), (47, 50)]), "v": ("PAST_CHARGESTONE_CAVE_B2F", [(27, 8)])},
-               trainers={8: "Doctor Wayne"}, hidden={"56,42": "REVIVE", "31,44": "PARALYZE_HEAL"},
+               trainers={8: "Doctor Wayne"}, hidden={"42,42": "REVIVE", "17,44": "PARALYZE_HEAL"},
                title="Chargestone Cave (two years ago)")
     c3 = route(197, {5: _sage("Bronius", 188, [
                          "Bronius: When I saw you in Castelia, I did not care about your existence. Here, Ghetsis tested you...",
@@ -10426,7 +10430,7 @@ def _past_peaks():
                4: _pball("Poke Ball in the south", "FULL_HEAL", "tw_full_heal", "a Full Heal"),
                6: _pball("Poke Ball in the north", "REVIVE", "tw_revive", "a Revive")},
               {3: "Ace Trainer Caroll", 5: "Worker Brand", 8: "Doctor Hank"},
-              {"39,10": "IRON", "47,33": "RARE_CANDY", "27,11": "STARDUST"},
+              {"39,8": "IRON", "47,31": "RARE_CANDY", "27,9": "STARDUST"},   # (White's tiles, 11-30 ucanon; the Rare Candy's rock opened to by the sweep)
               {"side": (room(204, {}, {}, (21, 28)), "21,28")}),
         201: ({4: _pball("Poke Ball in the west", "PP_UP", "tw_pp_up", "a PP Up"),
                12: _pball("Poke Ball by the south-west wall", "NUGGET", "tw_nugget", "a Nugget"),
@@ -10932,8 +10936,9 @@ def _past_victory():
     cave_battles = {216: (0, 244, "Ace Trainer Shanta"), 217: (0, 251, "Veteran Tiffany"), 218: (0, 245, "Ace Trainer Cathy"),
                     221: (0, 246, "Ace Trainer Dwayne"), 223: (0, 248, "Black Belt Tyrone"), 224: (0, 249, "Doctor Logan"),
                     226: (0, 247, "Ace Trainer David"), 227: (0, 250, "Veteran Martell")}
-    cave_hidden = {217: {"7,11": "HYPER_POTION"}, 219: {"3,9": "ULTRA_BALL"}, 222: {"16,10": "MAX_REVIVE", "25,18": "MAX_POTION"},
-                   224: {"6,9": "REVIVE"}, 227: {"20,24": "FULL_HEAL", "16,12": "CARBOS"}}
+    cave_hidden = {217: {"6,10": "HYPER_POTION"}, 219: {"2,8": "ULTRA_BALL"},   # (White's tiles, 11-30 ucanon)
+                   222: {"16,10": "MAX_REVIVE", "25,18": "MAX_POTION"},
+                   224: {"6,9": "REVIVE"}, 227: {"20,16": "FULL_HEAL", "16,4": "CARBOS"}}
     for z, (n, tid, name) in cave_battles.items():
         cave_people[z][n] = {"text": name, "action": "EVENT", "condition": ["not:w1_vr_%d" % tid], "event": {
             "lines": ["Victory Road is the last trial before the League. Show me what you've got!"], "battle": _w1(tid),
@@ -12212,7 +12217,7 @@ for _r, _t in (("grounds", "Dragonspiral Tower"), ("f1", "Dragonspiral Tower 1F"
                ("f3", "Dragonspiral Tower 3F"), ("f4", "Dragonspiral Tower 4F"), ("f5", "Dragonspiral Tower 5F"),
                ("f6", "Dragonspiral Tower 6F"), ("top", "Dragonspiral Tower 7F")):
     DT_FLOORS[_r]["title"] = _t
-DRAGONSPIRAL = route(205, {},   # (the file's NeverMeltIce at (14, 19) sits in the foot's wall on our grid: left out)
+DRAGONSPIRAL = route(205, {},   # (the file's NeverMeltIce at (14, 19): stood there by the canon sweep at the end, 11-30)
                      {}, exits={"v": ("ICIRRUS_CITY", [(x, 31) for x in range(17, 23)])},
                      rooms=DT_FLOORS, inside={"19,13": "grounds", "20,13": "grounds"}, title="Dragonspiral Tower")
 _doors(DRAGONSPIRAL, DRAGONSPIRAL["inside"])
@@ -12253,14 +12258,15 @@ def _today_isles():
     toP2_e = [y for y in range(32) if o(R17, 31, y) and o(P2, 0, y)]
     toP2_n = [x for x in range(32, 64) if o(R17, x, 32) and o(P2, x - 32, 31)]
     r17 = route(423, {
-        6: _ball("Poke Ball on a shoal", "DIVE_BALL", "b2_r17_dive_ball", name="a Dive Ball"),
-        7: _ball("Poke Ball on the sandbar", "PEARL_STRING", "b2_r17_pearl_string", name="a Pearl String")},
+        6: _ball("Poke Ball on a shoal", "BLUE_SHARD", "b2_r17_blue_shard", name="a Blue Shard"),   # (11-30, ucanon: the file's
+        7: _ball("Poke Ball on the sandbar", "DIVE_BALL", "b2_r17_dive_ball", name="a Dive Ball"),   #  people 6-8, items 7004-7006)
+        8: _ball("Poke Ball in the shallows", "PEARL_STRING", "b2_r17_pearl_string", name="a Pearl String")},
         {}, exits={"<": ("UNOVA_ROUTE_18", [(0, y) for y in to18]), ">": ("P2_LABORATORY", [(32, y) for y in toP2_e]),
                    "^": ("P2_LABORATORY", [(x, 31) for x in toP2_n if x != 32 or 31 not in toP2_e]),
                    "v": ("UNOVA_ROUTE_1", [(63, y) for y in (43, 44, 45)])},
         trainers={0: "Fisherman Bucky", 1: "Fisherman Lydon", 2: "Swimmer F Ruth", 3: "Swimmer M Wright", 4: "Swimmer M Jeffery",
                   5: "Swimmer F Dara"},
-        hidden={"31,5": "BLUE_SHARD", "11,20": "BLUE_SHARD"}, title="Route 17")
+        hidden={"29,16": "SHOAL_SALT", "35,33": "SHOAL_SHELL", "40,51": "BLUE_SHARD"}, title="Route 17")   # (the file's, ucanon)
     _wall(r17, 33, 0, 63, 30)
     for _y in range(32):
         if _y not in toP2_e:
@@ -12300,7 +12306,9 @@ def _today_isles():
         {}, exits={">": ("UNOVA_ROUTE_17", [(63, y) for y in to18])},
         trainers={3: "Veteran Gina", 4: "Veteran Vincent", 5: "Black Belt Zachary", 6: "Hiker Stephen", 7: "Veteran Chester",
                   8: "Battle Girl Wendy", 9: "Veteran Maya"},
-        hidden={"16,46": "RARE_CANDY"}, rooms={"house": house}, inside={"28,33": "house"}, title="Route 18")
+        hidden={"26,6": "PP_MAX", "57,13": "HEART_SCALE", "43,26": "PEARL", "49,40": "PRISM_SCALE", "34,57": "RARE_CANDY",
+                "13,58": "PEARL_STRING"},   # (the file's six, 11-30 ucanon)
+        rooms={"house": house}, inside={"28,33": "house"}, title="Route 18")
     _doors(r18, r18["inside"])
     for p in GEO["387"]["people"]:   # (the file's boulders: Strength)
         if p["code"] == 8195:
@@ -12799,3 +12807,89 @@ _put_char(TODAY_IS["p2"], 25, 12, "f")
 TODAY_IS["p2"]["exits"]["f"] = "PLASMA_FRIGATE"
 TODAY_IS["p2"].setdefault("edge_to", {})["25,12"] = [9, 30]
 TODAY_IS["p2"].setdefault("gated_exits", {})["PLASMA_FRIGATE"] = ["b2_chasm_done"]
+
+
+# ---- the canon sweep (11-30, kanto_handoff/unova_map_tools/ucanon.py): hidden items Black 2 has that the walked maps lacked,
+# at the file's own tiles (a solid one is found by walking into it, dungeon.py _hidden_item)
+CANON_HIDDEN = {"TWIST_MOUNTAIN_MIDDLE": {"28,24": "FULL_RESTORE"}, "UNOVA_ROUTE_20": {"28,0": "POKE_BALLS"},   # (the file's (28, -1))
+                "TWIST_MOUNTAIN_UPPER": {"49,8": "RARE_CANDY", "3,60": "ULTRA_BALL", "55,60": "YELLOW_SHARD"},
+                "TWIST_MOUNTAIN_NORTH": {"7,11": "RARE_BONE"},
+                "CLAY_TUNNEL": {"15,28": "FULL_HEAL", "5,36": "BLUE_SHARD"},
+                "CLAY_TUNNEL_WEST": {"14,29": "STEEL_GEM", "11,39": "WATER_STONE"},
+                "CLAY_TUNNEL_DEPTHS": {"23,30": "BIG_NUGGET", "26,49": "IRON"},
+                ("HUMILAU_CITY", "trade"): {"9,5": "FULL_RESTORE"},   # (in the Mantine trader's house, zone 467)
+                # two years ago (White's, ucanon --white)
+                ("PAST_RELIC_CASTLE", "r164"): {"24,24": "SUPER_POTION"}, ("PAST_RELIC_CASTLE", "r187"): {"8,11": "PP_MAX"},
+                "PAST_LIBERTY_GARDEN": {"2,22": "ULTRA_BALL"}, "PAST_UNDELLA_BAY": {"24,16": "HEART_SCALE"},
+                ("PAST_UNOVA_ROUTE_6", "mc1"): {"20,3": "HYPER_POTION", "3,17": "ELIXIR"},
+                ("PAST_UNOVA_ROUTE_6", "mc2"): {"5,9": "PP_UP", "19,27": "HYPER_POTION", "7,28": "ULTRA_BALL"},
+                ("PAST_UNOVA_ROUTE_6", "guidance"): {"28,7": "ULTRA_BALL", "7,9": "CARBOS"}}
+for _k, _h in CANON_HIDDEN.items():
+    if isinstance(_k, tuple):   # (a room of the map)
+        MAPS[_k[0]]["rooms"][_k[1]].setdefault("hidden", {}).update(_h)
+        continue
+    for _m in [MAPS[_k]] + [s_["map"] for s_ in MAPS[_k].get("story_maps") or []]:
+        _m.setdefault("hidden", {}).update(_h)
+# and the item balls our grids had walled in: stood where the file has them, the fewest wall tiles opened to them
+CANON_BALLS = {"ICIRRUS_CITY": [(8, 30, "MAX_ELIXIR", "b2_icirrus_max_elixir", "a Max Elixir", "Poke Ball by the west houses")],
+               "DRAGONSPIRAL_TOWER": [(14, 19, "NEVER_MELT_ICE", "b2_dt_never_melt_ice", "a NeverMeltIce", "Poke Ball at the tower's foot")],
+               "PAST_ICIRRUS_CITY": [(8, 30, "RARE_CANDY", "w1_icirrus_rare_candy", "a Rare Candy", "Poke Ball by the west houses")],
+               "PAST_DRAGONSPIRAL_TOWER": [(14, 19, "NUGGET", "w1_dt_nugget", "a Nugget", "Poke Ball at the tower's foot")]}
+for _k, _bs in CANON_BALLS.items():
+    for _m in [MAPS[_k]] + [s_["map"] for s_ in MAPS[_k].get("story_maps") or []]:
+        for _x, _y, _it, _fl, _nm, _lb in _bs:
+            if _m["art"][_y][_x] != "N":
+                _add_person(_m, _x, _y, _ball(_lb, _it, _fl, name=_nm))
+                _reach_item(_m, _x, _y)
+
+# and two years ago: White's trainers the past's rooms lacked (11-30, ucanon --white) - the Gym trainers of Lenora's library and
+# Clay's mine, the Rotation house's Ace Trainers (a double battle a floor: Rotation is played as a double, Jordan 11-19), the
+# Plasma Grunts on Dragonspiral 4F while N climbs (till Reshiram wakes) and the one in Relic Castle B1F (with 222-227)
+def _w1_battle(label, tid, flag, lines, won, cond=None, second=None):
+    b = _w1(tid)
+    b["dialogue"] = {"player_won": list(won)}
+    if second is not None:
+        b["battle_options"] = {"double": True, "second_trainer": _w1(second)}
+    out = {"text": label, "action": "EVENT", "event": {"lines": list(lines), "battle": b, "flag": flag, "done": list(won)}}
+    if cond:
+        out["condition"] = list(cond)
+    return out
+
+
+_GRUNT = ["Grunt: This tower's ours now! Turn back!"], ["Grunt: Hmph... Our king's already above us!"]
+CANON_W1_PEOPLE = {
+    ("PAST_NACRENE_CITY", "gym"): [(6, 24, _w1_battle("School Kid Carter", 86, "w1_gym_carter", [
+        "School Kid Carter: Quiet in the library! ...But a quiet battle is fine."], ["School Kid Carter: Shh... I lost."]))],
+    ("PAST_DRIFTVEIL_CITY", "mine"): [
+        (17, 19, _w1_battle("Clerk F Katie", 95, "w1_gym_katie", ["Clerk Katie: Even a clerk digs in Clay's mine!"],
+                            ["Clerk Katie: I'll stick to paperwork..."])),
+        (20, 19, _w1_battle("Worker Sterling", 202, "w1_gym_sterling", ["Worker Sterling: Hard hats on! Let's battle!"],
+                            ["Worker Sterling: Back to the drill, then."])),
+        (11, 23, _w1_battle("Worker Don", 203, "w1_gym_don", ["Worker Don: Clay's mine runs on hard work. And battles!"],
+                            ["Worker Don: You dug deeper than me."])),
+        (15, 23, _w1_battle("Clerk M Isaac", 168, "w1_gym_isaac", ["Clerk Isaac: I keep the books down here. Let's tally a win!"],
+                            ["Clerk Isaac: That doesn't add up..."])),
+        (20, 23, _w1_battle("Worker Felix", 201, "w1_gym_felix", ["Worker Felix: Clay's at the bottom. You have to get past me!"],
+                            ["Worker Felix: Go on down, then."]))],
+    ("PAST_OPELUCID_CITY", "house_ne"): [(5, 8, _w1_battle("Ace Trainers Eileen & Lou", 513, "w1_rotation_1f", [
+        "Ace Trainer Eileen: Welcome to the Rotation Battle House! Lou and I battle together - ready?"],
+        ["Ace Trainer Lou: Well spun! Come see us upstairs, too."], second=514))],
+    ("PAST_OPELUCID_CITY", "house_ne_2f"): [(6, 7, _w1_battle("Ace Trainers Eileen & Lou ", 604, "w1_rotation_2f", [
+        "Ace Trainer Lou: Upstairs we use our other team. Let's go!"], ["Ace Trainer Eileen: You've mastered the rotation!"],
+        second=605))],
+    ("PAST_DRAGONSPIRAL_TOWER", "f4"): [(x, y, _w1_battle("Team Plasma Grunt" + " " * k, tid, "w1_dt4_%d" % tid, _GRUNT[0], _GRUNT[1],
+                                                         cond=["not:w1_dt_reshiram", "not:w1_dt4_%d" % tid]))
+                                        for k, (x, y, tid) in enumerate(((6, 8, 302), (0, 17, 312), (18, 21, 303), (6, 24, 304),
+                                                                         (15, 24, 612)), start=1)],
+    ("PAST_RELIC_CASTLE", "b1f"): [(22, 18, _w1_battle("Team Plasma Grunt", 221, "w1_rc_221", [
+        "Grunt: Team Plasma is searching these ruins! Get lost!"], ["Grunt: Tch... the others are further down."],
+        cond=["w1_dt_reshiram", "not:w1_rc_221"]))]}
+for (_k, _rn), _ps in CANON_W1_PEOPLE.items():
+    _rm = MAPS[_k]["rooms"][_rn]
+    for _x, _y, _opt in _ps:
+        _add_person(_rm, _x, _y, _opt)
+        _reach_item(_rm, _x, _y)
+# a hidden item whose rock our grid walls in on every side: the fewest wall tiles opened to beside it (Twist Mountain's Rare Candy)
+_reach_item(MAPS["PAST_TWIST_MOUNTAIN_MIDDLE"], 47, 31)
+_reach_item(MAPS["VIRBANK_CITY"], 13, 1)   # (Virbank's Rare Candy, the file's north path ball: two wall tiles; our grid
+#  shuts its ledge off)

@@ -42,6 +42,11 @@ PLACES = {
     "TEN_CARAT_HILL": (20, [0]),             # (Carbink, Mawile, Psyduck, Roggenrola, Zubat)
     "FARTHEST_HOLLOW": (21, [0]),            # (Machop, Spinda, Rockruff, Roggenrola, Carbink)
     "SANDY_CAVE": (26, [0]),                 # (Psyduck, Zubat)
+    # batch 4 (11-30, main): the grass tables (Brooklet's surf / fishing and the den's left out with the others')
+    "ALOLA_ROUTE_4": (66, [0]),          # (Eevee, Igglybuff, Lillipup, Pikipek, Yungoos, Gumshoos, Mudbray; 6 the Berry pile)
+    "PANIOLA_RANCH": (121, [0]),         # (Tauros, Mareep, Miltank, Lillipup, Mudbray)
+    "ALOLA_ROUTE_5": (68, [4]),          # (the south fields: the Caterpie line, Lillipup, Pikipek, Gumshoos, Fomantis)
+    "BROOKLET_HILL": (85, [0]),          # (Paras, Psyduck, Poliwag, Wingull, Dewpider / Surskit)
 }
 
 

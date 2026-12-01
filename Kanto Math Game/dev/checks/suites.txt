@@ -183,6 +183,8 @@ unova_b12a              unova    story,batch
 unova_b12b              unova    story,batch
 unova_b12c              unova    story,batch
 unova_b13               unova    story,batch
+unova_canon            unova    canon,report
+canon_species_unova    unova    dex
 unova_start            unova    story,start
 
 # orre
@@ -234,6 +236,7 @@ kalos_b14              kalos    story
 kalos_b14b             kalos    story
 kalos_b14c             kalos    story
 kalos_b14e             kalos    story
+kalos_b14g             kalos    story
 kalos_b14d             kalos    story
 
 
@@ -312,3 +315,4 @@ alola_pilot            alola    story,start
 alola_b1               alola    story
 alola_b2               alola    story
 alola_b3               alola    story
+alola_b4               alola    story

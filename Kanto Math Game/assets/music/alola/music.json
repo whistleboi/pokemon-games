@@ -17,7 +17,13 @@
   "BIG_WAVE_BEACH": "mj_s02",
   "TEN_CARAT_HILL": "nj_endcave",
   "FARTHEST_HOLLOW": "nj_endcave",
-  "SANDY_CAVE": "nj_cave"
+  "SANDY_CAVE": "nj_cave",
+  "HEAHEA_CITY": "nj_c02",
+  "ALOLA_ROUTE_4": "nj_r_03",
+  "PANIOLA_TOWN": "nj_t02",
+  "PANIOLA_RANCH": "nj_farm",
+  "ALOLA_ROUTE_5": "nj_r_03",
+  "BROOKLET_HILL": "nj_r_03"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",
@@ -38,7 +44,13 @@
   "HAUOLI_CITY:salon": "xy_salon",
   "HAUOLI_CITY:marina": "nj_harbor",
   "HAUOLI_CITY:malasada": "nj_malasada",
-  "ALOLA_ROUTE_2:center": "nj_pokecen"
+  "ALOLA_ROUTE_2:center": "nj_pokecen",
+  "HEAHEA_CITY:ferry": "nj_harbor",
+  "HEAHEA_CITY:boutique": "xy_boutique",
+  "HEAHEA_CITY:center": "nj_pokecen",
+  "HEAHEA_CITY:lab": "nj_labo02",
+  "PANIOLA_TOWN:center": "nj_pokecen",
+  "ALOLA_ROUTE_5:center": "nj_pokecen"
  },
  "kinds": {
   "center": "nj_pokecen",

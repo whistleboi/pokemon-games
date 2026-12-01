@@ -5674,18 +5674,22 @@ _gift_scene(CENTRICO, "za_mm37", "za_got_zygardite",
 # (MM40-42, kalos-ahead).
 ZA_FINAL = {152: 154, 498: 500, 158: 160}   # (the starters' last stages: Meganium, Emboar, Feraligatr)
 HOTEL_Z["scenes"].append({"trigger": "enter", "condition": ["za_got_zygardite", "not:za_mm38a"], "flag": "za_mm38a", "cast": [],
-                          "call": ["(A few days later. Team MZ gather in the lobby, remembering AZ.)",
-                                   "Lida: Hotel Z stays open. He'd want that.",
-                                   "Naveen: And I'm redoing the uniforms. Obviously.",
-                                   "(Your phone buzzes: Jett and Vinnie want you at Prism Tower - about your wish.)"]})
+                          "call": ["(A Poke Ball waits on the table in room 202: AZ's Lucario. It's yours to look after now.)",
+                                   "Lida: Rank A, and you still haven't claimed your wish.",
+                                   "(Your partner found AZ's will: Hotel Z and Floette are left to Team MZ.)",
+                                   "Naveen: Hotel Z stays open, then. And I'm redoing the uniforms. Obviously.",
+                                   "(Vinnie calls: meet him at Centrico, where Prism Tower stood - and bring your wish.)"],
+                          "event": {"gift_pokemon": 448, "gift_level": ZL(70)}})
 _add_person(CENTRICO, *_street(CENTRICO, _CRT[0] - 2, _CRT[1] + 3), {
     "text": "Jett", "action": "EVENT", "_look": "sheet:kx_jett.png", "condition": ["za_mm38a", "not:za_mm38"],
-    "event": {"lines": ["Jett: You reached Rank A. A wish was promised - so, what will it be?",
-                        "(You wish for the Z-A Royale to go on.)",
-                        "Vinnie: Then the Infinite Royale it is. Everyone is registered - you, Team MZ, all of Lumiose's crews."],
+    "event": {"lines": ["(Outside Hotel Z, Ivor and Jacinthe agree for once: strong Trainers all over the city is what they both want.)",
+                        "Vinnie: Your partner may make a wish too. ...To find the one they're looking for? No? Very well.",
+                        "Jett: You reached Rank A. So, what will it be?",
+                        "(You answer: We all battle Pokemon together.)",
+                        "Jett: Then Quasartico keeps the Royale open - forever. The Infinite Z-A Royale."],
               "flag": "za_mm38"}})
 _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ_OUT[0] + 3, _HZ_OUT[1] + 1), _mz_battle(
-    "za_mm39_battle", ["za_mm38"], ["{mz}: The Infinite Royale's open - and I want my match. Floette and me, at full power!"],
+    "za_mm39_battle", ["za_royale_14"], ["{mz}: Reward match fifteen is me. Floette and me, at full power!"],
     "{mz}: ...You really are the best. Hey - there's Emma.",
     lambda s: [678, 706, ZA_FINAL[ZA_OTHERS[s][0]], 310, ZA_FINAL[ZA_OTHERS[s][1]], 670], [70, 70, 71, 71, 71, 72], mega=670))
 LUMIOSE_PLAZAS.setdefault("scenes", []).append({
@@ -5744,7 +5748,7 @@ for _m, _at, _pid, _nm in ZA_ALPHA:
     _add_person(_m, *_street(_m, *_at), dict(_za_fight(
         "Alpha " + _nm, "kx_clerk.png", ["(An Alpha %s, huge and restless, glowing with a strange light. Calm it down.)" % _nm],
         "za_alpha_" + _nm.lower(),
-        _za_battle("Alpha " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [75], "(The %s settles, and the strange light fades.)" % _nm,
+        _za_battle("Alpha " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [70], "(The %s settles, and the strange light fades.)" % _nm,
                    is_boss_battle=True), ["za_mm40_mable"]), _look="mon:%d" % _pid, color="RED"))
 _add_person(_LAB3, *_near_open(_LAB3, 16, 8), {
     "text": "Mable ", "action": "EVENT", "_look": "sheet:kx_mable.png",
@@ -5767,7 +5771,7 @@ _add_person(_Q2, *_near_open(_Q2, 6, 10), {
 for _n, (_pid, _nm) in enumerate(((71, "Victreebel"), (701, "Hawlucha"), (248, "Tyranitar")), 1):
     _add_person(_Q2, *_near_open(_Q2, 4 + 4 * _n, 4), dict(_za_fight(
         "Simulator %d" % _n, "kx_clerk.png", ["(The simulator hums. A Rogue Mega %s takes shape in the light.)" % _nm], "za_sim_%d" % _n,
-        _za_battle("Rogue Mega " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [75], "(The simulation ends.)", mega=_pid, is_boss_battle=True),
+        _za_battle("Rogue Mega " + _nm, "POKEMON", "b2_clerk_f.png", [_pid], [70], "(The simulation ends.)", mega=_pid, is_boss_battle=True),
         ["za_mm41_vinnie"] + (["za_sim_%d" % (_n - 1)] if _n > 1 else [])), _look="mon:%d" % _pid))
 _Q2.setdefault("scenes", []).append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": ["za_sim_3", "not:za_mm41_call"], "flag": "za_mm41_call",
                                      "cast": [], "call": ["Vinnie: It's crossed into the city - heading for the roof of the Galerie de la Lune, in Rouge. Go!"]})
@@ -5794,6 +5798,101 @@ _za_after(_ROOF, ZA_LEGEND["zygarde"], "za_mm42",
              "L: I'll travel, and look for ways to make the world better. It may take me three thousand years.",
              "L: Goodbye."])
 
+
+# ============================================ batch 14g: the Infinite Royale's reward matches, EX1-EX3 (11-30)
+# Bulbapedia's Part 27 (MM39's reward matches 1-20, the page's order; 15 is your partner) and Side Mission EX1, Game8 /
+# Serebii's Project M (EX2) and Raging Lightning (EX3). Jordan 11-30: EX3 included. Stand-ins: no points or tickets (the
+# Royale grind) - the Royale desk by Prism Tower's site gives the next match in order; EX1 and EX2 need no Mystery Gift
+# (the mission hands you the Diancite / the Mewtwonites) and open after MM42; EX3's Hyperspace (the Mega Dimension DLC)
+# is a portal outside the station leading to one battle, and Zeraora has no Mega form in our data yet (a plain boss).
+ROYALE = [("Driver Zach", "DRIVER", "b2_clerk_m.png", [79, 16, 25], [9, 10, 10], None),
+          ("Griselle", "PKMN_TRAINER", "b2_waiter.png", [663, 323, 142, 376, 668], [69, 69, 70, 70, 71], 668),
+          ("Lida", "PKMN_TRAINER", "b2_ace_trainer_f.png", [693, 584, 587, 134, 121], [69, 69, 69, 69, 70], 121),
+          ("Tarragon", "WORKER", "b2_worker.png", [450, 618, 660, 553, 530], [69, 69, 69, 69, 71], 530),
+          ("Grade-Schooler Xavi", "SCHOOL_KID", "b2_school_kid_m.png", [545, 199, 407, 65, 676], [68, 68, 68, 68, 69], None),
+          ("Gwynn", "HEX_MANIAC", "b2_lady.png", [354, 711, 94, 478, 609], [69, 69, 69, 69, 70], 609),
+          ("Lebanne", "MAID", "b2_waitress.png", [715, 697, 334, 445, 691], [69, 69, 69, 69, 70], 691),
+          ("Naveen", "PKMN_TRAINER", "b2_ace_trainer_m.png", [168, 302, 553, 681, 560], [69, 69, 69, 69, 70], 560),
+          ("Office Worker Yvon", "OFFICE_WORKER", "b2_clerk_m.png", [683, 80, 685, 709, 666], [68, 68, 68, 68, 69], None),
+          ("Waiter Rintaro", "WAITER", "b2_waiter.png", [512, 197, 516, 196, 514], [69, 69, 69, 69, 69], None),
+          ("Canari", "PKMN_TRAINER", "b2_ace_trainer_f.png", [695, 181, 618, 310, 702, 604], [69, 70, 70, 70, 70, 71], 604),
+          ("Mani", "PKMN_TRAINER", "b2_ace_trainer_m.png", [695, 587, 26, 135, 26], [68, 68, 68, 68, 69], None),   # (Alolan Raichu: our Raichu)
+          ("Detective Emma", "PKMN_TRAINER", "b2_ace_trainer_f.png", [181, 303, 428, 460, 448, 687], [70, 70, 70, 70, 70, 71], 687),
+          ("Corbeau", "PKMN_TRAINER", "b2_veteran.png", [24, 689, 407, 130, 569, 545], [69, 70, 70, 70, 70, 71], 545),
+          None,   # (15: your partner, outside Hotel Z - MM39's end)
+          ("Ivor", "BLACK_BELT", "b2_black_belt.png", [214, 308, 68, 701, 475, 870], [69, 70, 70, 70, 70, 71], 870),
+          ("Philippe", "PKMN_TRAINER", "b2_veteran.png", [208, 212, 306, 707, 227], [69, 69, 69, 69, 70], 227),
+          ("Lady Jacinthe", "LADY", "b2_lady.png", [703, 303, 699, 282, 700, 36], [69, 70, 70, 70, 70, 71], 36),
+          ("Grisham", "PKMN_TRAINER", "b2_veteran.png", [675, 687, 668, 248, 373, 6], [70, 70, 70, 71, 71, 72], 6),
+          ("Vinnie", "PKMN_TRAINER", "b2_clerk_f.png", [229, 319, 362, 428, 780], [69, 69, 69, 69, 71], 780)]
+_desk = []
+for _n, _r in enumerate(ROYALE, 1):
+    if _r is None:
+        continue
+    _who, _cls, _spr, _team, _lv, _mega = _r
+    _prev = "za_mm38" if _n == 1 else ("za_mm39" if _n == 16 else "za_royale_%d" % (_n - 1))
+    _kw = {"mega": _mega} if _mega else {}
+    _desk.append({"text": "Royale desk", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                  "condition": [_prev, "not:za_royale_%d" % _n],
+                  "event": {"lines": ["Desk: Infinite Z-A Royale, reward match %d. Your opponent tonight: %s." % (_n, _who)],
+                            "flag": "za_royale_%d" % _n,
+                            "battle": _za_battle(_who, _cls, _spr, _team, _lv, "Desk: Reward match %d - yours! A rare prize is on its way." % _n,
+                                                 is_boss_battle=True, **_kw)}})
+_desk.append(_say("Royale desk", "Desk: Reward match fifteen is your partner's, outside Hotel Z.", _look="sheet:kx_clerk.png",
+                  condition=["za_royale_14", "not:za_mm39"]))
+_desk.append(_say("Royale desk", "Desk: Twenty reward matches won! The Royale goes on - forever.", _look="sheet:kx_clerk.png",
+                  condition=["za_royale_20"]))
+_add_person(CENTRICO, *_street(CENTRICO, _CRT[0] + 2, _CRT[1] + 3), _desk)
+
+# ------------------------------------------------------------- EX1: Shine Bright like a Gemstone (Diancie)
+ZA_EX_OPEN = ZA_LEGEND["zygarde"]   # (after MM42 - Z-A needs the main story done + a Mystery Gift; here the mission gives the stone)
+_add_person(BUREAU, *_near_open(BUREAU, 4, 8), {
+    "text": "Mimi", "action": "EVENT", "_look": "mon:677", "condition": [ZA_EX_OPEN, "not:za_ex1_go"],
+    "event": {"lines": ["(Emma's Espurr, Mimi, twitches: an unusual psychic energy, somewhere in the city.)",
+                        "(You follow Emma and Mimi to a bakery stall - Emma was only hungry. You eat. Mimi isn't done.)",
+                        "(Across town, a Holovator up to the rooftops. Mega Crystals everywhere - far more than usual.)",
+                        "(A sparkling stone lies among them: the Diancite.)"],
+              "gift_item": {"DIANCITE": 1}, "flag": "za_ex1_go"}})
+_DIA = (_BUR[0] + 14, _BUR[1] + 4)
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_DIA), dict(_za_fight(
+    "Carbink", "kx_clerk.png", ["(Two Carbink drop onto the roof, shining. Something brighter follows them...)"], "za_ex1_carbink",
+    dict(_za_battle("Carbink", "POKEMON", "b2_clerk_f.png", [703], [66], "(The Carbink step aside.)"),
+         battle_options={"double": True, "second_trainer": _za_battle("Carbink", "POKEMON", "b2_clerk_f.png", [703], [66], "...")}),
+    ["za_ex1_go"]), _look="mon:703"))
+ZA_LEGEND.setdefault("diancie", "za_diancie")
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _DIA[0] + 2, _DIA[1]), _za_legend(
+    719, "Diancie", 70, "diancie", ["za_ex1_carbink"], ["(Diancie floats down among the crystals. Emma: catch it - carefully!)"]))
+_za_after(LUMIOSE_PLAZAS, ZA_LEGEND["diancie"], "za_ex1",
+          ["Emma: Anistar's Sundial... AZ's weapon made the first Mega Stones, three thousand years ago. Lysandre's made more.",
+           "Emma: And AZ once saw something in Hoenn that may have started Mega Evolution itself."])
+
+# ------------------------------------------------------------------------------- EX2: Project M (Mewtwo)
+_B3 = LABS["rooms"]["b3"]
+ZA_LEGEND.setdefault("mewtwo", "za_mewtwo")
+_add_person(_B3, *_near_open(_B3, 10, 10), [
+    {"text": "Big screen", "action": "EVENT", "_look": "sheet:b2_item_ball.png", "no_tag": True, "condition": [ZA_EX_OPEN, "not:za_ex2_go"],
+     "event": {"lines": ["(The old lab's big screen flickers on. Two Mega Stones sit in a tray beneath it: the Mewtwonite X and Y.)",
+                         "(Systems wake all over B3F. A containment door hisses open...)",
+                         "Mable (on the phone): That's Team Flare's Project M. Catch it before it gets loose in the city!"],
+               "gift_item": {"MEWTWONITE_X": 1, "MEWTWONITE_Y": 1}, "flag": "za_ex2_go"}},
+    _za_legend(150, "Mewtwo", 70, "mewtwo", ["za_ex2_go"], ["(Mewtwo floats out of the dark.)"])])
+_za_after(_B3, ZA_LEGEND["mewtwo"], "za_ex2",
+          ["Mable (hologram): Team Flare wanted it for the Ultimate Weapon. It wouldn't answer to the Mega Stones, so they shelved it."])
+
+# ----------------------------------------------------------------------- EX3: Raging Lightning (Zeraora)
+ZA_LEGEND.setdefault("zeraora", "za_zeraora")
+_add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, _ST_OUT[0] + 6, _ST_OUT[1] - 2), {
+    "text": "Boy on the roof", "action": "EVENT", "_look": "sheet:kx_youngster.png", "condition": ["za_ex1", "za_ex2", "not:za_ex3_candy"],
+    "event": {"lines": ["Boy: Trade? Your Canari Bread for my Popping Candy. Deal!",
+                        "(Ansha, the donut maker, tastes it and invents a new donut: the Plasma Donut. It crackles.)",
+                        "(Emma calls: a strange portal has opened in front of the station.)"],
+              "flag": "za_ex3_candy"}})
+_add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, _ST_OUT[0] - 6, _ST_OUT[1] + 3), [
+    dict(_za_fight("Portal", "kx_korrina.png", ["(Korrina skates up - Corbeau sent her. Through the portal: a Rogue Zeraora, crackling with Plasma Fists!)"],
+                   "za_ex3_rogue", _za_battle("Rogue Zeraora", "POKEMON", "b2_clerk_f.png", [807], [85], "(The lightning dies down. Zeraora stands, panting.)",
+                                              is_boss_battle=True), ["za_ex3_candy"]), _look="mon:807"),
+    _za_legend(807, "Zeraora", 85, "zeraora", ["za_ex3_rogue"], ["(Zeraora crouches, ready - catch it!)"])])
+_za_after(LUMIOSE_NORTH_E, ZA_LEGEND["zeraora"], "za_ex3", ["Korrina: Now THAT was a battle! Lumiose is never boring."])
 
 # (11-30, found by batch 14d: a walked town has no BOSS button, so a BOSS person there never starts a battle - batch 10's
 #  legend and batch 13's other-version legend in Team Flare's chamber are kalos_story's "legend" event instead: the same

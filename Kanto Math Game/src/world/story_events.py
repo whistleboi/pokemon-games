@@ -461,22 +461,9 @@ EVENTS = {
                      dialogue={"player_won": ["sinnoh_riley_egg"]})},
 
     # ---------------- Unova (Black / White) ----------------
-    "n_accumula_speech": {"lines": ["unova_ghetsis_accumula", "unova_n_accumula_speech"],
-                          "flag": "heard_n_accumula"},
-    "looker_intro": {"lines": ["unova_looker_intro"], "flag": "met_looker"},
-    # (11-29: BW's Route 2 Alder / N, Dreamyard monkey and Pinwheel chase events went with their menu-era buttons: Black 2's
-    #  today has none of them; two years ago is built from White's own maps and scripts)
-    "plasma_nacrene": {
-        "lines": ["unova_museum_plasma"], "flag": "plasma_nacrene_cleared",
-        "battle": _t(GRUNT_P, team=[509], dialogue={"player_won": ["unova_plasma_nacrene_won"],
-                                                    "player_lost": ["unova_plasma_grunt_lost"]})},
-    "plasma_dragonspiral": {
-        "lines": ["Team Plasma has stormed Dragonspiral Tower!",
-                  "At the top, N calls out to the legendary dragon..."],
-        "flag": "plasma_dragonspiral_cleared",
-        "battle": _t(GRUNT_P, team=[510, 505, 521], dialogue={"player_won": [
-            "A blinding light fills the tower. N flies away on the legendary dragon!",
-            "N: Find the other dragon stone, {player_name}. Then we'll see whose truth is stronger."]})},
+    # (11-29: BW's Route 2 Alder / N, Dreamyard monkey and Pinwheel chase events went with their menu-era buttons; 11-30: so did
+    #  Accumula's rally / Looker, Nacrene's Museum grunt and Dragonspiral's grunt - Black 2's today has none of them; two
+    #  years ago is built from White's own maps and scripts)
     # Cheren's B2W2 battle (Serebii PokeEarth): tied to Cheren, whichever role he holds in this save.
     "cheren_victory_road": {
         "lines": ["unova_cheren_victory_road"], "flag": "defeated_rival_victory_road",
@@ -780,6 +767,32 @@ EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 
                                 "Kukui: Woo! Here's a little something from me too, cousin.",
                                 "{player_name} received TM54 (False Swipe)!"],
                       "gift_item": {"FIGHTINIUM_Z": 1, "TM057": 1}, "flag": "al_ride_tauros"},
+})
+
+EVENTS.update({   # (Alola batch 4, main 11-30: Bulbapedia's USUM part 7 - Dexio (Ultra Sun) / Sina (Ultra Moon) in Heahea City,
+    #  Ultra Moon trainers 74 / 75, a Full Restore for the win; Hau's fourth battle in Paniola Town, trainers 76-78: his
+    #  starter strong against yours, holding the Normalium Z; a Dire Hit after)
+    "al_dexio": {"flag": "al_heahea_tourist", "battle": {
+        "name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "dexio.png", "team": [439, 196], "levels": [15, 15],
+        "movesets": {"439": ["CONFUSION", "POUND"], "196": ["PSYBEAM", "QUICK-ATTACK"]},
+        "rewards": {"balls": 2, "FULL_RESTORE": 1},
+        "dialogue": {"player_won": ["Dexio: Superb! So that's the strength of an island challenger. Take this Full Restore!"]}}},
+    "al_sina": {"flag": "al_heahea_tourist", "battle": {
+        "name": "Pokemon Trainer Sina", "class": "PKMN_TRAINER", "sprite": "sina.png", "team": [238, 471], "levels": [15, 15],
+        "movesets": {"238": ["POWDER-SNOW", "POUND"], "471": ["ICY-WIND", "QUICK-ATTACK"]},
+        "rewards": {"balls": 2, "FULL_RESTORE": 1},
+        "dialogue": {"player_won": ["Sina: Wow, you're good! Here - a Full Restore, for your next trial!"]}}},
+    "al_paniola_hau": {"flag": "al_paniola_hau", "battle": {
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [729, 25, 714, 133],
+        "levels": [16, 15, 14, 14], "held": ["NORMALIUM_Z", None, None, None], "rewards": {"balls": 3, "DIRE_HIT": 1},
+        "team_choice": {"722": [729, 25, 714, 133], "725": [723, 25, 714, 133], "728": [726, 25, 714, 133]},
+        "movesets": {"729": ["AQUA-JET", "DISARMING-VOICE", "POUND"], "723": ["RAZOR-LEAF", "PECK", "TACKLE"],
+                     "726": ["FIRE-FANG", "LICK", "SCRATCH"], "25": ["ELECTRO-BALL", "QUICK-ATTACK"],
+                     "714": ["TACKLE", "BITE"], "133": ["BABY-DOLL-EYES", "QUICK-ATTACK"]},
+        "is_boss_battle": True,
+        "dialogue": {"player_won": ["Hau: Aww, man! Even my Z-Move couldn't do it! Here - take this Dire Hit. I'm off to "
+                                    "the ranch!"],
+                     "player_lost": ["Hau: Yes! Our Z-Move was awesome! Let's both keep training!"]}}},
 })
 
 # Route buttons that already have their own handler in PlayState.
