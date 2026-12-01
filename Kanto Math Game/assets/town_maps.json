@@ -2377003,37 +2377003,54 @@
      "za_mm24"
     ],
     "event": {
-     "lines": [
-      "Cabbie: Taxi? I only know the way to Magenta's Pokemon Center... Hop in.",
-      "(A wobbly ride later, you're at Magenta's Center. The cabbie wants to battle - to settle her nerves.)"
-     ],
      "flag": "za_sm088",
-     "battle": {
-      "name": "Novice Cabbie",
-      "class": "DRIVER",
-      "sprite": "sd_cabbie.png",
-      "team": [
-       587,
-       530,
-       428
-      ],
-      "levels": [
-       75,
-       75,
-       75
-      ],
-      "rewards": {
-       "balls": 4
-      },
-      "dialogue": {
-       "player_won": [
-        "Cabbie: Faster next time, I promise. Take this - for speed."
+     "stages": [
+      {
+       "lines": [
+        "Cabbie: Taxi? I'm new... I only know one way - to the Pokemon Center at Magenta Plaza. And my hands won't stop shaking.",
+        "Cabbie: A battle would settle my nerves. Then I'll drive you, promise."
+       ],
+       "flag": "za_sm088",
+       "battle": {
+        "name": "Novice Cabbie",
+        "class": "DRIVER",
+        "sprite": "sd_cabbie.png",
+        "team": [
+         587,
+         530,
+         428
+        ],
+        "levels": [
+         75,
+         75,
+         75
+        ],
+        "rewards": {
+         "balls": 4
+        },
+        "dialogue": {
+         "player_won": [
+          "Cabbie: Nerves settled. Take this - for speed."
+         ]
+        }
+       },
+       "done": [
+        "(Side Mission 088 complete.)"
        ]
       }
-     },
-     "done": [
-      "(Side Mission 088 complete.)"
-     ]
+     ],
+     "then": {
+      "lines": [
+       "Cabbie: Magenta Plaza, the only way I know. Hop in!",
+       "(A wobbly ride later, you're at Magenta Plaza's Pokemon Center.)"
+      ],
+      "travel": "LUMIOSE_PLAZAS",
+      "land": [
+       null,
+       66,
+       115
+      ]
+     }
     }
    },
    {
@@ -2377114,7 +2377131,7 @@
      "battle": {
       "name": "Armie",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "exdy_punktrainer_m.png",
       "team": [
        667,
        229,
@@ -2380746,8 +2380763,8 @@
      ],
      "flag": "za_sm041",
      "battle": {
-      "name": "Hiker",
-      "class": "PKMN_TRAINER",
+      "name": "Hiker Gaston",
+      "class": "HIKER",
       "sprite": "exdy_hiker.png",
       "team": [
        95,
@@ -2380765,6 +2380782,26 @@
       "dialogue": {
        "player_won": [
         "Hiker: Sprung my own trap. Here - spikes of your own."
+       ]
+      },
+      "movesets": {
+       "95": [
+        "STEALTH-ROCK",
+        "ROCK-SLIDE",
+        "DIG",
+        "IRON-TAIL"
+       ],
+       "323": [
+        "EARTH-POWER",
+        "FLAMETHROWER",
+        "YAWN",
+        "ROCK-SLIDE"
+       ],
+       "569": [
+        "TOXIC-SPIKES",
+        "SLUDGE-BOMB",
+        "BODY-SLAM",
+        "STOCKPILE"
        ]
       }
      },
@@ -2384993,7 +2385030,7 @@
    {
     "text": "Rustling bush",
     "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
+    "_look": "sheet:obj_bush.png",
     "event": {
      "world": "kalos_story",
      "wild": [
@@ -2391473,7 +2391510,7 @@
      {
       "text": "Cracked rock",
       "action": "EVENT",
-      "_look": "sheet:b2_item_ball.png",
+      "_look": "sheet:obj_cracked_rock.png",
       "condition": [
        "not:xy_old_amber"
       ],
@@ -2402890,7 +2402927,7 @@
    {
     "text": "Bird Keeper",
     "action": "EVENT",
-    "_look": "sheet:kx_backpacker.png",
+    "_look": "sheet:orre_trainer_birdkeeper.png",
     "condition": [
      "za_mm19"
     ],
@@ -2402900,8 +2402937,8 @@
      ],
      "flag": "za_sm046",
      "battle": {
-      "name": "Bird Keeper",
-      "class": "PKMN_TRAINER",
+      "name": "Bird Keeper Roland",
+      "class": "BIRD_KEEPER",
       "sprite": "exdy_birdkeeper.png",
       "team": [
        16,
@@ -2409412,9 +2409449,9 @@
      ],
      "flag": "za_sm079",
      "battle": {
-      "name": "Fairy Fan",
-      "class": "PKMN_TRAINER",
-      "sprite": "b2_ace_trainer_f.png",
+      "name": "Pokefan Clemence",
+      "class": "POKEFAN",
+      "sprite": "exdy_pokefan_f.png",
       "team": [
        35,
        35,
@@ -2410052,9 +2410089,9 @@
      ],
      "flag": "za_sm034",
      "battle": {
-      "name": "Psychic",
-      "class": "PKMN_TRAINER",
-      "sprite": "exdy_psychic_m.png",
+      "name": "Psychic Mireille",
+      "class": "PSYCHIC",
+      "sprite": "exdy_psychic_f.png",
       "team": [
        666,
        64
@@ -2410069,6 +2410106,20 @@
       "dialogue": {
        "player_won": [
         "Psychic: My walls... crumbled. Take this - build your own."
+       ]
+      },
+      "movesets": {
+       "666": [
+        "LIGHT-SCREEN",
+        "BUG-BUZZ",
+        "PSYBEAM",
+        "SLEEP-POWDER"
+       ],
+       "64": [
+        "REFLECT",
+        "PSYBEAM",
+        "RECOVER",
+        "DAZZLING-GLEAM"
        ]
       }
      },
@@ -2415283,9 +2415334,9 @@
      ],
      "flag": "za_sm075",
      "battle": {
-      "name": "Girl",
-      "class": "PKMN_TRAINER",
-      "sprite": "b2_ace_trainer_f.png",
+      "name": "School Kid Elodie",
+      "class": "SCHOOL_KID",
+      "sprite": "exdy_schoolgirl.png",
       "team": [
        2023,
        2030
@@ -2417585,8 +2417636,8 @@
      ],
      "flag": "za_sm096",
      "battle": {
-      "name": "Artist",
-      "class": "PKMN_TRAINER",
+      "name": "Artist Margaux",
+      "class": "ARTIST",
       "sprite": "exdy_artistf.png",
       "team": [
        703,
@@ -2425064,7 +2425115,7 @@
    {
     "text": "Shaking trash can",
     "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
+    "_look": "sheet:obj_trash_can.png",
     "event": {
      "world": "kalos_story",
      "wild": [
@@ -2425083,7 +2425134,7 @@
    {
     "text": "Rattling trash can",
     "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
+    "_look": "sheet:obj_trash_can.png",
     "event": {
      "world": "kalos_story",
      "wild": [
