@@ -295,6 +295,134 @@ check(_turns >= 1 and g.current_state is not b and 507 not in [] and (story.defe
 check(_turns >= 2 and _foe_moves and _foe_moves <= {"TACKLE", "BITE", "ODOR SLEUTH", "WORK UP"},
       f"turn after turn, his Herdier using its own moves ({_turns} turns: {sorted(_foe_moves)})")
 
+print("13) roadmap: the in-game trades from the file (a/1/6/3: level, held item, IVs, nickname - Bulbapedia's table agrees)")
+flags["unova_version"] = "BLACK_2"
+flags.pop("b2_acc_trade_1", None)
+_ex = mk(530); _ex.level = 33; _ex.current_hp = _ex.get_max_hp()
+story.player_team = [_ex]
+st = town("ACCUMULA_TOWN", (6, 5), "house_w")
+talk(st, "Lass with an Ambipom")
+settle(200)
+_am = next((p for p in story.player_team if p and p.id == 424), None)
+check(_am is not None and _am.level == 40 and getattr(_am, "held_item", None) == "SITRUS_BERRY"
+      and str(getattr(_am, "nickname", "")) == "Ambidexter" and _am.ivs.get("SPEED") == 31,
+      f"Accumula: an Excadrill (Lv 33) for Ambidexter the Ambipom - Lv 40, a Sitrus Berry, perfect Speed, as Black 2 "
+      f"({_am and (_am.level, getattr(_am, 'held_item', None), getattr(_am, 'nickname', None), _am.ivs.get('SPEED'))})")
+_tmb = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_nac = json.dumps(_tmb["PAST_NACRENE_CITY"]["rooms"]["house_se"])
+check('"Lillil"' in _nac and '"Fluffee"' in _nac and '"w1_nacrene_trade"' in _nac,
+      "two years ago: Nacrene's Cottonee / Petilil trade (White's zone 23 person 1) by your version")
+
+_dv = json.dumps(_tmb["PAST_DRIFTVEIL_CITY"]["rooms"]["house_b"]); _uv = json.dumps(_tmb["PAST_UNDELLA_TOWN"]["rooms"]["villa_w"])
+check('"Redeye"' in _dv and '"Blueeye"' in _dv and '"Gorge"' in _uv and '"season:summer"' in _uv,
+      "two years ago: Driftveil's Basculin for a Minccino, Undella's summer Munchlax for a Cinccino (White's trade scripts)")
+flags["unova_version"] = "WHITE_2"; flags.pop("w1_driftveil_trade", None)
+_mc = mk(572); _mc.level = 20; story.player_team = [_mc]
+st = town("PAST_DRIFTVEIL_CITY", (3, 6), "house_b")
+talk(st, "Man who wants Minccino ")
+settle(200)
+_bs = next((p for p in story.player_team if p and int(getattr(p, "meta_id", p.id) or 0) == 550), None)
+check(_bs is not None and _bs.form == "blue_striped" and _bs.level == 25 and str(getattr(_bs, "nickname", "")) == "Blueeye",
+      f"a White 2 player's Minccino for Blueeye: a Blue-Striped Basculin, Lv 25 ({_bs and (_bs.id, _bs.form, _bs.level, getattr(_bs, 'nickname', None))})")
+flags["unova_version"] = "BLACK_2"
+
+print("14) roadmap: each Mart's second clerk, Black 2's specialty counter (dev/builders/unova_shops.py)")
+from src.states.systems.mart import PokeMartState as _PMS
+_got = {}
+for _area, _want in (("CASTELIA_CITY", {"HEAL_BALL", "NET_BALL", "NEST_BALL"}), ("ACCUMULA_TOWN", {"REPEAT_BALL", "NEST_BALL", "QUICK_BALL"}),
+                     ("UNDELLA_TOWN", {"LUXURY_BALL", "DIVE_BALL"})):
+    story.current_area_key = _area
+    _m = _PMS(g, g.current_state)
+    _got[_area] = _want - set(_m._shop_items())
+check(not any(_got.values()), f"Castelia's Heal / Net / Nest Balls, Accumula's Repeat / Nest / Quick, Undella's Luxury / Dive on the shelves (missing: {_got})")
+story.current_area_key = "MISTRALTON_CITY"
+_tms = set(_PMS(g, g.current_state)._shop_items())
+_mt = {e["item"] for e in SP["MISTRALTON_CITY"]["extra_stock"]}
+check(len(_mt) == 4 and _mt <= _tms, f"Mistralton's TM department: Hail, Sunny Day, Rain Dance, Sandstorm on the shelves ({sorted(_mt)})")
+
+print("15) roadmap: Unity Tower walked (Black 2's zones 147-149), by ship from Castelia's pier after the Hall of Fame")
+_ut = tmaps["UNITY_TOWER"]
+_sa = [c for c in opts(tmaps["CASTELIA_CITY"]["rooms"]["unity_pier"]) if (c.get("event") or {}).get("travel") == "UNITY_TOWER"]
+check(_sa and _sa[0]["event"].get("requires") == ["b2_hall_of_fame"], "Castelia's pier: the ship out, once you're in the Hall of Fame")
+check(any((c.get("event") or {}).get("travel") == "CASTELIA_CITY" for c in opts(_ut)), "the sailor on the dock takes you back")
+_lifts = [c for r in ("lobby", "floor") for c in opts(_ut["rooms"][r]) if (c.get("event") or {}).get("lift")]
+check(len(_lifts) == 2, "a lift attendant on each floor")
+_ml = [c for c in opts(_ut["rooms"]["floor"]) if c.get("action") == "BOSS"]
+check(_ml and _ml[0]["boss"]["id"] == 648 and _ml[0]["boss"]["level"] == 50, "Meloetta on the upper floor, Lv 50")
+check(not ({"COLD_STORAGE", "NS_CASTLE", "UNOVA_ROUTE_10", "DRAGONSPIRAL_SUMMIT"} & set(SP)) and not SP["UNITY_TOWER"].get("route_menu")
+      and "Unity Tower" not in json.dumps(SP["CASTELIA_CITY"].get("travel_options")), "the unused menu entries are gone")
+_UTS = os.environ.get("UNITY_SHOTS")   # (set it to a folder to keep the pictures)
+
+
+def _uts(name):
+    if _UTS:
+        g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), os.path.join(_UTS, name))
+
+
+_st = town("CASTELIA_CITY", (12, 11), "unity_pier", face=(0, -1))
+talk(_st, "Ship attendant"); _st = until(("DungeonState",), 300)
+check(type(_st).__name__ == "DungeonState" and story.current_area_key == "UNITY_TOWER"
+      and tuple(_st.run.player) == (21, 26), f"the ship takes you there, off at the dock ({story.current_area_key})")
+_uts("ut_dock.png")
+_st = town("UNITY_TOWER", (11, 11), "lobby")
+check(talk(_st, _lifts[0]["text"]), "the lobby's lift attendant answers")
+_pk = g.current_state
+check([c[0] for c in getattr(_pk, "choices", [])] == ["Upper floor"], f"...the lift's floors ({[c[0] for c in getattr(_pk, 'choices', [])]})")
+if getattr(_pk, "choices", None):
+    _pk.pick(_pk.choices[0][1]); settle(30)
+_st = g.current_state
+check(getattr(_st, "room", None) == "floor" and tuple(_st.player) == (4, 5), f"...up to the upper floor, by Meloetta ({getattr(_st, 'room', None)})")
+_uts("ut_floor.png")
+
+print("16) roadmap: the last two places walked - Challenger's Cave (White's floors 352-354) and the Entralink (Black 2's 279)")
+_cc = [tmaps[k] for k in ("CHALLENGERS_CAVE", "CHALLENGERS_CAVE_B1F", "CHALLENGERS_CAVE_B2F")]
+check(_cc[0]["exits"] and set(_cc[0]["exits"].values()) == {"N_CASTLE", "CHALLENGERS_CAVE_B1F"}
+      and set(_cc[1]["exits"].values()) == {"CHALLENGERS_CAVE", "CHALLENGERS_CAVE_B2F"} and set(_cc[2]["exits"].values()) == {"CHALLENGERS_CAVE_B1F"},
+      "the cave's three floors joined as White has them, its way out into the Zoroark's cave")
+_pools = {k: [(t["name"], max(t.get("levels") or [0])) for t in SP[k]["trainer_pool"]] for k in ("CHALLENGERS_CAVE", "CHALLENGERS_CAVE_B1F", "CHALLENGERS_CAVE_B2F")}
+check([n for n, _ in _pools["CHALLENGERS_CAVE_B2F"]] == ["Veteran Julia", "Veteran Shaun"] and all(lv >= 62 for v in _pools.values() for _, lv in v),
+      f"White's trainers on their floors, at White's levels ({_pools})")
+check(sum(len(m.get("trainer_spots", [])) for m in _cc) == 5 and sum(1 for m in _cc for c in opts(m) if "Poke Ball" in str(c.get("text"))) == 7
+      and sum(len(m.get("hidden", {})) for m in _cc) == 7, "five trainers, seven balls (TM150 Stone Edge among them), seven hidden items")
+check(all(SP[k].get("wild_tables") and not SP[k].get("route_menu") for k in _pools), "White's wild tables on each floor, no menu")
+check(tmaps["N_CASTLE"]["edge_to"].get("2,2") == [12, 17] and _cc[0]["edge_to"].get("12,18") == [2, 3], "in and out by the Zoroark's cave")
+_st = walked("CHALLENGERS_CAVE", (12, 17))
+check(story.current_area_key == "CHALLENGERS_CAVE" and type(_st).__name__ == "DungeonState", f"walked in ({type(_st).__name__})")
+_uts("cc_1f.png")
+_el = tmaps["ENTRALINK"]
+_aide = [c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if (c.get("event") or {}).get("travel") == "ENTRALINK"]
+check(_aide and any((c.get("event") or {}).get("travel") == "NUVEMA_TOWN" for c in opts(_el)), "Nuvema's lab aide links the C-Gear to the Entralink; its guide sends you back")
+check(SP["ENTRALINK"]["area_type"] == "dungeon" and not SP["ENTRALINK"].get("explore_options") and len(opts(_el)) == 6,
+      "the Entralink walked, its six people with Black 2's lines, no menu")
+_st = town("NUVEMA_TOWN", (2, 9), "lab", face=(0, -1))
+talk(_st, _aide[0]["text"]); _st = until(("DungeonState",), 300)
+check(story.current_area_key == "ENTRALINK" and tuple(_st.run.player) == (32, 42), f"the C-Gear takes you there ({story.current_area_key}, {tuple(getattr(getattr(_st, 'run', None), 'player', ()) or ())})")
+_uts("entralink.png")
+from src.dungeon import live3d as _l3
+check(_l3.has_scene(g, 279) and all(_l3.has_scene(g, z, "w1") for z in (352, 353, 354)) and _l3.has_scene(g, 147) and _l3.has_scene(g, 149),
+      "live 3D: the Entralink and Unity Tower from Black 2's models, Challenger's Cave from White's")
+
+print("17) Black 2's season swaps (a/0/1/0, 12-01): each place whose walk data the season changes has that season's map")
+_SW = {"ICIRRUS_CITY": "WINTER", "TWIST_MOUNTAIN_MIDDLE": "WINTER", "DRAGONSPIRAL_TOWER": "WINTER", "UNOVA_ROUTE_8": "WINTER",
+       "MOOR_OF_ICIRRUS": "WINTER", "PLEDGE_GROVE": "AUTUMN", "UNOVA_ROUTE_20": "AUTUMN", "CASTELIA_SEWERS": "AUTUMN"}
+_got = {k: [w for sw in tmaps[k].get("story_maps") or [] for w in sw["when"]] for k in _SW}
+check(all("season:" + v in _got[k] for k, v in _SW.items()), f"the season maps ({_got})")
+_r20 = next(sw["map"] for sw in tmaps["UNOVA_ROUTE_20"]["story_maps"] if sw["when"] == ["season:AUTUMN"])
+check(_r20["art"][53][9] == "d" and _r20["exits"].get("d") == "CAVE_OF_BEING", "Route 20 in autumn keeps its cave door (the later touches carried over)")
+_ic = next(sw["map"] for sw in tmaps["ICIRRUS_CITY"]["story_maps"])
+check(_ic["art"] != tmaps["ICIRRUS_CITY"]["art"] and _ic["exits"] == tmaps["ICIRRUS_CITY"]["exits"] and _ic.get("rooms"),
+      "Icirrus in winter: its own ground (the wetlands frozen), the same ways out and buildings")
+from src.world import seasons as _seas
+_keep = _seas._today
+import datetime as _dt
+_seas._today = lambda: _dt.date(2026, 4, 1)   # (April: Black 2's winter month)
+try:
+    _st = town("ICIRRUS_CITY", (20, 2))
+    check(story.special_condition("season:WINTER") and (getattr(_st, "town_map", None) or {}).get("art") == _ic["art"], "walked in winter: the town is on its winter map")
+    _uts("icirrus_winter.png")
+finally:
+    _seas._today = _keep
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

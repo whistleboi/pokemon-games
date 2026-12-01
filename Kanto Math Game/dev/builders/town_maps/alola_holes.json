@@ -1,4 +1,4 @@
 {
 "_about": "Open tiles over gaps in the file's 3D scene (crop edges, ground another world holds): shut, so live3d covers() passes (as kalos_holes.json). Made 11-30 from Scene holes; sea tiles (o) are left: walked only by a ride. 11-30: emptied - alola-2's export fills every walked tile (Route 1's west end from Hau'oli's field sets).",
-"holes": {}
+"holes": {"DIVIDING_PEAK_TUNNEL": [[12, 0]]}
 }

@@ -137,6 +137,10 @@ for region in regions:
     got = {}
     for k in areas:
         a = P[k]
+        for _season in (a.get("wild_tables") or {}).values():   # (a place walked on its game's own slots - every kind: rustling
+            for _slots in (_season or {}).values():               #  grass's Audino, dark grass, rippling water; 11-30)
+                for _s in _slots or []:
+                    got.setdefault(int(_s[0]), set()).add(f"wild:{k}")
         for f, v in a.items():
             if "pool" in f and isinstance(v, (str, dict)):
                 for pid in pool_ids(v):

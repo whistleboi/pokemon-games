@@ -399,30 +399,33 @@ class RouteEncounters:
 
     def _base_wild_pool(self, area_data):
         """Returns the percentage pool dict for the current area, respecting day/night splits."""
+        from src.world import version_pools as _vp   # (the save's side's own pools: Alola's Sun / Moon - "version_pools")
+        pools = self.game.loader.area_data
+        named = lambda k: _vp.pool_name(self.game.story_manager, area_data, k)   # noqa: E731
         # A zone with its own Pokemon (the Safari Zones' areas: "zone_pools" {zone key: pool key}).
         zone = self._zone() if area_data is self.area_data else None
         zone_key = zone and (area_data.get("zone_pools") or {}).get(zone.get("key"))
-        if zone_key and self.game.loader.area_data.get(zone_key):
-            return self.game.loader.area_data[zone_key]
+        if zone_key and pools.get(named(zone_key)):
+            return pools[named(zone_key)]
         hour = datetime.datetime.now().hour
         is_night = hour < 6 or hour >= 20
         morning_key = area_data.get("morning_pool_percentages")   # (HGSS's morning, 4:00 to 9:59: Johto, 11-15)
         if morning_key and 4 <= hour < 10:
-            pool = self.game.loader.area_data.get(morning_key, {})
+            pool = pools.get(named(morning_key), {})
             if pool:
                 return pool
         night_key = area_data.get("night_pool_percentages")
         day_key = area_data.get("day_pool_percentages")
         if is_night and night_key:
-            pool = self.game.loader.area_data.get(night_key, {})
+            pool = pools.get(named(night_key), {})
             if pool:
                 return pool
         if not is_night and day_key:
-            pool = self.game.loader.area_data.get(day_key, {})
+            pool = pools.get(named(day_key), {})
             if pool:
                 return pool
         base_key = area_data.get("wild_pool_percentages")
-        return self.game.loader.area_data.get(base_key, {}) if base_key else {}
+        return pools.get(named(base_key), {}) if base_key else {}
 
     def pick_catch_three(self):
         """The catch screen's three wild Pokemon from the area's pool: (raw entries, Pokemon or None each), or None when

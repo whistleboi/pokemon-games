@@ -124,7 +124,9 @@ for k, v in UNOVA.items():   # (Unova's own file, merged the same way)
     elif k not in DATA:
         DATA[k] = v
 KALOS = load("kalos_area_data.json")
-for k, v in KALOS.items():   # (Kalos's own file, merged the same way)
+ALOLA = load("alola_area_data.json") if os.path.exists(os.path.join(A, "alola_area_data.json")) else {"STORY_PROGRESSION": {}}
+ALOLA_READY = any(m.get("id") == "alola_rr" for m in ALOLA.get("JOURNAL_MISSIONS", []))   # (the walkthrough shows Alola once its last batch is on the branch)
+for k, v in list(KALOS.items()) + list(ALOLA.items()):   # (Kalos's and Alola's own files, merged the same way; Alola only once it's on the branch)
     if k == "STORY_PROGRESSION":
         DATA[k] = dict(DATA[k], **v)
     elif k == "JOURNAL_MISSIONS":
@@ -153,7 +155,7 @@ _ns["_apply_overlays"](A, DATA)
 PLACES = DATA["STORY_PROGRESSION"]
 MISSIONS = (AREA["GAME_CONFIG"]["JOURNAL_MISSIONS"] + SEVII.get("JOURNAL_MISSIONS", []) + JOHTO.get("JOURNAL_MISSIONS", [])
             + ORANGE.get("JOURNAL_MISSIONS", []) + HOENN.get("JOURNAL_MISSIONS", []) + SINNOH.get("JOURNAL_MISSIONS", [])
-            + UNOVA.get("JOURNAL_MISSIONS", []) + ORRE.get("JOURNAL_MISSIONS", []) + KALOS.get("JOURNAL_MISSIONS", []))
+            + UNOVA.get("JOURNAL_MISSIONS", []) + ORRE.get("JOURNAL_MISSIONS", []) + KALOS.get("JOURNAL_MISSIONS", []) + ALOLA.get("JOURNAL_MISSIONS", []))
 
 
 def region_of(key):
@@ -173,6 +175,8 @@ def region_of(key):
         return "ORRE"
     if key in KALOS["STORY_PROGRESSION"]:
         return "KALOS"
+    if key in ALOLA["STORY_PROGRESSION"]:
+        return "ALOLA"
     return "KANTO"
 MAPS = load("town_maps.json")
 LEVELS = load("area_levels.json")
@@ -428,7 +432,55 @@ def slot_tables(p, key, out):
     out["slot_seasons"] = seasons
 
 
+SIDE_WORDS = {"SUN": "Sun", "MOON": "Moon", "X": "X", "Y": "Y"}
+
+
 def wild(key):
+    """The area's wild Pokemon; an area with "version_pools" (src/world/version_pools.py: Alola's Sun / Moon side) is read
+    once per side with that side's pools in place, and a row only one side has is marked with it."""
+    vp = (PLACES.get(key) or {}).get("version_pools")
+    if not vp:
+        return _wild(key)
+    outs = {}
+    for side, names in vp.items():
+        saved = {a: DATA.get(a) for a, b in names.items() if b in DATA}
+        for a in saved:
+            DATA[a] = DATA[names[a]]
+        try:
+            outs[side] = _wild(key)
+        finally:
+            for a, v in saved.items():
+                if v is None:
+                    DATA.pop(a, None)
+                else:
+                    DATA[a] = v
+    sides = list(outs)
+    out = outs[sides[0]]
+    def sig(r):
+        return json.dumps({k: v for k, v in r.items() if k not in ("pool",)}, sort_keys=True, default=str)
+    def merge(lists):
+        seen = {}
+        for side, rows in lists:
+            for r in rows:
+                seen.setdefault(sig(r), (r, []))[1].append(side)
+        res = []
+        for r, ss in seen.values():
+            if len(set(ss)) < len(sides):
+                r = dict(r, how=f"{r.get('how', '')} ({' / '.join(SIDE_WORDS.get(x, x.title()) for x in dict.fromkeys(ss))} side)".strip())
+            res.append(r)
+        return res
+    for f in ("land", "water", "trees", "hordes", "dexnav"):
+        out[f] = merge([(s, outs[s].get(f) or []) for s in sides])
+    zs = {}
+    for s in sides:
+        for z in outs[s].get("zones") or []:
+            zs.setdefault(z["zone"], []).append((s, z))
+    out["zones"] = [dict(v[0][1], rows=merge([(s, z["rows"]) for s, z in v])) for v in zs.values()]
+    out["notes"].append("wild Pokemon by side (version_pools): rows only one side has are marked with it")
+    return out
+
+
+def _wild(key):
     p = PLACES.get(key) or {}
     town = p.get("area_type") in ("town", "city") or key.endswith(("_TOWN", "_CITY", "_ISLAND"))
     out = {"land": [], "zones": [], "water": [], "trees": [], "notes": []}
@@ -469,6 +521,9 @@ def wild(key):
         out["land_pool"] = base
         if zones:
             out["notes"].append("zones (floors) share one pool: " + ", ".join(fix(z.get("name", "")) for z in zones))
+    sos = DATA.get(p.get("sos_pool") or "")
+    if sos:   # (Alola: an ally a wild Pokemon calls for help, src/states/battle.py _sos_pool)
+        out["trees"] += rows_of(sos, "S.O.S. call", band)
     rs = DATA.get(p.get("rock_smash_pool_percentages"))
     if rs:
         out["trees"] += rows_of(rs, "Rock Smash", band)
@@ -827,7 +882,7 @@ def sheet(f):
     if f["missions"]:
         L.append("## JOURNAL MISSIONS (target here)")
         for x in f["missions"]:
-            L.append(f"  [{x.get('type')}] {x.get('id')} '{x.get('text')}': {x.get('desc')}  cond={json.dumps(x.get('condition'), ensure_ascii=False)}")
+            L.append(f"  [{x.get('type')}] {x.get('id')} '{x.get('text') or x.get('title')}': {x.get('desc') or x.get('description')}  cond={json.dumps(x.get('condition'), ensure_ascii=False)}")
     if f["trainers"]:
         L.append("## TRAINERS (map spots / gym)")
         for t in f["trainers"]:
@@ -897,8 +952,10 @@ def region_keys(region):
         return [k for k in MAPS if k in ORRE["STORY_PROGRESSION"]]
     if region == "KALOS":
         return [k for k in MAPS if k in KALOS["STORY_PROGRESSION"]]
+    if region == "ALOLA":
+        return [k for k in MAPS if k in ALOLA["STORY_PROGRESSION"]]
     kanto = (set(AREA["STORY_PROGRESSION"]) - sevii - set(JOHTO["STORY_PROGRESSION"]) - set(ORANGE["STORY_PROGRESSION"])
-             - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]) - set(KALOS["STORY_PROGRESSION"]))
+             - set(HOENN["STORY_PROGRESSION"]) - set(SINNOH["STORY_PROGRESSION"]) - set(UNOVA["STORY_PROGRESSION"]) - set(ORRE["STORY_PROGRESSION"]) - set(KALOS["STORY_PROGRESSION"]) - set(ALOLA["STORY_PROGRESSION"]))
     return [k for k in MAPS if k in kanto and (AREA["STORY_PROGRESSION"][k].get("region") in (None, "KANTO"))]
 
 

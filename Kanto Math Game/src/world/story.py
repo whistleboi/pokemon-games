@@ -1522,7 +1522,7 @@ class StoryManager:
             "ALOLA": [
                 ("MELEMELE_STAMP", "ALOLA_MAP"),
                 ("AKALA_STAMP", "RIDE_PAGER"),  # Charizard Glide, after Akala's grand trial (Sun/Moon)
-                ("ULAUA_STAMP", "AMULET_COIN"),
+                ("ULAULA_STAMP", "AMULET_COIN"),   # (Nanu's grand trial; was misspelt ULAUA, main batch 9)
                 ("PONI_STAMP", "Z_RING"),
             ],
             "GALAR": [

@@ -727,5 +727,81 @@
     {"title": "The Orre League", "chapters": [
       {"mission": "orre_m21", "title": "Five Battles in the Sky", "say": "Eight badges. The Orre League waits at Realgam: four of Orre's strongest, one after another, and then its Champion."}
     ]}
+  ],
+  "ALOLA": [
+    {"title": "Welcome to Alola", "chapters": [
+      {"mission": "alola_m1", "title": "A New Home", "say": "Moving day in Alola. The professor who lives down the road has been by twice already, and he has something to show you."},
+      {"mission": "alola_m1a", "title": "A Battle on Route 1", "say": "A boy from Iki Town has a Pokemon of his own, and he can't wait to try it out."},
+      {"mission": "alola_m1b", "title": "The Girl on the Bridge", "say": "Hau has gone home happy. Up past Iki Town, on the Mahalo Trail, a girl in white is running toward the old rope bridge, a bag held tight in her arms."},
+      {"mission": "alola_m1c", "title": "The Kahuna", "say": "Iki Town's kahuna has come home. He will want to hear about the bridge."},
+      {"mission": "alola_m1d", "title": "Home for the Night", "say": "A long first day. Mom is waiting at home in Hau'oli Outskirts."},
+      {"mission": "alola_m1e", "title": "The Festival", "say": "Lanterns over Iki Town. Tonight the island thanks Tapu Koko with a battle on the stage, and Hau has been training all day."},
+      {"mission": "alola_m1f", "title": "Kukui's Lab", "say": "The girl from the bridge is staying with the professor. His lab is the shack down on the beach."}
+    ]},
+    {"title": "Melemele's Trial", "chapters": [
+      {"mission": "alola_m2", "title": "The Trainers' School", "say": "Four students and a teacher at the Trainers' School. The kahuna says a Trainer learns a lot there."},
+      {"mission": "alola_m2a", "title": "Trouble in Hau'oli", "say": "Hau'oli City's shopping streets are busy today. Two in black tank tops are making a scene outside the malasada shop."},
+      {"mission": "alola_m2b", "title": "Captain Ilima", "say": "A captain in pink stepped in at the malasada shop. He has a question about your Pokemon."},
+      {"mission": "alola_m3", "title": "Verdant Cavern", "say": "Ilima's trial waits in Verdant Cavern, off Route 2. Something large lives at the back of it."},
+      {"mission": "alola_m3a", "title": "Seaward Cave", "say": "Nebby has slipped away again. Two strangers in odd suits were seen near Seaward Cave."},
+      {"mission": "alola_m3b", "title": "Hau on Route 3", "say": "Hau is waiting on Route 3 with a new trick to show off."}
+    ]},
+    {"title": "The Grand Trial", "chapters": [
+      {"mission": "alola_m4", "title": "The Grand Trial", "say": "Ilima's trial is done and Melemele has one test left. Kahuna Hala has stepped onto the stage in Iki Town."}
+    ]},
+    {"title": "Akala Island", "chapters": [
+      {"mission": "alola_m5", "title": "Heahea City", "say": "A ferry leaves Hau'oli's marina for Akala Island. Lillie has a hotel room booked in Heahea."},
+      {"mission": "alola_m5a", "title": "Paniola Town", "say": "Route 4 climbs to Paniola Town, ranch country. Hau has gone on ahead."},
+      {"mission": "alola_m5b", "title": "Route 5", "say": "Past Paniola Ranch, Route 5 runs down toward Brooklet Hill. A boy in black is standing in the way."}
+    ]},
+    {"title": "Akala's Captains", "chapters": [
+      {"mission": "alola_m6", "title": "Brooklet Hill", "say": "Captain Lana's trial is at Brooklet Hill. Something stirs the water there."},
+      {"mission": "alola_m7", "title": "The Battle Royal", "say": "Route 6 runs to Royal Avenue, where four Trainers battle at once under the dome's lights."},
+      {"mission": "alola_m8", "title": "Wela Volcano Park", "say": "Captain Kiawe keeps his trial at the top of Wela Volcano Park."},
+      {"mission": "alola_m9", "title": "Lush Jungle", "say": "Captain Mallow is cooking something in the Lush Jungle, and the recipe calls for ingredients from all over it."}
+    ]},
+    {"title": "Akala's Kahuna", "chapters": [
+      {"mission": "alola_m10", "title": "Konikoni City", "say": "Akala's kahuna lives in Konikoni City, past Diglett's Tunnel and along Route 9."},
+      {"mission": "alola_m11", "title": "The Ruins of Life", "say": "Olivia has gone to the Ruins of Life. Team Skull is on the hill road there."}
+    ]},
+    {"title": "The Aether Foundation", "chapters": [
+      {"mission": "alola_m12", "title": "Aether Paradise", "say": "Olivia's grand trial is behind you. In the Hano Grand Resort, a man in a white coat is waiting with a boat for the Aether Foundation's floating paradise."}
+    ]},
+    {"title": "Ula'ula Island", "chapters": [
+      {"mission": "alola_m13", "title": "Malie City", "say": "Ula'ula Island. Malie City's library holds the old tales of Alola's legends."},
+      {"mission": "alola_m14", "title": "Mount Hokulani", "say": "Captain Sophocles runs his trial at the observatory on top of Mount Hokulani."},
+      {"mission": "alola_m15", "title": "Guzma in the Garden", "say": "Back in Malie Garden, the boss of Team Skull has been asking about you."},
+      {"mission": "alola_m16", "title": "The Thrifty Megamart", "say": "Acerola's trial is in an abandoned supermarket on Route 14. Its doors have been chained for years."}
+    ]},
+    {"title": "Team Skull", "chapters": [
+      {"mission": "alola_m17", "title": "Plumeria", "say": "Team Skull's admin is waiting on Route 15, and she is not happy."},
+      {"mission": "alola_m18", "title": "Po Town", "say": "Past Route 17's gate stands Po Town, Team Skull's walled hideout. Guzma waits in the big house at the top."}
+    ]},
+    {"title": "Ula'ula's Kahuna", "chapters": [
+      {"mission": "alola_m19", "title": "Nanu", "say": "Ula'ula's kahuna does not want to be one. He was last seen in Po Town's square."}
+    ]},
+    {"title": "Lusamine", "chapters": [
+      {"mission": "alola_m20", "title": "Lillie's Mother", "say": "Lusamine has taken Lillie and Nebby back to Aether Paradise. Gladion stands at Malie's ferry terminal, a boat ready to go."}
+    ]},
+    {"title": "Poni Island", "chapters": [
+      {"mission": "alola_m21", "title": "Poni Island", "say": "Poni has no kahuna. In Seafolk Village, a captain paints on the deck of a houseboat."},
+      {"mission": "alola_m22", "title": "Exeggutor Island", "say": "The Sun Flute and the Moon Flute were lost on Exeggutor Island long ago. The Seafolk chief keeps a boat."},
+      {"mission": "alola_m23", "title": "Vast Poni Canyon", "say": "The flutes are found. The last trial on Poni lies deep in Vast Poni Canyon."}
+    ]},
+    {"title": "The Blinding One", "chapters": [
+      {"mission": "alola_m24", "title": "The Altar", "say": "The Altar of the Sunne and Moone, at the top of the canyon. Lillie has both flutes, and the sky over Alola has gone dark."},
+      {"mission": "alola_m25", "title": "Back from the Tower", "say": "The light is back over Alola. The Ultra Recon Squad has something to say before they go."}
+    ]},
+    {"title": "The Last Trials", "chapters": [
+      {"mission": "alola_m26", "title": "Mina's Trial", "say": "Captain Mina has finished her painting. Her trial asks for a visit to every other captain."},
+      {"mission": "alola_m27", "title": "Poni's Grand Trial", "say": "Poni has a kahuna now. Hapu is waiting on Exeggutor Island."}
+    ]},
+    {"title": "The Alola League", "chapters": [
+      {"mission": "alola_m28", "title": "Mount Lanakila", "say": "Tapu Village's stairway climbs Mount Lanakila, and the new League at its summit."},
+      {"mission": "alola_m29", "title": "The First League", "say": "Alola's first League stands on Mount Lanakila's summit. Four of the Elite Four, and then whoever has come to challenge."}
+    ]},
+    {"title": "Team Rainbow Rocket", "chapters": [
+      {"mission": "alola_rr", "title": "Team Rainbow Rocket", "say": "Alola has its first Champion. Then a call from home: Lillie has come by, and something about Aether Paradise is wrong."}
+    ]}
   ]
 }
