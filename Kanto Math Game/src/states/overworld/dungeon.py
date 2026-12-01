@@ -395,8 +395,9 @@ def recipes(game):
 def _upstairs(rooms, floors, names, where):
     """Rooms reached from other rooms ("exits" {"v": "ROOM:gate_2"}: a gatehouse's stairs up) become floors too, after
     the rest; each such stairs tile leads onto the tile beside the other room's stairs back."""
-    refs = lambda r: [str(t)[5:] for t in (r.get("exits") or {}).values() if str(t).startswith("ROOM:")]
-    grew = True
+    refs = lambda r: [str(t)[5:] for t in (r.get("exits") or {}).values() if str(t).startswith("ROOM:")] + \
+        [v[0] for v in (r.get("links") or {}).values() if isinstance(v, list) and v and isinstance(v[0], str)]   # (and a pad's room:
+    grew, added = True, []                                                                                         #  a castle wing room to room)
     while grew:
         grew = False
         for name, room in rooms.items():
@@ -405,9 +406,22 @@ def _upstairs(rooms, floors, names, where):
             where[name] = len(floors)
             own = {k: v for k, v in room.items() if k not in ("art", "exits", "links", "land", "enter")}
             floors.append(dict(own, art=list(room["art"]), exits={}, links={}, boss_spot=room.get("boss_spot"), parts=True, indoors=True,
-                               pool="NO_WILD_INDOORS_PERCENTAGES", buildings=room.get("buildings") or {}))
+                               pool=None if room.get("wild_tables") else "NO_WILD_INDOORS_PERCENTAGES", buildings=room.get("buildings") or {}))
             names.append(str(room.get("title") or name).title())
+            added.append(name)
             grew = True
+    for name in where:   # (pads: to rooms added here, from rooms added here - Team Rocket's Castle's wings, Alola 12-01)
+        f = floors[where[name]]
+        art = [list(r) for r in f["art"]]
+        links = dict(f.get("links") or {})
+        for k, v in (rooms[name].get("links") or {}).items():
+            if not (isinstance(v, list) and v and isinstance(v[0], str) and v[0] in where) or (k in links and name not in added):
+                continue
+            links[k] = [where[v[0]], v[1], v[2]]
+            lx, ly = (int(t) for t in k.split(","))
+            if 0 <= ly < len(art) and 0 <= lx < len(art[ly]) and art[ly][lx] == ".":
+                art[ly][lx] = "1"
+        floors[where[name]] = dict(f, art=["".join(r) for r in art], links=links)
 
     def stairs(name, to):
         art = rooms[name]["art"]

@@ -2361442,7 +2361442,7 @@
      "cccccccccc.........cc",
      "cccccccccc..c.cc..ccc",
      "cccccccccc..c.c...ccc",
-     "ccccccccccccc.....ccc",
+     "cccccccccccccN....ccc",
      "ccccccccccc......cccc",
      "cccccccccc.......cccc",
      "cccccccccccc....ccccc",
@@ -2361512,6 +2361512,26 @@
        "condition": [
         "sm_hala_met"
        ]
+      }
+     ],
+     [
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "beat_alola_champion",
+        "not:al_rr_start"
+       ],
+       "event": {
+        "lines": [
+         "(The TV news: a team called Team Rainbow Rocket has taken over Aether Paradise!)",
+         "Lillie: {player_name}! They've got Mother - and they've turned our home into a castle.",
+         "Lillie: I'm a Trainer now too. Please - come with me, and I'll heal your Pokemon whenever you need."
+        ],
+        "flag": "al_rr_start",
+        "travel": "ROCKET_CASTLE"
+       }
       }
      ]
     ],
@@ -2402184,6 +2402204,5207 @@
     31,
     13
    ]
+  ]
+ },
+ "ROCKET_CASTLE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc............ccccccADAccccc............cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc............ccc........ccc............cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..............................cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc............................ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..N.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc...............................N..................................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.....ccccc.......................f................ccccccccccc.....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc..............................N.........ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc................N.......................ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc................ccc...............................N........ccccccccc................ccccccccccccccccccccc",
+   "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccc",
+   "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccc",
+   "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc....cccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc....cccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc....cccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "ccccccccccccccccccccc...cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc...ccccccccccccccccccccc",
+   "cccccccccccccccccccc....cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc....cccccccccccccccccccc",
+   "cccccccccccccccccccc.....ccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc....cccccccccccccccccccc",
+   "ccccccccccccccccccccc.....cccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccc....ccccccccccccccccccccc",
+   "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccc",
+   "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccc",
+   "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccc",
+   "ccccccccccccccccccccc.....cccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccc.....ccccccccccccccccccccc",
+   "cccccccccccccccccccccc...cccccc......cccccccccccccccccccccccN.....ccccccccccccccccccccccc.......ccccc...cccccccccccccccccccccc",
+   "cccccccccccccccccccccc...cccccc......ccccccccccccccccccccccc......ccccccccccccccccccccccc......cccccc...cccccccccccccccccccccc",
+   "cccccccccccccccccccccc....cccc........cccccccccccccccccccccc...e..ccccccccccccccccccccccc.......ccccc...cccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...cccc........cccccccccccccccccccccc......cccccccccccccccccccccc........cccc...ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...ccc..........ccccccccccccccccccccc......ccccccccccccccccccccc..........ccc...ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc....cc...c.......cccccccccccccccccccc......cccccccccccccccccccc.......c...cc....ccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...c...ccc.......ccccccccccccccccccc......ccccccccccccccccccc.......ccc...c...cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.......cccc........................................................cccc.......cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.....cccccc......................................................cccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc........................................................................ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc......................................................................cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc................................................ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc..............................................cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc....................cccc....................ccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc..................cccccc..................cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc................cccccccc................ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccc...............cccccccc...............cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "AETHER_PARADISE",
+   "f": "AETHER_PARADISE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_CASTLE_COURT.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Aether Foundation Faba",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_rr_start",
+      "al_rr_court0",
+      "al_rr_court1",
+      "al_rr_court2",
+      "al_rr_court3",
+      "al_rr_faba1",
+      "not:al_rr_faba2"
+     ],
+     "event": {
+      "lines": [
+       "Faba: Again! Just you and me - the great Faba!"
+      ],
+      "flag": "al_rr_faba2",
+      "battle": {
+       "name": "Aether Foundation Faba",
+       "class": "AETHER",
+       "sprite": "faba.png",
+       "team": [
+        344,
+        779,
+        2003,
+        65,
+        97
+       ],
+       "levels": [
+        63,
+        63,
+        63,
+        63,
+        63
+       ],
+       "movesets": {
+        "344": [
+         "EARTH-POWER",
+         "EXTRASENSORY",
+         "ANCIENT-POWER",
+         "GRASS-KNOT"
+        ],
+        "779": [
+         "AQUA-JET",
+         "CRUNCH",
+         "PSYCHIC-FANGS",
+         "SCREECH"
+        ],
+        "2003": [
+         "PSYCHIC",
+         "THUNDERBOLT",
+         "QUICK-ATTACK",
+         "NUZZLE"
+        ],
+        "65": [
+         "PSYCHIC",
+         "PSYSHOCK",
+         "DISABLE",
+         "DAZZLING-GLEAM"
+        ],
+        "97": [
+         "PSYCHIC",
+         "HYPNOSIS",
+         "FOCUS-BLAST",
+         "DREAM-EATER"
+        ]
+       },
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Aether Foundation Faba",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Faba: Fine... go in. The boss brought people from other worlds. You'll see."
+      ]
+     },
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_rr_start",
+      "al_rr_court0",
+      "al_rr_court1",
+      "al_rr_court2",
+      "al_rr_court3",
+      "al_rr_faba1",
+      "al_rr_faba2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Aether Branch Chief Faba",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_rr_start",
+      "al_rr_court0",
+      "al_rr_court1",
+      "al_rr_court2",
+      "al_rr_court3",
+      "not:al_rr_faba1"
+     ],
+     "event": {
+      "lines": [
+       "Faba: The Foundation abandoned me - Team Rainbow Rocket did not! You and the girl? Then my partner and I!"
+      ],
+      "flag": "al_rr_faba1",
+      "battle": {
+       "name": "Aether Branch Chief Faba",
+       "class": "AETHER_BRANCH_CHIEF",
+       "sprite": "faba.png",
+       "team": [
+        344,
+        779,
+        97
+       ],
+       "levels": [
+        63,
+        63,
+        63
+       ],
+       "movesets": {
+        "344": [
+         "EARTH-POWER",
+         "EXTRASENSORY",
+         "ANCIENT-POWER",
+         "GRASS-KNOT"
+        ],
+        "779": [
+         "AQUA-JET",
+         "CRUNCH",
+         "PSYCHIC-FANGS",
+         "WATERFALL"
+        ],
+        "97": [
+         "PSYCHIC",
+         "HYPNOSIS",
+         "FOCUS-BLAST",
+         "DREAM-EATER"
+        ]
+       },
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Pokemon Trainer Lillie",
+         "class": "PKMN_TRAINER",
+         "sprite": "lillie.png",
+         "team": [
+          35
+         ],
+         "levels": [
+          60
+         ],
+         "movesets": {
+          "35": [
+           "MOONBLAST",
+           "SING",
+           "REFLECT",
+           "LIGHT-SCREEN"
+          ]
+         },
+         "rewards": {}
+        },
+        "second_trainer": {
+         "name": "Aether Foundation Employee",
+         "class": "AETHER_EMPLOYEE",
+         "sprite": "scientist.png",
+         "team": [
+          210,
+          560,
+          756
+         ],
+         "levels": [
+          61,
+          61,
+          61
+         ],
+         "movesets": {
+          "210": [
+           "SNARL"
+          ],
+          "560": [
+           "SNARL"
+          ],
+          "756": [
+           "SPORE",
+           "DAZZLING-GLEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "text": "Aether Branch Chief Faba",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Faba: Not over! Not over yet!"
+      ]
+     },
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_rr_start",
+      "al_rr_court0",
+      "al_rr_court1",
+      "al_rr_court2",
+      "al_rr_court3",
+      "al_rr_faba1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Lillie",
+     "action": "HEAL",
+     "_look": "sheet:al_lillie.png",
+     "condition": [
+      "al_rr_start"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "_look": "sheet:hg_rocketw.png",
+     "condition": [
+      "al_rr_start",
+      "not:al_rr_court3"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: Team Rainbow Rocket runs Aether now! Scram!"
+      ],
+      "flag": "al_rr_court3",
+      "battle": {
+       "name": "Team Rainbow Rocket Grunt",
+       "class": "ROCKET",
+       "sprite": "rocket_grunt_f.png",
+       "team": [
+        89
+       ],
+       "levels": [
+        62
+       ],
+       "movesets": {
+        "89": [
+         "GUNK-SHOT",
+         "THUNDER-PUNCH",
+         "ICE-PUNCH",
+         "FIRE-PUNCH"
+        ]
+       },
+       "rewards": {
+        "balls": 3
+       }
+      }
+     }
+    },
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: The castle's the boss's - you'll never get in."
+      ]
+     },
+     "_look": "sheet:hg_rocketw.png",
+     "condition": [
+      "al_rr_start",
+      "al_rr_court3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "_look": "sheet:hg_rocketm.png",
+     "condition": [
+      "al_rr_start",
+      "not:al_rr_court2"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: Team Rainbow Rocket runs Aether now! Scram!"
+      ],
+      "flag": "al_rr_court2",
+      "battle": {
+       "name": "Team Rainbow Rocket Grunt",
+       "class": "ROCKET",
+       "sprite": "rocket_grunt_m.png",
+       "team": [
+        22
+       ],
+       "levels": [
+        62
+       ],
+       "movesets": {
+        "22": []
+       },
+       "rewards": {
+        "balls": 3
+       }
+      }
+     }
+    },
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: The castle's the boss's - you'll never get in."
+      ]
+     },
+     "_look": "sheet:hg_rocketm.png",
+     "condition": [
+      "al_rr_start",
+      "al_rr_court2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "_look": "sheet:hg_rocketw.png",
+     "condition": [
+      "al_rr_start",
+      "not:al_rr_court1"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: Team Rainbow Rocket runs Aether now! Scram!"
+      ],
+      "flag": "al_rr_court1",
+      "battle": {
+       "name": "Team Rainbow Rocket Grunt",
+       "class": "ROCKET",
+       "sprite": "rocket_grunt_f.png",
+       "team": [
+        93
+       ],
+       "levels": [
+        61
+       ],
+       "movesets": {
+        "93": []
+       },
+       "rewards": {
+        "balls": 3
+       }
+      }
+     }
+    },
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: The castle's the boss's - you'll never get in."
+      ]
+     },
+     "_look": "sheet:hg_rocketw.png",
+     "condition": [
+      "al_rr_start",
+      "al_rr_court1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "_look": "sheet:hg_rocketm.png",
+     "condition": [
+      "al_rr_start",
+      "not:al_rr_court0"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: Team Rainbow Rocket runs Aether now! Scram!"
+      ],
+      "flag": "al_rr_court0",
+      "battle": {
+       "name": "Team Rainbow Rocket Grunt",
+       "class": "ROCKET",
+       "sprite": "rocket_grunt_m.png",
+       "team": [
+        53
+       ],
+       "levels": [
+        61
+       ],
+       "movesets": {
+        "53": []
+       },
+       "rewards": {
+        "balls": 3
+       }
+      }
+     }
+    },
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: The castle's the boss's - you'll never get in."
+      ]
+     },
+     "_look": "sheet:hg_rocketm.png",
+     "condition": [
+      "al_rr_start",
+      "al_rr_court0"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "hall": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccc..c.^....ccccccccccccccccccccccccc",
+     "cccc.h.........g.ccccccccccccccccccccccc",
+     "cccc.............ccccccccccccccccccccccc",
+     "cc..c...........c..ccccccccccccccccccccc",
+     "ccc...............cccccccccccccccccccccc",
+     "c.>.........N.....<.cccccccccccccccccccc",
+     "c...................cccccccccccccccccccc",
+     "c...................cccccccccccccccccccc",
+     ".......................ccccccccccccccccc",
+     "..........v............ccccccccccccccccc",
+     ".......................ccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:63,13",
+     "^": "ROOM:bedroom",
+     "<": "ROOM:a0",
+     ">": "ROOM:b0",
+     "g": "ROOM:d0",
+     "h": "ROOM:c0"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_338.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_guzma"
+       ],
+       "event": {
+        "lines": [
+         "Grunts: Two on two - and the girl can't help you in here!",
+         "Guzma: Heh. Then I'll even it up. Big bad Guzma's on your side this time!"
+        ],
+        "flag": "al_rr_guzma",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          20
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "20": []
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "Pokemon Trainer Guzma",
+           "class": "PKMN_TRAINER",
+           "sprite": "guzma.png",
+           "team": [
+            768,
+            738,
+            127,
+            284,
+            212
+           ],
+           "levels": [
+            64,
+            64,
+            64,
+            64,
+            64
+           ],
+           "movesets": {
+            "768": [
+             "SUCKER-PUNCH",
+             "WATERFALL",
+             "FIRST-IMPRESSION",
+             "BRICK-BREAK"
+            ],
+            "738": [
+             "FLASH-CANNON",
+             "THUNDERBOLT",
+             "BUG-BUZZ",
+             "ENERGY-BALL"
+            ],
+            "127": [
+             "THROAT-CHOP",
+             "STORM-THROW",
+             "X-SCISSOR",
+             "STONE-EDGE"
+            ],
+            "284": [
+             "AIR-SLASH",
+             "BUG-BUZZ",
+             "ICE-BEAM",
+             "ENERGY-BALL"
+            ],
+            "212": [
+             "X-SCISSOR",
+             "IRON-HEAD",
+             "NIGHT-SLASH",
+             "BULLET-PUNCH"
+            ]
+           },
+           "rewards": {}
+          },
+          "second_trainer": {
+           "name": "Team Rainbow Rocket Grunt",
+           "class": "ROCKET",
+           "sprite": "rocket_grunt_f.png",
+           "team": [
+            22
+           ],
+           "levels": [
+            62
+           ],
+           "movesets": {
+            "22": []
+           },
+           "rewards": {
+            "balls": 3
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Guzma: Go on. I'll keep anyone else off your back."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_guzma"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Entrance Hall",
+    "barred": [
+     {
+      "tiles": [
+       [
+        18,
+        7
+       ],
+       [
+        2,
+        7
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_guzma"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(Grunts block the gate.)"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        15,
+        3
+       ],
+       [
+        5,
+        3
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_archie",
+        "al_rr_maxie"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The northern gate is sealed. Two switches somewhere in the southern wings must open it.)"
+      ]
+     }
+    ]
+   },
+   "bedroom": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc..cc.cc..ccccccccccccccccccccccccccc",
+     "ccc.....1c....cccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.......N....cccccccccccccccccccccccccc",
+     "cc..c.......cccccccccccccccccccccccccccc",
+     "cc............cccccccccccccccccccccccccc",
+     "cc.....N.......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cccccccc..cccccccccccccccccccccccccccccc",
+     "cccccccc^ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_339.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Plasma Ghetsis",
+       "action": "EVENT",
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_cyrus",
+        "al_rr_lysandre",
+        "world:alola_story:version_sun",
+        "not:al_rr_ghetsis"
+       ],
+       "event": {
+        "lines": [
+         "Ghetsis: I came through this mirror to crown your Team Rainbow Rocket's boss king of everything. You will not stop me!"
+        ],
+        "flag": "al_rr_ghetsis",
+        "battle": {
+         "name": "Team Plasma Ghetsis",
+         "class": "PLASMA_BOSS",
+         "sprite": "ghetsis.png",
+         "team": [
+          563,
+          626,
+          625,
+          635,
+          644
+         ],
+         "levels": [
+          66,
+          66,
+          66,
+          66,
+          68
+         ],
+         "movesets": {
+          "563": [
+           "WILL-O-WISP",
+           "SHADOW-BALL",
+           "POWER-SPLIT",
+           "DARK-PULSE"
+          ],
+          "626": [
+           "HEAD-CHARGE",
+           "POISON-JAB",
+           "EARTHQUAKE",
+           "MEGAHORN"
+          ],
+          "625": [
+           "IRON-HEAD",
+           "NIGHT-SLASH",
+           "STONE-EDGE",
+           "X-SCISSOR"
+          ],
+          "635": [
+           "DRAGON-PULSE",
+           "HYPER-VOICE",
+           "DARK-PULSE",
+           "SURF"
+          ],
+          "644": [
+           "BOLT-STRIKE",
+           "HYPER-VOICE",
+           "DRAGON-CLAW",
+           "ZEN-HEADBUTT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Team Plasma Ghetsis",
+       "action": "EVENT",
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_cyrus",
+        "al_rr_lysandre",
+        "not:world:alola_story:version_sun",
+        "not:al_rr_ghetsis"
+       ],
+       "event": {
+        "lines": [
+         "Ghetsis: I came through this mirror to crown your Team Rainbow Rocket's boss king of everything. You will not stop me!"
+        ],
+        "flag": "al_rr_ghetsis",
+        "battle": {
+         "name": "Team Plasma Ghetsis",
+         "class": "PLASMA_BOSS",
+         "sprite": "ghetsis.png",
+         "team": [
+          563,
+          626,
+          625,
+          635,
+          643
+         ],
+         "levels": [
+          66,
+          66,
+          66,
+          66,
+          68
+         ],
+         "movesets": {
+          "563": [
+           "WILL-O-WISP",
+           "SHADOW-BALL",
+           "POWER-SPLIT",
+           "DARK-PULSE"
+          ],
+          "626": [
+           "HEAD-CHARGE",
+           "POISON-JAB",
+           "EARTHQUAKE",
+           "MEGAHORN"
+          ],
+          "625": [
+           "IRON-HEAD",
+           "NIGHT-SLASH",
+           "STONE-EDGE",
+           "X-SCISSOR"
+          ],
+          "635": [
+           "DRAGON-PULSE",
+           "HYPER-VOICE",
+           "DARK-PULSE",
+           "SURF"
+          ],
+          "643": [
+           "BLUE-FLARE",
+           "HYPER-VOICE",
+           "DRAGON-CLAW",
+           "ZEN-HEADBUTT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Team Plasma Ghetsis",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Colress: I despise every version of him I've met. Off home he goes - my machine will see to it. The way on is open."
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_cyrus",
+        "al_rr_lysandre",
+        "al_rr_ghetsis"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Lillie",
+       "action": "HEAL",
+       "_look": "sheet:al_lillie.png"
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Bedroom",
+    "parts": true,
+    "links": {
+     "8,3": [
+      "giovanni",
+      22,
+      26
+     ]
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        8,
+        3
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_ghetsis"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The mirror's warp panel won't light.)"
+      ]
+     }
+    ]
+   },
+   "giovanni": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccc..................cccccccccc",
+     "ccccccccccc....................ccccccccc",
+     "cccccccccc......................cccccccc",
+     "ccccccccc........................ccccccc",
+     "cccccccc..........................cccccc",
+     "ccccccc............................ccccc",
+     "cccccc.............................ccccc",
+     "cccccc.......cc............cc......ccccc",
+     "cccccc.......cc.................c..ccccc",
+     "cccccc.............................ccccc",
+     "cccccc..............cc.............ccccc",
+     "cccccc..............c..............ccccc",
+     "cccccc.............................ccccc",
+     "cccccc..........c..........cc......ccccc",
+     "cccccc.....................cc......ccccc",
+     "cccccc...............N.............ccccc",
+     "cccccc.............................ccccc",
+     "cccccc.............................ccccc",
+     "cccccc.............................ccccc",
+     "cccccc.............................ccccc",
+     "cccccc.............................ccccc",
+     "ccccccc............................ccccc",
+     "cccccccc......ccccc....ccccc......cccccc",
+     "ccccccccc.....ccccc....ccccc.....ccccccc",
+     "cccccccccc....ccccc....ccccc....cccccccc",
+     "ccccccccccc...ccccc....ccccc...ccccccccc",
+     "ccccccccccccccccccc...1ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "ccccccccccccccccccc....ccccccccccccccccc",
+     "cccccccccccccccccc.....ccccccccccccccccc",
+     "ccccccccccccccccc.......cccccccccccccccc",
+     "ccccccccccccccccc........ccccccccccccccc",
+     "ccccccccccccccccc........ccccccccccccccc",
+     "ccccccccccccccccc........ccccccccccccccc",
+     "ccccccccccccccccc........ccccccccccccccc",
+     "cccccccccccccccccc......cccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_379.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Giovanni",
+       "action": "EVENT",
+       "_look": "sheet:orre_trainer_rocketboss.png",
+       "condition": [
+        "al_rr_start",
+        "world:alola_story:version_sun",
+        "not:al_rr_done"
+       ],
+       "event": {
+        "lines": [
+         "Giovanni: Team Rainbow Rocket will take Aether's science and command an army of Ultra Beasts across every world.",
+         "Giovanni: The woman will serve me - once I'm done with you."
+        ],
+        "flag": "al_rr_done",
+        "battle": {
+         "name": "Team Rainbow Rocket Giovanni",
+         "class": "ROCKET_BOSS",
+         "sprite": "leader_giovanni.png",
+         "team": [
+          51,
+          34,
+          31,
+          464,
+          150
+         ],
+         "levels": [
+          68,
+          68,
+          68,
+          68,
+          70
+         ],
+         "movesets": {
+          "51": [
+           "SANDSTORM",
+           "EARTHQUAKE",
+           "SUCKER-PUNCH",
+           "STEALTH-ROCK"
+          ],
+          "34": [
+           "EARTHQUAKE",
+           "POISON-JAB",
+           "THROAT-CHOP",
+           "AQUA-TAIL"
+          ],
+          "31": [
+           "SURF",
+           "SLUDGE-WAVE",
+           "EARTH-POWER",
+           "FLAMETHROWER"
+          ],
+          "464": [
+           "MEGAHORN",
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "THUNDER-PUNCH"
+          ],
+          "150": [
+           "ZEN-HEADBUTT",
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "DRAIN-PUNCH"
+          ]
+         },
+         "rewards": {
+          "balls": 10
+         },
+         "held": [
+          "SMOOTH_ROCK",
+          null,
+          null,
+          null,
+          "MEWTWONITE_X"
+         ],
+         "is_boss_battle": true
+        },
+        "gift_item": {
+         "BIG_NUGGET": 55
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Giovanni",
+       "action": "EVENT",
+       "_look": "sheet:orre_trainer_rocketboss.png",
+       "condition": [
+        "al_rr_start",
+        "not:world:alola_story:version_sun",
+        "not:al_rr_done"
+       ],
+       "event": {
+        "lines": [
+         "Giovanni: Team Rainbow Rocket will take Aether's science and command an army of Ultra Beasts across every world.",
+         "Giovanni: The woman will serve me - once I'm done with you."
+        ],
+        "flag": "al_rr_done",
+        "battle": {
+         "name": "Team Rainbow Rocket Giovanni",
+         "class": "ROCKET_BOSS",
+         "sprite": "leader_giovanni.png",
+         "team": [
+          51,
+          34,
+          31,
+          464,
+          150
+         ],
+         "levels": [
+          68,
+          68,
+          68,
+          68,
+          70
+         ],
+         "movesets": {
+          "51": [
+           "SANDSTORM",
+           "EARTHQUAKE",
+           "SUCKER-PUNCH",
+           "STEALTH-ROCK"
+          ],
+          "34": [
+           "EARTHQUAKE",
+           "POISON-JAB",
+           "THROAT-CHOP",
+           "AQUA-TAIL"
+          ],
+          "31": [
+           "SURF",
+           "SLUDGE-WAVE",
+           "EARTH-POWER",
+           "FLAMETHROWER"
+          ],
+          "464": [
+           "MEGAHORN",
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "THUNDER-PUNCH"
+          ],
+          "150": [
+           "PSYSTRIKE",
+           "AURA-SPHERE",
+           "PSYCHIC",
+           "ICE-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 10
+         },
+         "held": [
+          "SMOOTH_ROCK",
+          null,
+          null,
+          null,
+          "MEWTWONITE_Y"
+         ],
+         "is_boss_battle": true
+        },
+        "gift_item": {
+         "BIG_NUGGET": 55
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Giovanni",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Wicke: Thank you - Lusamine's safe. Team Rainbow Rocket left these behind."
+        ],
+        "gift_item": {
+         "BIG_NUGGET": 55
+        }
+       },
+       "_look": "sheet:orre_trainer_rocketboss.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_done"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Castle Heart",
+    "parts": true,
+    "links": {
+     "22,28": [
+      "bedroom",
+      9,
+      5
+     ]
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "al_rr_done",
+       "not:al_rr_end"
+      ],
+      "flag": "al_rr_end",
+      "cast": [],
+      "call": [
+       "Giovanni: ...Team Rainbow Rocket carries on without me. Until another world, Champion.",
+       "(The Colress Machine hums. The castle melts back into Lusamine's mansion; everyone pulled from other worlds goes home.)",
+       "Lusamine: Faba... you are demoted. To intern.",
+       "Wicke: 55 Big Nuggets, for all your trouble!"
+      ],
+      "event": {
+       "travel": "AETHER_PARADISE"
+      }
+     }
+    ]
+   },
+   "a0": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cc.^.......ccccccccccccccccccccccccccccc",
+     "cc...........ccccccccccccccccccccccccccc",
+     "cc...........ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_340.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "East Wing",
+    "links": {
+     "9,3": [
+      "a1",
+      9,
+      10
+     ]
+    }
+   },
+   "a1": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1......cccccccccccccccccccccccc",
+     "cccc........N...cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc...N.1......cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_342.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g589"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g589",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          97
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "97": [
+           "ATTRACT",
+           "THUNDER-WAVE",
+           "SWAGGER",
+           "FOUL-PLAY"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g589"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g588"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g588",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          73,
+          53
+         ],
+         "levels": [
+          62,
+          62
+         ],
+         "movesets": {
+          "73": [
+           "TOXIC-SPIKES",
+           "BARRIER"
+          ],
+          "53": [
+           "PLAY-ROUGH",
+           "PROTECT",
+           "SLASH",
+           "FAKE-OUT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g588"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "East Wing",
+    "links": {
+     "9,11": [
+      "a0",
+      9,
+      4
+     ],
+     "9,3": [
+      "a2",
+      9,
+      10
+     ]
+    }
+   },
+   "a2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1......cccccccccccccccccccccccc",
+     "cccc........N...cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc...N.1......cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_343.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g591"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g591",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          24,
+          42
+         ],
+         "levels": [
+          62,
+          62
+         ],
+         "movesets": {
+          "24": [
+           "GLARE",
+           "GUNK-SHOT"
+          ],
+          "42": [
+           "AIR-SLASH"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g591"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g590"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g590",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          24
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "24": [
+           "GLARE",
+           "STOCKPILE",
+           "MUD-BOMB"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g590"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "East Wing",
+    "links": {
+     "9,11": [
+      "a1",
+      9,
+      4
+     ],
+     "9,3": [
+      "a3",
+      9,
+      10
+     ]
+    }
+   },
+   "a3": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1......cccccccccccccccccccccccc",
+     "cccc........N...cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc...N.1......cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_344.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g593"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g593",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          57
+         ],
+         "levels": [
+          61
+         ],
+         "movesets": {
+          "57": []
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g593"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g592"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g592",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          73
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "73": [
+           "SCALD"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g592"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "East Wing",
+    "links": {
+     "9,11": [
+      "a2",
+      9,
+      4
+     ],
+     "9,3": [
+      "a4",
+      9,
+      10
+     ]
+    }
+   },
+   "a4": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc..N....ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc....N..ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_345.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g594"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g594",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          42
+         ],
+         "levels": [
+          61
+         ],
+         "movesets": {
+          "42": []
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g594"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g595"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g595",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          20
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "20": []
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g595"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "East Wing",
+    "links": {
+     "9,11": [
+      "a3",
+      9,
+      4
+     ],
+     "9,3": [
+      "a5",
+      9,
+      10
+     ]
+    }
+   },
+   "a5": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc^cccccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:a6"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_341.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "East Wing",
+    "links": {
+     "9,11": [
+      "a4",
+      9,
+      4
+     ]
+    }
+   },
+   "a6": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.....ccc.....ccccccccccccccccccccccccc",
+     "cc......N......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc......1......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cccccccc..cccccccccccccccccccccccccccccc",
+     "cccccccc^ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:a5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_346.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Aqua Archie",
+       "action": "EVENT",
+       "_look": "sheet:orre_trainer_teamaqua_boss.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_archie"
+       ],
+       "event": {
+        "lines": [
+         "Archie: In my world I flooded everything with Kyogre's power - the perfect world for Pokemon of the sea! Shall I show you?"
+        ],
+        "flag": "al_rr_archie",
+        "battle": {
+         "name": "Team Aqua Archie",
+         "class": "AQUA_LEADER",
+         "sprite": "archie.png",
+         "team": [
+          262,
+          169,
+          89,
+          319,
+          382
+         ],
+         "levels": [
+          64,
+          64,
+          64,
+          64,
+          66
+         ],
+         "movesets": {
+          "262": [
+           "CRUNCH",
+           "FIRE-FANG",
+           "THUNDER-FANG",
+           "ICE-FANG"
+          ],
+          "169": [
+           "AIR-SLASH",
+           "TOXIC",
+           "DARK-PULSE",
+           "SLUDGE-BOMB"
+          ],
+          "89": [
+           "GUNK-SHOT",
+           "FIRE-PUNCH",
+           "THUNDER-PUNCH",
+           "ICE-PUNCH"
+          ],
+          "319": [
+           "NIGHT-SLASH",
+           "LIQUIDATION",
+           "ICE-FANG",
+           "POISON-FANG"
+          ],
+          "382": [
+           "HYDRO-PUMP",
+           "ICE-BEAM",
+           "ANCIENT-POWER",
+           "THUNDER"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Team Aqua Archie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Archie: Bwahaha... another world, another loss."
+        ]
+       },
+       "_look": "sheet:orre_trainer_teamaqua_boss.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_archie"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "East Wing",
+    "links": {
+     "8,9": [
+      "hall",
+      10,
+      9
+     ]
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        8,
+        9
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_archie"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(A warp panel, dark for now.)"
+      ]
+     }
+    ]
+   },
+   "b0": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.......^.ccccccccccccccccccccccccccc",
+     "cc...........ccccccccccccccccccccccccccc",
+     "cc...........ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_347.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "9,3": [
+      "b1",
+      9,
+      10
+     ]
+    }
+   },
+   "b1": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1......cccccccccccccccccccccccc",
+     "cccc........N...cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc...N.1......cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_349.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g597"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g597",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          57
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "57": [
+           "SEISMIC-TOSS"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g597"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g596"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g596",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          42
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "42": [
+           "SUPER-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g596"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "9,11": [
+      "b0",
+      9,
+      4
+     ],
+     "9,3": [
+      "b2",
+      9,
+      10
+     ]
+    }
+   },
+   "b2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1......cccccccccccccccccccccccc",
+     "cccc........N...cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc...N.1......cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_350.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g599"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g599",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          73
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "73": [
+           "TOXIC",
+           "PROTECT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g599"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g598"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g598",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          93
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "93": [
+           "SPITE"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g598"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "9,11": [
+      "b1",
+      9,
+      4
+     ],
+     "9,3": [
+      "b3",
+      9,
+      10
+     ]
+    }
+   },
+   "b3": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1......cccccccccccccccccccccccc",
+     "cccc........N...cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc...N.1......cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_351.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g601"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g601",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          97,
+          57
+         ],
+         "levels": [
+          62,
+          62
+         ],
+         "movesets": {
+          "97": [
+           "DAZZLING-GLEAM",
+           "PSYCHIC",
+           "SHADOW-BALL",
+           "SIGNAL-BEAM"
+          ],
+          "57": [
+           "CLOSE-COMBAT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g601"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g600"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g600",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          20
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "20": [
+           "SUPER-FANG"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g600"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "9,11": [
+      "b2",
+      9,
+      4
+     ],
+     "9,3": [
+      "b4",
+      9,
+      10
+     ]
+    }
+   },
+   "b4": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc^cccccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:b5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_348.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "9,11": [
+      "b3",
+      9,
+      4
+     ]
+    }
+   },
+   "b5": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.....ccc.....ccccccccccccccccccccccccc",
+     "cc......N......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc......1......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cccccccc..cccccccccccccccccccccccccccccc",
+     "cccccccc^ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:b4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_356.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Magma Maxie",
+       "action": "EVENT",
+       "_look": "sheet:orre_trainer_team_mahma_boss.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_maxie"
+       ],
+       "event": {
+        "lines": [
+         "Maxie: With Groudon I expanded the land of my world. An ideal world... and still, here I am. Come."
+        ],
+        "flag": "al_rr_maxie",
+        "battle": {
+         "name": "Team Magma Maxie",
+         "class": "MAGMA_LEADER",
+         "sprite": "maxie.png",
+         "team": [
+          262,
+          169,
+          110,
+          323,
+          383
+         ],
+         "levels": [
+          64,
+          64,
+          64,
+          64,
+          66
+         ],
+         "movesets": {
+          "262": [
+           "CRUNCH",
+           "FIRE-FANG",
+           "THUNDER-FANG",
+           "ICE-FANG"
+          ],
+          "169": [
+           "AIR-SLASH",
+           "TOXIC",
+           "DARK-PULSE",
+           "SLUDGE-BOMB"
+          ],
+          "110": [
+           "SLUDGE-BOMB",
+           "THUNDERBOLT",
+           "SHADOW-BALL",
+           "PAIN-SPLIT"
+          ],
+          "323": [
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "FLAMETHROWER",
+           "FLASH-CANNON"
+          ],
+          "383": [
+           "EARTHQUAKE",
+           "FLAMETHROWER",
+           "ANCIENT-POWER",
+           "SOLAR-BEAM"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Team Magma Maxie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Maxie: Fuhahaha... remarkable."
+        ]
+       },
+       "_look": "sheet:orre_trainer_team_mahma_boss.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_maxie"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "West Wing",
+    "links": {
+     "8,9": [
+      "hall",
+      10,
+      9
+     ]
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        8,
+        9
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_maxie"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(A warp panel, dark for now.)"
+      ]
+     }
+    ]
+   },
+   "c0": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.......^.ccccccccccccccccccccccccccc",
+     "cc...........ccccccccccccccccccccccccccc",
+     "cc...........ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_367.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "Northwest Wing",
+    "links": {
+     "9,3": [
+      "c1",
+      9,
+      10
+     ]
+    }
+   },
+   "c1": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1...ccccccccccccccccccccccccccc",
+     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc..N..1...ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_369.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g603"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g603",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          89
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "89": [
+           "TOXIC",
+           "MINIMIZE",
+           "MUD-SLAP"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g603"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g602"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g602",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          22
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "22": [
+           "SKY-ATTACK",
+           "DRILL-RUN"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g602"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "Northwest Wing",
+    "links": {
+     "9,11": [
+      "c0",
+      9,
+      4
+     ],
+     "9,3": [
+      "c2",
+      9,
+      10
+     ]
+    }
+   },
+   "c2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1...ccccccccccccccccccccccccccc",
+     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc..N..1...ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_370.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g605"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g605",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          20
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "20": [
+           "SUCKER-PUNCH",
+           "QUICK-ATTACK"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g605"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g604"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g604",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          93
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "93": [
+           "NIGHT-SHADE"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g604"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "Northwest Wing",
+    "links": {
+     "9,11": [
+      "c1",
+      9,
+      4
+     ],
+     "9,3": [
+      "c3",
+      9,
+      10
+     ]
+    }
+   },
+   "c3": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1...ccccccccccccccccccccccccccc",
+     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc..N..1...ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_371.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g607"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g607",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          53
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "53": [
+           "POWER-GEM",
+           "HYPER-VOICE",
+           "DARK-PULSE",
+           "THUNDERBOLT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g607"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g606"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g606",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          97
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "97": [
+           "PSYCHIC",
+           "PSYSHOCK"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g606"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "Northwest Wing",
+    "links": {
+     "9,11": [
+      "c2",
+      9,
+      4
+     ],
+     "9,3": [
+      "c4",
+      9,
+      10
+     ]
+    }
+   },
+   "c4": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc^cccccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:c5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_368.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "Northwest Wing",
+    "links": {
+     "9,11": [
+      "c3",
+      9,
+      4
+     ]
+    }
+   },
+   "c5": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.....ccc.....ccccccccccccccccccccccccc",
+     "cc......N......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc......1......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "c.......^.......cccccccccccccccccccccccc",
+     "c...............cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:c4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_372.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Galactic Cyrus",
+       "action": "EVENT",
+       "_look": "sheet:pt_gingaboss.png",
+       "condition": [
+        "al_rr_start",
+        "world:alola_story:version_sun",
+        "not:al_rr_cyrus"
+       ],
+       "event": {
+        "lines": [
+         "Cyrus: I erased spirit from my world with the power of time and space. You will be erased the same way."
+        ],
+        "flag": "al_rr_cyrus",
+        "battle": {
+         "name": "Team Galactic Cyrus",
+         "class": "GALACTIC_BOSS",
+         "sprite": "cyrus.png",
+         "team": [
+          229,
+          430,
+          169,
+          461,
+          483
+         ],
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          67
+         ],
+         "movesets": {
+          "229": [
+           "FIRE-BLAST",
+           "DARK-PULSE",
+           "SLUDGE-BOMB",
+           "SHADOW-BALL"
+          ],
+          "430": [
+           "NIGHT-SLASH",
+           "SKY-ATTACK",
+           "HEAT-WAVE",
+           "ICY-WIND"
+          ],
+          "169": [
+           "CROSS-POISON",
+           "ZEN-HEADBUTT",
+           "X-SCISSOR",
+           "SUPER-FANG"
+          ],
+          "461": [
+           "NIGHT-SLASH",
+           "QUICK-ATTACK",
+           "ICE-PUNCH",
+           "BRICK-BREAK"
+          ],
+          "483": [
+           "ROAR-OF-TIME",
+           "FLASH-CANNON",
+           "EARTH-POWER",
+           "THUNDERBOLT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "is_boss_battle": true
+        },
+        "gift_item": {
+         "GALACTIC_KEY": 1
+        }
+       }
+      },
+      {
+       "text": "Team Galactic Cyrus",
+       "action": "EVENT",
+       "_look": "sheet:pt_gingaboss.png",
+       "condition": [
+        "al_rr_start",
+        "not:world:alola_story:version_sun",
+        "not:al_rr_cyrus"
+       ],
+       "event": {
+        "lines": [
+         "Cyrus: I erased spirit from my world with the power of time and space. You will be erased the same way."
+        ],
+        "flag": "al_rr_cyrus",
+        "battle": {
+         "name": "Team Galactic Cyrus",
+         "class": "GALACTIC_BOSS",
+         "sprite": "cyrus.png",
+         "team": [
+          229,
+          430,
+          169,
+          461,
+          484
+         ],
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          67
+         ],
+         "movesets": {
+          "229": [
+           "FIRE-BLAST",
+           "DARK-PULSE",
+           "SLUDGE-BOMB",
+           "SHADOW-BALL"
+          ],
+          "430": [
+           "NIGHT-SLASH",
+           "SKY-ATTACK",
+           "HEAT-WAVE",
+           "ICY-WIND"
+          ],
+          "169": [
+           "CROSS-POISON",
+           "ZEN-HEADBUTT",
+           "X-SCISSOR",
+           "SUPER-FANG"
+          ],
+          "461": [
+           "NIGHT-SLASH",
+           "QUICK-ATTACK",
+           "ICE-PUNCH",
+           "BRICK-BREAK"
+          ],
+          "484": [
+           "SPACIAL-REND",
+           "SURF",
+           "EARTH-POWER",
+           "THUNDERBOLT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "is_boss_battle": true
+        },
+        "gift_item": {
+         "GALACTIC_KEY": 1
+        }
+       }
+      },
+      {
+       "text": "Team Galactic Cyrus",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Cyrus: ...Take the Galactic Key. It means nothing to me now."
+        ],
+        "gift_item": {
+         "GALACTIC_KEY": 1
+        }
+       },
+       "_look": "sheet:pt_gingaboss.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_cyrus"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "Northwest Wing",
+    "links": {
+     "8,9": [
+      "hall",
+      10,
+      9
+     ]
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        8,
+        9
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_cyrus"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(A warp panel, dark for now.)"
+      ]
+     }
+    ]
+   },
+   "d0": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cc.^.......ccccccccccccccccccccccccccccc",
+     "cc...........ccccccccccccccccccccccccccc",
+     "cc...........ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_373.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "Northeast Wing",
+    "links": {
+     "9,3": [
+      "d1",
+      9,
+      10
+     ]
+    }
+   },
+   "d1": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1...ccccccccccccccccccccccccccc",
+     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc..N..1...ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_375.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g609"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g609",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          89,
+          22
+         ],
+         "levels": [
+          62,
+          62
+         ],
+         "movesets": {
+          "89": [
+           "EXPLOSION"
+          ],
+          "22": [
+           "GIGA-IMPACT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g609"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g608"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g608",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          24
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "24": [
+           "ICE-FANG",
+           "THUNDER-FANG",
+           "FIRE-FANG",
+           "CRUNCH"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g608"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "Northeast Wing",
+    "links": {
+     "9,11": [
+      "d0",
+      9,
+      4
+     ],
+     "9,3": [
+      "d2",
+      9,
+      10
+     ]
+    }
+   },
+   "d2": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1...ccccccccccccccccccccccccccc",
+     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc..N..1...ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_376.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g635"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g635",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          73
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "73": [
+           "WRING-OUT"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g635"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g634"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g634",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          57
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "57": [
+           "BRICK-BREAK",
+           "THUNDER-PUNCH",
+           "ICE-PUNCH",
+           "FIRE-PUNCH"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g634"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "Northeast Wing",
+    "links": {
+     "9,11": [
+      "d1",
+      9,
+      4
+     ],
+     "9,3": [
+      "d3",
+      9,
+      10
+     ]
+    }
+   },
+   "d3": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccc.....1...ccccccccccccccccccccccccccc",
+     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc.........ccccccccccccccccccccccccccc",
+     "cccc..N..1...ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_377.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g637"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g637",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_f.png",
+         "team": [
+          22
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "22": [
+           "DOUBLE-TEAM",
+           "ROOST",
+           "FLY"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketw.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g637"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "not:al_rr_g636"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"
+        ],
+        "flag": "al_rr_g636",
+        "battle": {
+         "name": "Team Rainbow Rocket Grunt",
+         "class": "ROCKET",
+         "sprite": "rocket_grunt_m.png",
+         "team": [
+          93
+         ],
+         "levels": [
+          62
+         ],
+         "movesets": {
+          "93": [
+           "DESTINY-BOND"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Rainbow Rocket Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: ...The boss's guests from other worlds will finish you."
+        ]
+       },
+       "_look": "sheet:hg_rocketm.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_g636"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "Northeast Wing",
+    "links": {
+     "9,11": [
+      "d2",
+      9,
+      4
+     ],
+     "9,3": [
+      "d4",
+      9,
+      10
+     ]
+    }
+   },
+   "d4": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc^cccccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccccccccccccc",
+     "cccc.....1.ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:d5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_374.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "parts": true,
+    "title": "Northeast Wing",
+    "links": {
+     "9,11": [
+      "d3",
+      9,
+      4
+     ]
+    }
+   },
+   "d5": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cc..cc.....cc..ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.....ccc.....ccccccccccccccccccccccccc",
+     "cc......N......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cc......1......ccccccccccccccccccccccccc",
+     "cc.............ccccccccccccccccccccccccc",
+     "cccccccc..cccccccccccccccccccccccccccccc",
+     "cccccccc^ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:d4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_CASTLE_378.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Team Flare Lysandre",
+       "action": "EVENT",
+       "_look": "sheet:kx_lysandre.png",
+       "condition": [
+        "al_rr_start",
+        "world:alola_story:version_sun",
+        "not:al_rr_lysandre"
+       ],
+       "event": {
+        "lines": [
+         "Lysandre: Two buttons. One fires the ultimate weapon. Choose - it changes nothing. The weapon wakes either way!"
+        ],
+        "flag": "al_rr_lysandre",
+        "battle": {
+         "name": "Team Flare Lysandre",
+         "class": "FLARE_BOSS",
+         "sprite": "lysandre.png",
+         "team": [
+          620,
+          668,
+          430,
+          130,
+          716
+         ],
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          67
+         ],
+         "movesets": {
+          "620": [
+           "FAKE-OUT",
+           "DUAL-CHOP",
+           "HIGH-JUMP-KICK",
+           "U-TURN"
+          ],
+          "668": [
+           "FLAMETHROWER",
+           "HYPER-VOICE",
+           "SNARL",
+           "WILL-O-WISP"
+          ],
+          "430": [
+           "DARK-PULSE",
+           "HEAT-WAVE",
+           "PSYCHIC",
+           "SHADOW-BALL"
+          ],
+          "130": [
+           "CRUNCH",
+           "WATERFALL",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "716": [
+           "GEOMANCY",
+           "MOONBLAST",
+           "THUNDERBOLT",
+           "PSYSHOCK"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "held": [
+          null,
+          null,
+          null,
+          "GYARADOSITE",
+          null
+         ],
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Team Flare Lysandre",
+       "action": "EVENT",
+       "_look": "sheet:kx_lysandre.png",
+       "condition": [
+        "al_rr_start",
+        "not:world:alola_story:version_sun",
+        "not:al_rr_lysandre"
+       ],
+       "event": {
+        "lines": [
+         "Lysandre: Two buttons. One fires the ultimate weapon. Choose - it changes nothing. The weapon wakes either way!"
+        ],
+        "flag": "al_rr_lysandre",
+        "battle": {
+         "name": "Team Flare Lysandre",
+         "class": "FLARE_BOSS",
+         "sprite": "lysandre.png",
+         "team": [
+          620,
+          668,
+          430,
+          130,
+          717
+         ],
+         "levels": [
+          65,
+          65,
+          65,
+          65,
+          67
+         ],
+         "movesets": {
+          "620": [
+           "FAKE-OUT",
+           "DUAL-CHOP",
+           "HIGH-JUMP-KICK",
+           "U-TURN"
+          ],
+          "668": [
+           "FLAMETHROWER",
+           "HYPER-VOICE",
+           "SNARL",
+           "WILL-O-WISP"
+          ],
+          "430": [
+           "DARK-PULSE",
+           "HEAT-WAVE",
+           "PSYCHIC",
+           "SHADOW-BALL"
+          ],
+          "130": [
+           "CRUNCH",
+           "WATERFALL",
+           "EARTHQUAKE",
+           "STONE-EDGE"
+          ],
+          "717": [
+           "OBLIVION-WING",
+           "AIR-SLASH",
+           "PSYCHIC",
+           "SHADOW-BALL"
+          ]
+         },
+         "rewards": {
+          "balls": 3
+         },
+         "held": [
+          null,
+          null,
+          null,
+          "GYARADOSITE",
+          null
+         ],
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Team Flare Lysandre",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lysandre: ...Press the other button. Stop it."
+        ]
+       },
+       "_look": "sheet:kx_lysandre.png",
+       "condition": [
+        "al_rr_start",
+        "al_rr_lysandre"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "parts": true,
+    "title": "Northeast Wing",
+    "links": {
+     "8,9": [
+      "hall",
+      10,
+      9
+     ]
+    },
+    "barred": [
+     {
+      "tiles": [
+       [
+        8,
+        9
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_rr_lysandre"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(A warp panel, dark for now.)"
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "63,13": "hall"
+  },
+  "parts": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      63,
+      13
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_rr_faba2"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(Faba stands in the way of the castle's door.)"
+    ]
+   }
   ]
  }
 }

@@ -4337,6 +4337,219 @@ _add_person(EXEGGUTOR_ISLAND, *_open_near("EXEGGUTOR_ISLAND", 24, 68), [
          condition=["al_groundium"])])
 
 
+# ================================================================================ batch 15 (alola-ahead, 12-01)
+# Post-game 2: Episode RR (USUM part 31). After the title: the news on your TV, Lillie at your door - Team Rainbow Rocket
+# has taken Aether Paradise. The courtyard (Ultra Moon's zone 337: the castle where the mansion stood) - its grunts, Faba
+# beside an Employee (Lillie with you, a multi battle) and then alone; Team Rocket's Castle (zones 338-379): the entrance
+# hall (Guzma beside you against two grunts opens the southern wings), the bedroom (Lillie heals you), four wings each a
+# chain of its file rooms to a leader from another world - Archie (Kyogre), Maxie (Groudon); then the northern wings,
+# Cyrus (Dialga / Palkia by side; the Galactic Key) and Lysandre (Mega Gyarados, Xerneas / Yveltal); Ghetsis through the
+# bedroom's mirror (Zekrom / Reshiram); Giovanni at the heart (Mega Mewtwo X / Y). Every team Ultra Moon's own
+# (alola_rr_teams.json, from content/um.json: 584-609 / 634-643 grunts, 541 / 580 / 542-543 / 572-573 / 559-560 / 562 /
+# 645 leaders, 561 + 544 / 410 Faba, 558 Guzma, 582 Lillie). The wings' puzzles (the warp-panel maze and its side
+# rooms, the memory panels, the spin tiles, the Meowth statues) are not built: each wing walks room to room by pads.
+_RR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_rr_teams.json"), encoding="utf-8"))
+RR_START, RR_DONE = "al_rr_start", "al_rr_done"
+_SUN15 = "world:alola_story:version_sun"
+_ROCKET_M, _ROCKET_F = "sheet:hg_rocketm.png", "sheet:hg_rocketw.png"
+
+
+def _rr(tid, name, cls, sprite, **kw):
+    t = _RR[str(tid)]
+    b = {"name": name, "class": cls, "sprite": sprite, "team": t["team"], "levels": t["levels"], "movesets": t["movesets"],
+         "rewards": {"balls": 3}}
+    if t.get("held"):
+        b["held"] = t["held"]
+    b.update(kw)
+    return b
+
+
+def _rr_fight(flag, look, lines, battle, after, cond=()):
+    return [{"text": battle["name"], "action": "EVENT", "_look": look, "condition": [RR_START] + list(cond) + ["not:" + flag],
+             "event": {"lines": lines, "flag": flag, "battle": battle}},
+            _say(battle["name"], after, _look=look, condition=[RR_START] + list(cond) + [flag])]
+
+
+def _rr_sided(flag, look, lines, sun, moon, after, cond=()):
+    """A leader whose legend is the side's: Ultra Sun's team on the Sun side, Ultra Moon's on the Moon side."""
+    a, b = _rr_fight(flag, look, lines, sun, after, list(cond) + [_SUN15])
+    c, _d = _rr_fight(flag, look, lines, moon, after, list(cond) + ["not:" + _SUN15])
+    return [a, c, _say(sun["name"], after, _look=look, condition=[RR_START] + list(cond) + [flag])]
+
+
+_GRUNT = lambda tid, f=False: _rr(tid, "Team Rainbow Rocket Grunt", "ROCKET", "rocket_grunt_f.png" if f else "rocket_grunt_m.png")  # noqa: E731
+_LILLIE_PARTNER = dict(_rr(582, "Pokemon Trainer Lillie", "PKMN_TRAINER", "lillie.png"), rewards={})
+_GUZMA_PARTNER = dict(_rr(558, "Pokemon Trainer Guzma", "PKMN_TRAINER", "guzma.png"), rewards={})
+
+# ---- the start: your TV, Lillie at home
+_hh = HAUOLI_OUTSKIRTS["rooms"]["home"]
+_add_person(_hh, *_open_near("ALOLA_R1_ROOM_36", 12, 12), [
+    {"text": "Lillie", "action": "EVENT", "_look": _LILLIE, "condition": [ALOLA_CHAMP, "not:" + RR_START],
+     "event": {"lines": ["(The TV news: a team called Team Rainbow Rocket has taken over Aether Paradise!)",
+                         "Lillie: {player_name}! They've got Mother - and they've turned our home into a castle.",
+                         "Lillie: I'm a Trainer now too. Please - come with me, and I'll heal your Pokemon whenever you need."],
+               "flag": RR_START, "travel": "ROCKET_CASTLE"}}])
+
+# ---- the castle's rooms
+_CHAINS = {"a": [340, 342, 343, 344, 345, 341, 346], "b": [347, 349, 350, 351, 348, 356],
+           "c": [367, 369, 370, 371, 368, 372], "d": [373, 375, 376, 377, 374, 378]}
+_LEADER_ROOM = {"a": "a6", "b": "b5", "c": "c5", "d": "d5"}
+_RRR = {"hall": _room("CASTLE_338", {}, 337, {302: "bedroom", 303: "a0", 304: "b0", 305: "d0", 306: "c0"},
+                      title="Entrance Hall"),
+        "bedroom": _room("CASTLE_339", {}, None, {301: "hall"}, title="Bedroom", parts=True),
+        "giovanni": _room("CASTLE_379", {}, None, title="Castle Heart", parts=True)}
+for _w, _zs in _CHAINS.items():
+    for _i, _z in enumerate(_zs):
+        _lk = {}
+        for d in GEO["CASTLE_%d" % _z]["doors"]:
+            if d.get("dest") == 338:
+                _lk[d["id"]] = "hall"
+            elif d.get("dest") in _zs:
+                _lk[d["id"]] = "%s%d" % (_w, _zs.index(d["dest"]))
+        _RRR["%s%d" % (_w, _i)] = _room("CASTLE_%d" % _z, {}, None, _lk, parts=True,
+                                       title={"a": "East Wing", "b": "West Wing", "c": "Northwest Wing", "d": "Northeast Wing"}[_w])
+
+
+def _ends(key):
+    """A room's two ends: the lowest open tile (the way you came in) and the highest (on)."""
+    cells = [(x, y) for y, r in enumerate(GEO[key]["rows"]) for x, c in enumerate(r) if c in '."s']
+    lo = max(cells, key=lambda t: (t[1], -abs(t[0] - 9)))
+    hi = min(cells, key=lambda t: (t[1], abs(t[0] - 9)))
+    return lo, hi
+
+
+def _pad15(r, at, to_room, to_xy):
+    r["art"][at[1]] = r["art"][at[1]][:at[0]] + "1" + r["art"][at[1]][at[0] + 1:]
+    r.setdefault("links", {})["%d,%d" % at] = [to_room, to_xy[0], to_xy[1]]
+
+
+for _w, _zs in _CHAINS.items():   # (the pads between rooms the file joins by script: the far end on, the near end back)
+    for _i in range(len(_zs) - 1):
+        a, b = "%s%d" % (_w, _i), "%s%d" % (_w, _i + 1)
+        ka, kb = "CASTLE_%d" % _zs[_i], "CASTLE_%d" % _zs[_i + 1]
+        if any(v == "ROOM:" + b for v in _RRR[a]["exits"].values()):   # (joined by the file's own door: the antechamber's)
+            continue
+        (alo, ahi), (blo, bhi) = _ends(ka), _ends(kb)
+        _blo_in = _open_near(kb, blo[0], blo[1] - 1)
+        _ahi_in = _open_near(ka, ahi[0], ahi[1] + 1)
+        _pad15(_RRR[a], ahi, b, _blo_in)
+        if _i + 1 < len(_zs) - 1 or True:
+            _pad15(_RRR[b], blo, a, _ahi_in)
+
+# ---- the grunts in the wings: two a room, Ultra Moon's own (in order)
+_GR = [t for t in list(range(588, 610)) + list(range(634, 644))]
+_gi = 0
+for _w, _zs in _CHAINS.items():
+    for _i, _z in enumerate(_zs[1:-2], 1):
+        for _k in range(2):
+            if _gi >= len(_GR):
+                break
+            cells = sorted((x, y) for y, r in enumerate(_RRR["%s%d" % (_w, _i)]["art"]) for x, c in enumerate(r) if c in '."s')
+            _x, _y = cells[(_k + 1) * len(cells) // 3]
+            _add_person(_RRR["%s%d" % (_w, _i)], _x, _y, _rr_fight(
+                "al_rr_g%d" % _GR[_gi], _ROCKET_F if _gi % 2 else _ROCKET_M, ["Grunt: Intruder! For the boss - and for Team Rainbow Rocket!"],
+                _GRUNT(_GR[_gi], _gi % 2), "Grunt: ...The boss's guests from other worlds will finish you."))
+            _gi += 1
+
+# ---- the leaders
+_LEAD = {
+    "a": ("al_rr_archie", "sheet:orre_trainer_teamaqua_boss.png",
+          ["Archie: In my world I flooded everything with Kyogre's power - the perfect world for Pokemon of the sea! Shall I show you?"],
+          _rr(541, "Team Aqua Archie", "AQUA_LEADER", "archie.png", is_boss_battle=True), None, "Archie: Bwahaha... another world, another loss."),
+    "b": ("al_rr_maxie", "sheet:orre_trainer_team_mahma_boss.png",
+          ["Maxie: With Groudon I expanded the land of my world. An ideal world... and still, here I am. Come."],
+          _rr(580, "Team Magma Maxie", "MAGMA_LEADER", "maxie.png", is_boss_battle=True), None, "Maxie: Fuhahaha... remarkable."),
+    "c": ("al_rr_cyrus", "sheet:pt_gingaboss.png",
+          ["Cyrus: I erased spirit from my world with the power of time and space. You will be erased the same way."],
+          _rr(542, "Team Galactic Cyrus", "GALACTIC_BOSS", "cyrus.png", is_boss_battle=True),
+          _rr(543, "Team Galactic Cyrus", "GALACTIC_BOSS", "cyrus.png", is_boss_battle=True), "Cyrus: ...Take the Galactic Key. It means nothing to me now."),
+    "d": ("al_rr_lysandre", "sheet:kx_lysandre.png",
+          ["Lysandre: Two buttons. One fires the ultimate weapon. Choose - it changes nothing. The weapon wakes either way!"],
+          _rr(572, "Team Flare Lysandre", "FLARE_BOSS", "lysandre.png", is_boss_battle=True),
+          _rr(573, "Team Flare Lysandre", "FLARE_BOSS", "lysandre.png", is_boss_battle=True), "Lysandre: ...Press the other button. Stop it."),
+}
+for _w, (_f, _look, _lines, _sun, _moon, _after) in _LEAD.items():
+    _r = _RRR[_LEADER_ROOM[_w]]
+    _gk = "CASTLE_%d" % _CHAINS[_w][-1]
+    _lp = next((p for p in GEO[_gk]["people"] if p["n"] == 1), {"x": 9, "y": 7})
+    _opt = _rr_sided(_f, _look, _lines, _sun, _moon, _after) if _moon else _rr_fight(_f, _look, _lines, _sun, _after)
+    if _w == "c":
+        for o in _opt:
+            if "event" in o:
+                o["event"]["gift_item"] = {"GALACTIC_KEY": 1}
+    _add_person(_r, *_open_near(_gk, _lp["x"], _lp["y"]), _opt)
+    _back = _open_near(_gk, _lp["x"], _lp["y"] + 3)   # (the warp panel home, lit once the leader's beaten)
+    _hx, _hy = _open_near("CASTLE_338", 10, 9)
+    _pad15(_r, _back, "hall", (_hx, _hy))
+    _bar(_r, [_back], [_f], ["(A warp panel, dark for now.)"])
+
+# ---- the hall: Guzma's multi battle, the wings' gates; the bedroom: Lillie, Ghetsis, the way to the heart
+_hall = _RRR["hall"]
+_hall_d = {d["id"]: (d["x"], d["y"]) for d in GEO["CASTLE_338"]["doors"]}
+_add_person(_hall, *_open_near("CASTLE_338", 12, 7), _rr_fight(
+    "al_rr_guzma", _ROCKET_M, ["Grunts: Two on two - and the girl can't help you in here!",
+                               "Guzma: Heh. Then I'll even it up. Big bad Guzma's on your side this time!"],
+    dict(_GRUNT(595), battle_options={"double": True, "partner": _GUZMA_PARTNER, "second_trainer": _GRUNT(586, True)}),
+    "Guzma: Go on. I'll keep anyone else off your back."))
+_bar(_hall, [_hall_d[303], _hall_d[304]], ["al_rr_guzma"], ["(Grunts block the gate.)"])
+_bar(_hall, [_hall_d[305], _hall_d[306]], ["al_rr_archie", "al_rr_maxie"],
+     ["(The northern gate is sealed. Two switches somewhere in the southern wings must open it.)"])
+_bed = _RRR["bedroom"]
+_add_person(_bed, *_open_near("CASTLE_339", 7, 9), [{"text": "Lillie", "action": "HEAL", "_look": _LILLIE}])
+_add_person(_bed, *_open_near("CASTLE_339", 9, 6), _rr_sided(
+    "al_rr_ghetsis", "sheet:kx_gentleman.png",
+    ["Ghetsis: I came through this mirror to crown your Team Rainbow Rocket's boss king of everything. You will not stop me!"],
+    _rr(559, "Team Plasma Ghetsis", "PLASMA_BOSS", "ghetsis.png", is_boss_battle=True),
+    _rr(560, "Team Plasma Ghetsis", "PLASMA_BOSS", "ghetsis.png", is_boss_battle=True),
+    "Colress: I despise every version of him I've met. Off home he goes - my machine will see to it. The way on is open.",
+    cond=["al_rr_cyrus", "al_rr_lysandre"]))
+_mir = _open_near("CASTLE_339", 9, 3)
+_gx, _gy = _open_near("CASTLE_379", 23, 26)
+_pad15(_bed, _mir, "giovanni", (_gx, _gy))
+_bar(_bed, [_mir], ["al_rr_ghetsis"], ["(The mirror's warp panel won't light.)"])
+_pad15(_RRR["giovanni"], _open_near("CASTLE_379", 23, 28), "bedroom", _open_near("CASTLE_339", 9, 5))
+_gv = _rr_sided(RR_DONE, "sheet:orre_trainer_rocketboss.png",
+                ["Giovanni: Team Rainbow Rocket will take Aether's science and command an army of Ultra Beasts across every world.",
+                 "Giovanni: The woman will serve me - once I'm done with you."],
+                _rr(562, "Team Rainbow Rocket Giovanni", "ROCKET_BOSS", "leader_giovanni.png", is_boss_battle=True, rewards={"balls": 10}),
+                _rr(645, "Team Rainbow Rocket Giovanni", "ROCKET_BOSS", "leader_giovanni.png", is_boss_battle=True, rewards={"balls": 10}),
+                "Wicke: Thank you - Lusamine's safe. Team Rainbow Rocket left these behind.")
+for o in _gv:
+    if "event" in o:
+        o["event"]["gift_item"] = {"BIG_NUGGET": 55}
+        o["event"]["lines"] = o["event"]["lines"]
+_add_person(_RRR["giovanni"], *_open_near("CASTLE_379", 21, 17), _gv)
+_RRR["giovanni"]["scenes"] = [{"trigger": "enter", "condition": [RR_DONE, "not:al_rr_end"], "flag": "al_rr_end", "cast": [], "call": [
+    "Giovanni: ...Team Rainbow Rocket carries on without me. Until another world, Champion.",
+    "(The Colress Machine hums. The castle melts back into Lusamine's mansion; everyone pulled from other worlds goes home.)",
+    "Lusamine: Faba... you are demoted. To intern.",
+    "Wicke: 55 Big Nuggets, for all your trouble!"], "event": {"travel": "AETHER_PARADISE"}}]
+
+# ---- the courtyard (zone 337): grunts, Faba twice, the castle's door
+ROCKET_CASTLE = route("CASTLE_COURT", {}, exits={302: ("e", "AETHER_PARADISE"), 303: ("f", "AETHER_PARADISE")},
+                      doors={301: ("house", "hall")}, rooms=_RRR, parts=True)
+_rooms_out(ROCKET_CASTLE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ROCKET_CASTLE["inside"].items()})
+for _i, (_tid, _xy) in enumerate(zip((584, 585, 586, 587), ((55, 95), (71, 90), (56, 75), (70, 70)))):
+    _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", *_xy), _rr_fight(
+        "al_rr_court%d" % _i, _ROCKET_F if _i % 2 else _ROCKET_M, ["Grunt: Team Rainbow Rocket runs Aether now! Scram!"],
+        _GRUNT(_tid, _i % 2), "Grunt: The castle's the boss's - you'll never get in."))
+_add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 61, 55), [{"text": "Lillie", "action": "HEAL", "_look": _LILLIE,
+                                                                  "condition": [RR_START]}])
+_COURT4 = ["al_rr_court%d" % i for i in range(4)]
+_add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 63, 30), _rr_fight(
+    "al_rr_faba1", _FABA, ["Faba: The Foundation abandoned me - Team Rainbow Rocket did not! You and the girl? Then my partner and I!"],
+    dict(_rr(561, "Aether Branch Chief Faba", "AETHER_BRANCH_CHIEF", "faba.png", is_boss_battle=True),
+         battle_options={"double": True, "partner": _LILLIE_PARTNER,
+                         "second_trainer": _rr(544, "Aether Foundation Employee", "AETHER_EMPLOYEE", "scientist.png")}),
+    "Faba: Not over! Not over yet!", cond=_COURT4))
+_add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 66, 28), _rr_fight(
+    "al_rr_faba2", _FABA, ["Faba: Again! Just you and me - the great Faba!"],
+    _rr(410, "Aether Foundation Faba", "AETHER", "faba.png", is_boss_battle=True),
+    "Faba: Fine... go in. The boss brought people from other worlds. You'll see.", cond=_COURT4 + ["al_rr_faba1"]))
+_cd = next(d for d in GEO["CASTLE_COURT"]["doors"] if d["id"] == 301)
+_bar(ROCKET_CASTLE, [(_cd["x"], _cd["y"])], ["al_rr_faba2"], ["(Faba stands in the way of the castle's door.)"])
+MAPS["ROCKET_CASTLE"] = ROCKET_CASTLE
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
