@@ -374,6 +374,34 @@ _st = g.current_state
 check(getattr(_st, "room", None) == "floor" and tuple(_st.player) == (4, 5), f"...up to the upper floor, by Meloetta ({getattr(_st, 'room', None)})")
 _uts("ut_floor.png")
 
+print("16) roadmap: the last two places walked - Challenger's Cave (White's floors 352-354) and the Entralink (Black 2's 279)")
+_cc = [tmaps[k] for k in ("CHALLENGERS_CAVE", "CHALLENGERS_CAVE_B1F", "CHALLENGERS_CAVE_B2F")]
+check(_cc[0]["exits"] and set(_cc[0]["exits"].values()) == {"N_CASTLE", "CHALLENGERS_CAVE_B1F"}
+      and set(_cc[1]["exits"].values()) == {"CHALLENGERS_CAVE", "CHALLENGERS_CAVE_B2F"} and set(_cc[2]["exits"].values()) == {"CHALLENGERS_CAVE_B1F"},
+      "the cave's three floors joined as White has them, its way out into the Zoroark's cave")
+_pools = {k: [(t["name"], max(t.get("levels") or [0])) for t in SP[k]["trainer_pool"]] for k in ("CHALLENGERS_CAVE", "CHALLENGERS_CAVE_B1F", "CHALLENGERS_CAVE_B2F")}
+check([n for n, _ in _pools["CHALLENGERS_CAVE_B2F"]] == ["Veteran Julia", "Veteran Shaun"] and all(lv >= 62 for v in _pools.values() for _, lv in v),
+      f"White's trainers on their floors, at White's levels ({_pools})")
+check(sum(len(m.get("trainer_spots", [])) for m in _cc) == 5 and sum(1 for m in _cc for c in opts(m) if "Poke Ball" in str(c.get("text"))) == 7
+      and sum(len(m.get("hidden", {})) for m in _cc) == 7, "five trainers, seven balls (TM150 Stone Edge among them), seven hidden items")
+check(all(SP[k].get("wild_tables") and not SP[k].get("route_menu") for k in _pools), "White's wild tables on each floor, no menu")
+check(tmaps["N_CASTLE"]["edge_to"].get("2,2") == [12, 17] and _cc[0]["edge_to"].get("12,18") == [2, 3], "in and out by the Zoroark's cave")
+_st = walked("CHALLENGERS_CAVE", (12, 17))
+check(story.current_area_key == "CHALLENGERS_CAVE" and type(_st).__name__ == "DungeonState", f"walked in ({type(_st).__name__})")
+_uts("cc_1f.png")
+_el = tmaps["ENTRALINK"]
+_aide = [c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if (c.get("event") or {}).get("travel") == "ENTRALINK"]
+check(_aide and any((c.get("event") or {}).get("travel") == "NUVEMA_TOWN" for c in opts(_el)), "Nuvema's lab aide links the C-Gear to the Entralink; its guide sends you back")
+check(SP["ENTRALINK"]["area_type"] == "dungeon" and not SP["ENTRALINK"].get("explore_options") and len(opts(_el)) == 6,
+      "the Entralink walked, its six people with Black 2's lines, no menu")
+_st = town("NUVEMA_TOWN", (2, 9), "lab", face=(0, -1))
+talk(_st, _aide[0]["text"]); _st = until(("DungeonState",), 300)
+check(story.current_area_key == "ENTRALINK" and tuple(_st.run.player) == (32, 42), f"the C-Gear takes you there ({story.current_area_key}, {tuple(getattr(getattr(_st, 'run', None), 'player', ()) or ())})")
+_uts("entralink.png")
+from src.dungeon import live3d as _l3
+check(_l3.has_scene(g, 279) and all(_l3.has_scene(g, z, "w1") for z in (352, 353, 354)) and _l3.has_scene(g, 147) and _l3.has_scene(g, 149),
+      "live 3D: the Entralink and Unity Tower from Black 2's models, Challenger's Cave from White's")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
