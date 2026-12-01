@@ -21,6 +21,8 @@ def condition(story, arg):
         return line.get(int(sid or 0)) == int(arg[8:])
     if arg.startswith("za_starter:"):   # (your Legends Z-A starter: Chikorita / Tepig / Totodile, batch 14)
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
+    if arg == "e4_again":   # (all four Elite Four beaten in this round of League rematches: Diantha's rematch opens, 12-01)
+        return all((story.story_flags or {}).get("xy_e4r_" + n) for n in ("malva", "siebold", "wikstrom", "drasna"))
     if arg.startswith("hof_with:"):   # (a Kalos Hall of Fame team with this species in it: Sycamore's other Charizardite, 12-01)
         want = int(arg[9:])
         return any(str(r.get("region")).upper() == "KALOS" and any(int(p.get("id") or 0) == want for p in r.get("team") or [])

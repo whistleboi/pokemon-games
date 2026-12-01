@@ -4484,12 +4484,23 @@ E4_FLAGS = ["xy_e4_" + n.lower() for n, *_r in E4]
 
 def _e4(name, z, hall_z, sheet, team, levels, moves, intro, won):
     flag = "xy_e4_" + name.lower()
+    again = "xy_e4r_" + name.lower()   # (this round of rematches: cleared when the Hall of Fame records your team again)
     ch = room(z, {0: [{"text": name, "action": "EVENT", "_look": "sheet:" + sheet, "condition": ["not:" + CHAMP, "not:" + flag],
                        "event": {"lines": intro, "flag": flag,
                                  "battle": {"name": "Elite Four " + name, "class": "ELITE_FOUR", "sprite": name.lower() + ".png",
                                             "team": team, "levels": levels, "movesets": moves, "is_boss_battle": True,
                                             "rewards": {"balls": 6}, "dialogue": {"player_won": [won]}}}},
-                      _say(name + " ", "%s: Go on - the others, and the Champion, await." % name, condition=[flag], _look="sheet:" + sheet)]},
+                      _say(name + " ", "%s: Go on - the others, and the Champion, await." % name, condition=[flag, "not:" + CHAMP],
+                           _look="sheet:" + sheet),
+                      # (12-01, the encyclopedia's final pass: after the title the Four only talked - the walked League rematch.
+                      #  X has no rematch teams: X's own, raised as gym_lobby's League rematch, +17 and at least Lv 70)
+                      {"text": name + "  ", "action": "EVENT", "_look": "sheet:" + sheet, "condition": [CHAMP, "not:" + again],
+                       "event": {"lines": ["%s: Back again, Champion? Then this time, nothing held back!" % name], "flag": again,
+                                 "battle": {"name": "Elite Four " + name, "class": "ELITE_FOUR", "sprite": name.lower() + ".png",
+                                            "team": team, "levels": [max(70, lv + 17) for lv in levels], "movesets": moves,
+                                            "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": [won]}}}},
+                      _say(name + "   ", "%s: Go on, Champion - the others, and Diantha, are waiting." % name, condition=[CHAMP, again],
+                           _look="sheet:" + sheet)]},
               {}, links={hall_z: ("v", "ROOM:" + name.lower() + "_hall")})
     hall = room(hall_z, {}, {}, links={246: ("v", "ROOM:hall"), z: ("^", "ROOM:" + name.lower())})
     return ch, hall
@@ -4520,7 +4531,19 @@ LEAGUE_ROOMS7["radiant"] = room(256, {0: [{"text": "Diantha", "action": "EVENT",
                                                                "Diantha: Now let me see what you and your Pokemon can do - as the Champion of Kalos!"],
                                                      "battle": DIANTHA_FIRST, "flag": CHAMP}},
                                           _say("Diantha ", "Diantha: The Hall of Fame is up the lift behind me. After you, Champion!",
-                                               condition=[CHAMP], _look="sheet:kx_diantha.png")]},
+                                               condition=[CHAMP, "not:xy_hall_of_fame"], _look="sheet:kx_diantha.png"),
+                                          {"text": "Diantha  ", "action": "EVENT", "_look": "sheet:kx_diantha.png",
+                                           "condition": [CHAMP, "xy_home_champion", "world:kalos_story:e4_again", "not:xy_diantha_again"],
+                                           "event": {"lines": ["Diantha: You beat all four of them again? Then let's see if you're still the Champion!"],
+                                                     "flag": "xy_diantha_again",
+                                                     "battle": dict(DIANTHA_FIRST, levels=[max(70, lv + 17) for lv in DIANTHA_FIRST["levels"]],
+                                                                    dialogue={"player_won": ["Diantha: Still the Champion - and still wonderful.",
+                                                                                             "Diantha: Up the lift with you: the Hall of Fame will record this team too."]})}},
+                                          _say("Diantha   ", "Diantha: The Hall of Fame is waiting to record your team, Champion. Up the lift!",
+                                               condition=[CHAMP, "xy_diantha_again"], _look="sheet:kx_diantha.png"),
+                                          _say("Diantha    ", "Diantha: Beat the Elite Four again, and I'll be glad to battle you once more.",
+                                               condition=[CHAMP, "xy_hall_of_fame", "not:world:kalos_story:e4_again", "not:xy_diantha_again"],
+                                               _look="sheet:kx_diantha.png")]},
                                   {}, links={255: ("v", "ROOM:radiant_hall")})
 _rr = LEAGUE_ROOMS7["radiant"]
 HOF_DUE = "hall_of_fame_due_KALOS_POKEMON_LEAGUE"   # (the move-region call waits on it: X's ending - the Hall of Fame, the
@@ -4543,7 +4566,12 @@ _hr["exits"]["v"] = "ROOM:radiant"
 _hr["scenes"] = [{"trigger": "enter", "condition": [CHAMP, "not:xy_hall_of_fame"], "flag": "xy_hall_of_fame", "cast": [],
                   "call": ["Diantha: Here we are. This grand chamber is the Kalos region's Hall of Fame.",
                            "Diantha: Your love for your Pokemon, and how they gave everything for you - we'll record it all, right here."],
-                  "event": {"scene": "hall_of_fame", "travel": "LUMIOSE_CENTRICO", "lines": ["A few days later... Lumiose City holds a parade."]}}]
+                  "event": {"scene": "hall_of_fame", "travel": "LUMIOSE_CENTRICO", "lines": ["A few days later... Lumiose City holds a parade."],
+                            "flag": "xy_hall_of_fame"}},   # (12-01: set as it runs, as Unova's - the travel ends the scene before
+                 #  its own flag, so the parade (it waits on xy_hall_of_fame) never came: no AZ, no way home, no Z-A)
+                 {"trigger": "enter", "every": True, "condition": ["xy_diantha_again"], "cast": [],   # (each League rematch won: your
+                  "call": ["Diantha: Once more, the Hall of Fame records a Champion's team."],          #  team recorded again - SIDE kalos_s15's
+                  "event": {"scene": "hall_of_fame", "clear": ["xy_diantha_again"] + ["xy_e4r_" + n.lower() for n, *_r in E4]}}]   # Charizard)
 LEAGUE_ROOMS7["hall"] = room(246, {0: _say("Malva", "Malva: Welcome to the Pokemon League. Beat the four of us, and the Champion will see you.",
                                            condition=["not:xy_e4_malva"], _look="sheet:kx_lady.png")},
                              {}, links={247: ("1", "ROOM:malva_hall"), 248: ("j", "ROOM:siebold_hall"),
@@ -6306,6 +6334,45 @@ _add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), [{"text": "Professor Sycamore ",
           _look="sheet:kx_sycamore.png", condition=[CHAMPION, "xy_kanto_others", "world:kalos_story:hof_with:6", "world:kalos_story:version_y"]),
     _say("Professor Sycamore ", "Sycamore: Charizard can Mega Evolve two ways, you know. Enter the Hall of Fame with one on your team, and I'll show you the other.",
          _look="sheet:kx_sycamore.png", condition=[CHAMPION, "xy_kanto_others", "not:world:kalos_story:hof_with:6"])])
+
+
+# ============================================================== the Battle Chateau's titles, walked (12-01)
+# (The encyclopedia's final pass: SIDE kalos_s5 waited on battle_chateau_cleared, which only the menu's "ENTER THE CHATEAU"
+#  set - a walked town never shows it. X raises your title by wins against the nobles; here, as Z-A's ranks (Jordan
+#  11-30: one promotion battle each), Hennessy matches you with the menu era's ten nobles in order, a new title every two
+#  wins, and the higher titles wait on your Badges: Baron from the start, Viscount at 3 Badges, Earl at 5, Marquis at 7,
+#  Duke after the League. Duchess Malva at the top: battle_chateau_cleared, and the title of Grand Duke.)
+CHATEAU_LADDER = [
+    ("Baron Moray", "sd_gentleman-gen6xy.png", [661], [22], None),
+    ("Baroness Francine", "sd_madame-gen6.png", [669], [23], None),
+    ("Viscount Braine", "sd_gentleman-gen6xy.png", [690, 688], [31, 32], "has_rumble_badge"),
+    ("Viscountess Beatrice", "sd_madame-gen6.png", [72, 692], [32, 33], "has_rumble_badge"),
+    ("Earl Glen", "sd_gentleman-gen6xy.png", [702, 397, 676], [40, 41, 42], "has_voltage_badge"),
+    ("Countess Patricia", "sd_madame-gen6.png", [324, 679, 683], [41, 42, 43], "has_voltage_badge"),
+    ("Marquis Grant", "grant.png", [697, 699, 698], [50, 51, 52], "has_psychic_badge"),
+    ("Marchioness Armandine", "sd_madame-gen6.png", [470, 713, 471], [51, 52, 53], "has_psychic_badge"),
+    ("Duke Wikstrom", "wikstrom.png", [212, 476, 681, 707], [62, 62, 63, 64], CHAMPION),
+    ("Duchess Malva", "malva.png", [668, 663, 609, 324], [65, 65, 66, 68], CHAMPION)]
+CHATEAU_TITLES = {2: "Viscount", 4: "Earl", 6: "Marquis", 8: "Duke", 10: "Grand Duke"}
+_lad = []
+for _n, (_who, _spr, _team, _lv, _gate) in enumerate(CHATEAU_LADDER, 1):
+    _flag = "battle_chateau_cleared" if _n == len(CHATEAU_LADDER) else "xy_chateau_%d" % _n
+    _cond = (["xy_chateau_%d" % (_n - 1)] if _n > 1 else []) + ["not:" + _flag] + ([_gate] if _gate else [])
+    _won = ["%s: Splendid. You battle with true nobility." % _who]
+    if _n in CHATEAU_TITLES:
+        _won.append("Hennessy: Bravo! I hereby grant you the title of %s!" % CHATEAU_TITLES[_n])
+    _lad.append({"text": "Hennessy", "action": "EVENT", "_look": "sheet:kx_gentleman.png", "condition": _cond,
+                 "event": {"lines": ["Hennessy: Your next opponent awaits: %s." % _who], "flag": _flag,
+                           "battle": {"name": _who, "class": "NOBILITY", "sprite": _spr, "team": _team, "levels": _lv,
+                                      "is_boss_battle": _n == len(CHATEAU_LADDER), "rewards": {"balls": 3 if _n < 5 else 5},
+                                      "dialogue": {"player_won": _won}}}})
+    if _gate:   # (the next title's nobles wait on your Badges: Hennessy says so)
+        _lad.append(_say("Hennessy ", "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!",
+                         condition=(["xy_chateau_%d" % (_n - 1)] if _n > 1 else []) + ["not:" + _flag, "not:" + _gate],
+                         _look="sheet:kx_gentleman.png"))
+_lad.append(_say("Hennessy", "Hennessy: Grand Duke! The Chateau has no higher title to give. Do come and battle for the fun of it!",
+                 condition=["battle_chateau_cleared"], _look="sheet:kx_gentleman.png"))
+_add_person(CHATEAU, *_near_open(CHATEAU, 19, 22), _lad)
 
 
 # (11-30, the playthrough: Korrina's Gym's skate ramps are X's ledge tags, and a walked town has no ledges - they were walls,
