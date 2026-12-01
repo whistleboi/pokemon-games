@@ -3564,13 +3564,15 @@ ANISTAR_GYM = room(
                            "Hex Maniac Melanie: Lost in the maze? I'll help you get more lost!", "Hex Maniac Melanie: Ehehe... you found your way.")},
     {}, extra_people=[(26, 25, _gym_trainer9(3, "Psychic Harry", "PSYCHIC", "psychic_m.png", [308], [46],
                                              "Psychic Harry: Your path is written in the stars. It ends here!", "Psychic Harry: Misread...")),
-                      (49, 31, _gym_trainer9(4, "Psychic Arthur", "PSYCHIC", "psychic_m.png", [579], [46],
+                      (48, 33, _gym_trainer9(4, "Psychic Arthur", "PSYCHIC", "psychic_m.png", [579], [46],
                                              "Psychic Arthur: Olympia waits below. You'll go no farther!", "Psychic Arthur: Go on, then."))])
 _open(ANISTAR_GYM, list(_GYM9_PADS), "1")
 ANISTAR_GYM["links"] = {"%d,%d" % a: [0, b[0], b[1]] for a, b in _GYM9_PADS.items()}
 # (X's Gym is a sphere of paths in space, walked on its rails, with warp panels between them from blue to green to pink;
 #  here X's own path pieces, joined by four two-way panels from the entrance's ring to Olympia's pocket at the bottom.
-#  Harry and Arthur stand on rail spots that land off the paths: moved onto the nearest piece of their own paths.)
+#  Harry and Arthur stand on rail spots that land off the paths: moved onto the nearest piece of their own paths -
+#  Arthur at (48, 33), beside the one-tile way down to Olympia's panel: at (49, 31) he stood across it, and nobody
+#  got to Olympia, 11-30.)
 ANISTAR = town(
     211, {10: _say("Memory Girl", "I can tell a Pokemon's memories just by looking at it. Show me one of yours sometime!"),
           0: _say("Preschooler", "I hope I still have Pokemon when I grow up. Then I can trade with my kids!"),
