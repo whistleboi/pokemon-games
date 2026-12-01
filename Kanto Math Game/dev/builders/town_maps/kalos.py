@@ -5398,7 +5398,7 @@ _rogue(LUMIOSE_SOUTH, (_NAH[0] + 2, _NAH[1] + 2), "absol", 359, "Absol", 28, "AB
        gift={"gift_pokemon": 359, "gift_level": ZL(28)})
 for _o in LUMIOSE_SOUTH["people"]:
     if isinstance(_o, dict) and _o.get("text") == "Rogue Mega Absol":
-        _o["text"], _o["_look"] = "Zygarde", "mon:718"   # (Zygarde leads you to it: the person by Le Nah is Zygarde)
+        _o["text"], _o["_look"] = "Black Pokemon", "mon:718"   # (Zygarde, not yet named, leads you to it by Le Nah)
 
 # ------------------------------------------------------- Main Mission 10: The Secrets of Mega Evolution (MM10)
 _QUA = _door_spot(LUMIOSE_NORTH, 65, 114)
@@ -5435,7 +5435,7 @@ _rogue(LUMIOSE_NORTH, (90, 60), "victreebel", 71, "Victreebel", 34, "VICTREEBELI
 _add_person(LUMIOSE_PLAZAS, *_near_open(LUMIOSE_PLAZAS, _HZ[0] - 3, _HZ[1] + 3), dict(_za_fight(
     "Zygarde", "kx_clerk.png", ["(Zygarde waits outside Hotel Z. It wants to test you.)"], "za_mm10",
     _za_battle("Zygarde", "POKEMON", "b2_clerk_f.png", [718], [33],
-               "(Zygarde drops a small stone at your feet: a Pebble. A man in a long coat - L - watches from the shadows.)",
+               "(Zygarde leaves a tiny glowing speck on your sleeve - one of its Cells. A man in a long coat - L - watches from the shadows.)",
                forms=["ten_percent"]),   # (Z-A: the black, four-legged 10% Forme)
     ["za_mm10_meet"] + [ZA_ROGUE[k] for k in ("slowbro", "camerupt", "victreebel")],
     done=["L: Zygarde has noticed you. Will you protect Lumiose? ...And AZ must face his sins."]), _look="mon:718"))
@@ -5613,10 +5613,10 @@ _rogue(LUMIOSE_SOUTH_W, (_VEN[0] + 3, _VEN[1] + 2), "venusaur", 3, "Venusaur", 5
        ["(Thorns cover the square: a Venusaur glows pink - a Rogue Mega!)"], "(The thorns wither. The Venusaur rests.)")
 _ROGUES_27 = [ZA_ROGUE[k] for k in ("froslass", "altaria", "venusaur")]
 _add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -5, 2), _za_fight(
-    "SBC member", "kx_gentleman.png", ["(Outside Hotel Z the street glows purple: a Jacinthe Zone! Jacinthe's hologram: Come to my tournament.)",
+    "SBC member", "kx_gentleman.png", ["(Outside Hotel Z, Jacinthe's Society blocks the street. Her hologram: Come to my tournament.)",
                                        "SBC member: Lady Jacinthe insists."], "za_mm26_sbc1",
     _za_battle("SBC member", "GENTLEMAN", "gentleman.png", [303, 707], [52, 52], "SBC member: Pardon me."),
-    _ROGUES_27, done=["SBC member: The Zone stands."]))
+    _ROGUES_27, done=["SBC member: The street stays ours."]))
 _add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -7, 3), _za_fight(
     "SBC member ", "kx_lady.png", ["SBC member: Dragons, darling."], "za_mm26_sbc2",
     _za_battle("SBC member", "LADY", "b2_lady.png", [148, 372], [52, 52], "SBC member: Hmph."),
@@ -5624,7 +5624,7 @@ _add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -7, 3), _za_fight(
 _add_person(LUMIOSE_PLAZAS, *_at(LUMIOSE_PLAZAS, _HZ_OUT, -9, 2), _za_fight(
     "Lebanne", "kx_lebanne.png", ["Lebanne: I see to my lady's guests. And then I battle them."], "za_mm26",
     _za_battle("Lebanne", "MAID", "b2_waitress.png", [715, 697, 445, 691], [53, 53, 53, 54],
-               "Lebanne: The Zone lifts. My lady awaits you at Hotel Richissime.", mega=691),
+               "Lebanne: The street is yours. My lady awaits you at Hotel Richissime.", mega=691),
     ["za_mm26_sbc2"], done=["Lebanne: Hotel Richissime. The tournament."]))
 
 
@@ -5659,10 +5659,11 @@ def _street(m, x, y):
 
 def _za_pair(text, sheet, lines, flag, cond, foes, partner, won, done=None):
     """A street wave of MM37: you and a crew's ace (partner: name, sprite, team, Z-A levels, its Mega) against Rogue Megas
-    side by side (foes: two lists of (species, Z-A level)), each foe Mega Evolved as in Z-A."""
+    side by side (foes: two lists of (species, Z-A level)), every foe Mega Evolved as in Z-A (mega_all: both of a pair)."""
     def foe(group):
         return _za_battle("Rogue Mega " + " and ".join(_ZA_NAMES.get(s, str(s)) for s, _l in group), "POKEMON", "b2_clerk_f.png",
-                          [s for s, _l in group], [lv for _s, lv in group], won, mega=group[0][0], is_boss_battle=True)
+                          [s for s, _l in group], [lv for _s, lv in group], won, mega=[s for s, _l in group], mega_all=True,
+                          is_boss_battle=True)
     first = foe(foes[0])
     pname, psprite, pteam, plv, pmega = partner
     first["battle_options"] = {"double": True,
@@ -5709,7 +5710,7 @@ _add_person(_RICH, *_near_open(_RICH, 20, 20), dict(_za_fight(
                                 "L: It wants to measure you again. Show it everything."], "za_mm30_zygarde",
     _za_battle("Zygarde", "POKEMON", "b2_clerk_f.png", [718], [57], is_boss_battle=True,
                won="(Zygarde steadies, satisfied, and slips away with L.)"),
-    ["za_mm30_corbeau"], done=["L: When the time comes, it will need your Cell."]), _look="mon:718"))
+    ["za_mm30_corbeau"]), _look="mon:718"))   # (no done lines: it goes with L, as the line says)
 _add_person(_RICH, *_near_open(_RICH, 20, 26), _za_fight(
     "Jacinthe", "kx_jacinthe.png", ["Jacinthe: What a commotion. Still - a tournament needs its final. The Society of Battle Connoisseurs awaits you."],
     "za_mm30", _za_battle("Lady Jacinthe", "PKMN_TRAINER", "b2_lady.png", [703, 303, 699, 282, 36], [57, 58, 58, 58, 59], mega=36,
@@ -5888,7 +5889,7 @@ for _m, _at, _who, _sheet, _flag, _after, _foes, _partner, _line in _WAVES:
 # The finale on the rooftops facing Prism Tower: L has 99 of 100 Cells; yours is the last.
 CENTRICO["scenes"].append({"trigger": "enter", "condition": ["za_mm37_6", "not:za_mm37_cell"], "flag": "za_mm37_cell", "cast": [],
                            "call": ["L: Ninety-nine Cells. The hundredth has travelled with you since the day you arrived.",
-                                    "(The Pebble in your bag glows: the last Cell slips out of it and joins the others. Zygarde rises in its Complete Forme.)",
+                                    "(The speck on your sleeve glows: the last Cell drifts off and joins the others. Zygarde rises in its Complete Forme.)",
                                     "L: It will fight beside you. Command it well."]})
 ZYGARDE_ALLY = {"name": "L", "class": "PKMN_TRAINER", "sprite": "lysandre.png", "team": [718], "levels": [ZL(70)],
                 "forms": ["complete"]}   # (L commands Zygarde in its Complete Forme beside you)
@@ -5898,7 +5899,7 @@ _add_person(CENTRICO, *_street(CENTRICO, 60, 60), {
                         "(Zygarde's shield rises over you. Together, then!)"],
               "flag": "za_mm37",
               "battle": dict(_za_battle("Ange Floette", "POKEMON", "b2_clerk_f.png", [670], [65],
-                                        "(One last super-charged Light of Ruin - you grip the Pebble, and it turns into the Zygardite.)",
+                                        "(One last super-charged Light of Ruin - Zygarde's light gathers in your hand and hardens into a Mega Stone.)",
                                         mega=670, is_boss_battle=True),
                              battle_options={"double": True, "partner": ZYGARDE_ALLY})}})   # (Z-A gives no level: the street waves' 62 + 3)
 _gift_scene(CENTRICO, "za_mm37", "za_got_zygardite",
@@ -5947,7 +5948,7 @@ LUMIOSE_PLAZAS.setdefault("scenes", []).append({
 # ======================================================================== batch 14d: Legends Z-A after the credits (11-30)
 # Main Missions 40-42 (Serebii's Z-A main mission pages, read 11-30; Bulbapedia's Parts 27+ refuse fetches), our own words:
 # "The One That Gives" (Mable, three Anomalous Alphas, Xerneas), "The One That Takes" (Grisham, Vinnie's simulator of the
-# Rogue Mega Victreebel / Hawlucha / Tyranitar, Yveltal on Galerie de la Lune's roof in Rouge) and "To Keep the World in
+# Rogue Mega Victreebel / Hawlucha / Tyranitar, Yveltal in the street by the Galerie de la Lune in Rouge) and "To Keep the World in
 # Balance" (L's six, then Zygarde at Prism Tower). Starts at za_mm39 (MM38-39: the Infinite Royale, Taunie / Urbain and
 # Floette's gift). The legends are bosses you can catch, each with its own victory flag, back until caught (legend_back),
 # apart from batch 13's (Lumiose's Wild Zones aren't built: the Alphas and Xerneas stand in the streets by Mable's markers).
@@ -5955,14 +5956,15 @@ ZA_14D = "za_mm39"
 ZA_LEGEND = {"xerneas": "za_xerneas", "yveltal": "za_yveltal", "zygarde": "za_zygarde"}
 
 
-def _za_legend(pid, name, zlv, key, cond, lines=()):
+def _za_legend(pid, name, zlv, key, cond, lines=(), form=None):
     """A legend on a walked Lumiose map: a wild boss battle you can catch it in (kalos_story's "legend" event - towns have
     no BOSS button), its own victory flag, back the next day until caught."""
     flag = ZA_LEGEND[key]
     return {"text": name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % pid,
             "condition": list(cond) + [{"any": ["not:" + flag, "legend_back:" + flag]}],
             "event": {"world": "kalos_story", "lines": list(lines),
-                      "legend": {"id": pid, "name": name, "level": ZL(zlv), "victory_flag": flag}}}
+                      "legend": dict({"id": pid, "name": name, "level": ZL(zlv), "victory_flag": flag},
+                                     **({"form": form} if form else {}))}}
 
 
 def _za_after(m, flag, key, lines):
@@ -6034,7 +6036,8 @@ _ROOF = CENTRICO["rooms"]["roof"]
 _ROOF.setdefault("scenes", []).append({"trigger": "enter", "condition": ["za_mm42_l", "not:za_mm42_rise"], "flag": "za_mm42_rise", "cast": [],
                                        "call": ["(Zygarde waits at the top of Prism Tower as a small 10% Forme.)",
                                                 "(It draws in its Cells - 50% Forme - and then all of them: its Complete Forme.)"]})
-_add_person(_ROOF, *_near_open(_ROOF, 40, 30), _za_legend(718, "Zygarde", 84, "zygarde", ["za_mm42_rise"], ["(Zygarde in its Complete Forme turns to face you.)"]))
+_add_person(_ROOF, *_near_open(_ROOF, 40, 30), _za_legend(718, "Zygarde", 84, "zygarde", ["za_mm42_rise"], ["(Zygarde in its Complete Forme turns to face you.)"],
+                                                   form="complete"))
 _za_after(_ROOF, ZA_LEGEND["zygarde"], "za_mm42",
             ["L: Together you're stronger than anything I ever built. That gives me hope for this city.",
              "L: I'll travel, and look for ways to make the world better. It may take me three thousand years.",
@@ -6080,7 +6083,7 @@ for _n, _r in enumerate(ROYALE, 1):
                   "condition": [_prev, "not:za_royale_%d" % _n],
                   "event": {"lines": ["Desk: Infinite Z-A Royale, reward match %d. Your opponent: %s." % (_n, _who)],
                             "flag": "za_royale_%d" % _n,
-                            "battle": _za_battle(_who, _cls, _spr, _team, _lv, "Desk: Reward match %d - yours! Well battled." % _n,
+                            "battle": _za_battle(_who, _cls, _spr, _team, _lv, "Desk: Reward match %d - yours! Your reward: 4 Poke Balls." % _n,
                                                  is_boss_battle=True, **_kw)}})
 _desk.append(_say("Royale desk", "Desk: Reward match fifteen is your partner's, outside Hotel Z.", _look="sheet:kx_clerk.png",
                   condition=["za_royale_14", "not:za_mm39"]))

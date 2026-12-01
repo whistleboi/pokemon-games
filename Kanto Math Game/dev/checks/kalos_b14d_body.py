@@ -1,6 +1,6 @@
 # Kalos batch 14d (11-30): Legends Z-A after the credits, Main Missions 40-42 (Serebii's mission pages) - L's return,
 # Mable and the three Anomalous Alphas, Xerneas; Grisham, Vinnie's simulator (Rogue Mega Victreebel / Hawlucha /
-# Tyranitar), Yveltal on Galerie de la Lune's roof; L's six and Zygarde at Prism Tower. The legends are catchable bosses
+# Tyranitar), Yveltal by the Galerie de la Lune; L's six and Zygarde at Prism Tower. The legends are catchable bosses
 # with their own victory flags, back until caught. Built beside MM38-39: its start, za_mm39, is set by hand here.
 # Screenshots: dev/checks/out/kalos_b14d_*.png. Glue after harness_head.py:
 #   bash dev/checks/run.sh kalos_b14d
@@ -137,7 +137,7 @@ check(flags.get("za_mm41_call"), "Vinnie: Yveltal, heading for the Galerie de la
 meet("LUMIOSE_PLAZAS", None, "Yveltal")
 t = fight()
 enter("LUMIOSE_PLAZAS", None, near("LUMIOSE_PLAZAS", None, "Yveltal"))
-check(flags.get("za_yveltal") and flags.get("za_mm41") and (717, ZL(75)) in t, f"Yveltal on the roof; Grisham's coffee break ({t})")
+check(flags.get("za_yveltal") and flags.get("za_mm41") and (717, ZL(75)) in t, f"Yveltal by the Galerie; Grisham's coffee break ({t})")
 shot("02_yveltal")
 
 print("4) MM42 To Keep the World in Balance")

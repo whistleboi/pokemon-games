@@ -176,14 +176,14 @@ def _maison(state, ev):
 
 
 def _legend(state, ev, lines):
-    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag"}}: a legendary met on a walked Lumiose map
+    """{"world": "kalos_story", "legend": {"id", "name", "level", "victory_flag", "form"?}}: a legendary met on a walked Lumiose map
     (Legends: Z-A's Xerneas, Yveltal, Zygarde; batch 14d) - a wild boss battle you can catch it in, as a route's BOSS button
     gives (a beaten, uncaught one is back the next day: legend_back), then back to the map. Towns have no BOSS button."""
     from src.pokemon.data import Pokemon
     from src.states.battle import WildBattleState
     from src.states.overworld.common import _say_then
     b, game = ev["legend"], state.game
-    raw = game.loader.fetch_specific(int(b["id"]))
+    raw = game.loader.fetch_specific(int(b["id"]), b.get("form") or "normal")   # (Zygarde's Complete Forme)
     raw["name"] = raw["display_name"] = b.get("name") or raw.get("name")
     mon = Pokemon(raw, game.assets, size_mult=2.0)
     mon.level = int(b["level"])
