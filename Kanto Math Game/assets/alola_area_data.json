@@ -2410,11 +2410,6 @@
         {"text": "Ruins of Conflict", "target_area": "RUINS_OF_CONFLICT", "condition": "beat_alola_champion"}
       ],
       "explore_options": [
-        {"text": "Visit Mom", "action": "NPC", "target": "alola_mom_home_1"},
-        {"text": "Chat with Mom (random)", "action": "RANDOM_NPC", "targets": ["alola_mom_home_1", "alola_mom_home_2", "alola_mom_home_3"]},
-        {"text": "Grand Trial (Hala)", "action": "GYM", "color": "GOLD"},
-        {"text": "Meet Professor Kukui", "action": "NPC", "target": "alola_kukui_intro", "flag_condition": "not met_kukui"},
-        {"text": "Meet {rival_name}", "action": "NPC", "target": "alola_hau_intro", "flag_condition": "not met_hau"}
       ],
       "next_area": "ALOLA_ROUTE_1"
     },
@@ -2433,9 +2428,7 @@
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
-        { "text": "Department Store", "action": "SHOP" },
-        { "text": "Ilima Trial Battle", "action": "GYM" },
-        { "text": "Meet Looker", "action": "NPC", "target": "alola_looker", "flag_condition": "not met_alola_looker" }
+        { "text": "Department Store", "action": "SHOP" }
       ],
       "next_area": "ALOLA_ROUTE_2",
       "department_store": true,
@@ -2461,9 +2454,7 @@
       ],
       "explore_options": [
         { "text": "Pokémon Center", "action": "HEAL" },
-        { "text": "Shop", "action": "SHOP" },
-        { "text": "Grand Trial (Olivia)", "action": "GYM" },
-        { "text": "Meet Lillie", "action": "NPC", "target": "alola_lillie_intro", "flag_condition": "not met_lillie" }
+        { "text": "Shop", "action": "SHOP" }
       ],
       "next_area": "ALOLA_ROUTE_5"
     },
@@ -2550,9 +2541,7 @@
       ],
       "explore_options": [
         {"text": "Pokémon Center", "action": "HEAL"},
-        {"text": "Shop", "action": "SHOP"},
-        {"text": "Grand Trial (Hapu)", "action": "GYM"},
-        {"text": "Battle Captain Mina", "action": "EVENT", "color": "GOLD", "flag_condition": "not captain_battle_mina", "event": {"lines": ["Mina: The Champion, here? Let's battle!"], "flag": "captain_battle_mina", "battle": {"name": "Captain Mina", "class": "CAPTAIN", "sprite": "sm_mina.png", "is_boss_battle": true, "team": [303, 210, 743], "levels": [51, 51, 51], "rewards": {"balls": 10}, "dialogue": {"intro": ["Mina: The Champion, here? Let's battle!"], "player_won": ["Mina: As expected of Alola's Champion!"]}}}, "condition": "beat_alola_champion"}
+        {"text": "Shop", "action": "SHOP"}
       ],
       "next_area": "VAST_PONI_CANYON",
         "sos_pool": "SEAFOLK_VILLAGE_SOS_PERCENTAGES"
@@ -2567,8 +2556,7 @@
       "explore_options": [
         {"text": "Pokémon Center", "action": "HEAL"},
         {"text": "Shop", "action": "SHOP"},
-        {"text": "CHALLENGE ELITE FOUR", "action": "GYM", "condition": "has_all_alola_z", "color": "GOLD"},
-        {"text": "Title Defense: {rival_name}", "action": "EVENT", "color": "GOLD", "flag_condition": "not alola_title_defense_hau", "event": {"lines": ["{rival_name}: You're the Champion now, so I'm your first challenger! Let's make it a great one!"], "flag": "alola_title_defense_hau", "battle": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [136, 775, 740, 730], "levels": [63, 63, 63, 63], "team_choice": {"725": [136, 775, 740, 730], "728": [134, 775, 740, 724], "722": [470, 775, 740, 727]}, "rewards": {"balls": 15}, "dialogue": {"intro": ["{rival_name}: You're the Champion now, so I'm your first challenger! Let's make it a great one!"], "player_won": ["{rival_name}: Ha ha, you really are the Champion! I'm proud of you!"]}}}, "condition": "beat_alola_champion"}
+        {"text": "CHALLENGE ELITE FOUR", "action": "GYM", "condition": "has_all_alola_z", "color": "GOLD"}
       ],
       "post_champion_events": [
         { "type": "npc_dialogue", "target": "alola_departure_to_galar", "flag_condition": "not left_for_galar", "victory_flag": "left_for_galar" }
@@ -2757,7 +2745,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": null,
       "min_rounds": 0,
-      "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Vast Poni Canyon", "action": "EXIT", "target_area": "VAST_PONI_CANYON", "condition": "can_exit", "color": "RED"}, {"text": "SEAFOLK VILLAGE", "action": "EXIT", "target_area": "SEAFOLK_VILLAGE", "condition": "can_exit", "color": "RED"}, {"text": "Ultra Wormhole (Megalo Tower)", "action": "EXIT", "target_area": "MEGALO_TOWER", "condition": ["can_exit", "ALTAR_boss_defeated"], "color": "RED"}]
+      "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Vast Poni Canyon", "action": "EXIT", "target_area": "VAST_PONI_CANYON", "condition": "can_exit", "color": "RED"}, {"text": "SEAFOLK VILLAGE", "action": "EXIT", "target_area": "SEAFOLK_VILLAGE", "condition": "can_exit", "color": "RED"}, {"text": "Ultra Wormhole (Megalo Tower)", "action": "EXIT", "target_area": "MEGALO_TOWER", "condition": ["can_exit", "al_altar_rite"], "color": "RED"}]
     },
     "MOUNT_LANAKILA": {
       "area_type": "dungeon",

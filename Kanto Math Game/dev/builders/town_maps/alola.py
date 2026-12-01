@@ -938,7 +938,7 @@ VERDANT_CAVERN["scenes"] = [
 _add_person(VERDANT_CAVERN, 19, 16, [
     {"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
      "condition": ["al_den_hop2", "not:al_trial_grunt"],
-     "event": {"lines": ["Team Skull Grunt: Yo! Remember us from the beach? We're here to wreck your trial!"],
+     "event": {"lines": ["Team Skull Grunt: Yo! Team Skull's here to wreck your trial!"],
                "flag": "al_trial_grunt",
                "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [96], [11], {96: ["POUND"]},
                                 "Grunt: Tch... Fine! Then we'll block these dens - see how you like that!", balls=2)}},
