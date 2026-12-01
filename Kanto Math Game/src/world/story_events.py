@@ -743,6 +743,19 @@ EVENTS.update({
     "sm_sparkling_stone": {"lines": ["{player_name} received the Sparkling Stone!"], "flag": "sm_sparkling_stone"},
     "sm_pokedex": {"lines": ["{player_name} received the Pokedex!", "{player_name} received the Trainer Passport!"],
                    "flag": "received_pokedex_alola"},
+    "sm_catch_gift": {"gift_item": {"balls": 10, "POTION": 5}, "flag": "sm_catch_gift"},   # (USUM: Kukui's 10 Poke Balls, 5 Potions)
+    "sm_hau_battle2": {"flag": "sm_hau_battled2", "battle": {   # (the festival, on Iki Town's stage: Ultra Moon's trainers 9-11)
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [172, 728], "levels": [6, 7],
+        "team_choice": {"722": [172, 728], "725": [172, 722], "728": [172, 725]},
+        "movesets": {"172": ["THUNDER-SHOCK", "CHARM", "TAIL-WHIP"], "728": ["POUND", "WATER-GUN", "GROWL"],
+                     "722": ["TACKLE", "LEAFAGE", "GROWL"], "725": ["SCRATCH", "EMBER", "GROWL"]},
+        "rewards": {"balls": 2},
+        "dialogue": {"player_won": ["Hau: Aww, I lost again! But that was the best battle ever!"],
+                     "player_lost": ["Hau: Yeah! Tapu Koko, did you see that?"]}}},
+    "sm_z_ring": {"gift_item": {"Z_RING": 1}, "flag": "sm_z_ring"},   # (made from the Sparkling Stone: zpower.Z_RING)
+    "sm_rotom_dex": {"lines": ["Your Pokedex became the Rotom Dex!"], "flag": "sm_rotom_dex"},
+    "sm_mom_money": {"lines": ["Mom: Here, sweetie - a little something for your travels."], "gift_item": {"money": 30000},
+                     "flag": "sm_mom_money"},   # (USUM: Mom's $30,000 as Lillie takes you to the lab)
 })
 
 # Route buttons that already have their own handler in PlayState.

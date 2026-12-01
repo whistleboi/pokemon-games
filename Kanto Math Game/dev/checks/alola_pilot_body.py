@@ -191,4 +191,78 @@ said.clear()
 t = town("HAUOLI_OUTSKIRTS", (15, 9), room="home"); settle(300)
 check(flags.get("sm_day1_done"), f"home to Mom and Meowth: the end of the first day ({said[:1]})")
 
+print("10) day 2: Kukui's catching lesson, the strangers, the festival, the Z-Ring")
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (15, 9), room="home"); settle(400)
+check(flags.get("sm_day2_start") and any("Kukui" in x for x in said), f"the next morning Kukui lets himself in ({said[:2]})")
+balls, pots = story.balls_left, story.inventory.get("POTION", 0)
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (107, 8), face=(0, 1)); settle(500)
+check(flags.get("sm_catch_lesson") and story.balls_left == balls + 10 and story.inventory.get("POTION", 0) == pots + 5,
+      f"Kukui and Rockruff show you how to catch: 10 Poke Balls, 5 Potions ({story.balls_left - balls}, {story.inventory.get('POTION', 0) - pots})")
+said.clear()
+st = walked("ALOLA_ROUTE_1", (16, 8))
+for _ in range(4):
+    if flags.get("sm_strangers"):
+        break
+    if hasattr(g.current_state, "step"):
+        go(0, -1)
+    settle(60)
+check(flags.get("sm_strangers") and any("Blinding" in x for x in said), f"two strangers at the top of Route 1 ({said[:1]})")
+said.clear()
+t = town("IKI_TOWN", (48, 48), face=(0, -1))
+cur = until(BATTLES, 2000)
+check(type(cur).__name__ in BATTLES and team_of(cur) == [(172, 6), (722, 7)],
+      f"the festival: Hau on the stage with Pichu Lv. 6 and Rowlet Lv. 7 ({team_of(cur)}; {said[:1]})")
+if type(cur).__name__ in BATTLES:
+    win(cur)
+settle(300)
+print("   ..  after the festival battle:", type(g.current_state).__name__, flags.get("sm_hau_battled2"), getattr(g.current_state, "player", None))
+for _ in range(3):
+    if flags.get("sm_z_ring"):
+        break
+    if hasattr(g.current_state, "step"):
+        go(0, -1)
+    settle(200)
+check(flags.get("sm_z_ring") and story.inventory.get("Z_RING"), f"Tapu Koko approves; Hala gives you the Z-Ring ({said[-2:]})")
+
+print("11) day 3: Lillie at the door; Kukui's lab and the Rotom Dex")
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (15, 9), room="home"); settle(500)
+check(flags.get("sm_day2_done"), f"home for the night: Mom sees the Z-Ring ({said[:1]})")
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (107, 8), face=(0, 1)); settle(100)
+t = town("HAUOLI_OUTSKIRTS", (15, 9), room="home"); settle(500)
+check(flags.get("sm_lillie_guide") and any("Lillie" in x for x in said),
+      f"the next morning Lillie comes to take you to the lab ({said[:2]})")
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (107, 8), face=(0, 1)); settle(500)
+check(flags.get("sm_cosmog_secret") and any("Cosmog" in x for x in said), f"Lillie tells you Nebby is a Cosmog ({said[:1]})")
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (11, 17), room="lab"); settle(600)
+check(flags.get("sm_rotom_dex") and any("Rotom" in x for x in said), f"Kukui turns your Pokedex into the Rotom Dex ({said[:2]})")
+if isinstance(g.current_state, _WTS):
+    g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_07_lab.png")
+check(flags.get("sm_mom_money"), "Mom gives you money for your travels as Lillie arrives")
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (1, 1), room="center"); settle(400)
+check(flags.get("sm_center_tour") and any("Pokemon Center" in x for x in said), f"Lillie shows you round the Pokemon Center ({said[:1]})")
+
+print("12) Route 1's and the outskirts' trainers and wild Pokemon, from the file")
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_ad = g.loader.area_data
+check(_tm["ALOLA_ROUTE_1"].get("trainer_spots") == ["Lass Audrey", "Youngster Jimmy", "Preschooler Oliver"]
+      and [t_["team"] for t_ in _ad["STORY_PROGRESSION"]["ALOLA_ROUTE_1"]["trainer_pool"]] == [[427], [10], [2001]],
+      "Route 1's trainers: Audrey (Buneary), Jimmy (Caterpie), Oliver (Alolan Rattata), Lv. 3 - Ultra Moon's own")
+_o = [o for p_ in _tm["HAUOLI_OUTSKIRTS"]["people"] for o in (p_ if isinstance(p_, list) else [p_])
+      if isinstance(o, dict) and (o.get("event") or {}).get("battle")]
+check(sorted(o["event"]["battle"]["team"][0] for o in _o) == [278, 686, 734],
+      "the outskirts' trainers: Kevin (Inkay), Madison (Yungoos), Natasha (Wingull)")
+_r1d, _r1n = _ad["ALOLA_ROUTE_1_DAY_PERCENTAGES"], _ad["ALOLA_ROUTE_1_NIGHT_PERCENTAGES"]
+check(set(_r1d) == {"734", "10", "427"} and set(_r1n) == {"2001", "10", "427"},
+      f"Route 1's grass: Yungoos by day, Alolan Rattata by night, Caterpie, Buneary ({_r1d}, {_r1n})")
+_os = _ad["STORY_PROGRESSION"]["HAUOLI_OUTSKIRTS"]["grass_pool_percentages"]
+check(_os == "HAUOLI_OUTSKIRTS_PERCENTAGES" and {"731", "736", "172"} <= set(_ad[_os]),
+      f"the outskirts' grass: Pikipek, Grubbin, Pichu and the rest ({_ad[_os]})")
+
 print(f"\n##### {len(fails)} failures")

@@ -558,6 +558,10 @@ def _run_story_event(state, key, check, show):
             story.balls_left = getattr(story, "balls_left", 0) + qty  # the one ball count
             lines.append(f"You received {qty} Poke Balls!")
             continue
+        if item == "money":   # (money from someone: Mom's $30,000 as you leave for Kukui's lab, USUM; 11-30)
+            story.money = getattr(story, "money", 0) + qty
+            lines.append(f"{getattr(game, 'player_name', 'You')} received ${qty:,}!")
+            continue
         story.inventory[item] = story.inventory.get(item, 0) + qty
         lines.append(f"{getattr(game, 'player_name', 'You')} received the {forms.item_label(item).upper()}!")
         if item.endswith("_APRICORN"):
