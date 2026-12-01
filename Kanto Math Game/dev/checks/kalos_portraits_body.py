@@ -66,6 +66,14 @@ mb = [b for k, m in T.items() if str((A.get(k) or {}).get("region", "")).upper()
 for who, want in (("Trevor", "trevor.png"), ("Mable", "mable.png"), ("Aliana", "exdy_teamflare_aliana.png")):
     got = {b["sprite"] for b in mb if who in str(b.get("name")) and b.get("class") != "POKEMON"}
     check(got == {want}, f"the maps' own battles too: {who} ({got})")
+for who, want in (("Xerosic", "sd_xerosic.png"), ("Taunie", "sd_taunie.png"), ("Corbeau", "sd_corbeau.png")):
+    got = {b["sprite"] for b in mb if who in str(b.get("name")) and b.get("class") != "POKEMON"}
+    check(got == {want}, f"Showdown's sprite where Everlasting X Devastating Y has none: {who} ({got})")
+from src.world import frontier as _fr
+cha = [b["sprite"] for b in battles(A) if str(b.get("name", "")).startswith("Battle Chatelaine")]
+check(set(cha) == {"sd_nita.png", "sd_evelyn.png", "sd_dana.png", "sd_morgan.png"}
+      and _fr.BRAINS["kmaison"][1] == "sd_nita.png" and _fr.BRAINS["kmaison2"][1] == "sd_evelyn.png",
+      f"the four Chatelaines, in the area data and in the Maison ({sorted(set(cha))})")
 chef = {b["sprite"] for b in mb if str(b.get("name")).startswith("Chef ")}
 check(chef == {"exdy_chef.png"}, f"Lumiose's restaurant Chefs ({chef})")
 mon = [b for b in mb if b.get("class") == "POKEMON"]

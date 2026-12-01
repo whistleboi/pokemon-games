@@ -6131,7 +6131,7 @@ def _portrait(d):
         k = "%s|%s" % (",".join(str(int(x)) for x in d["team"] if str(x).isdigit()), ",".join(str(int(x)) for x in d["levels"]))
     for pre, spr in _PORTRAITS.get("by_prefix", {}).items():   # (a class filed under another: Rising Stars, Chefs...)
         p, _, old = pre.partition("|")
-        if _plain_name(d.get("name")).startswith(p + " ") and d["sprite"] == old:
+        if (_plain_name(d.get("name")) == p or _plain_name(d.get("name")).startswith(p + " ")) and d["sprite"] == old:
             return spr
     return (_PORTRAITS["by_key"].get(k) or _PORTRAITS["by_name"].get(_plain_name(d.get("name")))
             or _PORTRAITS["by_class"].get("%s|%s" % (d.get("class"), d["sprite"])))

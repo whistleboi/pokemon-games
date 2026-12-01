@@ -221,7 +221,7 @@
         {
           "name": "Baron Moray",
           "class": "NOBILITY",
-          "sprite": "gentleman.png",
+          "sprite": "sd_gentleman-gen6xy.png",
           "team": [
             661
           ],
@@ -232,7 +232,7 @@
         {
           "name": "Baroness Francine",
           "class": "NOBILITY",
-          "sprite": "beauty.png",
+          "sprite": "sd_madame-gen6.png",
           "team": [
             669
           ],
@@ -243,7 +243,7 @@
         {
           "name": "Viscount Braine",
           "class": "NOBILITY",
-          "sprite": "gentleman.png",
+          "sprite": "sd_gentleman-gen6xy.png",
           "team": [
             690
           ],
@@ -254,7 +254,7 @@
         {
           "name": "Viscountess Beatrice",
           "class": "NOBILITY",
-          "sprite": "beauty.png",
+          "sprite": "sd_madame-gen6.png",
           "team": [
             72
           ],
@@ -265,7 +265,7 @@
         {
           "name": "Earl Glen",
           "class": "NOBILITY",
-          "sprite": "gentleman.png",
+          "sprite": "sd_gentleman-gen6xy.png",
           "team": [
             702,
             397
@@ -277,7 +277,7 @@
         {
           "name": "Countess Patricia",
           "class": "NOBILITY",
-          "sprite": "beauty.png",
+          "sprite": "sd_madame-gen6.png",
           "team": [
             324,
             679
@@ -301,7 +301,7 @@
         {
           "name": "Marchioness Armandine",
           "class": "NOBILITY",
-          "sprite": "beauty.png",
+          "sprite": "sd_madame-gen6.png",
           "team": [
             470,
             713
@@ -313,7 +313,7 @@
         {
           "name": "Duke Wiksttrom",
           "class": "NOBILITY",
-          "sprite": "gentleman.png",
+          "sprite": "sd_gentleman-gen6xy.png",
           "team": [
             212,
             476,
@@ -446,7 +446,7 @@
         {
           "name": "Battle Chatelaine Nita",
           "class": "FRONTIER_BRAIN",
-          "sprite": "beauty.png",
+          "sprite": "sd_nita.png",
           "team": [
             40,
             432,
@@ -459,7 +459,7 @@
         {
           "name": "Battle Chatelaine Evelyn",
           "class": "FRONTIER_BRAIN",
-          "sprite": "beauty.png",
+          "sprite": "sd_evelyn.png",
           "team": [
             57,
             53,
@@ -473,7 +473,7 @@
         {
           "name": "Battle Chatelaine Dana",
           "class": "FRONTIER_BRAIN",
-          "sprite": "beauty.png",
+          "sprite": "sd_dana.png",
           "team": [
             691,
             547,
@@ -489,7 +489,7 @@
         {
           "name": "Battle Chatelaine Morgan",
           "class": "FRONTIER_BRAIN",
-          "sprite": "beauty.png",
+          "sprite": "sd_morgan.png",
           "team": [
             586,
             226,
@@ -1540,7 +1540,7 @@
         "LUMIOSE_ROUGE_DISTRICT": {"area_type": "town", "route_name": "Rouge District", "region": "KALOS", "has_gym": false, "trainer_encounter_rate": 0, "travel_options": [{"text": "Centrico Plaza (Prism Tower)", "target_area": "LUMIOSE_CITY"}, {"text": "Vert District", "target_area": "LUMIOSE_VERT_DISTRICT"}, {"text": "Magenta District", "target_area": "LUMIOSE_MAGENTA_DISTRICT"}], "explore_options": [{"text": "Help at Café Soleil", "action": "EVENT", "color": "GOLD", "flag_condition": "not lumiose_cafe_job", "event": {"puzzle": "cafe", "flag": "lumiose_cafe_job", "gift_item": {"RARE_CANDY": 1}, "lines": ["Owner: Merci! Here, a little something for your hard work."], "puzzle_fail": ["Owner: Don't worry, come back and try again when it's less busy!"]}}, {"text": "Restaurant Le Wow: Waiter", "action": "EVENT", "flag_condition": "not lumiose_le_wow_1", "event": {"lines": ["Restaurant Le Wow serves battles with every course. Your first course: Waiter Gaston!"], "flag": "lumiose_le_wow_1", "battle": {"name": "Waiter Gaston", "class": "GENTLEMAN", "sprite": "exdy_gentleman.png", "team": [678, 675], "is_boss_battle": true, "rewards": {"balls": 5}, "dialogue": {"player_won": ["Gaston: Magnifique! Your next course awaits."]}}}}, {"text": "Restaurant Le Wow: Chef", "action": "EVENT", "color": "GOLD", "condition": "lumiose_le_wow_1", "flag_condition": "not lumiose_le_wow_2", "event": {"lines": ["Chef Pierre: Dessert is served... in battle!"], "flag": "lumiose_le_wow_2", "battle": {"name": "Chef Pierre", "class": "GENTLEMAN", "sprite": "exdy_chef.png", "team": [668, 609, 707], "is_boss_battle": true, "rewards": {"balls": 10, "RARE_CANDY": 2}, "dialogue": {"player_won": ["Chef Pierre: A perfect meal! The house thanks you."]}}}}], "trainer_pool": [], "on_enter_event": null},
         "LUMIOSE_MAGENTA_DISTRICT": {"area_type": "town", "route_name": "Magenta District", "region": "KALOS", "has_gym": false, "trainer_encounter_rate": 0, "travel_options": [{"text": "Centrico Plaza (Prism Tower)", "target_area": "LUMIOSE_CITY"}, {"text": "Rouge District", "target_area": "LUMIOSE_ROUGE_DISTRICT"}, {"text": "Bleu District", "target_area": "LUMIOSE_BLEU_DISTRICT"}], "explore_options": [{"text": "Magenta Sector 4", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_altarianite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the ALTARIANITE!"], "gift_item": {"ALTARIANITE": 1}, "flag": "got_altarianite"}}, {"text": "Magenta Sector 3", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_hawluchanite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the HAWLUCHANITE!"], "gift_item": {"HAWLUCHANITE": 1}, "flag": "got_hawluchanite"}}, {"text": "Magenta Sector 9", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_victreebelite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the VICTREEBELITE!"], "gift_item": {"VICTREEBELITE": 1}, "flag": "got_victreebelite"}}, {"text": "Work the Galette Stall", "action": "EVENT", "color": "GOLD", "flag_condition": "not lumiose_galette_job", "event": {"puzzle": "galette", "flag": "lumiose_galette_job", "gift_item": {"FULL_HEAL": 3}, "lines": ["Vendor: You're a natural! Take some of the stall's medicine, the same stuff we bake into the galettes."], "puzzle_fail": ["Vendor: Don't worry, come back when the line's shorter!"]}}, {"text": "Friseur Furfrou", "action": "EVENT", "condition": "party_has:676", "event": {"lines": ["Groomer: What a lovely Furfrou! A quick trim, on the house.", "Your Furfrou struts out with a fresh, fluffy cut. It looks very pleased with itself!"]}}, {"text": "Window shopping", "action": "EVENT", "event": {"lines": ["Boutiques line Magenta Plaza. The prices make your eyes water!"]}}], "trainer_pool": [], "on_enter_event": null},
         "LUMIOSE_BLEU_DISTRICT": {"area_type": "town", "route_name": "Bleu District", "region": "KALOS", "has_gym": false, "trainer_encounter_rate": 0, "travel_options": [{"text": "Centrico Plaza (Prism Tower)", "target_area": "LUMIOSE_CITY"}, {"text": "Magenta District", "target_area": "LUMIOSE_MAGENTA_DISTRICT"}, {"text": "Hibernal District", "target_area": "LUMIOSE_HIBERNAL_DISTRICT"}], "explore_options": [{"text": "Bleu Sector 5", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_barbaracite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the BARBARACITE!"], "gift_item": {"BARBARACITE": 1}, "flag": "got_barbaracite"}}, {"text": "Aymlis Park: Froslassite", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_froslassite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the FROSLASSITE!"], "gift_item": {"FROSLASSITE": 1}, "flag": "got_froslassite"}}, {"text": "Aymlis Park: Slowbronite", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_slowbronite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the SLOWBRONITE!"], "gift_item": {"SLOWBRONITE": 1}, "flag": "got_slowbronite"}}, {"text": "Bleu Sector 9", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_starminite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the STARMINITE!"], "gift_item": {"STARMINITE": 1}, "flag": "got_starminite"}}, {"text": "Stone Emporium", "action": "SHOP", "stock": ["FIRE_STONE", "WATER_STONE", "THUNDER_STONE", "LEAF_STONE", "MOON_STONE", "SUN_STONE", "SHINY_STONE", "DUSK_STONE", "DAWN_STONE"]}, {"text": "Lumiose Museum", "action": "EVENT", "event": {"lines": ["Paintings and suits of armour fill the museum's halls.", "A plaque tells of a king, a war, and a weapon built 3,000 years ago..."]}}], "trainer_pool": [], "on_enter_event": null},
-        "LUMIOSE_HIBERNAL_DISTRICT": {"area_type": "dungeon", "route_name": "Hibernal District", "region": "KALOS", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [{"name": "Ace Trainer Arthur", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_m.png", "team": [685, 683], "rewards": {"balls": 3}}, {"name": "Ace Trainer Beatrice", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_f.png", "team": [671, 680], "rewards": {"balls": 3}}, {"name": "Ace Trainer Collin", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_m.png", "team": [695, 697], "rewards": {"balls": 3}}, {"name": "Veteran Dominique", "class": "VETERAN", "sprite": "exdy_veteran_m.png", "team": [699, 706], "rewards": {"balls": 5}}, {"name": "Institute Head Evelyn", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_f.png", "team": [715, 701, 663], "is_boss_battle": true, "rewards": {"balls": 10, "RARE_CANDY": 2}, "victory_flag": "lumiose_battle_institute", "dialogue": {"intro": ["Evelyn: Five battles in a row: that's the Battle Institute test. Last one!"], "player_won": ["Evelyn: Top marks! Your name goes on the Institute's board."]}}], "route_menu": [{"text": "TAKE THE BATTLE INSTITUTE TEST", "action": "GALACTIC_GAUNTLET", "color": "GOLD", "flag_condition": "not lumiose_battle_institute"}, {"text": "REST AT CAFE INTROVERSION", "action": "REST", "color": "BLUE"}, {"text": "BLEU DISTRICT", "action": "EXIT", "target": "LUMIOSE_BLEU_DISTRICT", "condition": "can_exit", "color": "RED"}, {"text": "CENTRICO PLAZA", "action": "EXIT", "target": "LUMIOSE_CITY", "condition": "can_exit", "color": "RED"}], "next_area": "LUMIOSE_CITY"},
+        "LUMIOSE_HIBERNAL_DISTRICT": {"area_type": "dungeon", "route_name": "Hibernal District", "region": "KALOS", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [{"name": "Ace Trainer Arthur", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_m.png", "team": [685, 683], "rewards": {"balls": 3}}, {"name": "Ace Trainer Beatrice", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_f.png", "team": [671, 680], "rewards": {"balls": 3}}, {"name": "Ace Trainer Collin", "class": "ACE_TRAINER", "sprite": "exdy_cooltrainer_m.png", "team": [695, 697], "rewards": {"balls": 3}}, {"name": "Veteran Dominique", "class": "VETERAN", "sprite": "exdy_veteran_m.png", "team": [699, 706], "rewards": {"balls": 5}}, {"name": "Institute Head Evelyn", "class": "ACE_TRAINER", "sprite": "sd_evelyn.png", "team": [715, 701, 663], "is_boss_battle": true, "rewards": {"balls": 10, "RARE_CANDY": 2}, "victory_flag": "lumiose_battle_institute", "dialogue": {"intro": ["Evelyn: Five battles in a row: that's the Battle Institute test. Last one!"], "player_won": ["Evelyn: Top marks! Your name goes on the Institute's board."]}}], "route_menu": [{"text": "TAKE THE BATTLE INSTITUTE TEST", "action": "GALACTIC_GAUNTLET", "color": "GOLD", "flag_condition": "not lumiose_battle_institute"}, {"text": "REST AT CAFE INTROVERSION", "action": "REST", "color": "BLUE"}, {"text": "BLEU DISTRICT", "action": "EXIT", "target": "LUMIOSE_BLEU_DISTRICT", "condition": "can_exit", "color": "RED"}, {"text": "CENTRICO PLAZA", "action": "EXIT", "target": "LUMIOSE_CITY", "condition": "can_exit", "color": "RED"}], "next_area": "LUMIOSE_CITY"},
         "KALOS_FLARE_CAFE": {"area_type": "town", "route_name": "Lysandre Café", "region": "KALOS", "has_gym": false, "trainer_encounter_rate": 0, "travel_options": [{"text": "Lumiose City", "target_area": "LUMIOSE_CITY"}, {"text": "Lysandre Labs", "target_area": "LYSANDRE_LABS"}], "explore_options": [{"text": "Order a coffee", "action": "HEAL"}, {"text": "Talk to the staff", "action": "EVENT", "event": {"lines": ["The waiters in red suits smile a little too widely..."]}}], "trainer_pool": [], "on_enter_event": null},
         "CHAMBER_OF_EMPTINESS": {"area_type": "dungeon", "route_name": "Chamber of Emptiness", "region": "KALOS", "battle_type": "cave", "min_rounds": 0, "trainer_pool": [], "next_area": "KALOS_ROUTE_22", "route_menu": [{"text": "BANETTITE", "action": "EVENT", "color": "GOLD", "flag_condition": "not got_banettite", "event": {"lines": ["Something glints... It's a Mega Stone!", "You found the BANETTITE!"], "gift_item": {"BANETTITE": 1}, "flag": "got_banettite"}}, {"text": "SIT IN THE SILENCE", "action": "EVENT", "color": "BLUE", "event": {"lines": ["An empty stone room. It is perfectly quiet.", "A sign reads: 'Clear your mind, and your Pokémon will follow.'"]}}, {"text": "ROUTE 22", "action": "EXIT", "target": "KALOS_ROUTE_22", "condition": "can_exit", "color": "RED"}]}
     },
