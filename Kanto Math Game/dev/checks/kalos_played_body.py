@@ -4,6 +4,8 @@
 #   1. the eight Gym Leaders, each from their Gym's lobby: X's team, then the badge
 #   2. the Elite Four and Diantha in a row (the League's lobby), then the title
 #   3. a story trainer on a walked map (Kiloude's rival), a double battle (the Battle Maison's doubles) and a wild battle
+#   4. Jordan's own Kalos saves (slots 5 and 11 of the main folder: copies, read only - saves stay out of git): Continue
+#      lands on the walked map, and every Kalos place each had visited is still reachable through today's gates
 #   bash dev/checks/run.sh kalos_played
 import json
 import pygame
@@ -158,5 +160,49 @@ who, foes, asked, won = play(w)
 fainted = int(getattr(w, "opponent_hp", 1) or 0) <= 0
 check(asked >= 1 and fainted and g.current_state is not w,
       f"a wild Fletchling on Route 2: fainted over {asked} turn(s), back on the route ({type(g.current_state).__name__})")
+
+print("4) Jordan's old Kalos saves (copies of the main folder's slots 5 and 11)")
+import copy, os   # noqa: E401,E402
+_main = (os.path.normpath(os.path.join(os.getcwd(), "..", "..", "..", "..", "Kanto Math Game")) if ".claude" in os.getcwd() else os.getcwd())
+_new_game, _story0 = copy.deepcopy(g.data.data), g.story_manager
+MAP_STATES = ("WalkTownState", "CityState", "DungeonState", "PlayState", "LiveDungeonState")
+_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+for _slot in (5, 11):
+    _p = os.path.join(_main, "game_data_%d.json" % _slot)
+    if not os.path.exists(_p):
+        print(f"   --   not found: {_p}")
+        continue
+    g.data.data = copy.deepcopy(json.load(open(_p, encoding="utf-8")))
+    try:
+        ok = g.load_game_data()
+        story = g.story_manager
+        settle(300)
+        st = g.current_state
+        if type(st).__name__ == "KalosVersionState":   # (a save from before the X / Y pick: Continue asks for it first)
+            st.choose("X")
+            for _ in range(400):
+                if type(g.current_state).__name__ != "KalosVersionState":
+                    break
+                cur = g.current_state
+                if getattr(getattr(cur, "dialogue_box", None), "visible", False):
+                    cur.dialogue_box.advance()
+                cur.update(); cur.draw()
+            settle(300)
+            st = g.current_state
+        here = story.current_area_key
+        check(ok and type(st).__name__ in MAP_STATES and story.player_team,
+              f"slot {_slot}: Continue lands on the walked map ({here}, {type(st).__name__}, {len(story.player_team)} in the party, "
+              f"Kalos badges {story.badges.get('KALOS')})")
+        exec(open("dev/checks/reach_lib.py", encoding="utf-8").read())
+        _keys = {k for k, v in AREAS.items() if str(v.get("region", "")).upper() == "KALOS" and k in _tmj}
+        _had = {k[8:] for k, v in story.story_flags.items() if k.startswith("visited_") and v and k[8:] in _keys}
+        _seen, _gyms = reach(here)
+        _lost = sorted(_had - set(_seen))
+        check(_had and not _lost, f"slot {_slot}: every Kalos place it had been to is still reachable from {here} ({len(_had)} visited; cut off: {_lost})")
+    except Exception as ex:
+        import traceback
+        check(False, f"slot {_slot}: loading it crashed: {type(ex).__name__}: {ex} @ {traceback.extract_tb(ex.__traceback__)[-1].lineno}")
+g.data.data = _new_game
+g.story_manager = story = _story0
 
 print(f"##### {len(fails)} failures")
