@@ -194,6 +194,12 @@ def town(z, people, signs, doors, rooms, edges=None, extra_people=(), box=None, 
         L = next(letters)
         x, y = d["x"], d["y"]
         rows[y][x] = "D"
+        if len(doors[d["to"]]) > 2 and not any(0 <= xx < g["w"] and rows[y][xx] == "c" for xx in (x - 1, x + 1)):
+            if y + 1 < g["h"] and rows[y + 1][x] == "c":   # (a way out with open ground both sides: an edge door - the wall
+                rows[y + 1][x] = L                          #  below it is its building, as art.doors reads a pier's mat;
+            elif y > 0 and rows[y - 1][x] == "c":           #  else the door goes up into the wall above, walked into from
+                rows[y][x], y = ".", y - 1                  #  below. Without its letter the door led nowhere: Lumiose's
+                rows[y][x] = "D"                            #  Route 14 gate, Dendemille's east gate)
         for xx in (x - 1, x + 1):
             if 0 <= xx < g["w"] and rows[y][xx] == "c":
                 rows[y][xx] = L
