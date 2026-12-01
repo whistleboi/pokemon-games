@@ -2370751,7 +2370751,7 @@
    "ccccccccccccccccccccccssssoooooooooooooooooooccccccccooooooccccocccccccc........",
    "cccccccccccccccccccccccsssssooooooooooooooooocccccccccccccccccccccccccc.........",
    "ccccccccccccccccccccccccsssssoocccoooooooooooocccccccccccccccccccccccc..........",
-   "cccccccccccccccccccccccccsssssccccoooooooc.e.ccccccccccccccccccccccccc..........",
+   "cccccccccccccccccccccccccsssssccccoooooooc.g.ccccccccccccccccccccccccc..........",
    "cccccccccccccccccccccccccccsssccccoooooooc...cccccccccccccccccccccccc...........",
    "ccccccccccccccccccccccccccccsscccooooooooc...cccccccccccccccccccccccc...........",
    "ccccccccccccccccccccccccccccccccssoooooooc...cccccccccccccccccccccccc.......cccc",
@@ -2370775,7 +2370775,7 @@
    "ccccccccccccccccccccccccccccccccccccsssssc....ccc.cc.......................ccccc",
    "ccccccccccccccccccccccccccccccccccccssssscc...ccc.cc.........................ccc",
    "ccccccccccccccccccccccccccccccccccccsssscccc..ccc.................c..........ccc",
-   "ccccccccccccccccccccccccccccccccccccssssfscc..ccc............................ccc",
+   "ccccccccccccccccccccccccccccccccccccsssshscc..ccc............................ccc",
    "ccccccccccccccccccccccccccccccccccccssssscc...ccc............................ccc",
    "ccccccccccccccccccccccccccccccccccccsssssc.....cc............................ccc",
    "cccccccccccccccccccccccccccccccccccccsssssc.....................................",
@@ -2370792,8 +2370792,8 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c"
   ],
   "exits": {
-   "e": "ALOLA_ROUTE_2",
-   "f": "SANDY_CAVE"
+   "g": "ALOLA_ROUTE_2",
+   "h": "SANDY_CAVE"
   },
   "buildings": {},
   "roofs": {
@@ -2371298,6 +2371298,929 @@
   "edge_to": {},
   "hidden": {
    "20,17": "STAR_PIECE"
+  }
+ },
+ "ROYAL_AVENUE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc..^...cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N......c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccBDBccccccCDCc..c......cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc................c......cc",
+   "cccccccccccccccccccccccccccc.D.ccccccccccccccccc................c......cc",
+   "cccccccccccccccccccccccccccc...ccccccccccccccccc.......................cc",
+   "cccccccccccccccccccccccccccc...ccccccccccccccccc.......................cc",
+   "cccccccccccccccccccccccccc...N...ccccccccccccccc.......................cc",
+   "cccccccccccccccccccccccccc.......ccccccccccccccc.......................cc",
+   "cccccccccc.ccccccccccccccc.......ccccccccccccccc.......................cc",
+   "cccc.......ccccccccccccccc.......ccccccccccccccc.......................cc",
+   "cccc......Nccccccccccccccc.......ccccccccccccccc.......................cc",
+   "cccc.ccccccccccccccccccccc.......ccccccccccccccc......ccc.....ccc......cc",
+   "cccc.ccccccccccccccccccccc.......ccccccccccccccc......ccccc...ccc......cc",
+   "cccc.ccccccccccccccccccccc.......ccccccccccccccc......ccccc...ccc......cc",
+   "cccc..................................................cccc....ccc......cc",
+   "cccc..................................................ccccccccccc......cc",
+   "cccc...................................................................cc",
+   "cccc...................................................................cc",
+   "cccc..................................................................ccc",
+   "cccc..................................................................ccc",
+   "cccc..................................................................ccc",
+   "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc.....cccc",
+   "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc...cccccc",
+   "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc.cccccccc",
+   "cccc.....ccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....ccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccc",
+   "cccc.....ccccccccccc...................cccccccccccccccccccccccccccccccccc",
+   "cccc.....ccccccccccc...............c...cccccccccccccccccccccccccccccccccc",
+   "cccc.....ccccccccccc..c.............c..cccccccccccccccccccccccccccccccccc",
+   "cccc.....ccccccccccc........ccc........cccccccccccccccccccccccccccccccccc",
+   "cccc.....cc.cccccccc.....ccccccccc.....cccccccccccccccccccccccccccccccccc",
+   "ccc......cc..FDF.ccc.....ccccccccc.....cccccccEDEccGD.ccccccccccccccccccc",
+   ".........c.........c....ccccccccccc....c.c................ccccccccccccccc",
+   "........................ccccccccccc.......................ccccccccccccccc",
+   "<.......................ccccccccccc.......................ccccccccccccccc",
+   "........................ccccccccccc.......................ccccccccccccccc",
+   "........................ccccccccccc.......................ccccccccccccccc",
+   "........................ccccccccccc...............ccccccccccccccccccccccc",
+   "cccccc...ccccccccccc.....ccccccccc...............cccccccccccccccccccccccc",
+   "cccccccccccccccccccc......ccccccc.........ccccc..cccccccccccccccccccccccc",
+   "cccccccccccccccccccc.........c.............ccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccc..c.............c.....cccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccc...c...................ccc...cccccccccccccccccccccccc",
+   "cccccccccccccccccccc.............................cccccccccccccccccccccccc",
+   "cccccccccccccccccccc.............................cccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "<": "ALOLA_ROUTE_6",
+   "^": "ALOLA_ROUTE_7"
+  },
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "center",
+   "G": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ROYAL_AVENUE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_royal_2652",
+    "event": {
+     "lines": [
+      "You found HP Up!"
+     ],
+     "gift_item": {
+      "HP_UP": 1
+     },
+     "flag": "al_item_royal_2652"
+    }
+   },
+   [
+    {
+     "text": "Gladion",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gladion: ...The Battle Royal Dome. Strong Trainers gather here. That's all I need."
+      ]
+     },
+     "_look": "sheet:al_gladion.png",
+     "condition": [
+      "not:al_battle_royal"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_royal_2653",
+    "event": {
+     "lines": [
+      "You found Ultra Ball!"
+     ],
+     "gift_item": {
+      "ULTRA_BALL": 1
+     },
+     "flag": "al_item_royal_2653"
+    }
+   }
+  ],
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccc...cccc...NNccccccccc",
+     "cccccccccc....cccc....cccccccccc",
+     "ccccccccc.....cccc......cccccccc",
+     "cccccccc......ccNc......cccccccc",
+     "cccccccc................cccccccc",
+     "cccccccc.Nc...........cccccccccc",
+     "cccccccc.cc..........ccccccccccc",
+     "cccccccccccc........cccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.v.cccccccccccccc",
+     "ccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:14,41"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROYAL_CENTER.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     },
+     {
+      "text": "Shop  ",
+      "action": "SHOP"
+     }
+    ],
+    "signs": []
+   },
+   "dome": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc......ccccccccccccccc",
+     "cccccccccccccc........cccccccccccccc",
+     "ccccccccccccc..........ccccccccccccc",
+     "ccccccccccc.............cccccccccccc",
+     "cccccccccc................cccccccccc",
+     "cccccc.cc..................cc.cccccc",
+     "ccccc..c.......................ccccc",
+     "ccccc..c...N.c........c........ccccc",
+     "cccc...cc...ccc......ccc...c....cccc",
+     "cccc..........ccc..ccc..........cccc",
+     "cccc...........cccccc...........cccc",
+     "cccc............................cccc",
+     "cccc.................N..........cccc",
+     "ccc...........N.................cccc",
+     "ccc..............................ccc",
+     "ccc..............................ccc",
+     "ccc..............................ccc",
+     "ccc..............................ccc",
+     "cc..c..........................c..cc",
+     "cc................................cc",
+     "cc................................cc",
+     "cc...............v................cc",
+     "cc................................cc",
+     "cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:29,13"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_BATTLE_ROYAL_DOME.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Kiawe",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kiawe: You fought well in there! My trial is at the top of Wela Volcano Park - up Route 7. Bring that same fire!"
+        ]
+       },
+       "_look": "sheet:al_kiawe.png",
+       "condition": [
+        "al_battle_royal"
+       ]
+      },
+      {
+       "text": "Kiawe",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kiawe: Watch the Battle Royal first. You'll learn a lot about reading a battle."
+        ]
+       },
+       "_look": "sheet:al_kiawe.png",
+       "condition": [
+        "not:al_battle_royal"
+       ]
+      }
+     ],
+     {
+      "text": "Hau",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hau: A Battle Royal! Everybody against everybody - that sounds awesome!"
+       ]
+      },
+      "_look": "sheet:al_hau.png"
+     },
+     {
+      "text": "Gladion",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gladion: ...Battle Royal. Four Trainers, no allies. Suits me."
+       ]
+      },
+      "_look": "sheet:al_gladion.png"
+     }
+    ],
+    "signs": [],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        8,
+        8,
+        30,
+        26
+       ]
+      },
+      "condition": [
+       "al_lana_trial",
+       "not:al_battle_royal"
+      ],
+      "flag": "al_battle_royal_seen",
+      "cast": [
+       {
+        "sheet": "al_kukui.png",
+        "from": [
+         18,
+         17
+        ],
+        "to": "player",
+        "lines": [
+         "???: WOOOO! Welcome to the Battle Royal Dome! I am... the Masked Royal!",
+         "The Royal: Four Trainers, three Pokemon each, all in at once - that's a Battle Royal! Let's have a practice round, you and me!"
+        ],
+        "then": "event:al_battle_royal"
+       }
+      ]
+     }
+    ]
+   },
+   "megamart": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc",
+     "cccc.....................cccc",
+     "cccc.....N...............cccc",
+     "cccc.....................cccc",
+     "cccc..cc..c...c...c..cc..cccc",
+     "cccc.Ncc..c...c...c..cc..cccc",
+     "cccc..cc..c...c...c..cc..cccc",
+     "cccc..cc.................cccc",
+     "cccc.....................cccc",
+     "cccc.....................cccc",
+     "cccc..cc..c...c...c..cc..cccc",
+     "ccc...cc..c...c...c..cc..cccc",
+     "cccc..cc..c...c...c..cc..cccc",
+     "cccc..cc..c...c...c..cc..cccc",
+     "cccc..N..................cccc",
+     "cccc.....................cccc",
+     "cccc..ccc.c..cc.c..cc.c..cccc",
+     "cccc..ccc.cc.cc.cc.cc.c..cccc",
+     "ccc.....N.c..c..cN.c..c..cccc",
+     "ccc.......cc.cc.cc.cc....cccc",
+     "cccc.....................cccc",
+     "ccc...N..............N....ccc",
+     "ccccv.cccccccccccccccccv.cccc",
+     "ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:59,11"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROYAL_MEGAMART.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop   ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop    ",
+      "action": "SHOP"
+     },
+     [
+      {
+       "text": "Hypno?",
+       "action": "EVENT",
+       "condition": [
+        "not:al_megamart_rest"
+       ],
+       "event": {
+        "lines": [
+         "Hypno?: Hyp... I mean, er, HYPNO! A donation of $1,000 for the sleepy Hypno?",
+         "Hypno?: Hyp-nooo... Take this! It's TM44, Rest!"
+        ],
+        "pay": 1000,
+        "gift_item": {
+         "TM085": 1
+        },
+        "flag": "al_megamart_rest",
+        "fail": [
+         "Hypno?: ...Hyp. (It seems you need $1,000.)"
+        ]
+       }
+      },
+      {
+       "text": "Hypno?",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hypno?: Hyp... noooo. (Someone in a Hypno costume sways side to side.)"
+        ]
+       },
+       "condition": [
+        "al_megamart_rest"
+       ]
+      }
+     ],
+     {
+      "text": "Shop  ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop     ",
+      "action": "SHOP"
+     }
+    ],
+    "signs": []
+   },
+   "house_155": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cc...cc..ccc",
+     "cc.......ccc",
+     "cc...cc...cc",
+     "cc.cccc.c.cc",
+     "cc.cccc.c.cc",
+     "cc...cc...cc",
+     "ccc.......cc",
+     "ccc...cccccc",
+     "cccc.ccccccc",
+     "ccccvccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:52,41"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROYAL_ROOM_155.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "house_143": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "ccc.cccccccccccccc",
+     "ccc..ccccccccccccc",
+     "ccc........ccccccc",
+     "ccc........ccccccc",
+     "ccc........ccccccc",
+     "ccc...ccc..ccccccc",
+     "ccc............ccc",
+     "ccc............ccc",
+     "ccccccccccccv...cc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:47,41"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROYAL_ROOM_143.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   }
+  },
+  "inside": {
+   "29,13": "dome",
+   "50,11": "megamart",
+   "59,11": "megamart",
+   "47,41": "house_143",
+   "14,41": "center",
+   "52,41": "house_155"
+  },
+  "edge_to": {},
+  "barred": [
+   {
+    "tiles": [
+     [
+      67,
+      0
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_battle_royal"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "A crowd's heading into the Battle Royal Dome. Better see what all the fuss is about first!"
+    ]
+   }
+  ],
+  "hidden": {
+   "64,32": "SODA_POP"
+  }
+ },
+ "ALOLA_ROUTE_6": {
+  "art": [
+   "cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc..ccccccc",
+   "ccccccccccccccccccc..ccccccc",
+   "ccccccccccccccccccc..ccccccc",
+   "cccccccccccccccc....^....ccc",
+   "cccccccccccccccc........cccc",
+   "cccccccccccccccc........cccc",
+   "cccccccccccccccc.........ccc",
+   "cccccccccccccccc........cccc",
+   "cccccccccccccccc.........ccc",
+   "cccccccccccccccc.X........cc",
+   "cccccccccccccccc..........cc",
+   "cccccccccccccccc........X.cc",
+   "cccccccccccccccc..........cc",
+   "cccccccccccccccN..........cc",
+   "cccccccccccccccc..........cc",
+   "cccccccccccccccc..........cc",
+   "cccccccccccccccc..........cc",
+   "cccccccccccccccc......cccccc",
+   "cccccccccccccccc......cccccc",
+   "cccccccccccccccc......cccccc",
+   "ccccccccccccccc.......cccccc",
+   "cccccccccccccc\".......cccccc",
+   "ccccccccccccc\"\"\"......cccccc",
+   "ccccccccccccc\"\"\"......cccccc",
+   "ccc.ccccccccc\"\"\"......cccccc",
+   "cc..ccccccc\"\"\"\"\"......cccccc",
+   "cc..ccccc\"\"\"\"\"\"\"......cccccc",
+   "cc..cccc\"\"\"\"\"\"\"\"......cccccc",
+   "c......\"\"\"\"\"\"\"\"\"......cccccc",
+   "c......\"\"\"cc\"\"\"\"......cccccc",
+   "c....ccccccccc\".......cccccc",
+   "cc..ccccccccccc.........cccc",
+   "ccccccccccccccc.............",
+   "cccccccccccccccc............",
+   "cccccccccccccccc....N..N...>",
+   "cccccccccccccccc....N.......",
+   "cccccccccccccccc.......N....",
+   "cccccccccccccccc............",
+   "cccccccccccccccc.......ccccc",
+   "cccccccccccccccc......cccccc",
+   "cccccccccccccc........cccccc",
+   "cccccccccccccc........cccccc",
+   "ccccccccccccc.........cccccc",
+   "cccccccccccc..........cccccc",
+   "ccccccccccc...........cccccc",
+   "cccccccccc..........X..ccccc",
+   "cccccccccc.............\"\"\"cc",
+   "cccccccccc...cc.......\"\"\"\"cc",
+   "cccccccccc...ccc......\"\"\"\"cc",
+   "cccccccccc...ccc.....\"\"\"\"\"cc",
+   "cccccccccc..cccc......\"\"\"\"cc",
+   "cccccccccc.N.ccc.....\"\"\"\"\"cc",
+   "cccccccccc...ccc.....\"\"\"\"\"cc",
+   "cccccccccc...ccc.....\"\"\"\"\"cc",
+   "ccccccccc....cc......\"\"\"\"\"cc",
+   "ccccccccc....cc......\"\"\"\"\"cc",
+   "cccccccc.....cc.......\"\"\"\"cc",
+   "ccccccc\"\"....cc...X...c\"\"\"cc",
+   "cccccc\"\"\"\"\"\"cccc......cc\"\"cc",
+   "ccccc..\"\"\"\"\"cccc......cc\"\"cc",
+   "cccc...\"\"\"\"\"cccc......cc\"\"cc",
+   "cccc...\"\"\"\"\"ccc.......cc\"\"cc",
+   "cccc..\"\"\"\"\"\"ccc.......cc\"\"cc",
+   "cccc.\"\"\"\"\"\"\"ccc..........\"cc",
+   "ccccc\"\"\"\"\"\"\".cc...........cc",
+   "cccccc\"\"\"...X.............cc",
+   "ccccccccccc...............cc",
+   "cccccccccccc..............cc",
+   "cccccccccccccccc..........cc",
+   "ccccccccccccccccc.........cc",
+   "ccccccccccccccccccccc....ccc",
+   "ccccccccccccccccccccc.v.cccc",
+   "ccccccccccccccccccccc...cccc"
+  ],
+  "exits": {
+   "^": "PANIOLA_RANCH",
+   "v": "HEAHEA_CITY",
+   ">": "ROYAL_AVENUE"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_ROUTE_6.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route6_2632",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "al_item_route6_2632"
+    }
+   },
+   {
+    "text": "Mudsdale",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Mudsdale: Hrrrrm. (It stands firm.)"
+     ]
+    },
+    "_look": "mon:750",
+    "no_tag": true
+   },
+   {
+    "text": "Team Skull Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Talk to my bro, yo. He's the one doin' the talkin'."
+     ]
+    },
+    "_look": "sheet:al_skull_f.png",
+    "condition": [
+     "not:al_r6_grunt"
+    ]
+   },
+   [
+    {
+     "text": "Girl",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Girl: ...These two won't leave me be. Mudsdale and I don't want any trouble."
+      ]
+     },
+     "condition": [
+      "not:al_r6_grunt"
+     ]
+    },
+    {
+     "text": "Hapu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hapu: Thank you kindly. I'm Hapu. Mudsdale and I were just passing through - Royal Avenue's that way."
+      ]
+     },
+     "condition": [
+      "al_r6_grunt"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Team Skull Grunt",
+     "action": "EVENT",
+     "_look": "sheet:al_skull_m.png",
+     "condition": [
+      "not:al_r6_grunt"
+     ],
+     "event": {
+      "lines": [
+       "Grunt: Yo, this girl's Mudsdale is lookin' real nice. Hand it over - or else!",
+       "Grunt: Huh? Who're you? You wanna get schooled too?"
+      ],
+      "flag": "al_r6_grunt",
+      "battle": {
+       "name": "Team Skull Grunt",
+       "class": "SKULL",
+       "sprite": "skull_grunt.png",
+       "team": [
+        96
+       ],
+       "levels": [
+        17
+       ],
+       "rewards": {
+        "balls": 2
+       },
+       "dialogue": {
+        "player_won": [
+         "Grunt: Not again! This island's full of tough kids! We're outta here!"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route6_2633",
+    "event": {
+     "lines": [
+      "You found Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "al_item_route6_2633"
+    }
+   }
+  ],
+  "edge_to": {},
+  "barred": [
+   {
+    "tiles": [
+     [
+      27,
+      35
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_r6_grunt"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Team Skull grunts are crowding the way to Royal Avenue."
+    ]
+   }
+  ],
+  "trainer_spots": [
+   "Office Worker Jen",
+   "Preschooler Fumiko",
+   "Pokemon Breeder William",
+   "Beauty Brittney",
+   "Dancer Maika"
+  ],
+  "moves": {
+   "17,10": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "24,12": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "20,46": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "18,58": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "12,66": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "25,54": "X_SPEED",
+   "4,62": "CARBOS"
+  }
+ },
+ "ALOLA_ROUTE_7": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc",
+   "ccccccccc....ccccccccccccccccccccccccc",
+   "cccccc.......ccccccccccccccccccccccccc",
+   "cccccc.......ccccccccccccccccccccccccc",
+   "cccccc......cccccccccccccccccccccccccc",
+   "ccccccc.....cccccccccccccccccccccccccc",
+   "ccccccc.....cccccccccccccccccccccccccc",
+   "ccccccc.....cccccccccccccccccccccccccc",
+   "cccccccc....cccccccccccccccccccccccccc",
+   "cccccccc..f.cccccccccccccccccccccccccc",
+   "cccccccc.......ccccccccccccccccccccccc",
+   "ccccc..........ccccccccccccccccccccccc",
+   "ccccc.........cccccccccccccccccccccccc",
+   "ccccc.........cccccccccccccccccccccccc",
+   "cccccc........cccccccccccccccccccccccc",
+   "cccccc........cccccccccccccccccccccccc",
+   "cccccc.........ccccocosccccccccccccccc",
+   "cccccc.............ooooscccccccccccccc",
+   "ccccccc............ooooscccccccccccccc",
+   "ccccccc............oooossccccccccccccc",
+   "cccccc..........cccoooossccccccccccccc",
+   "cccccc..........cccoooossccccccccccccc",
+   "cccccc..........cccoooossccccccccccccc",
+   "cccccc.........c..cooooscccccccccccccc",
+   ".ccccc...........coooooscccccccccccccc",
+   "...cc...........ccoooosccccccccccccccc",
+   "................ccoooosccccccccccccccc",
+   ".................coooosccccccccccccccc",
+   "...e.............coooosccccccccccccccc",
+   ".................coooosccccccccccccccc",
+   "ccc...............cooosccccccccccccccc",
+   "ccccc.............cooosccccccccccccccc",
+   "cccccc...........ccooosscccccccccccccc",
+   "ccccccc..........coooooscccccccccccccc",
+   "ccccccc..........coooosccccccccccccccc",
+   "cccccccc.........coooosccccccccccccccc",
+   "cccccccc.........ccosscccccccccccccccc",
+   "ccccccccc.........cscccccccccccccccccc",
+   "ccccccccc.........cccccccccccccccccccc",
+   "ccccccccccc.......cccccccccccccccccccc",
+   "cccccccccccc.......ccccccccccccccccccc",
+   "ccccccccccccc.......cccccccccccccccccc",
+   "ccccccccccccc.......cccccccccccccccccc",
+   "ccccccccccccc.......cccccccccccccccccc",
+   "cccccccccccccc......cccccccccccccccccc",
+   "cccccccccccccc......cccccccccccccccccc",
+   "cccccccccccccc......cccccccccccccccccc",
+   "cccccccccccccc......cccccccccccccccccc",
+   "cccccccccccccc..v...cccccccccccccccccc",
+   "cccccccccccccc......cccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "ROYAL_AVENUE",
+   "e": "WELA_VOLCANO_PARK",
+   "f": "DIVIDING_PEAK_TUNNEL"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_ROUTE_7.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "barred": [
+   {
+    "tiles": [
+     [
+      10,
+      10
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_kiawe_trial"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "The tunnel north leads on to Route 8. Kiawe's trial at Wela Volcano Park comes first!"
+    ]
+   }
+  ],
+  "hidden": {
+   "19,35": "NET_BALL"
   }
  }
 }
