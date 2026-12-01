@@ -2375,8 +2375,10 @@ GATE_R16 = gate(
          3: _say("Girl in a kimono", "My Espurr keeps clawing at my sleeves. It must be the way they sway!"),
          4: _say("Espurr", "Myaow myaow!"),
          5: _say("Roller Skater", "Anyone tough enough to reach Route 15 can pass right through here!")},
-    {"<": ("LUMIOSE_NORTH_EAST", [(0, 4)]), ">": ("KALOS_ROUTE_16", [(15, 4)])})
-GATE_R16["barred"] = [{"tiles": [[15, 4]], "until": {"condition": ["has_fairy_badge"]}, "look": "unseen",
+    {"<": ("LUMIOSE_NORTH_EAST", [(0, y) for y in range(4, 7)]), ">": ("KALOS_ROUTE_16", [(15, y) for y in range(4, 7)])})
+# (X's two doors are three tiles tall: with one tile each, the Veteran by the window at (14, 4) stood in front of the
+#  Route 16 door and nobody coming in from Route 16 could take a step, 11-30)
+GATE_R16["barred"] = [{"tiles": [[15, y] for y in range(4, 7)], "until": {"condition": ["has_fairy_badge"]}, "look": "unseen",
                        "lines": ["Gate guard: Only those who've made it to Route 15 can pass. Come back once you have!"]}]
 ROUTE_13["art"] = [r[:67] + "w" + r[68:] if y == 98 else r for y, r in enumerate(ROUTE_13["art"])]
 ROUTE_13["exits"]["w"] = "LUMIOSE_GATE_R13"
