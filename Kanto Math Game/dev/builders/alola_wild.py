@@ -50,6 +50,7 @@ PLACES = {
     # batch 5 (11-30, alola-ahead)
     "ALOLA_ROUTE_6": (69, [0, 1, 2]),    # (Eevee, Igglybuff, Mudbray, Pikipek, Yungoos, Grubbin, Oricorio...)
     "ALOLA_ROUTE_7": (70, [7, 8]),       # (the beach's dirt clouds: Alolan Diglett - the sea's wait for the Lapras Paddle)
+    "ALOLA_WELA_VOLCANO": (83, [0, 1, 2, 3, 4]),   # (Wela Volcano Park: Cubone, Kangaskhan, Magby, Fletchling, Salandit)
 }
 
 
