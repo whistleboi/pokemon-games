@@ -980,7 +980,8 @@ class WalkTownState(TownWalkUps, CityState):
 
     # ---------------------------------------------------------------- walking
     def _busy(self):
-        return self.mode != "MAP" or self.npc_active or bool(self.hover_menu_active) or getattr(self, "_scene_lock", False) or bool(getattr(self, "_ride", None))
+        return (self.mode != "MAP" or self.npc_active or bool(self.hover_menu_active) or getattr(self, "_scene_lock", False) or bool(getattr(self, "_ride", None))
+                or bool(getattr(self, "_dride", None)))   # (riding a dragon head: Drayden's Gym, src/world/drayden_gym.py)
 
     def _cocoon_ride(self, c):
         """Into a cocoon: its silk thread pulls you up or down to another floor (Castelia Gym, Black 2's gym_insect overlay)."""
@@ -1290,6 +1291,9 @@ class WalkTownState(TownWalkUps, CityState):
         elif to in getattr(self, "links", {}):  # a warp pad: on to its far pad (no stepping back through by itself)
             self.walk_goal = None
             far = self.links[to]
+            from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon head under the pad carries you)
+            if to not in getattr(self, "room_links", {}) and _dg.start(self, to, far):
+                return
             from src.vfx import area_changes   # (a warp panel's fade, as this region's game)
 
             def _pad():
@@ -1961,6 +1965,9 @@ class WalkTownState(TownWalkUps, CityState):
             return
         if getattr(self, "_ride", None):   # (riding a cocoon's thread: Castelia Gym)
             return self._ride_tick()
+        if getattr(self, "_dride", None):   # (riding a dragon head: Drayden's Gym)
+            from src.world import drayden_gym as _dg
+            return _dg.tick(self)
         if not self._busy() and getattr(self, "_phone_area", None) != self.area_key:   # (the phone: a call as you arrive; src/world/phone.py)
             self._phone_area = self.area_key
             from src.world import phone as _phone, vs_seeker as _vs
@@ -2542,6 +2549,12 @@ class WalkTownState(TownWalkUps, CityState):
     def _live_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy): the live scene's own road there (11-21: the flat picture's heights
         have none at the avenue's street mouths and stood you under the road), else the place's camera lift, per tile."""
+        _r = getattr(self, "_dride", None)
+        if _r and _r.get("n", 0) > 0:   # (you, on a dragon head mid-ride: its height, Drayden's Gym)
+            from src.world import drayden_gym as _dg
+            _f = _dg.feet(_r)
+            if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _dg.height(_r)
         sc, cam = self._live()
         lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
         x, y = int(round(fx)), int(round(fy))
@@ -2656,6 +2669,9 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _live_feet(self):
         """Where you are now (tiles, mid-step too)."""
+        if getattr(self, "_dride", None):   # (on a dragon head, gliding to the far pad: Drayden's Gym)
+            from src.world import drayden_gym as _dg
+            return _dg.feet(self._dride)
         k = 1 - self.anim / STEP if self.anim > 0 else 1
         fx, fy = self.anim_from
         tx, ty = self.player
@@ -2769,6 +2785,8 @@ class WalkTownState(TownWalkUps, CityState):
             elif not _look.startswith("ribbon:"):
                 flat_bars.append((_t, _look))
         sc.props = []
+        from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
+        sc.props.extend(_dg.props(self, sc, h))
         if self.area_key == "JOIN_AVENUE" and not getattr(self, "room", None):   # (its open shops' storefronts, Black 2's own: 11-21)
             from src.world import join_avenue as _ja
             for _name, (_px, _pz), _flip in _ja.storefronts(self.game.story_manager):

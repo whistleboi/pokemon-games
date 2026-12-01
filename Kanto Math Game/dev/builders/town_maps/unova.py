@@ -12156,29 +12156,49 @@ ICIRRUS_ROOMS = {
                            5: _say("Pokemon in the club", "Glibalugga!"), 6: _say("Ducklett", "Quaa!")},
                       {}, (9, 21)),
 }
-ICIRRUS = town(
-    113, {1: _say("Man by the tower road", "Always, the tower looms over us, disdainful of the wind and snow. Perhaps it tells us "
-                  "not to forget dreams and ideals..."),
-          3: _say("Black Belt in town", "Brycen has trained in the martial arts with Ice-type Pokemon since he was a child. Now "
-                  "he's an action star!"),
-          4: _say("Singer", "Truth! Ideals! Two dragons!"), 5: _say("Singer ", "When one is divided, the world will broaden!"),
-          6: _say("Singer  ", "Fused by splicers. Divided by splicers."),
-          7: _say("Singer   ", "Truth and ideals. Move forward hand in hand!"),
-          8: _say("Parasol Lady in the wetlands", "When the wetlands freeze, it's slippery. I wonder how wetland Pokemon manage?",
-                  "If you walk in the wetlands, you might surprise wild Pokemon into popping out!"),
-          10: _triad(10, "Shadow Triad", 687, False, "b2_triad_1", None),
-          11: _triad(11, "Shadow Triad ", 688, True, "b2_triad_2", "b2_triad_1"),
-          12: _triad(12, "Shadow Triad  ", 689, True, "b2_triad_3", "b2_triad_2"),
-          15: _ball("Poke Ball past the bridge", "PP_UP", "b2_icirrus_pp_up", name="a PP Up")},
-    {}, {114: ("house", "gym"), 115: ("center", "center"), 116: ("house", "house_c"), 117: ("house", "aha"),
-         119: ("house", "fan_club"), 202: ("gate", None, "TWIST_MOUNTAIN_NORTH")},
-    ICIRRUS_ROOMS,
-    edges={"^": ("DRAGONSPIRAL_TOWER", [(x, 0) for x in range(17, 23)]), ">": ("UNOVA_ROUTE_8", [(x, 32) for x in range(48, 54)])},
-    title="Icirrus City")
-_wall(ICIRRUS, 32, 0, 63, 31)   # (Route 8's corner of the canvas; the south-east house 118 and the west Max Elixir sit in parts
-#  that join only past this crop's edges: left out till Icirrus is re-cropped)
-ICIRRUS["edge_to"] = dict({"%d,0" % x: [x, 30] for x in range(17, 23)}, **{"%d,32" % x: [x - 34, 30] for x in range(48, 54)})
-ICIRRUS["gated_exits"] = {"TWIST_MOUNTAIN_NORTH": ["beat_unova_champion"]}
+def _icirrus():
+    m = town(
+        113, {1: _say("Man by the tower road", "Always, the tower looms over us, disdainful of the wind and snow. Perhaps it tells us "
+                      "not to forget dreams and ideals..."),
+              3: _say("Black Belt in town", "Brycen has trained in the martial arts with Ice-type Pokemon since he was a child. Now "
+                      "he's an action star!"),
+              4: _say("Singer", "Truth! Ideals! Two dragons!"), 5: _say("Singer ", "When one is divided, the world will broaden!"),
+              6: _say("Singer  ", "Fused by splicers. Divided by splicers."),
+              7: _say("Singer   ", "Truth and ideals. Move forward hand in hand!"),
+              8: _say("Parasol Lady in the wetlands", "When the wetlands freeze, it's slippery. I wonder how wetland Pokemon manage?",
+                      "If you walk in the wetlands, you might surprise wild Pokemon into popping out!"),
+              10: _triad(10, "Shadow Triad", 687, False, "b2_triad_1", None),
+              11: _triad(11, "Shadow Triad ", 688, True, "b2_triad_2", "b2_triad_1"),
+              12: _triad(12, "Shadow Triad  ", 689, True, "b2_triad_3", "b2_triad_2"),
+              15: _ball("Poke Ball past the bridge", "PP_UP", "b2_icirrus_pp_up", name="a PP Up")},
+        {}, {114: ("house", "gym"), 115: ("center", "center"), 116: ("house", "house_c"), 117: ("house", "aha"),
+             119: ("house", "fan_club"), 202: ("gate", None, "TWIST_MOUNTAIN_NORTH")},
+        ICIRRUS_ROOMS,
+        edges={"^": ("DRAGONSPIRAL_TOWER", [(x, 0) for x in range(17, 23)]), ">": ("UNOVA_ROUTE_8", [(x, 32) for x in range(48, 54)])},
+        title="Icirrus City")
+    _wall(m, 32, 0, 63, 31)   # (Route 8's corner of the canvas; the south-east house 118 and the west Max Elixir sit in parts
+    #  that join only past this crop's edges: left out till Icirrus is re-cropped)
+    m["edge_to"] = dict({"%d,0" % x: [x, 30] for x in range(17, 23)}, **{"%d,32" % x: [x - 34, 30] for x in range(48, 54)})
+    m["gated_exits"] = {"TWIST_MOUNTAIN_NORTH": ["beat_unova_champion"]}
+    return m
+
+
+def _with_seasons(z, build):
+    """build() made again for each season GEO has a map of its own for zone z (its walk grid, camera and heights from that
+    season's blocks: rmxp_import / camview.SEASONAL), the base map's "story_maps" (12-01: a town, as route() does it)."""
+    m = build()
+    for season, sv in (GEO[str(z)].get("seasons") or {}).items():
+        keep = GEO[str(z)]
+        GEO[str(z)] = dict(keep, rows=sv["rows"], cam=sv["cam"], lift=sv["lift"], dark=sv.get("dark"), seasons=None)
+        try:
+            alt = build()
+        finally:
+            GEO[str(z)] = keep
+        m.setdefault("story_maps", []).append({"when": ["season:" + season], "map": alt})
+    return m
+
+
+ICIRRUS = _with_seasons(113, _icirrus)
 for _r, _t in (("gym", "Former Icirrus Gym"), ("center", "Pokémon Center"), ("house_c", "House"), ("aha", "Aha's House"),
                ("fan_club", "Pokémon Fan Club")):
     ICIRRUS["rooms"][_r]["title"] = _t
@@ -13105,3 +13125,34 @@ _add_person(NUVEMA["rooms"]["lab"], 2, 8, {"text": "Lab aide at the C-Gear termi
     "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
               "Your C-Gear hums... The Entralink unfolds around you!"],
     "travel": "ENTRALINK", "land_floor": [0, 32, 42]}})
+
+
+# 12-01: a season's map (route() / _with_seasons: Route 20's autumn, the Sewers' low water, winter Icirrus...) is built
+# before the base map's later touches - doors and ways added by hand, edge links, sign events, gates. Carried over here,
+# once every map is done: the base's ways out and doors land on the same tiles in every season (only the ground changes).
+def _season_sync(m):
+    for sw in m.get("story_maps") or []:
+        if not any(str(w).startswith("season:") for w in sw.get("when") or []):
+            continue
+        alt = sw["map"]
+        for k in ("edge_to", "gated_exits", "sign_events", "split", "landings", "title", "back_doors"):
+            if k in m and k not in alt:
+                alt[k] = m[k]
+        for k in ("edge_to", "gated_exits"):
+            if k in m:
+                alt[k] = dict(m[k], **alt.get(k, {}))
+        alt["exits"] = dict(m.get("exits") or {}, **(alt.get("exits") or {}))
+        if m.get("inside") and not alt.get("inside"):
+            alt["inside"], alt["rooms"] = m["inside"], m.get("rooms", {})
+        keep = set(alt["exits"])
+        doors = set((alt.get("inside") or {}))   # (a door only where the season's map keeps it: the Sewers' low water drops four)
+        art = [list(r) for r in alt["art"]]
+        for y, row in enumerate(m["art"]):
+            for x, ch in enumerate(row):
+                if (ch in keep or (ch == "D" and "%d,%d" % (x, y) in doors)) and y < len(art) and x < len(art[0])                         and art[y][x] != ch and art[y][x] not in "NX!":
+                    art[y][x] = ch
+        alt["art"] = ["".join(r) for r in art]
+
+
+for _m in MAPS.values():
+    _season_sync(_m)
