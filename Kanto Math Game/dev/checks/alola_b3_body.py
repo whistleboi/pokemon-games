@@ -1,6 +1,6 @@
 # Alola batch 3 (alola-ahead, 11-30): Big Wave Beach, Sandy Cave, Ten Carat Hill, the Farthest Hollow from Ultra Moon's own
 # floor, walls and 3D scenes; the beach's Skull grunts and Route 2's Crabrawler, Hala's grand trial on Iki Town's stage.
-# Mantine Surf waits on Jordan. Glue after harness_head.py:
+# Mantine Surf (Jordan's option A). Glue after harness_head.py:
 #   bash dev/checks/run.sh alola_b3
 import json
 import os as _os
@@ -86,5 +86,57 @@ if isinstance(t, _WTS):
         go(0, -1)
     settle(60)
     check(getattr(g.current_state, "area_key", None) == "TEN_CARAT_HILL", f"into Ten Carat Hill ({getattr(g.current_state, 'area_key', None)})")
+
+print("5) Mantine Surf (Jordan 11-30, A): the attendant after the grand trial, course 1 to Heahea Beach")
+_ms = [c for c in _bw if (c.get("event") or {}).get("minigame") == "mantine_surf"]
+check(len(_ms) == 1 and _ms[0]["condition"] == ["al_bwb_water", "al_grand_trial"] and _ms[0]["event"]["travel"] == "HEAHEA_BEACH"
+      and _ms[0]["event"]["course"] == 1, "the attendant's Mantine Surf: open after the grand trial, the ride to Heahea Beach")
+from types import SimpleNamespace as _NS
+from src.minigames import mantine_surf as _msf
+from src.world import battle_points as _bpm
+_cm._run_story_event(_NS(game=g), dict(_ms[0]["event"], lines=[]), lambda c: True, lambda ls: None)
+mg = g.current_state
+check(isinstance(mg, _msf.MantineSurf) and mg.course == 1, f"the run starts ({type(mg).__name__})")
+if isinstance(mg, _msf.MantineSurf):
+    mg._play()
+    story.story_flags.pop(_msf.BEST_FLAG % 1, None)
+    mg.lean = 1
+    for _ in range(400):
+        mg.step()
+        if mg.y >= _msf.CREST:
+            break
+    check(mg.jump() and mg.question and len(mg.question[2]) == 3, f"up the face to the crest, off it: a question ({mg.question and mg.question[0]})")
+    mg._answer([str(o) for o in mg.question[2]].index(str(mg.question[1])))
+    while mg.air:
+        mg.step()
+    check(mg.points > 0 and mg.combo == 1, f"answered right: the trick lands ({mg.points} points)")
+    mg.y = 0.95; mg.jump()
+    mg._answer([str(o) for o in mg.question[2]].index(str(mg.question[1])))
+    while mg.air:
+        mg.step()
+    check(mg.combo == 2, "a second trick: combo x2")
+    mg.y = 0.95; mg.jump()
+    mg._answer(next(i for i, o in enumerate(mg.question[2]) if str(o) != str(mg.question[1])))
+    _p = mg.points
+    while mg.air:
+        mg.step()
+    check(mg.combo == 0 and mg.points == _p, "a wrong answer: no trick, the combo is lost")
+    mg.y = 0.5; mg.lean = 0; mg.obstacles = [[mg._px() / mg.W, 0.5, 321, False]]
+    mg.step()
+    check(mg.wipe > 0 and mg.speed == _msf.BASE_SPEED, "into a Wailord: a wipeout")
+    mg.points = 4321
+    _before = _bpm.bp(story)
+    mg.dist = _msf.FINISH - 0.0001
+    for _ in range(10):
+        if mg.phase != "PLAY":
+            break
+        mg.step()
+    check(mg.phase == "WON" and _bpm.bp(story) - _before == _msf.bp_for(4321) == 10
+          and story.story_flags.get(_msf.BEST_FLAG % 1) == 4321, f"at the far beach: 10 BP for 4321 points, the course's best ({mg.message})")
+    g.screen.fill((0, 0, 0)); mg.draw()
+    mg.buttons[0][3]()
+    _tr = g.current_state
+    check(type(_tr).__name__ == "AreaTransitionState" and _tr.next_area_key == "HEAHEA_BEACH",
+          f"the ride is the trip: off to Heahea Beach ({type(_tr).__name__}, {getattr(_tr, 'next_area_key', None)})")
 
 print(f"\n##### {len(fails)} failures")

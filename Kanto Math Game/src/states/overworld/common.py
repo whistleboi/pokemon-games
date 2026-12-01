@@ -1022,6 +1022,19 @@ def _run_story_event(state, key, check, show):
             [f"Surfin' Dude: Best score so far: {best}. Can you beat it?"] if best else [])
         _say_then(state, lines, lambda: game.change_state(PikachuBeach(game, done, partner=25, team=[25])))
         return
+    if ev.get("minigame") == "mantine_surf":   # (USUM's Mantine Surf, Alola's beaches: src/minigames/mantine_surf.py; Jordan 11-30)
+        from src.minigames.mantine_surf import MantineSurf
+
+        def surfed(won):
+            if won and ev.get("travel"):   # (the ride is the trip: on the far beach)
+                from src.states.overworld import AreaTransitionState
+                game.change_state(AreaTransitionState(game, ev["travel"], initial_message=["Mantine dropped you off on the beach!"]))
+                return
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        _say_then(state, list(lines), lambda: game.change_state(MantineSurf(game, surfed, course=ev.get("course", 1))))
+        return
     if ev.get("choose"):   # (pick one, kept as a story flag: {"flag", "ask", "choices": [{"text", "value"}], "done": [...]} - the Johto
         from src.states.systems.pick_list import PickListState   #  Safari Zone's Area Setup, which of its twelve layouts you walk into; 11-16)
         ch = ev["choose"]

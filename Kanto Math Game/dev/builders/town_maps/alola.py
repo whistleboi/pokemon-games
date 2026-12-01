@@ -1012,7 +1012,8 @@ for _k, _m in (("ALOLA_ROUTE_2", ALOLA_ROUTE_2), ("ALOLA_ROUTE_3", ALOLA_ROUTE_3
 # Surf attendant (Ultra Moon trainer 19, Drowzee Lv. 9) - till they're beaten a Crabrawler blocks Route 2 north (row 62,
 # the one cut between Hau'oli and the Pokemon Center), then the attendant's Fresh Water; Hala's grand trial on Iki Town's
 # stage once Hau's Route 3 battle is done (story events al_hala_trial / al_hala_gifts: the Fightinium Z, the stamp, Tauros
-# on the Ride Pager, Kukui's TM54). Mantine Surf waits on Jordan (options sent via main).
+# on the Ride Pager, Kukui's TM54). Mantine Surf (Jordan 11-30, A): the attendant, once the grand trial is cleared - course 1 to
+# Heahea Beach (src/minigames/mantine_surf.py).
 BIG_WAVE_BEACH = town("BIG_WAVE_BEACH", {}, {}, {}, exits={301: ("e", "ALOLA_ROUTE_2"), 302: ("f", "SANDY_CAVE")})
 _people(BIG_WAVE_BEACH, "BIG_WAVE_BEACH", {
     4: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png", "condition": ["not:al_bwb_grunts"],
@@ -1025,8 +1026,12 @@ _people(BIG_WAVE_BEACH, "BIG_WAVE_BEACH", {
     10: [{"text": "Mantine Surf attendant", "action": "EVENT", "condition": ["al_bwb_grunts", "not:al_bwb_water"],
           "event": {"lines": ["Attendant: Thank you for chasing them off! Please, take this.", "{player_name} received a Fresh Water!"],
                     "gift_item": {"FRESH_WATER": 1}, "flag": "al_bwb_water"}},
+         {"text": "Mantine Surf attendant", "action": "EVENT", "condition": ["al_bwb_water", "al_grand_trial"],
+          "event": {"lines": ["Attendant: Welcome to Mantine Surf! Ride a Mantine across the sea to Heahea Beach on Akala Island.",
+                              "Attendant: Jump off the crest of the wave and answer quick to land a trick. Tricks earn BP!"],
+                    "minigame": "mantine_surf", "course": 1, "travel": "HEAHEA_BEACH"}},
          _say("Mantine Surf attendant", "Attendant: Mantine Surf opens once you've cleared Melemele's grand trial. Come back then!",
-              condition=["al_bwb_water"])]})
+              condition=["al_bwb_water", "not:al_grand_trial"])]})
 SANDY_CAVE = route("SANDY_CAVE", {}, exits={301: ("e", "BIG_WAVE_BEACH")})
 TEN_CARAT_HILL = route("TEN_CARAT_HILL", {}, exits={301: ("e", "HAUOLI_OUTSKIRTS"), 302: ("f", "FARTHEST_HOLLOW")})
 # (left for later, each out of reach of the walk grid till its ride: 303 the Hollow's second entrance and the 304 <-> 305
