@@ -1,0 +1,10261 @@
+{
+"IKI_TOWN": {
+"name": "IKI_TOWN",
+"world": 1,
+"origin": [
+128,
+84
+],
+"w": 80,
+"h": 51,
+"outdoor": true,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccc",
+"ccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccc.....c.cccccccccccccc",
+"ccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccc.c...c..ccccccccccccc",
+"ccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccc........ccccccccccccc",
+"cccccccccccccccccccccccccccccc....ccccccccccccccccccccccccc.........cccccccccccc",
+"ccccccccccccccccccccccccccccc......cccccccccccccccccccccccc.........cccccccccccc",
+"ccccccccccccccccccccccc....cc.......cc.cccccccccccccccccccc.........cccccccccccc",
+"cccccccccccccccccccccccc...............cccccccccccccccccccc..........ccccccccccc",
+"cccccccccccccccccccccccc................ccccccccccccccccccc........ccccccccccccc",
+"cccccccccccccccccccccccc.................cccccccccccccccccc.......cccccccccccccc",
+"ccccccccccccccccccccccc...........................cccccccccc.......ccccc...ccccc",
+"cccccccccccccccccccccc............................cccccccccc.......cccc.....cccc",
+"ccccccccccccccccccccccc...........................cccccccccc......cccc.......ccc",
+"cccccccccccccccccccccccc............................cccccccc.....cc\"\"\"\"\".c...ccc",
+"cccccccccccccccccccccccc..............................cccccc.....c.\"\"\"\"\"......cc",
+"ccccccccccccccccccccc.c................................ccccc.....c.\"\"\"\"\"....\"\".c",
+"ccccccccccccccccccccc.................................cccccc....c..\"\"\"\"\"\"\"\"\"\"\"\"c",
+"cccccccccccccccccc..c...............................c.ccccccc......\"\"\"\"\"\"\"\"\"\"\"\"c",
+"ccccccccccccccccc...................................c.ccccccc.......\"\"\"\"\"\"\"\"\"\"cc",
+"cccccccccccccccc...c..................................ccccccc....c..\"\"\"\"\"\"\"\"\"\"cc",
+"cccccccccccccccc....................c................cccccccc....c....\"\"\"\"\"\"\"\"\"c",
+"ccccccccccccccccc....................................cccccccc....c......\"\"\"\"\"\"cc",
+"ccccccccccccccccccc..................................cccccccc....c......\"\"\"\".ccc",
+"cccccccccccccccccccc.........................c....ccccccccccc....c.........ccccc",
+"ccccccccccccccccccccc.......................cc....cccccccccccc...c........cccccc",
+"cccccccccccccccccccccc.....................ccc....cccccccccccc............cccccc",
+"ccccccccccccccccccccccc...................cc........cccccccccc....c......ccccccc",
+"ccccccccccccccccccccccccc...............ccc.........cccccccccc...........ccccccc",
+"ccccccccccccccccccccccccccc..........cccccc.........cccccccccc...........ccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccc..........ccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccc...........cccccc",
+"ccccccccccccccccccccccccccccccccccccccccccc...........ccccccccc...........cccccc",
+"cccccccccccccccccccccccccccccccccccccccccc............cccccccc.............ccccc",
+"cccccccccccccccccccccccccccccccccccccccccc.............ccccccc..............cccc",
+"cccccccccccccccccccccccccccccccccccccccccc.............ccccccc.............ccccc",
+"cccccccccccccccccccccccccccccccccccccccccc.............ccccccccc.........ccccccc",
+"ccccccccccccccccccccccccccccc.ccc.ccccc.cc.............ccccccccc..........cccccc",
+"ccccccccccccccccccccccccccc...........c...............ccccccccccc..........ccccc",
+"cccccccccccccccccccccccc..............................ccccccccccc.ccc....c.ccccc",
+"ccccccccccccccccccccccc...............................ccccccccccccccc..c...ccccc",
+"ccccccccccccccccccccccc...............................cccccccccccccccc.....ccccc",
+"cccccccccccccccccccccccc..............................cccccccccccccccc......cccc",
+"ccccccccccccccccccccccccc....................c....c.ccccccccccccccccccc.....cccc"
+],
+"scene": "A_IKI_TOWN",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 32,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "down",
+"arrive": [
+32.6,
+13.1
+]
+},
+{
+"x": 48,
+"y": 50,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 307,
+"face": "up",
+"arrive": [
+48.1,
+49.2
+]
+},
+{
+"x": 53,
+"y": 39,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "left",
+"arrive": [
+53.3,
+40.1
+]
+},
+{
+"x": 39,
+"y": 44,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "down",
+"arrive": [
+39.0,
+44.9
+]
+},
+{
+"x": 29,
+"y": 44,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 301,
+"face": "down",
+"arrive": [
+29.7,
+44.9
+]
+},
+{
+"x": 21,
+"y": 23,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 301,
+"face": "right",
+"arrive": [
+22.4,
+23.4
+]
+},
+{
+"x": 48,
+"y": 50,
+"w": 1,
+"h": 1,
+"id": 307,
+"to": 302,
+"face": "up",
+"arrive": [
+48.1,
+49.2
+]
+}
+],
+"people": [
+{
+"n": 1,
+"x": 44,
+"y": 24,
+"model": 846,
+"script": 5,
+"flag": 1,
+"move": 5,
+"dir": 3,
+"h": 3.33
+},
+{
+"n": 2,
+"x": 44,
+"y": 27,
+"model": 847,
+"script": 2,
+"flag": 2,
+"move": 5,
+"dir": 1,
+"h": 3.33
+},
+{
+"n": 10,
+"x": 42,
+"y": 27,
+"model": 848,
+"script": 177,
+"flag": 3,
+"move": 5,
+"dir": 3,
+"h": 3.33
+},
+{
+"n": 21,
+"x": 33,
+"y": 29,
+"model": 857,
+"script": 141,
+"flag": 11,
+"move": 3,
+"dir": 1,
+"h": 3.91
+},
+{
+"n": 25,
+"x": 32,
+"y": 29,
+"model": 858,
+"script": 140,
+"flag": 10,
+"move": 3,
+"dir": 1,
+"h": 3.91
+},
+{
+"n": 26,
+"x": 33,
+"y": 29,
+"model": 859,
+"script": 142,
+"flag": 12,
+"move": 3,
+"dir": 1,
+"h": 3.91
+},
+{
+"n": 27,
+"x": 47,
+"y": 47,
+"model": 849,
+"script": 27,
+"flag": 8,
+"move": 5,
+"dir": 0,
+"h": 1.88
+},
+{
+"n": 28,
+"x": 48,
+"y": 47,
+"model": 850,
+"script": 219,
+"flag": 4,
+"move": 5,
+"dir": 0,
+"h": 1.88
+},
+{
+"n": 29,
+"x": 43,
+"y": 22,
+"model": 870,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 3.33
+},
+{
+"n": 3,
+"x": 26,
+"y": 16,
+"model": 0,
+"script": 63,
+"flag": 17,
+"move": 3,
+"dir": 3,
+"h": 3.33
+},
+{
+"n": 4,
+"x": 25,
+"y": 47,
+"model": 0,
+"script": 94,
+"flag": 13,
+"move": 3,
+"dir": 1,
+"h": 1.88
+},
+{
+"n": 5,
+"x": 39,
+"y": 15,
+"model": 0,
+"script": 61,
+"flag": 15,
+"move": 3,
+"dir": 1,
+"h": 3.34
+},
+{
+"n": 6,
+"x": 35,
+"y": 47,
+"model": 0,
+"script": 58,
+"flag": 16,
+"move": 9,
+"dir": 0,
+"h": 1.88
+},
+{
+"n": 7,
+"x": 27,
+"y": 46,
+"model": 0,
+"script": 53,
+"flag": 14,
+"move": 3,
+"dir": 2,
+"h": 1.88
+},
+{
+"n": 8,
+"x": 35,
+"y": 31,
+"model": 871,
+"script": 110,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -5.89
+},
+{
+"n": 9,
+"x": 35,
+"y": 31,
+"model": 871,
+"script": 153,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -5.89
+},
+{
+"n": 11,
+"x": 47,
+"y": 27,
+"model": 1233,
+"script": 18,
+"flag": 24,
+"move": 5,
+"dir": 1,
+"h": 3.33
+},
+{
+"n": 12,
+"x": 49,
+"y": 27,
+"model": 1234,
+"script": 18,
+"flag": 25,
+"move": 5,
+"dir": 1,
+"h": 3.33
+},
+{
+"n": 13,
+"x": 36,
+"y": 46,
+"model": 0,
+"script": 50,
+"flag": 18,
+"move": 9,
+"dir": 2,
+"h": 1.88
+},
+{
+"n": 14,
+"x": 25,
+"y": 48,
+"model": 0,
+"script": 172,
+"flag": 19,
+"move": 3,
+"dir": 0,
+"h": 1.88
+},
+{
+"n": 15,
+"x": 22,
+"y": 23,
+"model": 1438,
+"script": 258,
+"flag": 26,
+"move": 5,
+"dir": 3,
+"h": 3.33
+},
+{
+"n": 16,
+"x": 46,
+"y": 31,
+"model": 1490,
+"script": 346,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 3.33
+},
+{
+"n": 17,
+"x": 48,
+"y": 31,
+"model": 1490,
+"script": 347,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 3.33
+},
+{
+"n": 18,
+"x": 46,
+"y": 31,
+"model": 1490,
+"script": 349,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 3.33
+},
+{
+"n": 19,
+"x": 48,
+"y": 31,
+"model": 1490,
+"script": 348,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 3.33
+},
+{
+"n": 20,
+"x": 47,
+"y": 21,
+"model": 1707,
+"script": 336,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 3.35
+},
+{
+"n": 22,
+"x": 43,
+"y": 19,
+"model": 1941,
+"script": 324,
+"flag": 5,
+"move": 0,
+"dir": 1,
+"h": 3.34
+},
+{
+"n": 23,
+"x": 43,
+"y": 19,
+"model": 1940,
+"script": 326,
+"flag": 6,
+"move": 0,
+"dir": 1,
+"h": 3.34
+},
+{
+"n": 24,
+"x": 43,
+"y": 19,
+"model": 1942,
+"script": 328,
+"flag": 7,
+"move": 0,
+"dir": 1,
+"h": 3.34
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_ROUTE_1": {
+"name": "ALOLA_ROUTE_1",
+"world": 0,
+"origin": [
+160,
+135
+],
+"w": 140,
+"h": 30,
+"outdoor": true,
+"rows": [
+"ccccccccccccccc...ccccccccccccccccccccc......cccc.ccccccccc...................................\"\"\"\"\"\"\"\"\"......cccc.cccccccccccccccccccccccccc",
+"ccccccccccccccc...cccccccccccccc.ccccc.......ccc....ccccccc...................................\"\"\"\"\"\"\"\"\".......ccc..ccccccccccccccccccccccccc",
+"ccccccccccccccc...cccccccccccc.................c..........................cccccccc..........\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\"ccccccccccccccccccccccccc",
+"cccccccccccccc....cccccccccccc.......c................................cccccccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\".cccccccccccccccccccccccc",
+"cccccc\"\"\"\"cccc.....ccccccccccc..\"\"\"\"...............................cccccccccccccccccccccccccc\"\"\"\"\"\"\"..........\"\"\"\"\"\"cccccccccccccccccccccccc",
+"ccccc.\"\"\"\"cccc.....ccccccccccc.\"\"\"\"\"\".c.........................cccccccccccccccccccccccccccccccc\"\"\"\"..........\"\"\"\"\"\"cccccccccccccccccccccccc",
+"ccccc.\"\"\"\"cccc.....ccccccccc...\"\"\"\"\"\"..............cc.cccccccccccccccccccccccccc.cccccccccccccccccc..........\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+"cccccc\"\"\"\"ccc\".....ccccc....\"\"\"\"\"\"\"\"\"..c..........c........ccccccccccccccccccc....cccccccccccccccccc......\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+"cccccc\"\"\"\"\"\"\"\"\".....cccc.\"\"\"\"\"\"\"\"\"\"cc..c........c..........cccccccccccccccccc......ccccccccccccccccccc..\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+"cccccc\"\"\"\"\"\"\"\"\".....cccc.\"\"\"\"\"\"\"\"\"\"cc..........c...........cccccccccccccccccc.....cccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+"cccccc\"\"\"\"\"\"\"\"\"......ccc.\"\"\"\"\"\"\"\"\"..................cc.....cccccc\"\"...cccccc.......cccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+"ccccccc\"\"\"\"\"\"\"\".......c....ccc\"\"...................cccc..cccc..\"\"\"\"................ccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+"cccccccc\"\"\"\"\"\"..............c........................ccccc....\"\"\"\".................cccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+"cccccccccc\"\".................................................\"\"\"\"\"..................cccccccccccccccccccccccc\"\"\"\"......cccccccccccccccccccccc",
+"cccccccccccccc...............................................\"\"\"\"\"...................ccccccccccccccccccccccc\"\"\".......cccccccccccccccccccccc",
+"cccccccccccccccc..............................................\"\"\"\"...................cccccccccccccccccccccccc\"........cccccccccccccccccccccc",
+"ccccccccccccccccc............................................\"\"\"\"\"....................cccccccccccccccccccccccc........cccccccccccccccccccccc",
+"ccccccccccccccccccc..............ccccccccc...c...............\"\"\"\"\"\"......ccc..........ccccccccccccccccccccccccc.......cccccccccccccccccccccc",
+"ccccccccccccccccccccccc........ccccccccccc..cccccc..........\"\"\"\"\"\"cccccccccccccc.......cccccccccccccccccccccccc.......cccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc......cccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccc.....cccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccc.....\"\"ccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc......cccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccc\"\"......\"\"\"ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc.....cccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc\"\"\".....\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc.....cccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc\"\"\"\".....\"\"\"\"\"\"\".cccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc.....ccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc.\"\"\"\"\".....\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc....cccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc\"\"\"\"\"\"....\"\"\"\"\"\"\"..ccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccc.....ccccccccccccccccccccc",
+"ccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"...cccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccc.....cccccccccccccccccccc",
+"ccccccccccccccccccccccccc..\"\"\"\"\"\"\"\"\"....\"\"ccccc...cccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccc......ccccccccccccccccccc",
+"cccccccccccccccccccccccc...\"\"\"\"\"\"\"\".....cccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccc....ccccccccccccccccccc"
+],
+"scene": "A_ALOLA_ROUTE_1",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 2,
+"w": 1,
+"h": 1,
+"id": 307,
+"to": 302,
+"face": "down",
+"arrive": [
+16.2,
+4.4
+],
+"dest": 16,
+"type": 0
+}
+],
+"people": [
+{
+"n": 14,
+"x": 48,
+"y": 13,
+"model": 860,
+"script": 5,
+"flag": 1,
+"move": 5,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 15,
+"x": 50,
+"y": 8,
+"model": 942,
+"script": 67,
+"flag": 4,
+"move": 3,
+"dir": 0,
+"h": 0.08
+},
+{
+"n": 16,
+"x": 16,
+"y": 10,
+"model": 1491,
+"script": 346,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.08
+},
+{
+"n": 17,
+"x": 17,
+"y": 10,
+"model": 1491,
+"script": 347,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.08
+},
+{
+"n": 18,
+"x": 16,
+"y": 10,
+"model": 1491,
+"script": 349,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.08
+},
+{
+"n": 19,
+"x": 17,
+"y": 10,
+"model": 1491,
+"script": 348,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.08
+},
+{
+"n": 20,
+"x": 39,
+"y": 6,
+"model": 900,
+"script": 50,
+"flag": 5,
+"move": 3,
+"dir": 3,
+"h": 6.34
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R1_ROOM_35": {
+"name": "ALOLA_R1_ROOM_35",
+"world": 29,
+"origin": [
+15,
+15
+],
+"w": 12,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"ccccc..c.ccc",
+"cccc.....ccc",
+"ccc.....cccc",
+"ccc.....cccc",
+"cccc.....ccc",
+"cccc....cccc",
+"cccc.ccccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_R1_ROOM_35",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 4,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+4.8,
+8.8
+],
+"dest": 36,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 6,
+"y": 6,
+"model": 1302,
+"script": 119,
+"flag": 10,
+"move": 7,
+"dir": 3,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R1_ROOM_36": {
+"name": "ALOLA_R1_ROOM_36",
+"world": 29,
+"origin": [
+5,
+88
+],
+"w": 21,
+"h": 19,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc",
+"cccccccccccccccc..ccc",
+"cccccccccc..cccc..ccc",
+"cccccccccc.........cc",
+"cccccccccc.........cc",
+"cccccccccc.........cc",
+"cccccccccc..c.cc..ccc",
+"cccccccccc..c.c...ccc",
+"ccccccccccccc.....ccc",
+"ccccccccccc......cccc",
+"cccccccccc.......cccc",
+"cccccccccccc....ccccc",
+"ccccccccccccc..cccccc",
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_R1_ROOM_36",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 14,
+"y": 16,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "up",
+"arrive": [
+14.1,
+16.0
+],
+"dest": 0,
+"type": 9
+},
+{
+"x": 16,
+"y": 5,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+17.0,
+5.8
+],
+"dest": 35,
+"type": 1
+},
+{
+"x": 18,
+"y": 7,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 308,
+"face": "left",
+"arrive": [
+17.8,
+7.8
+],
+"dest": 38,
+"type": 8
+},
+{
+"x": 11,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 307,
+"face": "down",
+"arrive": [
+11.7,
+6.8
+],
+"dest": 37,
+"type": 1
+},
+{
+"x": 14,
+"y": 16,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 301,
+"face": "up",
+"arrive": [
+14.1,
+16.0
+],
+"dest": 1,
+"type": 9
+}
+],
+"people": [
+{
+"n": 12,
+"x": 10,
+"y": 16,
+"model": 832,
+"script": 5,
+"flag": 12,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 15,
+"x": 12,
+"y": 14,
+"model": 1127,
+"script": 219,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 16,
+"x": 17,
+"y": 16,
+"model": 1558,
+"script": 24,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 17,
+"x": 16,
+"y": 16,
+"model": 1558,
+"script": 3,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 18,
+"y": 18,
+"model": 1583,
+"script": 143,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R1_ROOM_37": {
+"name": "ALOLA_R1_ROOM_37",
+"world": 29,
+"origin": [
+175,
+14
+],
+"w": 12,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"ccccc.c..ccc",
+"ccccc...cccc",
+"ccc.....cccc",
+"cc......cccc",
+"cc......cccc",
+"ccc..ccccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_R1_ROOM_37",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 4,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 307,
+"to": 305,
+"face": "up",
+"arrive": [
+4.0,
+8.7
+],
+"dest": 36,
+"type": 9
+}
+],
+"people": [],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R1_ROOM_38": {
+"name": "ALOLA_R1_ROOM_38",
+"world": 29,
+"origin": [
+101,
+12
+],
+"w": 7,
+"h": 11,
+"outdoor": false,
+"rows": [
+"ccccccc",
+"ccccccc",
+"ccccccc",
+"cc...cc",
+"cc...cc",
+"cc...cc",
+"ccc..cc",
+"ccc..cc",
+"ccc..cc",
+"ccccccc",
+"ccccccc"
+],
+"scene": "A_ALOLA_R1_ROOM_38",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 2,
+"y": 3,
+"w": 1,
+"h": 1,
+"id": 308,
+"to": 304,
+"face": "right",
+"arrive": [
+3.3,
+3.8
+],
+"dest": 36,
+"type": 8
+}
+],
+"people": [
+{
+"n": 19,
+"x": 4,
+"y": 7,
+"model": 830,
+"script": 33,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 20,
+"x": 3,
+"y": 7,
+"model": 831,
+"script": 119,
+"flag": 3,
+"move": 7,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"IKI_TOWN_ROOM_39": {
+"name": "IKI_TOWN_ROOM_39",
+"world": 30,
+"origin": [
+14,
+7
+],
+"w": 12,
+"h": 24,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"ccccc..ccccc",
+"ccccc..ccccc",
+"ccccc..ccccc",
+"ccc.......cc",
+"ccc.......cc",
+"cc.........c",
+"cc..cc.c..cc",
+"cc..c..c..cc",
+"cc..ccc...cc",
+"cc..ccc...cc",
+"c..........c",
+"cc........cc",
+"ccc......ccc",
+"ccc......ccc",
+"cccc....cccc",
+"ccccc..ccccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_IKI_TOWN_ROOM_39",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 21,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 306,
+"face": "up",
+"arrive": [
+6.0,
+20.9
+],
+"dest": 16,
+"type": 9
+},
+{
+"x": 1,
+"y": 15,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 305,
+"face": "right",
+"arrive": [
+2.6,
+15.3
+],
+"dest": 40,
+"type": 1
+},
+{
+"x": 10,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 306,
+"face": "left",
+"arrive": [
+9.4,
+10.1
+],
+"dest": 41,
+"type": 1
+},
+{
+"x": 10,
+"y": 15,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 307,
+"face": "left",
+"arrive": [
+9.4,
+15.2
+],
+"dest": 42,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 6,
+"y": 16,
+"model": 1440,
+"script": 27,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"IKI_TOWN_ROOM_40": {
+"name": "IKI_TOWN_ROOM_40",
+"world": 30,
+"origin": [
+94,
+8
+],
+"w": 13,
+"h": 18,
+"outdoor": false,
+"rows": [
+"ccccccccccccc",
+"ccccccccccccc",
+"ccccccccccccc",
+"ccc........cc",
+"ccc........cc",
+"ccc...ccc..cc",
+"ccc........cc",
+"ccc..cccc..cc",
+"ccc...cc...cc",
+"ccc...cc...cc",
+"cccc.......cc",
+"cccc.......cc",
+"cccccccc...cc",
+"ccc....c...cc",
+"cccc.......cc",
+"cccc.......cc",
+"ccccccccccccc",
+"ccccccccccccc"
+],
+"scene": "A_IKI_TOWN_ROOM_40",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 10,
+"y": 14,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 302,
+"face": "left",
+"arrive": [
+10.1,
+14.2
+],
+"dest": 39,
+"type": 1
+}
+],
+"people": [
+{
+"n": 2,
+"x": 4,
+"y": 13,
+"model": 0,
+"script": 258,
+"flag": 2,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 6,
+"y": 6,
+"model": 0,
+"script": 258,
+"flag": 3,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 8,
+"y": 12,
+"model": 0,
+"script": 258,
+"flag": 4,
+"move": 9,
+"dir": 2,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"IKI_TOWN_ROOM_41": {
+"name": "IKI_TOWN_ROOM_41",
+"world": 30,
+"origin": [
+173,
+12
+],
+"w": 13,
+"h": 14,
+"outdoor": false,
+"rows": [
+"ccccccccccccc",
+"ccccccccccccc",
+"ccccccccccccc",
+"ccccccccccccc",
+"ccccccccccccc",
+"ccc..c.cccccc",
+"ccc..c.cccccc",
+"cc........ccc",
+"cc.......cccc",
+"cc.......cccc",
+"cc...c.cccccc",
+"ccc..c.cccccc",
+"ccccccccccccc",
+"ccccccccccccc"
+],
+"scene": "A_IKI_TOWN_ROOM_41",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 2,
+"y": 8,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 303,
+"face": "right",
+"arrive": [
+3.4,
+8.6
+],
+"dest": 39,
+"type": 1
+}
+],
+"people": [
+{
+"n": 5,
+"x": 4,
+"y": 6,
+"model": 0,
+"script": 58,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"IKI_TOWN_ROOM_42": {
+"name": "IKI_TOWN_ROOM_42",
+"world": 30,
+"origin": [
+258,
+8
+],
+"w": 13,
+"h": 8,
+"outdoor": false,
+"rows": [
+"ccccccccccccc",
+"ccccccccccccc",
+"cc......ccccc",
+"cc.......cccc",
+"cc.......cccc",
+"cc.........cc",
+"ccccccccccccc",
+"ccccccccccccc"
+],
+"scene": "A_IKI_TOWN_ROOM_42",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 2,
+"y": 3,
+"w": 1,
+"h": 1,
+"id": 307,
+"to": 304,
+"face": "right",
+"arrive": [
+3.4,
+3.8
+],
+"dest": 39,
+"type": 1
+}
+],
+"people": [
+{
+"n": 6,
+"x": 4,
+"y": 3,
+"model": 0,
+"script": 170,
+"flag": 2,
+"move": 7,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 5,
+"y": 4,
+"model": 0,
+"script": 170,
+"flag": 3,
+"move": 7,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"IKI_TOWN_ROOM_43": {
+"name": "IKI_TOWN_ROOM_43",
+"world": 31,
+"origin": [
+1,
+-1
+],
+"w": 24,
+"h": 25,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"ccccccccc....ccccccccccc",
+"ccccccccccc......ccccccc",
+"ccccccccc........ccccccc",
+"ccccccccc.......cccccccc",
+"ccccccccc....cc.cccccccc",
+"ccccccccccc..cc.cccccccc",
+"ccccccccc.....c.cccccccc",
+"ccccccccc........ccccccc",
+"ccccccccccc...cccccccccc",
+"ccccccccccc...cccccccccc",
+"ccccccccccc...cccccccccc",
+"ccccccccccc...cccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc",
+"cccccccccccccccccccccccc"
+],
+"scene": "A_IKI_TOWN_ROOM_43",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 12,
+"y": 19,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+12.1,
+18.8
+],
+"dest": 16,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 10,
+"y": 12,
+"model": 0,
+"script": 53,
+"flag": 2,
+"move": 9,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 10,
+"y": 10,
+"model": 0,
+"script": 54,
+"flag": 3,
+"move": 9,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"IKI_TOWN_ROOM_44": {
+"name": "IKI_TOWN_ROOM_44",
+"world": 32,
+"origin": [
+-1,
+-1
+],
+"w": 15,
+"h": 16,
+"outdoor": false,
+"rows": [
+"ccccccccccccccc",
+"ccccccccccccccc",
+"ccccccccccccccc",
+"cccc..ccccccccc",
+"cccc....ccccccc",
+"cccccc..ccccccc",
+"ccc........cccc",
+"ccc........cccc",
+"ccc.cc...c.cccc",
+"ccc.cc..cc.cccc",
+"ccc.....cc.cccc",
+"ccc........cccc",
+"cccccc..ccccccc",
+"cccccc..ccccccc",
+"ccccccccccccccc",
+"ccccccccccccccc"
+],
+"scene": "A_IKI_TOWN_ROOM_44",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 13,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "up",
+"arrive": [
+7.0,
+13.1
+],
+"dest": 16,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 4,
+"model": 0,
+"script": 58,
+"flag": 2,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 6,
+"y": 10,
+"model": 0,
+"script": 95,
+"flag": 3,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 5,
+"y": 10,
+"model": 0,
+"script": 172,
+"flag": 4,
+"move": 7,
+"dir": 3,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"IKI_TOWN_ROOM_45": {
+"name": "IKI_TOWN_ROOM_45",
+"world": 33,
+"origin": [
+1,
+2
+],
+"w": 14,
+"h": 15,
+"outdoor": false,
+"rows": [
+"cccccccccccccc",
+"cccccccccccccc",
+"cccccccccccccc",
+"ccc...cccccccc",
+"ccc...cccccccc",
+"ccc........ccc",
+"ccc........ccc",
+"ccc........ccc",
+"ccccc......ccc",
+"ccc....cc.cccc",
+"ccc.......cccc",
+"ccccc...cccccc",
+"cccccc.ccccccc",
+"cccccccccccccc",
+"cccccccccccccc"
+],
+"scene": "A_IKI_TOWN_ROOM_45",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 12,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 305,
+"face": "up",
+"arrive": [
+6.4,
+12.0
+],
+"dest": 16,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 9,
+"y": 6,
+"model": 0,
+"script": 61,
+"flag": 2,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 5,
+"y": 4,
+"model": 0,
+"script": 62,
+"flag": 3,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 4,
+"y": 3,
+"model": 1400,
+"script": 78,
+"flag": 50342,
+"move": 9,
+"dir": 0,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R1_ROOM_46": {
+"name": "ALOLA_R1_ROOM_46",
+"world": 34,
+"origin": [
+11,
+10
+],
+"w": 18,
+"h": 22,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccc",
+"cccccccccccccccccc",
+"cccccccc......cccc",
+"cccccccc......cccc",
+"cccccccc......cccc",
+"cccc...c..cccccccc",
+"cccc...c..cccccccc",
+"ccccc..c..cccccccc",
+"ccccc..c..cccccccc",
+"ccccc..c.......ccc",
+"ccccc..c.......ccc",
+"ccc.c..........ccc",
+"ccc.cc.........ccc",
+"ccc.c..........ccc",
+"ccc............ccc",
+"ccc...........cccc",
+"ccc...........cccc",
+"ccc..c.c.c......cc",
+"ccc......c......cc",
+"cc..............cc",
+"cccccccccccccccccc",
+"cccccccccccccccccc"
+],
+"scene": "A_ALOLA_R1_ROOM_46",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 11,
+"y": 18,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+11.6,
+17.4
+],
+"dest": 0,
+"type": 9
+},
+{
+"x": 13,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "up",
+"arrive": [
+13.9,
+11.1
+],
+"dest": 47,
+"type": 8
+},
+{
+"x": 6,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 304,
+"face": "down",
+"arrive": [
+6.7,
+11.5
+],
+"dest": 46,
+"type": 3
+},
+{
+"x": 6,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 303,
+"face": "up",
+"arrive": [
+6.7,
+10.5
+],
+"dest": 46,
+"type": 4
+}
+],
+"people": [
+{
+"n": 1,
+"x": 10,
+"y": 13,
+"model": 881,
+"script": 165,
+"flag": 3,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 11,
+"y": 13,
+"model": 878,
+"script": 5,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 13,
+"y": 16,
+"model": 880,
+"script": 219,
+"flag": 30463,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 8,
+"y": 14,
+"model": 879,
+"script": 2,
+"flag": 8,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 10,
+"y": 15,
+"model": 923,
+"script": 136,
+"flag": 31321,
+"move": 9,
+"dir": 1,
+"h": -0.07
+},
+{
+"n": 7,
+"x": 4,
+"y": 17,
+"model": 0,
+"script": 156,
+"flag": 4,
+"move": 7,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 8,
+"x": 6,
+"y": 6,
+"model": 0,
+"script": 155,
+"flag": 5,
+"move": 7,
+"dir": 2,
+"h": 2.38
+},
+{
+"n": 9,
+"x": 8,
+"y": 3,
+"model": 1,
+"script": 5,
+"flag": 50650,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 10,
+"x": 9,
+"y": 8,
+"model": 0,
+"script": 172,
+"flag": 6,
+"move": 7,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 11,
+"x": 3,
+"y": 11,
+"model": 0,
+"script": 176,
+"flag": 7,
+"move": 7,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 8,
+"y": 14,
+"model": 1720,
+"script": 3,
+"flag": 8,
+"move": 9,
+"dir": 3,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R1_ROOM_47": {
+"name": "ALOLA_R1_ROOM_47",
+"world": 35,
+"origin": [
+13,
+10
+],
+"w": 14,
+"h": 20,
+"outdoor": false,
+"rows": [
+"cccccccccccccc",
+"cccccccccccccc",
+"cccccccccccccc",
+"ccc........ccc",
+"ccc........ccc",
+"ccc.....cc.ccc",
+"ccc.....cc.ccc",
+"cccc....cccccc",
+"cccc......cccc",
+"cccc......cccc",
+"cccc.....ccccc",
+"ccccc....ccccc",
+"ccc......ccccc",
+"ccc.c....ccccc",
+"ccc.....cccccc",
+"ccc.....cccccc",
+"ccc.......cccc",
+"cc..........cc",
+"cccccccccccccc",
+"cccccccccccccc"
+],
+"scene": "A_ALOLA_R1_ROOM_47",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 8,
+"y": 16,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "left",
+"arrive": [
+7.4,
+16.6
+],
+"dest": 46,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 4,
+"y": 15,
+"model": 0,
+"script": 144,
+"flag": 4,
+"move": 7,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 7,
+"y": 13,
+"model": 1347,
+"script": 47,
+"flag": 4,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 7,
+"y": 11,
+"model": 1347,
+"script": 146,
+"flag": 4,
+"move": 7,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_CITY": {
+"name": "HAUOLI_CITY",
+"world": 3,
+"origin": [
+45,
+145
+],
+"w": 115,
+"h": 105,
+"outdoor": true,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc........ccccc",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc............c",
+"cccc............................ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc.............",
+"cccc..........................ccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc.............",
+"cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc.............",
+"cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc.............",
+"cccc..........................ccccccccccccccccccccccc....cccccccccccccccccc............ccccccccccccccc............c",
+"cccc..........................ccccccccccccccccccccccc....ccccccccccccccc.cc............ccccccccc..................c",
+"cccc..........................cccccccccccccccc.................ccccc...................c.........................cc",
+"cccc................c.........cc.cccccccccccccc................cccccc............................................cc",
+"cccc................c.........cc..cccc..ccccccc................cccccc...........................................ccc",
+"cccc................cc........c..........cccccc................cccccc...........................................ccc",
+"cccc.................c........ccc......ccccccc.................ccccc.............................................cc",
+"cccc...............c.c....................................................................................ccccc....",
+"cccc.............cc..c.......................................................................................c.....",
+"cccc.............ccccc.............................................................................................",
+"cccc.................ccc...........................................................................................",
+"cccc.................c.............................................................................................",
+"cccc.................c.............................................................................................",
+"cccc.................c............................................ccccccccccccccccccccccccc........................",
+"cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc............cccc....................",
+"cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc......cccc..cccccc..................",
+"cccc.................c........ccccccccccccccccccccccccccccccccccccccc.......ccc......cccc..cccccccc................",
+"cccc.................c........cccccccccccccccccccccccccccccccccccc..........ccc............cccccccccc..............",
+"cccc.................c........cccccccccccccccccccccccccccccccccccc.........................cccccccccccc............",
+"cccc.................c........cccccccccccccccccc...ccccccccccccccc.........................ccccccccccccc...........",
+"cccc.................c........cccccccccccccccccc...ccccccccccccccc.................ccccc...ccccccccccccccc.........",
+"cccc.................c........cccccccccccccccccc...c...ccccccccccc...ccc..........ccccccc..ccccccccccccccccc.......",
+"cccc.................c........cccccccccccccccccc...c...ccccccccccc...cccc.........ccccccc..ccccccccccccccccccc....c",
+"cccc.................c........cccccccccccccccccc.......cccccccccc....ccccccc......ccccccc..cccccccccccccccccccc...c",
+"cccc.................c........cccccccccccccccccc.......cccccccccc....ccccccc......ccccccc..cccccccccccccccccccccccc",
+"cccc..........................cccccccccccccccccc...c...cccccccccc....ccccccc......ccccccc..cccccccccccccccccccccccc",
+"cccc..........................ccccccccccccccc.....cc...cccccccccc....ccccccc.......cccccc..cccccccccccccccccccccccc",
+"cccc..........................ccccccccc....c......cc...cccccccccc....ccccc.c........ccccc..cccccccccccccccccccccccc",
+"cccc..........................ccccccccc....c......cc...cccccccc.c.......c..c........cc.cc..cccccccccccccccccccccccc",
+"cccc..........................ccccccccc....c....cccc.......................................cccccccccccccccccccccccc",
+"cccc..........................ccccccccc....ccccccccc.......................................cccccccccccccccccccccccc",
+"cccc........................................................................................\"\"\"...ccccccccccccccccc",
+"cccc..............................................................................................ccccccccccccccccc",
+"cccc..............................................................................................ccccccccccccccccc",
+"cccccccccccccccccccccc............................................................................ccccccccccccccccc",
+"cccccccccccccccccccccccc..........................................................................ccccccccccccccccc",
+"cccccccccccccccccccccc............................................................................ccccccccccccccccc",
+"cccccccccccccccccccccc...................................................................c........ccccccccccccccccc",
+"cccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_CITY",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 88,
+"y": 87,
+"w": 1,
+"h": 1,
+"id": 313,
+"to": 301,
+"face": "right",
+"arrive": [
+88.8,
+87.5
+],
+"dest": 68,
+"type": 1
+},
+{
+"x": 112,
+"y": 38,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "left",
+"arrive": [
+111.6,
+37.5
+],
+"dest": 12,
+"type": 0
+},
+{
+"x": 26,
+"y": 8,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 303,
+"face": "down",
+"arrive": [
+26.4,
+10.4
+],
+"dest": 7,
+"type": 0
+},
+{
+"x": 94,
+"y": 24,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 301,
+"face": "down",
+"arrive": [
+94.3,
+26.0
+],
+"dest": 48,
+"type": 1
+},
+{
+"x": 79,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 307,
+"to": 301,
+"face": "down",
+"arrive": [
+79.7,
+23.4
+],
+"dest": 66,
+"type": 1
+},
+{
+"x": 72,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 308,
+"to": 301,
+"face": "down",
+"arrive": [
+72.5,
+23.1
+],
+"dest": 67,
+"type": 1
+},
+{
+"x": 54,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 309,
+"to": 301,
+"face": "down",
+"arrive": [
+54.8,
+24.0
+],
+"dest": 63,
+"type": 8
+},
+{
+"x": 36,
+"y": 26,
+"w": 1,
+"h": 1,
+"id": 310,
+"to": 301,
+"face": "down",
+"arrive": [
+36.2,
+27.0
+],
+"dest": 78,
+"type": 1
+},
+{
+"x": 40,
+"y": 48,
+"w": 1,
+"h": 1,
+"id": 311,
+"to": 301,
+"face": "down",
+"arrive": [
+41.0,
+48.9
+],
+"dest": 71,
+"type": 1
+},
+{
+"x": 63,
+"y": 49,
+"w": 1,
+"h": 1,
+"id": 312,
+"to": 301,
+"face": "down",
+"arrive": [
+63.1,
+50.5
+],
+"dest": 74,
+"type": 1
+},
+{
+"x": 86,
+"y": 49,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+86.6,
+50.1
+],
+"dest": 70,
+"type": 1
+},
+{
+"x": 15,
+"y": 47,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "right",
+"arrive": [
+16.1,
+47.8
+],
+"dest": 51,
+"type": 1
+},
+{
+"x": 74,
+"y": 48,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 301,
+"face": "down",
+"arrive": [
+74.8,
+50.1
+],
+"dest": 75,
+"type": 1
+}
+],
+"people": [
+{
+"n": 26,
+"x": 100,
+"y": 76,
+"model": 872,
+"script": 5,
+"flag": 10,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 27,
+"x": 99,
+"y": 82,
+"model": 875,
+"script": 219,
+"flag": 11,
+"move": 5,
+"dir": 3,
+"h": -11.43
+},
+{
+"n": 32,
+"x": 97,
+"y": 78,
+"model": 874,
+"script": 177,
+"flag": 13,
+"move": 5,
+"dir": 3,
+"h": -10.48
+},
+{
+"n": 33,
+"x": 98,
+"y": 77,
+"model": 873,
+"script": 2,
+"flag": 12,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 34,
+"x": 96,
+"y": 94,
+"model": 0,
+"script": 79,
+"flag": 1,
+"move": 3,
+"dir": 3,
+"h": -10.48
+},
+{
+"n": 35,
+"x": 89,
+"y": 76,
+"model": 0,
+"script": 54,
+"flag": 2,
+"move": 3,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 36,
+"x": 94,
+"y": 87,
+"model": 899,
+"script": 20,
+"flag": 6,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 37,
+"x": 94,
+"y": 85,
+"model": 901,
+"script": 18,
+"flag": 7,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 38,
+"x": 93,
+"y": 85,
+"model": 901,
+"script": 18,
+"flag": 8,
+"move": 5,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 28,
+"x": 96,
+"y": 96,
+"model": 0,
+"script": 157,
+"flag": 5,
+"move": 3,
+"dir": 3,
+"h": -10.48
+},
+{
+"n": 29,
+"x": 89,
+"y": 90,
+"model": 0,
+"script": 73,
+"flag": 3,
+"move": 9,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 30,
+"x": 89,
+"y": 92,
+"model": 0,
+"script": 74,
+"flag": 4,
+"move": 9,
+"dir": 0,
+"h": -10.48
+},
+{
+"n": 31,
+"x": 93,
+"y": 77,
+"model": 1315,
+"script": 3,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -10.48
+},
+{
+"n": 1,
+"x": 25,
+"y": 59,
+"model": 0,
+"script": 86,
+"flag": 17,
+"move": 3,
+"dir": 3,
+"h": -9.51
+},
+{
+"n": 10,
+"x": 34,
+"y": 27,
+"model": 0,
+"script": 73,
+"flag": 16,
+"move": 3,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 24,
+"x": 71,
+"y": 24,
+"model": 0,
+"script": 54,
+"flag": 2,
+"move": 3,
+"dir": 3,
+"h": -9.52
+},
+{
+"n": 25,
+"x": 87,
+"y": 30,
+"model": 893,
+"script": 219,
+"flag": 11,
+"move": 5,
+"dir": 3,
+"h": -9.52
+},
+{
+"n": 2,
+"x": 76,
+"y": 26,
+"model": 894,
+"script": 2,
+"flag": 12,
+"move": 5,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 3,
+"x": 26,
+"y": 10,
+"model": 902,
+"script": 153,
+"flag": 31521,
+"move": 4,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 4,
+"x": 26,
+"y": 14,
+"model": 902,
+"script": 27,
+"flag": 13,
+"move": 5,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 5,
+"x": 77,
+"y": 26,
+"model": 914,
+"script": 177,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": -9.51
+},
+{
+"n": 6,
+"x": 22,
+"y": 35,
+"model": 0,
+"script": 86,
+"flag": 14,
+"move": 9,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 7,
+"x": 22,
+"y": 36,
+"model": 0,
+"script": 87,
+"flag": 15,
+"move": 9,
+"dir": 0,
+"h": -9.51
+},
+{
+"n": 8,
+"x": 48,
+"y": 25,
+"model": 0,
+"script": 78,
+"flag": 7,
+"move": 9,
+"dir": 2,
+"h": -9.51
+},
+{
+"n": 9,
+"x": 77,
+"y": 23,
+"model": 0,
+"script": 78,
+"flag": 10,
+"move": 3,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 11,
+"x": 43,
+"y": 58,
+"model": 0,
+"script": 88,
+"flag": 5,
+"move": 3,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 12,
+"x": 103,
+"y": 30,
+"model": 0,
+"script": 63,
+"flag": 4,
+"move": 3,
+"dir": 1,
+"h": -9.32
+},
+{
+"n": 13,
+"x": 58,
+"y": 23,
+"model": 0,
+"script": 54,
+"flag": 9,
+"move": 3,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 14,
+"x": 69,
+"y": 50,
+"model": 0,
+"script": 146,
+"flag": 19,
+"move": 5,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 15,
+"x": 83,
+"y": 51,
+"model": 0,
+"script": 88,
+"flag": 21,
+"move": 3,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 16,
+"x": 79,
+"y": 26,
+"model": 1830,
+"script": 5,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.51
+},
+{
+"n": 17,
+"x": 39,
+"y": 26,
+"model": 1634,
+"script": 20,
+"flag": 23,
+"move": 5,
+"dir": 2,
+"h": -9.52
+},
+{
+"n": 18,
+"x": 62,
+"y": 53,
+"model": 1642,
+"script": 18,
+"flag": 24,
+"move": 5,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 19,
+"x": 62,
+"y": 55,
+"model": 1642,
+"script": 18,
+"flag": 25,
+"move": 5,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 20,
+"x": 71,
+"y": 54,
+"model": 1657,
+"script": 323,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 21,
+"x": 72,
+"y": 55,
+"model": 1657,
+"script": 325,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 22,
+"x": 71,
+"y": 56,
+"model": 1657,
+"script": 327,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 23,
+"x": 26,
+"y": 59,
+"model": 0,
+"script": 143,
+"flag": 18,
+"move": 3,
+"dir": 2,
+"h": -9.51
+}
+],
+"items": [
+{
+"x": 99,
+"y": 96,
+"item": 26,
+"name": "Super Potion",
+"flag": 2556,
+"hidden": false,
+"zone": 14
+},
+{
+"x": 19,
+"y": 31,
+"item": 38,
+"name": "Ether",
+"flag": 2555,
+"hidden": false,
+"zone": 13
+},
+{
+"x": 87,
+"y": 64,
+"item": 376,
+"name": "TM49",
+"flag": 2789,
+"hidden": false,
+"zone": 13
+},
+{
+"x": 64,
+"y": 41,
+"item": 86,
+"name": "Tiny Mushroom",
+"flag": 2790,
+"hidden": false,
+"zone": 13
+},
+{
+"x": 50,
+"y": 36,
+"item": 28,
+"name": "Revive",
+"flag": 2791,
+"hidden": false,
+"zone": 13
+},
+{
+"x": 45,
+"y": 50,
+"item": 90,
+"name": "Stardust",
+"flag": 2792,
+"hidden": true,
+"zone": 13
+},
+{
+"x": 69,
+"y": 23,
+"item": 308,
+"name": "Insect Plate",
+"flag": 2843,
+"hidden": true,
+"zone": 13
+},
+{
+"x": 23,
+"y": 58,
+"item": 301,
+"name": "Meadow Plate",
+"flag": 2847,
+"hidden": true,
+"zone": 13
+},
+{
+"x": 31,
+"y": 16,
+"item": 304,
+"name": "Toxic Plate",
+"flag": 2848,
+"hidden": true,
+"zone": 13
+},
+{
+"x": 87,
+"y": 39,
+"item": 311,
+"name": "Draco Plate",
+"flag": 2850,
+"hidden": true,
+"zone": 13
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_62": {
+"name": "ALOLA_SCHOOL_62",
+"world": 47,
+"origin": [
+2,
+2
+],
+"w": 47,
+"h": 39,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccc......ccccccccccccccccccccccccccccc..cccc",
+"cccccc......ccccccccccccccccccccccccccccc....cc",
+"cc..........ccccccccccccccccccccccccccccc....cc",
+"cc..........ccccccccccccccccccccccccccccc....cc",
+"cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+"cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+"cc\"\"\"\"\"\"....ccccccccccccccccccccccccccccc....cc",
+"cc\"\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+"cc.\"\"\"\".....ccccccccccccccccccccccccccccc....cc",
+"cccc...c....ccccccccccccccccccccccccccccc....cc",
+"cc..\"...........................c.cc.........cc",
+"cc.\"\"\"\"\".........c.................c...c.....cc",
+"cc\"\"\"\"\"\"...........................c.........cc",
+"cc.\"\"\"\"\".....................................cc",
+"cc\"\"\"\"\"\".....................................cc",
+"cc\"\"\".........................c..............cc",
+"cc\"\"\"\".......................................cc",
+"cc\"\"\"\"\"\".....................................cc",
+"cc\"\"\".\"\".....................................cc",
+"cc\"\"\"\"\"\"............................cc.......cc",
+"cc\"\"\"\"\"\"............................ccc......cc",
+"cc\"\"\"\"\"\"............................ccc......cc",
+"cc\"\".\"\"\".....................................cc",
+"cc\"\"..\"\".....................................cc",
+"cc...........................................cc",
+"cc.......c.........c.........c...............cc",
+"cc...........................................cc",
+"cc...................................cccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"cc....................................ccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_62",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 34,
+"y": 29,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 305,
+"face": "up",
+"arrive": [
+34.4,
+27.9
+],
+"dest": 0,
+"type": 8
+},
+{
+"x": 33,
+"y": 12,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+33.7,
+13.2
+],
+"dest": 55,
+"type": 1
+},
+{
+"x": 11,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 302,
+"face": "left",
+"arrive": [
+11.3,
+10.5
+],
+"dest": 55,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 34,
+"y": 25,
+"model": 885,
+"script": 2,
+"flag": 3,
+"move": 5,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 32,
+"y": 24,
+"model": 886,
+"script": 5,
+"flag": 4,
+"move": 5,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 5,
+"y": 26,
+"model": 0,
+"script": 67,
+"flag": 7,
+"move": 3,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 41,
+"y": 9,
+"model": 0,
+"script": 104,
+"flag": 8,
+"move": 3,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 20,
+"y": 21,
+"model": 0,
+"script": 69,
+"flag": 6,
+"move": 3,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 34,
+"y": 22,
+"model": 887,
+"script": 87,
+"flag": 5,
+"move": 3,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 13,
+"x": 32,
+"y": 26,
+"model": 892,
+"script": 95,
+"flag": 2,
+"move": 3,
+"dir": 3,
+"h": 0.04
+},
+{
+"n": 14,
+"x": 19,
+"y": 15,
+"model": 1381,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 15,
+"y": 13,
+"model": 0,
+"script": 49,
+"flag": 52380,
+"move": 5,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 14,
+"y": 13,
+"model": 0,
+"script": 50,
+"flag": 52380,
+"move": 5,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 36,
+"y": 25,
+"model": 1873,
+"script": 95,
+"flag": 52721,
+"move": 5,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 37,
+"y": 25,
+"model": 1873,
+"script": 163,
+"flag": 52722,
+"move": 5,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 39,
+"y": 25,
+"model": 1347,
+"script": 98,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 43,
+"y": 4,
+"model": 17171,
+"script": 104,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [
+{
+"x": 13,
+"y": 21,
+"item": 3,
+"name": "Great Ball",
+"flag": 2598,
+"hidden": true,
+"zone": 62
+},
+{
+"x": 40,
+"y": 13,
+"item": 17,
+"name": "Potion",
+"flag": 2597,
+"hidden": false,
+"zone": 62
+},
+{
+"x": 23,
+"y": 13,
+"item": 17,
+"name": "Potion",
+"flag": 2595,
+"hidden": false,
+"zone": 62
+},
+{
+"x": 2,
+"y": 10,
+"item": 18,
+"name": "Antidote",
+"flag": 2596,
+"hidden": false,
+"zone": 62
+},
+{
+"x": 43,
+"y": 25,
+"item": 4,
+"name": "Pok\u00e9 Ball",
+"flag": 2670,
+"hidden": true,
+"zone": 62
+},
+{
+"x": 2,
+"y": 18,
+"item": 22,
+"name": "Paralyze Heal",
+"flag": 2666,
+"hidden": false,
+"zone": 62
+},
+{
+"x": 42,
+"y": 2,
+"item": 298,
+"name": "Flame Plate",
+"flag": 2845,
+"hidden": true,
+"zone": 62
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_55": {
+"name": "ALOLA_SCHOOL_55",
+"world": 40,
+"origin": [
+1,
+12
+],
+"w": 32,
+"h": 17,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccc.....cccc",
+"ccccccccccccccccccccccc.....cccc",
+"ccccccccccccccccccccccc..c..cccc",
+"ccccccccccccccccc...ccc..c..cccc",
+"cccccccccccccccc......c..c..cccc",
+"cccccccccccccccc.c..........cccc",
+"cccccccccccccccc............cccc",
+"cccc........ccc..............ccc",
+"cccc.........................ccc",
+"cccc.........................ccc",
+"cccccccccccccccccccccccc......cc",
+"ccccccccccccccccccccccccc.....cc",
+"cccccccccccccccccccccccccc...ccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_55",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 26,
+"y": 14,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+26.6,
+13.8
+],
+"dest": 62,
+"type": 9
+},
+{
+"x": 4,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 303,
+"face": "right",
+"arrive": [
+4.8,
+10.9
+],
+"dest": 62,
+"type": 1
+},
+{
+"x": 8,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+8.5,
+10.0
+],
+"dest": 58,
+"type": 1
+},
+{
+"x": 26,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "up",
+"arrive": [
+26.9,
+3.6
+],
+"dest": 56,
+"type": 0
+}
+],
+"people": [
+{
+"n": 1,
+"x": 19,
+"y": 5,
+"model": 0,
+"script": 94,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 20,
+"y": 5,
+"model": 0,
+"script": 143,
+"flag": 3,
+"move": 3,
+"dir": 2,
+"h": 0.02
+},
+{
+"n": 3,
+"x": 18,
+"y": 8,
+"model": 0,
+"script": 80,
+"flag": 4,
+"move": 3,
+"dir": 1,
+"h": -0.04
+},
+{
+"n": 4,
+"x": 16,
+"y": 7,
+"model": 0,
+"script": 94,
+"flag": 5,
+"move": 8,
+"dir": 3,
+"h": -0.04
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_56": {
+"name": "ALOLA_SCHOOL_56",
+"world": 41,
+"origin": [
+1,
+10
+],
+"w": 33,
+"h": 17,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccc.....ccccc",
+"ccccccccccccccccccccccc.....ccccc",
+"ccccccccccccccccccccccc..c..ccccc",
+"ccccccccccccccccccccccc..c..ccccc",
+"ccccccccccccccccccccccc..c..ccccc",
+"ccccccccccccccccccccccc.....ccccc",
+"ccccccccccccccccccccccc.....ccccc",
+"cccccccc.cccccccccc.ccc.....ccccc",
+"cccc.........................cccc",
+"cccc.........................cccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_56",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 26,
+"y": 7,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "down",
+"arrive": [
+26.9,
+7.9
+],
+"dest": 55,
+"type": 0
+},
+{
+"x": 19,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+19.9,
+10.1
+],
+"dest": 60,
+"type": 1
+},
+{
+"x": 8,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+8.6,
+10.1
+],
+"dest": 59,
+"type": 1
+},
+{
+"x": 26,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "up",
+"arrive": [
+26.9,
+3.7
+],
+"dest": 57,
+"type": 0
+},
+{
+"x": 26,
+"y": 7,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 306,
+"face": "down",
+"arrive": [
+26.9,
+7.9
+],
+"dest": 56,
+"type": 0
+},
+{
+"x": 26,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 305,
+"face": "up",
+"arrive": [
+26.9,
+3.7
+],
+"dest": 56,
+"type": 0
+}
+],
+"people": [
+{
+"n": 1,
+"x": 23,
+"y": 7,
+"model": 890,
+"script": 87,
+"flag": 2,
+"move": 3,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 26,
+"y": 7,
+"model": 888,
+"script": 5,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 27,
+"y": 7,
+"model": 889,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_57": {
+"name": "ALOLA_SCHOOL_57",
+"world": 42,
+"origin": [
+3,
+14
+],
+"w": 34,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc.cccc..cccccccc",
+"cccccccccccccc......cccc..cccccccc",
+"cccccccccccccc..ccc.cccc..cccccccc",
+"cccccccccccccc..ccc.......cccccccc",
+"cccccc.ccccccc..ccc.......cccccccc",
+"cc.........................ccccccc",
+"cc.........................ccccccc",
+"cc.........................ccccccc",
+"cccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_57",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 24,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "down",
+"arrive": [
+24.8,
+5.2
+],
+"dest": 56,
+"type": 0
+},
+{
+"x": 6,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+6.5,
+7.5
+],
+"dest": 61,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 26,
+"y": 8,
+"model": 1400,
+"script": 78,
+"flag": 50336,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 6,
+"y": 7,
+"model": 0,
+"script": 81,
+"flag": 2,
+"move": 5,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 12,
+"y": 8,
+"model": 1347,
+"script": 77,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 12,
+"y": 9,
+"model": 1347,
+"script": 149,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 14,
+"y": 5,
+"model": 1347,
+"script": 163,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_58": {
+"name": "ALOLA_SCHOOL_58",
+"world": 43,
+"origin": [
+14,
+14
+],
+"w": 12,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"ccc......ccc",
+"ccc..cc..ccc",
+"ccc......ccc",
+"ccc.....cccc",
+"ccc......ccc",
+"cccc.c..cccc",
+"ccc......ccc",
+"ccc......ccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_58",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+6.7,
+10.0
+],
+"dest": 55,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 2,
+"model": 0,
+"script": 86,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 3,
+"y": 8,
+"model": 0,
+"script": 94,
+"flag": 4,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 5,
+"y": 8,
+"model": 0,
+"script": 94,
+"flag": 3,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 8,
+"y": 3,
+"model": 0,
+"script": 95,
+"flag": 5,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 6,
+"y": 5,
+"model": 0,
+"script": 95,
+"flag": 6,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 3,
+"y": 3,
+"model": 995,
+"script": 95,
+"flag": 30569,
+"move": 9,
+"dir": 1,
+"h": -0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_59": {
+"name": "ALOLA_SCHOOL_59",
+"world": 44,
+"origin": [
+14,
+14
+],
+"w": 12,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"ccc......ccc",
+"ccc..cc..ccc",
+"ccc......ccc",
+"ccc......ccc",
+"ccc......ccc",
+"ccc..c.c.ccc",
+"ccc......ccc",
+"ccc......ccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_59",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+6.7,
+10.0
+],
+"dest": 56,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 2,
+"model": 0,
+"script": 76,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 6,
+"y": 8,
+"model": 0,
+"script": 69,
+"flag": 3,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 4,
+"y": 8,
+"model": 0,
+"script": 70,
+"flag": 4,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 5,
+"y": 5,
+"model": 0,
+"script": 49,
+"flag": 5,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 6,
+"y": 5,
+"model": 0,
+"script": 67,
+"flag": 6,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 5,
+"y": 2,
+"model": 21,
+"script": 87,
+"flag": 52845,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 5,
+"y": 5,
+"model": 21,
+"script": 52,
+"flag": 52841,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 6,
+"y": 5,
+"model": 21,
+"script": 67,
+"flag": 52843,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 4,
+"y": 8,
+"model": 21,
+"script": 94,
+"flag": 52842,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 6,
+"y": 8,
+"model": 21,
+"script": 95,
+"flag": 52844,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 5,
+"y": 2,
+"model": 1347,
+"script": 150,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_60": {
+"name": "ALOLA_SCHOOL_60",
+"world": 45,
+"origin": [
+14,
+13
+],
+"w": 12,
+"h": 14,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"cccc....cccc",
+"ccc..c...ccc",
+"ccc......ccc",
+"ccc......ccc",
+"ccc..cc..ccc",
+"ccc.cc...ccc",
+"ccc......ccc",
+"ccc......ccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_60",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 11,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+6.7,
+11.0
+],
+"dest": 56,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 7,
+"y": 5,
+"model": 0,
+"script": 63,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 8,
+"y": 4,
+"model": 0,
+"script": 147,
+"flag": 3,
+"move": 7,
+"dir": 3,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_SCHOOL_61": {
+"name": "ALOLA_SCHOOL_61",
+"world": 46,
+"origin": [
+14,
+14
+],
+"w": 12,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"cccc.....ccc",
+"ccc......ccc",
+"ccc......ccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_SCHOOL_61",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+6.7,
+10.0
+],
+"dest": 57,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 4,
+"y": 5,
+"model": 0,
+"script": 85,
+"flag": 50346,
+"move": 9,
+"dir": 2,
+"h": 0.1
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R1_ROOM_77": {
+"name": "ALOLA_R1_ROOM_77",
+"world": 62,
+"origin": [
+4,
+4
+],
+"w": 32,
+"h": 26,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"ccccccccccc...cccc...ccccccccccc",
+"cccccccccc....cccc....cccccccccc",
+"ccccccccc.....cccc......cccccccc",
+"cccccccc......cccc......cccccccc",
+"cccccccc................cccccccc",
+"cccccccc..c...........cccccccccc",
+"cccccccc.cc..........ccccccccccc",
+"cccccccccccc........cccccccccccc",
+"cccccccccccccc....cccccccccccccc",
+"ccccccccccccccc...cccccccccccccc",
+"ccccccccccccccc...cccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_R1_ROOM_77",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+16.0,
+22.0
+],
+"dest": 0,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 16,
+"y": 16,
+"model": 0,
+"script": 66,
+"flag": 5030,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 18,
+"y": 19,
+"model": 884,
+"script": 2,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 9,
+"y": 13,
+"model": 0,
+"script": 61,
+"flag": 5290,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 5,
+"x": 22,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5400,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 6,
+"x": 18,
+"y": 15,
+"model": 0,
+"script": 69,
+"flag": 2,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 21,
+"y": 18,
+"model": 0,
+"script": 61,
+"flag": 3,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 22,
+"y": 15,
+"model": 0,
+"script": 48,
+"flag": 4,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 9,
+"y": 18,
+"model": 0,
+"script": 76,
+"flag": 5,
+"move": 8,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 14,
+"y": 16,
+"model": 1232,
+"script": 184,
+"flag": 5755,
+"move": 9,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_48": {
+"name": "HAUOLI_ROOM_48",
+"world": 36,
+"origin": [
+0,
+2
+],
+"w": 22,
+"h": 16,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccc",
+"cccccccccccccccccccccc",
+"cccccccccccccccccccccc",
+"ccccccc......ccccccccc",
+"ccccccc.......cccccccc",
+"ccccc.........cccccccc",
+"ccccc..ccccc.....ccccc",
+"ccccc............ccccc",
+"ccccc............ccccc",
+"ccccc..cc...cc...ccccc",
+"ccccc............ccccc",
+"cccc.............ccccc",
+"cc..................cc",
+"cc..................cc",
+"cccccccccccccccccccccc",
+"cccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_48",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 10,
+"y": 12,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 306,
+"face": "up",
+"arrive": [
+10.7,
+12.2
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 10,
+"model": 0,
+"script": 76,
+"flag": 50060,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 10,
+"y": 8,
+"model": 895,
+"script": 219,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 10,
+"y": 5,
+"model": 0,
+"script": 55,
+"flag": 1,
+"move": 3,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 8,
+"y": 5,
+"model": 0,
+"script": 55,
+"flag": 5170,
+"move": 3,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 15,
+"y": 9,
+"model": 0,
+"script": 74,
+"flag": 3,
+"move": 3,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 5,
+"y": 5,
+"model": 0,
+"script": 73,
+"flag": 2,
+"move": 3,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 7,
+"x": 9,
+"y": 3,
+"model": 0,
+"script": 55,
+"flag": 51760,
+"move": 7,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_51": {
+"name": "HAUOLI_ROOM_51",
+"world": 38,
+"origin": [
+6,
+11
+],
+"w": 29,
+"h": 17,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccc.ccccccc",
+"ccccccccccccccccccccc....cccc",
+"ccccccccccccc..cccccc..cccccc",
+"ccccccccccccc..cc........cccc",
+"ccccccccccccc..c.........cccc",
+"cccc.............cc.c.cc.cccc",
+"cccc............cccc.....cccc",
+"cccc.....c...............cccc",
+"ccccc...ccc............cccccc",
+"ccccccccccccc...ccccccccccccc",
+"ccccccccccccc...ccccccccccccc",
+"ccccccccccccc...ccccccccccccc",
+"ccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_51",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 14,
+"y": 13,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "up",
+"arrive": [
+14.0,
+12.3
+],
+"dest": 13,
+"type": 9
+},
+{
+"x": 14,
+"y": 8,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 303,
+"face": "down",
+"arrive": [
+14.0,
+8.8
+],
+"dest": 52,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 24,
+"y": 10,
+"model": 0,
+"script": 55,
+"flag": 6,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 24,
+"y": 10,
+"model": 0,
+"script": 163,
+"flag": 7,
+"move": 7,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 15,
+"y": 8,
+"model": 0,
+"script": 79,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 24,
+"y": 4,
+"model": 0,
+"script": 59,
+"flag": 3,
+"move": 9,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 9,
+"y": 10,
+"model": 0,
+"script": 55,
+"flag": 4,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 11,
+"y": 10,
+"model": 0,
+"script": 146,
+"flag": 5,
+"move": 7,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_52": {
+"name": "HAUOLI_ROOM_52",
+"world": 38,
+"origin": [
+89,
+12
+],
+"w": 21,
+"h": 12,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc",
+"cccccccccccccc....ccc",
+"cccccccccccccc....ccc",
+"ccccccccccccccc...ccc",
+"cccccccccccccc....ccc",
+"cccccc.ccccccc....ccc",
+"ccc...............ccc",
+"cccc..............ccc",
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc",
+"ccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_52",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 15,
+"y": 3,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 302,
+"face": "right",
+"arrive": [
+16.3,
+3.1
+],
+"dest": 51,
+"type": 8
+},
+{
+"x": 6,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 305,
+"face": "down",
+"arrive": [
+6.0,
+7.4
+],
+"dest": 53,
+"type": 1
+}
+],
+"people": [],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_53": {
+"name": "HAUOLI_ROOM_53",
+"world": 38,
+"origin": [
+173,
+14
+],
+"w": 14,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccccc",
+"cccccccccccccc",
+"cccccccccccccc",
+"cccccccccccccc",
+"ccc........ccc",
+"ccc.....cccccc",
+"ccc..cc.cccccc",
+"cccc....cccccc",
+"cccc.......ccc",
+"ccccccc.cccccc",
+"cccccccccccccc",
+"cccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_53",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 7,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 304,
+"face": "up",
+"arrive": [
+7.3,
+8.5
+],
+"dest": 52,
+"type": 9
+}
+],
+"people": [
+{
+"n": 7,
+"x": 5,
+"y": 4,
+"model": 1382,
+"script": 20,
+"flag": 1,
+"move": 9,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_63": {
+"name": "HAUOLI_ROOM_63",
+"world": 48,
+"origin": [
+2,
+0
+],
+"w": 40,
+"h": 32,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc..ccc.........ccccccc",
+"cc.....cccccccc......................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"cc...............c...ccccccccccccc...ccc",
+"cc......c.cc.....c...ccccccccccccc...ccc",
+"cc.....c.....c...c...ccccccccccccc...ccc",
+"cc....c.......cccc...ccccccccccccc...ccc",
+"cc....c..ccc..cccc....ccccccccccc....ccc",
+"cc.....c.....cccc.....ccccccccccc....ccc",
+"cc......ccccc........................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"cc...................................ccc",
+"ccccccccccccccccc.....cccccccccccccccccc",
+"cccccccccccccccccc...ccccccccccccccccccc",
+"cccccccccccccccccc...ccccccccccccccccccc",
+"cccccccccccccccccc...ccccccccccccccccccc",
+"cccccccccccccccccc...ccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_63",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 19,
+"y": 29,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 309,
+"face": "up",
+"arrive": [
+19.7,
+28.5
+],
+"dest": 13,
+"type": 9
+},
+{
+"x": 19,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+19.7,
+10.6
+],
+"dest": 64,
+"type": 8
+},
+{
+"x": 29,
+"y": 20,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+29.4,
+21.0
+],
+"dest": 65,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 25,
+"y": 7,
+"model": 0,
+"script": 61,
+"flag": 5477,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 2,
+"x": 28,
+"y": 7,
+"model": 0,
+"script": 85,
+"flag": 5475,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 13,
+"x": 26,
+"y": 7,
+"model": 999,
+"script": 57,
+"flag": 5655,
+"move": 5,
+"dir": 1,
+"h": 1.67
+},
+{
+"n": 20,
+"x": 9,
+"y": 12,
+"model": 1423,
+"script": 98,
+"flag": 50225,
+"move": 3,
+"dir": 1,
+"h": 1.67
+},
+{
+"n": 21,
+"x": 10,
+"y": 12,
+"model": 1424,
+"script": 149,
+"flag": 50224,
+"move": 3,
+"dir": 0,
+"h": 1.68
+},
+{
+"n": 22,
+"x": 14,
+"y": 11,
+"model": 1411,
+"script": 83,
+"flag": 8,
+"move": 5,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 23,
+"x": 9,
+"y": 21,
+"model": 0,
+"script": 74,
+"flag": 3,
+"move": 3,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 24,
+"x": 10,
+"y": 9,
+"model": 1413,
+"script": 153,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 2.14
+},
+{
+"n": 25,
+"x": 10,
+"y": 9,
+"model": 1414,
+"script": 175,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 2.14
+},
+{
+"n": 3,
+"x": 10,
+"y": 9,
+"model": 1416,
+"script": 146,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 4,
+"x": 8,
+"y": 11,
+"model": 1412,
+"script": 89,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 1.67
+},
+{
+"n": 5,
+"x": 11,
+"y": 21,
+"model": 0,
+"script": 73,
+"flag": 4,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 12,
+"y": 11,
+"model": 1412,
+"script": 89,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 1.67
+},
+{
+"n": 7,
+"x": 9,
+"y": 8,
+"model": 1412,
+"script": 80,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 8,
+"x": 11,
+"y": 8,
+"model": 1412,
+"script": 77,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 9,
+"x": 23,
+"y": 19,
+"model": 0,
+"script": 65,
+"flag": 2,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 9,
+"y": 18,
+"model": 0,
+"script": 60,
+"flag": 5,
+"move": 8,
+"dir": 0,
+"h": 1.68
+},
+{
+"n": 11,
+"x": 14,
+"y": 16,
+"model": 0,
+"script": 49,
+"flag": 6,
+"move": 8,
+"dir": 0,
+"h": 1.68
+},
+{
+"n": 12,
+"x": 13,
+"y": 16,
+"model": 0,
+"script": 113,
+"flag": 7,
+"move": 3,
+"dir": 0,
+"h": 1.73
+},
+{
+"n": 14,
+"x": 30,
+"y": 7,
+"model": 0,
+"script": 65,
+"flag": 50660,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 15,
+"x": 32,
+"y": 7,
+"model": 0,
+"script": 79,
+"flag": 50661,
+"move": 5,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 16,
+"x": 31,
+"y": 9,
+"model": 1469,
+"script": 184,
+"flag": 51100,
+"move": 3,
+"dir": 1,
+"h": 2.0
+},
+{
+"n": 17,
+"x": 9,
+"y": 9,
+"model": 1558,
+"script": 335,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 18,
+"x": 12,
+"y": 9,
+"model": 1558,
+"script": 335,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+},
+{
+"n": 19,
+"x": 13,
+"y": 9,
+"model": 1558,
+"script": 335,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.68
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_64": {
+"name": "HAUOLI_ROOM_64",
+"world": 49,
+"origin": [
+1,
+5
+],
+"w": 23,
+"h": 20,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccc",
+"ccccccccccccccccccccccc",
+"cccccccccccccccc...cccc",
+"ccc...ccccccc..ccc.cccc",
+"ccc............ccc.cccc",
+"cccc...........c...cccc",
+"cccc.ccc...cc..ccc.cccc",
+"cccc...........ccc.cccc",
+"ccccccc.....cccc...cccc",
+"cccc.............c.cccc",
+"ccc................cccc",
+"ccc.......ccc..c.c.cccc",
+"ccc.......ccc......cccc",
+"ccc..cccc......c.c.cccc",
+"ccc..............c.cccc",
+"cc..................ccc",
+"cc..................ccc",
+"cc..................ccc",
+"ccccccccccccccccccccccc",
+"ccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_64",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 11,
+"y": 16,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+11.1,
+15.7
+],
+"dest": 63,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 11,
+"y": 11,
+"model": 0,
+"script": 55,
+"flag": 50301,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 6,
+"y": 2,
+"model": 0,
+"script": 93,
+"flag": 50296,
+"move": 5,
+"dir": 1,
+"h": -0.48
+},
+{
+"n": 13,
+"x": 8,
+"y": 2,
+"model": 0,
+"script": 93,
+"flag": 50297,
+"move": 5,
+"dir": 1,
+"h": -0.48
+},
+{
+"n": 18,
+"x": 10,
+"y": 2,
+"model": 0,
+"script": 93,
+"flag": 50298,
+"move": 5,
+"dir": 1,
+"h": -0.48
+},
+{
+"n": 19,
+"x": 12,
+"y": 2,
+"model": 0,
+"script": 93,
+"flag": 50299,
+"move": 5,
+"dir": 1,
+"h": -0.48
+},
+{
+"n": 20,
+"x": 13,
+"y": 13,
+"model": 1398,
+"script": 92,
+"flag": 50310,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 21,
+"x": 18,
+"y": 9,
+"model": 1398,
+"script": 53,
+"flag": 0,
+"move": 0,
+"dir": 2,
+"h": 0.21
+},
+{
+"n": 22,
+"x": 19,
+"y": 15,
+"model": 1,
+"script": 83,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 23,
+"x": 19,
+"y": 15,
+"model": 2,
+"script": 79,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 24,
+"x": 19,
+"y": 15,
+"model": 3,
+"script": 93,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 19,
+"y": 15,
+"model": 4,
+"script": 78,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 19,
+"y": 15,
+"model": 5,
+"script": 81,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 19,
+"y": 15,
+"model": 6,
+"script": 91,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 19,
+"y": 15,
+"model": 7,
+"script": 86,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 19,
+"y": 15,
+"model": 8,
+"script": 87,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 19,
+"y": 15,
+"model": 9,
+"script": 73,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 19,
+"y": 15,
+"model": 10,
+"script": 74,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 19,
+"y": 15,
+"model": 11,
+"script": 67,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 19,
+"y": 15,
+"model": 12,
+"script": 95,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 19,
+"y": 15,
+"model": 13,
+"script": 69,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 14,
+"x": 19,
+"y": 15,
+"model": 14,
+"script": 80,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 15,
+"x": 19,
+"y": 15,
+"model": 15,
+"script": 68,
+"flag": 50303,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 16,
+"x": 6,
+"y": 7,
+"model": 0,
+"script": 56,
+"flag": 50300,
+"move": 5,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 17,
+"x": 12,
+"y": 7,
+"model": 16,
+"script": 92,
+"flag": 50302,
+"move": 0,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_65": {
+"name": "HAUOLI_ROOM_65",
+"world": 50,
+"origin": [
+0,
+1
+],
+"w": 19,
+"h": 20,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccc",
+"ccccccccccccccccccc",
+"ccccccccccccccccccc",
+"ccccc.ccccccccccccc",
+"ccccc.c.......ccccc",
+"cccc..........ccccc",
+"cccc..........ccccc",
+"cccc....c..c..ccccc",
+"cccc....c..c..ccccc",
+"cccc...........cccc",
+"cccc...........cccc",
+"cccc....c..c.c.cccc",
+"cccc....c..c.c.cccc",
+"cccc....c..c...cccc",
+"cccc...........cccc",
+"cccccc........ccccc",
+"cccccc........ccccc",
+"ccccccccc.ccccccccc",
+"ccccccccccccccccccc",
+"ccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_65",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 9,
+"y": 17,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+9.8,
+16.8
+],
+"dest": 63,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 14,
+"y": 8,
+"model": 0,
+"script": 65,
+"flag": 1,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 14,
+"y": 7,
+"model": 1397,
+"script": 65,
+"flag": 2,
+"move": 3,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 10,
+"y": 12,
+"model": 0,
+"script": 80,
+"flag": 3,
+"move": 3,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 4,
+"y": 10,
+"model": 0,
+"script": 86,
+"flag": 4,
+"move": 3,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 13,
+"y": 4,
+"model": 0,
+"script": 78,
+"flag": 5,
+"move": 3,
+"dir": 0,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_66": {
+"name": "HAUOLI_ROOM_66",
+"world": 51,
+"origin": [
+1,
+0
+],
+"w": 18,
+"h": 16,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccc",
+"cccccccccccccccccc",
+"cccccccccccccccccc",
+"cccccccccccc.ccccc",
+"ccc..........ccccc",
+"ccc..........ccccc",
+"ccc..........ccccc",
+"ccc............ccc",
+"ccc...cc..ccc..ccc",
+"cccc..cc..ccc..ccc",
+"cccc...........ccc",
+"ccc............ccc",
+"cc..ccc....cccc.cc",
+"cc..............cc",
+"cccccccccccccccccc",
+"cccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_66",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 9,
+"y": 12,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 307,
+"face": "up",
+"arrive": [
+9.2,
+12.0
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 14,
+"y": 5,
+"model": 0,
+"script": 80,
+"flag": 2,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 4,
+"y": 11,
+"model": 0,
+"script": 53,
+"flag": 7,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 12,
+"y": 4,
+"model": 0,
+"script": 70,
+"flag": 6,
+"move": 9,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 9,
+"y": 8,
+"model": 0,
+"script": 68,
+"flag": 3,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 14,
+"y": 9,
+"model": 0,
+"script": 73,
+"flag": 4,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 14,
+"y": 10,
+"model": 0,
+"script": 170,
+"flag": 5,
+"move": 7,
+"dir": 0,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_67": {
+"name": "HAUOLI_ROOM_67",
+"world": 52,
+"origin": [
+0,
+0
+],
+"w": 20,
+"h": 25,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccc",
+"cccccccccccccccccccc",
+"cccccccccccccccccccc",
+"cccccccccccccccccccc",
+"cccc...c..cccccccccc",
+"cccc...c..cccccccccc",
+"cccc......cccccccccc",
+"cccc......cccccccccc",
+"cccc......cccccccccc",
+"cccc......cccccccccc",
+"cccc.....ccccccccccc",
+"cccc.....ccccccccccc",
+"cccc......cccccccccc",
+"cccc.c....cccccccccc",
+"cccc.c......cccccccc",
+"cccc........cccccccc",
+"cccc........cccccccc",
+"cccc..c.....cccccccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+".................ccc",
+"cccccccccccccccccccc",
+"cccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_67",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 10,
+"y": 18,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 308,
+"face": "up",
+"arrive": [
+10.7,
+17.7
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 10,
+"y": 13,
+"model": 0,
+"script": 68,
+"flag": 5160,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 8,
+"y": 16,
+"model": 0,
+"script": 59,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 4,
+"y": 14,
+"model": 0,
+"script": 86,
+"flag": 3,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 6,
+"y": 11,
+"model": 0,
+"script": 80,
+"flag": 5605,
+"move": 9,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_68": {
+"name": "HAUOLI_ROOM_68",
+"world": 53,
+"origin": [
+7,
+9
+],
+"w": 26,
+"h": 21,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc",
+"cccccccccc..cc..cccccccccc",
+"cccccccccc..cc..cccccccccc",
+"cc.....................ccc",
+"cc......................cc",
+"cc.....................ccc",
+"cc.....................ccc",
+"cc..c.cc.c......c.cc...ccc",
+"cc....................cccc",
+"cc....................cccc",
+"ccccccccccc....ccccccccccc",
+"cccccccccccc..cccccccccccc",
+"ccccccccccc....ccccccccccc",
+"ccccccccccccc.cccccccccccc",
+"cccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_68",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 13,
+"y": 19,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 313,
+"face": "up",
+"arrive": [
+13.0,
+18.6
+],
+"dest": 14,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 22,
+"y": 15,
+"model": 0,
+"script": 64,
+"flag": 2,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 21,
+"y": 9,
+"model": 0,
+"script": 54,
+"flag": 3,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 11,
+"y": 12,
+"model": 0,
+"script": 73,
+"flag": 4,
+"move": 9,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 10,
+"y": 11,
+"model": 0,
+"script": 74,
+"flag": 5,
+"move": 9,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 13,
+"y": 8,
+"model": 0,
+"script": 65,
+"flag": 5175,
+"move": 9,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_70": {
+"name": "HAUOLI_ROOM_70",
+"world": 55,
+"origin": [
+14,
+12
+],
+"w": 12,
+"h": 16,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"ccc......ccc",
+"ccc..ccccccc",
+"cccc.ccccccc",
+"cccc.ccccccc",
+"cccc.ccccccc",
+"ccc..ccccccc",
+"cccc.ccccccc",
+"ccc.....cccc",
+"ccc.....cccc",
+"cccc....cccc",
+"cccccc.ccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_70",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 13,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 303,
+"face": "up",
+"arrive": [
+6.0,
+12.8
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 6,
+"y": 8,
+"model": 0,
+"script": 88,
+"flag": 2,
+"move": 8,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 7,
+"y": 11,
+"model": 1347,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 5,
+"y": 10,
+"model": 1347,
+"script": 150,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 6,
+"y": 10,
+"model": 1347,
+"script": 150,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 7,
+"y": 10,
+"model": 1347,
+"script": 150,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_71": {
+"name": "HAUOLI_ROOM_71",
+"world": 56,
+"origin": [
+0,
+8
+],
+"w": 38,
+"h": 21,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc",
+"ccccccc.....cccccccccccccccccccccccccc",
+"ccccccc.....cccccccccccccccccccccccccc",
+"ccccccc.....cccccccccccccccccccccccccc",
+"ccccccc.....cccccccccccccccccccccccccc",
+"ccccccc.................cc..cc...ccccc",
+"ccccccc..c.......................ccccc",
+"ccccccc.c..c.....................ccccc",
+"ccccccc.c..c.cc...cc.cc.cc.c..c..ccccc",
+"ccccccc...cc.........cc..........ccccc",
+"ccccccc..........................ccccc",
+"ccccccc.cccc.....................ccccc",
+"ccccccccccccccc...cccccccccccccccccccc",
+"ccccccccccccccc...cccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_71",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 17,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 311,
+"face": "up",
+"arrive": [
+16.7,
+17.2
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 27,
+"y": 14,
+"model": 0,
+"script": 59,
+"flag": 8,
+"move": 8,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 13,
+"x": 32,
+"y": 16,
+"model": 0,
+"script": 76,
+"flag": 3,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 14,
+"x": 7,
+"y": 6,
+"model": 0,
+"script": 63,
+"flag": 4,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 15,
+"x": 8,
+"y": 6,
+"model": 0,
+"script": 148,
+"flag": 5,
+"move": 7,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 16,
+"x": 25,
+"y": 11,
+"model": 0,
+"script": 60,
+"flag": 6,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 20,
+"y": 12,
+"model": 0,
+"script": 170,
+"flag": 7,
+"move": 7,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 19,
+"y": 13,
+"model": 0,
+"script": 58,
+"flag": 2,
+"move": 8,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 9,
+"y": 16,
+"model": 0,
+"script": 62,
+"flag": 50398,
+"move": 9,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 16,
+"y": 9,
+"model": 0,
+"script": 78,
+"flag": 50670,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 6,
+"x": 16,
+"y": 14,
+"model": 1386,
+"script": 158,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 7,
+"x": 13,
+"y": 9,
+"model": 0,
+"script": 79,
+"flag": 9,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 32,
+"y": 11,
+"model": 0,
+"script": 53,
+"flag": 10,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 31,
+"y": 10,
+"model": 0,
+"script": 54,
+"flag": 11,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 16,
+"y": 13,
+"model": 1847,
+"script": 79,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 11,
+"x": 16,
+"y": 14,
+"model": 1847,
+"script": 54,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 12,
+"x": 17,
+"y": 14,
+"model": 1847,
+"script": 53,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_74": {
+"name": "HAUOLI_ROOM_74",
+"world": 59,
+"origin": [
+0,
+0
+],
+"w": 18,
+"h": 13,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccc",
+"cccccccccccccccccc",
+"ccc.cccccccccccccc",
+"ccc..ccccccccccccc",
+"ccc........ccccccc",
+"ccc........ccccccc",
+"ccc........ccccccc",
+"ccc...ccc..ccccccc",
+"ccc............ccc",
+"ccc............ccc",
+"cccccccccccc.ccccc",
+"cccccccccccccccccc",
+"cccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_74",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 12,
+"y": 10,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 312,
+"face": "up",
+"arrive": [
+12.6,
+10.1
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 9,
+"y": 3,
+"model": 0,
+"script": 86,
+"flag": 2,
+"move": 8,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 10,
+"y": 4,
+"model": 0,
+"script": 144,
+"flag": 3,
+"move": 7,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 12,
+"y": 6,
+"model": 0,
+"script": 55,
+"flag": 5530,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 14,
+"y": 6,
+"model": 0,
+"script": 55,
+"flag": 5750,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 3,
+"y": 6,
+"model": 0,
+"script": 63,
+"flag": 4,
+"move": 8,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 3,
+"y": 3,
+"model": 0,
+"script": 87,
+"flag": 5,
+"move": 8,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_75": {
+"name": "HAUOLI_ROOM_75",
+"world": 60,
+"origin": [
+1,
+9
+],
+"w": 16,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccccccc",
+"cccccccccccccccc",
+"cccccccccccccccc",
+"cccc....cccccccc",
+"cc.......cccc.cc",
+"cc............cc",
+"ccc...........cc",
+"ccc...........cc",
+"cccccccc......cc",
+"ccccccccccc.cccc",
+"cccccccccccccccc",
+"cccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_75",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 11,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 305,
+"face": "up",
+"arrive": [
+11.6,
+8.9
+],
+"dest": 13,
+"type": 9
+},
+{
+"x": 5,
+"y": 3,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+5.1,
+3.8
+],
+"dest": 76,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 10,
+"y": 4,
+"model": 0,
+"script": 55,
+"flag": 5930,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 7,
+"y": 3,
+"model": 0,
+"script": 80,
+"flag": 5931,
+"move": 9,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_76": {
+"name": "HAUOLI_ROOM_76",
+"world": 61,
+"origin": [
+4,
+6
+],
+"w": 17,
+"h": 16,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccc",
+"ccccccccccccccccc",
+"ccccccccccccccccc",
+"cccccc.....cccccc",
+"ccccc.......ccccc",
+"ccccc........cccc",
+"cccc.........cccc",
+"cccc....c....cccc",
+"cccc.........cccc",
+"ccccc........cccc",
+"ccccc.......ccccc",
+"ccccccc...ccccccc",
+"cccccccc.cccccccc",
+"cccccccc.cccccccc",
+"ccccccccccccccccc",
+"ccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_76",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 8,
+"y": 13,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+8.6,
+12.6
+],
+"dest": 75,
+"type": 9
+}
+],
+"people": [],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_ROOM_78": {
+"name": "HAUOLI_ROOM_78",
+"world": 63,
+"origin": [
+4,
+4
+],
+"w": 32,
+"h": 26,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"ccccccccccc...cccc...ccccccccccc",
+"cccccccccc....cccc....cccccccccc",
+"ccccccccc.....cccc......cccccccc",
+"cccccccc......cccc......cccccccc",
+"cccccccc................cccccccc",
+"cccccccc..c...........cccccccccc",
+"cccccccc.cc..........ccccccccccc",
+"cccccccccccc........cccccccccccc",
+"cccccccccccccc....cccccccccccccc",
+"ccccccccccccccc...cccccccccccccc",
+"ccccccccccccccc...cccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_ROOM_78",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 310,
+"face": "up",
+"arrive": [
+16.0,
+22.0
+],
+"dest": 13,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 16,
+"y": 16,
+"model": 0,
+"script": 66,
+"flag": 5030,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 9,
+"y": 13,
+"model": 0,
+"script": 61,
+"flag": 5291,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 8,
+"x": 21,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5400,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 9,
+"x": 22,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5402,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 10,
+"x": 20,
+"y": 19,
+"model": 0,
+"script": 52,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 11,
+"x": 12,
+"y": 14,
+"model": 0,
+"script": 56,
+"flag": 3,
+"move": 9,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 22,
+"y": 16,
+"model": 0,
+"script": 60,
+"flag": 5060,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 9,
+"y": 18,
+"model": 0,
+"script": 53,
+"flag": 4,
+"move": 8,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 14,
+"y": 16,
+"model": 1232,
+"script": 184,
+"flag": 5755,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 8,
+"y": 16,
+"model": 0,
+"script": 80,
+"flag": 51051,
+"move": 9,
+"dir": 3,
+"h": 0.04
+},
+{
+"n": 6,
+"x": 11,
+"y": 19,
+"model": 0,
+"script": 312,
+"flag": 5,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 12,
+"y": 20,
+"model": 0,
+"script": 313,
+"flag": 6,
+"move": 9,
+"dir": 2,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_OUTSKIRTS": {
+"name": "HAUOLI_OUTSKIRTS",
+"world": 0,
+"origin": [
+160,
+165
+],
+"w": 140,
+"h": 70,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccc....cc.....ccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccc....cc......cccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccc....cc.....cccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccc....cc......ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccc.ccccccc.....cc......ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccc....ccccc....c...cc.....ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc......cccc.......cccc......cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc........c......cc..........cccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc..........cc.............ccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc........c.................cccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccc.....................cccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccc.................cccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc................ccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccccc....ccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccc\".............ccccccc",
+"cccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccc\"\"\"\"............ccccccc",
+"ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc...............ccccccc\"\"\"\"\"\"\".....\"\"\"....cccccc",
+"ccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.............ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cccccc",
+"cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccc",
+"cc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................c....cccc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....ccccc",
+"c.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccc....cccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...csccc",
+"c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c..............ccccccc....c.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..cssscc",
+"..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c............ccccccccc............\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cosssc",
+"...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccc................\"\"\"\"\"\"\"\"\"\"..c.cooossc",
+"......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc..................\"\"\"\"\"\"\"\"\"\"....oooosss",
+".......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccc..................\"\"\"\"\"\"\"\"\"\"...coooosss",
+".....ccc................cccccccccccccccccccccccccccccccccccccccccccccc...cc.............ccccccccccccc...............c.\"\"\"\"\"\"\"\"\"\"...cooooosss",
+"cc....ccc..................ccccccccccccccccccccccccccccccccccccccccccc................cccccccccccccccc...............c\"\"\"\"\"\"\"\"\"...coooooosss",
+"ccc....cc...................cccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccc............c...\"\"\"\"\"\"\"....cooooooosss",
+"cccco........................cccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccc........c......\"\"\"\"\"...oooooooooosss",
+"cccoooc.......................ccccccccccccccccccccccccccccccccccccc................cccccccccccccccccccccc.....c.........\"\"\"\"ooooooooooooosss",
+"cccoooooc.......................ccccccccccccccccccccccccccccccccc.............cc..cccccccccccccccccccccccc..c...........\"\"\"oooooooooooooosss",
+"cccooooooo........................ccccccccccccccccccccccccccccc..............ccc..cccccccccccccccccccccccc.c..........oooooooooooooooooosssc",
+"cccooooooooc.......................cccccccccccccccccccccccccc..............ccccc.cccccccccccccccccccccccccc.........oooooooooooooooooooosssc",
+"ccccoooooooooc.......................ccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccc.......oooooooooooooooooooossssc",
+"cccoooooooooooo........................ccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccc.......oooooooooooooooooooosssscc",
+"ccooooooooooooooc......cc...............cccccccccccccccc.............cccccccccccccccccccccccccccccccccccccc......ooooooooooooooooooooosssscc",
+"ccoooooooooooooo.......cccc...............cccccccccccc.............cccccccccccccccccccccccccccccccccccccccc......oooocooooccooooooooossssccc",
+"cooooooooooccooc.........c..................cccccccc.............cccccccccccccccccccccccccccccccccccccccccc......oooocccccccoooooooosssscccc",
+"coooooooooocooo......o........................cccc.............cccccccccccccccccccccccccccccccccccccccccccc......ooocccccccoooooooossssscccc",
+"ooooooooooooooo.....cooc.....................................cccccccccccccccccccccccccccccccccccccccccccccc......oooccccccoooooooosssssccccc",
+"soooooooooooooooo...oooocc.................................ccccccccccccccccccccccccccccccccccccccccccccccccc\"....oooccccccooooooossssscccccc",
+"sssoooooooooooooooocoooooooc.............................cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccc.coooooosssssccccccc",
+"sssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
+"ssssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
+"sssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ooooosssscccccccccc",
+"ssssssssoooooooooooooooooooossssoo................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"...ooooooooooossssccccccccccc",
+"osssssssssooooooooooooooooossssooooc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooooooooooossssccccccccccc",
+"ooossssssssssssoooooooooooosssoooooooc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"...oooooooooossscccccccccccc",
+"ooooosssssssssssoooooooooossssooooooooo....coocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"c\"\"\"...oooooooosssscccccccccccc",
+"oooooossssssssssssooooooossssooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"..ooooooosssccccccccccccc",
+"oooooooosssssssssssooooossssooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc\"\"\"\"\"\"\"\"..ooooooosssccccccccccccc",
+"oooooooooosssssssssssssssssoooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccc........c.\"\"\"\"\"\"\"\"..oooooossssccccccccccccc",
+"oooooooooooossssssssssssssoooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc............\"\"\"\"\"\"\"..oooooossscccccccccccccc",
+"ooooooooooooooosssssssssoooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"\"\"..coooosssscccccccccccccc",
+"ooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"\"\"\"\"\"..oooossssccccccccccccccc",
+"ooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"..ooosssssccccccccccccccc",
+"oooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\"\"\"\"\"\"\"..cosssssssccccccccccccccc",
+"coooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"..sssssssscccccccccccccccc",
+"ccccooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"cccssssssccccccccccccccccc",
+"cccccccooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccoooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccoooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccoooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccoooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccoooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_OUTSKIRTS",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 107,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "down",
+"arrive": [
+107.3,
+7.4
+],
+"dest": 36,
+"type": 1
+},
+{
+"x": 120,
+"y": 42,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+120.3,
+43.3
+],
+"dest": 46,
+"type": 1
+},
+{
+"x": 85,
+"y": 18,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 301,
+"face": "down",
+"arrive": [
+85.6,
+19.4
+],
+"dest": 77,
+"type": 1
+},
+{
+"x": 41,
+"y": 44,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "right",
+"arrive": [
+43.1,
+44.7
+],
+"dest": 12,
+"type": 0
+},
+{
+"x": 71,
+"y": 27,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 301,
+"face": "down",
+"arrive": [
+72.3,
+29.0
+],
+"dest": 62,
+"type": 8
+},
+{
+"x": 100,
+"y": 53,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 301,
+"face": "right",
+"arrive": [
+101.6,
+53.6
+],
+"dest": 26,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 102,
+"y": 8,
+"model": 864,
+"script": 5,
+"flag": 11,
+"move": 5,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 2,
+"x": 104,
+"y": 8,
+"model": 865,
+"script": 33,
+"flag": 30095,
+"move": 5,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 8,
+"x": 106,
+"y": 11,
+"model": 866,
+"script": 2,
+"flag": 8,
+"move": 5,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 11,
+"x": 90,
+"y": 21,
+"model": 896,
+"script": 153,
+"flag": 30641,
+"move": 4,
+"dir": 3,
+"h": -9.52
+},
+{
+"n": 12,
+"x": 47,
+"y": 42,
+"model": 929,
+"script": 27,
+"flag": 30643,
+"move": 5,
+"dir": 3,
+"h": -9.52
+},
+{
+"n": 13,
+"x": 88,
+"y": 20,
+"model": 943,
+"script": 53,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": -9.52
+},
+{
+"n": 3,
+"x": 48,
+"y": 45,
+"model": 1299,
+"script": 219,
+"flag": 7,
+"move": 5,
+"dir": 0,
+"h": -9.52
+},
+{
+"n": 4,
+"x": 105,
+"y": 9,
+"model": 865,
+"script": 119,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -9.52
+},
+{
+"n": 5,
+"x": 109,
+"y": 50,
+"model": 0,
+"script": 50,
+"flag": 3,
+"move": 3,
+"dir": 1,
+"h": -11.39
+},
+{
+"n": 6,
+"x": 104,
+"y": 3,
+"model": 1692,
+"script": 346,
+"flag": 19,
+"move": 5,
+"dir": 1,
+"h": -9.39
+},
+{
+"n": 7,
+"x": 106,
+"y": 3,
+"model": 1692,
+"script": 347,
+"flag": 20,
+"move": 5,
+"dir": 1,
+"h": -9.39
+},
+{
+"n": 9,
+"x": 107,
+"y": 3,
+"model": 1692,
+"script": 348,
+"flag": 21,
+"move": 5,
+"dir": 1,
+"h": -9.39
+},
+{
+"n": 10,
+"x": 108,
+"y": 3,
+"model": 1692,
+"script": 349,
+"flag": 22,
+"move": 5,
+"dir": 1,
+"h": -9.39
+}
+],
+"items": [
+{
+"x": 125,
+"y": 14,
+"item": 21,
+"name": "Awakening",
+"flag": 2525,
+"hidden": false,
+"zone": 0
+},
+{
+"x": 118,
+"y": 55,
+"item": 88,
+"name": "Pearl",
+"flag": 2985,
+"hidden": true,
+"zone": 0
+},
+{
+"x": 133,
+"y": 30,
+"item": 305,
+"name": "Earth Plate",
+"flag": 2842,
+"hidden": true,
+"zone": 0
+},
+{
+"x": 100,
+"y": 8,
+"item": 307,
+"name": "Mind Plate",
+"flag": 2846,
+"hidden": true,
+"zone": 0
+},
+{
+"x": 25,
+"y": 0,
+"item": 8,
+"name": "Nest Ball",
+"flag": 2531,
+"hidden": false,
+"zone": 3
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"MAHALO_TRAIL": {
+"name": "MAHALO_TRAIL",
+"world": 13,
+"origin": [
+0,
+0
+],
+"w": 80,
+"h": 120,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_MAHALO_TRAIL",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 33,
+"y": 79,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "up",
+"arrive": [
+33.7,
+78.0
+],
+"dest": 16,
+"type": 8
+},
+{
+"x": 35,
+"y": 21,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+35.3,
+23.1
+],
+"dest": 20,
+"type": 0
+}
+],
+"people": [
+{
+"n": 1,
+"x": 35,
+"y": 28,
+"model": 891,
+"script": 2,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 16.67
+},
+{
+"n": 2,
+"x": 35,
+"y": 65,
+"model": 1721,
+"script": 143,
+"flag": 3,
+"move": 3,
+"dir": 1,
+"h": 5.73
+},
+{
+"n": 3,
+"x": 36,
+"y": 66,
+"model": 1721,
+"script": 62,
+"flag": 2,
+"move": 3,
+"dir": 1,
+"h": 5.75
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"MAHALO_BRIDGE": {
+"name": "MAHALO_BRIDGE",
+"world": 14,
+"origin": [
+0,
+0
+],
+"w": 40,
+"h": 80,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"cccccccccccccccc.....ccccccccccccccccccc",
+"cccccccccccccc........cc..cccccccccccccc",
+"cccccccccccc...............ccccccccccccc",
+"cccccccccc..................cccccccccccc",
+"ccccccccc...................cccccccccccc",
+"ccccccccc...................cccccccccccc",
+"cccccccccc................cccccccccccccc",
+"ccccccccccc............ccccccccccccccccc",
+"cccccccccccccccccc....cccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"cccccccccccccccccc..cccccccccccccccccccc",
+"ccccccccccccccccc...cccccc..cccccccccccc",
+"ccccccccccccccc........c.....ccccccccccc",
+"cccccccccccccc.................ccccccccc",
+"cccccccccccc...................ccccccccc",
+"ccccccccccc...................cccccccccc",
+"ccccccccc.....................cccccccccc",
+"cccccccccc....................cccccccccc",
+"cccccccccc.................ccccccccccccc",
+"cccccccccc................cccccccccccccc",
+"cccccccccccc..........cccccccccccccccccc",
+"cccccccccccccc..c...cccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccc",
+"cccccccccccccccc......cccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_MAHALO_BRIDGE",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 18,
+"y": 70,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+18.9,
+69.3
+],
+"dest": 19,
+"type": 0
+},
+{
+"x": 19,
+"y": 17,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+19.2,
+19.1
+],
+"dest": 22,
+"type": 0
+}
+],
+"people": [
+{
+"n": 1,
+"x": 19,
+"y": 61,
+"model": 876,
+"script": 2,
+"flag": 2,
+"move": 5,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 19,
+"y": 46,
+"model": 877,
+"script": 177,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 19,
+"y": 61,
+"model": 1314,
+"script": 3,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 19,
+"y": 46,
+"model": 1437,
+"script": 292,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 19,
+"y": 46,
+"model": 1437,
+"script": 292,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 19,
+"y": 46,
+"model": 1437,
+"script": 292,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 16,
+"y": 64,
+"model": 1626,
+"script": 3,
+"flag": 53581,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 8,
+"x": 19,
+"y": 64,
+"model": 1627,
+"script": 179,
+"flag": 53582,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 19,
+"y": 64,
+"model": 1627,
+"script": 180,
+"flag": 53582,
+"move": 5,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_ROUTE_2": {
+"name": "ALOLA_ROUTE_2",
+"world": 5,
+"origin": [
+60,
+25
+],
+"w": 90,
+"h": 129,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc.....",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccc........",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccc.c.......cccc...........",
+"cccccccccccccccccccccccccccccccccccccccccccccccc..c....cccccccccc.........................",
+"cccccccccccccccccccccccccccccccccccccccccccc......cc...cccccccc.cc...\"\"\".....c............",
+"ccccccccccccccccccccccccccccccccccccccccccc........c...ccccccc...c\"\"\"\"\"\"\".................",
+"ccccccccccccccccccccccccccccccccccccccccc..............ccccccc...c\"\"\"\"\"\"\"................c",
+"ccccccccccccccccccccccccccccccccccccccc............c....ccccc....c\"\"\"\"\"\"..............cccc",
+"cccccccccccccccccccccccccccccccccccccc.............c..............\"\"\"\"\"............ccccccc",
+"ccccccccccccccccccccccccccccccccccccc............c................\"\"\"............ccccccccc",
+"cccccccccccccccccccccccccccccccccccc..........cc....c.............c............ccccccccccc",
+"ccccccccccccccccccccccccccccccccccc........c........cc........cc.............ccccccccccccc",
+"ccccccccccccccccccccccccccccccccc........c...........c......................cccccccccccccc",
+"ccccccccccccccccccccccccccccccc......c.cccc.........cc.cc..................ccccccccccccccc",
+"cccccccccccccccccccccccccccccc.......cc...........cc.c....................cccccccccccccccc",
+"cccccccccccccccccccccccccccccccc.....c..........c.........................cccccccccccccccc",
+"cccccccccccccccccccccccccccccccc.........................................ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc........\"\"..............................ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc....\"c\"\"\"\"\"..............................cccccccccccccccc",
+"cccccccccccccccccccccccccccccccc..c\"\"\"\"\"\"\"\"\"\".........ccccc.................cccccccccccccc",
+"ccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\".......cccccccc....cccc..........cccccccccccc",
+"cccccccccccccccccccccccccccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccc....ccccc............ccccccccc",
+"ccccccccccccccccccccccc.c.......\"\"\"\"\"\"\"\"\"\"\"\"\"\".cccccccccccccc...cccccc..c............ccccc",
+"cccccccccccccccccccc.............\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccc...ccccccccc............ccccc",
+"cccccccccccccccc.................\"\"\"\"\"\"\"\"cccccccccccccccccccc...ccccccccc..........ccccccc",
+"ccccccccccccc.....................\"\"\"\"\"\"cccccccccc.....cccccc....ccccccccccc....cccccccccc",
+"cccccccccccc.......................\"\"\"\"\"cccccccc..\"\"\"...cccc.....cccccccccccc.cccccccccccc",
+"ccccccccccc.........................\"\"\"\".cccccc..\"\"\"\"\"..cccc.....ccccccccccccccccccccccccc",
+"cccccccccc..............ccccccc..........ccccc...\"\"\"\"\"....c.....cccccccccccccccccccccccccc",
+"cccccccccc...........cccccccccccc..cc...........\"\"\"\"\"\"\".........cccccccccccccccccccccccccc",
+"ccccccccc...........ccccccccccccccccccc........\"\"\"\"\"\"\".........ccccccccccccccccccccccccccc",
+"ccccccccc...........ccccccccccccccccccccc.....\"\"\"\"\"\"\"\"\".......cccccccccccccccccccccccccccc",
+"ccccccccc.......ccccccccccccccccccccccccccc..\"\"\"\"\"\"\"\"\"\"......ccccccccccccccccccccccccccccc",
+"ccccccccc.......cccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"..ccccccccccccccccccccccccccccccccc",
+"ccccccccc.......cccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...ccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...ccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...ccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...ccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...ccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...ccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...ccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"......c..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".................cc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccc..............c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccc..............c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc............c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc.........ccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc...........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".ccccccc...........cc\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...cccc.cc........ccc\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"....cc.............cc\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"....................ccc\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"....................cccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"...............\"\"\"\".c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c.............\"\"\"\"\"\".c\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccc...cc\"\"\"\"\".c\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c\"\"cccc\"cc...ccc\"\"\"\".cc\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c\"\"\"\"\"\"\"cc...ccc\"\"\"...c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c\"\"\"\"\"\"\"\"....ccc\"\"\"...c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c\"\"\"\"\"\"\"\"....cccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c\"\"\"\"\"\"\"\"\"....ccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"\"\"\"\".....cccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"\"\"\"\"\"....cccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"\"\"\"\"\"....cccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccc\"\"\"\"\"\"\"....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccc\"\"\"\"\"\"\"......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccc\"\"\"\"\"\"........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc\"\"\"\"\".........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_ROUTE_2",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 15,
+"y": 64,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "left",
+"arrive": [
+14.5,
+64.9
+],
+"dest": 31,
+"type": 8
+},
+{
+"x": 81,
+"y": 50,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "left",
+"arrive": [
+80.4,
+50.2
+],
+"dest": 33,
+"type": 8
+},
+{
+"x": 11,
+"y": 128,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 302,
+"face": "up",
+"arrive": [
+11.4,
+127.4
+],
+"dest": 13,
+"type": 0
+},
+{
+"x": 19,
+"y": 82,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 301,
+"face": "down",
+"arrive": [
+19.5,
+83.3
+],
+"dest": 49,
+"type": 1
+},
+{
+"x": 5,
+"y": 77,
+"w": 1,
+"h": 1,
+"id": 305,
+"to": 301,
+"face": "down",
+"arrive": [
+5.2,
+77.8
+],
+"dest": 72,
+"type": 1
+},
+{
+"x": 0,
+"y": 70,
+"w": 1,
+"h": 1,
+"id": 306,
+"to": 301,
+"face": "down",
+"arrive": [
+0.1,
+70.8
+],
+"dest": 73,
+"type": 1
+},
+{
+"x": 59,
+"y": 35,
+"w": 1,
+"h": 1,
+"id": 307,
+"to": 301,
+"face": "down",
+"arrive": [
+60.0,
+35.9
+],
+"dest": 79,
+"type": 1
+},
+{
+"x": 78,
+"y": 33,
+"w": 1,
+"h": 1,
+"id": 308,
+"to": 301,
+"face": "left",
+"arrive": [
+76.8,
+34.2
+],
+"dest": 6,
+"type": 0
+},
+{
+"x": 31,
+"y": 108,
+"w": 1,
+"h": 1,
+"id": 309,
+"to": 301,
+"face": "left",
+"arrive": [
+30.4,
+108.1
+],
+"dest": 28,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 76,
+"y": 47,
+"model": 845,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 2.5
+},
+{
+"n": 8,
+"x": 61,
+"y": 40,
+"model": 867,
+"script": 219,
+"flag": 31081,
+"move": 5,
+"dir": 0,
+"h": 1.04
+},
+{
+"n": 18,
+"x": 7,
+"y": 80,
+"model": 905,
+"script": 332,
+"flag": 31543,
+"move": 5,
+"dir": 1,
+"h": -5.01
+},
+{
+"n": 19,
+"x": 73,
+"y": 41,
+"model": 915,
+"script": 5,
+"flag": 31562,
+"move": 5,
+"dir": 2,
+"h": 2.54
+},
+{
+"n": 20,
+"x": 76,
+"y": 31,
+"model": 916,
+"script": 107,
+"flag": 15,
+"move": 3,
+"dir": 1,
+"h": 3.45
+},
+{
+"n": 21,
+"x": 7,
+"y": 88,
+"model": 1722,
+"script": 54,
+"flag": 4,
+"move": 3,
+"dir": 0,
+"h": -5.01
+},
+{
+"n": 22,
+"x": 9,
+"y": 116,
+"model": 0,
+"script": 61,
+"flag": 5,
+"move": 3,
+"dir": 0,
+"h": -7.39
+},
+{
+"n": 23,
+"x": 22,
+"y": 105,
+"model": 0,
+"script": 62,
+"flag": 7,
+"move": 9,
+"dir": 1,
+"h": -5.01
+},
+{
+"n": 2,
+"x": 64,
+"y": 35,
+"model": 0,
+"script": 69,
+"flag": 8,
+"move": 9,
+"dir": 1,
+"h": 2.44
+},
+{
+"n": 3,
+"x": 53,
+"y": 30,
+"model": 0,
+"script": 52,
+"flag": 13,
+"move": 3,
+"dir": 0,
+"h": 2.44
+},
+{
+"n": 4,
+"x": 17,
+"y": 53,
+"model": 1499,
+"script": 346,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": -4.93
+},
+{
+"n": 5,
+"x": 18,
+"y": 55,
+"model": 1499,
+"script": 347,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": -4.91
+},
+{
+"n": 6,
+"x": 18,
+"y": 55,
+"model": 1499,
+"script": 348,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": -4.91
+},
+{
+"n": 7,
+"x": 17,
+"y": 53,
+"model": 1499,
+"script": 349,
+"flag": 0,
+"move": 0,
+"dir": 3,
+"h": -4.93
+},
+{
+"n": 9,
+"x": 4,
+"y": 80,
+"model": 1586,
+"script": 61,
+"flag": 37542,
+"move": 3,
+"dir": 1,
+"h": -5.01
+},
+{
+"n": 11,
+"x": 23,
+"y": 63,
+"model": 1347,
+"script": 51,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 12,
+"x": 23,
+"y": 65,
+"model": 1347,
+"script": 53,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 13,
+"x": 23,
+"y": 67,
+"model": 1347,
+"script": 67,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 14,
+"x": 23,
+"y": 68,
+"model": 1347,
+"script": 68,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 15,
+"x": 23,
+"y": 68,
+"model": 1347,
+"script": 63,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 16,
+"x": 23,
+"y": 83,
+"model": 1701,
+"script": 61,
+"flag": 52440,
+"move": 5,
+"dir": 0,
+"h": -5.01
+},
+{
+"n": 17,
+"x": 23,
+"y": 86,
+"model": 1558,
+"script": 143,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [
+{
+"x": 48,
+"y": 33,
+"item": 28,
+"name": "Revive",
+"flag": 2534,
+"hidden": false,
+"zone": 7
+},
+{
+"x": 24,
+"y": 104,
+"item": 14,
+"name": "Heal Ball",
+"flag": 2537,
+"hidden": false,
+"zone": 7
+},
+{
+"x": 57,
+"y": 55,
+"item": 26,
+"name": "Super Potion",
+"flag": 2535,
+"hidden": false,
+"zone": 7
+},
+{
+"x": 42,
+"y": 55,
+"item": 90,
+"name": "Stardust",
+"flag": 2667,
+"hidden": true,
+"zone": 7
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_ROUTE_3": {
+"name": "ALOLA_ROUTE_3",
+"world": 4,
+"origin": [
+150,
+20
+],
+"w": 55,
+"h": 64,
+"outdoor": true,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccc..\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccc",
+"ccccccccccc.\"\"\"\"\"\"\"\".cccccccccccccccccccccccccccccccccc",
+"ccccccccccc\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccc",
+"ccccccccccc\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc",
+"cccccccccc..\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc",
+"cccccccccc.\"\"\"\"\"...\"\"\"\"cccccccccccccccccccccccccccccccc",
+"cccccccccc.\"\"\"\"\"...c\"\"\"..cccccccccccccccccccccccccccccc",
+"cccccccccc.\"\"\"\"c...c\"\"....ccccccccccccccccccccccccccccc",
+"cccccccccc..cccc....ccc...ccccccccccccccccccccccccccccc",
+"ccccccccccccc.........ccccccccccccccccccccccccccccccccc",
+"cccccccccc...............cccccccccccccccccccccccccccccc",
+"cccccc....................ccccccccccccccccccccccccccccc",
+"cccccc......................ccccccccccccccccccccccccccc",
+"ccccc........................cccccccccccccccccccccccccc",
+"cccc.......ccccccccc..........ccccccccccccccccccccccccc",
+"c..........cccccccccc..........cccccccccccccccccccccccc",
+".........ccccccccccccccc........ccccccccccccccccccccccc",
+".......ccccccccccccccccccc......ccccccccccccccccccccccc",
+".....ccccccccc...cccccccccc......cccccccccccccccccccccc",
+".....cccccc........cccccccc......cccccccccccccccccccccc",
+"...ccc.................ccccccc....ccccccccccccccccccccc",
+"..cccc.....cccc..........ccccc....ccccccccccccccccccccc",
+"..ccccc...cccccc..ccc.....ccccc....cccccccccccccccccccc",
+"..cccc....cccccccccccc....ccccc....cccccccccccccccccccc",
+"...........cccccccccccc...ccccc.....ccccccccccccccccccc",
+"............ccccccc.ccccc.ccccc....cccccccccccccccccccc",
+".....................ccccc.ccc....ccccccccccccccccccccc",
+".ccccc..cccc.........ccccc........ccccccccccccccccccccc",
+"ccccccccccccccccccc...ccc........cccccccccccccccccccccc",
+"ccccccccccccccccccccc.cc.........cccccccccccccccccccccc",
+"cccccccccccccccccccccc............ccccccccccccccccccccc",
+"cccccccccccccccccccccccc.c........cccccccccccc.......cc",
+"cccccccccccccccccccccccccccc.......ccccccccccc.........",
+"ccccccccccccccccccccccccccccc........ccccccccc.........",
+"ccccccccccccccccccccccccccccc........cccccccccc.......\"",
+"cccccccccccccccccccccccccccccc........cccccccccc....\"\"\"",
+"ccccccccccccccccccccccccccccc.........cccccccccc....\"\"\"",
+"cccccccccccccccccccccccccccc..........cccccccccc....\"\"\"",
+"ccccccccccccccccccccccccccc.....ccc....ccccccccc....\"\"\"",
+"cccccccccccccccccccccccccc.....cccc....cccccccccc....\"\"",
+"ccccccccccccccccccccccccc....cccccc.....ccccccccc....\"\"",
+"cccccccccccccccccccccccccc..ccccccc.....cccccccccc....\"",
+"cccccccccccccccccccccccccccccccccc.......ccccccccc....\"",
+"cccccccccccccccccccccccccccccccccc........ccccccccc....",
+"cccccccccccccccccccccccccccccccccc.........cccccccc....",
+"cccccccccccccccccccccccccccccccccc.........cccccccc....",
+"cccccccccccccccccccccccccccccccccc.........ccccccc.....",
+"cccccccccccccccccccccccccccccccccc.........ccccccc.....",
+"ccccccccccccccccccccccccccccccccccc.........ccccc......",
+"ccccccccccccccccccccccccccccccccccc....................",
+"ccccccccccccccccccccccccccccccccccc...................c",
+"ccccccccccccccccccccccccccccccccccc................cccc",
+"ccccccccccccccccccccccccccccccccccc..............cccccc",
+"ccccccccccccccccccccccccccccccccccc...c...c....cccccccc"
+],
+"scene": "A_ALOLA_ROUTE_3",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 28,
+"y": 49,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 302,
+"face": "right",
+"arrive": [
+29.9,
+48.5
+],
+"dest": 29,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 37,
+"y": 46,
+"model": 0,
+"script": 82,
+"flag": 50080,
+"move": 3,
+"dir": 2,
+"h": 7.99
+},
+{
+"n": 2,
+"x": 30,
+"y": 45,
+"model": 904,
+"script": 219,
+"flag": 5,
+"move": 5,
+"dir": 3,
+"h": 8.44
+},
+{
+"n": 5,
+"x": 30,
+"y": 48,
+"model": 1289,
+"script": 2,
+"flag": 7,
+"move": 5,
+"dir": 0,
+"h": 7.58
+},
+{
+"n": 6,
+"x": 30,
+"y": 42,
+"model": 917,
+"script": 5,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 8.92
+},
+{
+"n": 10,
+"x": 36,
+"y": 63,
+"model": 1728,
+"script": 61,
+"flag": 52640,
+"move": 3,
+"dir": 2,
+"h": 4.33
+},
+{
+"n": 11,
+"x": 32,
+"y": 46,
+"model": 1259,
+"script": 140,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 8.16
+},
+{
+"n": 3,
+"x": 33,
+"y": 45,
+"model": 1259,
+"script": 141,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 8.02
+},
+{
+"n": 4,
+"x": 35,
+"y": 44,
+"model": 1259,
+"script": 142,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 8.41
+}
+],
+"items": [
+{
+"x": 47,
+"y": 42,
+"item": 410,
+"name": "TM83",
+"flag": 2539,
+"hidden": false,
+"zone": 6
+},
+{
+"x": 19,
+"y": 35,
+"item": 244,
+"name": "Sharp Beak",
+"flag": 2540,
+"hidden": false,
+"zone": 6
+},
+{
+"x": 24,
+"y": 17,
+"item": 14,
+"name": "Heal Ball",
+"flag": 2541,
+"hidden": false,
+"zone": 6
+},
+{
+"x": 16,
+"y": 32,
+"item": 90,
+"name": "Stardust",
+"flag": 2542,
+"hidden": true,
+"zone": 6
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"HAUOLI_CEMETERY": {
+"name": "HAUOLI_CEMETERY",
+"world": 22,
+"origin": [
+0,
+0
+],
+"w": 42,
+"h": 42,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccc..................ccccccccccc",
+"ccccccccccccc..................ccccccccccc",
+"ccccccccccccc..................ccccccccccc",
+"ccccccccccccc..................ccccccccccc",
+"cccccccccccccc...ccccccc...ccccc.ccccccccc",
+"ccccccccccc....................c..cccccccc",
+"ccccccccccc\"\"..................c..cccccccc",
+"cccccccccc\"\"\"\".................c..cccccccc",
+"cccccccccc\"\"\"\"ccccccc....ccccccc..cccccccc",
+"cccccccccc\"\"\"\"ccccccc....ccccccc..cccccccc",
+"cccccccccc\"\"\"\"c................c..cccccccc",
+"cccccccccc\"\"\"\"c................c..cccccccc",
+"cccccccccc\"\"\"\"c................c..cccccccc",
+"cccccccccc\"\"\"\"c................c\"..ccccccc",
+"cccccccccc.\"\"\"cccccc.....cccccc\"\"\"\"ccccccc",
+"cc............c.............\"\"\"\"\"\"\"ccccccc",
+"cc.........................\"\"\"\"\"\"\"\"ccccccc",
+"cc.........................\"\"\"\"\"\"\"\"ccccccc",
+"cc.........................\"\"\"\"\"\"ccccccccc",
+"cccccccc...................\"\"\"cccccccccccc",
+"ccccccccccccccccc....ccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_HAUOLI_CEMETERY",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 6,
+"y": 30,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 309,
+"face": "right",
+"arrive": [
+8.1,
+30.9
+],
+"dest": 7,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 13,
+"y": 14,
+"model": 1400,
+"script": 79,
+"flag": 50340,
+"move": 3,
+"dir": 0,
+"h": -0.16
+},
+{
+"n": 2,
+"x": 18,
+"y": 19,
+"model": 1387,
+"script": 197,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 28,
+"y": 24,
+"model": 1525,
+"script": 20,
+"flag": 1,
+"move": 5,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 10,
+"y": 31,
+"model": 1658,
+"script": 324,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 12,
+"y": 32,
+"model": 1658,
+"script": 326,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 15,
+"y": 31,
+"model": 1658,
+"script": 328,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 7,
+"x": 16,
+"y": 30,
+"model": 1659,
+"script": 219,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 0.0
+}
+],
+"items": [
+{
+"x": 32,
+"y": 18,
+"item": 694,
+"name": "TM100",
+"flag": 2566,
+"hidden": false,
+"zone": 28
+},
+{
+"x": 10,
+"y": 28,
+"item": 3,
+"name": "Great Ball",
+"flag": 2571,
+"hidden": true,
+"zone": 28
+},
+{
+"x": 23,
+"y": 25,
+"item": 38,
+"name": "Ether",
+"flag": 2570,
+"hidden": true,
+"zone": 28
+},
+{
+"x": 15,
+"y": 27,
+"item": 22,
+"name": "Paralyze Heal",
+"flag": 2567,
+"hidden": false,
+"zone": 28
+},
+{
+"x": 15,
+"y": 14,
+"item": 26,
+"name": "Super Potion",
+"flag": 2568,
+"hidden": false,
+"zone": 28
+},
+{
+"x": 29,
+"y": 17,
+"item": 87,
+"name": "Big Mushroom",
+"flag": 2569,
+"hidden": false,
+"zone": 28
+},
+{
+"x": 22,
+"y": 18,
+"item": 310,
+"name": "Spooky Plate",
+"flag": 2849,
+"hidden": true,
+"zone": 28
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"BERRY_FIELDS": {
+"name": "BERRY_FIELDS",
+"world": 25,
+"origin": [
+4,
+3
+],
+"w": 35,
+"h": 24,
+"outdoor": true,
+"rows": [
+"ccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccc",
+"ccccccc..cccc.........ccccccccc..cc",
+"ccccccc..cccc....c....ccccccccc..cc",
+"cc..ccc..ccc.............cccccc..cc",
+"cc...cc..................c..ccc..cc",
+"cc.......................c..ccc..cc",
+"cc..........................ccc..cc",
+"cc..........................ccc..cc",
+"cc...............................cc",
+"cc...............................cc",
+"cc........................ccc....cc",
+"cc..ccc..ccc..cccc.....ccc..cccc.cc",
+"cc..ccc..ccc..cccc.....ccc..cccc.cc",
+"ccc.ccc..ccc..cccc.....ccc..cccc.cc",
+"ccccccc..ccc..cccc.....ccc..cccc.cc",
+"cc..ccc..ccc..cccc.....ccc..cccc.cc",
+"cc..ccc..ccc..cccc.....ccc..cccc.cc",
+"cc..ccc..ccc..cccc.....ccc..cccc.cc",
+"cc...........cc..................cc",
+"ccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_BERRY_FIELDS",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 2,
+"y": 8,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "right",
+"arrive": [
+3.7,
+8.4
+],
+"dest": 7,
+"type": 8
+},
+{
+"x": 27,
+"y": 8,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "left",
+"arrive": [
+26.3,
+8.5
+],
+"dest": 54,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 16,
+"y": 6,
+"model": 0,
+"script": 61,
+"flag": 2,
+"move": 3,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 15,
+"y": 5,
+"model": 0,
+"script": 158,
+"flag": 5,
+"move": 3,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 26,
+"y": 18,
+"model": 0,
+"script": 52,
+"flag": 52100,
+"move": 3,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [
+{
+"x": 3,
+"y": 20,
+"item": 87,
+"name": "Big Mushroom",
+"flag": 2586,
+"hidden": false,
+"zone": 31
+},
+{
+"x": 31,
+"y": 4,
+"item": 222,
+"name": "Silver Powder",
+"flag": 2585,
+"hidden": false,
+"zone": 31
+},
+{
+"x": 29,
+"y": 12,
+"item": 79,
+"name": "Repel",
+"flag": 2587,
+"hidden": true,
+"zone": 31
+},
+{
+"x": 2,
+"y": 15,
+"item": 22,
+"name": "Paralyze Heal",
+"flag": 2669,
+"hidden": true,
+"zone": 31
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"MELEMELE_MEADOW": {
+"name": "MELEMELE_MEADOW",
+"world": 23,
+"origin": [
+3,
+4
+],
+"w": 45,
+"h": 46,
+"outdoor": true,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccc.ccccccccccccccccccc.cc",
+"cccccccccccccccccccccc\"\"\"....ccccccccccc...cc",
+"ccccccccccccccccccc\".c\"\"\"\"....cccccccc....ccc",
+"cccccccccccccccccc\"..\"\"\"\"\".......cc.....ccccc",
+"ccccccccccccccccc\"..c\"\"\"\"\"\"...........ccccccc",
+"cccccccccccccccc\"..c\"\"\"\"\"\"\".........ccccccccc",
+"cccccccccccccc\"...\"\"\"\"\"\"\"\"\"........cccccccccc",
+"cccccccccccccc..c\"\"\"\"\"\"\"\"\".........cccccccccc",
+"ccccccccccccc..\"\"\"\"\"\"\"\"\"\"..........cccccccccc",
+"cccccccccccc...\"\"\"\"\"\"\"\"\"\"..........cccccccccc",
+"cccccccccccc..\"\"\"\"\"\"\"\"\"\"\"\".........cccccccccc",
+"cccccccccccc..cc\"\"\"\"\"\"\"\"\"\"\"\"\"......cccccccccc",
+"cccccccccccc.....\"\"\"\"\"\"\"\"\"\"c\"\"....ccccccccccc",
+"cccccccccccc....c\"\"\"\"\"\"\"\"\"\"c\".....ccccccccccc",
+"cccccccccccc...c\"\"\"\"\"\"\"\"\"\"\"\".....cccccccccccc",
+"ccccccccccccc...c\"\"\"\"\"\"\"\"........cccccccccccc",
+"cccccccccccccc..\"\"\"\"\"\"..........ccccccccccccc",
+"cccccccccccc\"\"\"\"\"\"\"\"\"\"cc........ccccccccccccc",
+"cccccccccc.c\"\"\"\"\"\"\"\"\"ccc.......cccccccccccccc",
+"ccccccccccc\"\"\"\"\"\"\"\"\"\"ccc.cccccccccccccccccccc",
+"cccccccccc\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
+"cccccccccc\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccc",
+"cccccccccc\"\"\"\"\"\"\"cccccccccccccccccccccccccccc",
+"cccccccccccc\"\"ccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_MELEMELE_MEADOW",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 10,
+"y": 25,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "right",
+"arrive": [
+11.5,
+26.6
+],
+"dest": 30,
+"type": 7
+},
+{
+"x": 39,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 302,
+"face": "left",
+"arrive": [
+38.3,
+10.3
+],
+"dest": 6,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 7,
+"y": 9,
+"model": 1681,
+"script": 177,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 1.3
+},
+{
+"n": 2,
+"x": 29,
+"y": 13,
+"model": 903,
+"script": 2,
+"flag": 2,
+"move": 5,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 20,
+"y": 11,
+"model": 0,
+"script": 73,
+"flag": 3,
+"move": 3,
+"dir": 1,
+"h": -0.14
+},
+{
+"n": 4,
+"x": 25,
+"y": 7,
+"model": 0,
+"script": 74,
+"flag": 4,
+"move": 5,
+"dir": 1,
+"h": 0.81
+},
+{
+"n": 5,
+"x": 7,
+"y": 19,
+"model": 17154,
+"script": 87,
+"flag": 52620,
+"move": 5,
+"dir": 3,
+"h": 1.76
+}
+],
+"items": [
+{
+"x": 2,
+"y": 15,
+"item": 245,
+"name": "Poison Barb",
+"flag": 2572,
+"hidden": false,
+"zone": 29
+},
+{
+"x": 26,
+"y": 19,
+"item": 94,
+"name": "Honey",
+"flag": 2575,
+"hidden": true,
+"zone": 29
+},
+{
+"x": 15,
+"y": 26,
+"item": 94,
+"name": "Honey",
+"flag": 2577,
+"hidden": true,
+"zone": 29
+},
+{
+"x": 20,
+"y": 7,
+"item": 94,
+"name": "Honey",
+"flag": 2576,
+"hidden": true,
+"zone": 29
+},
+{
+"x": 15,
+"y": 23,
+"item": 6,
+"name": "Net Ball",
+"flag": 2573,
+"hidden": false,
+"zone": 29
+},
+{
+"x": 24,
+"y": 26,
+"item": 3,
+"name": "Great Ball",
+"flag": 2574,
+"hidden": false,
+"zone": 29
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"SEAWARD_CAVE": {
+"name": "SEAWARD_CAVE",
+"world": 24,
+"origin": [
+11,
+14
+],
+"w": 56,
+"h": 57,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccc.....cccccccccccccccccccccccccc",
+"ccccccccccccccccccccccc.......cccccccccccccccccccccccccc",
+"cccccccccccccccccccccc.......ccccccccccccccccccccccccccc",
+"ccccccccccccccccccccc.........cccccccccccccccccccccccccc",
+"ccccccccccccccccccccc.......cccccccccccccccccccccccccccc",
+"cccccccccccccccccccc.......ccccccccccccccccccccccccccccc",
+"ccccccccc...ccc..cc......ccccccccccccccccccccccccccccccc",
+"ccccccc...........cc....cccccccccccccccccccccccccccccccc",
+"cccc...................ccccccccccccccccccccccccccccccccc",
+"ccc...........cc.......ccccccccccccccccccccccccccccccccc",
+"ccc..........cccc.......cccccccccccccccccccccccccccccccc",
+"cccccccc......cc..........cccccccccccccccccccccccccccccc",
+"cccccccccc.................ccccccccccccccccccccccccccccc",
+"ccccccccccccc........cc.....cccccccccccccccccccccccccccc",
+"cccccccccccccc.....ccccc......cccccccccccccccccccccccccc",
+"ccccccccccccccc....cccccc........ccccccccccccccccccccccc",
+"ccccccccccccccc......cccccc......ccccccccccccccccccccccc",
+"ccccccccccccccc.....ccccccccc....ccccccccccccccccccccccc",
+"ccccccccccccccccc...cccccccccc...ccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc...ccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc...ccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc...ccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc...cccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccc...cccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccc....cccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccc....ccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccc....cccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccc.....cccccccccccccccccccc...ccc",
+"cccccccccccccccccccccccc......cccccccccccccccccc.....ccc",
+"cccccccccccccccccccccc........cccccccccccccccccc.....ccc",
+"ccccccccccccccccccccc..........ccccccc...ccccc......cccc",
+"cccccccccccccccc.........ccc....ccc..........cc.......cc",
+"ccccccccccccccc........ccccc.................c........cc",
+"ccccccccccccc.........ccccccc.......ccccccc.cc........cc",
+"cccccccccccccc......cccccccccc.....cccccccccc......ccccc",
+"ccccccccccccccccccccccccccccc.....ccccccccccc......ccccc",
+"ccccccccccccccccccccccccc........ccccccccccc.....ccccccc",
+"cccccccccccccccccccccccccc......ccccccccccc.....cccccccc",
+"cccccccccccccccccccccccccc......cccccccccc.....ccccccccc",
+"ccccccccccccccccccccccccc.....ccccccccccc.....cccccccccc",
+"cccccccccccccccccccccccccc....ccccccccc......ccccccccccc",
+"ccccccccccccccccccccccccccc......cccc......ccccccccccccc",
+"cccccccccccccccccccccccccccc..............cccccccccccccc",
+"cccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc......ccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc..cccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc..cccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccc...ccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccc..ccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_SEAWARD_CAVE",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 29,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 301,
+"face": "left",
+"arrive": [
+28.8,
+6.0
+],
+"dest": 29,
+"type": 7
+},
+{
+"x": 52,
+"y": 35,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 304,
+"face": "left",
+"arrive": [
+51.1,
+34.7
+],
+"dest": 8,
+"type": 8
+}
+],
+"people": [
+{
+"n": 1,
+"x": 19,
+"y": 12,
+"model": 1679,
+"script": 177,
+"flag": 2,
+"move": 5,
+"dir": 0,
+"h": -2.95
+},
+{
+"n": 2,
+"x": 17,
+"y": 14,
+"model": 1680,
+"script": 346,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": -2.95
+},
+{
+"n": 3,
+"x": 18,
+"y": 16,
+"model": 1680,
+"script": 347,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": -2.95
+},
+{
+"n": 4,
+"x": 14,
+"y": 16,
+"model": 1680,
+"script": 349,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -2.95
+},
+{
+"n": 5,
+"x": 16,
+"y": 18,
+"model": 1680,
+"script": 348,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": -2.87
+}
+],
+"items": [
+{
+"x": 13,
+"y": 28,
+"item": 406,
+"name": "TM79",
+"flag": 2582,
+"hidden": false,
+"zone": 30
+},
+{
+"x": 44,
+"y": 12,
+"item": 268,
+"name": "Expert Belt",
+"flag": 2578,
+"hidden": false,
+"zone": 30
+},
+{
+"x": 43,
+"y": 35,
+"item": 246,
+"name": "Never-Melt Ice",
+"flag": 2579,
+"hidden": false,
+"zone": 30
+},
+{
+"x": 25,
+"y": 39,
+"item": 90,
+"name": "Stardust",
+"flag": 2584,
+"hidden": true,
+"zone": 30
+},
+{
+"x": 31,
+"y": 54,
+"item": 91,
+"name": "Star Piece",
+"flag": 2583,
+"hidden": true,
+"zone": 30
+},
+{
+"x": 28,
+"y": 2,
+"item": 78,
+"name": "Escape Rope",
+"flag": 2580,
+"hidden": false,
+"zone": 30
+},
+{
+"x": 13,
+"y": 12,
+"item": 14,
+"name": "Heal Ball",
+"flag": 2581,
+"hidden": false,
+"zone": 30
+},
+{
+"x": 25,
+"y": 42,
+"item": 26,
+"name": "Super Potion",
+"flag": 2553,
+"hidden": false,
+"zone": 30
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"VERDANT_CAVERN": {
+"name": "VERDANT_CAVERN",
+"world": 27,
+"origin": [
+0,
+0
+],
+"w": 33,
+"h": 64,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccc...ccccccccccccccccccccc",
+"ccccccccc...ccccccccccccccccccccc",
+"ccccccccc...ccccccccc.ccccccccccc",
+"cccccccc..........c.....ccccccccc",
+"cccccccc...................cccccc",
+"ccccccc....................cccccc",
+"ccccccc....cccccc.....ccccccccccc",
+"ccccccc...ccccccc.....ccccccccccc",
+"cccccc....cccccccc...cccccccccccc",
+"cccccc...ccccccccc...cccccccccccc",
+"cccccccccccccccccc..ccccccccccccc",
+"cccccccccccccccccc..ccccccccccccc",
+"ccccccccccccccccc....cc...ccccccc",
+"ccccccccccccccccc....cc...c...ccc",
+"ccccccccccccccccc....cc...c...ccc",
+"cccccccccccccccccc........c...ccc",
+"cccccccccccccccccc........c...ccc",
+"cccccccc.ccccccccc............ccc",
+"cccc......cccccccc.............cc",
+"cccc......ccccc...............ccc",
+"cccc............cc...........cccc",
+"cccc......cccccccc.....cccccccccc",
+"ccccc.....ccccccccc..cccccccccccc",
+"ccccc......cccccccccccccccccccccc",
+"ccccc......cccccccccccccccccccccc",
+"cccccc......ccccccccc.ccccccccccc",
+"cccccc..................ccccccccc",
+"cccccc...................cccccccc",
+"cccccc.....................cccccc",
+"cccccc.......cccccccc.......ccccc",
+"ccccccc.....cccccccccc......ccccc",
+"ccccccc.....cccccccccc.......cccc",
+"ccccccc......ccccccccc..cc...cccc",
+"cccccccc.....ccccccccc...c...cccc",
+"cccccccc.....ccccccccc.......cccc",
+"cccccccc.....ccccccccc.......cccc",
+"cccccccc.....ccccccccc......ccccc",
+"ccccccc......ccccccccc......ccccc",
+"ccccccc......ccccccccc......ccccc",
+"ccccccc......ccccccccc......ccccc",
+"ccccccc......ccccccccc......ccccc",
+"ccccccc......cccccccc.......ccccc",
+"ccccccc........ccccc........ccccc",
+"ccccccc....................cccccc",
+"cccccccc...................cccccc",
+"ccccccccccc...............ccccccc",
+"ccccccccccc............cccccccccc",
+"cccccccccccc.........cccccccccccc",
+"cccccccccccc......ccccccccccccccc",
+"cccccccccccc.....cccccccccccccccc",
+"cccccccccccc.....cccccccccccccccc",
+"cccccccccccc....ccccccccccccccccc",
+"cccccccccccc....ccccccccccccccccc",
+"cccccccccccc.....cccccccccccccccc",
+"ccccccccccc.....ccccccccccccccccc",
+"cccccccccccc....ccccccccccccccccc",
+"cccccccccccc....ccccccccccccccccc",
+"cccccccccccc....ccccccccccccccccc",
+"cccccccccccc....ccccccccccccccccc",
+"cccccccccccc....ccccccccccccccccc",
+"cccccccccccc...cccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_VERDANT_CAVERN",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 14,
+"y": 58,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+14.1,
+57.5
+],
+"dest": 7,
+"type": 8
+},
+{
+"x": 10,
+"y": 3,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 301,
+"face": "down",
+"arrive": [
+10.6,
+5.2
+],
+"dest": 34,
+"type": 8
+}
+],
+"people": [
+{
+"n": 4,
+"x": 10,
+"y": 4,
+"model": 0,
+"script": 107,
+"flag": 2,
+"move": 3,
+"dir": 1,
+"h": 4.82
+},
+{
+"n": 5,
+"x": 17,
+"y": 49,
+"model": 841,
+"script": 20,
+"flag": 30922,
+"move": 5,
+"dir": 2,
+"h": 0.0
+},
+{
+"n": 6,
+"x": 24,
+"y": 4,
+"model": 843,
+"script": 18,
+"flag": 30961,
+"move": 5,
+"dir": 0,
+"h": 4.76
+},
+{
+"n": 7,
+"x": 2,
+"y": 14,
+"model": 843,
+"script": 18,
+"flag": 30960,
+"move": 5,
+"dir": 0,
+"h": 3.7
+},
+{
+"n": 8,
+"x": 8,
+"y": 6,
+"model": 1607,
+"script": 346,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 4.73
+},
+{
+"n": 1,
+"x": 10,
+"y": 7,
+"model": 1607,
+"script": 347,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 4.76
+},
+{
+"n": 2,
+"x": 8,
+"y": 6,
+"model": 1607,
+"script": 349,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 4.76
+},
+{
+"n": 3,
+"x": 10,
+"y": 7,
+"model": 1607,
+"script": 348,
+"flag": 0,
+"move": 0,
+"dir": 1,
+"h": 4.76
+}
+],
+"items": [
+{
+"x": 11,
+"y": 39,
+"item": 358,
+"name": "TM31",
+"flag": 2589,
+"hidden": false,
+"zone": 33
+},
+{
+"x": 25,
+"y": 46,
+"item": 26,
+"name": "Super Potion",
+"flag": 2588,
+"hidden": false,
+"zone": 33
+},
+{
+"x": 29,
+"y": 7,
+"item": 26,
+"name": "Super Potion",
+"flag": 2590,
+"hidden": false,
+"zone": 33
+},
+{
+"x": 25,
+"y": 35,
+"item": 28,
+"name": "Revive",
+"flag": 2592,
+"hidden": true,
+"zone": 33
+},
+{
+"x": 1,
+"y": 16,
+"item": 58,
+"name": "X Defense",
+"flag": 2591,
+"hidden": false,
+"zone": 33
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"VERDANT_CAVERN_DEN": {
+"name": "VERDANT_CAVERN_DEN",
+"world": 28,
+"origin": [
+8,
+2
+],
+"w": 19,
+"h": 37,
+"outdoor": false,
+"rows": [
+"ccccccccccccccccccc",
+"ccccccccccccccccccc",
+"ccccccccc...ccccccc",
+"cccc..........ccccc",
+"cccc.............cc",
+"cccccccc.........cc",
+"cccc...cccc......cc",
+"cccc...c..c..c...cc",
+"ccc..............cc",
+"ccc.............ccc",
+"ccc.........c...ccc",
+"cc..........c...ccc",
+"cc..........c...ccc",
+"cc..........c...ccc",
+"cc..........c...ccc",
+"ccc.............ccc",
+"cccc............ccc",
+"ccccc..........cccc",
+"cccccc.....cccccccc",
+"ccccc.....ccccccccc",
+"ccccc.....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"ccccc.....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"cccccc....ccccccccc",
+"ccccccccccccccccccc",
+"ccccccccccccccccccc"
+],
+"scene": "A_VERDANT_CAVERN_DEN",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 7,
+"y": 30,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "up",
+"arrive": [
+7.8,
+29.5
+],
+"dest": 33,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 7,
+"y": 20,
+"model": 842,
+"script": 20,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 4.92
+},
+{
+"n": 2,
+"x": 7,
+"y": 19,
+"model": 1347,
+"script": 107,
+"flag": 0,
+"move": 0,
+"dir": 0,
+"h": 4.92
+}
+],
+"items": [
+{
+"x": 5,
+"y": 4,
+"item": 373,
+"name": "TM46",
+"flag": 2593,
+"hidden": false,
+"zone": 34
+},
+{
+"x": 11,
+"y": 6,
+"item": 35,
+"name": "Energy Root",
+"flag": 2594,
+"hidden": true,
+"zone": 34
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"BERRY_FIELDS_HOUSE": {
+"name": "BERRY_FIELDS_HOUSE",
+"world": 39,
+"origin": [
+12,
+14
+],
+"w": 16,
+"h": 11,
+"outdoor": false,
+"rows": [
+"cccccccccccccccc",
+"cccccccccccccccc",
+"cccccccccccccccc",
+"cccc.c......cccc",
+"cccc.c.......ccc",
+"ccc..c....cc.ccc",
+"cc.....cc..ccccc",
+"cc...........ccc",
+"cc...........ccc",
+"cccccccccccccccc",
+"cccccccccccccccc"
+],
+"scene": "A_BERRY_FIELDS_HOUSE",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 2,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 302,
+"face": "right",
+"arrive": [
+2.8,
+6.8
+],
+"dest": 31,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 8,
+"y": 7,
+"model": 0,
+"script": 158,
+"flag": 2,
+"move": 7,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 8,
+"y": 3,
+"model": 0,
+"script": 158,
+"flag": 3,
+"move": 7,
+"dir": 0,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 12,
+"y": 7,
+"model": 0,
+"script": 158,
+"flag": 4,
+"move": 7,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 4,
+"x": 12,
+"y": 8,
+"model": 0,
+"script": 158,
+"flag": 5,
+"move": 7,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 5,
+"x": 4,
+"y": 7,
+"model": 0,
+"script": 158,
+"flag": 1,
+"move": 7,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R2_ROOM_49": {
+"name": "ALOLA_R2_ROOM_49",
+"world": 37,
+"origin": [
+12,
+11
+],
+"w": 16,
+"h": 17,
+"outdoor": false,
+"rows": [
+"cccccccccccccccc",
+"cccccccccccccccc",
+"cccccccccccccccc",
+"cccccccccccccccc",
+"ccccccccc.cccccc",
+"ccccccc......ccc",
+"cccc.........ccc",
+"cccc......cc.ccc",
+"cccc.c.....c.ccc",
+"cccc.c.......ccc",
+"ccc..cc...cccccc",
+"ccc.........cccc",
+"cccc........cccc",
+"ccccccc..ccccccc",
+"cccccccc.ccccccc",
+"cccccccccccccccc",
+"cccccccccccccccc"
+],
+"scene": "A_ALOLA_R2_ROOM_49",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 8,
+"y": 14,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 304,
+"face": "up",
+"arrive": [
+8.0,
+13.5
+],
+"dest": 7,
+"type": 9
+},
+{
+"x": 9,
+"y": 4,
+"w": 1,
+"h": 1,
+"id": 302,
+"to": 303,
+"face": "down",
+"arrive": [
+9.7,
+5.3
+],
+"dest": 50,
+"type": 1
+}
+],
+"people": [
+{
+"n": 1,
+"x": 5,
+"y": 11,
+"model": 0,
+"script": 56,
+"flag": 5,
+"move": 9,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R2_ROOM_50": {
+"name": "ALOLA_R2_ROOM_50",
+"world": 37,
+"origin": [
+95,
+16
+],
+"w": 10,
+"h": 9,
+"outdoor": false,
+"rows": [
+"cccccccccc",
+"cccccccccc",
+"cccccccccc",
+"cccc...ccc",
+"ccc....ccc",
+"ccc..ccccc",
+"ccc..ccccc",
+"cccccccccc",
+"cccccccccc"
+],
+"scene": "A_ALOLA_R2_ROOM_50",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 4,
+"y": 6,
+"w": 1,
+"h": 1,
+"id": 303,
+"to": 302,
+"face": "up",
+"arrive": [
+4.0,
+6.0
+],
+"dest": 49,
+"type": 9
+}
+],
+"people": [
+{
+"n": 2,
+"x": 5,
+"y": 3,
+"model": 1354,
+"script": 62,
+"flag": 50761,
+"move": 9,
+"dir": 0,
+"h": 0.0
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R2_ROOM_72": {
+"name": "ALOLA_R2_ROOM_72",
+"world": 57,
+"origin": [
+14,
+15
+],
+"w": 13,
+"h": 12,
+"outdoor": false,
+"rows": [
+"ccccccccccccc",
+"ccccccccccccc",
+"ccccccccccccc",
+"ccccccccccccc",
+"ccccccccccccc",
+"cccccccc.cccc",
+"ccc......cccc",
+"ccc......cccc",
+"cccc.....cccc",
+"ccccc..cccccc",
+"ccccccccccccc",
+"ccccccccccccc"
+],
+"scene": "A_ALOLA_R2_ROOM_72",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 5,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 305,
+"face": "up",
+"arrive": [
+6.0,
+8.8
+],
+"dest": 7,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 6,
+"y": 4,
+"model": 1587,
+"script": 61,
+"flag": 2,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 8,
+"y": 6,
+"model": 0,
+"script": 59,
+"flag": 3,
+"move": 9,
+"dir": 1,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 8,
+"y": 7,
+"model": 1588,
+"script": 332,
+"flag": 4,
+"move": 9,
+"dir": 2,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R2_ROOM_73": {
+"name": "ALOLA_R2_ROOM_73",
+"world": 58,
+"origin": [
+2,
+2
+],
+"w": 12,
+"h": 12,
+"outdoor": false,
+"rows": [
+"cccccccccccc",
+"cccccccccccc",
+"cccccccccccc",
+"ccc.cccccccc",
+"ccc..ccccccc",
+"ccc......ccc",
+"ccc......ccc",
+"ccc.....cccc",
+"ccccc..ccccc",
+"ccccc.cccccc",
+"cccccccccccc",
+"cccccccccccc"
+],
+"scene": "A_ALOLA_R2_ROOM_73",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 5,
+"y": 9,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 306,
+"face": "up",
+"arrive": [
+5.9,
+8.6
+],
+"dest": 7,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 4,
+"y": 3,
+"model": 1286,
+"script": 148,
+"flag": 3,
+"move": 7,
+"dir": 2,
+"h": 0.01
+},
+{
+"n": 2,
+"x": 3,
+"y": 7,
+"model": 1286,
+"script": 89,
+"flag": 2,
+"move": 8,
+"dir": 3,
+"h": 0.01
+},
+{
+"n": 3,
+"x": 7,
+"y": 7,
+"model": 1286,
+"script": 74,
+"flag": 4,
+"move": 8,
+"dir": 3,
+"h": 0.01
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"ALOLA_R2_ROOM_79": {
+"name": "ALOLA_R2_ROOM_79",
+"world": 64,
+"origin": [
+4,
+4
+],
+"w": 32,
+"h": 26,
+"outdoor": false,
+"rows": [
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"ccccccccccc...cccc...ccccccccccc",
+"cccccccccc....cccc....cccccccccc",
+"ccccccccc.....cccc......cccccccc",
+"cccccccc......cccc......cccccccc",
+"cccccccc................cccccccc",
+"cccccccc..c...........cccccccccc",
+"cccccccc.cc..........ccccccccccc",
+"cccccccccccc........cccccccccccc",
+"cccccccccccccc....cccccccccccccc",
+"ccccccccccccccc...cccccccccccccc",
+"ccccccccccccccc...cccccccccccccc",
+"cccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccc"
+],
+"scene": "A_ALOLA_R2_ROOM_79",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 16,
+"y": 22,
+"w": 1,
+"h": 1,
+"id": 301,
+"to": 307,
+"face": "up",
+"arrive": [
+16.0,
+22.0
+],
+"dest": 7,
+"type": 9
+}
+],
+"people": [
+{
+"n": 1,
+"x": 10,
+"y": 16,
+"model": 883,
+"script": 219,
+"flag": 1,
+"move": 9,
+"dir": 0,
+"h": 0.0
+},
+{
+"n": 2,
+"x": 16,
+"y": 16,
+"model": 0,
+"script": 66,
+"flag": 5030,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 5,
+"x": 9,
+"y": 13,
+"model": 0,
+"script": 61,
+"flag": 5292,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 6,
+"x": 21,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5400,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 7,
+"x": 22,
+"y": 13,
+"model": 0,
+"script": 64,
+"flag": 5402,
+"move": 9,
+"dir": 1,
+"h": -0.02
+},
+{
+"n": 8,
+"x": 18,
+"y": 14,
+"model": 0,
+"script": 54,
+"flag": 2,
+"move": 9,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 9,
+"x": 9,
+"y": 18,
+"model": 0,
+"script": 58,
+"flag": 3,
+"move": 8,
+"dir": 3,
+"h": 0.0
+},
+{
+"n": 10,
+"x": 20,
+"y": 18,
+"model": 0,
+"script": 68,
+"flag": 5220,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 3,
+"x": 14,
+"y": 16,
+"model": 1232,
+"script": 184,
+"flag": 5755,
+"move": 9,
+"dir": 1,
+"h": 0.0
+},
+{
+"n": 4,
+"x": 12,
+"y": 14,
+"model": 0,
+"script": 74,
+"flag": 51052,
+"move": 9,
+"dir": 1,
+"h": 0.04
+}
+],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+},
+"KALAE_BAY": {
+"name": "KALAE_BAY",
+"world": 4,
+"origin": [
+205,
+20
+],
+"w": 95,
+"h": 115,
+"outdoor": true,
+"rows": [
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc.ccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+".....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ssssssccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"oooossscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"oooooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ooooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"oooooooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"oooooooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ooooooooosssccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"oooooooooossscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"oooooooooooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"oo...oooooooosocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"c......oooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"...ooooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"\"..ooooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccc\"\"\"...oooooscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccc\"\"\"...oooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccc\"\"\"\"..oooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"\"...oooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"\"...oooosccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"....oooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc\"\"\"...ooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc......ooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc.....oooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc....ooooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cc....ooooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccc...ooooooosccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccc..ooooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccc..oooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccc..oooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccc..oooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccc..oooossccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccc..oooooosccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccc.ooooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccc.oooooooosscccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccoooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"cccccoooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "A_KALAE_BAY",
+"scene_at": [
+0,
+0
+],
+"doors": [
+{
+"x": 2,
+"y": 58,
+"w": 1,
+"h": 1,
+"id": 304,
+"to": 302,
+"face": "right",
+"arrive": [
+3.7,
+59.4
+],
+"dest": 30,
+"type": 8
+}
+],
+"people": [
+{
+"n": 12,
+"x": 6,
+"y": 60,
+"model": 0,
+"script": 72,
+"flag": 52900,
+"move": 5,
+"dir": 3,
+"h": -12.02
+},
+{
+"n": 7,
+"x": 1,
+"y": 54,
+"model": 0,
+"script": 90,
+"flag": 2,
+"move": 3,
+"dir": 1,
+"h": 4.83
+}
+],
+"items": [
+{
+"x": 25,
+"y": 62,
+"item": 332,
+"name": "TM05",
+"flag": 2545,
+"hidden": false,
+"zone": 8
+},
+{
+"x": 10,
+"y": 86,
+"item": 88,
+"name": "Pearl",
+"flag": 2986,
+"hidden": true,
+"zone": 8
+},
+{
+"x": 7,
+"y": 51,
+"item": 7,
+"name": "Dive Ball",
+"flag": 2547,
+"hidden": false,
+"zone": 8
+},
+{
+"x": 24,
+"y": 76,
+"item": 89,
+"name": "Big Pearl",
+"flag": 2987,
+"hidden": true,
+"zone": 8
+},
+{
+"x": 7,
+"y": 111,
+"item": 537,
+"name": "Prism Scale",
+"flag": 2546,
+"hidden": false,
+"zone": 8
+},
+{
+"x": 57,
+"y": 36,
+"item": 25,
+"name": "Hyper Potion",
+"flag": 2927,
+"hidden": false,
+"zone": 8
+},
+{
+"x": 32,
+"y": 32,
+"item": 91,
+"name": "Star Piece",
+"flag": 2935,
+"hidden": true,
+"zone": 8
+},
+{
+"x": 1,
+"y": 88,
+"item": 8,
+"name": "Nest Ball",
+"flag": 2544,
+"hidden": false,
+"zone": 6
+}
+],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {}
+}
+}

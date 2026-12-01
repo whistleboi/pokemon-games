@@ -462,7 +462,7 @@ def _run_story_event(state, key, check, show):
         if getattr(state, "room", None) and hasattr(state, "player"):   # (back where you stood afterwards: Elm's Lab, HGSS)
             game.walk_town_pos = (state.area_key, tuple(state.player), (0, 1))
             game.walk_town_room = (state.area_key, state.room)
-        elif hasattr(state, "player") and hasattr(state, "area_key") and reg in ("UNOVA", "KALOS"):   # (outdoors: Bianca's case at the Aspertia Outlook, B2W2; Tierno's at Aquacorde's cafe table, X, 11-29)
+        elif hasattr(state, "player") and hasattr(state, "area_key") and reg in ("UNOVA", "KALOS", "ALOLA"):   # (outdoors: Bianca's case at the Aspertia Outlook, B2W2; Tierno's at Aquacorde's cafe table, X, 11-29; Kukui on the outskirts' hill, USUM 11-30)
             game.walk_town_pos = (state.area_key, tuple(state.player), (0, 1))
             game.walk_town_room = None
         go = lambda: game.change_state(StarterSelectionState(game, starter_ids=ids, region=reg))
@@ -557,6 +557,10 @@ def _run_story_event(state, key, check, show):
         if item == "balls":
             story.balls_left = getattr(story, "balls_left", 0) + qty  # the one ball count
             lines.append(f"You received {qty} Poke Balls!")
+            continue
+        if item == "money":   # (money from someone: Mom's $30,000 as you leave for Kukui's lab, USUM; 11-30)
+            story.money = getattr(story, "money", 0) + qty
+            lines.append(f"{getattr(game, 'player_name', 'You')} received ${qty:,}!")
             continue
         story.inventory[item] = story.inventory.get(item, 0) + qty
         lines.append(f"{getattr(game, 'player_name', 'You')} received the {forms.item_label(item).upper()}!")
