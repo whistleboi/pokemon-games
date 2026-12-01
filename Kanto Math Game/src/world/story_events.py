@@ -805,6 +805,11 @@ EVENTS.update({   # (Alola batch 4, main 11-30: Bulbapedia's USUM part 7 - Dexio
                      "player_lost": ["Hau: Yes! Our Z-Move was awesome! Let's both keep training!"]}}},
 })
 
+EVENTS.update({   # (Alola batch 6, main 12-01: USUM part 11 - Looker on Route 9, a Thunder Stone)
+    "al_r9_looker": {"lines": ["{player_name} received a Thunder Stone!"], "gift_item": {"THUNDER_STONE": 1},
+                     "flag": "al_r9_looker"},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",

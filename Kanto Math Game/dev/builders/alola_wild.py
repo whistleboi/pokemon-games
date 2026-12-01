@@ -50,6 +50,11 @@ PLACES = {
     # batch 5 (11-30, alola-ahead)
     "ALOLA_ROUTE_6": (69, [0, 1, 2]),    # (Eevee, Igglybuff, Mudbray, Pikipek, Yungoos, Grubbin, Oricorio...)
     "ALOLA_ROUTE_7": (70, [7, 8]),       # (the beach's dirt clouds: Alolan Diglett - the sea's wait for the Lapras Paddle)
+    # batch 6 (12-01, main): grass / cave / sand (Route 9 and Heahea Beach: only the sea and fishing - left out)
+    "DIGLETTS_TUNNEL": (82, [1]),        # (Zubat, Alolan Diglett, Larvitar)
+    "MEMORIAL_HILL": (81, [0]),          # (Zubat, Gastly, Phantump)
+    "AKALA_OUTSKIRTS": (81, [2]),        # (Natu / Xatu, Wingull, Nosepass, Gumshoos, Stufful)
+    "HANO_BEACH": (73, [0]),             # (Staryu, Sandygast: the sand)
 }
 
 

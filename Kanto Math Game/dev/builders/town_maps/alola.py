@@ -1611,6 +1611,215 @@ _bar(ALOLA_ROUTE_7, _tiles(ALOLA_ROUTE_7, "f"), [KIAWE_DONE],
 _items(ALOLA_ROUTE_7, "ALOLA_ROUTE_7", "route7")
 MAPS.update({"ALOLA_ROUTE_6": ALOLA_ROUTE_6, "ALOLA_ROUTE_7": ALOLA_ROUTE_7})
 
+# ===================================================================================================== batch 6 (main)
+# Akala's south (USUM parts 11-13, Bulbapedia; 12-01 main): the Dimensional Research Lab meeting (after Mallow's trial),
+# Diglett's Tunnel (the Skull grunts, Hau; Olivia), Route 9 (Looker's Thunder Stone, the police station), Konikoni City
+# (Olivia's letter in her shop), Memorial Hill (Faba and the grunt), Akala Outskirts (Plumeria), the Ruins of Life's
+# approach (Burnet and Lillie; Olivia's grand trial: the Rockium Z, the Akala stamp), the Hano Grand Resort (Faba invites
+# you to Aether Paradise - batch 7). Konikoni's and Route 9's crops hold each other's ground: shut on each side of the
+# seam (Konikoni: world rows <= 371 west of column 113). Heahea Beach / Hano Beach (their sand rings round the sea) and
+# the ruins' inner maze (Machamp Shove, after the League) are later (ROADMAP_ALOLA batch 6).
+MALLOW_DONE = "al_mallow_trial"   # (batch 5: Mallow's trial at Lush Jungle - alola-2 sets it)
+AKALA_DONE = "al_olivia_trial"
+_OLIVIA, _FABA, _PLUMERIA, _BURNET = "sheet:al_olivia.png", "sheet:al_skull_m.png", "sheet:al_plumeria.png", "sheet:al_lillie.png"
+_FABA = "sheet:al_aether_m.png"   # (no Faba sheet: an Aether Foundation look)
+
+
+def _rows_set(m, cells, ch):
+    rows = [list(r) for r in m["art"]]
+    for x, y in cells:
+        rows[y][x] = ch
+    m["art"] = ["".join(r) for r in rows]
+
+
+# ------------------------------------------------------------------------------- Heahea City: the lab, the tunnel, Hano
+_hx = {d["id"]: (d["x"], d["y"]) for d in GEO["HEAHEA_CITY"]["doors"]}
+_rows_set(HEAHEA_CITY, [_hx[309]], "i")
+_rows_set(HEAHEA_CITY, [_hx[308]], "j")
+HEAHEA_CITY["exits"].update({"i": "DIGLETTS_TUNNEL", "j": "HANO_GRAND_RESORT"})
+_bar(HEAHEA_CITY, [_hx[309]], ["al_burnet_lab"],
+     ["Professor Kukui asked you to meet him at the Dimensional Research Lab first - it's by the bridge east."])
+_bar(HEAHEA_CITY, [_hx[308]], [AKALA_DONE], ["The Hano Grand Resort is for guests. (Olivia's grand trial comes first.)"])
+HEAHEA_CITY["rooms"]["lab"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": [MALLOW_DONE, "not:al_burnet_lab"], "flag": "al_burnet_lab", "cast": [],
+     "call": ["Kukui: Woo! Here's my cousin, back from three trials! Burnet - come meet everyone!",
+              "Burnet: Hi there! I'm Professor Burnet. This lab studies other dimensions - the Ultra Wormholes that open "
+              "over Alola sometimes, and the Ultra Beasts that come through them.",
+              "Hau: Whoa, other worlds? Like where Nebby came from?",
+              "Kukui: Could be! Now - the last trial on Akala is Kahuna Olivia's grand trial. Head south through "
+              "Diglett's Tunnel to Konikoni City."]})
+
+# ------------------------------------------------------------------------------------------------------- Diglett's Tunnel
+# Zone 99 (its own world): 302 north -> Heahea, 301 south -> Route 9, 303 west -> Konikoni's Lighthouse Point. The Skull
+# grunts (Ultra Moon 443 Ekans / 444 Salandit, Lv. 23: USUM's multi battle with Hau at your side, here one after the
+# other) block the way to Route 9; Hau's Max Ether after; Olivia (the file's person 1) says she'll wait in Konikoni.
+DIGLETTS_TUNNEL = route("DIGLETTS_TUNNEL", {}, exits={302: ("e", "HEAHEA_CITY"), 301: ("f", "ALOLA_ROUTE_9"),
+                                                      303: ("^", "KONIKONI_CITY")})
+_people(DIGLETTS_TUNNEL, "DIGLETTS_TUNNEL", {
+    4: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png", "condition": ["not:al_tunnel_grunt1"],
+         "event": {"lines": ["Grunt: Yo! This tunnel's Team Skull turf now!", "Hau: Not if we've got anything to say about it!"],
+                   "flag": "al_tunnel_grunt1",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [23], [23], None,
+                                    "Grunt: Tch! My partner'll get you!", balls=2)}}],
+    5: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_f.png",
+         "condition": ["al_tunnel_grunt1", "not:al_tunnel_grunts"],
+         "event": {"lines": ["Grunt: You think you can just walk past us?!"], "flag": "al_tunnel_grunts",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [757], [23], None,
+                                    "Grunt: Ugh, whatever! Skull out!", balls=2)}}],
+    6: [_say("Hau", "Hau: Team Skull, blocking the tunnel? Let's show 'em!", _look=_HAU, condition=["not:al_tunnel_grunts"]),
+        {"text": "Hau", "action": "EVENT", "_look": _HAU, "condition": ["al_tunnel_grunts", "not:al_tunnel_ether"],
+         "event": {"lines": ["Hau: Nice team-up! Here - this'll help your Pokemon's moves.", "{player_name} received a Max Ether!"],
+                   "gift_item": {"MAX_ETHER": 1}, "flag": "al_tunnel_ether"}},
+        _say("Hau", "Hau: Konikoni City's past Route 9. Kahuna Olivia's there!", _look=_HAU, condition=["al_tunnel_ether"])],
+    1: _say("Kahuna Olivia", "Olivia: Oh! You're the challenger Kukui told me about? I'll be at my jewelry shop in "
+            "Konikoni City - come and find me there.", _look=_OLIVIA, condition=["al_burnet_lab"]),
+})
+_bar(DIGLETTS_TUNNEL, _tiles(DIGLETTS_TUNNEL, "f"), ["al_tunnel_grunts"],
+     ["Two Team Skull grunts are blocking the way out!"])
+_spots(DIGLETTS_TUNNEL, "DIGLETTS_TUNNEL", [(95, 25, "Worker Frank", "l"), (55, 45, "Worker Jeff", "r"),
+                                            (30, 25, "Worker Vaclav", "d")])
+_items(DIGLETTS_TUNNEL, "DIGLETTS_TUNNEL", "digletts")
+
+# ------------------------------------------------------------------------------------------------ Route 9 / Konikoni City
+ALOLA_ROUTE_9 = route("ALOLA_ROUTE_9", {}, exits={301: ("e", "DIGLETTS_TUNNEL"), 302: ("f", "KONIKONI_CITY"),
+                                                  303: ("^", "MEMORIAL_HILL")},
+                      doors={304: ("house", "police")}, rooms={"police": _room("ALOLA_R9_ROOM_146", {}, 85)})
+_rooms_out(ALOLA_ROUTE_9, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_9["inside"].items()})
+_shut(ALOLA_ROUTE_9, _rect(0, 0, 32, 41))   # (Konikoni's streets: world rows <= 371 west of column 113)
+ALOLA_ROUTE_9["scenes"] = [
+    {"trigger": {"zone": [30, 26, 54, 40]}, "condition": ["not:al_r9_looker"], "flag": "al_r9_looker_seen",
+     "cast": [{"sheet": "kx_tourist_m.png", "from": list(_open_near("ALOLA_ROUTE_9", 42, 36)), "to": "player",
+               "lines": ["???: Ah, a Trainer on the island challenge. The name is Looker - I am... between jobs.",
+                         "Looker: Take this. A Thunder Stone - I have no use for it, and you may."],
+               "then": "event:al_r9_looker"}]}]
+_spots(ALOLA_ROUTE_9, "ALOLA_ROUTE_9", [(36, 36, "Police Officer Haruki", "d"), (25, 52, "Fisherman Mike", "r")])
+_items(ALOLA_ROUTE_9, "ALOLA_ROUTE_9", "route9")
+
+# Konikoni (zone 91): 302 -> 161 the Pokemon Center, 304 -> 144 the apparel shop, 305 -> 145 the salon, 306 -> 114
+# Olivia's jewelry shop (115 upstairs), 307 -> 120 (121 / 122), 308 -> 116 Mallow's family's restaurant (117 / 118),
+# 309 -> 153 (154; Ultra's own music); 301 south-east -> Route 9, 303 Lighthouse Point -> Diglett's Tunnel.
+KONIKONI_CITY = town("KONIKONI_CITY", {}, {
+    302: ("center", "center"), 304: ("house", "boutique"), 305: ("house", "salon"), 306: ("house", "olivia"),
+    307: ("house", "house_120"), 308: ("house", "restaurant"), 309: ("house", "house_153"),
+}, {
+    "center": _room("KONIKONI_ROOM_161", _center_people("KONIKONI_ROOM_161"), 91),
+    "boutique": _room("KONIKONI_ROOM_144", {}, 91),
+    "salon": _room("KONIKONI_ROOM_145", {}, 91),
+    "olivia": _room("KONIKONI_ROOM_114", {4: [
+        {"text": "Probopass", "action": "EVENT", "_look": "mon:476", "no_tag": True, "condition": ["not:al_olivia_letter"],
+         "event": {"lines": ["(Olivia's Probopass holds out a letter.)",
+                             "\"Change of plans! Meet me at the Ruins of Life, east past Memorial Hill. - Olivia\"",
+                             "(Probopass trundles upstairs... and comes back with a Max Potion.)",
+                             "{player_name} received a Max Potion!"],
+                   "gift_item": {"MAX_POTION": 1}, "flag": "al_olivia_letter"}},
+        _say("Probopass", "Probopass: Prooo... (It points east, toward Memorial Hill.)", _look="mon:476", no_tag=True,
+             condition=["al_olivia_letter"])]}, 91, {302: "olivia_2f"}),
+    "olivia_2f": _room("KONIKONI_ROOM_115", {}, None, {303: "olivia"}),
+    "house_120": _room("KONIKONI_ROOM_120", {}, 91, {302: "house_121"}),
+    "house_121": _room("KONIKONI_ROOM_121", {}, None, {303: "house_120", 304: "house_122"}),
+    "house_122": _room("KONIKONI_ROOM_122", {}, None, {305: "house_121"}),
+    "restaurant": _room("KONIKONI_ROOM_116", {}, 91, {302: "restaurant_2"}),
+    "restaurant_2": _room("KONIKONI_ROOM_117", {}, None, {303: "restaurant", 304: "restaurant_3"}),
+    "restaurant_3": _room("KONIKONI_ROOM_118", {}, None, {305: "restaurant_2"}),
+    "house_153": _room("KONIKONI_ROOM_153", {}, 91, {302: "house_154"}),
+    "house_154": _room("KONIKONI_ROOM_154", {}, None, {301: "house_153"}),
+}, exits={301: ("g", "ALOLA_ROUTE_9"), 303: ("h", "DIGLETTS_TUNNEL")})
+_rooms_out(KONIKONI_CITY, {r: tuple(int(v) for v in xy.split(",")) for xy, r in KONIKONI_CITY["inside"].items()})
+_shut(KONIKONI_CITY, _rect(0, 72, 65, 91) + _rect(58, 0, 65, 71))   # (Route 9's ground: south of the seam, east of 113)
+KONIKONI_CITY["split"] = True   # (Lighthouse Point, behind a ledge line: reached from Diglett's Tunnel's west branch)
+_add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 36), _town_trainer(
+    "Office Worker Dugal", "OFFICE_WORKER", "gentleman.png", "kx_tourist_m.png", [366], [23], "al_tr_dugal",
+    "Dugal: My Clamperl! I should get back to the office...", "Dugal: Konikoni's market is the best on Akala, I swear."))
+_items(KONIKONI_CITY, "KONIKONI_CITY", "konikoni")
+
+# ------------------------------------------------------------------------------------ Memorial Hill / Akala Outskirts
+# One field set (81), split at world column 44. Memorial Hill: Faba (the file's person 1) and an Aether employee facing a
+# Skull grunt (person 4, Ultra Moon 88: Alolan Raticate Lv. 24) who has cornered a Slowpoke - after Olivia's letter.
+# Akala Outskirts: Plumeria (person 8, Ultra Moon 89: Golbat 26, Salandit 27) blocks the way north to the ruins.
+MEMORIAL_HILL = route("MEMORIAL_HILL", {}, exits={301: ("e", "ALOLA_ROUTE_9")})
+AKALA_OUTSKIRTS = route("AKALA_OUTSKIRTS", {}, exits={302: ("e", "RUINS_OF_LIFE")})
+_link_near("MEMORIAL_HILL", MEMORIAL_HILL, "AKALA_OUTSKIRTS", AKALA_OUTSKIRTS)
+_people(MEMORIAL_HILL, "MEMORIAL_HILL", {
+    4: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+         "condition": ["al_olivia_letter", "not:al_faba_grunt"],
+         "event": {"lines": ["???: You there! A Trainer? I am Faba, branch chief of the Aether Foundation. This ruffian "
+                             "is tormenting a poor Slowpoke - deal with him!",
+                             "Grunt: Huh? Some kid's gonna stop me? Bring it!"], "flag": "al_faba_grunt",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [2002], [24], None,
+                                    "Grunt: Aw, man! Everybody scatter!", balls=2)}}],
+    1: [_say("Aether Branch Chief Faba", "Faba: Hmm? A child on the island challenge, wandering among the graves?",
+             _look=_FABA, condition=["not:al_faba_grunt"]),
+        _say("Aether Branch Chief Faba", "Faba: Splendid work! Once your grand trial is done, come to the Hano Grand "
+             "Resort - I'll show you and your friend Aether Paradise.", _look=_FABA, condition=["al_faba_grunt"])],
+})
+_people(AKALA_OUTSKIRTS, "AKALA_OUTSKIRTS", {
+    8: [{"text": "Team Skull Admin Plumeria", "action": "EVENT", "_look": _PLUMERIA, "condition": ["not:al_plumeria"],
+         "event": {"lines": ["???: So you're the kid who keeps messing with my grunts. I'm Plumeria - their big sister.",
+                             "Plumeria: Leave Team Skull alone. Or I'll make you."], "flag": "al_plumeria",
+                   "battle": _fight("Team Skull Admin Plumeria", "SKULL", "plumeria.png", [42, 757], [26, 27],
+                                    {42: ["POISON-FANG", "WING-ATTACK", "CONFUSE-RAY"],
+                                     757: ["FLAME-BURST", "DRAGON-RAGE", "POISON-GAS"]},
+                                    "Plumeria: ...Fine. But next time, I won't go easy.", balls=3, is_boss_battle=True)}}],
+})
+_bar(AKALA_OUTSKIRTS, _tiles(AKALA_OUTSKIRTS, "e"), ["al_plumeria"], ["A Punk Girl with pink and yellow hair blocks the path."])
+_spots(MEMORIAL_HILL, "MEMORIAL_HILL", [(10, 18, "Preschooler Liam", "r"), (20, 10, "Gentleman Smith", "d"),
+                                        (30, 15, "Madame Sayuri", "l"), (25, 25, "Punk Girl Melissa", "u")])
+_spots(AKALA_OUTSKIRTS, "AKALA_OUTSKIRTS", [(15, 30, "Fisherman Vernon", "l"), (20, 20, "Black Belt Kenji", "d")])
+_items(MEMORIAL_HILL, "MEMORIAL_HILL", "memorial")
+_items(AKALA_OUTSKIRTS, "AKALA_OUTSKIRTS", "outskirts_akala")
+
+# ------------------------------------------------------------------------------------------------ the Ruins of Life
+# Zone 94: Burnet (person 1) has brought Lillie (person 3: she heals your team), Olivia (person 4) at the ruins' mouth:
+# her grand trial (Ultra Moon 90: Anorith 27, Lileep 27, Lycanroc 28 holding the Rockium Z), then the Rockium Z and the
+# Akala stamp (the badge; story.py hands out the Ride Pager with it). The inner maze (zones 95 / 96, Machamp Shove) waits
+# for the post-game.
+RUINS_OF_LIFE = route("RUINS_OF_LIFE", {}, exits={301: ("e", "AKALA_OUTSKIRTS")})
+_people(RUINS_OF_LIFE, "RUINS_OF_LIFE", {
+    1: _say("Professor Burnet", "Burnet: Lillie got a little lost looking for these ruins - I brought her along. Good luck "
+            "with the grand trial!", _look="sheet:hg_middlewoman1.png"),
+    3: [{"text": "Lillie", "action": "HEAL", "_look": _LILLIE}],
+    4: [{"text": "Kahuna Olivia", "action": "EVENT", "_look": _OLIVIA, "condition": ["al_plumeria", "not:" + AKALA_DONE],
+         "event": {"lines": ["Olivia: Sorry about the change of plans - Tapu Lele called me here to tidy up the ruins.",
+                             "Olivia: Now then. I'm Olivia, kahuna of Akala Island. Let's see your grand trial!"],
+                   "flag": AKALA_DONE, "heal": True,
+                   "battle": _fight("Island Kahuna Olivia", "KAHUNA", "olivia_kahuna_akala_grand_trial.png", [347, 345, 745],
+                                    [27, 27, 28], {347: ["BUG-BITE", "SMACK-DOWN", "METAL-CLAW"],
+                                                   345: ["GIGA-DRAIN", "ANCIENT-POWER", "BRINE"],
+                                                   745: ["BITE", "ROCK-TOMB"]},
+                                    "Olivia: Rock-solid! You've cleared Akala's grand trial.", balls=5,
+                                    held=[None, None, "ROCKIUM_Z"], is_boss_battle=True)}},
+        {"text": "Kahuna Olivia", "action": "EVENT", "_look": _OLIVIA, "condition": [AKALA_DONE, "not:al_rockium"],
+         "event": {"lines": ["Olivia: The Rockium Z is yours - and this pose: Continental Crush!",
+                             "{player_name} received the Rockium Z!",
+                             "Olivia stamped your Trainer Passport: the Akala Trial Completion stamp!",
+                             "Hau: You did it! Hey - that Faba guy invited us to Aether Paradise. Let's go!",
+                             "Olivia: The Hano Grand Resort is east of Heahea, across the bridge. Go see what Aether wants."],
+                   "gift_item": {"ROCKIUM_Z": 1}, "give_badge": "AKALA_STAMP", "flag": "al_rockium"}},
+        _say("Kahuna Olivia", "Olivia: Faba's waiting at the Hano Grand Resort, east of Heahea City.", _look=_OLIVIA,
+             condition=["al_rockium"])],
+})
+_items(RUINS_OF_LIFE, "RUINS_OF_LIFE", "ruins_life")
+
+# ------------------------------------------------------------------------------------------------ the Hano Grand Resort
+# Zone 86 (set 73) to the hotel's door (302 -> 139 the lobby); Hano Beach east of it (zone 87) is a menu place for now.
+# In the lobby Faba (the file's person 23) invites you to Aether Paradise (batch 7).
+HANO_GRAND_RESORT = town("HANO_GRAND_RESORT", {}, {302: ("house", "lobby")}, {
+    "lobby": _room("HANO_ROOM_139", {23: [
+        _say("Aether Branch Chief Faba", "Faba: Ah, the challenger. Finish Olivia's grand trial, then we'll talk.",
+             _look=_FABA, condition=["not:" + AKALA_DONE]),
+        {"text": "Aether Branch Chief Faba", "action": "EVENT", "_look": _FABA, "condition": [AKALA_DONE],
+         "event": {"lines": ["Faba: Welcome! Aether Paradise awaits - our boat leaves from here. Shall we?"],
+                   "flag": "al_hano_faba", "travel": "AETHER_PARADISE"}}]}, 86),
+}, exits={301: ("g", "HEAHEA_CITY")})
+_rooms_out(HANO_GRAND_RESORT, {r: tuple(int(v) for v in xy.split(",")) for xy, r in HANO_GRAND_RESORT["inside"].items()})
+_edge(HANO_GRAND_RESORT, "e", "HANO_BEACH")
+_items(HANO_GRAND_RESORT, "HANO_GRAND_RESORT", "hano")
+
+MAPS.update({"DIGLETTS_TUNNEL": DIGLETTS_TUNNEL, "ALOLA_ROUTE_9": ALOLA_ROUTE_9, "KONIKONI_CITY": KONIKONI_CITY,
+             "MEMORIAL_HILL": MEMORIAL_HILL, "AKALA_OUTSKIRTS": AKALA_OUTSKIRTS, "RUINS_OF_LIFE": RUINS_OF_LIFE,
+             "HANO_GRAND_RESORT": HANO_GRAND_RESORT})
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
