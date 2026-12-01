@@ -1,4 +1,79 @@
 {
+  "MELEMELE_SEA_SUPER_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "MELEMELE_SEA_GOOD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "MELEMELE_SEA_OLD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "MEMORIAL_HILL_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
+  "MEMORIAL_HILL_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
+  "MEMORIAL_HILL_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
+  "ALOLA_ROUTE_16_SUPER_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
+  "ALOLA_ROUTE_16_GOOD_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
+  "ALOLA_ROUTE_16_OLD_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
+  "ALOLA_ROUTE_15_SUPER_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
+  "ALOLA_ROUTE_15_GOOD_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
+  "ALOLA_ROUTE_15_OLD_ROD_PERCENTAGES": {"129": 50, "746": 40, "779": 5, "366": 5},
+  "ALOLA_ROUTE_14_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "ALOLA_ROUTE_14_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "ALOLA_ROUTE_14_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "ALOLA_ROUTE_8_SUPER_ROD_PERCENTAGES": {"129": 50, "746": 30, "223": 15, "170": 5},
+  "ALOLA_ROUTE_8_GOOD_ROD_PERCENTAGES": {"129": 50, "746": 30, "223": 15, "170": 5},
+  "ALOLA_ROUTE_8_OLD_ROD_PERCENTAGES": {"129": 50, "746": 30, "223": 15, "170": 5},
+  "ALOLA_ROUTE_7_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "120": 5},
+  "ALOLA_ROUTE_7_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "120": 5},
+  "ALOLA_ROUTE_7_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "120": 5},
+  "ALOLA_ROUTE_1_SUPER_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "ALOLA_ROUTE_1_GOOD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "ALOLA_ROUTE_1_OLD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "HAUOLI_OUTSKIRTS_SUPER_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "HAUOLI_OUTSKIRTS_GOOD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "HAUOLI_OUTSKIRTS_OLD_ROD_PERCENTAGES": {"129": 25, "746": 25, "370": 25, "223": 15, "222": 5, "366": 5},
+  "BROOKLET_HILL_SUPER_ROD_PERCENTAGES": {"129": 44, "118": 30, "5010": 12, "550": 12, "349": 1},
+  "BROOKLET_HILL_GOOD_ROD_PERCENTAGES": {"129": 44, "118": 30, "5010": 12, "550": 12, "349": 1},
+  "BROOKLET_HILL_OLD_ROD_PERCENTAGES": {"129": 44, "118": 30, "5010": 12, "550": 12, "349": 1},
+  "SEAFOLK_VILLAGE_SUPER_ROD_PERCENTAGES": {"129": 55, "320": 40, "781": 5},
+  "SEAFOLK_VILLAGE_GOOD_ROD_PERCENTAGES": {"129": 55, "320": 40, "781": 5},
+  "SEAFOLK_VILLAGE_OLD_ROD_PERCENTAGES": {"129": 55, "320": 40, "781": 5},
+  "TAPU_VILLAGE_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "TAPU_VILLAGE_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "TAPU_VILLAGE_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "HAUOLI_CITY_SUPER_ROD_PERCENTAGES": {"731": 100},
+  "HAUOLI_CITY_GOOD_ROD_PERCENTAGES": {"731": 100},
+  "HAUOLI_CITY_OLD_ROD_PERCENTAGES": {"731": 100},
+  "ALOLA_ROUTE_3_SUPER_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
+  "ALOLA_ROUTE_3_GOOD_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
+  "ALOLA_ROUTE_3_OLD_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
+  "SEAWARD_CAVE_SUPER_ROD_PERCENTAGES": {"129": 90, "339": 10},
+  "SEAWARD_CAVE_GOOD_ROD_PERCENTAGES": {"129": 90, "339": 10},
+  "SEAWARD_CAVE_OLD_ROD_PERCENTAGES": {"129": 90, "339": 10},
+  "KALAE_BAY_SUPER_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
+  "KALAE_BAY_GOOD_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
+  "KALAE_BAY_OLD_ROD_PERCENTAGES": {"129": 35, "746": 35, "223": 25, "90": 5},
+  "PANIOLA_TOWN_SUPER_ROD_PERCENTAGES": {"129": 90, "339": 10},
+  "PANIOLA_TOWN_GOOD_ROD_PERCENTAGES": {"129": 90, "339": 10},
+  "PANIOLA_TOWN_OLD_ROD_PERCENTAGES": {"129": 90, "339": 10},
+  "ALOLA_ROUTE_9_SUPER_ROD_PERCENTAGES": {"370": 50, "129": 20, "746": 15, "222": 15},
+  "ALOLA_ROUTE_9_GOOD_ROD_PERCENTAGES": {"370": 50, "129": 20, "746": 15, "222": 15},
+  "ALOLA_ROUTE_9_OLD_ROD_PERCENTAGES": {"370": 50, "129": 20, "746": 15, "222": 15},
+  "AKALA_OUTSKIRTS_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
+  "AKALA_OUTSKIRTS_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
+  "AKALA_OUTSKIRTS_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "170": 5},
+  "MALIE_GARDEN_SUPER_ROD_PERCENTAGES": {"731": 100},
+  "MALIE_GARDEN_GOOD_ROD_PERCENTAGES": {"731": 100},
+  "MALIE_GARDEN_OLD_ROD_PERCENTAGES": {"731": 100},
+  "ALOLA_ROUTE_13_SUPER_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "ALOLA_ROUTE_13_GOOD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "ALOLA_ROUTE_13_OLD_ROD_PERCENTAGES": {"129": 55, "746": 40, "779": 5},
+  "ANCIENT_PONI_PATH_SUPER_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
+  "ANCIENT_PONI_PATH_GOOD_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
+  "ANCIENT_PONI_PATH_OLD_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
+  "PONI_BREAKER_COAST_SUPER_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
+  "PONI_BREAKER_COAST_GOOD_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
+  "PONI_BREAKER_COAST_OLD_ROD_PERCENTAGES": {"129": 49, "320": 40, "318": 10, "369": 1},
+  "PONI_MEADOW_SUPER_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
+  "PONI_MEADOW_GOOD_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
+  "PONI_MEADOW_OLD_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
+  "PONI_GAUNTLET_SUPER_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
+  "PONI_GAUNTLET_GOOD_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
+  "PONI_GAUNTLET_OLD_ROD_PERCENTAGES": {"129": 59, "339": 40, "147": 1},
   "VAST_PONI_CANYON_MOON_PERCENTAGES": {"67": 20, "619": 20, "703": 15, "745": 10, "227": 10, "525": 10, "7007": 10, "782": 5},
   "VAST_PONI_CANYON_MOON_NIGHT_PERCENTAGES": {"67": 20, "7007": 20, "619": 20, "703": 15, "227": 10, "525": 10, "782": 5},
   "VAST_PONI_CANYON_MOON_DAY_PERCENTAGES": {"67": 20, "745": 20, "619": 20, "703": 15, "227": 10, "525": 10, "782": 5},
@@ -406,8 +481,8 @@
   "HAUOLI_OUTSKIRTS_PERCENTAGES": {"731": 20, "736": 15, "734": 10, "165": 10, "427": 10, "10": 10, "2001": 10, "167": 10, "172": 5},
   "HAUOLI_OUTSKIRTS_NIGHT_PERCENTAGES": {"2001": 20, "731": 20, "167": 20, "736": 15, "427": 10, "10": 10, "172": 5},
   "HAUOLI_OUTSKIRTS_DAY_PERCENTAGES": {"734": 20, "731": 20, "165": 20, "736": 15, "427": 10, "10": 10, "172": 5},
-  "ALOLA_OLD_ROD_POOL_PERCENTAGES": {"129": 50, "746": 30, "72": 20},
-  "ALOLA_GOOD_ROD_POOL_PERCENTAGES": {"746": 30, "320": 20, "456": 20, "90": 15, "170": 15},
+  "ALOLA_OLD_ROD_POOL_PERCENTAGES": {"746": 25, "779": 15, "320": 15, "456": 15, "130": 10, "222": 10, "171": 10},
+  "ALOLA_GOOD_ROD_POOL_PERCENTAGES": {"746": 25, "779": 15, "320": 15, "456": 15, "130": 10, "222": 10, "171": 10},
   "ALOLA_SUPER_ROD_POOL_PERCENTAGES": {"746": 25, "779": 15, "320": 15, "456": 15, "130": 10, "222": 10, "171": 10},
   "TRAINER_CLASS_DIALOGUE": {"SKULL": {"intro": ["Yo! Team Skull's here, so step off!", "You messin' with Team Skull?"], "player_won": ["Ugh, whatever... not cool, yo.", "Team Skull don't care anyway!"], "player_lost": ["Skull! Skull! That's how we roll!"]}},
   "FORM_MAP": {
@@ -1057,7 +1132,7 @@
           }
         }
       ],
-      "route_menu": [
+      "route_menu": [{"text": "Poni Breaker Coast", "action": "EXIT", "target_area": "PONI_BREAKER_COAST", "condition": "can_exit", "color": "RED"}, 
         {
           "text": "CATCH WILD PKMN",
           "action": "CATCH",
@@ -1106,13 +1181,13 @@
         {"name": "Sightseer Jamie", "class": "SIGHTSEER", "sprite": "sm_backpackerf.png", "team": [27, 53], "levels": [44, 44], "rewards": {"balls": 2}},
         {"name": "Swimmer Derek", "class": "SWIMMER", "sprite": "sm_swimmer_gen7.png", "team": [691], "levels": [44], "rewards": {"balls": 2}}
       ],
-      "route_menu": [
+      "route_menu": [{"text": "Poni Grove", "action": "EXIT", "target_area": "PONI_GROVE", "condition": "can_exit", "color": "RED"}, 
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
         {"text": "Ancient Poni Path", "action": "EXIT", "target_area": "ANCIENT_PONI_PATH", "condition": "can_exit", "color": "RED"},
-        {"text": "Ruins of Hope", "action": "EXIT", "target_area": "RUINS_OF_HOPE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}
+        {"text": "Ruins of Hope", "action": "EXIT", "target_area": "RUINS_OF_HOPE", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "ANCIENT_PONI_PATH",
         "sos_pool": "PONI_BREAKER_COAST_SOS_PERCENTAGES"
@@ -1295,7 +1370,7 @@
         {"name": "Lass Rylee", "class": "LASS", "sprite": "sm_lass_gen7.png", "team": [215, 775], "levels": [35, 35], "rewards": {"balls": 2}},
         {"name": "Golfer Dean", "class": "GOLFER", "sprite": "sm_gentleman_gen7.png", "team": [297, 65], "levels": [39, 39], "rewards": {"balls": 2, "FLAME_ORB": 1}, "movesets": {"297": ["KNOCK-OFF", "FAKE-OUT", "ARM-THRUST"], "65": ["RECOVER", "PSYBEAM", "TRICK"]}}
       ],
-      "route_menu": [
+      "route_menu": [{"text": "Lake of the Moone", "action": "EXIT", "target_area": "LAKE_OF_THE_MOONE", "condition": "can_exit", "color": "RED"}, 
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
@@ -1730,10 +1805,7 @@
           "text": "Ruins of Life",
           "action": "EXIT",
           "target_area": "RUINS_OF_LIFE",
-          "condition": [
-            "can_exit",
-            "beat_alola_champion"
-          ],
+          "condition": "can_exit",
           "color": "RED"
         }
       ],
@@ -2196,7 +2268,7 @@
       "wild_pool_percentages": "KALAE_BAY_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [],
-      "route_menu": [
+      "route_menu": [{"text": "Route 3", "action": "EXIT", "target_area": "ALOLA_ROUTE_3", "condition": "can_exit", "color": "RED"}, 
         {
           "text": "CATCH WILD PKMN",
           "action": "CATCH",
@@ -2334,7 +2406,7 @@
         {"name": "Rising Star Joshua", "class": "ACE_TRAINER", "sprite": "sm_acetrainer_gen7.png", "team": [58], "levels": [12], "rewards": {"balls": 2}, "movesets": {"58": ["EMBER"]}},
         {"name": "Ace Trainer Makana", "class": "ACE_TRAINER", "sprite": "sm_acetrainerf_gen7.png", "team": [79, 12], "levels": [14, 14], "rewards": {"balls": 2}, "movesets": {"79": ["CONFUSION", "WATER-GUN", "YAWN"], "12": ["SILVER-WIND", "ROOST"]}}
       ],
-      "route_menu": [
+      "route_menu": [{"text": "Iki Town", "action": "EXIT", "target_area": "IKI_TOWN", "condition": "can_exit", "color": "RED"}, {"text": "Kala'e Bay", "action": "EXIT", "target_area": "KALAE_BAY", "condition": "can_exit", "color": "RED"}, 
         {
           "text": "CATCH WILD PKMN",
           "action": "CATCH",
@@ -2618,7 +2690,7 @@
       "battle_type": "grass",
       "wild_pool_percentages": "ALOLA_LUSH_JUNGLE_PERCENTAGES",
       "min_rounds": 2,
-      "route_menu": [
+      "route_menu": [{"text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED"}, 
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "text": "Route 5", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED" }
@@ -2633,7 +2705,7 @@
       "wild_pool_percentages": "ALOLA_AETHER_PARADISE_PERCENTAGES",
       "min_rounds": 0,
       "trainer_pool": [],
-      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE AETHER", "action": "TRAINER", "condition": "has_trainers", "color": "GOLD", "flag_condition": "not aether_paradise_cleared"}, {"text": "Heahea City (ferry)", "action": "EXIT", "target_area": "HEAHEA_CITY", "condition": "can_exit", "color": "RED"}, {"text": "Team Rocket's Castle", "action": "EXIT", "target_area": "ROCKET_CASTLE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}]
+      "route_menu": [{"text": "Hano Grand Resort", "action": "EXIT", "target_area": "HANO_GRAND_RESORT", "condition": "can_exit", "color": "RED"}, {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE AETHER", "action": "TRAINER", "condition": "has_trainers", "color": "GOLD", "flag_condition": "not aether_paradise_cleared"}, {"text": "Heahea City (ferry)", "action": "EXIT", "target_area": "HEAHEA_CITY", "condition": "can_exit", "color": "RED"}, {"text": "Team Rocket's Castle", "action": "EXIT", "target_area": "ROCKET_CASTLE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}]
     },
     "PO_TOWN": {
       "area_type": "dungeon",
@@ -2742,14 +2814,14 @@
       "area_type": "dungeon",
       "route_name": "Mount Lanakila (Victory Road Alola)",
       "region": "ALOLA",
-      "area_boss": {"id": 800, "level": 65, "name": "Necrozma", "victory_flag": "MOUNT_LANAKILA_boss_defeated", "moves": ["PHOTON-GEYSER", "IRON-DEFENSE", "POWER-GEM", "NIGHT-SLASH"]},
+      "area_boss": {"id": 800, "level": 65, "name": "Necrozma", "victory_flag": "MOUNT_LANAKILA_boss_defeated", "condition": ["beat_alola_champion"], "moves": ["PHOTON-GEYSER", "IRON-DEFENSE", "POWER-GEM", "NIGHT-SLASH"]},
       "version_pools": {"SUN": {"ALOLA_MT_LANAKILA_DAY_PERCENTAGES": "ALOLA_MT_LANAKILA_SUN_DAY_PERCENTAGES", "ALOLA_MT_LANAKILA_NIGHT_PERCENTAGES": "ALOLA_MT_LANAKILA_SUN_NIGHT_PERCENTAGES", "ALOLA_MT_LANAKILA_PERCENTAGES": "ALOLA_MT_LANAKILA_SUN_PERCENTAGES"}, "MOON": {"ALOLA_MT_LANAKILA_DAY_PERCENTAGES": "ALOLA_MT_LANAKILA_MOON_DAY_PERCENTAGES", "ALOLA_MT_LANAKILA_NIGHT_PERCENTAGES": "ALOLA_MT_LANAKILA_MOON_NIGHT_PERCENTAGES", "ALOLA_MT_LANAKILA_PERCENTAGES": "ALOLA_MT_LANAKILA_MOON_PERCENTAGES"}},
       "battle_type": "mountain",
       "wild_pool_percentages": "ALOLA_MT_LANAKILA_PERCENTAGES",
       "min_rounds": 3,
       "trainer_pool": [
       ],
-      "route_menu": [
+      "route_menu": [{"text": "Tapu Village", "action": "EXIT", "target_area": "TAPU_VILLAGE", "condition": "can_exit", "color": "RED"}, 
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
@@ -2760,8 +2832,8 @@
         "sos_pool": "MOUNT_LANAKILA_SOS_PERCENTAGES"
     },
     "MAHALO_TRAIL": {"area_type": "town", "route_name": "Mahalo Trail", "region": "ALOLA", "travel_options": [{"text": "Iki Town", "target_area": "IKI_TOWN"}, {"text": "Plank Bridge", "target_area": "MAHALO_BRIDGE"}], "next_area": "IKI_TOWN"},
-    "MAHALO_BRIDGE": {"area_type": "town", "route_name": "Plank Bridge", "region": "ALOLA", "travel_options": [{"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}], "next_area": "MAHALO_TRAIL"},
-    "HAUOLI_OUTSKIRTS": {"area_type": "town", "route_name": "Hau'oli Outskirts", "region": "ALOLA", "grass_pool_percentages": "HAUOLI_OUTSKIRTS_PERCENTAGES", "travel_options": [{"text": "Route 1", "target_area": "ALOLA_ROUTE_1"}, {"text": "Hau'oli City", "target_area": "HAUOLI_CITY"}, {"text": "Ten Carat Hill", "target_area": "TEN_CARAT_HILL"}], "next_area": "ALOLA_ROUTE_1"},
+    "MAHALO_BRIDGE": {"area_type": "town", "route_name": "Plank Bridge", "region": "ALOLA", "travel_options": [{"text": "Ruins of Conflict", "target_area": "RUINS_OF_CONFLICT"}, {"text": "Mahalo Trail", "target_area": "MAHALO_TRAIL"}], "next_area": "MAHALO_TRAIL"},
+    "HAUOLI_OUTSKIRTS": {"area_type": "town", "route_name": "Hau'oli Outskirts", "region": "ALOLA", "grass_pool_percentages": "HAUOLI_OUTSKIRTS_PERCENTAGES", "travel_options": [{"text": "Melemele Sea", "target_area": "MELEMELE_SEA"}, {"text": "Route 1", "target_area": "ALOLA_ROUTE_1"}, {"text": "Hau'oli City", "target_area": "HAUOLI_CITY"}, {"text": "Ten Carat Hill", "target_area": "TEN_CARAT_HILL"}], "next_area": "ALOLA_ROUTE_1"},
     "ALOLA_ROUTE_1": {
       "area_type": "wild_route",
       "route_name": "Route 1",
@@ -2771,7 +2843,7 @@
       "wild_pool_percentages": "ALOLA_ROUTE_1_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [{"name": "Lass Audrey", "class": "LASS", "sprite": "sm_lass_gen7.png", "team": [427], "levels": [3], "rewards": {"balls": 1}}, {"name": "Youngster Jimmy", "class": "YOUNGSTER", "sprite": "sm_youngster_gen7.png", "team": [10], "levels": [3], "rewards": {"balls": 1}}, {"name": "Preschooler Oliver", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [2001], "levels": [3], "rewards": {"balls": 1}}],
-      "route_menu": [
+      "route_menu": [{"text": "Hau'oli Outskirts", "action": "EXIT", "target_area": "HAUOLI_OUTSKIRTS", "condition": "can_exit", "color": "RED"}, 
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
         {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN"},
@@ -2907,7 +2979,7 @@
         {"name": "Golfer Alan", "class": "GOLFER", "sprite": "sm_backpacker.png", "team": [163], "levels": [20], "rewards": {"balls": 2}},
         {"name": "Ace Trainer Eileen", "class": "ACE_TRAINER", "sprite": "sm_acetrainerf_gen7.png", "team": [662, 22], "levels": [23, 23], "rewards": {"balls": 2}, "movesets": {"662": ["EMBER", "PECK", "QUICK-ATTACK"], "22": ["AERIAL-ACE", "PURSUIT", "FURY-ATTACK"]}}
       ],
-      "route_menu": [
+      "route_menu": [{"text": "Lush Jungle", "action": "EXIT", "target_area": "LUSH_JUNGLE", "condition": "can_exit", "color": "RED"}, 
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "can_battle", "color": "GREEN" },
@@ -2996,7 +3068,7 @@
       "area_boss": { "id": 807, "name": "Zeraora", "victory_flag": "ALOLA_ROUTE_14_boss_defeated" },
         "sos_pool": "ALOLA_ROUTE_14_SOS_PERCENTAGES"
     },
-    "ALOLA_ROUTE_15": {
+    "ALOLA_ROUTE_15": {"route_menu": [{"text": "Route 16", "action": "EXIT", "target_area": "ALOLA_ROUTE_16", "condition": "can_exit", "color": "RED"}, {"text": "Tapu Village", "action": "EXIT", "target_area": "TAPU_VILLAGE", "condition": "can_exit", "color": "RED"}], 
       "area_type": "wild_route",
       "route_name": "Route 15",
       "region": "ALOLA",
@@ -3168,15 +3240,15 @@
       {"name": "Swimmer Kalani", "class": "SWIMMER", "sprite": "sm_swimmer_gen7.png", "team": [746, 339], "rewards": {"balls": 2}, "levels": [18, 18]},
       {"name": "Black Belt Francis", "class": "BLACK_BELT", "sprite": "sm_blackbelt_gen7.png", "team": [701], "rewards": {"balls": 2}, "levels": [18]},
       {"name": "Swimmer Jade", "class": "SWIMMER", "sprite": "sm_swimmer_gen7.png", "team": [118], "rewards": {"balls": 2}, "levels": [13]}
-    ], "route_menu": [
+    ], "route_menu": [{"text": "Hau'oli Outskirts", "action": "EXIT", "target_area": "HAUOLI_OUTSKIRTS", "condition": "can_exit", "color": "RED"}, 
       {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
       {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
       {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
       {"text": "Route 1", "action": "EXIT", "target_area": "ALOLA_ROUTE_1", "condition": "can_exit", "color": "RED"},
       {"text": "Hau'oli City", "action": "EXIT", "target_area": "HAUOLI_CITY", "condition": ["can_exit"], "color": "RED"}
     ], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos_pool": "MELEMELE_SEA_SOS_PERCENTAGES", "can_fish": true},
-    "FARTHEST_HOLLOW": {"area_type": "wild_route", "route_name": "Farthest Hollow", "region": "ALOLA", "battle_type": "grass", "wild_pool_percentages": "FARTHEST_HOLLOW_PERCENTAGES", "trainer_pool": [], "next_area": "TEN_CARAT_HILL"},
-    "TEN_CARAT_HILL": {"area_type": "wild_route", "route_name": "Ten Carat Hill", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": "TEN_CARAT_HILL_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 1", "action": "EXIT", "target_area": "ALOLA_ROUTE_1", "condition": "can_exit", "color": "RED"}], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos_pool": "TEN_CARAT_HILL_SOS_PERCENTAGES"},
+    "FARTHEST_HOLLOW": {"route_menu": [{"text": "Ten Carat Hill", "action": "EXIT", "target_area": "TEN_CARAT_HILL", "condition": "can_exit", "color": "RED"}], "area_type": "wild_route", "route_name": "Farthest Hollow", "region": "ALOLA", "battle_type": "grass", "wild_pool_percentages": "FARTHEST_HOLLOW_PERCENTAGES", "trainer_pool": [], "next_area": "TEN_CARAT_HILL"},
+    "TEN_CARAT_HILL": {"area_type": "wild_route", "route_name": "Ten Carat Hill", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": "TEN_CARAT_HILL_PERCENTAGES", "min_rounds": 2, "trainer_pool": [], "route_menu": [{"text": "Farthest Hollow", "action": "EXIT", "target_area": "FARTHEST_HOLLOW", "condition": "can_exit", "color": "RED"}, {"text": "Hau'oli Outskirts", "action": "EXIT", "target_area": "HAUOLI_OUTSKIRTS", "condition": "can_exit", "color": "RED"}, {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 1", "action": "EXIT", "target_area": "ALOLA_ROUTE_1", "condition": "can_exit", "color": "RED"}], "next_area": "ALOLA_ROUTE_1", "level": 12, "sos_pool": "TEN_CARAT_HILL_SOS_PERCENTAGES"},
     "RUINS_OF_HOPE": {"area_type": "dungeon", "route_name": "Ruins of Hope", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Fini", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Poni Breaker Coast", "action": "EXIT", "target_area": "PONI_BREAKER_COAST", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 788, "level": 60, "name": "Tapu Fini", "victory_flag": "RUINS_OF_HOPE_boss_defeated", "moves": ["NATURES-MADNESS", "MUDDY-WATER", "AQUA-RING", "HYDRO-PUMP"]}, "next_area": "PONI_BREAKER_COAST"},
     "RUINS_OF_ABUNDANCE": {"area_type": "dungeon", "route_name": "Ruins of Abundance", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Bulu", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Haina Desert", "action": "EXIT", "target_area": "HAINA_DESERT", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 787, "level": 60, "name": "Tapu Bulu", "victory_flag": "RUINS_OF_ABUNDANCE_boss_defeated", "moves": ["NATURES-MADNESS", "ZEN-HEADBUTT", "MEGAHORN", "SKULL-BASH"]}, "next_area": "HAINA_DESERT"},
     "RUINS_OF_CONFLICT": {"area_type": "dungeon", "route_name": "Ruins of Conflict", "region": "ALOLA", "battle_type": "indoor", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "Meet Tapu Koko", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"}, {"text": "Mahalo Trail (to Iki Town)", "action": "EXIT", "target_area": "MAHALO_BRIDGE", "condition": "can_exit", "color": "RED"}], "area_boss": {"id": 785, "level": 60, "name": "Tapu Koko", "victory_flag": "RUINS_OF_CONFLICT_boss_defeated", "moves": ["NATURES-MADNESS", "DISCHARGE", "AGILITY", "ELECTRO-BALL"]}, "next_area": "MAHALO_BRIDGE"}
@@ -3192,11 +3264,11 @@
     {"id": "alola_m2", "type": "MAIN", "title": "The Trainers' School", "description": "Four students and a teacher at the Trainers' School. The kahuna says a Trainer learns a lot there.", "condition": {"required_region": "ALOLA", "flag": "sm_rotom_dex", "flag_not": "al_school_done"}, "completed_flag": "al_school_done", "target": "HAUOLI_OUTSKIRTS", "steps": [{"area": "HAUOLI_OUTSKIRTS", "room": "school", "at": [41, 9], "label": "Youth Athlete Hiromi", "done": "al_school_hiromi"}, {"area": "HAUOLI_OUTSKIRTS", "room": "school", "at": [5, 26], "label": "Youngster Joey", "done": "al_school_joey"}, {"area": "HAUOLI_OUTSKIRTS", "room": "school_58", "at": [5, 2], "label": "Preschooler Mia", "done": "al_school_mia"}, {"area": "HAUOLI_OUTSKIRTS", "room": "school", "at": [20, 21], "label": "Rising Star Joseph", "done": "al_school_tm"}, {"area": "HAUOLI_OUTSKIRTS", "room": "school_2f", "at": [23, 7], "label": "Teacher Emily", "done": "al_school_done"}]},
     {"id": "alola_m2a", "type": "MAIN", "title": "Trouble in Hau'oli", "description": "Hau'oli City's shopping streets are busy today. Two in black tank tops are making a scene outside the malasada shop.", "condition": {"required_region": "ALOLA", "flag": "al_school_done", "flag_not": "al_hauoli_skull"}, "completed_flag": "al_hauoli_skull", "target": "HAUOLI_CITY", "steps": [{"area": "HAUOLI_CITY", "at": [64, 52], "label": "Team Skull", "done": "al_hauoli_skull"}]},
     {"id": "alola_m2b", "type": "MAIN", "title": "Captain Ilima", "description": "A captain in pink stepped in at the malasada shop. He has a question about your Pokemon.", "condition": {"required_region": "ALOLA", "flag": "al_hauoli_skull", "flag_not": "al_ilima_battled"}, "completed_flag": "al_ilima_battled", "target": "HAUOLI_CITY", "steps": [{"area": "HAUOLI_CITY", "at": [64, 52], "label": "Captain Ilima", "done": "al_ilima_battled"}]},
-    {"id": "alola_m3", "type": "MAIN", "title": "Verdant Cavern", "description": "Ilima's trial waits in Verdant Cavern, off Route 2. Something large lives at the back of it.", "condition": {"required_region": "ALOLA", "flag": "al_ilima_battled", "flag_not": "al_normalium"}, "completed_flag": "al_normalium", "target": "VERDANT_CAVERN", "steps": [{"area": "VERDANT_CAVERN", "at": [20, 43], "label": "A den", "done": "al_den1"}, {"area": "VERDANT_CAVERN", "at": [24, 28], "label": "A den", "done": "al_den2"}, {"area": "VERDANT_CAVERN", "at": [24, 5], "label": "Something in the dark", "done": "al_den_hop"}, {"area": "VERDANT_CAVERN", "at": [6, 10], "label": "Something in the dark", "done": "al_den_hop2"}, {"area": "VERDANT_CAVERN", "at": [19, 16], "label": "Team Skull", "done": "al_trial_grunt"}, {"area": "VERDANT_CAVERN", "at": [20, 43], "label": "A den", "done": "al_den3"}, {"area": "VERDANT_CAVERN", "room": "den", "at": [17, 8], "label": "The pedestal", "done": "al_ilima_trial"}, {"area": "VERDANT_CAVERN", "room": "den", "at": [7, 20], "label": "Captain Ilima", "done": "al_normalium"}], "reward": "Normalium Z"},
+    {"id": "alola_m3", "type": "MAIN", "title": "Verdant Cavern", "description": "Ilima's trial waits in Verdant Cavern, off Route 2. Something large lives at the back of it.", "condition": {"required_region": "ALOLA", "flag": "al_ilima_battled", "flag_not": "al_normalium"}, "completed_flag": "al_normalium", "target": "VERDANT_CAVERN", "steps": [{"area": "BIG_WAVE_BEACH", "at": [35, 20], "label": "Team Skull", "done": "al_bwb_grunts"}, {"area": "VERDANT_CAVERN", "at": [20, 43], "label": "A den", "done": "al_den1"}, {"area": "VERDANT_CAVERN", "at": [24, 28], "label": "A den", "done": "al_den2"}, {"area": "VERDANT_CAVERN", "at": [24, 5], "label": "Something in the dark", "done": "al_den_hop"}, {"area": "VERDANT_CAVERN", "at": [6, 10], "label": "Something in the dark", "done": "al_den_hop2"}, {"area": "VERDANT_CAVERN", "at": [19, 16], "label": "Team Skull", "done": "al_trial_grunt"}, {"area": "VERDANT_CAVERN", "at": [20, 43], "label": "A den", "done": "al_den3"}, {"area": "VERDANT_CAVERN", "room": "den", "at": [17, 8], "label": "The pedestal", "done": "al_ilima_trial"}, {"area": "VERDANT_CAVERN", "room": "den", "at": [7, 20], "label": "Captain Ilima", "done": "al_normalium"}], "reward": "Normalium Z"},
     {"id": "alola_m3a", "type": "MAIN", "title": "Seaward Cave", "description": "Nebby has slipped away again. Two strangers in odd suits were seen near Seaward Cave.", "condition": {"required_region": "ALOLA", "flag": "al_normalium", "flag_not": "al_nebby_found"}, "completed_flag": "al_nebby_found", "target": "SEAWARD_CAVE", "steps": [{"area": "SEAWARD_CAVE", "at": [17, 14], "label": "Ultra Recon Squad", "done": "al_nebby_found"}]},
     {"id": "alola_m3b", "type": "MAIN", "title": "Hau on Route 3", "description": "Hau is waiting on Route 3 with a new trick to show off.", "condition": {"required_region": "ALOLA", "flag": "al_nebby_found", "flag_not": "al_r3_hau"}, "completed_flag": "al_r3_hau", "target": "ALOLA_ROUTE_3", "steps": [{"area": "ALOLA_ROUTE_3", "at": [30, 45], "label": "Hau", "done": "al_r3_hau"}]},
     {"id": "alola_m4", "type": "MAIN", "title": "The Grand Trial", "description": "Melemele's trial is done. In Iki Town, Kahuna Hala is ready for the grand trial.", "condition": {"required_region": "ALOLA", "flag": "al_r3_hau", "flag_not": "al_grand_trial"}, "completed_flag": "al_grand_trial", "target": "IKI_TOWN", "reward": "Fightinium Z"},
-    {"id": "alola_m5", "type": "MAIN", "title": "Heahea City", "description": "A ferry leaves Hau'oli's marina for Akala Island. Lillie has a hotel room booked in Heahea.", "condition": {"required_region": "ALOLA", "flag": "al_grand_trial", "flag_not": "al_hotel_lillie"}, "completed_flag": "al_hotel_lillie", "target": "HEAHEA_CITY", "steps": [{"area": "HAUOLI_CITY", "room": "marina", "at": [13, 9], "label": "The ferry", "done": "al_heahea_lillie"}, {"area": "HEAHEA_CITY", "at": [67, 37], "label": "Two tourists", "done": "al_heahea_tourist", "when": "world:alola_story:version_sun"}, {"area": "HEAHEA_CITY", "at": [67, 37], "label": "Two tourists", "done": "al_heahea_tourist", "when": "not:world:alola_story:version_sun"}, {"area": "HEAHEA_CITY", "room": "hotel", "at": [24, 19], "label": "Lillie", "done": "al_hotel_lillie"}]},
+    {"id": "alola_m5", "type": "MAIN", "title": "Heahea City", "description": "A ferry leaves Hau'oli's marina for Akala Island. Lillie has a hotel room booked in Heahea.", "condition": {"required_region": "ALOLA", "flag": "al_grand_trial", "flag_not": "al_hotel_lillie"}, "completed_flag": "al_hotel_lillie", "target": "HEAHEA_CITY", "steps": [{"area": "HAUOLI_CITY", "room": "marina", "at": [13, 9], "label": "The ferry", "done": {"any": ["visited_HEAHEA_CITY", "al_heahea_lillie"]}}, {"area": "HEAHEA_CITY", "at": [67, 37], "label": "Two tourists", "done": "al_heahea_tourist", "when": "world:alola_story:version_sun"}, {"area": "HEAHEA_CITY", "at": [67, 37], "label": "Two tourists", "done": "al_heahea_tourist", "when": "not:world:alola_story:version_sun"}, {"area": "HEAHEA_CITY", "room": "hotel", "at": [24, 19], "label": "Lillie", "done": "al_hotel_lillie"}]},
     {"id": "alola_m5a", "type": "MAIN", "title": "Paniola Town", "description": "Route 4 climbs to Paniola Town, ranch country. Hau has gone on ahead.", "condition": {"required_region": "ALOLA", "flag": "al_hotel_lillie", "flag_not": "al_paniola_grunt"}, "completed_flag": "al_paniola_grunt", "target": "PANIOLA_TOWN", "steps": [{"area": "PANIOLA_TOWN", "at": [22, 33], "label": "Hau", "done": "al_paniola_hau"}, {"area": "PANIOLA_TOWN", "at": [9, 20], "label": "Team Skull", "done": "al_paniola_grunt"}]},
     {"id": "alola_m5b", "type": "MAIN", "title": "Route 5", "description": "Past Paniola Ranch, Route 5 runs down toward Brooklet Hill. A boy in black is standing in the way.", "condition": {"required_region": "ALOLA", "flag": "al_paniola_grunt", "flag_not": "al_r5_revives"}, "completed_flag": "al_r5_revives", "target": "ALOLA_ROUTE_5", "steps": [{"area": "ALOLA_ROUTE_5", "at": [43, 25], "label": "Gladion", "done": "al_r5_gladion"}, {"area": "ALOLA_ROUTE_5", "at": [44, 28], "label": "Hau", "done": "al_r5_revives"}]},
     {"id": "alola_m6", "type": "MAIN", "title": "Brooklet Hill", "description": "Captain Lana's trial is at Brooklet Hill. Something stirs the water there.", "condition": {"required_region": "ALOLA", "flag": "al_r5_revives", "flag_not": "al_waterium"}, "completed_flag": "al_waterium", "target": "BROOKLET_HILL", "steps": [{"area": "BROOKLET_HILL", "at": [84, 11], "label": "Captain Lana", "done": "al_lana_start"}, {"area": "BROOKLET_HILL", "at": [44, 41], "label": "Captain Lana", "done": "al_lapras_paddle"}, {"area": "BROOKLET_HILL", "at": [32, 60], "label": "A splash", "done": "al_bh_wishi1"}, {"area": "BROOKLET_HILL", "at": [45, 86], "label": "A splash", "done": "al_bh_wishi2"}, {"area": "BROOKLET_HILL", "room": "den", "at": [38, 28], "label": "The Totem's den", "done": "al_lana_trial"}, {"area": "BROOKLET_HILL", "room": "den", "at": [35, 26], "label": "Captain Lana", "done": "al_waterium"}], "reward": "Waterium Z"},
@@ -3211,7 +3283,7 @@
     {"id": "alola_m15", "type": "MAIN", "title": "Guzma in the Garden", "description": "Back in Malie Garden, the boss of Team Skull has been asking about you.", "condition": {"required_region": "ALOLA", "flag": "al_sophocles_trial", "flag_not": "al_kukui_z"}, "completed_flag": "al_kukui_z", "target": "MALIE_GARDEN", "steps": [{"area": "MALIE_GARDEN", "at": [42, 62], "label": "Malie Garden", "done": "al_guzma_garden"}, {"area": "MALIE_GARDEN", "at": [42, 62], "label": "Professor Kukui", "done": "al_kukui_z"}]},
     {"id": "alola_m16", "type": "MAIN", "title": "The Thrifty Megamart", "description": "Acerola's trial is in an abandoned supermarket on Route 14. Its doors have been chained for years.", "condition": {"required_region": "ALOLA", "flag": "al_kukui_z", "flag_not": "al_ghostium"}, "completed_flag": "al_ghostium", "target": "ALOLA_ROUTE_14", "steps": [{"area": "ALOLA_ROUTE_12", "at": [18, 9], "label": "Hapu", "done": "al_ride_mudsdale"}, {"area": "ALOLA_ROUTE_15", "room": "aether_house", "at": [10, 5], "label": "Acerola", "done": "al_acerola_met"}, {"area": "ALOLA_ROUTE_15", "at": [117, 70], "label": "Team Skull", "done": "al_r15_grunt"}, {"area": "THRIFTY_MEGAMART", "at": [14, 5], "label": "Acerola?", "done": "al_mega_fake"}, {"area": "THRIFTY_MEGAMART", "room": "back_room", "at": [4, 4], "label": "Something", "done": "al_acerola_trial"}, {"area": "ALOLA_ROUTE_14", "at": [92, 16], "label": "Acerola", "done": "al_ghostium"}], "reward": "Ghostium Z"},
     {"id": "alola_m17", "type": "MAIN", "title": "Plumeria", "description": "Team Skull's admin is waiting on Route 15, and she is not happy.", "condition": {"required_region": "ALOLA", "flag": "al_ghostium", "flag_not": "al_plumeria_r15"}, "completed_flag": "al_plumeria_r15", "target": "ALOLA_ROUTE_15", "steps": [{"area": "ALOLA_ROUTE_15", "at": [115, 66], "label": "Plumeria", "done": "al_plumeria_r15"}]},
-    {"id": "alola_m18", "type": "MAIN", "title": "Po Town", "description": "Past Route 17's gate stands Po Town, Team Skull's walled hideout. Guzma waits in the big house at the top.", "condition": {"required_region": "ALOLA", "flag": "al_plumeria_r15", "flag_not": "al_guzma_shady"}, "completed_flag": "al_guzma_shady", "target": "PO_TOWN", "steps": [{"area": "ALOLA_ROUTE_17", "at": [48, 17], "label": "Team Skull", "done": "al_r17_gate_a"}, {"area": "ALOLA_ROUTE_17", "at": [47, 18], "label": "Team Skull", "done": "al_r17_gate_b"}, {"area": "PO_TOWN", "room": "shady_2f", "at": [14, 21], "label": "Team Skull", "done": "al_shady_pass"}, {"area": "PO_TOWN", "room": "shady_boss", "at": [5, 4], "label": "Guzma", "done": "al_guzma_shady"}]},
+    {"id": "alola_m18", "type": "MAIN", "title": "Po Town", "description": "Past Route 17's gate stands Po Town, Team Skull's walled hideout. Guzma waits in the big house at the top.", "condition": {"required_region": "ALOLA", "flag": "al_plumeria_r15", "flag_not": "al_guzma_shady"}, "completed_flag": "al_guzma_shady", "target": "PO_TOWN", "steps": [{"area": "ALOLA_ROUTE_17", "at": [48, 17], "label": "Team Skull", "done": "al_r17_gate_a"}, {"area": "ALOLA_ROUTE_17", "at": [47, 18], "label": "Team Skull", "done": "al_r17_gate_b"}, {"area": "PO_TOWN", "room": "shady_w", "at": [6, 4], "label": "Team Skull", "done": "al_shady_pw1"}, {"area": "PO_TOWN", "room": "shady_n", "at": [15, 9], "label": "Team Skull", "done": "al_shady_pw2"}, {"area": "PO_TOWN", "room": "shady_w2", "at": [6, 7], "label": "Team Skull", "done": "al_shady_216a"}, {"area": "PO_TOWN", "room": "shady_2f", "at": [14, 21], "label": "Team Skull", "done": "al_shady_pass"}, {"area": "PO_TOWN", "room": "shady_boss", "at": [5, 4], "label": "Guzma", "done": "al_guzma_shady"}]},
     {"id": "alola_m19", "type": "MAIN", "title": "Nanu", "description": "Ula'ula's kahuna does not want to be one. He was last seen in Po Town's square.", "condition": {"required_region": "ALOLA", "flag": "al_guzma_shady", "flag_not": "al_darkinium"}, "completed_flag": "al_darkinium", "target": "MALIE_CITY", "steps": [{"area": "PO_TOWN", "at": [20, 18], "label": "Nanu", "done": "al_po_nanu"}, {"area": "ALOLA_ROUTE_15", "room": "aether_house", "at": [9, 5], "label": "Gladion", "done": "al_gladion_house"}, {"area": "ALOLA_ROUTE_15", "room": "aether_house", "at": [8, 7], "label": "Nanu", "done": "al_nanu_call"}, {"area": "MALIE_CITY", "at": [93, 97], "label": "Kahuna Nanu", "done": "al_nanu_grand_trial"}, {"area": "MALIE_CITY", "at": [93, 97], "label": "Kahuna Nanu", "done": "al_darkinium"}], "reward": "Darkinium Z"},
     {"id": "alola_m20", "type": "MAIN", "title": "Lillie's Mother", "description": "Lillie has been taken to Aether Paradise. Gladion has a boat waiting at Malie's ferry terminal.", "condition": {"required_region": "ALOLA", "flag": "al_darkinium", "flag_not": "al_aether2_done"}, "completed_flag": "al_aether2_done", "target": "AETHER_PARADISE", "steps": [{"area": "MALIE_CITY", "room": "ferry", "at": [11, 8], "label": "Gladion", "done": "al_aether2"}, {"area": "AETHER_PARADISE", "at": [40, 13], "label": "Aether Employee", "done": "al_a2_dock1"}, {"area": "AETHER_PARADISE", "at": [44, 32], "label": "Aether Employee", "done": "al_a2_dock2"}, {"area": "AETHER_PARADISE", "at": [37, 32], "label": "Aether Employee", "done": "al_a2_dock3"}, {"area": "AETHER_PARADISE", "at": [36, 33], "label": "Aether Employee", "done": "al_a2_dock4"}, {"area": "AETHER_PARADISE", "at": [42, 14], "label": "Aether Employee", "done": "al_a2_dock5"}, {"area": "AETHER_PARADISE", "at": [39, 14], "label": "Aether Employee", "done": "al_a2_dock6"}, {"area": "AETHER_PARADISE", "room": "entrance", "at": [66, 57], "label": "Faba", "done": "al_faba1"}, {"area": "AETHER_PARADISE", "room": "b2_hall", "at": [12, 11], "label": "Aether Employee", "done": "al_a2_hall1"}, {"area": "AETHER_PARADISE", "room": "b2_hall", "at": [13, 11], "label": "Aether Employee", "done": "al_a2_hall2"}, {"area": "AETHER_PARADISE", "room": "b2_hall", "at": [12, 13], "label": "Aether Employee", "done": "al_a2_hall3"}, {"area": "AETHER_PARADISE", "room": "lab_b", "at": [7, 12], "label": "Aether Employee", "done": "al_a2_labb"}, {"area": "AETHER_PARADISE", "room": "entrance", "at": [60, 52], "label": "Wicke", "done": "al_a2_wicke"}, {"area": "AETHER_PARADISE", "room": "entrance", "at": [61, 44], "label": "Aether Employee", "done": "al_a2_multi1"}, {"area": "AETHER_PARADISE", "room": "entrance", "at": [64, 44], "label": "Aether Employee", "done": "al_a2_multi2"}, {"area": "AETHER_PARADISE", "room": "entrance", "at": [63, 40], "label": "Faba", "done": "al_faba2"}, {"area": "AETHER_PARADISE", "room": "entrance", "at": [63, 15], "label": "Guzma", "done": "al_a2_guzma"}, {"area": "AETHER_PARADISE", "room": "mansion_hall", "at": [7, 3], "label": "Ultra Recon Squad", "done": "al_a2_squad", "when": "world:alola_story:version_sun"}, {"area": "AETHER_PARADISE", "room": "mansion_hall", "at": [7, 3], "label": "Ultra Recon Squad", "done": "al_a2_squad", "when": "not:world:alola_story:version_sun"}, {"area": "AETHER_PARADISE", "room": "mansion_room", "at": [15, 15], "label": "Lusamine", "done": "al_lusamine1"}, {"area": "AETHER_PARADISE", "room": "mansion_room", "at": [18, 21], "label": "Gladion", "done": "al_aether2_done"}]},
     {"id": "alola_m21", "type": "MAIN", "title": "Poni Island", "description": "Poni has no kahuna. In Seafolk Village, a captain paints on the deck of a houseboat.", "condition": {"required_region": "ALOLA", "flag": "al_aether2_done", "flag_not": "al_hope_hapu"}, "completed_flag": "al_hope_hapu", "target": "SEAFOLK_VILLAGE", "steps": [{"area": "SEAFOLK_VILLAGE", "at": [37, 19], "label": "Mina", "done": "al_seafolk_mina"}, {"area": "ANCIENT_PONI_PATH", "at": [9, 68], "label": "Hapu", "done": "al_hapu_met"}, {"area": "RUINS_OF_HOPE", "room": "hall", "at": [13, 6], "label": "Hapu", "done": "al_hope_hapu"}]},
