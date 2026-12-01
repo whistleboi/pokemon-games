@@ -295,7 +295,7 @@ def item_rows(f, room=None):
         seen.add(key)
         place = "" if i["where"] == "outside" else i["where"]
         if i.get("hidden"):
-            how = ("Hidden: step on the spot (the Dowsing Machine finds it)" if CAP["region"] == "UNOVA"
+            how = ("Hidden: step on the spot (the Dowsing Machine finds it)" if CAP["region"] in ("UNOVA", "KALOS")
                    else "Hidden: step on the spot (the Itemfinder beeps near it)")
         elif i.get("found"):
             how = "On the ground"
