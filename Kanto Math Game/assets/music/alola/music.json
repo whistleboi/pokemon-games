@@ -6,7 +6,14 @@
   "IKI_TOWN": "nj_t01",
   "MAHALO_TRAIL": "nj_d01",
   "MAHALO_BRIDGE": "nj_d01",
-  "HAUOLI_CITY": "nj_c01"
+  "HAUOLI_CITY": "nj_c01",
+  "ALOLA_ROUTE_2": "nj_r_02",
+  "ALOLA_ROUTE_3": "nj_r_02",
+  "KALAE_BAY": "nj_r_02",
+  "HAUOLI_CEMETERY": "nj_r_02",
+  "MELEMELE_MEADOW": "nj_d01",
+  "SEAWARD_CAVE": "nj_cave",
+  "VERDANT_CAVERN": "nj_islandfes"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",
@@ -26,7 +33,8 @@
   "HAUOLI_CITY:boutique": "xy_boutique",
   "HAUOLI_CITY:salon": "xy_salon",
   "HAUOLI_CITY:marina": "nj_harbor",
-  "HAUOLI_CITY:malasada": "nj_malasada"
+  "HAUOLI_CITY:malasada": "nj_malasada",
+  "ALOLA_ROUTE_2:center": "nj_pokecen"
  },
  "kinds": {
   "center": "nj_pokecen",

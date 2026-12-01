@@ -74,4 +74,48 @@ for key in ("VERDANT_CAVERN", "MELEMELE_MEADOW", "SEAWARD_CAVE"):
     open_ = sum(r.count(".") + r.count('"') for r in _tm[key]["art"])
     check(open_ > 200, f"{key}: {open_} open tiles from the game's floor and walls")
 
+print("5) trainers: Ultra Moon's teams, stood on the maps")
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_want = {"ALOLA_ROUTE_2": {"Beauty Krystal": ([742], [9]), "Lass Isabella": ([669], [9])},
+         "HAUOLI_CEMETERY": {"Office Worker Jeremy": ([731], [9]), "Preschooler Malia": ([440], [8])},
+         "ALOLA_ROUTE_3": {"Rising Star Ian": ([54], [12]), "Ace Trainer Makana": ([79, 12], [14, 14])}}
+for area, ts in _want.items():
+    pool = {e["name"]: e for e in _ad[area]["trainer_pool"]}
+    for n, (team, lv) in ts.items():
+        e = pool.get(n) or {}
+        check(e.get("team") == team and e.get("levels") == lv and n in (_tm[area].get("trainer_spots") or []),
+              f"{area}: {n} {e.get('team')} Lv. {e.get('levels')}, on the map")
+
+print("6) the story")
+R2, R3 = _tm["ALOLA_ROUTE_2"], _tm["ALOLA_ROUTE_3"]
+_bar = (R2.get("barred") or [{}])[0]
+check(_bar.get("until", {}).get("condition") == ["al_ilima_trial"] and len(_bar.get("tiles", [])) >= 3,
+      f"Route 2's barricade to Route 3 until Ilima's trial ({len(_bar.get('tiles', []))} tiles)")
+
+
+def _opts_of(people):
+    return [c for o in people for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+
+
+_rc = [c for c in _opts_of(_tm["SEAWARD_CAVE"]["people"]) if (c.get("event") or {}).get("battle")]
+check(sorted(c["event"]["battle"]["name"] for c in _rc) == ["Ultra Recon Squad Dulse", "Ultra Recon Squad Soliera"]
+      and all(c["event"]["battle"]["team"] == [676] and c["event"]["battle"]["levels"] == [13] for c in _rc)
+      and all(c["event"]["flag"] == "al_nebby_found" for c in _rc), "Seaward Cave: Nebby found, the Ultra Recon Squad's Furfrou by side")
+_hau = [c for c in _opts_of(R3["people"]) if (c.get("event") or {}).get("battle", {}).get("name") == "Pokemon Trainer Hau"]
+check(len(_hau) == 1 and _hau[0]["event"]["battle"]["team_choice"]["722"] == [728, 714, 25]
+      and _hau[0]["condition"] == ["al_nebby_found", "not:al_r3_hau"], "Route 3: Hau's battle once Nebby is found")
+story.story_flags["alola_version"] = "SUN"
+from src.world import alola_starter as _as
+check(_as.condition(story, "side:SUN") and not _as.condition(story, "side:MOON"), "the side condition (world:alola_starter:side:)")
+
+print("7) items and music from the file")
+_vb = [p["event"]["gift_item"] for p in _tm["VERDANT_CAVERN"]["people"] if isinstance(p, dict) and p.get("text") == "Poke Ball"]
+check({"TM058": 1} in _vb, f"Verdant Cavern's TM31 Brick Break (our TM058) and its balls ({_vb})")
+check(_tm["HAUOLI_CEMETERY"].get("hidden", {}).get("10,28") == "GREAT_BALL", "the cemetery's hidden Great Ball")
+_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
+check(_mu["areas"].get("SEAWARD_CAVE") == "nj_cave" and _mu["areas"].get("ALOLA_ROUTE_2") == "nj_r_02"
+      and all(_os.path.exists("assets/music/alola/%s.ogg" % n) for n in ("nj_r_02", "nj_cave", "nj_islandfes")),
+      "Route 2's, Seaward Cave's and the trial's own tracks")
+
 print(f"\n##### {len(fails)} failures")
