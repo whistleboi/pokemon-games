@@ -76,12 +76,14 @@ SHEETS = {
     # batch 13 (11-30): the Looker Bureau
     "emma": ("taiga/XY", "NPCEmma.png"), "essentia": ("taiga/XY", "trEssentia.png"), "xerosic": ("taiga/XY", "trTeamFlareXerosic.png"),
     "malva": ("taiga/XY", "trEliteFourMalva.png"), "butler": ("taiga/XY", "trButler.png"),
+    # 11-30 (Region Checklist: no stand-ins): the rest of the Elite Four, Taiga's own sheets (they were stand-ins)
+    "drasna": ("taiga/XY", "trEliteFourDrasna.png"), "siebold": ("taiga/XY", "trEliteFourSiebold.png"),
+    "wikstrom": ("taiga/XY", "trEliteFourWikstrom.png"),
 }
 
 # Who X has that no saved source draws yet (11-29), and the stand-in used meanwhile (Jordan: "let me know")
-MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City)", "woman_1"), "malva": ("Malva (Elite Four)", "lady"),
-           "drasna": ("Drasna (Elite Four)", "woman"), "siebold": ("Siebold (Elite Four: Zender's sheet won't split)", "gentleman"),
-           "wikstrom": ("Wikstrom (Elite Four: Zender's sheet won't split)", "veteran_m")}   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
+MISSING = {"alexa": ("Alexa (Viola's sister, Santalune City: none in Taiga's, wergan's, Zender's or Everlasting X's sets)", "woman_1")}
+# (11-30: Malva, Drasna, Siebold and Wikstrom have Taiga's sheets above; Malva's had been overwritten by her stand-in here)   # (11-29: Mom is pm_mom.png, the player's Mom in every region - Jordan; not one of these)
 
 
 # Zender1752's DeviantArt sheets (sources/kalos, credited): a big 3 x 4 grid of 48 x 64 cells on flat green (rows up,
