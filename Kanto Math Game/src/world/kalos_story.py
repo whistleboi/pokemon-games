@@ -49,6 +49,8 @@ def event(state, ev, lines, show):
         return _za_starter(state, ev, lines, show)
     if ev.get("legend"):
         return _legend(state, ev, lines)
+    if ev.get("maison"):
+        return _maison(state, ev)
     if not ev.get("kanto_starter"):
         return False
     from src.states.systems.pick_list import PickListState
@@ -78,6 +80,25 @@ def event(state, ev, lines, show):
 
 
 ZA = {152: "Chikorita", 498: "Tepig", 158: "Totodile"}
+
+
+def _maison(state, ev):
+    """{"world": "kalos_story", "maison": "kmaison" | "kmaison2"}: Kiloude's Battle Maison receptionist - the streak's next
+    battle (src/world/frontier.py's Kalos facilities), from a walked town (towns have no FRONTIER button): healed first, no
+    whiting out, BP for each win, the Chatelaine after the streak."""
+    from src.world import frontier
+    from src.states.overworld.common import _say_then, _start_event_battle
+    game, fac = state.game, ev["maison"]
+    able = [p for p in game.story_manager.player_team if p is not None and not getattr(p, "is_egg", False)]
+    if fac in frontier.DOUBLES and len(able) < 2:
+        return _say_then(state, ["Double battles take at least two Pokemon. Bring more, then come back."], lambda: None) or True
+    frontier.heal(game)
+    info = frontier.next_trainer(game, fac)
+    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.frontier = fac
+    _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
+    return True
 
 
 def _legend(state, ev, lines):

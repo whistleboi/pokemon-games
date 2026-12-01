@@ -237,6 +237,8 @@ kalos_b14e             kalos    story
 kalos_b14g             kalos    story
 kalos_b14d             kalos    story
 kalos_b14f             kalos    story
+kalos_maison           kalos    story
+kalos_league_rematch   kalos    story
 
 
 

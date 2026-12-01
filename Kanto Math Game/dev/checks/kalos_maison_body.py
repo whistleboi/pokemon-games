@@ -1,0 +1,104 @@
+# Kalos's Battle Maison (Kiloude City, 11-30; Jordan: build it - questions/KALOS.md "Battle Maison"): X's own building (zones
+# 241 / 242) behind Kiloude's door, the singles and doubles receptionists running the Battle Frontier's streaks
+# (src/world/frontier.py "kmaison" / "kmaison2"), Chatelaines Nita and Evelyn with X's Standard then Super teams, Battle
+# Points for each win and X's Battle Shop (battle_points.py "xy_items" / "xy_tms").
+# Screenshots: dev/checks/out/kalos_maison_*.png. Glue after harness_head.py:
+#   bash dev/checks/run.sh kalos_maison
+import json
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() / walked() use them)
+from src.world import battle_points as bpm, frontier
+
+fails = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+def shot(name):
+    g.current_state.draw()
+    pygame.image.save(pygame.display.get_surface(), f"{S}/kalos_maison_{name}.png")
+
+
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True; g.player_character = "calem"
+said = []
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TagBattleState")
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+flags = story.story_flags
+story.starting_region = "KALOS"
+story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC", "ICEBERG"]
+flags.update({"received_starter_kalos": True, "kalos_version": "X", "beat_kalos_champion": True, "xy_home_champion": True,
+              "move_offer_kalos": True})
+story.player_team = [mk(658), mk(6), mk(149)]
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+KC = _tm["KILOUDE_CITY"]
+
+
+def near(room, text):
+    m = KC["rooms"][room]
+    ns = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c == "N"]
+    for (x, y), o in zip(ns, m["people"]):
+        if any(isinstance(c, dict) and c.get("text") == text for c in (o if isinstance(o, list) else [o])):
+            return next((a, b) for a, b in ((x, y + 1), (x - 1, y), (x + 1, y), (x, y - 1)) if m["art"][b][a] == ".")
+    return None
+
+
+def battle_once(room, who):
+    st = town("KILOUDE_CITY", near(room, who), room=room)
+    talk(st, who)
+    settle(200)
+    cur = until(BATTLES, 1500)
+    inner = getattr(cur, "next_state", None) or cur
+    t = team_of(cur)
+    double = bool(getattr(inner, "is_doubles", False)) or type(inner).__name__ == "DoubleBattleState"
+    if type(cur).__name__ in BATTLES:
+        win(cur)
+    settle(400)
+    return t, double
+
+
+print("1) the building")
+check("maison" in KC["inside"].values() and {"maison", "maison_hall"} <= set(KC["rooms"]),
+      "Kiloude's Battle Maison door: X's entrance (241) and hall (242)")
+check(all("xy_ground/" in json.dumps(KC["rooms"][r].get("roofs") or {}) for r in ("maison", "maison_hall")), "drawn by X's own 3D rooms")
+st = town("KILOUDE_CITY", near("maison_hall", "Receptionist: singles"), room="maison_hall")
+shot("01_hall")
+
+print("2) singles: the streak, Battle Points, Chatelaine Nita")
+bp0 = bpm.bp(story)
+for i in range(frontier.FIRST):
+    t, _d = battle_once("maison_hall", "Receptionist: singles")
+check(frontier.wins(g, "kmaison") == frontier.FIRST and bpm.bp(story) - bp0 == frontier.FIRST,
+      f"{frontier.FIRST} wins in a row, a BP each ({bpm.bp(story) - bp0} BP)")
+t, _d = battle_once("maison_hall", "Receptionist: singles")
+check(sorted(s for s, _l in t) == sorted([40, 432, 326]) and flags.get("frontier_kmaison_silver"),
+      f"Chatelaine Nita: X's Wigglytuff, Purugly and Grumpig ({t})")
+check(bpm.bp(story) - bp0 == frontier.FIRST + bpm.BRAIN_BP, f"and {bpm.BRAIN_BP} BP for the Chatelaine ({bpm.bp(story) - bp0})")
+flags["frontier_kmaison_wins"] = frontier.AGAIN
+t, _d = battle_once("maison_hall", "Receptionist: singles")
+check(sorted(s for s, _l in t) == sorted([645, 641, 642]) and flags.get("frontier_kmaison_gold"),
+      f"after {frontier.AGAIN} more: her Super team, Landorus, Tornadus and Thundurus ({t})")
+
+print("3) doubles: Chatelaine Evelyn")
+t, d = battle_once("maison_hall", "Receptionist: doubles")
+check(d and len(t) >= 2 and frontier.wins(g, "kmaison2") == 1, f"a double battle, its first win ({t})")
+flags["frontier_kmaison2_wins"] = frontier.FIRST
+t, d = battle_once("maison_hall", "Receptionist: doubles")
+check(d and sorted(s for s, _l in t) == sorted([57, 53, 417, 457]) and flags.get("frontier_kmaison2_silver"),
+      f"Chatelaine Evelyn's double battle: Primeape, Persian, Pachirisu, Lumineon ({t})")
+check(not flags.get("hoenn_battle_frontier_cleared") and "kmaison" not in frontier.FRONTIER_SEVEN, "Hoenn's Symbols untouched")
+
+print("4) the Battle Shop")
+shops = {o.get("shop") for o in KC["rooms"]["maison"]["people"] for o in (o if isinstance(o, list) else [o]) if isinstance(o, dict)}
+check({"xy_items", "xy_tms"} <= shops, "the entrance's two counters: items and TMs")
+stock = dict(bpm.stock(g, "xy_tms"))
+check(len(stock) == 12 and all(k.startswith("TM") for k in stock), f"X's twelve TMs ({len(stock)})")
+items = dict(bpm.stock(g, "xy_items"))
+check(items.get("PROTEIN") == 2 and items.get("LIFE_ORB") == 48 and items.get("RARE_CANDY") == 48, "X's prices: vitamins 2 BP, Life Orb 48")
+story.story_flags[bpm.BP_FLAG] = 60
+line = bpm.buy(g, "LIFE_ORB", 48)
+check(story.inventory.get("LIFE_ORB", 0) >= 1 and bpm.bp(story) == 12, f"a Life Orb for 48 BP ({line})")
+
+print(f"##### {len(fails)} failures")
