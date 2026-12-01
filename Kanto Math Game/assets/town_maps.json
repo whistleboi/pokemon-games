@@ -2283056,7 +2283056,7 @@
      "battle": {
       "name": "Roller Skater Rinka",
       "class": "ROLLER_SKATER",
-      "sprite": "triathlete_f.png",
+      "sprite": "kx_tp_75.png",
       "team": [
        263
       ],
@@ -2283470,7 +2283470,7 @@
        "battle": {
         "name": "Lass Charlotte",
         "class": "LASS",
-        "sprite": "lass.png",
+        "sprite": "kx_tp_71.png",
         "team": [
          14,
          415
@@ -2283514,7 +2283514,7 @@
        "battle": {
         "name": "Youngster Zachary",
         "class": "YOUNGSTER",
-        "sprite": "youngster.png",
+        "sprite": "kx_tp_67.png",
         "team": [
          665
         ],
@@ -2283553,7 +2283553,7 @@
        "battle": {
         "name": "Youngster David",
         "class": "YOUNGSTER",
-        "sprite": "youngster.png",
+        "sprite": "kx_tp_67.png",
         "team": [
          165
         ],
@@ -2287308,9 +2287308,9 @@
    "<..........................DBcccccccccccccccccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccc",
    "<.............................cccccccccccccccccccccccccccccccccccccccc.....................................................................cccccccccccccccccccc",
    "<............................N...ccc..l....l............l...cccccccc.................................................c......................ccccccccccccccccccc",
-   "<...............................N........................N.........................................................ccc.......................cccccccccccccccccc",
+   "<.............................N.N........................N.........................................................ccc.......................cccccccccccccccccc",
    "<.............................N.................................................................................ccccccc......................cccccccccccccccccc",
-   "<............................................................................................................ccccccccccc......................ccccccccccccccccc",
+   "<......................................N.....................................................................ccccccccccc......................ccccccccccccccccc",
    "<..........................................................................................................ccccccccccccc.......................cccccccccccccccc",
    "<.......................................................................................................ccccccccccccccccc......................cccccccccccccccc",
    "<.....................................................................................................EDEccccccccccccccccc...................cccccccccccccccccc",
@@ -2287613,6 +2287613,48 @@
     }
    },
    {
+    "text": "Novice Cabbie",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman_1.png",
+    "condition": [
+     "za_mm24",
+     "not:za_sm088"
+    ],
+    "event": {
+     "lines": [
+      "Cabbie: Taxi? I only know the way to Magenta's Pokemon Center... Hop in.",
+      "(A wobbly ride later, you're at Magenta's Center. The cabbie wants to battle - to settle her nerves.)"
+     ],
+     "flag": "za_sm088",
+     "battle": {
+      "name": "Novice Cabbie",
+      "class": "DRIVER",
+      "sprite": "b2_ace_trainer_f.png",
+      "team": [
+       587,
+       530,
+       428
+      ],
+      "levels": [
+       75,
+       75,
+       75
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Cabbie: Faster next time, I promise. Take this - for speed."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 088 complete.)"
+     ]
+    }
+   },
+   {
     "text": "Driver Zach",
     "action": "EVENT",
     "_look": "sheet:kx_man_1.png",
@@ -2287675,6 +2287717,47 @@
      ]
     },
     "_look": "sheet:kx_tourist_m.png"
+   },
+   {
+    "text": "Armie",
+    "action": "EVENT",
+    "_look": "sheet:kx_man_2.png",
+    "condition": [
+     "za_mm10",
+     "not:za_sm026"
+    ],
+    "event": {
+     "lines": [
+      "Armie: Burn, Litleo, burn! My Fire team never cools down. Want to feel the heat?"
+     ],
+     "flag": "za_sm026",
+     "battle": {
+      "name": "Armie",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_f.png",
+      "team": [
+       667,
+       229,
+       322
+      ],
+      "levels": [
+       68,
+       68,
+       68
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Armie: Burned out... Here, keep the fire going with this."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 026 complete.)"
+     ]
+    }
    },
    {
     "text": "Rogue Mega Banette",
@@ -2288132,7 +2288215,7 @@
      "ccccccccc.....ccccccccc",
      "c...c...c.............c",
      "c..ccc..c.............c",
-     "c.....N.c.....N....N..c",
+     "c.....N.c...N.N....N..c",
      "c.......c.N...........c",
      "c...N...c.c.....N.....c",
      "c......cccc...........c",
@@ -2288174,6 +2288257,20 @@
         "Mable: Help me with the research, and I'll help you. Fill your Pokedex; come and show me."
        ],
        "flag": "za_mm03"
+      }
+     },
+     {
+      "text": "Professor Sycamore ",
+      "action": "EVENT",
+      "_look": "sheet:kx_sycamore.png",
+      "condition": [
+       "beat_kalos_champion",
+       "xy_kanto_starter",
+       "not:xy_kanto_others"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "kanto_others": true
       }
      },
      {
@@ -2288701,7 +2288798,7 @@
      "c........c................c",
      "c..ccc...c.........c.c.c..c",
      "c.ccccc..c........ccccccc.c",
-     "c..ccc...c........ccccccc.c",
+     "c..cccN..c..N....Nccccccc.c",
      "c........c.........c.c.c..c",
      "c...cccccc....c...........c",
      "c.......N....ccc..........c",
@@ -2288791,6 +2288888,775 @@
        ]
       }
      },
+     [
+      {
+       "text": "Full Course *",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm10",
+        "not:za_sm029_1"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 1 of 3 - Gourmet Audrey, at your table."
+        ],
+        "flag": "za_sm029_1",
+        "battle": {
+         "name": "Gourmet Audrey",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          511,
+          672
+         ],
+         "levels": [
+          68,
+          68
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet Audrey: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course *",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm10",
+        "za_sm029_1",
+        "not:za_sm029_2"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 2 of 3 - Gourmet Thomas, at your table."
+        ],
+        "flag": "za_sm029_2",
+        "battle": {
+         "name": "Gourmet Thomas",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          515,
+          318
+         ],
+         "levels": [
+          68,
+          68
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet Thomas: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course *",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm10",
+        "za_sm029_2",
+        "not:za_sm029"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 3 of 3 - Gourmet Thierry, at your table."
+        ],
+        "flag": "za_sm029",
+        "battle": {
+         "name": "Gourmet Thierry",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          513,
+          667
+         ],
+         "levels": [
+          68,
+          68
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet Thierry: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      }
+     ],
+     [
+      {
+       "text": "Full Course **",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm19",
+        "za_sm029",
+        "not:za_sm060_1"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 1 of 5 - Gourmet Talia, at your table."
+        ],
+        "flag": "za_sm060_1",
+        "battle": {
+         "name": "Gourmet Talia",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          18,
+          334,
+          663
+         ],
+         "levels": [
+          72,
+          72,
+          72
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet Talia: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course **",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm19",
+        "za_sm029",
+        "za_sm060_1",
+        "not:za_sm060_2"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 2 of 5 - Gourmet Georges, at your table."
+        ],
+        "flag": "za_sm060_2",
+        "battle": {
+         "name": "Gourmet Georges",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          95,
+          689,
+          306
+         ],
+         "levels": [
+          72,
+          72,
+          72
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet Georges: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course **",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm19",
+        "za_sm029",
+        "za_sm060_2",
+        "not:za_sm060_3"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 3 of 5 - Gourmet Michelle, at your table."
+        ],
+        "flag": "za_sm060_3",
+        "battle": {
+         "name": "Gourmet Michelle",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          315,
+          71,
+          460
+         ],
+         "levels": [
+          72,
+          72,
+          72
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet Michelle: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course **",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm19",
+        "za_sm029",
+        "za_sm060_3",
+        "not:za_sm060_4"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 4 of 5 - Gourmet Adeline, at your table."
+        ],
+        "flag": "za_sm060_4",
+        "battle": {
+         "name": "Gourmet Adeline",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          225,
+          713,
+          362
+         ],
+         "levels": [
+          72,
+          72,
+          72
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet Adeline: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course **",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm19",
+        "za_sm029",
+        "za_sm060_4",
+        "not:za_sm060"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 5 of 5 - Gourmet Yannick, at your table."
+        ],
+        "flag": "za_sm060",
+        "battle": {
+         "name": "Gourmet Yannick",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          65,
+          80,
+          475
+         ],
+         "levels": [
+          72,
+          72,
+          72
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet Yannick: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      }
+     ],
+     [
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "not:za_sm094_1"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 1 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_1",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          71,
+          545,
+          569
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_1",
+        "not:za_sm094_2"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 2 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_2",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          323,
+          663,
+          668
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_2",
+        "not:za_sm094_3"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 3 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_3",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          703,
+          36,
+          282
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_3",
+        "not:za_sm094_4"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 4 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_4",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          713,
+          302,
+          715
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_4",
+        "not:za_sm094_5"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 5 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_5",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          115,
+          94,
+          208
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_5",
+        "not:za_sm094_6"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 6 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_6",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          212,
+          448,
+          681
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_6",
+        "not:za_sm094_7"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 7 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_7",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          142,
+          121,
+          478
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_7",
+        "not:za_sm094_8"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 8 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_8",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          24,
+          673,
+          407
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_8",
+        "not:za_sm094_9"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 9 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094_9",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          130,
+          691,
+          149
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      },
+      {
+       "text": "Full Course ***",
+       "action": "EVENT",
+       "_look": "sheet:kx_man.png",
+       "condition": [
+        "za_mm26",
+        "za_sm060",
+        "za_sm094_9",
+        "not:za_sm094"
+       ],
+       "event": {
+        "lines": [
+         "Rintaro: Full Course of Battles, course 10 of 10 - Gourmet, at your table."
+        ],
+        "flag": "za_sm094",
+        "battle": {
+         "name": "Gourmet",
+         "class": "GOURMET",
+         "sprite": "b2_waiter.png",
+         "team": [
+          780,
+          227,
+          248
+         ],
+         "levels": [
+          75,
+          75,
+          75
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Gourmet: My compliments to the Trainer."
+          ]
+         },
+         "mega": 248
+        },
+        "done": [
+         "Rintaro: The full course, finished. Bravo."
+        ]
+       }
+      }
+     ],
      {
       "text": "Diner",
       "action": "EVENT",
@@ -2288952,6 +2289818,80 @@
        }
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "za_sm029",
+       "not:za_sm029_got"
+      ],
+      "flag": "za_sm029_got",
+      "cast": [],
+      "call": [
+       "Rintaro: One Star, cleared. Your reward: TM Substitute."
+      ],
+      "event": {
+       "gift_item": {
+        "TM103": 1
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "za_sm060",
+       "not:za_sm060_got"
+      ],
+      "flag": "za_sm060_got",
+      "cast": [],
+      "call": [
+       "Rintaro: Two Stars, cleared. Your reward: TM Whirlwind."
+      ],
+      "event": {
+       "gift_item": {
+        "TM314": 1
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "za_sm094",
+       "not:za_sm094_got"
+      ],
+      "flag": "za_sm094_got",
+      "cast": [],
+      "call": [
+       "Rintaro: Three Stars. Magnifique. Your reward: TM Knock Off."
+      ],
+      "event": {
+       "gift_item": {
+        "TM181": 1
+       }
+      }
+     }
     ]
    },
    "back_alley": {
@@ -2289091,7 +2290031,7 @@
        "battle": {
         "name": "Schoolboy Macon",
         "class": "SCHOOL_KID",
-        "sprite": "school_kid_m.png",
+        "sprite": "kx_tp_48.png",
         "team": [
          442
         ],
@@ -2289128,7 +2290068,7 @@
        "battle": {
         "name": "Schoolgirl Callie",
         "class": "SCHOOL_KID",
-        "sprite": "school_kid_f.png",
+        "sprite": "kx_tp_44.png",
         "team": [
          78,
          99,
@@ -2289169,7 +2290109,7 @@
        "battle": {
         "name": "Preschooler Lily",
         "class": "PRESCHOOLER",
-        "sprite": "preschooler_f.png",
+        "sprite": "kx_tp_40.png",
         "team": [
          174
         ],
@@ -2289206,7 +2290146,7 @@
        "battle": {
         "name": "Preschooler Natalie",
         "class": "PRESCHOOLER",
-        "sprite": "preschooler_f.png",
+        "sprite": "kx_tp_40.png",
         "team": [
          220,
          438
@@ -2289621,6 +2290561,55 @@
       "BANETTITE": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_sm026",
+     "not:za_sm026_got"
+    ],
+    "flag": "za_sm026_got",
+    "cast": [],
+    "call": [
+     "(Armie hands you TM Will-O-Wisp and a Fire Stone.)"
+    ],
+    "event": {
+     "gift_item": {
+      "TM107": 1,
+      "FIRE_STONE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_sm088",
+     "not:za_sm088_got"
+    ],
+    "flag": "za_sm088_got",
+    "cast": [],
+    "call": [
+     "(You receive TM Agility.)"
+    ],
+    "event": {
+     "gift_item": {
+      "TM004": 1
+     }
+    }
    }
   ],
   "barred": [
@@ -2289794,7 +2290783,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccc.....................................>cc",
    "cccccccccccccccccccccccccccccccccccccccccccc.....................................>cc",
    "ccccccccccccccccccccccccccccccccccccccccccc......................................>cc",
-   "cccccccccccccccccccccccccccccccccccccccccc.......................................>cc",
+   "cccccccccccccccccccccccccccccccccccccccccc........N..............................>cc",
    "ccccccccccccccccccccccccccccccccccccccccc........................................>cc",
    "ccccccccccccccccccccccccccccccccccccccccc........................................>cc",
    "cccccccccccccccccccccccccccccccccccccccc.........................................>cc",
@@ -2290244,6 +2291233,47 @@
       "mega": 248,
       "is_boss_battle": true
      }
+    }
+   },
+   {
+    "text": "Hiker",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "condition": [
+     "za_mm14",
+     "not:za_sm041"
+    ],
+    "event": {
+     "lines": [
+      "Hiker: Watch your step - this court's full of traps, and I set them."
+     ],
+     "flag": "za_sm041",
+     "battle": {
+      "name": "Hiker",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_veteran_m.png",
+      "team": [
+       95,
+       323,
+       569
+      ],
+      "levels": [
+       70,
+       70,
+       70
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Hiker: Sprung my own trap. Here - spikes of your own."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 041 complete.)"
+     ]
     }
    }
   ],
@@ -2291053,7 +2292083,7 @@
        "battle": {
         "name": "Tarragon",
         "class": "WORKER",
-        "sprite": "b2_worker.png",
+        "sprite": "kx_tp_97.png",
         "team": [
          450,
          660,
@@ -2291417,6 +2292447,30 @@
     "event": {
      "gift_item": {
       "TYRANITARITE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_sm041",
+     "not:za_sm041_got"
+    ],
+    "flag": "za_sm041_got",
+    "cast": [],
+    "call": [
+     "(You receive TM Spikes.)"
+    ],
+    "event": {
+     "gift_item": {
+      "TM090": 1
      }
     }
    }
@@ -2294305,7 +2295359,7 @@
    "cccccc\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"........cccccc\"\".cc",
    "cccccc\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"..cccccc\"\".cc",
    "cccccc\"\"\"\"\"\"\".\"\"\"\".....(..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"X\"\"\"\"\".cc",
-   "cccccc\"\"\"\"\"\"\".\"\"\"\".....(..\"\"\"\"\"\"cccc.......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"cc",
+   "cccccc\"\"\"\"\"\"\".\"\"\"\".....(..\"\"\"\"\"\"ccccN......cccc\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"cc",
    "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"c__\"\"\"\"\"\"cccc.......cccc\"\"\"\"X..........\"\"\"\"\"\"\"\"\"cc",
    "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"cc",
    "cccccc\"\"\"\"\"\"\".\"\"\"\"\".\"\"\"\"..\"\"\"\"\"\"cccc.......cccc\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".cc",
@@ -2294430,6 +2295484,25 @@
      "flag": "xy_ball_r6_3"
     },
     "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Rustling bush",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       531,
+       1,
+       10,
+       12
+      ]
+     ],
+     "lines": [
+      "(The bush is rustling... A Pokemon leaps out!)"
+     ]
+    }
    },
    {
     "text": "Poke Ball beside the grass",
@@ -2298388,7 +2299461,7 @@
    "ccooooooooooooooooooooooooooooooo...............ccccccccccccccccccccccccccccccc",
    "ccooooooooooooooooooooooooooooooo...............ccccccccccccccccccccccccccccccc",
    "ccooooooooooooooooooooooooooooooo...............ccccccccccccccccccccccccccccccc",
-   "ccooooooooooooooooooooooooooooooo..ccccccc......cccccccccccc..............ccccc",
+   "ccoXooooooooooooooooooooooooooooo..ccccccc......cccccccccccc..............ccccc",
    "ccooooooooooooooooooooooooooooooo..ccccccc......cccccccccccc.......cccccccccccc",
    "ccooo.....ooooooccccccccooooooooo..ccccccc.......ccccccccccccc.....cccccccccccc",
    "ccooo.....ooooooccccccccooooooooo..ccccccc.......ccccccccccccc....ccc........cc",
@@ -2298407,7 +2299480,7 @@
    "ccoooo.............occcccccooooooo.........c.......ccccccccc...____cccccccccccc",
    "ccoooo.............occcccccooooooo...ccccc........cccccccccc.......cccccccccccc",
    "ccoooo.............occcccccooooooo...cccccc..c....cccccccccc.......cccccccccccc",
-   "ccoooo.............occcccccooooooo...ccccc........cccccccccc.......cccccccccccc",
+   "ccoooo.............occcccccXoooooo...ccccc........cccccccccc.......cccccccccccc",
    "ccoooo....c........occcccccooooooo...ccccc.c.....ccccccccccc___....cccccccccccc",
    "ccoooo.............ooooooooooooooo...ccccc...c...ccccccccccc.......cccccccccccc",
    "cccooo.............ooooooooooooooo...ccccc.......ccccccccccc.......cccccccccccc",
@@ -2298889,7 +2299962,9 @@
    ]
   },
   "trainer_spots": [
+   "Swimmer Estaban",
    "Swimmer Marissa",
+   "Swimmer Ramses",
    "Fisherman Shad",
    "Rising Star Paulette",
    "Fisherman Wharton",
@@ -2298921,6 +2299996,16 @@
    "52,64": {
     "m": "face",
     "d": "l",
+    "s": 3
+   },
+   "27,27": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "3,8": {
+    "m": "face",
+    "d": "u",
     "s": 3
    },
    "52,53": {
@@ -2299314,7 +2300399,49 @@
       },
       "_look": "sheet:kx_clerk.png"
      }
-    ]
+    ],
+    "edge_to": {
+     "0,5": [
+      45,
+      118
+     ],
+     "1,5": [
+      45,
+      118
+     ],
+     "0,6": [
+      45,
+      118
+     ],
+     "1,6": [
+      45,
+      118
+     ],
+     "0,7": [
+      45,
+      118
+     ],
+     "1,7": [
+      45,
+      118
+     ],
+     "0,8": [
+      45,
+      118
+     ],
+     "1,8": [
+      45,
+      118
+     ],
+     "0,9": [
+      45,
+      118
+     ],
+     "1,9": [
+      45,
+      118
+     ]
+    }
    },
    "fossil_lab": {
     "theme": "room",
@@ -2299398,6 +2300525,24 @@
        "_look": "sheet:kx_scientist_f.png"
       },
       {
+       "text": "Fossil restorer",
+       "action": "EVENT",
+       "condition": [
+        "world:kalos_story:item:OLD_AMBER"
+       ],
+       "event": {
+        "lines": [
+         "The lab's restorer: Old Amber! Leave it with us... There! Your Pokemon is alive again!"
+        ],
+        "take_item": {
+         "OLD_AMBER": 1
+        },
+        "gift_pokemon": 142,
+        "gift_level": 20,
+        "flag": "xy_fossil_142"
+       }
+      },
+      {
        "text": "Fossil restorer ",
        "action": "EVENT",
        "event": {
@@ -2299407,7 +2300552,8 @@
        },
        "condition": [
         "not:world:kalos_story:item:JAW_FOSSIL",
-        "not:world:kalos_story:item:SAIL_FOSSIL"
+        "not:world:kalos_story:item:SAIL_FOSSIL",
+        "not:world:kalos_story:item:OLD_AMBER"
        ],
        "_look": "sheet:kx_scientist_f.png"
       }
@@ -2299998,7 +2301144,7 @@
    "cccccccccc.cccccccccccXccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
-   "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
+   "cccccccccc.cccccccccccNccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
    "ccccccccccXccccccccccc.............ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccccccccccc",
@@ -2300052,6 +2301198,31 @@
       "TM061": 1
      },
      "flag": "xy_ball_x7044"
+    }
+   },
+   {
+    "text": "Something on the ceiling",
+    "action": "EVENT",
+    "_look": "mon:527",
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       527,
+       85,
+       15,
+       17
+      ],
+      [
+       597,
+       15,
+       15,
+       17
+      ]
+     ],
+     "lines": [
+      "(Something drops from the ceiling!)"
+     ]
     }
    },
    {
@@ -2300130,7 +2301301,7 @@
      "cccccccccccccccc.......ccccccccccccccccc",
      "cccccccccccccc......................cccc",
      "cccccccccc..........................cccc",
-     "cccccccccc...........................ccc",
+     "cccccccccc..........N................ccc",
      "cccccccccc....cccccccccccccccccccc...ccc",
      "cc............cccccccccccccccccccc...ccc",
      "cc...........ccccccccccccccccccccc...ccc",
@@ -2300181,6 +2301352,23 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Cracked rock",
+      "action": "EVENT",
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "not:xy_old_amber"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the cracked rock. Inside, a piece of amber glows!)"
+       ],
+       "gift_item": {
+        "OLD_AMBER": 1
+       },
+       "flag": "xy_old_amber"
+      }
+     },
      [
       {
        "text": "Fossil assistant",
@@ -2300719,7 +2301907,7 @@
        "battle": {
         "name": "Rising Star Manon",
         "class": "ACE_TRAINER",
-        "sprite": "acetrainer_f.png",
+        "sprite": "kx_tp_78.png",
         "team": [
          338,
          337
@@ -2300754,7 +2301942,7 @@
        "battle": {
         "name": "Hiker Craig",
         "class": "HIKER",
-        "sprite": "hiker.png",
+        "sprite": "kx_tp_112.png",
         "team": [
          524
         ],
@@ -2300810,7 +2301998,7 @@
        "battle": {
         "name": "Rising Star Didier",
         "class": "ACE_TRAINER",
-        "sprite": "acetrainer_m.png",
+        "sprite": "kx_tp_89.png",
         "team": [
          557,
          369
@@ -2300845,7 +2302033,7 @@
        "battle": {
         "name": "Hiker Bernard",
         "class": "HIKER",
-        "sprite": "hiker.png",
+        "sprite": "kx_tp_112.png",
         "team": [
          111,
          299,
@@ -2302457,6 +2303645,13 @@
       "action": "EVENT",
       "event": {
        "lines": [
+        "Payback hits twice as hard if the foe moves first. Take this TM and see for yourself!"
+       ],
+       "gift_item": {
+        "TM247": 1
+       },
+       "flag": "xy_tm_payback",
+       "done": [
         "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
        ]
       },
@@ -2302883,7 +2304078,7 @@
         "flag": "xy_hq_door_grunt",
         "battle": {
          "class": "FLARE_GRUNT",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_26.png",
          "name": "Team Flare Grunt",
          "team": [
           560
@@ -2302970,6 +2304165,13 @@
          "action": "EVENT",
          "event": {
           "lines": [
+           "Payback hits twice as hard if the foe moves first. Take this TM and see for yourself!"
+          ],
+          "gift_item": {
+           "TM247": 1
+          },
+          "flag": "xy_tm_payback",
+          "done": [
            "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
           ]
          },
@@ -2303503,6 +2304705,13 @@
          "action": "EVENT",
          "event": {
           "lines": [
+           "Payback hits twice as hard if the foe moves first. Take this TM and see for yourself!"
+          ],
+          "gift_item": {
+           "TM247": 1
+          },
+          "flag": "xy_tm_payback",
+          "done": [
            "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
           ]
          },
@@ -2303960,7 +2305169,7 @@
    "ccc...ccccccccccccc....cccccccc.ccccN..cccc...X..ccc",
    "ccc...ccccccccccccc...............(....cccc......ccc",
    "ccc...ccccccccccccc...............(....cccc......ccc",
-   "ccc...ccccccccccccc...............(....cccc......ccc",
+   "ccc...ccccccccccccc.......N.......(....cccc......ccc",
    "ccc...ccccccccccccc...............(....cccc........c",
    "ccc...ccccccccccccc....cccccccccccccccccccc..ccccccc",
    "ccc...ccccccccccccc....ccccccccccccccccccc...ccccccc",
@@ -2304053,6 +2305262,31 @@
      ]
     },
     "_look": "sheet:kx_scientist_m.png"
+   },
+   {
+    "text": "Something on the ceiling",
+    "action": "EVENT",
+    "_look": "mon:527",
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       527,
+       80,
+       21,
+       23
+      ],
+      [
+       597,
+       20,
+       21,
+       23
+      ]
+     ],
+     "lines": [
+      "(Something drops from the ceiling!)"
+     ]
+    }
    },
    {
     "text": "Poke Ball on the southern hill",
@@ -2305169,7 +2306403,7 @@
        "battle": {
         "name": "Roller Skater Rolanda",
         "class": "ROLLER_SKATER",
-        "sprite": "rollerskater.png",
+        "sprite": "kx_tp_75.png",
         "team": [
          539,
          297
@@ -2305227,7 +2306461,7 @@
        "battle": {
         "name": "Roller Skater Shun",
         "class": "ROLLER_SKATER",
-        "sprite": "rollerskater.png",
+        "sprite": "kx_tp_76.png",
         "team": [
          674,
          538,
@@ -2305264,7 +2306498,7 @@
        "battle": {
         "name": "Roller Skater Dash",
         "class": "ROLLER_SKATER",
-        "sprite": "rollerskater.png",
+        "sprite": "kx_tp_76.png",
         "team": [
          214
         ],
@@ -2305297,7 +2306531,7 @@
        "battle": {
         "name": "Roller Skater Kate",
         "class": "ROLLER_SKATER",
-        "sprite": "rollerskater.png",
+        "sprite": "kx_tp_75.png",
         "team": [
          307,
          619
@@ -2306123,7 +2307357,7 @@
        "battle": {
         "name": "Successor Korrina",
         "class": "GYM_LEADER",
-        "sprite": "korrina.png",
+        "sprite": "kx_tp_17.png",
         "team": [
          448
         ],
@@ -2308404,7 +2309638,7 @@
        "battle": {
         "name": "Pokemon Ranger Brooke",
         "class": "POKEMON_RANGER",
-        "sprite": "pt_ranger_f.png",
+        "sprite": "kx_tp_93.png",
         "team": [
          315,
          413
@@ -2308439,11 +2309673,11 @@
        "battle": {
         "name": "Pokemon Ranger Maurice",
         "class": "POKEMON_RANGER",
-        "sprite": "pt_ranger_m.png",
+        "sprite": "kx_tp_92.png",
         "team": [
          597,
-         271,
-         455
+         455,
+         271
         ],
         "levels": [
          29,
@@ -2308534,7 +2309768,7 @@
        "battle": {
         "name": "Pokemon Ranger Chaise",
         "class": "POKEMON_RANGER",
-        "sprite": "pt_ranger_m.png",
+        "sprite": "kx_tp_92.png",
         "team": [
          512
         ],
@@ -2309425,7 +2310659,7 @@
       "battle": {
        "name": "Team Flare Grunt",
        "class": "TEAM_FLARE",
-       "sprite": "flare_grunt.png",
+       "sprite": "kx_tp_26.png",
        "team": [
         229,
         42
@@ -2310177,7 +2311411,7 @@
         "battle": {
          "name": "Team Flare Admin",
          "class": "FLARE_ADMIN",
-         "sprite": "flare_admin.png",
+         "sprite": "kx_tp_32.png",
          "team": [
           229
          ],
@@ -2310243,7 +2311477,7 @@
         "battle": {
          "name": "Team Flare Aliana",
          "class": "FLARE_ADMIN",
-         "sprite": "scientist.png",
+         "sprite": "kx_tp_24.png",
          "team": [
           262
          ],
@@ -2310867,7 +2312101,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N.......................N............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................................N...................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccc............................................................cccccccccc....ccccccccccccc..................................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc...........................................................ccccccccccccccccccccccccccccccccc...............................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........................................................N.ccccccccccccccccccccccccccccccccc...............................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...N..cc........................................................cccccccccccccccccccccccccccccccccccccccc............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N..................................................ccccccccccccccccccccccccccccccccccccccccccccccc.........................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc......................>",
@@ -2311202,6 +2312436,47 @@
      ]
     },
     "color": "RED"
+   },
+   {
+    "text": "Bird Keeper",
+    "action": "EVENT",
+    "_look": "sheet:kx_backpacker.png",
+    "condition": [
+     "za_mm19",
+     "not:za_sm046"
+    ],
+    "event": {
+     "lines": [
+      "Bird Keeper: Pidgey, Pidgeotto, Pidgeot - watch my flock soar."
+     ],
+     "flag": "za_sm046",
+     "battle": {
+      "name": "Bird Keeper",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_m.png",
+      "team": [
+       16,
+       17,
+       18
+      ],
+      "levels": [
+       71,
+       71,
+       72
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Bird Keeper: Grounded. You've earned your wings - here."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 046 complete.)"
+     ]
+    }
    },
    {
     "text": "Galette stand",
@@ -2312856,6 +2314131,30 @@
       "FROSLASSITE": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_sm046",
+     "not:za_sm046_got"
+    ],
+    "flag": "za_sm046_got",
+    "cast": [],
+    "call": [
+     "(You receive TM Fly.)"
+    ],
+    "event": {
+     "gift_item": {
+      "TM097": 1
+     }
+    }
    }
   ]
  },
@@ -2314303,7 +2315602,7 @@
        "battle": {
         "name": "Lumiose Gang Member Eris",
         "class": "LUMIOSE_GANG",
-        "sprite": "biker.png",
+        "sprite": "kx_tp_58.png",
         "team": [
          675,
          626
@@ -2314343,7 +2315642,7 @@
        "battle": {
         "name": "Lumiose Gang Member Sedna",
         "class": "LUMIOSE_GANG",
-        "sprite": "biker.png",
+        "sprite": "kx_tp_58.png",
         "team": [
          630
         ],
@@ -2314381,7 +2315680,7 @@
        "battle": {
         "name": "Lumiose Gang Member Nix",
         "class": "LUMIOSE_GANG",
-        "sprite": "biker.png",
+        "sprite": "kx_tp_58.png",
         "team": [
          621,
          553
@@ -2316565,7 +2317864,7 @@
        "battle": {
         "name": "Malva",
         "class": "ELITE_FOUR",
-        "sprite": "malva.png",
+        "sprite": "kx_tp_12.png",
         "team": [
          668
         ],
@@ -2317249,7 +2318548,7 @@
    "..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cccccccccccccccc.....cccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccc.........",
    "...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................ccccccccccccccc.....cccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccc...........",
    ".................ccccccccccccccccccccccccccccccccccccccccccccccccccccc..........................ccccccccccccccc.....ccccccccccccccc.........................cccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccc.............",
-   "...................icccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccccccc.qqq.cccccccccccccc.........................c..cccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc...............",
+   "...................icccccccccccccccccccccccccccccccccccccccccccccccc.....N.......................cccccccccccccc.qqq.cccccccccccccc.........................c..cccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccc...............",
    ".....................ccccccccccccccccccccccccccccccccccccccccccccccc..............................ccccccccccccc.....cccccccccccccc.q...........................ccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc..............ccc",
    "......................cccccccccccccccccccccccccccccccccccccccc.BD.....N...........................ccccccccccccc.....ccccccccccccc...............................cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccc...............ccccc",
    "........................ccccccccccccccccccccccccccccccccccccc.cc.........cc........................cccccccccccc.....cccccccccccc..................................cccccccccccccccccccccccccccccccccccccccccc...ccccccccccc..............ccccccc",
@@ -2317258,7 +2318557,7 @@
    ".............................ccccccccccccccccc......cccccccc....N..N.cccccc.............q............cccccccccc.....cccccccccc.............q............cccccc......cccccccccc..ccccccccccccccccccccccccccccc....ccc.............cccccccccccccc",
    "...............................cccccccccccccc.......N..cccccN...N.N.cccccccc..........................ccccccccc.....ccccccccc..........................cccccccc......cccccc..........ccccccccccccccccccccccccc.................cccccccccccccccc",
    "........................c........cccccccccc...........N.cccc......Nqccccccccc..........................cccccccc.....ccccccccc.........................cccccccccc.....cccc.............cccccccccccccccccccccccc...............cccccccccccccccccc",
-   "........................c..........ccccccc..............Nccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
+   "........................c..........ccccccc...........N..Nccc.....cccc.cccccccc.........................cccccccc.....cccccccc..........................ccccccccccc....cc.................cccccccccccccccccCDC...............cccccccccccccccccccc",
    "...........................................................c...Ncccccccccccccc..........................ccccc.c.....c.ccccc..........................cccccccccccc....c....................cccccccccccccccc..............ccccccccccccccccccccccc",
    "................................................................ccccccccccccccc.q........................cccc.........ccccc...c.....................cccccccccccccc...c.....................ccccccccccccc..............ccccccccccccccccccccccccc",
    "c...............................................................cccccccccccccccc..........................ccccccccccccccc...........................ccccccccccccc..........................cccccccccc...............ccccccccccccccccccccccccccc",
@@ -2317584,6 +2318883,55 @@
      },
      "done": [
       "..."
+     ]
+    }
+   },
+   {
+    "text": "Fairy Fan",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "za_mm24",
+     "not:za_sm079"
+    ],
+    "event": {
+     "lines": [
+      "Fairy Fan: My Clefairy only know Metronome. Anything can happen - shall we?"
+     ],
+     "flag": "za_sm079",
+     "battle": {
+      "name": "Fairy Fan",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_f.png",
+      "team": [
+       35,
+       35,
+       36
+      ],
+      "levels": [
+       74,
+       74,
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Fairy Fan: Fate swung your way. Take the move itself."
+       ]
+      },
+      "movesets": {
+       "35": [
+        "METRONOME"
+       ],
+       "36": [
+        "METRONOME"
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 079 complete.)"
      ]
     }
    },
@@ -2318179,6 +2319527,45 @@
     ]
    },
    {
+    "text": "Psychic",
+    "action": "EVENT",
+    "_look": "sheet:kx_psychic.png",
+    "condition": [
+     "za_mm10",
+     "not:za_sm034"
+    ],
+    "event": {
+     "lines": [
+      "Psychic: Light Screen and Reflect - my walls stand firm. Can you break them?"
+     ],
+     "flag": "za_sm034",
+     "battle": {
+      "name": "Psychic",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_m.png",
+      "team": [
+       666,
+       64
+      ],
+      "levels": [
+       69,
+       69
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Psychic: My walls... crumbled. Take this - build your own."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 034 complete.)"
+     ]
+    }
+   },
+   {
     "text": "SBC member",
     "action": "EVENT",
     "_look": "sheet:kx_gentleman.png",
@@ -2318681,7 +2320068,7 @@
        "flag": "xy_cafe_grunt_1",
        "battle": {
         "class": "FLARE_GRUNT",
-        "sprite": "flare_grunt.png",
+        "sprite": "kx_tp_26.png",
         "name": "Team Flare Grunt",
         "team": [
          560
@@ -2318728,7 +2320115,7 @@
        "flag": "xy_cafe_grunt_2",
        "battle": {
         "class": "FLARE_GRUNT",
-        "sprite": "flare_grunt.png",
+        "sprite": "kx_tp_26.png",
         "name": "Team Flare Grunt ",
         "team": [
          510
@@ -2323138,6 +2324525,54 @@
      "Emma: Anistar's Sundial... AZ's weapon made the first Mega Stones, three thousand years ago. Lysandre's made more.",
      "Emma: And AZ once saw something in Hoenn that may have started Mega Evolution itself."
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_sm034",
+     "not:za_sm034_got"
+    ],
+    "flag": "za_sm034_got",
+    "cast": [],
+    "call": [
+     "(You receive TM Reflect.)"
+    ],
+    "event": {
+     "gift_item": {
+      "TM074": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_sm079",
+     "not:za_sm079_got"
+    ],
+    "flag": "za_sm079_got",
+    "cast": [],
+    "call": [
+     "(You receive TM Metronome.)"
+    ],
+    "event": {
+     "gift_item": {
+      "TM080": 1
+     }
+    }
    }
   ]
  },
@@ -2323182,7 +2324617,7 @@
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccc.............................ccccccccccccccccc..................cccccccccccccccc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccc...........................cccccccccccccccccc...................cccccccccccccccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccc..................ccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc........................cccccccccccccccccccc..................DCcccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccN.......................cccccccccccccccccccc..................DCcccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc......................ccccccccccccccccccccc..ccc.......ccc...ccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccc..cccc......cccc..cccccccccccccccccccc.N...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccc.ccccc.....ccccc..cccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2323278,6 +2324713,45 @@
      "flag": "xy_trick_drift",
      "done": [
       "Drift-and-dash! Fly like the wind!"
+     ]
+    }
+   },
+   {
+    "text": "Girl",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "condition": [
+     "za_mm24",
+     "not:za_sm075"
+    ],
+    "event": {
+     "lines": [
+      "Girl: Have you seen Pokemon from Galar? Mine are a little unusual."
+     ],
+     "flag": "za_sm075",
+     "battle": {
+      "name": "Girl",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_f.png",
+      "team": [
+       2023,
+       2030
+      ],
+      "levels": [
+       74,
+       74
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Girl: You know your stuff. These are for a Galarian Slowpoke - the Cuff and the Wreath."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 075 complete.)"
      ]
     }
    },
@@ -2324972,6 +2326446,31 @@
       "DRAGONINITE": 1
      }
     }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_sm075",
+     "not:za_sm075_got"
+    ],
+    "flag": "za_sm075_got",
+    "cast": [],
+    "call": [
+     "(You receive the Galarica Cuff and the Galarica Wreath.)"
+    ],
+    "event": {
+     "gift_item": {
+      "GALARICA_CUFF": 1,
+      "GALARICA_WREATH": 1
+     }
+    }
    }
   ]
  },
@@ -2325057,7 +2326556,7 @@
    "cccccccccccccccccc................................ccccccccccccccccccc.....................c..........ccccccccccccccccccc",
    "cccccccccccccccccc..........c.................ccccccccADAccccccccccccccc.................ccccc......cccccccccccccccccccc",
    "ccccccccccccccccccc.......cccc................cccc....c.....NN.......cccc...c............cccccccc...cccccccccccccccccccc",
-   "ccccccccccccccccccc.....ccccccc............c..cccc....c..N...........ccc...c............cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccc............c..ccccN...c..N...........ccc...c............cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...cccccccc.............c..c....N.c...N.N.........c................ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc.ccccccccccc............l.c......Nc..N....N.........cc............cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............c.....c..............c...............ccccccccccccccccccccccccccccccccccc",
@@ -2325497,6 +2326996,53 @@
     }
    },
    {
+    "text": "Artist",
+    "action": "EVENT",
+    "_look": "sheet:kx_artist_f.png",
+    "condition": [
+     "za_mm26",
+     "not:za_sm096"
+    ],
+    "event": {
+     "lines": [
+      "Artist: Battle is art - and art is an explosion. Let us create."
+     ],
+     "flag": "za_sm096",
+     "battle": {
+      "name": "Artist",
+      "class": "PKMN_TRAINER",
+      "sprite": "b2_ace_trainer_f.png",
+      "team": [
+       703,
+       93,
+       95,
+       584,
+       569,
+       711
+      ],
+      "levels": [
+       76,
+       76,
+       76,
+       76,
+       76,
+       76
+      ],
+      "rewards": {
+       "balls": 4
+      },
+      "dialogue": {
+       "player_won": [
+        "Artist: A masterpiece. Take this, and make your own."
+       ]
+      }
+     },
+     "done": [
+      "(Side Mission 096 complete.)"
+     ]
+    }
+   },
+   {
     "text": "Clemont",
     "action": "EVENT",
     "event": {
@@ -2325790,7 +2327336,7 @@
       "battle": {
        "name": "Tarragon",
        "class": "WORKER",
-       "sprite": "b2_worker.png",
+       "sprite": "kx_tp_97.png",
        "team": [
         450,
         618,
@@ -2327113,7 +2328659,7 @@
         "battle": {
          "name": "Schoolboy Arno",
          "class": "SCHOOL_KID",
-         "sprite": "school_kid_m.png",
+         "sprite": "kx_tp_48.png",
          "team": [
           417
          ],
@@ -2327178,7 +2328724,7 @@
         "battle": {
          "name": "Schoolboy Sherlock",
          "class": "SCHOOL_KID",
-         "sprite": "school_kid_m.png",
+         "sprite": "kx_tp_48.png",
          "team": [
           618
          ],
@@ -2327243,7 +2328789,7 @@
         "battle": {
          "name": "Schoolboy Finnian",
          "class": "SCHOOL_KID",
-         "sprite": "school_kid_m.png",
+         "sprite": "kx_tp_48.png",
          "team": [
           702
          ],
@@ -2327474,7 +2329020,7 @@
         "battle": {
          "name": "Rising Star Estel",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "kx_tp_79.png",
          "team": [
           26
          ],
@@ -2327539,7 +2329085,7 @@
         "battle": {
          "name": "Rising Star Nelly",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "kx_tp_79.png",
          "team": [
           82
          ],
@@ -2327604,7 +2329150,7 @@
         "battle": {
          "name": "Rising Star Helene",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "kx_tp_79.png",
          "team": [
           310
          ],
@@ -2327835,7 +2329381,7 @@
         "battle": {
          "name": "Ace Trainer Mathis",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "kx_tp_90.png",
          "team": [
           171
          ],
@@ -2327900,7 +2329446,7 @@
         "battle": {
          "name": "Ace Trainer Maxim",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "kx_tp_90.png",
          "team": [
           101
          ],
@@ -2327965,7 +2329511,7 @@
         "battle": {
          "name": "Ace Trainer Rico",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "kx_tp_90.png",
          "team": [
           181
          ],
@@ -2328196,7 +2329742,7 @@
         "battle": {
          "name": "Poke Fan Abigail",
          "class": "POKEFAN",
-         "sprite": "pokefan_f.png",
+         "sprite": "kx_tp_69.png",
          "team": [
           312
          ],
@@ -2328261,7 +2329807,7 @@
         "battle": {
          "name": "Poke Fan Lydie",
          "class": "POKEFAN",
-         "sprite": "pokefan_f.png",
+         "sprite": "kx_tp_69.png",
          "team": [
           311
          ],
@@ -2328326,7 +2329872,7 @@
         "battle": {
          "name": "Poke Fan Tara",
          "class": "POKEFAN",
-         "sprite": "pokefan_f.png",
+         "sprite": "kx_tp_69.png",
          "team": [
           25
          ],
@@ -2328814,6 +2330360,30 @@
      "gift_item": {
       "ZYGARDITE": 1,
       "MAX_REVIVE": 1
+     }
+    }
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    "condition": [
+     "za_sm096",
+     "not:za_sm096_got"
+    ],
+    "flag": "za_sm096_got",
+    "cast": [],
+    "call": [
+     "(You receive TM Self-Destruct.)"
+    ],
+    "event": {
+     "gift_item": {
+      "TM237": 1
      }
     }
    }
@@ -2329960,7 +2331530,7 @@
        "battle": {
         "name": "Furisode Girl Kali",
         "class": "FURISODE_GIRL",
-        "sprite": "kimono_girl.png",
+        "sprite": "kx_tp_105.png",
         "team": [
          702,
          184
@@ -2330057,7 +2331627,7 @@
        "battle": {
         "name": "Furisode Girl Katherine",
         "class": "FURISODE_GIRL",
-        "sprite": "kimono_girl.png",
+        "sprite": "kx_tp_104.png",
         "team": [
          685
         ],
@@ -2330090,7 +2331660,7 @@
        "battle": {
         "name": "Furisode Girl Linnea",
         "class": "FURISODE_GIRL",
-        "sprite": "kimono_girl.png",
+        "sprite": "kx_tp_107.png",
         "team": [
          683
         ],
@@ -2330174,7 +2331744,7 @@
        "battle": {
         "name": "Furisode Girl Blossom",
         "class": "FURISODE_GIRL",
-        "sprite": "kimono_girl.png",
+        "sprite": "kx_tp_106.png",
         "team": [
          707,
          281,
@@ -2331947,7 +2333517,7 @@
        "battle": {
         "name": "Team Flare Admin",
         "class": "FLARE_ADMIN",
-        "sprite": "flare_admin.png",
+        "sprite": "kx_tp_32.png",
         "team": [
          559,
          229
@@ -2332723,7 +2334293,7 @@
    "cN.......ccccc.....cccccccccc.....ccccc",
    "c.................................ccccc",
    "c..............................cccccccc",
-   "cc..ccc.......ccc..............cccccccc",
+   "cc..ccc.....N.ccc.........N....cccccccc",
    "c...ccc.cccccccccX.cccccccccc..cccccccc",
    "ccccccccccccccccc..cccccccccc.....ccccc",
    "cc.ccc..ccccccccccccccccccccc.....ccccc",
@@ -2332735,7 +2334305,7 @@
    "c.......ccccc...ccccc...cccccccc..ccccc",
    "c.......ccccc...ccccc...cccccccc..ccccc",
    "c........ccc....c.......ccccccccN.ccccc",
-   "c...ccc.cccc..ccc.........ccc.....ccccc",
+   "c...ccc.cccc..ccc...N.....ccc.....ccccc",
    "cc.ccc.N.ccc..ccc........cccc.....ccccc",
    "c...ccc.cccc..ccc..ccc....ccc.....ccccc",
    "c........ccc.......ccc....ccccccccccccc",
@@ -2332872,6 +2334442,48 @@
     "_look": "sheet:kx_punk_f.png"
    },
    {
+    "text": "Shaking trash can",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       568,
+       1,
+       35,
+       35
+      ]
+     ],
+     "lines": [
+      "(The trash can is shaking... A Pokemon pops out!)"
+     ]
+    }
+   },
+   {
+    "text": "Rattling trash can",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       479,
+       1,
+       38,
+       38
+      ]
+     ],
+     "lines": [
+      "(The trash can rattles and sparks... A Pokemon jumps out!)"
+     ],
+     "weekday": 1,
+     "quiet": [
+      "(The trash can is still. Something rattled in it once - on a Tuesday, someone said.)"
+     ]
+    }
+   },
+   {
     "text": "Poke Ball south of the Punk Girl",
     "action": "EVENT",
     "no_tag": true,
@@ -2332886,6 +2334498,25 @@
      "flag": "xy_ball_hotel_3"
     },
     "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Eerie shadow",
+    "action": "EVENT",
+    "_look": "mon:353",
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       353,
+       1,
+       36,
+       38
+      ]
+     ],
+     "lines": [
+      "(A shadow flickers between the broken walls...)"
+     ]
+    }
    },
    {
     "text": "Poke Ball south of the Punk Girl",
@@ -2336441,7 +2338072,7 @@
        "battle": {
         "name": "Team Flare Mable",
         "class": "FLARE_ADMIN",
-        "sprite": "mable.png",
+        "sprite": "kx_tp_29.png",
         "team": [
          229
         ],
@@ -2336503,7 +2338134,7 @@
        "battle": {
         "name": "Team Flare Grunt",
         "class": "TEAM_FLARE",
-        "sprite": "flare_grunt.png",
+        "sprite": "kx_tp_26.png",
         "team": [
          42
         ],
@@ -2336518,7 +2338149,7 @@
          "partner": {
           "name": "Pokemon Trainer Trevor",
           "class": "PKMN_TRAINER",
-          "sprite": "trevor.png",
+          "sprite": "kx_tp_5.png",
           "team": [
            26,
            142,
@@ -2336533,7 +2338164,7 @@
          "second_trainer": {
           "name": "Team Flare Grunt",
           "class": "TEAM_FLARE",
-          "sprite": "flare_grunt.png",
+          "sprite": "kx_tp_26.png",
           "team": [
            310
           ],
@@ -2339677,7 +2341308,7 @@
        "battle": {
         "name": "Psychic Harry",
         "class": "PSYCHIC",
-        "sprite": "psychic_m.png",
+        "sprite": "kx_tp_88.png",
         "team": [
          308
         ],
@@ -2339709,7 +2341340,7 @@
        "battle": {
         "name": "Hex Maniac Melanie",
         "class": "HEX_MANIAC",
-        "sprite": "hex_maniac.png",
+        "sprite": "kx_tp_99.png",
         "team": [
          282
         ],
@@ -2339742,7 +2341373,7 @@
        "battle": {
         "name": "Psychic Arthur",
         "class": "PSYCHIC",
-        "sprite": "psychic_m.png",
+        "sprite": "kx_tp_88.png",
         "team": [
          579
         ],
@@ -2339797,7 +2341428,7 @@
        "battle": {
         "name": "Psychic Paschal",
         "class": "PSYCHIC",
-        "sprite": "psychic_m.png",
+        "sprite": "kx_tp_88.png",
         "team": [
          103
         ],
@@ -2341156,7 +2342787,7 @@
         "flag": "xy_celosia_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_30.png",
          "name": "Celosia",
          "team": [
           310,
@@ -2341207,7 +2342838,7 @@
         "flag": "xy_bryony_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_31.png",
          "name": "Bryony",
          "team": [
           510,
@@ -2341295,7 +2342926,7 @@
         "flag": "xy_mable_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_29.png",
          "name": "Mable",
          "team": [
           229,
@@ -2341721,7 +2343352,7 @@
         "flag": "xy_xerosic_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_28.png",
          "name": "Xerosic",
          "team": [
           169,
@@ -2342232,7 +2343863,7 @@
        "flag": "xy_hq_pair_2",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "flare_grunt.png",
+        "sprite": "kx_tp_32.png",
         "name": "Team Flare Admin ",
         "team": [
          262,
@@ -2342291,7 +2343922,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
+          "sprite": "kx_tp_26.png",
           "name": "Team Flare Grunt ",
           "team": [
            510
@@ -2342319,7 +2343950,7 @@
        "flag": "xy_hq_pair_1",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "flare_grunt.png",
+        "sprite": "kx_tp_32.png",
         "name": "Team Flare Admin",
         "team": [
          510,
@@ -2342378,7 +2344009,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
+          "sprite": "kx_tp_26.png",
           "name": "Team Flare Grunt",
           "team": [
            560
@@ -2342406,7 +2344037,7 @@
        "flag": "xy_hq_pair_3",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "flare_grunt.png",
+        "sprite": "kx_tp_32.png",
         "name": "Team Flare Admin  ",
         "team": [
          560
@@ -2342463,7 +2344094,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "flare_grunt.png",
+          "sprite": "kx_tp_26.png",
           "name": "Team Flare Grunt  ",
           "team": [
            262
@@ -2342733,7 +2344364,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_32.png",
          "name": "Team Flare Admin",
          "team": [
           454
@@ -2342769,7 +2344400,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_32.png",
          "name": "Team Flare Admin   ",
          "team": [
           42
@@ -2342805,7 +2344436,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_32.png",
          "name": "Team Flare Admin ",
          "team": [
           262
@@ -2342841,7 +2344472,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_32.png",
          "name": "Team Flare Admin    ",
          "team": [
           560
@@ -2342877,7 +2344508,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_32.png",
          "name": "Team Flare Admin  ",
          "team": [
           229
@@ -2342913,7 +2344544,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "flare_grunt.png",
+         "sprite": "kx_tp_32.png",
          "name": "Team Flare Admin     ",
          "team": [
           510
@@ -2347254,7 +2348885,7 @@
        "battle": {
         "name": "Ace Trainer Theo",
         "class": "ACE_TRAINER",
-        "sprite": "acetrainer_m.png",
+        "sprite": "kx_tp_90.png",
         "team": [
          614,
          584
@@ -2347289,7 +2348920,7 @@
        "battle": {
         "name": "Ace Trainer Shannon",
         "class": "ACE_TRAINER",
-        "sprite": "acetrainer_f.png",
+        "sprite": "kx_tp_79.png",
         "team": [
          615,
          221,
@@ -2347326,7 +2348957,7 @@
        "battle": {
         "name": "Ace Trainer Imelda",
         "class": "ACE_TRAINER",
-        "sprite": "acetrainer_f.png",
+        "sprite": "kx_tp_79.png",
         "team": [
          215,
          91
@@ -2347361,7 +2348992,7 @@
        "battle": {
         "name": "Ace Trainer Viktor",
         "class": "ACE_TRAINER",
-        "sprite": "acetrainer_m.png",
+        "sprite": "kx_tp_90.png",
         "team": [
          225,
          473
@@ -2354564,7 +2356195,7 @@
       "battle": {
        "name": "Ace Trainer Robbie",
        "class": "ACE_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "kx_tp_90.png",
        "team": [
         703,
         26,
@@ -2355922,7 +2357553,7 @@
         "battle": {
          "name": "Elite Four Malva",
          "class": "ELITE_FOUR",
-         "sprite": "malva.png",
+         "sprite": "kx_tp_12.png",
          "team": [
           668,
           324,
@@ -2356213,7 +2357844,7 @@
         "battle": {
          "name": "Elite Four Siebold",
          "class": "ELITE_FOUR",
-         "sprite": "siebold.png",
+         "sprite": "kx_tp_14.png",
          "team": [
           693,
           130,
@@ -2356504,7 +2358135,7 @@
         "battle": {
          "name": "Elite Four Wikstrom",
          "class": "ELITE_FOUR",
-         "sprite": "wikstrom.png",
+         "sprite": "kx_tp_11.png",
          "team": [
           707,
           476,
@@ -2356794,7 +2358425,7 @@
         "battle": {
          "name": "Elite Four Drasna",
          "class": "ELITE_FOUR",
-         "sprite": "drasna.png",
+         "sprite": "kx_tp_13.png",
          "team": [
           691,
           621,
@@ -2357189,7 +2358820,7 @@
         "battle": {
          "name": "Champion Diantha",
          "class": "CHAMPION",
-         "sprite": "diantha.png",
+         "sprite": "kx_tp_10.png",
          "team": [
           701,
           697,
@@ -2357822,7 +2359453,7 @@
    "cccccccccccccccccccc......ccccccccccccccccccccc......cccccc",
    "cccccccccccccccccccc.....ccccccccccccccccccccccc.....c.Nccc",
    "cccccccccccccccccccc...cccccccccccccccccccccccccc...cc..ccc",
-   "ccccccccccccccEDEccc...cccccc!cccccccccccc!cccccc...c...ccc",
+   "ccccccccccccccEDEccc...cccccc!ccccccDccccc!cccccc...c...ccc",
    "ccccccccccccc..........................................cccc",
    "ccccccccccccc..........................................cccc",
    "ccccccccccccc...........................................ccc",
@@ -2358605,7 +2360236,7 @@
        "battle": {
         "name": "Ace Trainer Anton",
         "class": "ACE_TRAINER",
-        "sprite": "acetrainer_m.png",
+        "sprite": "kx_tp_90.png",
         "team": [
          110,
          437,
@@ -2358906,6 +2360537,235 @@
       "_look": "mon:667"
      }
     ]
+   },
+   "maison": {
+    "theme": "room",
+    "art": [
+     "cccccccccc^^^cccccccccc",
+     "cccc...............cccc",
+     "cccc..N.........N..cccc",
+     "cccc...............cccc",
+     "cc...................cc",
+     "cc...................Nc",
+     "cc...................cc",
+     "ccccc...ccccccc...ccccc",
+     "c...c...ccccccc...c...c",
+     "c...c...c.....c...c...c",
+     "c.......c.....c.......c",
+     "c.......cc...cc.......c",
+     "c.....................c",
+     "cc..N................cc",
+     "ccc.................ccc",
+     "cccc...............cccc",
+     "ccccc.............ccccc",
+     "cccccccccc...cccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:maison_hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K241.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Battle Shop: items",
+      "action": "BP_SHOP",
+      "shop": "xy_items",
+      "color": "GOLD",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Battle Shop: TMs",
+      "action": "BP_SHOP",
+      "shop": "xy_tms",
+      "color": "GOLD",
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Lady",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Every win here earns Battle Points. The shop by the door takes them."
+       ]
+      },
+      "_look": "sheet:kx_woman_1.png"
+     },
+     {
+      "text": "Maison fan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Four sisters run the Battle Maison. Win enough in a row and one of them battles you herself."
+       ]
+      },
+      "_look": "sheet:kx_preschooler_f.png"
+     }
+    ]
+   },
+   "maison_hall": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...........N.N...N.N...N.......c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c...Ncc..............c..c..c....c",
+     "c...N.c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c............N.....N............c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc........Nc",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:maison"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Chatelaine Nita",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Nita: Welcome to the Battle Maison. Single battles are my stage."
+       ]
+      },
+      "_look": "sheet:kx_lady.png"
+     },
+     {
+      "text": "Chatelaine Evelyn",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Evelyn: Double battles, darling. Two at once - do keep up."
+       ]
+      },
+      "_look": "sheet:kx_lady.png"
+     },
+     {
+      "text": "Chatelaine Dana",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Dana: Triple battles are mine... but they aren't held here. Try my sisters."
+       ]
+      },
+      "_look": "sheet:kx_lady.png"
+     },
+     {
+      "text": "Chatelaine Morgan",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Morgan: Rotation battles - spin and strike. Not here, I'm afraid. Nita and Evelyn will see you."
+       ]
+      },
+      "_look": "sheet:kx_lady.png"
+     },
+     {
+      "text": "Gentleman",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Win your streak and a Chatelaine will greet you - Nita for singles, Evelyn for doubles."
+       ]
+      },
+      "_look": "sheet:kx_man.png"
+     },
+     {
+      "text": "Waitress",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tea between battles? Your Pokemon are healed before every one anyway."
+       ]
+      },
+      "_look": "sheet:kx_waitress.png"
+     },
+     {
+      "text": "Stylist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The Chatelaines dress for every battle. Win and you'll see why they're the stars here."
+       ]
+      },
+      "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Receptionist: doubles",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_story",
+       "maison": "kmaison2"
+      },
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Receptionist: singles",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_story",
+       "maison": "kmaison"
+      },
+      "_look": "sheet:kx_clerk.png"
+     },
+     {
+      "text": "Espurr",
+      "action": "EVENT",
+      "_look": "mon:677",
+      "event": {
+       "lines": [
+        "Espurr: Mew?"
+       ]
+      }
+     }
+    ]
    }
   },
   "inside": {
@@ -2358915,7 +2360775,8 @@
    "15,32": "house_anton",
    "18,18": "house_skydrop",
    "23,18": "house_punks",
-   "44,44": "house_cannon"
+   "44,44": "house_cannon",
+   "36,32": "maison"
   },
   "edge_to": {},
   "scenes": [
@@ -2359380,7 +2361241,7 @@
      "battle": {
       "name": "Scientist Sonia",
       "class": "SCIENTIST",
-      "sprite": "scientist.png",
+      "sprite": "kx_tp_96.png",
       "team": [
        605,
        601
