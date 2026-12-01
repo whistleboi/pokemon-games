@@ -13,7 +13,7 @@
 #        bash dev/checks/run.sh kanto_played
 import json, os, copy
 _src = open("dev/checks/kanto_playthrough_body.py", encoding="utf-8").read()
-exec(_src[_src.index("import json, time"):_src.index("def play_through():")])   # (a new Kanto game, and the playthrough's driver)
+exec(_src[_src.index("import glob, json, time"):_src.index("def play_through():")])   # (a new Kanto game, and the playthrough's driver)
 _km = open("dev/checks/kanto_maps_body.py", encoding="utf-8").read()
 exec(_km[_km.index("def _fight(b, n=8000):"):_km.index("# ---- the Hall of Fame")])   # (a battle fought as a player would)
 _kg = open("dev/checks/kanto_gates_body.py", encoding="utf-8").read()

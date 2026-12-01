@@ -10,7 +10,7 @@
 import json, os, copy
 _src = open("dev/checks/sinnoh_playthrough_body.py", encoding="utf-8").read()
 _src = _src.replace('OUT = os.path.join(S, "sinnoh_playthrough")', 'OUT = os.path.join(S, "sinnoh_played")')   # (its own folder)
-exec(_src[_src.index("import json, time"):_src.index("def play_through():")])   # (a new Sinnoh game, and the playthrough's driver)
+exec(_src[_src.index("import glob, json, time"):_src.index("def play_through():")])   # (a new Sinnoh game, and the playthrough's driver)
 _km = open("dev/checks/kanto_maps_body.py", encoding="utf-8").read()
 exec(_km[_km.index("def _fight(b, n=8000):"):_km.index("# ---- the Hall of Fame")])   # (a battle fought as a player would)
 from src.states.overworld.gym_lobby import GymLobbyState
