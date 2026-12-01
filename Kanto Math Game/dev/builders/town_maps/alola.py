@@ -597,7 +597,9 @@ MAPS["HAUOLI_CITY"] = HAUOLI_CITY
 # Nest Ball behind the Tauros rocks). The Plates hidden in Hau'oli and the school are found after Nanu's grand trial
 # (Bulbapedia's Hau'oli page): NANU_DONE is the stand-in till batch 9 sets it.
 NANU_DONE = "al_nanu_grand_trial"
-_ITEM_KEYS = {"Poké Ball": "balls", "TM49": "TM277"}   # (Gen 7's TM49 Echoed Voice = our TM277)
+_ITEM_KEYS = {"Poké Ball": "balls", "TM49": "TM277",   # (Gen 7's TMs by their move in our numbers: 49 Echoed Voice,
+              "TM05": "TM172", "TM31": "TM058", "TM46": "TM018", "TM79": "TM284", "TM83": "TM285", "TM100": "TM288"}
+#  05 Roar, 31 Brick Break, 46 Thief, 79 Frost Breath, 83 Infestation, 100 Confide)
 
 
 def _item_key(name):
@@ -709,6 +711,93 @@ _link_down("ALOLA_ROUTE_3", ALOLA_ROUTE_3, "IKI_TOWN", IKI_TOWN, "v", "u")   # (
 MAPS.update({"ALOLA_ROUTE_2": ALOLA_ROUTE_2, "ALOLA_ROUTE_3": ALOLA_ROUTE_3, "KALAE_BAY": KALAE_BAY,
              "HAUOLI_CEMETERY": HAUOLI_CEMETERY, "MELEMELE_MEADOW": MELEMELE_MEADOW, "SEAWARD_CAVE": SEAWARD_CAVE,
              "VERDANT_CAVERN": VERDANT_CAVERN})
+
+# batch 2's story (USUM parts 3-4, in our words). Ilima's trial (Verdant Cavern's dens + the Totem) waits on Jordan's
+# answers (questions via main); TRIAL_DONE is its flag - till then the barricade at Route 2's north end stays shut.
+# Order after the trial: Kukui on Route 3 looking for Lillie -> the Meadow (Lillie: Nebby went into the tunnel) ->
+# Seaward Cave (Nebby found; the Ultra Recon Squad's Furfrou: Dulse on the Sun side, Soliera on the Moon side, Ultra
+# Moon trainers 649 / 648, Lv. 13) -> Route 3: Hau's battle (12-14: his starter, weak to yours, Lv. 13 + Noibat + Pikachu)
+# -> Kukui sends you to Hala's grand trial. The people are the file's own (by their scripts: 20 Ilima, 2 Kukui, 5 / 177
+# Lillie, 219 Hau, 346-349 the Ultra Recon Squad's group).
+TRIAL_DONE = "al_ilima_trial"
+SIDE_SUN = "world:alola_starter:side:SUN"
+_HAU = "sheet:al_hau.png"
+_people(ALOLA_ROUTE_2, "ALOLA_ROUTE_2", {
+    1: [_say("Captain Ilima", "Ilima: My trial waits inside Verdant Cavern. The Pokemon in there are fierce - stock up "
+             "on Potions first!", _look=_ILIMA, condition=["not:" + TRIAL_DONE]),
+        _say("Captain Ilima", "Ilima: The barricade is open. Route 3 is just ahead - Kukui was asking after you.",
+             _look=_ILIMA, condition=[TRIAL_DONE])]})
+ALOLA_ROUTE_2["barred"] = [{"tiles": [[x, y] for y, r in enumerate(ALOLA_ROUTE_2["art"]) for x, c in enumerate(r) if c == ">"],
+                            "until": {"condition": [TRIAL_DONE]}, "look": "unseen",
+                            "lines": ["A barricade blocks the way to Route 3. Ilima's trial in Verdant Cavern comes first."]}]
+_people(ALOLA_ROUTE_3, "ALOLA_ROUTE_3", {
+    5: [_say("Professor Kukui", "Kukui: Have you seen Lillie? She ran off after Nebby. Try the side path past the "
+             "bridge - it leads into Melemele Meadow.", _look=_KUKUI, condition=["not:al_nebby_found"]),
+        _say("Professor Kukui", "Kukui: You found Nebby! Now it's time for the kahuna himself - head back to Iki Town "
+             "for Hala's grand trial!", _look=_KUKUI, condition=["al_nebby_found"])],
+    2: [{"text": "Hau", "action": "EVENT", "_look": _HAU, "condition": ["al_nebby_found", "not:al_r3_hau"],
+         "event": {"lines": ["Hau: There you are! You found Nebby? Awesome! Now let's see how strong you've gotten!"],
+                   "flag": "al_r3_hau",
+                   "battle": _fight("Pokemon Trainer Hau", "PKMN_TRAINER", "hau.png", [728, 714, 25], [13, 11, 12], None,
+                                    "Hau: Whoa! You're getting really tough!", balls=3,
+                                    team_choice={"722": [728, 714, 25], "725": [722, 714, 25], "728": [725, 714, 25]})}},
+        _say("Hau", "Hau: Grandpa's grand trial is next! I can't wait to see you take it on!", _look=_HAU,
+             condition=["al_r3_hau"])]})
+_add_person(MELEMELE_MEADOW, 13, 24, _say("Lillie", "Lillie: Nebby flew into that gap in the rocks... It's a tunnel! "
+                                           "Could you go after it, please?", _look=_LILLIE,
+                                           condition=["not:al_nebby_found"]))   # (by the tunnel; the file's own spot,
+#  7,9 on the raised walkway, is out of reach of the walk grid)
+_RECON = [
+    {"text": "Ultra Recon Squad", "action": "EVENT", "condition": ["not:al_nebby_found", cond],
+     "event": {"lines": ["Lillie: Nebby! There you are!",
+                         "A strange pair stands by the water - the Ultra Recon Squad. They are searching for someone "
+                         "strong enough to protect what they call the Blinding One.",
+                         "%s: Show us how strong your Poke Ball's partner is." % who],
+               "flag": "al_nebby_found",
+               "battle": _fight("Ultra Recon Squad %s" % who, "PKMN_TRAINER", sprite, [676], [13], None,
+                                "%s: So this is how Alola's Trainers battle. Keep the little one safe." % who, balls=3)}}
+    for cond, who, sprite in ((SIDE_SUN, "Dulse", "acetrainer_m.png"), ("not:" + SIDE_SUN, "Soliera", "acetrainer_f.png"))]
+_people(SEAWARD_CAVE, "SEAWARD_CAVE", {
+    1: _say("Lillie", "Lillie: Thank you for finding Nebby! Let's head back to Route 3.", _look=_LILLIE,
+            condition=["al_nebby_found"]),
+    2: _RECON})
+
+# batch 2's trainers: Ultra Moon's teams (kanto_handoff/alola_rom_tools/smpools.py 2 -> each area's trainer_pool), stood
+# on the file's own people where the walkthrough's places match (the person -> trainer link is in the scripts, not read
+# yet; feedback: a spot decided from the walkthrough is fine), else on an open tile near where Bulbapedia puts them.
+# Route 2's Gentleman Stanley appears after Big Wave Beach's grunts: batch 3.
+
+
+def _route_trainers(m, key, by_n, extra=(), sight=3):
+    """Trainers on a route map: {file person n: pool name}, extra [(x, y, pool name)]; "X" spots in reading order."""
+    rows = [list(r) for r in m["art"]]
+    spots, moves = [], dict(m.get("moves") or {})
+    for p in GEO[key]["people"]:
+        if p["n"] in by_n:
+            spots.append((p["x"], p["y"], by_n[p["n"]], FACE.get(p["dir"], "d")))
+    for x, y, name in extra:
+        spots.append((x, y, name, "d"))
+    for x, y, name, face in spots:
+        rows[y][x] = "X"
+        moves["%d,%d" % (x, y)] = {"m": "face", "d": face, "s": sight}
+    m["art"] = ["".join(r) for r in rows]
+    m["trainer_spots"] = [n for _y, _x, n in sorted((y, x, n) for x, y, n, _f in spots)]
+    m["moves"] = moves
+
+
+_route_trainers(ALOLA_ROUTE_2, "ALOLA_ROUTE_2", {22: "Preschooler Dylan", 23: "Beauty Krystal",
+                                                 2: "Pokemon Breeder Jay", 3: "Lass Isabella"})
+_route_trainers(HAUOLI_CEMETERY, "HAUOLI_CEMETERY", {1: "Office Worker Jeremy", 2: "Pokemon Breeder Ikue",
+                                                     3: "Preschooler Malia"})
+_route_trainers(ALOLA_ROUTE_3, "ALOLA_ROUTE_3", {1: "Rising Star Ian"},
+                [(14, 30, "Rising Star Tatiana"), (28, 40, "Rising Star Joshua"), (38, 58, "Ace Trainer Makana")])
+
+# batch 2's items (Ultra Moon's EI records, as batch 1's)
+for _k, _m in (("ALOLA_ROUTE_2", ALOLA_ROUTE_2), ("ALOLA_ROUTE_3", ALOLA_ROUTE_3), ("KALAE_BAY", KALAE_BAY),
+               ("HAUOLI_CEMETERY", HAUOLI_CEMETERY), ("MELEMELE_MEADOW", MELEMELE_MEADOW), ("SEAWARD_CAVE", SEAWARD_CAVE),
+               ("VERDANT_CAVERN", VERDANT_CAVERN), ("BERRY_FIELDS", ALOLA_ROUTE_2["rooms"]["berry_fields"]),
+               ("VERDANT_CAVERN_DEN", VERDANT_CAVERN["rooms"]["den"])):
+    _items(_m, _k, _k.lower())
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)

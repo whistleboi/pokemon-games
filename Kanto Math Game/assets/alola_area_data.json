@@ -2454,11 +2454,9 @@
       "wild_pool_percentages": "HAUOLI_CEMETERY_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Office Worker Jeremy", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [731], "rewards": {"balls": 3}},
-        {"name": "Preschooler Malia", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [440], "rewards": {"balls": 3}},
-        {"name": "Pokemon Breeder Ikue", "class": "POKEFAN", "sprite": "pokefan_m.png", "team": [25], "rewards": {"balls": 3}},
-        {"name": "Umbreon User Braiden", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [197], "rewards": {"balls": 3}},
-        {"name": "Gentleman Stanley", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [296], "rewards": {"balls": 2}, "levels": [9]}
+        {"name": "Pokemon Breeder Ikue", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [25], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Office Worker Jeremy", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [731], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Preschooler Malia", "class": "PRESCHOOLER", "sprite": "preschooler_f.png", "team": [440], "levels": [8], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -2635,42 +2633,10 @@
       "wild_pool_percentages": "ALOLA_ROUTE_3_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Rising Star Ian",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [54],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Rising Star Tatiana",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [546],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Rising Star Joshua",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [58],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Ace Trainer Makana",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [79, 12],
-          "rewards": {
-            "balls": 4
-          }
-        }
+        {"name": "Rising Star Ian", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [54], "levels": [12], "rewards": {"balls": 2}, "movesets": {"54": ["WATER-GUN"]}},
+        {"name": "Rising Star Tatiana", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [546], "levels": [12], "rewards": {"balls": 2}, "movesets": {"546": ["MEGA-DRAIN"]}},
+        {"name": "Rising Star Joshua", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [58], "levels": [12], "rewards": {"balls": 2}, "movesets": {"58": ["EMBER"]}},
+        {"name": "Ace Trainer Makana", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [79, 12], "levels": [14, 14], "rewards": {"balls": 2}, "movesets": {"79": ["CONFUSION", "WATER-GUN", "YAWN"], "12": ["SILVER-WIND", "ROOST"]}}
       ],
       "route_menu": [
         {
@@ -3151,13 +3117,11 @@
       "wild_pool_percentages": "ALOLA_ROUTE_2_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Youngster Hiroshi", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [734, 735], "rewards": {"balls": 2}},
-        {"name": "Beauty Krystal", "class": "BEAUTY", "sprite": "beauty.png", "team": [92], "rewards": {"balls": 2}, "levels": [9]},
-        {"name": "Preschooler Kaleb", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [21], "rewards": {"balls": 2}, "levels": [8]},
-        {"name": "Backpacker Ashley", "class": "BACKPACKER", "sprite": "camper.png", "team": [546], "rewards": {"balls": 2}, "levels": [10]},
-        {"name": "Preschooler Malia", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [742], "rewards": {"balls": 2}, "levels": [9]},
-        {"name": "Pokemon Breeder Jay", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [12], "rewards": {"balls": 2}, "levels": [10]},
-        {"name": "Lass Isabella", "class": "LASS", "sprite": "lass.png", "team": [200], "rewards": {"balls": 2}, "levels": [9]}
+        {"name": "Beauty Krystal", "class": "BEAUTY", "sprite": "beauty.png", "team": [742], "levels": [9], "rewards": {"balls": 2}},
+        {"name": "Preschooler Dylan", "class": "PRESCHOOLER", "sprite": "preschooler_m.png", "team": [425], "levels": [8], "rewards": {"balls": 2}},
+        {"name": "Gentleman Stanley", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [198], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Pokemon Breeder Jay", "class": "POKEMON_BREEDER", "sprite": "pokefan_f.png", "team": [744], "levels": [10], "rewards": {"balls": 2}},
+        {"name": "Lass Isabella", "class": "LASS", "sprite": "lass.png", "team": [669], "levels": [9], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
