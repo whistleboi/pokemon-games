@@ -2375396,8 +2375396,8 @@
    "ccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc.....N.....cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc....N..N...cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccc",
@@ -2375415,8 +2375415,8 @@
    "ccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.......N.......cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc......ccc......cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc......ccc......cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc....N.ccc..N...cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...N..ccc......cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.....ccccc.....cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....ccccccc....cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccc",
@@ -2375482,6 +2375482,143 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_f.png",
+     "condition": [
+      "al_aether2",
+      "not:al_a2_dock1"
+     ],
+     "event": {
+      "lines": [
+       "Employee: Intruders! The president's orders - nobody gets through!"
+      ],
+      "flag": "al_a2_dock1",
+      "battle": {
+       "name": "Aether Employee",
+       "class": "AETHER_EMPLOYEE",
+       "sprite": "scientist.png",
+       "team": [
+        2009,
+        733
+       ],
+       "levels": [
+        40,
+        40
+       ],
+       "rewards": {
+        "balls": 2
+       }
+      }
+     }
+    },
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Employee: ...Go on, then. You won't get past the Branch Chief."
+      ]
+     },
+     "_look": "sheet:al_aether_f.png",
+     "condition": [
+      "al_aether2",
+      "al_a2_dock1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_aether2",
+      "not:al_a2_dock6"
+     ],
+     "event": {
+      "lines": [
+       "Employee: Intruders! The president's orders - nobody gets through!"
+      ],
+      "flag": "al_a2_dock6",
+      "battle": {
+       "name": "Aether Employee",
+       "class": "AETHER_EMPLOYEE",
+       "sprite": "scientist.png",
+       "team": [
+        59
+       ],
+       "levels": [
+        41
+       ],
+       "rewards": {
+        "balls": 2
+       }
+      }
+     }
+    },
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Employee: ...Go on, then. You won't get past the Branch Chief."
+      ]
+     },
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_aether2",
+      "al_a2_dock6"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_f.png",
+     "condition": [
+      "al_aether2",
+      "not:al_a2_dock5"
+     ],
+     "event": {
+      "lines": [
+       "Employee: Intruders! The president's orders - nobody gets through!"
+      ],
+      "flag": "al_a2_dock5",
+      "battle": {
+       "name": "Aether Employee",
+       "class": "AETHER_EMPLOYEE",
+       "sprite": "scientist.png",
+       "team": [
+        57
+       ],
+       "levels": [
+        40
+       ],
+       "rewards": {
+        "balls": 2
+       }
+      }
+     }
+    },
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Employee: ...Go on, then. You won't get past the Branch Chief."
+      ]
+     },
+     "_look": "sheet:al_aether_f.png",
+     "condition": [
+      "al_aether2",
+      "al_a2_dock5"
+     ]
+    }
+   ],
    {
     "text": "Wicke",
     "action": "EVENT",
@@ -2375495,7 +2375632,150 @@
      "al_aether_tour",
      "not:al_aether_ub"
     ]
-   }
+   },
+   [
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_f.png",
+     "condition": [
+      "al_aether2",
+      "not:al_a2_dock3"
+     ],
+     "event": {
+      "lines": [
+       "Employee: Intruders! The president's orders - nobody gets through!"
+      ],
+      "flag": "al_a2_dock3",
+      "battle": {
+       "name": "Aether Employee",
+       "class": "AETHER_EMPLOYEE",
+       "sprite": "scientist.png",
+       "team": [
+        24,
+        754
+       ],
+       "levels": [
+        40,
+        40
+       ],
+       "rewards": {
+        "balls": 2
+       }
+      }
+     }
+    },
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Employee: ...Go on, then. You won't get past the Branch Chief."
+      ]
+     },
+     "_look": "sheet:al_aether_f.png",
+     "condition": [
+      "al_aether2",
+      "al_a2_dock3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_aether2",
+      "not:al_a2_dock2"
+     ],
+     "event": {
+      "lines": [
+       "Employee: Intruders! The president's orders - nobody gets through!"
+      ],
+      "flag": "al_a2_dock2",
+      "battle": {
+       "name": "Aether Employee",
+       "class": "AETHER_EMPLOYEE",
+       "sprite": "scientist.png",
+       "team": [
+        352,
+        508
+       ],
+       "levels": [
+        40,
+        40
+       ],
+       "rewards": {
+        "balls": 2
+       }
+      }
+     }
+    },
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Employee: ...Go on, then. You won't get past the Branch Chief."
+      ]
+     },
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_aether2",
+      "al_a2_dock2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_aether2",
+      "not:al_a2_dock4"
+     ],
+     "event": {
+      "lines": [
+       "Employee: Intruders! The president's orders - nobody gets through!"
+      ],
+      "flag": "al_a2_dock4",
+      "battle": {
+       "name": "Aether Employee",
+       "class": "AETHER_EMPLOYEE",
+       "sprite": "scientist.png",
+       "team": [
+        47,
+        426,
+        185
+       ],
+       "levels": [
+        40,
+        40,
+        40
+       ],
+       "rewards": {
+        "balls": 2
+       }
+      }
+     }
+    },
+    {
+     "text": "Aether Employee",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Employee: ...Go on, then. You won't get past the Branch Chief."
+      ]
+     },
+     "_look": "sheet:al_aether_m.png",
+     "condition": [
+      "al_aether2",
+      "al_a2_dock4"
+     ]
+    }
+   ]
   ],
   "edge_to": {},
   "buildings": {
@@ -2375519,12 +2375799,12 @@
      "ccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccc...........cccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccc............ccccccc.cccccc............cccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccc............ccccccchcccccc............cccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccc............ccc........ccc............cccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc..................N.................ccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccc.........N................N.......cccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccc................................ccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccc..............................cccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccc............................ccccccccccccccccccccccccccccccccccccccccccc",
@@ -2375546,11 +2375826,11 @@
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..N.ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..Nccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2375558,15 +2375838,15 @@
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc..............................N...................................cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccc..................................................................cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc.....ccccc..........................N.............ccccccccccc.....cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccc.....ccccc.......................vk...............ccccccccccc.....cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc.....ccccc.....................j.vk...............ccccccccccc.....cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccc.....ccccc........................................ccccccccccc.....cccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccc",
@@ -2375629,7 +2375909,9 @@
     ],
     "exits": {
      "v": "OUT:40,56",
-     "k": "ROOM:conservation"
+     "k": "ROOM:conservation",
+     "j": "ROOM:b2_lift",
+     "h": "ROOM:mansion_hall"
     },
     "buildings": {},
     "roofs": {
@@ -2375646,13 +2375928,776 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Team Skull Boss Guzma",
+       "action": "EVENT",
+       "_look": "sheet:al_guzma.png",
+       "condition": [
+        "al_aether2",
+        "al_faba2",
+        "not:al_a2_guzma"
+       ],
+       "event": {
+        "lines": [
+         "Guzma: Gladion went down like the rest. You think you're any different? Guzma is the name destruction wears!"
+        ],
+        "flag": "al_a2_guzma",
+        "battle": {
+         "name": "Team Skull Boss Guzma",
+         "class": "SKULL_BOSS",
+         "sprite": "guzma.png",
+         "team": [
+          768,
+          284,
+          127,
+          738
+         ],
+         "levels": [
+          45,
+          45,
+          45,
+          45
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "movesets": {
+          "768": [
+           "SUCKER-PUNCH",
+           "RAZOR-SHELL",
+           "FIRST-IMPRESSION"
+          ],
+          "284": [
+           "AIR-SLASH",
+           "BUG-BUZZ",
+           "ICY-WIND"
+          ],
+          "127": [
+           "THROAT-CHOP",
+           "STORM-THROW",
+           "X-SCISSOR",
+           "STONE-EDGE"
+          ],
+          "738": [
+           "FLASH-CANNON",
+           "THUNDERBOLT",
+           "BUG-BUZZ",
+           "ENERGY-BALL"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Team Skull Boss Guzma",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Guzma: ...Go on, then. The president's waiting inside."
+        ]
+       },
+       "_look": "sheet:al_guzma.png",
+       "condition": [
+        "al_aether2",
+        "al_faba2",
+        "al_a2_guzma"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "_look": "sheet:al_skull_m.png",
+       "condition": [
+        "al_aether2",
+        "not:al_a2_grunt1"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Yo, Team Skull's workin' with Aether now! Get lost!"
+        ],
+        "flag": "al_a2_grunt1",
+        "battle": {
+         "name": "Team Skull Grunt",
+         "class": "SKULL",
+         "sprite": "skull_grunt.png",
+         "team": [
+          42
+         ],
+         "levels": [
+          42
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: The Boss is up by the mansion. Good luck, heh."
+        ]
+       },
+       "_look": "sheet:al_skull_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_grunt1"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "_look": "sheet:al_skull_f.png",
+       "condition": [
+        "al_aether2",
+        "not:al_a2_grunt2"
+       ],
+       "event": {
+        "lines": [
+         "Grunt: Big Boss Guzma said nobody gets near the mansion!"
+        ],
+        "flag": "al_a2_grunt2",
+        "battle": {
+         "name": "Team Skull Grunt",
+         "class": "SKULL",
+         "sprite": "skull_grunt.png",
+         "team": [
+          2002
+         ],
+         "levels": [
+          42
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Team Skull Grunt",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Grunt: Ugh... whatever."
+        ]
+       },
+       "_look": "sheet:al_skull_f.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_grunt2"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Aether Branch Chief Faba",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_multi1",
+        "al_a2_multi2",
+        "not:al_faba2"
+       ],
+       "event": {
+        "lines": [
+         "Faba: Not one step further! I have a new partner - and you'll face us both!",
+         "Gladion: Then you'll face us both too. Go!"
+        ],
+        "flag": "al_faba2",
+        "battle": {
+         "name": "Aether Branch Chief Faba",
+         "class": "AETHER_BRANCH_CHIEF",
+         "sprite": "faba.png",
+         "team": [
+          344,
+          779,
+          97
+         ],
+         "levels": [
+          44,
+          44,
+          45
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "movesets": {
+          "344": [
+           "EARTH-POWER",
+           "EXTRASENSORY",
+           "ANCIENT-POWER",
+           "GRASS-KNOT"
+          ],
+          "779": [
+           "AQUA-JET",
+           "CRUNCH",
+           "PSYCHIC-FANGS",
+           "WATERFALL"
+          ],
+          "97": [
+           "PSYCHIC",
+           "HYPNOSIS",
+           "FOCUS-BLAST",
+           "NIGHTMARE"
+          ]
+         },
+         "is_boss_battle": true,
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "Gladion",
+           "class": "SKULL",
+           "sprite": "gladion.png",
+           "team": [
+            772,
+            42,
+            571
+           ],
+           "levels": [
+            44,
+            43,
+            43
+           ],
+           "movesets": {
+            "772": [
+             "PURSUIT",
+             "CRUSH-CLAW",
+             "X-SCISSOR",
+             "IRON-HEAD"
+            ],
+            "42": [
+             "ACROBATICS",
+             "POISON-FANG",
+             "VENOSHOCK",
+             "STEEL-WING"
+            ],
+            "571": [
+             "SNARL",
+             "HYPER-VOICE",
+             "GRASS-KNOT"
+            ]
+           }
+          },
+          "second_trainer": {
+           "name": "Aether Employee",
+           "class": "AETHER_EMPLOYEE",
+           "sprite": "scientist.png",
+           "team": [
+            166,
+            247
+           ],
+           "levels": [
+            42,
+            42
+           ],
+           "rewards": {
+            "balls": 2
+           },
+           "movesets": {
+            "166": [
+             "LIGHT-SCREEN",
+             "REFLECT",
+             "BUG-BUZZ",
+             "AIR-SLASH"
+            ],
+            "247": [
+             "SNARL"
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Aether Branch Chief Faba",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Faba: Fine! Take the key - the president's mansion is yours to fall in. Hmph!"
+        ]
+       },
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_multi1",
+        "al_a2_multi2",
+        "al_faba2"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_wicke",
+        "not:al_a2_multi1"
+       ],
+       "event": {
+        "lines": [
+         "Employees: Two of us, two of you? Fine - Hau, is it? You're going down too!"
+        ],
+        "flag": "al_a2_multi1",
+        "battle": {
+         "name": "Aether Employee",
+         "class": "AETHER_EMPLOYEE",
+         "sprite": "scientist.png",
+         "team": [
+          345
+         ],
+         "levels": [
+          41
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "Hau",
+           "class": "PKMN_TRAINER",
+           "sprite": "hau.png",
+           "team": [
+            2003,
+            136,
+            715,
+            128,
+            730
+           ],
+           "levels": [
+            43,
+            42,
+            42,
+            42,
+            44
+           ],
+           "team_choice": {
+            "722": [
+             2003,
+             136,
+             715,
+             128,
+             730
+            ],
+            "725": [
+             2003,
+             134,
+             715,
+             128,
+             724
+            ],
+            "728": [
+             2003,
+             470,
+             715,
+             128,
+             727
+            ]
+           },
+           "movesets": {
+            "2003": [
+             "THUNDERBOLT",
+             "QUICK-ATTACK",
+             "PSYCHIC"
+            ],
+            "136": [
+             "FIRE-FANG",
+             "QUICK-ATTACK"
+            ],
+            "134": [
+             "WATER-PULSE",
+             "QUICK-ATTACK"
+            ],
+            "470": [
+             "GIGA-DRAIN",
+             "QUICK-ATTACK"
+            ],
+            "715": [
+             "DRAGON-PULSE",
+             "AIR-CUTTER"
+            ],
+            "128": [
+             "PURSUIT",
+             "HORN-ATTACK"
+            ],
+            "730": [
+             "WATER-PULSE",
+             "DISARMING-VOICE"
+            ],
+            "724": [
+             "RAZOR-LEAF",
+             "SPIRIT-SHACKLE"
+            ],
+            "727": [
+             "FIRE-FANG",
+             "DARKEST-LARIAT"
+            ]
+           }
+          },
+          "second_trainer": {
+           "name": "Aether Employee",
+           "class": "AETHER_EMPLOYEE",
+           "sprite": "scientist.png",
+           "team": [
+            347
+           ],
+           "levels": [
+            41
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Employee: ...The Branch Chief still holds the north doors."
+        ]
+       },
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_wicke",
+        "al_a2_multi1"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_wicke",
+        "not:al_a2_multi2"
+       ],
+       "event": {
+        "lines": [
+         "Employees: Two of us, two of you? Fine - Hau, is it? You're going down too!"
+        ],
+        "flag": "al_a2_multi2",
+        "battle": {
+         "name": "Aether Employee",
+         "class": "AETHER_EMPLOYEE",
+         "sprite": "scientist.png",
+         "team": [
+          126,
+          229
+         ],
+         "levels": [
+          42,
+          42
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "battle_options": {
+          "double": true,
+          "partner": {
+           "name": "Hau",
+           "class": "PKMN_TRAINER",
+           "sprite": "hau.png",
+           "team": [
+            2003,
+            136,
+            715,
+            128,
+            730
+           ],
+           "levels": [
+            43,
+            42,
+            42,
+            42,
+            44
+           ],
+           "team_choice": {
+            "722": [
+             2003,
+             136,
+             715,
+             128,
+             730
+            ],
+            "725": [
+             2003,
+             134,
+             715,
+             128,
+             724
+            ],
+            "728": [
+             2003,
+             470,
+             715,
+             128,
+             727
+            ]
+           },
+           "movesets": {
+            "2003": [
+             "THUNDERBOLT",
+             "QUICK-ATTACK",
+             "PSYCHIC"
+            ],
+            "136": [
+             "FIRE-FANG",
+             "QUICK-ATTACK"
+            ],
+            "134": [
+             "WATER-PULSE",
+             "QUICK-ATTACK"
+            ],
+            "470": [
+             "GIGA-DRAIN",
+             "QUICK-ATTACK"
+            ],
+            "715": [
+             "DRAGON-PULSE",
+             "AIR-CUTTER"
+            ],
+            "128": [
+             "PURSUIT",
+             "HORN-ATTACK"
+            ],
+            "730": [
+             "WATER-PULSE",
+             "DISARMING-VOICE"
+            ],
+            "724": [
+             "RAZOR-LEAF",
+             "SPIRIT-SHACKLE"
+            ],
+            "727": [
+             "FIRE-FANG",
+             "DARKEST-LARIAT"
+            ]
+           }
+          },
+          "second_trainer": {
+           "name": "Aether Employee",
+           "class": "AETHER_EMPLOYEE",
+           "sprite": "scientist.png",
+           "team": [
+            125,
+            310
+           ],
+           "levels": [
+            42,
+            42
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Employee: ...The Branch Chief still holds the north doors."
+        ]
+       },
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_wicke",
+        "al_a2_multi2"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Wicke",
+       "action": "EVENT",
+       "_look": "sheet:al_wicke.png",
+       "condition": [
+        "al_a2_labb",
+        "not:al_a2_wicke"
+       ],
+       "event": {
+        "lines": [
+         "Wicke: Oh, you're all right! Here, let me see to your Pokemon.",
+         "(Your team was fully healed!)",
+         "Wicke: The president's mansion is past the north doors. Please - stop her."
+        ],
+        "heal": true,
+        "flag": "al_a2_wicke"
+       }
+      },
+      {
+       "text": "Wicke",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Wicke: The north doors lead to the president's mansion. Be careful!"
+        ]
+       },
+       "_look": "sheet:al_wicke.png",
+       "condition": [
+        "al_a2_wicke"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Aether Branch Chief Faba",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "not:al_faba1"
+       ],
+       "event": {
+        "lines": [
+         "Faba: You again! Turn back at once - Aether Paradise is closed to children!"
+        ],
+        "flag": "al_faba1",
+        "battle": {
+         "name": "Aether Branch Chief Faba",
+         "class": "AETHER_BRANCH_CHIEF",
+         "sprite": "faba.png",
+         "team": [
+          97
+         ],
+         "levels": [
+          43
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "movesets": {
+          "97": [
+           "PSYCHIC",
+           "HYPNOSIS",
+           "DISABLE",
+           "NIGHTMARE"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Aether Branch Chief Faba",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Faba: Whatever you're looking for... it's down in the labs. Take the lift to B2F and leave me be."
+        ]
+       },
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_faba1"
+       ]
+      }
+     ],
      {
       "text": "Aether Employee",
       "action": "HEAL",
       "_look": "sheet:al_aether_f.png"
      }
     ],
-    "signs": []
+    "signs": [],
+    "barred": [
+     {
+      "tiles": [
+       [
+        61,
+        60
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_faba1"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The lift to B2F won't move. Faba has the key.)"
+      ],
+      "when": {
+       "condition": [
+        "al_aether2"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        61,
+        27
+       ],
+       [
+        62,
+        27
+       ],
+       [
+        63,
+        27
+       ],
+       [
+        64,
+        27
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_faba2"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The doors north are locked. Faba has the key.)"
+      ],
+      "when": {
+       "condition": [
+        "al_aether2"
+       ]
+      }
+     },
+     {
+      "tiles": [
+       [
+        63,
+        13
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_a2_guzma"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The mansion's doors are shut.)"
+      ]
+     }
+    ]
    },
    "conservation": {
     "theme": "room",
@@ -2375899,6 +2376944,893 @@
       ]
      }
     ]
+   },
+   "b2_lift": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc",
+     "cccccccccccc.cc.cccccccccccc",
+     "cccccccccccc.k..cccccccccccc",
+     "cccccccccccc....cccccccccccc",
+     "ccccccccccc......ccccccccccc",
+     "ccccccccc.........cccccccccc",
+     "cccccccc............cccccccc",
+     "ccccccc..............ccccccc",
+     "cccccc................cccccc",
+     "cccccc................cccccc",
+     "cccccc.......cc.N.....cccccc",
+     "cccccc.......ccc.......ccccc",
+     "ccccc.......cccc.......ccccc",
+     "cc..........ccccc.........cc",
+     "cc...........N............cc",
+     "cc.......................^cc",
+     "cc........................cc",
+     "cc........................cc",
+     "cc........................cc",
+     "cc........................cc",
+     "ccc......................ccc",
+     "cccc....................cccc",
+     "cc.......................ccc",
+     "cc........................cc",
+     "cccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:b2_hall",
+     "k": "ROOM:entrance"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_AETHER_B2F_LIFT.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Aether Employee",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Employee: These labs are off-limits! ...Not that I can stop you."
+       ]
+      },
+      "_look": "sheet:al_aether_m.png"
+     },
+     {
+      "text": "Hau",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hau: The labs are this way! Let's look around!"
+       ]
+      },
+      "_look": "sheet:al_hau.png"
+     }
+    ],
+    "signs": [],
+    "title": "B2F Lift Hall"
+   },
+   "b2_hall": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccc...cccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc^.....cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc.......ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc.........ccccccccccccccccccccccccccccccccccccc",
+     "cccccc...........cccccccccccccccccccccccccccccccccccc",
+     "cccccc......NN...cccccccccccccccccccccccccccccccccccc",
+     "ccccc...........ccccccccccccccccccccccccccccccccccccc",
+     "ccccccc.....N..cccccccccccccccccccccccccccccccccccccc",
+     "cccccccc........ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc........ccccccccccccccccccccccccccccccccccc",
+     "cccccccccccc.......cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc.......cc<ccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.........ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccc.......ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccc.......ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccc.......ccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc........ccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc.......cccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc.......cccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc........cccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc........cccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc.......ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc.......ccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc........ccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc.......c>cccccccc",
+     "cccccccccccccccccccccccccccccccccccccc.......cccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc......ccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccc.....ccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccc..cccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:b2_lift",
+     "<": "ROOM:lab_a",
+     ">": "ROOM:lab_b"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_AETHER_B2F_HALL.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "not:al_a2_hall1"
+       ],
+       "event": {
+        "lines": [
+         "Employee: The labs are classified! Halt!"
+        ],
+        "flag": "al_a2_hall1",
+        "battle": {
+         "name": "Aether Employee",
+         "class": "AETHER_EMPLOYEE",
+         "sprite": "scientist.png",
+         "team": [
+          2016
+         ],
+         "levels": [
+          41
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Employee: The files... they're in Lab B."
+        ]
+       },
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_hall1"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_f.png",
+       "condition": [
+        "al_aether2",
+        "not:al_a2_hall2"
+       ],
+       "event": {
+        "lines": [
+         "Employee: The labs are classified! Halt!"
+        ],
+        "flag": "al_a2_hall2",
+        "battle": {
+         "name": "Aether Employee",
+         "class": "AETHER_EMPLOYEE",
+         "sprite": "scientist.png",
+         "team": [
+          82
+         ],
+         "levels": [
+          41
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Employee: The files... they're in Lab B."
+        ]
+       },
+       "_look": "sheet:al_aether_f.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_hall2"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "not:al_a2_hall3"
+       ],
+       "event": {
+        "lines": [
+         "Employee: The labs are classified! Halt!"
+        ],
+        "flag": "al_a2_hall3",
+        "battle": {
+         "name": "Aether Employee",
+         "class": "AETHER_EMPLOYEE",
+         "sprite": "scientist.png",
+         "team": [
+          233
+         ],
+         "levels": [
+          41
+         ],
+         "rewards": {
+          "balls": 2
+         }
+        }
+       }
+      },
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Employee: The files... they're in Lab B."
+        ]
+       },
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_hall3"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "B2F Hallway",
+    "barred": [
+     {
+      "tiles": [
+       [
+        44,
+        30
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_a2_hall1",
+        "al_a2_hall2",
+        "al_a2_hall3"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "Employee: Lab B is classified! You'll have to get past us first!"
+      ]
+     }
+    ]
+   },
+   "lab_a": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "ccccccccc..ccccccccccccccccccc",
+     "cccccccc...ccccccccccccccccccc",
+     "ccccN....c.ccccccccccccccccccc",
+     "cccc.....c.ccccccccccccccccccc",
+     "cccc.......ccccccccccccccccccc",
+     "cccc....c.Nccccccccccccccccccc",
+     "ccccc..ccccccccccccccccccccccc",
+     "ccccc..ccccccccccccccccccccccc",
+     "ccccc^.ccccccccccccccccccccccc",
+     "ccccc.cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:b2_hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_AETHER_LAB_A.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Gladion",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Gladion: ...Type: Null. They made it here, to fight Ultra Beasts. And my mother called it a failure."
+       ]
+      },
+      "_look": "sheet:al_gladion.png"
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_aether_lab_a_2833",
+      "event": {
+       "lines": [
+        "You found Full Restore!"
+       ],
+       "gift_item": {
+        "FULL_RESTORE": 1
+       },
+       "flag": "al_item_aether_lab_a_2833"
+      }
+     }
+    ],
+    "signs": [],
+    "title": "Secret Lab A"
+   },
+   "lab_b": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "ccccccccc..ccccccccccccccccccc",
+     "cccccccc...ccccccccccccccccccc",
+     "cccc...N.c.ccccccccccccccccccc",
+     "cccc.....c.ccccccccccccccccccc",
+     "ccccN......ccccccccccccccccccc",
+     "cccc....c..ccccccccccccccccccc",
+     "ccccc..ccccccccccccccccccccccc",
+     "ccccc..ccccccccccccccccccccccc",
+     "ccccc^.ccccccccccccccccccccccc",
+     "ccccc.cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:b2_hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_AETHER_LAB_B.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "not:al_a2_labb"
+       ],
+       "event": {
+        "lines": [
+         "Employees: The Cosmog files are ours! Both of us - get them!"
+        ],
+        "flag": "al_a2_labb",
+        "battle": {
+         "name": "Aether Employee",
+         "class": "AETHER_EMPLOYEE",
+         "sprite": "scientist.png",
+         "team": [
+          367
+         ],
+         "levels": [
+          41
+         ],
+         "rewards": {
+          "balls": 2
+         },
+         "battle_options": {
+          "double": true,
+          "second_trainer": {
+           "name": "Aether Employee",
+           "class": "AETHER_EMPLOYEE",
+           "sprite": "scientist.png",
+           "team": [
+            368
+           ],
+           "levels": [
+            41
+           ],
+           "rewards": {
+            "balls": 2
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "text": "Aether Employee",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Employee: The files say it all: Cosmog, the Ultra Beasts... the president wants them all."
+        ]
+       },
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "al_aether2",
+        "al_a2_labb"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Hau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hau: These files... Cosmog can open Ultra Wormholes! That's why Lusamine wants Nebby!"
+        ]
+       },
+       "_look": "sheet:al_hau.png",
+       "condition": [
+        "al_a2_labb"
+       ]
+      },
+      {
+       "text": "Hau",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hau: Those two are guarding something!"
+        ]
+       },
+       "_look": "sheet:al_hau.png",
+       "condition": [
+        "not:al_a2_labb"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Secret Lab B"
+   },
+   "mansion_hall": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc",
+     "cccccc..c.^....cccccccc",
+     "cccccc.N.......cccccccc",
+     "cccccc.........cccccccc",
+     "cc..c...........c..cccc",
+     "ccc...............ccccc",
+     "ccc...............ccccc",
+     "ccc...............ccccc",
+     "cc.................cccc",
+     "c....................cc",
+     "c.........v..........cc",
+     "c....................cc",
+     "ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:mansion_room",
+     "v": "ROOM:entrance"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_AETHER_MANSION_HALL.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Dulse",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_a2_squad"
+       ],
+       "event": {
+        "lines": [
+         "Dulse: Please leave Necrozma to the Ultra Recon Squad. We cannot let you go further."
+        ],
+        "flag": "al_a2_squad",
+        "battle": {
+         "name": "Ultra Recon Squad Dulse",
+         "class": "ULTRA_RECON_SQUAD",
+         "sprite": "acetrainer_m.png",
+         "team": [
+          803
+         ],
+         "levels": [
+          47
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "movesets": {
+          "803": [
+           "NASTY-PLOT",
+           "POISON-JAB",
+           "TOXIC",
+           "FELL-STINGER"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Soliera",
+       "action": "EVENT",
+       "_look": "sheet:al_aether_m.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_a2_squad"
+       ],
+       "event": {
+        "lines": [
+         "Soliera: Please leave Necrozma to the Ultra Recon Squad. We cannot let you go further."
+        ],
+        "flag": "al_a2_squad",
+        "battle": {
+         "name": "Ultra Recon Squad Soliera",
+         "class": "ULTRA_RECON_SQUAD",
+         "sprite": "acetrainer_f.png",
+         "team": [
+          803
+         ],
+         "levels": [
+          47
+         ],
+         "rewards": {
+          "balls": 3
+         },
+         "movesets": {
+          "803": [
+           "NASTY-PLOT",
+           "POISON-JAB",
+           "TOXIC",
+           "FELL-STINGER"
+          ]
+         },
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Ultra Recon Squad",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Ultra Recon Squad steps aside.)"
+        ]
+       },
+       "condition": [
+        "al_a2_squad"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Lusamine's Mansion",
+    "barred": [
+     {
+      "tiles": [
+       [
+        10,
+        2
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_a2_squad"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The Ultra Recon Squad is blocking the way.)"
+      ]
+     }
+    ]
+   },
+   "mansion_room": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccc..................cccccccc",
+     "ccccccc....................ccccccc",
+     "cccccc......................cccccc",
+     "ccccc........................ccccc",
+     "cccc..........................cccc",
+     "ccc............................ccc",
+     "cc.............................ccc",
+     "cc.......cc............cc......ccc",
+     "cc.......cc.................c..ccc",
+     "cc.............................ccc",
+     "cc..............cc.............ccc",
+     "cc..............c..............ccc",
+     "cc.............................ccc",
+     "cc..........c..N.......cc......ccc",
+     "cc.....................cc......ccc",
+     "cc.............................ccc",
+     "cc.............................ccc",
+     "cc.............................ccc",
+     "cc.............N...............ccc",
+     "cc................N............ccc",
+     "cc.............................ccc",
+     "ccc............................ccc",
+     "cccc......ccccc....ccccc......cccc",
+     "ccccc.....ccccc....ccccc.....ccccc",
+     "cccccc....ccccc....ccccc....cccccc",
+     "ccccccc...ccccc....ccccc...ccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "ccccccccccccccc....ccccccccccccccc",
+     "cccccccccccccc.....ccccccccccccccc",
+     "ccccccccccccc.......cccccccccccccc",
+     "ccccccccccccc........ccccccccccccc",
+     "ccccccccccccc........ccccccccccccc",
+     "ccccccccccccc........ccccccccccccc",
+     "ccccccccccccc........ccccccccccccc",
+     "cccccccccccccc..v...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:mansion_hall"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_AETHER_MANSION_ROOM.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Lusamine",
+       "action": "EVENT",
+       "_look": "sheet:al_lusamine.png",
+       "condition": [
+        "al_aether2",
+        "not:al_lusamine1"
+       ],
+       "event": {
+        "lines": [
+         "Lusamine: You came all this way for that Cosmog? It's mine - its power opens the way to my beautiful Ultra Beasts!",
+         "Lusamine: Show me your strength, then. I'll show you mine!"
+        ],
+        "flag": "al_lusamine1",
+        "battle": {
+         "name": "Aether President Lusamine",
+         "class": "AETHER_PRESIDENT",
+         "sprite": "lusamine.png",
+         "team": [
+          36,
+          549,
+          428,
+          350,
+          760
+         ],
+         "levels": [
+          47,
+          47,
+          47,
+          47,
+          47
+         ],
+         "rewards": {
+          "balls": 5
+         },
+         "movesets": {
+          "36": [
+           "MOONBLAST",
+           "CHARM",
+           "PSYCHIC",
+           "HYPER-VOICE"
+          ],
+          "549": [
+           "PETAL-DANCE",
+           "TEETER-DANCE",
+           "STUN-SPORE"
+          ],
+          "428": [
+           "DIZZY-PUNCH",
+           "THUNDER-PUNCH",
+           "ICE-PUNCH",
+           "FIRE-PUNCH"
+          ],
+          "350": [
+           "HYDRO-PUMP",
+           "ICY-WIND",
+           "FLAIL",
+           "DRAGON-PULSE"
+          ],
+          "760": [
+           "ZEN-HEADBUTT",
+           "DRAIN-PUNCH",
+           "TAKE-DOWN",
+           "DUAL-CHOP"
+          ]
+         },
+         "is_boss_battle": true,
+         "dialogue": {
+          "player_won": [
+           "Lusamine: ...How dull. Then I'll go to them myself."
+          ]
+         }
+        }
+       }
+      }
+     ],
+     {
+      "text": "Hau",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Hau: We'll get her back. And Nebby'll help us - right, Nebby?"
+       ]
+      },
+      "_look": "sheet:al_hau.png",
+      "condition": [
+       "al_a2_wormhole"
+      ]
+     },
+     [
+      {
+       "text": "Gladion",
+       "action": "EVENT",
+       "_look": "sheet:al_gladion.png",
+       "condition": [
+        "al_a2_wormhole",
+        "not:al_aether2_done"
+       ],
+       "event": {
+        "lines": [
+         "Gladion: ...You fought for Lillie, and for Nebby. Take this - it was meant for my mother.",
+         "{player_name} received a Master Ball!",
+         "Gladion: Rest here tonight. Tomorrow the ship leaves the docks for Poni Island."
+        ],
+        "gift_item": {
+         "MASTER_BALL": 1
+        },
+        "flag": "al_aether2_done",
+        "heal": true
+       }
+      },
+      {
+       "text": "Gladion",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gladion: The ship to Poni leaves from the docks."
+        ]
+       },
+       "_look": "sheet:al_gladion.png",
+       "condition": [
+        "al_aether2_done"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Lusamine's Room",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "al_lusamine1",
+       "not:al_a2_wormhole"
+      ],
+      "flag": "al_a2_wormhole",
+      "cast": [],
+      "call": [
+       "(Lusamine holds up the cube holding Nebby. The air tears open - an Ultra Wormhole!)",
+       "Lusamine: My precious Ultra Beasts are waiting. Guzma - come!",
+       "(Lusamine and Guzma step through the wormhole. It seals shut behind them... The cube drops open.)",
+       "Hau: Nebby! It's... different. It's not a Cosmog anymore!",
+       "(Nebby evolved into Cosmoem!)",
+       "Ultra Recon Squad: She went through for her own reasons... To reach Ultra Megalopolis and Necrozma, you will need the power of Alola's legendary Pokemon of the sun and the moon."
+      ]
+     }
+    ]
    }
   },
   "inside": {
@@ -2375920,6 +2377852,52 @@
      "Faba: Hmph. Wicke, show our guests the rest. The president is waiting on the second floor.",
      "Wicke: Hello, you two! I'm Wicke. Let's take the lift up!"
     ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "al_aether2",
+     "not:al_a2_arrived"
+    ],
+    "flag": "al_a2_arrived",
+    "cast": [],
+    "call": [
+     "Gladion: Aether Paradise... The Employees are blocking every way in. We go through them.",
+     "Hau: We'll get Lillie's Nebby back - and find out what Lusamine's up to!"
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      40,
+      9
+     ],
+     [
+      40,
+      56
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_a2_dock1",
+      "al_a2_dock2",
+      "al_a2_dock3",
+      "al_a2_dock4",
+      "al_a2_dock5",
+      "al_a2_dock6"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Employee: The lift's locked down! Not one step further!"
+    ],
+    "when": {
+     "condition": [
+      "al_aether2"
+     ]
+    }
    }
   ]
  },
@@ -2376421,7 +2378399,7 @@
      "cccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccc",
      "cccccccccc..cc..cccccccccc",
-     "cccccccccc..cc..cccccccccc",
+     "cccccccccc.Ncc..cccccccccc",
      "cc.....................ccc",
      "cc......................cc",
      "cc..c.cc.c......c.cc...ccc",
@@ -2376452,7 +2378430,31 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Gladion",
+       "action": "EVENT",
+       "_look": "sheet:al_gladion.png",
+       "condition": [
+        "al_darkinium",
+        "not:al_aether2"
+       ],
+       "event": {
+        "lines": [
+         "Gladion: You're ready? Then we sail for Aether Paradise. Hau's coming too."
+        ],
+        "flag": "al_aether2",
+        "travel": "AETHER_PARADISE",
+        "land_floor": [
+         0,
+         40,
+         50
+        ]
+       }
+      }
+     ]
+    ],
     "signs": []
    },
    "library": {
