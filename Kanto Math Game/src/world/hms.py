@@ -30,7 +30,8 @@ HM_BY_BADGE = {
     # (11-30, Kalos batch 6: Surf and Fly are X's story gifts - Surf from your rival at Shalour's gate after Korrina's
     #  Mega Lucario, Fly from Sycamore in Coumarine's Seaside Station - not the Rumble and Plant Badges)
     #  (batch 11: Waterfall is Shauna's gift on Route 19's bridge, after the three friends' battles - not the Fairy Badge)
-    "KALOS": {"CLIFF": "HM_STRENGTH"},   # (X: Cut is the Parfum Palace garden's ball, not the Bug Badge's - 11-30)
+    "KALOS": {},   # (X: Cut is the Parfum Palace garden's ball, not the Bug Badge's - 11-30; 12-01: Strength is Grant's own
+    #              gift in Cyllage (xy_strength), used once you hold his Cliff Badge - USE_BADGE - not given again by it)
 }
 
 # HMs handed out by the story, used only once a badge allows it (HGSS: Elder Li's Flash works after the Zephyr Badge, the
@@ -39,6 +40,7 @@ USE_BADGE = {"KANTO": {"HM_CUT": "CASCADE", "HM_FLY": "THUNDER", "HM_SURF": "SOU
              "ORRE": {"HM_FLY": "PYRITE"},   # (neither Orre game has Fly; Jordan 11-21: Fly in Orre after the first badge, HM Fly in Pyrite)
              "HOENN": {"HM_CUT": "STONE", "HM_ROCK_SMASH": "DYNAMO", "HM_STRENGTH": "HEAT", "HM_SURF": "BALANCE", "HM_FLY": "FEATHER", "HM_DIVE": "MIND", "HM_WATERFALL": "RAIN"},   # (ORAS's own; Flash is a TM there, no badge. Jordan 11-23, Hoenn H5)
              "SINNOH": {"HM_ROCK_SMASH": "COAL", "HM_CUT": "FOREST", "HM_FLY": "COBBLE", "HM_DEFOG": "FEN", "HM_SURF": "RELIC", "HM_STRENGTH": "MINE", "HM_ROCK_CLIMB": "ICICLE", "HM_WATERFALL": "BEACON"},   # (Platinum's; Jordan 11-24)
+             "KALOS": {"HM_STRENGTH": "CLIFF"},   # (Grant: "To use it outside battle you'll need my Gym's Badge"; 12-01)
              "JOHTO": {"HM_FLASH": "ZEPHYR", "HM_CUT": "HIVE", "HM_ROCK_SMASH": "ZEPHYR", "HM_SURF": "FOG", "HM_STRENGTH": "PLAIN", "HM_FLY": "STORM", "HM_WHIRLPOOL": "GLACIER", "HM_WATERFALL": "RISING"}}   # (Surf: the Dance Theater's gentleman, HGSS)   # (Rock Smash: the man on Route 36, after Sudowoodo)
 
 

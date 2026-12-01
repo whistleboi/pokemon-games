@@ -10,29 +10,17 @@ berries). Adds to assets/kalos_area_data.json and assets/dungeon_sprites.json as
 """
 import json
 
-MAP = [  # area, stone, who (None: it lies on the ground)
-    ("FROST_CAVERN", "ABOMASITE", None), ("FROST_CAVERN", "SCIZORITE", None),
-    ("REFLECTION_CAVE", "ALAKAZITE", None), ("AZURE_BAY", "AMPHAROSITE", "AN OLD MAN"),
-    ("VICTORY_ROAD_KALOS", "GARCHOMPITE", None),
-    ("SANTALUNE_FOREST", "HERACRONITE", None), ("SANTALUNE_FOREST", "PINSIRITE", None),
-    ("KALOS_ROUTE_16", "HOUNDOOMINITE", None), ("KALOS_ROUTE_16", "MANECTITE", None),
-    ("GLITTERING_CAVE", "KANGASKHANITE", None),
-    ("KALOS_ROUTE_7", "MAWILITE", None), ("POKEMON_VILLAGE", "MEWTWONITE_X", None),
-    ("POKEMON_VILLAGE", "MEWTWONITE_Y", None),
-]
-LINES = {"AMPHAROSITE": "Old man: My Ampharos would want you to have this.",
-         "LUCARIONITE": "Korrina: You beat me fair and square! This Mega Stone is yours."}
+# (12-01: X / Y's stones are all on the walked maps now, so this builder adds none of them: X's item balls (Santalune
+#  Forest, Glittering Cave, the Chateau), people's gifts (Abomasnow, the Azure Bay old man, the Hex Maniac, the Fossil Lab,
+#  Korrina's Lucario, your rival in Kiloude, the Unknown Dungeon's Mewtwonites) and X's post-game glints at X's own records
+#  (dev/builders/town_maps/kalos.py GLINT: Couriway, Cyllage's Gym, Laverre, Route 16, Reflection Cave, Frost Cavern,
+#  Victory Road, the Chamber of Emptiness). Their old menu buttons went: kanto_handoff/kalos_check/kcard_clear.py)
+MAP = []  # area, stone, who (None: it lies on the ground)
+LINES = {}
 TOWN = [  # area, stone, button, line
-    ("KILOUDE_CITY", "ABSOLITE", "Your Rival", "Your rival: You're the real deal. Take this Absolite!"),
-    ("AMBRETTE_TOWN", "AERODACTYLITE", "Fossil Lab Scientist", "Scientist: We dug this up with a fossil. It's a Mega Stone!"),
-    ("CYLLAGE_CITY", "AGGRONITE", "Gym Wall: Aggronite", None),
-    ("CYLLAGE_CITY", "TYRANITARITE", "Gym Wall: Tyranitarite", None),
     ("LUMIOSE_CITY", "GARDEVOIRITE", "Diantha at Cafe Soleil", "Diantha: A Ralts' best friend is this stone. Take good care of it!"),
-    ("LAVERRE_CITY", "GENGARITE", "A Black-Haired Woman", "Woman: This stone gives me shivers. You take it!"),
-    ("LAVERRE_CITY", "MEDICHAMITE", "By the Well", None),
-    ("COURIWAY_TOWN", "GYARADOSITE", "Waterfall: Gyaradosite", None),
     # Legends: Z-A's (12-01: the menu-era districts are gone - their stones are the walked Lumiose's Rogue Megas'
-    #  (dev/builders/town_maps/kalos.py _rogue), the Starminite the Rogue Mega Starmie's; the Banettite likewise, and
+    #  (dev/builders/town_maps/kalos.py _rogue), the Starminite the Rogue Mega Starmie's (X's Banettite is its Chamber of Emptiness glint), and
     #  the Lucarionite comes with Korrina's Lucario on the walked Tower of Mastery: kanto_handoff/kalos_check/klegacy_clear.py)
     ("LUMIOSE_CITY", "CAMERUPTITE", "Jaune Sector 3", None),
     ("LUMIOSE_CITY", "ZYGARDITE", "Centrico Plaza", None),

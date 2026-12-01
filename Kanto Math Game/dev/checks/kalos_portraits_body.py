@@ -70,10 +70,12 @@ for who, want in (("Xerosic", "sd_xerosic.png"), ("Taunie", "sd_taunie.png"), ("
     got = {b["sprite"] for b in mb if who in str(b.get("name")) and b.get("class") != "POKEMON"}
     check(got == {want}, f"Showdown's (or DeviantArt's) sprite where Everlasting X Devastating Y has none: {who} ({got})")
 from src.world import frontier as _fr
-cha = [b["sprite"] for b in battles(A) if str(b.get("name", "")).startswith("Battle Chatelaine")]
-check(set(cha) == {"sd_nita.png", "sd_evelyn.png", "sd_dana.png", "sd_morgan.png"}
-      and _fr.BRAINS["kmaison"][1] == "sd_nita.png" and _fr.BRAINS["kmaison2"][1] == "sd_evelyn.png",
-      f"the four Chatelaines, in the area data and in the Maison ({sorted(set(cha))})")
+# (12-01: the menu-era BATTLE_MAISON_KALOS and its four Chatelaine battles went; the walked Maison battles Nita (singles)
+#  and Evelyn (doubles) through frontier.py, Dana and Morgan only talk - their sprites stay for when triples / rotations come)
+cha = [_fr.BRAINS["kmaison"][1], _fr.BRAINS["kmaison2"][1]]
+check(cha == ["sd_nita.png", "sd_evelyn.png"]
+      and all(os.path.isfile(os.path.join("assets", "sprites", "trainers", "sd_%s.png" % n)) for n in ("dana", "morgan")),
+      f"the Chatelaines: the Maison's two brains, and Dana's and Morgan's sprites ready ({cha})")
 chef = {b["sprite"] for b in mb if str(b.get("name")).startswith("Chef ")}
 check(chef == {"exdy_chef.png"}, f"Lumiose's restaurant Chefs ({chef})")
 mon = [b for b in mb if b.get("class") == "POKEMON"]

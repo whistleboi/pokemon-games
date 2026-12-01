@@ -2287106,7 +2287106,7 @@
     "art": [
      "ccccccccccccccccc",
      "ccccc.ccc...ccccc",
-     "cccc..cc.....cccc",
+     "cccc..ccN....cccc",
      "cc...........cccc",
      "cc............ccc",
      "c............c..c",
@@ -2287148,6 +2287148,26 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "beat_kalos_champion"
+      ],
+      "flag_condition": "not xy_glint_1023",
+      "event": {
+       "lines": [
+        "Something glints... It's a Mega Stone!",
+        "You found the Banettite!"
+       ],
+       "gift_item": {
+        "BANETTITE": 1
+       },
+       "flag": "xy_glint_1023"
+      }
+     },
      {
       "text": "Poke Ball",
       "action": "EVENT",
@@ -2288612,17 +2288632,36 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Clerk",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Welcome to the Lumiose Transportation Office!",
-        "The Gogoat Shuttle, the Lumi Cabs and the TMV are all stopped by the blackout, I'm afraid."
-       ]
+     [
+      {
+       "text": "Clerk",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Welcome to the Lumiose Transportation Office!",
+         "The Gogoat Shuttle, the Lumi Cabs and the TMV are all stopped by the blackout, I'm afraid."
+        ]
+       },
+       "condition": [
+        "not:kalos_power_plant_cleared"
+       ],
+       "_look": "sheet:kx_clerk.png"
       },
-      "_look": "sheet:kx_clerk.png"
-     },
+      {
+       "text": "Clerk",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Welcome to the Lumiose Transportation Office!",
+         "The power's back, so the Lumi Cabs are running again - hail one by the boulevards!"
+        ]
+       },
+       "condition": [
+        "kalos_power_plant_cleared"
+       ],
+       "_look": "sheet:kx_clerk.png"
+      }
+     ],
      {
       "text": "Woman by the map",
       "action": "EVENT",
@@ -2289721,7 +2289760,8 @@
          "xy_le_nah_c1",
          "xy_le_nah_c2"
         ]
-       }
+       },
+       "_look": "sheet:kx_butler.png"
       },
       {
        "text": "Waiter",
@@ -2289757,7 +2289797,8 @@
           ]
          }
         }
-       }
+       },
+       "_look": "sheet:kx_butler.png"
       },
       {
        "text": "Waiter",
@@ -2289794,7 +2289835,8 @@
           ]
          }
         }
-       }
+       },
+       "_look": "sheet:kx_butler.png"
       },
       {
        "text": "Waiter",
@@ -2289831,7 +2289873,8 @@
           ]
          }
         }
-       }
+       },
+       "_look": "sheet:kx_butler.png"
       },
       {
        "text": "Waiter",
@@ -2289852,7 +2289895,8 @@
          "xy_le_nah_c1",
          "xy_le_nah_c2"
         ]
-       }
+       },
+       "_look": "sheet:kx_butler.png"
       }
      ]
     ],
@@ -2290004,7 +2290048,7 @@
        "battle": {
         "name": "Suspicious Lady",
         "class": "PKMN_TRAINER",
-        "sprite": "beauty.png",
+        "sprite": "exdy_beauty.png",
         "team": [
          53
         ],
@@ -2291653,7 +2291697,7 @@
         "I'm hopeless at photography... but I love getting my picture taken!"
        ]
       },
-      "_look": "sheet:kx_ranger_m.png"
+      "_look": "sheet:kx_lass.png"
      },
      {
       "text": "Gentleman",
@@ -2292764,7 +2292808,8 @@
       "TM289": 1
      },
      "flag": "xy_ball_x7018"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball by the flowers",
@@ -2294943,7 +2294988,8 @@
         "MAWILITE": 1
        },
        "flag": "xy_ball_castle_2"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball on the floor",
@@ -2295578,7 +2295624,8 @@
       "TM045": 1
      },
      "flag": "xy_ball_x7025"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball by the grass",
@@ -2296812,7 +2296859,8 @@
         "HM_CUT": 1
        },
        "flag": "xy_ball_palace_cut"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Gardener ",
@@ -2299661,7 +2299709,8 @@
       "TM268": 1
      },
      "flag": "xy_ball_x7038"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball on the cliff",
@@ -2300257,7 +2300306,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "You look like you could use this. TM94, Rock Smash!"
+      "You look like you could use this. HM Rock Smash!"
      ],
      "gift_item": {
       "HM_ROCK_SMASH": 1
@@ -2300269,16 +2300318,45 @@
     },
     "_look": "sheet:kx_woman.png"
    },
-   {
-    "text": "Punk Guy",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Got a Poke Ball? I'll trade you a Dive Ball for it. ...Maybe later."
-     ]
+   [
+    {
+     "text": "Punk Guy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Got a Poke Ball? I'll trade you a Dive Ball for it. ...Deal!"
+      ],
+      "gift_item": {
+       "DIVE_BALL": 1
+      },
+      "flag": "xy_dive_ball_swap",
+      "done": [
+       "Dive Balls work best on Pokemon in the water. Enjoy!"
+      ],
+      "take_item": {
+       "POKE_BALLS": 1
+      }
+     },
+     "condition": [
+      "world:kalos_story:item:POKE_BALLS"
+     ],
+     "_look": "sheet:kx_punk_m.png"
     },
-    "_look": "sheet:kx_punk_m.png"
-   },
+    {
+     "text": "Punk Guy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Got a Poke Ball? I'll trade you a Dive Ball for it. ...Come back with one!"
+      ]
+     },
+     "condition": [
+      "not:world:kalos_story:item:POKE_BALLS",
+      "not:xy_dive_ball_swap"
+     ],
+     "_look": "sheet:kx_punk_m.png"
+    }
+   ],
    {
     "text": "Woman by the steps",
     "action": "EVENT",
@@ -2300807,7 +2300885,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I got something rare from a guest - take it! TM96, Nature Power."
+        "I got something rare from a guest - take it! TM287, Nature Power."
        ],
        "gift_item": {
         "TM287": 1
@@ -2301068,7 +2301146,7 @@
      ],
      "heal": true
     },
-    "_look": "sheet:kx_ranger_f.png"
+    "_look": "sheet:kx_hiker.png"
    },
    {
     "text": "Hiker by the cave",
@@ -2301267,7 +2301345,8 @@
       "TM061": 1
      },
      "flag": "xy_ball_x7044"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Something on the ceiling",
@@ -2301915,7 +2301994,7 @@
      "cccc............................cccccc",
      "cccc...................ccccccc...ccccc",
      "cccc.ccccccccccc.ccccccccccccc...ccccc",
-     "cccc.cccccccccccccccccccc...cc...ccccc",
+     "cccc.ccccccccccccccccccccN..cc...ccccc",
      "cccc.cc............N.cccccc.cc....cccc",
      "cccc.cc...................c.cc....cccc",
      "cccc.cc.cccccccc..ccc.cc..c.cc....cccc",
@@ -2301966,6 +2302045,50 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Something sparkling",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:b2_item_ball.png",
+       "condition": [
+        "beat_kalos_champion",
+        "world:kalos_story:version_x"
+       ],
+       "flag_condition": "not xy_glint_1020",
+       "event": {
+        "lines": [
+         "Something glints... It's a Mega Stone!",
+         "You found the Tyranitarite!"
+        ],
+        "gift_item": {
+         "TYRANITARITE": 1
+        },
+        "flag": "xy_glint_1020"
+       }
+      },
+      {
+       "text": "Something sparkling",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:b2_item_ball.png",
+       "condition": [
+        "beat_kalos_champion",
+        "world:kalos_story:version_y"
+       ],
+       "flag_condition": "not xy_glint_1020",
+       "event": {
+        "lines": [
+         "Something glints... It's a Mega Stone!",
+         "You found the Aggronite!"
+        ],
+        "gift_item": {
+         "AGGRONITE": 1
+        },
+        "flag": "xy_glint_1020"
+       }
+      }
+     ],
      {
       "text": "Rising Star Manon",
       "action": "EVENT",
@@ -2302256,17 +2302379,17 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Hiya! Would you take this? A guest gave it to me. TM44, Rest."
+        "Hiya! Would you take this? A guest gave it to me. TM085, Rest."
        ],
        "gift_item": {
-        "TM044": 1
+        "TM085": 1
        },
        "flag": "xy_tm_rest",
        "done": [
         "Rest heals a Pokemon fully - but it falls asleep."
        ]
       },
-      "_look": "sheet:kx_beauty.png"
+      "_look": "sheet:kx_gentleman.png"
      }
     ]
    },
@@ -2303019,7 +2303142,8 @@
       "TM082": 1
      },
      "flag": "xy_ball_x7045"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball in the southern field",
@@ -2303713,7 +2303837,7 @@
         "The big stones hardly weather at all. People here say they stand for forever."
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_backpacker.png"
      },
      {
       "text": "Nurse",
@@ -2303735,7 +2303859,7 @@
         "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
        ]
       },
-      "_look": "sheet:kx_stylist.png"
+      "_look": "sheet:kx_gentleman.png"
      }
     ]
    },
@@ -2303797,7 +2303921,7 @@
         "I came all this way just to see the stones. Worth it!"
        ]
       },
-      "_look": "sheet:kx_ranger_f.png"
+      "_look": "sheet:kx_backpacker.png"
      }
     ]
    },
@@ -2303847,7 +2303971,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Mr. Bonding: Hello again! Every journey makes the bond stronger. Speed Power is yours!"
+        "Mr. Bonding: Hello again!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2304233,7 +2304357,7 @@
            "The big stones hardly weather at all. People here say they stand for forever."
           ]
          },
-         "_look": "sheet:kx_woman_1.png"
+         "_look": "sheet:kx_backpacker.png"
         },
         {
          "text": "Nurse",
@@ -2304255,7 +2304379,7 @@
            "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
           ]
          },
-         "_look": "sheet:kx_stylist.png"
+         "_look": "sheet:kx_gentleman.png"
         }
        ]
       },
@@ -2304317,7 +2304441,7 @@
            "I came all this way just to see the stones. Worth it!"
           ]
          },
-         "_look": "sheet:kx_ranger_f.png"
+         "_look": "sheet:kx_backpacker.png"
         }
        ]
       },
@@ -2304367,7 +2304491,7 @@
          "action": "EVENT",
          "event": {
           "lines": [
-           "Mr. Bonding: Hello again! Every journey makes the bond stronger. Speed Power is yours!"
+           "Mr. Bonding: Hello again!"
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2304773,7 +2304897,7 @@
            "The big stones hardly weather at all. People here say they stand for forever."
           ]
          },
-         "_look": "sheet:kx_woman_1.png"
+         "_look": "sheet:kx_backpacker.png"
         },
         {
          "text": "Nurse",
@@ -2304795,7 +2304919,7 @@
            "Payback hits twice as hard if the foe moves first. Remember that, young Trainer!"
           ]
          },
-         "_look": "sheet:kx_stylist.png"
+         "_look": "sheet:kx_gentleman.png"
         }
        ]
       },
@@ -2304857,7 +2304981,7 @@
            "I came all this way just to see the stones. Worth it!"
           ]
          },
-         "_look": "sheet:kx_ranger_f.png"
+         "_look": "sheet:kx_backpacker.png"
         }
        ]
       },
@@ -2304907,7 +2305031,7 @@
          "action": "EVENT",
          "event": {
           "lines": [
-           "Mr. Bonding: Hello again! Every journey makes the bond stronger. Speed Power is yours!"
+           "Mr. Bonding: Hello again!"
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2305133,7 +2305257,8 @@
       "TM282": 1
      },
      "flag": "xy_ball_x7049"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Backpacker",
@@ -2305577,7 +2305702,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Tierno: Hey! It's dark down here, huh? Flash lights the way - take TM70!"
+        "Tierno: Hey! It's dark down here, huh? Flash lights the way - take TM291!"
        ],
        "gift_item": {
         "TM291": 1
@@ -2305727,7 +2305852,7 @@
      "ccccccccccccccccccccccccccccccccccccc",
      "ccccccccc..........................cc",
      "ccccccccc...................cccc...cc",
-     "ccccccccc...................c......cc",
+     "ccccccccc.......N...........c......cc",
      "ccccccccccccccccccccccccc...c......cc",
      "ccccccccccccccccccccccccc...c...ccccc",
      "ccccccccccccccccccccccccc...c.......c",
@@ -2305777,6 +2305902,26 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "beat_kalos_champion"
+      ],
+      "flag_condition": "not xy_glint_1015",
+      "event": {
+       "lines": [
+        "Something glints... It's a Mega Stone!",
+        "You found the Alakazite!"
+       ],
+       "gift_item": {
+        "ALAKAZITE": 1
+       },
+       "flag": "xy_glint_1015"
+      }
+     },
      {
       "text": "Poke Ball over the hill",
       "action": "EVENT",
@@ -2306136,7 +2306281,10 @@
       "flag": "xy_sun_stone",
       "done": [
        "A stone for a stone. Fair's fair!"
-      ]
+      ],
+      "take_item": {
+       "INTRIGUING_STONE": 1
+      }
      },
      "condition": [
       "world:kalos_story:item:INTRIGUING_STONE",
@@ -2306249,7 +2306397,7 @@
         "Welcome. Route 12 is just outside."
        ]
       },
-      "_look": "sheet:kx_breeder_f.png"
+      "_look": "sheet:kx_clerk.png"
      }
     ],
     "scenes": [
@@ -2306369,7 +2306517,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Mr. Bonding: Hello once more! Bonds grow with every step. Critical Power is yours!"
+        "Mr. Bonding: Hello once more!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2306387,7 +2306535,7 @@
         "A shining stone was found here long ago, and the tower was built to guard it."
        ]
       },
-      "_look": "sheet:kx_punk_m.png"
+      "_look": "sheet:kx_backpacker.png"
      }
     ]
    },
@@ -2306691,7 +2306839,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "My luggage is stuck somewhere far away. A Flying- or Psychic-type could fetch it..."
+        "I left my luggage somewhere far away. I'll just have to go back for it someday..."
        ]
       },
       "_look": "sheet:kx_stylist.png"
@@ -2306878,16 +2307026,45 @@
       },
       "_look": "sheet:kx_battle_girl.png"
      },
-     {
-      "text": "Psychic",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Got a Sitrus Berry? I'd swap you a Leppa Berry for it. ...Another time, then."
-       ]
+     [
+      {
+       "text": "Psychic",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Got a Sitrus Berry? I'd swap you a Leppa Berry for it. ...Thanks!"
+        ],
+        "gift_item": {
+         "LEPPA_BERRY": 1
+        },
+        "flag": "xy_leppa_swap",
+        "done": [
+         "A Leppa Berry restores PP. Good trade!"
+        ],
+        "take_item": {
+         "SITRUS_BERRY": 1
+        }
+       },
+       "condition": [
+        "world:kalos_story:item:SITRUS_BERRY"
+       ],
+       "_look": "sheet:kx_psychic.png"
       },
-      "_look": "sheet:kx_psychic.png"
-     }
+      {
+       "text": "Psychic",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Got a Sitrus Berry? I'd swap you a Leppa Berry for it. ...Another time, then."
+        ]
+       },
+       "condition": [
+        "not:world:kalos_story:item:SITRUS_BERRY",
+        "not:xy_leppa_swap"
+       ],
+       "_look": "sheet:kx_psychic.png"
+      }
+     ]
     ]
    },
    "house_moves": {
@@ -2307235,7 +2307412,7 @@
         "Long ago, a Trainer and a Lucario found two strange stones here..."
        ]
       },
-      "_look": "sheet:kx_artist_f.png"
+      "_look": "sheet:kx_man.png"
      }
     ]
    },
@@ -2307294,7 +2307471,7 @@
         "The guru's family has guarded Mega Evolution for generations."
        ]
       },
-      "_look": "sheet:kx_punk_m.png"
+      "_look": "sheet:kx_backpacker.png"
      },
      {
       "text": "Woman",
@@ -2307303,7 +2307480,8 @@
        "lines": [
         "Professor Sycamore studied here once, to learn about Mega Evolution."
        ]
-      }
+      },
+      "_look": "sheet:kx_woman.png"
      }
     ]
    },
@@ -2307358,7 +2307536,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "You climbed all this way! Here, take TM47, Low Sweep."
+        "You climbed all this way! Here, take TM039, Low Sweep."
        ],
        "gift_item": {
         "TM039": 1
@@ -2307743,7 +2307921,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "Skiddo: Baaah! (It looks happy to give you a ride around the ranch.)"
+      "Skiddo: Baaah! (It looks happy to see you.)"
      ]
     },
     "_look": "mon:672"
@@ -2307772,7 +2307950,7 @@
       "gift_level": 30,
       "flag": "xy_lapras_got"
      },
-     "_look": "sheet:kx_artist_m.png"
+     "_look": "sheet:kx_breeder_m.png"
     },
     {
      "text": "Pokemon Breeder",
@@ -2307785,7 +2307963,7 @@
      "condition": [
       "xy_lapras_got"
      ],
-     "_look": "sheet:kx_artist_m.png"
+     "_look": "sheet:kx_breeder_m.png"
     }
    ],
    {
@@ -2307799,7 +2307977,7 @@
     "condition": [
      "not:xy_korrina_mega_battled"
     ],
-    "_look": "sheet:kx_breeder_m.png"
+    "_look": "sheet:kx_woman.png"
    },
    {
     "text": "Skiddo",
@@ -2308774,7 +2308952,8 @@
       "TM105": 1
      },
      "flag": "xy_ball_azure_6"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2308899,7 +2309078,7 @@
      },
      "flag": "xy_tm_quiz",
      "done": [
-      "Come back another day - I'll have a new question!"
+      "That was my only question - and you aced it!"
      ]
     },
     "_look": "sheet:kx_veteran_f.png"
@@ -2309065,7 +2309244,7 @@
         "Monorails are cool! You can see really far from the window!"
        ]
       },
-      "_look": "sheet:kx_beauty_t.png"
+      "_look": "sheet:kx_youngster.png"
      }
     ],
     "scenes": [
@@ -2309167,7 +2309346,7 @@
         "A Pokemon holding a Metronome gets stronger using one move over and over!"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_man.png"
      },
      {
       "text": "Boy",
@@ -2309186,7 +2309365,8 @@
        "lines": [
         "The monorail runs all day long!"
        ]
-      }
+      },
+      "_look": "sheet:kx_lass.png"
      }
     ]
    },
@@ -2309497,7 +2309677,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Mr. Bonding: Hello again! Bonds bring friends closer. Befriending Power is yours!"
+        "Mr. Bonding: Hello again!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2309524,7 +2309704,8 @@
        "lines": [
         "Pokemon-Amie lets you play with your Pokemon anywhere!"
        ]
-      }
+      },
+      "_look": "sheet:kx_woman.png"
      },
      {
       "text": "Rising Star",
@@ -2309534,7 +2309715,7 @@
         "Pokemon from a Trainer in another country are a little easier to raise!"
        ]
       },
-      "_look": "sheet:kx_breeder_m.png"
+      "_look": "sheet:kx_rising_star_m.png"
      },
      {
       "text": "Ace Trainer",
@@ -2309544,7 +2309725,7 @@
         "I hear some Pokemon in hordes have rare Abilities!"
        ]
       },
-      "_look": "sheet:kx_rising_star_m.png"
+      "_look": "sheet:kx_ace_m.png"
      }
     ]
    },
@@ -2309967,7 +2310148,7 @@
         "Pokemon with Insomnia or Vital Spirit just won't fall asleep for you."
        ]
       },
-      "_look": "sheet:kx_preschooler_f.png"
+      "_look": "sheet:kx_lass.png"
      }
     ]
    },
@@ -2310486,7 +2310667,7 @@
         "Your youth is too much for us older folks!"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_gentleman.png"
      }
     ]
    }
@@ -2310716,7 +2310897,8 @@
       "TM023": 1
      },
      "flag": "xy_ball_r13_1"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball by the middle rocks",
@@ -2311443,7 +2311625,7 @@
      }
     ],
     "trainer_spots": [
-     "Team Flare Grunt (Power Plant door)"
+     "Team Flare Grunt (power plant door)"
     ],
     "moves": {
      "4,8": {
@@ -2311794,13 +2311976,11 @@
      },
      {
       "text": "Man in a suit",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "How 'bout some Fresh Water? Times like this, I've got no choice but to jack up the price!"
-       ]
-      },
-      "_look": "sheet:kx_gardener.png"
+      "action": "SHOP",
+      "stock": [
+       "FRESH_WATER"
+      ],
+      "_look": "sheet:kx_man_1.png"
      },
      {
       "text": "Worker",
@@ -2311831,7 +2312011,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "I knew you'd save us! Here - TM43, Flame Charge!"
+         "I knew you'd save us! Here - TM038, Flame Charge!"
         ],
         "gift_item": {
          "TM038": 1
@@ -2311946,7 +2312126,26 @@
   "signs": [],
   "rooms": {},
   "inside": {},
-  "edge_to": {}
+  "edge_to": {},
+  "barred": [
+   {
+    "tiles": [
+     [
+      4,
+      15
+     ]
+    ],
+    "until": {
+     "condition": [
+      "kalos_power_plant_cleared"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "The gate's doors won't open. With the power out, the whole gate's dead..."
+    ]
+   }
+  ]
  },
  "LUMIOSE_GATE_R14": {
   "theme": "room",
@@ -2312176,7 +2312375,7 @@
     ],
     "until": {
      "condition": [
-      "has_fairy_badge"
+      "visited_KALOS_ROUTE_15"
      ]
     },
     "look": "unseen",
@@ -2312511,7 +2312710,8 @@
      "lines": [
       "Shopping in Lumiose ought to count as self-improvement!"
      ]
-    }
+    },
+    "_look": "sheet:kx_gentleman.png"
    },
    {
     "text": "Pyroar",
@@ -2313644,18 +2313844,35 @@
       },
       "_look": "sheet:kx_backpacker.png"
      },
-     {
-      "text": "Waitress",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hey, you! Quit standing there daydreaming! Order something or get lost!",
-        "Oh! I know you! You're why we're getting more customers lately.",
-        "Have our house croque-monsieur as thanks!"
-       ]
+     [
+      {
+       "text": "Waitress",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hey, you! Quit standing there daydreaming! Order something or get lost!"
+        ]
+       },
+       "condition": [
+        "not:beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_waitress.png"
       },
-      "_look": "sheet:kx_waitress.png"
-     },
+      {
+       "text": "Waitress",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Oh! I know you! You're why we're getting more customers lately.",
+         "Have a croque-monsieur on the house! ...(It's delicious.)"
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_waitress.png"
+      }
+     ],
      {
       "text": "Cafe owner",
       "action": "EVENT",
@@ -2313820,7 +2314037,7 @@
        "battle": {
         "name": "Suspicious Child",
         "class": "PKMN_TRAINER",
-        "sprite": "lass.png",
+        "sprite": "exdy_fairytalegirl.png",
         "team": [
          547,
          303,
@@ -2313921,7 +2314138,7 @@
        "battle": {
         "name": "Suspicious Woman",
         "class": "PKMN_TRAINER",
-        "sprite": "beauty.png",
+        "sprite": "exdy_veteran_f.png",
         "team": [
          593,
          637
@@ -2314712,7 +2314929,8 @@
      "lines": [
       "Hmm, trying to look stylish, are we? ...Oh my. You actually are!"
      ]
-    }
+    },
+    "_look": "sheet:kx_gentleman.png"
    },
    {
     "text": "Lebanne",
@@ -2314797,7 +2315015,7 @@
       "Every cafe on this street has its own crowd. Find yours!"
      ]
     },
-    "_look": "sheet:kx_waitress.png"
+    "_look": "sheet:kx_man.png"
    },
    {
     "text": "Skiddo",
@@ -2315247,9 +2315465,8 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Welcome to the Lumiose Museum! Anyone can view the art for free. Come on in?",
-        "We also rent audio guides that explain each piece in detail, for $200. Check the box beside a painting to hear it.",
-        "Stylish visitors get the audio guide on the house! Please, enjoy yourself."
+        "Welcome to the Lumiose Museum! Anyone can view the art for free. Come on in!",
+        "Take your time with each piece. Every painting has a story."
        ]
       },
       "_look": "sheet:kx_clerk.png"
@@ -2315701,16 +2315918,34 @@
       ],
       "_look": "sheet:kx_sycamore.png"
      },
-     {
-      "text": "Punk girl by the gate",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Ugh, these trains take forever. Not like anything's running anyway."
-       ]
+     [
+      {
+       "text": "Punk girl by the gate",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Ugh, these trains take forever. Not like anything's running anyway."
+        ]
+       },
+       "condition": [
+        "not:beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_punk_f.png"
       },
-      "_look": "sheet:kx_punk_f.png"
-     },
+      {
+       "text": "Punk girl by the gate",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Kiloude, huh? Fine. Anywhere's better than this platform."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_punk_f.png"
+      }
+     ],
      {
       "text": "Gang Member Eris",
       "action": "EVENT",
@@ -2315828,15 +2316063,32 @@
       },
       "_look": "sheet:kx_punk_m.png"
      },
-     {
-      "text": "Traveler by the gate",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "I came all this way and the trains are still stopped..."
+     [
+      {
+       "text": "Traveler by the gate",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "I came all this way and the trains are still stopped..."
+        ]
+       },
+       "condition": [
+        "not:beat_kalos_champion"
+       ]
+      },
+      {
+       "text": "Traveler by the gate",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "The TMV's running at last! Next stop, Kiloude City."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion"
        ]
       }
-     },
+     ],
      {
       "text": "Punk guy",
       "action": "EVENT",
@@ -2315865,28 +2316117,48 @@
      {
       "text": "Dexio",
       "action": "EVENT",
-      "event": {
-       "lines": [
-        "The professor forgot to give you something last time, so we brought it.",
-        "Your Pokedex now has the National Pokedex. Just tap it to have a look.",
-        "Keep cherishing the time with your Pokemon. You fought hard for it."
-       ]
-      },
       "condition": [
        "beat_kalos_champion"
       ],
-      "_look": "sheet:kx_dexio.png"
-     },
-     {
-      "text": "Station attendant",
-      "action": "EVENT",
       "event": {
        "lines": [
-        "Sorry, the high-speed TMV isn't running yet.",
-        "Please check back another time!"
+        "The professor forgot to give you something last time, so we brought it.",
+        "Your Pokedex now has the National Pokedex. Just tap it to have a look."
+       ],
+       "flag": "unlocked_national_dex",
+       "done": [
+        "Keep cherishing the time with your Pokemon. You fought hard for it."
+       ]
+      },
+      "_look": "sheet:kx_dexio.png"
+     },
+     [
+      {
+       "text": "Station attendant",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sorry, the high-speed TMV isn't running yet.",
+         "Please check back another time!"
+        ]
+       },
+       "condition": [
+        "not:beat_kalos_champion"
+       ]
+      },
+      {
+       "text": "Station attendant",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "The TMV to Kiloude City is running! Show your TMV Pass at the gate."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion"
        ]
       }
-     },
+     ],
      {
       "text": "Punk girl",
       "action": "EVENT",
@@ -2315951,9 +2316223,8 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'll rate your battling skill with a Battle Test: five Trainers in a row, all at Lv. 50.",
-        "Bring three different Pokemon for Singles or four for Doubles, each with a different held item.",
-        "You'll earn BP and prizes based on your rank. Good luck!"
+        "Welcome to the Battle Institute. We rate Trainers' battling skill here.",
+        "Our Battle Tests are tough - five Trainers in a row, all at Lv. 50. Only the strongest take them."
        ]
       },
       "condition": [
@@ -2316861,7 +2317132,7 @@
       "event": {
        "lines": [
         "Hello! I'm Mr. Bonding, and I share the power of connecting with others.",
-        "Take this O-Power, Bargain Power. It'll make shopping a little cheaper!"
+        "Bonds between people and Pokemon are a power all their own!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2317272,7 +2317543,7 @@
         "We had our first date at the Oceanic Museum."
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_man.png"
      },
      {
       "text": "Maid",
@@ -2318042,7 +2318313,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "A guest over there gave me this...",
+        "A guest over there was telling me about a sunset over the Lumiose skyline...",
         "I'd truly love to see a scene like that someday."
        ]
       },
@@ -2320173,7 +2320444,8 @@
        ]
       },
       "condition": [
-       "has_voltage_badge"
+       "has_voltage_badge",
+       "not:xy_lysandre_broadcast"
       ],
       "_look": "sheet:kx_sycamore.png"
      },
@@ -2320220,7 +2320492,8 @@
        ]
       },
       "condition": [
-       "has_voltage_badge"
+       "has_voltage_badge",
+       "not:xy_lysandre_broadcast"
       ],
       "_look": "sheet:kx_lysandre.png"
      },
@@ -2320532,18 +2320805,23 @@
      {
       "text": "Drink seller",
       "action": "EVENT",
+      "stock": [
+       "FRESH_WATER",
+       "SODA_POP",
+       "LEMONADE"
+      ],
+      "_look": "sheet:kx_gentleman.png",
       "event": {
        "world": "kalos_story",
        "juice": true
-      },
-      "_look": "sheet:kx_gentleman.png"
+      }
      },
      {
       "text": "Berry blender",
       "action": "EVENT",
       "event": {
        "lines": [
-        "Bring me two Berries and I'll blend them into a juice just for your Pokemon."
+        "Berries make the best juice. Pokemon go wild for a good blend!"
        ]
       },
       "_look": "sheet:kx_waitress.png"
@@ -2321344,7 +2321622,7 @@
       "Looker and a bluish-purple Pokemon are in the photo."
      ],
      [
-      "It's a blank notebook."
+      "Looker's notebook: \"Five tickets - Prism Tower, a cafe, the museum, the station, the hotel. Look for the sparkle.\""
      ]
     ]
    },
@@ -2322000,7 +2322278,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Five courses of battles: Doubles, Triples and Rotations!",
+        "Three courses of Double Battles - the finest meal in Kalos!",
         "Here, both the food and the battles arrive one course at a time."
        ]
       },
@@ -2322111,7 +2322389,7 @@
         "Don't you find the staff's battle moves a little rough?"
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_gentleman.png"
      },
      {
       "text": "Company president",
@@ -2322155,18 +2322433,35 @@
       },
       "_look": "sheet:kx_furisode_3.png"
      },
-     {
-      "text": "Bobby the bouncer",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hold it! VIPs only in here! No rookies allowed!",
-        "Beat it before I toss you out. Get famous first, then come back!",
-        "(After you're Champion:) Why, sir...? Yes sir! ...Hey, rookie, how's it going?"
-       ]
+     [
+      {
+       "text": "Bobby the bouncer",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hold it! VIPs only in here! No rookies allowed!",
+         "Beat it before I toss you out. Get famous first, then come back!"
+        ]
+       },
+       "condition": [
+        "not:beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_blackbelt.png"
       },
-      "_look": "sheet:kx_blackbelt.png"
-     },
+      {
+       "text": "Bobby the bouncer",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Why, sir...? Yes sir! ...Hey, rookie, how's it going?"
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_blackbelt.png"
+      }
+     ],
      {
       "text": "Sushi lover",
       "action": "EVENT",
@@ -2325435,9 +2325730,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Bienvenue! For $500 I can give your Furfrou any trim you like: Heart, Star, Diamond and more.",
-        "Snip, snippity-snip... Voila! Your Furfrou was a perfect little model!",
-        "Only Furfrou, please, and no Eggs - they have no fur to cut! Come back for a new look anytime."
+        "Bienvenue! This is Friseur Furfrou. Heart, Star, Diamond - a Furfrou's trim says everything about its Trainer!"
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2325458,9 +2325751,8 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I am the owner and head stylist, darling. Shall I tell you how long your Furfrou has kept its trim?",
-        "Ooh, {} days and still gorgeous! Magnifique!",
-        "Not even one day yet? Such a pity... A bientot!"
+        "I am the owner and head stylist, darling.",
+        "A trim lasts about five days before it grows out. Magnifique while it lasts!"
        ]
       },
       "_look": "sheet:kx_stylist_1.png"
@@ -2325767,9 +2326059,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Confident in how long your Furfrou's trim has lasted? Then let me judge!",
-        "Gasp! You're a true pro... Here, take this.",
-        "Hmph, nothing special. Keep that trim for {} days and then impress me!"
+        "Confident in how long your Furfrou's trim has lasted? A true pro keeps it fresh!"
        ]
       },
       "_look": "sheet:kx_waitress.png"
@@ -2325872,6 +2326162,10 @@
         "Hola! I can turn into a celebrity in a flash. Want to see?",
         "Ta-da! Spitting image, right?",
         "Gracias for the tip! New clothes for me!"
+       ],
+       "pay": 100,
+       "fail": [
+        "(You don't have $100 to tip.)"
        ]
       },
       "_look": "sheet:kx_gentleman.png"
@@ -2325913,6 +2326207,10 @@
         "Ouaf, ouaf... (A sign and a coin bank hang from its neck.)",
         "The sign says: 'I'm a poor Furfrou. I dream of a proper grooming. Please help me...'",
         "Fouaf-fouaf! (It wags happily at your tip.)"
+       ],
+       "pay": 100,
+       "fail": [
+        "(You don't have $100 to tip.)"
        ]
       },
       "_look": "mon:676"
@@ -2325935,6 +2326233,10 @@
         "Need inspiration? I am Lord Baird III, the celebrated poet. Shall I read you a poem?",
         "(He recites a poem about you, your partner and your true nature.) That one was inspired by you.",
         "Thank you for the tip - now I can keep writing. Come back when your heart feels heavy."
+       ],
+       "pay": 100,
+       "fail": [
+        "(You don't have $100 to tip.)"
        ]
       },
       "_look": "sheet:kx_artist_m.png"
@@ -2328985,6 +2329287,7 @@
        "event": {
         "lines": [
          "Bonnie: You're that Trainer from before! I'm Bonnie, the Gym Leader's little sister. Quiz time!",
+         "(The screen shows a silhouette: long pointed ears, round cheeks and a zigzag, lightning-bolt tail.)",
          "Who's that Pokemon?! 1. Emolga  2. Dedenne  3. Pikachu",
          "Bonnie: Go and battle the Trainer with the same number as your answer!"
         ],
@@ -2328996,6 +2329299,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
+         "(The screen shows a silhouette: long pointed ears, round cheeks and a zigzag, lightning-bolt tail.)",
          "Bonnie: Who's that Pokemon?! 1. Emolga  2. Dedenne  3. Pikachu",
          "Bonnie: Battle the Trainer with your answer's number!"
         ]
@@ -2329346,6 +2329650,7 @@
        "event": {
         "lines": [
          "Bonnie: Quiz time!",
+         "(The screen shows a silhouette: a plump little bird with a short beak and two long tail feathers.)",
          "Who's that Pokemon?! 1. Fletchling  2. Pidgey  3. Taillow",
          "Bonnie: Go and battle the Trainer with the same number as your answer!"
         ],
@@ -2329357,6 +2329662,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
+         "(The screen shows a silhouette: a plump little bird with a short beak and two long tail feathers.)",
          "Bonnie: Who's that Pokemon?! 1. Fletchling  2. Pidgey  3. Taillow",
          "Bonnie: Battle the Trainer with your answer's number!"
         ]
@@ -2329707,6 +2330013,7 @@
        "event": {
         "lines": [
          "Bonnie: Quiz time!",
+         "(The screen shows a silhouette: a monkey with a big tuft of hair that curls up like a splash.)",
          "Who's that Pokemon?! 1. Pansage  2. Pansear  3. Panpour",
          "Bonnie: Go and battle the Trainer with the same number as your answer!"
         ],
@@ -2329718,6 +2330025,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
+         "(The screen shows a silhouette: a monkey with a big tuft of hair that curls up like a splash.)",
          "Bonnie: Who's that Pokemon?! 1. Pansage  2. Pansear  3. Panpour",
          "Bonnie: Battle the Trainer with your answer's number!"
         ]
@@ -2330068,6 +2330376,7 @@
        "event": {
         "lines": [
          "Bonnie: Quiz time!",
+         "(The screen shows three pictures: 1. a fuzzy caterpillar, 2. a butterfly with big patterned wings, 3. a cocoon.)",
          "Which one is Vivillon? Number 1, number 2, or number 3?",
          "Bonnie: Go and battle the Trainer with the same number as your answer!"
         ],
@@ -2330079,6 +2330388,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
+         "(The screen shows three pictures: 1. a fuzzy caterpillar, 2. a butterfly with big patterned wings, 3. a cocoon.)",
          "Bonnie: Which one is Vivillon? Number 1, number 2, or number 3?",
          "Bonnie: Battle the Trainer with your answer's number!"
         ]
@@ -2330763,7 +2331073,8 @@
       "TM107": 1
      },
      "flag": "xy_ball_r14_1"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball on the ledge by the house",
@@ -2331334,7 +2331645,7 @@
    "cccccccccccccccc..c..................cccccccc",
    "cccccccccccccccc.ccc..............N..cccccccc",
    "cccccccccccccccc.ccc.................cccccccc",
-   "cccccccccccccccc.....................cccccccc",
+   "cccccccccccccccc..N..................cccccccc",
    "cccccccccccccccccccc.......cccccccccccccccccc",
    "cccccccccccccccccoooc.....coooccccccccccccccc",
    "cccccccccccccccccooooc...cooooccccccccccccccc",
@@ -2331433,7 +2331744,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "I love really big things! A Pokemon taller than 9'10\" - that's what I want to see!"
+      "I love really big things! A Pokemon taller than 9'10\" - wouldn't that be something?"
      ]
     },
     "_look": "sheet:kx_lass.png"
@@ -2331555,6 +2331866,26 @@
     "_look": "sheet:kx_ranger_f.png"
    },
    {
+    "text": "Something sparkling",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "condition": [
+     "beat_kalos_champion"
+    ],
+    "flag_condition": "not xy_glint_1019",
+    "event": {
+     "lines": [
+      "Something glints... It's a Mega Stone!",
+      "You found the Medichamite!"
+     ],
+     "gift_item": {
+      "MEDICHAMITE": 1
+     },
+     "flag": "xy_glint_1019"
+    }
+   },
+   {
     "text": "Poke Ball between the shops",
     "action": "EVENT",
     "no_tag": true,
@@ -2331575,7 +2331906,7 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "I like tiny things! Got a Pokemon 12 inches tall or less? Show me one sometime!"
+      "I like tiny things! A Pokemon 12 inches tall or less - now that's cute!"
      ]
     },
     "_look": "sheet:kx_gardener.png"
@@ -2332177,7 +2332508,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Mr. Bonding: Hello again! Bonds make encounters happen. Encounter Power is yours!"
+        "Mr. Bonding: Hello again!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2332594,10 +2332925,10 @@
       "event": {
        "lines": [
         "Greetings, greetings! I am the head of the Kalos chapter of the Pokemon Fan Club!",
-        "A Pokemon that makes a positively tremendous effort earns an Effort Ribbon from me!"
+        "A Pokemon that makes a positively tremendous effort is a joy to behold!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_gentleman.png"
      },
      {
       "text": "Espurr",
@@ -2334013,7 +2334344,8 @@
       "TM094": 1
      },
      "flag": "xy_ball_r15_6"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {
@@ -2334512,7 +2334844,7 @@
       ],
       "flag": "xy_cosmic_flip"
      },
-     "_look": "sheet:kx_woman_1.png"
+     "_look": "sheet:kx_punk_m.png"
     },
     {
      "text": "Boss",
@@ -2334525,7 +2334857,7 @@
      "condition": [
       "xy_cosmic_flip"
      ],
-     "_look": "sheet:kx_woman_1.png"
+     "_look": "sheet:kx_punk_m.png"
     }
    ],
    {
@@ -2334561,7 +2334893,8 @@
       "TM030": 1
      },
      "flag": "xy_ball_hotel_1"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball east of the boss",
@@ -2334817,7 +2335150,7 @@
    "cccccc\"\"\"\"\"\"\"\"\"\"c...........c...cccc....ccccc\"\"\"\"\"...............ccccccccccccc...X.ccccccc.....cccccccccccccccc",
    "cccccc\"\"\"\"\"\"\"\"\"\"c...........c...cccc....ccccc\"\"\"\"\"...............ccccccccccccc.....ccccccc.....cccccccccccccccc",
    "cccccc\"\"\"\"\"\"\"\"\"\"c................\"\"c....ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".....ccccccccccccc......ccccc......cccccccccccccccc",
-   "ccccc...........!................\"\"c....ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccccc.................cccccccccccccccc",
+   "ccccc...........!................\"\"c....ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccccc........N........cccccccccccccccc",
    "ccccc....................\"\"\"...\"\"\"\"c....ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccccc.................cccccccccccccccc",
    "c<.......................\"\"\"...\"\"\"\"ccc..ccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccccccccccc.................cccccccccccccccc",
    "c<.......................\"\"\"...\"\"\"\"ccc..ccccccccccccc....\"\"\"\"\"...cccccccccccccc...............ccccccccccccccccc",
@@ -2334913,6 +2335246,50 @@
     },
     "_look": "sheet:b2_item_ball.png"
    },
+   [
+    {
+     "text": "Something sparkling",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "sheet:b2_item_ball.png",
+     "condition": [
+      "beat_kalos_champion",
+      "world:kalos_story:version_x"
+     ],
+     "flag_condition": "not xy_glint_1025",
+     "event": {
+      "lines": [
+       "Something glints... It's a Mega Stone!",
+       "You found the Manectite!"
+      ],
+      "gift_item": {
+       "MANECTITE": 1
+      },
+      "flag": "xy_glint_1025"
+     }
+    },
+    {
+     "text": "Something sparkling",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "sheet:b2_item_ball.png",
+     "condition": [
+      "beat_kalos_champion",
+      "world:kalos_story:version_y"
+     ],
+     "flag_condition": "not xy_glint_1025",
+     "event": {
+      "lines": [
+       "Something glints... It's a Mega Stone!",
+       "You found the Houndoominite!"
+      ],
+      "gift_item": {
+       "HOUNDOOMINITE": 1
+      },
+      "flag": "xy_glint_1025"
+     }
+    }
+   ],
    {
     "text": "Poke Ball southeast of the shack",
     "action": "EVENT",
@@ -2336193,7 +2336570,7 @@
       "event": {
        "lines": [
         "Ever heard of consecutive fishing? Reel one in again and again without a miss!",
-        "They call me the General - my best is seven in a row. Beat that, and I'll make it worth your while!"
+        "They call me the General - my best is seven in a row. Nobody's beaten it yet!"
        ]
       },
       "_look": "sheet:kx_fisher.png"
@@ -2336450,12 +2336827,10 @@
    },
    {
     "text": "Hex Maniac",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Welcome... Moomoo Milk is just $500 a bottle. Some for your journey? ...Another time, then."
-     ]
-    },
+    "action": "SHOP",
+    "stock": [
+     "MOOMOO_MILK"
+    ],
     "_look": "sheet:kx_hex_maniac.png"
    },
    {
@@ -2336547,7 +2336922,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Mr. Bonding: Hello once more! Bonds sharpen the aim. Accuracy Power is yours!"
+        "Mr. Bonding: Hello once more!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2336625,19 +2337000,17 @@
       "text": "Move Deleter",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "My mind isn't what it was... but I can still help a Pokemon forget a move. For free!"
-       ]
+       "lines": [],
+       "quips": "move_deleter"
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_man_1.png"
      },
      {
       "text": "Move Reminder",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "For a Heart Scale, I'll help a Pokemon recall a move it has forgotten."
-       ]
+       "lines": [],
+       "quips": "move_reminder"
       },
       "_look": "sheet:kx_woman_1.png"
      },
@@ -2336693,11 +2337066,11 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Hoo ha! You have a Pokedex! Find 70 or more Pokemon in the Mountain Kalos Pokedex,",
-        "and I'll give you something sure to delight!"
+        "Hoo ha! You have a Pokedex! The Mountain Kalos Pokedex is the finest of the three.",
+        "Fill it, and you'll have seen the best of Kalos!"
        ]
       },
-      "_look": "sheet:kx_woman_1.png"
+      "_look": "sheet:kx_gentleman.png"
      },
      {
       "text": "Schoolboy",
@@ -2337291,7 +2337664,8 @@
       "TM150": 1
      },
      "flag": "xy_ball_fc_4"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2337839,7 +2338213,8 @@
         "TM284": 1
        },
        "flag": "xy_ball_fc_9"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "hidden": {
@@ -2338124,7 +2338499,7 @@
     "art": [
      "ccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccc...ccccc..cccccccccccccccccccccccccccccc",
-     "cccccccccc............ccccccccccccccccccccccccccccc",
+     "cccccccccc......N.....ccccccccccccccccccccccccccccc",
      "cccccccccc.............cccccccccccccccccccccccccccc",
      "ccccccccc.......N......cccccccccccccccccccccccccccc",
      "ccccccccc..............cccccccccccccccccccccccccccc",
@@ -2338210,6 +2338585,26 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "beat_kalos_champion"
+      ],
+      "flag_condition": "not xy_glint_1026",
+      "event": {
+       "lines": [
+        "Something glints... It's a Mega Stone!",
+        "You found the Scizorite!"
+       ],
+       "gift_item": {
+        "SCIZORITE": 1
+       },
+       "flag": "xy_glint_1026"
+      }
+     },
      [
       {
        "text": "Abomasnow",
@@ -2341367,9 +2341762,8 @@
     "text": "Memory Girl",
     "action": "EVENT",
     "event": {
-     "lines": [
-      "I can tell a Pokemon's memories just by looking at it. Show me one of yours sometime!"
-     ]
+     "lines": [],
+     "memory": true
     },
     "_look": "sheet:kx_furisode_3.png"
    },
@@ -2341517,7 +2341911,8 @@
        "done": [
         "Psychic Harry: Misread..."
        ]
-      }
+      },
+      "_look": "sheet:kx_psychic.png"
      },
      {
       "text": "Hex Maniac Melanie",
@@ -2341582,7 +2341977,8 @@
        "done": [
         "Psychic Arthur: Go on, then."
        ]
-      }
+      },
+      "_look": "sheet:kx_psychic.png"
      },
      [
       {
@@ -2341846,7 +2342242,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Mr. Bonding: Hello once more! Bonds help you grow. Exp. Point Power is yours!"
+        "Mr. Bonding: Hello once more!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2342177,7 +2342573,7 @@
        "condition": [
         "world:kalos_story:version_x"
        ],
-       "_look": "sheet:kx_woman_1.png"
+       "_look": "sheet:kx_gentleman.png"
       },
       {
        "text": "Monsieur",
@@ -2342193,7 +2342589,7 @@
        "condition": [
         "world:kalos_story:version_y"
        ],
-       "_look": "sheet:kx_woman_1.png"
+       "_look": "sheet:kx_gentleman.png"
       }
      ],
      {
@@ -2342419,7 +2342815,7 @@
      ]
     },
     "condition": [
-     "has_voltage_badge",
+     "has_fairy_badge",
      "not:has_psychic_badge",
      "not:xy_anistar_rival_battled",
      "world:kalos_story:male_player"
@@ -2342452,7 +2342848,7 @@
      ]
     },
     "condition": [
-     "has_voltage_badge",
+     "has_fairy_badge",
      "not:has_psychic_badge",
      "not:xy_anistar_rival_battled",
      "world:kalos_story:female_player"
@@ -2342836,7 +2343232,7 @@
         "The professor is using every friend he has to stop Team Flare's plan."
        ]
       },
-      "_look": "sheet:kx_dexio.png"
+      "_look": "sheet:kx_sina.png"
      },
      {
       "text": "Masked man",
@@ -2342846,7 +2343242,7 @@
         "No sign of him here either... We're looking for a really tall man. Team Flare is after him too."
        ]
       },
-      "_look": "sheet:kx_sina.png"
+      "_look": "sheet:kx_dexio.png"
      },
      {
       "text": "Aegislash",
@@ -2344244,7 +2344640,7 @@
         },
         "dialogue": {
          "player_won": [
-          "Grunt: Who's got that flair? ...Not us, apparently."
+          "Admin: Who's got that flair? ...Not us, apparently."
          ]
         },
         "battle_options": {
@@ -2345483,7 +2345879,7 @@
       "event": {
        "lines": [
         "Inver: My Inverse Battles turn type matchups upside down! Fire beats Water, Dragon hits Fairy...",
-        "Come back once I've got the battle set up - one Inverse Battle a day!"
+        "It's a whole new way to think about types. Remember that next time you plan a battle!"
        ]
       },
       "_look": "sheet:kx_psychic.png"
@@ -2345738,7 +2346134,8 @@
         "TM058": 1
        },
        "flag": "xy_ball_r18_6"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ]
    }
@@ -2346298,7 +2346695,8 @@
         "TM114": 1
        },
        "flag": "xy_ball_tc_5"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball in the far west",
@@ -2346576,7 +2346974,7 @@
    "cccccc...c..N...................cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccc...ccccccccccccccccccccc.......Ncccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccccc....N..Ncccccccccccccc",
    "cccccccccccccccccc...ccccccccccccccccccccc........cccccccccccccc",
    "cccccccccccccccccc...ccccccccccccccccccccc........cccccccccccccc",
    "cccccccccccccccccc...ccccccccccccccccccccc........cccccccccccccc",
@@ -2346647,12 +2347045,10 @@
   "people": [
    {
     "text": "Fresh Water seller",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "How about Couriway Town's famous Fresh Water? Only a pro can taste the difference!"
-     ]
-    },
+    "action": "SHOP",
+    "stock": [
+     "FRESH_WATER"
+    ],
     "_look": "sheet:kx_waitress.png"
    },
    {
@@ -2346700,6 +2347096,26 @@
      ]
     },
     "_look": "sheet:kx_hex_maniac.png"
+   },
+   {
+    "text": "Something sparkling",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "condition": [
+     "beat_kalos_champion"
+    ],
+    "flag_condition": "not xy_glint_1018",
+    "event": {
+     "lines": [
+      "Something glints... It's a Mega Stone!",
+      "You found the Gyaradosite!"
+     ],
+     "gift_item": {
+      "GYARADOSITE": 1
+     },
+     "flag": "xy_glint_1018"
+    }
    },
    {
     "text": "Poke Ball by the bridge",
@@ -2346757,7 +2347173,8 @@
       "TM086": 1
      },
      "flag": "xy_ball_couriway_1"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "rooms": {
@@ -2346808,7 +2347225,8 @@
        "lines": [
         "People who pass through this gate... I love to imagine what kinds of Trainers they are."
        ]
-      }
+      },
+      "_look": "sheet:kx_woman.png"
      },
      {
       "text": "Furfrou",
@@ -2347051,7 +2347469,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "On Fridays, a lady up here gives your lead Pokemon a Relax Ribbon."
+        "Couriway's falls are so relaxing. I could sit up here all week."
        ]
       },
       "_look": "sheet:kx_man_2.png"
@@ -2347061,7 +2347479,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Mr. Bonding: Hello once more! Quiet steps, fewer meetings. Stealth Power is yours!"
+        "Mr. Bonding: Hello once more! Quiet steps, fewer meetings."
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2347425,7 +2347843,8 @@
       "TM148": 1
      },
      "flag": "xy_ball_r19_2"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball among the stepping stones",
@@ -2349465,7 +2349884,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Mr. Bonding: Hello once more! Bonds keep you going. PP Restoring Power is yours!"
+        "Mr. Bonding: Hello once more!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2349502,7 +2349921,8 @@
        "lines": [
         "Have you heard of the Gracidea flower? In Sinnoh, people give bouquets of them to say thank you."
        ]
-      }
+      },
+      "_look": "sheet:kx_woman.png"
      }
     ]
    },
@@ -2349617,7 +2350037,7 @@
         "My husband can teach ultimate moves - the blazing Fire types, the restless Water types, the Grass types..."
        ]
       },
-      "_look": "sheet:kx_tourist_m.png"
+      "_look": "sheet:kx_woman.png"
      },
      {
       "text": "Move tutor",
@@ -2349715,7 +2350135,8 @@
        "lines": [
         "We have the same personality!"
        ]
-      }
+      },
+      "_look": "sheet:kx_twins.png"
      }
     ]
    },
@@ -2350179,7 +2350600,8 @@
       "TM119": 1
      },
      "flag": "xy_ball_r20_2"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    }
   ],
   "edge_to": {},
@@ -2351183,7 +2351605,8 @@
       "TM120": 1
      },
      "flag": "xy_ball_village_1"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Espurr",
@@ -2355460,7 +2355883,8 @@
       "TM168": 1
      },
      "flag": "xy_ball_x7152"
-    }
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Poke Ball",
@@ -2356298,7 +2356722,7 @@
         "My husband teaches only the strongest Dragon moves."
        ]
       },
-      "_look": "sheet:kx_battle_girl.png"
+      "_look": "sheet:kx_woman.png"
      },
      {
       "text": "Black Belt",
@@ -2356683,7 +2357107,8 @@
         "TM054": 1
        },
        "flag": "xy_ball_x7156"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      },
      {
       "text": "Poke Ball",
@@ -2357085,7 +2357510,7 @@
      "c.ccccc..c..c.................c...............cccccccccccc",
      "c.ccccc....cc.................c...............cccccccccccc",
      "c.ccccc.....c.................c...............cccccccccccc",
-     "c.............................c...............cccccccccccc",
+     "c...N.........................c...............cccccccccccc",
      "c...........c.................c...............cccccccccccc",
      "c...........c.........cccccccccccccc.....ccccccccccccccccc",
      "c...........c.........cN.....cc...............cc...c..Nccc",
@@ -2357169,6 +2357594,26 @@
        "flag": "xy_ball_x7159"
       },
       "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Something sparkling",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "beat_kalos_champion"
+      ],
+      "flag_condition": "not xy_glint_1024",
+      "event": {
+       "lines": [
+        "Something glints... It's a Mega Stone!",
+        "You found the Garchompite!"
+       ],
+       "gift_item": {
+        "GARCHOMPITE": 1
+       },
+       "flag": "xy_glint_1024"
+      }
      },
      {
       "text": "Poke Ball",
@@ -2357540,7 +2357985,8 @@
         "TM078": 1
        },
        "flag": "xy_ball_x7164"
-      }
+      },
+      "_look": "sheet:b2_item_ball.png"
      }
     ],
     "hidden": {
@@ -2359610,7 +2360056,7 @@
       "condition": [
        "not:xy_e4_malva"
       ],
-      "_look": "sheet:kx_lady.png"
+      "_look": "sheet:kx_malva.png"
      }
     ],
     "barred": [
@@ -2359833,7 +2360279,7 @@
         "From here there's no turning back. Stock up!"
        ]
       },
-      "_look": "sheet:kx_rising_star_m.png"
+      "_look": "sheet:kx_ace_m.png"
      },
      {
       "text": "Rising Star",
@@ -2359843,7 +2360289,7 @@
         "Diantha's a movie star AND the Champion. Can you believe it?"
        ]
       },
-      "_look": "sheet:kx_ace_f.png"
+      "_look": "sheet:kx_rising_star_f.png"
      },
      {
       "text": "Veteran",
@@ -2360230,16 +2360676,14 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "{rival_name}: This is for you! I found two Absolite - I wanted to share one with you.",
-       "{rival_name}: Oh, and a message from Professor Sycamore: he may have unravelled part of the Mega Ring's secret.",
-       "{rival_name}: He'll be waiting by the sundial in Anistar City."
+       "{rival_name}: This is for you! I found two Absolite - I wanted to share one with you."
       ],
       "gift_item": {
        "ABSOLITE": 1
       },
       "flag": "xy_absolite",
       "done": [
-       "{rival_name}: The professor's waiting at Anistar's sundial!"
+       "{rival_name}: Let's battle again someday - champion to champion!"
       ]
      },
      "condition": [
@@ -2360253,16 +2360697,14 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "{rival_name}: This is for you! I found two Absolite - I wanted to share one with you.",
-       "{rival_name}: Oh, and a message from Professor Sycamore: he may have unravelled part of the Mega Ring's secret.",
-       "{rival_name}: He'll be waiting by the sundial in Anistar City."
+       "{rival_name}: This is for you! I found two Absolite - I wanted to share one with you."
       ],
       "gift_item": {
        "ABSOLITE": 1
       },
       "flag": "xy_absolite",
       "done": [
-       "{rival_name}: The professor's waiting at Anistar's sundial!"
+       "{rival_name}: Let's battle again someday - champion to champion!"
       ]
      },
      "condition": [
@@ -2360336,7 +2360778,7 @@
       "Use the Vs. Recorder to record your battles - with friends, or in the special facilities!"
      ]
     },
-    "_look": "sheet:kx_woman_1.png"
+    "_look": "sheet:kx_gentleman.png"
    },
    {
     "text": "Ace Trainer",
@@ -2360406,7 +2360848,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm the Judge. I can tell how much potential your Pokemon has - and where they shine."
+        "I'm the Judge. I've seen countless Pokemon pass through this Center. Every one of them had potential."
        ]
       },
       "_look": "sheet:kx_ace_m.png"
@@ -2360480,7 +2360922,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "I'm really a superstar, but my look needs pizzazz! Maybe Petal Blizzard... Show me one sometime!"
+        "I'm really a superstar, but my look needs pizzazz! Maybe Petal Blizzard... Wouldn't that be dazzling?"
        ]
       },
       "_look": "sheet:kx_hex_maniac.png"
@@ -2360612,7 +2361054,8 @@
        "lines": [
         "The TMV runs on electricity. We owe it to the Kalos Power Plant!"
        ]
-      }
+      },
+      "_look": "sheet:kx_gentleman.png"
      }
     ],
     "signs": [
@@ -2360966,7 +2361409,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "How's your Pokedex? You might want the Poke Radar from Professor Sycamore's lab."
+        "How's your Pokedex? Kiloude's grass hides Pokemon you won't see anywhere else in Kalos."
        ]
       },
       "_look": "sheet:kx_scientist_f.png"
@@ -2361989,22 +2362432,22 @@
     ],
     "signs": [
      [
-      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+      "Xerosic's notes: \"Expansion Suit, mark I. The wearer's strength is multiplied many times over.\""
      ],
      [
-      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+      "Xerosic's notes: \"The suit can override any Poke Ball's lock. Catching another's Pokemon is child's play.\""
      ],
      [
-      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+      "Xerosic's notes: \"Disguise function: the visor hides the face. No one will know who wears it.\""
      ],
      [
-      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+      "Xerosic's notes: \"Remote control: the suit obeys my console, whatever its wearer wants.\""
      ],
      [
-      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+      "Xerosic's notes: \"Test subject: a girl named Emma. Suitable. Codename - Essentia.\""
      ],
      [
-      "Xerosic's notes on the Expansion Suit: it boosts strength, hacks Poke Balls, disguises - and can be worked by remote control."
+      "Xerosic's notes: \"For a beautiful world... Lysandre's dream, or mine? It hardly matters now.\""
      ]
     ],
     "scenes": [

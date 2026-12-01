@@ -294,7 +294,7 @@ def _cab(state, ev, lines, show):
     def fare(s):
         if ev.get("free"):
             return 0
-        f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "GATE" in s[1] else 2)
+        f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "gate" in str(s[0]).lower() else 2)   # (a Route gate stop, by its name: every stop's area is a boulevard; 12-01)
         return f // 2 if style(story) >= 140 else f
     rows = [("%s  $%d" % (s[0], fare(s)) if fare(s) else s[0], i) for i, s in enumerate(stops)][:12]
 
