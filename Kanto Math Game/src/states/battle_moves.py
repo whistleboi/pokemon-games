@@ -564,7 +564,7 @@ class MoveMechanics:
             return f"{label} hasn't eaten a Berry, so it can't use Belch!"
         if name == "STUFF-CHEEKS" and not str(self.held(mon) or "").endswith("_BERRY"):
             return f"{label} has no Berry to eat!"
-        if name == "LAST-RESORT":
+        if name == "LAST-RESORT" and not self.z_species_armed(mon, name):   # (Extreme Evoboost needs no other moves first)
             others = [m for m in (getattr(mon, "moves", None) or []) if m != name]
             if not others or not set(others) <= set(v.get("used_moves") or ()):
                 return f"{label} has to use its other moves first!"

@@ -92,12 +92,15 @@ PLACES = {
 
 
 ORICORIO_STYLES = {1: 7041, 2: 7042, 3: 7043}   # (the file's Oricorio forms: 1 Pom-Pom, 2 Pa'u, 3 Sensu - Alola batch 17)
+LYCANROC_FORMS = {1: 7044, 2: 7007}   # (the file's Lycanroc forms: 1 Midnight, 2 Dusk - Alola batch 19)
 
 
 def _form_pid(alolan, slot):
     """Our id for a table slot: Oricorio's style by its form; else form 1 is the Alolan form."""
     if slot["species"] == 741 and slot["form"] in ORICORIO_STYLES:
         return ORICORIO_STYLES[slot["form"]]
+    if slot["species"] == 745 and slot["form"] in LYCANROC_FORMS:
+        return LYCANROC_FORMS[slot["form"]]
     return alolan.get(slot["species"], slot["species"]) if slot["form"] == 1 else slot["species"]
 
 

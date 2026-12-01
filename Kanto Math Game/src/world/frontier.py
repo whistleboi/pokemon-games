@@ -108,6 +108,28 @@ DOUBLES = {"tree_double"}   # (four a side, two out at once)
 BRAINS["tree_multi"] = ("Battle Legends Red & Blue", "red.png", [25, 131, 65, 68], [3, 6, 59, 130], "Tree")
 NAMES["tree_multi"] = "Battle Tree's Multi Battles"
 TREE.add("tree_multi")
+# The Tree's Super courses (Alola batch 19, Ultra Sun / Ultra Moon's Super Single, Double and Multi Battles): each opens once
+# that format's Battle Legend has fallen in its normal course (its "silver" flag); the counter then asks which course
+# (src/world/battle_tree.py). Their own streaks, stronger Trainers from the start, the Legends' second teams every time;
+# SUPER_WINS to the Legend (USUM's 50th battle; our streaks are shorter, as the normal course's 20 is our 5 / 10).
+SUPER = {"tree": "tree_super", "tree_double": "tree_double_super", "tree_multi": "tree_multi_super"}
+SUPER_OF = {v: k for k, v in SUPER.items()}
+SUPER_WINS = AGAIN
+for _n, _s in SUPER.items():
+    BRAINS[_s] = BRAINS[_n]
+    if _n in BRAIN_MOVES:
+        BRAIN_MOVES[_s] = BRAIN_MOVES[_n]
+    if _n in BRAIN_HELD:
+        BRAIN_HELD[_s] = BRAIN_HELD[_n]
+NAMES.update({"tree_super": "Battle Tree's Super Single Battles", "tree_double_super": "Battle Tree's Super Double Battles",
+              "tree_multi_super": "Battle Tree's Super Multi Battles"})
+TREE.update(SUPER_OF)
+DOUBLES.add("tree_double_super")
+
+
+def super_open(game, fac):
+    """True once this Tree format's Super course is open (its Battle Legend beaten in the normal course)."""
+    return fac in SUPER and bool(_flags(game).get(f"frontier_{fac}_silver"))
 # Alola's Battle Agency (Festival Plaza's, left out - questions/ALOLA.md 6: it stands as Royal Avenue's counter; Alola
 # batch 16a): three Pokemon a side at Lv. 50, an endless streak, its best kept, BP for each win (no Brain, as Orre's Tower).
 ENDLESS["agency"] = (3, 50, False)
@@ -187,6 +209,8 @@ def goal(game, fac):
     """Wins needed before the Brain: 5 the first time, 10 after the Silver Symbol. (Orre's endless streaks: no Brain.)"""
     if fac in ENDLESS:
         return 10 ** 9
+    if fac in SUPER_OF:   # (the Tree's Super courses: the same every time)
+        return SUPER_WINS
     return AGAIN if _flags(game).get(f"frontier_{fac}_silver") else FIRST
 
 
@@ -195,7 +219,7 @@ def trainer_column(game, fac):
     (FIRST wins to the Silver Symbol, AGAIN to the Gold), so the columns are spread over them: 0-3 on the way to the Silver,
     4-7 to the Gold - every column's trainers turn up (with wins // 7 only the first two ever did; the encyclopedia, 11-24)."""
     w = wins(game, fac)
-    if _flags(game).get(f"frontier_{fac}_silver"):
+    if _flags(game).get(f"frontier_{fac}_silver") or fac in SUPER_OF:
         return min(7, 4 + w * 4 // max(1, AGAIN))
     return min(3, w * 4 // max(1, FIRST))
 
@@ -247,7 +271,7 @@ def next_trainer(game, fac):
         return info
     if brain_next(game, fac):
         title, sprite, silver, gold, _sym = BRAINS[fac]
-        is_gold = bool(_flags(game).get(f"frontier_{fac}_silver"))
+        is_gold = bool(_flags(game).get(f"frontier_{fac}_silver")) or fac in SUPER_OF   # (a Super course: the second team)
         team = (gold if is_gold else silver) or _team(game, [3], fac=fac)
         info = {"name": title, "class": "FRONTIER_BRAIN", "sprite": sprite, "team": list(team),
                 "is_boss_battle": True, "rewards": {"balls": 5}}
@@ -286,8 +310,8 @@ def intro_lines(game, fac):
             return [f"{w} wins in a row! The {BRAINS[fac][0]} is waiting at the top of the Tree!"]
         return [f"{w} wins in a row! The {name}'s Frontier Brain, {BRAINS[fac][0]}, wants to battle you!"]
     if w == 0 and fac in TREE:
-        return [f"Welcome to the Battle Tree! Win {g} {'Double' if fac in DOUBLES else 'Single'} Battles in a row and the "
-                f"{BRAINS[fac][0]} will battle you.", "Your team will be healed before every battle. Good luck!"]
+        return [f"Welcome to the Battle Tree! Win {g} {'Super ' if fac in SUPER_OF else ''}{'Double' if fac in DOUBLES else 'Single'} "
+                f"Battles in a row and the {BRAINS[fac][0]} will battle you.", "Your team will be healed before every battle. Good luck!"]
     if w == 0 and fac in MAISONS:
         return [f"Welcome to the Battle Maison! Win {g} {'double' if fac in DOUBLES else 'single'} battles in a row and the Chatelaine will battle you.",
                 "Your team will be healed before every battle. This way to the battle room!"]
@@ -336,8 +360,15 @@ def after_battle(game, fac, won):
     _mark = "Print" if fac in GEN4 else "Symbol"   # (Platinum / HGSS: Prints)
     lines = [f"You beat {title}! You earned the {'Silver' if first else 'Gold'} {sym} {_mark}!"] if fac not in MAISONS | TREE else         [f"You beat {title}! Your name goes up on the {'Maison' if fac in MAISONS else 'Tree'}'s wall of {'champions' if first else 'grand champions'}!"]
     lines.append(f"You earned {_bp.BRAIN_BP if first else _bp.BRAIN_GOLD_BP} BP! You have {_bp.bp(game.story_manager)} BP.")
-    if first:
+    if first and fac not in SUPER_OF:
         lines.append(f"Next time it's {AGAIN} wins in a row for a battle with the {'Chatelaine' if fac in MAISONS else 'Battle Legend' if fac in TREE else 'Brain'}'s real team.")
+    if fac in TREE:   # (Alola batch 19, Ultra Sun / Ultra Moon: a Battle Legend beaten - the Tree's ribbon for the team;
+        from src.world import alola_ribbons   #  the first time in a normal course, that format's Super course opens)
+        rib = "BATTLE_TREE_MASTER" if fac in SUPER_OF else "BATTLE_TREE_GREAT"
+        if alola_ribbons.give(alola_ribbons.team(game.story_manager), rib):
+            lines.append(f"Your team received the {alola_ribbons.label(rib)}!")
+        if first and fac in SUPER:
+            lines.append(f"The {NAMES[SUPER[fac]]} are open to you now! Pick the Super course at the counter.")
     if fac.startswith("j") and all(flags.get(f"frontier_{f}_silver") for f in JOHTO_FIVE) and not flags.get("johto_battle_frontier_cleared"):
         flags["johto_battle_frontier_cleared"] = True
         lines.append("You hold a Silver Print from every facility in the Battle Frontier!")

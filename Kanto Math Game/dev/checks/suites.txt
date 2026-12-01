@@ -347,5 +347,8 @@ alola_b15              alola    story
 alola_b16              alola    story
 alola_b17              alola    story
 alola_b18              alola    story
+alola_b19_world        alola    story
+alola_b19_battle       alola    story
+alola_b19_scripts      alola    story
 alola_playthrough      alola    long,playthrough
 alola_totem            alola    battle

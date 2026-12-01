@@ -1709,6 +1709,10 @@ class WalkTownState(TownWalkUps, CityState):
         data = self.game.loader.area_data
         name = (data.get("STORY_PROGRESSION", {}).get(self.area_key) or {}).get("grass_pool_percentages")
         pool = data.get(name) if name else None
+        patch = next((p for p in ((getattr(self, "town_map", None) or {}).get("wild_patches") or [])   # (a patch of its own: the map's
+                      if list(to) in p.get("tiles", [])), None)   #  "wild_patches" [{"tiles", "pool", "levels"}] - the Hau'oli Outskirts'
+        if patch:                                                  #  beach grass, USUM; Alola batch 19, 12-01)
+            pool = patch.get("pool")
         if not isinstance(pool, dict) or not pool or (getattr(self, "grid", None) or self.rows)[to[1]][to[0]] != '"' or random.random() >= self.GRASS_RATE:
             return False
         raw = self.game.loader.fetch_specific(int(Utils.weighted_random_choice(pool)))
@@ -1716,6 +1720,9 @@ class WalkTownState(TownWalkUps, CityState):
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
         levels.set_wild(self.game, mon, self.area_key)
+        if patch and patch.get("levels"):
+            mon.level = random.randint(int(patch["levels"][0]), int(patch["levels"][-1]))
+            mon.current_hp = mon.get_max_hp()
         self.walk_goal = None
         self.anim = 0
         self._remember()

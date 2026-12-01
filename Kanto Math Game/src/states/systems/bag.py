@@ -139,7 +139,7 @@ class BagState(GameState):
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
                 or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
                 or key == "EVERSTONE" or key in self.evo_keys or key in POKEBLOCKS or tms.is_tm(key)
-                or bool(zpower.shard_type(key)) or key in zpower.CRYSTAL_TYPE or key in itemlib.HELD)
+                or bool(zpower.shard_type(key)) or zpower.is_crystal(key) or key in itemlib.HELD)
 
     def open_case(self, case):
         self.case_open = case
@@ -351,7 +351,7 @@ class BagState(GameState):
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_hold))
             return
-        if item_key in zpower.CRYSTAL_TYPE:  # a Z-Crystal: give it to a Pokemon to hold (or take it back)
+        if zpower.is_crystal(item_key):  # a Z-Crystal: give it to a Pokemon to hold (or take it back)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_crystal))
             return
@@ -712,7 +712,14 @@ class BagState(GameState):
         lines = [f"{p.display_name} is now holding the {name}."]
         if old:
             lines.append(f"(It let go of the {hms.item_name(old)}.)")
-        lines.append("With the Z-Ring, it can use a Z-Move of that type once a battle.")
+        from src.pokemon import zpower
+        own = zpower.SPECIES_Z.get(item)
+        if own and not zpower.species_z(p):   # (a species' own crystal: only that species can use it)
+            lines.append("(Only its own species can draw out this crystal's power.)")
+        elif own:
+            lines.append(f"With the Z-Ring, its {own[1].replace('-', ' ').title()} can become {own[2]} once a battle.")
+        else:
+            lines.append("With the Z-Ring, it can use a Z-Move of that type once a battle.")
         self._back_to_bag(lines)
 
     def on_pokemon_select_shards(self, slot_index):
@@ -769,7 +776,7 @@ class BagState(GameState):
             return int(getattr(p, "id", 0) or 0) in self.FORCES_OF_NATURE
         if item in self.NECTARS:
             return int(getattr(p, "id", 0) or 0) in self.NECTARS.values() and int(p.id) != self.NECTARS[item]
-        if item in zpower.CRYSTAL_TYPE or (itemlib.holdable(item) and item not in itemlib.MEDICINE and item not in self.evo_keys):
+        if zpower.is_crystal(item) or (itemlib.holdable(item) and item not in itemlib.MEDICINE and item not in self.evo_keys):
             return True  # (give it, or take it back)
         if zpower.shard_type(item):
             return (zpower.tera_type(p) != zpower.shard_type(item)

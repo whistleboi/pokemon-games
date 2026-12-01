@@ -38,7 +38,7 @@ _MEGA = None
 
 def _z(key):
     from src.pokemon import zpower
-    return key in zpower.CRYSTAL_TYPE
+    return zpower.is_crystal(key)
 
 
 def _pokeblock(key):

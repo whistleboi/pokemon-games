@@ -81,7 +81,7 @@ story.player_team = [mk(724), mk(745), mk(784)]
 for _p in story.player_team:
     _p.level = 70; _p.current_hp = _p.get_max_hp()
 _sc = _bt.scouted(g)
-check([t["key"] for t in _sc] == ["Red", "Blue"], f"scouted at the start: Red and Blue ({[t['key'] for t in _sc]})")
+check([t["key"] for t in _sc] == ["Rada", "Red", "Blue"], f"scouted at the start: Rada (batch 19), Red and Blue ({[t['key'] for t in _sc]})")
 
 print("18c 2) a Single Battle win: the Trainer asks to be scouted")
 from src.world import seasons as _sea18c
@@ -106,7 +106,7 @@ if isinstance(_pick, _PL):
     _pick.pick(True)
     settle(60)
 _sc = _bt.scouted(g)
-check(len(_sc) == 3 and _sc[2]["name"] == _foe.get("name") and len(_sc[2]["team"]) == 2,
+check(len(_sc) == 4 and _sc[3]["name"] == _foe.get("name") and len(_sc[3]["team"]) == 2,
       f"scouted: on the partner list with their two Pokemon ({[t['name'] for t in _sc]})")
 check(_bt.scout_then(g, "tree", True, g.current_state) is None, "the same Trainer isn't asked twice")
 story.story_flags[_bt.LAST_FOE] = {"name": "Ace Trainer Test", "team": [1, 4]}
@@ -116,8 +116,8 @@ story.story_flags[_bt.LAST_FOE] = {"name": "Ace Trainer Test", "team": [1, 4]}
 check(_bt.scout_then(g, "tree_multi", True, g.current_state) is None, "the Multi Battles don't scout")
 for _i in range(_bt.SCOUT_KEEP + 3):
     _bt.scout(g, {"name": "Trainer %d" % _i, "team": [1, 4]})
-check(len(story.story_flags[_bt.SCOUTED]) == _bt.SCOUT_KEEP and _bt.scouted(g)[2]["name"] == "Trainer %d" % (_bt.SCOUT_KEEP + 2),
-      f"the newest {_bt.SCOUT_KEEP} kept, newest first after Red and Blue")
+check(len(story.story_flags[_bt.SCOUTED]) == _bt.SCOUT_KEEP and _bt.scouted(g)[3]["name"] == "Trainer %d" % (_bt.SCOUT_KEEP + 2),
+      f"the newest {_bt.SCOUT_KEEP} kept, newest first after Rada, Red and Blue")
 
 print("18c 3) the Multi counter: pick a partner, then a tag battle")
 story.story_flags[_bt.SCOUTED] = [{"name": _foe.get("name") or "Ace Trainer Test", "class": _foe.get("class"),
@@ -128,8 +128,8 @@ st = town("BATTLE_TREE", (20, 20))
 _ok = talk(st, "Multi Battles")
 _pick = until(("PickListState",), 300)
 _keys = [v for _l, v in getattr(_pick, "choices", [])]
-check(_ok and isinstance(_pick, _PL) and _keys == ["Red", "Blue", _foe.get("name") or "Ace Trainer Test"],
-      f"pick a partner: Red, Blue and the scouted Trainer ({_keys})")
+check(_ok and isinstance(_pick, _PL) and _keys == ["Rada", "Red", "Blue", _foe.get("name") or "Ace Trainer Test"],
+      f"pick a partner: Rada, Red, Blue and the scouted Trainer ({_keys})")
 if isinstance(_pick, _PL):
     _pick.pick(_keys[-1])
 cur = until(_BATTLES18c, 600)

@@ -553,5 +553,14 @@ class PokemonDetailState(GameState):
             y += 40
         ribbons = getattr(p, "ribbons", [])
         theme.shadow_text(screen, f"Ribbons: {len(ribbons)}", f["label"], x, y + 6, color=(240, 184, 40))
+        if ribbons:   # (each ribbon by name, newest first: Alola's and the rest - Alola batch 19)
+            from src.pokemon.contest import ribbon_label
+            from src.ui.dialogue import wrap_text
+            names = [ribbon_label(r) for r in reversed(list(ribbons))]
+            more = len(names) - 4
+            text = ", ".join(names[:4]) + (f" (+{more} more)" if more > 0 else "")
+            for row in wrap_text(text, f["caption"], rect.w - 40)[:3]:
+                theme.shadow_text(screen, row, f["caption"], x, y + 40, color=(84, 90, 110))
+                y += 26
         if p.name.upper() == "FEEBAS" and not feebas_ready(p):
             theme.shadow_text(screen, f"Needs Beauty {FEEBAS_BEAUTY} to evolve", f["caption"], x, y + 40)

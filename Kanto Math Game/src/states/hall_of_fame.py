@@ -66,6 +66,15 @@ class HallOfFameState(GameState):
         self.call = call   # (False: no phone call - the team and the group shot, then on: a title defense's entry)
         story = game.story_manager
         self.team = [p for p in (story.player_team or []) if p is not None and not getattr(p, "is_egg", False)]
+        if self.region == "ALOLA" and call and not story.story_flags.get("al_champion_ribbon"):
+            # (Alola batch 19: the first time you become Alola's Champion, the team gets the Alola Champion Ribbon -
+            #  Ultra Sun / Ultra Moon; a title defense's entry, call=False, never does)
+            from src.world import alola_ribbons
+            story.story_flags["al_champion_ribbon"] = True
+            if alola_ribbons.give(self.team, "ALOLA_CHAMPION"):
+                _then = then
+                self.then = lambda said, t=_then: t(["Every Pokemon on your team received the Alola Champion Ribbon!"]
+                                                    + list(said or []))
         record(game, self.region, self.team)
         self.t0 = pygame.time.get_ticks()
         self.skip = 0          # (time skipped ahead by taps)
