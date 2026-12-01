@@ -764,14 +764,14 @@ EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 
                                 "Hala: And my Tauros here - it's registered to your Ride Pager now. It can charge through "
                                 "boulders in your way!",
                                 "Kukui: Woo! Here's a little something from me too, cousin.",
-                                "{player_name} received TM54 (False Swipe)!"],
+                                "{player_name} received TM057 (False Swipe)!"],
                       "gift_item": {"FIGHTINIUM_Z": 1, "TM057": 1}, "give_badge": "MELEMELE_STAMP",
                       "flag": "al_ride_tauros"},
 })
 
 EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 - the Battle Royal Dome's demonstration round:
     #  Jordan 11-30, a real four-way Battle Royal (src/states/battle_royal.py): you, the Masked Royal (Ultra Moon trainer 81),
-    #  Gladion (185) and Hau (82-84: his starter strong against yours). It ends when anyone is out of Pokemon; the round
+    #  Gladion (185) and Hau (82-84: his starter weak against yours, as USUM). It ends when anyone is out of Pokemon; the round
     #  counts as done whoever wins, as in USUM)
     "al_battle_royal": {"flag": "al_battle_royal", "battle": {
         "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "sm_kukui.png", "team": [744], "levels": [20],
@@ -789,7 +789,7 @@ EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 
 
 EVENTS.update({   # (Alola batch 4, main 11-30: Bulbapedia's USUM part 7 - Dexio (Ultra Sun) / Sina (Ultra Moon) in Heahea City,
     #  Ultra Moon trainers 74 / 75, a Full Restore for the win; Hau's fourth battle in Paniola Town, trainers 76-78: his
-    #  starter strong against yours, holding the Normalium Z; a Dire Hit after)
+    #  starter weak against yours, as USUM, holding the Normalium Z; a Dire Hit after)
     "al_dexio": {"flag": "al_heahea_tourist", "battle": {
         "name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "sm_dexio.png", "team": [439, 196], "levels": [15, 15],
         "movesets": {"439": ["CONFUSION", "POUND"], "196": ["PSYBEAM", "QUICK-ATTACK"]},
@@ -828,7 +828,7 @@ EVENTS.update({   # (Alola batch 7, main 11-30: USUM part 14 - the Ultra Beast i
 })
 
 EVENTS.update({   # (Alola batch 8a, main 11-30: USUM part 15 - Hau's battle off the ferry in Malie City, Ultra Moon 217-219: his
-    #  starter strong against yours (its Z-Crystal left off: one held list for all three teams), a Vaporeon / Flareon / Leafeon, Noibat, Tauros, Alolan Raichu;
+    #  starter weak against yours, as USUM (its Z-Crystal left off: one held list for all three teams), a Vaporeon / Flareon / Leafeon, Noibat, Tauros, Alolan Raichu;
     #  the Lycanium Z after)
     "al_malie_hau": {"flag": "al_malie_hau", "battle": {
         "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "sm_hau.png", "team": [729, 136, 714, 128, 2003],
