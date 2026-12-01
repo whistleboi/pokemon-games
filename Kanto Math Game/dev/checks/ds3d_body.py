@@ -139,6 +139,9 @@ check(_n >= 150, f"{_n} summer and autumn scenes")
 _sz = {f.split("_")[0] for f in _os.listdir("assets/b2_3d") if f.endswith("_summer.npz")}
 _wz = {f.split("_")[0] for f in _os.listdir("assets/b2_3d") if f.endswith("_winter.npz")}
 check(_sf["WINTER"] and _sz <= _wz, f"winter scenes too, wherever summer has one ({len(_wz)}; missing {sorted(_sz - _wz)[:8]})")
+_sz1 = {f.split("_")[0] for f in _os.listdir("assets/w1_3d") if f.endswith("_summer.npz")}
+_wz1 = {f.split("_")[0] for f in _os.listdir("assets/w1_3d") if f.endswith("_winter.npz")}
+check(_sz1 and _sz1 <= _wz1, f"the past (Pokemon White's) too: a winter scene wherever summer has one ({len(_wz1)}; missing {sorted(_sz1 - _wz1)[:8]})")
 
 
 def _box(path):
