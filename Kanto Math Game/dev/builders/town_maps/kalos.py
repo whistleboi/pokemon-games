@@ -4177,8 +4177,8 @@ ROUTE_18 = _open(route(
     exits={"^": ("ANISTAR_CITY", [(x, 1) for x in range(3, 6)]), "e": ("TERMINUS_CAVE", [(x, 22) for x in range(50, 53)])},
     trainers={13: ("Battle Girl Justine", 3), 14: ("Hiker Orestes", 3), 15: ("Black Belt Yanis", 3), 16: ("Lass Sara", 3),
               17: ("Youngster Jayden", 3)},
-    rooms={"inverse": room(280, {0: _say("Psychic Inver", "Inver: My Inverse Battles turn type matchups upside down! Fire beats Water, Dragon hits Fairy...",
-                                         "It's a whole new way to think about types. Remember that next time you plan a battle!"),
+    rooms={"inverse": room(280, {0: {"text": "Psychic Inver", "action": "EVENT",   # (Batch 15: his once-a-day Inverse Battle - kalos_story)
+                                     "event": {"world": "kalos_story", "inverse": True}},
                                  1: _say("Hex Maniac", "Let me tell you about my brother's mysterious power! He can reverse Pokemon type matchups!")}, {}),
            "tunnel_w": room(347, {0: _ball("Poke Ball in the side tunnel", "DRAGON_SCALE", "xy_ball_r18_5", name="a Dragon Scale")}, {}),
            "tunnel_e": room(348, {0: _ball("Poke Ball in the side tunnel", "TM058", "xy_ball_r18_6", name="TM058 (Brick Break)")}, {})},
@@ -6572,6 +6572,80 @@ def _dress(o, seen):
 
 
 _dress(MAPS, set())
+
+
+# ======================================================================== batch 15: Sky / Inverse Battles (helper's line)
+# (Kalos Batch 15, 12-01 - the parked X features, split with the Kalos session: this block is the helper's Sky / Inverse
+#  line; Inver's own option is in Route 18's house above. Added last, once every map edit is done, before the holes step.)
+# Sky Trainers: X's Sky Battles - each stands where X has them (its people models 108 / 109), with X's
+# team and levels (Bulbapedia's Sky Battle page); src/world/sky_battle.py has the rules, kalos_story's "sky" event starts
+# one (none of yours can fly: they say so). Route 8's two men: Howe on the mountain side (24, 64), Colm by the sea (77, 94).
+SKY_TRAINERS = {
+    (266, 13): ("Howe", "m", [425, 17], [15, 18]), (266, 14): ("Aveza", "f", [188, 528], [19, 22]),
+    (266, 12): ("Colm", "m", [458, 189], [28, 29]), (267, 17): ("Orion", "m", [166], [21]),
+    (269, 6): ("Yvette", "f", [587, 278, 397], [23, 23, 24]), (357, 13): ("Indra", "m", [561], [31]),
+    (357, 14): ("Elata", "f", [662, 279], [28, 29]), (276, 13): ("Clara", "f", [587, 277], [38, 40]),
+    (276, 12): ("Gavin", "m", [358, 329, 663], [37, 37, 39]), (313, 5): ("Celso", "m", [455, 581], [41, 44]),
+    (313, 6): ("Era", "f", [615], [45]), (278, 14): ("Anila", "f", [479, 12], [42, 44]),
+    (279, 9): ("Jeremy", "m", [291, 426, 330], [46, 47, 50]), (281, 11): ("Sera", "f", [164, 142], [50, 52]),
+}
+
+
+def _sky_trainer(zone, n):
+    t = SKY_TRAINERS.get((zone, n))
+    if not t:
+        return None
+    name, sex, team, levels = t
+    flag, label = "xy_sky_%s" % name.lower(), "Sky Trainer %s" % name
+    look = "sheet:kx_sky_trainer_%s.png" % sex
+    return [{"text": label, "action": "EVENT", "_look": look, "condition": ["not:" + flag],
+             "event": {"world": "kalos_story", "flag": flag, "sky": {
+                 "name": label, "class": "SKY_TRAINER", "sprite": "sky_trainer_%s.png" % sex,   # (Jordan 12-01: wingsuit pictures)
+                 "team": team, "levels": levels, "rewards": {"balls": 3},
+                 "dialogue": {"player_won": ["%s: We were beaten fair and square, up there in the sky." % name]}}}},
+            {"text": label, "action": "EVENT", "_look": look, "condition": [flag],
+             "event": {"lines": ["%s: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle." % name]}}]
+
+
+def _sky_spot(rows, x, y, seeds=(), taken=()):
+    """X stands its Sky Trainers on cliff edges our walk grids don't join up: the nearest open tile of the stretch you walk
+    in by (grown from X's doors and the edges; else the biggest), so they can be talked to (memory: moving a trainer to
+    match the game is fine)."""
+    h, w = len(rows), len(rows[0])
+    walk = set('.=s"f<>^v+-Xobuapedx%$/n,[]{}:|;1345689')   # (build_town_maps' OPEN less people: ice, ledges and Surf water join)
+    edge = [(a, b) for b in range(h) for a in range(w) if (a in (0, w - 1) or b in (0, h - 1)) and rows[b][a] in walk]
+    starts = [t for t in list(seeds) + edge if 0 <= t[0] < w and 0 <= t[1] < h]
+    parts, seen = [], set()
+    for st in starts + [(a, b) for b in range(h) for a in range(w)]:
+        cand = [st] + [(st[0] + c, st[1] + d) for c, d in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        st = next((t for t in cand if 0 <= t[0] < w and 0 <= t[1] < h and t not in seen and rows[t[1]][t[0]] in walk), None)
+        if st is None:
+            continue
+        part, todo = [], [st]
+        seen.add(st)
+        while todo:
+            a, b = todo.pop()
+            part.append((a, b))
+            for c, d in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if 0 <= c < w and 0 <= d < h and (c, d) not in seen and rows[d][c] in walk:
+                    seen.add((c, d))
+                    todo.append((c, d))
+        parts.append(part)
+        if len(parts) == 1 and starts:
+            break
+    best = parts[0] if parts and starts else max(parts, key=len, default=[])
+    free = [t for t in best if rows[t[1]][t[0]] == "." and t not in taken]
+    return min(free or best, key=lambda t: (t[0] - x) ** 2 + (t[1] - y) ** 2) if best else (x, y)
+
+
+SKY_MAPS = {266: "KALOS_ROUTE_8", 267: "KALOS_ROUTE_9", 269: "KALOS_ROUTE_11", 357: "AZURE_BAY", 276: "KALOS_ROUTE_16",
+            313: "FROST_CAVERN", 278: "KALOS_ROUTE_17", 279: "KALOS_ROUTE_18", 281: "KALOS_ROUTE_19"}
+for (_z, _n), _t in SKY_TRAINERS.items():
+    _m = MAPS[SKY_MAPS[_z]]
+    _p = next(q for q in _geo(_z)["people"] if q["n"] == _n)
+    _rows = [list(r) for r in _m["art"]]
+    _seeds = [(x, y) for y, r in enumerate(_rows) for x, c in enumerate(r) if c in (_m.get("exits") or {}) or c == "D"]
+    _add_person(_m, *_sky_spot(_rows, _p["x"], _p["y"], _seeds), _sky_trainer(_z, _n))
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
