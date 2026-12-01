@@ -243,9 +243,11 @@ mons_opt = next(c for o in _tm["DENDEMILLE_TOWN"]["rooms"]["house_dex"]["people"
                 if isinstance(c, dict) and (c.get("event") or {}).get("gift_item", {}).get("SHELL_BELL"))
 check(mons_opt["condition"] == ["world:kalos_story:mountain_seen:70"], "Dendemille's Monsieur: a Shell Bell at 70 seen")
 seen0 = list(g.data.data.get("seen_pokemon", []) or [])
-g.data.data["seen_pokemon"] = seen0 + mtn[:69]
+have = set(kalos_story.mountain_seen(story))   # (what the save has already seen or caught)
+more = [p for p in mtn if p not in have]
+g.data.data["seen_pokemon"] = seen0 + more[:69 - len(have)]
 c69 = kalos_story.condition(story, "mountain_seen:70")
-g.data.data["seen_pokemon"] = seen0 + mtn[:70]
+g.data.data["seen_pokemon"] = seen0 + more[:70 - len(have)]
 check(not c69 and kalos_story.condition(story, "mountain_seen:70"), "69 seen: not yet; 70: yes")
 g.data.data["seen_pokemon"] = seen0
 syc = next(c for c in opts(_tm["ANISTAR_CITY"]["rooms"]["sundial"]) if (c.get("event") or {}).get("flag") == "xy_mega_ring_power")
@@ -291,5 +293,55 @@ check(rounds == [0, 1, 2, 3, 4], f"five battles in a row ({rounds})")
 best = (flags.get(battle_test.FLAG) or {}).get("single", 0)
 check(best >= 5000 and battle_points.bp(story) > bp0 and battle_test.rank(best)[1] in ("Elite", "Master"),
       f"scored, ranked, BP and an item ({best} points, {battle_test.rank(best)[1]}, +{battle_points.bp(story) - bp0} BP)")
+
+print("11) Berries: planting and blending")
+import time as _time
+import random as _rand
+from src.world import berry_farm as bf
+bfr = _tm["KALOS_ROUTE_7"]["rooms"]["berry_fields"]
+plot_opts = [o for o in bfr["people"] if isinstance(o, list) and any(isinstance(c, dict) and c.get("text") == "Berry plot" for c in o)]
+check(len(plot_opts) == 36 and all(len(o) == 4 for o in plot_opts), f"36 plots on the fields' beds, each showing its stage ({len(plot_opts)})")
+plot0 = plot_opts[0][-1]["event"]
+story.inventory["ORAN_BERRY"] = 3
+run(plot0)
+pl = until(("PickListState",), 300)
+pl.pick("ORAN_BERRY"); settle(30)
+check(bf.stage(story, 0) == "sprout" and story.inventory["ORAN_BERRY"] == 2 and kalos_story.condition(story, "plot:0:sprout"),
+      "plant an Oran Berry: a sprout")
+pp = bf.plots(story)["0"]
+pp["planted"] -= 10 * 3600; pp["tick"] = pp["planted"]
+pp["weeds"] = True; pp["pest"] = False
+run(plot0)
+check(pp["care"] == 2 and not pp["weeds"] and "watered" in heard(), f"weeds pulled and watered ({pp['care']} care)")
+pp["planted"] -= 15 * 3600
+before = story.inventory.get("ORAN_BERRY", 0)
+run(plot0)
+got = story.inventory.get("ORAN_BERRY", 0) - before
+check(bf.stage(story, 0) == "empty" and 4 <= got <= 15 and "picked" in heard(), f"a day on, ripe: {got} Oran Berries picked")
+story.inventory.update({"ORAN_BERRY": 2, "PECHA_BERRY": 2})
+now = _time.time()
+bf.plant(story, 1, "ORAN_BERRY", now=now - 30 * 3600); bf.plant(story, 2, "PECHA_BERRY", now=now - 30 * 3600)
+class _R:
+    def random(self):
+        return 0.0
+hv = bf.harvest(story, 1, now=now, rng=_R())
+check(hv and ("QUALOT_BERRY", 1) in hv, f"Oran beside Pecha: a Qualot Berry (X's mutation) ({hv})")
+story.inventory.update({"CHERI_BERRY": 3})
+check(bf.compost(story, ["CHERI_BERRY"] * 3) == "SURPRISE_MULCH" and story.inventory.get("SURPRISE_MULCH") == 3, "three of a colour: Surprise Mulch")
+check(bf.blend("ORAN", "ORAN") == ("Blue Juice", "ev:SPATK", 4) and bf.blend("CHERI", "LEPPA") == ("Red Juice", "ev:ATTACK", 8)
+      and bf.blend("CHERI", "ORAN") == ("Colorful Shake", "friend", 12) and bf.blend("LANSAT", "STARF")[1:] == ("level", 3),
+      "X's blends: EV juices, a Colorful Shake, a Rare Soda")
+bl = next(c for o in _tm["LUMIOSE_PLAZAS"]["rooms"]["juice"]["people"] for c in (o if isinstance(o, list) else [o])
+          if isinstance(c, dict) and (c.get("event") or {}).get("blend"))
+sp = mon(25, 30)
+sp.evs = {}
+story.player_team = [sp]
+story.inventory.update({"PECHA_BERRY": 2})
+flags.pop("xy_blend_day", None)
+run(bl["event"])
+for pick in ("PECHA_BERRY", "PECHA_BERRY", 0):
+    pl = until(("PickListState",), 300)
+    pl.pick(pick); settle(20)
+check(sp.evs.get("SPEED") == 4 and flags.get("xy_blend_day"), f"the Juice Shoppe blends two Pecha: Pink Juice, +4 Speed ({sp.evs})")
 
 print(f"##### {len(fails)} failures")

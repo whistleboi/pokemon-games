@@ -2408911,19 +2408911,19 @@
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
-     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
-     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
-     "ccc.................................ccccccccccccccccccccc",
-     "ccc.................................ccccccccccccccccccccc",
-     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc..cNcNcNcNcNcNc...cNcNcNcNcNcNc..ccccccccccccccccccccc",
      "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
-     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc..cNcNcNcNcNcNc...cNcNcNcNcNcNc..ccccccccccccccccccccc",
      "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
-     "cN....................................ccccccccccccccccccc",
+     "ccc..cNcNcNcNcNcNc...cNcNcNcNcNcNc..ccccccccccccccccccccc",
+     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "cN............................N.......ccccccccccccccccccc",
      "c.....................................ccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2408965,6 +2408965,1842 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:0:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 0
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:0:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 0
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:0:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 0
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 0
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:1:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 1
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:1:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 1
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:1:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 1
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 1
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:2:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 2
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:2:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 2
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:2:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 2
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 2
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:3:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 3
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:3:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 3
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:3:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 3
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 3
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:4:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 4
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:4:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 4
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:4:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 4
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 4
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:5:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 5
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:5:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 5
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:5:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 5
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 5
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:6:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 6
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:6:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 6
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:6:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 6
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 6
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:7:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 7
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:7:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 7
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:7:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 7
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 7
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:8:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 8
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:8:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 8
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:8:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 8
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 8
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:9:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 9
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:9:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 9
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:9:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 9
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 9
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:10:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 10
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:10:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 10
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:10:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 10
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 10
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:11:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 11
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:11:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 11
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:11:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 11
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 11
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:12:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 12
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:12:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 12
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:12:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 12
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 12
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:13:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 13
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:13:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 13
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:13:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 13
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 13
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:14:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 14
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:14:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 14
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:14:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 14
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 14
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:15:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 15
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:15:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 15
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:15:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 15
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 15
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:16:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 16
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:16:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 16
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:16:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 16
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 16
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:17:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 17
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:17:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 17
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:17:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 17
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 17
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:18:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 18
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:18:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 18
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:18:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 18
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 18
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:19:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 19
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:19:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 19
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:19:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 19
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 19
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:20:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 20
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:20:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 20
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:20:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 20
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 20
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:21:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 21
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:21:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 21
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:21:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 21
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 21
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:22:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 22
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:22:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 22
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:22:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 22
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 22
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:23:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 23
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:23:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 23
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:23:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 23
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 23
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:24:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 24
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:24:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 24
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:24:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 24
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 24
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:25:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 25
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:25:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 25
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:25:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 25
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 25
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:26:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 26
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:26:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 26
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:26:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 26
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 26
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:27:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 27
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:27:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 27
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:27:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 27
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 27
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:28:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 28
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:28:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 28
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:28:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 28
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 28
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:29:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 29
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:29:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 29
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:29:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 29
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 29
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:30:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 30
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:30:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 30
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:30:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 30
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 30
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:31:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 31
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:31:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 31
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:31:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 31
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 31
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:32:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 32
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:32:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 32
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:32:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 32
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 32
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:33:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 33
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:33:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 33
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:33:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 33
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 33
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:34:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 34
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:34:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 34
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:34:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 34
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 34
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:35:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 35
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:35:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 35
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:35:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 35
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 35
+       }
+      }
+     ],
      {
       "text": "Poke Ball",
       "action": "EVENT",
@@ -2408980,6 +2410816,15 @@
        "flag": "xy_ball_x7203"
       },
       "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Composter",
+      "action": "EVENT",
+      "_look": "sheet:obj_trash_can.png",
+      "event": {
+       "world": "kalos_story",
+       "composter": true
+      }
      }
     ],
     "scenes": [
@@ -2435952,9 +2437797,8 @@
       "text": "Berry blender",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Berries make the best juice. Pokemon go wild for a good blend!"
-       ]
+       "world": "kalos_story",
+       "blend": true
       },
       "_look": "sheet:kx_waitress.png"
      },
