@@ -2358491,7 +2358491,7 @@
    "ccccccccccccccccccccccc...........................cccccccccc......cccc.......ccc",
    "cccccccccccccccccccccccc............................cccccccc.....cc\"\"\"\"\".c...ccc",
    "cccccccccccccccccccccccc..............................cccccc.....c.\"\"\"\"\"......cc",
-   "ccccccccccccccccccccc.c................................ccccc.....c.\"\"\"\"\"....\"\".c",
+   "ccccccccccccccccccccEDE................................ccccc.....c.\"\"\"\"\"....\"\".c",
    "ccccccccccccccccccccc.................................cccccc....c..\"\"\"\"\"\"\"\"\"\"\"\"c",
    "cccccccccccccccccc..c...............................c.ccccccc......\"\"\"\"\"\"\"\"\"\"\"\"c",
    "ccccccccccccccccc...................................c.ccccccc.......\"\"\"\"\"\"\"\"\"\"cc",
@@ -2358507,12 +2358507,12 @@
    "ccccccccccccccccccccccccccc..........cccccc.........cccccccccc...........ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccc..........ccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccc...........cccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc...........ccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..........DAcccccccc...........cccccc",
    "cccccccccccccccccccccccccccccccccccccccccc............cccccccc.............ccccc",
    "cccccccccccccccccccccccccccccccccccccccccc.............ccccccc..............cccc",
    "cccccccccccccccccccccccccccccccccccccccccc.............ccccccc.............ccccc",
    "cccccccccccccccccccccccccccccccccccccccccc.............ccccccccc.........ccccccc",
-   "ccccccccccccccccccccccccccccc.ccc.ccccc.cc.............ccccccccc..........cccccc",
+   "ccccccccccccccccccccccccccccCDCcc.ccccBDBc.............ccccccccc..........cccccc",
    "ccccccccccccccccccccccccccc...........c...............ccccccccccc..........ccccc",
    "cccccccccccccccccccccccc..............................ccccccccccc.ccc....c.ccccc",
    "ccccccccccccccccccccccc...............................ccccccccccccccc..c...ccccc",
@@ -2358523,7 +2358523,12 @@
   "exits": {
    "v": "ALOLA_ROUTE_1"
   },
-  "buildings": {},
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house"
+  },
   "roofs": {
    "_picture": {
     "f": "sm_ground/A_IKI_TOWN.png",
@@ -2358539,8 +2358544,305 @@
   },
   "signs": [],
   "people": [],
-  "rooms": {},
-  "inside": {},
+  "rooms": {
+   "hala": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccccc..ccccc",
+     "ccccc..ccccc",
+     "ccccc..ccccc",
+     "ccc.......cc",
+     "ccc.......cc",
+     "cc........3c",
+     "cc..cc.c..cc",
+     "cc..c..c..cc",
+     "cc..ccc...cc",
+     "cc..ccc...cc",
+     "c1........4c",
+     "cc........cc",
+     "ccc......ccc",
+     "ccc......ccc",
+     "cccc....cccc",
+     "ccccc..ccccc",
+     "ccccccvccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:21,23",
+     "1": "ROOM:hala_40",
+     "3": "ROOM:hala_41",
+     "4": "ROOM:hala_42"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_IKI_TOWN_ROOM_39.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "hala_40": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccc........cc",
+     "ccc........cc",
+     "ccc...ccc..cc",
+     "ccc........cc",
+     "ccc..cccc..cc",
+     "ccc...cc...cc",
+     "ccc...cc...cc",
+     "ccc........cc",
+     "ccc........cc",
+     "cccccccc...cc",
+     "ccc....c...cc",
+     "cccc......vcc",
+     "cccc.......cc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hala"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_IKI_TOWN_ROOM_40.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "hala_41": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "cc.........cc",
+     "cc.........cc",
+     "cc...cccccccc",
+     "cc...c.cc..cc",
+     "cc...c.cc.ccc",
+     "cc........ccc",
+     "ccv........cc",
+     "cc.........cc",
+     "cc...c.cccccc",
+     "cc...c.cccccc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hala"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_IKI_TOWN_ROOM_41.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "hala_42": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "cc.........cc",
+     "ccv........cc",
+     "cc.........cc",
+     "cc.........cc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:hala"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_IKI_TOWN_ROOM_42.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "house_43": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "cc....................cc",
+     "cc....................cc",
+     "cc....................cc",
+     "cc....................cc",
+     "cc....................cc",
+     "cc....................cc",
+     "cc....................cc",
+     "cc....................cc",
+     "cc.......cccc.........cc",
+     "cc.........cccccc.....cc",
+     "cc.......cccccccc.....cc",
+     "cc.......ccccccc......cc",
+     "cc.......ccccccc......cc",
+     "cc.........ccccc......cc",
+     "cc.......ccccccc......cc",
+     "cc.......cccccccc.....cc",
+     "cc.........cc.........cc",
+     "cc.........cv.........cc",
+     "cc....................cc",
+     "cc....................cc",
+     "cc....................cc",
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:53,39"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_IKI_TOWN_ROOM_43.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "house_44": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "ccccccccccccccc",
+     "cccc..ccccccccc",
+     "cccc....ccccccc",
+     "cccccc..ccccccc",
+     "ccc........cccc",
+     "ccc........cccc",
+     "ccc.cc...c.cccc",
+     "ccc.cc..cc.cccc",
+     "ccc.....cc.cccc",
+     "ccc........cccc",
+     "cccccc..ccccccc",
+     "ccccccv.ccccccc",
+     "ccccccccccccccc",
+     "ccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:39,44"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_IKI_TOWN_ROOM_44.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "house_45": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "ccccccvccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:29,44"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_IKI_TOWN_ROOM_45.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   }
+  },
+  "inside": {
+   "53,39": "house_43",
+   "39,44": "house_44",
+   "29,44": "house_45",
+   "21,23": "hala"
+  },
   "edge_to": {
    "47,50": [
     15,
@@ -2358615,7 +2358917,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccc.....ccccccccccccccccccc....cc......ccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc.....ccccccccc.ccccccc.....cc......ccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccc.....cccccc....ccccc....c...cc.....ccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc......cccc.......cccc......cccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc......cccAD......cccc......cccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc........c......cc..........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc..........cc.............ccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccc........c.................cccccccccccccccc",
@@ -2358627,7 +2358929,7 @@
    "cccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccc\"\"\"\"............ccccccc",
    "ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc...............ccccccc\"\"\"\"\"\"\".....\"\"\"....cccccc",
    "ccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.............ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cccccc",
-   "cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccc",
+   "cc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccCD...................cccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccc",
    "cc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................c....cccc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....ccccc",
    "c.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccc....cccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...csccc",
    "c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccc....c.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..cssscc",
@@ -2358651,7 +2358953,7 @@
    "coooooooooocooo......o........................cccc.............cccccccccccccccccccccccccccccccccccccccccccc......ooocccccccoooooooossssscccc",
    "ooooooooooooooo.....cooc.....................................cccccccccccccccccccccccccccccccccccccccccccccc......oooccccccoooooooosssssccccc",
    "<oooooooooooooooo...oooocc.................................ccccccccccccccccccccccccccccccccccccccccccccccccc\"....oooccccccooooooossssscccccc",
-   "<ssoooooooooooooooocoooooooc.............................cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccc.coooooosssssccccccc",
+   "<ssoooooooooooooooocoooooooc.............................cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
    "<ssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
    "<sssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
    "<ssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ooooosssscccccccccc",
@@ -2358732,6 +2359034,261 @@
     75,
     50
    ]
+  },
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house"
+  },
+  "rooms": {
+   "home": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc",
+     "cccccccccccccccc..ccc",
+     "cccccccccc.1cccc..ccc",
+     "cccccccccc........3cc",
+     "cccccccccc.........cc",
+     "cccccccccc.........cc",
+     "cccccccccc..c.cc...cc",
+     "cccccccccc..c.c....cc",
+     "ccccccccccccc......cc",
+     "ccccccccccc........cc",
+     "cccccccccc.........cc",
+     "cccccccccccc.......cc",
+     "ccccccccccccc.v....cc",
+     "ccccccccccccccccccccc",
+     "ccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:107,36",
+     "3": "ROOM:home_38",
+     "1": "ROOM:home_37"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R1_ROOM_36.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "home_37": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccccc.c..ccc",
+     "ccccc...cccc",
+     "ccc.....cccc",
+     "cc......cccc",
+     "cc......cccc",
+     "ccc.vccccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:home"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R1_ROOM_37.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "home_38": {
+    "theme": "room",
+    "art": [
+     "ccccccc",
+     "ccccccc",
+     "ccccccc",
+     "ccv..cc",
+     "cc...cc",
+     "cc...cc",
+     "cc...cc",
+     "cc...cc",
+     "cc...cc",
+     "ccccccc",
+     "ccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:home"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R1_ROOM_38.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "lab": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccc......cccc",
+     "cccccccc......cccc",
+     "cccccccc......cccc",
+     "cccccccc..cccccccc",
+     "cccccccc..cccccccc",
+     "cccccccc..cccccccc",
+     "cccccccc..cccccccc",
+     "cccccccc.......ccc",
+     "cccccccc.......ccc",
+     "cc..c........3.ccc",
+     "cc..cc.........ccc",
+     "cc..c..........ccc",
+     "cc.............ccc",
+     "cc..............cc",
+     "cc..............cc",
+     "cc...c..........cc",
+     "cc.........v....cc",
+     "cc..............cc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:120,72",
+     "3": "ROOM:lab_b1"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R1_ROOM_46.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "lab_b1": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc..c.......cc",
+     "cc..........cc",
+     "cc..........cc",
+     "cc......3...cc",
+     "cc..........cc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "3": "ROOM:lab"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R1_ROOM_47.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "house_35": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccccc..c.ccc",
+     "cccc.....ccc",
+     "ccc.....cccc",
+     "ccc.....cccc",
+     "cccc.....ccc",
+     "cccc....cccc",
+     "ccccvccccccc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:85,48"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R1_ROOM_35.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   }
+  },
+  "inside": {
+   "107,36": "home",
+   "120,72": "lab",
+   "85,48": "house_35"
   }
  }
 }
