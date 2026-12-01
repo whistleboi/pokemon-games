@@ -995,7 +995,8 @@ def _route_trainers(m, key, by_n, extra=(), sight=3):
 
 
 _route_trainers(ALOLA_ROUTE_2, "ALOLA_ROUTE_2", {22: "Preschooler Dylan", 23: "Beauty Krystal",
-                                                 2: "Pokemon Breeder Jay", 3: "Lass Isabella"})
+                                                 2: "Pokemon Breeder Jay", 3: "Lass Isabella",
+                                                 9: "Gentleman Stanley"})   # (batch 3: by the beach path, west)
 _route_trainers(HAUOLI_CEMETERY, "HAUOLI_CEMETERY", {1: "Office Worker Jeremy", 2: "Pokemon Breeder Ikue",
                                                      3: "Preschooler Malia"})
 _route_trainers(ALOLA_ROUTE_3, "ALOLA_ROUTE_3", {1: "Rising Star Ian"},
@@ -1008,6 +1009,67 @@ for _k, _m in (("ALOLA_ROUTE_2", ALOLA_ROUTE_2), ("ALOLA_ROUTE_3", ALOLA_ROUTE_3
                ("VERDANT_CAVERN_DEN", VERDANT_CAVERN["rooms"]["den"])):
     _items(_m, _k, _k.lower())
 
+# ===================================================================================================== batch 3 (alola-ahead)
+# Big Wave Beach (field set 6, a town in the area data: its warp 301 back to Route 2, whose west edge leads here; 302 Sandy
+# Cave), Sandy Cave (mostly a sea pool: a Poke Ride later), Ten Carat Hill (zone 26: the ledge path along the north wall,
+# its own pair of warps 304 <-> 305, 301 to the outskirts, 302 / 303 into the Farthest Hollow, 306 Melemele Sea - a Poke
+# Ride), the Farthest Hollow (zone 27). Story (USUM parts 3 and 5): the Skull grunts at the beach harass the Mantine
+# Surf attendant (Ultra Moon trainer 19, Drowzee Lv. 9) - till they're beaten a Crabrawler blocks Route 2 north (row 62,
+# the one cut between Hau'oli and the Pokemon Center), then the attendant's Fresh Water; Hala's grand trial on Iki Town's
+# stage once Hau's Route 3 battle is done (story events al_hala_trial / al_hala_gifts: the Fightinium Z, the stamp, Tauros
+# on the Ride Pager, Kukui's TM54). Mantine Surf (Jordan 11-30, A): the attendant, once the grand trial is cleared - course 1 to
+# Heahea Beach (src/minigames/mantine_surf.py).
+BIG_WAVE_BEACH = town("BIG_WAVE_BEACH", {}, {}, {}, exits={301: ("e", "ALOLA_ROUTE_2"), 302: ("f", "SANDY_CAVE")})
+_people(BIG_WAVE_BEACH, "BIG_WAVE_BEACH", {
+    4: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png", "condition": ["not:al_bwb_grunts"],
+         "event": {"lines": ["Team Skull Grunt: Yo! We're borrowing this Mantine. Got a problem with that?"],
+                   "flag": "al_bwb_grunts",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [96], [9], {96: ["POUND"]},
+                                    "Grunt: Ugh! Fine, keep your dumb fish! Come on, we're leaving!", balls=2)}}],
+    5: _say("Team Skull Grunt", "Grunt: Hey, don't look at me! Talk to my bro over there.", _look="sheet:al_skull_f.png",
+            condition=["not:al_bwb_grunts"]),
+    10: [{"text": "Mantine Surf attendant", "action": "EVENT", "condition": ["al_bwb_grunts", "not:al_bwb_water"],
+          "event": {"lines": ["Attendant: Thank you for chasing them off! Please, take this.", "{player_name} received a Fresh Water!"],
+                    "gift_item": {"FRESH_WATER": 1}, "flag": "al_bwb_water"}},
+         {"text": "Mantine Surf attendant", "action": "EVENT", "condition": ["al_bwb_water", "al_grand_trial"],
+          "event": {"lines": ["Attendant: Welcome to Mantine Surf! Ride a Mantine across the sea to Heahea Beach on Akala Island.",
+                              "Attendant: Jump off the crest of the wave and answer quick to land a trick. Tricks earn BP!"],
+                    "minigame": "mantine_surf", "course": 1, "travel": "HEAHEA_BEACH"}},
+         _say("Mantine Surf attendant", "Attendant: Mantine Surf opens once you've cleared Melemele's grand trial. Come back then!",
+              condition=["al_bwb_water", "not:al_grand_trial"])]})
+SANDY_CAVE = route("SANDY_CAVE", {}, exits={301: ("e", "BIG_WAVE_BEACH")})
+TEN_CARAT_HILL = route("TEN_CARAT_HILL", {}, exits={301: ("e", "HAUOLI_OUTSKIRTS"), 302: ("f", "FARTHEST_HOLLOW")})
+# (left for later, each out of reach of the walk grid till its ride: 303 the Hollow's second entrance and the 304 <-> 305
+#  pair - past the gaps you squeeze through off Tauros; 306 Melemele Sea - over the water, a Poke Ride)
+FARTHEST_HOLLOW = route("FARTHEST_HOLLOW", {}, exits={301: ("e", "TEN_CARAT_HILL")})   # (302, the second entrance's
+#  ledge, waits with Ten Carat Hill's 303)
+# the outskirts' warp 306 into Ten Carat Hill (main's map: one tile and its exit)
+_d306 = next(d for d in GEO["HAUOLI_OUTSKIRTS"]["doors"] if d["id"] == 306)
+_r = list(HAUOLI_OUTSKIRTS["art"][_d306["y"]])
+_r[_d306["x"]] = "k"
+HAUOLI_OUTSKIRTS["art"][_d306["y"]] = "".join(_r)
+HAUOLI_OUTSKIRTS["exits"]["k"] = "TEN_CARAT_HILL"
+# Route 2's Crabrawler, till the beach's grunts are beaten (USUM part 3: it blocks the way north, pushing you west)
+_cut = [[x, 62] for x, c in enumerate(ALOLA_ROUTE_2["art"][62]) if c not in "cDX"]
+ALOLA_ROUTE_2.setdefault("barred", []).extend([
+    {"tiles": [_cut[len(_cut) // 2]], "until": {"condition": ["al_bwb_grunts"]}, "look": "mon:739",
+     "lines": ["A Crabrawler blocks the way, claws up! It won't budge... Something must be going on at Big Wave Beach, west."]},
+    {"tiles": [t for i, t in enumerate(_cut) if i != len(_cut) // 2], "until": {"condition": ["al_bwb_grunts"]}, "look": "unseen",
+     "lines": ["A Crabrawler blocks the way, claws up! It won't budge... Something must be going on at Big Wave Beach, west."]}])
+# Hala's grand trial (Iki Town is main's map: two scenes of its own)
+IKI_TOWN.setdefault("scenes", []).extend([
+    {"trigger": "enter", "condition": ["al_r3_hau", "not:al_grand_trial"], "flag": "al_grand_trial_met",
+     "cast": [{"sheet": HALA, "from": [23, 24], "to": "player",
+               "lines": ["Hala: Alola! You cleared Ilima's trial - well done. Are you ready for my grand trial?",
+                         "Hala: Then up on the stage with you. Show me what you and your Pokemon have become!"],
+               "then": "event:al_hala_trial", "stay": True}]},
+    {"trigger": {"zone": [0, 0, 79, 50]}, "condition": ["al_grand_trial", "not:al_ride_tauros"], "flag": "al_hala_gifts_seen",
+     "cast": [], "then": "event:al_hala_gifts"}])
+MAPS.update({"BIG_WAVE_BEACH": BIG_WAVE_BEACH, "SANDY_CAVE": SANDY_CAVE, "TEN_CARAT_HILL": TEN_CARAT_HILL,
+             "FARTHEST_HOLLOW": FARTHEST_HOLLOW})
+for _k, _m in (("BIG_WAVE_BEACH", BIG_WAVE_BEACH), ("TEN_CARAT_HILL", TEN_CARAT_HILL), ("FARTHEST_HOLLOW", FARTHEST_HOLLOW),
+               ("SANDY_CAVE", SANDY_CAVE)):
+    _items(_m, _k, _k.lower())
 # ===================================================================================================== batch 4 (main)
 # Akala (USUM parts 7-8, Bulbapedia; 11-30 main): Heahea City (the ferry from Hau'oli, Lillie, Dexio / Sina, the Tide
 # Song Hotel), Route 4, Paniola Town (Hau's fourth battle, the Skull grunt, Kiawe's house), Paniola Ranch (Moomoo
