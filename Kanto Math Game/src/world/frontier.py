@@ -85,6 +85,23 @@ NAMES.update({"otower": "Battle Tower", "otower2": "Battle Tower's 2-on-2", "olc
 # the opponents' levels are the Frontier's usual. The Multi room: you and a partner you pick (src/world/hoenn_frontier.py)
 # against two Trainers, two Pokemon each, as Emerald's.
 ENDLESS.update({"tower_double": (4, None, True), "tower_multi": (2, None, True)})
+# Alola's Battle Tree (Ultra Sun / Ultra Moon, past Poni Gauntlet; Alola batch 14b): its two Battle Legends - Red in the Single
+# Battles, Blue in the Double Battles (four Pokemon a side) - with the Frontier's streaks (FIRST, then AGAIN, as the others).
+# Their teams: Ultra Moon's own (trainers 159 / 160, the first battle's; the same for the Gold: the file's Tree teams
+# vary by streak, a/2/8 not read yet). No Symbols: your name on the Tree's board.
+BRAINS["tree"] = ("Battle Legend Red", "red.png", [25, 131, 143, 3, 6, 9], [25, 131, 143, 3, 6, 9], "Tree")
+BRAINS["tree_double"] = ("Battle Legend Blue", "blue.png", [65, 68, 142, 103, 59, 130], [65, 68, 142, 103, 59, 130], "Tree")
+_RED = {"25": ["VOLT-TACKLE", "QUICK-ATTACK", "LIGHT-SCREEN", "NUZZLE"], "131": ["SURF", "BLIZZARD", "ICE-SHARD", "PSYCHIC"],
+        "143": ["BODY-SLAM", "HEAVY-SLAM", "CRUNCH", "HIGH-HORSEPOWER"], "3": ["LEAF-STORM", "LEECH-SEED", "SLUDGE-BOMB", "EARTHQUAKE"],
+        "6": ["FIRE-BLAST", "AIR-SLASH", "FOCUS-BLAST", "WILL-O-WISP"], "9": ["HYDRO-PUMP", "FLASH-CANNON", "DARK-PULSE", "ICE-BEAM"]}
+_BLUE = {"65": ["PSYCHIC", "FUTURE-SIGHT", "SHADOW-BALL", "REFLECT"], "68": ["CROSS-CHOP", "BULK-UP", "KNOCK-OFF", "POISON-JAB"],
+         "142": ["ROCK-SLIDE", "CRUNCH", "IRON-HEAD", "SKY-DROP"], "103": ["LEAF-STORM", "PSYCHIC", "SLUDGE-BOMB", "HYPNOSIS"],
+         "59": ["EXTREME-SPEED", "FLARE-BLITZ", "THUNDER-FANG", "BULLDOZE"], "130": ["AQUA-TAIL", "CRUNCH", "ICE-FANG", "DRAGON-DANCE"]}
+BRAIN_MOVES.update({"tree": (_RED, _RED), "tree_double": (_BLUE, _BLUE)})
+BRAIN_HELD["tree"] = (["LIGHT_BALL", None, None, None, None, None], ["LIGHT_BALL", None, None, None, None, None])
+NAMES.update({"tree": "Battle Tree", "tree_double": "Battle Tree's Double Battles"})
+TREE = {"tree", "tree_double"}
+DOUBLES = {"tree_double"}   # (four a side, two out at once)
 NAMES.update({"tower_double": "Battle Tower's Double Battle Room", "tower_multi": "Battle Tower's Multi Battle Room"})
 _LC = None
 
@@ -228,14 +245,19 @@ def next_trainer(game, fac):
             info["movesets"] = dict(BRAIN_MOVES[fac][1 if is_gold else 0])
         if fac in BRAIN_HELD:   # (their held items, by team slot)
             info["held"] = list(BRAIN_HELD[fac][1 if is_gold else 0])
+        if fac in DOUBLES:   # (Blue's Double Battle)
+            info["double"] = True
         return info
     col = trainer_column(game, fac)
     pool = data4(game)["trainers"] if fac in GEN4 else data(game)["trainers"]   # (Johto and Sinnoh: Gen IV's own trainers)
     trainers = [t for t in pool if col in t["cols"]] or pool
     t = random.choice(trainers)
     cls = t["class"].rstrip("♂♀")
-    return {"name": f"{cls} {t['name']}", "class": cls.upper().replace(" ", "_").replace("É", "E").replace("é", "E"),
-            "sprite": t["sprite"], "team": _team(game, _groups(game, fac), fac=fac)}
+    info = {"name": f"{cls} {t['name']}", "class": cls.upper().replace(" ", "_").replace("É", "E").replace("é", "E"),
+            "sprite": t["sprite"], "team": _team(game, _groups(game, fac), n=4 if fac in DOUBLES else 3, fac=fac)}
+    if fac in DOUBLES:
+        info["double"] = True
+    return info
 
 
 def intro_lines(game, fac):
@@ -250,7 +272,12 @@ def intro_lines(game, fac):
     if brain_next(game, fac):
         if fac == "maison":
             return [f"{w} wins in a row! The Chatelaine herself, {BRAINS[fac][0]}, will battle you!"]
+        if fac in TREE:
+            return [f"{w} wins in a row! The {BRAINS[fac][0]} is waiting at the top of the Tree!"]
         return [f"{w} wins in a row! The {name}'s Frontier Brain, {BRAINS[fac][0]}, wants to battle you!"]
+    if w == 0 and fac in TREE:
+        return [f"Welcome to the Battle Tree! Win {g} {'Double' if fac in DOUBLES else 'Single'} Battles in a row and the "
+                f"{BRAINS[fac][0]} will battle you.", "Your team will be healed before every battle. Good luck!"]
     if w == 0 and fac == "maison":
         return [f"Welcome to the Battle Maison! Win {g} single battles in a row and the Chatelaine will battle you.",
                 "Your team will be healed before every battle. This way to the battle room!"]
@@ -297,10 +324,10 @@ def after_battle(game, fac, won):
     _bp.add_bp(game.story_manager, _bp.BRAIN_BP if first else _bp.BRAIN_GOLD_BP)
     flags[f"frontier_{fac}_silver" if first else f"frontier_{fac}_gold"] = True
     _mark = "Print" if fac in GEN4 else "Symbol"   # (Platinum / HGSS: Prints)
-    lines = [f"You beat {title}! You earned the {'Silver' if first else 'Gold'} {sym} {_mark}!"] if fac != "maison" else         [f"You beat {title}! Your name goes up on the Maison's wall of {'champions' if first else 'grand champions'}!"]
+    lines = [f"You beat {title}! You earned the {'Silver' if first else 'Gold'} {sym} {_mark}!"] if fac not in {"maison"} | TREE else         [f"You beat {title}! Your name goes up on the {'Maison' if fac == 'maison' else 'Tree'}'s wall of {'champions' if first else 'grand champions'}!"]
     lines.append(f"You earned {_bp.BRAIN_BP if first else _bp.BRAIN_GOLD_BP} BP! You have {_bp.bp(game.story_manager)} BP.")
     if first:
-        lines.append(f"Next time it's {AGAIN} wins in a row for a battle with the {'Chatelaine' if fac == 'maison' else 'Brain'}'s real team.")
+        lines.append(f"Next time it's {AGAIN} wins in a row for a battle with the {'Chatelaine' if fac == 'maison' else 'Battle Legend' if fac in TREE else 'Brain'}'s real team.")
     if fac.startswith("j") and all(flags.get(f"frontier_{f}_silver") for f in JOHTO_FIVE) and not flags.get("johto_battle_frontier_cleared"):
         flags["johto_battle_frontier_cleared"] = True
         lines.append("You hold a Silver Print from every facility in the Battle Frontier!")

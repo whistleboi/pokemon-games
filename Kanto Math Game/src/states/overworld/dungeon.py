@@ -2040,6 +2040,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     got = _hordes.one(self.game, self.area_key, self.area_data, rng)
                     if got is not None:
                         return got
+            if self.area_data.get("beast_hunt") or self.area_data.get("warp_visitor"):   # (Alola's Ultra Beasts at Looker's
+                #  spots while the mission is on; the Ultra Warp Ride's one visitor where you landed - 14c)
+                from src.world import beast_hunt as _bh
+                got = _bh.roll(self.game, self.area_key, rng)
+                if got is not None:
+                    return got
             return self._wild_for_pool(rng)
         finally:
             if keep is not None:

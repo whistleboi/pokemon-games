@@ -3244,7 +3244,7 @@ for _rk, _list in _LK_TRAINERS.items():
                                                  ["%s: The League's at the top - you'll have to get past me first!" % _nm.split()[-1]],
                                                  _b13, "%s: Go on. The peak's not far now." % _nm.split()[-1]))
 # the Crater: the walked map; Necrozma (the area's boss) and Colress
-MOUNT_LANAKILA = route("LANAKILA_CRATER", {}, doors={301: ("house", "r204"), 302: ("house", "r205")}, rooms=_LK_ROOMS)
+MOUNT_LANAKILA = route("LANAKILA_CRATER", {}, doors={301: ("house", "r204"), 302: ("house", "r205")}, rooms=_LK_ROOMS, style="snow")
 _rooms_out(MOUNT_LANAKILA, {r: tuple(int(v) for v in xy.split(",")) for xy, r in MOUNT_LANAKILA["inside"].items()})
 _nz = next(p for p in GEO["LANAKILA_CRATER"]["people"] if p["n"] == 1)
 MOUNT_LANAKILA["boss_spot"] = list(_open_near("LANAKILA_CRATER", _nz["x"], _nz["y"]))
@@ -3466,7 +3466,7 @@ for _z in range(178, 185):
     _HAINA_ROOMS[str(_z)] = _room(_HZ[_z], {}, None, title="Haina Desert", parts=True)
     if _HZ[_z] in _RW13:
         _HAINA_ROOMS[str(_z)]["wild_tables"] = _RW13[_HZ[_z]]
-HAINA_DESERT = route("HAINA_177", {}, exits={301: ("e", "ALOLA_ROUTE_13")}, rooms=_HAINA_ROOMS, parts=True)
+HAINA_DESERT = route("HAINA_177", {}, exits={301: ("e", "ALOLA_ROUTE_13")}, rooms=_HAINA_ROOMS, parts=True, style="desert")
 for (_z, _wid), (_tz, _twid) in _HW.items():
     _m = HAINA_DESERT if _z == 177 else _HAINA_ROOMS[str(_z)]
     _d = next(d for d in GEO[_HZ[_z]]["doors"] if d["id"] == _wid)
@@ -3678,6 +3678,250 @@ EXEGGUTOR_ISLAND["landings"] = [[21, 72]]   # (reached only by the Seafolk boat:
 MAPS.update({"SEAFOLK_VILLAGE": SEAFOLK_VILLAGE, "PONI_WILDS": PONI_WILDS, "ANCIENT_PONI_PATH": ANCIENT_PONI_PATH,
              "PONI_BREAKER_COAST": PONI_BREAKER_COAST, "RUINS_OF_HOPE": RUINS_OF_HOPE, "EXEGGUTOR_ISLAND": EXEGGUTOR_ISLAND})
 
+
+# ================================================================================ batch 14b (alola-ahead, 12-01)
+# Post-game 1, part b (USUM part 33): Resolution Cave and the Battle Tree, from Ultra Moon's own zones; their ways in are
+# main's batch 11 places (Poni Meadow's north end, Poni Gauntlet's end) - the exits here name them, the far sides join
+# when batch 11 lands. Resolution Cave (287): down to its inner chamber (288), Zygarde on its platform (the area's boss,
+# Lv. 60, to catch). The Battle Tree (300): Red and Blue meet you the first time (pick one to battle - Ultra Moon's
+# 159 / 160), then stay on as the Battle Legends: the Single Battle counter (Red at the end of the streak) and the Double
+# Battle counter (Blue's) - src/world/frontier.py "tree" / "tree_double". (The Multi Battles with Rada: left out.)
+RESOLUTION_CAVE = route("RESOLUTION_CAVE", {}, exits={301: ("e", "PONI_MEADOW")}, doors={302: ("house", "inner")},
+                        rooms={"inner": _room("RESOLUTION_INNER", {}, 287, title="Resolution Cave", parts=True)})
+_rooms_out(RESOLUTION_CAVE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in RESOLUTION_CAVE["inside"].items()})
+# (The entrance's ledge meets the cave floor through a chamber west of it (x 36-51, rows 13-24): its floor is there in the
+#  file's own floor data, but the walk grid walls it all - the collision of the rocks the game's Tauros Charge breaks. Opened
+#  wherever the scene has floor.)
+import numpy as _np
+_bd = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sm_3d",
+                            "A_RESOLUTION_CAVE.npz"))["bdhc"][..., 0]
+_rc = [list(r) for r in RESOLUTION_CAVE["art"]]
+for _y in range(13, 25):
+    for _x in range(36, 52):
+        if _rc[_y][_x] == "c" and _np.isfinite(_bd[_y][_x]):
+            _rc[_y][_x] = "."
+RESOLUTION_CAVE["art"] = ["".join(r) for r in _rc]
+_zg = next(p for p in GEO["RESOLUTION_INNER"]["people"] if p["n"] == 1)
+RESOLUTION_CAVE["rooms"]["inner"]["boss_spot"] = list(_open_near("RESOLUTION_INNER", _zg["x"], _zg["y"]))
+RESOLUTION_CAVE["rooms"]["inner"]["wild_tables"] = _RW13["RESOLUTION_INNER"]   # (its own field set's table)
+_items(RESOLUTION_CAVE, "RESOLUTION_CAVE", "resolution")
+_items(RESOLUTION_CAVE["rooms"]["inner"], "RESOLUTION_INNER", "resolution_in")
+
+_RED = "sheet:hg_red.png"
+_BLUE = "sheet:hg_leader8.png"
+
+
+def _legend(flag, other, name, team, levels, moves, held, look, hello):
+    return [{"text": name, "action": "EVENT", "_look": look, "condition": [ALOLA_CHAMP, "not:al_tree_met"],
+             "event": {"lines": hello, "flag": flag, "heal": True, "also_flags": ["al_tree_met"],
+                       "battle": {"name": "Pokemon Trainer " + name, "class": "PKMN_TRAINER", "sprite": name.lower() + ".png",
+                                  "team": team, "levels": levels, "movesets": moves, "held": held, "is_boss_battle": True,
+                                  "rewards": {"balls": 10},
+                                  "dialogue": {"player_won": ["%s: ...Not bad at all. The Battle Tree's all yours - we'll be "
+                                                              "waiting at the top." % name]}}},
+             },
+            _say(name, "%s: Climb the Tree - win your streak and I'll be waiting." % name, _look=look,
+                 condition=["al_tree_met"])]
+
+
+BATTLE_TREE = town("BATTLE_TREE", {
+    4: _legend("al_tree_red", "al_tree_blue", "Red", [25, 131, 143, 3, 6, 9], [74, 69, 69, 70, 70, 70],
+               {"25": ["VOLT-TACKLE", "QUICK-ATTACK", "LIGHT-SCREEN", "NUZZLE"], "131": ["SURF", "BLIZZARD", "ICE-SHARD", "PSYCHIC"],
+                "143": ["BODY-SLAM", "HEAVY-SLAM", "CRUNCH", "HIGH-HORSEPOWER"],
+                "3": ["LEAF-STORM", "LEECH-SEED", "SLUDGE-BOMB", "EARTHQUAKE"],
+                "6": ["FIRE-BLAST", "AIR-SLASH", "FOCUS-BLAST", "WILL-O-WISP"],
+                "9": ["HYDRO-PUMP", "FLASH-CANNON", "DARK-PULSE", "ICE-BEAM"]},
+               ["LIGHT_BALL", None, None, None, None, None], _RED,
+               ["Blue: So you're Alola's new Champion. Red and I came to run this place - the Battle Tree.",
+                "Blue: Pick one of us. Red's the quiet one - you'll see why he's a legend.", "Red: ...!"]),
+    5: _legend("al_tree_blue", "al_tree_red", "Blue", [65, 68, 142, 103, 59, 130], [69] * 6,
+               {"65": ["PSYCHIC", "FUTURE-SIGHT", "SHADOW-BALL", "REFLECT"], "68": ["CROSS-CHOP", "BULK-UP", "KNOCK-OFF", "POISON-JAB"],
+                "142": ["ROCK-SLIDE", "CRUNCH", "IRON-HEAD", "SKY-DROP"], "103": ["LEAF-STORM", "PSYCHIC", "SLUDGE-BOMB", "HYPNOSIS"],
+                "59": ["EXTREME-SPEED", "FLARE-BLITZ", "THUNDER-FANG", "BULLDOZE"],
+                "130": ["AQUA-TAIL", "CRUNCH", "ICE-FANG", "DRAGON-DANCE"]},
+               [None] * 6, _BLUE,
+               ["Blue: So you're Alola's new Champion. Red and I came to run this place - the Battle Tree.",
+                "Blue: Pick one of us - me, the greatest Trainer you'll ever meet. Smell ya later if you lose!"]),
+    3: [{"text": "Single Battles", "action": "FRONTIER", "facility": "tree", "_look": "sheet:al_nurse.png",
+         "condition": ["al_tree_met"]},
+        _say("Single Battles", "Welcome to the Battle Tree! Red and Blue would like a word with you first.",
+             _look="sheet:al_nurse.png", condition=["not:al_tree_met"])],
+    6: [{"text": "Double Battles", "action": "FRONTIER", "facility": "tree_double", "_look": "sheet:al_nurse.png",
+         "condition": ["al_tree_met"]},
+        _say("Double Battles", "Double Battles, four Pokemon each. Talk to Red and Blue first!", _look="sheet:al_nurse.png",
+             condition=["not:al_tree_met"])],
+}, {}, {}, exits={301: ("v", "PONI_GAUNTLET")})
+
+MAPS.update({"RESOLUTION_CAVE": RESOLUTION_CAVE, "BATTLE_TREE": BATTLE_TREE})
+
+# ================================================================================ batch 14c (alola-ahead, 12-01)
+# Post-game 1, part c: Looker and Anabel's UB Task Force (Sun and Moon parts 28-30 - questions 11-30: every Ultra Beast at
+# its Sun / Moon spot, then the Warp Ride). Their motel rooms - Route 8's, Route 2's, Route 13's - one mission at a time,
+# ten Beast Balls each; the mission's Ultra Beast turns up among the wild Pokemon of its places (src/world/beast_hunt.py,
+# the area's "beast_hunt") till you own one. Moon's own teams for the battles on the way (Anabel 164, Mina 467, Nanu 403).
+# 1 Nihilego (Wela Volcano Park, Diglett's Tunnel); 2 Buzzwole (Sun side: Melemele Meadow) / Pheromosa (Moon: Verdant
+# Cavern); 3 Xurkitree (Lush Jungle, Memorial Hill); 4 Kartana (Sun: Malie Garden, Route 17) / Celesteela (Moon: Malie
+# Garden, Haina Desert); 5 Guzzlord (Resolution Cave). (Nanu's last briefing is at Seafolk Village's restaurant in the
+# game: here in the Route 13 motel, as Seafolk is main's batch 11.) After: Wicke's thanks in Aether's Lab B.
+_LOOKER, _ANABEL = "sheet:pt_policeman.png", "sheet:kx_ace_f.png"   # (no Sun / Moon sheets for them yet: stand-ins)
+_OWN = lambda pid: "world:beast_hunt:own_%d" % pid   # noqa: E731
+_BB = {"BEAST_BALL": 10}
+
+
+def _brief(flag, cond, lines, battle=None, look=_LOOKER, who="Looker"):
+    ev = {"lines": lines, "flag": flag, "gift_item": dict(_BB)}
+    if battle:
+        ev["battle"] = battle
+    return {"text": who, "action": "EVENT", "_look": look, "condition": [ALOLA_CHAMP] + list(cond) + ["not:" + flag], "event": ev}
+
+
+_ANABEL_FIGHT = {"name": "Pokemon Trainer Anabel", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png",
+                 "team": [65, 461, 429, 373, 143], "levels": [61] * 5, "is_boss_battle": True, "rewards": {"balls": 5},
+                 "movesets": {"65": ["PSYCHIC", "FOCUS-BLAST", "PSYSHOCK", "DISABLE"], "461": ["NIGHT-SLASH", "QUICK-ATTACK", "X-SCISSOR", "BRICK-BREAK"],
+                              "429": ["SHADOW-BALL", "DAZZLING-GLEAM", "ENERGY-BALL", "THUNDERBOLT"],
+                              "373": ["DRAGON-CLAW", "ZEN-HEADBUTT", "FIRE-FANG", "THUNDER-FANG"], "143": ["BODY-SLAM", "CRUNCH", "HEAVY-SLAM", "YAWN"]},
+                 "dialogue": {"player_won": ["Anabel: You're as strong as they say. Welcome to the UB Task Force."]}}
+_MINA_FIGHT = {"name": "Captain Mina", "class": "CAPTAIN", "sprite": "mina.png", "team": [707, 210, 756, 40, 743], "levels": [61] * 5,
+               "held": [None, None, None, None, "FAIRIUM_Z"], "is_boss_battle": True, "rewards": {"balls": 5},
+               "movesets": {"707": ["DAZZLING-GLEAM", "FLASH-CANNON", "LIGHT-SCREEN", "REFLECT"], "210": ["CRUNCH", "PLAY-ROUGH", "EARTHQUAKE", "STONE-EDGE"],
+                            "756": ["SPORE", "MOONBLAST", "DREAM-EATER", "GIGA-DRAIN"], "40": ["DAZZLING-GLEAM", "HYPER-VOICE", "FLAMETHROWER", "ICE-BEAM"],
+                            "743": ["POLLEN-PUFF", "DAZZLING-GLEAM", "PSYCHIC", "ENERGY-BALL"]},
+               "dialogue": {"player_won": ["Mina: Fun! Whoever sent me said you'd be worth a real battle. They were right."]}}
+_NANU_FIGHT = {"name": "Island Kahuna Nanu", "class": "KAHUNA", "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+               "team": [302, 359, 430, 553, 2011], "levels": [63] * 5, "held": [None, None, None, None, "DARKINIUM_Z"],
+               "is_boss_battle": True, "rewards": {"balls": 5},
+               "movesets": {"302": ["POWER-GEM", "DARK-PULSE", "SHADOW-BALL", "TOXIC"], "359": ["NIGHT-SLASH", "PSYCHO-CUT", "SUCKER-PUNCH", "AERIAL-ACE"],
+                            "430": ["AERIAL-ACE", "SUCKER-PUNCH", "SNARL", "PSYCHIC"], "553": ["CRUNCH", "DRAGON-CLAW", "AERIAL-ACE", "EARTHQUAKE"],
+                            "2011": ["POWER-GEM", "FAKE-OUT", "DARK-PULSE", "THUNDERBOLT"]},
+               "dialogue": {"player_won": ["Nanu: ...Yeah. You'll do. The last one's the worst of 'em."]}}
+_UB_SUN = "world:alola_story:version_sun"
+
+# mission 1 + 3: Route 8's motel (room 142)
+_m8 = ALOLA_ROUTE_8["rooms"]["motel_142"]
+_add_person(_m8, *_open_near("ROUTE8_ROOM_142", 5, 5), [
+    _brief("al_ub1", [], ["Looker: Ah! The Champion! I am Looker, of the International Police. This is my boss, Anabel.",
+                          "Anabel: Ultra Beasts came through Lusamine's wormhole - more than one. We'd rather catch them than "
+                          "harm them, and we need help. First, a battle.",
+                          "Looker: Take these Beast Balls. A Symbiont - UB-01, Nihilego - was seen in Wela Volcano Park and "
+                          "Diglett's Tunnel!"], _ANABEL_FIGHT, look=_ANABEL, who="Anabel"),
+    _say("Looker", "Looker: UB-01 is in Wela Volcano Park or Diglett's Tunnel. Walk the wild places till it shows itself!",
+         _look=_LOOKER, condition=["al_ub1", "not:" + _OWN(793)]),
+    _brief("al_ub3", ["al_ub2", _OWN(794), _UB_SUN],
+           ["Mina: Hi! I'm an informant - and whoever sent me said to have a serious battle with you.",
+            "Looker: UB-03, Lighting - Xurkitree - in Lush Jungle and at Memorial Hill! More Beast Balls for you."],
+           _MINA_FIGHT, look="sheet:al_mina.png", who="Captain Mina"),
+    _brief("al_ub3", ["al_ub2", _OWN(795), "not:" + _UB_SUN],
+           ["Mina: Hi! I'm an informant - and whoever sent me said to have a serious battle with you.",
+            "Looker: UB-03, Lighting - Xurkitree - in Lush Jungle and at Memorial Hill! More Beast Balls for you."],
+           _MINA_FIGHT, look="sheet:al_mina.png", who="Captain Mina"),
+    _say("Looker", "Looker: Xurkitree - Lush Jungle, or Memorial Hill. Bring it back in one of those Beast Balls!",
+         _look=_LOOKER, condition=["al_ub3", "not:" + _OWN(796)]),
+    _say("Looker", "Looker: The Task Force has moved on to the Route 13 motel, on Ula'ula!", _look=_LOOKER,
+         condition=["al_ub3", _OWN(796)])])
+# mission 2: Route 2's motel (upstairs)
+_m2 = ALOLA_ROUTE_2["rooms"]["motel_2f"]
+_add_person(_m2, *_open_near("ALOLA_R2_ROOM_50", 5, 5), [
+    _say("Anabel", "Anabel: Our new base. Catch UB-01 first - Wela Volcano Park, Diglett's Tunnel.", _look=_ANABEL,
+         condition=[ALOLA_CHAMP, "al_ub1", "not:" + _OWN(793)]),
+    _brief("al_ub2", ["al_ub1", _OWN(793), _UB_SUN],
+           ["Anabel: Well done. Nanu says the next sighting is more than one - UB-02, Absorption: Buzzwole.",
+            "Looker: Two of them, in Melemele Meadow! Ten more Beast Balls, from Wicke."], look=_ANABEL, who="Anabel"),
+    _brief("al_ub2", ["al_ub1", _OWN(793), "not:" + _UB_SUN],
+           ["Anabel: Well done. Nanu says the next sighting is more than one - UB-02, Beauty: Pheromosa.",
+            "Looker: Four of them, in Verdant Cavern! Ten more Beast Balls, from Wicke."], look=_ANABEL, who="Anabel"),
+    _say("Anabel", "Anabel: Report to Looker at the Route 8 motel - another sighting came in on Akala.", _look=_ANABEL,
+         condition=["al_ub2"])])
+# missions 4 + 5: Route 13's motel (room 249)
+_m13 = ALOLA_ROUTE_13["rooms"]["motel_249"]
+_add_person(_m13, *_open_near("ALOLA_R13_ROOM_249", 5, 5), [
+    _brief("al_ub4", ["al_ub3", _OWN(796), _UB_SUN],
+           ["Looker: UB-04, Blade - Kartana! In Malie Garden and on Route 17. Beast Balls, as always!"]),
+    _brief("al_ub4", ["al_ub3", _OWN(796), "not:" + _UB_SUN],
+           ["Looker: UB-04, Blaster - Celesteela! In Malie Garden and Haina Desert. Beast Balls, as always!"]),
+    _brief("al_ub5", ["al_ub4", _OWN(798), _UB_SUN],
+           ["Nanu: The last one's the toughest. Let's see if you can handle it.",
+            "Looker: UB-05, Glutton - Guzzlord. Nanu is leading it into Resolution Cave, past Poni Meadow!"],
+           _NANU_FIGHT, look=_NANU, who="Nanu"),
+    _brief("al_ub5", ["al_ub4", _OWN(797), "not:" + _UB_SUN],
+           ["Nanu: The last one's the toughest. Let's see if you can handle it.",
+            "Looker: UB-05, Glutton - Guzzlord. Nanu is leading it into Resolution Cave, past Poni Meadow!"],
+           _NANU_FIGHT, look=_NANU, who="Nanu"),
+    _say("Looker", "Looker: Guzzlord waits in Resolution Cave's inner chamber. The last mission, Champion!", _look=_LOOKER,
+         condition=["al_ub5", "not:" + _OWN(799)]),
+    _say("Looker", "Looker: Every Ultra Beast caught! Wicke wants to thank you herself - Aether Paradise, Secret Lab B.",
+         _look=_LOOKER, condition=["al_ub5", _OWN(799)])])
+# the end: Wicke's thanks, Lab B
+_add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 6, 4), [
+    {"text": "Wicke", "action": "EVENT", "_look": "sheet:al_wicke.png", "condition": ["al_ub5", _OWN(799), "not:al_ub_done"],
+     "event": {"lines": ["Wicke: Every Ultra Beast safe and sound - on behalf of the Aether Foundation, thank you!",
+                         "Anabel: Looker and I are off on our paid leave. HQ asked me to pass this on.",
+                         "{player_name} received a Big Nugget and ten Beast Balls!"],
+               "flag": "al_ub_done", "gift_item": {"BIG_NUGGET": 1, "BEAST_BALL": 10}}}])
+
+# ---- the Ultra Warp Ride's worlds (14c): from the Altar of the Sunne / Moone's Ultra Wormhole (its "Ultra Warp Ride"
+# button: src/minigames/ultra_warp_ride.py) into the hole you dive through - the four Ultra Space Wilds (Ultra Moon's
+# zones 333-336) or an Ultra Beast's world (321, 326-330, 332). Each walked from Ultra Moon's own zone; you come out of the
+# wormhole at the zone's start, which is also the way back (to the Altar), and the ride on (the area's "Ultra Warp Ride").
+# The one Pokemon waiting there is the ride's (src/world/beast_hunt.py visitor). Ultra Desert and Ultra Forest: their walk
+# grids come out walled almost everywhere (dunes and the paper trees' collision) - their floor opened wherever the file
+# has floor (as Resolution Cave's chamber). The Ultra Ruin's shelter (zone 331) is left for later.
+_WR_WORLDS = {"ULTRA_SPACE_CLIFF": ("ULTRA_WILDS_1", (14, 35)), "ULTRA_SPACE_ROCKY": ("ULTRA_WILDS_2", (15, 35)),
+              "ULTRA_SPACE_CAVE": ("ULTRA_WILDS_3", (15, 36)), "ULTRA_SPACE_WATER": ("ULTRA_WILDS_4", (14, 35)),
+              # (which is which, from their pictures: 333 the windswept clifftop, 334 the dirt path between rock heaps,
+              #  335 the dark cave, 336 the flooded one with its falls)
+              "ULTRA_DEEP_SEA": ("ULTRA_DEEP_SEA", (19, 24)), "ULTRA_PLANT": ("ULTRA_PLANT", (17, 70)),
+              "ULTRA_CRATER": ("ULTRA_CRATER", (58, 56)), "ULTRA_DESERT": ("ULTRA_DESERT", (27, 108)),
+              "ULTRA_FOREST": ("ULTRA_FOREST", (23, 70)), "ULTRA_JUNGLE": ("ULTRA_JUNGLE", (41, 89)),
+              "ULTRA_RUIN": ("ULTRA_RUIN", (24, 84))}
+for _wk, (_gk, (_sx, _sy)) in _WR_WORLDS.items():
+    _wm = route(_gk, {})
+    if _gk in ("ULTRA_DESERT", "ULTRA_FOREST"):
+        _fb = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sm_3d",
+                                    "A_%s.npz" % _gk))["bdhc"][..., 0]
+        _wr = [list(r) for r in _wm["art"]]
+        for _y, _r in enumerate(_wr):
+            for _x, _c in enumerate(_r):
+                if _c == "c" and _np.isfinite(_fb[_y][_x]):
+                    _r[_x] = "."
+        _wm["art"] = ["".join(r) for r in _wr]
+    _open = [(x, y) for y, r in enumerate(_wm["art"]) for x, c in enumerate(r) if c in '."s']
+    _ex = min(_open, key=lambda t: (abs(t[0] - _sx) + abs(t[1] - _sy), t[1], t[0]))
+    _set_ch(_wm, _ex[0], _ex[1], "e", "ALTAR_SUNNE_MOONE")
+    _wm["split"] = True   # (a world in parts the game joins by its own ways: you walk what the wormhole opens onto)
+    MAPS[_wk] = _wm
+
+# ================================================================================ batch 14d (alola-ahead, 12-01)
+# Post-game 1, part d: the title defenses (src/world/alola_title.py). Once you're Champion the League runs again - each
+# Elite Four member's rematch (Ultra Moon's Lv. 66 teams: al_e4r_<name>), the Champion's platform lit again by all four,
+# and in the Champion's chamber a challenger for your title (USUM's list in turn). A win: the count goes up, the Elite
+# Four reset, the Tapus you beat but didn't catch return. (Poni Gauntlet is main's batch 11: on its Poni world.)
+from src.world import alola_title_data as _atd   # noqa: E402
+_E4R = ["al_e4r_" + e for e in ("molayne", "olivia", "acerola", "kahili")]
+for _rk in ("molayne", "olivia", "acerola", "kahili"):
+    _ppl = _LG_ROOMS[_rk]["people"]
+    _i = next(i for i, o in enumerate(_ppl) for c in (o if isinstance(o, list) else [o])
+              if isinstance(c, dict) and (c.get("event") or {}).get("flag") == "al_e4_" + _rk)
+    _opts = _ppl[_i] if isinstance(_ppl[_i], list) else [_ppl[_i]]
+    _first = next(c for c in _opts if (c.get("event") or {}).get("flag") == "al_e4_" + _rk)
+    _b = dict(_first["event"]["battle"], **_atd.ELITE_FOUR[_rk])
+    _b.pop("team_choice", None)
+    _ppl[_i] = [{"text": _first["text"], "action": "EVENT", "_look": _first.get("_look"), "condition": [ALOLA_CHAMP, "not:al_e4r_" + _rk],
+                 "event": {"lines": ["%s: The Champion returns! Show me you still deserve that title." % _rk.title()],
+                           "flag": "al_e4r_" + _rk, "battle": _b}}] + list(_opts)
+ALOLA_POKEMON_LEAGUE.setdefault("barred", []).append(
+    {"tiles": [[_cx, _cy]], "until": {"condition": list(_E4R)}, "when": {"condition": [ALOLA_CHAMP]}, "look": "unseen",
+     "lines": ["(The platform is dark. To defend your title, beat all four of the Elite Four again.)"]})
+_hau_i = next(i for i, o in enumerate(_cr["people"]) for c in (o if isinstance(o, list) else [o])
+              if isinstance(c, dict) and (c.get("event") or {}).get("flag") == ALOLA_CHAMP)
+_hau_opts = _cr["people"][_hau_i] if isinstance(_cr["people"][_hau_i], list) else [_cr["people"][_hau_i]]
+_hau_opts = [o for o in _hau_opts if o.get("condition") != [ALOLA_CHAMP]]   # (Hau's word after the title: the throne's the
+#  challengers' now - Hau among them)
+_cr["people"][_hau_i] = [{"text": "Challenger", "action": "EVENT", "_look": "sheet:kx_ace_m.png",
+                          "condition": [ALOLA_CHAMP] + _E4R + ["not:world:alola_title:pending"],
+                          "event": {"lines": ["A challenger has come for your title!"], "world": "alola_title"}}] + list(_hau_opts)
+_cr.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["world:alola_title:pending"], "cast": [], "call": [],
+     "event": {"world": "alola_title", "after": True, "lines": ["Kukui: Woo! The Champion holds on to the title!"]}})
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)

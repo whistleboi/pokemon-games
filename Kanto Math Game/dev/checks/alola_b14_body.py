@@ -4,6 +4,7 @@
 # Screenshots: dev/checks/out/alola_b14_*.png. Glue after harness_head.py:
 #   bash dev/checks/run.sh alola_b14
 import json
+from types import SimpleNamespace as _NS
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
 
 fails = []
@@ -26,6 +27,10 @@ CHAMP = "beat_alola_champion"
 
 def _opts_of(people):
     return [c for o in people for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+
+
+def _ev(people, flag):
+    return next((c for c in _opts_of(people) if (c.get("event") or {}).get("flag") == flag), None)
 
 
 def _at(m, ch):
@@ -112,5 +117,164 @@ for _key in ("RUINS_OF_CONFLICT", "RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE", "HAINA_
         _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
         _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
         check(not _h, f"{_k}: its scene covers every walked tile ({_h[:4]})")
+
+print("6) 14b: Resolution Cave and the Battle Tree")
+RC = _tm["RESOLUTION_CAVE"]
+check(RC["exits"].get("e") == "PONI_MEADOW" and "inner" in (RC.get("inside") or {}).values() and RC["rooms"]["inner"].get("boss_spot")
+      and _sp["RESOLUTION_CAVE"]["area_boss"]["id"] == 718 and not _sp["RESOLUTION_CAVE"]["trainer_pool"],
+      "Resolution Cave: from Poni Meadow, down to the inner chamber - Zygarde Lv. 60 on its platform")
+BT = _tm["BATTLE_TREE"]
+_bo = _opts_of(BT["people"])
+_leg = {c["event"]["flag"]: c for c in _bo if (c.get("event") or {}).get("flag") in ("al_tree_red", "al_tree_blue")}
+check(set(_leg) == {"al_tree_red", "al_tree_blue"} and all(c["event"].get("also_flags") == ["al_tree_met"] and c["condition"][0] == CHAMP
+                                                          for c in _leg.values())
+      and _leg["al_tree_red"]["event"]["battle"]["levels"][0] == 74, "the Battle Tree: Red and Blue the first time (pick one; Ultra Moon's teams)")
+_fac = sorted(c.get("facility") for c in _bo if c.get("action") == "FRONTIER")
+check(_fac == ["tree", "tree_double"] and BT["exits"].get("v") == "PONI_GAUNTLET", f"the Single and Double Battle counters ({_fac})")
+from src.world import frontier as _fr
+story.story_flags.update({"frontier_tree_double_wins": 0, "frontier_tree_wins": 0})
+_t = _fr.next_trainer(g, "tree_double")
+check(_t.get("double") and len(_t["team"]) == 4, f"a Double Battle streak: four Pokemon a side ({len(_t['team'])})")
+story.story_flags["frontier_tree_wins"] = _fr.goal(g, "tree")
+_b = _fr.next_trainer(g, "tree")
+check(_b["name"] == "Battle Legend Red" and _b["team"][0] == 25 and _b["movesets"]["25"][0] == "VOLT-TACKLE",
+      "the streak's end: Battle Legend Red")
+story.story_flags["frontier_tree_double_wins"] = _fr.goal(g, "tree_double")
+_b = _fr.next_trainer(g, "tree_double")
+check(_b["name"] == "Battle Legend Blue" and _b.get("double"), "and Blue's, a Double Battle")
+_lines = _fr.after_battle(g, "tree", True)
+check(any("Tree" in l for l in _lines) and story.story_flags.get("frontier_tree_silver"), f"Red beaten: your name on the Tree's board ({_lines[:1]})")
+_ent = next(((x, y) for y, r in enumerate(RC["art"]) for x, c in enumerate(r) if c == "e"), None)
+st = walked("RESOLUTION_CAVE", (_ent[0], _ent[1] + 1))
+if hasattr(st, "draw"):
+    st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_03_resolution.png")
+for _k, _m in [("RESOLUTION_CAVE", RC), ("RESOLUTION_CAVE/inner", RC["rooms"]["inner"]), ("BATTLE_TREE", BT)]:
+    _p = (_m.get("roofs") or {}).get("_picture") or {}
+    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
+    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
+    check(not _h, f"{_k}: its scene covers every walked tile ({_h[:4]})")
+
+print("7) 14c: Looker and Anabel's Ultra Beasts")
+_flags_at = {}
+for _k, _r in (("ALOLA_ROUTE_8", "motel_142"), ("ALOLA_ROUTE_2", "motel_2f"), ("ALOLA_ROUTE_13", "motel_249"), ("AETHER_PARADISE", "lab_b")):
+    for c in _opts_of(_tm[_k]["rooms"][_r]["people"]):
+        f = (c.get("event") or {}).get("flag")
+        if f and f.startswith("al_ub"):
+            _flags_at.setdefault(f, set()).add(_k)
+check(_flags_at == {"al_ub1": {"ALOLA_ROUTE_8"}, "al_ub2": {"ALOLA_ROUTE_2"}, "al_ub3": {"ALOLA_ROUTE_8"},
+                    "al_ub4": {"ALOLA_ROUTE_13"}, "al_ub5": {"ALOLA_ROUTE_13"}, "al_ub_done": {"AETHER_PARADISE"}},
+      f"the missions, motel by motel ({ {k: sorted(v) for k, v in sorted(_flags_at.items())} })")
+_hunt = {k: [e["id"] for e in v.get("beast_hunt", [])] for k, v in _sp.items() if v.get("beast_hunt")}
+check(_hunt.get("WELA_VOLCANO_PARK") == [793] and _hunt.get("DIGLETTS_TUNNEL") == [793] and _hunt.get("MELEMELE_MEADOW") == [794]
+      and _hunt.get("VERDANT_CAVERN") == [795] and _hunt.get("LUSH_JUNGLE") == [796] and _hunt.get("MALIE_GARDEN") == [798, 797]
+      and _hunt.get("RESOLUTION_CAVE") == [799] and _hunt.get("PONI_GROVE") == [806, 805],
+      f"each Ultra Beast at its Sun / Moon spot (Blacephalon / Stakataka at Poni Grove after) ({len(_hunt)} places)")
+from src.world import beast_hunt as _bh
+import random as _rnd
+_bh.CHANCE = 1.0
+story.story_flags.pop("al_ub1", None)
+check(_bh.roll(g, "DIGLETTS_TUNNEL", _rnd.Random(1)) is None, "no Ultra Beast before the mission")
+story.story_flags["al_ub1"] = True
+_u = _bh.roll(g, "DIGLETTS_TUNNEL", _rnd.Random(1))
+check(_u is not None and _u.id == 793 and _u.level == 55, f"on the mission: Nihilego Lv. 55 among Diglett's Tunnel's wild ({getattr(_u, 'id', None)}, {getattr(_u, 'level', None)})")
+st = walked("DIGLETTS_TUNNEL", tuple(next((x, y) for y, r in enumerate(_tm["DIGLETTS_TUNNEL"]["art"]) for x, c in enumerate(r) if c == ".")))
+_w = st._make_wild(_rnd.Random(2)) if hasattr(st, "_make_wild") else None
+check(_w is not None and _w.id == 793, f"the walked map's wild walkers: Nihilego ({getattr(_w, 'id', None)})")
+_saved = list(story.player_team)
+story.player_team.append(_u)
+check(story.special_condition("world:beast_hunt:own_793") and _bh.roll(g, "DIGLETTS_TUNNEL") is None,
+      "once you own one: the next mission opens, no more Nihilego")
+story.player_team[:] = _saved
+_bh.CHANCE = 0.25
+
+print("8) 14c: the Ultra Warp Ride")
+from src.minigames import ultra_warp_ride as _uw
+_alt = [m for m in _sp["ALTAR_SUNNE_MOONE"]["route_menu"] if (m.get("event") or {}).get("minigame") == "ultra_warp_ride"]
+check(len(_alt) == 1 and _alt[0]["condition"] == CHAMP, "the Altar's Ultra Wormhole: the Ultra Warp Ride, for the Champion")
+_worlds = ["ULTRA_SPACE_CLIFF", "ULTRA_SPACE_WATER", "ULTRA_SPACE_ROCKY", "ULTRA_SPACE_CAVE", "ULTRA_DEEP_SEA", "ULTRA_PLANT",
+           "ULTRA_CRATER", "ULTRA_DESERT", "ULTRA_FOREST", "ULTRA_JUNGLE", "ULTRA_RUIN"]
+check(all(_tm[w]["exits"].get("e") == "ALTAR_SUNNE_MOONE" and _sp[w].get("warp_visitor") and not _sp[w].get("area_boss") for w in _worlds),
+      "eleven worlds walked from Ultra Moon's zones, each with its way back and the ride on")
+_r = _rnd.Random(5)
+_wl = {_uw.landing(story, c, 0, _r)["area"] for c in ("red", "blue", "green", "yellow")}
+check(_wl == {"ULTRA_SPACE_CLIFF", "ULTRA_SPACE_WATER", "ULTRA_SPACE_ROCKY", "ULTRA_SPACE_CAVE"}, f"red / blue / green / yellow: the four Wilds ({sorted(_wl)})")
+_wb = {(_uw.landing(story, "white", 0, _r)["area"], _uw.landing(story, "white", 0, _r)["id"]) for _ in range(40)}
+check({a for a, _ in _wb} <= {a for a, _ in _uw.BEAST_WORLDS["SUN"] + _uw.BEAST_WORLDS["MOON"]} and len(_wb) >= 3,
+      f"white: an Ultra Beast's world ({len(_wb)} seen)")
+_near = sum(1 for _ in range(400) if _uw.landing(story, "red", 0, _r).get("legend"))
+_far = sum(1 for _ in range(400) if _uw.landing(story, "red", _uw.MAX_LY, _r, 3).get("legend"))
+check(_far > 3 * max(1, _near), f"farther and a bigger ring: far better odds of a Legendary ({_near} near, {_far} far of 400)")
+_done = []
+mg = _uw.UltraWarpRide(g, lambda won: _done.append(won), seed=4)
+mg._play()
+for _ in range(60 * 12):
+    mg.update()
+    if mg.hole:
+        break
+mg.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_06_ride.png")
+if mg.hole:
+    mg._answer([str(o) for o in mg.hole["q"][2]].index(str(mg.hole["q"][1])))
+_land = story.story_flags.get(_uw.FLAG)
+check(mg.phase == "WON" and isinstance(_land, dict) and _land.get("area") in _worlds and _land.get("level") == 60,
+      f"a right answer dives into the hole: {_land}")
+if isinstance(_land, dict):
+    _wm = _tm[_land["area"]]
+    _ex = next((x, y) for y, r in enumerate(_wm["art"]) for x, c in enumerate(r) if c == "e")
+    st = walked(_land["area"], _ex)
+    _v = st._make_wild(_rnd.Random(1)) if hasattr(st, "_make_wild") else None
+    check((_v is None and _land["id"] in {getattr(m.payload, "id", 0) for f in st.run.floors for m in getattr(f, "movers", []) if m.kind == "wild"})
+          or (_v is not None and _v.id == _land["id"]), f"there: the ride's one Pokemon ({_land['id']})")
+    check(_uw.FLAG not in story.story_flags, "once a visit: it doesn't come again")
+    st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_04_warp.png")
+for _i, _w in enumerate(("ULTRA_SPACE_CLIFF", "ULTRA_SPACE_WATER", "ULTRA_SPACE_ROCKY", "ULTRA_SPACE_CAVE")):
+    _ex = next((x, y) for y, r in enumerate(_tm[_w]["art"]) for x, c in enumerate(r) if c == "e")
+    st = walked(_w, (_ex[0], _ex[1] - 1))
+    st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_05_wilds{_i + 1}.png")
+for _w in _worlds:
+    _m = _tm[_w]
+    _p = (_m.get("roofs") or {}).get("_picture") or {}
+    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
+    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
+    check(not _h, f"{_w}: its scene covers every walked tile ({_h[:4]})")
+
+print("9) 14d: the title defenses")
+from src.world import alola_title as _at
+L = _tm["ALOLA_POKEMON_LEAGUE"]
+_r4 = {}
+for _e in ("molayne", "olivia", "acerola", "kahili"):
+    _o = _ev(L["rooms"][_e]["people"], "al_e4r_" + _e)
+    _r4[_e] = _o and _o["condition"] == [CHAMP, "not:al_e4r_" + _e] and min(_o["event"]["battle"]["levels"]) == 66
+check(all(_r4.values()), f"the Elite Four again once you're Champion: their Lv. 66 rematch teams ({_r4})")
+check(any(b.get("when", {}).get("condition") == [CHAMP] and set(b["until"]["condition"]) == {"al_e4r_molayne", "al_e4r_olivia", "al_e4r_acerola", "al_e4r_kahili"}
+          for b in L.get("barred", [])), "the Champion's platform: all four again first")
+_chal = [c for c in _opts_of(L["rooms"]["champion"]["people"]) if (c.get("event") or {}).get("world") == "alola_title"]
+_scn = [s for s in L["rooms"]["champion"].get("scenes") or [] if (s.get("event") or {}).get("after")]
+check(len(_chal) == 1 and len(_scn) == 1, "the Champion's chamber: a challenger, and each defense counted")
+from src.states.overworld import common as _cm2
+_st = _cm2._region_starter_id(g)
+_c0, _c1 = _at.challenger(story, 0), _at.challenger(story, 1)
+check(_c0["name"] == "Pokemon Trainer Hau" and _c0["team"][-1] == {722: 730, 725: 724, 728: 727}.get(_st, 730) and _c1["name"] == "Pokemon Trainer Gladion"
+      and _at.challenger(story, 11)["name"] == "Pokemon Trainer Hau", f"USUM's challengers in turn, Hau's starter by yours ({_c0['team']})")
+story.story_flags.update({"al_title_won_0": True, "RUINS_OF_CONFLICT_boss_defeated": True, **{"al_e4r_" + e: True for e in _at.E4}})
+check(story.special_condition("world:alola_title:pending"), "a defense won: waiting to be counted")
+_shown = []
+_at.event(_NS(game=g), {"world": "alola_title", "after": True}, [], lambda ls: _shown.extend(ls))
+check(not story.special_condition("world:alola_title:pending") and _at.won(story) == 1 and not any(story.story_flags.get("al_e4r_" + e) for e in _at.E4)
+      and not story.story_flags.get("RUINS_OF_CONFLICT_boss_defeated"),
+      f"counted: the Elite Four reset, Tapu Koko back at its ruins ({_shown})")
+
+story.story_flags.update({"al_e4r_" + e: True for e in _at.E4}, al_hall_of_fame=True, hall_of_fame_due_ALOLA_POKEMON_LEAGUE=True)
+_cs = L["rooms"]["champion"]
+_cxy = next((x, y + 1) for y, r in enumerate(_cs["art"]) for x, c in enumerate(r) if c == "N")
+st = town("ALOLA_POKEMON_LEAGUE", _cxy, room="champion", face=(0, -1))
+_ok = talk(st, "Challenger")
+for _ in range(400):
+    if "Battle" in type(g.current_state).__name__ or "Intro" in type(g.current_state).__name__:
+        break
+    settle(1)
+_cur = g.current_state
+_nx = getattr(_cur, "next_state", None) or _cur
+check(_ok and "Battle" in type(_nx).__name__ and [p.id for p in getattr(_nx, "opponent_team", [])][:1] == [_at.challenger(story, 1)["team"][0]],
+      f"talk to the challenger: the next defense's battle ({type(_cur).__name__}, {[p.id for p in getattr(_nx, 'opponent_team', [])]})")
 
 print(f"\n##### {len(fails)} failures")

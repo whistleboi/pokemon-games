@@ -23,6 +23,15 @@
   "PONI_WILDS_SUN_DAY_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
   "PONI_WILDS_NIGHT_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
   "PONI_WILDS_DAY_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "RESOLUTION_CAVE_MOON_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
+  "RESOLUTION_CAVE_MOON_NIGHT_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
+  "RESOLUTION_CAVE_MOON_DAY_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
+  "RESOLUTION_CAVE_SUN_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
+  "RESOLUTION_CAVE_SUN_NIGHT_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
+  "RESOLUTION_CAVE_SUN_DAY_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
+  "RESOLUTION_CAVE_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
+  "RESOLUTION_CAVE_NIGHT_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
+  "RESOLUTION_CAVE_DAY_PERCENTAGES": {"42": 40, "2009": 30, "715": 15, "621": 15},
   "HAINA_DESERT_MOON_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
   "HAINA_DESERT_MOON_NIGHT_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
   "HAINA_DESERT_MOON_DAY_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
@@ -585,216 +594,17 @@
   "MELEMELE_SEA_SOS_PERCENTAGES": {"370": 136, "746": 136, "130": 64, "224": 48, "368": 13, "747": 96, "366": 72, "129": 72, "223": 68, "222": 40, "367": 11, "72": 24, "456": 24, "278": 24, "458": 20},
   "PIKACHU_VALLEY_PERCENTAGES": {"25": 100},
   "STORY_PROGRESSION": {
-    "ULTRA_RUIN": {
-      "area_type": "dungeon",
-      "route_name": "Ultra Ruin",
-      "region": "ALOLA",
-      "battle_type": "cave",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "area_boss": {
-        "id": 799, "level": 60,
-        "name": "Guzzlord",
-        "victory_flag": "ULTRA_RUIN_boss_defeated"
-      },
-      "route_menu": [
-        {
-          "text": "Ultra Ruin",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD"
-        },
-        {
-          "text": "Ultra Space",
-          "action": "EXIT",
-          "target_area": "ULTRA_SPACE",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "ULTRA_SPACE"
-    },
-    "ULTRA_FOREST": {
-      "area_type": "dungeon",
-      "route_name": "Ultra Forest",
-      "region": "ALOLA",
-      "battle_type": "cave",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "area_boss": {
-        "id": 798,
-        "name": "Kartana",
-        "victory_flag": "ULTRA_FOREST_boss_defeated"
-      },
-      "route_menu": [
-        {
-          "text": "Ultra Forest",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD"
-        },
-        {
-          "text": "Ultra Space",
-          "action": "EXIT",
-          "target_area": "ULTRA_SPACE",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "ULTRA_SPACE"
-    },
-    "ULTRA_CRATER": {
-      "area_type": "dungeon",
-      "route_name": "Ultra Crater",
-      "region": "ALOLA",
-      "battle_type": "cave",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "area_boss": {
-        "id": 797,
-        "name": "Celesteela",
-        "victory_flag": "ULTRA_CRATER_boss_defeated"
-      },
-      "route_menu": [
-        {
-          "text": "Ultra Crater",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD"
-        },
-        {
-          "text": "Ultra Space",
-          "action": "EXIT",
-          "target_area": "ULTRA_SPACE",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "ULTRA_SPACE"
-    },
-    "ULTRA_PLANT": {
-      "area_type": "dungeon",
-      "route_name": "Ultra Plant",
-      "region": "ALOLA",
-      "battle_type": "cave",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "area_boss": {
-        "id": 796, "level": 60,
-        "name": "Xurkitree",
-        "victory_flag": "ULTRA_PLANT_boss_defeated"
-      },
-      "route_menu": [
-        {
-          "text": "Ultra Plant",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD"
-        },
-        {
-          "text": "Ultra Space",
-          "action": "EXIT",
-          "target_area": "ULTRA_SPACE",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "ULTRA_SPACE"
-    },
-    "ULTRA_DESERT": {
-      "area_type": "dungeon",
-      "route_name": "Ultra Desert",
-      "region": "ALOLA",
-      "battle_type": "cave",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "area_boss": {
-        "id": 795,
-        "name": "Pheromosa",
-        "victory_flag": "ULTRA_DESERT_boss_defeated"
-      },
-      "route_menu": [
-        {
-          "text": "Ultra Desert",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD"
-        },
-        {
-          "text": "Ultra Space",
-          "action": "EXIT",
-          "target_area": "ULTRA_SPACE",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "ULTRA_SPACE"
-    },
-    "ULTRA_JUNGLE": {
-      "area_type": "dungeon",
-      "route_name": "Ultra Jungle",
-      "region": "ALOLA",
-      "battle_type": "cave",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "area_boss": {
-        "id": 794, "level": 60,
-        "name": "Buzzwole",
-        "victory_flag": "ULTRA_JUNGLE_boss_defeated"
-      },
-      "route_menu": [
-        {
-          "text": "Ultra Jungle",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD"
-        },
-        {
-          "text": "Ultra Space",
-          "action": "EXIT",
-          "target_area": "ULTRA_SPACE",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "ULTRA_SPACE"
-    },
-    "ULTRA_DEEP_SEA": {
-      "area_type": "dungeon",
-      "route_name": "Ultra Deep Sea",
-      "region": "ALOLA",
-      "battle_type": "cave",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [],
-      "area_boss": {
-        "id": 793, "level": 60,
-        "name": "Nihilego",
-        "victory_flag": "ULTRA_DEEP_SEA_boss_defeated"
-      },
-      "route_menu": [
-        {
-          "text": "Ultra Deep Sea",
-          "action": "BOSS",
-          "condition": "boss_not_defeated",
-          "color": "GOLD"
-        },
-        {
-          "text": "Ultra Space",
-          "action": "EXIT",
-          "target_area": "ULTRA_SPACE",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "ULTRA_SPACE"
-    },
+    "ULTRA_RUIN": {"area_type": "dungeon", "route_name": "Ultra Ruin", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_FOREST": {"area_type": "dungeon", "route_name": "Ultra Forest", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_CRATER": {"area_type": "dungeon", "route_name": "Ultra Crater", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_PLANT": {"area_type": "dungeon", "route_name": "Ultra Plant", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_DESERT": {"area_type": "dungeon", "route_name": "Ultra Desert", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_JUNGLE": {"area_type": "dungeon", "route_name": "Ultra Jungle", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_DEEP_SEA": {"area_type": "dungeon", "route_name": "Ultra Deep Sea", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_SPACE_CLIFF": {"area_type": "dungeon", "route_name": "Ultra Space Wilds", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_SPACE_WATER": {"area_type": "dungeon", "route_name": "Ultra Space Wilds", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_SPACE_ROCKY": {"area_type": "dungeon", "route_name": "Ultra Space Wilds", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
+    "ULTRA_SPACE_CAVE": {"area_type": "dungeon", "route_name": "Ultra Space Wilds", "region": "ALOLA", "battle_type": "cave", "wild_pool_percentages": null, "min_rounds": 0, "trainer_pool": [], "warp_visitor": true, "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, {"text": "Back to Alola", "action": "EXIT", "target_area": "ALTAR_SUNNE_MOONE", "condition": "can_exit", "color": "RED"}], "next_area": "ALTAR_SUNNE_MOONE"},
     "ROCKET_CASTLE": {
       "area_type": "dungeon",
       "route_name": "Team Rocket's Castle",
@@ -904,88 +714,16 @@
       ],
       "next_area": "AETHER_PARADISE"
     },
-    "BATTLE_TREE": {
-      "area_type": "dungeon",
-      "route_name": "Battle Tree",
-      "region": "ALOLA",
-      "battle_type": "field",
-      "wild_pool_percentages": null,
-      "min_rounds": 0,
-      "trainer_pool": [
-        {
-          "name": "Pokemon Trainer Red",
-          "class": "PKMN_TRAINER",
-          "sprite": "red.png",
-          "team": [25, 131, 143, 3, 6, 9],
-          "rewards": {
-            "balls": 5
-          }
-        },
-        {
-          "name": "Pokemon Trainer Blue",
-          "class": "PKMN_TRAINER",
-          "sprite": "blue.png",
-          "team": [65, 68, 142, 2017, 59, 130],
-          "rewards": {
-            "balls": 10
-          },
-          "is_boss_battle": true,
-          "victory_flag": "battle_tree_cleared"
-        }
-      ],
-      "route_menu": [
-        {
-          "text": "CLIMB THE BATTLE TREE",
-          "action": "GALACTIC_GAUNTLET",
-          "flag_condition": "not battle_tree_cleared",
-          "color": "GOLD"
-        },
-        {
-          "text": "Poni Gauntlet",
-          "action": "EXIT",
-          "target_area": "PONI_GAUNTLET",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "PONI_GAUNTLET"
-    },
-    "RESOLUTION_CAVE": {
+    "BATTLE_TREE": {"area_type": "town", "route_name": "Battle Tree", "region": "ALOLA", "travel_options": [{"text": "Poni Gauntlet", "target_area": "PONI_GAUNTLET"}], "next_area": "PONI_GAUNTLET"},
+    "RESOLUTION_CAVE": {"beast_hunt": [{"id": 799, "level": 70, "when": ["beat_alola_champion", "al_ub5"]}], 
       "area_type": "dungeon",
       "route_name": "Resolution Cave",
       "region": "ALOLA",
+      "version_pools": {"SUN": {"RESOLUTION_CAVE_DAY_PERCENTAGES": "RESOLUTION_CAVE_SUN_DAY_PERCENTAGES", "RESOLUTION_CAVE_NIGHT_PERCENTAGES": "RESOLUTION_CAVE_SUN_NIGHT_PERCENTAGES", "RESOLUTION_CAVE_PERCENTAGES": "RESOLUTION_CAVE_SUN_PERCENTAGES"}, "MOON": {"RESOLUTION_CAVE_DAY_PERCENTAGES": "RESOLUTION_CAVE_MOON_DAY_PERCENTAGES", "RESOLUTION_CAVE_NIGHT_PERCENTAGES": "RESOLUTION_CAVE_MOON_NIGHT_PERCENTAGES", "RESOLUTION_CAVE_PERCENTAGES": "RESOLUTION_CAVE_MOON_PERCENTAGES"}},
       "battle_type": "cave",
-      "wild_pool_percentages": null,
+      "wild_pool_percentages": "RESOLUTION_CAVE_PERCENTAGES",
       "min_rounds": 0,
-      "trainer_pool": [
-        {
-          "name": "Veteran Leticia",
-          "class": "VETERAN",
-          "sprite": "veteran.png",
-          "team": [743, 760],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Backpacker Maria",
-          "class": "CAMPER",
-          "sprite": "camper.png",
-          "team": [310],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Hiker Travis",
-          "class": "HIKER",
-          "sprite": "hiker.png",
-          "team": [2009, 750],
-          "rewards": {
-            "balls": 4
-          }
-        }
-      ],
+      "trainer_pool": [],
       "area_boss": {
         "id": 718, "level": 60,
         "name": "Zygarde",
@@ -1330,7 +1068,7 @@
       "next_area": "PONI_GROVE",
         "sos_pool": "PONI_PLAINS_SOS_PERCENTAGES"
     },
-    "PONI_GROVE": {
+    "PONI_GROVE": {"beast_hunt": [{"id": 806, "level": 60, "when": ["beat_alola_champion", "al_ub_done", "world:alola_story:version_sun"]}, {"id": 805, "level": 60, "when": ["beat_alola_champion", "al_ub_done", "not:world:alola_story:version_sun"]}], 
       "area_type": "wild_route",
       "route_name": "Poni Grove",
       "region": "ALOLA",
@@ -1650,7 +1388,7 @@
       ],
       "next_area": "MOUNT_HOKULANI"
     },
-    "HAINA_DESERT": {
+    "HAINA_DESERT": {"beast_hunt": [{"id": 797, "level": 60, "when": ["beat_alola_champion", "al_ub4", "not:world:alola_story:version_sun"]}], 
       "area_type": "dungeon",
       "route_name": "Haina Desert",
       "weather": "SAND",
@@ -1941,7 +1679,7 @@
       "next_area": "ALOLA_ROUTE_11",
         "sos_pool": "ALOLA_ROUTE_12_SOS_PERCENTAGES"
     },
-    "MALIE_GARDEN": {
+    "MALIE_GARDEN": {"beast_hunt": [{"id": 798, "level": 60, "when": ["beat_alola_champion", "al_ub4", "world:alola_story:version_sun"]}, {"id": 797, "level": 60, "when": ["beat_alola_champion", "al_ub4", "not:world:alola_story:version_sun"]}], 
       "area_type": "wild_route",
       "route_name": "Malie Garden",
       "region": "ALOLA",
@@ -2628,7 +2366,7 @@
       "next_area": "MELEMELE_MEADOW",
         "sos_pool": "SEAWARD_CAVE_SOS_PERCENTAGES"
     },
-    "MELEMELE_MEADOW": {
+    "MELEMELE_MEADOW": {"beast_hunt": [{"id": 794, "level": 65, "when": ["beat_alola_champion", "al_ub2", "world:alola_story:version_sun"]}], 
       "area_type": "wild_route",
       "route_name": "Melemele Meadow",
       "region": "ALOLA",
@@ -2915,7 +2653,7 @@
       ],
       "gym": {"trainers": [{"name": "Hala", "class": "ELITE_FOUR", "sprite": "hala.png", "is_boss_battle": true, "team": [297, 57, 760, 62, 740], "levels": [54, 54, 54, 54, 55], "rematch": {"team": [297, 57, 760, 62, 740], "levels": [68, 68, 68, 68, 68], "movesets": {"297": ["FAKE-OUT", "CLOSE-COMBAT", "KNOCK-OFF"], "57": ["CROSS-CHOP", "OUTRAGE", "PUNISHMENT", "PURSUIT"], "760": ["HAMMER-ARM", "BRUTAL-SWING"], "62": ["WATERFALL", "SUBMISSION"], "740": ["ICE-HAMMER", "CLOSE-COMBAT"]}}, "rewards": {"balls": 10}, "dialogue": {"intro": ["Hala: You have grown beyond what I imagined when you first came to Iki Town.", "Let us see how far — with the power of our Pokémon!"], "player_won": ["Hala: Ha ha! Magnificent! Go — Olivia and the others await!"], "player_lost": ["Hala: Still some growing left to do! Come back when you're ready!"]}, "movesets": {"297": ["FAKE-OUT", "CLOSE-COMBAT", "KNOCK-OFF"], "57": ["CROSS-CHOP", "OUTRAGE", "PUNISHMENT", "PURSUIT"], "760": ["HAMMER-ARM", "BRUTAL-SWING"], "62": ["WATERFALL", "SUBMISSION"], "740": ["ICE-HAMMER", "CLOSE-COMBAT"]}}, {"name": "Olivia", "class": "ELITE_FOUR", "sprite": "olivia.png", "is_boss_battle": true, "team": [369, 703, 2014, 476, 745], "levels": [56, 56, 56, 56, 57], "rematch": {"team": [369, 703, 2014, 476, 745], "levels": [68, 68, 68, 68, 68], "movesets": {"369": ["HYDRO-PUMP", "ANCIENT-POWER", "YAWN"], "703": ["POWER-GEM", "MOONBLAST", "REFLECT"], "2014": ["THUNDER-PUNCH", "ROCK-BLAST", "STEAMROLLER"], "476": ["EARTH-POWER", "POWER-GEM", "THUNDER-WAVE", "SANDSTORM"], "745": ["CRUNCH", "STONE-EDGE", "COUNTER", "ROCK-CLIMB"]}}, "rewards": {"balls": 10}, "dialogue": {"intro": ["Olivia: We meet again! This time — no holding back. My Pokémon and I are ready!"], "player_won": ["Olivia: Beautiful battle. Go — Acerola's waiting for you!"], "player_lost": ["Olivia: You'll get there. Keep going!"]}, "movesets": {"369": ["HYDRO-PUMP", "ANCIENT-POWER", "YAWN"], "703": ["POWER-GEM", "MOONBLAST", "REFLECT"], "2014": ["THUNDER-PUNCH", "ROCK-BLAST", "STEAMROLLER"], "476": ["EARTH-POWER", "POWER-GEM", "THUNDER-WAVE", "SANDSTORM"], "745": ["CRUNCH", "STONE-EDGE", "COUNTER", "ROCK-CLIMB"]}}, {"name": "Acerola", "class": "ELITE_FOUR", "sprite": "acerola.png", "is_boss_battle": true, "team": [302, 426, 781, 478, 770], "levels": [56, 56, 56, 56, 57], "rematch": {"team": [302, 426, 781, 478, 770], "levels": [68, 68, 68, 68, 68], "movesets": {"302": ["SHADOW-CLAW", "ZEN-HEADBUTT", "CONFUSE-RAY", "FAKE-OUT"], "426": ["OMINOUS-WIND", "FOCUS-ENERGY", "AMNESIA", "BATON-PASS"], "781": ["SLAM", "SHADOW-BALL", "ENERGY-BALL", "WHIRLPOOL"], "478": ["BLIZZARD", "SHADOW-BALL", "CONFUSE-RAY", "ICE-SHARD"], "770": ["SHADOW-BALL", "EARTH-POWER", "GIGA-DRAIN", "IRON-DEFENSE"]}}, "rewards": {"balls": 10}, "dialogue": {"intro": ["Acerola: Ooh! You made it! My Ghost-types love new challengers!", "Don't be scared — they're mostly friendly!"], "player_won": ["Acerola: You're sooo strong! Go get Kahili!"], "player_lost": ["Acerola: Aww! Come back when you're ready, okay?"]}, "movesets": {"302": ["SHADOW-CLAW", "ZEN-HEADBUTT", "CONFUSE-RAY", "FAKE-OUT"], "426": ["OMINOUS-WIND", "FOCUS-ENERGY", "AMNESIA", "BATON-PASS"], "781": ["SLAM", "SHADOW-BALL", "ENERGY-BALL", "WHIRLPOOL"], "478": ["BLIZZARD", "SHADOW-BALL", "CONFUSE-RAY", "ICE-SHARD"], "770": ["SHADOW-BALL", "EARTH-POWER", "GIGA-DRAIN", "IRON-DEFENSE"]}}, {"name": "Kahili", "class": "ELITE_FOUR", "sprite": "kahili.png", "is_boss_battle": true, "team": [227, 169, 741, 630, 733], "levels": [56, 56, 56, 56, 57], "rematch": {"team": [227, 169, 741, 630, 733], "levels": [68, 68, 68, 68, 68], "movesets": {"227": ["SLASH", "STEEL-WING", "FEINT", "SPIKES"], "169": ["AIR-SLASH", "SWIFT", "SUPERSONIC", "POISON-FANG"], "741": ["REVELATION&NBSP;DANCE", "TEETER-DANCE", "AIR-SLASH", "FEATHER-DANCE"], "630": ["BONE-RUSH", "BRAVE-BIRD", "PUNISHMENT", "FLATTER"], "733": ["BULLET-SEED", "ROCK-BLAST", "BEAK-BLAST", "SCREECH"]}}, "rewards": {"balls": 10}, "dialogue": {"intro": ["Kahili: You've come a long way — literally. World traveler and trial champion.", "Let's see if you've got what it takes for the final round."], "player_won": ["Kahili: Outstanding. The Champion awaits — give it everything you've got!"], "player_lost": ["Kahili: Almost there. Train a bit more and come back."]}, "movesets": {"227": ["SLASH", "STEEL-WING", "FEINT", "SPIKES"], "169": ["AIR-SLASH", "SWIFT", "SUPERSONIC", "POISON-FANG"], "741": ["REVELATION&NBSP;DANCE", "TEETER-DANCE", "AIR-SLASH", "FEATHER-DANCE"], "630": ["BONE-RUSH", "BRAVE-BIRD", "PUNISHMENT", "FLATTER"], "733": ["BULLET-SEED", "ROCK-BLAST", "BEAK-BLAST", "SCREECH"]}}], "leader": {"name": "Professor Kukui (The Royal Mask)", "class": "CHAMPION", "sprite": "kukui.png", "is_boss_battle": true, "team": [745, 2007, 628, 462, 143, 727], "levels": [57, 56, 56, 56, 56, 58], "rematch": {"levels": [70, 70, 70, 70, 70, 70]}, "team_choice": {"722": [745, 2007, 628, 462, 143, 727], "725": [745, 2007, 628, 462, 143, 730], "728": [745, 2007, 628, 462, 143, 724]}, "rewards": {"balls": 20, "ALOLA_HALL_OF_FAME": 1}, "victory_flag": "beat_alola_champion", "dialogue": {"intro": ["Professor Kukui: You've done it! You've completed the Island Challenge — all four islands!", "And now — the first-ever Alola Pokémon League awaits!", "I'll be waiting at the top. Not as the Professor — as the masked Royal!", "Show Alola what you're made of, cousin. YEAH!"], "player_won": ["Professor Kukui: ...YEAH! INCREDIBLE! That was the BEST!", "You are the first-ever Alola Champion! {player_name}!", "The Alola League is real now — because you made it real!", "This is going in every Pokémon research paper I ever write. YEAH!"], "player_lost": ["Professor Kukui: YEAH! Not quite yet — but that was amazing! Try again!"]}, "movesets": {"745": ["STONE-EDGE", "ACCELEROCK", "CRUNCH", "STEALTH-ROCK"], "2007": ["DAZZLING-GLEAM", "BLIZZARD", "ICE-SHARD", "SAFEGUARD"], "628": ["CRUSH-CLAW", "BRAVE-BIRD", "TAILWIND", "WHIRLWIND"], "462": ["THUNDERBOLT", "FLASH-CANNON", "THUNDER-WAVE", "MIRROR-COAT"], "143": ["BODY-SLAM", "CRUNCH", "HEAVY-SLAM", "HIGH&NBSP;HORSEPOWER"], "727": ["FLARE-BLITZ", "DARKEST-LARIAT", "OUTRAGE", "CROSS-CHOP"], "730": ["SPARKLING-ARIA", "MOONBLAST", "AQUA-JET", "HYPER-VOICE"], "724": ["LEAF-BLADE", "SPIRIT-SHACKLE", "BRAVE-BIRD", "SUCKER-PUNCH"]}}}
     },
-    "VERDANT_CAVERN": {
+    "VERDANT_CAVERN": {"beast_hunt": [{"id": 795, "level": 65, "when": ["beat_alola_champion", "al_ub2", "not:world:alola_story:version_sun"]}], 
       "area_type": "dungeon",
       "route_name": "Verdant Cavern",
       "region": "ALOLA",
@@ -2958,7 +2696,7 @@
       "area_boss": {"id": 752, "name": "Totem Araquanid", "victory_flag": "BROOKLET_HILL_boss_defeated"},
         "sos_pool": "BROOKLET_HILL_SOS_PERCENTAGES"
     },
-    "WELA_VOLCANO_PARK": {
+    "WELA_VOLCANO_PARK": {"beast_hunt": [{"id": 793, "level": 55, "when": ["beat_alola_champion", "al_ub1"]}], 
       "area_type": "dungeon",
       "route_name": "Wela Volcano Park",
       "region": "ALOLA",
@@ -2979,7 +2717,7 @@
       "area_boss": { "id": 105, "name": "Totem Marowak (Alolan)", "victory_flag": "WELA_VOLCANO_boss_defeated" },
         "sos_pool": "WELA_VOLCANO_PARK_SOS_PERCENTAGES"
     },
-    "LUSH_JUNGLE": {
+    "LUSH_JUNGLE": {"beast_hunt": [{"id": 796, "level": 65, "when": ["beat_alola_champion", "al_ub3"]}], 
       "area_type": "dungeon",
       "route_name": "Lush Jungle",
       "region": "ALOLA",
@@ -3120,7 +2858,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": null,
       "min_rounds": 0,
-      "route_menu": [
+      "route_menu": [{"text": "Ultra Warp Ride", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "event": {"lines": ["The Ultra Wormhole glows. Your legend is ready to fly - ride on through Ultra Space?"], "minigame": "ultra_warp_ride"}}, 
         {"text": "Encounter Solgaleo", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
         {"text": "LILLIE'S GIFT", "action": "EVENT", "color": "GOLD", "condition": "ALTAR_boss_defeated", "flag_condition": "not got_second_cosmoem", "event": {"lines": ["Lillie: You did it! The light of the altar answered you.", "There was another Cosmog here... it's already grown into a Cosmoem.", "Please take it. When it's ready, you can choose who it becomes!"], "gift_pokemon": 790, "flag": "got_second_cosmoem"}},
         {"text": "Vast Poni Canyon", "action": "EXIT", "target_area": "VAST_PONI_CANYON", "condition": "can_exit", "color": "RED"},
@@ -3440,7 +3178,7 @@
       "next_area": "SEAFOLK_VILLAGE",
         "sos_pool": "ALOLA_ROUTE_16_SOS_PERCENTAGES"
     },
-    "ALOLA_ROUTE_17": {
+    "ALOLA_ROUTE_17": {"beast_hunt": [{"id": 798, "level": 60, "when": ["beat_alola_champion", "al_ub4", "world:alola_story:version_sun"]}], 
       "area_type": "wild_route",
       "route_name": "Route 17",
       "region": "ALOLA",
@@ -3467,7 +3205,7 @@
       "weather": "RAIN",
         "sos_pool": "ALOLA_ROUTE_17_SOS_PERCENTAGES"
     },
-    "DIGLETTS_TUNNEL": {
+    "DIGLETTS_TUNNEL": {"beast_hunt": [{"id": 793, "level": 55, "when": ["beat_alola_champion", "al_ub1"]}], 
       "area_type": "dungeon",
       "route_name": "Diglett's Tunnel",
       "region": "ALOLA",
@@ -3491,7 +3229,7 @@
       ],
         "sos_pool": "DIGLETTS_TUNNEL_SOS_PERCENTAGES"
     },
-    "MEMORIAL_HILL": {
+    "MEMORIAL_HILL": {"beast_hunt": [{"id": 796, "level": 65, "when": ["beat_alola_champion", "al_ub3"]}], 
       "area_type": "dungeon",
       "route_name": "Memorial Hill",
       "region": "ALOLA",
