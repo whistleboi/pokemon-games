@@ -2376757,7 +2376757,7 @@
     "event": {
      "lines": [
       "(A black, four-legged Pokemon waits by Le Nah. It runs - you follow - and it whisks you onto a rooftop.)",
-      "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down with a Mega Ring...)",
+      "(There an Absol glows pink and wild: a Rogue Mega Evolution! AZ's Lucario leaps down beside you...)",
       "(Your own Pokemon will have to do. Here it comes!)"
      ],
      "flag": "za_rogue_absol",
@@ -2376838,8 +2376838,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_grisham.png",
     "condition": [
-     "za_mm37_5",
-     "not:za_mm37_6"
+     "za_mm37_5"
     ],
     "event": {
      "lines": [
@@ -2376871,7 +2376870,7 @@
        "partner": {
         "name": "Griselle",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_waiter.png",
+        "sprite": "b2_waitress.png",
         "team": [
          668
         ],
@@ -2377001,8 +2377000,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_woman_1.png",
     "condition": [
-     "za_mm24",
-     "not:za_sm088"
+     "za_mm24"
     ],
     "event": {
      "lines": [
@@ -2377043,8 +2377041,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_man_1.png",
     "condition": [
-     "za_mm03",
-     "not:za_mm04"
+     "za_mm03"
     ],
     "event": {
      "lines": [
@@ -2377107,8 +2377104,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_man_2.png",
     "condition": [
-     "za_mm10",
-     "not:za_sm026"
+     "za_mm10"
     ],
     "event": {
      "lines": [
@@ -2377806,7 +2377802,7 @@
      {
       "text": "Mable ",
       "action": "EVENT",
-      "_look": "sheet:kx_mable.png",
+      "_look": "sheet:kx_mable_za.png",
       "condition": [
        "za_alpha_steelix",
        "za_alpha_gallade",
@@ -2378320,8 +2378316,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_man.png",
       "condition": [
-       "za_lida",
-       "not:za_mm08"
+       "za_lida"
       ],
       "event": {
        "lines": [
@@ -2378348,6 +2378343,26 @@
         "dialogue": {
          "player_won": [
           "Rintaro: Compliments to the Trainer."
+         ]
+        },
+        "movesets": {
+         "512": [
+          "PROTECT",
+          "SEED-BOMB",
+          "BITE",
+          "FURY-SWIPES"
+         ],
+         "516": [
+          "PROTECT",
+          "SCALD",
+          "BITE",
+          "FURY-SWIPES"
+         ],
+         "514": [
+          "PROTECT",
+          "FLAME-BURST",
+          "BITE",
+          "FURY-SWIPES"
          ]
         }
        },
@@ -2378442,8 +2378457,7 @@
        "_look": "sheet:kx_man.png",
        "condition": [
         "za_mm10",
-        "za_sm029_2",
-        "not:za_sm029"
+        "za_sm029_2"
        ],
        "event": {
         "lines": [
@@ -2378656,8 +2378670,7 @@
        "condition": [
         "za_mm19",
         "za_sm029",
-        "za_sm060_4",
-        "not:za_sm060"
+        "za_sm060_4"
        ],
        "event": {
         "lines": [
@@ -2379087,8 +2379100,7 @@
        "condition": [
         "za_mm26",
         "za_sm060",
-        "za_sm094_9",
-        "not:za_sm094"
+        "za_sm094_9"
        ],
        "event": {
         "lines": [
@@ -2379719,8 +2379731,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_punk_m.png",
       "condition": [
-       "za_mm19",
-       "not:za_mm20_grunt"
+       "za_mm19"
       ],
       "event": {
        "lines": [
@@ -2379759,7 +2379770,7 @@
       "_look": "sheet:kx_philippe.png",
       "condition": [
        "za_mm20_grunt",
-       "not:za_mm20_philippe"
+       "not:za_mm31"
       ],
       "event": {
        "lines": [
@@ -2379801,7 +2379812,7 @@
       "_look": "sheet:kx_corbeau.png",
       "condition": [
        "za_mm20",
-       "not:za_mm24"
+       "not:za_mm30_ivor"
       ],
       "event": {
        "lines": [
@@ -2380409,8 +2380420,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_canari.png",
     "condition": [
-     "za_mm37_2",
-     "not:za_mm37_3"
+     "za_mm37_2"
     ],
     "event": {
      "lines": [
@@ -2380728,8 +2380738,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_hiker.png",
     "condition": [
-     "za_mm14",
-     "not:za_sm041"
+     "za_mm14"
     ],
     "event": {
      "lines": [
@@ -2381519,8 +2381528,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_youngster.png",
       "condition": [
-       "za_mm14_naveen",
-       "not:za_mm14_fan"
+       "za_mm14_naveen"
       ],
       "event": {
        "lines": [
@@ -2381560,8 +2381568,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_tarragon.png",
       "condition": [
-       "za_mm14_fan",
-       "not:za_mm14_tarragon"
+       "za_mm14_fan"
       ],
       "event": {
        "lines": [
@@ -2381593,7 +2381600,7 @@
         "mega": 530
        },
        "done": [
-        "Tarragon: Collect Colorful Screws and I'll make you a charm."
+        "Tarragon: Racine builds Lumiose. Mind the scaffolding on your way out."
        ]
       }
      },
@@ -2381603,7 +2381610,7 @@
       "_look": "sheet:kx_canari.png",
       "condition": [
        "za_mm14_tarragon",
-       "not:za_mm14"
+       "not:za_mm19_josee"
       ],
       "event": {
        "lines": [
@@ -2381647,7 +2381654,7 @@
       "_look": "sheet:kx_canari.png",
       "condition": [
        "za_mm19_josee",
-       "not:za_mm19_canari"
+       "not:za_mm26"
       ],
       "event": {
        "lines": [
@@ -2381681,7 +2381688,7 @@
         "mega": 604
        },
        "done": [
-        "Canari: The Clawitzer Fountain. Freeze the water and look underneath!"
+        "Canari: The Clawitzer Fountain - Gwynn's hiding under it. The way down's in Vernal Avenue."
        ]
       }
      }
@@ -2402267,7 +2402274,7 @@
     ],
     "event": {
      "lines": [
-      "(Icicles rain on the street - a Froslass glows pink, a Rogue Mega! Shelter behind the ones that stay.)"
+      "(Icicles rain on the street - a Froslass glows pink, a Rogue Mega!)"
      ],
      "flag": "za_rogue_froslass",
      "battle": {
@@ -2402356,8 +2402363,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_backpacker.png",
     "condition": [
-     "za_mm19",
-     "not:za_sm046"
+     "za_mm19"
     ],
     "event": {
      "lines": [
@@ -2402416,12 +2402422,11 @@
     "action": "EVENT",
     "_look": "sheet:kx_ivor.png",
     "condition": [
-     "za_mm37_1",
-     "not:za_mm37_2"
+     "za_mm37_1"
     ],
     "event": {
      "lines": [
-      "Ivor: The Fist of Justice clears the road! Gwynn's on the left - three of them, all at once!"
+      "Ivor: The Fist of Justice clears the road! Three of them, all at once!"
      ],
      "flag": "za_mm37_2",
      "battle": {
@@ -2402872,8 +2402877,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_vinnie.png",
       "condition": [
-       "za_dedenne",
-       "not:za_vinnie"
+       "za_dedenne"
       ],
       "event": {
        "lines": [
@@ -2402907,7 +2402911,7 @@
         "mega": 780
        },
        "done": [
-        "Vinnie: The Mega Shard shop at reception is open to Team MZ now."
+        "Vinnie: Rogue Megas come through this office first. When one turns up, Team MZ will hear about it."
        ]
       }
      },
@@ -2402972,7 +2402976,7 @@
       "flag": "za_mm41_call",
       "cast": [],
       "call": [
-       "Vinnie: It's crossed into the city - heading for the roof of the Galerie de la Lune, in Rouge. Go!"
+       "Vinnie: It's crossed into the city - heading for the Galerie de la Lune, in Rouge. Go!"
       ]
      }
     ]
@@ -2403812,8 +2403816,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_schoolboy.png",
       "condition": [
-       "za_naveen",
-       "not:za_mm07"
+       "za_naveen"
       ],
       "event": {
        "lines": [
@@ -2404527,8 +2404530,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lebanne.png",
     "condition": [
-     "za_mm37_3",
-     "not:za_mm37_4"
+     "za_mm37_3"
     ],
     "event": {
      "lines": [
@@ -2404724,7 +2404726,7 @@
         807
        ],
        "levels": [
-        84
+        85
        ],
        "rewards": {
         "balls": 4
@@ -2404763,14 +2404765,14 @@
       "legend": {
        "id": 807,
        "name": "Zeraora",
-       "level": 84,
+       "level": 85,
        "victory_flag": "za_zeraora"
       }
      }
     }
    ],
    {
-    "text": "Boy on the roof",
+    "text": "Boy",
     "action": "EVENT",
     "_look": "sheet:kx_youngster.png",
     "condition": [
@@ -2404780,8 +2404782,8 @@
     ],
     "event": {
      "lines": [
-      "Boy: Trade? Your Canari Bread for my Popping Candy. Deal!",
-      "(Ansha, the donut maker, tastes it and invents a new donut: the Plasma Donut. It crackles.)",
+      "Boy: Want some Popping Candy? Go on - it crackles like lightning!",
+      "(It does. Somewhere nearby, the air crackles back.)",
       "(Emma calls: a strange portal has opened in front of the station.)"
      ],
      "flag": "za_ex3_candy"
@@ -2404792,8 +2404794,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_youngster.png",
     "condition": [
-     "za_starter",
-     "not:za_mm01"
+     "za_starter"
     ],
     "event": {
      "lines": [
@@ -2406882,7 +2406883,7 @@
       "_look": "sheet:kx_canari.png",
       "condition": [
        "za_mm26",
-       "not:za_mm30_canari"
+       "not:za_mm37_2"
       ],
       "event": {
        "lines": [
@@ -2406926,7 +2406927,7 @@
       "_look": "sheet:kx_corbeau.png",
       "condition": [
        "za_mm30_ivor",
-       "not:za_mm30_corbeau"
+       "not:za_mm37_4"
       ],
       "event": {
        "lines": [
@@ -2406970,7 +2406971,7 @@
       "_look": "sheet:kx_ivor.png",
       "condition": [
        "za_mm30_canari",
-       "not:za_mm30_ivor"
+       "not:za_mm37_1"
       ],
       "event": {
        "lines": [
@@ -2407023,8 +2407024,7 @@
       "action": "EVENT",
       "_look": "mon:718",
       "condition": [
-       "za_mm30_corbeau",
-       "not:za_mm30_zygarde"
+       "za_mm30_corbeau"
       ],
       "event": {
        "lines": [
@@ -2407074,8 +2407074,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_jacinthe.png",
       "condition": [
-       "za_mm30_zygarde",
-       "not:za_mm30"
+       "za_mm30_zygarde"
       ],
       "event": {
        "lines": [
@@ -2408176,8 +2408175,7 @@
       "condition": [
        "za_rogue_beedrill",
        "za_rogue_hawlucha",
-       "za_rogue_banette",
-       "not:za_mm19_josee"
+       "za_rogue_banette"
       ],
       "event": {
        "lines": [
@@ -2408216,7 +2408214,7 @@
       "_look": "sheet:kx_ivor.png",
       "condition": [
        "za_mm19_gwynn",
-       "not:za_mm19"
+       "not:za_mm30_canari"
       ],
       "event": {
        "lines": [
@@ -2408655,7 +2408653,7 @@
     "event": {
      "world": "kalos_story",
      "lines": [
-      "(Yveltal sweeps down onto the Galerie de la Lune's roof and spreads its wings.)"
+      "(Yveltal sweeps down in front of the Galerie de la Lune and spreads its wings.)"
      ],
      "legend": {
       "id": 717,
@@ -2408670,8 +2408668,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_gwynn.png",
     "condition": [
-     "za_mm20_philippe",
-     "not:za_mm23_gwynn"
+     "za_mm20_philippe"
     ],
     "event": {
      "lines": [
@@ -2408715,7 +2408712,9 @@
     "_look": "sheet:kx_josee.png",
     "condition": [
      "za_mm04",
-     "not:za_josee"
+     "not:za_rogue_beedrill",
+     "not:za_rogue_hawlucha",
+     "not:za_rogue_banette"
     ],
     "event": {
      "lines": [
@@ -2408822,7 +2408821,7 @@
     ],
     "event": {
      "lines": [
-      "(Two Carbink drop onto the roof, shining. Something brighter follows them...)"
+      "(Two Carbink tumble out among the crystals, shining. Something brighter follows them...)"
      ],
      "flag": "za_ex1_carbink",
      "battle": {
@@ -2408876,8 +2408875,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_woman.png",
     "condition": [
-     "za_mm24",
-     "not:za_sm079"
+     "za_mm24"
     ],
     "event": {
      "lines": [
@@ -2408939,7 +2408937,7 @@
     "_look": "sheet:kx_grisham.png",
     "condition": [
      "za_mm35_az",
-     "not:za_mm35"
+     "not:za_mm37_5"
     ],
     "event": {
      "lines": [
@@ -2409326,11 +2409324,11 @@
     "_look": "sheet:kx_lebanne.png",
     "condition": [
      "za_mm26_sbc2",
-     "not:za_mm26"
+     "not:za_mm37_3"
     ],
     "event": {
      "lines": [
-      "Lebanne: I heal my lady's guests between battles. And then I battle them."
+      "Lebanne: I see to my lady's guests. And then I battle them."
      ],
      "flag": "za_mm26",
      "battle": {
@@ -2409373,7 +2409371,7 @@
      "za_rogue_slowbro",
      "za_rogue_camerupt",
      "za_rogue_victreebel",
-     "not:za_mm10"
+     "not:za_mm30_corbeau"
     ],
     "event": {
      "lines": [
@@ -2409397,7 +2409395,10 @@
        "player_won": [
         "(Zygarde drops a small stone at your feet: a Pebble. A man in a long coat - L - watches from the shadows.)"
        ]
-      }
+      },
+      "forms": [
+       "ten_percent"
+      ]
      },
      "done": [
       "L: Zygarde has noticed you. Will you protect Lumiose? ...And AZ must face his sins."
@@ -2409409,8 +2409410,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_waitress.png",
     "condition": [
-     "za_mm01",
-     "not:za_brigitte"
+     "za_mm01"
     ],
     "event": {
      "lines": [
@@ -2409462,8 +2409462,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lady.png",
     "condition": [
-     "za_mm26_sbc1",
-     "not:za_mm26_sbc2"
+     "za_mm26_sbc1"
     ],
     "event": {
      "lines": [
@@ -2409516,8 +2409515,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_psychic.png",
     "condition": [
-     "za_mm10",
-     "not:za_sm034"
+     "za_mm10"
     ],
     "event": {
      "lines": [
@@ -2409557,8 +2409555,7 @@
     "condition": [
      "za_rogue_froslass",
      "za_rogue_altaria",
-     "za_rogue_venusaur",
-     "not:za_mm26_sbc1"
+     "za_rogue_venusaur"
     ],
     "event": {
      "lines": [
@@ -2409597,12 +2409594,11 @@
     "action": "EVENT",
     "_look": "sheet:kx_lida.png",
     "condition": [
-     "za_mm37a",
-     "not:za_mm37_1"
+     "za_mm37a"
     ],
     "event": {
      "lines": [
-      "Lida: Naveen and I have your back - Heracross and Gengar, both Rogue!"
+      "Lida: I've got your back - Heracross and Gengar, both Rogue!"
      ],
      "flag": "za_mm37_1",
      "battle": {
@@ -2409684,7 +2409680,7 @@
     "_look": "sheet:kx_lida.png",
     "condition": [
      "za_mm25_tip",
-     "not:za_mm25_lida"
+     "not:za_mm37a"
     ],
     "event": {
      "lines": [
@@ -2409726,8 +2409722,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_naveen.png",
     "condition": [
-     "za_mm25_lida",
-     "not:za_mm25"
+     "za_mm25_lida"
     ],
     "event": {
      "lines": [
@@ -2409770,8 +2409765,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_philippe.png",
     "condition": [
-     "za_mm31",
-     "not:za_philippe"
+     "za_mm31"
     ],
     "event": {
      "lines": [
@@ -2409800,7 +2409794,7 @@
       },
       "dialogue": {
        "player_won": [
-        "Philippe: Fine. The Starmie's yours - Lida's already in there."
+        "Philippe: Fine. The Starmie's yours - go on through."
        ]
       },
       "mega": 227
@@ -2410126,8 +2410120,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_griselle.png",
       "condition": [
-       "za_mm35_mable",
-       "not:za_mm35_griselle"
+       "za_mm35_mable"
       ],
       "event": {
        "lines": [
@@ -2410137,7 +2410130,7 @@
        "battle": {
         "name": "Griselle",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_waiter.png",
+        "sprite": "b2_waitress.png",
         "team": [
          663,
          323,
@@ -2410946,8 +2410939,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_emma_za.png",
       "condition": [
-       "za_mm35a",
-       "not:za_mm35_emma"
+       "za_mm35a"
       ],
       "event": {
        "lines": [
@@ -2410993,7 +2410985,7 @@
       "_look": "sheet:kx_emma_za.png",
       "condition": [
        "za_josee",
-       "not:za_mm05"
+       "not:za_mm35a"
       ],
       "event": {
        "lines": [
@@ -2411029,7 +2411021,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Emma: Gwynn? City Hall saw her at the fountain; the cafe saw her with Canari. Ask Canari."
+        "Emma: Gwynn? She was seen by a fountain - and with Canari. Ask Canari."
        ]
       },
       "condition": [
@@ -2411127,7 +2411119,7 @@
        "lines": [
         "(Emma's Espurr, Mimi, twitches: an unusual psychic energy, somewhere in the city.)",
         "(You follow Emma and Mimi to a bakery stall - Emma was only hungry. You eat. Mimi isn't done.)",
-        "(Across town, a Holovator up to the rooftops. Mega Crystals everywhere - far more than usual.)",
+        "(Across town, Mega Crystals glitter on the street - far more than usual.)",
         "(A sparkling stone lies among them: the Diancite.)"
        ],
        "gift_item": {
@@ -2412996,8 +2412988,7 @@
       "_look": "sheet:kx_l_za.png",
       "condition": [
        "za_xerneas",
-       "za_yveltal",
-       "not:za_mm42_l"
+       "za_yveltal"
       ],
       "event": {
        "lines": [
@@ -2413572,7 +2413563,7 @@
       "_look": "sheet:kx_naveen.png",
       "condition": [
        "za_mm06",
-       "not:za_naveen"
+       "not:za_mm10"
       ],
       "event": {
        "lines": [
@@ -2413623,7 +2413614,7 @@
       "_look": "sheet:kx_naveen.png",
       "condition": [
        "za_mm10",
-       "not:za_mm14_naveen"
+       "not:za_mm25_lida"
       ],
       "event": {
        "lines": [
@@ -2413861,7 +2413852,7 @@
        "Lida: Rank A, and you still haven't claimed your wish.",
        "(Your partner found AZ's will: Hotel Z and Floette are left to Team MZ.)",
        "Naveen: Hotel Z stays open, then. And I'm redoing the uniforms. Obviously.",
-       "(Vinnie calls: meet him at Centrico, where Prism Tower stood - and bring your wish.)"
+       "(Vinnie calls: meet him at Centrico, by Prism Tower - and bring your wish.)"
       ],
       "event": {
        "gift_pokemon": 448,
@@ -2413932,7 +2413923,7 @@
       "_look": "sheet:kx_lida.png",
       "condition": [
        "za_mm07",
-       "not:za_lida"
+       "not:za_mm25_tip"
       ],
       "event": {
        "lines": [
@@ -2414536,7 +2414527,7 @@
     "flag": "za_mm41",
     "cast": [],
     "call": [
-     "(Grisham and Griselle climb up to the roof.)",
+     "(Grisham and Griselle catch up.)",
      "Grisham: Well done. I think we've earned a coffee break."
     ]
    },
@@ -2414755,8 +2414746,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_schoolgirl.png",
     "condition": [
-     "za_mm24",
-     "not:za_sm075"
+     "za_mm24"
     ],
     "event": {
      "lines": [
@@ -2414831,8 +2414821,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_corbeau.png",
     "condition": [
-     "za_mm37_4",
-     "not:za_mm37_5"
+     "za_mm37_4"
     ],
     "event": {
      "lines": [
@@ -2414980,8 +2414969,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_man_2.png",
     "condition": [
-     "za_mm05",
-     "not:za_mm06"
+     "za_mm05"
     ],
     "event": {
      "lines": [
@@ -2415109,13 +2415097,12 @@
       "action": "EVENT",
       "_look": "sheet:kx_furisode_1.png",
       "condition": [
-       "za_mm25",
-       "not:za_mm26_asami"
+       "za_mm25"
       ],
       "event": {
        "lines": [
         "(Lebanne, the SBC's maid, invites you to dinner at Hotel Richissime. The suit here costs too much...)",
-        "Asami: Beat me with a Mega Evolved Pokemon and the suit is yours."
+        "Asami: A dinner with the SBC? Then show me you battle like you belong there."
        ],
        "flag": "za_mm26_asami",
        "battle": {
@@ -2415133,12 +2415120,12 @@
         },
         "dialogue": {
          "player_won": [
-          "Asami: Lovely. The suit is yours."
+          "Asami: Lovely. You'll fit right in."
          ]
         }
        },
        "done": [
-        "Asami: Wear it to the dinner."
+        "Asami: Enjoy the dinner. Hotel Richissime, fifth floor."
        ]
       }
      },
@@ -2416086,7 +2416073,7 @@
       "_look": "sheet:kx_gwynn.png",
       "condition": [
        "za_mm19_canari",
-       "not:za_mm19_gwynn"
+       "not:za_mm20_philippe"
       ],
       "event": {
        "lines": [
@@ -2416412,6 +2416399,23 @@
       176,
       0
      ]
+    ]
+   },
+   {
+    "tiles": [
+     [
+      172,
+      49
+     ]
+    ],
+    "until": {
+     "condition": [
+      "za_mm19_canari"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A maintenance door to the sewers. It's locked.)"
     ]
    }
   ],
@@ -2417022,14 +2417026,17 @@
       "battle_options": {
        "double": true,
        "partner": {
-        "name": "Zygarde",
-        "class": "POKEMON",
+        "name": "L",
+        "class": "PKMN_TRAINER",
         "sprite": "lysandre.png",
         "team": [
          718
         ],
         "levels": [
          80
+        ],
+        "forms": [
+         "complete"
         ]
        }
       }
@@ -2417041,8 +2417048,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_artist_f.png",
     "condition": [
-     "za_mm26",
-     "not:za_sm096"
+     "za_mm26"
     ],
     "event": {
      "lines": [
@@ -2417127,8 +2417133,7 @@
     "condition": [
      "za_rogue_mawile",
      "za_rogue_barbaracle",
-     "za_rogue_ampharos",
-     "not:za_mm20_francois"
+     "za_rogue_ampharos"
     ],
     "event": {
      "lines": [
@@ -2417166,8 +2417171,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lady.png",
     "condition": [
-     "za_mm20_francois",
-     "not:za_mm20_vivica"
+     "za_mm20_francois"
     ],
     "event": {
      "lines": [
@@ -2417230,7 +2417234,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 1. Your opponent tonight: Driver Zach."
+       "Desk: Infinite Z-A Royale, reward match 1. Your opponent: Driver Zach."
       ],
       "flag": "za_royale_1",
       "battle": {
@@ -2417252,7 +2417256,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 1 - yours! A rare prize is on its way."
+         "Desk: Reward match 1 - yours! Well battled."
         ]
        },
        "is_boss_battle": true
@@ -2417269,13 +2417273,13 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 2. Your opponent tonight: Griselle."
+       "Desk: Infinite Z-A Royale, reward match 2. Your opponent: Griselle."
       ],
       "flag": "za_royale_2",
       "battle": {
        "name": "Griselle",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_waiter.png",
+       "sprite": "b2_waitress.png",
        "team": [
         663,
         323,
@@ -2417295,7 +2417299,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 2 - yours! A rare prize is on its way."
+         "Desk: Reward match 2 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417313,7 +2417317,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 3. Your opponent tonight: Lida."
+       "Desk: Infinite Z-A Royale, reward match 3. Your opponent: Lida."
       ],
       "flag": "za_royale_3",
       "battle": {
@@ -2417339,7 +2417343,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 3 - yours! A rare prize is on its way."
+         "Desk: Reward match 3 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417357,7 +2417361,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 4. Your opponent tonight: Tarragon."
+       "Desk: Infinite Z-A Royale, reward match 4. Your opponent: Tarragon."
       ],
       "flag": "za_royale_4",
       "battle": {
@@ -2417383,7 +2417387,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 4 - yours! A rare prize is on its way."
+         "Desk: Reward match 4 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417401,7 +2417405,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 5. Your opponent tonight: Grade-Schooler Xavi."
+       "Desk: Infinite Z-A Royale, reward match 5. Your opponent: Grade-Schooler Xavi."
       ],
       "flag": "za_royale_5",
       "battle": {
@@ -2417427,7 +2417431,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 5 - yours! A rare prize is on its way."
+         "Desk: Reward match 5 - yours! Well battled."
         ]
        },
        "is_boss_battle": true
@@ -2417444,7 +2417448,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 6. Your opponent tonight: Gwynn."
+       "Desk: Infinite Z-A Royale, reward match 6. Your opponent: Gwynn."
       ],
       "flag": "za_royale_6",
       "battle": {
@@ -2417470,7 +2417474,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 6 - yours! A rare prize is on its way."
+         "Desk: Reward match 6 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417488,7 +2417492,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 7. Your opponent tonight: Lebanne."
+       "Desk: Infinite Z-A Royale, reward match 7. Your opponent: Lebanne."
       ],
       "flag": "za_royale_7",
       "battle": {
@@ -2417514,7 +2417518,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 7 - yours! A rare prize is on its way."
+         "Desk: Reward match 7 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417532,7 +2417536,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 8. Your opponent tonight: Naveen."
+       "Desk: Infinite Z-A Royale, reward match 8. Your opponent: Naveen."
       ],
       "flag": "za_royale_8",
       "battle": {
@@ -2417558,7 +2417562,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 8 - yours! A rare prize is on its way."
+         "Desk: Reward match 8 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417576,7 +2417580,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 9. Your opponent tonight: Office Worker Yvon."
+       "Desk: Infinite Z-A Royale, reward match 9. Your opponent: Office Worker Yvon."
       ],
       "flag": "za_royale_9",
       "battle": {
@@ -2417602,7 +2417606,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 9 - yours! A rare prize is on its way."
+         "Desk: Reward match 9 - yours! Well battled."
         ]
        },
        "is_boss_battle": true
@@ -2417619,7 +2417623,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 10. Your opponent tonight: Waiter Rintaro."
+       "Desk: Infinite Z-A Royale, reward match 10. Your opponent: Waiter Rintaro."
       ],
       "flag": "za_royale_10",
       "battle": {
@@ -2417645,7 +2417649,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 10 - yours! A rare prize is on its way."
+         "Desk: Reward match 10 - yours! Well battled."
         ]
        },
        "is_boss_battle": true
@@ -2417662,7 +2417666,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 11. Your opponent tonight: Canari."
+       "Desk: Infinite Z-A Royale, reward match 11. Your opponent: Canari."
       ],
       "flag": "za_royale_11",
       "battle": {
@@ -2417690,7 +2417694,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 11 - yours! A rare prize is on its way."
+         "Desk: Reward match 11 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417708,7 +2417712,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 12. Your opponent tonight: Mani."
+       "Desk: Infinite Z-A Royale, reward match 12. Your opponent: Mani."
       ],
       "flag": "za_royale_12",
       "battle": {
@@ -2417734,10 +2417738,17 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 12 - yours! A rare prize is on its way."
+         "Desk: Reward match 12 - yours! Well battled."
         ]
        },
-       "is_boss_battle": true
+       "is_boss_battle": true,
+       "forms": [
+        null,
+        null,
+        null,
+        null,
+        "alolan"
+       ]
       }
      }
     },
@@ -2417751,7 +2417762,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 13. Your opponent tonight: Detective Emma."
+       "Desk: Infinite Z-A Royale, reward match 13. Your opponent: Detective Emma."
       ],
       "flag": "za_royale_13",
       "battle": {
@@ -2417779,7 +2417790,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 13 - yours! A rare prize is on its way."
+         "Desk: Reward match 13 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417797,7 +2417808,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 14. Your opponent tonight: Corbeau."
+       "Desk: Infinite Z-A Royale, reward match 14. Your opponent: Corbeau."
       ],
       "flag": "za_royale_14",
       "battle": {
@@ -2417825,7 +2417836,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 14 - yours! A rare prize is on its way."
+         "Desk: Reward match 14 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417843,7 +2417854,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 16. Your opponent tonight: Ivor."
+       "Desk: Infinite Z-A Royale, reward match 16. Your opponent: Ivor."
       ],
       "flag": "za_royale_16",
       "battle": {
@@ -2417871,7 +2417882,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 16 - yours! A rare prize is on its way."
+         "Desk: Reward match 16 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417889,7 +2417900,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 17. Your opponent tonight: Philippe."
+       "Desk: Infinite Z-A Royale, reward match 17. Your opponent: Philippe."
       ],
       "flag": "za_royale_17",
       "battle": {
@@ -2417915,7 +2417926,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 17 - yours! A rare prize is on its way."
+         "Desk: Reward match 17 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417933,7 +2417944,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 18. Your opponent tonight: Lady Jacinthe."
+       "Desk: Infinite Z-A Royale, reward match 18. Your opponent: Lady Jacinthe."
       ],
       "flag": "za_royale_18",
       "battle": {
@@ -2417961,7 +2417972,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 18 - yours! A rare prize is on its way."
+         "Desk: Reward match 18 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2417979,7 +2417990,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 19. Your opponent tonight: Grisham."
+       "Desk: Infinite Z-A Royale, reward match 19. Your opponent: Grisham."
       ],
       "flag": "za_royale_19",
       "battle": {
@@ -2418007,7 +2418018,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 19 - yours! A rare prize is on its way."
+         "Desk: Reward match 19 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2418025,7 +2418036,7 @@
      ],
      "event": {
       "lines": [
-       "Desk: Infinite Z-A Royale, reward match 20. Your opponent tonight: Vinnie."
+       "Desk: Infinite Z-A Royale, reward match 20. Your opponent: Vinnie."
       ],
       "flag": "za_royale_20",
       "battle": {
@@ -2418051,7 +2418062,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Desk: Reward match 20 - yours! A rare prize is on its way."
+         "Desk: Reward match 20 - yours! Well battled."
         ]
        },
        "is_boss_battle": true,
@@ -2418092,12 +2418103,11 @@
     "action": "EVENT",
     "_look": "sheet:kx_man_2.png",
     "condition": [
-     "za_mm20_vivica",
-     "not:za_mm20"
+     "za_mm20_vivica"
     ],
     "event": {
      "lines": [
-      "(A mob blames Quasartico for the wild Pokemon. Your partner gets Jett out; Corbeau stands with you.)",
+      "(A mob blames Quasartico for the wild Pokemon. Your partner gets Jett out; Corbeau keeps the rest of the mob back.)",
       "Rep: The Lumiose Safety Group won't let this stand!"
      ],
      "flag": "za_mm20",
@@ -2420368,7 +2420378,7 @@
     "cast": [],
     "call": [
      "L: Ninety-nine Cells. The hundredth has travelled with you since the day you arrived.",
-     "(The Cell slips out of your bag and joins the others. Zygarde rises in its Complete Forme.)",
+     "(The Pebble in your bag glows: the last Cell slips out of it and joins the others. Zygarde rises in its Complete Forme.)",
      "L: It will fight beside you. Command it well."
     ]
    },
@@ -2432822,7 +2432832,10 @@
         "The professor is using every friend he has to stop Team Flare's plan."
        ]
       },
-      "_look": "sheet:kx_sina.png"
+      "_look": "sheet:kx_sina.png",
+      "condition": [
+       "not:za_started"
+      ]
      },
      {
       "text": "Masked man",
@@ -2432832,7 +2432845,10 @@
         "No sign of him here either... We're looking for a really tall man. Team Flare is after him too."
        ]
       },
-      "_look": "sheet:kx_dexio.png"
+      "_look": "sheet:kx_dexio.png",
+      "condition": [
+       "not:za_started"
+      ]
      },
      {
       "text": "Aegislash",
@@ -2432862,7 +2432878,7 @@
         },
         "dialogue": {
          "player_won": [
-          "(The blades fall still. Behind them: the elevator key.)"
+          "(The blades fall still. The way to the lift is clear.)"
          ]
         },
         "is_boss_battle": true,
@@ -2432942,7 +2432958,8 @@
      {
       "text": "Power panel",
       "action": "EVENT",
-      "_look": "sheet:kx_scientist_m.png",
+      "_look": "sheet:obj_power_panel.png",
+      "no_tag": true,
       "condition": [
        "za_mm35_griselle",
        "not:za_card_a"
@@ -2433185,7 +2433202,8 @@
      {
       "text": "Power panel",
       "action": "EVENT",
-      "_look": "sheet:kx_scientist_m.png",
+      "_look": "sheet:obj_power_panel.png",
+      "no_tag": true,
       "condition": [
        "za_card_b",
        "not:za_card_c"
@@ -2433305,7 +2433323,8 @@
      {
       "text": "Power panel",
       "action": "EVENT",
-      "_look": "sheet:kx_scientist_m.png",
+      "_look": "sheet:obj_power_panel.png",
+      "no_tag": true,
       "condition": [
        "za_card_a",
        "not:za_card_b"
