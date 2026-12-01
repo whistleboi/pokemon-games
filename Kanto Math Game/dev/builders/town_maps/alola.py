@@ -4922,6 +4922,15 @@ _add_person(ANCIENT_PONI_PATH, *_open_near("ANCIENT_PONI_PATH", 12, 72), [
                          "Wicke: Type: Null was made at Aether to fight the Ultra Beasts. It deserves a Trainer who'll treat it "
                          "kindly.", "{player_name} received Type: Null!"],
                "gift_pokemon": 772, "gift_level": 60, "flag": "got_type_null"}}])
+# Meltan and Melmetal (Jordan 12-01, questions/ALOLA.md 17, changed: "Add both of them"): not in USUM - Let's Go's Mystery
+# Box, here in Kukui's lab once you're Champion; Meltan evolves into Melmetal (the evolution file), so both are in reach.
+_add_person(HAUOLI_OUTSKIRTS["rooms"]["lab"], *_open_near("ALOLA_R1_ROOM_46", 8, 8), [
+    {"text": "Mystery Box", "action": "EVENT", "_look": "unseen", "condition": ["beat_alola_champion", "not:got_meltan"],
+     "event": {"lines": ["(A strange metal box sits on Kukui's desk, humming softly...)",
+                         "Kukui: Found that washed up on the beach, cousin! Something inside keeps rattling. Go on, open it!",
+                         "(The box clicks open - a little Pokemon made of liquid metal hops out!)",
+                         "{player_name} received a Meltan!"],
+               "gift_pokemon": 808, "gift_level": 60, "flag": "got_meltan"}}])
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):

@@ -2361739,7 +2361739,7 @@
      "cccc...c..cccccccc",
      "cccc...c..cccccccc",
      "ccccc..c..cccccccc",
-     "ccccc..c..cccccccc",
+     "ccccc..cN.cccccccc",
      "ccccc..c.......ccc",
      "ccccc..c.......ccc",
      "ccc.c........3.ccc",
@@ -2361772,7 +2361772,30 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Mystery Box",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "beat_alola_champion",
+        "not:got_meltan"
+       ],
+       "event": {
+        "lines": [
+         "(A strange metal box sits on Kukui's desk, humming softly...)",
+         "Kukui: Found that washed up on the beach, cousin! Something inside keeps rattling. Go on, open it!",
+         "(The box clicks open - a little Pokemon made of liquid metal hops out!)",
+         "{player_name} received a Meltan!"
+        ],
+        "gift_pokemon": 808,
+        "gift_level": 60,
+        "flag": "got_meltan"
+       }
+      }
+     ]
+    ],
     "signs": [],
     "scenes": [
      {

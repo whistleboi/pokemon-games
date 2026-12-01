@@ -3291,7 +3291,7 @@
       "intro_text": "alola_kukui_intro",
       "starter_text": "alola_kukui_starter",
       "newgame_text": "alola_newgame_intro",
-      "dex_range": [722, 807],
+      "dex_range": [722, 809],
       "mom_newstart_text": ["alola_mom_newstart_1", "alola_mom_newstart_2", "alola_mom_newstart_3"],
       "mom_home_text": ["alola_mom_home_1", "alola_mom_home_2", "alola_mom_home_3"],
       "dex_extra": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018],

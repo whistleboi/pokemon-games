@@ -1,5 +1,6 @@
 # Every Alola species in one playthrough (12-01, Region Checklist; Jordan's dex rule: "all of that dex's mons must be
-# available in the first playthrough somehow"). The Alola dex is REGION_START.ALOLA: dex_range 722-809 + dex_extra (the Alolan forms). Counted: every
+# available in the first playthrough somehow"). The Alola dex is REGION_START.ALOLA: dex_range 722-809 + dex_extra (the Alolan forms); Meltan / Melmetal (not in USUM)
+# from Kukui's Mystery Box once you're Champion (Jordan 12-01). Counted: every
 # Alola wild table (day / night / sides / SOS / rods / surf), the rooms' own tables, gifts, bosses and story battles' wild
 # Pokemon on the walked maps, then everything those evolve into and hatch from.
 #   bash dev/checks/run.sh canon_species_alola
