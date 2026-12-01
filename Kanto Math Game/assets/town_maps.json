@@ -2396042,7 +2396042,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1023",
       "event": {
@@ -2396264,14 +2396264,14 @@
    "cc............................................................................................cccccccccccccccccccccccccccccc.............cccccccccccccccccccccc",
    "ccccc.......................................................................................cccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccc",
    "ccccccc..................................................................................cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccc",
-   "cccccccccc............................................................................cccccccccccccccccccccccccccccccccccccccc......DAccccccccccccccccccccccccc",
+   "cccccccccc............................................................................cccccccccccccccccccccccccccccccccccccccc....N.DAccccccccccccccccccccccccc",
    "cccccccccccccc......................................................................cccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccc",
    "ccccccccccccccccc................................................................cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc...........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc.N.........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccGD....................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccN..............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc............N.N....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...........NN.N....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccCDCccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
@@ -2396725,6 +2396725,88 @@
     }
    },
    {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "South Blvd. East Stop",
+       "LUMIOSE_CITY",
+       46,
+       73
+      ],
+      [
+       "Video Studio Stop",
+       "LUMIOSE_CITY",
+       23,
+       68
+      ],
+      [
+       "Cafe Soleil Stop",
+       "LUMIOSE_SOUTH_WEST",
+       48,
+       85
+      ],
+      [
+       "South Blvd. West Stop",
+       "LUMIOSE_SOUTH_WEST",
+       42,
+       130
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: Route 4 Gate Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+     ]
+    }
+   },
+   {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "South Blvd. East Stop",
+       "LUMIOSE_CITY",
+       46,
+       73
+      ],
+      [
+       "Route 4 Gate Stop",
+       "LUMIOSE_CITY",
+       132,
+       64
+      ],
+      [
+       "Cafe Soleil Stop",
+       "LUMIOSE_SOUTH_WEST",
+       48,
+       85
+      ],
+      [
+       "South Blvd. West Stop",
+       "LUMIOSE_SOUTH_WEST",
+       42,
+       130
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: Video Studio Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+     ]
+    }
+   },
+   {
     "text": "Rogue Mega Banette",
     "action": "EVENT",
     "_look": "mon:354",
@@ -2396759,6 +2396841,47 @@
       "mega": 354,
       "is_boss_battle": true
      }
+    }
+   },
+   {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "Route 4 Gate Stop",
+       "LUMIOSE_CITY",
+       132,
+       64
+      ],
+      [
+       "Video Studio Stop",
+       "LUMIOSE_CITY",
+       23,
+       68
+      ],
+      [
+       "Cafe Soleil Stop",
+       "LUMIOSE_SOUTH_WEST",
+       48,
+       85
+      ],
+      [
+       "South Blvd. West Stop",
+       "LUMIOSE_SOUTH_WEST",
+       42,
+       130
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: South Blvd. East Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+     ]
     }
    },
    {
@@ -2399818,7 +2399941,7 @@
    "cccccccccccccccccccBD........................ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc..........................NDEcccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc..........................NNcccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc........................N.NNcccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccc..........................Ncccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccc",
@@ -2399861,7 +2399984,7 @@
    "cccccccccccccccccccccccccccccccccccccc.......................cccccccc............>cc",
    "cccccccccccccccccccccccccccccccccccccc..............ccc.....cccccccccccc.........>cc",
    "ccccccccccccccccccccccccccccccccccccccc............ccc.....ccccccccccccccc.......>cc",
-   "cccccccccccccccccccccccccccccccccccccccc...........ccc.....cccccccccccccccccc....>cc",
+   "ccccccccccccccccccccccccccccccccccccccccN..........ccc.....cccccccccccccccccc....>cc",
    "ccccccccccccccccccccccccccccccccccccccccc...........c.....ccccccccccccccccccccc..>cc",
    "cccccccccccccccccccccccccccccccccccccccccAD..............ccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccc",
@@ -2400077,6 +2400200,47 @@
      },
      "done": [
       "Canari: Go - Zygarde's waiting!"
+     ]
+    }
+   },
+   {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "South Blvd. East Stop",
+       "LUMIOSE_CITY",
+       46,
+       73
+      ],
+      [
+       "Route 4 Gate Stop",
+       "LUMIOSE_CITY",
+       132,
+       64
+      ],
+      [
+       "Video Studio Stop",
+       "LUMIOSE_CITY",
+       23,
+       68
+      ],
+      [
+       "South Blvd. West Stop",
+       "LUMIOSE_SOUTH_WEST",
+       42,
+       130
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: Cafe Soleil Stop. Ride a Gogoat to any stop on this boulevard - $200!"
      ]
     }
    },
@@ -2400381,6 +2400545,47 @@
      },
      "done": [
       "(Side Mission 041 complete.)"
+     ]
+    }
+   },
+   {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "South Blvd. East Stop",
+       "LUMIOSE_CITY",
+       46,
+       73
+      ],
+      [
+       "Route 4 Gate Stop",
+       "LUMIOSE_CITY",
+       132,
+       64
+      ],
+      [
+       "Video Studio Stop",
+       "LUMIOSE_CITY",
+       23,
+       68
+      ],
+      [
+       "Cafe Soleil Stop",
+       "LUMIOSE_SOUTH_WEST",
+       48,
+       85
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: South Blvd. West Stop. Ride a Gogoat to any stop on this boulevard - $200!"
      ]
     }
    }
@@ -2403579,6 +2403784,690 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      65,
+      3,
+      65,
+      3
+     ]
+    },
+    "every": true,
+    "condition": [
+     "world:kalos_story:item:ROLLER_SKATES"
+    ],
+    "cast": [
+     {
+      "you": [
+       [
+        66,
+        3
+       ],
+       [
+        67,
+        3
+       ],
+       [
+        68,
+        3
+       ],
+       [
+        69,
+        3
+       ],
+       [
+        70,
+        3
+       ],
+       [
+        71,
+        3
+       ],
+       [
+        72,
+        3
+       ],
+       [
+        73,
+        3
+       ],
+       [
+        73,
+        4
+       ],
+       [
+        73,
+        5
+       ],
+       [
+        73,
+        6
+       ],
+       [
+        73,
+        7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      99,
+      3,
+      99,
+      3
+     ]
+    },
+    "every": true,
+    "condition": [
+     "world:kalos_story:item:ROLLER_SKATES"
+    ],
+    "cast": [
+     {
+      "you": [
+       [
+        100,
+        3
+       ],
+       [
+        101,
+        3
+       ],
+       [
+        102,
+        3
+       ],
+       [
+        103,
+        3
+       ],
+       [
+        103,
+        4
+       ],
+       [
+        104,
+        4
+       ],
+       [
+        104,
+        5
+       ],
+       [
+        105,
+        5
+       ],
+       [
+        105,
+        6
+       ],
+       [
+        106,
+        6
+       ],
+       [
+        107,
+        6
+       ],
+       [
+        108,
+        6
+       ],
+       [
+        109,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      108,
+      6,
+      108,
+      6
+     ]
+    },
+    "every": true,
+    "condition": [
+     "world:kalos_story:item:ROLLER_SKATES"
+    ],
+    "cast": [
+     {
+      "you": [
+       [
+        107,
+        6
+       ],
+       [
+        106,
+        6
+       ],
+       [
+        105,
+        6
+       ],
+       [
+        104,
+        6
+       ],
+       [
+        104,
+        5
+       ],
+       [
+        103,
+        5
+       ],
+       [
+        103,
+        4
+       ],
+       [
+        102,
+        4
+       ],
+       [
+        102,
+        3
+       ],
+       [
+        101,
+        3
+       ],
+       [
+        100,
+        3
+       ],
+       [
+        99,
+        3
+       ],
+       [
+        98,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      14,
+      12,
+      14,
+      12
+     ]
+    },
+    "every": true,
+    "condition": [
+     "world:kalos_story:item:ROLLER_SKATES"
+    ],
+    "cast": [
+     {
+      "you": [
+       [
+        15,
+        12
+       ],
+       [
+        16,
+        12
+       ],
+       [
+        17,
+        12
+       ],
+       [
+        18,
+        12
+       ],
+       [
+        19,
+        12
+       ],
+       [
+        20,
+        12
+       ],
+       [
+        21,
+        12
+       ],
+       [
+        22,
+        12
+       ],
+       [
+        23,
+        12
+       ],
+       [
+        24,
+        12
+       ],
+       [
+        25,
+        12
+       ],
+       [
+        26,
+        12
+       ],
+       [
+        27,
+        12
+       ],
+       [
+        28,
+        12
+       ],
+       [
+        29,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      28,
+      12,
+      28,
+      12
+     ]
+    },
+    "every": true,
+    "condition": [
+     "world:kalos_story:item:ROLLER_SKATES"
+    ],
+    "cast": [
+     {
+      "you": [
+       [
+        27,
+        12
+       ],
+       [
+        26,
+        12
+       ],
+       [
+        25,
+        12
+       ],
+       [
+        24,
+        12
+       ],
+       [
+        23,
+        12
+       ],
+       [
+        22,
+        12
+       ],
+       [
+        21,
+        12
+       ],
+       [
+        20,
+        12
+       ],
+       [
+        19,
+        12
+       ],
+       [
+        18,
+        12
+       ],
+       [
+        17,
+        12
+       ],
+       [
+        16,
+        12
+       ],
+       [
+        15,
+        12
+       ],
+       [
+        14,
+        12
+       ],
+       [
+        13,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      8,
+      19,
+      8,
+      19
+     ]
+    },
+    "every": true,
+    "condition": [
+     "world:kalos_story:item:ROLLER_SKATES"
+    ],
+    "cast": [
+     {
+      "you": [
+       [
+        8,
+        20
+       ],
+       [
+        8,
+        21
+       ],
+       [
+        8,
+        22
+       ],
+       [
+        8,
+        23
+       ],
+       [
+        8,
+        24
+       ],
+       [
+        8,
+        25
+       ],
+       [
+        8,
+        26
+       ],
+       [
+        8,
+        27
+       ],
+       [
+        9,
+        27
+       ],
+       [
+        9,
+        28
+       ],
+       [
+        10,
+        28
+       ],
+       [
+        10,
+        29
+       ],
+       [
+        11,
+        29
+       ],
+       [
+        11,
+        30
+       ],
+       [
+        12,
+        30
+       ],
+       [
+        13,
+        30
+       ],
+       [
+        14,
+        30
+       ],
+       [
+        15,
+        30
+       ],
+       [
+        16,
+        30
+       ],
+       [
+        17,
+        30
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      16,
+      30,
+      16,
+      30
+     ]
+    },
+    "every": true,
+    "condition": [
+     "world:kalos_story:item:ROLLER_SKATES"
+    ],
+    "cast": [
+     {
+      "you": [
+       [
+        15,
+        30
+       ],
+       [
+        14,
+        30
+       ],
+       [
+        13,
+        30
+       ],
+       [
+        12,
+        30
+       ],
+       [
+        11,
+        30
+       ],
+       [
+        10,
+        30
+       ],
+       [
+        10,
+        29
+       ],
+       [
+        9,
+        29
+       ],
+       [
+        9,
+        28
+       ],
+       [
+        8,
+        28
+       ],
+       [
+        8,
+        27
+       ],
+       [
+        8,
+        26
+       ],
+       [
+        8,
+        25
+       ],
+       [
+        8,
+        24
+       ],
+       [
+        8,
+        23
+       ],
+       [
+        8,
+        22
+       ],
+       [
+        8,
+        21
+       ],
+       [
+        8,
+        20
+       ],
+       [
+        8,
+        19
+       ],
+       [
+        8,
+        18
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      38,
+      44,
+      38,
+      44
+     ]
+    },
+    "every": true,
+    "condition": [
+     "world:kalos_story:item:ROLLER_SKATES"
+    ],
+    "cast": [
+     {
+      "you": [
+       [
+        39,
+        44
+       ],
+       [
+        40,
+        44
+       ],
+       [
+        41,
+        44
+       ],
+       [
+        42,
+        44
+       ],
+       [
+        43,
+        44
+       ],
+       [
+        44,
+        44
+       ],
+       [
+        45,
+        44
+       ],
+       [
+        46,
+        44
+       ],
+       [
+        47,
+        44
+       ],
+       [
+        48,
+        44
+       ],
+       [
+        49,
+        44
+       ],
+       [
+        50,
+        44
+       ],
+       [
+        51,
+        44
+       ],
+       [
+        52,
+        44
+       ],
+       [
+        53,
+        44
+       ],
+       [
+        54,
+        44
+       ],
+       [
+        55,
+        44
+       ],
+       [
+        56,
+        44
+       ],
+       [
+        57,
+        44
+       ],
+       [
+        58,
+        44
+       ],
+       [
+        59,
+        44
+       ],
+       [
+        60,
+        44
+       ],
+       [
+        61,
+        44
+       ]
+      ]
+     }
+    ]
    }
   ]
  },
@@ -2404179,7 +2405068,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c....N..c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2404207,6 +2405096,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:1"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 1,
+       "lines": [
+        "Tourist: Every Tuesday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Guest",
       "action": "EVENT",
@@ -2408008,19 +2408912,19 @@
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
-     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
-     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
-     "ccc.................................ccccccccccccccccccccc",
-     "ccc.................................ccccccccccccccccccccc",
-     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc..cNcNcNcNcNcNc...cNcNcNcNcNcNc..ccccccccccccccccccccc",
      "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
-     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc..cNcNcNcNcNcNc...cNcNcNcNcNcNc..ccccccccccccccccccccc",
      "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
      "ccc.................................ccccccccccccccccccccc",
-     "cN....................................ccccccccccccccccccc",
+     "ccc..cNcNcNcNcNcNc...cNcNcNcNcNcNc..ccccccccccccccccccccc",
+     "ccc..ccccccccccccc...ccccccccccccc..ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "ccc.................................ccccccccccccccccccccc",
+     "cN............................N.......ccccccccccccccccccc",
      "c.....................................ccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2408062,6 +2408966,1842 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:0:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 0
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:0:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 0
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:0:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 0
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 0
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:1:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 1
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:1:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 1
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:1:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 1
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 1
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:2:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 2
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:2:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 2
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:2:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 2
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 2
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:3:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 3
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:3:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 3
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:3:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 3
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 3
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:4:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 4
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:4:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 4
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:4:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 4
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 4
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:5:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 5
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:5:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 5
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:5:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 5
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 5
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:6:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 6
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:6:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 6
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:6:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 6
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 6
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:7:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 7
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:7:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 7
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:7:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 7
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 7
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:8:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 8
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:8:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 8
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:8:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 8
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 8
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:9:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 9
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:9:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 9
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:9:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 9
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 9
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:10:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 10
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:10:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 10
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:10:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 10
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 10
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:11:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 11
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:11:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 11
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:11:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 11
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 11
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:12:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 12
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:12:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 12
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:12:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 12
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 12
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:13:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 13
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:13:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 13
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:13:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 13
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 13
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:14:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 14
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:14:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 14
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:14:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 14
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 14
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:15:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 15
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:15:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 15
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:15:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 15
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 15
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:16:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 16
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:16:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 16
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:16:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 16
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 16
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:17:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 17
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:17:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 17
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:17:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 17
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 17
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:18:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 18
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:18:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 18
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:18:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 18
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 18
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:19:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 19
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:19:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 19
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:19:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 19
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 19
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:20:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 20
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:20:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 20
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:20:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 20
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 20
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:21:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 21
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:21:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 21
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:21:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 21
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 21
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:22:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 22
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:22:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 22
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:22:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 22
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 22
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:23:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 23
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:23:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 23
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:23:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 23
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 23
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:24:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 24
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:24:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 24
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:24:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 24
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 24
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:25:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 25
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:25:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 25
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:25:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 25
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 25
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:26:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 26
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:26:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 26
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:26:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 26
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 26
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:27:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 27
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:27:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 27
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:27:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 27
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 27
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:28:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 28
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:28:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 28
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:28:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 28
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 28
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:29:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 29
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:29:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 29
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:29:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 29
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 29
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:30:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 30
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:30:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 30
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:30:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 30
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 30
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:31:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 31
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:31:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 31
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:31:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 31
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 31
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:32:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 32
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:32:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 32
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:32:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 32
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 32
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:33:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 33
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:33:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 33
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:33:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 33
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 33
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:34:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 34
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:34:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 34
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:34:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 34
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 34
+       }
+      }
+     ],
+     [
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_ripe.png",
+       "condition": [
+        "world:kalos_story:plot:35:ripe"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 35
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_plant.png",
+       "condition": [
+        "world:kalos_story:plot:35:growing"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 35
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "sheet:obj_berry_sprout.png",
+       "condition": [
+        "world:kalos_story:plot:35:sprout"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "plot": 35
+       }
+      },
+      {
+       "text": "Berry plot",
+       "action": "EVENT",
+       "no_tag": true,
+       "_look": "unseen",
+       "event": {
+        "world": "kalos_story",
+        "plot": 35
+       }
+      }
+     ],
      {
       "text": "Poke Ball",
       "action": "EVENT",
@@ -2408077,6 +2410817,15 @@
        "flag": "xy_ball_x7203"
       },
       "_look": "sheet:b2_item_ball.png"
+     },
+     {
+      "text": "Composter",
+      "action": "EVENT",
+      "_look": "sheet:obj_trash_can.png",
+      "event": {
+       "world": "kalos_story",
+       "composter": true
+      }
      }
     ],
     "scenes": [
@@ -2409376,54 +2412125,6 @@
    },
    [
     {
-     "text": "Sky Trainer Howe",
-     "action": "EVENT",
-     "_look": "sheet:kx_sky_trainer_m.png",
-     "condition": [
-      "not:xy_sky_howe"
-     ],
-     "event": {
-      "world": "kalos_story",
-      "flag": "xy_sky_howe",
-      "sky": {
-       "name": "Sky Trainer Howe",
-       "class": "SKY_TRAINER",
-       "sprite": "sky_trainer_m.png",
-       "team": [
-        425,
-        17
-       ],
-       "levels": [
-        15,
-        18
-       ],
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Howe: We were beaten fair and square, up there in the sky."
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Sky Trainer Howe",
-     "action": "EVENT",
-     "_look": "sheet:kx_sky_trainer_m.png",
-     "condition": [
-      "xy_sky_howe"
-     ],
-     "event": {
-      "lines": [
-       "Howe: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
-      ]
-     }
-    }
-   ],
-   [
-    {
      "text": "Sky Trainer Colm",
      "action": "EVENT",
      "_look": "sheet:kx_sky_trainer_m.png",
@@ -2409466,6 +2412167,54 @@
      "event": {
       "lines": [
        "Colm: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sky Trainer Howe",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_howe"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_howe",
+      "sky": {
+       "name": "Sky Trainer Howe",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        425,
+        17
+       ],
+       "levels": [
+        15,
+        18
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Howe: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Howe",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_howe"
+     ],
+     "event": {
+      "lines": [
+       "Howe: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
       ]
      }
     }
@@ -2410637,7 +2413386,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2410665,6 +2413414,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:0"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 0,
+       "lines": [
+        "Tourist: Every Monday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Mr. Bonding",
       "action": "EVENT",
@@ -2410808,7 +2413572,21 @@
   "signs": [],
   "rooms": {},
   "inside": {},
-  "edge_to": {}
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "every": true,
+    "condition": [
+     "xy_ride_rhyhorn"
+    ],
+    "cast": [],
+    "call": [
+     "{player_name} hopped down from Rhyhorn's back."
+    ],
+    "then": "event:xy_ride_off"
+   }
+  ]
  },
  "KALOS_ROUTE_9": {
   "art": [
@@ -2410820,19 +2413598,19 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...c.......cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............N.....cccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc....cccccc.....................................cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc..0.cccccc.............0.......................cc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc......cccc.........................cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc....c.cccc.........................cccccccccccccc",
-   "ccccc....c...cccccccccccccccccccccccccccccccccccc....c.cccc.........................cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc....c.cccc...............0.........cccccccccccccc",
+   "ccccc....c...cccccccccccccccccccccccccccccccccccc....c.cccc...0........0............cccccccccccccc",
    "c<............ccccccccccccccccccccccccccccccccccc....cNcccc.........................cccccccccccccc",
-   "c<............ccccccccccccccccccccccccccccccccccc....cccccc......ccccccccccccccc...........ccccccc",
-   "c<............ccccccccccccccccccccccccccccccccccc................ccccccccccccccc...............ccc",
-   "ccccc.........cccccccccccccc.....................................ccccccccccccccc................cc",
+   "c<............ccccccccccccccccccccccccccccccccccc....cccccc......ccccccccccccccc.0.........ccccccc",
+   "c<............ccccccccccccccccccccccccccccccccccc................ccccccccccccccc..........0....ccc",
+   "ccccc.........cccccccccccccc...................0.................ccccccccccccccc................cc",
    "ccccccccc.....ccccccccccc........................................ccccccccccccccc............c...cc",
-   "ccccccccc........................................................ccccccccccccccc............c...cc",
+   "ccccccccc......................................0.................ccccccccccccccc............c...cc",
    "ccccccccc......N.................................................ccccccccccccccc.......cccccc...cc",
    "ccccccccc........................cccccccccccccccccccccccccc......ccccccNcccccc.Ncccccccc........cc",
-   "ccccccccc........................cccccccccccccccccccccccccc...........c.cccccc..c...............cc",
+   "ccccccccc........................cccccccccccccccccccccccccc.........0.c.cccccc..c...............cc",
    "ccccccccccc....................cccccccccccccccccccccccccccc.............cccccc..c............ccccc",
    "cccccccccccc...................ccccccccccccccccccccccccccccccc........cccccccc..c..cccccccc..ccccc",
    "cccccccccccc..................cccccccccccccccccccccccccccccccc..................c.....ccccc..ccccc",
@@ -2410905,10 +2413683,16 @@
     "_look": "mon:111",
     "event": {
      "lines": [
-      "Rhyhorn: Groo... (It kneels down. Climb on - the rocky path is too rough to cross on foot!)"
+      "Rhyhorn: Groo... (It kneels down.)",
+      "{player_name} climbed onto Rhyhorn's back!"
      ],
-     "flag": "xy_rhyhorn_ride"
-    }
+     "flag_values": {
+      "xy_ride_rhyhorn": true
+     }
+    },
+    "condition": [
+     "not:xy_ride_rhyhorn"
+    ]
    },
    {
     "text": "Poke Ball on a ledge ",
@@ -2411008,7 +2413792,2796 @@
   "edge_to": {},
   "hidden": {
    "83,3": "SUPER_REPEL"
-  }
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      79,
+      3
+     ],
+     [
+      80,
+      3
+     ],
+     [
+      81,
+      3
+     ],
+     [
+      82,
+      3
+     ],
+     [
+      78,
+      4
+     ],
+     [
+      79,
+      4
+     ],
+     [
+      80,
+      4
+     ],
+     [
+      81,
+      4
+     ],
+     [
+      82,
+      4
+     ],
+     [
+      83,
+      4
+     ],
+     [
+      76,
+      5
+     ],
+     [
+      77,
+      5
+     ],
+     [
+      78,
+      5
+     ],
+     [
+      79,
+      5
+     ],
+     [
+      81,
+      5
+     ],
+     [
+      82,
+      5
+     ],
+     [
+      83,
+      5
+     ],
+     [
+      76,
+      6
+     ],
+     [
+      77,
+      6
+     ],
+     [
+      78,
+      6
+     ],
+     [
+      79,
+      6
+     ],
+     [
+      80,
+      6
+     ],
+     [
+      81,
+      6
+     ],
+     [
+      82,
+      6
+     ],
+     [
+      83,
+      6
+     ],
+     [
+      76,
+      7
+     ],
+     [
+      77,
+      7
+     ],
+     [
+      78,
+      7
+     ],
+     [
+      79,
+      7
+     ],
+     [
+      80,
+      7
+     ],
+     [
+      81,
+      7
+     ],
+     [
+      82,
+      7
+     ],
+     [
+      83,
+      7
+     ],
+     [
+      49,
+      8
+     ],
+     [
+      50,
+      8
+     ],
+     [
+      51,
+      8
+     ],
+     [
+      52,
+      8
+     ],
+     [
+      59,
+      8
+     ],
+     [
+      60,
+      8
+     ],
+     [
+      61,
+      8
+     ],
+     [
+      62,
+      8
+     ],
+     [
+      63,
+      8
+     ],
+     [
+      64,
+      8
+     ],
+     [
+      65,
+      8
+     ],
+     [
+      66,
+      8
+     ],
+     [
+      67,
+      8
+     ],
+     [
+      68,
+      8
+     ],
+     [
+      69,
+      8
+     ],
+     [
+      70,
+      8
+     ],
+     [
+      71,
+      8
+     ],
+     [
+      72,
+      8
+     ],
+     [
+      73,
+      8
+     ],
+     [
+      74,
+      8
+     ],
+     [
+      75,
+      8
+     ],
+     [
+      76,
+      8
+     ],
+     [
+      77,
+      8
+     ],
+     [
+      78,
+      8
+     ],
+     [
+      79,
+      8
+     ],
+     [
+      80,
+      8
+     ],
+     [
+      81,
+      8
+     ],
+     [
+      82,
+      8
+     ],
+     [
+      83,
+      8
+     ],
+     [
+      49,
+      9
+     ],
+     [
+      50,
+      9
+     ],
+     [
+      51,
+      9
+     ],
+     [
+      52,
+      9
+     ],
+     [
+      59,
+      9
+     ],
+     [
+      60,
+      9
+     ],
+     [
+      61,
+      9
+     ],
+     [
+      62,
+      9
+     ],
+     [
+      63,
+      9
+     ],
+     [
+      64,
+      9
+     ],
+     [
+      65,
+      9
+     ],
+     [
+      66,
+      9
+     ],
+     [
+      67,
+      9
+     ],
+     [
+      68,
+      9
+     ],
+     [
+      69,
+      9
+     ],
+     [
+      70,
+      9
+     ],
+     [
+      71,
+      9
+     ],
+     [
+      72,
+      9
+     ],
+     [
+      73,
+      9
+     ],
+     [
+      74,
+      9
+     ],
+     [
+      75,
+      9
+     ],
+     [
+      76,
+      9
+     ],
+     [
+      77,
+      9
+     ],
+     [
+      78,
+      9
+     ],
+     [
+      79,
+      9
+     ],
+     [
+      80,
+      9
+     ],
+     [
+      81,
+      9
+     ],
+     [
+      82,
+      9
+     ],
+     [
+      83,
+      9
+     ],
+     [
+      49,
+      10
+     ],
+     [
+      50,
+      10
+     ],
+     [
+      51,
+      10
+     ],
+     [
+      52,
+      10
+     ],
+     [
+      59,
+      10
+     ],
+     [
+      60,
+      10
+     ],
+     [
+      61,
+      10
+     ],
+     [
+      62,
+      10
+     ],
+     [
+      63,
+      10
+     ],
+     [
+      64,
+      10
+     ],
+     [
+      65,
+      10
+     ],
+     [
+      66,
+      10
+     ],
+     [
+      67,
+      10
+     ],
+     [
+      68,
+      10
+     ],
+     [
+      69,
+      10
+     ],
+     [
+      70,
+      10
+     ],
+     [
+      71,
+      10
+     ],
+     [
+      72,
+      10
+     ],
+     [
+      73,
+      10
+     ],
+     [
+      74,
+      10
+     ],
+     [
+      75,
+      10
+     ],
+     [
+      76,
+      10
+     ],
+     [
+      77,
+      10
+     ],
+     [
+      78,
+      10
+     ],
+     [
+      79,
+      10
+     ],
+     [
+      80,
+      10
+     ],
+     [
+      81,
+      10
+     ],
+     [
+      82,
+      10
+     ],
+     [
+      83,
+      10
+     ],
+     [
+      49,
+      11
+     ],
+     [
+      50,
+      11
+     ],
+     [
+      51,
+      11
+     ],
+     [
+      52,
+      11
+     ],
+     [
+      59,
+      11
+     ],
+     [
+      60,
+      11
+     ],
+     [
+      61,
+      11
+     ],
+     [
+      62,
+      11
+     ],
+     [
+      63,
+      11
+     ],
+     [
+      64,
+      11
+     ],
+     [
+      65,
+      11
+     ],
+     [
+      66,
+      11
+     ],
+     [
+      67,
+      11
+     ],
+     [
+      68,
+      11
+     ],
+     [
+      69,
+      11
+     ],
+     [
+      70,
+      11
+     ],
+     [
+      71,
+      11
+     ],
+     [
+      72,
+      11
+     ],
+     [
+      73,
+      11
+     ],
+     [
+      74,
+      11
+     ],
+     [
+      75,
+      11
+     ],
+     [
+      76,
+      11
+     ],
+     [
+      77,
+      11
+     ],
+     [
+      78,
+      11
+     ],
+     [
+      79,
+      11
+     ],
+     [
+      80,
+      11
+     ],
+     [
+      81,
+      11
+     ],
+     [
+      82,
+      11
+     ],
+     [
+      83,
+      11
+     ],
+     [
+      49,
+      12
+     ],
+     [
+      50,
+      12
+     ],
+     [
+      51,
+      12
+     ],
+     [
+      52,
+      12
+     ],
+     [
+      59,
+      12
+     ],
+     [
+      60,
+      12
+     ],
+     [
+      61,
+      12
+     ],
+     [
+      62,
+      12
+     ],
+     [
+      63,
+      12
+     ],
+     [
+      64,
+      12
+     ],
+     [
+      65,
+      12
+     ],
+     [
+      66,
+      12
+     ],
+     [
+      67,
+      12
+     ],
+     [
+      68,
+      12
+     ],
+     [
+      69,
+      12
+     ],
+     [
+      70,
+      12
+     ],
+     [
+      71,
+      12
+     ],
+     [
+      72,
+      12
+     ],
+     [
+      73,
+      12
+     ],
+     [
+      74,
+      12
+     ],
+     [
+      75,
+      12
+     ],
+     [
+      76,
+      12
+     ],
+     [
+      77,
+      12
+     ],
+     [
+      78,
+      12
+     ],
+     [
+      79,
+      12
+     ],
+     [
+      80,
+      12
+     ],
+     [
+      81,
+      12
+     ],
+     [
+      82,
+      12
+     ],
+     [
+      83,
+      12
+     ],
+     [
+      49,
+      13
+     ],
+     [
+      50,
+      13
+     ],
+     [
+      51,
+      13
+     ],
+     [
+      52,
+      13
+     ],
+     [
+      59,
+      13
+     ],
+     [
+      60,
+      13
+     ],
+     [
+      61,
+      13
+     ],
+     [
+      62,
+      13
+     ],
+     [
+      63,
+      13
+     ],
+     [
+      64,
+      13
+     ],
+     [
+      80,
+      13
+     ],
+     [
+      81,
+      13
+     ],
+     [
+      82,
+      13
+     ],
+     [
+      83,
+      13
+     ],
+     [
+      84,
+      13
+     ],
+     [
+      85,
+      13
+     ],
+     [
+      86,
+      13
+     ],
+     [
+      87,
+      13
+     ],
+     [
+      88,
+      13
+     ],
+     [
+      89,
+      13
+     ],
+     [
+      90,
+      13
+     ],
+     [
+      49,
+      14
+     ],
+     [
+      50,
+      14
+     ],
+     [
+      51,
+      14
+     ],
+     [
+      52,
+      14
+     ],
+     [
+      53,
+      14
+     ],
+     [
+      54,
+      14
+     ],
+     [
+      55,
+      14
+     ],
+     [
+      56,
+      14
+     ],
+     [
+      57,
+      14
+     ],
+     [
+      58,
+      14
+     ],
+     [
+      59,
+      14
+     ],
+     [
+      60,
+      14
+     ],
+     [
+      61,
+      14
+     ],
+     [
+      62,
+      14
+     ],
+     [
+      63,
+      14
+     ],
+     [
+      64,
+      14
+     ],
+     [
+      80,
+      14
+     ],
+     [
+      81,
+      14
+     ],
+     [
+      82,
+      14
+     ],
+     [
+      83,
+      14
+     ],
+     [
+      84,
+      14
+     ],
+     [
+      85,
+      14
+     ],
+     [
+      86,
+      14
+     ],
+     [
+      87,
+      14
+     ],
+     [
+      88,
+      14
+     ],
+     [
+      89,
+      14
+     ],
+     [
+      90,
+      14
+     ],
+     [
+      91,
+      14
+     ],
+     [
+      28,
+      15
+     ],
+     [
+      29,
+      15
+     ],
+     [
+      30,
+      15
+     ],
+     [
+      31,
+      15
+     ],
+     [
+      32,
+      15
+     ],
+     [
+      33,
+      15
+     ],
+     [
+      34,
+      15
+     ],
+     [
+      35,
+      15
+     ],
+     [
+      36,
+      15
+     ],
+     [
+      37,
+      15
+     ],
+     [
+      38,
+      15
+     ],
+     [
+      39,
+      15
+     ],
+     [
+      40,
+      15
+     ],
+     [
+      41,
+      15
+     ],
+     [
+      42,
+      15
+     ],
+     [
+      43,
+      15
+     ],
+     [
+      44,
+      15
+     ],
+     [
+      45,
+      15
+     ],
+     [
+      46,
+      15
+     ],
+     [
+      47,
+      15
+     ],
+     [
+      48,
+      15
+     ],
+     [
+      49,
+      15
+     ],
+     [
+      50,
+      15
+     ],
+     [
+      51,
+      15
+     ],
+     [
+      52,
+      15
+     ],
+     [
+      53,
+      15
+     ],
+     [
+      54,
+      15
+     ],
+     [
+      55,
+      15
+     ],
+     [
+      56,
+      15
+     ],
+     [
+      57,
+      15
+     ],
+     [
+      58,
+      15
+     ],
+     [
+      59,
+      15
+     ],
+     [
+      60,
+      15
+     ],
+     [
+      61,
+      15
+     ],
+     [
+      62,
+      15
+     ],
+     [
+      63,
+      15
+     ],
+     [
+      64,
+      15
+     ],
+     [
+      80,
+      15
+     ],
+     [
+      81,
+      15
+     ],
+     [
+      82,
+      15
+     ],
+     [
+      83,
+      15
+     ],
+     [
+      84,
+      15
+     ],
+     [
+      85,
+      15
+     ],
+     [
+      86,
+      15
+     ],
+     [
+      87,
+      15
+     ],
+     [
+      88,
+      15
+     ],
+     [
+      89,
+      15
+     ],
+     [
+      90,
+      15
+     ],
+     [
+      91,
+      15
+     ],
+     [
+      25,
+      16
+     ],
+     [
+      26,
+      16
+     ],
+     [
+      27,
+      16
+     ],
+     [
+      28,
+      16
+     ],
+     [
+      29,
+      16
+     ],
+     [
+      30,
+      16
+     ],
+     [
+      31,
+      16
+     ],
+     [
+      32,
+      16
+     ],
+     [
+      33,
+      16
+     ],
+     [
+      34,
+      16
+     ],
+     [
+      35,
+      16
+     ],
+     [
+      36,
+      16
+     ],
+     [
+      37,
+      16
+     ],
+     [
+      38,
+      16
+     ],
+     [
+      39,
+      16
+     ],
+     [
+      40,
+      16
+     ],
+     [
+      41,
+      16
+     ],
+     [
+      42,
+      16
+     ],
+     [
+      43,
+      16
+     ],
+     [
+      44,
+      16
+     ],
+     [
+      45,
+      16
+     ],
+     [
+      46,
+      16
+     ],
+     [
+      47,
+      16
+     ],
+     [
+      48,
+      16
+     ],
+     [
+      49,
+      16
+     ],
+     [
+      50,
+      16
+     ],
+     [
+      51,
+      16
+     ],
+     [
+      52,
+      16
+     ],
+     [
+      53,
+      16
+     ],
+     [
+      54,
+      16
+     ],
+     [
+      55,
+      16
+     ],
+     [
+      56,
+      16
+     ],
+     [
+      57,
+      16
+     ],
+     [
+      58,
+      16
+     ],
+     [
+      59,
+      16
+     ],
+     [
+      60,
+      16
+     ],
+     [
+      61,
+      16
+     ],
+     [
+      62,
+      16
+     ],
+     [
+      63,
+      16
+     ],
+     [
+      64,
+      16
+     ],
+     [
+      80,
+      16
+     ],
+     [
+      81,
+      16
+     ],
+     [
+      82,
+      16
+     ],
+     [
+      83,
+      16
+     ],
+     [
+      84,
+      16
+     ],
+     [
+      85,
+      16
+     ],
+     [
+      86,
+      16
+     ],
+     [
+      87,
+      16
+     ],
+     [
+      88,
+      16
+     ],
+     [
+      89,
+      16
+     ],
+     [
+      90,
+      16
+     ],
+     [
+      91,
+      16
+     ],
+     [
+      9,
+      17
+     ],
+     [
+      10,
+      17
+     ],
+     [
+      11,
+      17
+     ],
+     [
+      12,
+      17
+     ],
+     [
+      13,
+      17
+     ],
+     [
+      14,
+      17
+     ],
+     [
+      15,
+      17
+     ],
+     [
+      16,
+      17
+     ],
+     [
+      17,
+      17
+     ],
+     [
+      18,
+      17
+     ],
+     [
+      19,
+      17
+     ],
+     [
+      20,
+      17
+     ],
+     [
+      21,
+      17
+     ],
+     [
+      22,
+      17
+     ],
+     [
+      23,
+      17
+     ],
+     [
+      24,
+      17
+     ],
+     [
+      25,
+      17
+     ],
+     [
+      26,
+      17
+     ],
+     [
+      27,
+      17
+     ],
+     [
+      28,
+      17
+     ],
+     [
+      29,
+      17
+     ],
+     [
+      30,
+      17
+     ],
+     [
+      31,
+      17
+     ],
+     [
+      32,
+      17
+     ],
+     [
+      33,
+      17
+     ],
+     [
+      34,
+      17
+     ],
+     [
+      35,
+      17
+     ],
+     [
+      36,
+      17
+     ],
+     [
+      37,
+      17
+     ],
+     [
+      38,
+      17
+     ],
+     [
+      39,
+      17
+     ],
+     [
+      40,
+      17
+     ],
+     [
+      41,
+      17
+     ],
+     [
+      42,
+      17
+     ],
+     [
+      43,
+      17
+     ],
+     [
+      44,
+      17
+     ],
+     [
+      45,
+      17
+     ],
+     [
+      46,
+      17
+     ],
+     [
+      47,
+      17
+     ],
+     [
+      48,
+      17
+     ],
+     [
+      49,
+      17
+     ],
+     [
+      50,
+      17
+     ],
+     [
+      51,
+      17
+     ],
+     [
+      52,
+      17
+     ],
+     [
+      53,
+      17
+     ],
+     [
+      54,
+      17
+     ],
+     [
+      55,
+      17
+     ],
+     [
+      56,
+      17
+     ],
+     [
+      57,
+      17
+     ],
+     [
+      58,
+      17
+     ],
+     [
+      59,
+      17
+     ],
+     [
+      60,
+      17
+     ],
+     [
+      61,
+      17
+     ],
+     [
+      62,
+      17
+     ],
+     [
+      63,
+      17
+     ],
+     [
+      64,
+      17
+     ],
+     [
+      80,
+      17
+     ],
+     [
+      81,
+      17
+     ],
+     [
+      82,
+      17
+     ],
+     [
+      83,
+      17
+     ],
+     [
+      84,
+      17
+     ],
+     [
+      85,
+      17
+     ],
+     [
+      86,
+      17
+     ],
+     [
+      87,
+      17
+     ],
+     [
+      88,
+      17
+     ],
+     [
+      89,
+      17
+     ],
+     [
+      90,
+      17
+     ],
+     [
+      91,
+      17
+     ],
+     [
+      9,
+      18
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      11,
+      18
+     ],
+     [
+      12,
+      18
+     ],
+     [
+      13,
+      18
+     ],
+     [
+      14,
+      18
+     ],
+     [
+      16,
+      18
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      18,
+      18
+     ],
+     [
+      19,
+      18
+     ],
+     [
+      20,
+      18
+     ],
+     [
+      21,
+      18
+     ],
+     [
+      22,
+      18
+     ],
+     [
+      23,
+      18
+     ],
+     [
+      24,
+      18
+     ],
+     [
+      25,
+      18
+     ],
+     [
+      26,
+      18
+     ],
+     [
+      27,
+      18
+     ],
+     [
+      28,
+      18
+     ],
+     [
+      29,
+      18
+     ],
+     [
+      30,
+      18
+     ],
+     [
+      31,
+      18
+     ],
+     [
+      32,
+      18
+     ],
+     [
+      33,
+      18
+     ],
+     [
+      34,
+      18
+     ],
+     [
+      35,
+      18
+     ],
+     [
+      36,
+      18
+     ],
+     [
+      37,
+      18
+     ],
+     [
+      38,
+      18
+     ],
+     [
+      39,
+      18
+     ],
+     [
+      40,
+      18
+     ],
+     [
+      41,
+      18
+     ],
+     [
+      42,
+      18
+     ],
+     [
+      43,
+      18
+     ],
+     [
+      44,
+      18
+     ],
+     [
+      45,
+      18
+     ],
+     [
+      46,
+      18
+     ],
+     [
+      47,
+      18
+     ],
+     [
+      48,
+      18
+     ],
+     [
+      49,
+      18
+     ],
+     [
+      50,
+      18
+     ],
+     [
+      51,
+      18
+     ],
+     [
+      52,
+      18
+     ],
+     [
+      53,
+      18
+     ],
+     [
+      54,
+      18
+     ],
+     [
+      55,
+      18
+     ],
+     [
+      56,
+      18
+     ],
+     [
+      57,
+      18
+     ],
+     [
+      58,
+      18
+     ],
+     [
+      59,
+      18
+     ],
+     [
+      60,
+      18
+     ],
+     [
+      61,
+      18
+     ],
+     [
+      62,
+      18
+     ],
+     [
+      63,
+      18
+     ],
+     [
+      64,
+      18
+     ],
+     [
+      80,
+      18
+     ],
+     [
+      81,
+      18
+     ],
+     [
+      82,
+      18
+     ],
+     [
+      83,
+      18
+     ],
+     [
+      84,
+      18
+     ],
+     [
+      85,
+      18
+     ],
+     [
+      86,
+      18
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      10,
+      19
+     ],
+     [
+      11,
+      19
+     ],
+     [
+      12,
+      19
+     ],
+     [
+      13,
+      19
+     ],
+     [
+      14,
+      19
+     ],
+     [
+      15,
+      19
+     ],
+     [
+      16,
+      19
+     ],
+     [
+      17,
+      19
+     ],
+     [
+      18,
+      19
+     ],
+     [
+      19,
+      19
+     ],
+     [
+      20,
+      19
+     ],
+     [
+      21,
+      19
+     ],
+     [
+      22,
+      19
+     ],
+     [
+      23,
+      19
+     ],
+     [
+      24,
+      19
+     ],
+     [
+      25,
+      19
+     ],
+     [
+      26,
+      19
+     ],
+     [
+      27,
+      19
+     ],
+     [
+      28,
+      19
+     ],
+     [
+      29,
+      19
+     ],
+     [
+      30,
+      19
+     ],
+     [
+      31,
+      19
+     ],
+     [
+      32,
+      19
+     ],
+     [
+      59,
+      19
+     ],
+     [
+      60,
+      19
+     ],
+     [
+      61,
+      19
+     ],
+     [
+      62,
+      19
+     ],
+     [
+      63,
+      19
+     ],
+     [
+      64,
+      19
+     ],
+     [
+      9,
+      20
+     ],
+     [
+      10,
+      20
+     ],
+     [
+      11,
+      20
+     ],
+     [
+      12,
+      20
+     ],
+     [
+      13,
+      20
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      15,
+      20
+     ],
+     [
+      16,
+      20
+     ],
+     [
+      17,
+      20
+     ],
+     [
+      18,
+      20
+     ],
+     [
+      19,
+      20
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      21,
+      20
+     ],
+     [
+      22,
+      20
+     ],
+     [
+      23,
+      20
+     ],
+     [
+      24,
+      20
+     ],
+     [
+      25,
+      20
+     ],
+     [
+      26,
+      20
+     ],
+     [
+      27,
+      20
+     ],
+     [
+      28,
+      20
+     ],
+     [
+      29,
+      20
+     ],
+     [
+      30,
+      20
+     ],
+     [
+      31,
+      20
+     ],
+     [
+      32,
+      20
+     ],
+     [
+      59,
+      20
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      61,
+      20
+     ],
+     [
+      62,
+      20
+     ],
+     [
+      63,
+      20
+     ],
+     [
+      64,
+      20
+     ],
+     [
+      65,
+      20
+     ],
+     [
+      66,
+      20
+     ],
+     [
+      67,
+      20
+     ],
+     [
+      68,
+      20
+     ],
+     [
+      69,
+      20
+     ],
+     [
+      11,
+      21
+     ],
+     [
+      12,
+      21
+     ],
+     [
+      13,
+      21
+     ],
+     [
+      14,
+      21
+     ],
+     [
+      15,
+      21
+     ],
+     [
+      16,
+      21
+     ],
+     [
+      17,
+      21
+     ],
+     [
+      18,
+      21
+     ],
+     [
+      19,
+      21
+     ],
+     [
+      20,
+      21
+     ],
+     [
+      21,
+      21
+     ],
+     [
+      22,
+      21
+     ],
+     [
+      23,
+      21
+     ],
+     [
+      24,
+      21
+     ],
+     [
+      25,
+      21
+     ],
+     [
+      26,
+      21
+     ],
+     [
+      27,
+      21
+     ],
+     [
+      28,
+      21
+     ],
+     [
+      29,
+      21
+     ],
+     [
+      30,
+      21
+     ],
+     [
+      59,
+      21
+     ],
+     [
+      60,
+      21
+     ],
+     [
+      61,
+      21
+     ],
+     [
+      62,
+      21
+     ],
+     [
+      63,
+      21
+     ],
+     [
+      64,
+      21
+     ],
+     [
+      65,
+      21
+     ],
+     [
+      66,
+      21
+     ],
+     [
+      67,
+      21
+     ],
+     [
+      68,
+      21
+     ],
+     [
+      69,
+      21
+     ],
+     [
+      12,
+      22
+     ],
+     [
+      13,
+      22
+     ],
+     [
+      14,
+      22
+     ],
+     [
+      15,
+      22
+     ],
+     [
+      16,
+      22
+     ],
+     [
+      17,
+      22
+     ],
+     [
+      18,
+      22
+     ],
+     [
+      19,
+      22
+     ],
+     [
+      20,
+      22
+     ],
+     [
+      21,
+      22
+     ],
+     [
+      22,
+      22
+     ],
+     [
+      23,
+      22
+     ],
+     [
+      24,
+      22
+     ],
+     [
+      25,
+      22
+     ],
+     [
+      26,
+      22
+     ],
+     [
+      27,
+      22
+     ],
+     [
+      28,
+      22
+     ],
+     [
+      29,
+      22
+     ],
+     [
+      30,
+      22
+     ],
+     [
+      62,
+      22
+     ],
+     [
+      63,
+      22
+     ],
+     [
+      64,
+      22
+     ],
+     [
+      65,
+      22
+     ],
+     [
+      66,
+      22
+     ],
+     [
+      67,
+      22
+     ],
+     [
+      68,
+      22
+     ],
+     [
+      69,
+      22
+     ],
+     [
+      12,
+      23
+     ],
+     [
+      13,
+      23
+     ],
+     [
+      14,
+      23
+     ],
+     [
+      15,
+      23
+     ],
+     [
+      16,
+      23
+     ],
+     [
+      17,
+      23
+     ],
+     [
+      18,
+      23
+     ],
+     [
+      19,
+      23
+     ],
+     [
+      20,
+      23
+     ],
+     [
+      21,
+      23
+     ],
+     [
+      22,
+      23
+     ],
+     [
+      23,
+      23
+     ],
+     [
+      24,
+      23
+     ],
+     [
+      25,
+      23
+     ],
+     [
+      26,
+      23
+     ],
+     [
+      27,
+      23
+     ],
+     [
+      28,
+      23
+     ],
+     [
+      29,
+      23
+     ],
+     [
+      62,
+      23
+     ],
+     [
+      63,
+      23
+     ],
+     [
+      64,
+      23
+     ],
+     [
+      65,
+      23
+     ],
+     [
+      66,
+      23
+     ],
+     [
+      67,
+      23
+     ],
+     [
+      68,
+      23
+     ],
+     [
+      69,
+      23
+     ],
+     [
+      17,
+      24
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      19,
+      24
+     ],
+     [
+      20,
+      24
+     ],
+     [
+      21,
+      24
+     ],
+     [
+      22,
+      24
+     ],
+     [
+      23,
+      24
+     ],
+     [
+      24,
+      24
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      26,
+      24
+     ],
+     [
+      27,
+      24
+     ],
+     [
+      28,
+      24
+     ],
+     [
+      29,
+      24
+     ],
+     [
+      17,
+      25
+     ],
+     [
+      18,
+      25
+     ],
+     [
+      19,
+      25
+     ],
+     [
+      20,
+      25
+     ],
+     [
+      21,
+      25
+     ],
+     [
+      22,
+      25
+     ],
+     [
+      23,
+      25
+     ],
+     [
+      24,
+      25
+     ],
+     [
+      25,
+      25
+     ],
+     [
+      26,
+      25
+     ],
+     [
+      27,
+      25
+     ],
+     [
+      28,
+      25
+     ],
+     [
+      17,
+      26
+     ],
+     [
+      18,
+      26
+     ],
+     [
+      19,
+      26
+     ],
+     [
+      20,
+      26
+     ],
+     [
+      21,
+      26
+     ],
+     [
+      22,
+      26
+     ],
+     [
+      23,
+      26
+     ],
+     [
+      24,
+      26
+     ],
+     [
+      25,
+      26
+     ],
+     [
+      26,
+      26
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      28,
+      26
+     ],
+     [
+      20,
+      27
+     ],
+     [
+      21,
+      27
+     ],
+     [
+      22,
+      27
+     ],
+     [
+      23,
+      27
+     ],
+     [
+      24,
+      27
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "xy_ride_rhyhorn"
+    },
+    "lines": [
+     "The ground here is far too rough to cross on foot. Only a Rhyhorn could carry you over it."
+    ]
+   }
+  ],
+  "slopes": [
+   "79,3",
+   "80,3",
+   "81,3",
+   "82,3",
+   "78,4",
+   "79,4",
+   "80,4",
+   "81,4",
+   "82,4",
+   "83,4",
+   "76,5",
+   "77,5",
+   "78,5",
+   "79,5",
+   "81,5",
+   "82,5",
+   "83,5",
+   "76,6",
+   "77,6",
+   "78,6",
+   "79,6",
+   "80,6",
+   "81,6",
+   "82,6",
+   "83,6",
+   "76,7",
+   "77,7",
+   "78,7",
+   "79,7",
+   "80,7",
+   "81,7",
+   "82,7",
+   "83,7",
+   "49,8",
+   "50,8",
+   "51,8",
+   "52,8",
+   "77,8",
+   "78,8",
+   "79,8",
+   "80,8",
+   "81,8",
+   "82,8",
+   "83,8",
+   "49,9",
+   "50,9",
+   "51,9",
+   "52,9",
+   "79,9",
+   "80,9",
+   "81,9",
+   "82,9",
+   "83,9",
+   "49,10",
+   "50,10",
+   "51,10",
+   "52,10",
+   "81,10",
+   "82,10",
+   "83,10",
+   "49,11",
+   "50,11",
+   "51,11",
+   "52,11",
+   "49,12",
+   "50,12",
+   "51,12",
+   "52,12",
+   "50,13",
+   "51,13",
+   "52,13",
+   "87,13",
+   "88,13",
+   "89,13",
+   "90,13",
+   "86,14",
+   "87,14",
+   "88,14",
+   "89,14",
+   "90,14",
+   "91,14",
+   "86,15",
+   "87,15",
+   "88,15",
+   "89,15",
+   "90,15",
+   "91,15",
+   "87,16",
+   "88,16",
+   "89,16",
+   "90,16",
+   "91,16",
+   "9,17",
+   "10,17",
+   "11,17",
+   "12,17",
+   "13,17",
+   "14,17",
+   "15,17",
+   "16,17",
+   "87,17",
+   "88,17",
+   "89,17",
+   "90,17",
+   "91,17",
+   "9,18",
+   "10,18",
+   "11,18",
+   "12,18",
+   "13,18",
+   "14,18",
+   "16,18",
+   "9,19",
+   "10,19",
+   "11,19",
+   "12,19",
+   "13,19",
+   "14,19",
+   "15,19",
+   "16,19",
+   "9,20",
+   "10,20",
+   "11,20",
+   "12,20",
+   "13,20",
+   "14,20",
+   "15,20",
+   "16,20",
+   "65,20",
+   "66,20",
+   "67,20",
+   "68,20",
+   "69,20",
+   "11,21",
+   "12,21",
+   "13,21",
+   "14,21",
+   "15,21",
+   "65,21",
+   "66,21",
+   "67,21",
+   "68,21",
+   "69,21",
+   "12,22",
+   "13,22",
+   "14,22",
+   "15,22",
+   "65,22",
+   "66,22",
+   "67,22",
+   "68,22",
+   "69,22",
+   "12,23",
+   "13,23",
+   "14,23",
+   "66,23",
+   "67,23",
+   "68,23",
+   "69,23"
+  ],
+  "smash_wild": true,
+  "smash_words": [
+   "Rhyhorn charged the rock and smashed it to pieces!"
+  ],
+  "scenes": [
+   {
+    "trigger": "enter",
+    "every": true,
+    "condition": [
+     "not:xy_ride_rhyhorn"
+    ],
+    "cast": [],
+    "call": [
+     "Rhyhorn: Groooh! (A Rhyhorn kneels down for you.)",
+     "{player_name} climbed onto Rhyhorn's back!"
+    ],
+    "mark": "xy_ride_rhyhorn"
+   }
+  ]
  },
  "GLITTERING_CAVE": {
   "art": [
@@ -2411521,7 +2417094,21 @@
   },
   "inside": {
    "40,0": "b1f"
-  }
+  },
+  "scenes": [
+   {
+    "trigger": "enter",
+    "every": true,
+    "condition": [
+     "xy_ride_rhyhorn"
+    ],
+    "cast": [],
+    "call": [
+     "{player_name} hopped down from Rhyhorn's back."
+    ],
+    "then": "event:xy_ride_off"
+   }
+  ]
  },
  "CYLLAGE_CITY": {
   "art": [
@@ -2411823,7 +2417410,7 @@
        "no_tag": true,
        "_look": "sheet:b2_item_ball.png",
        "condition": [
-        "beat_kalos_champion",
+        "xy_mega_ring_power",
         "world:kalos_story:version_x"
        ],
        "flag_condition": "not xy_glint_1020",
@@ -2411844,7 +2417431,7 @@
        "no_tag": true,
        "_look": "sheet:b2_item_ball.png",
        "condition": [
-        "beat_kalos_champion",
+        "xy_mega_ring_power",
         "world:kalos_story:version_y"
        ],
        "flag_condition": "not xy_glint_1020",
@@ -2412117,7 +2417704,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c.......c",
      "cccc.....cccc....c....cccc",
@@ -2412161,6 +2417748,21 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:5"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 5,
+       "lines": [
+        "Tourist: Every Saturday I stay in this very room."
+       ]
+      }
      }
     ]
    },
@@ -2413791,7 +2419393,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2413819,6 +2419421,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:2"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 2,
+       "lines": [
+        "Tourist: Every Wednesday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Mr. Bonding",
       "action": "EVENT",
@@ -2414311,7 +2419928,7 @@
         "ccccc...ccccc...ccc...cccc",
         "ccccc...ccccc...ccc...cccc",
         "c........c.......c.......c",
-        "c........c.......c.......c",
+        "c........c...N...c.......c",
         "c........c.......c.......c",
         "cccc.....c.......c....N..c",
         "cccc.....cccc....c....cccc",
@@ -2414339,6 +2419956,21 @@
         "_shadows": true
        },
        "people": [
+        {
+         "text": "Tourist",
+         "action": "EVENT",
+         "_look": "sheet:kx_woman.png",
+         "condition": [
+          "world:kalos_story:weekday:2"
+         ],
+         "event": {
+          "world": "kalos_story",
+          "ribbon": 2,
+          "lines": [
+           "Tourist: Every Wednesday I stay in this very room."
+          ]
+         }
+        },
         {
          "text": "Mr. Bonding",
          "action": "EVENT",
@@ -2414851,7 +2420483,7 @@
         "ccccc...ccccc...ccc...cccc",
         "ccccc...ccccc...ccc...cccc",
         "c........c.......c.......c",
-        "c........c.......c.......c",
+        "c........c...N...c.......c",
         "c........c.......c.......c",
         "cccc.....c.......c....N..c",
         "cccc.....cccc....c....cccc",
@@ -2414879,6 +2420511,21 @@
         "_shadows": true
        },
        "people": [
+        {
+         "text": "Tourist",
+         "action": "EVENT",
+         "_look": "sheet:kx_woman.png",
+         "condition": [
+          "world:kalos_story:weekday:2"
+         ],
+         "event": {
+          "world": "kalos_story",
+          "ribbon": 2,
+          "lines": [
+           "Tourist: Every Wednesday I stay in this very room."
+          ]
+         }
+        },
         {
          "text": "Mr. Bonding",
          "action": "EVENT",
@@ -2415838,7 +2421485,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1015",
       "event": {
@@ -2417023,7 +2422670,7 @@
      "c..c.ccc......ccc",
      "c......c.......cc",
      "c......c.....N.cc",
-     "c..........c...cc",
+     "c....N.....c...cc",
      "c..ccc.....c....c",
      "c.ccccc.N..c....c",
      "c..ccc.....c..ccc",
@@ -2417059,6 +2422706,16 @@
        ]
       },
       "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Old man",
+      "action": "EVENT",
+      "_look": "sheet:kx_gentleman.png",
+      "event": {
+       "world": "kalos_story",
+       "ribbon": "footprint",
+       "lines": []
+      }
      },
      {
       "text": "Rising Star",
@@ -2418117,48 +2423774,115 @@
    ]
   ],
   "people": [
-   {
-    "text": "Poke Ball by the three ledges",
-    "action": "EVENT",
-    "no_tag": true,
-    "flag_condition": "not xy_ball_r12_2",
-    "event": {
-     "lines": [
-      "You found a Shiny Stone!"
-     ],
-     "gift_item": {
-      "SHINY_STONE": 1
+   [
+    {
+     "text": "Poke Ball by the three ledges",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_r12_2",
+     "event": {
+      "lines": [
+       "You can't pick things up while riding Skiddo.",
+       "{player_name} hopped down off Skiddo first."
+      ],
+      "unset_flags": [
+       "xy_ride_skiddo"
+      ]
      },
-     "flag": "xy_ball_r12_2"
-    },
-    "_look": "sheet:b2_item_ball.png"
-   },
-   {
-    "text": "Poke Ball north of the cottage",
-    "action": "EVENT",
-    "no_tag": true,
-    "flag_condition": "not xy_ball_r12_1",
-    "event": {
-     "lines": [
-      "You found a Sachet!"
-     ],
-     "gift_item": {
-      "SACHET": 1
-     },
-     "flag": "xy_ball_r12_1"
-    },
-    "_look": "sheet:b2_item_ball.png"
-   },
-   {
-    "text": "Skiddo",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Skiddo: Baa! (It's munching on the grass.)"
+     "_look": "sheet:b2_item_ball.png",
+     "condition": [
+      "xy_ride_skiddo"
      ]
     },
-    "_look": "mon:672"
-   },
+    {
+     "text": "Poke Ball by the three ledges",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_r12_2",
+     "event": {
+      "lines": [
+       "You found a Shiny Stone!"
+      ],
+      "gift_item": {
+       "SHINY_STONE": 1
+      },
+      "flag": "xy_ball_r12_2"
+     },
+     "_look": "sheet:b2_item_ball.png"
+    }
+   ],
+   [
+    {
+     "text": "Poke Ball north of the cottage",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_r12_1",
+     "event": {
+      "lines": [
+       "You can't pick things up while riding Skiddo.",
+       "{player_name} hopped down off Skiddo first."
+      ],
+      "unset_flags": [
+       "xy_ride_skiddo"
+      ]
+     },
+     "_look": "sheet:b2_item_ball.png",
+     "condition": [
+      "xy_ride_skiddo"
+     ]
+    },
+    {
+     "text": "Poke Ball north of the cottage",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_r12_1",
+     "event": {
+      "lines": [
+       "You found a Sachet!"
+      ],
+      "gift_item": {
+       "SACHET": 1
+      },
+      "flag": "xy_ball_r12_1"
+     },
+     "_look": "sheet:b2_item_ball.png"
+    }
+   ],
+   [
+    {
+     "text": "Skiddo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Skiddo: Baaah! (It lets you climb onto its back.)",
+       "{player_name} is riding Skiddo! It can leap up the little ledges."
+      ],
+      "flag_values": {
+       "xy_ride_skiddo": true
+      }
+     },
+     "_look": "mon:672",
+     "condition": [
+      "not:xy_ride_skiddo"
+     ]
+    },
+    {
+     "text": "Skiddo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "{player_name} hopped down off Skiddo."
+      ],
+      "unset_flags": [
+       "xy_ride_skiddo"
+      ]
+     },
+     "_look": "mon:672",
+     "condition": [
+      "xy_ride_skiddo"
+     ]
+    }
+   ],
    {
     "text": "Skiddo",
     "action": "EVENT",
@@ -2418179,16 +2423903,41 @@
     },
     "_look": "mon:672"
    },
-   {
-    "text": "Skiddo",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Skiddo: Baaah! (It looks happy to see you.)"
+   [
+    {
+     "text": "Skiddo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Skiddo: Baaah! (It lets you climb onto its back.)",
+       "{player_name} is riding Skiddo! It can leap up the little ledges."
+      ],
+      "flag_values": {
+       "xy_ride_skiddo": true
+      }
+     },
+     "_look": "mon:672",
+     "condition": [
+      "not:xy_ride_skiddo"
      ]
     },
-    "_look": "mon:672"
-   },
+    {
+     "text": "Skiddo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "{player_name} hopped down off Skiddo."
+      ],
+      "unset_flags": [
+       "xy_ride_skiddo"
+      ]
+     },
+     "_look": "mon:672",
+     "condition": [
+      "xy_ride_skiddo"
+     ]
+    }
+   ],
    {
     "text": "Skiddo",
     "action": "EVENT",
@@ -2418242,48 +2423991,115 @@
     ],
     "_look": "sheet:kx_woman.png"
    },
-   {
-    "text": "Skiddo",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Skiddo: Meeeh! (It nuzzles your hand.)"
+   [
+    {
+     "text": "Skiddo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Skiddo: Baaah! (It lets you climb onto its back.)",
+       "{player_name} is riding Skiddo! It can leap up the little ledges."
+      ],
+      "flag_values": {
+       "xy_ride_skiddo": true
+      }
+     },
+     "_look": "mon:672",
+     "condition": [
+      "not:xy_ride_skiddo"
      ]
     },
-    "_look": "mon:672"
-   },
-   {
-    "text": "Poke Ball east of the ranch",
-    "action": "EVENT",
-    "no_tag": true,
-    "flag_condition": "not xy_ball_r12_3",
-    "event": {
-     "lines": [
-      "You found a Whipped Dream!"
-     ],
-     "gift_item": {
-      "WHIPPED_DREAM": 1
+    {
+     "text": "Skiddo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "{player_name} hopped down off Skiddo."
+      ],
+      "unset_flags": [
+       "xy_ride_skiddo"
+      ]
      },
-     "flag": "xy_ball_r12_3"
-    },
-    "_look": "sheet:b2_item_ball.png"
-   },
-   {
-    "text": "Poke Ball southwest of the ranch",
-    "action": "EVENT",
-    "no_tag": true,
-    "flag_condition": "not xy_ball_r12_4",
-    "event": {
-     "lines": [
-      "You found a Leftovers!"
-     ],
-     "gift_item": {
-      "LEFTOVERS": 1
+     "_look": "mon:672",
+     "condition": [
+      "xy_ride_skiddo"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Poke Ball east of the ranch",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_r12_3",
+     "event": {
+      "lines": [
+       "You can't pick things up while riding Skiddo.",
+       "{player_name} hopped down off Skiddo first."
+      ],
+      "unset_flags": [
+       "xy_ride_skiddo"
+      ]
      },
-     "flag": "xy_ball_r12_4"
+     "_look": "sheet:b2_item_ball.png",
+     "condition": [
+      "xy_ride_skiddo"
+     ]
     },
-    "_look": "sheet:b2_item_ball.png"
-   }
+    {
+     "text": "Poke Ball east of the ranch",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_r12_3",
+     "event": {
+      "lines": [
+       "You found a Whipped Dream!"
+      ],
+      "gift_item": {
+       "WHIPPED_DREAM": 1
+      },
+      "flag": "xy_ball_r12_3"
+     },
+     "_look": "sheet:b2_item_ball.png"
+    }
+   ],
+   [
+    {
+     "text": "Poke Ball southwest of the ranch",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_r12_4",
+     "event": {
+      "lines": [
+       "You can't pick things up while riding Skiddo.",
+       "{player_name} hopped down off Skiddo first."
+      ],
+      "unset_flags": [
+       "xy_ride_skiddo"
+      ]
+     },
+     "_look": "sheet:b2_item_ball.png",
+     "condition": [
+      "xy_ride_skiddo"
+     ]
+    },
+    {
+     "text": "Poke Ball southwest of the ranch",
+     "action": "EVENT",
+     "no_tag": true,
+     "flag_condition": "not xy_ball_r12_4",
+     "event": {
+      "lines": [
+       "You found a Leftovers!"
+      ],
+      "gift_item": {
+       "LEFTOVERS": 1
+      },
+      "flag": "xy_ball_r12_4"
+     },
+     "_look": "sheet:b2_item_ball.png"
+    }
+   ]
   ],
   "edge_to": {
    "110,37": [
@@ -2418864,7 +2424680,176 @@
   },
   "inside": {
    "35,20": "cottage"
-  }
+  },
+  "ride_ledges": [
+   {
+    "flag": "xy_ride_skiddo",
+    "tiles": [
+     [
+      73,
+      9
+     ],
+     [
+      77,
+      9
+     ],
+     [
+      81,
+      9
+     ],
+     [
+      73,
+      10
+     ],
+     [
+      77,
+      10
+     ],
+     [
+      81,
+      10
+     ],
+     [
+      73,
+      11
+     ],
+     [
+      77,
+      11
+     ],
+     [
+      81,
+      11
+     ],
+     [
+      73,
+      12
+     ],
+     [
+      77,
+      12
+     ],
+     [
+      81,
+      12
+     ],
+     [
+      73,
+      13
+     ],
+     [
+      77,
+      13
+     ],
+     [
+      81,
+      13
+     ],
+     [
+      73,
+      14
+     ],
+     [
+      77,
+      14
+     ],
+     [
+      81,
+      14
+     ],
+     [
+      73,
+      15
+     ],
+     [
+      77,
+      15
+     ],
+     [
+      81,
+      15
+     ],
+     [
+      73,
+      16
+     ],
+     [
+      77,
+      16
+     ],
+     [
+      81,
+      16
+     ],
+     [
+      62,
+      20
+     ],
+     [
+      62,
+      21
+     ],
+     [
+      62,
+      22
+     ],
+     [
+      62,
+      23
+     ],
+     [
+      62,
+      24
+     ],
+     [
+      68,
+      47
+     ],
+     [
+      68,
+      48
+     ],
+     [
+      68,
+      49
+     ],
+     [
+      68,
+      50
+     ],
+     [
+      68,
+      51
+     ],
+     [
+      68,
+      52
+     ],
+     [
+      68,
+      53
+     ],
+     [
+      68,
+      54
+     ]
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": "enter",
+    "every": true,
+    "condition": [
+     "xy_ride_skiddo"
+    ],
+    "cast": [],
+    "call": [
+     "(Your Skiddo trotted back to the ranch.)"
+    ],
+    "then": "event:xy_ride_off"
+   }
+  ]
  },
  "AZURE_BAY": {
   "art": [
@@ -2419384,7 +2425369,7 @@
    "cccccccccccccccccccccc...........c......c....cccc.....c!cADAcc",
    "cccccccccccccccccccccc...........N.............N............cc",
    "cccccccccccccccccccccc......................................cc",
-   "cccccccccccccccccccccc.!....................................cc",
+   "cccccccccccccccccccccc.!N...................................cc",
    "cccccccccccccccccccccc......................................cc",
    "cccccccccccccccccccccc....................................N.cc",
    "cccccccccccccccccccccc.......................c..............cc",
@@ -2419497,6 +2425482,30 @@
      ]
     },
     "_look": "sheet:kx_worker_1.png"
+   },
+   {
+    "text": "Berry on the table",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "lines": [
+      "There's a Berry on the stall's table."
+     ],
+     "daily_gift": {
+      "key": "xy_berry_stall",
+      "items": [
+       "CHERI_BERRY",
+       "CHESTO_BERRY",
+       "PECHA_BERRY",
+       "RAWST_BERRY",
+       "ASPEAR_BERRY"
+      ],
+      "wait": [
+       "The table is empty. The sign says one Berry a day."
+      ]
+     }
+    }
    },
    {
     "text": "Woman by the station",
@@ -2421237,7 +2427246,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...NN..c.......c",
      "c........c.......c...N...c",
      "cccc.....c....N..c.......c",
      "cccc.....cccc....c....cccc",
@@ -2421265,6 +2427274,36 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:3"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 3,
+       "lines": [
+        "Tourist: Every Thursday I stay in this very room."
+       ]
+      }
+     },
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:6"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 6,
+       "lines": [
+        "Tourist: Every Sunday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Game Director",
       "action": "EVENT",
@@ -2423091,7 +2429130,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccBDBccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............N....cccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
@@ -2423191,7 +2429230,7 @@
    "cccccc............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccAD...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccc...........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccN............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccc..............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc...............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc..............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2423244,6 +2429283,47 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "North Blvd. East Stop",
+       "LUMIOSE_NORTH_EAST",
+       9,
+       23
+      ],
+      [
+       "Route 16 Gate Stop",
+       "LUMIOSE_NORTH_EAST",
+       86,
+       78
+      ],
+      [
+       "Richissime Stop",
+       "LUMIOSE_NORTH_EAST",
+       33,
+       17
+      ],
+      [
+       "North Blvd. West Stop",
+       "LUMIOSE_NORTH",
+       5,
+       103
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: Route 14 Gate Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+     ]
+    }
+   },
    [
     {
      "text": "Dedenne",
@@ -2423764,6 +2429844,47 @@
      ]
     },
     "_look": "sheet:kx_tourist_m.png"
+   },
+   {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "North Blvd. East Stop",
+       "LUMIOSE_NORTH_EAST",
+       9,
+       23
+      ],
+      [
+       "Route 16 Gate Stop",
+       "LUMIOSE_NORTH_EAST",
+       86,
+       78
+      ],
+      [
+       "Richissime Stop",
+       "LUMIOSE_NORTH_EAST",
+       33,
+       17
+      ],
+      [
+       "Route 14 Gate Stop",
+       "LUMIOSE_NORTH",
+       144,
+       3
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: North Blvd. West Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+     ]
+    }
    }
   ],
   "rooms": {
@@ -2425222,12 +2431343,12 @@
    "cc<.............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<..............................DIccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc<................................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc<............................N...Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<...............................N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<....................................ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc<.....................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc...................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccN..................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccJD.................................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc...............................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc.................................cccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2425283,7 +2431404,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc................................DAcccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccc.....c...........................ccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc...........................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc........................N..ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc..........................ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc...........................cccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c............................cccc",
@@ -2425431,6 +2431552,47 @@
     }
    },
    {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "North Blvd. East Stop",
+       "LUMIOSE_NORTH_EAST",
+       9,
+       23
+      ],
+      [
+       "Route 16 Gate Stop",
+       "LUMIOSE_NORTH_EAST",
+       86,
+       78
+      ],
+      [
+       "Route 14 Gate Stop",
+       "LUMIOSE_NORTH",
+       144,
+       3
+      ],
+      [
+       "North Blvd. West Stop",
+       "LUMIOSE_NORTH",
+       5,
+       103
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: Richissime Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+     ]
+    }
+   },
+   {
     "text": "Lumi Cab",
     "action": "EVENT",
     "_look": "sheet:kx_man.png",
@@ -2425525,6 +2431687,47 @@
      ]
     },
     "_look": "sheet:kx_beauty_t.png"
+   },
+   {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "Route 16 Gate Stop",
+       "LUMIOSE_NORTH_EAST",
+       86,
+       78
+      ],
+      [
+       "Richissime Stop",
+       "LUMIOSE_NORTH_EAST",
+       33,
+       17
+      ],
+      [
+       "Route 14 Gate Stop",
+       "LUMIOSE_NORTH",
+       144,
+       3
+      ],
+      [
+       "North Blvd. West Stop",
+       "LUMIOSE_NORTH",
+       5,
+       103
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: North Blvd. East Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+     ]
+    }
    },
    {
     "text": "Girl in a kimono",
@@ -2425622,6 +2431825,47 @@
      "flag": "xy_trick_backflip",
      "done": [
       "Fwip! Even you can do it..."
+     ]
+    }
+   },
+   {
+    "text": "Gogoat Shuttle",
+    "action": "EVENT",
+    "_look": "mon:673",
+    "condition": [
+     "kalos_power_plant_cleared"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "flat": 200,
+     "cab": [
+      [
+       "North Blvd. East Stop",
+       "LUMIOSE_NORTH_EAST",
+       9,
+       23
+      ],
+      [
+       "Richissime Stop",
+       "LUMIOSE_NORTH_EAST",
+       33,
+       17
+      ],
+      [
+       "Route 14 Gate Stop",
+       "LUMIOSE_NORTH",
+       144,
+       3
+      ],
+      [
+       "North Blvd. West Stop",
+       "LUMIOSE_NORTH",
+       5,
+       103
+      ]
+     ],
+     "lines": [
+      "Gogoat Shuttle: Route 16 Gate Stop. Ride a Gogoat to any stop on this boulevard - $200!"
      ]
     }
    },
@@ -2426925,20 +2433169,34 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Receptionist",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Welcome to the Battle Institute. We rate Trainers' battling skill here.",
-        "Our Battle Tests are tough - five Trainers in a row, all at Lv. 50. Only the strongest take them."
-       ]
+     [
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "world": "kalos_story",
+        "battle_test": true
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_clerk.png"
       },
-      "condition": [
-       "beat_kalos_champion"
-      ],
-      "_look": "sheet:kx_clerk.png"
-     },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Welcome to the Battle Institute. We rate Trainers' battling skill here.",
+         "Our Battle Tests are tough - five Trainers in a row, all at Lv. 50. Only the strongest take them."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_clerk.png"
+      }
+     ],
      {
       "text": "Ace Trainer",
       "action": "EVENT",
@@ -2431540,9 +2437798,8 @@
       "text": "Berry blender",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Berries make the best juice. Pokemon go wild for a good blend!"
-       ]
+       "world": "kalos_story",
+       "blend": true
       },
       "_look": "sheet:kx_waitress.png"
      },
@@ -2436449,9 +2442706,8 @@
       "text": "Stylist",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Bienvenue! This is Friseur Furfrou. Heart, Star, Diamond - a Furfrou's trim says everything about its Trainer!"
-       ]
+       "world": "kalos_story",
+       "groom": true
       },
       "_look": "sheet:kx_stylist_1.png"
      },
@@ -2442615,7 +2448871,7 @@
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
     "condition": [
-     "beat_kalos_champion"
+     "xy_mega_ring_power"
     ],
     "flag_condition": "not xy_glint_1019",
     "event": {
@@ -2443612,7 +2449868,7 @@
      "c....ccc..ccc",
      "c.......N.ccc",
      "cN..........c",
-     "c....c......c",
+     "c....cN.....c",
      "c.....NN....c",
      "c...N.......c",
      "cccc.....cccc",
@@ -2443662,6 +2449918,18 @@
        ]
       },
       "_look": "mon:676"
+     },
+     {
+      "text": "Fan Club member",
+      "action": "EVENT",
+      "_look": "sheet:kx_pokefan_f.png",
+      "event": {
+       "world": "kalos_story",
+       "ribbon": "effort",
+       "lines": [
+        "A Pokemon that's trained as hard as it possibly can is something special."
+       ]
+      }
      },
      {
       "text": "Chairman",
@@ -2444297,7 +2450565,7 @@
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccNcccccccc..c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "c..cccccccc..c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "c..c.........c............cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "c..c......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "c..^.cccccc..c..ccccccccc...eccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "c..c.c....c..c....c.....c.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cc.c.c.c..c..c....cX....c.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2444548,6 +2450816,18 @@
         ]
        }
       ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "xy_factory_belts"
+      ],
+      "cast": [],
+      "call": [
+       "(The conveyor belts are back to running their usual way.)"
+      ],
+      "then": "event:xy_factory_belts_reset"
      }
     ],
     "trainer_spots": [
@@ -2444576,6 +2450856,96 @@
       "m": "face",
       "d": "l",
       "s": 3
+     }
+    },
+    "belts": [
+     {
+      "flag": "xy_factory_belts",
+      "path": [
+       [
+        15,
+        20
+       ],
+       [
+        15,
+        19
+       ],
+       [
+        15,
+        18
+       ],
+       [
+        15,
+        17
+       ],
+       [
+        15,
+        16
+       ],
+       [
+        14,
+        16
+       ],
+       [
+        13,
+        16
+       ],
+       [
+        12,
+        16
+       ],
+       [
+        11,
+        16
+       ],
+       [
+        10,
+        16
+       ]
+      ]
+     },
+     {
+      "flag": "xy_factory_belts",
+      "path": [
+       [
+        9,
+        3
+       ],
+       [
+        10,
+        3
+       ],
+       [
+        11,
+        3
+       ],
+       [
+        12,
+        3
+       ],
+       [
+        13,
+        3
+       ],
+       [
+        14,
+        3
+       ]
+      ]
+     }
+    ],
+    "sign_events": {
+     "4,22": {
+      "text": "Conveyor switch",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_story",
+       "toggle": "xy_factory_belts",
+       "lines": [
+        "{player_name} pressed the conveyor switch.",
+        "Ka-chunk! The conveyor belts are running the other way!"
+       ]
+      }
      }
     }
    },
@@ -2445656,16 +2452026,39 @@
     },
     "_look": "sheet:b2_item_ball.png"
    },
-   {
-    "text": "Punk Guy",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Dude, kid... what's up with your crazy style? It's, like, out of this world! Go on - meet the boss."
+   [
+    {
+     "text": "Punk Guy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Punk Guy: Nobody gets past me to the boss unless they can skate. Backflip, 360 - got 'em? Didn't think so."
+      ]
+     },
+     "condition": [
+      {
+       "any": [
+        "not:xy_trick_backflip",
+        "not:xy_trick_360"
+       ]
+      }
      ]
     },
-    "_look": "sheet:kx_punk_m.png"
-   },
+    {
+     "text": "Punk Guy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dude, kid... what's up with your crazy style? It's, like, out of this world! Go on - meet the boss."
+      ]
+     },
+     "_look": "sheet:kx_punk_m.png",
+     "condition": [
+      "xy_trick_backflip",
+      "xy_trick_360"
+     ]
+    }
+   ],
    {
     "text": "Punk Girl",
     "action": "EVENT",
@@ -2445844,7 +2452237,31 @@
     "s": 3
    }
   },
-  "split": true
+  "split": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      5,
+      11
+     ],
+     [
+      6,
+      11
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "xy_trick_backflip",
+      "xy_trick_360"
+     ]
+    },
+    "lines": [
+     "Punk Guy: Whoa, hold up! Nobody sees the boss without some style. Show me a backflip and a 360 first!"
+    ]
+   }
+  ]
  },
  "KALOS_ROUTE_16": {
   "art": [
@@ -2446095,7 +2452512,7 @@
      "no_tag": true,
      "_look": "sheet:b2_item_ball.png",
      "condition": [
-      "beat_kalos_champion",
+      "xy_mega_ring_power",
       "world:kalos_story:version_x"
      ],
      "flag_condition": "not xy_glint_1025",
@@ -2446116,7 +2452533,7 @@
      "no_tag": true,
      "_look": "sheet:b2_item_ball.png",
      "condition": [
-      "beat_kalos_champion",
+      "xy_mega_ring_power",
       "world:kalos_story:version_y"
      ],
      "flag_condition": "not xy_glint_1025",
@@ -2447903,17 +2454320,40 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Monsieur",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hoo ha! You have a Pokedex! The Mountain Kalos Pokedex is the finest of the three.",
-        "Fill it, and you'll have seen the best of Kalos!"
-       ]
+     [
+      {
+       "text": "Monsieur",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hoo ha! 70 Pokemon of the Mountain Kalos Pokedex seen! A true mountaineer.",
+         "Take this Shell Bell - may it ring on every peak."
+        ],
+        "gift_item": {
+         "SHELL_BELL": 1
+        },
+        "flag": "xy_shell_bell",
+        "done": [
+         "A Shell Bell heals its holder a little with every hit it lands."
+        ]
+       },
+       "condition": [
+        "world:kalos_story:mountain_seen:70"
+       ],
+       "_look": "sheet:kx_gentleman.png"
       },
-      "_look": "sheet:kx_gentleman.png"
-     },
+      {
+       "text": "Monsieur",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hoo ha! You have a Pokedex! The Mountain Kalos Pokedex is the finest of the three.",
+         "Fill it, and you'll have seen the best of Kalos!"
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png"
+      }
+     ],
      {
       "text": "Schoolboy",
       "action": "EVENT",
@@ -2448310,6 +2454750,20 @@
     "lines": [
      "The snow on Route 17 is too deep to walk through. Only a Mamoswine can get across..."
     ]
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": "enter",
+    "every": true,
+    "condition": [
+     "xy_ride_mamoswine"
+    ],
+    "cast": [],
+    "call": [
+     "{player_name} hopped down from Mamoswine's back."
+    ],
+    "then": "event:xy_ride_off"
    }
   ]
  },
@@ -2449527,7 +2455981,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1026",
       "event": {
@@ -2450325,13 +2456779,13 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccc<....................ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.........ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccc..0..0....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................0.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................0.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2450350,7 +2456804,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......ccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......ccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......ccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc0.0.cccccccc......ccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......ccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......ccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......cccccccccccccccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2450359,10 +2456813,10 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......cccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......cccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......cccccccccccccc..cccccccccccccccccc!c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccccc...................................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc0...cccccccc........0.......................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccccc..........0........................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc...................................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc...................................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc..........0........................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2450595,7 +2457049,10 @@
       "Mamoswine: Swiii! (It looks eager to plow through the snow.)"
      ]
     },
-    "_look": "mon:473"
+    "_look": "mon:473",
+    "condition": [
+     "not:xy_ride_mamoswine"
+    ]
    },
    {
     "text": "Poke Ball north of the Anistar gate",
@@ -2452466,7 +2458923,1845 @@
      "(Your Holo Caster chimes: a Holo Clip from {rival_name}!)",
      "{rival_name}: You're nearly at Anistar, aren't you? Meet me in front of the Gym - let's battle!"
     ]
+   },
+   {
+    "trigger": "enter",
+    "every": true,
+    "condition": [
+     "not:xy_ride_mamoswine"
+    ],
+    "cast": [],
+    "call": [
+     "Mamoswine: Swiii! (Mamoswine lowers its head for you.)",
+     "{player_name} climbed onto Mamoswine's back!"
+    ],
+    "mark": "xy_ride_mamoswine"
    }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      63,
+      58
+     ],
+     [
+      64,
+      58
+     ],
+     [
+      65,
+      58
+     ],
+     [
+      66,
+      58
+     ],
+     [
+      67,
+      58
+     ],
+     [
+      63,
+      59
+     ],
+     [
+      64,
+      59
+     ],
+     [
+      65,
+      59
+     ],
+     [
+      66,
+      59
+     ],
+     [
+      67,
+      59
+     ],
+     [
+      68,
+      59
+     ],
+     [
+      69,
+      59
+     ],
+     [
+      63,
+      60
+     ],
+     [
+      64,
+      60
+     ],
+     [
+      65,
+      60
+     ],
+     [
+      66,
+      60
+     ],
+     [
+      67,
+      60
+     ],
+     [
+      68,
+      60
+     ],
+     [
+      69,
+      60
+     ],
+     [
+      70,
+      60
+     ],
+     [
+      63,
+      61
+     ],
+     [
+      64,
+      61
+     ],
+     [
+      65,
+      61
+     ],
+     [
+      66,
+      61
+     ],
+     [
+      67,
+      61
+     ],
+     [
+      68,
+      61
+     ],
+     [
+      69,
+      61
+     ],
+     [
+      70,
+      61
+     ],
+     [
+      63,
+      62
+     ],
+     [
+      64,
+      62
+     ],
+     [
+      65,
+      62
+     ],
+     [
+      66,
+      62
+     ],
+     [
+      67,
+      62
+     ],
+     [
+      68,
+      62
+     ],
+     [
+      69,
+      62
+     ],
+     [
+      70,
+      62
+     ],
+     [
+      71,
+      62
+     ],
+     [
+      72,
+      62
+     ],
+     [
+      73,
+      62
+     ],
+     [
+      74,
+      62
+     ],
+     [
+      75,
+      62
+     ],
+     [
+      76,
+      62
+     ],
+     [
+      77,
+      62
+     ],
+     [
+      78,
+      62
+     ],
+     [
+      79,
+      62
+     ],
+     [
+      63,
+      63
+     ],
+     [
+      64,
+      63
+     ],
+     [
+      65,
+      63
+     ],
+     [
+      66,
+      63
+     ],
+     [
+      67,
+      63
+     ],
+     [
+      68,
+      63
+     ],
+     [
+      69,
+      63
+     ],
+     [
+      70,
+      63
+     ],
+     [
+      71,
+      63
+     ],
+     [
+      72,
+      63
+     ],
+     [
+      73,
+      63
+     ],
+     [
+      74,
+      63
+     ],
+     [
+      75,
+      63
+     ],
+     [
+      76,
+      63
+     ],
+     [
+      77,
+      63
+     ],
+     [
+      78,
+      63
+     ],
+     [
+      79,
+      63
+     ],
+     [
+      63,
+      64
+     ],
+     [
+      64,
+      64
+     ],
+     [
+      65,
+      64
+     ],
+     [
+      66,
+      64
+     ],
+     [
+      67,
+      64
+     ],
+     [
+      68,
+      64
+     ],
+     [
+      69,
+      64
+     ],
+     [
+      70,
+      64
+     ],
+     [
+      71,
+      64
+     ],
+     [
+      72,
+      64
+     ],
+     [
+      73,
+      64
+     ],
+     [
+      74,
+      64
+     ],
+     [
+      75,
+      64
+     ],
+     [
+      76,
+      64
+     ],
+     [
+      77,
+      64
+     ],
+     [
+      78,
+      64
+     ],
+     [
+      79,
+      64
+     ],
+     [
+      63,
+      65
+     ],
+     [
+      64,
+      65
+     ],
+     [
+      65,
+      65
+     ],
+     [
+      66,
+      65
+     ],
+     [
+      67,
+      65
+     ],
+     [
+      68,
+      65
+     ],
+     [
+      69,
+      65
+     ],
+     [
+      70,
+      65
+     ],
+     [
+      71,
+      65
+     ],
+     [
+      72,
+      65
+     ],
+     [
+      73,
+      65
+     ],
+     [
+      74,
+      65
+     ],
+     [
+      75,
+      65
+     ],
+     [
+      76,
+      65
+     ],
+     [
+      77,
+      65
+     ],
+     [
+      78,
+      65
+     ],
+     [
+      79,
+      65
+     ],
+     [
+      63,
+      66
+     ],
+     [
+      64,
+      66
+     ],
+     [
+      65,
+      66
+     ],
+     [
+      66,
+      66
+     ],
+     [
+      67,
+      66
+     ],
+     [
+      68,
+      66
+     ],
+     [
+      69,
+      66
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      71,
+      66
+     ],
+     [
+      72,
+      66
+     ],
+     [
+      73,
+      66
+     ],
+     [
+      74,
+      66
+     ],
+     [
+      75,
+      66
+     ],
+     [
+      76,
+      66
+     ],
+     [
+      77,
+      66
+     ],
+     [
+      78,
+      66
+     ],
+     [
+      79,
+      66
+     ],
+     [
+      63,
+      67
+     ],
+     [
+      64,
+      67
+     ],
+     [
+      65,
+      67
+     ],
+     [
+      66,
+      67
+     ],
+     [
+      67,
+      67
+     ],
+     [
+      68,
+      67
+     ],
+     [
+      69,
+      67
+     ],
+     [
+      70,
+      67
+     ],
+     [
+      71,
+      67
+     ],
+     [
+      72,
+      67
+     ],
+     [
+      73,
+      67
+     ],
+     [
+      74,
+      67
+     ],
+     [
+      75,
+      67
+     ],
+     [
+      76,
+      67
+     ],
+     [
+      77,
+      67
+     ],
+     [
+      78,
+      67
+     ],
+     [
+      79,
+      67
+     ],
+     [
+      72,
+      68
+     ],
+     [
+      73,
+      68
+     ],
+     [
+      74,
+      68
+     ],
+     [
+      75,
+      68
+     ],
+     [
+      76,
+      68
+     ],
+     [
+      77,
+      68
+     ],
+     [
+      78,
+      68
+     ],
+     [
+      79,
+      68
+     ],
+     [
+      72,
+      69
+     ],
+     [
+      73,
+      69
+     ],
+     [
+      74,
+      69
+     ],
+     [
+      75,
+      69
+     ],
+     [
+      76,
+      69
+     ],
+     [
+      77,
+      69
+     ],
+     [
+      78,
+      69
+     ],
+     [
+      79,
+      69
+     ],
+     [
+      74,
+      70
+     ],
+     [
+      75,
+      70
+     ],
+     [
+      76,
+      70
+     ],
+     [
+      77,
+      70
+     ],
+     [
+      78,
+      70
+     ],
+     [
+      79,
+      70
+     ],
+     [
+      74,
+      71
+     ],
+     [
+      75,
+      71
+     ],
+     [
+      76,
+      71
+     ],
+     [
+      77,
+      71
+     ],
+     [
+      78,
+      71
+     ],
+     [
+      79,
+      71
+     ],
+     [
+      74,
+      72
+     ],
+     [
+      75,
+      72
+     ],
+     [
+      76,
+      72
+     ],
+     [
+      77,
+      72
+     ],
+     [
+      78,
+      72
+     ],
+     [
+      79,
+      72
+     ],
+     [
+      74,
+      73
+     ],
+     [
+      75,
+      73
+     ],
+     [
+      76,
+      73
+     ],
+     [
+      77,
+      73
+     ],
+     [
+      78,
+      73
+     ],
+     [
+      79,
+      73
+     ],
+     [
+      80,
+      73
+     ],
+     [
+      81,
+      73
+     ],
+     [
+      74,
+      74
+     ],
+     [
+      75,
+      74
+     ],
+     [
+      76,
+      74
+     ],
+     [
+      77,
+      74
+     ],
+     [
+      78,
+      74
+     ],
+     [
+      79,
+      74
+     ],
+     [
+      80,
+      74
+     ],
+     [
+      81,
+      74
+     ],
+     [
+      74,
+      75
+     ],
+     [
+      75,
+      75
+     ],
+     [
+      76,
+      75
+     ],
+     [
+      77,
+      75
+     ],
+     [
+      78,
+      75
+     ],
+     [
+      79,
+      75
+     ],
+     [
+      80,
+      75
+     ],
+     [
+      81,
+      75
+     ],
+     [
+      82,
+      75
+     ],
+     [
+      83,
+      75
+     ],
+     [
+      84,
+      75
+     ],
+     [
+      85,
+      75
+     ],
+     [
+      86,
+      75
+     ],
+     [
+      87,
+      75
+     ],
+     [
+      88,
+      75
+     ],
+     [
+      89,
+      75
+     ],
+     [
+      90,
+      75
+     ],
+     [
+      91,
+      75
+     ],
+     [
+      92,
+      75
+     ],
+     [
+      93,
+      75
+     ],
+     [
+      94,
+      75
+     ],
+     [
+      95,
+      75
+     ],
+     [
+      96,
+      75
+     ],
+     [
+      97,
+      75
+     ],
+     [
+      98,
+      75
+     ],
+     [
+      99,
+      75
+     ],
+     [
+      74,
+      76
+     ],
+     [
+      75,
+      76
+     ],
+     [
+      76,
+      76
+     ],
+     [
+      77,
+      76
+     ],
+     [
+      78,
+      76
+     ],
+     [
+      79,
+      76
+     ],
+     [
+      80,
+      76
+     ],
+     [
+      81,
+      76
+     ],
+     [
+      82,
+      76
+     ],
+     [
+      83,
+      76
+     ],
+     [
+      84,
+      76
+     ],
+     [
+      85,
+      76
+     ],
+     [
+      86,
+      76
+     ],
+     [
+      87,
+      76
+     ],
+     [
+      88,
+      76
+     ],
+     [
+      89,
+      76
+     ],
+     [
+      90,
+      76
+     ],
+     [
+      91,
+      76
+     ],
+     [
+      92,
+      76
+     ],
+     [
+      93,
+      76
+     ],
+     [
+      94,
+      76
+     ],
+     [
+      95,
+      76
+     ],
+     [
+      96,
+      76
+     ],
+     [
+      97,
+      76
+     ],
+     [
+      98,
+      76
+     ],
+     [
+      99,
+      76
+     ],
+     [
+      74,
+      77
+     ],
+     [
+      75,
+      77
+     ],
+     [
+      76,
+      77
+     ],
+     [
+      77,
+      77
+     ],
+     [
+      78,
+      77
+     ],
+     [
+      79,
+      77
+     ],
+     [
+      80,
+      77
+     ],
+     [
+      81,
+      77
+     ],
+     [
+      82,
+      77
+     ],
+     [
+      83,
+      77
+     ],
+     [
+      84,
+      77
+     ],
+     [
+      85,
+      77
+     ],
+     [
+      86,
+      77
+     ],
+     [
+      87,
+      77
+     ],
+     [
+      88,
+      77
+     ],
+     [
+      89,
+      77
+     ],
+     [
+      90,
+      77
+     ],
+     [
+      91,
+      77
+     ],
+     [
+      92,
+      77
+     ],
+     [
+      93,
+      77
+     ],
+     [
+      94,
+      77
+     ],
+     [
+      95,
+      77
+     ],
+     [
+      96,
+      77
+     ],
+     [
+      97,
+      77
+     ],
+     [
+      98,
+      77
+     ],
+     [
+      99,
+      77
+     ],
+     [
+      74,
+      78
+     ],
+     [
+      75,
+      78
+     ],
+     [
+      76,
+      78
+     ],
+     [
+      77,
+      78
+     ],
+     [
+      78,
+      78
+     ],
+     [
+      79,
+      78
+     ],
+     [
+      80,
+      78
+     ],
+     [
+      81,
+      78
+     ],
+     [
+      82,
+      78
+     ],
+     [
+      83,
+      78
+     ],
+     [
+      84,
+      78
+     ],
+     [
+      85,
+      78
+     ],
+     [
+      86,
+      78
+     ],
+     [
+      87,
+      78
+     ],
+     [
+      88,
+      78
+     ],
+     [
+      89,
+      78
+     ],
+     [
+      90,
+      78
+     ],
+     [
+      91,
+      78
+     ],
+     [
+      92,
+      78
+     ],
+     [
+      93,
+      78
+     ],
+     [
+      94,
+      78
+     ],
+     [
+      95,
+      78
+     ],
+     [
+      96,
+      78
+     ],
+     [
+      97,
+      78
+     ],
+     [
+      98,
+      78
+     ],
+     [
+      99,
+      78
+     ],
+     [
+      76,
+      79
+     ],
+     [
+      77,
+      79
+     ],
+     [
+      78,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      80,
+      79
+     ],
+     [
+      81,
+      79
+     ],
+     [
+      82,
+      79
+     ],
+     [
+      83,
+      79
+     ],
+     [
+      84,
+      79
+     ],
+     [
+      85,
+      79
+     ],
+     [
+      86,
+      79
+     ],
+     [
+      87,
+      79
+     ],
+     [
+      88,
+      79
+     ],
+     [
+      89,
+      79
+     ],
+     [
+      90,
+      79
+     ],
+     [
+      91,
+      79
+     ],
+     [
+      92,
+      79
+     ],
+     [
+      93,
+      79
+     ],
+     [
+      94,
+      79
+     ],
+     [
+      95,
+      79
+     ],
+     [
+      96,
+      79
+     ],
+     [
+      97,
+      79
+     ],
+     [
+      98,
+      79
+     ],
+     [
+      99,
+      79
+     ],
+     [
+      76,
+      80
+     ],
+     [
+      77,
+      80
+     ],
+     [
+      78,
+      80
+     ],
+     [
+      79,
+      80
+     ],
+     [
+      80,
+      80
+     ],
+     [
+      81,
+      80
+     ],
+     [
+      82,
+      80
+     ],
+     [
+      83,
+      80
+     ],
+     [
+      84,
+      80
+     ],
+     [
+      85,
+      80
+     ],
+     [
+      86,
+      80
+     ],
+     [
+      87,
+      80
+     ],
+     [
+      88,
+      80
+     ],
+     [
+      89,
+      80
+     ],
+     [
+      90,
+      80
+     ],
+     [
+      91,
+      80
+     ],
+     [
+      92,
+      80
+     ],
+     [
+      93,
+      80
+     ],
+     [
+      94,
+      80
+     ],
+     [
+      95,
+      80
+     ],
+     [
+      96,
+      80
+     ],
+     [
+      97,
+      80
+     ],
+     [
+      98,
+      80
+     ],
+     [
+      99,
+      80
+     ],
+     [
+      82,
+      81
+     ],
+     [
+      83,
+      81
+     ],
+     [
+      84,
+      81
+     ],
+     [
+      85,
+      81
+     ],
+     [
+      94,
+      81
+     ],
+     [
+      95,
+      81
+     ],
+     [
+      96,
+      81
+     ],
+     [
+      97,
+      81
+     ],
+     [
+      98,
+      81
+     ],
+     [
+      99,
+      81
+     ],
+     [
+      82,
+      82
+     ],
+     [
+      83,
+      82
+     ],
+     [
+      84,
+      82
+     ],
+     [
+      85,
+      82
+     ],
+     [
+      94,
+      82
+     ],
+     [
+      95,
+      82
+     ],
+     [
+      96,
+      82
+     ],
+     [
+      97,
+      82
+     ],
+     [
+      98,
+      82
+     ],
+     [
+      99,
+      82
+     ],
+     [
+      94,
+      83
+     ],
+     [
+      95,
+      83
+     ],
+     [
+      96,
+      83
+     ],
+     [
+      97,
+      83
+     ],
+     [
+      98,
+      83
+     ],
+     [
+      99,
+      83
+     ],
+     [
+      94,
+      84
+     ],
+     [
+      95,
+      84
+     ],
+     [
+      96,
+      84
+     ],
+     [
+      97,
+      84
+     ],
+     [
+      98,
+      84
+     ],
+     [
+      99,
+      84
+     ],
+     [
+      94,
+      85
+     ],
+     [
+      95,
+      85
+     ],
+     [
+      96,
+      85
+     ],
+     [
+      97,
+      85
+     ],
+     [
+      98,
+      85
+     ],
+     [
+      99,
+      85
+     ],
+     [
+      94,
+      86
+     ],
+     [
+      95,
+      86
+     ],
+     [
+      96,
+      86
+     ],
+     [
+      97,
+      86
+     ],
+     [
+      98,
+      86
+     ],
+     [
+      99,
+      86
+     ],
+     [
+      94,
+      87
+     ],
+     [
+      95,
+      87
+     ],
+     [
+      96,
+      87
+     ],
+     [
+      97,
+      87
+     ],
+     [
+      98,
+      87
+     ],
+     [
+      99,
+      87
+     ],
+     [
+      94,
+      88
+     ],
+     [
+      95,
+      88
+     ],
+     [
+      96,
+      88
+     ],
+     [
+      97,
+      88
+     ],
+     [
+      98,
+      88
+     ],
+     [
+      99,
+      88
+     ],
+     [
+      94,
+      89
+     ],
+     [
+      95,
+      89
+     ],
+     [
+      96,
+      89
+     ],
+     [
+      97,
+      89
+     ],
+     [
+      98,
+      89
+     ],
+     [
+      99,
+      89
+     ],
+     [
+      94,
+      90
+     ],
+     [
+      95,
+      90
+     ],
+     [
+      96,
+      90
+     ],
+     [
+      97,
+      90
+     ],
+     [
+      98,
+      90
+     ],
+     [
+      99,
+      90
+     ],
+     [
+      94,
+      91
+     ],
+     [
+      95,
+      91
+     ],
+     [
+      96,
+      91
+     ],
+     [
+      97,
+      91
+     ],
+     [
+      98,
+      91
+     ],
+     [
+      99,
+      91
+     ],
+     [
+      94,
+      92
+     ],
+     [
+      95,
+      92
+     ],
+     [
+      96,
+      92
+     ],
+     [
+      97,
+      92
+     ],
+     [
+      98,
+      92
+     ],
+     [
+      99,
+      92
+     ],
+     [
+      100,
+      92
+     ],
+     [
+      101,
+      92
+     ],
+     [
+      94,
+      93
+     ],
+     [
+      95,
+      93
+     ],
+     [
+      96,
+      93
+     ],
+     [
+      97,
+      93
+     ],
+     [
+      98,
+      93
+     ],
+     [
+      99,
+      93
+     ],
+     [
+      100,
+      93
+     ],
+     [
+      101,
+      93
+     ],
+     [
+      94,
+      94
+     ],
+     [
+      95,
+      94
+     ],
+     [
+      96,
+      94
+     ],
+     [
+      97,
+      94
+     ],
+     [
+      98,
+      94
+     ],
+     [
+      99,
+      94
+     ],
+     [
+      100,
+      94
+     ],
+     [
+      101,
+      94
+     ],
+     [
+      102,
+      94
+     ],
+     [
+      103,
+      94
+     ],
+     [
+      94,
+      95
+     ],
+     [
+      95,
+      95
+     ],
+     [
+      96,
+      95
+     ],
+     [
+      97,
+      95
+     ],
+     [
+      98,
+      95
+     ],
+     [
+      99,
+      95
+     ],
+     [
+      100,
+      95
+     ],
+     [
+      101,
+      95
+     ],
+     [
+      102,
+      95
+     ],
+     [
+      103,
+      95
+     ],
+     [
+      94,
+      96
+     ],
+     [
+      95,
+      96
+     ],
+     [
+      96,
+      96
+     ],
+     [
+      97,
+      96
+     ],
+     [
+      98,
+      96
+     ],
+     [
+      99,
+      96
+     ],
+     [
+      100,
+      96
+     ],
+     [
+      101,
+      96
+     ],
+     [
+      102,
+      96
+     ],
+     [
+      103,
+      96
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "xy_ride_mamoswine"
+    },
+    "lines": [
+     "The snow is far too deep to wade through on foot. Only a Mamoswine could plow through it."
+    ]
+   }
+  ],
+  "smash_wild": true,
+  "smash_words": [
+   "Mamoswine plowed into the snow-covered rock and smashed it!"
   ]
  },
  "ANISTAR_GATE_WEST": {
@@ -2452536,7 +2460831,21 @@
   "signs": [],
   "rooms": {},
   "inside": {},
-  "edge_to": {}
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "every": true,
+    "condition": [
+     "xy_ride_mamoswine"
+    ],
+    "cast": [],
+    "call": [
+     "{player_name} hopped down from Mamoswine's back."
+    ],
+    "then": "event:xy_ride_off"
+   }
+  ]
  },
  "ANISTAR_CITY": {
   "art": [
@@ -2453646,7 +2461955,7 @@
      "cccccc....ccccccccccccc....cccccc",
      "ccccc.......................ccccc",
      "cccc.........................cccc",
-     "cccc.........................cccc",
+     "cccc....N....................cccc",
      "ccc.......ccccccccccccc.......ccc",
      "ccc..........ccccccc..........ccc",
      "ccc.........ccccccccc.........ccc",
@@ -2453699,6 +2462008,26 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Professor Sycamore",
+      "action": "EVENT",
+      "_look": "sheet:kx_sycamore.png",
+      "condition": [
+       "beat_kalos_champion"
+      ],
+      "event": {
+       "lines": [
+        "Sycamore: The sundial... It's said it was made from the same light that made the first Mega Stones.",
+        "Hold up your Mega Ring - there! Feel that? It's resonating with the sundial.",
+        "Your Mega Ring is powered up! Now it can sense Mega Stones that were hidden from it.",
+        "Look for something sparkling around Kalos - Mega Stones, waiting for you."
+       ],
+       "flag": "xy_mega_ring_power",
+       "done": [
+        "Sycamore: Your Mega Ring will lead you to Mega Stones all over Kalos. Bon voyage!"
+       ]
+      }
+     },
      {
       "text": "Backpacker",
       "action": "EVENT",
@@ -2458171,7 +2466500,7 @@
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
     "condition": [
-     "beat_kalos_champion"
+     "xy_mega_ring_power"
     ],
     "flag_condition": "not xy_glint_1018",
     "event": {
@@ -2458504,7 +2466833,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c....N..c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2458532,6 +2466861,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:4"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 4,
+       "lines": [
+        "Tourist: Every Friday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Tourist",
       "action": "EVENT",
@@ -2460785,6 +2469129,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
+        "What's the dice, chunk of ice? This Gym's all Ice types!",
         "Each platform has a switch on it. Step on it and the platform turns!"
        ]
       },
@@ -2469078,7 +2477423,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1024",
       "event": {
@@ -2472275,7 +2480620,7 @@
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
-   "cccccccccccccccccFDFccGDGccccc.............cccccccccccccccc",
+   "cccccccccccccccccFDFccGDGccccc.............ccccccccccccDccc",
    "cccccccccccccccc........................................!.c",
    "cccccccccccccccc..........................................c",
    "cccccccccccccccc..........................................c",
@@ -2472794,7 +2481139,8 @@
       "event": {
        "lines": [
         "I'm the Judge. I've seen countless Pokemon pass through this Center. Every one of them had potential."
-       ]
+       ],
+       "judge": true
       },
       "_look": "sheet:kx_ace_m.png"
      },
@@ -2473599,6 +2481945,53 @@
       }
      }
     ]
+   },
+   "safari": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccc.ccccccc",
+     "cccc..........c",
+     "c.............c",
+     "c.............c",
+     "c......N......c",
+     "c.............c",
+     "c.............c",
+     "c...........c.c",
+     "c..........cccc",
+     "c.........ccccc",
+     "cc.........cccc",
+     "ccccccvvvcccccc",
+     "ccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:55,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K355.png",
+      "at": [
+       1,
+       5
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_story",
+       "safari": true
+      },
+      "_look": "sheet:kx_clerk.png"
+     }
+    ]
    }
   },
   "inside": {
@@ -2473609,7 +2482002,8 @@
    "18,18": "house_skydrop",
    "23,18": "house_punks",
    "44,44": "house_cannon",
-   "36,32": "maison"
+   "36,32": "maison",
+   "55,18": "safari"
   },
   "edge_to": {},
   "hidden": {
@@ -2474521,6 +2482915,122 @@
     6
    ]
   ]
+ },
+ "FRIEND_SAFARI": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"...\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "KILOUDE_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K354.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "19,26": [
+    55,
+    19
+   ],
+   "20,26": [
+    55,
+    19
+   ],
+   "21,26": [
+    55,
+    19
+   ]
+  }
  },
  "HYPERSPACE_LUMIOSE": {
   "theme": "room",

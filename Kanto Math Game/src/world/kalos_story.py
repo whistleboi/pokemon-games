@@ -3,6 +3,9 @@
 - "female_player" / "male_player": X / Y's rival is Serena for a boy and Calem for a girl (our characters, by look:
   unova_story.female).
 - "version_x" / "version_y": the version picked at the start (src/world/kalos_version.py)."""
+import random
+import time
+
 from src.world.unova_story import female
 
 
@@ -21,6 +24,15 @@ def condition(story, arg):
         return line.get(int(sid or 0)) == int(arg[8:])
     if arg.startswith("za_starter:"):   # (your Legends Z-A starter: Chikorita / Tepig / Totodile, batch 14)
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
+    if arg.startswith("mountain_seen:"):   # (at least this many of the Mountain Kalos Pokedex seen: Dendemille's Shell Bell, X)
+        return len(mountain_seen(story)) >= int(arg[14:])
+    if arg.startswith("plot:"):   # (a Berry plot's stage, plot:<n>:<stage>: its look, Route 7's Berry fields - Batch 15)
+        from src.world import berry_farm
+        _p, n, st = arg.split(":")
+        return berry_farm.stage(story, int(n)) == st
+    if arg.startswith("weekday:"):   # (that day of the week by the real clock, 0 Monday: the hotels' ribbon Tourists, Batch 15)
+        import datetime
+        return datetime.date.today().weekday() == int(arg[8:])
     if arg == "e4_again":   # (all four Elite Four beaten in this round of League rematches: Diantha's rematch opens, 12-01)
         return all((story.story_flags or {}).get("xy_e4r_" + n) for n in ("malva", "siebold", "wikstrom", "drasna"))
     if arg.startswith("hof_with:"):   # (a Kalos Hall of Fame team with this species in it: Sycamore's other Charizardite, 12-01)
@@ -30,6 +42,20 @@ def condition(story, arg):
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False
+
+
+MOUNTAIN_FROM = 306   # (X's Kalos Pokedex in our dex_list: Central, then Coastal (to Moltres), then the Mountain dex's 151)
+
+
+def mountain_seen(story):
+    """The Mountain Kalos Pokedex's Pokemon you've seen or caught."""
+    from src.ui import theme
+    game = theme.GAME
+    dex = (story.get_region_start("KALOS") or {}).get("dex_list") or []
+    data = getattr(getattr(game, "data", None), "data", None) or {}
+    have = {int(v) for v in data.get("seen_pokemon", []) or [] if str(v).isdigit()}
+    have |= {int(v.get("id", 0)) for v in (data.get("pokedex") or {}).values() if isinstance(v, dict)}
+    return [p for p in dex[MOUNTAIN_FROM:] if p in have]
 
 
 KANTO = {1: ("Bulbasaur", "VENUSAURITE"), 4: ("Charmander", None), 7: ("Squirtle", "BLASTOISINITE")}
@@ -63,6 +89,20 @@ def event(state, ev, lines, show):
         return _inverse(state, show)
     if ev.get("sky"):
         return _sky(state, ev, show)
+    if ev.get("groom"):
+        return _groom(state, show)
+    if ev.get("ribbon") is not None:
+        return _ribbon(state, ev, lines, show)
+    if ev.get("safari"):
+        return _safari(state, show)
+    if ev.get("battle_test"):
+        return _battle_test(state, show)
+    if ev.get("plot") is not None:
+        return _plot(state, int(ev["plot"]), show)
+    if ev.get("composter"):
+        return _composter(state, show)
+    if ev.get("blend"):
+        return _blend(state, show)
     if ev.get("wild"):
         return _wild(state, ev, lines, show)
     if ev.get("kanto_others"):
@@ -220,9 +260,11 @@ def inver_reward(score, rng=None):
 
 
 def _inverse_after(battle, won):
-    if not won:
+    if not won:   # (lost: try again today - only a win uses up the day; the encyclopedia, 12-01)
         return
+    import datetime
     story = battle.game.story_manager
+    story.story_flags[INVER_DAY] = datetime.date.today().isoformat()
     word, item = inver_reward(int(getattr(battle, "inverse_score", 0)))
     whole = all(p is None or p.current_hp > 0 for p in (story.player_team or []))
     story.story_flags[INVER_DUE] = {"word": word, "item": item, "n": 3 if whole else 1}
@@ -260,9 +302,276 @@ def _inverse(state, show):
     intro = _start_event_battle(game, getattr(state, "area_key", None) or story.current_area_key, info, None)
     battle = getattr(intro, "next_state", None) or intro
     battle.after_battle = _inverse_after
-    story.story_flags[INVER_DAY] = today
     _say_then(state, ["Inver: Shall we have a rather strange Pokemon battle? I call it an Inverse Battle."],
               lambda: game.change_state(intro))
+    return True
+
+
+# Friseur Furfrou (Vernal Avenue; X, Batch 15 - Bulbapedia, 12-01; Jordan: "salon as X"): a trim for $500, Heart / Star /
+# Diamond to begin with, La Reine / Kabuki / Pharaoh at 10 style, Debutante / Matron / Dandy at 50; it grows back after
+# five days (story._load_pokemon). The nine trims' art: Everlasting X Devastating Y's (FORM_MAP 6006-6014).
+TRIMS = [("heart", "Heart", 0), ("star", "Star", 0), ("diamond", "Diamond", 0), ("la_reine", "La Reine", 10),
+         ("kabuki", "Kabuki", 10), ("pharaoh", "Pharaoh", 10), ("debutante", "Debutante", 50), ("matron", "Matron", 50),
+         ("dandy", "Dandy", 50)]
+TRIM_COST, TRIM_DAYS = 500, 5
+
+
+def trims_open(story):
+    return [(k, n) for k, n, need in TRIMS if style(story) >= need]
+
+
+def trim(game, slot, form):
+    """Give the Furfrou in party slot its trim ("normal": its natural look back); returns its name or None."""
+    import datetime
+    story = game.story_manager
+    p = story.player_team[slot] if 0 <= slot < len(story.player_team) else None
+    if p is None or int(getattr(p, "id", 0) or 0) != 676 and int(getattr(p, "meta_id", 0) or 0) != 676:
+        return None
+    rec = story._pokemon_record(p)
+    rec["form"] = form
+    rec["counters"] = dict(rec.get("counters") or {}, trim_until=datetime.date.today().toordinal() + TRIM_DAYS)
+    story.player_team[slot] = story._load_pokemon(rec, game.loader)
+    return story.player_team[slot].display_name
+
+
+def _groom(state, show):
+    """{"world": "kalos_story", "groom": true}: Friseur Furfrou's stylist - pick a Furfrou, then a trim (X)."""
+    from src.states.overworld.common import _say_then
+    game = state.game
+    story = game.story_manager
+    furs = [i for i, p in enumerate(story.player_team) if p is not None and 676 in (int(getattr(p, "id", 0) or 0), int(getattr(p, "meta_id", 0) or 0))]
+    if not furs:
+        show(["Stylist: Bienvenue to Friseur Furfrou! Bring a Furfrou in your party and we'll give it a trim to remember."])
+        return True
+    rows = [("%s TRIM" % n.upper(), k) for k, n in trims_open(story)] + [("NATURAL LOOK", "normal")]
+
+    def picked(form):
+        if form is None:
+            return show(["Stylist: Come back whenever you like!"])
+        if form != "normal" and not _pay(story, TRIM_COST):
+            return show(["Stylist: A trim is $%d, I'm afraid." % TRIM_COST])
+        name = trim(game, furs[0], form)
+        if form == "normal":
+            return show(["Stylist: Back to its natural look. Tres naturel!"])
+        add_style(story, 1)
+        show(["Stylist: Voila! %s's new trim is magnifique!" % name, "A trim lasts about five days before it grows out."])
+    _pick(state, ["Stylist: Bienvenue! Shall we give your Furfrou a new trim? It's $%d." % TRIM_COST], "WHICH TRIM?", rows, picked)
+    return True
+
+
+def _safari(state, show):
+    """{"world": "kalos_story", "safari": true}: the Friend Safari's receptionist (Kiloude, after the League; Batch 15) - pick
+    one of today's three friends' Safaris and walk into its field (src/world/friend_safari.py)."""
+    from src.world import friend_safari
+    from src.states.overworld import AreaTransitionState
+    game = state.game
+    sf = friend_safari.today()
+    rows = [(s["label"], i) for i, s in enumerate(sf)]
+
+    def picked(i):
+        if i is None:
+            return show(["Receptionist: Please come again! Your friends' Safaris change every day."])
+        friend_safari.choose(game, i)
+        game.arrive_floor = ("FRIEND_SAFARI", 0, [20, 24])
+        game.change_state(AreaTransitionState(game, "FRIEND_SAFARI", initial_message=[
+            "Receptionist: Enjoy the %s! The Pokemon there are all Lv. %d." % (sf[i]["label"].title(), friend_safari.LEVEL)]))
+    _pick(state, ["Receptionist: Welcome to the Friend Safari! Three of your friends' Safaris are open today.",
+                  "Which one would you like to visit?"], "WHICH SAFARI?", rows, picked)
+    return True
+
+
+# Ribbons (X, Batch 15 - Serebii's X / Y ribbons, Bulbapedia's towns, 12-01): a female Tourist in the second room of each
+# town's hotel on her day gives your lead Pokemon that day's Ribbon (Ambrette Monday's Alert, Camphrier Tuesday's Shock,
+# Geosenge Wednesday's Downcast, Coumarine Thursday's Careless and Sunday's Smile, Couriway Friday's Relax, Cyllage
+# Saturday's Snooze); Laverre's Fan Club the Effort Ribbon (the full 510 effort points); Shalour the Footprint Ribbon (a
+# lead Pokemon 30 levels or more above the level you met it at).
+FOOTPRINT_LEVELS = 30
+
+
+def _ribbon(state, ev, lines, show):
+    from src.world import sinnoh_gifts as sg
+    story = state.game.story_manager
+    lead = sg._lead(story)
+    kind = ev["ribbon"]
+    if isinstance(kind, int):
+        rib = sg.WEEKDAY[kind]
+        if lead is None:
+            return show(list(lines or ["..."])) or True
+        if rib in (getattr(lead, "ribbons", None) or []):
+            return show(list(lines or []) + ["Tourist: Your %s already has one. What a well-travelled Pokemon." % lead.display_name]) or True
+        lead.ribbons.append(rib)
+        return show(list(lines or []) + ["Tourist: Here - a little something to remember today by.",
+                                         "%s received the %s!" % (lead.display_name, sg._label(rib))]) or True
+    if kind == "effort":
+        sg.event(state, {"effort": True}, list(lines or []), show)
+        return True
+    if kind == "footprint":
+        grown = int(getattr(lead, "level", 0) or 0) - int(getattr(lead, "caught_level", None) or getattr(lead, "level", 0) or 0) if lead else 0
+        if lead is not None and grown >= FOOTPRINT_LEVELS and "FOOTPRINT" not in (getattr(lead, "ribbons", None) or []):
+            lead.ribbons.append("FOOTPRINT")
+            return show(list(lines or []) + ["My, how your %s has grown since you met it! Such strong footprints." % lead.display_name,
+                                             "%s received the %s!" % (lead.display_name, sg._label("FOOTPRINT"))]) or True
+        return show(list(lines or []) + ["Show me a Pokemon that's grown a great deal since you met it, and I'll show you something special."]) or True
+    return False
+
+
+def _battle_test(state, show):
+    """{"world": "kalos_story", "battle_test": true}: the Battle Institute's receptionist (after the League; X) - a Battle
+    Test of single or double battles (src/world/battle_test.py)."""
+    from src.world import battle_test
+    game = state.game
+    story = game.story_manager
+    able = [p for p in story.player_team if p is not None and not getattr(p, "is_egg", False)]
+    best = story.story_flags.get(battle_test.FLAG) or {}
+    rows = [("SINGLE BATTLES (3)", "single"), ("DOUBLE BATTLES (4)", "double")]
+
+    def picked(mode):
+        if mode is None:
+            return show(["Receptionist: Please come again."])
+        need = 4 if mode == "double" else 3
+        if len(able) < need:
+            return show(["Receptionist: The %s Battle Test needs %d Pokemon. Please bring more." % (mode, need)])
+        battle_test.start(game, mode)
+    hello = ["Receptionist: The master returns!" if story.story_flags.get(battle_test.FLAG + "_master")
+             else "Receptionist: Welcome to the Battle Institute! Would you like to take a Battle Test?",
+             "Five battles in a row, every Pokemon at Lv. 50. Your best: singles %d, doubles %d points."
+             % (int(best.get("single", 0) or 0), int(best.get("double", 0) or 0))]
+    _pick(state, hello, "WHICH TEST?", rows, picked)
+    return True
+
+
+def _label(item):
+    from src.pokemon import forms
+    return forms.item_label(item)
+
+
+def _plot(state, i, show):
+    """A Berry plot in Route 7's fields (src/world/berry_farm.py): plant, water, weed, shoo a bug, or pick (X)."""
+    from src.world import berry_farm as bf
+    game = state.game
+    story = game.story_manager
+    bf._tick(story, i)
+    st = bf.stage(story, i)
+    p = bf.plots(story).get(str(i))
+    if st == "empty":
+        seeds = bf.bag_berries(story, plantable=True)
+        if not seeds:
+            return show(["It's soft, loamy soil. You have no Berries to plant."]) or True
+
+        def chosen(item):
+            if item is None:
+                return show(["You left the soil as it was."])
+            mulch = [m for m in bf.MULCH if story.inventory.get(m, 0) > 0]
+
+            def put(m):
+                bf.plant(story, i, item, None if m in (None, "none") else m)
+                show(["You planted a %s%s." % (_label(item), "" if m in (None, "none") else " with %s" % _label(m)),
+                      "It'll grow in about %d hours. Keep the soil watered!" % bf.BERRIES[bf.berry_key(item)][0]])
+            if mulch:
+                return _pick(state, ["Use some Mulch?"], "MULCH?", [("NO MULCH", "none")] + [(_label(m).upper(), m) for m in mulch], put)
+            put(None)
+        return _pick(state, ["It's soft, loamy soil. Plant a Berry?"], "WHICH BERRY?",
+                     [("%s x%d" % (_label(b).upper(), story.inventory.get(b, 0)), b) for b in seeds], chosen) or True
+    name = _label(bf.item_of(p["berry"]))
+    if st == "ripe":
+        got = bf.harvest(story, i)
+        lines = ["You picked %d %s!" % (got[0][1], name)]
+        if len(got) > 1:
+            lines.append("Something new grew beside it... %d %s!" % (got[1][1], _label(got[1][0])))
+        return show(lines) or True
+    if p.get("pest"):
+        from src.pokemon.data import Pokemon
+        from src.states.battle import WildBattleState
+        pid = bf.PESTS[bf.BERRIES[p["berry"]][3]]
+        raw = game.loader.fetch_specific(pid, "plant" if pid == 412 else "normal")
+        mon = Pokemon(raw, game.assets, size_mult=2.0)
+        mon.level = random.choice((14, 15))
+        mon.current_hp = mon.get_max_hp()
+        bf.care(story, i, "pest")
+        from src.states.overworld.common import _say_then
+        _say_then(state, ["A wild Pokemon is nibbling at the %s plant!" % name],
+                  lambda: game.change_state(WildBattleState(game, mon, getattr(state, "area_key", None) or story.current_area_key)))
+        return True
+    lines = []
+    if p.get("weeds"):
+        bf.care(story, i, "weeds")
+        lines.append("You pulled the weeds round the %s plant." % name)
+    if bf.dry(story, i):
+        bf.care(story, i, "water")
+        lines.append("You watered the %s plant with the Sprinklotad." % name)
+    left = max(0, bf.BERRIES[p["berry"]][0] * 3600 - (time.time() - p["planted"]))
+    lines.append("The %s plant is %s. About %d hours to go." % (name, "sprouting" if st == "sprout" else "growing well", int(left // 3600) + 1))
+    return show(lines) or True
+
+
+def _composter(state, show):
+    """The Berry fields' composter (X): three Berries -> three Mulch."""
+    from src.world import berry_farm as bf
+    story = state.game.story_manager
+    picked = []
+
+    def one(item):
+        if item is None:
+            return show(["You left the composter alone."])
+        picked.append(item)
+        if len(picked) < 3:
+            return ask()
+        kind = bf.compost(story, picked)
+        show(["The composter whirred... You got 3 %s!" % _label(kind)] if kind else ["You don't have those Berries."])
+
+    def ask():
+        have = [b for b in bf.bag_berries(story) if story.inventory.get(b, 0) - picked.count(b) > 0]
+        if len(have) == 0:
+            return show(["You need three Berries to make Mulch."])
+        _pick(state, ["Berry %d of 3 for the composter:" % (len(picked) + 1)], "WHICH BERRY?",
+              [("%s x%d" % (_label(b).upper(), story.inventory.get(b, 0) - picked.count(b)), b) for b in have], one)
+    if sum(story.inventory.get(b, 0) for b in bf.bag_berries(story)) < 3:
+        show(["A composter. Three Berries in, three Mulch out - you need three Berries."])
+        return True
+    ask()
+    return True
+
+
+def _blend(state, show):
+    """The Juice Shoppe's blender (X): two of your Berries into a juice, drunk at once - once a day."""
+    from src.world import berry_farm as bf
+    game = state.game
+    story = game.story_manager
+    if story.story_flags.get("xy_blend_day") == bf.today():
+        show(["One fresh blend a day - come back tomorrow!"])
+        return True
+    team = [p for p in story.player_team if p and not getattr(p, "is_egg", False)]
+    picked = []
+
+    def one(item):
+        if item is None:
+            return show(["Come back with some Berries!"])
+        picked.append(item)
+        if len(picked) < 2:
+            return ask()
+        juice = bf.blend(*picked)
+
+        def give(k):
+            if k is None:
+                return show(["Another time, then!"])
+            for b in picked:
+                story.inventory[b] -= 1
+            story.story_flags["xy_blend_day"] = bf.today()
+            add_style(story, 2)
+            show(["One %s, freshly blended!" % juice[0], bf.drink(team[k], juice)])
+        _pick(state, ["That makes a %s! Who drinks it?" % juice[0]], "WHO DRINKS IT?",
+              [(getattr(p, "display_name", "?"), n) for n, p in enumerate(team)], give)
+
+    def ask():
+        have = [b for b in bf.bag_berries(story) if story.inventory.get(b, 0) - picked.count(b) > 0]
+        if not have:
+            return show(["You'll need two Berries for a blend."])
+        _pick(state, ["Berry %d of 2 for the blender:" % (len(picked) + 1)], "WHICH BERRY?",
+              [("%s x%d" % (_label(b).upper(), story.inventory.get(b, 0) - picked.count(b)), b) for b in have], one)
+    if sum(story.inventory.get(b, 0) for b in bf.bag_berries(story)) < 2:
+        show(["I blend juice from two of your Berries - bring me two!"])
+        return True
+    ask()
     return True
 
 
@@ -426,7 +735,8 @@ def _pick(state, lines, title, rows, done):
 def _cab(state, ev, lines, show):
     """{"cab": [[label, area, x, y], ...], "fare": base}: a Lumi Cab (X): pick a stop, pay the fare - a stop on another
     street costs more, a gate more again, and half with 140 style (Bulbapedia) - and the cab sets you down there.
-    "free": Alexa's rides from Lumiose Press."""
+    "free": Alexa's rides from Lumiose Press. "flat": one fare to any stop - the Gogoat Shuttle ($200 along one boulevard,
+    batch 15), its stops the boulevard's own."""
     from src.states.overworld import AreaTransitionState
     game = state.game
     story = game.story_manager
@@ -436,6 +746,8 @@ def _cab(state, ev, lines, show):
     def fare(s):
         if ev.get("free"):
             return 0
+        if ev.get("flat"):
+            return int(ev["flat"])
         f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "gate" in str(s[0]).lower() else 2)   # (a Route gate stop, by its name: every stop's area is a boulevard; 12-01)
         return f // 2 if style(story) >= 140 else f
     rows = [("%s  $%d" % (s[0], fare(s)) if fare(s) else s[0], i) for i, s in enumerate(stops)][:12]
@@ -452,7 +764,8 @@ def _cab(state, ev, lines, show):
         add_style(story, 1)
         game.walk_town_pos = (s[1], (int(s[2]), int(s[3])), (0, 1))
         game.walk_town_room = None
-        game.change_state(AreaTransitionState(game, s[1], initial_message=["You were set down: %s." % s[0]]))
+        game.change_state(AreaTransitionState(game, s[1], initial_message=[
+            ("The Gogoat trotted along the boulevard to %s." if ev.get("flat") else "You were set down: %s.") % s[0]]))
     _pick(state, lines or ["Driver: Lumi Cab, at your service! Where to?"], "WHERE TO?", rows, go)
     return True
 

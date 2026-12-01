@@ -467,7 +467,7 @@ def with_rooms(m):
         return m
     floors = [dict(f) for f in m["floors"]] if m.get("floors") else [
         {k: m[k] for k in ("art", "exits", "signs", "people", "trainer_spots", "links", "overheads", "parts", "boss_spot", "inside", "stops",
-                           "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights", "snow_depth", "tram", "gravity", "warps", "hooks", "platforms", "exit_order") if k in m}]   # (the map's own floor keeps everything of its own: who's in the way, how people move)
+                           "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights", "snow_depth", "tram", "gravity", "warps", "hooks", "platforms", "exit_order", "belts", "ride_ledges") if k in m}]   # (the map's own floor keeps everything of its own: who's in the way, how people move)
     n0 = len(floors)
     names = list(m.get("floor_names") or [""] * n0)
     where, doors = {}, {}
@@ -2132,6 +2132,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """A wild Pokemon from the area's "wild_tables" (src/world/wild_tables.py): on the water its surfing slots, in dark
         grass its dark grass slots, at a phenomenon its own (rustling grass, rippling water), else the tall grass's."""
         from src.world import wild_tables as _wt
+        if self.area_data.get("friend_safari"):   # (Kiloude's Friend Safari: today's picked friend's three - friend_safari.py)
+            from src.world import friend_safari as _fs
+            _fs.apply(self.game, self.area_data)
         on_water = core.CURRENT_TILE in (core.SURF, getattr(core, "WATER", None))
         kind = getattr(self, "_phenom_kind", None) or ("surf" if on_water else self._patch_kind() or
                                                        ("dark" if getattr(self, "_wild_spot", None) in self._dark_tiles() else "grass"))
@@ -2147,6 +2150,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         p = Pokemon(raw, self.game.assets, size_mult=3.125)
         p.level = level
+        if self.area_data.get("friend_safari"):
+            from src.world import friend_safari as _fs
+            _fs.dress(p)
         p.current_hp = p.get_max_hp()
         return p
 
@@ -2456,7 +2462,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         swept = getattr(self.run.floor, "current", {}).get(self.run.player) if self.run.player != before and not leaving else None
         if swept and self.run.player != before and self._whirl_pull(dx, dy):
             swept = None  # (Orange 5.7: the Whirlpuller carries you straight across a flowing whirlpool, 11-17)
-        if swept and (self.run.player[0] + swept[0], self.run.player[1] + swept[1]) != before:
+        if swept and ((self.run.player[0] + swept[0], self.run.player[1] + swept[1]) != before
+                      or tuple(self.run.player) in getattr(self.run.floor, "_belt_tiles", ())):   # (a conveyor belt: back you go, 12-01)
             self.sliding = swept  # (a sea current: it carries you its own way, whichever way you came onto it; never straight back and forth)
         if self.sliding and tuple(self.run.player) in self._stop_tiles():
             self.sliding = None  # (a stop tile: a spin tile's slide ends here: the Rocket Hideout's maze)
@@ -3915,6 +3922,34 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         cond = u.get("condition")
         return all(self._check_route_condition(c, False, u) for c in (cond if isinstance(cond, list) else [cond] if cond else []))
 
+    @staticmethod
+    def _ride_ground(f, here, flags):
+        """A floor's "belts": [{"path": [[x, y], ...], "flag"}]: a conveyor belt - each tile of the path carries you on to
+        the next (its last tile is where you step off), or, while its flag is set, back to the one before (its first
+        tile is then where you step off): Pokemon X's Poke Ball Factory, whose switch turns the belts round. "ride_ledges":
+        [{"tiles": [[x, y], ...], "flag"}]: ledges that are level ground while the flag is set (a ride that leaps up
+        them both ways: X's Skiddo on Route 12), ledges again once it clears. Both kept up as the flags change."""
+        for belt in here.get("belts") or ():
+            path = [tuple(t) for t in belt.get("path") or ()]
+            f.__dict__.setdefault("_belt_tiles", set()).update(path)   # (walked against, a belt carries you back: step())
+            back = bool(flags.get(belt.get("flag")))
+            for i, t in enumerate(path):
+                to = (path[i - 1] if back else path[i + 1]) if (i > 0 if back else i + 1 < len(path)) else None
+                if to is None:
+                    f.current.pop(t, None)
+                else:
+                    f.current[t] = (to[0] - t[0], to[1] - t[1])
+        kept = f.__dict__.setdefault("_ride_ledges", {})
+        for rl in here.get("ride_ledges") or ():
+            on = bool(flags.get(rl.get("flag")))
+            for t in map(tuple, rl.get("tiles") or ()):
+                was = str(f.decor.get(t, ""))
+                if on and was.startswith("ledge:"):
+                    kept[t] = (f.decor.pop(t), f.tiles[t[1]][t[0]])
+                    f.tiles[t[1]][t[0]] = core.FLOOR
+                elif not on and t in kept and t not in f.decor:
+                    f.decor[t], f.tiles[t[1]][t[0]] = kept.pop(t)
+
     def _switches(self):
         """This floor's "boulder_switches": [{"on": [x, y] the switch, "boulders": [[x, y], ...] the ones that can reach it
         (the source game's), "flag": set once one is on it, "lines"}] (FireRed's Victory Road: each holds a rock barrier down)."""
@@ -3950,6 +3985,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 f.decor[(x, y)] = f"fallen:{x},{y}"
                 f.tiles[y][x] = core.WALL
                 f.current.pop((x, y), None)
+        self._ride_ground(f, here, flags)   # (conveyor belts a switch turns round, ledges a ride leaps up: Kalos, 12-01)
         calm = here.get("calm")  # (the floor's current stops once these boulders have been pushed down: [[floor, x, y], ...])
         if calm and f.current and all(flags.get(f"boulder_{self.area_key}_{i}_{bx}_{by}") for i, bx, by in calm):
             f.current.clear()
@@ -4486,6 +4522,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.__dict__.setdefault("_smashed", {}).setdefault(self.run.index, set()).add(t)
         self._floor_surf = None
         self._pose_start("field")   # (your own field-move pose, if you have one: Orange 5.7's Ash)
+        words = (self.run.recipe.get("art") or {}).get("smash_words")
+        if words:   # (the map's own words, and no Pokemon inside: X's rocks that Rhyhorn and Mamoswine smash, 12-01)
+            from src.states.overworld.common import _fill_names
+            self.say([_fill_names(self.game, line) for line in words])
+            return
         rng = random.Random()
         if rng.random() >= self.SMASH_WILD:
             self.say(["Your Pokemon used Rock Smash!", "The rock crumbled away."])

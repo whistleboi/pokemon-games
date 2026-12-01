@@ -49,7 +49,9 @@ USE_BADGE = {"KANTO": {"HM_CUT": "CASCADE", "HM_FLY": "THUNDER", "HM_SURF": "SOU
 RIDE_ITEMS = {"ALOLA": {"HM_SURF": "LAPRAS_PADDLE"}}
 # Rides registered to the Ride Pager by a story flag, doing an HM's job on the map (12-01, ROADMAP_ALOLA 18a): Tauros
 # Charge smashes the ride rocks (Hala, after the grand trial), Machamp Shove moves the boulders (Hapu's grandmother).
-RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ride_machamp"}}
+RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ride_machamp"},
+              # (X: while you ride Route 9's Rhyhorn or Route 17's Mamoswine, it smashes the rocks in its way; 12-01)
+              "KALOS": {"HM_ROCK_SMASH": ("xy_ride_rhyhorn", "xy_ride_mamoswine")}}
 RIDE_WORDS = {"ALOLA": {"HM_ROCK_SMASH": ("A big rock is in the way.", "Tauros Charge could smash it!"),
                         "HM_STRENGTH": ("A huge boulder is in the way.", "Machamp Shove could move it!")}}
 
@@ -63,8 +65,9 @@ def _carried(story, item):
     region = str(story.get_current_region()).upper()
     ride = RIDE_ITEMS.get(region, {}).get(item)
     flag = RIDE_FLAGS.get(region, {}).get(item)
+    flags = getattr(story, "story_flags", None) or {}
     return (story.inventory.get(item, 0) > 0 or bool(ride and story.inventory.get(ride, 0) > 0)
-            or bool(flag and (getattr(story, "story_flags", None) or {}).get(flag)))
+            or any(flags.get(f) for f in ((flag,) if isinstance(flag, str) else (flag or ()))))   # (a flag, or any of several)
 
 
 def usable(story, item):
