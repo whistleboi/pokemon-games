@@ -6093,6 +6093,49 @@ _add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), {"text": "Professor Sycamore ", 
                                                   "event": {"world": "kalos_story", "kanto_others": True}})
 
 
+# ============================================================================ trainer portraits from X's models (11-30)
+# Region Checklist "trainer portraits" (Jordan 11-30: render X's own): every battle on the maps wears the portrait of the
+# model X stands that trainer in - by team and levels, or name - else the one its class and old stand-in now wear
+# (kalos_portraits.json, from kalos_map_tools/xtrainers.py apply; the pictures are assets/sprites/trainers/kx_tp_<model>.png).
+import re  # noqa: E402
+_PORTRAITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_portraits.json"), encoding="utf-8"))
+
+
+def _plain_name(n):
+    return " ".join(str(n or "").replace("é", "e").replace("É", "E").split()).lower()
+
+
+def _portrait(d):
+    if not isinstance(d.get("team"), list) or not isinstance(d.get("sprite"), str) or d.get("class") == "POKEMON":
+        return None
+    for word, spr in _PORTRAITS.get("by_person", {}).items():   # (the story's named people: their own models first)
+        if re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(word), _plain_name(d.get("name"))):
+            return spr
+    k = None
+    if isinstance(d.get("levels"), list):
+        k = "%s|%s" % (",".join(str(int(x)) for x in d["team"] if str(x).isdigit()), ",".join(str(int(x)) for x in d["levels"]))
+    return (_PORTRAITS["by_key"].get(k) or _PORTRAITS["by_name"].get(_plain_name(d.get("name")))
+            or _PORTRAITS["by_class"].get("%s|%s" % (d.get("class"), d["sprite"])))
+
+
+def _dress(o, seen):
+    if id(o) in seen:
+        return
+    seen.add(id(o))
+    if isinstance(o, dict):
+        w = _portrait(o)
+        if w:
+            o["sprite"] = w
+        for v in o.values():
+            _dress(v, seen)
+    elif isinstance(o, list):
+        for v in o:
+            _dress(v, seen)
+
+
+_dress(MAPS, set())
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
