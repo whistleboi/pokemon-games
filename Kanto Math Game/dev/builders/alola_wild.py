@@ -125,7 +125,42 @@ def write(p):
     open(path, "w", encoding="utf-8", newline="").write(s)
 
 
+# A room of a walked map with its own wild Pokemon (dungeon.py: a room's "wild_tables", src/world/wild_tables.py's shape),
+# Jordan 11-30: Lush Jungle's side areas from their own field sets (106 / 107 / 109: sets 88 / 89 / 91; 108 - set 90 - has no
+# table of its own in the file: the jungle's). Written to dev/builders/town_maps/alola_room_wild.json for alola.py.
+ROOMS = {"LUSH_JUNGLE_NW": (88, [0]), "LUSH_JUNGLE_N": (89, [0, 1]), "LUSH_JUNGLE_E": (87, [0, 1]), "LUSH_JUNGLE_CAVE": (91, [0])}
+
+
+def room_tables():
+    alolan = _ids()
+    out = {}
+    for key, (fset, parts) in ROOMS.items():
+        acc = {}
+        for ver in VERSIONS:
+            path = os.path.join(CONTENT, ver + ".json")
+            if not os.path.exists(path):
+                continue
+            for item in json.load(open(path, encoding="utf-8"))["wild"].get(str(fset)) or []:
+                if item["part"] not in parts:
+                    continue
+                for half in ("day", "night"):
+                    t = item.get(half) or {}
+                    lo, hi = int(t.get("min") or 2), int(t.get("max") or t.get("min") or 2)
+                    for slot, rate in zip((t.get("rows") or {}).get("normal") or [], t.get("rates") or []):
+                        if not slot or not rate:
+                            continue
+                        pid = alolan.get(slot["species"], slot["species"]) if slot["form"] == 1 else slot["species"]
+                        a = acc.setdefault(pid, [0, lo, hi])
+                        a[0] += rate
+                        a[1], a[2] = min(a[1], lo), max(a[2], hi)
+        out[key] = {"ALL": {"grass": [[pid, 0, c, lo, hi] for pid, (c, lo, hi) in sorted(acc.items(), key=lambda kv: -kv[1][0])]}}
+    path = os.path.join(HERE, "town_maps", "alola_room_wild.json")
+    json.dump(out, open(path, "w", encoding="utf-8"), indent=1)
+    return out
+
+
 if __name__ == "__main__":
+    room_tables()
     p = pools()
     write(p)
     for k, v in p.items():

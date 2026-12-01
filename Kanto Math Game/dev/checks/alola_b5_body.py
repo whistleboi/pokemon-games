@@ -97,13 +97,15 @@ _sc = RA["rooms"]["dome"].get("scenes") or []
 check(len(_sc) == 1 and _sc[0]["cast"][0]["then"] == "event:al_battle_royal", "the Dome: the Masked Royal's demonstration round")
 from src.world.story_events import EVENTS
 _br = EVENTS["al_battle_royal"]["battle"]
-check(_br["team"] == [744] and _br["levels"] == [20], "the Royal: Rockruff Lv. 20 (trainer 81)")
+check(_br["team"] == [744] and _br["levels"] == [20] and len(_br["battle_options"]["royal"]) == 2,
+      "the Royal: Rockruff Lv. 20 (trainer 81), with Gladion and Hau in the round")
 from src.states.overworld import common as _cm
 from types import SimpleNamespace as _NS
 try:
     st = _cm._start_event_battle(g, "ROYAL_AVENUE", dict(_br), "al_battle_royal")
     _ot = getattr(getattr(st, "next_state", None), "opponent_team", None) or []
-    check([(p.id, p.level) for p in _ot] == [(744, 20)], f"the Battle Royal starts ({[(p.id, p.level) for p in _ot]})")
+    check([(p.id, p.level) for p in _ot][:2] == [(744, 20), (772, 20)] and len(_ot) == 3,
+      f"the Battle Royal starts: the Royal's Rockruff, Gladion's Type: Null, Hau's starter ({[(p.id, p.level) for p in _ot]})")
 except Exception as e:
     check(False, f"the Battle Royal starts ({e!r})")
 check(any(b.get("until", {}).get("condition") == ["al_battle_royal"] for b in RA.get("barred", [])),
@@ -183,13 +185,15 @@ check(_pl == _w[_a], f"a tunnel carries you across the mountain ({_a} -> {_pl}, 
 print("6) the Dividing Peak Tunnel, Route 8 (with Route 5's north end), Lush Jungle and Mallow's trial")
 T8, LJ = _tm["ALOLA_ROUTE_8"], _tm["LUSH_JUNGLE"]
 check(_tm["DIVIDING_PEAK_TUNNEL"]["exits"] == {"v": "ALOLA_ROUTE_7", "^": "ALOLA_ROUTE_8"}, "the tunnel: Route 7 to Route 8")
-check(T8["exits"] == {"e": "DIVIDING_PEAK_TUNNEL", "f": "LUSH_JUNGLE"}
+check(T8["exits"] == {"e": "DIVIDING_PEAK_TUNNEL", "f": "LUSH_JUNGLE", "g": "LUSH_JUNGLE"}
       and set(T8["rooms"]) == {"aether", "motel_141", "motel_142", "fossil", "center"},
-      "Route 8: the tunnel, the jungle (by Route 5's north end), its five buildings")
+      "Route 8: the tunnel, the jungle (Route 5's north end and the cave mouth), its five buildings")
 check(len(T8.get("trainer_spots") or []) == 8 and [t["name"] for t in _sp["ALOLA_ROUTE_8"]["trainer_pool"]][-1] == "Ace Trainer Eileen",
       "Route 8's eight trainers (Ultra Moon's teams)")
 check(any((c.get("event") or {}).get("gift_item") == {"TM038": 1} for c in _opts_of(T8["people"])), "Colress: TM43 Flame Charge")
-check(set(LJ["rooms"]) == {"nw", "n", "e", "cave"}, "Lush Jungle: its four parts")
+check(set(LJ["rooms"]) == {"nw", "n", "e", "cave"} and LJ["rooms"]["cave"]["exits"].get("f") == "ALOLA_ROUTE_8"
+      and all((LJ["rooms"][r].get("wild_tables") or {}).get("ALL", {}).get("grass") for r in ("nw", "n", "e", "cave")),
+      "Lush Jungle: its four parts, each with its own wild table; the cave out to Route 8")
 _mt = next(c for c in _opts_of(LJ["people"]) if c.get("text") == "Captain Mallow")["event"]["stages"]
 _lt = _mt[1]["battle"]
 check(_lt["team"] == [754] and _lt["levels"] == [24] and _lt["totem"]["ally"]["id"] == 352 and _lt["totem"]["ally2"]["id"] == 764
@@ -219,6 +223,23 @@ check(_e and _pl and abs(_pl[0] - _e[0]) + abs(_pl[1] - _e[1]) <= 2, f"in by the
 through("LUSH_JUNGLE", "e", "ALOLA_ROUTE_8")
 _pl = tuple(getattr(getattr(g.current_state, "run", None), "player", None) or ())
 check(_pl and abs(_pl[0] - 48) + abs(_pl[1] - 50) <= 2, f"out onto Route 5's north end ({_pl})")
+_lj_st = g.current_state
+through("ALOLA_ROUTE_8", "g", "LUSH_JUNGLE")
+_st = g.current_state
+_names = list((getattr(_st, "run", None) and _st.run.recipe.get("art", {}).get("floor_names")) or [])
+_cf = (_st.run.recipe.get("art", {}).get("room_floors") or {}).get("cave") if hasattr(_st, "run") else None
+check(getattr(getattr(_st, "run", None), "index", None) == _cf and _cf is not None,
+      f"in by the cave mouth: the jungle's cave ({getattr(getattr(_st, 'run', None), 'index', None)} vs {_cf})")
+_cfx = next(((x, y) for y, r in enumerate(LJ["rooms"]["cave"]["art"]) for x, c in enumerate(r) if c == "f"), None)
+_cnb = next(((_cfx[0] + dx, _cfx[1] + dy, -dx, -dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))
+             if LJ["rooms"]["cave"]["art"][_cfx[1] + dy][_cfx[0] + dx] in '.",s'), None)
+walked("LUSH_JUNGLE", _cnb[:2], floor=_cf or 0)
+go(*_cnb[2:])
+settle(60)
+_pl = tuple(getattr(getattr(g.current_state, "run", None), "player", None) or ())
+_cmx = next((x, y) for y, r in enumerate(T8["art"]) for x, c in enumerate(r) if c == "g")
+check(getattr(g.current_state, "area_key", None) == "ALOLA_ROUTE_8" and _pl and abs(_pl[0] - _cmx[0]) + abs(_pl[1] - _cmx[1]) <= 2,
+      f"out of the cave onto Route 8 by its mouth ({_pl}, the mouth at {_cmx})")
 
 print("7) every batch 5 map and room draws live: no walked tile over a gap in its 3D scene")
 from src.dungeon import live3d as _l3
@@ -230,5 +251,100 @@ for _k in ("ALOLA_ROUTE_6", "ROYAL_AVENUE", "ALOLA_ROUTE_7", "WELA_VOLCANO_PARK"
         if _h:
             check(False, f"{_rk}: {len(_h)} walked tiles over gaps ({_h[:4]})")
 check(True, "the scenes cover every walked tile (the maps and their rooms)")
+
+print("8) the Battle Royal (Jordan 11-30): four Trainers at once - you, the Royal, Gladion, Hau")
+from src.states.battle_royal import BattleRoyalState
+from src.states.battle import TrainerIntroState
+
+
+def _click(pos):
+    for kind in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP):
+        ev = pygame.event.Event(kind, button=1, pos=pos)
+        left = g.ui_manager.unconsumed([ev])
+        if left:
+            g.current_state.handle_events(left)
+
+
+_LOG = []
+
+
+def _run(b, frames=4000):
+    for _ in range(frames):
+        st = g.current_state
+        box = getattr(st, "dialogue_box", None)
+        if box is not None and box.visible and not box.is_finished:
+            if not _LOG or _LOG[-1] != tuple(box.text_lines):
+                _LOG.append(tuple(box.text_lines))
+            _click(box.rect.center)
+        st.update()
+        if st is b and b.phase == "MENU" and not b.dialogue_box.visible:
+            return True
+        if st is not b and not isinstance(st, TrainerIntroState):
+            return False
+    return False
+
+
+def _splash(b):
+    _click(b.action_menu.buttons[0].rect.center)
+    btn = next(x for x in b.move_buttons[:-1] if x.text == "SPLASH")
+    _click(btn.rect.center)
+    if b.phase == "TARGET_SELECT":
+        _click(b._target_buttons[0].rect.center)
+    b.math_ui.on_click(b.options.index(b.correct_ans))
+    for _ in range(80):
+        b.update()
+        if b.phase != "ANSWER_FEEDBACK":
+            break
+
+
+story.level_cap_mode = "NONE"
+_snor = mk(143)
+_snor.level = 40
+_snor.moves = ["SPLASH"]
+_snor.current_hp = _snor.get_max_hp()
+story.player_team = [_snor]
+story.story_flags.pop("al_battle_royal", None)
+story.current_area_key = "ROYAL_AVENUE"
+_intro = _cm._start_event_battle(g, "ROYAL_AVENUE", dict(_br), "al_battle_royal")
+g.change_state(_intro)
+_b = _intro
+for _ in range(3000):
+    if isinstance(g.current_state, BattleRoyalState):
+        _b = g.current_state
+        break
+    _st = g.current_state
+    _box = getattr(_st, "dialogue_box", None)
+    if _box is not None and _box.visible and not _box.is_finished:
+        _click(_box.rect.center)
+    _st.update()
+check(isinstance(_b, BattleRoyalState) and len(_b.o_slots) == 3
+      and [_b.owner_name("opponent", k) for k in range(3)] == ["The Royal", "Gladion", "Hau"],
+      f"a Battle Royal: three across, one each ({type(_b).__name__}, {[getattr(m, 'id', None) for m in getattr(_b, 'o_slots', [])]})")
+if isinstance(_b, BattleRoyalState):
+    _run(_b)
+    g.screen.fill((0, 0, 0)); _b.draw(); pygame.image.save(g.screen, f"{S}/alola_b5_08_battle_royal.png")
+    _hp0 = [m.current_hp for m in _b.o_slots]
+    foe_hit = False
+    for _turn in range(15):
+        if g.current_state is not _b or _b.phase not in ("MENU",):
+            break
+        _before = [m.current_hp for m in _b.o_slots]
+        _splash(_b)
+        _run(_b)
+        if any(m.current_hp < h for m, h in zip(_b.o_slots, _before)):
+            foe_hit = True   # (you only splashed: the foes hit each other)
+    check(foe_hit, f"the three across hit each other, not just you ({_hp0} -> {[m.current_hp for m in _b.o_slots]})")
+    _L = [l for t in _LOG for l in t]
+    check(any("The Battle Royal is over!" in l for l in _L) and any(l.startswith("You came ") for l in _L),
+          f"the round ends when a Trainer is out of Pokemon: the ranking ({[l for l in _L if 'point' in l or 'You came' in l][:5]})")
+    for _ in range(3000):
+        if g.current_state is not _b:
+            break
+        _box = getattr(_b, "dialogue_box", None)
+        if _box is not None and _box.visible and not _box.is_finished:
+            _click(_box.rect.center)
+        _b.update()
+    check(story.story_flags.get("al_battle_royal") and _snor.current_hp == _snor.get_max_hp(),
+          "the round counts as done whoever wins, and your Pokemon are healed after")
 
 print(f"\n##### {len(fails)} failures")

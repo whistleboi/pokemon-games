@@ -1039,6 +1039,22 @@ _people(BIG_WAVE_BEACH, "BIG_WAVE_BEACH", {
                     "minigame": "mantine_surf", "course": 1, "travel": "HEAHEA_BEACH"}},
          _say("Mantine Surf attendant", "Attendant: Mantine Surf opens once you've cleared Melemele's grand trial. Come back then!",
               condition=["al_bwb_water", "not:al_grand_trial"])]})
+# (Jordan 11-30: the beach's sand by the path is walked, as in USUM - the file walls it off with the shore's kind-6 sea:
+#  open the shut run between the water and the path, rows 40-70 - the south beach; the north cliffs stay shut)
+_bw = [list(r) for r in BIG_WAVE_BEACH["art"]]
+for _y in range(40, min(71, len(_bw))):
+    for _x in range(1, len(_bw[_y])):
+        if _bw[_y][_x] in '."':
+            _k, _run = _x - 1, []
+            while _k >= 0 and _bw[_y][_k] == "c" and len(_run) < 5:
+                _run.append(_k)
+                _k -= 1
+            if _run and _k >= 0 and _bw[_y][_k] in "os" and len(_run) <= 4:
+                for _t in _run:
+                    _bw[_y][_t] = "s"
+                if _bw[_y][_k] == "o":   # (and the one tile of sand the picture shows west of it, marked sea in the file)
+                    _bw[_y][_k] = "s"
+BIG_WAVE_BEACH["art"] = ["".join(r) for r in _bw]
 SANDY_CAVE = route("SANDY_CAVE", {}, exits={301: ("e", "BIG_WAVE_BEACH")})
 TEN_CARAT_HILL = route("TEN_CARAT_HILL", {}, exits={301: ("e", "HAUOLI_OUTSKIRTS"), 302: ("f", "FARTHEST_HOLLOW")})
 # (left for later, each out of reach of the walk grid till its ride: 303 the Hollow's second entrance and the 304 <-> 305
@@ -2069,9 +2085,7 @@ ALOLA_ROUTE_8 = route("ALOLA_ROUTE_8", {
               condition=["al_r8_colress"])],
     9: _say("Hau", "Hau: Mallow's trial is in Lush Jungle - it's said to be full of tasty stuff! Let's go!",
             _look="sheet:al_hau.png", condition=["not:" + MALLOW_DONE]),
-}, exits={301: ("e", "DIVIDING_PEAK_TUNNEL")},   # (302, the jungle cave's mouth: shut - two ways between one pair of
-#  maps are matched by order, and the jungle's cave floor comes after its main one while Route 8's cave mouth comes first:
-#  arrivals swapped. The south way "f" is the jungle's way; the cave and its pocket here wait - USUM's shortcut)
+}, exits={301: ("e", "DIVIDING_PEAK_TUNNEL"), 302: ("g", "LUSH_JUNGLE")},   # (two ways to the jungle: see exit_order below)
     doors={303: ("house", "aether"), 306: ("house", "motel_141"), 307: ("house", "motel_142"), 304: ("house", "fossil"),
            308: ("center", "center")},
     rooms={"aether": _room("ROUTE8_AETHER", {1: _say("Aether Employee", "Aether Employee: The Aether Foundation cares for "
@@ -2087,7 +2101,11 @@ _r8 = [list(r) for r in ALOLA_ROUTE_8["art"]]
 _r8[_LUSH_GATE[1]][_LUSH_GATE[0]] = "f"
 ALOLA_ROUTE_8["art"] = ["".join(r) for r in _r8]
 ALOLA_ROUTE_8["exits"]["f"] = "LUSH_JUNGLE"
-_shut(ALOLA_ROUTE_8, _rect(76, 26, 86, 42))   # (the cave mouth's pocket, reached only from the jungle's cave: shut with it)
+# (Jordan 11-30: the jungle cave's way out opened. Two ways between one pair of maps pair up by order - the jungle's main
+#  floor before its cave, so Route 8's south way "f" first and its cave mouth (302) after it: exit_order)
+_cm8 = next(d for d in GEO["ALOLA_ROUTE_8"]["doors"] if d["id"] == 302)
+ALOLA_ROUTE_8["exit_order"] = [[_cm8["x"], _cm8["y"]]]
+ALOLA_ROUTE_8["split"] = True   # (in parts: the cave mouth's pocket, its TM, is reached from the jungle's cave)
 _add_person(ALOLA_ROUTE_8["rooms"]["motel_141"], *_open_near("ROUTE8_ROOM_141", 6, 6),
             _say("Gladion", "Gladion: ...What? Get out.", _look=_GLADION))
 _spots(ALOLA_ROUTE_8, "ALOLA_ROUTE_8", [(70, 12, "Backpacker Kiana", "l"), (52, 14, "Rising Star Mikey", "d"),
@@ -2101,10 +2119,10 @@ MAPS["ALOLA_ROUTE_8"] = ALOLA_ROUTE_8
 # ------------------------------------------------------------------------------------------------------------ Lush Jungle
 # Zone 105 (set 87) and its parts as rooms: 302 -> the Mago Berry trees (106, set 88), 303 -> the Honey bushes (107,
 # set 89; 106 <-> 107 by their own way), 304 / 305 -> the Sudowoodo trees (108, set 90), whose 303 leads into the cave
-# (109, set 91) - its way out to Route 8 shut for now, see Route 8). 301 south: Route 5's north end (on Route 8's map). Mallow's trial (USUM part 10): she
+# (109, set 91) out to Route 8. 301 south: Route 5's north end (on Route 8's map). Mallow's trial (USUM part 10): she
 # sends you for the Mallow Special's three ingredients, one area at a time - a Mago Berry (a Fomantis, Lv. 17), Honey (a
 # Comfey, Lv. 21), a Big Root (a Sudowoodo, Lv. 24) - then the dish draws Totem Lurantis (Lv. 24, Power Herb, +2 Speed;
-# allies Kecleon and Comfey; the side areas are rooms, so no wild Pokemon there yet). After: the Grassium Z and ten Nest Balls; Kukui's TM67 Smart Strike (our TM053).
+# allies Kecleon and Comfey; the side areas' wild Pokemon from their own field sets). After: the Grassium Z and ten Nest Balls; Kukui's TM67 Smart Strike (our TM053).
 
 
 def _ingredient(text, flag, need, sid, lv, moves, said, got):
@@ -2134,7 +2152,13 @@ _LUSH_ROOMS = {
 for _x, _y in ((16, 13), (16, 14), (15, 14)):   # (the Mago trees' way up north: a gap in the file's floor, two rows)
     _r = _LUSH_ROOMS["nw"]["art"]
     _r[_y] = _r[_y][:_x] + "." + _r[_y][_x + 1:]
+_RW = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_room_wild.json"), encoding="utf-8"))
+for _rk, _gk in (("nw", "LUSH_JUNGLE_NW"), ("n", "LUSH_JUNGLE_N"), ("e", "LUSH_JUNGLE_E"), ("cave", "LUSH_JUNGLE_CAVE")):
+    _LUSH_ROOMS[_rk]["wild_tables"] = _RW[_gk]   # (Jordan 11-30: each side area's own table - dev/builders/alola_wild.py ROOMS)
 _cv = _LUSH_ROOMS["cave"]
+_cd = next(d for d in GEO["LUSH_JUNGLE_CAVE"]["doors"] if d["id"] == 302)
+_cv["art"][_cd["y"]] = _cv["art"][_cd["y"]][:_cd["x"]] + "f" + _cv["art"][_cd["y"]][_cd["x"] + 1:]
+_cv["exits"]["f"] = "ALOLA_ROUTE_8"
 _TOTEM_LURANTIS = {"name": "Totem Lurantis", "class": "POKEMON", "sprite": "mallow.png", "team": [754], "levels": [24],
                    "movesets": {"754": ["LOW-SWEEP", "X-SCISSOR", "SOLAR-BLADE", "SYNTHESIS"]}, "held": ["POWER_HERB"],
                    "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
