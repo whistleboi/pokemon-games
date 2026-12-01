@@ -2039,6 +2039,187 @@ for _p in _hano_lobby["people"]:
             _o["event"]["land_floor"] = [0] + list(_open_near("AETHER_DOCKS", 40, 30))   # (the docks' hall)
 
 
+# ==================================================================================================== batch 8a (main)
+# Ula'ula's west (USUM parts 15-16, Bulbapedia; 11-30 main): Malie City (the ferry from Aether; Hau's battle; the library,
+# Lillie and the legend book; the Outer Cape), Malie Garden (Kukui at the tea shop - Guzma's battle there is 8b's),
+# Route 10 (the bus stop's Skull grunts, the bus up the mountain), Mount Hokulani (Molayne's Steelium Z) and Hokulani
+# Observatory: Sophocles' trial - USUM's Roller puzzle as three math questions (as Kiawe's dances: line up the Charjabug),
+# each drawing a Pokemon to the Pinger: Elekid, Electabuzz, then Totem Togedemaru (aura +2 Defense, allies Skarmory /
+# Dedenne), the Electrium Z. Malie City and Route 10 share world 117's ground on the diagonal between their seam warps
+# (Malie's 301, Route 10's 301): each map shuts the other's part. The Charjabug hunt and the Stufful roundup are left out.
+SOPHOCLES_DONE = "al_sophocles_trial"
+_SOPHOCLES, _MOLAYNE = "sheet:al_sophocles.png", "sheet:kx_scientist_m.png"
+
+# ------------------------------------------------------------------------------------------------------------ Malie City
+# Doors (zone 174): 303 -> 223 the ferry terminal, 309 -> 224 the library (225 2F), 310 -> 229 the community center
+# (230 / 231), 311 -> 226 the apparel shop, 312 -> 227 the sushi restaurant, 313 -> 233 the malasada shop, 304 -> 232 the
+# salon, 308 -> 258 the Pokemon Center, 307 -> Malie Garden; 306 the Kantonian Gym (side batch 16: shut). Seams: 301
+# Route 10, 302 Route 11 (8b), 305 / 314 the Outer Cape (zone 175, on this map).
+MALIE_CITY = town("MALIE_CITY", {}, {
+    303: ("house", "ferry"), 309: ("house", "library"), 310: ("house", "community"), 311: ("house", "boutique"),
+    312: ("house", "sushi"), 313: ("house", "malasada"), 304: ("house", "salon"), 308: ("center", "center"),
+}, {
+    "ferry": _room("MALIE_ROOM_223", {}, 174),
+    "library": _room("MALIE_ROOM_224", {}, 174, {302: "library_2f"}),
+    "library_2f": _room("MALIE_ROOM_225", {}, None, {301: "library"}),
+    "community": _room("MALIE_ROOM_229", {}, 174, {302: "community_class", 303: "community_market"}),
+    "community_class": _room("MALIE_ROOM_230", {}, None, {301: "community"}),
+    "community_market": _room("MALIE_ROOM_231", {}, None, {301: "community"}),
+    "boutique": _room("MALIE_ROOM_226", {}, 174),
+    "sushi": _room("MALIE_ROOM_227", {}, 174),
+    "malasada": _room("MALIE_ROOM_233", {}, 174),
+    "salon": _room("MALIE_ROOM_232", {}, 174),
+    "center": _room("MALIE_ROOM_258", _center_people("MALIE_ROOM_258"), 174),
+}, exits={301: ("g", "ALOLA_ROUTE_10"), 302: ("h", "ALOLA_ROUTE_11"), 307: ("i", "MALIE_GARDEN")})
+_rooms_out(MALIE_CITY, {r: tuple(int(v) for v in xy.split(",")) for xy, r in MALIE_CITY["inside"].items()})
+_shut(MALIE_CITY, _rect(0, 106, 30, 110) + _rect(31, 107, 66, 110))   # (Route 10's diagonal and Route 11's road south)
+_bar(MALIE_CITY, _tiles(MALIE_CITY, "h"), [SOPHOCLES_DONE],
+     ["A Trial Guide: Route 11's gate opens for challengers who've cleared Sophocles' trial at Hokulani Observatory."])
+MALIE_CITY["scenes"] = [
+    {"trigger": {"zone": [108, 94, 136, 110]}, "condition": ["al_aether_tm", "not:al_malie_hau"], "flag": "al_malie_hau_seen",
+     "cast": [{"sheet": HAU, "from": list(_open_near("MALIE_CITY", 122, 104)), "to": "player",
+               "lines": ["Hau: Welcome to Ula'ula! Malie City's got Johto-style everything - and I've got a new Z-Move to show you!"],
+               "then": "event:al_malie_hau"}]}]
+_people(MALIE_CITY, "MALIE_CITY", {
+    2: _town_trainer("Team Skull Grunt", "SKULL", "skull_grunt.png", "al_skull_f.png", [747], [28], "al_malie_grunt",
+                     "Grunt: Ugh, a Mareanie can't do everything!", "Grunt: Skull's got bigger fish to fry, yo.",
+                     ["al_malie_hau"]),
+})
+for _xy, _args in (((26, 30), ("Janitor Shawn", "JANITOR", "b2_worker.png", "kx_worker_1.png", [2016], [28], "al_tr_shawn",
+                               "Shawn: My son's tougher than me - go see him!", "Shawn: The Grimer here eat Alola's garbage.")),
+                   ((28, 30), ("Ace Trainer Chase", "ACE_TRAINER", "acetrainer_m.png", "kx_ace_m.png", [2015], [30], "al_tr_chase",
+                               "Chase: Dad, I'll run the plant - I promise!", "Chase: Thanks for the battle. Here - Dad wants you to have this.")),
+                   ((22, 22), ("Rising Star Nainoa", "ACE_TRAINER", "acetrainer_m.png", "kx_rising_star_m.png", [225, 749], [29, 28],
+                               "al_tr_nainoa", "Nainoa: You're the real deal!", "Nainoa: The cape's breeze is the best in Malie."))):
+    _add_person(MALIE_CITY, *_open_near("MALIE_CITY", *_xy), _town_trainer(*_args))
+_lib = MALIE_CITY["rooms"]["library"]
+_lib.setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["al_garden_kukui", "not:al_malie_library"], "flag": "al_malie_library", "cast": [],
+     "call": ["Lillie: You came! I found it - The Light of Alola. An old legend about the Sunne and the Moone...",
+              "Lillie: It says a beast that devours light came down from the sky, and the light of Alola was lost - until "
+              "the island's people and their legendary Pokemon brought it back.",
+              "Lillie: Necrozma... the Blinding One the Ultra Recon Squad spoke of. Nebby and I will keep reading. Go on to "
+              "Route 10 - the bus to Hokulani leaves from its far end!"]})
+_items(MALIE_CITY, "MALIE_CITY", "malie")
+
+# --------------------------------------------------------------------------------------------------------- Malie Garden
+MALIE_GARDEN = route("MALIE_GARDEN", {}, exits={301: ("e", "MALIE_CITY")})
+MALIE_GARDEN["scenes"] = [
+    {"trigger": "enter", "condition": ["al_malie_hau", "not:al_garden_kukui"], "flag": "al_garden_kukui", "cast": [],
+     "call": ["Kukui: Alola, cousin! Pretty garden, yeah? Ula'ula's first trial is up at Hokulani Observatory.",
+              "Kukui: Lillie's at the library, though - she wanted to show you something first. It's just west of here."]}]
+_spots(MALIE_GARDEN, "MALIE_GARDEN", [(30, 50, "Sightseer Mitch", "r"), (24, 40, "Preschooler Nancy", "d"),
+                                      (16, 30, "Sightseer Akali", "r"), (50, 50, "Bellhop Landon", "l"),
+                                      (52, 50, "Sightseer Yuriko", "l")])
+_items(MALIE_GARDEN, "MALIE_GARDEN", "malie_garden")
+
+# --------------------------------------------------------------------------------------------------------------- Route 10
+# Zone 164: 301 -> Malie City; its far (north-west) end is the bus stop, the Exeggutor Express up to Mount Hokulani - a
+# way out once the two Skull grunts trying to steal the sign (Ultra Moon 223 Houndour, 224 Golbat, Lv. 29) are beaten.
+ALOLA_ROUTE_10 = route("ALOLA_ROUTE_10", {}, exits={301: ("e", "MALIE_CITY")})
+_shut(ALOLA_ROUTE_10, _rect(66, 0, 74, 47))   # (Malie's south-west corner, past the seam)
+_bus = _open_near("ALOLA_ROUTE_10", 15, 4)
+_rows_set(ALOLA_ROUTE_10, [_bus], "f")
+ALOLA_ROUTE_10["exits"]["f"] = "MOUNT_HOKULANI"
+_people(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", {
+    1: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+         "condition": ["al_malie_library", "not:al_bus_grunt1"],
+         "event": {"lines": ["Grunt: Yo, this bus stop sign's comin' with us! Skull's takin' it!"], "flag": "al_bus_grunt1",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [228], [29], None,
+                                    "Grunt: Aw, man! My partner'll show you!", balls=2)}}],
+    10: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+          "condition": ["al_bus_grunt1", "not:al_bus_grunts"],
+          "event": {"lines": ["Grunt: Fine! You want the sign? Get through me!"], "flag": "al_bus_grunts",
+                    "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [42], [29], None,
+                                     "Grunt: Forget the sign! Skull out!", balls=2)}}],
+    2: _say("Professor Kukui", "Kukui: Nice work, cousin! If only Team Skull would challenge a real League instead... "
+            "The Exeggutor Express runs up to Hokulani - I'll ride along.", _look=_KUKUI, condition=["al_bus_grunts"]),
+})
+_bar(ALOLA_ROUTE_10, [_bus], ["al_bus_grunts"], ["Two Team Skull grunts are crowding the bus stop sign."])
+_spots(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", [(40, 52, "Firefighter Alex", "l"), (25, 40, "Beauty Andrea", "d"),
+                                          (55, 55, "Police Officer Mitchell", "l")])
+_items(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", "route10")
+
+# ------------------------------------------------------------------------------------------------- Mount Hokulani + the trial
+# Zone 187: the bus stop (way back down), 301 -> 242 the observatory (243 its hall; 245 the trial room, 244 a lab),
+# 302 -> 263 the Pokemon Center. Molayne (person 2) gives the Steelium Z; Sophocles waits in the trial room.
+_sl = (lambda n, flag, q, opts, right, after, need: {
+    "requires": list(need) + ["not:" + flag], "lines": ["(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"],
+    "quiz": [{"q": q, "options": opts, "right": right}], "quiz_flag": flag, "must_be_right": True,
+    "wrong": ["Sophocles: Hmm, that line won't power up. Try again!"], "after": after})
+
+
+def _pinger(flag, need, sid, level, moves, line):
+    return {"requires": list(need), "flag": flag, "lines": [line],
+            "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sophocles.png", "team": [sid], "levels": [level],
+                       "movesets": {str(sid): moves}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                       "dialogue": {"player_won": ["(The Pokemon zaps off into the night sky.)"]}}}
+
+
+_TOTEM_TOGEDEMARU = {"name": "Totem Togedemaru", "class": "POKEMON", "sprite": "sophocles.png", "team": [777], "levels": [33],
+                     "movesets": {"777": ["ZING-ZAP", "SPIKY-SHIELD", "IRON-HEAD", "BOUNCE"]}, "held": ["SITRUS_BERRY"],
+                     "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                     "totem": {"aura": {"DEF": 2},
+                               "ally": {"id": 227, "level": 32, "moves": ["STEALTH-ROCK", "STEEL-WING", "TAILWIND", "TORMENT"]},
+                               "ally2": {"id": 702, "level": 31, "moves": ["SUPER-FANG", "EERIE-IMPULSE", "CHARM", "DISCHARGE"]}},
+                     "dialogue": {"player_won": ["(Totem Togedemaru rolls up in a huff - its aura fades.)"]}}
+_SOPHOCLES_TRIAL = {"text": "Captain Sophocles", "action": "EVENT", "_look": _SOPHOCLES, "event": {"stages": [
+    _sl(1, "al_hoku_l1", "Sophocles: Line up three Charjabug and feed the Pinger! Each Charjabug gives 7 volts. How many "
+        "volts from a line of 3?", ["21", "10", "24"], 0, ["Sophocles: The Pinger's picking something up!"], ["al_steelium"]),
+    _pinger("al_hoku_p1", ["al_hoku_l1"], 239, 29, ["QUICK-ATTACK", "THUNDER-PUNCH", "LOW-KICK", "LEER"],
+            "(An Elekid comes zapping in after the signal!)"),
+    _sl(2, "al_hoku_l2", "Sophocles: Second line! The Pinger needs 40 volts. Two Charjabug give 16. How many volts are still "
+        "missing?", ["24", "56", "26"], 0, ["Sophocles: Signal's even stronger this time!"], ["al_hoku_p1"]),
+    _pinger("al_hoku_p2", ["al_hoku_l2"], 125, 30, ["ELECTRO-BALL", "LIGHT-SCREEN", "SWIFT", "THUNDER-WAVE"],
+            "(An Electabuzz answers the Pinger's call!)"),
+    _sl(3, "al_hoku_l3", "Sophocles: Last line - full power! 9 Charjabug, 3 in each line. How many lines?", ["3", "6", "27"], 0,
+        ["Sophocles: Too much power! The Pinger's cables are tearing loose - Togedemaru, no!",
+         "(A huge Togedemaru bursts in and soaks up the blast with its Lightning Rod... then turns on you!)"], ["al_hoku_p2"]),
+    {"requires": ["al_hoku_l3"], "flag": SOPHOCLES_DONE, "lines": ["Totem Togedemaru's aura flares up!"],
+     "battle": _TOTEM_TOGEDEMARU},
+    {"requires": [SOPHOCLES_DONE, "not:al_electrium"], "flag": "al_electrium",
+     "lines": ["Sophocles: You did it! My trial's complete. The Electrium Z is yours - and here's the pose for Gigavolt Havoc!",
+               "{player_name} received the Electrium Z!",
+               "Molayne: Oh - Kukui left his Professor's Mask here. Would you take it back to him?"],
+     "gift_item": {"ELECTRIUM_Z": 1}},
+    {"requires": ["al_electrium"], "lines": ["Sophocles: Route 11's gate is open for you now - Acerola's trial is south "
+                                             "of Malie!"]},
+]}}
+MOUNT_HOKULANI = route("MOUNT_HOKULANI", {}, doors={301: ("house", "observatory"), 302: ("center", "center")},
+                       rooms={"observatory": _room("HOKULANI_ROOM_242", {}, 187, {302: "observatory_hall"}),
+                              "observatory_hall": _room("HOKULANI_ROOM_243", {}, None, {301: "observatory", 302: "trial_room",
+                                                                                         303: "observatory_lab"}),
+                              "trial_room": _room("HOKULANI_ROOM_245", {}, None, {301: "observatory_hall"}),
+                              "observatory_lab": _room("HOKULANI_ROOM_244", {}, None, {301: "observatory_hall"}),
+                              "center": _room("HOKULANI_ROOM_263", _center_people("HOKULANI_ROOM_263"), 187)})
+_rooms_out(MOUNT_HOKULANI, {r: tuple(int(v) for v in xy.split(",")) for xy, r in MOUNT_HOKULANI["inside"].items()})
+_hbus = _open_near("MOUNT_HOKULANI", 29, 33)
+_rows_set(MOUNT_HOKULANI, [_hbus], "e")
+MOUNT_HOKULANI["exits"]["e"] = "ALOLA_ROUTE_10"   # (the Exeggutor Express back down)
+_people(MOUNT_HOKULANI, "MOUNT_HOKULANI", {
+    2: [{"text": "Molayne", "action": "EVENT", "_look": _MOLAYNE, "condition": ["not:al_steelium"],
+         "event": {"lines": ["Kukui: See that peak through the haze? Mount Lanakila - where I'll build Alola's own Pokemon "
+                             "League!", "Kukui: And this is Molayne, an old friend from my own island challenge.",
+                             "Molayne: Hello! I'm not the captain anymore - I run the PC Storage System now. Here, take this "
+                             "Steelium Z. My cousin Sophocles runs the trial inside.", "{player_name} received the Steelium Z!"],
+                   "gift_item": {"STEELIUM_Z": 1}, "flag": "al_steelium"}},
+        _say("Molayne", "Molayne: Sophocles is inside, through the Captain's Gate behind reception.", _look=_MOLAYNE,
+             condition=["al_steelium"])]})
+_trial = MOUNT_HOKULANI["rooms"]["trial_room"]
+_people(_trial, "HOKULANI_ROOM_245", {3: [_SOPHOCLES_TRIAL]})
+_spots(MOUNT_HOKULANI, "MOUNT_HOKULANI", [(40, 60, "Office Worker Jessica", "l"), (35, 80, "Hiker Thomas", "u"),
+                                          (45, 95, "Golfer Sky", "l"), (55, 105, "Collector Todd", "l"),
+                                          (60, 50, "Veteran Akira", "d")])
+_items(MOUNT_HOKULANI, "MOUNT_HOKULANI", "hokulani")
+
+MAPS.update({"MALIE_CITY": MALIE_CITY, "MALIE_GARDEN": MALIE_GARDEN, "ALOLA_ROUTE_10": ALOLA_ROUTE_10,
+             "MOUNT_HOKULANI": MOUNT_HOKULANI})
+for _p in AETHER_PARADISE["rooms"]["conservation"]["people"]:   # (Wicke's ferry lands you in Malie's terminal)
+    for _o in (_p if isinstance(_p, list) else [_p]):
+        if isinstance(_o, dict) and (_o.get("event") or {}).get("travel") == "MALIE_CITY":
+            _o["event"]["land"] = ["ferry"] + list(_land("MALIE_ROOM_223"))
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),

@@ -1,4 +1,14 @@
 {
+  "MOUNT_HOKULANI_PERCENTAGES": {"22": 20, "605": 20, "774": 10, "374": 10, "227": 10, "239": 10, "132": 10, "173": 10},
+  "MOUNT_HOKULANI_NIGHT_PERCENTAGES": {"605": 20, "173": 20, "22": 10, "774": 10, "374": 10, "227": 10, "239": 10, "132": 10},
+  "MOUNT_HOKULANI_DAY_PERCENTAGES": {"22": 30, "605": 20, "774": 10, "374": 10, "227": 10, "239": 10, "132": 10},
+  "MALIE_GARDEN_NIGHT_PERCENTAGES": {"61": 20, "2010": 20, "284": 20, "168": 20, "54": 10, "548": 5, "546": 5},
+  "MALIE_GARDEN_DAY_PERCENTAGES": {"61": 20, "2010": 20, "752": 20, "166": 20, "54": 10, "548": 5, "546": 5},
+  "ALOLA_ROUTE_10_NIGHT_PERCENTAGES": {"2002": 30, "22": 30, "168": 20, "674": 10, "227": 10},
+  "ALOLA_ROUTE_10_DAY_PERCENTAGES": {"735": 30, "22": 30, "166": 20, "674": 10, "227": 10},
+  "MALIE_CITY_PERCENTAGES": {"568": 30, "2015": 30, "572": 20, "81": 20},
+  "MALIE_CITY_NIGHT_PERCENTAGES": {"568": 30, "2015": 30, "572": 20, "81": 20},
+  "MALIE_CITY_DAY_PERCENTAGES": {"568": 30, "2015": 30, "572": 20, "81": 20},
   "ALOLA_WELA_VOLCANO_NIGHT_PERCENTAGES": {"757": 30, "661": 30, "104": 24, "240": 15, "115": 1},
   "ALOLA_WELA_VOLCANO_DAY_PERCENTAGES": {"757": 30, "661": 30, "104": 24, "240": 15, "115": 1},
   "HANO_BEACH_NIGHT_PERCENTAGES": {"120": 70, "769": 30},
@@ -214,7 +224,7 @@
   "HANO_BEACH_PERCENTAGES": {"120": 70, "769": 30},
   "AKALA_OUTSKIRTS_PERCENTAGES": {"278": 40, "759": 15, "299": 15, "735": 10, "177": 10, "2002": 10},
   "DIVIDING_PEAK_TUNNEL_PERCENTAGES": {"352": 50, "767": 50},
-  "MALIE_GARDEN_PERCENTAGES": {"351": 22, "61": 9, "166": 8, "168": 8, "2010": 6, "54": 6, "752": 5, "284": 5, "129": 5, "118": 5, "546": 3, "548": 3, "550": 3, "130": 3, "62": 3, "186": 3, "60": 3, "2011": 1},
+  "MALIE_GARDEN_PERCENTAGES": {"61": 20, "2010": 20, "752": 10, "166": 10, "54": 10, "284": 10, "168": 10, "548": 5, "546": 5},
   "ALOLA_ROUTE_12_PERCENTAGES": {"749": 21, "324": 21, "2012": 19, "239": 19, "2013": 7, "229": 6, "310": 6, "750": 2},
   "SECLUDED_SHORE_PERCENTAGES": {"456": 26, "129": 15, "746": 15, "779": 15, "72": 11, "279": 11, "739": 7},
   "ULAULA_BEACH_PERCENTAGES": {"739": 100},
@@ -1876,21 +1886,15 @@
       "battle_type": "field",
       "can_fish": true,
       "wild_pool_percentages": "MALIE_GARDEN_PERCENTAGES",
+      "day_pool_percentages": "MALIE_GARDEN_DAY_PERCENTAGES",
+      "night_pool_percentages": "MALIE_GARDEN_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Preschooler Nancy", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [173], "rewards": {"balls": 3}},
-        {"name": "Bellhop Landon", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [2006], "rewards": {"balls": 3}},
-        {"name": "Sightseer Yuriko", "class": "PKMN_TRAINER", "sprite": "acetrainer_m.png", "team": [2006], "rewards": {"balls": 3}},
-        {"name": "Rising Star Elijah", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [10, 13], "rewards": {"balls": 4}},
-        {"name": "Lass Rika", "class": "LASS", "sprite": "rika.png", "team": [16, 29], "rewards": {"balls": 4}},
-        {"name": "Youngster Tyler", "class": "YOUNGSTER", "sprite": "youngster.png", "team": [2001, 23, 41], "rewards": {"balls": 5}},
-        {"name": "Lass Emmy", "class": "LASS", "sprite": "lass.png", "team": [16, 29], "rewards": {"balls": 4}},
-        {"name": "Rising Star Sean", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [56], "rewards": {"balls": 3}},
-        {"name": "Sightseer Mitch", "class": "SIGHTSEER", "sprite": "pokefan.png", "team": [53, 105], "rewards": {"balls": 2}, "levels": [27, 26]},
-        {"name": "Preschooler Ailey", "class": "PRESCHOOLER", "sprite": "school_kid_m.png", "team": [173], "rewards": {"balls": 2}, "levels": [26]},
-        {"name": "Sightseer Akali", "class": "SIGHTSEER", "sprite": "pokefan.png", "team": [20, 26], "rewards": {"balls": 2}, "levels": [26, 27]},
-        {"name": "Veteran Don", "class": "VETERAN", "sprite": "veteran.png", "team": [23, 41], "rewards": {"balls": 2}, "levels": [30, 31]},
-        {"name": "Lass Lisa", "class": "LASS", "sprite": "lass.png", "team": [751], "rewards": {"balls": 2}, "levels": [28]}
+        {"name": "Sightseer Mitch", "class": "SIGHTSEER", "sprite": "b2_backpacker_m.png", "team": [20], "levels": [28], "rewards": {"balls": 2}},
+        {"name": "Preschooler Nancy", "class": "PRESCHOOLER", "sprite": "preschooler_f.png", "team": [173], "levels": [27], "rewards": {"balls": 2}},
+        {"name": "Sightseer Akali", "class": "SIGHTSEER", "sprite": "b2_backpacker_f.png", "team": [26], "levels": [28], "rewards": {"balls": 2}},
+        {"name": "Bellhop Landon", "class": "BELLHOP", "sprite": "gentleman.png", "team": [2006], "levels": [28], "rewards": {"balls": 2}},
+        {"name": "Sightseer Yuriko", "class": "SIGHTSEER", "sprite": "b2_backpacker_f.png", "team": [37], "levels": [28], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {
@@ -1926,8 +1930,7 @@
         }
       ],
       "next_area": "MALIE_CITY",
-        "sos_pool": "MALIE_GARDEN_SOS_PERCENTAGES",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "Team Skull Boss Guzma", "class": "TEAM_SKULL", "sprite": "guzma.png", "is_boss_battle": true, "team": [768, 168], "levels": [31, 30], "rewards": {"balls": 6}, "victory_flag": "defeated_guzma_malie_garden", "dialogue": {"intro": ["Guzma: Guzma! The boss who beats you down and keeps on beating you down!"], "player_won": ["Guzma: Tch. Lucky."]}}, "flag_check": "defeated_guzma_malie_garden", "condition": "has_rockium_z_badge"}]
+        "sos_pool": "MALIE_GARDEN_SOS_PERCENTAGES"
     },
     "DIVIDING_PEAK_TUNNEL": {
       "area_type": "dungeon",
@@ -2776,6 +2779,7 @@
       "area_type": "town",
       "route_name": "Malie City",
       "region": "ALOLA",
+      "grass_pool_percentages": "MALIE_CITY_PERCENTAGES",
       "backgrounds": { "main": "malie_city.png", "pokecenter": "malie_center.png" },
       "has_gym": true,
       "gym": {"trainers": [], "leader": {"name": "Nanu (Kahuna — Ula'ula Grand Trial)", "class": "GYM_LEADER", "sprite": "nanu_kahuna_ula_ula_grand_trial.png", "team": [302, 552, 2011], "levels": [43, 43, 44], "dialogue": {"intro": ["Nanu: ...You again. Fine. Grand Trial of Ula'ula Island. Let's just get this over with."], "player_won": ["Nanu: ...I was holding back. Take the Darkinium Z. Go."], "player_lost": ["Nanu: ...Told you. You're not ready."]}, "rewards": {"balls": 8, "DARKINIUM_Z": 1}, "is_boss_battle": true, "badge_reward": "DARKINIUM_Z", "movesets": {"302": ["POWER-GEM", "SHADOW-BALL", "FAKE-OUT"], "552": ["CRUNCH", "ASSURANCE", "SWAGGER", "EARTHQUAKE"], "2011": ["POWER-GEM", "FAKE-OUT", "DARK-PULSE"]}}, "requirements": {"badges": 3, "fail_text": ["Nanu won't battle yet.", "Finish Sophocles' and Acerola's trials and deal with Team Skull", "in Po Town first!"], "flags": ["MT_HOKULANI_boss_defeated", "THRIFTY_MEGAMART_boss_defeated", "po_town_cleared"]}},
@@ -2804,8 +2808,7 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_10",
-        "sos_pool": "MALIE_CITY_SOS_PERCENTAGES",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [729, 136, 714, 128], "levels": [30, 28, 28, 28], "team_choice": {"725": [729, 136, 714, 128], "728": [723, 134, 714, 128], "722": [726, 470, 714, 128]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hau_malie", "dialogue": {"intro": ["{rival_name}: Ula'ula Island already! I've been training hard, {player_name}!"], "player_won": ["{rival_name}: Aw, you're so strong! I'm going to keep at it!"], "player_lost": ["{rival_name}: Yes! I did it! Let's both keep going!"]}}, "flag_check": "defeated_hau_malie", "condition": "has_rockium_z_badge"}]
+        "sos_pool": "MALIE_CITY_SOS_PERCENTAGES"
     },
     "TAPU_VILLAGE": {
       "area_type": "town",
@@ -2985,13 +2988,21 @@
       "area_type": "dungeon",
       "route_name": "Mount Hokulani",
       "region": "ALOLA",
+      "trainer_pool": [
+        {"name": "Office Worker Jessica", "class": "OFFICE_WORKER", "sprite": "gentleman.png", "team": [35], "levels": [30], "rewards": {"balls": 2}},
+        {"name": "Hiker Thomas", "class": "HIKER", "sprite": "hiker.png", "team": [2012], "levels": [30], "rewards": {"balls": 2}},
+        {"name": "Golfer Sky", "class": "GOLFER", "sprite": "gentleman.png", "team": [774, 774, 774], "levels": [30, 30, 30], "rewards": {"balls": 2}, "movesets": {"774": ["DOUBLE-EDGE", "ROLLOUT"]}},
+        {"name": "Collector Todd", "class": "COLLECTOR", "sprite": "pt_collector.png", "team": [766, 765], "levels": [30, 30], "rewards": {"balls": 2}},
+        {"name": "Veteran Akira", "class": "VETERAN", "sprite": "veteran.png", "team": [2011, 359], "levels": [33, 33], "rewards": {"balls": 2}, "movesets": {"2011": ["FAKE-OUT", "FEINT-ATTACK", "SCREECH"], "359": ["NIGHT-SLASH", "SLASH", "QUICK-ATTACK"]}}
+      ],
       "battle_type": "mountain",
-      "wild_pool_percentages": "ALOLA_MT_HOKULANI_PERCENTAGES",
+      "wild_pool_percentages": "MOUNT_HOKULANI_PERCENTAGES",
+      "day_pool_percentages": "MOUNT_HOKULANI_DAY_PERCENTAGES",
+      "night_pool_percentages": "MOUNT_HOKULANI_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "Sophocles' Electric Trial (Totem Togedemaru)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
         {"text": "Route 10 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_10", "condition": "can_exit", "color": "RED"},
         {"text": "MALIE CITY", "action": "EXIT", "target_area": "MALIE_CITY", "condition": "can_exit", "color": "RED"},
         {"text": "Hokulani Observatory", "action": "EXIT", "target_area": "HOKULANI_OBSERVATORY", "condition": "can_exit", "color": "RED"}
@@ -3255,26 +3266,20 @@
       "region": "ALOLA",
       "battle_type": "mountain",
       "wild_pool_percentages": "ALOLA_ROUTE_10_PERCENTAGES",
+      "day_pool_percentages": "ALOLA_ROUTE_10_DAY_PERCENTAGES",
+      "night_pool_percentages": "ALOLA_ROUTE_10_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Veteran Akira", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "is_boss_battle": true, "team": [738, 764], "rewards": {"balls": 5}},
-        {"name": "Firefighter Alex", "class": "FIREFIGHTER", "sprite": "firebreather.png", "team": [61], "rewards": {"balls": 2}, "levels": [28]},
-        {"name": "Beauty Andrea", "class": "BEAUTY", "sprite": "beauty.png", "team": [762], "rewards": {"balls": 2}, "levels": [27]},
-        {"name": "Police Officer Mitchell", "class": "POLICE_OFFICER", "sprite": "officer.png", "team": [58], "rewards": {"balls": 2}, "levels": [28]},
-        {"name": "Team Skull Grunt", "class": "TEAM_SKULL", "sprite": "skull_grunt.png", "team": [42], "rewards": {"balls": 2}, "levels": [27]}
+        {"name": "Firefighter Alex", "class": "FIREFIGHTER", "sprite": "b2_worker.png", "team": [224], "levels": [30], "rewards": {"balls": 2}, "movesets": {"224": ["PSYBEAM", "AURORA-BEAM", "BUBBLE-BEAM"]}},
+        {"name": "Beauty Andrea", "class": "BEAUTY", "sprite": "beauty.png", "team": [180], "levels": [29], "rewards": {"balls": 2}},
+        {"name": "Police Officer Mitchell", "class": "POLICEMAN", "sprite": "b2_policeman.png", "team": [58], "levels": [30], "rewards": {"balls": 2}}
       ],
       "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN" },
-        {
-          "text": "Investigate the Machine",
-          "action": "BOSS",
-          "condition": ["boss_not_defeated", "beat_alola_champion"],
-          "color": "GOLD"
-        },
-        { "text": "Malie City", "action": "EXIT", "target_area": "MALIE_CITY", "condition": "can_exit", "color": "RED" },
-        { "text": "Mount Hokulani", "action": "EXIT", "target_area": "MOUNT_HOKULANI", "condition": "can_exit", "color": "RED" }
+        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
+        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
+        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
+        {"text": "Malie City", "action": "EXIT", "target_area": "MALIE_CITY", "condition": "can_exit", "color": "RED"},
+        {"text": "Mount Hokulani", "action": "EXIT", "target_area": "MOUNT_HOKULANI", "condition": "can_exit", "color": "RED"}
       ],
       "next_area": "MOUNT_HOKULANI",
       "area_boss": { "id": 801, "name": "Magearna", "victory_flag": "ALOLA_ROUTE_10_boss_defeated" },
@@ -3632,7 +3637,7 @@
   "ALOLA_ROUTE_5_PERCENTAGES": {"506": 20, "731": 20, "736": 20, "753": 20, "10": 10, "11": 9, "12": 1},
   "ALOLA_ROUTE_7_PERCENTAGES": {"2008": 100},
   "ALOLA_ROUTE_8_PERCENTAGES": {"757": 11, "732": 10, "456": 8, "759": 8, "129": 7, "746": 7, "170": 7, "734": 6, "72": 5, "278": 5, "661": 5, "662": 5, "458": 4, "2001": 4, "767": 3, "223": 3, "739": 3},
-  "ALOLA_ROUTE_10_PERCENTAGES": {"22": 22, "227": 16, "166": 14, "168": 14, "674": 11, "735": 8, "2002": 8, "739": 5, "204": 3},
+  "ALOLA_ROUTE_10_PERCENTAGES": {"22": 30, "735": 15, "2002": 15, "166": 10, "674": 10, "227": 10, "168": 10},
   "ALOLA_ROUTE_11_PERCENTAGES": {"674": 19, "775": 16, "166": 16, "168": 16, "732": 13, "47": 3, "756": 3, "735": 3, "46": 3, "2002": 3, "755": 3},
   "ALOLA_ROUTE_14_PERCENTAGES": {"456": 25, "129": 16, "746": 16, "779": 16, "279": 12, "73": 6, "72": 6, "592": 4},
   "ALOLA_ROUTE_15_PERCENTAGES": {"279": 21, "79": 16, "456": 11, "129": 10, "746": 10, "779": 10, "366": 7, "735": 5, "2002": 5, "73": 2, "72": 2},

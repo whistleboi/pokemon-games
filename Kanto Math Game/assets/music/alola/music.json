@@ -33,7 +33,11 @@
   "HANO_GRAND_RESORT": "nj_c02",
   "HEAHEA_BEACH": "mj_s02",
   "HANO_BEACH": "nj_c02",
-  "AETHER_PARADISE": "nj_megafloat01"
+  "AETHER_PARADISE": "nj_megafloat01",
+  "MALIE_CITY": "nj_c05",
+  "MALIE_GARDEN": "nj_c05",
+  "ALOLA_ROUTE_10": "nj_r_05",
+  "MOUNT_HOKULANI": "nj_r_05"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",
@@ -65,7 +69,18 @@
   "KONIKONI_CITY:boutique": "xy_boutique",
   "KONIKONI_CITY:salon": "xy_salon",
   "KONIKONI_CITY:house_153": "mj_s01",
-  "KONIKONI_CITY:house_154": "mj_s01"
+  "KONIKONI_CITY:house_154": "mj_s01",
+  "MALIE_CITY:ferry": "nj_harbor",
+  "MALIE_CITY:boutique": "xy_boutique",
+  "MALIE_CITY:sushi": "xy_sushi",
+  "MALIE_CITY:salon": "xy_salon",
+  "MALIE_CITY:malasada": "nj_malasada",
+  "MALIE_CITY:center": "nj_pokecen",
+  "MOUNT_HOKULANI:observatory": "nj_labo02",
+  "MOUNT_HOKULANI:observatory_hall": "nj_labo02",
+  "MOUNT_HOKULANI:trial_room": "nj_labo02",
+  "MOUNT_HOKULANI:observatory_lab": "nj_labo02",
+  "MOUNT_HOKULANI:center": "nj_pokecen"
  },
  "kinds": {
   "center": "nj_pokecen",
