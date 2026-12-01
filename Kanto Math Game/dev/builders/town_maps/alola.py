@@ -3673,7 +3673,7 @@ for _n, (_xy, _flag, _need, _lv, _mv) in enumerate((
     _add_person(EXEGGUTOR_ISLAND, *_open_near("EXEGGUTOR_ISLAND", *_xy), [
         {"text": "Exeggutor", "action": "EVENT", "_look": "mon:2017", "condition": list(_need) + ["not:" + _flag],
          "event": {"lines": ["(The Exeggutor shakes in fright - a Pinsir is clamping its trunk!)"], "flag": _flag,
-                   "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_lillie.png", "team": [127],
+                   "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "mon:127", "team": [127],
                               "levels": [_lv], "movesets": {"127": _mv}, "rewards": {"balls": 0}, "is_boss_battle": True,
                               "no_catch": True, "dialogue": {"player_won": ["(The Pinsir scuttles off into the brush.)"]}}}},
         _say("Exeggutor", "(The Exeggutor sways happily. It lifts you up the hill path with its long neck.)", _look="mon:2017",
@@ -3984,7 +3984,7 @@ for _nm, _c in _cv.items():   # (and where the pads from the other caves set you
 _same_map(_cv["cave1"], "PONI_CAVE_276", ((304, 305), (305, 304)), "hole", ["(You squeeze through the gap.)"])
 _same_map(_cv["cave3"], "PONI_CAVE_278", ((305, 306), (306, 305)), "slide", ["(Down the slide!)"])
 
-_TOTEM_KOMMOO = {"name": "Totem Kommo-o", "class": "POKEMON", "sprite": "sm_hapu.png", "team": [784], "levels": [49],
+_TOTEM_KOMMOO = {"name": "Totem Kommo-o", "class": "POKEMON", "sprite": "mon:784", "team": [784], "levels": [49],
                  "movesets": {"784": ["DRAIN-PUNCH", "DRAGON-CLAW", "THUNDER-PUNCH", "POISON-JAB"]}, "held": ["ROSELI_BERRY"],
                  "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                  "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1},
@@ -3996,7 +3996,7 @@ _TOTEM_KOMMOO = {"name": "Totem Kommo-o", "class": "POKEMON", "sprite": "sm_hapu
 def _dragon(flag, need, sid, level, moves, lines):
     return [{"text": "Something", "action": "EVENT", "_look": "unseen", "no_tag": True, "condition": list(need) + ["not:" + flag],
              "event": {"lines": lines, "flag": flag,
-                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_hapu.png", "team": [sid],
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "mon:%d" % sid, "team": [sid],
                                   "levels": [level], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
                                   "is_boss_battle": True, "no_catch": True,
                                   "dialogue": {"player_won": ["(It bounds off up the rocks.)"]}}}}]
@@ -4162,7 +4162,7 @@ _rows_set(_trial, [(_ad["x"], _ad["y"])], "k")
 _trial["exits"]["k"] = "ALTAR_SUNNE_MOONE"
 _bar(_trial, [(_ad["x"], _ad["y"])], ["al_dragonium"], ["(The way up to the altar... the trial isn't done yet.)"])
 
-_FUSED = {s: {"name": "Necrozma", "class": "POKEMON", "sprite": "sm_lillie.png", "team": [sid], "levels": [50],
+_FUSED = {s: {"name": "Necrozma", "class": "POKEMON", "sprite": "mon:%d" % sid, "team": [sid], "levels": [50],
               "movesets": {str(sid): mv}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
               "dialogue": {"player_won": ["(Necrozma tears itself free of Nebby and flees back into the wormhole.)"]}}
           for s, sid, mv in ((SIDE_SUN, 7001, ["SUNSTEEL-STRIKE", "MORNING-SUN", "PSYCHO-CUT", "NIGHT-SLASH"]),
@@ -4201,7 +4201,7 @@ _add_person(MEGALO_TOWER, *_open_near("MEGALO_TOP", 19, 19), [
     {"text": "Necrozma", "action": "EVENT", "_look": "mon:800", "condition": ["not:" + ULTRA_DONE],
      "event": {"lines": ["(Necrozma floats above the tower, drinking in the last of the light...)",
                          "(It blazes up - Ultra Burst! Ultra Necrozma, the dragon of light!)"], "flag": ULTRA_DONE,
-               "battle": {"name": "Ultra Necrozma", "class": "POKEMON", "sprite": "sm_lillie.png", "team": [7003], "levels": [60],
+               "battle": {"name": "Ultra Necrozma", "class": "POKEMON", "sprite": "mon:7003", "team": [7003], "levels": [60],
                           "movesets": {"7003": ["PHOTON-GEYSER", "SMART-STRIKE", "POWER-GEM", "DRAGON-PULSE"]},
                           "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                           "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1}},

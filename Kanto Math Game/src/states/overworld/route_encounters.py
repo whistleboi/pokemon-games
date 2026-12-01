@@ -407,7 +407,7 @@ class RouteEncounters:
         zone_key = zone and (area_data.get("zone_pools") or {}).get(zone.get("key"))
         if zone_key and pools.get(named(zone_key)):
             return pools[named(zone_key)]
-        hour = datetime.datetime.now().hour
+        hour = __import__("src.world.game_clock", fromlist=["now"]).now().hour   # (the game's clock: Ultra Moon's side 12 hours off)
         is_night = hour < 6 or hour >= 20
         morning_key = area_data.get("morning_pool_percentages")   # (HGSS's morning, 4:00 to 9:59: Johto, 11-15)
         if morning_key and 4 <= hour < 10:

@@ -142,8 +142,8 @@ def cap_html():
     nb = len(_table("GYM_ACE", CAP["region"]))
     who = (f"your {['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][n]} badge" if n < nb
            else "the Champion")
-    if CAP["region"] == "ALOLA" and n < nb:   # (levels.py: Alola's "badges" are Ilima's trial, then each Kahuna's grand trial)
-        who = "Ilima's trial" if n == 0 else f"the {['', 'first', 'second', 'third', 'fourth'][n]} Kahuna's grand trial"
+    if CAP["region"] == "ALOLA" and n < nb:   # (levels.py: Alola's "badges" are the four Kahunas' grand-trial stamps)
+        who = f"the {['first', 'second', 'third', 'fourth'][n]} Kahuna's grand trial"
     return (f'<div class="note cap"><b>Level cap: Lv {ace + CAP_OVER}</b> until {who}. Your Pokémon stop gaining Exp. there, '
             f'and Rare Candies stop working. The next Leader\'s best Pokémon is Lv {ace}.</div>')
 
@@ -160,6 +160,8 @@ def captable_html():
             town = (FACTS[order[n]]["name"] if order[n] in FACTS
                     else (F.PLACES.get(order[n]) or {}).get("route_name") or order[n].replace("_", " ").title())
             nxt = f"{leader['name']} ({town})" if leader.get("name") else f"the {town} Gym"
+            if CAP["region"] == "ALOLA":   # (no Gyms: each island's Kahuna, levels.GYM_ORDER's places)
+                nxt = f"{['Hala', 'Olivia', 'Nanu', 'Hapu'][n]}'s grand trial ({town})"
         else:
             nxt = "the Elite Four and the Champion" if nb == 8 else "the League's champion"
         rows.append(f"<tr><td>{n}</td><td><b>Lv {ace + CAP_OVER}</b></td><td>{esc(nxt)}</td><td>Lv {ace}</td></tr>")
@@ -293,7 +295,7 @@ def item_rows(f, room=None):
         seen.add(key)
         place = "" if i["where"] == "outside" else i["where"]
         if i.get("hidden"):
-            how = ("Hidden: step on the spot (the Dowsing Machine finds it)" if CAP["region"] == "UNOVA"
+            how = ("Hidden: step on the spot (the Dowsing Machine finds it)" if CAP["region"] in ("UNOVA", "KALOS")
                    else "Hidden: step on the spot (the Itemfinder beeps near it)")
         elif i.get("found"):
             how = "On the ground"
@@ -507,6 +509,52 @@ def mart_html():
             f'</thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
+def _stock_events(o):
+    if isinstance(o, dict):
+        ev = o.get("event") if isinstance(o.get("event"), dict) else None
+        if ev and ev.get("stock") and not ev.get("battle"):
+            yield o, ev["stock"]
+        elif isinstance(o.get("stock"), list) and o.get("action") in ("SHOP", "EVENT"):
+            yield o, o["stock"]   # (a clerk with his own shelf, walk_town's SHOP with "stock"; Lumiose's drink seller)
+        for v in o.values():
+            yield from _stock_events(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _stock_events(v)
+
+
+def stock_all(key):
+    """Every person's own goods in the place (its tables show them under the items)."""
+    seen, out = set(), []
+    for o, _st in _stock_events(F.MAPS.get(key) or {}):
+        who = (o.get("text") or "").strip()
+        if who not in seen:
+            seen.add(who)
+            out.append(stock_html(key, who))
+    return "".join(out)
+
+
+def stock_html(key, who):
+    """A person's own goods (common.py: an event with "stock" opens a Poke Mart of just those - Route 4's vending machine,
+    a market stall), priced as the Mart prices them (src/states/systems/mart.py PokeMartState._price)."""
+    import types
+    if F.ROOT not in sys.path:
+        sys.path.insert(0, F.ROOT)
+    from src.states.systems.mart import PokeMartState
+    from src.pokemon import tms
+    found = [(o, ev) for o, ev in _stock_events(F.MAPS.get(key) or {}) if not who or (o.get("text") or "").strip() == who]
+    if not found:
+        raise SystemExit(f"no stock event {who!r} in {key}")
+    o, stock = found[0]
+    dummy = types.SimpleNamespace(BASE_PRICES=PokeMartState.BASE_PRICES, WEATHER_ROCKS=getattr(PokeMartState, "WEATHER_ROCKS", {}), game=None)
+    rows = []
+    for it in stock:
+        price = "—" if tms.is_tm(it) else f"${PokeMartState._price(dummy, it):,}"
+        rows.append(f'<tr><td><span class="item">{icon("i", F.item_sprite(it))}{esc(F.item_name(it))}</span></td><td>{price}</td></tr>')
+    return (f'<div class="frame"><table><caption>{esc(F.fix(o.get("text") or "Shop"))}</caption><thead><tr><th>Item</th><th>Price</th></tr>'
+            f'</thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
 def prizes_html():
     src = open(os.path.join(F.ROOT, "src", "pokemon", "items.py"), encoding="utf-8").read()
     pr = eval(re.search(r"TRAINER_PRIZES = (\[.*?\])\n", src, re.S).group(1))
@@ -606,7 +654,7 @@ def fill(text):
             raise SystemExit(f"no facts for {key}")
         f = FACTS.get(key)
         if kind == "tables":
-            inner = wild_html(f) + items_html(f, sub)
+            inner = wild_html(f) + items_html(f, sub) + ("" if sub else stock_all(key))
             return f'<div class="grid">{inner}</div>' if inner else ""
         if kind == "wild":
             inner = wild_html(f)
@@ -623,6 +671,8 @@ def fill(text):
             return journal_html(arg)
         if kind == "mart":
             return f'<div class="grid">{mart_html()}</div>'
+        if kind == "stock":
+            return f'<div class="grid">{stock_html(key, sub or "")}</div>'
         if kind == "badges":
             CAP.update(post=(arg == "post"), badges=8 if arg == "post" else int(arg))
             return ""

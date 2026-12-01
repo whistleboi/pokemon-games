@@ -78,16 +78,19 @@ print("placed by relative:", placed)
 print("not placed:", [p for p in RELATIVE_PLACED if p not in placed and not any(str(p) in d[k] for k in kalos_pools)])
 
 t = TextJSON(P)
-den = t.data()["STORY_PROGRESSION"]["SEA_SPIRITS_DEN"]["route_menu"]
-for pid, name in ((145, "Zapdos"), (146, "Moltres")):
+WALKED = True   # (12-01: the walked maps own these now - the den's bird by your starter, the Old Amber's hiker - so the menu
+#                 buttons below stay retired: kanto_handoff/kalos_check/kcard_clear.py)
+den = [] if WALKED else t.data()["STORY_PROGRESSION"]["SEA_SPIRITS_DEN"]["route_menu"]
+for pid, name in (() if WALKED else ((145, "Zapdos"), (146, "Moltres"))):
     if not any((o.get("boss") or {}).get("id") == pid for o in den):
         i = next(k for k, o in enumerate(den) if o.get("action") == "EXIT")
         den.insert(i, {"text": f"{name.upper()} OF THE DEN", "action": "BOSS", "color": "GOLD",
                        "condition": [f"not:defeated_kalos_{name.lower()}"],
                        "boss": {"id": pid, "name": name, "victory_flag": f"defeated_kalos_{name.lower()}"}})
-t.set("SEA_SPIRITS_DEN", "route_menu", den)
+if not WALKED:
+    t.set("SEA_SPIRITS_DEN", "route_menu", den)
 cave = t.data()["STORY_PROGRESSION"]["GLITTERING_CAVE"]["route_menu"]
-if not any(o.get("text") == "SEARCH THE FOSSIL DIG" for o in cave):
+if not WALKED and not any(o.get("text") == "SEARCH THE FOSSIL DIG" for o in cave):
     i = next(k for k, o in enumerate(cave) if o.get("action") == "EXIT")
     cave.insert(i, {"text": "SEARCH THE FOSSIL DIG", "action": "EVENT", "color": "ORANGE",
                     "flag_condition": "not got_kalos_old_amber",

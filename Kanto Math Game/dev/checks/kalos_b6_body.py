@@ -59,9 +59,9 @@ for k in ("KALOS_ROUTE_12", "AZURE_BAY", "KALOS_POWER_PLANT"):
 r13 = _tm["KALOS_ROUTE_13"]
 check(len((r13.get("wild_patches") or {}).get("rough", [])) > 50 and ((AREAS["KALOS_ROUTE_13"].get("wild_tables") or {}).get("ALL") or {}).get("rough"),
       "Route 13's dirt patches: X's rough-terrain Pokemon")
-check(r13.get("hidden", {}).get("25,85") == "POWER_PLANT_PASS"
+check(r13.get("hidden", {}).get("32,64") == "POWER_PLANT_PASS"   # (11-30: X's own tile, from its hidden-item table - xhidden.py)
       and any(b.get("item") == "POWER_PLANT_PASS" and [20, 52] in b["tiles"] for b in r13.get("barred", [])),
-      "the Power Plant Pass lies by the southwest boulder; the door won't open without it")
+      "the Power Plant Pass lies where X hides it, by the grunt's bridge; the door won't open without it")
 
 print("2) Shalour's gate: Surf")
 st = town("SHALOUR_CITY", (8, 5), room="gate")

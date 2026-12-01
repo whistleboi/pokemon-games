@@ -31255,6 +31255,25 @@
         ]
       }
     },
+    "PAST_BLACK_CITY": {
+      "area_type": "town",
+      "route_name": "Black City (two years ago)",
+      "region": "UNOVA",
+      "era": "past",
+      "on_enter_event": null,
+      "travel_options": [
+        {
+          "text": "Route 14",
+          "target_area": "PAST_UNOVA_ROUTE_14"
+        },
+        {
+          "text": "Route 15",
+          "target_area": "PAST_UNOVA_ROUTE_15"
+        }
+      ],
+      "explore_options": [],
+      "has_gym": false
+    },
     "PAST_WHITE_FOREST": {"area_type": "town", "route_name": "White Forest (two years ago)", "region": "UNOVA", "era": "past", "on_enter_event": null, "travel_options": [{"text": "Route 14", "target_area": "PAST_UNOVA_ROUTE_14"}, {"text": "Route 15", "target_area": "PAST_UNOVA_ROUTE_15"}], "explore_options": []},
     "PAST_UNOVA_ROUTE_16": {
       "area_type": "wild_route",

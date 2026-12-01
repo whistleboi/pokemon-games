@@ -1,5 +1,6 @@
 {
  "_about": "Pokemon X's own battle scenes (a/1/4/6), rendered by kanto_handoff/kalos_map_tools/xbattlebg.py (Jordan 11-30: render X's own), placed the way X uses them: each Gym its own, the Elite Four by room, Diantha's stained glass, caves by kind, forests, snow, beach, autumn, the sea and rivers.",
+ "facility": {"maison": "vs1.png"},
  "terrain": {
   "grass": "kusa.png",
   "cave": "do_0.png",
@@ -71,10 +72,6 @@
   "LUMIOSE_NORTH_EAST": "city.png",
   "LUMIOSE_PLAZAS": "city.png",
   "LUMIOSE_PLAZAS_SOUTH": "city.png",
-  "LUMIOSE_VERT_DISTRICT": "city.png",
-  "LUMIOSE_ROUGE_DISTRICT": "city.png",
-  "LUMIOSE_MAGENTA_DISTRICT": "city.png",
-  "LUMIOSE_BLEU_DISTRICT": "city.png",
   "KALOS_POKEMON_LEAGUE": {
    "trainer": "4hi.png",
    "wild": "4hi.png",
@@ -209,7 +206,6 @@
   "VICTORY_ROAD_KALOS": "do_0.png",
   "SEA_SPIRITS_DEN": "do_0.png",
   "UNKNOWN_DUNGEON": "do_k.png",
-  "CHAMBER_OF_EMPTINESS": "do_0.png",
   "PARFUM_PALACE": "pala.png",
   "POKEBALL_FACTORY": "fact.png",
   "KALOS_POWER_PLANT": "fact.png",
@@ -217,8 +213,8 @@
   "LYSANDRE_LABS": "himi.png",
   "XEROSIC_HIDEOUT": "himi.png",
   "GEOSENGE_FLARE_HQ": "himi.png",
-  "FLARE_HQ_INNER_CHAMBER": "himi.png",
-  "TOWER_OF_MASTERY": "mega.png",
+  "SHALOUR_CITY/tower": "mega.png",
+  "SHALOUR_CITY/tower_top": "mega.png",
   "BATTLE_CHATEAU": "pala.png"
  }
 }

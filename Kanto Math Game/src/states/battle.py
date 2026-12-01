@@ -1,4 +1,6 @@
 # [REF-0001: System Imports]
+import re
+
 import pygame
 import random
 from src.states.base import GameState
@@ -99,7 +101,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self.renderer = BattleRenderer(game)
         self.trainer_class = trainer_class
         self.trainer_index = trainer_index
-        self.trainer_name = trainer_name
+        # (12-01: a pool's builder note on a name - "Team Flare Grunt (labs 1)", "Team Grunt (lobby)": the note tells
+        #  same-named trainers apart in the data and isn't shown; a capitalised one is part of the name - "Ilima (Trial Captain)")
+        self.trainer_name = re.sub(r" \((?=[a-z0-9])[^()]*\)$", "", trainer_name) if isinstance(trainer_name, str) else trainer_name
         self.custom_dialogue = custom_dialogue
         self.rewards = rewards if rewards else {"balls": 3}
         self.victory_flag = victory_flag

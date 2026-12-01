@@ -30,7 +30,7 @@ def _data(game):
 
 
 def is_night(now=None):
-    hour = (now or datetime.datetime.now()).hour
+    hour = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
     return hour < 6 or hour >= 20
 
 

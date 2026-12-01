@@ -482,6 +482,21 @@ def route(z, people, signs, exits, hidden=None, scenes=None, trainers=None, extr
     return m
 
 
+def _with_seasons(z, build):
+    """build() made again for each season GEO has a map of its own for zone z (its walk grid, camera and heights from that
+    season's blocks: rmxp_import / camview.SEASONAL), the base map's "story_maps" (12-01: a town, as route() does it)."""
+    m = build()
+    for season, sv in (GEO[str(z)].get("seasons") or {}).items():
+        keep = GEO[str(z)]
+        GEO[str(z)] = dict(keep, rows=sv["rows"], cam=sv["cam"], lift=sv["lift"], dark=sv.get("dark"), seasons=None)
+        try:
+            alt = build()
+        finally:
+            GEO[str(z)] = keep
+        m.setdefault("story_maps", []).append({"when": ["season:" + season], "map": alt})
+    return m
+
+
 def _ball(label, item, flag, count=1, name=None):
     """An item ball (the game's own, read by kanto_handoff/unova_map_tools/uitems.py)."""
     gift = {"balls": count} if item == "balls" else {item: count}
@@ -10535,7 +10550,7 @@ def _past_freeze():
             1: _say("Fan Club member", "Shall I check your Pokemon's mood? ...It looks very happy to be with you!"),
             2: _say("Munna", "Muuun!"), 3: _say("Pokemon in the club", "Glibalugga!")}, {}, (9, 21)),
     }
-    ici = town(113, {
+    _ici = lambda: town(113, {
         19: _say("Man by the tower road", "Always, the tower looms, disdainful of the wind and snow. Perhaps its presence has a "
                  "special meaning for people."),
         6: _say("Dancer", "Dance, dance! Two dragons!"), 7: _say("Dancer ", "Spin! Spin! Turn and spin!"),
@@ -10551,7 +10566,10 @@ def _past_freeze():
         hidden={"34,63": "TINY_MUSHROOM", "37,63": "TINY_MUSHROOM", "39,63": "BIG_MUSHROOM", "13,30": "MAX_POTION",
                 "31,46": "MAX_REVIVE", "60,35": "ULTRA_BALL", "62,36": "TIMER_BALL"},
         title="Icirrus City (two years ago)")
+    ici = _with_seasons(113, _ici)   # (winter: White's own season map, w1_seasons.py, 12-01)
     _wall(ici, 32, 0, 63, 31)   # (Route 8's corner of the canvas)
+    for _sw in ici.get("story_maps") or []:
+        _wall(_sw["map"], 32, 0, 63, 31)
     ici["edge_to"] = {"%d,0" % x: [x, 30] for x in range(17, 23)}
     for r, t in (("center", "Pokémon Center"), ("house_c", "House"), ("aha", "Aha's House"),
                  ("fan_club", "Pokémon Fan Club")):
@@ -12183,21 +12201,6 @@ def _icirrus():
     return m
 
 
-def _with_seasons(z, build):
-    """build() made again for each season GEO has a map of its own for zone z (its walk grid, camera and heights from that
-    season's blocks: rmxp_import / camview.SEASONAL), the base map's "story_maps" (12-01: a town, as route() does it)."""
-    m = build()
-    for season, sv in (GEO[str(z)].get("seasons") or {}).items():
-        keep = GEO[str(z)]
-        GEO[str(z)] = dict(keep, rows=sv["rows"], cam=sv["cam"], lift=sv["lift"], dark=sv.get("dark"), seasons=None)
-        try:
-            alt = build()
-        finally:
-            GEO[str(z)] = keep
-        m.setdefault("story_maps", []).append({"when": ["season:" + season], "map": alt})
-    return m
-
-
 ICIRRUS = _with_seasons(113, _icirrus)
 for _r, _t in (("gym", "Former Icirrus Gym"), ("center", "Pokémon Center"), ("house_c", "House"), ("aha", "Aha's House"),
                ("fan_club", "Pokémon Fan Club")):
@@ -13127,6 +13130,211 @@ _add_person(NUVEMA["rooms"]["lab"], 2, 8, {"text": "Lab aide at the C-Gear termi
     "travel": "ENTRALINK", "land_floor": [0, 32, 42]}})
 
 
+# ======================================================================================================== unova-14 (12-01)
+# The crossed-version past (Jordan 12-01): a Black 2 player's "two years ago" is Pokemon White's (built so far), a White 2
+# player's Pokemon Black's. Till Black's own file comes, Jordan: "Black and White would be the same except for Black City" - so
+# for a White 2 player the dragons trade places (N wakes Zekrom at Dragonspiral; your Light Stone wakes Reshiram in his
+# castle; Relic Castle, Tubeline Bridge, the League and the castle say so), and Black City stands past the two Black Gates.
+# The story's flags stay the same (w1_dark_stone, w1_dt_reshiram... are only names): every past option or scene that names a
+# dragon or a stone gets a White 2 twin with the names, cries, looks, bosses and N's team swapped.
+_W2, _NOT_W2 = "unova_version:WHITE_2", "not:unova_version:WHITE_2"
+_SWAP = [("Reshiram", "Zekrom"), ("RESHIRAM", "ZEKROM"), ("Dark Stone", "Light Stone"), ("DARK_STONE", "LIGHT_STONE"),
+         ("white dragon", "black dragon"), ("Preeeeaah", "Bazzazzazzash"), ("blazing fire", "crackling lightning"),
+         ("mon:643", "mon:644")]
+_SWAP_WORDS = [w for pair in _SWAP for w in pair if not w.startswith("mon:")]
+
+
+def _swap_text(t):
+    for i, (a, b) in enumerate(_SWAP):
+        t = t.replace(a, "\x00%d\x01" % i).replace(b, "\x00%d\x02" % i)
+    for i, (a, b) in enumerate(_SWAP):
+        t = t.replace("\x00%d\x01" % i, b).replace("\x00%d\x02" % i, a)
+    return t
+
+
+def _swap_key(k):
+    if k in ("643", "644"):
+        return str(1287 - int(k))
+    return _swap_text(k) if isinstance(k, str) else k
+
+
+def _swap_dragons(o, key=None):
+    if isinstance(o, str):
+        return _swap_text(o)
+    if isinstance(o, list):
+        return [_swap_dragons(v, key) for v in o]
+    if isinstance(o, dict):
+        return {_swap_key(k): _swap_dragons(v, k) for k, v in o.items()}   # (keys too: gift_item's stone, movesets' "643")
+    if isinstance(o, int) and not isinstance(o, bool) and key in ("id", "team") and o in (643, 644):
+        return 1287 - o
+    return o
+
+
+def _names_dragon(o):
+    if isinstance(o, dict) and any(c in (o.get("condition") or []) for c in (_W2, _NOT_W2)):
+        return False   # (already one of a pair: a room two maps share is met twice)
+    t = json.dumps(o)
+    return any(w in t for w in _SWAP_WORDS)
+
+
+def _with_cond(o, c):
+    o = dict(o)
+    cond = o.get("condition")
+    o["condition"] = (list(cond) if isinstance(cond, list) else [cond] if cond else []) + [c]
+    return o
+
+
+def _black_past(m):
+    """Every person and scene on a past map (its rooms and story maps too) that names a dragon or a stone: White's for a
+    Black 2 player, the swapped twin for a White 2 player."""
+    parts = [m] + list((m.get("rooms") or {}).values())
+    for sw in m.get("story_maps") or []:
+        parts += [sw["map"]] + list((sw["map"].get("rooms") or {}).values())
+    for part in parts:
+        people = part.get("people") or []
+        for i, p in enumerate(people):
+            alts = p if isinstance(p, list) else [p]
+            if not any(isinstance(a, dict) and _names_dragon(a) for a in alts):
+                continue
+            out = []
+            for a in alts:
+                if isinstance(a, dict) and _names_dragon(a):
+                    out += [_with_cond(a, _NOT_W2), _with_cond(_swap_dragons(a), _W2)]
+                else:
+                    out.append(a)
+            people[i] = out
+        sc = part.get("scenes") or []
+        if sc:
+            new = []
+            for a in sc:
+                if isinstance(a, dict) and _names_dragon(a):
+                    new += [_with_cond(a, _NOT_W2), _with_cond(_swap_dragons(a), _W2)]
+                else:
+                    new.append(a)
+            part["scenes"] = new
+
+
+for _k, _m in MAPS.items():
+    if _k.startswith("PAST_") and isinstance(_m, dict):
+        _black_past(_m)
+
+# Black City two years ago (Pokemon Black's, on Black 2's own map of it, zone 0): Black at full occupancy - its residents
+# from Bulbapedia's Black City page (sources/unova), one standing at each of the eight spots a day (daily_pick; Black shows ten
+# at most), each battled once; the Market's two Rotation Trainers (doubles here), its goods (the game's own prices), and the man
+# who pays $10,000 for every ten residents beaten. No Black Tower (Black 2's): its door stays shut.
+_BC_RES = [   # (name, class, picture, [(species, level)...]) - Black's residents; the first eight are Black 2's outdoor folk
+    ("Roughneck Dave", "ROUGHNECK", "b2_roughneck.png", [(94, 30)]),
+    ("Battle Girl Karenna", "BATTLE_GIRL", "b2_battle_girl.png", [(289, 56)]),
+    ("Veteran Ken", "VETERAN", "b2_veteran_m.png", [(34, 67)]),
+    ("Scientist Marie", "SCIENTIST", "b2_scientist_f.png", [(462, 50)]),
+    ("Clerk Piper", "CLERK", "b2_clerk_f.png", [(71, 40)]),
+    ("Clerk Collin", "CLERK", "b2_clerk_m.png", [(65, 40)]),
+    ("Pokémon Ranger Eliza", "POKEMON_RANGER", "b2_ranger_f.png", [(330, 61)]),
+    ("Backpacker Emi", "BACKPACKER", "b2_backpacker_f.png", [(242, 30)]),
+    ("Ace Trainer Lena", "ACE_TRAINER", "acetrainer_f.png", [(282, 61), (475, 61)]),
+    ("Backpacker Molly", "BACKPACKER", "b2_backpacker_f.png", [(184, 30)]),
+    ("Socialite Grace", "SOCIALITE", "b2_socialite.png", [(373, 40)]),
+    ("Clerk Britney", "CLERK", "b2_clerk_f.png", [(189, 40)]),
+    ("Gentleman Frederic", "GENTLEMAN", "b2_gentleman.png", [(407, 40)]),
+    ("Scientist Jacques", "SCIENTIST", "b2_scientist_m.png", [(31, 50)]),
+    ("Hiker Gene", "HIKER", "b2_hiker.png", [(306, 40)]),
+    ("Lass Miki", "LASS", "b2_lass.png", [(468, 30)]),
+    ("Rich Boy Pierce", "RICH_BOY", "b2_rich_boy.png", [(181, 35)]),
+    ("Pokémon Ranger Ralph", "POKEMON_RANGER", "b2_ranger_m.png", [(272, 61)]),
+    ("Ace Trainer Vincent", "ACE_TRAINER", "acetrainer_m.png", [(467, 62)]),
+    ("School Kid Silvia", "SCHOOL_KID", "b2_school_kid_f.png", [(267, 44), (269, 44)]),
+    ("School Kid Shane", "SCHOOL_KID", "b2_school_kid_m.png", [(464, 45)]),
+    ("Clerk Doug", "CLERK", "b2_clerk_m.png", [(405, 40)]),
+    ("Backpacker Carlos", "BACKPACKER", "b2_backpacker_m.png", [(398, 30)]),
+    ("School Kid Leo", "SCHOOL_KID", "b2_school_kid_m.png", [(18, 45)]),
+    ("Nursery Aide Miho", "NURSERY_AIDE", "b2_nursery_aide.png", [(275, 40)]),
+    ("Lady Lynette", "LADY", "b2_lady.png", [(45, 34), (182, 34)]),
+    ("Youngster Robbie", "YOUNGSTER", "b2_youngster.png", [(466, 30)]),
+    ("Black Belt Ryder", "BLACK_BELT", "b2_black_belt.png", [(68, 56)]),
+    ("Veteran Rosa", "VETERAN", "b2_veteran_f.png", [(295, 67)]),
+    ("Backpacker Herman", "BACKPACKER", "b2_backpacker_m.png", [(474, 30)])]
+
+
+def _bc_battle(name, cls, pic, team, lines, double=False, tag="w1bc_win_"):
+    first = name.split(" ")[-1]
+    b = {"name": name, "class": cls, "sprite": pic, "team": [sp for sp, _l in team], "levels": [lv for _s, lv in team],
+         "rewards": {"balls": 3}, "dialogue": {"player_won": ["%s: You're tough! Black City suits you." % first]}}
+    if double:
+        b["battle_options"] = {"double": True}
+    return {"text": name, "action": "EVENT", "event": {
+        "lines": lines, "battle": b, "flag": tag + first.lower(),
+        "done": ["%s: Strength is worth something here, and you've got plenty!" % first]}}
+
+
+def _bc_spot(k):
+    group = [r for i, r in enumerate(_BC_RES) if i % 8 == k]
+    return [dict(_bc_battle(n, c, p, t, ["%s: In Black City, if you want something, you go and get it! Let's battle!"
+                                         % n.split(" ")[-1]]),
+                 condition=["daily_pick:w1bc_%d:%d:1:%d" % (k, len(group), j)]) for j, (n, c, p, t) in enumerate(group)]
+
+
+_BC_GOODS = ["FRESH_WATER", "BERRY_JUICE", "YELLOW_SHARD", "GREEN_SHARD", "BLUE_SHARD", "RED_SHARD", "TINY_MUSHROOM",
+             "MAX_REPEL", "PEARL", "DAWN_STONE", "SUN_STONE", "SHINY_STONE", "LEAF_STONE", "WATER_STONE", "FIRE_STONE",
+             "OVAL_STONE", "THUNDER_STONE", "DUSK_STONE", "MOON_STONE", "STARDUST", "HEART_SCALE", "FLUFFY_TAIL", "POKE_DOLL",
+             "BIG_MUSHROOM", "RARE_BONE", "BIG_PEARL", "STAR_PIECE", "NUGGET", "LUXURY_BALL"]
+_PBC_CENTER = room(1, {4: {"text": "Pokémon Center", "action": "HEAL"}, 1: {"text": "Shop", "action": "SHOP"},
+                       2: _say("Clerk ", "Specialty Poke Balls are over here!"),
+                       3: _say("Clerk  ", "The counter on the left sells everyday items."),
+                       7: _say("Woman by the PC", "People come to Black City from all over. Some get rich. Some just leave."),
+                       9: _say("Man by the bench", "I came to Black City with nothing. Now I've got a little less than nothing!"),
+                       8: _say("Girl by the bench", "My Pokemon and I are saving up for something from the Market!")},
+                   {}, (42, 37), extra_people=[(2, 13, PAST_HOME)])   # (two years ago: no Medal Rally; the C-Gear trainer home)
+_PBC_CENTER["title"] = "Pokémon Center"
+_PBC_HOUSE = room(2, {0: _say("Man", "Making money's fine! Just make it the honest way."),
+                      1: _say("Woman", "How far would you go to get what you want?")}, {}, (42, 46))
+_PBC_HOUSE["title"] = "House"
+_PBC_MARKET = room(5, {
+    0: _bc_battle("Roughneck Johnny", "ROUGHNECK", "b2_roughneck.png", [(576, 65), (553, 65), (596, 65)],
+                  ["Johnny: The Market's for winners. Show me you're one!"], double=True, tag="w1bc_market_"),
+    1: _bc_battle("Backpacker Kiyo", "BACKPACKER", "b2_backpacker_m.png", [(614, 65), (530, 65), (631, 65)],
+                  ["Kiyo: I came to Black City to trade up. Let's see what you're worth!"], double=True, tag="w1bc_market_"),
+    2: {"text": "Market clerk", "action": "EVENT", "event": {
+        "lines": ["Welcome to the Black City Market! The rarest goods, for those who can pay!"], "stock": _BC_GOODS}},
+    3: {"text": "Man at the back", "action": "EVENT", "event": {
+        "stages": [{"flag": "w1bc_paid_%d" % n, "ready": ["world:unova_city:past_wins:%d" % n], "gift_item": {"money": 10000},
+                    "lines": ["You've beaten %d of Black City's Trainers! That's worth something. Here - $10,000!" % n]}
+                   for n in (10, 20, 30)],
+        "then": {"lines": ["Beat ten more of Black City's Trainers out there - not the two in here - and I'll make it worth "
+                           "your while."]}}},
+    4: _say("Shopper", "Expensive doesn't mean good. Shop smart, or you'll get burned!"),
+    5: _say("Shopper ", "I want to get strong so I can make more money!"),
+    6: _say("Shopper  ", "Money can't buy everything. But it buys almost everything!"),
+    7: _say("Shopper   ", "If you're just like everyone else, you're not thinking for yourself!"),
+    8: _say("Shopper    ", "Isn't there a job that pays more for the same work?"),
+    9: _say("Trainer in the Market", "How strong could this Pokemon get? Strength is a kind of worth, right?"),
+    10: _say("Woman in the Market", "Everything I want is right here! If only I had the money!"),
+    11: _say("Man in the Market", "Did people build cities just to get what they want?"),
+    12: _say("Man by the door", "The goods change with the people living here. More people, more goods!")}, {}, (27, 42))
+_PBC_MARKET["title"] = "Black City Market"
+PAST_BLACK_CITY = town(0, {k: _bc_spot(k) for k in range(8)}, {5: ["BLACK CITY", "Prosperous and Vibrant"]},
+                       {1: ("center", "center"), 2: ("house", "house"), 5: ("house", "market"),
+                        375: ("gate", None, "PAST_UNOVA_ROUTE_14"), 379: ("gate", None, "PAST_UNOVA_ROUTE_15")},
+                       {"center": _PBC_CENTER, "house": _PBC_HOUSE, "market": _PBC_MARKET}, title="Black City (two years ago)")
+MAPS["PAST_BLACK_CITY"] = PAST_BLACK_CITY
+
+
+def _to_black_city(route_map, ch, guard_lines):
+    """The route's White 2 twin: its Black Gate leads to Black City, its people saying so."""
+    alt = _copy.deepcopy(route_map)
+    alt.pop("story_maps", None)
+    gate = alt["rooms"]["gate"]
+    gate["exits"][ch] = "PAST_BLACK_CITY"
+    gate["people"] = [_say(t, line) for t, line in guard_lines][:len(gate["people"])] + gate["people"][len(guard_lines):]
+    route_map.setdefault("story_maps", []).insert(0, {"when": [_W2], "map": alt})
+
+
+_BC_GUARDS = [("Gate guard", "Ahead is Black City. A city of ambition, where people come to make it big."),
+              ("Backpacker in the gate", "Black City's full of Trainers who want to get rich. Watch your wallet!"),
+              ("Pokefan in the gate", "People come to Black City from far away. Some stay, some leave in a hurry!")]
+_to_black_city(PAST_WF["r15"], ">", _BC_GUARDS)
+_to_black_city(PAST_SH["r14"], "s", _BC_GUARDS[:2])
+
+
 # 12-01: a season's map (route() / _with_seasons: Route 20's autumn, the Sewers' low water, winter Icirrus...) is built
 # before the base map's later touches - doors and ways added by hand, edge links, sign events, gates. Carried over here,
 # once every map is done: the base's ways out and doors land on the same tiles in every season (only the ground changes).
@@ -13144,7 +13352,7 @@ def _season_sync(m):
         alt["exits"] = dict(m.get("exits") or {}, **(alt.get("exits") or {}))
         if m.get("inside") and not alt.get("inside"):
             alt["inside"], alt["rooms"] = m["inside"], m.get("rooms", {})
-        keep = set(alt["exits"])
+        keep = set(alt["exits"]) | {"b"}   # (and the file's boulders, placed after the build: Twist Mountain's)
         doors = set((alt.get("inside") or {}))   # (a door only where the season's map keeps it: the Sewers' low water drops four)
         art = [list(r) for r in alt["art"]]
         for y, row in enumerate(m["art"]):

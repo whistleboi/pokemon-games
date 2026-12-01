@@ -5524,7 +5524,22 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if getattr(self, "_under_catch", False):   # (the map in its frame: the catch screen is drawn over it)
             draw_frame(screen, view)
             return
+        self._draw_snow(screen, view)
         self._draw_rest(screen, view, fonts, at)
+
+    def _draw_snow(self, screen, view):
+        """The day's Snow falling over an outdoor route (12-01, src/world/weather_fx.py); not in a room or a cave."""
+        from src.world import weather_fx
+        lay = (self.recipe.get("layout") or []) if isinstance(getattr(self, "recipe", None), dict) else []
+        i = getattr(self.run, "index", 0)
+        if i < len(lay) and isinstance(lay[i], dict) and lay[i].get("indoors"):
+            return
+        if not (weather_fx.snowing(self.game, self.area_key) and weather_fx.outdoor_area(self.game, self.area_key)):
+            return
+        _l = self._dl_live()
+        if _l and getattr(_l[0], "indoor", False):
+            return
+        weather_fx.draw_snow(screen, view)
 
     CATCH_TINT = (8, 12, 24, 150)   # (how dark the map is under the catch screen)
 

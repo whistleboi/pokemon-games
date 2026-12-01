@@ -60,6 +60,7 @@ battle_bg              systems  battle,look
 ds3d                   systems  world,live3d
 drayden_gym            systems  world,live3d,unova
 celestial_tower        systems  world,live3d,unova
+weather_snow           systems  world,walk
 catch_date             systems  saves,quick
 battle_intros          systems  battle,look
 medal_rally            systems  items,quick
@@ -240,6 +241,7 @@ kalos_b14b             kalos    story
 kalos_b14c             kalos    story
 kalos_b14e             kalos    story
 kalos_b14g             kalos    story
+kalos_exclusives       kalos    story
 kalos_b14d             kalos    story
 kalos_b14f             kalos    story
 kalos_maison           kalos    story

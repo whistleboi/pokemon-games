@@ -1,4 +1,7 @@
 {
  "AMBRETTE_TOWN:AERODACTYLITE:Fossil Lab": "After you find the assistant in Glittering Cave",
- "CYLLAGE_CITY:WHIPPED_DREAM:House Cream": "Pokémon X only"
+ "CYLLAGE_CITY:WHIPPED_DREAM:House Cream": "Pokémon X: right away. Pokémon Y: after the Voltage Badge",
+ "CYLLAGE_CITY:SACHET:House Cream": "Pokémon Y: right away. Pokémon X: after the Voltage Badge",
+ "CYLLAGE_CITY:TYRANITARITE:Gym": "Pokémon X only, once you're Champion",
+ "CYLLAGE_CITY:AGGRONITE:Gym": "Pokémon Y only, once you're Champion"
 }

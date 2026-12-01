@@ -87,10 +87,8 @@ def main():
     anchor = '"STORY_PROGRESSION": {' + nl
     i = text.index(anchor) + len(anchor)
     text = text[:i] + nl.join(areas) + nl + text[i:]
-    opt = '{"text": "Route 13 (to Laverre)", "target_area": "KALOS_ROUTE_13", "condition": "has_plant_badge"}'
-    assert text.count(opt) == 1
-    text = text.replace(opt, opt + ", " + line({"text": "Hyperspace Lumiose", "target_area": HUB,
-                                                "condition": "has_voltage_badge", "color": "GOLD"}))
+    # (12-01, Jordan: the hub is walked - a portal on South Boulevard West with the Voltage Badge, built in
+    #  dev/builders/town_maps/kalos.py - so Lumiose's menu option to it is no longer added)
     json.loads(text)
     open(p, "w", encoding="utf-8", newline="").write(text)
 
