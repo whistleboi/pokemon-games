@@ -23,6 +23,31 @@ NO_BALL = {(285, 7), (285, 8),            # (Route 22 past the river: shut till 
            (272, 7), (272, 10), (272, 12)}   # (Route 13's Smooth Rock, Sun Stone, Flame Plate: past grind rails, Rock Smash)
 # ((zone, person n): a ball X has that our map can't reach yet)
 
+# X's hidden items (11-30: kalos_map_tools/xhidden.py export - the 151 from X's own table, zone -> [x, y, ITEM, count, kind,
+# index] on the zone's crop): each map built from a zone gets that zone's, found as X's are - with the Dowsing Machine, or by
+# stepping on the spot / walking into it where it's solid (a rock): walk_town / dungeon's "hidden".
+HIDDEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_hidden.json"), encoding="utf-8"))["hidden"]
+NO_HIDDEN = {18,    # (Route 8's Escape Rope, on the cliff arm over the beach)
+             71,    # (Route 15's X Defense, on a rock top)
+             76,    # (Route 16's Max Revive, on the cliff's top edge)
+             80,    # (Frost Cavern's Escape Rope, up on the ice wall)
+             133,   # (Route 22's Max Elixir, up on the ridge)
+             142}   # (Victory Road's Escape Rope, in a walled pocket reached from above in X)
+# (X's index: hidden items on raised ground X walks and our one-level grid doesn't - as NO_BALL's balls, left out)
+
+
+def _hidden(z, g):
+    """{"x,y": ITEM} for zone z's hidden items inside this map's crop (g["cut"]: a room cut from a wider zone)."""
+    out = {}
+    for x, y, item, _count, _kind, i in HIDDEN.get(str(z), []):
+        if i in NO_HIDDEN:
+            continue
+        cx, cy = x - g["cut"][0], y - g["cut"][1]
+        if 0 <= cx < g["w"] and 0 <= cy < g["h"]:
+            out["%d,%d" % (cx, cy)] = "POKE_BALLS" if item == "balls" else item
+    return out
+
+
 LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 FACE = {0: "u", 1: "d", 2: "l", 3: "r"}
 
@@ -172,6 +197,8 @@ def room(z, people, signs, box=None, stairs=None, links=None, scenes=None, extra
         exits[ch] = tgt
     m = {"theme": "room", "art": ["".join(r) for r in rows], "exits": exits, "buildings": {}, "roofs": _picture(g),
          "people": ppl}
+    if _hidden(z, g):
+        m["hidden"] = _hidden(z, g)
     if sg:
         m["signs"] = sg
     if scenes:
@@ -210,6 +237,8 @@ def town(z, people, signs, doors, rooms, edges=None, extra_people=(), box=None, 
             inside["%d,%d" % (x, y)] = rname
     m = {"art": ["".join(r) for r in rows], "exits": exits, "buildings": buildings, "roofs": _picture(g), "signs": sg,
          "people": ppl, "rooms": rooms, "inside": inside, "edge_to": edge_to}
+    if _hidden(z, g):
+        m["hidden"] = _hidden(z, g)
     m.update(more)
     return m
 
@@ -234,6 +263,8 @@ def route(z, people, signs, edges=None, exits=None, trainers=None, scenes=None, 
             moves["%d,%d" % (p["x"], p["y"])] = {"m": "face", "d": FACE.get(p["dir"], "d"), "s": max(1, int(sight))}
     m = {"art": ["".join(r) for r in rows], "exits": out, "roofs": _picture(g), "signs": sg, "people": ppl,
          "edge_to": edge_to}
+    if _hidden(z, g):
+        m["hidden"] = _hidden(z, g)
     if g.get("patches"):   # (X's flower patches: each colour its own wild table, xwild.py)
         m["wild_patches"] = g["patches"]
     if spots:
@@ -2082,7 +2113,6 @@ ROUTE_13 = route(
     {1: ["ROUTE 13", "Lumiose Badlands"], 2: ["TRAINER TIPS", "Electric-type Pokemon can't be paralysed!"],
      6: ["Scratched into the rock: \"The flower Pokemon... the Pokemon given eternal life...\""]},
     exits={"^": ("COUMARINE_CITY", [(x, 1) for x in range(91, 94)]), "p": ("KALOS_POWER_PLANT", [(20, 52)])},
-    hidden={"25,85": "POWER_PLANT_PASS"},
     barred=[{"tiles": [[20, 52]], "item": "POWER_PLANT_PASS",
              "lines": ["The Power Plant's door is shut tight.", "A pass is needed to unlock this door..."]}])
 
@@ -6147,10 +6177,12 @@ _SG = SHALOUR["rooms"]["gym"]
 _SG["art"] = [r.replace("_", ".").replace("(", ".").replace(")", ".") for r in _SG["art"]]
 
 
-# ============================================================================ trainer portraits from X's models (11-30)
-# Region Checklist "trainer portraits" (Jordan 11-30: render X's own): every battle on the maps wears the portrait of the
-# model X stands that trainer in - by team and levels, or name - else the one its class and old stand-in now wear
-# (kalos_portraits.json, from kalos_map_tools/xtrainers.py apply; the pictures are assets/sprites/trainers/kx_tp_<model>.png).
+# ===================================================================================== trainer portraits (11-30)
+# Region Checklist "trainer portraits" (Jordan 11-30: "All 2d fan made sprites. Find a comparable 5th Gen sprite for basic
+# trainer classes missing"): every battle on the maps wears a 2D sprite - a named person their own, a trainer X stands on
+# its maps the Everlasting X Devastating Y sprite of the class X stands them as (by team and levels, or name), else by the
+# name's first words or the class with its old Gen 5 sprite, else that Gen 5 sprite (kalos_portraits.json, from
+# kalos_map_tools/xportraits2d.py; the pictures are assets/sprites/trainers/exdy_<class>.png).
 import re  # noqa: E402
 _PORTRAITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_portraits.json"), encoding="utf-8"))
 
@@ -6162,12 +6194,16 @@ def _plain_name(n):
 def _portrait(d):
     if not isinstance(d.get("team"), list) or not isinstance(d.get("sprite"), str) or d.get("class") == "POKEMON":
         return None
-    for word, spr in _PORTRAITS.get("by_person", {}).items():   # (the story's named people: their own models first)
+    for word, spr in _PORTRAITS.get("by_person", {}).items():   # (the story's named people: their own sprites first)
         if re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(word), _plain_name(d.get("name"))):
             return spr
     k = None
     if isinstance(d.get("levels"), list):
         k = "%s|%s" % (",".join(str(int(x)) for x in d["team"] if str(x).isdigit()), ",".join(str(int(x)) for x in d["levels"]))
+    for pre, spr in _PORTRAITS.get("by_prefix", {}).items():   # (a class filed under another: Rising Stars, Chefs...)
+        p, _, old = pre.partition("|")
+        if (_plain_name(d.get("name")) == p or _plain_name(d.get("name")).startswith(p + " ")) and d["sprite"] == old:
+            return spr
     return (_PORTRAITS["by_key"].get(k) or _PORTRAITS["by_name"].get(_plain_name(d.get("name")))
             or _PORTRAITS["by_class"].get("%s|%s" % (d.get("class"), d["sprite"])))
 

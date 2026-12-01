@@ -2283079,7 +2283079,7 @@
      "battle": {
       "name": "Roller Skater Rinka",
       "class": "ROLLER_SKATER",
-      "sprite": "kx_tp_75.png",
+      "sprite": "exdy_rollerskater_f.png",
       "team": [
        263
       ],
@@ -2283493,7 +2283493,7 @@
        "battle": {
         "name": "Lass Charlotte",
         "class": "LASS",
-        "sprite": "kx_tp_71.png",
+        "sprite": "exdy_lass.png",
         "team": [
          14,
          415
@@ -2283537,7 +2283537,7 @@
        "battle": {
         "name": "Youngster Zachary",
         "class": "YOUNGSTER",
-        "sprite": "kx_tp_67.png",
+        "sprite": "exdy_youngster.png",
         "team": [
          665
         ],
@@ -2283576,7 +2283576,7 @@
        "battle": {
         "name": "Youngster David",
         "class": "YOUNGSTER",
-        "sprite": "kx_tp_67.png",
+        "sprite": "exdy_youngster.png",
         "team": [
          165
         ],
@@ -2284167,6 +2284167,11 @@
     0
    ]
   },
+  "hidden": {
+   "3,12": "SUPER_POTION",
+   "9,18": "GREAT_BALL",
+   "2,18": "ANTIDOTE"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2284515,6 +2284520,12 @@
     21,
     3
    ]
+  },
+  "hidden": {
+   "6,16": "HONEY",
+   "3,108": "HONEY",
+   "17,42": "HONEY",
+   "25,8": "SUPER_POTION"
   },
   "wild_patches": {
    "yellow": [
@@ -2286632,6 +2286643,9 @@
     10
    ]
   },
+  "hidden": {
+   "53,69": "FULL_RESTORE"
+  },
   "wild_patches": {
    "yellow": [
     [
@@ -2287652,7 +2287666,7 @@
      "battle": {
       "name": "Novice Cabbie",
       "class": "DRIVER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_cabbie.png",
       "team": [
        587,
        530,
@@ -2287693,7 +2287707,7 @@
      "battle": {
       "name": "Driver Zach",
       "class": "DRIVER",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_cabbie.png",
       "team": [
        79,
        16,
@@ -2288886,7 +2288900,7 @@
        "battle": {
         "name": "Waiter Rintaro",
         "class": "WAITER",
-        "sprite": "b2_waiter.png",
+        "sprite": "exdy_waiter.png",
         "team": [
          512,
          516,
@@ -2289724,7 +2289738,7 @@
         "battle": {
          "name": "Waiter Pierre",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_waiter.png",
          "team": [
           427,
           52
@@ -2289761,7 +2289775,7 @@
         "battle": {
          "name": "Diner Luc",
          "class": "GENTLEMAN",
-         "sprite": "gentleman.png",
+         "sprite": "exdy_gentleman.png",
          "team": [
           300,
           506
@@ -2289798,7 +2289812,7 @@
         "battle": {
          "name": "Chef Jacques",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           679,
           676
@@ -2290054,7 +2290068,7 @@
        "battle": {
         "name": "Schoolboy Macon",
         "class": "SCHOOL_KID",
-        "sprite": "kx_tp_48.png",
+        "sprite": "exdy_schoolboy.png",
         "team": [
          442
         ],
@@ -2290091,7 +2290105,7 @@
        "battle": {
         "name": "Schoolgirl Callie",
         "class": "SCHOOL_KID",
-        "sprite": "kx_tp_44.png",
+        "sprite": "exdy_schoolgirl.png",
         "team": [
          78,
          99,
@@ -2290132,7 +2290146,7 @@
        "battle": {
         "name": "Preschooler Lily",
         "class": "PRESCHOOLER",
-        "sprite": "kx_tp_40.png",
+        "sprite": "exdy_preschooler_f.png",
         "team": [
          174
         ],
@@ -2290169,7 +2290183,7 @@
        "battle": {
         "name": "Preschooler Natalie",
         "class": "PRESCHOOLER",
-        "sprite": "kx_tp_40.png",
+        "sprite": "exdy_preschooler_f.png",
         "team": [
          220,
          438
@@ -2290319,7 +2290333,7 @@
        "battle": {
         "name": "Philippe",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_veteran.png",
+        "sprite": "px_philippe.png",
         "team": [
          208,
          212,
@@ -2290361,7 +2290375,7 @@
        "battle": {
         "name": "Corbeau",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_veteran.png",
+        "sprite": "sd_corbeau.png",
         "team": [
          24,
          130,
@@ -2290992,7 +2291006,7 @@
        "partner": {
         "name": "Canari",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
+        "sprite": "sd_canari.png",
         "team": [
          604
         ],
@@ -2291274,7 +2291288,7 @@
      "battle": {
       "name": "Hiker",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_veteran_m.png",
+      "sprite": "exdy_hiker.png",
       "team": [
        95,
        323,
@@ -2292065,7 +2292079,7 @@
        "battle": {
         "name": "Canari fan",
         "class": "YOUNGSTER",
-        "sprite": "b2_youngster.png",
+        "sprite": "sd_canari.png",
         "team": [
          694,
          587,
@@ -2292106,7 +2292120,7 @@
        "battle": {
         "name": "Tarragon",
         "class": "WORKER",
-        "sprite": "kx_tp_97.png",
+        "sprite": "sd_tarragon.png",
         "team": [
          450,
          660,
@@ -2292148,7 +2292162,7 @@
        "battle": {
         "name": "Canari",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
+        "sprite": "sd_canari.png",
         "team": [
          695,
          181,
@@ -2292192,7 +2292206,7 @@
        "battle": {
         "name": "Canari",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
+        "sprite": "sd_canari.png",
         "team": [
          695,
          181,
@@ -2292822,6 +2292836,10 @@
     39,
     19
    ]
+  },
+  "hidden": {
+   "94,7": "PARALYZE_HEAL",
+   "62,6": "SUPER_POTION"
   },
   "wild_patches": {
    "purple": [
@@ -2295338,6 +2295356,10 @@
     0,
     72
    ]
+  },
+  "hidden": {
+   "16,16": "ANTIDOTE",
+   "20,49": "ETHER"
   }
  },
  "KALOS_ROUTE_6": {
@@ -2295602,6 +2295624,10 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "35,15": "ANTIDOTE",
+   "69,28": "TINY_MUSHROOM"
+  },
   "trainer_spots": [
    "Poke Fan Family Jan & Erin",
    "Backpacker Jerome",
@@ -2296798,7 +2296824,12 @@
       },
       "_look": "sheet:kx_gardener.png"
      }
-    ]
+    ],
+    "hidden": {
+     "43,41": "RARE_CANDY",
+     "19,66": "X_SP_ATK",
+     "59,25": "PRETTY_WING"
+    }
    }
   },
   "inside": {
@@ -2299760,6 +2299791,14 @@
     0
    ]
   },
+  "hidden": {
+   "74,8": "SUPER_POTION",
+   "52,73": "PEARL",
+   "51,87": "ULTRA_BALL",
+   "10,28": "HEART_SCALE",
+   "34,80": "STARDUST",
+   "41,91": "HEART_SCALE"
+  },
   "wild_patches": {
    "yellow": [
     [
@@ -2300877,6 +2300916,10 @@
     119
    ]
   },
+  "hidden": {
+   "14,13": "RARE_CANDY",
+   "22,33": "X_ATTACK"
+  },
   "landings": [
    [
     41,
@@ -2301113,7 +2301156,10 @@
     "_look": "sheet:b2_item_ball.png"
    }
   ],
-  "edge_to": {}
+  "edge_to": {},
+  "hidden": {
+   "83,3": "SUPER_REPEL"
+  }
  },
  "GLITTERING_CAVE": {
   "art": [
@@ -2301930,7 +2301976,7 @@
        "battle": {
         "name": "Rising Star Manon",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_78.png",
+        "sprite": "exdy_risingstar_f.png",
         "team": [
          338,
          337
@@ -2301965,7 +2302011,7 @@
        "battle": {
         "name": "Hiker Craig",
         "class": "HIKER",
-        "sprite": "kx_tp_112.png",
+        "sprite": "exdy_hiker.png",
         "team": [
          524
         ],
@@ -2302021,7 +2302067,7 @@
        "battle": {
         "name": "Rising Star Didier",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_89.png",
+        "sprite": "exdy_risingstar_m.png",
         "team": [
          557,
          369
@@ -2302056,7 +2302102,7 @@
        "battle": {
         "name": "Hiker Bernard",
         "class": "HIKER",
-        "sprite": "kx_tp_112.png",
+        "sprite": "exdy_hiker.png",
         "team": [
          111,
          299,
@@ -2302731,6 +2302777,12 @@
     0
    ]
   },
+  "hidden": {
+   "62,60": "ETHER",
+   "13,33": "PEARL",
+   "59,14": "X_SPEED",
+   "82,75": "PROTEIN"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2302999,6 +2303051,11 @@
     34,
     2
    ]
+  },
+  "hidden": {
+   "35,71": "REVIVE",
+   "26,45": "PARALYZE_HEAL",
+   "26,42": "BURN_HEAL"
   },
   "wild_patches": {
    "yellow": [
@@ -2304101,7 +2304158,7 @@
         "flag": "xy_hq_door_grunt",
         "battle": {
          "class": "FLARE_GRUNT",
-         "sprite": "kx_tp_26.png",
+         "sprite": "exdy_teamflare_m.png",
          "name": "Team Flare Grunt",
          "team": [
           560
@@ -2305116,6 +2305173,10 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "18,19": "SUPER_POTION",
+   "51,18": "THUNDER_STONE"
+  },
   "trainer_spots": [
    "Brains & Brawn Frank & Sly",
    "Psychic Emanuel",
@@ -2306426,7 +2306487,7 @@
        "battle": {
         "name": "Roller Skater Rolanda",
         "class": "ROLLER_SKATER",
-        "sprite": "kx_tp_75.png",
+        "sprite": "exdy_rollerskater_f.png",
         "team": [
          539,
          297
@@ -2306484,7 +2306545,7 @@
        "battle": {
         "name": "Roller Skater Shun",
         "class": "ROLLER_SKATER",
-        "sprite": "kx_tp_76.png",
+        "sprite": "exdy_rollerskater_f.png",
         "team": [
          674,
          538,
@@ -2306521,7 +2306582,7 @@
        "battle": {
         "name": "Roller Skater Dash",
         "class": "ROLLER_SKATER",
-        "sprite": "kx_tp_76.png",
+        "sprite": "exdy_rollerskater_f.png",
         "team": [
          214
         ],
@@ -2306554,7 +2306615,7 @@
        "battle": {
         "name": "Roller Skater Kate",
         "class": "ROLLER_SKATER",
-        "sprite": "kx_tp_75.png",
+        "sprite": "exdy_rollerskater_f.png",
         "team": [
          307,
          619
@@ -2307380,7 +2307441,7 @@
        "battle": {
         "name": "Successor Korrina",
         "class": "GYM_LEADER",
-        "sprite": "kx_tp_17.png",
+        "sprite": "korrina.png",
         "team": [
          448
         ],
@@ -2307468,6 +2307529,11 @@
    "34,58": "tower"
   },
   "edge_to": {},
+  "hidden": {
+   "2,116": "X_SP_ATK",
+   "27,98": "STARDUST",
+   "42,60": "MAX_REPEL"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2307803,6 +2307869,12 @@
     0,
     28
    ]
+  },
+  "hidden": {
+   "16,19": "HONEY",
+   "36,64": "NET_BALL",
+   "77,21": "WATER_STONE",
+   "90,44": "ICE_HEAL"
   },
   "wild_patches": {
    "yellow": [
@@ -2308706,6 +2308778,11 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "93,87": "STAR_PIECE",
+   "24,140": "HYPER_POTION",
+   "11,79": "HEART_SCALE"
+  },
   "trainer_spots": [
    "Swimmer Isla",
    "Fisherman Ewan",
@@ -2309260,6 +2309337,9 @@
       "_look": "sheet:kx_worker_2.png"
      }
     ],
+    "hidden": {
+     "13,22": "MAX_REPEL"
+    },
     "signs": [
      [
       "COUMARINE CITY POKEMON GYM",
@@ -2309661,7 +2309741,7 @@
        "battle": {
         "name": "Pokemon Ranger Brooke",
         "class": "POKEMON_RANGER",
-        "sprite": "kx_tp_93.png",
+        "sprite": "exdy_pokemonranger_f.png",
         "team": [
          315,
          413
@@ -2309696,7 +2309776,7 @@
        "battle": {
         "name": "Pokemon Ranger Maurice",
         "class": "POKEMON_RANGER",
-        "sprite": "kx_tp_92.png",
+        "sprite": "exdy_pokemonranger_m.png",
         "team": [
          597,
          455,
@@ -2309756,7 +2309836,7 @@
        "battle": {
         "name": "Pokemon Ranger Twiggy",
         "class": "POKEMON_RANGER",
-        "sprite": "pt_ranger_f.png",
+        "sprite": "exdy_pokemonranger_f.png",
         "team": [
          44,
          103
@@ -2309791,7 +2309871,7 @@
        "battle": {
         "name": "Pokemon Ranger Chaise",
         "class": "POKEMON_RANGER",
-        "sprite": "kx_tp_92.png",
+        "sprite": "exdy_pokemonranger_m.png",
         "team": [
          512
         ],
@@ -2310442,6 +2310522,10 @@
     42
    ]
   },
+  "hidden": {
+   "8,7": "ELIXIR",
+   "22,37": "AWAKENING"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2310682,7 +2310766,7 @@
       "battle": {
        "name": "Team Flare Grunt",
        "class": "TEAM_FLARE",
-       "sprite": "kx_tp_26.png",
+       "sprite": "exdy_teamflare_m.png",
        "team": [
         229,
         42
@@ -2310764,6 +2310848,18 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "32,64": "POWER_PLANT_PASS",
+   "100,47": "GUARD_SPEC",
+   "64,37": "HEAT_ROCK",
+   "86,22": "NEST_BALL",
+   "45,43": "HYPER_POTION",
+   "52,20": "PP_UP",
+   "107,51": "X_ACCURACY",
+   "87,95": "STARDUST",
+   "142,52": "FIRE_STONE",
+   "73,41": "STAR_PIECE"
+  },
   "wild_patches": {
    "rough": [
     [
@@ -2311124,9 +2311220,6 @@
     ]
    ]
   },
-  "hidden": {
-   "25,85": "POWER_PLANT_PASS"
-  },
   "barred": [
    {
     "tiles": [
@@ -2311434,7 +2311527,7 @@
         "battle": {
          "name": "Team Flare Admin",
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "team": [
           229
          ],
@@ -2311500,7 +2311593,7 @@
         "battle": {
          "name": "Team Flare Aliana",
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_24.png",
+         "sprite": "exdy_teamflare_aliana.png",
          "team": [
           262
          ],
@@ -2312484,7 +2312577,7 @@
      "battle": {
       "name": "Bird Keeper",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_ace_trainer_m.png",
+      "sprite": "exdy_birdkeeper.png",
       "team": [
        16,
        17,
@@ -2312566,7 +2312659,7 @@
        "partner": {
         "name": "Ivor",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_black_belt.png",
+        "sprite": "sd_ivor.png",
         "team": [
          870
         ],
@@ -2313000,7 +2313093,7 @@
        "battle": {
         "name": "Vinnie",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_clerk_f.png",
+        "sprite": "px_vinnie.png",
         "team": [
          229,
          319,
@@ -2314659,7 +2314752,7 @@
        "partner": {
         "name": "Lebanne",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_maid.png",
+        "sprite": "sd_lebanne.png",
         "team": [
          691
         ],
@@ -2315633,7 +2315726,7 @@
        "battle": {
         "name": "Lumiose Gang Member Eris",
         "class": "LUMIOSE_GANG",
-        "sprite": "kx_tp_58.png",
+        "sprite": "exdy_punktrainer_m.png",
         "team": [
          675,
          626
@@ -2315673,7 +2315766,7 @@
        "battle": {
         "name": "Lumiose Gang Member Sedna",
         "class": "LUMIOSE_GANG",
-        "sprite": "kx_tp_58.png",
+        "sprite": "exdy_punktrainer_m.png",
         "team": [
          630
         ],
@@ -2315711,7 +2315804,7 @@
        "battle": {
         "name": "Lumiose Gang Member Nix",
         "class": "LUMIOSE_GANG",
-        "sprite": "kx_tp_58.png",
+        "sprite": "exdy_punktrainer_m.png",
         "team": [
          621,
          553
@@ -2316938,7 +2317031,7 @@
        "battle": {
         "name": "Canari",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
+        "sprite": "sd_canari.png",
         "team": [
          695,
          181,
@@ -2316982,7 +2317075,7 @@
        "battle": {
         "name": "Corbeau",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_gentleman.png",
+        "sprite": "sd_corbeau.png",
         "team": [
          24,
          130,
@@ -2317026,7 +2317119,7 @@
        "battle": {
         "name": "Ivor",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_black_belt.png",
+        "sprite": "sd_ivor.png",
         "team": [
          214,
          308,
@@ -2317131,7 +2317224,7 @@
        "battle": {
         "name": "Lady Jacinthe",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_lady.png",
+        "sprite": "sd_jacinthe.png",
         "team": [
          703,
          303,
@@ -2317895,7 +2317988,7 @@
        "battle": {
         "name": "Malva",
         "class": "ELITE_FOUR",
-        "sprite": "kx_tp_12.png",
+        "sprite": "malva.png",
         "team": [
          668
         ],
@@ -2318272,7 +2318365,7 @@
        "battle": {
         "name": "Ivor",
         "class": "BLACK_BELT",
-        "sprite": "b2_black_belt.png",
+        "sprite": "sd_ivor.png",
         "team": [
          214,
          308,
@@ -2318727,7 +2318820,7 @@
      "battle": {
       "name": "Gwynn",
       "class": "HEX_MANIAC",
-      "sprite": "b2_lady.png",
+      "sprite": "sd_gwynn.png",
       "team": [
        354,
        711,
@@ -2318995,7 +2319088,7 @@
      "battle": {
       "name": "Grisham",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_gentleman.png",
+      "sprite": "sd_grisham.png",
       "team": [
        675,
        687,
@@ -2319046,7 +2319139,7 @@
       "battle": {
        "name": "Taunie",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_f.png",
+       "sprite": "sd_taunie.png",
        "team": [
         678,
         706,
@@ -2319096,7 +2319189,7 @@
       "battle": {
        "name": "Taunie",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_f.png",
+       "sprite": "sd_taunie.png",
        "team": [
         678,
         706,
@@ -2319146,7 +2319239,7 @@
       "battle": {
        "name": "Taunie",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_f.png",
+       "sprite": "sd_taunie.png",
        "team": [
         678,
         706,
@@ -2319196,7 +2319289,7 @@
       "battle": {
        "name": "Urbain",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "sd_urbain.png",
        "team": [
         678,
         706,
@@ -2319246,7 +2319339,7 @@
       "battle": {
        "name": "Urbain",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "sd_urbain.png",
        "team": [
         678,
         706,
@@ -2319296,7 +2319389,7 @@
       "battle": {
        "name": "Urbain",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "sd_urbain.png",
        "team": [
         678,
         706,
@@ -2319382,7 +2319475,7 @@
      "battle": {
       "name": "Lebanne",
       "class": "MAID",
-      "sprite": "b2_waitress.png",
+      "sprite": "sd_lebanne.png",
       "team": [
        715,
        697,
@@ -2319466,7 +2319559,7 @@
      "battle": {
       "name": "Waitress Brigitte",
       "class": "WAITRESS",
-      "sprite": "b2_waitress.png",
+      "sprite": "exdy_waitress.png",
       "team": [
        173,
        659
@@ -2319519,7 +2319612,7 @@
      "battle": {
       "name": "SBC member",
       "class": "LADY",
-      "sprite": "b2_lady.png",
+      "sprite": "exdy_lady.png",
       "team": [
        148,
        372
@@ -2319573,7 +2319666,7 @@
      "battle": {
       "name": "Psychic",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_ace_trainer_m.png",
+      "sprite": "exdy_psychic_m.png",
       "team": [
        666,
        64
@@ -2319615,7 +2319708,7 @@
      "battle": {
       "name": "SBC member",
       "class": "GENTLEMAN",
-      "sprite": "gentleman.png",
+      "sprite": "exdy_gentleman.png",
       "team": [
        303,
        707
@@ -2319676,7 +2319769,7 @@
        "partner": {
         "name": "Lida",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
+        "sprite": "sd_lida.png",
         "team": [
          121
         ],
@@ -2319740,7 +2319833,7 @@
      "battle": {
       "name": "Lida",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "sd_lida.png",
       "team": [
        693,
        583,
@@ -2319783,7 +2319876,7 @@
      "battle": {
       "name": "Naveen",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_ace_trainer_m.png",
+      "sprite": "sd_naveen.png",
       "team": [
        168,
        302,
@@ -2319828,7 +2319921,7 @@
      "battle": {
       "name": "Philippe",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_veteran_m.png",
+      "sprite": "px_philippe.png",
       "team": [
        208,
        212,
@@ -2320099,7 +2320192,7 @@
        "flag": "xy_cafe_grunt_1",
        "battle": {
         "class": "FLARE_GRUNT",
-        "sprite": "kx_tp_26.png",
+        "sprite": "exdy_teamflare_m.png",
         "name": "Team Flare Grunt",
         "team": [
          560
@@ -2320146,7 +2320239,7 @@
        "flag": "xy_cafe_grunt_2",
        "battle": {
         "class": "FLARE_GRUNT",
-        "sprite": "kx_tp_26.png",
+        "sprite": "exdy_teamflare_m.png",
         "name": "Team Flare Grunt ",
         "team": [
          510
@@ -2320693,7 +2320786,7 @@
         "battle": {
          "name": "Garcon Andre",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "sd_garcon.png",
          "team": [
           585,
           608
@@ -2320731,7 +2320824,7 @@
         "battle": {
          "name": "Waitress Odile",
          "class": "WAITRESS",
-         "sprite": "b2_waitress.png",
+         "sprite": "exdy_waitress.png",
          "team": [
           676,
           700
@@ -2320769,7 +2320862,7 @@
         "battle": {
          "name": "Chef Marcel",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           668,
           707
@@ -2320996,7 +2321089,7 @@
        "battle": {
         "name": "Emma",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
+        "sprite": "sd_emma.png",
         "team": [
          181,
          303,
@@ -2321042,7 +2321135,7 @@
        "battle": {
         "name": "Emma",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
+        "sprite": "sd_emma.png",
         "team": [
          179
         ],
@@ -2321093,7 +2321186,7 @@
        "battle": {
         "name": "Essentia",
         "class": "PKMN_TRAINER",
-        "sprite": "scientist.png",
+        "sprite": "sd_essentia.png",
         "team": [
          169,
          687
@@ -2321132,7 +2321225,7 @@
        "battle": {
         "name": "Butler Chalmers",
         "class": "BUTLER",
-        "sprite": "gentleman.png",
+        "sprite": "exdy_butler.png",
         "team": [
          628
         ],
@@ -2321768,7 +2321861,7 @@
         "battle": {
          "name": "Garcon Remy",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "sd_garcon.png",
          "team": [
           700,
           683
@@ -2321807,7 +2321900,7 @@
         "battle": {
          "name": "Waitress Celine",
          "class": "WAITRESS",
-         "sprite": "b2_waitress.png",
+         "sprite": "exdy_waitress.png",
          "team": [
           671,
           681
@@ -2321846,7 +2321939,7 @@
         "battle": {
          "name": "Chef Bastien",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           715,
           706
@@ -2322165,7 +2322258,7 @@
         "battle": {
          "name": "Sushi Chef Ryo",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           130,
           319
@@ -2322204,7 +2322297,7 @@
         "battle": {
          "name": "Waitress Mai",
          "class": "WAITRESS",
-         "sprite": "b2_waitress.png",
+         "sprite": "exdy_waitress.png",
          "team": [
           350,
           593
@@ -2322243,7 +2322336,7 @@
         "battle": {
          "name": "Sushi Chef Ken",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           134,
           693
@@ -2323082,7 +2323175,7 @@
         "battle": {
          "name": "Taunie",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sd_taunie.png",
          "team": [
           158,
           498
@@ -2323123,7 +2323216,7 @@
         "battle": {
          "name": "Taunie",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sd_taunie.png",
          "team": [
           152,
           158
@@ -2323164,7 +2323257,7 @@
         "battle": {
          "name": "Taunie",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sd_taunie.png",
          "team": [
           498,
           152
@@ -2323205,7 +2323298,7 @@
         "battle": {
          "name": "Urbain",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sd_urbain.png",
          "team": [
           158,
           498
@@ -2323246,7 +2323339,7 @@
         "battle": {
          "name": "Urbain",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sd_urbain.png",
          "team": [
           152,
           158
@@ -2323287,7 +2323380,7 @@
         "battle": {
          "name": "Urbain",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sd_urbain.png",
          "team": [
           498,
           152
@@ -2323328,7 +2323421,7 @@
         "battle": {
          "name": "Taunie",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sd_taunie.png",
          "team": [
           159,
           499,
@@ -2323372,7 +2323465,7 @@
         "battle": {
          "name": "Taunie",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sd_taunie.png",
          "team": [
           153,
           159,
@@ -2323416,7 +2323509,7 @@
         "battle": {
          "name": "Taunie",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sd_taunie.png",
          "team": [
           499,
           153,
@@ -2323460,7 +2323553,7 @@
         "battle": {
          "name": "Urbain",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sd_urbain.png",
          "team": [
           159,
           499,
@@ -2323504,7 +2323597,7 @@
         "battle": {
          "name": "Urbain",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sd_urbain.png",
          "team": [
           153,
           159,
@@ -2323548,7 +2323641,7 @@
         "battle": {
          "name": "Urbain",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sd_urbain.png",
          "team": [
           499,
           153,
@@ -2323604,7 +2323697,7 @@
        "battle": {
         "name": "Naveen",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_m.png",
+        "sprite": "sd_naveen.png",
         "team": [
          167,
          302,
@@ -2323655,7 +2323748,7 @@
        "battle": {
         "name": "Naveen",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_m.png",
+        "sprite": "sd_naveen.png",
         "team": [
          168,
          302,
@@ -2323964,7 +2324057,7 @@
        "battle": {
         "name": "Lida",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_ace_trainer_f.png",
+        "sprite": "sd_lida.png",
         "team": [
          692,
          582,
@@ -2324861,7 +2324954,7 @@
        "partner": {
         "name": "Corbeau",
         "class": "PKMN_TRAINER",
-        "sprite": "b2_gentleman.png",
+        "sprite": "sd_corbeau.png",
         "team": [
          545
         ],
@@ -2324988,7 +2325081,7 @@
      "battle": {
       "name": "Office Worker Yvon",
       "class": "OFFICE_WORKER",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        682,
        684,
@@ -2326087,7 +2326180,7 @@
        "battle": {
         "name": "Gwynn",
         "class": "HEX_MANIAC",
-        "sprite": "b2_lady.png",
+        "sprite": "sd_gwynn.png",
         "team": [
          354,
          711,
@@ -2326691,7 +2326784,7 @@
       "battle": {
        "name": "Taunie",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_f.png",
+       "sprite": "sd_taunie.png",
        "team": [
         678,
         706,
@@ -2326741,7 +2326834,7 @@
       "battle": {
        "name": "Taunie",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_f.png",
+       "sprite": "sd_taunie.png",
        "team": [
         678,
         706,
@@ -2326791,7 +2326884,7 @@
       "battle": {
        "name": "Taunie",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_f.png",
+       "sprite": "sd_taunie.png",
        "team": [
         678,
         706,
@@ -2326841,7 +2326934,7 @@
       "battle": {
        "name": "Urbain",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_m.png",
+       "sprite": "sd_urbain.png",
        "team": [
         678,
         706,
@@ -2326891,7 +2326984,7 @@
       "battle": {
        "name": "Urbain",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_m.png",
+       "sprite": "sd_urbain.png",
        "team": [
         678,
         706,
@@ -2326941,7 +2327034,7 @@
       "battle": {
        "name": "Urbain",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_m.png",
+       "sprite": "sd_urbain.png",
        "team": [
         678,
         706,
@@ -2327042,7 +2327135,7 @@
      "battle": {
       "name": "Artist",
       "class": "PKMN_TRAINER",
-      "sprite": "b2_ace_trainer_f.png",
+      "sprite": "exdy_artistf.png",
       "team": [
        703,
        93,
@@ -2327128,7 +2327221,7 @@
      "battle": {
       "name": "Connoisseur Francois",
       "class": "GENTLEMAN",
-      "sprite": "gentleman.png",
+      "sprite": "exdy_gentleman.png",
       "team": [
        444,
        705
@@ -2327167,7 +2327260,7 @@
      "battle": {
       "name": "Connoisseur Vivica",
       "class": "LADY",
-      "sprite": "b2_lady.png",
+      "sprite": "exdy_lady.png",
       "team": [
        683,
        685
@@ -2327226,7 +2327319,7 @@
       "battle": {
        "name": "Driver Zach",
        "class": "DRIVER",
-       "sprite": "b2_clerk_m.png",
+       "sprite": "sd_cabbie.png",
        "team": [
         79,
         16,
@@ -2327309,7 +2327402,7 @@
       "battle": {
        "name": "Lida",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_f.png",
+       "sprite": "sd_lida.png",
        "team": [
         693,
         584,
@@ -2327353,7 +2327446,7 @@
       "battle": {
        "name": "Tarragon",
        "class": "WORKER",
-       "sprite": "kx_tp_97.png",
+       "sprite": "sd_tarragon.png",
        "team": [
         450,
         618,
@@ -2327440,7 +2327533,7 @@
       "battle": {
        "name": "Gwynn",
        "class": "HEX_MANIAC",
-       "sprite": "b2_lady.png",
+       "sprite": "sd_gwynn.png",
        "team": [
         354,
         711,
@@ -2327484,7 +2327577,7 @@
       "battle": {
        "name": "Lebanne",
        "class": "MAID",
-       "sprite": "b2_waitress.png",
+       "sprite": "sd_lebanne.png",
        "team": [
         715,
         697,
@@ -2327528,7 +2327621,7 @@
       "battle": {
        "name": "Naveen",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_m.png",
+       "sprite": "sd_naveen.png",
        "team": [
         168,
         302,
@@ -2327572,7 +2327665,7 @@
       "battle": {
        "name": "Office Worker Yvon",
        "class": "OFFICE_WORKER",
-       "sprite": "b2_clerk_m.png",
+       "sprite": "sd_officeworker.png",
        "team": [
         683,
         80,
@@ -2327615,7 +2327708,7 @@
       "battle": {
        "name": "Waiter Rintaro",
        "class": "WAITER",
-       "sprite": "b2_waiter.png",
+       "sprite": "exdy_waiter.png",
        "team": [
         512,
         197,
@@ -2327658,7 +2327751,7 @@
       "battle": {
        "name": "Canari",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_f.png",
+       "sprite": "sd_canari.png",
        "team": [
         695,
         181,
@@ -2327747,7 +2327840,7 @@
       "battle": {
        "name": "Detective Emma",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_ace_trainer_f.png",
+       "sprite": "sd_emma.png",
        "team": [
         181,
         303,
@@ -2327793,7 +2327886,7 @@
       "battle": {
        "name": "Corbeau",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_veteran.png",
+       "sprite": "sd_corbeau.png",
        "team": [
         24,
         689,
@@ -2327839,7 +2327932,7 @@
       "battle": {
        "name": "Ivor",
        "class": "BLACK_BELT",
-       "sprite": "b2_black_belt.png",
+       "sprite": "sd_ivor.png",
        "team": [
         214,
         308,
@@ -2327885,7 +2327978,7 @@
       "battle": {
        "name": "Philippe",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_veteran.png",
+       "sprite": "px_philippe.png",
        "team": [
         208,
         212,
@@ -2327929,7 +2328022,7 @@
       "battle": {
        "name": "Lady Jacinthe",
        "class": "LADY",
-       "sprite": "b2_lady.png",
+       "sprite": "sd_jacinthe.png",
        "team": [
         703,
         303,
@@ -2327975,7 +2328068,7 @@
       "battle": {
        "name": "Grisham",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_veteran.png",
+       "sprite": "sd_grisham.png",
        "team": [
         675,
         687,
@@ -2328021,7 +2328114,7 @@
       "battle": {
        "name": "Vinnie",
        "class": "PKMN_TRAINER",
-       "sprite": "b2_clerk_f.png",
+       "sprite": "px_vinnie.png",
        "team": [
         229,
         319,
@@ -2328094,7 +2328187,7 @@
      "battle": {
       "name": "Safety Group Rep",
       "class": "OFFICE_WORKER",
-      "sprite": "b2_clerk_m.png",
+      "sprite": "sd_officeworker.png",
       "team": [
        127,
        95,
@@ -2328677,7 +2328770,7 @@
         "battle": {
          "name": "Schoolboy Arno",
          "class": "SCHOOL_KID",
-         "sprite": "kx_tp_48.png",
+         "sprite": "exdy_schoolboy.png",
          "team": [
           417
          ],
@@ -2328742,7 +2328835,7 @@
         "battle": {
          "name": "Schoolboy Sherlock",
          "class": "SCHOOL_KID",
-         "sprite": "kx_tp_48.png",
+         "sprite": "exdy_schoolboy.png",
          "team": [
           618
          ],
@@ -2328807,7 +2328900,7 @@
         "battle": {
          "name": "Schoolboy Finnian",
          "class": "SCHOOL_KID",
-         "sprite": "kx_tp_48.png",
+         "sprite": "exdy_schoolboy.png",
          "team": [
           702
          ],
@@ -2329038,7 +2329131,7 @@
         "battle": {
          "name": "Rising Star Estel",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_79.png",
+         "sprite": "exdy_risingstar_f.png",
          "team": [
           26
          ],
@@ -2329103,7 +2329196,7 @@
         "battle": {
          "name": "Rising Star Nelly",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_79.png",
+         "sprite": "exdy_risingstar_f.png",
          "team": [
           82
          ],
@@ -2329168,7 +2329261,7 @@
         "battle": {
          "name": "Rising Star Helene",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_79.png",
+         "sprite": "exdy_risingstar_f.png",
          "team": [
           310
          ],
@@ -2329399,7 +2329492,7 @@
         "battle": {
          "name": "Ace Trainer Mathis",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_90.png",
+         "sprite": "exdy_cooltrainer_m.png",
          "team": [
           171
          ],
@@ -2329464,7 +2329557,7 @@
         "battle": {
          "name": "Ace Trainer Maxim",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_90.png",
+         "sprite": "exdy_cooltrainer_m.png",
          "team": [
           101
          ],
@@ -2329529,7 +2329622,7 @@
         "battle": {
          "name": "Ace Trainer Rico",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_90.png",
+         "sprite": "exdy_cooltrainer_m.png",
          "team": [
           181
          ],
@@ -2329760,7 +2329853,7 @@
         "battle": {
          "name": "Poke Fan Abigail",
          "class": "POKEFAN",
-         "sprite": "kx_tp_69.png",
+         "sprite": "exdy_pokefan_f.png",
          "team": [
           312
          ],
@@ -2329825,7 +2329918,7 @@
         "battle": {
          "name": "Poke Fan Lydie",
          "class": "POKEFAN",
-         "sprite": "kx_tp_69.png",
+         "sprite": "exdy_pokefan_f.png",
          "team": [
           311
          ],
@@ -2329890,7 +2329983,7 @@
         "battle": {
          "name": "Poke Fan Tara",
          "class": "POKEFAN",
-         "sprite": "kx_tp_69.png",
+         "sprite": "exdy_pokefan_f.png",
          "team": [
           25
          ],
@@ -2330734,6 +2330827,11 @@
     56
    ]
   },
+  "hidden": {
+   "8,109": "SUPER_POTION",
+   "22,65": "TINY_MUSHROOM",
+   "8,40": "REVIVE"
+  },
   "trainer_spots": [
    "Fairy Tale Girl Imogen",
    "Pokemon Ranger Reed",
@@ -2331548,7 +2331646,7 @@
        "battle": {
         "name": "Furisode Girl Kali",
         "class": "FURISODE_GIRL",
-        "sprite": "kx_tp_105.png",
+        "sprite": "exdy_furisodegirl.png",
         "team": [
          702,
          184
@@ -2331645,7 +2331743,7 @@
        "battle": {
         "name": "Furisode Girl Katherine",
         "class": "FURISODE_GIRL",
-        "sprite": "kx_tp_104.png",
+        "sprite": "exdy_furisodegirl.png",
         "team": [
          685
         ],
@@ -2331678,7 +2331776,7 @@
        "battle": {
         "name": "Furisode Girl Linnea",
         "class": "FURISODE_GIRL",
-        "sprite": "kx_tp_107.png",
+        "sprite": "exdy_furisodegirl.png",
         "team": [
          683
         ],
@@ -2331762,7 +2331860,7 @@
        "battle": {
         "name": "Furisode Girl Blossom",
         "class": "FURISODE_GIRL",
-        "sprite": "kx_tp_106.png",
+        "sprite": "exdy_furisodegirl.png",
         "team": [
          707,
          281,
@@ -2332613,6 +2332711,11 @@
     0
    ]
   },
+  "hidden": {
+   "3,43": "TINY_MUSHROOM",
+   "32,12": "LEAF_STONE",
+   "12,26": "ULTRA_BALL"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2332893,6 +2332996,12 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "44,9": "DUSK_BALL",
+   "47,34": "BURN_HEAL",
+   "49,46": "POKE_BALLS",
+   "83,39": "HYPER_POTION"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2333535,7 +2333644,7 @@
        "battle": {
         "name": "Team Flare Admin",
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_32.png",
+        "sprite": "flare_admin.png",
         "team": [
          559,
          229
@@ -2333911,6 +2334020,12 @@
     108,
     0
    ]
+  },
+  "hidden": {
+   "90,32": "HP_UP",
+   "41,1": "ANTIDOTE",
+   "54,12": "TINY_MUSHROOM",
+   "77,65": "PRETTY_WING"
   },
   "wild_patches": {
    "red": [
@@ -2334835,6 +2334950,11 @@
     104,
     73
    ]
+  },
+  "hidden": {
+   "15,22": "REPEL",
+   "39,67": "RARE_CANDY",
+   "68,72": "BIG_MUSHROOM"
   },
   "wild_patches": {
    "yellow": [
@@ -2336716,6 +2336836,11 @@
    "7,3": "house_gourgeist"
   },
   "edge_to": {},
+  "hidden": {
+   "1,49": "HEAL_BALL",
+   "2,0": "X_SPEED",
+   "23,54": "NUGGET"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2337145,6 +2337270,9 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "56,47": "X_SP_DEF"
+  },
   "trainer_spots": [
    "Artist Salvador",
    "Hiker Ross"
@@ -2337316,6 +2337444,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "21,29": "ICE_HEAL",
+     "49,4": "DUSK_BALL"
+    },
     "links": {
      "43,0": [
       "2f",
@@ -2337685,6 +2337817,12 @@
       }
      }
     ],
+    "hidden": {
+     "48,31": "DIRE_HIT",
+     "14,33": "PEARL",
+     "33,39": "SUPER_POTION",
+     "61,8": "ICE_HEAL"
+    },
     "links": {
      "48,35": [
       "1f",
@@ -2338090,7 +2338228,7 @@
        "battle": {
         "name": "Team Flare Mable",
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_29.png",
+        "sprite": "mable.png",
         "team": [
          229
         ],
@@ -2338152,7 +2338290,7 @@
        "battle": {
         "name": "Team Flare Grunt",
         "class": "TEAM_FLARE",
-        "sprite": "kx_tp_26.png",
+        "sprite": "exdy_teamflare_m.png",
         "team": [
          42
         ],
@@ -2338167,7 +2338305,7 @@
          "partner": {
           "name": "Pokemon Trainer Trevor",
           "class": "PKMN_TRAINER",
-          "sprite": "kx_tp_5.png",
+          "sprite": "trevor.png",
           "team": [
            26,
            142,
@@ -2338182,7 +2338320,7 @@
          "second_trainer": {
           "name": "Team Flare Grunt",
           "class": "TEAM_FLARE",
-          "sprite": "kx_tp_26.png",
+          "sprite": "exdy_teamflare_m.png",
           "team": [
            310
           ],
@@ -2338261,6 +2338399,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "30,52": "ELIXIR",
+     "25,10": "PP_UP"
+    },
     "scenes": [
      {
       "trigger": {
@@ -2339085,6 +2339227,10 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "76,30": "TIMER_BALL",
+   "143,90": "PARALYZE_HEAL"
+  },
   "wild_patches": {
    "rough": [
     [
@@ -2341326,7 +2341472,7 @@
        "battle": {
         "name": "Psychic Harry",
         "class": "PSYCHIC",
-        "sprite": "kx_tp_88.png",
+        "sprite": "exdy_psychic_m.png",
         "team": [
          308
         ],
@@ -2341358,7 +2341504,7 @@
        "battle": {
         "name": "Hex Maniac Melanie",
         "class": "HEX_MANIAC",
-        "sprite": "kx_tp_99.png",
+        "sprite": "exdy_hexmaniac.png",
         "team": [
          282
         ],
@@ -2341391,7 +2341537,7 @@
        "battle": {
         "name": "Psychic Arthur",
         "class": "PSYCHIC",
-        "sprite": "kx_tp_88.png",
+        "sprite": "exdy_psychic_m.png",
         "team": [
          579
         ],
@@ -2341446,7 +2341592,7 @@
        "battle": {
         "name": "Psychic Paschal",
         "class": "PSYCHIC",
-        "sprite": "kx_tp_88.png",
+        "sprite": "exdy_psychic_m.png",
         "team": [
          103
         ],
@@ -2342178,7 +2342324,10 @@
       },
       "_look": "sheet:kx_waitress.png"
      }
-    ]
+    ],
+    "hidden": {
+     "23,0": "SUN_STONE"
+    }
    }
   },
   "inside": {
@@ -2342194,6 +2342343,11 @@
    "34,3": "sundial"
   },
   "edge_to": {},
+  "hidden": {
+   "36,8": "PRETTY_WING",
+   "67,15": "ESCAPE_ROPE",
+   "53,40": "SUPER_REPEL"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2342805,7 +2342959,7 @@
         "flag": "xy_celosia_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_30.png",
+         "sprite": "da_celosia.png",
          "name": "Celosia",
          "team": [
           310,
@@ -2342856,7 +2343010,7 @@
         "flag": "xy_bryony_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_31.png",
+         "sprite": "bryony.png",
          "name": "Bryony",
          "team": [
           510,
@@ -2342944,7 +2343098,7 @@
         "flag": "xy_mable_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_29.png",
+         "sprite": "mable.png",
          "name": "Mable",
          "team": [
           229,
@@ -2343370,7 +2343524,7 @@
         "flag": "xy_xerosic_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_28.png",
+         "sprite": "sd_xerosic.png",
          "name": "Xerosic",
          "team": [
           169,
@@ -2343878,7 +2344032,7 @@
        "flag": "xy_hq_pair_2",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_32.png",
+        "sprite": "flare_admin.png",
         "name": "Team Flare Admin ",
         "team": [
          262,
@@ -2343937,7 +2344091,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "kx_tp_26.png",
+          "sprite": "exdy_teamflare_m.png",
           "name": "Team Flare Grunt ",
           "team": [
            510
@@ -2343965,7 +2344119,7 @@
        "flag": "xy_hq_pair_1",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_32.png",
+        "sprite": "flare_admin.png",
         "name": "Team Flare Admin",
         "team": [
          510,
@@ -2344024,7 +2344178,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "kx_tp_26.png",
+          "sprite": "exdy_teamflare_m.png",
           "name": "Team Flare Grunt",
           "team": [
            560
@@ -2344052,7 +2344206,7 @@
        "flag": "xy_hq_pair_3",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_32.png",
+        "sprite": "flare_admin.png",
         "name": "Team Flare Admin  ",
         "team": [
          560
@@ -2344109,7 +2344263,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "kx_tp_26.png",
+          "sprite": "exdy_teamflare_m.png",
           "name": "Team Flare Grunt  ",
           "team": [
            262
@@ -2344379,7 +2344533,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin",
          "team": [
           454
@@ -2344415,7 +2344569,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin   ",
          "team": [
           42
@@ -2344451,7 +2344605,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin ",
          "team": [
           262
@@ -2344487,7 +2344641,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin    ",
          "team": [
           560
@@ -2344523,7 +2344677,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin  ",
          "team": [
           229
@@ -2344559,7 +2344713,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin     ",
          "team": [
           510
@@ -2344876,6 +2345030,12 @@
     7,
     0
    ]
+  },
+  "hidden": {
+   "8,21": "POKE_BALLS",
+   "41,16": "ETHER",
+   "41,47": "HONEY",
+   "48,43": "SUPER_POTION"
   },
   "wild_patches": {
    "red": [
@@ -2345433,7 +2345593,10 @@
       },
       "_look": "sheet:b2_item_ball.png"
      }
-    ]
+    ],
+    "hidden": {
+     "21,15": "NORMAL_GEM"
+    }
    },
    "tunnel_e": {
     "theme": "room",
@@ -2345748,6 +2345911,12 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "8,34": "DUSK_BALL",
+     "1,22": "HYPER_POTION",
+     "32,2": "MOON_STONE",
+     "73,8": "MAX_REPEL"
+    },
     "links": {
      "61,23": [
       "b1f",
@@ -2346139,6 +2346308,11 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "13,46": "IRON",
+     "54,51": "DIRE_HIT",
+     "46,39": "MAX_POTION"
+    },
     "links": {
      "69,64": [
       "1f",
@@ -2347053,6 +2347227,13 @@
     65
    ]
   },
+  "hidden": {
+   "8,26": "PRETTY_WING",
+   "17,17": "ETHER",
+   "30,37": "BURN_HEAL",
+   "45,45": "PRISM_SCALE",
+   "36,19": "POKE_BALLS"
+  },
   "scenes": [
    {
     "trigger": {
@@ -2347271,6 +2347452,13 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "54,30": "NET_BALL",
+   "70,41": "ANTIDOTE",
+   "43,55": "DAMP_ROCK",
+   "29,43": "ESCAPE_ROPE",
+   "21,43": "TIMER_BALL"
+  },
   "wild_patches": {
    "yellow": [
     [
@@ -2348900,7 +2349088,7 @@
        "battle": {
         "name": "Ace Trainer Theo",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_90.png",
+        "sprite": "exdy_cooltrainer_m.png",
         "team": [
          614,
          584
@@ -2348935,7 +2349123,7 @@
        "battle": {
         "name": "Ace Trainer Shannon",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_79.png",
+        "sprite": "exdy_cooltrainer_f.png",
         "team": [
          615,
          221,
@@ -2348972,7 +2349160,7 @@
        "battle": {
         "name": "Ace Trainer Imelda",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_79.png",
+        "sprite": "exdy_cooltrainer_f.png",
         "team": [
          215,
          91
@@ -2349007,7 +2349195,7 @@
        "battle": {
         "name": "Ace Trainer Viktor",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_90.png",
+        "sprite": "exdy_cooltrainer_m.png",
         "team": [
          225,
          473
@@ -2349740,6 +2349928,11 @@
    "59,8": "house_bulkup"
   },
   "edge_to": {},
+  "hidden": {
+   "46,0": "ICY_ROCK",
+   "32,29": "X_SP_ATK",
+   "38,8": "FULL_HEAL"
+  },
   "scenes": []
  },
  "KALOS_ROUTE_20": {
@@ -2349965,6 +2350158,13 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "63,37": "REPEAT_BALL",
+   "83,88": "ANTIDOTE",
+   "142,12": "MENTAL_HERB",
+   "45,92": "TINY_MUSHROOM",
+   "11,6": "BALM_MUSHROOM"
+  },
   "wild_patches": {
    "red": [
     [
@@ -2351120,6 +2351320,11 @@
    ]
   ],
   "edge_to": {},
+  "hidden": {
+   "8,17": "HONEY",
+   "38,35": "PRETTY_WING",
+   "24,22": "HONEY"
+  },
   "wild_patches": {
    "purple": [
     [
@@ -2355266,6 +2355471,12 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "48,32": "GUARD_SPEC",
+   "3,54": "PP_UP",
+   "50,9": "PEARL_STRING",
+   "26,1": "ELIXIR"
+  },
   "wild_patches": {
    "purple": [
     [
@@ -2356210,7 +2356421,7 @@
       "battle": {
        "name": "Ace Trainer Robbie",
        "class": "ACE_TRAINER",
-       "sprite": "kx_tp_90.png",
+       "sprite": "exdy_cooltrainer_m.png",
        "team": [
         703,
         26,
@@ -2356466,6 +2356677,9 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "25,42": "X_ATTACK"
+    },
     "trainer_spots": [
      "Ace Trainer Bence",
      "Black Belt Markus",
@@ -2356614,6 +2356828,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "6,10": "FULL_HEAL",
+     "11,33": "HYPER_POTION"
+    },
     "trainer_spots": [
      "Backpacker Farid"
     ],
@@ -2356758,6 +2356976,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "16,31": "ULTRA_BALL",
+     "19,0": "SMOOTH_ROCK"
+    },
     "trainer_spots": [
      "Black Belt Ander",
      "Brains & Brawn Arman & Hugo",
@@ -2356956,6 +2357178,10 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "16,32": "REVIVE",
+     "49,32": "PRETTY_WING"
+    },
     "scenes": [
      {
       "trigger": {
@@ -2357148,6 +2357374,9 @@
       "_look": "sheet:b2_item_ball.png"
      }
     ],
+    "hidden": {
+     "57,9": "MAX_REPEL"
+    },
     "trainer_spots": [
      "Pokemon Ranger Petra",
      "Veteran Inga",
@@ -2357289,6 +2357518,10 @@
       }
      }
     ],
+    "hidden": {
+     "24,31": "X_DEFENSE",
+     "30,8": "MAX_ETHER"
+    },
     "trainer_spots": [
      "Hiker Corwin",
      "Artist Vincent",
@@ -2357423,6 +2357656,9 @@
      "_shadows": true
     },
     "people": [],
+    "hidden": {
+     "11,11": "STAR_PIECE"
+    },
     "trainer_spots": [
      "Veteran Gilles",
      "Veteran Catrina",
@@ -2357713,7 +2357949,7 @@
         "battle": {
          "name": "Elite Four Malva",
          "class": "ELITE_FOUR",
-         "sprite": "kx_tp_12.png",
+         "sprite": "malva.png",
          "team": [
           668,
           324,
@@ -2358004,7 +2358240,7 @@
         "battle": {
          "name": "Elite Four Siebold",
          "class": "ELITE_FOUR",
-         "sprite": "kx_tp_14.png",
+         "sprite": "siebold.png",
          "team": [
           693,
           130,
@@ -2358295,7 +2358531,7 @@
         "battle": {
          "name": "Elite Four Wikstrom",
          "class": "ELITE_FOUR",
-         "sprite": "kx_tp_11.png",
+         "sprite": "wikstrom.png",
          "team": [
           707,
           476,
@@ -2358585,7 +2358821,7 @@
         "battle": {
          "name": "Elite Four Drasna",
          "class": "ELITE_FOUR",
-         "sprite": "kx_tp_13.png",
+         "sprite": "drasna.png",
          "team": [
           691,
           621,
@@ -2358980,7 +2359216,7 @@
         "battle": {
          "name": "Champion Diantha",
          "class": "CHAMPION",
-         "sprite": "kx_tp_10.png",
+         "sprite": "diantha.png",
          "team": [
           701,
           697,
@@ -2360420,7 +2360656,7 @@
        "battle": {
         "name": "Ace Trainer Anton",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_90.png",
+        "sprite": "exdy_cooltrainer_m.png",
         "team": [
          110,
          437,
@@ -2360963,6 +2361199,10 @@
    "36,32": "maison"
   },
   "edge_to": {},
+  "hidden": {
+   "29,2": "MAX_REVIVE",
+   "58,22": "PP_UP"
+  },
   "scenes": [
    {
     "trigger": "enter",
@@ -2361081,6 +2361321,9 @@
    ]
   ],
   "edge_to": {},
+  "hidden": {
+   "3,6": "OVAL_STONE"
+  },
   "boss_spot": [
    8,
    8
@@ -2361222,6 +2361465,9 @@
    }
   ],
   "edge_to": {},
+  "hidden": {
+   "53,9": "BIG_NUGGET"
+  },
   "boss_spot": [
    36,
    22
@@ -2361425,7 +2361671,7 @@
      "battle": {
       "name": "Scientist Sonia",
       "class": "SCIENTIST",
-      "sprite": "kx_tp_96.png",
+      "sprite": "exdy_scientist_m.png",
       "team": [
        605,
        601
@@ -2361522,7 +2361768,7 @@
         "battle": {
          "name": "Essentia",
          "class": "PKMN_TRAINER",
-         "sprite": "scientist.png",
+         "sprite": "sd_essentia.png",
          "team": [
           593,
           637
@@ -2361562,7 +2361808,7 @@
         "battle": {
          "name": "Essentia",
          "class": "PKMN_TRAINER",
-         "sprite": "scientist.png",
+         "sprite": "sd_essentia.png",
          "team": [
           547,
           303,
@@ -2361604,7 +2361850,7 @@
         "battle": {
          "name": "Essentia",
          "class": "PKMN_TRAINER",
-         "sprite": "scientist.png",
+         "sprite": "sd_essentia.png",
          "team": [
           53
          ],
@@ -2361642,7 +2361888,7 @@
         "battle": {
          "name": "Essentia",
          "class": "PKMN_TRAINER",
-         "sprite": "scientist.png",
+         "sprite": "sd_essentia.png",
          "team": [
           169,
           687

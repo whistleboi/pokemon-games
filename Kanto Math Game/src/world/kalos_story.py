@@ -152,6 +152,17 @@ def _maison(state, ev):
     intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
     battle = getattr(intro, "next_state", None) or intro
     battle.frontier = fac
+    try:   # (the streak's battles in X's Maison arena: battle_bg's KALOS index, "facility")
+        import os as _os
+        import pygame as _pg
+        from src.world import battle_bg as _bbg
+        from src.utils import Utils as _U
+        _pic = (_bbg.index(game, "KALOS") or {}).get("facility", {}).get("maison")
+        if _pic:
+            _raw = _pg.image.load(_os.path.join(_bbg.folder(game, "KALOS"), _pic)).convert()
+            battle.background = _pg.transform.scale(_raw, (game.width, _U.get_full_dialogue_rect(game).top))
+    except Exception:
+        pass
     _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
     return True
 

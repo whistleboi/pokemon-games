@@ -1,5 +1,6 @@
 # Kalos's content against Pokemon X's file (11-30, Region Checklist "canon content checker"): on every walked place, zone by
-# zone, each of X's item balls (what it holds) and each standing trainer (team and levels). The checker is
+# zone, each of X's item balls (what it holds), hidden items (what, on which tile, reachable) and standing trainers (team
+# and levels). The checker is
 # kanto_handoff/kalos_map_tools/xcanon.py, reading X's content from its out/canon/kalos_x.json (made by "xcanon.py <X .cci>
 # export" with the game file); agreed differences are kalos.py's NO_BALL and xcanon_decisions.json beside the checker.
 # It reads the game's data and runs the map builder only. It also writes kalos_check/CANON.md. Glue after harness_head.py:
@@ -41,6 +42,10 @@ _c = json.load(open(K.CANON, encoding="utf-8"))
 _nb = sum(len(z["balls"]) for z in _c["zones"].values())
 _nt = sum(len(z["trainers"]) for z in _c["zones"].values())
 check(_nb >= 180 and _nt >= 220, f"X's item balls ({_nb}) and standing trainers ({_nt}) in {len(_c['zones'])} zones")
+_nh = sum(len(z.get("hidden") or []) for z in _c["zones"].values())
+check(_nh == 151, f"X's hidden items, all {_nh} (its program's table, xhidden.py)")
+_pp = [h for h in _c["zones"].get("272", {}).get("hidden", []) if h[2] == "POWER_PLANT_PASS"]
+check(len(_pp) == 1, f"a known one reads right: Route 13's hidden Power Plant Pass ({_pp})")
 _sch = _c["trainers"].get("49") or {}
 check(_sch.get("team") == [511, 513, 515] and _sch.get("levels") == [3, 3, 3],
       f"a known one reads right: Route 3's Schoolboy Brighton, Pansage / Pansear / Panpour Lv. 3 ({_sch})")
@@ -57,7 +62,7 @@ for z in sorted(ours, key=int):
         a = sum(1 for x in agreed if x[1] == z)
         print(f"   ok  zone {z} {'/'.join(ours[z]['keys'])}: as X ({n} balls and trainers" + (f", {a} agreed differences)" if a else ")"))
 check(not unwalked, f"every X zone with balls or trainers has a map of ours ({unwalked})")
-check(met >= 390, f"{met} of X's balls and trainers met, {len(agreed)} agreed differences, {len(gaps)} differences")
+check(met >= 530, f"{met} of X's balls and trainers met, {len(agreed)} agreed differences, {len(gaps)} differences")
 for kind, z, keys, what, call in agreed:
     print(f"   ..  agreed: zone {z} {'/'.join(keys)} [{kind}] {what} - {call}")
 
