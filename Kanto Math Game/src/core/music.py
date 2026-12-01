@@ -405,8 +405,9 @@ class MusicManager:
             mons = [p for p in (getattr(battle, "opponent_team", None) or []) if p is not None]
             pid = getattr(mons[0], "id", None) if mons else None
             name = (table.get("legends") or {}).get(str(pid)) if pid is not None else None
-        elif what == "eyes":
-            name = (table.get("eyes") or {}).get(class_key(getattr(battle, "trainer_class", "")))
+        elif what == "eyes":   # (11-30: Black 2's class table; "eyes_names" for a trainer whose own line differs - a girl School Kid)
+            name = ((table.get("eyes_names") or {}).get(str(getattr(battle, "trainer_name", "") or ""))
+                    or (table.get("eyes") or {}).get(class_key(getattr(battle, "trainer_class", ""))))
         else:
             kinds = table.get("kinds") or {}
             name = (table.get("trainers") or {}).get(str(getattr(battle, "trainer_name", "") or ""))
