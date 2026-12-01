@@ -95,8 +95,21 @@ check(_own(_B("RIVAL", "Hugh"), "trainers") == "vs_hue", f"the rival, Hugh: his 
 check([_own(_B("", n), "trainers") for n in ("N", "Ghetsis", "Colress", "Boss Trainer Benga", "Cynthia")]
       == ["vs_swan_n", "vs_new_g_cis", "vs_achroma", "vs_banjirou", "vs_shirona"], "N, Ghetsis, Colress, Benga, Cynthia: each their own")
 check(_own(_B("YOUNGSTER", "Youngster Wes"), "trainers") == "", "an ordinary trainer: the usual trainer battle theme")
-check([_own(_B(c), "eyes") for c in ("DANCER", "HARLEQUIN", "PLASMA")] == ["eye_dancer", "eye_clown", "eye_neo_plasma"],
-      "eyes meet: the Dancer's, the Harlequin's and Team Plasma's own")
+_ey = [_own(_B(c), "eyes") for c in ("YOUNGSTER", "LASS", "TWINS", "ACE_TRAINER", "PSYCHIC", "HIKER", "SOCIALITE", "TEAM_PLASMA")]
+check(_ey == ["eye_01", "eye_02", "eye_03", "eye_04", "eye_08", "eye_11", "eye_13", "eye_neo_plasma"],
+      f"eyes meet, by Black 2's class table (11-30): Youngster, Lass, Twins, Ace Trainer, Psychic, Hiker, Socialite, Plasma ({_ey})")
+check(_own(_B("SCHOOL_KID", "School Kid Alan"), "eyes") == "eye_01" and _own(_B("SCHOOL_KID", "School Kid Serena"), "eyes") == "eye_02",
+      "...a boy School Kid gets the boys' theme, a girl the girls' (by name, where the class line differs)")
+_eyes = set(table["eyes"].values()) | set(table.get("eyes_names", {}).values())
+check(all(os.path.isfile(f"assets/music/unova/{n}.ogg") for n in _eyes), f"every eyes-meet track is there ({len(_eyes)})")
+_used = set()
+for _a in g.loader.area_data["STORY_PROGRESSION"].values():
+    if isinstance(_a, dict) and _a.get("region") == "UNOVA":
+        _used |= {_music.class_key(t.get("class")) for t in _a.get("trainer_pool") or [] if isinstance(t, dict)}
+_not_b2 = {"GYM_LEADER", "ELITE_FOUR", "CHAMPION", "PKMN_TRAINER", "ROCKET_LEADER", "CAMPER", "",   # (no class line of their own,
+           "BEEKEEPER", "BIRD_KEEPER", "BUG_CATCHER", "ENGINEER", "ILLUSIONIST", "PICNICKER", "PIRATE", "SAILOR", "TOURIST"}   # or not Black 2's: the shared themes)
+_none = sorted(c for c in _used - _not_b2 if c not in table["eyes"])
+check(not _none, f"every Black 2 class Unova's trainers use has its eyes-meet theme (missing {_none})")
 check([_own(_B(mons=[m]), "legends") for m in (646, 638, 641, 377, 485, 25)] == ["vs_kyuramu", "vs_uma", "vs_rai", "vs_regi", "vs_dplegend", ""],
       "legends: Kyurem, the Swords of Justice, the Forces of Nature, the Regi, Sinnoh's; an ordinary Pokemon none")
 M.kind = "wild"
