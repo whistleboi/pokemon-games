@@ -4132,6 +4132,211 @@ _add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _lk["x"], _lk["y"] + 2), [
 MAPS.update({"PONI_GROVE": PONI_GROVE, "PONI_PLAINS": PONI_PLAINS, "PONI_COAST": PONI_COAST, "PONI_GAUNTLET": PONI_GAUNTLET,
              "PONI_MEADOW": PONI_MEADOW})
 
+# ==================================================================================================== batch 12a (main)
+# The altar and Necrozma, USUM part 25 (Bulbapedia, in our words): up the stairs from the trial site to the Altar of the
+# Sunne / Moone (Ultra Moon's own altar, both sides); you and Lillie play the two flutes, Nebby evolves into Solgaleo
+# (Sun) / Lunala (Moon) - and Necrozma tears out of a wormhole with Lusamine and Guzma behind it, fuses with Nebby and
+# battles you (Dusk Mane / Dawn Wings Necrozma Lv. 50). It flees; the Ultra Recon Squad lend you their legend and the
+# Ultra Warp Ride to Ultra Megalopolis; at the top of Megalo Tower Necrozma bursts into Ultra Necrozma (Lv. 60, +1 to
+# every stat). Light returns; Zossie / Phyco give you a Poipole; back at the altar Lusamine gives three Beast Balls.
+# Left: walking Ultra Megalopolis's plaza and the tower's lift (the file moves you by cut-scene: the ride lands you at the
+# top), the Sunne altar's own look on the Sun side (Ultra Moon's altar for both).
+ALTAR_RITE, NECRO_FUSED, ULTRA_DONE = "al_altar_rite", "al_necrozma_fused", "al_ultra_necrozma"
+
+# the trial site's stairs up to the altar, once the Dragonium Z is yours
+_trial = VAST_PONI_CANYON["rooms"]["trial"]
+_ad = next(d for d in GEO["PONI_TRIAL"]["doors"] if d["id"] == 304)
+_rows_set(_trial, [(_ad["x"], _ad["y"])], "k")
+_trial["exits"]["k"] = "ALTAR_SUNNE_MOONE"
+_bar(_trial, [(_ad["x"], _ad["y"])], ["al_dragonium"], ["(The way up to the altar... the trial isn't done yet.)"])
+
+_FUSED = {s: {"name": "Necrozma", "class": "POKEMON", "sprite": "lillie.png", "team": [sid], "levels": [50],
+              "movesets": {str(sid): mv}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+              "dialogue": {"player_won": ["(Necrozma tears itself free of Nebby and flees back into the wormhole.)"]}}
+          for s, sid, mv in ((SIDE_SUN, 7001, ["SUNSTEEL-STRIKE", "MORNING-SUN", "PSYCHO-CUT", "NIGHT-SLASH"]),
+                             (_SIDE_MOON, 7002, ["MOONGEIST-BEAM", "MOONLIGHT", "PSYCHIC", "POWER-GEM"]))}
+_top = _room("ALTAR_TOP", {}, 282, title="The Altar")
+_add_person(_top, *_open_near("ALTAR_TOP", 23, 44), [
+    {"text": "Lillie", "action": "EVENT", "_look": _LILLIE, "condition": ["al_dragonium", "not:" + ALTAR_RITE, s],
+     "event": {"lines": ["Lillie: This is it... Let's play them together.", "(You and Lillie play the Sun Flute and the Moon Flute.)",
+                         "(A beam of light falls on the altar - Nebby rises into it... and evolves into %s!)" % legend,
+                         "(The sky tears open. Lusamine and Guzma tumble out of an Ultra Wormhole - and behind them, Necrozma!)",
+                         "(Necrozma strikes Nebby down and forces itself onto it!)"],
+               "flag": ALTAR_RITE, "also_flags": [NECRO_FUSED], "battle": _FUSED[s]}}
+    for s, legend in ((SIDE_SUN, "Solgaleo"), (_SIDE_MOON, "Lunala"))] + [
+    {"text": "Ultra Recon Squad", "action": "EVENT", "condition": [ALTAR_RITE, "not:" + ULTRA_DONE],
+     "event": {"lines": ["Ultra Recon Squad: Necrozma has stolen Nebby's light and fled to our world, Ultra Megalopolis.",
+                         "Ultra Recon Squad: Take our legend - ride the Ultra Warp Ride through Ultra Space. Megalo Tower is "
+                         "where it will be. Please... save our light.", "(You fly through Ultra Space...)"],
+               "travel": "MEGALO_TOWER", "land_floor": [0, 31, 13]}},
+    {"text": "Lusamine", "action": "EVENT", "_look": _LUSAMINE, "condition": [ULTRA_DONE, "not:al_beast_balls"],
+     "event": {"lines": ["Lusamine: ...You brought the light back. Take these Beast Balls - they're made for Ultra Beasts.",
+                         "{player_name} received three Beast Balls!",
+                         "Lillie: Mother and I will take Nebby to Aether Paradise to rest. Thank you... for everything."],
+               "gift_item": {"BEAST_BALL": 3}, "flag": "al_beast_balls"}},
+    _say("Lillie", "Lillie: Hapu and Mina are waiting for you at Seafolk Village. Your last trials!", _look=_LILLIE,
+         condition=["al_beast_balls"])])
+ALTAR_SUNNE_MOONE = route("ALTAR_STAIRS", {}, exits={302: ("e", "VAST_PONI_CANYON")}, doors={301: ("house", "top")},
+                          rooms={"top": _top})
+_rooms_out(ALTAR_SUNNE_MOONE, {"top": next((d["x"], d["y"]) for d in GEO["ALTAR_STAIRS"]["doors"] if d["id"] == 301)})
+
+# Megalo Tower: its top (zone 325) walked, the lift hall (324) a room behind it
+MEGALO_TOWER = route("MEGALO_TOP", {}, doors={301: ("house", "lift")},
+                     rooms={"lift": _room("MEGALO_324", {}, 325, title="Megalo Tower")})
+_rooms_out(MEGALO_TOWER, {"lift": next((d["x"], d["y"]) for d in GEO["MEGALO_TOP"]["doors"] if d["id"] == 301)})
+MEGALO_TOWER["landings"] = [[31, 13]]
+_add_person(MEGALO_TOWER, *_open_near("MEGALO_TOP", 19, 19), [
+    {"text": "Necrozma", "action": "EVENT", "_look": "mon:800", "condition": ["not:" + ULTRA_DONE],
+     "event": {"lines": ["(Necrozma floats above the tower, drinking in the last of the light...)",
+                         "(It blazes up - Ultra Burst! Ultra Necrozma, the dragon of light!)"], "flag": ULTRA_DONE,
+               "battle": {"name": "Ultra Necrozma", "class": "POKEMON", "sprite": "lillie.png", "team": [7003], "levels": [60],
+                          "movesets": {"7003": ["PHOTON-GEYSER", "SMART-STRIKE", "POWER-GEM", "DRAGON-PULSE"]},
+                          "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                          "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1}},
+                          "dialogue": {"player_won": ["(Ultra Necrozma vanishes. Light pours back into the tower and across "
+                                                      "the city!)"]}}}}])
+_add_person(MEGALO_TOWER, *_open_near("MEGALO_TOP", 20, 15), [
+    {"text": "Ultra Recon Squad", "action": "EVENT", "condition": [ULTRA_DONE, "not:al_poipole"],
+     "event": {"lines": ["Ultra Recon Squad: The light... it's back! Thank you, from all of Ultra Megalopolis.",
+                         "Ultra Recon Squad: Take this Poipole. It wants to see your world.", "{player_name} received a Poipole!"],
+               "gift_pokemon": 803, "gift_level": 40, "flag": "al_poipole"}},
+    {"text": "Ultra Recon Squad", "action": "EVENT", "condition": ["al_poipole"],
+     "event": {"lines": ["Ultra Recon Squad: We'll take you home to the altar."],
+               "travel": "ALTAR_SUNNE_MOONE", "land_floor": [1, 23, 58]}}])
+MAPS.update({"ALTAR_SUNNE_MOONE": ALTAR_SUNNE_MOONE, "MEGALO_TOWER": MEGALO_TOWER})
+
+
+# ==================================================================================================== batch 12b (main)
+# Mina's trial and Hapu's grand trial, USUM part 26: Mina's houseboat (the Whiscash ship) opens; she battles you and gives
+# the Pink Petal, then sends you round Alola's captains for the other six - Ilima at Hau'oli Cemetery, Mallow (Sun) /
+# Lana (Moon) at Lush Jungle for two, Kiawe at Wela Volcano Park, Sophocles at Hokulani (a battle on the Sun side), Nanu
+# at the Aether House (a battle on the Moon side; Guzma's Grip Claw at the door). Back at the houseboat the Rainbow Flower
+# draws out Totem Ribombee (Lv. 55, +2 to every stat; Pelipper, then Blissey): the Fairium Z. Hapu's grand trial on
+# Exeggutor Island: the Groundium Z, the Poni stamp - the island challenge done, the League open (al_necrozma_done:
+# alola-2's batch 13 starts from it).
+MINA_MET, MINA_DONE, HAPU_DONE = "al_mina_battle", "al_mina_trial", "al_hapu_grand"
+PETALS = ("al_petal_orange", "al_petal_green", "al_petal_red", "al_petal_yellow", "al_petal_purple")
+_KIAWE_S, _ILIMA_S = "sheet:al_kiawe.png", "sheet:al_ilima.png"
+
+
+def _captain(flag, need, who, look, cls, sprite, team, levels, moves, held, petal_lines, also=()):
+    """A captain who battles you for a petal (USUM part 26): the battle, then the petal."""
+    return [{"text": who, "action": "EVENT", "_look": look, "condition": list(need) + ["not:" + flag],
+             "event": {"lines": ["%s: Mina's trial, huh? A petal's yours - if you can beat me!" % who.split()[-1]],
+                       "flag": flag, "also_flags": list(also),
+                       "battle": _fight(who, cls, sprite, team, levels, moves, petal_lines[0], balls=4, held=held,
+                                        is_boss_battle=True)}},
+            _say(who, petal_lines[1], _look=look, condition=[flag])]
+
+
+# ---- the houseboat: Seafolk's doors 304 / 305 (the Whiscash ship) into Mina's room
+_hb = _room("SEAFOLK_ROOM_296", {}, 272, title="Mina's Houseboat")
+SEAFOLK_VILLAGE["rooms"]["houseboat"] = _hb
+_sd = {d["id"]: (d["x"], d["y"]) for d in GEO["SEAFOLK_VILLAGE"]["doors"]}
+for _w in (304, 305):
+    _rows_set(SEAFOLK_VILLAGE, [_sd[_w]], "D")
+    SEAFOLK_VILLAGE["inside"]["%d,%d" % _sd[_w]] = "houseboat"
+_rooms_out(SEAFOLK_VILLAGE, {"houseboat": _sd[304]})
+_outs(_hb, "SEAFOLK_ROOM_296", "SEAFOLK_VILLAGE")
+_bar(SEAFOLK_VILLAGE, [_sd[304], _sd[305]], ["al_beast_balls"], ["(The houseboat's door is shut. Mina's still painting.)"])
+_add_person(_hb, *_open_near("SEAFOLK_ROOM_296", 13, 8), [
+    {"text": "Mina", "action": "EVENT", "_look": _MINA, "condition": ["not:" + MINA_MET],
+     "event": {"lines": ["Mina: There you are! My trial starts now - with me!"], "flag": MINA_MET,
+               "battle": _fight("Captain Mina", "CAPTAIN", "mina.png", [303, 210, 743], [51, 51, 51],
+                                {303: ["IRON-HEAD", "PLAY-ROUGH", "SUCKER-PUNCH"], 210: ["STONE-EDGE", "PLAY-ROUGH", "EARTHQUAKE"],
+                                 743: ["POLLEN-PUFF", "DAZZLING-GLEAM", "PSYCHIC"]},
+                                "Mina: Lovely! Here's the Pink Petal. Now bring me the other captains' petals - all six!",
+                                balls=5, held=[None, None, "FAIRIUM_Z"], is_boss_battle=True)}},
+    {"text": "Mina", "action": "EVENT", "_look": _MINA, "condition": [MINA_MET] + list(PETALS) + ["not:" + MINA_DONE],
+     "event": {"lines": ["Mina: All seven! I'll weave them into a Rainbow Flower... smell that?",
+                         "(The flower's scent fills the room - and something huge buzzes in through the window!)"],
+               "flag": MINA_DONE,
+               "battle": {"name": "Totem Ribombee", "class": "POKEMON", "sprite": "mina.png", "team": [743], "levels": [55],
+                          "movesets": {"743": ["BUG-BUZZ", "DRAINING-KISS", "QUIVER-DANCE", "DAZZLING-GLEAM"]},
+                          "held": ["OCCA_BERRY"], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                          "totem": {"aura": {"ATK": 2, "DEF": 2, "SPA": 2, "SPD": 2, "SPE": 2},
+                                    "ally": {"id": 279, "level": 52, "moves": ["STOCKPILE", "SCALD", "SPIT-UP", "SEED-BOMB"]},
+                                    "ally2": {"id": 242, "level": 53, "moves": ["HEAL-PULSE", "LIGHT-SCREEN", "HELPING-HAND",
+                                                                                "DAZZLING-GLEAM"]}},
+                          "dialogue": {"player_won": ["(Totem Ribombee buzzes away, dusted in pollen.)"]}}}},
+    {"text": "Mina", "action": "EVENT", "_look": _MINA, "condition": [MINA_DONE, "not:al_fairium"],
+     "event": {"lines": ["Mina: That was the very last trial. Here - the Fairium Z!", "{player_name} received the Fairium Z!",
+                         "Mina: Hapu's waiting for you on Exeggutor Island. Her grand trial, at last!"],
+               "gift_item": {"FAIRIUM_Z": 1}, "flag": "al_fairium"}},
+    _say("Mina", "Mina: Petals, please! Ilima at Hau'oli Cemetery, Mallow and Lana at Lush Jungle, Kiawe at Wela, "
+         "Sophocles at Hokulani, and Nanu at the Aether House.", _look=_MINA, condition=[MINA_MET, "not:" + MINA_DONE]),
+    _say("Mina", "Mina: Exeggutor Island - the chief's boat will take you.", _look=_MINA, condition=["al_fairium"])])
+
+# ---- the captains' petals
+_add_person(HAUOLI_CEMETERY, *_open_near("HAUOLI_CEMETERY", 20, 20), _captain(
+    "al_petal_orange", [MINA_MET], "Captain Ilima", _ILIMA_S, "CAPTAIN", "ilima_trial_captain.png", [735, 235, 775], [51, 51, 51],
+    {735: ["CRUNCH", "HYPER-FANG", "SUPER-FANG"], 235: ["EXTREME-SPEED", "FLAMETHROWER", "SURF", "ENERGY-BALL"],
+     775: ["SUCKER-PUNCH", "WOOD-HAMMER", "SLAM"]}, [None, None, "NORMALIUM_Z"],
+    ["Ilima: Splendid! The Orange Petal is yours.", "Ilima: Give my best to Mina!"]))
+for _s, _who, _look, _team, _mv, _z in (
+        (SIDE_SUN, "Captain Mallow", _MALLOW, [709, 756, 763], {709: ["HORN-LEECH", "SHADOW-CLAW", "LEECH-SEED"],
+                                                                756: ["MOONBLAST", "GIGA-DRAIN", "SPORE"],
+                                                                763: ["TROP-KICK", "LOW-SWEEP", "U-TURN"]}, "GRASSIUM_Z"),
+        (_SIDE_MOON, "Captain Lana", _LANA, [171, 91, 752], {171: ["DISCHARGE", "HYDRO-PUMP", "THUNDER-WAVE"],
+                                                            91: ["SPIKE-CANNON", "ICICLE-CRASH", "SPIKES"],
+                                                            752: ["LIQUIDATION", "LEECH-LIFE", "CRUNCH"]}, "WATERIUM_Z")):
+    _add_person(LUSH_JUNGLE, *_open_near("LUSH_JUNGLE", 30 if _s == SIDE_SUN else 32, 30), [
+        dict(o, condition=list(o["condition"]) + [_s]) for o in _captain(
+            "al_petal_green", [MINA_MET], _who, _look, "CAPTAIN", "mallow.png" if _s == SIDE_SUN else "lana.png", _team, [51, 51, 51],
+            _mv, [None, None, _z], ["%s: You win! The Green Petal - and the Blue one too." % _who.split()[-1],
+                                    "%s: Mina's trial is the prettiest one!" % _who.split()[-1]])])
+_add_person(WELA_VOLCANO_PARK, *_open_near("WELA_VOLCANO_PARK", 20, 20), _captain(
+    "al_petal_red", [MINA_MET], "Captain Kiawe", _KIAWE_S, "CAPTAIN", "kiawe.png", [59, 663, 2018], [51, 51, 51],
+    {59: ["CRUNCH", "FLARE-BLITZ", "EXTREME-SPEED"], 663: ["QUICK-ATTACK", "FLAME-CHARGE", "BRAVE-BIRD"],
+     2018: ["FLAME-WHEEL", "SHADOW-BONE", "BONEMERANG"]}, [None, None, "FIRIUM_Z"],
+    ["Kiawe: Burning bright! The Red Petal is yours.", "Kiawe: Dance on to the next captain!"]))
+_add_person(MOUNT_HOKULANI, *_open_near("MOUNT_HOKULANI", 30, 30), [
+    dict(o, condition=list(o["condition"]) + [SIDE_SUN]) for o in _captain(
+        "al_petal_yellow", [MINA_MET], "Captain Sophocles", "sheet:al_sophocles.png", "CAPTAIN", "sophocles.png", [777, 462, 2014],
+        [51, 51, 51], {777: ["SPIKY-SHIELD", "ZING-ZAP", "FELL-STINGER"], 462: ["FLASH-CANNON", "DISCHARGE", "TRI-ATTACK"],
+                       2014: ["STONE-EDGE", "THUNDER-PUNCH", "STEAMROLLER"]}, [None, None, "ELECTRIUM_Z"],
+        ["Sophocles: Power down... You win. The Yellow Petal!", "Sophocles: Molayne says hi!"])] + [
+    {"text": "Captain Sophocles", "action": "EVENT", "_look": "sheet:al_sophocles.png",
+     "condition": [MINA_MET, _SIDE_MOON, "not:al_petal_yellow"],
+     "event": {"lines": ["Sophocles: Mina's petal? Here, take the Yellow Petal. No battle - I'm still tuning my Togedemaru."],
+               "flag": "al_petal_yellow"}}])
+_ahs = ALOLA_ROUTE_15["rooms"]["aether_house"]
+_add_person(_ahs, *_open_near("AETHER_HOUSE", 10, 7), [
+    dict(o, condition=list(o["condition"]) + [_SIDE_MOON]) for o in _captain(
+        "al_petal_purple", [MINA_MET], "Kahuna Nanu", _NANU, "KAHUNA", "nanu_kahuna_ula_ula_grand_trial.png", [302, 359, 2011],
+        [52, 52, 53], {302: ["POWER-GEM", "SHADOW-BALL", "DARK-PULSE"], 359: ["NIGHT-SLASH", "PSYCHO-CUT", "SUCKER-PUNCH"],
+                       2011: ["POWER-GEM", "FAKE-OUT", "DARK-PULSE"]}, [None, None, "DARKINIUM_Z"],
+        ["Nanu: ...Fine. The Purple Petal. Acerola left it with me.", "Nanu: Go on, kid."])] + [
+    {"text": "Kahuna Nanu", "action": "EVENT", "_look": _NANU, "condition": [MINA_MET, SIDE_SUN, "not:al_petal_purple"],
+     "event": {"lines": ["Nanu: The petal Acerola's supposed to give? Here. The Purple Petal. Don't make me battle."],
+               "flag": "al_petal_purple"}}])
+_add_person(ALOLA_ROUTE_15, *_open_near("ALOLA_ROUTE_15", 118, 66), [
+    {"text": "Guzma", "action": "EVENT", "_look": _GUZMA, "condition": [MINA_MET, "not:al_grip_claw"],
+     "event": {"lines": ["Guzma: ...Hey. You saved Lusamine. Saved me too, I guess. Take this - don't make it weird.",
+                         "{player_name} received a Grip Claw!"], "gift_item": {"GRIP_CLAW": 1}, "flag": "al_grip_claw"}}])
+
+# ---- Hapu's grand trial on Exeggutor Island
+_add_person(EXEGGUTOR_ISLAND, *_open_near("EXEGGUTOR_ISLAND", 24, 68), [
+    {"text": "Kahuna Hapu", "action": "EVENT", "_look": _HAPU, "condition": ["al_fairium", "not:" + HAPU_DONE],
+     "event": {"lines": ["Hapu: You've come. Poni's grand trial - the last of your island challenge. Show me everything!"],
+               "flag": HAPU_DONE, "heal": True,
+               "battle": _fight("Island Kahuna Hapu", "KAHUNA", "hapu_kahuna_poni_grand_trial.png", [623, 423, 330, 750],
+                                [53, 53, 53, 54], {623: ["HAMMER-ARM", "EARTHQUAKE", "SHADOW-PUNCH", "STEALTH-ROCK"],
+                                                   423: ["MUDDY-WATER", "MUD-BOMB", "RECOVER"], 330: ["EARTH-POWER", "DRAGON-BREATH"],
+                                                   750: ["HEAVY-SLAM", "EARTHQUAKE", "DOUBLE-KICK", "PAYBACK"]},
+                                "Hapu: ...You are the real thing. Well done.", balls=8, held=[None, None, None, "GROUNDIUM_Z"],
+                                is_boss_battle=True)}},
+    {"text": "Kahuna Hapu", "action": "EVENT", "_look": _HAPU, "condition": [HAPU_DONE, "not:al_groundium"],
+     "event": {"lines": ["Hapu: The Groundium Z. And this - the Poni Trial Completion stamp.",
+                         "{player_name} received the Groundium Z!",
+                         "Hapu stamped your Trainer Passport: the island challenge is complete!",
+                         "Hapu: The Pokemon League waits on Mount Lanakila. Tapu Village's stairway is open to you now."],
+               "gift_item": {"GROUNDIUM_Z": 1}, "give_badge": "PONI_STAMP", "flag": "al_groundium",
+               "also_flags": ["al_necrozma_done"]}},
+    _say("Kahuna Hapu", "Hapu: Mount Lanakila. Go and become Alola's first Champion.", _look=_HAPU,
+         condition=["al_groundium"])])
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),

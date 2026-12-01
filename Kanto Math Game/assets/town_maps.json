@@ -2366076,7 +2366076,7 @@
    "ccccccccccccc................N.ccccccccccc",
    "cccccccccccccc...ccccccc...cccccNccccccccc",
    "ccccccccccc.......X............c..cccccccc",
-   "ccccccccccc\"\"..................c..cccccccc",
+   "ccccccccccc\"\".......N..........c..cccccccc",
    "cccccccccc\"\"\"\".................c..cccccccc",
    "cccccccccc\"\"\"\"ccccccc....ccccccc..cccccccc",
    "cccccccccc\"\"\"\"ccccccc....ccccccc..cccccccc",
@@ -2366162,6 +2366162,84 @@
      "flag": "al_item_hauoli_cemetery_2566"
     }
    },
+   [
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "al_mina_battle",
+      "not:al_petal_orange"
+     ],
+     "event": {
+      "lines": [
+       "Ilima: Mina's trial, huh? A petal's yours - if you can beat me!"
+      ],
+      "flag": "al_petal_orange",
+      "also_flags": [],
+      "battle": {
+       "name": "Captain Ilima",
+       "class": "CAPTAIN",
+       "sprite": "ilima_trial_captain.png",
+       "team": [
+        735,
+        235,
+        775
+       ],
+       "levels": [
+        51,
+        51,
+        51
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Ilima: Splendid! The Orange Petal is yours."
+        ]
+       },
+       "movesets": {
+        "735": [
+         "CRUNCH",
+         "HYPER-FANG",
+         "SUPER-FANG"
+        ],
+        "235": [
+         "EXTREME-SPEED",
+         "FLAMETHROWER",
+         "SURF",
+         "ENERGY-BALL"
+        ],
+        "775": [
+         "SUCKER-PUNCH",
+         "WOOD-HAMMER",
+         "SLAM"
+        ]
+       },
+       "held": [
+        null,
+        null,
+        "NORMALIUM_Z"
+       ],
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Captain Ilima",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ilima: Give my best to Mina!"
+      ]
+     },
+     "_look": "sheet:al_ilima.png",
+     "condition": [
+      "al_petal_orange"
+     ]
+    }
+   ],
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2375043,7 +2375121,7 @@
    "ccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"ccccccc",
    "ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"\"cccccc",
    "cccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"...\"\"\"\"ccccccc",
-   "cccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"..\"\"\"\"ccccccc",
+   "cccc......Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"..\"\"\"\"ccccccc",
    "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"....\"\"ccccccc",
    "ccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"X......ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"......ccccccc",
@@ -2375144,6 +2375222,83 @@
      ]
     }
    },
+   [
+    {
+     "text": "Captain Kiawe",
+     "action": "EVENT",
+     "_look": "sheet:al_kiawe.png",
+     "condition": [
+      "al_mina_battle",
+      "not:al_petal_red"
+     ],
+     "event": {
+      "lines": [
+       "Kiawe: Mina's trial, huh? A petal's yours - if you can beat me!"
+      ],
+      "flag": "al_petal_red",
+      "also_flags": [],
+      "battle": {
+       "name": "Captain Kiawe",
+       "class": "CAPTAIN",
+       "sprite": "kiawe.png",
+       "team": [
+        59,
+        663,
+        2018
+       ],
+       "levels": [
+        51,
+        51,
+        51
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Kiawe: Burning bright! The Red Petal is yours."
+        ]
+       },
+       "movesets": {
+        "59": [
+         "CRUNCH",
+         "FLARE-BLITZ",
+         "EXTREME-SPEED"
+        ],
+        "663": [
+         "QUICK-ATTACK",
+         "FLAME-CHARGE",
+         "BRAVE-BIRD"
+        ],
+        "2018": [
+         "FLAME-WHEEL",
+         "SHADOW-BONE",
+         "BONEMERANG"
+        ]
+       },
+       "held": [
+        null,
+        null,
+        "FIRIUM_Z"
+       ],
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Captain Kiawe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kiawe: Dance on to the next captain!"
+      ]
+     },
+     "_look": "sheet:al_kiawe.png",
+     "condition": [
+      "al_petal_red"
+     ]
+    }
+   ],
    [
     {
      "text": "Trial Guide",
@@ -2379926,7 +2380081,7 @@
    "cccccccccccccccccccccccccc...c...............ccccccccc...ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...c..............cccccccccc...ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cc......cc.....DBcccccccc...ccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc....c.......c......ccccccccc....cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...Nc.......c......ccccccccc....cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc....cc.....c......ccccccccc....cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc.......c..c........cccccccc....cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc.e................cccccccc....cccccccccccccccccccccc",
@@ -2380085,6 +2380240,101 @@
      "flag": "al_item_hokulani_2858"
     }
    },
+   [
+    {
+     "text": "Captain Sophocles",
+     "action": "EVENT",
+     "_look": "sheet:al_sophocles.png",
+     "condition": [
+      "al_mina_battle",
+      "not:al_petal_yellow",
+      "world:alola_story:version_sun"
+     ],
+     "event": {
+      "lines": [
+       "Sophocles: Mina's trial, huh? A petal's yours - if you can beat me!"
+      ],
+      "flag": "al_petal_yellow",
+      "also_flags": [],
+      "battle": {
+       "name": "Captain Sophocles",
+       "class": "CAPTAIN",
+       "sprite": "sophocles.png",
+       "team": [
+        777,
+        462,
+        2014
+       ],
+       "levels": [
+        51,
+        51,
+        51
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Sophocles: Power down... You win. The Yellow Petal!"
+        ]
+       },
+       "movesets": {
+        "777": [
+         "SPIKY-SHIELD",
+         "ZING-ZAP",
+         "FELL-STINGER"
+        ],
+        "462": [
+         "FLASH-CANNON",
+         "DISCHARGE",
+         "TRI-ATTACK"
+        ],
+        "2014": [
+         "STONE-EDGE",
+         "THUNDER-PUNCH",
+         "STEAMROLLER"
+        ]
+       },
+       "held": [
+        null,
+        null,
+        "ELECTRIUM_Z"
+       ],
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Captain Sophocles",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sophocles: Molayne says hi!"
+      ]
+     },
+     "_look": "sheet:al_sophocles.png",
+     "condition": [
+      "al_petal_yellow",
+      "world:alola_story:version_sun"
+     ]
+    },
+    {
+     "text": "Captain Sophocles",
+     "action": "EVENT",
+     "_look": "sheet:al_sophocles.png",
+     "condition": [
+      "al_mina_battle",
+      "not:world:alola_story:version_sun",
+      "not:al_petal_yellow"
+     ],
+     "event": {
+      "lines": [
+       "Sophocles: Mina's petal? Here, take the Yellow Petal. No battle - I'm still tuning my Togedemaru."
+      ],
+      "flag": "al_petal_yellow"
+     }
+    }
+   ],
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2382257,7 +2382507,7 @@
    "oooooooooooooooooccooooooooooooooooooooooooooooooooooccccccc\"\"\"...ccooooooooooossoooooooooooc\"\"\"\"\"\"\"\"\"ccccccccccccc.DAcccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooccooooooooooooooooooooooooooooooooooooccccc\"\"....ccoooooooooocsNoooooooooocc\"\"\"\"\"\"\"\"\"ccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooooooooooooooccccoooooooooooooooooooooocccc......ccoooooooooossooooooooooocc\"\"\"\"\"\"\"\"\".cccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
-   "oooooooooooooooooccooooooooooccccccccccooooooooooooooooocccc.......coooooooooossooooooooooccc.\"X\"\"\"\"\"..ccccccccccccN.ccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccooooooooooccccccccccooooooooooooooooocccc.......coooooooooossooooooooooccc.\"X\"\"\"\"\"..ccccccccccccNNccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooocccooooooooocccccccccccoooooooccccooooooccc.......ccooooooooossoooooooooooccc.c\"\"\".....ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooooooooooooooccccccccccccoooooocccccoooooocc........cooooooooossooooooooooo...............ccccccccc...cccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooocccoooooooooccccccccccccoooooccccccooooooooo.......coooooooooossoooooooooo...................ccccc...cccccccccccccccccccccccccccccccccccccccccc",
@@ -2382426,6 +2382676,27 @@
       "al_plumeria_r15",
       "not:al_guzma_shady"
      ]
+    }
+   ],
+   [
+    {
+     "text": "Guzma",
+     "action": "EVENT",
+     "_look": "sheet:al_guzma.png",
+     "condition": [
+      "al_mina_battle",
+      "not:al_grip_claw"
+     ],
+     "event": {
+      "lines": [
+       "Guzma: ...Hey. You saved Lusamine. Saved me too, I guess. Take this - don't make it weird.",
+       "{player_name} received a Grip Claw!"
+      ],
+      "gift_item": {
+       "GRIP_CLAW": 1
+      },
+      "flag": "al_grip_claw"
+     }
     }
    ],
    [
@@ -2382615,7 +2382886,7 @@
      "cc.............ccc",
      "cc.......NN....ccc",
      "ccc...........cccc",
-     "ccc.....N.....cccc",
+     "ccc.....N.N...cccc",
      "ccccccc...cccccccc",
      "ccccccccv.cccccccc",
      "cccccccc.ccccccccc",
@@ -2382758,6 +2383029,101 @@
          "Nanu: You want to finish your island challenge, come see me in Malie City. I'll be by the Pokemon Center. Grand trial."
         ],
         "flag": "al_nanu_call"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Kahuna Nanu",
+       "action": "EVENT",
+       "_look": "sheet:hg_policeman.png",
+       "condition": [
+        "al_mina_battle",
+        "not:al_petal_purple",
+        "not:world:alola_story:version_sun"
+       ],
+       "event": {
+        "lines": [
+         "Nanu: Mina's trial, huh? A petal's yours - if you can beat me!"
+        ],
+        "flag": "al_petal_purple",
+        "also_flags": [],
+        "battle": {
+         "name": "Kahuna Nanu",
+         "class": "KAHUNA",
+         "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+         "team": [
+          302,
+          359,
+          2011
+         ],
+         "levels": [
+          52,
+          52,
+          53
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Nanu: ...Fine. The Purple Petal. Acerola left it with me."
+          ]
+         },
+         "movesets": {
+          "302": [
+           "POWER-GEM",
+           "SHADOW-BALL",
+           "DARK-PULSE"
+          ],
+          "359": [
+           "NIGHT-SLASH",
+           "PSYCHO-CUT",
+           "SUCKER-PUNCH"
+          ],
+          "2011": [
+           "POWER-GEM",
+           "FAKE-OUT",
+           "DARK-PULSE"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          "DARKINIUM_Z"
+         ],
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Kahuna Nanu",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nanu: Go on, kid."
+        ]
+       },
+       "_look": "sheet:hg_policeman.png",
+       "condition": [
+        "al_petal_purple",
+        "not:world:alola_story:version_sun"
+       ]
+      },
+      {
+       "text": "Kahuna Nanu",
+       "action": "EVENT",
+       "_look": "sheet:hg_policeman.png",
+       "condition": [
+        "al_mina_battle",
+        "world:alola_story:version_sun",
+        "not:al_petal_purple"
+       ],
+       "event": {
+        "lines": [
+         "Nanu: The petal Acerola's supposed to give? Here. The Purple Petal. Don't make me battle."
+        ],
+        "flag": "al_petal_purple"
        }
       }
      ]
@@ -2384421,7 +2384787,7 @@
    "cccccccccccc.....\"\"\"\"...ccc....................cccc",
    "ccccccccccccc....\"\"\"\"\".........................cccc",
    "cccccccccccccc....\"\"\"\"...............D.........cccc",
-   "cccccccccccccc....ccc..........................cccc",
+   "cccccccccccccc....ccc.........N.N..............cccc",
    "cccccccccccccc....ccc............cccccccccccccccccc",
    "ccccccccccccccc....ccc.....cccccccccccccccccccccccc",
    "cccccccccccccc.....cccccccccccccccccccccccccccccccc",
@@ -2384494,6 +2384860,164 @@
      "flag": "al_item_lush_jungle_2608"
     }
    },
+   [
+    {
+     "text": "Captain Mallow",
+     "action": "EVENT",
+     "_look": "sheet:al_mallow.png",
+     "condition": [
+      "al_mina_battle",
+      "not:al_petal_green",
+      "world:alola_story:version_sun"
+     ],
+     "event": {
+      "lines": [
+       "Mallow: Mina's trial, huh? A petal's yours - if you can beat me!"
+      ],
+      "flag": "al_petal_green",
+      "also_flags": [],
+      "battle": {
+       "name": "Captain Mallow",
+       "class": "CAPTAIN",
+       "sprite": "mallow.png",
+       "team": [
+        709,
+        756,
+        763
+       ],
+       "levels": [
+        51,
+        51,
+        51
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Mallow: You win! The Green Petal - and the Blue one too."
+        ]
+       },
+       "movesets": {
+        "709": [
+         "HORN-LEECH",
+         "SHADOW-CLAW",
+         "LEECH-SEED"
+        ],
+        "756": [
+         "MOONBLAST",
+         "GIGA-DRAIN",
+         "SPORE"
+        ],
+        "763": [
+         "TROP-KICK",
+         "LOW-SWEEP",
+         "U-TURN"
+        ]
+       },
+       "held": [
+        null,
+        null,
+        "GRASSIUM_Z"
+       ],
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Captain Mallow",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mallow: Mina's trial is the prettiest one!"
+      ]
+     },
+     "_look": "sheet:al_mallow.png",
+     "condition": [
+      "al_petal_green",
+      "world:alola_story:version_sun"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Captain Lana",
+     "action": "EVENT",
+     "_look": "sheet:al_lana.png",
+     "condition": [
+      "al_mina_battle",
+      "not:al_petal_green",
+      "not:world:alola_story:version_sun"
+     ],
+     "event": {
+      "lines": [
+       "Lana: Mina's trial, huh? A petal's yours - if you can beat me!"
+      ],
+      "flag": "al_petal_green",
+      "also_flags": [],
+      "battle": {
+       "name": "Captain Lana",
+       "class": "CAPTAIN",
+       "sprite": "lana.png",
+       "team": [
+        171,
+        91,
+        752
+       ],
+       "levels": [
+        51,
+        51,
+        51
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Lana: You win! The Green Petal - and the Blue one too."
+        ]
+       },
+       "movesets": {
+        "171": [
+         "DISCHARGE",
+         "HYDRO-PUMP",
+         "THUNDER-WAVE"
+        ],
+        "91": [
+         "SPIKE-CANNON",
+         "ICICLE-CRASH",
+         "SPIKES"
+        ],
+        "752": [
+         "LIQUIDATION",
+         "LEECH-LIFE",
+         "CRUNCH"
+        ]
+       },
+       "held": [
+        null,
+        null,
+        "WATERIUM_Z"
+       ],
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Captain Lana",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lana: Mina's trial is the prettiest one!"
+      ]
+     },
+     "_look": "sheet:al_lana.png",
+     "condition": [
+      "al_petal_green",
+      "not:world:alola_story:version_sun"
+     ]
+    }
+   ],
    {
     "text": "Captain Mallow",
     "action": "EVENT",
@@ -2394077,9 +2394601,9 @@
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.....cccc.....ccccccccccccccccccccccccccccccc",
    "ccccccccccccccc...................cccc..................cccccccccccccccccc",
-   "ccccccccccc..D....................cccc.....................ccccccccccccccc",
+   "ccccccccccc..D....................cccc....................Dccccccccccccccc",
    "ccccccccccc.......................cccc.....................ccccccccccccccc",
-   "ccccccccccccccc...................ccc...................c..cccccc.cccccccc",
+   "ccccccccccccccc...................ccc...................c..ccccccDcccccccc",
    "ccccccccccccccccccccccccccccc.............cccccccccccccccccccccc...ccccccc",
    "ccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccc",
@@ -2394484,15 +2395008,298 @@
     },
     "people": [],
     "signs": []
+   },
+   "houseboat": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..cccccccccccccccccccccccccccc",
+     "ccc....cc.......cccccccccccccccccccccccc",
+     "cccv........c.c.cccccccccccccccccccccccc",
+     "ccc..........N..cccccccccccccccccccccccc",
+     "ccc..cc.........cccccccccccccccccccccccc",
+     "cccccccccccczccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:58,30",
+     "z": "OUT:65,32"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SEAFOLK_ROOM_296.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Mina",
+       "action": "EVENT",
+       "_look": "sheet:al_mina.png",
+       "condition": [
+        "not:al_mina_battle"
+       ],
+       "event": {
+        "lines": [
+         "Mina: There you are! My trial starts now - with me!"
+        ],
+        "flag": "al_mina_battle",
+        "battle": {
+         "name": "Captain Mina",
+         "class": "CAPTAIN",
+         "sprite": "mina.png",
+         "team": [
+          303,
+          210,
+          743
+         ],
+         "levels": [
+          51,
+          51,
+          51
+         ],
+         "rewards": {
+          "balls": 5
+         },
+         "dialogue": {
+          "player_won": [
+           "Mina: Lovely! Here's the Pink Petal. Now bring me the other captains' petals - all six!"
+          ]
+         },
+         "movesets": {
+          "303": [
+           "IRON-HEAD",
+           "PLAY-ROUGH",
+           "SUCKER-PUNCH"
+          ],
+          "210": [
+           "STONE-EDGE",
+           "PLAY-ROUGH",
+           "EARTHQUAKE"
+          ],
+          "743": [
+           "POLLEN-PUFF",
+           "DAZZLING-GLEAM",
+           "PSYCHIC"
+          ]
+         },
+         "held": [
+          null,
+          null,
+          "FAIRIUM_Z"
+         ],
+         "is_boss_battle": true
+        }
+       }
+      },
+      {
+       "text": "Mina",
+       "action": "EVENT",
+       "_look": "sheet:al_mina.png",
+       "condition": [
+        "al_mina_battle",
+        "al_petal_orange",
+        "al_petal_green",
+        "al_petal_red",
+        "al_petal_yellow",
+        "al_petal_purple",
+        "not:al_mina_trial"
+       ],
+       "event": {
+        "lines": [
+         "Mina: All seven! I'll weave them into a Rainbow Flower... smell that?",
+         "(The flower's scent fills the room - and something huge buzzes in through the window!)"
+        ],
+        "flag": "al_mina_trial",
+        "battle": {
+         "name": "Totem Ribombee",
+         "class": "POKEMON",
+         "sprite": "mina.png",
+         "team": [
+          743
+         ],
+         "levels": [
+          55
+         ],
+         "movesets": {
+          "743": [
+           "BUG-BUZZ",
+           "DRAINING-KISS",
+           "QUIVER-DANCE",
+           "DAZZLING-GLEAM"
+          ]
+         },
+         "held": [
+          "OCCA_BERRY"
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "totem": {
+          "aura": {
+           "ATK": 2,
+           "DEF": 2,
+           "SPA": 2,
+           "SPD": 2,
+           "SPE": 2
+          },
+          "ally": {
+           "id": 279,
+           "level": 52,
+           "moves": [
+            "STOCKPILE",
+            "SCALD",
+            "SPIT-UP",
+            "SEED-BOMB"
+           ]
+          },
+          "ally2": {
+           "id": 242,
+           "level": 53,
+           "moves": [
+            "HEAL-PULSE",
+            "LIGHT-SCREEN",
+            "HELPING-HAND",
+            "DAZZLING-GLEAM"
+           ]
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "(Totem Ribombee buzzes away, dusted in pollen.)"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Mina",
+       "action": "EVENT",
+       "_look": "sheet:al_mina.png",
+       "condition": [
+        "al_mina_trial",
+        "not:al_fairium"
+       ],
+       "event": {
+        "lines": [
+         "Mina: That was the very last trial. Here - the Fairium Z!",
+         "{player_name} received the Fairium Z!",
+         "Mina: Hapu's waiting for you on Exeggutor Island. Her grand trial, at last!"
+        ],
+        "gift_item": {
+         "FAIRIUM_Z": 1
+        },
+        "flag": "al_fairium"
+       }
+      },
+      {
+       "text": "Mina",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mina: Petals, please! Ilima at Hau'oli Cemetery, Mallow and Lana at Lush Jungle, Kiawe at Wela, Sophocles at Hokulani, and Nanu at the Aether House."
+        ]
+       },
+       "_look": "sheet:al_mina.png",
+       "condition": [
+        "al_mina_battle",
+        "not:al_mina_trial"
+       ]
+      },
+      {
+       "text": "Mina",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mina: Exeggutor Island - the chief's boat will take you."
+        ]
+       },
+       "_look": "sheet:al_mina.png",
+       "condition": [
+        "al_fairium"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "Mina's Houseboat"
    }
   },
   "inside": {
    "24,7": "center",
    "13,30": "restaurant",
    "13,49": "huntail",
-   "50,43": "steelix"
+   "50,43": "steelix",
+   "58,30": "houseboat",
+   "65,32": "houseboat"
   },
-  "edge_to": {}
+  "edge_to": {},
+  "barred": [
+   {
+    "tiles": [
+     [
+      58,
+      30
+     ],
+     [
+      65,
+      32
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_beast_balls"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(The houseboat's door is shut. Mina's still painting.)"
+    ]
+   }
+  ]
  },
  "PONI_WILDS": {
   "art": [
@@ -2395823,7 +2396630,7 @@
    "ccccccccc...\"\"\"\"\"..........ccccccccccccc",
    "ccccccccc....\"\"\"\"c.........ccccccccccccc",
    "ccccccccc........c.............ccccccccc",
-   "cccccccccc......................cccccccc",
+   "cccccccccc..............N.......cccccccc",
    "ccccccccc..............................c",
    "ccccccccc............................N.c",
    "ccccccccccc............................c",
@@ -2396025,6 +2396832,117 @@
      "_look": "mon:2017",
      "condition": [
       "al_pinsir_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Kahuna Hapu",
+     "action": "EVENT",
+     "_look": "sheet:kx_lass.png",
+     "condition": [
+      "al_fairium",
+      "not:al_hapu_grand"
+     ],
+     "event": {
+      "lines": [
+       "Hapu: You've come. Poni's grand trial - the last of your island challenge. Show me everything!"
+      ],
+      "flag": "al_hapu_grand",
+      "heal": true,
+      "battle": {
+       "name": "Island Kahuna Hapu",
+       "class": "KAHUNA",
+       "sprite": "hapu_kahuna_poni_grand_trial.png",
+       "team": [
+        623,
+        423,
+        330,
+        750
+       ],
+       "levels": [
+        53,
+        53,
+        53,
+        54
+       ],
+       "rewards": {
+        "balls": 8
+       },
+       "dialogue": {
+        "player_won": [
+         "Hapu: ...You are the real thing. Well done."
+        ]
+       },
+       "movesets": {
+        "623": [
+         "HAMMER-ARM",
+         "EARTHQUAKE",
+         "SHADOW-PUNCH",
+         "STEALTH-ROCK"
+        ],
+        "423": [
+         "MUDDY-WATER",
+         "MUD-BOMB",
+         "RECOVER"
+        ],
+        "330": [
+         "EARTH-POWER",
+         "DRAGON-BREATH"
+        ],
+        "750": [
+         "HEAVY-SLAM",
+         "EARTHQUAKE",
+         "DOUBLE-KICK",
+         "PAYBACK"
+        ]
+       },
+       "held": [
+        null,
+        null,
+        null,
+        "GROUNDIUM_Z"
+       ],
+       "is_boss_battle": true
+      }
+     }
+    },
+    {
+     "text": "Kahuna Hapu",
+     "action": "EVENT",
+     "_look": "sheet:kx_lass.png",
+     "condition": [
+      "al_hapu_grand",
+      "not:al_groundium"
+     ],
+     "event": {
+      "lines": [
+       "Hapu: The Groundium Z. And this - the Poni Trial Completion stamp.",
+       "{player_name} received the Groundium Z!",
+       "Hapu stamped your Trainer Passport: the island challenge is complete!",
+       "Hapu: The Pokemon League waits on Mount Lanakila. Tapu Village's stairway is open to you now."
+      ],
+      "gift_item": {
+       "GROUNDIUM_Z": 1
+      },
+      "give_badge": "PONI_STAMP",
+      "flag": "al_groundium",
+      "also_flags": [
+       "al_necrozma_done"
+      ]
+     }
+    },
+    {
+     "text": "Kahuna Hapu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hapu: Mount Lanakila. Go and become Alola's first Champion."
+      ]
+     },
+     "_look": "sheet:kx_lass.png",
+     "condition": [
+      "al_groundium"
      ]
     }
    ],
@@ -2398968,7 +2399886,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccc..ccccccccccccccccc",
+     "ccccccccccccccccccccc.kccccccccccccccccc",
      "ccccccccccccccccccccc..ccccccccccccccccc",
      "ccccccccccccccccccccc..ccccccccccccccccc",
      "ccccccccccccccccccccc..ccccccccccccccccc",
@@ -2399062,7 +2399980,8 @@
      "cccccccccccccccccccccccccccccccccccccccc"
     ],
     "exits": {
-     "v": "OUT:86,7"
+     "v": "OUT:86,7",
+     "k": "ALTAR_SUNNE_MOONE"
     },
     "buildings": {},
     "roofs": {
@@ -2399286,7 +2400205,26 @@
     "signs": [],
     "title": "The Trial Site",
     "split": true,
-    "landings": []
+    "landings": [],
+    "barred": [
+     {
+      "tiles": [
+       [
+        22,
+        8
+       ]
+      ],
+      "until": {
+       "condition": [
+        "al_dragonium"
+       ]
+      },
+      "look": "unseen",
+      "lines": [
+       "(The way up to the altar... the trial isn't done yet.)"
+      ]
+     }
+    ]
    }
   },
   "inside": {
@@ -2400556,5 +2401494,696 @@
     "s": 3
    }
   }
+ },
+ "ALTAR_SUNNE_MOONE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc...D...cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "cccccccccccccc......c.......c.cccccccccc",
+   "cccccccccccccc......c.......c..ccccccccc",
+   "cccccccccccccc......c.......c..ccccccccc",
+   "cccccccccccccc......c.......c...cccccccc",
+   "cccccccccccccc......c.......c...cccccccc",
+   "cccccccccccccc......c.......c..ccccccccc",
+   "cccccccccccccccc...............ccccccccc",
+   "ccccccccccccccccc.............cccccccccc",
+   "cccccccccccccccccc...........ccccccccccc",
+   "cccccccccccccccccc...........ccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "cccccccccccccccccccccc......cccccccccccc",
+   "ccccccccccccccccccccccc.....cccccccccccc",
+   "ccccccccccccccccccccccc.....cccccccccccc",
+   "cccccccccccccccccccccc......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "cccccccccccccccccccccc......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.....cccccccccccccc",
+   "ccccccccccccccccccccc.....cccccccccccccc",
+   "ccccccccccccccccccccc.....cccccccccccccc",
+   "ccccccccccccccccccccc......ccccccccccccc",
+   "ccccccccccccccccccccc......ccccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc......ccccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "cccccccccccccccccccccc......cccccccccccc",
+   "ccccccccccccccccccccccc.....cccccccccccc",
+   "ccccccccccccccccccccccc.....cccccccccccc",
+   "cccccccccccccccccccccc......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccc",
+   "cccccccccccccccccc.c.........c.ccccccccc",
+   "cccccccccccccccccc.............ccccccccc",
+   "cccccccccccccccccc............cccccccccc",
+   "cccccccccccccccc..............cc..cccccc",
+   "cccccccccccccccc...................ccccc",
+   "cccccccccccccccc...................ccccc",
+   "cccccccccccccc.....................ccccc",
+   "ccccccccccccc......................ccccc",
+   "ccccccccccccc......................ccccc",
+   "ccccccccccccc......................ccccc",
+   "ccccccccccccc......................ccccc",
+   "ccccccccccccc.....................cccccc",
+   "ccccccccccccccc................ccccccccc",
+   "cccccccccccccccccccc..........cccccccccc",
+   "ccccccccccccccccccccc........ccccccccccc",
+   "cccccccccccccccccccccc.....ccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccc",
+   "cccccccccccccccccccccc.....ccccccccccccc",
+   "cccccccccccccccccccccc.....ccccccccccccc",
+   "cccccccccccccccccccccc.....ccccccccccccc",
+   "cccccccccccccccccccccc..e..ccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "VAST_PONI_CANYON"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALTAR_STAIRS.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "top": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc..ccccccccccc..ccccccccc",
+     "cccccccccccccc....ccccccccccc....ccccccc",
+     "cccccccccccc.......cccccccc.......cccccc",
+     "ccccccccccc....c...cccccccc........ccccc",
+     "cccccccccc.........cccccccc.....cc..cccc",
+     "ccccccccc..........cccccccc......cc..ccc",
+     "ccccccccc..........cccccccc......ccc..cc",
+     "cccccccc............cccccc............cc",
+     "cccccccc.............cccc..............c",
+     "ccccccc.............cccccc.............c",
+     "ccccccc............cc....cc.............",
+     "ccccccc............cc.....c.............",
+     "ccccccc............cc.....c.............",
+     "cccccc.............cc.cc..c.............",
+     "cccccc...cccccccc..cc.cc..cc..cccccccc..",
+     "cccccc...cccccccc.cc..cc...cc.cccccccc..",
+     "cccccc...cccccccccc...cc....cccccccccc..",
+     "cccccc...cc....ccc....cc.....ccc...ccc..",
+     "cccccc...cc....cc.....cc......cc...ccc..",
+     "cccccc...cc....cc.....cc......cc...ccc..",
+     "cccccc...ccsssccc.....cc......ccsssccc..",
+     "cccccc...ccsssccc.....cc......ccsssccc..",
+     "cccccc................cc................",
+     "cccccc................cc................",
+     "ccccccccccc...ccccccc.cc..cccccc...ccccc",
+     "cccccc...cc...ccccccc.cc..ccc.cc...cc...",
+     "cccccc...cc...cccc..c.cc......cc...c....",
+     "cccccc........c.....c.cc...........c....",
+     "cccccc................cc................",
+     "ccccccc...............cc...............c",
+     "ccccccc...............cc...............c",
+     "ccccccccc.............cc...............c",
+     "cccccccccc............cc...cc..........c",
+     "cccccccccc............cc..ccc..........c",
+     "ccccccccc.........cccccccccc...........c",
+     "ccccccccc.........c........c...........c",
+     "ccccccc.........ccc........ccc.........c",
+     "cccc............c.......................",
+     "cccc..........ccc.............cc........",
+     "cccc..........c................c........",
+     "cccc.......cccc........N.......cccc.....",
+     "cccc....................................",
+     "cccc....................................",
+     "cccc....................................",
+     "cccc....................................",
+     "cccc.......cccc................cccc.....",
+     "ccccc.........c................c........",
+     "ccccc.........ccc.............cc........",
+     "cccc............c.......................",
+     "cccc............ccc........ccc..........",
+     "ccccccc.........c.c........ccc..........",
+     "ccccccc.........c.c.c....c.ccc..........",
+     "ccccccc............cc....c..cc..........",
+     "ccccccc..c......cc..c....c..cc..........",
+     "ccccccc..cc.........c....c.............c",
+     "ccccccc.cccc.........................ccc",
+     "ccccccc..cc..........................ccc",
+     "cccccccc............................cccc",
+     "cccccccccccccccccccc...v...ccccccccccccc",
+     "cccccccccccccccccccc.......ccccccccccccc",
+     "cccccccccccccccccccc.......ccccccccccccc",
+     "cccccccccccccccccccc.......ccccccccccccc",
+     "cccccccccccccccccccc.......ccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:24,29"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALTAR_TOP.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "al_dragonium",
+        "not:al_altar_rite",
+        "world:alola_story:version_sun"
+       ],
+       "event": {
+        "lines": [
+         "Lillie: This is it... Let's play them together.",
+         "(You and Lillie play the Sun Flute and the Moon Flute.)",
+         "(A beam of light falls on the altar - Nebby rises into it... and evolves into Solgaleo!)",
+         "(The sky tears open. Lusamine and Guzma tumble out of an Ultra Wormhole - and behind them, Necrozma!)",
+         "(Necrozma strikes Nebby down and forces itself onto it!)"
+        ],
+        "flag": "al_altar_rite",
+        "also_flags": [
+         "al_necrozma_fused"
+        ],
+        "battle": {
+         "name": "Necrozma",
+         "class": "POKEMON",
+         "sprite": "lillie.png",
+         "team": [
+          7001
+         ],
+         "levels": [
+          50
+         ],
+         "movesets": {
+          "7001": [
+           "SUNSTEEL-STRIKE",
+           "MORNING-SUN",
+           "PSYCHO-CUT",
+           "NIGHT-SLASH"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "(Necrozma tears itself free of Nebby and flees back into the wormhole.)"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "al_dragonium",
+        "not:al_altar_rite",
+        "not:world:alola_story:version_sun"
+       ],
+       "event": {
+        "lines": [
+         "Lillie: This is it... Let's play them together.",
+         "(You and Lillie play the Sun Flute and the Moon Flute.)",
+         "(A beam of light falls on the altar - Nebby rises into it... and evolves into Lunala!)",
+         "(The sky tears open. Lusamine and Guzma tumble out of an Ultra Wormhole - and behind them, Necrozma!)",
+         "(Necrozma strikes Nebby down and forces itself onto it!)"
+        ],
+        "flag": "al_altar_rite",
+        "also_flags": [
+         "al_necrozma_fused"
+        ],
+        "battle": {
+         "name": "Necrozma",
+         "class": "POKEMON",
+         "sprite": "lillie.png",
+         "team": [
+          7002
+         ],
+         "levels": [
+          50
+         ],
+         "movesets": {
+          "7002": [
+           "MOONGEIST-BEAM",
+           "MOONLIGHT",
+           "PSYCHIC",
+           "POWER-GEM"
+          ]
+         },
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "dialogue": {
+          "player_won": [
+           "(Necrozma tears itself free of Nebby and flees back into the wormhole.)"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Ultra Recon Squad",
+       "action": "EVENT",
+       "condition": [
+        "al_altar_rite",
+        "not:al_ultra_necrozma"
+       ],
+       "event": {
+        "lines": [
+         "Ultra Recon Squad: Necrozma has stolen Nebby's light and fled to our world, Ultra Megalopolis.",
+         "Ultra Recon Squad: Take our legend - ride the Ultra Warp Ride through Ultra Space. Megalo Tower is where it will be. Please... save our light.",
+         "(You fly through Ultra Space...)"
+        ],
+        "travel": "MEGALO_TOWER",
+        "land_floor": [
+         0,
+         31,
+         13
+        ]
+       }
+      },
+      {
+       "text": "Lusamine",
+       "action": "EVENT",
+       "_look": "sheet:al_lusamine.png",
+       "condition": [
+        "al_ultra_necrozma",
+        "not:al_beast_balls"
+       ],
+       "event": {
+        "lines": [
+         "Lusamine: ...You brought the light back. Take these Beast Balls - they're made for Ultra Beasts.",
+         "{player_name} received three Beast Balls!",
+         "Lillie: Mother and I will take Nebby to Aether Paradise to rest. Thank you... for everything."
+        ],
+        "gift_item": {
+         "BEAST_BALL": 3
+        },
+        "flag": "al_beast_balls"
+       }
+      },
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lillie: Hapu and Mina are waiting for you at Seafolk Village. Your last trials!"
+        ]
+       },
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "al_beast_balls"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "title": "The Altar"
+   }
+  },
+  "inside": {
+   "24,29": "top"
+  }
+ },
+ "MEGALO_TOWER": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..ccccccc",
+   "cccccccccccccccccccccccccccccc...ccccccc",
+   "ccccccccccccccccccccccccccccc.....cccccc",
+   "cccccccccccccccccccccccccccc.....D.ccccc",
+   "ccccccccccccccccccc...ccccc........ccccc",
+   "cccccccccccccccc........cc.....cc..ccccc",
+   "ccccccccccccccc..............cccc...cccc",
+   "cccccccccccccc......N......cccccc...cccc",
+   "ccccccccccccc..............cccccc...cccc",
+   "ccccccccccccc..............ccccccc..cccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccccc.......N........cccccccccccc",
+   "cccccccccccc................cccccccccccc",
+   "ccccccccccccc...............cccccccccccc",
+   "ccccccccccccc..............ccccccccccccc",
+   "ccccccccccccc..............ccccccccccccc",
+   "cccccccccccccc............cccccccccccccc",
+   "ccccccccccccccc..........ccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccccc...ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {},
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_MEGALO_TOP.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Ultra Recon Squad",
+     "action": "EVENT",
+     "condition": [
+      "al_ultra_necrozma",
+      "not:al_poipole"
+     ],
+     "event": {
+      "lines": [
+       "Ultra Recon Squad: The light... it's back! Thank you, from all of Ultra Megalopolis.",
+       "Ultra Recon Squad: Take this Poipole. It wants to see your world.",
+       "{player_name} received a Poipole!"
+      ],
+      "gift_pokemon": 803,
+      "gift_level": 40,
+      "flag": "al_poipole"
+     }
+    },
+    {
+     "text": "Ultra Recon Squad",
+     "action": "EVENT",
+     "condition": [
+      "al_poipole"
+     ],
+     "event": {
+      "lines": [
+       "Ultra Recon Squad: We'll take you home to the altar."
+      ],
+      "travel": "ALTAR_SUNNE_MOONE",
+      "land_floor": [
+       1,
+       23,
+       58
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Necrozma",
+     "action": "EVENT",
+     "_look": "mon:800",
+     "condition": [
+      "not:al_ultra_necrozma"
+     ],
+     "event": {
+      "lines": [
+       "(Necrozma floats above the tower, drinking in the last of the light...)",
+       "(It blazes up - Ultra Burst! Ultra Necrozma, the dragon of light!)"
+      ],
+      "flag": "al_ultra_necrozma",
+      "battle": {
+       "name": "Ultra Necrozma",
+       "class": "POKEMON",
+       "sprite": "lillie.png",
+       "team": [
+        7003
+       ],
+       "levels": [
+        60
+       ],
+       "movesets": {
+        "7003": [
+         "PHOTON-GEYSER",
+         "SMART-STRIKE",
+         "POWER-GEM",
+         "DRAGON-PULSE"
+        ]
+       },
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "totem": {
+        "aura": {
+         "ATK": 1,
+         "DEF": 1,
+         "SPA": 1,
+         "SPD": 1,
+         "SPE": 1
+        }
+       },
+       "dialogue": {
+        "player_won": [
+         "(Ultra Necrozma vanishes. Light pours back into the tower and across the city!)"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "lift": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc..ccccccc",
+     "cccccccccccccccccccccccccccccc...ccccccc",
+     "cccccccccccccccccccccccccccccc....cccccc",
+     "ccccccccccccccccccccccccccccccc..v.ccccc",
+     "cccccccccccccccccccccccccccccccc...ccccc",
+     "ccccccccccccccccccccccccccccccccc..ccccc",
+     "cccccccccccccccccccccccccccccccccc..cccc",
+     "ccccccccccccccccccccccccccccccccc...cccc",
+     "ccccccccccccccccccccccccccccccccc...cccc",
+     "cccccccccccccccccccccccccccccccccc..cccc",
+     "cccccccccccccccccccccccccccccccccc..cccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc...ccccccccc",
+     "ccccccccccccccccccccccccccc...cccccccccc",
+     "cccccccccccccccccccccccccc....cccccccccc",
+     "ccccccccccccccccccccccccc...cccccccccccc",
+     "ccccccccccccccccccccccc.....cccccccccccc",
+     "cccccccccccccccccccccc.....ccccccccccccc",
+     "ccccccccccccccccc........ccccccccccccccc",
+     "ccccccccccccccccc.....cccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:33,11"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_MEGALO_324.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": [],
+    "title": "Megalo Tower"
+   }
+  },
+  "inside": {
+   "33,11": "lift"
+  },
+  "landings": [
+   [
+    31,
+    13
+   ]
+  ]
  }
 }
