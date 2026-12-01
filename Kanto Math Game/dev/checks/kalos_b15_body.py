@@ -100,7 +100,16 @@ flags[kalos_story.INVER_DAY] = (datetime.date.today() - datetime.timedelta(days=
 run(inver["event"])
 cur = until(BATTLES, 800)
 check(type(cur).__name__ in BATTLES, "the next day, another")
+lb = battle_of(cur)
+lb.player_won = False
+lb.exit_battle(lost=True); settle(200)
+check(flags.get(kalos_story.INVER_DAY) != datetime.date.today().isoformat(), "lost: the day isn't used up")
+walked("KALOS_ROUTE_18", (44, 21))
+run(inver["event"])
+cur = until(BATTLES, 800)
+check(type(cur).__name__ in BATTLES, "so try again the same day")
 win(battle_of(cur))
+check(flags.get(kalos_story.INVER_DAY) == datetime.date.today().isoformat(), "a win uses it up")
 flags.pop(kalos_story.INVER_DUE, None)
 
 print("3) Sky Battles: who can fly")
@@ -142,5 +151,145 @@ b.trigger_outro(False)
 check("whited out" not in " ".join(b.dialogue_box.text_lines), "no white-out")
 b.exit_battle(lost=True)
 check(len(story.player_team) == 3 and not flags.get("xy_sky_anila"), "your team back, Anila still to beat")
+
+print("6) Friseur Furfrou: the nine trims")
+import os
+from src.world import friend_safari
+fm = g.loader.area_data.get("FORM_MAP", {})
+trims = [k for k, _n, _s in kalos_story.TRIMS]
+ids = {fm[k]["form"]: int(k) for k in fm if fm[k].get("id") == 676}
+art = all(os.path.exists(f"assets/sprites/pokemon/{d}{ids[t]}.png") for t in trims for d in ("", "back/", "shiny/", "back/shiny/"))
+fol = all(os.path.exists(f"assets/dungeon/followers/{d}676_{t}.png") for t in trims for d in ("", "shiny/"))
+check(set(trims) <= set(ids) and art and fol, f"all nine trims in battle (front and back, shiny too) and on the map ({len(ids)})")
+furf = mon(676, 30)
+story.player_team = [furf]
+story.money = 2000
+flags["xy_style"] = 0
+from src.states.systems.pick_list import PickListState
+walked("KALOS_ROUTE_9", (20, 20))
+fr = next(c for c in opts(_tm["LUMIOSE_PLAZAS_SOUTH"]["rooms"]["friseur"]) if (c.get("event") or {}).get("groom"))
+run(fr["event"])
+pl = until(("PickListState",), 300)
+labels = [l for l, _v in getattr(pl, "choices", [])]
+check(type(pl).__name__ == "PickListState" and labels == ["HEART TRIM", "STAR TRIM", "DIAMOND TRIM", "NATURAL LOOK"],
+      f"style 0: Heart, Star, Diamond (and its natural look) ({labels})")
+pl.pick("heart"); settle(40)
+fu = story.player_team[0]
+check(fu.form == "heart" and story.money == 1500 and fu.counters.get("trim_until", 0) > datetime.date.today().toordinal(),
+      f"a Heart Trim for $500, for five days ({fu.form}, ${story.money})")
+flags["xy_style"] = 60
+run(fr["event"])
+pl = until(("PickListState",), 300)
+check(len(getattr(pl, "choices", [])) == 10, "at 50 style, all nine")
+pl.pick(None); settle(20)
+rec = story._pokemon_record(story.player_team[0])
+rec["counters"] = dict(rec["counters"], trim_until=datetime.date.today().toordinal() - 1)
+check(story._load_pokemon(rec, g.loader).form == "normal", "five days on, it grows back")
+
+print("7) The Friend Safari: three friends a day")
+sf = friend_safari.today()
+check(len(sf) == 3 and len({s["type"] for s in sf}) == 3 and sf == friend_safari.today()
+      and all(len(s["mons"]) == 3 for s in sf), f"three friends' Safaris today, the same all day ({[s['type'] for s in sf]})")
+check(friend_safari.today(datetime.date.today() + datetime.timedelta(days=1)) != sf, "others tomorrow")
+lobby = _tm["KILOUDE_CITY"]["rooms"].get("safari")
+rc = next(c for c in opts(lobby) if (c.get("event") or {}).get("safari"))
+walked("KALOS_ROUTE_9", (20, 20))
+run(rc["event"])
+pl = until(("PickListState",), 300)
+check([l for l, _v in pl.choices] == [s["label"] for s in sf], "the receptionist offers today's three")
+pl.pick(1)
+st = until(("PlayState", "DungeonState"), 900); settle(60)
+check(story.current_area_key == "FRIEND_SAFARI", f"into the Safari's field ({story.current_area_key})")
+import random as _rnd
+got = [g.current_state._from_wild_tables(_rnd.Random(i)) for i in range(12)]
+got = [p for p in got if p is not None]
+check(got and all(p.id in sf[1]["mons"] and p.level == 30 for p in got)
+      and all(sum(1 for v in p.ivs.values() if v == 31) >= 2 for p in got),
+      f"its three, all Lv. 30, two perfect IVs ({sorted({p.id for p in got})} of {sf[1]['mons']})")
+
+print("8) Ribbons and the IV Judge")
+from src.world import sinnoh_gifts
+wd = datetime.date.today().weekday()
+town = {0: "AMBRETTE_TOWN", 1: "CAMPHRIER_TOWN", 2: "GEOSENGE_TOWN", 3: "COUMARINE_CITY", 4: "COURIWAY_TOWN", 5: "CYLLAGE_CITY", 6: "COUMARINE_CITY"}
+tour = [c for d, k in town.items() for c in opts(_tm[k]["rooms"]["hotel_2f"]) if (c.get("event") or {}).get("ribbon") == d]
+check(len(tour) == 7 and all(c["condition"] == ["world:kalos_story:weekday:%d" % c["event"]["ribbon"]] for c in tour),
+      "a Tourist in each town's hotel on her own day (seven)")
+check(kalos_story.condition(story, "weekday:%d" % wd) and not kalos_story.condition(story, "weekday:%d" % ((wd + 1) % 7)), "only on her day")
+lead = mon(25, 40)
+story.player_team = [lead]
+today_t = next(c for c in tour if c["event"]["ribbon"] == wd)
+run(today_t["event"])
+check(sinnoh_gifts.WEEKDAY[wd] in lead.ribbons, f"today's {sinnoh_gifts.WEEKDAY[wd].title()} Ribbon for your lead ({lead.ribbons})")
+eff = next(c for c in opts(_tm["LAVERRE_CITY"]["rooms"]["fan_club"]) if (c.get("event") or {}).get("ribbon") == "effort")
+run(eff["event"])
+check("EFFORT" not in lead.ribbons, "no Effort Ribbon before its effort points are full")
+lead.evs = {"HP": 252, "ATTACK": 252, "SPEED": 6}
+run(eff["event"])
+check("EFFORT" in lead.ribbons, "the Effort Ribbon at 510")
+fp = next(c for c in opts(_tm["SHALOUR_CITY"]["rooms"]["house_far"]) if (c.get("event") or {}).get("ribbon") == "footprint")
+lead.caught_level = 5
+run(fp["event"])
+check("FOOTPRINT" in lead.ribbons, "the Footprint Ribbon: 35 levels since you met it")
+jd = next(c for c in opts(_tm["KILOUDE_CITY"]["rooms"]["center"]) if c.get("text") == "The Judge")
+lead.ivs = {"HP": 31, "ATTACK": 20, "DEFENSE": 20, "SPATK": 20, "SPDEF": 20, "SPEED": 20}
+run(jd["event"])
+check("relatively superior" in heard() and "HP" in heard() and "can't be beat" in heard(), f"the Judge rates its IVs ({said[-2:]})")
+
+print("9) The Mountain Dex, the Mega Ring, the Berry stall")
+dex = story.get_region_start("KALOS")["dex_list"]
+mtn = dex[kalos_story.MOUNTAIN_FROM:]
+check(len(mtn) == 151 and mtn[0] != 146, f"the Mountain Kalos Pokedex: X's 151 ({len(mtn)})")
+mons_opt = next(c for o in _tm["DENDEMILLE_TOWN"]["rooms"]["house_dex"]["people"] for c in (o if isinstance(o, list) else [o])
+                if isinstance(c, dict) and (c.get("event") or {}).get("gift_item", {}).get("SHELL_BELL"))
+check(mons_opt["condition"] == ["world:kalos_story:mountain_seen:70"], "Dendemille's Monsieur: a Shell Bell at 70 seen")
+seen0 = list(g.data.data.get("seen_pokemon", []) or [])
+g.data.data["seen_pokemon"] = seen0 + mtn[:69]
+c69 = kalos_story.condition(story, "mountain_seen:70")
+g.data.data["seen_pokemon"] = seen0 + mtn[:70]
+check(not c69 and kalos_story.condition(story, "mountain_seen:70"), "69 seen: not yet; 70: yes")
+g.data.data["seen_pokemon"] = seen0
+syc = next(c for c in opts(_tm["ANISTAR_CITY"]["rooms"]["sundial"]) if (c.get("event") or {}).get("flag") == "xy_mega_ring_power")
+gl = []
+def _walk(o):
+    if isinstance(o, list):
+        [_walk(v) for v in o]
+    elif isinstance(o, dict):
+        if o.get("text") == "Something sparkling" and "xy_mega_ring_power" in (o.get("condition") or []):
+            gl.append(o)
+        [_walk(v) for v in o.values() if isinstance(v, (dict, list))]
+_walk(_tm)
+check(syc["condition"] == ["beat_kalos_champion"] and len(gl) >= 8,
+      f"after the League Sycamore powers up your Mega Ring at the sundial; the post-game Mega Stones wait for it ({len(gl)})")
+stall = next(c for c in opts(_tm["COUMARINE_CITY"]) if (c.get("event") or {}).get("daily_gift", {}).get("key") == "xy_berry_stall")
+before = sum(story.inventory.get(b, 0) for b in stall["event"]["daily_gift"]["items"])
+run(stall["event"])
+run(stall["event"])
+check(sum(story.inventory.get(b, 0) for b in stall["event"]["daily_gift"]["items"]) == before + 1 and "empty" in heard(),
+      "Coumarine's stall: one Berry a day")
+
+print("10) The Battle Test")
+from src.world import battle_test, battle_points
+flags["beat_kalos_champion"] = True
+story.player_team = [mon(6, 70), mon(9, 70), mon(3, 70)]
+bt = next(c for o in _tm["LUMIOSE_NORTH_EAST"]["rooms"]["institute"]["people"] for c in (o if isinstance(o, list) else [o])
+          if isinstance(c, dict) and (c.get("event") or {}).get("battle_test"))
+check(bt["condition"] == ["beat_kalos_champion"], "the receptionist's Battle Test after the League")
+bp0 = battle_points.bp(story)
+walked("KALOS_ROUTE_9", (20, 20))
+run(bt["event"])
+pl = until(("PickListState",), 300)
+pl.pick("single")
+rounds = []
+for r in range(5):
+    cur = until(BATTLES, 800)
+    b = battle_of(cur)
+    rounds.append((b.facility or {}).get("round"))
+    check(b.battle_options.get("level_cap") == 50 and all(p.level == 50 for p in b.opponent_team), f"battle {r + 1}: everyone at Lv. 50") if r == 0 else None
+    win(b)
+settle(100)
+check(rounds == [0, 1, 2, 3, 4], f"five battles in a row ({rounds})")
+best = (flags.get(battle_test.FLAG) or {}).get("single", 0)
+check(best >= 5000 and battle_points.bp(story) > bp0 and battle_test.rank(best)[1] in ("Elite", "Master"),
+      f"scored, ranked, BP and an item ({best} points, {battle_test.rank(best)[1]}, +{battle_points.bp(story) - bp0} BP)")
 
 print(f"##### {len(fails)} failures")

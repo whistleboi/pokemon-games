@@ -2396041,7 +2396041,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1023",
       "event": {
@@ -2405067,7 +2405067,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c....N..c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2405095,6 +2405095,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:1"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 1,
+       "lines": [
+        "Tourist: Every Tuesday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Guest",
       "action": "EVENT",
@@ -2410264,54 +2410279,6 @@
    },
    [
     {
-     "text": "Sky Trainer Howe",
-     "action": "EVENT",
-     "_look": "sheet:kx_sky_trainer_m.png",
-     "condition": [
-      "not:xy_sky_howe"
-     ],
-     "event": {
-      "world": "kalos_story",
-      "flag": "xy_sky_howe",
-      "sky": {
-       "name": "Sky Trainer Howe",
-       "class": "SKY_TRAINER",
-       "sprite": "sky_trainer_m.png",
-       "team": [
-        425,
-        17
-       ],
-       "levels": [
-        15,
-        18
-       ],
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Howe: We were beaten fair and square, up there in the sky."
-        ]
-       }
-      }
-     }
-    },
-    {
-     "text": "Sky Trainer Howe",
-     "action": "EVENT",
-     "_look": "sheet:kx_sky_trainer_m.png",
-     "condition": [
-      "xy_sky_howe"
-     ],
-     "event": {
-      "lines": [
-       "Howe: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
-      ]
-     }
-    }
-   ],
-   [
-    {
      "text": "Sky Trainer Colm",
      "action": "EVENT",
      "_look": "sheet:kx_sky_trainer_m.png",
@@ -2410354,6 +2410321,54 @@
      "event": {
       "lines": [
        "Colm: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sky Trainer Howe",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_howe"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_howe",
+      "sky": {
+       "name": "Sky Trainer Howe",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        425,
+        17
+       ],
+       "levels": [
+        15,
+        18
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Howe: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Howe",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_howe"
+     ],
+     "event": {
+      "lines": [
+       "Howe: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
       ]
      }
     }
@@ -2411525,7 +2411540,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2411553,6 +2411568,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:0"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 0,
+       "lines": [
+        "Tourist: Every Monday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Mr. Bonding",
       "action": "EVENT",
@@ -2415534,7 +2415564,7 @@
        "no_tag": true,
        "_look": "sheet:b2_item_ball.png",
        "condition": [
-        "beat_kalos_champion",
+        "xy_mega_ring_power",
         "world:kalos_story:version_x"
        ],
        "flag_condition": "not xy_glint_1020",
@@ -2415555,7 +2415585,7 @@
        "no_tag": true,
        "_look": "sheet:b2_item_ball.png",
        "condition": [
-        "beat_kalos_champion",
+        "xy_mega_ring_power",
         "world:kalos_story:version_y"
        ],
        "flag_condition": "not xy_glint_1020",
@@ -2415828,7 +2415858,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c.......c",
      "cccc.....cccc....c....cccc",
@@ -2415872,6 +2415902,21 @@
        ]
       },
       "_look": "sheet:kx_gentleman.png"
+     },
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:5"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 5,
+       "lines": [
+        "Tourist: Every Saturday I stay in this very room."
+       ]
+      }
      }
     ]
    },
@@ -2417502,7 +2417547,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c.......c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2417530,6 +2417575,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:2"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 2,
+       "lines": [
+        "Tourist: Every Wednesday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Mr. Bonding",
       "action": "EVENT",
@@ -2418022,7 +2418082,7 @@
         "ccccc...ccccc...ccc...cccc",
         "ccccc...ccccc...ccc...cccc",
         "c........c.......c.......c",
-        "c........c.......c.......c",
+        "c........c...N...c.......c",
         "c........c.......c.......c",
         "cccc.....c.......c....N..c",
         "cccc.....cccc....c....cccc",
@@ -2418050,6 +2418110,21 @@
         "_shadows": true
        },
        "people": [
+        {
+         "text": "Tourist",
+         "action": "EVENT",
+         "_look": "sheet:kx_woman.png",
+         "condition": [
+          "world:kalos_story:weekday:2"
+         ],
+         "event": {
+          "world": "kalos_story",
+          "ribbon": 2,
+          "lines": [
+           "Tourist: Every Wednesday I stay in this very room."
+          ]
+         }
+        },
         {
          "text": "Mr. Bonding",
          "action": "EVENT",
@@ -2418562,7 +2418637,7 @@
         "ccccc...ccccc...ccc...cccc",
         "ccccc...ccccc...ccc...cccc",
         "c........c.......c.......c",
-        "c........c.......c.......c",
+        "c........c...N...c.......c",
         "c........c.......c.......c",
         "cccc.....c.......c....N..c",
         "cccc.....cccc....c....cccc",
@@ -2418590,6 +2418665,21 @@
         "_shadows": true
        },
        "people": [
+        {
+         "text": "Tourist",
+         "action": "EVENT",
+         "_look": "sheet:kx_woman.png",
+         "condition": [
+          "world:kalos_story:weekday:2"
+         ],
+         "event": {
+          "world": "kalos_story",
+          "ribbon": 2,
+          "lines": [
+           "Tourist: Every Wednesday I stay in this very room."
+          ]
+         }
+        },
         {
          "text": "Mr. Bonding",
          "action": "EVENT",
@@ -2419549,7 +2419639,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1015",
       "event": {
@@ -2420734,7 +2420824,7 @@
      "c..c.ccc......ccc",
      "c......c.......cc",
      "c......c.....N.cc",
-     "c..........c...cc",
+     "c....N.....c...cc",
      "c..ccc.....c....c",
      "c.ccccc.N..c....c",
      "c..ccc.....c..ccc",
@@ -2420770,6 +2420860,16 @@
        ]
       },
       "_look": "sheet:kx_stylist.png"
+     },
+     {
+      "text": "Old man",
+      "action": "EVENT",
+      "_look": "sheet:kx_gentleman.png",
+      "event": {
+       "world": "kalos_story",
+       "ribbon": "footprint",
+       "lines": []
+      }
      },
      {
       "text": "Rising Star",
@@ -2423423,7 +2423523,7 @@
    "cccccccccccccccccccccc...........c......c....cccc.....c!cADAcc",
    "cccccccccccccccccccccc...........N.............N............cc",
    "cccccccccccccccccccccc......................................cc",
-   "cccccccccccccccccccccc.!....................................cc",
+   "cccccccccccccccccccccc.!N...................................cc",
    "cccccccccccccccccccccc......................................cc",
    "cccccccccccccccccccccc....................................N.cc",
    "cccccccccccccccccccccc.......................c..............cc",
@@ -2423536,6 +2423636,30 @@
      ]
     },
     "_look": "sheet:kx_worker_1.png"
+   },
+   {
+    "text": "Berry on the table",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "lines": [
+      "There's a Berry on the stall's table."
+     ],
+     "daily_gift": {
+      "key": "xy_berry_stall",
+      "items": [
+       "CHERI_BERRY",
+       "CHESTO_BERRY",
+       "PECHA_BERRY",
+       "RAWST_BERRY",
+       "ASPEAR_BERRY"
+      ],
+      "wait": [
+       "The table is empty. The sign says one Berry a day."
+      ]
+     }
+    }
    },
    {
     "text": "Woman by the station",
@@ -2425276,7 +2425400,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...NN..c.......c",
      "c........c.......c...N...c",
      "cccc.....c....N..c.......c",
      "cccc.....cccc....c....cccc",
@@ -2425304,6 +2425428,36 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:3"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 3,
+       "lines": [
+        "Tourist: Every Thursday I stay in this very room."
+       ]
+      }
+     },
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:6"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 6,
+       "lines": [
+        "Tourist: Every Sunday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Game Director",
       "action": "EVENT",
@@ -2431169,20 +2431323,34 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Receptionist",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Welcome to the Battle Institute. We rate Trainers' battling skill here.",
-        "Our Battle Tests are tough - five Trainers in a row, all at Lv. 50. Only the strongest take them."
-       ]
+     [
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "world": "kalos_story",
+        "battle_test": true
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_clerk.png"
       },
-      "condition": [
-       "beat_kalos_champion"
-      ],
-      "_look": "sheet:kx_clerk.png"
-     },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Welcome to the Battle Institute. We rate Trainers' battling skill here.",
+         "Our Battle Tests are tough - five Trainers in a row, all at Lv. 50. Only the strongest take them."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_clerk.png"
+      }
+     ],
      {
       "text": "Ace Trainer",
       "action": "EVENT",
@@ -2440693,9 +2440861,8 @@
       "text": "Stylist",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Bienvenue! This is Friseur Furfrou. Heart, Star, Diamond - a Furfrou's trim says everything about its Trainer!"
-       ]
+       "world": "kalos_story",
+       "groom": true
       },
       "_look": "sheet:kx_stylist_1.png"
      },
@@ -2446859,7 +2447026,7 @@
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
     "condition": [
-     "beat_kalos_champion"
+     "xy_mega_ring_power"
     ],
     "flag_condition": "not xy_glint_1019",
     "event": {
@@ -2447856,7 +2448023,7 @@
      "c....ccc..ccc",
      "c.......N.ccc",
      "cN..........c",
-     "c....c......c",
+     "c....cN.....c",
      "c.....NN....c",
      "c...N.......c",
      "cccc.....cccc",
@@ -2447906,6 +2448073,18 @@
        ]
       },
       "_look": "mon:676"
+     },
+     {
+      "text": "Fan Club member",
+      "action": "EVENT",
+      "_look": "sheet:kx_pokefan_f.png",
+      "event": {
+       "world": "kalos_story",
+       "ribbon": "effort",
+       "lines": [
+        "A Pokemon that's trained as hard as it possibly can is something special."
+       ]
+      }
      },
      {
       "text": "Chairman",
@@ -2450488,7 +2450667,7 @@
      "no_tag": true,
      "_look": "sheet:b2_item_ball.png",
      "condition": [
-      "beat_kalos_champion",
+      "xy_mega_ring_power",
       "world:kalos_story:version_x"
      ],
      "flag_condition": "not xy_glint_1025",
@@ -2450509,7 +2450688,7 @@
      "no_tag": true,
      "_look": "sheet:b2_item_ball.png",
      "condition": [
-      "beat_kalos_champion",
+      "xy_mega_ring_power",
       "world:kalos_story:version_y"
      ],
      "flag_condition": "not xy_glint_1025",
@@ -2452296,17 +2452475,40 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Monsieur",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hoo ha! You have a Pokedex! The Mountain Kalos Pokedex is the finest of the three.",
-        "Fill it, and you'll have seen the best of Kalos!"
-       ]
+     [
+      {
+       "text": "Monsieur",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hoo ha! 70 Pokemon of the Mountain Kalos Pokedex seen! A true mountaineer.",
+         "Take this Shell Bell - may it ring on every peak."
+        ],
+        "gift_item": {
+         "SHELL_BELL": 1
+        },
+        "flag": "xy_shell_bell",
+        "done": [
+         "A Shell Bell heals its holder a little with every hit it lands."
+        ]
+       },
+       "condition": [
+        "world:kalos_story:mountain_seen:70"
+       ],
+       "_look": "sheet:kx_gentleman.png"
       },
-      "_look": "sheet:kx_gentleman.png"
-     },
+      {
+       "text": "Monsieur",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hoo ha! You have a Pokedex! The Mountain Kalos Pokedex is the finest of the three.",
+         "Fill it, and you'll have seen the best of Kalos!"
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png"
+      }
+     ],
      {
       "text": "Schoolboy",
       "action": "EVENT",
@@ -2453934,7 +2454136,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1026",
       "event": {
@@ -2459908,7 +2460110,7 @@
      "cccccc....ccccccccccccc....cccccc",
      "ccccc.......................ccccc",
      "cccc.........................cccc",
-     "cccc.........................cccc",
+     "cccc....N....................cccc",
      "ccc.......ccccccccccccc.......ccc",
      "ccc..........ccccccc..........ccc",
      "ccc.........ccccccccc.........ccc",
@@ -2459961,6 +2460163,26 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Professor Sycamore",
+      "action": "EVENT",
+      "_look": "sheet:kx_sycamore.png",
+      "condition": [
+       "beat_kalos_champion"
+      ],
+      "event": {
+       "lines": [
+        "Sycamore: The sundial... It's said it was made from the same light that made the first Mega Stones.",
+        "Hold up your Mega Ring - there! Feel that? It's resonating with the sundial.",
+        "Your Mega Ring is powered up! Now it can sense Mega Stones that were hidden from it.",
+        "Look for something sparkling around Kalos - Mega Stones, waiting for you."
+       ],
+       "flag": "xy_mega_ring_power",
+       "done": [
+        "Sycamore: Your Mega Ring will lead you to Mega Stones all over Kalos. Bon voyage!"
+       ]
+      }
+     },
      {
       "text": "Backpacker",
       "action": "EVENT",
@@ -2464433,7 +2464655,7 @@
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
     "condition": [
-     "beat_kalos_champion"
+     "xy_mega_ring_power"
     ],
     "flag_condition": "not xy_glint_1018",
     "event": {
@@ -2464766,7 +2464988,7 @@
      "ccccc...ccccc...ccc...cccc",
      "ccccc...ccccc...ccc...cccc",
      "c........c.......c.......c",
-     "c........c.......c.......c",
+     "c........c...N...c.......c",
      "c........c.......c.......c",
      "cccc.....c....N..c....N..c",
      "cccc.....cccc....c....cccc",
@@ -2464794,6 +2465016,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Tourist",
+      "action": "EVENT",
+      "_look": "sheet:kx_woman.png",
+      "condition": [
+       "world:kalos_story:weekday:4"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "ribbon": 4,
+       "lines": [
+        "Tourist: Every Friday I stay in this very room."
+       ]
+      }
+     },
      {
       "text": "Tourist",
       "action": "EVENT",
@@ -2475340,7 +2475577,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1024",
       "event": {
@@ -2478537,7 +2478774,7 @@
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccc.....cccccccccccccccccccc",
-   "cccccccccccccccccFDFccGDGccccc.............cccccccccccccccc",
+   "cccccccccccccccccFDFccGDGccccc.............ccccccccccccDccc",
    "cccccccccccccccc........................................!.c",
    "cccccccccccccccc..........................................c",
    "cccccccccccccccc..........................................c",
@@ -2479056,7 +2479293,8 @@
       "event": {
        "lines": [
         "I'm the Judge. I've seen countless Pokemon pass through this Center. Every one of them had potential."
-       ]
+       ],
+       "judge": true
       },
       "_look": "sheet:kx_ace_m.png"
      },
@@ -2479861,6 +2480099,53 @@
       }
      }
     ]
+   },
+   "safari": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc",
+     "ccccccc.ccccccc",
+     "cccc..........c",
+     "c.............c",
+     "c.............c",
+     "c......N......c",
+     "c.............c",
+     "c.............c",
+     "c...........c.c",
+     "c..........cccc",
+     "c.........ccccc",
+     "cc.........cccc",
+     "ccccccvvvcccccc",
+     "ccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:55,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K355.png",
+      "at": [
+       1,
+       5
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "world": "kalos_story",
+       "safari": true
+      },
+      "_look": "sheet:kx_clerk.png"
+     }
+    ]
    }
   },
   "inside": {
@@ -2479871,7 +2480156,8 @@
    "18,18": "house_skydrop",
    "23,18": "house_punks",
    "44,44": "house_cannon",
-   "36,32": "maison"
+   "36,32": "maison",
+   "55,18": "safari"
   },
   "edge_to": {},
   "hidden": {
@@ -2538795,5 +2539081,121 @@
   },
   "people": [],
   "signs": []
+ },
+ "FRIEND_SAFARI": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.\"\"\"\"...\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "KILOUDE_CITY"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K354.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "19,26": [
+    55,
+    19
+   ],
+   "20,26": [
+    55,
+    19
+   ],
+   "21,26": [
+    55,
+    19
+   ]
+  }
  }
 }

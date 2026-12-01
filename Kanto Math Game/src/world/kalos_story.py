@@ -21,6 +21,11 @@ def condition(story, arg):
         return line.get(int(sid or 0)) == int(arg[8:])
     if arg.startswith("za_starter:"):   # (your Legends Z-A starter: Chikorita / Tepig / Totodile, batch 14)
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
+    if arg.startswith("mountain_seen:"):   # (at least this many of the Mountain Kalos Pokedex seen: Dendemille's Shell Bell, X)
+        return len(mountain_seen(story)) >= int(arg[14:])
+    if arg.startswith("weekday:"):   # (that day of the week by the real clock, 0 Monday: the hotels' ribbon Tourists, Batch 15)
+        import datetime
+        return datetime.date.today().weekday() == int(arg[8:])
     if arg == "e4_again":   # (all four Elite Four beaten in this round of League rematches: Diantha's rematch opens, 12-01)
         return all((story.story_flags or {}).get("xy_e4r_" + n) for n in ("malva", "siebold", "wikstrom", "drasna"))
     if arg.startswith("hof_with:"):   # (a Kalos Hall of Fame team with this species in it: Sycamore's other Charizardite, 12-01)
@@ -30,6 +35,20 @@ def condition(story, arg):
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False
+
+
+MOUNTAIN_FROM = 306   # (X's Kalos Pokedex in our dex_list: Central, then Coastal (to Moltres), then the Mountain dex's 151)
+
+
+def mountain_seen(story):
+    """The Mountain Kalos Pokedex's Pokemon you've seen or caught."""
+    from src.ui import theme
+    game = theme.GAME
+    dex = (story.get_region_start("KALOS") or {}).get("dex_list") or []
+    data = getattr(getattr(game, "data", None), "data", None) or {}
+    have = {int(v) for v in data.get("seen_pokemon", []) or [] if str(v).isdigit()}
+    have |= {int(v.get("id", 0)) for v in (data.get("pokedex") or {}).values() if isinstance(v, dict)}
+    return [p for p in dex[MOUNTAIN_FROM:] if p in have]
 
 
 KANTO = {1: ("Bulbasaur", "VENUSAURITE"), 4: ("Charmander", None), 7: ("Squirtle", "BLASTOISINITE")}
@@ -63,6 +82,14 @@ def event(state, ev, lines, show):
         return _inverse(state, show)
     if ev.get("sky"):
         return _sky(state, ev, show)
+    if ev.get("groom"):
+        return _groom(state, show)
+    if ev.get("ribbon") is not None:
+        return _ribbon(state, ev, lines, show)
+    if ev.get("safari"):
+        return _safari(state, show)
+    if ev.get("battle_test"):
+        return _battle_test(state, show)
     if ev.get("wild"):
         return _wild(state, ev, lines, show)
     if ev.get("kanto_others"):
@@ -220,9 +247,11 @@ def inver_reward(score, rng=None):
 
 
 def _inverse_after(battle, won):
-    if not won:
+    if not won:   # (lost: try again today - only a win uses up the day; the encyclopedia, 12-01)
         return
+    import datetime
     story = battle.game.story_manager
+    story.story_flags[INVER_DAY] = datetime.date.today().isoformat()
     word, item = inver_reward(int(getattr(battle, "inverse_score", 0)))
     whole = all(p is None or p.current_hp > 0 for p in (story.player_team or []))
     story.story_flags[INVER_DUE] = {"word": word, "item": item, "n": 3 if whole else 1}
@@ -260,9 +289,141 @@ def _inverse(state, show):
     intro = _start_event_battle(game, getattr(state, "area_key", None) or story.current_area_key, info, None)
     battle = getattr(intro, "next_state", None) or intro
     battle.after_battle = _inverse_after
-    story.story_flags[INVER_DAY] = today
     _say_then(state, ["Inver: Shall we have a rather strange Pokemon battle? I call it an Inverse Battle."],
               lambda: game.change_state(intro))
+    return True
+
+
+# Friseur Furfrou (Vernal Avenue; X, Batch 15 - Bulbapedia, 12-01; Jordan: "salon as X"): a trim for $500, Heart / Star /
+# Diamond to begin with, La Reine / Kabuki / Pharaoh at 10 style, Debutante / Matron / Dandy at 50; it grows back after
+# five days (story._load_pokemon). The nine trims' art: Everlasting X Devastating Y's (FORM_MAP 6006-6014).
+TRIMS = [("heart", "Heart", 0), ("star", "Star", 0), ("diamond", "Diamond", 0), ("la_reine", "La Reine", 10),
+         ("kabuki", "Kabuki", 10), ("pharaoh", "Pharaoh", 10), ("debutante", "Debutante", 50), ("matron", "Matron", 50),
+         ("dandy", "Dandy", 50)]
+TRIM_COST, TRIM_DAYS = 500, 5
+
+
+def trims_open(story):
+    return [(k, n) for k, n, need in TRIMS if style(story) >= need]
+
+
+def trim(game, slot, form):
+    """Give the Furfrou in party slot its trim ("normal": its natural look back); returns its name or None."""
+    import datetime
+    story = game.story_manager
+    p = story.player_team[slot] if 0 <= slot < len(story.player_team) else None
+    if p is None or int(getattr(p, "id", 0) or 0) != 676 and int(getattr(p, "meta_id", 0) or 0) != 676:
+        return None
+    rec = story._pokemon_record(p)
+    rec["form"] = form
+    rec["counters"] = dict(rec.get("counters") or {}, trim_until=datetime.date.today().toordinal() + TRIM_DAYS)
+    story.player_team[slot] = story._load_pokemon(rec, game.loader)
+    return story.player_team[slot].display_name
+
+
+def _groom(state, show):
+    """{"world": "kalos_story", "groom": true}: Friseur Furfrou's stylist - pick a Furfrou, then a trim (X)."""
+    from src.states.overworld.common import _say_then
+    game = state.game
+    story = game.story_manager
+    furs = [i for i, p in enumerate(story.player_team) if p is not None and 676 in (int(getattr(p, "id", 0) or 0), int(getattr(p, "meta_id", 0) or 0))]
+    if not furs:
+        show(["Stylist: Bienvenue to Friseur Furfrou! Bring a Furfrou in your party and we'll give it a trim to remember."])
+        return True
+    rows = [("%s TRIM" % n.upper(), k) for k, n in trims_open(story)] + [("NATURAL LOOK", "normal")]
+
+    def picked(form):
+        if form is None:
+            return show(["Stylist: Come back whenever you like!"])
+        if form != "normal" and not _pay(story, TRIM_COST):
+            return show(["Stylist: A trim is $%d, I'm afraid." % TRIM_COST])
+        name = trim(game, furs[0], form)
+        if form == "normal":
+            return show(["Stylist: Back to its natural look. Tres naturel!"])
+        add_style(story, 1)
+        show(["Stylist: Voila! %s's new trim is magnifique!" % name, "A trim lasts about five days before it grows out."])
+    _pick(state, ["Stylist: Bienvenue! Shall we give your Furfrou a new trim? It's $%d." % TRIM_COST], "WHICH TRIM?", rows, picked)
+    return True
+
+
+def _safari(state, show):
+    """{"world": "kalos_story", "safari": true}: the Friend Safari's receptionist (Kiloude, after the League; Batch 15) - pick
+    one of today's three friends' Safaris and walk into its field (src/world/friend_safari.py)."""
+    from src.world import friend_safari
+    from src.states.overworld import AreaTransitionState
+    game = state.game
+    sf = friend_safari.today()
+    rows = [(s["label"], i) for i, s in enumerate(sf)]
+
+    def picked(i):
+        if i is None:
+            return show(["Receptionist: Please come again! Your friends' Safaris change every day."])
+        friend_safari.choose(game, i)
+        game.arrive_floor = ("FRIEND_SAFARI", 0, [20, 24])
+        game.change_state(AreaTransitionState(game, "FRIEND_SAFARI", initial_message=[
+            "Receptionist: Enjoy the %s! The Pokemon there are all Lv. %d." % (sf[i]["label"].title(), friend_safari.LEVEL)]))
+    _pick(state, ["Receptionist: Welcome to the Friend Safari! Three of your friends' Safaris are open today.",
+                  "Which one would you like to visit?"], "WHICH SAFARI?", rows, picked)
+    return True
+
+
+# Ribbons (X, Batch 15 - Serebii's X / Y ribbons, Bulbapedia's towns, 12-01): a female Tourist in the second room of each
+# town's hotel on her day gives your lead Pokemon that day's Ribbon (Ambrette Monday's Alert, Camphrier Tuesday's Shock,
+# Geosenge Wednesday's Downcast, Coumarine Thursday's Careless and Sunday's Smile, Couriway Friday's Relax, Cyllage
+# Saturday's Snooze); Laverre's Fan Club the Effort Ribbon (the full 510 effort points); Shalour the Footprint Ribbon (a
+# lead Pokemon 30 levels or more above the level you met it at).
+FOOTPRINT_LEVELS = 30
+
+
+def _ribbon(state, ev, lines, show):
+    from src.world import sinnoh_gifts as sg
+    story = state.game.story_manager
+    lead = sg._lead(story)
+    kind = ev["ribbon"]
+    if isinstance(kind, int):
+        rib = sg.WEEKDAY[kind]
+        if lead is None:
+            return show(list(lines or ["..."])) or True
+        if rib in (getattr(lead, "ribbons", None) or []):
+            return show(list(lines or []) + ["Tourist: Your %s already has one. What a well-travelled Pokemon." % lead.display_name]) or True
+        lead.ribbons.append(rib)
+        return show(list(lines or []) + ["Tourist: Here - a little something to remember today by.",
+                                         "%s received the %s!" % (lead.display_name, sg._label(rib))]) or True
+    if kind == "effort":
+        sg.event(state, {"effort": True}, list(lines or []), show)
+        return True
+    if kind == "footprint":
+        grown = int(getattr(lead, "level", 0) or 0) - int(getattr(lead, "caught_level", None) or getattr(lead, "level", 0) or 0) if lead else 0
+        if lead is not None and grown >= FOOTPRINT_LEVELS and "FOOTPRINT" not in (getattr(lead, "ribbons", None) or []):
+            lead.ribbons.append("FOOTPRINT")
+            return show(list(lines or []) + ["My, how your %s has grown since you met it! Such strong footprints." % lead.display_name,
+                                             "%s received the %s!" % (lead.display_name, sg._label("FOOTPRINT"))]) or True
+        return show(list(lines or []) + ["Show me a Pokemon that's grown a great deal since you met it, and I'll show you something special."]) or True
+    return False
+
+
+def _battle_test(state, show):
+    """{"world": "kalos_story", "battle_test": true}: the Battle Institute's receptionist (after the League; X) - a Battle
+    Test of single or double battles (src/world/battle_test.py)."""
+    from src.world import battle_test
+    game = state.game
+    story = game.story_manager
+    able = [p for p in story.player_team if p is not None and not getattr(p, "is_egg", False)]
+    best = story.story_flags.get(battle_test.FLAG) or {}
+    rows = [("SINGLE BATTLES (3)", "single"), ("DOUBLE BATTLES (4)", "double")]
+
+    def picked(mode):
+        if mode is None:
+            return show(["Receptionist: Please come again."])
+        need = 4 if mode == "double" else 3
+        if len(able) < need:
+            return show(["Receptionist: The %s Battle Test needs %d Pokemon. Please bring more." % (mode, need)])
+        battle_test.start(game, mode)
+    hello = ["Receptionist: The master returns!" if story.story_flags.get(battle_test.FLAG + "_master")
+             else "Receptionist: Welcome to the Battle Institute! Would you like to take a Battle Test?",
+             "Five battles in a row, every Pokemon at Lv. 50. Your best: singles %d, doubles %d points."
+             % (int(best.get("single", 0) or 0), int(best.get("double", 0) or 0))]
+    _pick(state, hello, "WHICH TEST?", rows, picked)
     return True
 
 
