@@ -9,6 +9,7 @@ that beat the league for that player number."
   3. the music stops dead, your phone rings, and Mom is on the line: the phone comes up to fill the screen, Mom on it,
      her words typing out (a tap finishes a line, the next moves on); then she hangs up;
   4. then on to what the region does next (home, or Kanto's walk out of the Hall).
+A title defense's entry (Alola's, src/world/alola_title.py: USUM adds one after every defense) is 1 and 2 only: call=False.
 The team is saved first: story_flags["hall_of_fame_records"], a list kept in this save (the player's own slot), one entry
 per League win: region, day, player name and look, each Pokemon's species, name, level and shininess.
 A tap (or Enter) moves it on at every stage: the next Pokemon, the phone, answering it; the call is an ordinary message."""
@@ -58,10 +59,11 @@ def records(game):
 
 
 class HallOfFameState(GameState):
-    def __init__(self, game, region, then):
+    def __init__(self, game, region, then, call=True):
         super().__init__(game)
         self.region = str(region or "").upper()
         self.then = then
+        self.call = call   # (False: no phone call - the team and the group shot, then on: a title defense's entry)
         story = game.story_manager
         self.team = [p for p in (story.player_team or []) if p is not None and not getattr(p, "is_egg", False)]
         record(game, self.region, self.team)
@@ -112,6 +114,13 @@ class HallOfFameState(GameState):
     def update(self):
         t = self._t()
         end_group = self._mons_end() + GROUP_MS
+        if t >= end_group and not self.call and not self.finished:   # (no call: on at once, the area's music back)
+            self.finished = True
+            music = getattr(self.game, "music", None)
+            if music is not None:
+                music.hof_until = 0
+            self.then([])
+            return
         if t >= end_group and not self.rang:   # (the music stops dead: the phone)
             self.rang = True
             try:

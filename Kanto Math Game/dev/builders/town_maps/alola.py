@@ -3695,7 +3695,8 @@ MAPS.update({"SEAFOLK_VILLAGE": SEAFOLK_VILLAGE, "PONI_WILDS": PONI_WILDS, "ANCI
 # when batch 11 lands. Resolution Cave (287): down to its inner chamber (288), Zygarde on its platform (the area's boss,
 # Lv. 60, to catch). The Battle Tree (300): Red and Blue meet you the first time (pick one to battle - Ultra Moon's
 # 159 / 160), then stay on as the Battle Legends: the Single Battle counter (Red at the end of the streak) and the Double
-# Battle counter (Blue's) - src/world/frontier.py "tree" / "tree_double". (The Multi Battles with Rada: left out.)
+# Battle counter (Blue's) - src/world/frontier.py "tree" / "tree_double". Batch 18c: the Multi Battle counter (the file's
+# person 1, by the stairs up) - a partner from the Trainers you scouted, Red and Blue from the start (src/world/battle_tree.py).
 RESOLUTION_CAVE = route("RESOLUTION_CAVE", {}, exits={301: ("e", "PONI_MEADOW")}, doors={302: ("house", "inner")},
                         rooms={"inner": _room("RESOLUTION_INNER", {}, 287, title="Resolution Cave", parts=True)})
 _rooms_out(RESOLUTION_CAVE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in RESOLUTION_CAVE["inside"].items()})
@@ -3760,6 +3761,10 @@ BATTLE_TREE = town("BATTLE_TREE", {
          "condition": ["al_tree_met"]},
         _say("Double Battles", "Double Battles, four Pokemon each. Talk to Red and Blue first!", _look="sheet:al_nurse.png",
              condition=["not:al_tree_met"])],
+    1: [{"text": "Multi Battles", "action": "EVENT", "_look": "sheet:al_nurse.png", "condition": ["al_tree_met"],
+         "event": {"world": "battle_tree", "multi": True}},
+        _say("Multi Battles", "Multi Battles: you and a partner against two Trainers. Talk to Red and Blue first!",
+             _look="sheet:al_nurse.png", condition=["not:al_tree_met"])],
 }, {}, {}, exits={301: ("v", "PONI_GAUNTLET")})
 
 MAPS.update({"RESOLUTION_CAVE": RESOLUTION_CAVE, "BATTLE_TREE": BATTLE_TREE})

@@ -8,7 +8,7 @@ catch return to their ruins (as in the games).
 
 Region hooks (questions 11-23 "world:<module>"): event {"world": "alola_title"} - the challenger's battle; {"world":
 "alola_title", "after": true} - a won defense counted (the Champion's chamber's scene); condition
-"world:alola_title:pending" - a defense won and not yet counted.
+"world:alola_title:pending" - a defense won and not yet counted. Each counted defense is a Hall of Fame entry (batch 18c).
 """
 from src.world.alola_title_data import CHALLENGERS, ELITE_FOUR
 
@@ -54,6 +54,28 @@ def elite_four(name):
     return t
 
 
+def hall_of_fame(state, said, show):
+    """A defense's Hall of Fame entry (batch 18c: USUM records your team after every defense, as after the first title):
+    the team one by one and the group shot (no call from Mom this time), saved in hall_of_fame_records with the
+    defense's number; then back to the chamber and the lines."""
+    game = state.game
+    story = game.story_manager
+    from src.states.hall_of_fame import HallOfFameState
+    back = getattr(game, "current_state", None)
+
+    def then(_said):
+        if back is not None:
+            if hasattr(back, "is_resuming"):
+                back.is_resuming = True
+            game.change_state(back)
+        show(list(said) + ["Your team was entered in the Hall of Fame!"])
+    hof = HallOfFameState(game, "ALOLA", then, call=False)
+    recs = story.story_flags.get("hall_of_fame_records") or []
+    if recs:
+        recs[-1]["defense"] = won(story)
+    game.change_state(hof)
+
+
 def event(state, ev, lines, show):
     game = state.game
     story = game.story_manager
@@ -71,7 +93,7 @@ def event(state, ev, lines, show):
         said = list(lines or []) + [f"You defended your title! ({won(story)} defense{'s' if won(story) != 1 else ''} so far)"]
         if back:
             said.append("(Somewhere in Alola, a guardian stirs again at its ruins.)")
-        return show(said)
+        return hall_of_fame(state, said, show)
     from src.states.overworld.common import _start_event_battle, _say_then
     n = won(story)
     info = challenger(story, n)
