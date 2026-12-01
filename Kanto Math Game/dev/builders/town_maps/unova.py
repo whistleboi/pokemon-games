@@ -12990,3 +12990,51 @@ _add_person(MAPS["PAST_DRIFTVEIL_CITY"]["rooms"]["house_b"], 3, 5, [
 _add_person(MAPS["PAST_UNDELLA_TOWN"]["rooms"]["villa_w"], 4, 5, _w1_trade(
     "Man who wants Cinccino", SUMMER, 573, "Cinccino", 446, "Munchlax", "Gorge", 60, "LEFTOVERS", _ivs(31, 20, 20, 20, 20, 20),
     "w1_undella_trade", ["Because Gorge is by my side, I've trimmed down a little!"]))
+
+# ---- Unity Tower (11-30, Jordan: "build Unity Tower"): Black 2's zones 147 (the island's dock), 148 (the lobby) and 149 (an
+# upper floor), their people and lines from the file (147-149 text). Black 2 sails there only after an international trade over
+# Nintendo's servers (Bulbapedia); offline the Unity Pier ship sails once you've entered the Hall of Fame (as the menu era had it).
+# The lobby lift's 130 country floors fill with players met online; offline there are none, so the lift takes you to the one
+# floor (149) - where Meloetta's melody plays, our own post-game legend (kept from the menu era: Meloetta, Unova's dex).
+OUTSIDE.update({148: 147, 149: -1})
+_UT_LIFT = [["Ground floor", "lobby", 8, 7], ["Upper floor", "floor", 4, 5]]
+UT_LOBBY = room(148, {
+    0: {"text": "Lift attendant", "action": "EVENT", "event": {
+        "lines": ["Hello, and welcome to Unity Tower! Would you like to go upstairs?", "Please select a floor."], "lift": _UT_LIFT}},
+    1: _say("Guide", "This is Unity Tower. Trainers from all over the world cross borders and oceans to gather here.",
+            "Visit whichever floor you like! The more people you know worldwide, the more floors you can visit."),
+    2: _say("Visitor counter", "Right now, the number of visitors in Unity Tower is 0."),
+    3: _say("Lady by the counter", "Wow! I just love meeting Trainers from faraway places!"),
+    4: _say("Gentleman in the lobby", "Trainers from all over the world... It reminds me how big the world really is."),
+    5: _say("Child in the lobby", "Awesome! The ceiling is sooo high! I wonder how many of me you'd have to stack up to reach it?"),
+    6: _say("Girl in the lobby", "Coming to Unity Tower always gets me excited! Being here always reminds me of how big the world really is!")},
+    {}, (11, 10))
+UT_LOBBY["title"] = "Unity Tower"
+UT_FLOOR = room(149, {
+    6: {"text": "Lift attendant ", "action": "EVENT", "event": {"lines": ["Please select a floor."], "lift": _UT_LIFT}},
+    0: _say("Gentleman by the window", "No visitors from other countries yet... But listen. Can you hear someone singing?")},
+    {}, None)
+UT_FLOOR["title"] = "Unity Tower"
+_add_person(UT_FLOOR, 13, 4, {"text": "Meloetta", "action": "BOSS", "color": "RED", "_look": "mon:648",
+                              "condition": ["b2_hall_of_fame", "not:UNITY_TOWER_boss_defeated"],
+                              "boss": {"id": 648, "name": "Meloetta", "level": 50, "victory_flag": "UNITY_TOWER_boss_defeated",
+                                       "lines": ["A beautiful melody fills the floor...", "Meloetta appeared!"]}})
+UNITY_TOWER = route(147, {0: {"text": "Sailor", "action": "EVENT", "event": {
+    "lines": ["Return to Castelia City?", "Well then, please board the ship!"], "travel": "CASTELIA_CITY", "land": ["unity_pier", 13, 11]}}},
+    {}, exits={}, rooms={"lobby": UT_LOBBY, "floor": UT_FLOOR}, inside={"11,10": "lobby"}, title="Unity Tower")
+_doors(UNITY_TOWER, UNITY_TOWER["inside"])
+UT_FLOOR["landings"] = [[4, 5]]   # (reached only by the lift)
+UNITY_TOWER["landings"] = [[21, 26]]   # (the island: in and out by ship, landing by the sailor)
+MAPS["UNITY_TOWER"] = UNITY_TOWER
+# Castelia's Unity Pier: the ship sails once you've entered the Hall of Fame
+_UP = CASTELIA["rooms"]["unity_pier"]
+for _o in _UP["people"]:
+    for _c in (_o if isinstance(_o, list) else [_o]):
+        if isinstance(_c, dict) and _c.get("text") == "Ship attendant":
+            _c.clear()
+            _c.update({"text": "Ship attendant", "action": "EVENT", "event": {
+                "requires": ["b2_hall_of_fame"],
+                "fail": ["This is the ship for Unity Tower, where Trainers from around the world gather.",
+                         "It sails for Champions of Unova only. Come back after you've entered the Hall of Fame!"],
+                "lines": ["This is the ship for Unity Tower, where Trainers from around the world gather. All aboard!"],
+                "travel": "UNITY_TOWER", "land_floor": [0, 21, 26]}})
