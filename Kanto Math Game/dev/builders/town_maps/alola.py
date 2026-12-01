@@ -157,3 +157,16 @@ _link("IKI_TOWN", IKI_TOWN, "ALOLA_ROUTE_1", ALOLA_ROUTE_1)
 _edge(ALOLA_ROUTE_1, "w", "HAUOLI_CITY")
 
 MAPS = {"IKI_TOWN": IKI_TOWN, "ALOLA_ROUTE_1": ALOLA_ROUTE_1}
+
+# (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
+#  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
+for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
+                                 encoding="utf-8"))["holes"].items():
+    _m = MAPS[_k]
+    _rows = [list(r) for r in _m["art"]]
+    for _x, _y in _tiles:
+        if _rows[_y][_x] in '."s<>^v':
+            if _rows[_y][_x] in "<>^v":
+                _m.get("edge_to", {}).pop("%d,%d" % (_x, _y), None)
+            _rows[_y][_x] = "c"
+    _m["art"] = ["".join(r) for r in _rows]

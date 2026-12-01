@@ -18,7 +18,7 @@ def check(c, m):
 
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
-g.dungeon_routes = True; g.walk_towns = True
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
