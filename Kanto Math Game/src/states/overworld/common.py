@@ -310,6 +310,7 @@ def _start_event_battle(game, area_key, t_info, flag):
         is_boss_battle=t_info.get("is_boss_battle", False), area_name=area_key, victory_flag=flag,
         badge_reward=t_info.get("badge_reward"),   # (a Leader met on a map, not in a Gym: Danny atop Navel Mountain, Orange 5.7; 11-17)
         options=battle_options(t_info))   # (a double battle, no switching...: src/states/battle_double.py)
+    battle.totem = t_info.get("totem")   # (a Totem's aura and allies: TrainerBattleState._totem_open / _totem_call)
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)
 
 
