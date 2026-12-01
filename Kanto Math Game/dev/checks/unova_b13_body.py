@@ -423,6 +423,54 @@ try:
 finally:
     _seas._today = _keep
 
+print("18) unova-14: the crossed-version past - White's for a Black 2 player, Black's for a White 2 player (12-01)")
+
+
+def _alts(area, room_):
+    m = tmaps[area]["rooms"][room_] if room_ else tmaps[area]
+    return [a for p in m["people"] for a in (p if isinstance(p, list) else [p]) if isinstance(a, dict)]
+
+
+def _ver(a, v):
+    return ("unova_version:%s" % v) in (a.get("condition") or []) or (v == "BLACK_2" and "not:unova_version:WHITE_2" in (a.get("condition") or []))
+
+
+_len = [a for a in _alts("PAST_NACRENE_CITY", "museum") if a.get("text") == "Lenora" and (a.get("event") or {}).get("gift_item")]
+check(any(_ver(a, "BLACK_2") and "DARK_STONE" in a["event"]["gift_item"] for a in _len)
+      and any(_ver(a, "WHITE_2") and "LIGHT_STONE" in a["event"]["gift_item"] for a in _len),
+      "Lenora: the Dark Stone for a Black 2 player, the Light Stone for a White 2 player")
+_n = [a for a in _alts("PAST_N_CASTLE", "throne") if a.get("text") == "N"]
+check(any(_ver(a, "BLACK_2") and a["event"]["battle"]["team"][0] == 643 for a in _n)
+      and any(_ver(a, "WHITE_2") and a["event"]["battle"]["team"][0] == 644 for a in _n),
+      "N's castle: N leads with Reshiram (White's past) or Zekrom (Black's)")
+_bs = {a["boss"]["id"]: a for a in _alts("PAST_N_CASTLE", "throne") if a.get("action") == "BOSS"}
+check(_ver(_bs.get(644, {}), "BLACK_2") and _ver(_bs.get(643, {}), "WHITE_2"), "the stone wakes Zekrom, or Reshiram")
+_top = tmaps["PAST_DRAGONSPIRAL_TOWER"]["rooms"]["top"]["scenes"]
+check(len(_top) == 2 and "Reshiram" in _top[0]["call"][0] and "Zekrom" in _top[1]["call"][0], "Dragonspiral's top: N wakes the other dragon")
+_r15 = tmaps["PAST_UNOVA_ROUTE_15"]
+check(_r15["rooms"]["gate"]["exits"].get(">") == "PAST_WHITE_FOREST"
+      and _r15["story_maps"][0]["when"] == ["unova_version:WHITE_2"]
+      and _r15["story_maps"][0]["map"]["rooms"]["gate"]["exits"].get(">") == "PAST_BLACK_CITY"
+      and tmaps["PAST_UNOVA_ROUTE_14"]["story_maps"][0]["map"]["rooms"]["gate"]["exits"].get("s") == "PAST_BLACK_CITY",
+      "the Black Gates: White Forest for a Black 2 player, Black City for a White 2 player")
+flags["unova_version"] = "WHITE_2"
+try:
+    _st = town("PAST_BLACK_CITY", (30, 40))
+    check(type(_st).__name__ in ("CityState", "WalkTownState") and (_st.town_map or {}).get("title") == "Black City (two years ago)",
+          f"walked in Black City two years ago ({type(_st).__name__})")
+    _uts("past_black_city.png")
+    _shown = [o.get("text") for p in _st.town_map["people"] for o in (p if isinstance(p, list) else [p]) if _st._shown(o)]
+    check(len(_shown) == 8, f"eight residents out today ({_shown})")
+    _st = town("PAST_BLACK_CITY", (27, 41), "market", face=(0, -1))
+    _m0 = story.money
+    check(not story.special_condition("world:unova_city:past_wins:10"), "the Market's man: nothing before ten wins")
+    for _r in ("dave", "karenna", "ken", "marie", "piper", "collin", "eliza", "emi", "lena", "molly"):
+        flags["w1bc_win_" + _r] = True
+    check(story.special_condition("world:unova_city:past_wins:10") and talk(_st, "Man at the back") and story.money == _m0 + 10000,
+          f"...ten residents beaten: $10,000 ({story.money - _m0})")
+finally:
+    flags["unova_version"] = "BLACK_2"
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

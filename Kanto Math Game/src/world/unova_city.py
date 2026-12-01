@@ -9,6 +9,7 @@ Each tower keeps its own progress: story flag "b2_tower" {"BLACK": {"cleared": a
 Conditions (map and event conditions "world:unova_city:<arg>"):
   white                 White Forest stands now (else Black City)
   cleared:<T>:<n>       tower T (BLACK / WHITE) has had at least n Areas cleared
+  past_wins:<n>         two years ago (a White 2 player's Black City): at least n of its residents beaten
 The tower itself (its Areas, trainers and prizes) is src/world/black_tower.py."""
 
 
@@ -60,4 +61,6 @@ def condition(story, arg):
         return not white(story)
     if what == "cleared":
         return cleared(story, rest[0].upper()) >= int(rest[1])
+    if what == "past_wins":   # (two years ago, Black City for a White 2 player, 12-01: its residents beaten, "w1bc_win_<name>")
+        return sum(1 for k, v in story.story_flags.items() if str(k).startswith("w1bc_win_") and v) >= int(rest[0])
     return False
