@@ -2288316,20 +2288316,85 @@
        "flag": "za_mm03"
       }
      },
-     {
-      "text": "Professor Sycamore ",
-      "action": "EVENT",
-      "_look": "sheet:kx_sycamore.png",
-      "condition": [
-       "beat_kalos_champion",
-       "xy_kanto_starter",
-       "not:xy_kanto_others"
-      ],
-      "event": {
-       "world": "kalos_story",
-       "kanto_others": true
+     [
+      {
+       "text": "Professor Sycamore ",
+       "action": "EVENT",
+       "_look": "sheet:kx_sycamore.png",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_kanto_starter",
+        "not:xy_kanto_others"
+       ],
+       "event": {
+        "world": "kalos_story",
+        "kanto_others": true
+       }
+      },
+      {
+       "text": "Professor Sycamore ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sycamore: A Charizard in your Hall of Fame team! Then you've earned this - the other Charizardite.",
+         "Sycamore: One stone, two Mega Evolutions. Which will you choose, I wonder?"
+        ],
+        "gift_item": {
+         "CHARIZARDITE_Y": 1
+        },
+        "flag": "xy_charizardite_other",
+        "done": [
+         "Sycamore: Charizard X or Charizard Y... It's your choice, and Charizard's."
+        ]
+       },
+       "_look": "sheet:kx_sycamore.png",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_kanto_others",
+        "world:kalos_story:hof_with:6",
+        "world:kalos_story:version_x"
+       ]
+      },
+      {
+       "text": "Professor Sycamore ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sycamore: A Charizard in your Hall of Fame team! Then you've earned this - the other Charizardite.",
+         "Sycamore: One stone, two Mega Evolutions. Which will you choose, I wonder?"
+        ],
+        "gift_item": {
+         "CHARIZARDITE_X": 1
+        },
+        "flag": "xy_charizardite_other",
+        "done": [
+         "Sycamore: Charizard X or Charizard Y... It's your choice, and Charizard's."
+        ]
+       },
+       "_look": "sheet:kx_sycamore.png",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_kanto_others",
+        "world:kalos_story:hof_with:6",
+        "world:kalos_story:version_y"
+       ]
+      },
+      {
+       "text": "Professor Sycamore ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sycamore: Charizard can Mega Evolve two ways, you know. Enter the Hall of Fame with one on your team, and I'll show you the other."
+        ]
+       },
+       "_look": "sheet:kx_sycamore.png",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_kanto_others",
+        "not:world:kalos_story:hof_with:6"
+       ]
       }
-     },
+     ],
      {
       "text": "Mable",
       "action": "EVENT",
@@ -2302791,26 +2302856,108 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Gentleman",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hi, Trainer! Take this with you!"
-       ],
-       "gift_item": {
-        "WHIPPED_DREAM": 1
+     [
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Back again! You've earned a few more Badges since. Then take this one too!"
+        ],
+        "gift_item": {
+         "SACHET": 1
+        },
+        "flag": "xy_cream_other",
+        "done": [
+         "Whipped cream and perfume - now you have both. Some Pokemon evolve holding them when traded!"
+        ]
        },
-       "flag": "xy_whipped_dream",
-       "done": [
-        "Some Pokemon like whipped cream; others like perfumes."
-       ]
+       "condition": [
+        "xy_whipped_dream",
+        "has_voltage_badge",
+        "world:kalos_story:version_x"
+       ],
+       "_look": "sheet:kx_gentleman.png"
       },
-      "condition": [
-       "world:kalos_story:version_x"
-      ],
-      "_look": "sheet:kx_gentleman.png"
-     },
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Back again! You've earned a few more Badges since. Then take this one too!"
+        ],
+        "gift_item": {
+         "WHIPPED_DREAM": 1
+        },
+        "flag": "xy_cream_other",
+        "done": [
+         "Whipped cream and perfume - now you have both. Some Pokemon evolve holding them when traded!"
+        ]
+       },
+       "condition": [
+        "xy_whipped_dream",
+        "has_voltage_badge",
+        "world:kalos_story:version_y"
+       ],
+       "_look": "sheet:kx_gentleman.png"
+      },
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Some Pokemon like whipped cream; others like perfumes. I have the other one too - come back once you've a few more Badges!"
+        ]
+       },
+       "condition": [
+        "xy_whipped_dream",
+        "not:has_voltage_badge"
+       ],
+       "_look": "sheet:kx_gentleman.png"
+      },
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hi, Trainer! Take this with you!"
+        ],
+        "gift_item": {
+         "WHIPPED_DREAM": 1
+        },
+        "flag": "xy_whipped_dream",
+        "done": [
+         "Some Pokemon like whipped cream; others like perfumes. I have a perfume too - come back once you've a few more Badges!"
+        ]
+       },
+       "condition": [
+        "not:xy_whipped_dream",
+        "world:kalos_story:version_x"
+       ],
+       "_look": "sheet:kx_gentleman.png"
+      },
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hi, Trainer! Take this with you!"
+        ],
+        "gift_item": {
+         "SACHET": 1
+        },
+        "flag": "xy_whipped_dream",
+        "done": [
+         "Some Pokemon like perfumes; others like whipped cream. I have some cream too - come back once you've a few more Badges!"
+        ]
+       },
+       "condition": [
+        "not:xy_whipped_dream",
+        "world:kalos_story:version_y"
+       ],
+       "_look": "sheet:kx_gentleman.png"
+      }
+     ],
      {
       "text": "Woman",
       "action": "EVENT",
@@ -2307332,19 +2307479,66 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Guru",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Guru: Mega Evolution is a bond between Trainer and Pokemon. Never forget it."
-       ]
+     [
+      {
+       "text": "Guru",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Guru: You hold a Mega Ring now. Then this stone belongs with you too.",
+         "Guru: It came to the tower from far away - the stone of the forest's other bug."
+        ],
+        "gift_item": {
+         "HERACRONITE": 1
+        },
+        "flag": "xy_guru_forest_mega",
+        "done": [
+         "Guru: Mega Evolution is a bond between Trainer and Pokemon."
+        ]
+       },
+       "condition": [
+        "xy_mega_ring_got",
+        "world:kalos_story:version_x"
+       ],
+       "_look": "sheet:kx_gentleman.png"
       },
-      "condition": [
-       "xy_tower_rival_battled"
-      ],
-      "_look": "sheet:kx_gentleman.png"
-     }
+      {
+       "text": "Guru",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Guru: You hold a Mega Ring now. Then this stone belongs with you too.",
+         "Guru: It came to the tower from far away - the stone of the forest's other bug."
+        ],
+        "gift_item": {
+         "PINSIRITE": 1
+        },
+        "flag": "xy_guru_forest_mega",
+        "done": [
+         "Guru: Mega Evolution is a bond between Trainer and Pokemon."
+        ]
+       },
+       "condition": [
+        "xy_mega_ring_got",
+        "world:kalos_story:version_y"
+       ],
+       "_look": "sheet:kx_gentleman.png"
+      },
+      {
+       "text": "Guru",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Guru: Mega Evolution is a bond between Trainer and Pokemon. Never forget it."
+        ]
+       },
+       "condition": [
+        "xy_tower_rival_battled",
+        "not:xy_mega_ring_got"
+       ],
+       "_look": "sheet:kx_gentleman.png"
+      }
+     ]
     ],
     "scenes": [
      {
@@ -2362729,6 +2362923,123 @@
    ]
   ]
  },
+ "HYPERSPACE_LUMIOSE": {
+  "theme": "room",
+  "art": [
+   "ccccccccccccc",
+   "ccc.......ccc",
+   "c.N.N.N.N.N.c",
+   "c...........c",
+   "c...........c",
+   "c...........c",
+   "c.N.......N.c",
+   "c...........c",
+   "cccccc.cccccc",
+   "c.......c...c",
+   "c...........c",
+   "c..........cc",
+   "c.....N...c.c",
+   "ccccccccccccc",
+   "ccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "xy_ground/K110.png",
+    "at": [
+     2,
+     5
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "people": [
+   {
+    "text": "Rift 1",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_VERDANT"
+    }
+   },
+   {
+    "text": "Rift 2",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_EMBER"
+    }
+   },
+   {
+    "text": "Rift 3",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_TIDAL"
+    }
+   },
+   {
+    "text": "Rift 4",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_FROST"
+    }
+   },
+   {
+    "text": "Rift 5",
+    "action": "EVENT",
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "world": "kalos_story",
+     "rift": "HYPERSPACE_VOLT"
+    }
+   },
+   {
+    "text": "Ansha",
+    "action": "DONUT",
+    "color": "GOLD",
+    "_look": "sheet:kx_waitress.png"
+   },
+   {
+    "text": "Hyperspace guide",
+    "action": "NPC",
+    "target": "hyperspace_guide",
+    "_look": "sheet:kx_scientist_f.png"
+   },
+   {
+    "text": "Portal to Lumiose",
+    "action": "EVENT",
+    "_look": "mon:720",
+    "event": {
+     "lines": [
+      "(You step back through the ring of light...)"
+     ],
+     "travel": "LUMIOSE_SOUTH_WEST",
+     "land": [
+      null,
+      48,
+      87
+     ]
+    }
+   }
+  ],
+  "rooms": {},
+  "landings": [
+   [
+    6,
+    7
+   ]
+  ]
+ },
  "MAHALO_TRAIL": {
   "art": [
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2369746,122 +2370057,5 @@
   },
   "people": [],
   "signs": []
- },
- "HYPERSPACE_LUMIOSE": {
-  "theme": "room",
-  "art": [
-   "ccccccccccccc",
-   "ccc.......ccc",
-   "c.N.N.N.N.N.c",
-   "c...........c",
-   "c...........c",
-   "c...........c",
-   "c.N.......N.c",
-   "c...........c",
-   "cccccc.cccccc",
-   "c.......c...c",
-   "c...........c",
-   "c..........cc",
-   "c.....N...c.c",
-   "ccccccccccccc",
-   "ccccccccccccc"
-  ],
-  "exits": {},
-  "buildings": {},
-  "roofs": {
-   "_picture": {
-    "f": "xy_ground/K110.png",
-    "at": [
-     2,
-     5
-    ],
-    "px": 32
-   },
-   "_buildings_in_picture": true,
-   "_signs_in_picture": true,
-   "_shadows": true
-  },
-  "people": [
-   {
-    "text": "Rift 1",
-    "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
-    "event": {
-     "world": "kalos_story",
-     "rift": "HYPERSPACE_VERDANT"
-    }
-   },
-   {
-    "text": "Rift 2",
-    "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
-    "event": {
-     "world": "kalos_story",
-     "rift": "HYPERSPACE_EMBER"
-    }
-   },
-   {
-    "text": "Rift 3",
-    "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
-    "event": {
-     "world": "kalos_story",
-     "rift": "HYPERSPACE_TIDAL"
-    }
-   },
-   {
-    "text": "Rift 4",
-    "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
-    "event": {
-     "world": "kalos_story",
-     "rift": "HYPERSPACE_FROST"
-    }
-   },
-   {
-    "text": "Rift 5",
-    "action": "EVENT",
-    "_look": "sheet:b2_item_ball.png",
-    "event": {
-     "world": "kalos_story",
-     "rift": "HYPERSPACE_VOLT"
-    }
-   },
-   {
-    "text": "Ansha",
-    "action": "DONUT",
-    "color": "GOLD",
-    "_look": "sheet:kx_waitress.png"
-   },
-   {
-    "text": "Hyperspace guide",
-    "action": "NPC",
-    "target": "hyperspace_guide",
-    "_look": "sheet:kx_scientist_f.png"
-   },
-   {
-    "text": "Portal to Lumiose",
-    "action": "EVENT",
-    "_look": "mon:720",
-    "event": {
-     "lines": [
-      "(You step back through the ring of light...)"
-     ],
-     "travel": "LUMIOSE_SOUTH_WEST",
-     "land": [
-      null,
-      48,
-      87
-     ]
-    }
-   }
-  ],
-  "rooms": {},
-  "landings": [
-   [
-    6,
-    7
-   ]
-  ]
  }
 }
