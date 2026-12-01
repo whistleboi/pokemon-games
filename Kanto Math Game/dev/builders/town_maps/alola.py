@@ -5128,8 +5128,8 @@ for _mm, _key in ((ALOLA_ROUTE_10, "ALOLA_ROUTE_10"), (ALOLA_ROUTE_14, "ALOLA_RO
 # cracked rocks ("0") that Tauros Charge smashes, the boulders (0x0b) are boulders ("b") that Machamp Shove moves
 # (hms.RIDE_FLAGS: al_ride_tauros from Hala after the grand trial, al_ride_machamp from Hapu's grandmother); Route 12's
 # rough ground (floor kinds 20 / 22, smgrid) is barred till Hapu registers Mudsdale Gallop (al_ride_mudsdale). The Ruins
-# of Life's and Abundance's halls: the file has no placed blocks there (their blocks are scripted), so two boulders across
-# each hall's lower lanes stand in for them - shoved aside to reach the shrine's corridor.
+# of Life's and Abundance's halls: the file has no placed blocks there (their blocks are scripted), so three boulders across
+# the hall's entrance corridor stand in for them - shoved aside to reach the hall and its shrine.
 _RIDE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_ride_spots.json"), encoding="utf-8"))
 
 
@@ -5155,7 +5155,7 @@ for _kind, _ch in (("rocks", "0"), ("boulders", "b")):
         _rows_set(_m, _ok, _ch)
         RIDE_PLACED[_kind] += len(_ok)
 for _hk in ("RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE"):
-    _rows_set(MAPS[_hk]["rooms"]["hall"], [(10, 24), (11, 24), (15, 24), (16, 24), (17, 24)], "b")
+    _rows_set(MAPS[_hk]["rooms"]["hall"], [(12, 28), (13, 28), (14, 28)], "b")   # (across the entrance corridor: the only way in)
 _r12 = [(x, y) for x, y in _RIDE["rough"]["ALOLA_ROUTE_12"] if ALOLA_ROUTE_12["art"][y][x] in '."']
 _bar(ALOLA_ROUTE_12, _r12, ["al_ride_mudsdale"], ["(Rough, rocky ground. Mudsdale Gallop could cross it.)"])
 
@@ -5257,6 +5257,15 @@ _add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 51), {
               "salon": {"key": "al_konikoni_massage", "gain": 10,
                         "said": "(Rub, rub...) {mon} looks completely relaxed!",
                         "again": ["Dancer: My hands need a rest. Come back tomorrow!"]}}})
+
+
+# ==================================================================================================== batch 19 (12-01)
+# Jordan via the hub: build batch 19 before closing. Each part lives in its own file beside this one (so the sessions
+# building them don't edit the same lines), run here in this file's namespace once every map is in MAPS.
+for _b19 in ("alola_b19_world.py", "alola_b19_scripts.py", "alola_b19_battle.py"):
+    _b19p = os.path.join(os.path.dirname(os.path.abspath(__file__)), _b19)
+    if os.path.exists(_b19p):
+        exec(compile(open(_b19p, encoding="utf-8").read(), _b19p, "exec"))
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):

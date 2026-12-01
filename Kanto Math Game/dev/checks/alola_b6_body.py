@@ -145,7 +145,7 @@ check(len(_pl) == 1 and _pl[0]["event"]["battle"]["team"] == [42, 757] and _pl[0
       and any(b["until"]["condition"] == ["al_plumeria"] for b in O.get("barred", [])), "the Outskirts: Plumeria blocks the ruins")
 R = _tm["RUINS_OF_LIFE"]
 _ol = _ev(R["people"], "al_olivia_trial")
-check(len(_ol) == 1 and _ol[0]["event"]["battle"]["team"] == [347, 345, 745] and _ol[0]["event"]["battle"]["held"][2] == "ROCKIUM_Z",
+check(len(_ol) == 1 and _ol[0]["event"]["battle"]["team"] == [347, 345, 7044] and _ol[0]["event"]["battle"]["held"][2] == "ROCKIUM_Z",   # (12-01: Midnight Lycanroc 7044, as Ultra Moon has her)
       "Olivia's grand trial: Anorith, Lileep, Lycanroc with the Rockium Z")
 _rz = _ev(R["people"], "al_rockium")
 check(len(_rz) == 1 and _rz[0]["event"]["gift_item"] == {"ROCKIUM_Z": 1} and _rz[0]["event"]["give_badge"] == "AKALA_STAMP",
@@ -159,7 +159,7 @@ story.current_area_key = "RUINS_OF_LIFE"
 try:
     st = _cm._start_event_battle(g, "RUINS_OF_LIFE", dict(_ol[0]["event"]["battle"]), "al_olivia_trial")
     _ot = getattr(getattr(st, "next_state", None), "opponent_team", None) or getattr(st, "opponent_team", None) or []
-    check([(p.id, p.level) for p in _ot] == [(347, 27), (345, 27), (745, 28)], f"Olivia's battle starts: {[(p.id, p.level) for p in _ot]}")
+    check([(p.id, p.level) for p in _ot] == [(347, 27), (345, 27), (7044, 28)], f"Olivia's battle starts: {[(p.id, p.level) for p in _ot]}")
 except Exception as e:
     check(False, f"Olivia's battle starts ({e!r})")
 

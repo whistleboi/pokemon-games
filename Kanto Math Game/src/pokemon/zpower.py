@@ -44,7 +44,71 @@ for _t, _c in CRYSTAL.items():
                      f"{Z_MOVE[_t]}.")
     ITEM_TEXT[f"{_t}_TERA_SHARD"] = (f"Use {SHARDS_TO_CHANGE} on a Pokemon to change its Tera Type to "
                                      f"{_t.title()}.")
-KEY_ITEMS = {Z_RING, TERA_ORB} | set(CRYSTAL.values())
+# Species Z-Crystals (Alola batch 19, Ultra Sun / Ultra Moon's): held by its own species (any form, or the one form named)
+# knowing the move, the Z-Move is that species' own: the games' fixed power, its own added effect.
+# crystal: ([(species, form or None)], the move, its Z-Move, power, category (None: the move's own), effect)
+# Effects: "paralyze" (always), "crit" (a higher critical-hit chance), "psychic_terrain" (after the hit), "no_terrain"
+# (ends the terrain), "raise_all" (+1 to each of the user's stats after the hit), "evoboost" (a status Z-Move: +2 to
+# each), "three_quarters" (3/4 of the target's HP left), "best_side" (physical or special, the user's higher Attack).
+SPECIES_Z = {
+    "PIKANIUM_Z": ([(25, None)], "VOLT-TACKLE", "Catastropika", 210, "PHYSICAL", None),
+    "PIKASHUNIUM_Z": ([(25, None)], "THUNDERBOLT", "10,000,000 Volt Thunderbolt", 195, "SPECIAL", "crit"),
+    "ALORAICHIUM_Z": ([(26, "alolan")], "THUNDERBOLT", "Stoked Sparksurfer", 175, "SPECIAL", "paralyze"),
+    "DECIDIUM_Z": ([(724, None)], "SPIRIT-SHACKLE", "Sinister Arrow Raid", 180, "PHYSICAL", None),
+    "INCINIUM_Z": ([(727, None)], "DARKEST-LARIAT", "Malicious Moonsault", 180, "PHYSICAL", None),
+    "PRIMARIUM_Z": ([(730, None)], "SPARKLING-ARIA", "Oceanic Operetta", 195, "SPECIAL", None),
+    "EEVIUM_Z": ([(133, None)], "LAST-RESORT", "Extreme Evoboost", 0, "STATUS", "evoboost"),
+    "SNORLIUM_Z": ([(143, None)], "GIGA-IMPACT", "Pulverizing Pancake", 210, "PHYSICAL", None),
+    "MEWNIUM_Z": ([(151, None)], "PSYCHIC", "Genesis Supernova", 185, "SPECIAL", "psychic_terrain"),
+    "MARSHADIUM_Z": ([(802, None)], "SPECTRAL-THIEF", "Soul-Stealing 7-Star Strike", 195, "PHYSICAL", None),
+    "KOMMONIUM_Z": ([(784, None)], "CLANGING-SCALES", "Clangorous Soulblaze", 185, "SPECIAL", "raise_all"),
+    "LYCANIUM_Z": ([(745, None)], "STONE-EDGE", "Splintered Stormshards", 190, "PHYSICAL", "no_terrain"),
+    "MIMIKIUM_Z": ([(778, None)], "PLAY-ROUGH", "Let's Snuggle Forever", 190, "PHYSICAL", None),
+    "TAPUNIUM_Z": ([(785, None), (786, None), (787, None), (788, None)], "NATURES-MADNESS", "Guardian of Alola", 0,
+                   "SPECIAL", "three_quarters"),
+    "SOLGANIUM_Z": ([(791, None), (800, "dusk_mane")], "SUNSTEEL-STRIKE", "Searing Sunraze Smash", 200, "PHYSICAL", None),
+    "LUNALIUM_Z": ([(792, None), (800, "dawn_wings")], "MOONGEIST-BEAM", "Menacing Moonraze Maelstrom", 200, "SPECIAL",
+                   None),
+    # (Ultra Burst isn't built: Dusk Mane / Dawn Wings Necrozma holding it use the Z-Move as they are)
+    "ULTRANECROZIUM_Z": ([(800, "dusk_mane"), (800, "dawn_wings"), (800, "ultra")], "PHOTON-GEYSER",
+                         "Light That Burns the Sky", 200, None, "best_side"),
+}
+_FOR = {"PIKANIUM_Z": "Pikachu", "PIKASHUNIUM_Z": "Pikachu", "ALORAICHIUM_Z": "Alolan Raichu", "DECIDIUM_Z": "Decidueye",
+        "INCINIUM_Z": "Incineroar", "PRIMARIUM_Z": "Primarina", "EEVIUM_Z": "Eevee", "SNORLIUM_Z": "Snorlax", "MEWNIUM_Z": "Mew",
+        "MARSHADIUM_Z": "Marshadow", "KOMMONIUM_Z": "Kommo-o", "LYCANIUM_Z": "Lycanroc", "MIMIKIUM_Z": "Mimikyu",
+        "TAPUNIUM_Z": "the island guardians", "SOLGANIUM_Z": "Solgaleo", "LUNALIUM_Z": "Lunala",
+        "ULTRANECROZIUM_Z": "Necrozma fused with Solgaleo or Lunala"}
+for _c, (_who, _mv, _zn, _pw, _cat, _fx) in SPECIES_Z.items():
+    ITEM_TEXT[_c] = (f"A Z-Crystal for {_FOR[_c]}: with the Z-Ring, it turns {_mv.replace('-', ' ').title()} into "
+                     f"{_zn}.")
+KEY_ITEMS = {Z_RING, TERA_ORB} | set(CRYSTAL.values()) | set(SPECIES_Z)
+
+
+def is_crystal(item):
+    """Any Z-Crystal: a type's or a species' own."""
+    return item in CRYSTAL_TYPE or item in SPECIES_Z
+
+
+def _species_form(mon):
+    sid = int(getattr(mon, "id", 0) or 0)
+    meta = int(getattr(mon, "meta_id", None) or sid)
+    return meta, str(getattr(mon, "form", None) or "normal").lower()
+
+
+def species_z(mon, move=None):
+    """(crystal, move, Z-Move name, power, category, effect) if this Pokemon holds its own species' Z-Crystal (and the
+    move, when one is given, is the one it powers up), else None."""
+    item = getattr(mon, "held_item", None)
+    row = SPECIES_Z.get(item)
+    if not row:
+        return None
+    who, mv, zname, power, cat, fx = row
+    meta, form = _species_form(mon)
+    if not any(meta == s and (f is None or form == f) for s, f in who):
+        return None
+    if move is not None and str(move).upper() != mv:
+        return None
+    return item, mv, zname, power, cat, fx
 
 
 def shard_type(item):
@@ -63,7 +127,7 @@ def z_power(power):
 
 def crystals(story):
     """The Z-Crystals you have: in the Bag, or won as an Alola trial's prize (its 'badge')."""
-    have = {k for k, q in story.inventory.items() if q and k in CRYSTAL.values()}
+    have = {k for k, q in story.inventory.items() if q and (k in CRYSTAL.values() or k in SPECIES_Z)}
     have |= {b for blist in story.badges.values() for b in blist if b in CRYSTAL.values()}
     return have
 

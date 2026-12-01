@@ -32,7 +32,7 @@ FORMS = {
     "KELDEO_1": "647_resolute", "MELOETTA_1": "648_pirouette", "GENESECT_2": "649_burn",
     "VIVILLON_18": "666_fancy", "VIVILLON_19": "666_poke_ball",
     "ZYGARDE_1": "718_ten_percent",
-    "LYCANROC_2": "745_dusk", "ORICORIO_1": "741_pompom", "ORICORIO_2": "741_pau", "ORICORIO_3": "741_sensu",   # (Alola batch 17)
+    "LYCANROC_1": "745_midnight", "LYCANROC_2": "745_dusk", "ORICORIO_1": "741_pompom", "ORICORIO_2": "741_pau", "ORICORIO_3": "741_sensu",   # (Alola batch 17)
     "NECROZMA_1": "800_dusk_mane", "NECROZMA_2": "800_dawn_wings",
     "ZACIAN_1": "888_crowned", "ZAMAZENTA_1": "889_crowned",
     "URSHIFU_1": "892_rapid",

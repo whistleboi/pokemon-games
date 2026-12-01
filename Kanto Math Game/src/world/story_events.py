@@ -768,7 +768,7 @@ EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 
                      "player_lost": ["Hala: A fine effort! Rest up and come face me again."]}}},
     "al_hala_gifts": {"lines": ["{player_name} received the Fightinium Z!",
                                 "Hala: And my Tauros here - it's registered to your Ride Pager now. It can charge through "
-                                "boulders in your way!",
+                                "the big rocks in your way!",
                                 "Kukui: Woo! Here's a little something from me too, cousin.",
                                 "{player_name} received TM057 (False Swipe)!"],
                       "gift_item": {"FIGHTINIUM_Z": 1, "TM057": 1}, "give_badge": "MELEMELE_STAMP",
