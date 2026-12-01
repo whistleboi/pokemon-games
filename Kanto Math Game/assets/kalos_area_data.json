@@ -883,7 +883,7 @@
       "gym": {"trainers": [], "leader": {"name": "Wulfric", "class": "GYM_LEADER", "sprite": "wulfric.png", "team": [460, 615, 713], "levels": [56, 55, 59], "dialogue": {"intro": ["Wulfric: Brrr-illiant! You made it! The cold has a way of weeding out the weak!", "Come then \u2014 let's see if you burn hot enough to melt my Ice-types!"], "player_won": ["Wulfric: Ha! You were burning bright! Take the Iceberg Badge \u2014 and head to Victory Road!"], "player_lost": ["Wulfric: Too cold for you! Train harder and return when you're fired up enough!"]}, "rewards": {"balls": 5, "TM135": 1}, "is_boss_battle": true, "badge_reward": "ICEBERG", "movesets": {"460": ["ICE-BEAM", "ICE-SHARD", "ENERGY-BALL"], "615": ["ICE-BEAM", "CONFUSE-RAY", "FLASH-CANNON", "HAIL"], "713": ["AVALANCHE", "CRUNCH", "CURSE", "GYRO-BALL"]}}, "requirements": {"badges": 7, "fail_text": "The Gym Leader's out - off to the Winding Woods, they say.", "flags": ["xy_wulfric_met"]}},
       "travel_options": [
         { "text": "Route 19 (to Couriway)", "target_area": "KALOS_ROUTE_19" },
-        { "text": "Route 20 / Pokémon Village", "target_area": "POKEMON_VILLAGE", "condition": "beat_kalos_champion" },
+        { "text": "Route 20", "target_area": "KALOS_ROUTE_20" },
         {
           "text": "Victory Road (Kalos)",
           "target_area": "VICTORY_ROAD_KALOS",
@@ -1109,9 +1109,8 @@
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "not_on_map": true, "text": "Encounter Mewtwo", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
         { "text": "Encounter AZ's Floette", "action": "NPC", "target": "kalos_az_story", "flag_condition": "not met_az", "victory_flag": "met_az", "color": "GOLD" },
-        { "text": "Snowbelle City", "action": "EXIT", "target_area": "SNOWBELLE_CITY", "condition": "can_exit", "color": "RED" },
-        { "text": "Victory Road (Kalos)", "action": "EXIT", "target_area": "VICTORY_ROAD_KALOS", "condition": "can_exit", "color": "RED" },
-        {"text": "Route 20", "action": "EXIT", "target_area": "KALOS_ROUTE_20", "condition": "can_exit", "color": "RED"}
+        {"text": "Route 20", "action": "EXIT", "target_area": "KALOS_ROUTE_20", "condition": "can_exit", "color": "RED"},
+        {"text": "Unknown Dungeon", "action": "EXIT", "target_area": "UNKNOWN_DUNGEON", "condition": ["can_exit", "beat_kalos_champion"], "color": "RED"}
       ],
       "area_boss": { "id": 150, "level": 70, "name": "Mewtwo", "victory_flag": "POKEMON_VILLAGE_boss_defeated" }
     },
@@ -1143,7 +1142,8 @@
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
         { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN" },
         { "not_on_map": true, "text": "Encounter Zygarde", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
-        { "text": "Route 18", "action": "EXIT", "target_area": "KALOS_ROUTE_18", "condition": "can_exit", "color": "RED" }
+        { "text": "Route 18", "action": "EXIT", "target_area": "KALOS_ROUTE_18", "condition": "can_exit", "color": "RED" },
+        {"text": "Terminus Cave (depths)", "action": "EXIT", "target_area": "TERMINUS_DEPTHS", "condition": ["can_exit", "beat_kalos_champion"], "color": "RED"}
       ],
       "area_boss": { "id": 718, "level": 70, "name": "Zygarde", "victory_flag": "TERMINUS_CAVE_boss_defeated" }
     },

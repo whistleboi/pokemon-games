@@ -2356457,16 +2356457,35 @@
      "_look": "sheet:kx_ace_m.png"
     }
    ],
-   {
-    "text": "Veteran",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Victory Road tests everything you've learned on your journey."
-     ]
+   [
+    {
+     "text": "Veteran",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Where do you think you're going? Listen up. Taking on challenges may be important.",
+       "But as for what lies beyond here? You're not ready to tackle that yet."
+      ]
+     },
+     "condition": [
+      "not:has_iceberg_badge"
+     ],
+     "_look": "sheet:kx_veteran_f.png"
     },
-    "_look": "sheet:kx_veteran_f.png"
-   }
+    {
+     "text": "Veteran",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Victory Road tests everything you've learned on your journey."
+      ]
+     },
+     "condition": [
+      "has_iceberg_badge"
+     ],
+     "_look": "sheet:kx_veteran_f.png"
+    }
+   ]
   ],
   "signs": [],
   "rooms": {},
@@ -2356484,6 +2356503,43 @@
     "look": "unseen",
     "lines": [
      "Robbie: Show me your Badges first!"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      20,
+      61
+     ],
+     [
+      20,
+      62
+     ],
+     [
+      20,
+      63
+     ],
+     [
+      20,
+      64
+     ],
+     [
+      20,
+      65
+     ],
+     [
+      20,
+      66
+     ]
+    ],
+    "until": {
+     "condition": [
+      "has_iceberg_badge"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Veteran: Where do you think you're going? You're not ready to tackle what lies beyond here yet."
     ]
    }
   ]

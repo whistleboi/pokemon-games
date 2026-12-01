@@ -4515,10 +4515,16 @@ ROBBIE = {"text": "Ace Trainer Robbie", "action": "EVENT", "_look": "sheet:kx_ac
                                                     "dialogue": {"player_won": ["Robbie: Fantastic! May your road be filled with joy and success."]}}}}
 LEAGUE_GATE = gate(321, {0: [ROBBIE, _say("Ace Trainer Robbie", "Robbie: Victory Road is yours to take. Fantastic!", condition=["xy_robbie"],
                                           _look="sheet:kx_ace_m.png")],
-                         1: _say("Veteran", "Victory Road tests everything you've learned on your journey.")},
+                         1: [_say("Veteran", "Where do you think you're going? Listen up. Taking on challenges may be important.",
+                                  "But as for what lies beyond here? You're not ready to tackle that yet.", condition=["not:has_iceberg_badge"]),
+                             _say("Veteran", "Victory Road tests everything you've learned on your journey.", condition=["has_iceberg_badge"])]},
                    {"^": ("VICTORY_ROAD_KALOS", [(10, 10)]), ">": ("KALOS_ROUTE_21", [(26, 62)]), "<": ("KALOS_ROUTE_22", [(0, 62)])})
 LEAGUE_GATE["barred"] = [{"tiles": [[10, 10]], "flag": "xy_robbie", "look": "unseen",
-                          "lines": ["Robbie: Show me your Badges first!"]}]
+                          "lines": ["Robbie: Show me your Badges first!"]},
+                         # (12-01, as X's step line across the hall at x 25 and its guard, 823: Route 22 reaches the gate early,
+                         # but the Veteran keeps you from crossing to Route 21 till you hold all eight Badges)
+                         {"tiles": [[20, y] for y in range(61, 67)], "until": {"condition": ["has_iceberg_badge"]}, "look": "unseen",
+                          "lines": ["Veteran: Where do you think you're going? You're not ready to tackle what lies beyond here yet."]}]
 
 # Victory Road's caves (route rooms; each of X's warps to another cave is a way there)
 VR_ROOMS = {322: "c1", 323: "c2", 324: "c3", 325: "c4", 326: "c5", 327: "c6", 328: "c7"}
