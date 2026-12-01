@@ -17,6 +17,7 @@ GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "k
 # an open tile), but for those in NO_BALL.
 BALLS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_balls.json"), encoding="utf-8"))["balls"]
 NO_BALL = {(285, 7), (285, 8),            # (Route 22 past the river: shut till Surf)
+           (266, 3),                      # (Route 8's HP Up among the ledges by the cave: a tile X's grid shuts)
            (334, 7),                      # (Connecting Cave's TM40, up past its Strength boulder)
            (157, 12), (157, 13),          # (Cyllage's X Defense and X Sp. Atk, on ledges our grid doesn't reach)
            (272, 7), (272, 10), (272, 12)}   # (Route 13's Smooth Rock, Sun Stone, Flame Plate: past grind rails, Rock Smash)
@@ -1349,7 +1350,8 @@ ROUTE_8 = route(
     edges={157: "CYLLAGE_CITY", 45: "AMBRETTE_TOWN"},
     exits={">": ("CONNECTING_CAVE", [(77, 13)]), "v": ("AMBRETTE_TOWN", [(45, y) for y in range(117, 120)])},   # (the Aquarium's back door)
     trainers={16: ("Fisherman Wharton", 3), 17: ("Fisherman Shad", 3), 18: ("Rising Star Rhys", 3), 19: ("Rising Star Paulette", 3),
-              20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3)},
+              20: ("Black Belt Cadoc", 3), 23: ("Swimmer Genevieve", 3), 24: ("Swimmer Marissa", 3),
+              21: ("Swimmer Ramses", 3), 22: ("Swimmer Estaban", 3)},   # (out at sea: Surf)
     split=True, landings=[(76, 13), (44, 1)],   # (two halves, as X: the upper one from Connecting Cave down to Ambrette's east side,
     #  the lower one from Ambrette's west side up to Cyllage)
     scenes=[{"trigger": {"zone": [58, 16, 70, 24]}, "condition": ["not:xy_coastal_dex"], "flag": "xy_coastal_dex",
@@ -1951,7 +1953,7 @@ COUMARINE_GYM = room(
                   (70, 72, _gym_trainer6(3, "Pokemon Ranger Twiggy", [44, 103], [29, 31],
                                          "Pokemon Ranger Twiggy: You'll have to get past me first!",
                                          "Pokemon Ranger Twiggy: Snapped like a twig!", girl=True)),
-                  (74, 66, _gym_trainer6(4, "Pokemon Ranger Maurice", [597, 271, 455], [29, 29, 29],
+                  (74, 66, _gym_trainer6(4, "Pokemon Ranger Maurice", [597, 455, 271], [29, 29, 29],
                                          "Pokemon Ranger Maurice: Ramos is just above. Not so fast!",
                                          "Pokemon Ranger Maurice: Go on, he's waiting."))])
 # (X's Gym is a great tree climbed by ropes and swinging vines on several floors, which one flat walk grid can't hold:
