@@ -6367,6 +6367,53 @@ HYPERSPACE["rooms"] = {}   # (a place of one room, as X's gates are: walked as a
 HYPERSPACE["landings"] = [[6, 7]]   # (no road out: you arrive by a portal, from Lumiose or back from a rift)
 MAPS["HYPERSPACE_LUMIOSE"] = HYPERSPACE
 
+# ------------------------------------------------------- the rifts: Lumiose itself, twisted (Jordan 12-01)
+# ("For hyperspace, use real lumiose assets, its alleys and streets. Dont draw it. Make a duplicate lumiose map and that is
+#  where the player goes to hyperspace with the iridescent layer over everything") Each rift is a copy of one of X's walked
+# Lumiose maps - its own scene, streets and alleys - emptied of its people, doors, rooms and signs, every way out leading
+# back to the hub. dungeon.recipe_for walks a non-town area with a map of its own on that map, so hyperspace.py's clock,
+# wild Pokemon, trainers and loot play out on real Lumiose; src/vfx/sheen.py lays the rift's iridescence over it all.
+RIFT_MAPS = {"HYPERSPACE_VERDANT": LUMIOSE_SOUTH_W, "HYPERSPACE_EMBER": LUMIOSE_PLAZAS_S, "HYPERSPACE_TIDAL": LUMIOSE_SOUTH,
+             "HYPERSPACE_FROST": LUMIOSE_NORTH_E, "HYPERSPACE_VOLT": CENTRICO}
+
+
+def _rift_copy(src):
+    import copy as _copy
+    out = {k: _copy.deepcopy(v) for k, v in src.items() if k in ("art", "roofs", "theme", "overheads")}
+    rows = [["." if c in "NX" else c if c in '.c"~wuo' else "c" for c in r] for r in out["art"]]   # (every old way out, door and
+    h, w = len(rows), len(rows[0])                                                                   #  sign: wall)
+    best, seen = [], set()
+    for y0 in range(h):   # (the biggest stretch of street you can walk: where the rift is)
+        for x0 in range(w):
+            if rows[y0][x0] != "." or (x0, y0) in seen:
+                continue
+            part, todo = [], [(x0, y0)]
+            seen.add((x0, y0))
+            while todo:
+                x, y = todo.pop()
+                part.append((x, y))
+                for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= a < w and 0 <= b < h and (a, b) not in seen and rows[b][a] == ".":
+                        seen.add((a, b))
+                        todo.append((a, b))
+            if len(part) > len(best):
+                best = part
+    cx, cy = sum(x for x, _y in best) / len(best), sum(y for _x, y in best) / len(best)
+    open_ = set(best)
+    px, py = min((t for t in best if all(n in open_ for n in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)))),
+                 key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2)
+    rows[py][px] = "v"   # (the portal home, in the middle of it all: you arrive beside it)
+    out["art"] = ["".join(r) for r in rows]
+    out["exits"] = {"v": "HYPERSPACE_LUMIOSE"}
+    out["buildings"] = {}
+    out["people"] = []
+    return out
+
+
+for _k, _src in RIFT_MAPS.items():
+    MAPS[_k] = _rift_copy(_src)
+
+
 # ------------------------------------------------------------ Diancie, Hoopa, Volcanion: post-game events (Jordan 12-01)
 # (questions/KALOS.md: walk them as post-game events. None is in X / Y: their old menu area_boss and buttons went.) Each
 # waits once you're Champion - a sparkle among Reflection Cave's mirrors, a ring in the Parfum Palace's gardens, steam on

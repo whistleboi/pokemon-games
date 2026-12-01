@@ -105,6 +105,16 @@ class RouteLive:
             px, pz = px + zone[1][0], pz + zone[1][1]
         base = float((getattr(self, "_live_map", None) or {}).get("camera_zoom") or 1.0)
         closer = max(0.25, float(getattr(self, "zoom", 1.0) or 1.0) / max(0.05, base))
+        yaw = 0.0
+        if len(c) >= 8 and not focus:   # (12-01: a ring-road scene's camera circles its middle, as the towns' does - Lumiose's
+            import math                  #  boulevards walked as Hyperspace's rifts looked straight into the buildings)
+            goal = math.degrees(math.atan2(px - c[6], pz - c[7]))
+            cur = getattr(self, "_dl_yaw", None)
+            cur = goal if cur is None else cur + ((goal - cur + 540) % 360 - 180) * 0.12
+            self._dl_yaw = yaw = cur
+            a = math.radians(yaw)
+            ox, oz = c[3] * math.cos(a) + c[5] * math.sin(a), -c[3] * math.sin(a) + c[5] * math.cos(a)
+            return live3d.follow(px + ox, py + c[4], pz + oz, c[0], c[1] / closer, yaw, c[2])
         return live3d.follow(px + c[3], py + c[4], pz + c[5], c[0], c[1] / closer, 0.0, c[2])
 
     def _ss_thing(self, name):

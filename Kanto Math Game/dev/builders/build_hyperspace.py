@@ -71,7 +71,7 @@ def main():
             "area_type": "route", "route_name": f"Hyperspace: {name}", "region": "KALOS", "battle_type": "distortion",
             "level": level, "backgrounds": {"main": "lumiose_city.png"},
             "wild_pool_percentages": f"{key}_PERCENTAGES",
-            "hyperspace": {"theme": name, "taste": taste, "stars": stars, "stones": stones, "seconds": 180,
+            "hyperspace": {"theme": name, "taste": taste, "stars": stars, "stones": stones, "seconds": 300,
                            "star_berry": STAR_BERRY[NEXT_TASTE[taste]]},
             "trainer_pool": [{"name": n, "class": c, "sprite": s, "team": t, "rewards": {"balls": 2}} for n, c, s, t in trainers],
             "route_menu": [{"text": "HYPERSPACE LUMIOSE", "action": "EXIT", "target_area": HUB, "condition": "can_exit"}],
