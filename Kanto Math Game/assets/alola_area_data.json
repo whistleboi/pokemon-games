@@ -3671,7 +3671,7 @@
       "subtitle": "GEN 7 / SUN / MOON",
       "start_area": "HAUOLI_OUTSKIRTS",
       "starter_in_town": true,
-      "start_room": ["home", 15, 9],
+      "start_room": ["bedroom", 5, 6],
       "starters": [722, 725, 728],
       "professor": "Professor Kukui",
       "intro_text": "alola_kukui_intro",

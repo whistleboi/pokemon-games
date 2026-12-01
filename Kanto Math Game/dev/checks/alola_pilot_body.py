@@ -65,7 +65,7 @@ print("4) the rooms: the file's own interiors behind the doors")
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 check(set(_tm["IKI_TOWN"].get("rooms", {})) >= {"hala", "hala_40", "hala_41", "hala_42", "house_43", "house_44", "house_45"},
       f"Iki Town's rooms ({sorted(_tm['IKI_TOWN'].get('rooms', {}))})")
-check(set(_tm["HAUOLI_OUTSKIRTS"].get("rooms", {})) >= {"home", "home_37", "home_38", "lab", "lab_b1"},
+check(set(_tm["HAUOLI_OUTSKIRTS"].get("rooms", {})) >= {"home", "bedroom", "home_37", "home_38", "lab", "lab_b1"},
       f"the Hau'oli Outskirts' rooms: your house, Kukui's lab ({sorted(_tm['HAUOLI_OUTSKIRTS'].get('rooms', {}))})")
 for _k, _r in (("IKI_TOWN", "hala"), ("IKI_TOWN", "house_44")):
     t = town(_k, (1, 1), room=_r)
@@ -91,8 +91,8 @@ from src.world import alola_version as _av
 check(flags.get("alola_version") == "SUN" and _av.words(story)["legend"] == "Solgaleo", "the Sun side picked: Solgaleo's story")
 until(("WalkTownState",), 1500); settle(200)
 t = g.current_state
-check(getattr(t, "area_key", None) == "HAUOLI_OUTSKIRTS" and getattr(t, "room", None) == "home",
-      f"you start at home on the Hau'oli Outskirts ({getattr(t, 'area_key', None)}, {getattr(t, 'room', None)})")
+check(getattr(t, "area_key", None) == "HAUOLI_OUTSKIRTS" and getattr(t, "room", None) == "bedroom",
+      f"you wake in your bedroom at home on the Hau'oli Outskirts ({getattr(t, 'area_key', None)}, {getattr(t, 'room', None)})")
 check(flags.get("sm_home_morning") and any("Meowth" in x for x in said), f"Meowth wakes you; Mom sends you out ({said[:1]})")
 if isinstance(t, _WTS):
     t.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_05_home.png")
