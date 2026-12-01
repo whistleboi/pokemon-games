@@ -66,17 +66,17 @@ def _from(outs, frm):
     return {"%d,%d,%d" % n: [[*m, outs[m]] for m in ms] for n, ms in sorted(frm.items())}
 
 
-out, t0, done = {}, time.time(), 0
-for area in areas:
+def entry_for(area):
+    """The place's table entry as its map stands today, or None: all one (or can't be built headless)."""
     try:
         outs, every = groups(area, HMS)
         _, none = groups(area, [])
     except Exception as e:   # (a place the walker can't build headless: left to the marker as before)
         print(f"   skip {area}: {type(e).__name__}: {e}")
-        continue
-    done += 1
+        return None
+    entry_for.read += 1
     if len(every) <= 1 and len(none) <= 1:
-        continue
+        return None
     rel = [h for h in HMS if every != none and groups(area, [x for x in HMS if x != h])[1] != every]
     frm_all = {}
     if not rel:   # (a place split the same with every HM and none: a story gate the new game sees shut - Route 23's badge
@@ -85,10 +85,9 @@ for area in areas:
         #           with no HMs - past Twist Mountain's floors, whose bottom pocket can't reach the north side; 11-29)
         _, walls = groups(area, HMS, open_bars=True)
         if len(walls) > 1:   # (with the bars open: coarser than with them, so it never shuts a way the story opens)
-            out[area] = {"hms": [], "sets": {"": [sorted([*n, outs[n]] for n in gr) for gr in sorted(walls, key=lambda s: sorted(s))]},
+            return {"hms": [], "sets": {"": [sorted([*n, outs[n]] for n in gr) for gr in sorted(walls, key=lambda s: sorted(s))]},
                          "from": {"": _from(outs, groups.last_from)}}
-            print(f"   {area}: {len(outs)} ways out, in parts by its walls (no HM changes it)")
-        continue
+        return None
     sets = {}
     for n in range(len(rel) + 1):
         for kit in itertools.combinations(rel, n):
@@ -96,9 +95,56 @@ for area in areas:
             if len(grp) > 1:
                 sets[",".join(sorted(kit))] = [sorted([*n, outs[n]] for n in gr) for gr in sorted(grp, key=lambda s: sorted(s))]
                 frm_all[",".join(sorted(kit))] = _from(outs, groups.last_from)
-    if sets:
-        out[area] = {"hms": rel, "sets": sets, "from": frm_all}
-        print(f"   {area}: {len(outs)} ways out, HMs that change it {rel}, {len(sets)} kits in parts")
+    return {"hms": rel, "sets": sets, "from": frm_all} if sets else None
+
+
+entry_for.read = 0
+# (12-01: Unova's seasons turn by the month - past Twist Mountain's winter map has its own walls, and December put the
+#  marker on the plain map's parts. A place with season maps ("season:<S>" story_maps) is read once on its plain map and
+#  once per season map; a season whose parts differ goes in the entry's "seasons", read by guide.place_groups.)
+from src.world import seasons as _seasons
+_real_today = _seasons._today
+
+
+def _season_whens(area):
+    m = custom(g).get(area) or {}
+    out = set()
+    for sm in m.get("story_maps") or []:
+        w = sm.get("when") or []
+        for c in (w if isinstance(w, list) else [w]):
+            if str(c).startswith("season:"):
+                out.add(str(c)[7:])
+    return out
+
+
+def _on(season):
+    import datetime
+    month = _seasons.SEASONS.index(season) + 1   # (current_season: SEASONS[(month - 1) % 4])
+    _seasons._today = lambda: datetime.date(2026, month, 15)
+
+
+out, t0 = {}, time.time()
+for area in areas:
+    own = _season_whens(area)
+    if not own:
+        _seasons._today = _real_today
+        e = entry_for(area)
+    else:
+        _on(next(x for x in _seasons.SEASONS if x not in own))   # (the plain map: a season with no map of its own)
+        e = entry_for(area)
+        per = {}
+        for sn in sorted(own):
+            _on(sn)
+            se = entry_for(area)
+            if se != e:
+                per[sn] = se or {"hms": [], "sets": {}, "from": {}}   # (all one in that season)
+        _seasons._today = _real_today
+        if per:
+            e = dict(e or {"hms": [], "sets": {}, "from": {}}, seasons=per)
+    if e:
+        out[area] = e
+        print(f"   {area}: in parts (HMs that change it {e.get('hms')}, kits {sorted(e.get('sets') or {})}, seasons {sorted(e.get('seasons') or {})})")
+done = entry_for.read
 story.story_flags.clear(); story.story_flags.update(base_flags)
 story.inventory.clear(); story.inventory.update(base_inv)
 path = "assets/journal_parts.json"
