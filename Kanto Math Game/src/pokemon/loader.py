@@ -343,7 +343,8 @@ class PokemonLoader:
             cry_bytes = self._read_asset_bytes(self.assets.cries_dir, real_cry)
 
             # 4. Stats & Types
-            moveset_data = self.assets.movesets.get(str(p_id), {})
+            moveset_data = (self.assets.movesets.get(str(p_id))   # (a form with no entry of its own - Blue-Striped Basculin 5010:
+                            or self.assets.movesets.get(str(lookup_id), {}))   #  its species' types, stats and moves, 11-30)
 
             return {
                 "id": p_id,

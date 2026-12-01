@@ -289,4 +289,10 @@ def mark_trainer_team(team, trainer_info):
     for p, item in [pi for key in ("team_items", "held") for pi in zip(team, (trainer_info or {}).get(key) or [])]:
         if p and item:
             p.held_item = item
+    # ...and by species ("held_items": {"58": "ORAN_BERRY"}: Black 2's / White's own, unova_trainers.py; the Black Tower's) -
+    # 11-30: the data had them, nothing gave them out
+    held = (trainer_info or {}).get("held_items") or {}
+    for p in team:
+        if p and str(p.id) in held and not getattr(p, "held_item", None):
+            p.held_item = held[str(p.id)]
     return team

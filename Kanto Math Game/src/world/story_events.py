@@ -461,22 +461,9 @@ EVENTS = {
                      dialogue={"player_won": ["sinnoh_riley_egg"]})},
 
     # ---------------- Unova (Black / White) ----------------
-    "n_accumula_speech": {"lines": ["unova_ghetsis_accumula", "unova_n_accumula_speech"],
-                          "flag": "heard_n_accumula"},
-    "looker_intro": {"lines": ["unova_looker_intro"], "flag": "met_looker"},
-    # (11-29: BW's Route 2 Alder / N, Dreamyard monkey and Pinwheel chase events went with their menu-era buttons: Black 2's
-    #  today has none of them; two years ago is built from White's own maps and scripts)
-    "plasma_nacrene": {
-        "lines": ["unova_museum_plasma"], "flag": "plasma_nacrene_cleared",
-        "battle": _t(GRUNT_P, team=[509], dialogue={"player_won": ["unova_plasma_nacrene_won"],
-                                                    "player_lost": ["unova_plasma_grunt_lost"]})},
-    "plasma_dragonspiral": {
-        "lines": ["Team Plasma has stormed Dragonspiral Tower!",
-                  "At the top, N calls out to the legendary dragon..."],
-        "flag": "plasma_dragonspiral_cleared",
-        "battle": _t(GRUNT_P, team=[510, 505, 521], dialogue={"player_won": [
-            "A blinding light fills the tower. N flies away on the legendary dragon!",
-            "N: Find the other dragon stone, {player_name}. Then we'll see whose truth is stronger."]})},
+    # (11-29: BW's Route 2 Alder / N, Dreamyard monkey and Pinwheel chase events went with their menu-era buttons; 11-30: so did
+    #  Accumula's rally / Looker, Nacrene's Museum grunt and Dragonspiral's grunt - Black 2's today has none of them; two
+    #  years ago is built from White's own maps and scripts)
     # Cheren's B2W2 battle (Serebii PokeEarth): tied to Cheren, whichever role he holds in this save.
     "cheren_victory_road": {
         "lines": ["unova_cheren_victory_road"], "flag": "defeated_rival_victory_road",

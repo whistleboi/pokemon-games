@@ -3244,20 +3244,32 @@
       "id": "sinnoh_m1d",
       "type": "MAIN",
       "title": "North to Jubilife",
-      "description": "Head north on Route 202 to Jubilife City. The Professor's assistant is waiting on the route to show you how to catch Pokemon.",
+      "description": "{rival_name}'s mom has a Parcel for him: get it from her at your house, then head north on Route 202 to Jubilife City. The Professor's assistant is waiting on the route to show you how to catch Pokemon.",
       "condition": {
         "required_region": "SINNOH",
         "flag": "received_pokedex_sinnoh",
         "visited_not": "JUBILIFE_CITY",
         "badges_less": 1
       },
-      "target": "JUBILIFE_CITY"
+      "target": "JUBILIFE_CITY",
+      "steps": [
+        {
+          "area": "TWINLEAF_TOWN",
+          "room": "home",
+          "at": [
+            8,
+            8
+          ],
+          "label": "Your friend's mom",
+          "done": "sinnoh_got_parcel"
+        }
+      ]
     },
     {
       "id": "sinnoh_m1e",
       "type": "MAIN",
       "title": "East to Oreburgh",
-      "description": "Three clowns in Jubilife each hand out a Pokétch Coupon. Collect all three and trade them at the Pokétch Company, then go east on Route 203 and through Oreburgh Gate.",
+      "description": "First find {rival_name} at the Trainers' School in Jubilife and give him his mom's Parcel. Three clowns in Jubilife each hand out a Pokétch Coupon. Collect all three and trade them at the Pokétch Company, then go east on Route 203 and through Oreburgh Gate.",
       "condition": {
         "required_region": "SINNOH",
         "visited": "JUBILIFE_CITY",
@@ -3266,6 +3278,17 @@
       },
       "target": "OREBURGH_CITY",
       "steps": [
+        {
+          "area": "JUBILIFE_CITY",
+          "room": "house_0701",
+          "at": [
+            6,
+            2
+          ],
+          "label": "Trainers' School",
+          "done": "sinnoh_parcel_delivered",
+          "when": "sinnoh_got_parcel"
+        },
         {
           "area": "JUBILIFE_CITY",
           "at": [

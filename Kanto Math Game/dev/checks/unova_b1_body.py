@@ -388,7 +388,7 @@ story.current_area_key = "UNOVA_ROUTE_19"
 class _F:
     game = g
 bites = [_RA._fish_bite(_F()) for _ in range(20)]
-check(all(b is not None and b.id in (60, 550) and 40 <= b.level <= 70 for b in bites),
+check(all(b is not None and b.id in (60, 550, 5010) and 40 <= b.level <= 70 for b in bites),
       f"fishing on Route 19: Black 2's own bites and levels ({sorted({(b.id, b.level) for b in bites if b})[:4]})")
 flags["b2_gym_open"] = True
 flags.pop("b2_alder_oran", None)

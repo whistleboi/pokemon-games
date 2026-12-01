@@ -434,7 +434,8 @@
     {"title": "The Road to the League", "chapters": [
       {"mission": "b2_m45", "title": "The Last Road", "say": "The ice over Opelucid has melted. N says the League is waiting, and the only road there runs north past Route 23."},
       {"mission": "b2_m46", "title": "The League at Last", "say": "Past the last cave, the Pokemon League stands at the top of the mountain. Four of Unova's strongest wait inside, one in each tower, in any order you like.", "done": ["b2_e4_shauntal", "b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"]},
-      {"mission": "b2_m46", "title": "Down to the Champion", "say": "All four towers are quiet now. Back in the plaza, the statue's plaque points the way down, to the Champion waiting below.", "when": ["b2_e4_shauntal", "b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"]}
+      {"mission": "b2_m46", "title": "Down to the Champion", "say": "All four towers are quiet now. Back in the plaza, the statue's plaque points the way down, to the Champion waiting below.", "when": ["b2_e4_shauntal", "b2_e4_grimsley", "b2_e4_caitlin", "b2_e4_marshal"], "done": ["beat_unova_champion"]},
+      {"mission": "b2_m46", "title": "The Hall of Fame", "say": "Iris is beaten, and Unova has a new Champion. Up the walkway behind her waits the Hall of Fame, where your team will be recorded for good.", "when": ["beat_unova_champion"]}
     ]},
     {"title": "Two Years Ago", "chapters": [
       {"mission": "w1_m1", "title": "The Memory Link", "say": "Professor Juniper's Memory Link lets your C-Gear remember Unova as it was two years ago, the year it all began."},
@@ -604,7 +605,14 @@
     {"title": "The Future of Lumiose City", "chapters": [
       {"mission": "kalos_za80", "title": "The Future of Lumiose", "say": "A few days after the battle at Prism Tower, Team MZ gather at Hotel Z."},
       {"mission": "kalos_za81", "title": "Your Wish", "say": "Rank A earned you a wish. Jett and Vinnie wait at Prism Tower to hear it."},
-      {"mission": "kalos_za82", "title": "The Infinite Royale", "say": "The Royale goes on. Your partner wants one more match outside Hotel Z."}
+      {"mission": "kalos_za83", "title": "Reward Matches", "say": "The Royale desk by Prism Tower's old site hands out reward matches, one opponent at a time. Win fourteen."},
+      {"mission": "kalos_za82", "title": "The Infinite Royale", "say": "Reward match fifteen is your partner's, outside Hotel Z."}
+    ]},
+    {"title": "Extra Missions", "chapters": [
+      {"mission": "kalos_za84", "title": "The Last Five", "say": "Reward matches sixteen to twenty are still waiting at the Royale desk."},
+      {"mission": "kalos_zaex1", "title": "Shine Bright like a Gemstone", "say": "Mimi at the Looker Bureau senses an unusual psychic energy somewhere in the city."},
+      {"mission": "kalos_zaex2", "title": "Project M", "say": "Something stirs on Lysandre Labs' lowest floor. The old screen there has woken up."},
+      {"mission": "kalos_zaex3", "title": "Raging Lightning", "say": "A boy on the roofs by the station wants to trade. Something strange is about to open there."}
     ]},
     {"title": "The One That Gives, the One That Takes", "chapters": [
       {"mission": "kalos_za90", "title": "L Returns", "say": "A call brings you back to Hotel Z. L is waiting in the lobby with something he's remembered."},

@@ -6,11 +6,21 @@ kanto_handoff/unova_map_tools/uwild.py into the area's "wild_tables").
 kinds: "grass" (tall grass), "dark" (dark grass: stronger), "rustle" (rustling grass, a phenomenon), "surf", "ripple"
 (rippling water, a phenomenon), "fish", "fish_ripple" (fishing in rippling water). Seasons follow src/world/seasons.py
 (Unova's month-by-month calendar). Each slot keeps its own level range, as the games do; the chances are Gen 5's.
-Forms the game has no data for (Blue-Striped Basculin) come as the usual form. Both versions' Pokemon are in one table
+A slot's form is our form id where the game has one (FORM_IDS: Blue-Striped Basculin, 11-30), else the usual form. Both
+versions' Pokemon are in one table
 whichever version you play (Jordan 11-20: the version changes the story only): dev/builders/unova_wild.py merged()."""
 import random
 
 from src.world import seasons
+
+# (species, the file's form number) -> our id for that form: Blue-Striped Basculin (Unova's FORM_MAP 5010; its pictures from
+# Black 2's own palettes, dev/builders/basculin_blue.py). The Pokedex lists (pool) still go by species.
+FORM_IDS = {(550, 1): 5010}
+
+
+def _our_id(sp, form):
+    return FORM_IDS.get((int(sp), int(form or 0)), int(sp))
+
 
 KINDS = ("grass", "dark", "rustle", "surf", "ripple", "fish", "fish_ripple", "yellow", "purple", "red", "rough")   # (X / Y's flower
 #  patches and rough terrain: Kalos, 11-29 - a map's "wild_patches" says which tiles)
@@ -43,12 +53,12 @@ def pick(area, kind, rng=None):
         return None
     rng = rng or random
     roll = rng.uniform(0, sum(s[2] for s in sl))
-    for sp, _form, chance, lo, hi in sl:
+    for sp, form, chance, lo, hi in sl:
         roll -= chance
         if roll <= 0:
-            return int(sp), rng.randint(int(lo), int(max(lo, hi)))
-    sp, _form, _c, lo, hi = sl[-1]
-    return int(sp), rng.randint(int(lo), int(max(lo, hi)))
+            return _our_id(sp, form), rng.randint(int(lo), int(max(lo, hi)))
+    sp, form, _c, lo, hi = sl[-1]
+    return _our_id(sp, form), rng.randint(int(lo), int(max(lo, hi)))
 
 
 def pool(area, kind, season=None):

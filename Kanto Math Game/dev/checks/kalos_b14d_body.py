@@ -112,7 +112,7 @@ check(flags.get("za_mm40_mable"), "Mable: three Alphas acting oddly")
 for area, nm, pid in (("LUMIOSE_CITY", "Steelix", 208), ("LUMIOSE_NORTH", "Gallade", 475), ("LUMIOSE_SOUTH_WEST", "Pangoro", 675)):
     meet(area, None, "Alpha " + nm)
     t = fight()
-    check(flags.get("za_alpha_" + nm.lower()) and (pid, ZL(75)) in t, f"Alpha {nm} calmed ({t})")
+    check(flags.get("za_alpha_" + nm.lower()) and (pid, ZL(70)) in t, f"Alpha {nm} calmed ({t})")
 meet("LUMIOSE_CITY", "lab_3f", "Mable ")
 settle(200)
 check(flags.get("za_mm40_report"), "Mable: Xerneas's place")

@@ -2355,6 +2355,8 @@ print("==== not by the marker alone: " + (", ".join(_not) or "none"))
 never = [m for m in MISSIONS.values() if str(m.get("type")).upper() == "MAIN" and m["id"] not in PER
          and str(m["id"]).startswith("sinnoh_m")]
 never = [m for m in never if not _not_built(m["id"]) and not _before_save(m["id"])]   # (not built yet; played by an earlier run)
+SCENE_ONLY = {"sinnoh_m1b"}   # (Home to Twinleaf: Lake Verity's scene drops you in Twinleaf and Barry's battle starts as you
+never = [m for m in never if m["id"] not in SCENE_ONLY]   #  arrive, so it is never current when the run stands on a map; it guides a save made then; 11-30)
 print("==== MAIN missions the Journal never showed:", [(m["id"], m.get("title") or m.get("text")) for m in never])
 kinds = collections.Counter(f["kind"] for f in FIND)
 print(f"==== findings: {dict(kinds)}")

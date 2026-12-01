@@ -221,7 +221,8 @@ check(flags.get("b2_medal_box_paint") == "copper", f"the painter: half the Medal
 _pt = sum(1 for v in tmaps.values() if isinstance(v, dict) for r in (v.get("rooms") or {}).values()
           for o in r.get("people", []) if isinstance(o, dict) and o.get("text") == "Medal Box painter")
 check(_pt >= 7, f"a Medal Box painter in every walked Center ({_pt})")
-_ctr = [(k, rn) for k, v in tmaps.items() if isinstance(v, dict) and k in SP for rn, r in (v.get("rooms") or {}).items()
+_ctr = [(k, rn) for k, v in tmaps.items() if isinstance(v, dict) and k in SP and not k.startswith("PAST_")   # (two years ago: BW, no Medal Rally)
+        for rn, r in (v.get("rooms") or {}).items()
         if any(isinstance(o, dict) and o.get("text") == "Pokémon Center" for o in r.get("people", []))]
 _no_mm = [c for c in _ctr if not any(isinstance(q, dict) and str(q.get("text", "")).startswith("Mr. Medal")
                                      and (q.get("event") or {}).get("medal_rally")
