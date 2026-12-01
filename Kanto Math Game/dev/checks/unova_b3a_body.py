@@ -271,6 +271,9 @@ ex = g.current_state.town_map["rooms"]["thumb_pier"]["exits"]
 check("CASTELIA_SEWERS" in ex.values(), f"the Sewers' door on Thumb Pier ({ex})")
 
 print("6) gifts and the city's sights")
+from src.world import seasons as _seas
+import datetime as _dt
+_seas._today = lambda: _dt.date(2026, 1, 15)   # (a spring day: the Casteliacone stand closes in winter, as Black 2; the suite ran in December, 12-01)
 t = town("CASTELIA_CITY", "mode_street", (11, 37))
 m0 = story.money
 talk("Casteliacone seller")

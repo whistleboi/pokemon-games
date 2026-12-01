@@ -402,6 +402,27 @@ from src.dungeon import live3d as _l3
 check(_l3.has_scene(g, 279) and all(_l3.has_scene(g, z, "w1") for z in (352, 353, 354)) and _l3.has_scene(g, 147) and _l3.has_scene(g, 149),
       "live 3D: the Entralink and Unity Tower from Black 2's models, Challenger's Cave from White's")
 
+print("17) Black 2's season swaps (a/0/1/0, 12-01): each place whose walk data the season changes has that season's map")
+_SW = {"ICIRRUS_CITY": "WINTER", "TWIST_MOUNTAIN_MIDDLE": "WINTER", "DRAGONSPIRAL_TOWER": "WINTER", "UNOVA_ROUTE_8": "WINTER",
+       "MOOR_OF_ICIRRUS": "WINTER", "PLEDGE_GROVE": "AUTUMN", "UNOVA_ROUTE_20": "AUTUMN", "CASTELIA_SEWERS": "AUTUMN"}
+_got = {k: [w for sw in tmaps[k].get("story_maps") or [] for w in sw["when"]] for k in _SW}
+check(all("season:" + v in _got[k] for k, v in _SW.items()), f"the season maps ({_got})")
+_r20 = next(sw["map"] for sw in tmaps["UNOVA_ROUTE_20"]["story_maps"] if sw["when"] == ["season:AUTUMN"])
+check(_r20["art"][53][9] == "d" and _r20["exits"].get("d") == "CAVE_OF_BEING", "Route 20 in autumn keeps its cave door (the later touches carried over)")
+_ic = next(sw["map"] for sw in tmaps["ICIRRUS_CITY"]["story_maps"])
+check(_ic["art"] != tmaps["ICIRRUS_CITY"]["art"] and _ic["exits"] == tmaps["ICIRRUS_CITY"]["exits"] and _ic.get("rooms"),
+      "Icirrus in winter: its own ground (the wetlands frozen), the same ways out and buildings")
+from src.world import seasons as _seas
+_keep = _seas._today
+import datetime as _dt
+_seas._today = lambda: _dt.date(2026, 4, 1)   # (April: Black 2's winter month)
+try:
+    _st = town("ICIRRUS_CITY", (20, 2))
+    check(story.special_condition("season:WINTER") and (getattr(_st, "town_map", None) or {}).get("art") == _ic["art"], "walked in winter: the town is on its winter map")
+    _uts("icirrus_winter.png")
+finally:
+    _seas._today = _keep
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")
