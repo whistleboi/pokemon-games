@@ -3124,10 +3124,15 @@ class WalkTownState(TownWalkUps, CityState):
             for spot, opt in sorted(people.items(), key=lambda kv: near(kv[0])):
                 if opt and guide.advances_goal(game, self.area_key, opt, mission):
                     return ({(room, spot)}, "Here")
-            if room is None:
+            if room is None and here is None:
                 for spot, kind in sorted(part["doors"].items(), key=lambda kv: near(kv[0])):
                     if any(guide.advances_goal(game, self.area_key, o, mission) for o in self._door_options(kind)):
                         return ({(room, spot)}, "Here")
+        if here is not None and None in reach:   # (11-30, Kalos: inside a building, its rooms' people first, then the street's
+            part = self._guide_part(None)        #  doors - in Laverre Gym Valerie is three rooms in, and the Gym's own front
+            for spot, kind in sorted(part["doors"].items(), key=lambda kv: near(kv[0])):   # door, one room away, sent you out)
+                if any(guide.advances_goal(game, self.area_key, o, mission) for o in self._door_options(kind)):
+                    return ({(None, spot)}, "Here")
         ways = {}   # area -> {(room, tile)}: the ways out of the place, from any of its rooms; a door that is a place of its own
         for room in reach:
             part = self._guide_part(room)
