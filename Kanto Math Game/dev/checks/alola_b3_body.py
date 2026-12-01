@@ -170,7 +170,17 @@ check(any("ADAMANT_ORB" in c["event"]["stock"] for c in _st)
       and any("PIXIE_PLATE" in c["event"]["stock"] and "al_nanu_grand_trial" in c.get("condition", []) for c in _st),
       "Antiquities of the Ages: the orbs, the Plates after Nanu")
 _bf = next(c for c in _opts_of(_rm["mall_buffet"]["people"]) if c.get("text") == "Battle Buffet")
-check(_bf["event"]["daily"] and _bf["event"]["pay"] == 1200 and _bf["event"]["battle"]["team"], "the Battle Buffet: $1,200, once a day")
+check(_bf["event"]["daily"] and _bf["event"]["pay"] == 1200 and _bf["event"]["world"] == "battle_buffet",
+      "the Battle Buffet: $1,200, once a day, the 10-turn dish game")
+from src.world import battle_buffet as _bb   # (12-01: USUM's 10 turns of dishes, questions 16)
+_g = type('G', (), {})(); _g.story_manager = story
+_n = _bb.after_battle(_g, {'n': 0, 'turns': 0, 'dishes': 0, 'battle_turns': 3}, True)
+check(callable(_n), 'the Buffet: a dish eaten inside the turns brings the next')
+_end = _bb.after_battle(_g, {'n': 3, 'turns': 8, 'dishes': 3, 'battle_turns': 2}, True)
+check(isinstance(_end, list) and any('4 dishes' in x for x in _end), f'the Buffet: the tenth turn ends the meal, that dish counts ({_end})')
+_late = _bb.after_battle(_g, {'n': 3, 'turns': 8, 'dishes': 3, 'battle_turns': 4}, True)
+check(isinstance(_late, list) and any('3 dishes' in x for x in _late), 'the Buffet: a dish past the tenth turn is too late')
+check(_bb.result(8)[1] == {'BIG_NUGGET': 1} and _bb.result(0)[1] == {'ORAN_BERRY': 1}, 'the Buffet: the prize by how full you are')
 check(any((c.get("event") or {}).get("gift_item") == {"GRACIDEA": 1} for c in _opts_of(_rm["mall_gracidea"]["people"])), "Gracidea's clerk: a Gracidea")
 _ch = _opts_of(_rm["city_hall"]["people"])
 _rg = next(c for c in _ch if (c.get("event") or {}).get("flag") == "al_reginald")
@@ -198,5 +208,12 @@ for _gt, _want in ((False, "HAUOLI_CITY"), (True, "mall")):
     settle(40)
     _now = getattr(g.current_state, "room", None) or getattr(g.current_state, "area_key", None)
     check(_now == _want, f"walking into the mall {'after' if _gt else 'before'} the grand trial: {_now}")
+
+# the Buffet in play: the first dish's battle opens with the facility hook on it
+story.current_area_key = 'HAUOLI_CITY'
+_bb._battle(g, 0, 0, 0)
+_bs = getattr(g.current_state, 'next_state', None) or g.current_state
+check((getattr(_bs, 'facility', None) or {}).get('world') == 'battle_buffet' and len(getattr(_bs, 'enemy_team', None) or getattr(_bs, 'opponent_team', None) or [1]) >= 1,
+      f'the Buffet: the first dish is a battle ({type(_bs).__name__})')
 
 print(f"\n##### {len(fails)} failures")

@@ -1517,12 +1517,10 @@ _people(HAUOLI_CITY["rooms"]["mall_gracidea"], "HAUOLI_ROOM_65", {
                                "done": ["Clerk: The Gracidea is a flower of thanks. Give it to someone special!"]}}],
 })
 _people(HAUOLI_CITY["rooms"]["mall_buffet"], "HAUOLI_ROOM_64", {
-    MALL_BUFFET: {"text": "Battle Buffet", "action": "EVENT",
-                  "event": {"lines": ["Waitress: Welcome to the Battle Buffet! Battle for your dishes - $1,200, once a day."],
-                            "daily": True, "flag": "al_battle_buffet", "pay": 1200,
-                            "done": ["Waitress: That's all for today! Come back hungry tomorrow."],
-                            "battle": _fight("Battle Buffet", "WAITRESS", "b2_waitress.png", [764, 739, 734], [15, 15, 15], None,
-                                             "Waitress: What an appetite! Here's a little something for dessert.", balls=5)}},
+    MALL_BUFFET: {"text": "Battle Buffet", "action": "EVENT",   # (USUM's 10-turn dish game: src/world/battle_buffet.py, 12-01)
+                  "event": {"lines": ["Waitress: Welcome to the Battle Buffet! $1,200 a meal, once a day - battle for every dish!"],
+                            "daily": True, "flag": "al_battle_buffet", "pay": 1200, "world": "battle_buffet",
+                            "done": ["Waitress: That's all for today! Come back hungry tomorrow."]}},
 })
 _people(HAUOLI_CITY["rooms"]["city_hall"], "HAUOLI_ROOM_71", {
     HALL_REGINALD: [{"text": "Gentleman Reginald", "action": "EVENT", "condition": [GT_DONE, "not:al_reginald"],
@@ -2590,7 +2588,7 @@ MAPS.update({"ALOLA_ROUTE_11": ALOLA_ROUTE_11, "ALOLA_ROUTE_12": ALOLA_ROUTE_12,
 PLUMERIA_DONE, GUZMA_DONE, GLADION_DONE = "al_plumeria_r15", "al_guzma_shady", "al_gladion_house"
 PO_NANU, SHADY_PASS, GATE_A, GATE_B = "al_po_nanu", "al_shady_pass", "al_r17_gate_a", "al_r17_gate_b"
 _GUZMA, _SKULL = "sheet:al_guzma.png", "sheet:al_skull_m.png"
-_NANU, _GRIMSLEY = "sheet:al_nanu.png", "sheet:kx_gentleman.png"   # (Nanu: PurpleZaffre's sheet, alola_fan_sheets.py; Grimsley: none found yet)
+_NANU, _GRIMSLEY = "sheet:al_nanu.png", "sheet:al_grimsley.png"   # (Nanu: PurpleZaffre's sheet; Grimsley: the sheet Jordan sent - alola_fan_sheets.py)
 
 
 def _sea_seam(a_key, a, b_key, b):
@@ -3775,7 +3773,7 @@ MAPS.update({"RESOLUTION_CAVE": RESOLUTION_CAVE, "BATTLE_TREE": BATTLE_TREE})
 # Cavern); 3 Xurkitree (Lush Jungle, Memorial Hill); 4 Kartana (Sun: Malie Garden, Route 17) / Celesteela (Moon: Malie
 # Garden, Haina Desert); 5 Guzzlord (Resolution Cave). (Nanu's last briefing is at Seafolk Village's restaurant in the
 # game: here in the Route 13 motel, as Seafolk is main's batch 11.) After: Wicke's thanks in Aether's Lab B.
-_LOOKER, _ANABEL = "sheet:pt_policeman.png", "sheet:al_anabel.png"   # (Anabel: ShiningStar5022's sheet; Looker: a stand-in yet)
+_LOOKER, _ANABEL = "sheet:al_looker.png", "sheet:al_anabel.png"   # (maicerochico's Looker, ShiningStar5022's Anabel: alola_fan_sheets.py)
 _OWN = lambda pid: "world:beast_hunt:own_%d" % pid   # noqa: E731
 _BB = {"BEAST_BALL": 10}
 
@@ -5025,6 +5023,31 @@ for _fm, _nec, _col in ((MELEMELE_MEADOW, "YELLOW_NECTAR", "yellow"), (ROYAL_AVE
         "event": {"lines": ["(The %s flowers sparkle... A little nectar has gathered in them.)" % _col,
                             "{player_name} found %s!" % _nec.replace("_", " ").title()],
                   "gift_item": {_nec: 1}}})
+# - (12-01) the Ultra Recon Squad's own sheets (mid117's, alola_fan_sheets.py): the one who speaks first by name, else
+#   the side's spokesman - Dulse on the Sun side, Phyco on the Moon side - and Dulse where the side doesn't matter.
+_URS_LOOK = {"Dulse": "sheet:al_dulse.png", "Zossie": "sheet:al_zossie.png", "Phyco": "sheet:al_phyco.png", "Soliera": "sheet:al_soliera.png"}
+
+
+def _urs_looks(o):
+    if isinstance(o, list):
+        for v in o:
+            _urs_looks(v)
+    elif isinstance(o, dict):
+        t = str(o.get("text", ""))
+        if t in _URS_LOOK or t.startswith("Ultra Recon Squad"):
+            ev = o.get("event") if isinstance(o.get("event"), dict) else {}
+            first = str((ev.get("lines") or [""])[0])
+            who = t if t in _URS_LOOK else next((n for n in _URS_LOOK if first.startswith(n + ":")), None)
+            cond = [str(c) for c in (o.get("condition") or [])]
+            who = who or ("Phyco" if "not:world:alola_story:version_sun" in cond else "Dulse")
+            o["_look"] = _URS_LOOK[who]
+        for v in o.values():
+            if isinstance(v, (list, dict)):
+                _urs_looks(v)
+
+
+for _um in MAPS.values():
+    _urs_looks(_um)
 _ITEMS_FIXED = _items_missing({"ULTRA_PLANT", "LAKE_SUNNE_2", "LAKE_MOONE_2", "PONI_GAUNTLET"} |
                               {k for k in GEO if str(k).startswith("CASTLE_3")})
 # - The Shady House's password grunts: the first two only talked, so the Journal had no way-point for them (the balcony
