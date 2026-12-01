@@ -870,7 +870,7 @@ _RECON = [
                "flag": "al_nebby_found",
                "battle": _fight("Ultra Recon Squad %s" % who, "PKMN_TRAINER", sprite, [676], [13], None,
                                 "%s: So this is how Alola's Trainers battle. Keep the little one safe." % who, balls=3)}}
-    for cond, who, sprite in ((SIDE_SUN, "Dulse", "sm_acetrainer_gen7.png"), ("not:" + SIDE_SUN, "Soliera", "sm_acetrainerf_gen7.png"))]
+    for cond, who, sprite in ((SIDE_SUN, "Dulse", "sm_dulse.png"), ("not:" + SIDE_SUN, "Soliera", "sm_soliera.png"))]
 _people(SEAWARD_CAVE, "SEAWARD_CAVE", {
     1: _say("Lillie", "Lillie: Thank you for finding Nebby! Let's head back to Route 3.", _look=_LILLIE,
             condition=["al_nebby_found"]),
@@ -3056,7 +3056,7 @@ AETHER_PARADISE["rooms"].update({
                    "battle": _ab("Ultra Recon Squad %s" % who, "ULTRA_RECON_SQUAD", spr, [803], [47],
                                  {803: ["NASTY-PLOT", "POISON-JAB", "TOXIC", "FELL-STINGER"]}, is_boss_battle=True,
                                  rewards={"balls": 3})}}
-        for side, who, spr in ((SIDE_SUN, "Dulse", "sm_acetrainer_gen7.png"), (_SIDE_MOON, "Soliera", "sm_acetrainerf_gen7.png"))] + [
+        for side, who, spr in ((SIDE_SUN, "Dulse", "sm_dulse.png"), (_SIDE_MOON, "Soliera", "sm_soliera.png"))] + [
         _say("Ultra Recon Squad", "(The Ultra Recon Squad steps aside.)", condition=["al_a2_squad"])]},
         None, {302: "mansion_room"}),
     "mansion_room": _room("AETHER_MANSION_ROOM", {}, None),
@@ -4022,7 +4022,7 @@ VAST_PONI_CANYON = route("VAST_PONI_CANYON", {
                    "battle": _fight("Ultra Recon Squad %s" % a, "PKMN_TRAINER", sp, [803], [49],
                                     {803: ["NASTY-PLOT", "POISON-JAB", "TOXIC", "FELL-STINGER"]},
                                     "%s: ...Yes. When the time comes, we leave it to you." % a, balls=3)}}
-        for side, a, sp in ((SIDE_SUN, "Dulse", "sm_acetrainer_gen7.png"), (_SIDE_MOON, "Soliera", "sm_acetrainerf_gen7.png"))],
+        for side, a, sp in ((SIDE_SUN, "Dulse", "sm_dulse.png"), (_SIDE_MOON, "Soliera", "sm_soliera.png"))],
     1: [{"text": "Lillie", "action": "EVENT", "_look": _LILLIE, "condition": ["al_canyon_urs", "not:al_canyon_lillie"],
          "event": {"lines": ["Lillie: Please, take this. A Max Revive - for whatever's waiting up there."],
                    "gift_item": {"MAX_REVIVE": 1}, "flag": "al_canyon_lillie"}},

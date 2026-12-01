@@ -2366875,7 +2366875,7 @@
       "battle": {
        "name": "Ultra Recon Squad Dulse",
        "class": "PKMN_TRAINER",
-       "sprite": "sm_acetrainer_gen7.png",
+       "sprite": "sm_dulse.png",
        "team": [
         676
        ],
@@ -2366910,7 +2366910,7 @@
       "battle": {
        "name": "Ultra Recon Squad Soliera",
        "class": "PKMN_TRAINER",
-       "sprite": "sm_acetrainerf_gen7.png",
+       "sprite": "sm_soliera.png",
        "team": [
         676
        ],
@@ -2379085,7 +2379085,7 @@
         "battle": {
          "name": "Ultra Recon Squad Dulse",
          "class": "ULTRA_RECON_SQUAD",
-         "sprite": "sm_acetrainer_gen7.png",
+         "sprite": "sm_dulse.png",
          "team": [
           803
          ],
@@ -2379123,7 +2379123,7 @@
         "battle": {
          "name": "Ultra Recon Squad Soliera",
          "class": "ULTRA_RECON_SQUAD",
-         "sprite": "sm_acetrainerf_gen7.png",
+         "sprite": "sm_soliera.png",
          "team": [
           803
          ],
@@ -2401583,7 +2401583,7 @@
       "battle": {
        "name": "Ultra Recon Squad Dulse",
        "class": "PKMN_TRAINER",
-       "sprite": "sm_acetrainer_gen7.png",
+       "sprite": "sm_dulse.png",
        "team": [
         803
        ],
@@ -2401625,7 +2401625,7 @@
       "battle": {
        "name": "Ultra Recon Squad Soliera",
        "class": "PKMN_TRAINER",
-       "sprite": "sm_acetrainerf_gen7.png",
+       "sprite": "sm_soliera.png",
        "team": [
         803
        ],
