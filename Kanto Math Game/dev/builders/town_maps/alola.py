@@ -1748,7 +1748,7 @@ MAPS["WELA_VOLCANO_PARK"] = WELA_VOLCANO_PARK
 MALLOW_DONE = "al_mallow_trial"   # (batch 5: Mallow's trial at Lush Jungle - alola-2 sets it)
 AKALA_DONE = "al_olivia_trial"
 _OLIVIA, _FABA, _PLUMERIA, _BURNET = "sheet:al_olivia.png", "sheet:al_skull_m.png", "sheet:al_plumeria.png", "sheet:al_lillie.png"
-_FABA = "sheet:al_aether_m.png"   # (no Faba sheet: an Aether Foundation look)
+_FABA = "sheet:al_faba.png"   # (bigboykrow's sheet: alola_fan_sheets.py, 12-01)
 
 
 def _rows_set(m, cells, ch):
@@ -2589,7 +2589,7 @@ MAPS.update({"ALOLA_ROUTE_11": ALOLA_ROUTE_11, "ALOLA_ROUTE_12": ALOLA_ROUTE_12,
 PLUMERIA_DONE, GUZMA_DONE, GLADION_DONE = "al_plumeria_r15", "al_guzma_shady", "al_gladion_house"
 PO_NANU, SHADY_PASS, GATE_A, GATE_B = "al_po_nanu", "al_shady_pass", "al_r17_gate_a", "al_r17_gate_b"
 _GUZMA, _SKULL = "sheet:al_guzma.png", "sheet:al_skull_m.png"
-_NANU, _GRIMSLEY = "sheet:hg_policeman.png", "sheet:kx_gentleman.png"   # (no Sun/Moon sheet for them among the 25 yet)
+_NANU, _GRIMSLEY = "sheet:al_nanu.png", "sheet:kx_gentleman.png"   # (Nanu: PurpleZaffre's sheet, alola_fan_sheets.py; Grimsley: none found yet)
 
 
 def _sea_seam(a_key, a, b_key, b):

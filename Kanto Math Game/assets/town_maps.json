@@ -2374579,7 +2374579,7 @@
        "Faba: Hmm? A child on the island challenge, wandering among the graves?"
       ]
      },
-     "_look": "sheet:al_aether_m.png",
+     "_look": "sheet:al_faba.png",
      "condition": [
       "not:al_faba_grunt"
      ]
@@ -2374592,7 +2374592,7 @@
        "Faba: Splendid work! Once your grand trial is done, come to the Hano Grand Resort - I'll show you and your friend Aether Paradise."
       ]
      },
-     "_look": "sheet:al_aether_m.png",
+     "_look": "sheet:al_faba.png",
      "condition": [
       "al_faba_grunt"
      ]
@@ -2375463,7 +2375463,7 @@
          "Faba: Ah, the challenger. Finish Olivia's grand trial, then we'll talk."
         ]
        },
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "not:al_olivia_trial"
        ]
@@ -2375471,7 +2375471,7 @@
       {
        "text": "Aether Branch Chief Faba",
        "action": "EVENT",
-       "_look": "sheet:al_aether_m.png",
+       "_look": "sheet:al_faba.png",
        "condition": [
         "al_olivia_trial"
        ],
@@ -2379807,7 +2379807,7 @@
     {
      "text": "Kahuna Nanu",
      "action": "EVENT",
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "al_nanu_call",
       "not:al_nanu_grand_trial"
@@ -2379870,7 +2379870,7 @@
     {
      "text": "Kahuna Nanu",
      "action": "EVENT",
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "al_nanu_grand_trial",
       "not:al_darkinium"
@@ -2379897,7 +2379897,7 @@
        "Nanu: Go get the girl back, kid."
       ]
      },
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "al_darkinium"
      ]
@@ -2383441,7 +2383441,7 @@
       {
        "text": "Nanu",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:al_nanu.png",
        "condition": [
         "beat_alola_champion",
         "al_ub4",
@@ -2383530,7 +2383530,7 @@
       {
        "text": "Nanu",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:al_nanu.png",
        "condition": [
         "beat_alola_champion",
         "al_ub4",
@@ -2384989,7 +2384989,7 @@
       {
        "text": "Nanu",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:al_nanu.png",
        "condition": [
         "al_gladion_house",
         "not:al_nanu_call"
@@ -2385007,7 +2385007,7 @@
       {
        "text": "Kahuna Nanu",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:al_nanu.png",
        "condition": [
         "al_mina_battle",
         "not:al_petal_purple",
@@ -2385075,7 +2385075,7 @@
          "Nanu: Go on, kid."
         ]
        },
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:al_nanu.png",
        "condition": [
         "al_petal_purple",
         "not:world:alola_story:version_sun"
@@ -2385084,7 +2385084,7 @@
       {
        "text": "Kahuna Nanu",
        "action": "EVENT",
-       "_look": "sheet:hg_policeman.png",
+       "_look": "sheet:al_nanu.png",
        "condition": [
         "al_mina_battle",
         "world:alola_story:version_sun",
@@ -2389002,7 +2389002,7 @@
     {
      "text": "Faba",
      "action": "EVENT",
-     "_look": "sheet:al_aether_m.png",
+     "_look": "sheet:al_faba.png",
      "condition": [
       "not:al_meadow_faba"
      ],
@@ -2389022,7 +2389022,7 @@
        "Faba: Run along. Po Town is north, past Route 17."
       ]
      },
-     "_look": "sheet:al_aether_m.png",
+     "_look": "sheet:al_faba.png",
      "condition": [
       "al_meadow_faba"
      ]
@@ -2389277,7 +2389277,7 @@
        "Man: ...Grunts in the way? Not my problem, kid."
       ]
      },
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "not:al_r17_gate_a"
      ]
@@ -2389290,7 +2389290,7 @@
        "Man: One down. Still one more in the way, kid."
       ]
      },
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "al_r17_gate_a",
       "not:al_r17_gate_b"
@@ -2389304,7 +2389304,7 @@
        "Man: Huh. You actually beat 'em. ...Fine, go on in. Don't say I didn't warn you."
       ]
      },
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "al_r17_gate_a",
       "al_r17_gate_b"
@@ -2389412,7 +2389412,7 @@
         "Officer: ...Po Town police station. Yeah, it's just me. And the Meowth. Don't touch the Meowth."
        ]
       },
-      "_look": "sheet:hg_policeman.png"
+      "_look": "sheet:al_nanu.png"
      }
     ],
     "signs": [],
@@ -2389579,7 +2389579,7 @@
        "Man: ..."
       ]
      },
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "not:al_guzma_shady"
      ]
@@ -2389587,7 +2389587,7 @@
     {
      "text": "Nanu",
      "action": "EVENT",
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "al_guzma_shady",
       "not:al_po_nanu"
@@ -2389611,7 +2389611,7 @@
        "Nanu: Acerola's waiting at the Aether House on Route 15."
       ]
      },
-     "_look": "sheet:hg_policeman.png",
+     "_look": "sheet:al_nanu.png",
      "condition": [
       "al_po_nanu"
      ]
@@ -2405089,7 +2405089,7 @@
     {
      "text": "Aether Foundation Faba",
      "action": "EVENT",
-     "_look": "sheet:al_aether_m.png",
+     "_look": "sheet:al_faba.png",
      "condition": [
       "al_rr_start",
       "al_rr_court0",
@@ -2405169,7 +2405169,7 @@
        "Faba: Fine... go in. The boss brought people from other worlds. You'll see."
       ]
      },
-     "_look": "sheet:al_aether_m.png",
+     "_look": "sheet:al_faba.png",
      "condition": [
       "al_rr_start",
       "al_rr_court0",
@@ -2405185,7 +2405185,7 @@
     {
      "text": "Aether Branch Chief Faba",
      "action": "EVENT",
-     "_look": "sheet:al_aether_m.png",
+     "_look": "sheet:al_faba.png",
      "condition": [
       "al_rr_start",
       "al_rr_court0",
@@ -2405301,7 +2405301,7 @@
        "Faba: Not over! Not over yet!"
       ]
      },
-     "_look": "sheet:al_aether_m.png",
+     "_look": "sheet:al_faba.png",
      "condition": [
       "al_rr_start",
       "al_rr_court0",
