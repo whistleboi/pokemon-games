@@ -965,15 +965,7 @@
           }
         }
       ],
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"},
-        {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"},
-        {"text": "Mina's Fairy Trial (Totem Ribombee)", "action": "BOSS", "color": "GOLD", "boss": {"id": 743, "name": "Totem Ribombee", "victory_flag": "mina_trial_cleared"}, "condition": "not:mina_trial_cleared"},
-        {"text": "Poni Plains", "action": "EXIT", "target_area": "PONI_PLAINS", "condition": "can_exit", "color": "RED"},
-        {"text": "Resolution Cave", "action": "EXIT", "target_area": "RESOLUTION_CAVE", "condition": "can_exit", "color": "RED"}
-      ],
+      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "FISH", "action": "FISH", "condition": "can_fish", "color": "ORANGE"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Poni Plains", "action": "EXIT", "target_area": "PONI_PLAINS", "condition": "can_exit", "color": "RED"}, {"text": "Resolution Cave", "action": "EXIT", "target_area": "RESOLUTION_CAVE", "condition": "can_exit", "color": "RED"}],
       "next_area": "PONI_PLAINS",
         "sos_pool": "PONI_MEADOW_SOS_PERCENTAGES"
     },
@@ -1591,61 +1583,7 @@
         {"name": "Swimmer Sara", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [121], "levels": [32], "rewards": {"balls": 2}},
         {"name": "Collector Andrew", "class": "COLLECTOR", "sprite": "pt_collector.png", "team": [636, 127], "levels": [35, 35], "rewards": {"balls": 2}, "movesets": {"636": ["FLAME-CHARGE", "BUG-BITE"], "127": ["X-SCISSOR", "BRICK-BREAK", "SWORDS-DANCE"]}}
       ],
-      "route_menu": [
-        {
-          "text": "CATCH WILD PKMN",
-          "action": "CATCH",
-          "condition": "has_balls",
-          "color": "BLUE"
-        },
-        {
-          "text": "BATTLE WILD PKMN",
-          "action": "BATTLE",
-          "condition": "can_battle",
-          "color": "GREEN"
-        },
-        {
-          "text": "BATTLE TRAINER",
-          "action": "TRAINER",
-          "condition": "has_trainers",
-          "color": "GREEN"
-        },
-        {
-          "text": "Route 11",
-          "action": "EXIT",
-          "target_area": "ALOLA_ROUTE_11",
-          "condition": "can_exit",
-          "color": "RED"
-        },
-        {
-          "text": "Secluded Shore",
-          "action": "EXIT",
-          "target_area": "SECLUDED_SHORE",
-          "condition": "can_exit",
-          "color": "RED"
-        },
-        {
-          "text": "Ula'ula Beach",
-          "action": "EXIT",
-          "target_area": "ULAULA_BEACH",
-          "condition": "can_exit",
-          "color": "RED"
-        },
-        {
-          "text": "Route 13",
-          "action": "EXIT",
-          "target_area": "ALOLA_ROUTE_13",
-          "condition": "can_exit",
-          "color": "RED"
-        },
-        {
-          "text": "Blush Mountain",
-          "action": "EXIT",
-          "target_area": "BLUSH_MOUNTAIN",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
+      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN"}, {"text": "Route 11", "action": "EXIT", "target_area": "ALOLA_ROUTE_11", "condition": "can_exit", "color": "RED"}, {"text": "Ula'ula Beach", "action": "EXIT", "target_area": "ULAULA_BEACH", "condition": "can_exit", "color": "RED"}, {"text": "Route 13", "action": "EXIT", "target_area": "ALOLA_ROUTE_13", "condition": "can_exit", "color": "RED"}, {"text": "Blush Mountain", "action": "EXIT", "target_area": "BLUSH_MOUNTAIN", "condition": "can_exit", "color": "RED"}],
       "next_area": "ALOLA_ROUTE_11",
         "sos_pool": "ALOLA_ROUTE_12_SOS_PERCENTAGES"
     },
@@ -2657,12 +2595,7 @@
         {"name": "Fisherman Hal", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [72], "levels": [16], "rewards": {"balls": 2}},
         {"name": "Fisherman Carl", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [129, 129, 129], "levels": [16, 16, 16], "rewards": {"balls": 2}}
       ],
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "Battle Captain Lana", "action": "EVENT", "color": "GOLD", "flag_condition": "not captain_rematch_lana", "event": {"lines": ["Lana: The Champion, here? Let's battle!"], "flag": "captain_rematch_lana", "battle": {"name": "Captain Lana", "class": "CAPTAIN", "sprite": "lana.png", "is_boss_battle": true, "team": [171, 91, 752], "levels": [60, 60, 60], "rewards": {"balls": 10}, "dialogue": {"intro": ["Lana: The Champion, here? Let's battle!"], "player_won": ["Lana: As expected of Alola's Champion!"]}}}, "condition": "beat_alola_champion"},
-        {"text": "Route 5 (south)", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED"}
-      ],
+      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 5 (south)", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED"}],
       "area_boss": {"id": 752, "name": "Totem Araquanid", "victory_flag": "BROOKLET_HILL_boss_defeated"},
         "sos_pool": "BROOKLET_HILL_SOS_PERCENTAGES"
     },
@@ -2712,15 +2645,7 @@
       "wild_pool_percentages": "ALOLA_AETHER_PARADISE_PERCENTAGES",
       "min_rounds": 0,
       "trainer_pool": [],
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "BATTLE AETHER", "action": "TRAINER", "condition": "has_trainers", "color": "GOLD", "flag_condition": "not aether_paradise_cleared"},
-        {"text": "GLADION'S REQUEST", "action": "EVENT", "color": "GOLD", "condition": "beat_alola_champion", "flag_condition": "not got_type_null", "event": {"lines": ["{friend_name}: This is Type: Null. It was made here, to fight the Ultra Beasts.", "It deserves a trainer who'll treat it right. Take it."], "gift_pokemon": 772, "flag": "got_type_null"}},
-        {"text": "ULTRA WORMHOLE", "action": "EXIT", "target_area": "ULTRA_SPACE", "condition": "beat_alola_champion", "color": "GOLD"},
-        {"text": "Heahea City (ferry)", "action": "EXIT", "target_area": "HEAHEA_CITY", "condition": "can_exit", "color": "RED"},
-        {"text": "Team Rocket's Castle", "action": "EXIT", "target_area": "ROCKET_CASTLE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}
-      ]
+      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "BATTLE AETHER", "action": "TRAINER", "condition": "has_trainers", "color": "GOLD", "flag_condition": "not aether_paradise_cleared"}, {"text": "Heahea City (ferry)", "action": "EXIT", "target_area": "HEAHEA_CITY", "condition": "can_exit", "color": "RED"}, {"text": "Team Rocket's Castle", "action": "EXIT", "target_area": "ROCKET_CASTLE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}]
     },
     "PO_TOWN": {
       "area_type": "dungeon",
@@ -2767,13 +2692,7 @@
       "day_pool_percentages": "MOUNT_HOKULANI_DAY_PERCENTAGES",
       "night_pool_percentages": "MOUNT_HOKULANI_NIGHT_PERCENTAGES",
       "min_rounds": 2,
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "Route 10 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_10", "condition": "can_exit", "color": "RED"},
-        {"text": "MALIE CITY", "action": "EXIT", "target_area": "MALIE_CITY", "condition": "can_exit", "color": "RED"},
-        {"text": "Hokulani Observatory", "action": "EXIT", "target_area": "HOKULANI_OBSERVATORY", "condition": "can_exit", "color": "RED"}
-      ],
+      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 10 (base)", "action": "EXIT", "target_area": "ALOLA_ROUTE_10", "condition": "can_exit", "color": "RED"}, {"text": "MALIE CITY", "action": "EXIT", "target_area": "MALIE_CITY", "condition": "can_exit", "color": "RED"}],
       "area_boss": {"id": 777, "name": "Totem Togedemaru", "victory_flag": "MT_HOKULANI_boss_defeated"},
         "sos_pool": "MOUNT_HOKULANI_SOS_PERCENTAGES"
     },
@@ -2784,12 +2703,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": "ALOLA_THRIFTY_MEGAMART_PERCENTAGES",
       "min_rounds": 2,
-      "route_menu": [
-        {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
-        {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "THE BLACK FOG", "action": "BOSS", "color": "PURPLE", "flag_condition": "not black_fog_banished_thrifty_megamart", "boss": {"id": 10501, "name": "Black Fog", "level": 42, "no_catch": true, "victory_flag": "black_fog_banished_thrifty_megamart", "lines": ["The air turns ice-cold. A black fog pours across the floor...", "Two huge eyes open in the dark. A giant Haunter rises: the Black Fog!", "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"], "won": ["The Black Fog is too proud to ever be caught.", "It Self-Destructs in a burst of black mist... and is gone.", "But a cold whisper lingers: it will rise again in another haunted place."], "rewards": {"balls": 10, "RARE_CANDY": 3}}, "condition": ["beat_alola_champion"]},
-        {"text": "Route 14", "action": "EXIT", "target_area": "ALOLA_ROUTE_14", "condition": "can_exit", "color": "RED"}
-      ],
+      "route_menu": [{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"}, {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}, {"text": "Route 14", "action": "EXIT", "target_area": "ALOLA_ROUTE_14", "condition": "can_exit", "color": "RED"}],
       "area_boss": { "id": 778, "name": "Totem Mimikyu", "victory_flag": "THRIFTY_MEGAMART_boss_defeated" },
         "sos_pool": "THRIFTY_MEGAMART_SOS_PERCENTAGES"
     },

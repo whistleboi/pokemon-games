@@ -4903,6 +4903,25 @@ _add_person(_hc, *_art_near(_hc, _hw2 // 2, _hh2 - 4), [
 
 print("  (batch 16c: Island Scan in %d Centers)" % _scan_n)
 
+# ======================================================================================= closing Alola (12-01, main)
+# Every place walked (the hub's closing list): Melemele Sea - the open water south of the Hau'oli Outskirts (zones 9 / 10,
+# field set 0; surfed, its swimmers out on it), joined to the outskirts along their shared edge. Wicke's Type: Null on
+# Ancient Poni Path once you're Champion (USUM part 22: in place of the old menu's "Gladion's request" at Aether).
+MELEMELE_SEA = route("MELEMELE_SEA", {})
+_sea_seam("HAUOLI_OUTSKIRTS", HAUOLI_OUTSKIRTS, "MELEMELE_SEA", MELEMELE_SEA)
+_spots(MELEMELE_SEA, "MELEMELE_SEA", [(60, 6, "Swimmer Kelsie", "l"), (80, 14, "Swimmer Shelby", "r"), (110, 10, "Swimmer Yasu", "d"),
+                                      (130, 30, "Swimmer Kalani", "l"), (70, 40, "Black Belt Francis", "u"),
+                                      (120, 42, "Swimmer Jade", "l")], ok='."so')
+_items(MELEMELE_SEA, "MELEMELE_SEA", "melemele_sea", water=True)
+MAPS["MELEMELE_SEA"] = MELEMELE_SEA
+_add_person(ANCIENT_PONI_PATH, *_open_near("ANCIENT_PONI_PATH", 12, 72), [
+    {"text": "Wicke", "action": "EVENT", "_look": _WICKE, "condition": ["beat_alola_champion", "not:got_type_null"],
+     "event": {"lines": ["Wicke: Congratulations, Champion! Gladion asked me to bring you this Pokemon.",
+                         "Wicke: Type: Null was made at Aether to fight the Ultra Beasts. It deserves a Trainer who'll treat it "
+                         "kindly.", "{player_name} received Type: Null!"],
+               "gift_pokemon": 772, "gift_level": 60, "flag": "got_type_null"}}])
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
