@@ -2542,6 +2542,7 @@ CLEMONT_SCENE = [{"trigger": {"zone": [15, 16, 23, 19]}, "condition": ["not:has_
                             "Clemont: Bonnie, how many times... It's not our own strength that matters. None of us would be here without our Pokemon.",
                             "Bonnie: I know, I know! Anyway, have an awesome battle, you two!",
                             "Clemont: She's right about that, at least. Let's both do our best!"]}]
+OUTSIDE.update({77: 69})   # (before the tower's rooms are made: room() reads it for the ways out to the plaza)
 PRISM_ROOMS = {
     "tower": room(77, {0: [_say("Gym guide", "What's cooking, future Champ? Lumiose's Gym is full of Electric types - you can feel the buzz!",
                                 "It's a quiz Gym, too. Answer Bonnie's questions by battling the Trainer with the right number!",
@@ -2577,11 +2578,9 @@ for _fl, _z in (("2f", 79), ("3f", 80), ("4f", 81), ("5f", 82), ("roof", 78)):  
                 _r[_x] = "."
     _rows[_t[1]][_t[0]] = "h"
     _rm["art"] = ["".join(r) for r in _rows]
-OUTSIDE.update({77: 69})
 CENTRICO = town(
-    69, {}, {}, {77: ("house", "tower")}, rooms=PRISM_ROOMS, scenes=RELIGHT,
-    extra_people=[(57, 80, _say("Clemont", "Clemont: The Gym's at the top of the tower. I'll be waiting!", condition=["xy_tower_lit", "not:has_voltage_badge"],
-                                _look="sheet:kx_clemont.png"))])
+    69, {}, {}, {77: ("house", "tower")}, rooms=PRISM_ROOMS, scenes=RELIGHT)   # (as X, Clemont goes into the tower after
+#  the relighting: no Clemont left outside, who drew the Journal's marker to him and not up to his Gym on the roof)
 CENTRICO["barred"] = [{"tiles": [[d["x"], d["y"]] for d in GEO["69"]["doors"] if d["to"] == 77], "flag": "xy_tower_lit",
                        "look": "unseen", "lines": ["Prism Tower is dark. Its doors won't open without power."]}]
 

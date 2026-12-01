@@ -2326579,7 +2326579,7 @@
    "cccccccccccccccccc................................ccccccccccccccccccc.....................c..........ccccccccccccccccccc",
    "cccccccccccccccccc..........c.................ccccccccADAccccccccccccccc.................ccccc......cccccccccccccccccccc",
    "ccccccccccccccccccc.......cccc................cccc....c.....NN.......cccc...c............cccccccc...cccccccccccccccccccc",
-   "ccccccccccccccccccc.....ccccccc............c..ccccN...c..N...........ccc...c............cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....ccccccc............c..ccccN...c..............ccc...c............cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...cccccccc.............c..c....N.c...N.N.........c................ccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc.ccccccccccc............l.c......Nc..N....N.........cc............cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc...............c.....c..............c...............ccccccccccccccccccccccccccccccccccc",
@@ -2327064,20 +2327064,6 @@
       "(Side Mission 096 complete.)"
      ]
     }
-   },
-   {
-    "text": "Clemont",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Clemont: The Gym's at the top of the tower. I'll be waiting!"
-     ]
-    },
-    "condition": [
-     "xy_tower_lit",
-     "not:has_voltage_badge"
-    ],
-    "_look": "sheet:kx_clemont.png"
    },
    {
     "text": "Rogue Mega Altaria",
@@ -2328131,7 +2328117,7 @@
     "theme": "room",
     "art": [
      "ccccccccccccccccccccccccccccccccccccccccccc..c..ccccccc..cc......c..c..cccc.c..c",
-     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccvvvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2328148,7 +2328134,7 @@
      "ccccccccc................N....cccccccccc........................................",
      "ccccccccc.........ccc.........cccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccc........ccccc........cccccccccc........................................",
-     "cc...............ccccc...............ccc........................................",
+     "cv...............ccccc...............vcc........................................",
      "cc...............ccccc...............ccccccccccccccccccccccccccccccccccccccccccc",
      "cc...............ccccc...............ccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccc..N.....ccccc........cccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2328166,7 +2328152,7 @@
      "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccc...ccccccccccccccccccc........................................",
      "cccccccccccccccccc...ccccccccccccccccccc........................................",
-     "cccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccvvvccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2328212,6 +2328198,7 @@
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
     ],
     "exits": {
+     "v": "OUT:55,79",
      "g": "ROOM:2f"
     },
     "buildings": {},
