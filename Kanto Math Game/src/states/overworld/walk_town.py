@@ -3152,6 +3152,10 @@ class WalkTownState(TownWalkUps, CityState):
         east). Ways out to a town pair up with its ways back here in reading order, as _arrive does; the part you land in
         is flooded over its plain ground. All of them when that can't be told."""
         from src.world import guide
+        if not getattr(self, "room", None) and any(r is not None for r, t in tiles):   # (11-30, Kalos: a way out in a corner of the street you
+            me = self._part_of(self.player)                                           #  can't walk to - Ambrette's to Route 8's Cyllage half - when a
+            if me is not None:                                                        #  building's way out is there instead: the Aquarium's back door)
+                tiles = {(r, t) for r, t in tiles if r is not None or self._part_of(t) in (None, me)}
         mine = sorted((t for r, t in tiles if r is None), key=lambda t: (t[1], t[0]))
         if len(mine) < 2:
             return tiles
@@ -3162,6 +3166,12 @@ class WalkTownState(TownWalkUps, CityState):
         _good = guide.good_ways(self.game, self.area_key, [t for r, t in tiles if r is None], hop, nxt)   # (a place in parts, by
         if _good:                                                     #  the table: Route 213's sea edge can't reach Valor Lakefront; 11-24)
             return {(r, t) for r, t in tiles if r is not None or t in _good}
+        if nxt and any(r is not None for r, t in tiles):   # (11-30, Kalos: every way out of the street lands in a part with no way on -
+            groups = guide.place_groups(self.game, hop)    #  Ambrette's to Route 8's Connecting Cave half - while a building's own way
+            if groups:                                     #  out lands right: the Aquarium's back door, the way to Cyllage)
+                lp = [guide.landing_part(self.game, self.area_key, t, hop) for r, t in tiles if r is None]
+                if lp and all(i is not None and not any(e[3] == nxt for e in groups[i]) for i in lp):
+                    return {(r, t) for r, t in tiles if r is not None}
         if not isinstance(other, dict) or other.get("floors") or not other.get("art"):
             return tiles
         art, ex = other["art"], other.get("exits") or {}
