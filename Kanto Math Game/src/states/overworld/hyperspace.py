@@ -93,7 +93,8 @@ class HyperspaceState(DungeonState):
     # hyperspace, so the camera follows the player from behind as if it were a 3d model") - on by default here; V switches
     # back to the usual view. The camera sits low behind you and swings round as you turn; the arrows go by where you face
     # (up: on; left / right: turn that way and go; down: turn round), and you're seen from behind.
-    THIRD = {"pitch": 32.0, "dist": 7.0, "lift": 1.1, "fov": 52.0, "turn": 0.14}   # (12-01: a little higher, Jordan)
+    THIRD = {"pitch": 58.0, "dist": 10.5, "lift": 0.6, "fov": 50.0, "turn": 0.14, "ahead": 1.2}   # (12-01, Jordan: higher and further back,
+    #                                                                                    so your lead can run behind you in view)
 
     def _third(self):
         return getattr(self, "third_person", True) and bool(self._dl_live())
@@ -119,7 +120,8 @@ class HyperspaceState(DungeonState):
         cur = goal if cur is None else cur + ((goal - cur + 540) % 360 - 180) * self.THIRD["turn"]
         self._tp_yaw = cur
         t = self.THIRD
-        return live3d.follow(px, py + t["lift"], pz, t["pitch"], t["dist"], cur, t["fov"])
+        a = math.radians(cur)   # (looking a little ahead of you: you mid-view, your lead a step below you on screen)
+        return live3d.follow(px - math.sin(a) * t["ahead"], py + t["lift"], pz - math.cos(a) * t["ahead"], t["pitch"], t["dist"], cur, t["fov"])
 
     def _player_img(self):
         if not self._third():
@@ -130,23 +132,6 @@ class HyperspaceState(DungeonState):
             return super()._player_img()
         finally:
             self.facing = keep
-
-    def step(self, dx, dy):
-        """(12-01, Jordan: "Could the follower keep up alongside the player and hop behind only when forced to?") In third
-        person your lead walks beside you - your right, else your left - and drops in behind only when both sides are shut
-        (behind you is where the camera looks from)."""
-        before = tuple(self.run.player)
-        super().step(dx, dy)
-        if not self._third() or tuple(self.run.player) == before:
-            return
-        x, y = self.run.player
-        fx, fy = self.facing if any(self.facing) else (dx, dy)
-        f = self.run.floor
-        for sx, sy in ((-fy, fx), (fy, -fx)):   # (your right, then your left)
-            t = (x + sx, y + sy)
-            if 0 <= t[0] < f.w and 0 <= t[1] < f.h and f.walkable(*t) and not f.occupied(*t):
-                self.partner = t
-                return
 
     def _map_event(self, e):
         if e.type == pygame.KEYDOWN and e.key == pygame.K_v:
