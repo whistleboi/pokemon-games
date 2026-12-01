@@ -616,7 +616,7 @@ _people(_school, "ALOLA_SCHOOL_62", {
                                      {23: ["WRAP", "BITE"]}, "Joseph: You're the real deal. Take this!", balls=2)}},
          {"text": "Rising Star Joseph", "action": "EVENT", "_look": "sheet:kx_rising_star_m.png",
           "condition": ["al_school_joseph", "not:al_school_tm"],
-          "event": {"lines": ["Joseph: It's TM01 - Work Up. It raises Attack and Sp. Atk!",
+          "event": {"lines": ["Joseph: It's TM230 - Work Up. It raises Attack and Sp. Atk!",
                               "{player_name} received TM230 (Work Up)!",
                               "(Over the PA:) Will the new student please come to the second floor?"],
                     "gift_item": {"TM230": 1}, "flag": "al_school_tm"}},
@@ -697,7 +697,9 @@ NANU_DONE = "al_nanu_grand_trial"
 _ITEM_KEYS = {"Poké Ball": "balls", "TM49": "TM277",   # (Gen 7's TMs by their move in our numbers: 49 Echoed Voice,
               "TM05": "TM172", "TM31": "TM058", "TM46": "TM018", "TM79": "TM284", "TM83": "TM285", "TM100": "TM288",
               "TM23": "TM179", "TM24": "TM126", "TM28": "TM095", "TM29": "TM120", "TM39": "TM036", "TM41": "TM276", "TM57": "TM023", "TM59": "TM261", "TM61": "TM107", "TM64": "TM281", "TM88": "TM070",
-              "TM36": "TM148", "TM62": "TM014", "TM80": "TM086", "TM81": "TM105", "TM03": "TM054"}   # (batch 9: 36 Sludge Bomb,
+              "TM36": "TM148", "TM62": "TM014", "TM80": "TM086", "TM81": "TM105", "TM03": "TM054",
+              "TM53": "TM119", "TM86": "TM081", "TM72": "TM048", "TM74": "TM180", "TM85": "TM270"}   # (12-01: Energy Ball,
+#  Grass Knot, Volt Switch, Gyro Ball, Dream Eater - the encyclopedia's Alola card)   # (batch 9: 36 Sludge Bomb,
 #  62 Acrobatics, 80 Rock Slide, 81 X-Scissor, 03 Psyshock)   # (11-30 main: 23 Smack Down, 24 Thunderbolt, 28 Leech Life,
 #  29 Psychic, 39 Rock Tomb, 41 Torment, 57 Charge Beam, 59 Brutal Swing, 61 Will-O-Wisp, 64 Explosion, 88 Sleep Talk)
 #  05 Roar, 31 Brick Break, 46 Thief, 79 Frost Breath, 83 Infestation, 100 Confide)
@@ -735,7 +737,8 @@ def _items(m, key, prefix, water=False):
             continue
         flag = "al_item_%s_%d" % (prefix, it["flag"])
         _add_person(m, x, y, {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not " + flag,
-                              "event": {"lines": ["You found %s!" % ("a Poke Ball" if k == "balls" else name.replace("�", "é"))],
+                              "event": {"lines": ["You found %s!" % ("a Poke Ball" if k == "balls" else k if k.startswith("TM") and k != name
+                                                       else name.replace("�", "é"))],   # (a TM by our own number: 12-01)
                                         "gift_item": {k: 1}, "flag": flag}})
 
 
@@ -1273,7 +1276,7 @@ _link("PANIOLA_TOWN", PANIOLA_TOWN, "ALOLA_ROUTE_4", ALOLA_ROUTE_4)
 _shut(PANIOLA_TOWN, _rect(28, 22, 39, 31))   # (the corner east of the hay: Route 6's side - USUM reaches it from
 #  Route 6 (its warp 303, TM88): batch 5)
 # Hau meets you as you come in from Route 4 (USUM part 7: his Z-Ring from Hala, his starter's Z-Move - Ultra Moon's 76-78:
-# the starter strong against yours, holding the Normalium Z) - a Dire Hit after; then the Skull grunt in the town's
+# the starter weak against yours, as USUM, holding the Normalium Z) - a Dire Hit after; then the Skull grunt in the town's
 # north-west (trainer 646, Alolan Rattata Lv. 14).
 PANIOLA_TOWN["scenes"] = [
     {"trigger": {"zone": [16, 28, 28, 39]}, "condition": ["al_hotel_lillie", "not:al_paniola_hau"], "flag": "al_paniola_hau_seen",
@@ -1592,7 +1595,7 @@ _MEGAMART = {p_["n"]: {"text": "Shop" + " " * i, "action": "SHOP"}
              for i, p_ in enumerate(q for q in GEO["ROYAL_MEGAMART"]["people"] if q["script"] == 64)}
 _MEGAMART[12] = [{"text": "Hypno?", "action": "EVENT", "condition": ["not:al_megamart_rest"],
                   "event": {"lines": ["Hypno?: Hyp... I mean, er, HYPNO! A donation of $1,000 for the sleepy Hypno?",
-                                      "Hypno?: Hyp-nooo... Take this! It's TM44, Rest!"],
+                                      "Hypno?: Hyp-nooo... Take this! It's TM085, Rest!"],
                             "pay": 1000, "gift_item": {"TM085": 1}, "flag": "al_megamart_rest",
                             "fail": ["Hypno?: ...Hyp. (It seems you need $1,000.)"]}},
                  _say("Hypno?", "Hypno?: Hyp... noooo. (Someone in a Hypno costume sways side to side.)",
@@ -2043,7 +2046,7 @@ _people(AETHER_PARADISE["rooms"]["conservation"], "AETHER_CONSERVATION", {
              condition=["not:" + AETHER_DONE]),
         {"text": "Wicke", "action": "EVENT", "_look": _WICKE, "condition": [AETHER_DONE, "not:al_aether_tm"],
          "event": {"lines": ["Wicke: Thank you for protecting the president! Please, take this.",
-                             "{player_name} received TM29 (Psychic)!",
+                             "{player_name} received TM120 (Psychic)!",
                              "Wicke: The ferry will take you on to Ula'ula Island - Malie City. Good luck, you two!"],
                    "gift_item": {"TM120": 1}, "flag": "al_aether_tm", "travel": "MALIE_CITY"}},
         _say("Wicke", "Wicke: The ferry to Ula'ula leaves from the docks!", _look=_WICKE, condition=["al_aether_tm"])],
@@ -2082,7 +2085,7 @@ ALOLA_ROUTE_8 = route("ALOLA_ROUTE_8", {
     12: [{"text": "Colress", "action": "EVENT", "condition": ["not:al_r8_colress"],
           "event": {"lines": ["Scientist: Ah, a Trainer! I study the bonds between people and Pokemon. I'm Colress.",
                               "Colress: Strength draws out a Pokemon's potential... take this, and show me yours.",
-                              "{player_name} received TM43 (Flame Charge)!"],
+                              "{player_name} received TM038 (Flame Charge)!"],
                     "gift_item": {"TM038": 1}, "flag": "al_r8_colress"}},
          _say("Colress", "Colress: Lush Jungle lies just past Route 5's north end. Fascinating place.",
               condition=["al_r8_colress"])],
@@ -2184,7 +2187,7 @@ _MALLOW_TRIAL = {"text": "Captain Mallow", "action": "EVENT", "_look": _MALLOW, 
      "lines": ["Mallow: You did it! My trial is complete. Take the Grassium Z - and the pose for Bloom Doom!",
                "{player_name} received the Grassium Z!", "Mallow: And ten Nest Balls!",
                "Kukui: Woo! Every trial on Akala, cleared! Here's a TM from me, cousin.",
-               "{player_name} received TM67 (Smart Strike)!",
+               "{player_name} received TM053 (Smart Strike)!",
                "Kukui: Meet me at the Dimensional Research Lab in Heahea City. Then it's Olivia's grand trial!"],
      "gift_item": {"GRASSIUM_Z": 1, "NEST_BALL": 10, "TM053": 1}, "heal": True},
 ], "done": ["Mallow: Olivia's grand trial is next! Professor Kukui's waiting at the lab in Heahea City."]}}
@@ -4265,8 +4268,10 @@ _add_person(_hb, *_open_near("SEAFOLK_ROOM_296", 13, 8), [
      "event": {"lines": ["Mina: That was the very last trial. Here - the Fairium Z!", "{player_name} received the Fairium Z!",
                          "Mina: Hapu's waiting for you on Exeggutor Island. Her grand trial, at last!"],
                "gift_item": {"FAIRIUM_Z": 1}, "flag": "al_fairium"}},
-    _say("Mina", "Mina: Petals, please! Ilima at Hau'oli Cemetery, Mallow and Lana at Lush Jungle, Kiawe at Wela, "
-         "Sophocles at Hokulani, and Nanu at the Aether House.", _look=_MINA, condition=[MINA_MET, "not:" + MINA_DONE]),
+    _say("Mina", "Mina: Petals, please! Ilima at Hau'oli Cemetery, Mallow at Lush Jungle (Lana's with her), Kiawe at Wela, "
+         "Sophocles at Hokulani, and Nanu at the Aether House.", _look=_MINA, condition=[MINA_MET, "not:" + MINA_DONE, SIDE_SUN]),
+    _say("Mina", "Mina: Petals, please! Ilima at Hau'oli Cemetery, Lana at Lush Jungle (Mallow's with her), Kiawe at Wela, "
+         "Sophocles at Hokulani, and Nanu at the Aether House.", _look=_MINA, condition=[MINA_MET, "not:" + MINA_DONE, _SIDE_MOON]),
     _say("Mina", "Mina: Exeggutor Island - the chief's boat will take you.", _look=_MINA, condition=["al_fairium"])])
 
 # ---- the captains' petals
@@ -4311,7 +4316,8 @@ _add_person(_ahs, *_open_near("AETHER_HOUSE", 10, 7), [
         ["Nanu: ...Fine. The Purple Petal. Acerola left it with me.", "Nanu: Go on, kid."])] + [
     {"text": "Kahuna Nanu", "action": "EVENT", "_look": _NANU, "condition": [MINA_MET, SIDE_SUN, "not:al_petal_purple"],
      "event": {"lines": ["Nanu: The petal Acerola's supposed to give? Here. The Purple Petal. Don't make me battle."],
-               "flag": "al_petal_purple"}}])
+               "flag": "al_petal_purple"}},
+    _say("Kahuna Nanu", "Nanu: Go on, kid. Mina's waiting.", _look=_NANU, condition=[SIDE_SUN, "al_petal_purple"])])
 _add_person(ALOLA_ROUTE_15, *_open_near("ALOLA_ROUTE_15", 118, 66), [
     {"text": "Guzma", "action": "EVENT", "_look": _GUZMA, "condition": [MINA_MET, "not:al_grip_claw"],
      "event": {"lines": ["Guzma: ...Hey. You saved Lusamine. Saved me too, I guess. Take this - don't make it weird.",
@@ -4931,6 +4937,24 @@ _add_person(HAUOLI_OUTSKIRTS["rooms"]["lab"], *_open_near("ALOLA_R1_ROOM_46", 8,
                          "(The box clicks open - a little Pokemon made of liquid metal hops out!)",
                          "{player_name} received a Meltan!"],
                "gift_pokemon": 808, "gift_level": 60, "flag": "got_meltan"}}])
+
+
+# ---- the menu era's mythical Pokemon, stood on their walked maps once you're Champion (the encyclopedia's Alola card
+# 12-01: their area bosses had no spot): Magearna on Route 10, Zeraora on Route 14, Marshadow on Memorial Hill - each on
+# an open tile in the middle of open ground (all eight neighbours open), so no path runs through it.
+def _open_spot(m, key):
+    rows = m["art"]
+    H, W = len(rows), len(rows[0])
+    ok = lambda x, y: 0 <= y < H and 0 <= x < W and rows[y][x] in '."'   # noqa: E731
+    cand = [(x, y) for y in range(1, H - 1) for x in range(1, W - 1)
+            if ok(x, y) and all(ok(x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1))]
+    return min(cand, key=lambda t: abs(t[0] - W // 2) + abs(t[1] - H // 2)) if cand else None
+
+
+for _mm, _key in ((ALOLA_ROUTE_10, "ALOLA_ROUTE_10"), (ALOLA_ROUTE_14, "ALOLA_ROUTE_14"), (MEMORIAL_HILL, "MEMORIAL_HILL")):
+    _bs = _open_spot(_mm, _key)
+    if _bs:
+        _mm["boss_spot"] = list(_bs)
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):

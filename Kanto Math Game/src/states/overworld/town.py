@@ -367,6 +367,12 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
             from src.states.kalos import KalosVersionState   #  region too, not only a new game; the encyclopedia's card 11-30)
             self.game.change_state(KalosVersionState(self.game, lambda: CityState(self.game)))
             return
+        from src.world import alola_version as _av
+        if _av.needs_choice(self.game.story_manager) and self.game.story_manager.starting_region != "ALOLA":   # (Sun or Moon,
+            #  for a player moved here from another region: a new Alola game picks it in its opening)
+            from src.states.alola import AlolaVersionState   # (the first time you're in Alola; the encyclopedia's card 12-01)
+            self.game.change_state(AlolaVersionState(self.game, lambda: CityState(self.game)))
+            return
         if self.game.story_manager.needs_rival_choice():  # this region's rival, picked and named
             from src.states.menus import RivalSelectionState
             self.game.change_state(RivalSelectionState(
