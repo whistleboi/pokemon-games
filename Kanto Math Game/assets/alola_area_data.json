@@ -7,6 +7,16 @@
   "DIVIDING_PEAK_TUNNEL_DAY_PERCENTAGES": {"352": 67, "767": 33},
   "ALOLA_WELA_VOLCANO_NIGHT_PERCENTAGES": {"757": 30, "661": 30, "104": 24, "240": 15, "115": 1},
   "ALOLA_WELA_VOLCANO_DAY_PERCENTAGES": {"757": 30, "661": 30, "104": 24, "240": 15, "115": 1},
+  "HANO_BEACH_NIGHT_PERCENTAGES": {"120": 70, "769": 30},
+  "HANO_BEACH_DAY_PERCENTAGES": {"120": 70, "769": 30},
+  "AKALA_OUTSKIRTS_NIGHT_PERCENTAGES": {"278": 50, "2002": 20, "759": 15, "299": 15},
+  "AKALA_OUTSKIRTS_DAY_PERCENTAGES": {"278": 30, "735": 20, "177": 20, "759": 15, "299": 15},
+  "MEMORIAL_HILL_PERCENTAGES": {"92": 50, "708": 30, "41": 20},
+  "MEMORIAL_HILL_NIGHT_PERCENTAGES": {"92": 50, "708": 30, "41": 20},
+  "MEMORIAL_HILL_DAY_PERCENTAGES": {"92": 50, "708": 30, "41": 20},
+  "DIGLETTS_TUNNEL_PERCENTAGES": {"41": 60, "2008": 30, "246": 10},
+  "DIGLETTS_TUNNEL_NIGHT_PERCENTAGES": {"41": 60, "2008": 30, "246": 10},
+  "DIGLETTS_TUNNEL_DAY_PERCENTAGES": {"41": 60, "2008": 30, "246": 10},
   "ALOLA_ROUTE_7_NIGHT_PERCENTAGES": {"2008": 100},
   "ALOLA_ROUTE_7_DAY_PERCENTAGES": {"2008": 100},
   "ALOLA_ROUTE_6_NIGHT_PERCENTAGES": {"506": 30, "731": 25, "741": 13, "736": 10, "2001": 10, "749": 7, "133": 5},
@@ -207,8 +217,8 @@
   "SANDY_CAVE_PERCENTAGES": {"41": 70, "54": 30},
   "PANIOLA_RANCH_PERCENTAGES": {"749": 40, "179": 30, "506": 20, "128": 5, "241": 5},
   "ALOLA_ROUTE_6_PERCENTAGES": {"506": 25, "731": 20, "741": 13, "174": 10, "736": 10, "749": 7, "734": 5, "133": 5, "2001": 5},
-  "HANO_BEACH_PERCENTAGES": {"771": 31, "72": 24, "456": 17, "278": 13, "120": 7, "769": 7},
-  "AKALA_OUTSKIRTS_PERCENTAGES": {"278": 23, "759": 17, "299": 15, "129": 10, "746": 10, "170": 10, "735": 6, "2002": 6, "177": 2, "178": 1},
+  "HANO_BEACH_PERCENTAGES": {"120": 70, "769": 30},
+  "AKALA_OUTSKIRTS_PERCENTAGES": {"278": 40, "759": 15, "299": 15, "735": 10, "177": 10, "2002": 10},
   "DIVIDING_PEAK_TUNNEL_PERCENTAGES": {"352": 67, "767": 33},
   "MALIE_GARDEN_PERCENTAGES": {"351": 22, "61": 9, "166": 8, "168": 8, "2010": 6, "54": 6, "752": 5, "284": 5, "129": 5, "118": 5, "546": 3, "548": 3, "550": 3, "130": 3, "62": 3, "186": 3, "60": 3, "2011": 1},
   "ALOLA_ROUTE_12_PERCENTAGES": {"749": 21, "324": 21, "2012": 19, "239": 19, "2013": 7, "229": 6, "310": 6, "750": 2},
@@ -1970,26 +1980,12 @@
       "battle_type": "field",
       "can_fish": true,
       "wild_pool_percentages": "AKALA_OUTSKIRTS_PERCENTAGES",
+      "day_pool_percentages": "AKALA_OUTSKIRTS_DAY_PERCENTAGES",
+      "night_pool_percentages": "AKALA_OUTSKIRTS_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Fisherman Vernon",
-          "class": "FISHERMAN",
-          "sprite": "fisherman.png",
-          "team": [746],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Black Belt Kenji",
-          "class": "BLACKBELT",
-          "sprite": "blackbelt.png",
-          "team": [739],
-          "rewards": {
-            "balls": 3
-          }
-        }
+        {"name": "Fisherman Vernon", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [746], "levels": [24], "rewards": {"balls": 2}, "movesets": {"746": ["AQUA-RING", "BRINE", "TAKE-DOWN"]}},
+        {"name": "Black Belt Kenji", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [739], "levels": [25], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {
@@ -2035,8 +2031,7 @@
         }
       ],
       "next_area": "MEMORIAL_HILL",
-        "sos_pool": "AKALA_OUTSKIRTS_SOS_PERCENTAGES",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "Team Skull Admin Plumeria", "class": "TEAM_SKULL", "sprite": "plumeria.png", "is_boss_battle": true, "team": [42, 757], "levels": [25, 26], "rewards": {"balls": 6}, "victory_flag": "defeated_plumeria_akala", "dialogue": {"intro": ["Plumeria: So you're the kid giving my grunts a hard time. Let's see it."], "player_won": ["Plumeria: Fine. You win this one."]}}, "flag_check": "defeated_plumeria_akala"}]
+        "sos_pool": "AKALA_OUTSKIRTS_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_9": {
       "area_type": "wild_route",
@@ -2047,24 +2042,8 @@
       "wild_pool_percentages": null,
       "min_rounds": 0,
       "trainer_pool": [
-        {
-          "name": "Police Officer Haruki",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [507],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Fisherman Mike",
-          "class": "FISHERMAN",
-          "sprite": "fisherman.png",
-          "team": [170, 72],
-          "rewards": {
-            "balls": 4
-          }
-        }
+        {"name": "Police Officer Haruki", "class": "POLICEMAN", "sprite": "b2_policeman.png", "team": [507], "levels": [24], "rewards": {"balls": 2}},
+        {"name": "Fisherman Mike", "class": "FISHERMAN", "sprite": "fisherman.png", "team": [170, 72], "levels": [23, 23], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {
@@ -2154,15 +2133,16 @@
       "battle_type": "water",
       "can_fish": true,
       "wild_pool_percentages": "HANO_BEACH_PERCENTAGES",
+      "day_pool_percentages": "HANO_BEACH_DAY_PERCENTAGES",
+      "night_pool_percentages": "HANO_BEACH_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {"name": "Swimmer Alicia", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [279], "rewards": {"balls": 3}},
-        {"name": "Swimmer Lawrence", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [550, 61], "rewards": {"balls": 4}},
-        {"name": "Swimmer Laura", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [118, 120], "rewards": {"balls": 4}},
-        {"name": "Swimmer Roddy", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [130], "rewards": {"balls": 3}},
-        {"name": "Swimmer Chelsea", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [771], "rewards": {"balls": 3}},
-        {"name": "Leafeon User Linnea", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png", "team": [470], "rewards": {"balls": 3}},
-        {"name": "Swimmer Logan", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [746], "rewards": {"balls": 2}, "levels": [25]}
+        {"name": "Swimmer Chelsea", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [771], "levels": [26], "rewards": {"balls": 2}},
+        {"name": "Swimmer Roddy", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [130], "levels": [25], "rewards": {"balls": 2}},
+        {"name": "Swimmer Laura", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [118, 120], "levels": [25, 25], "rewards": {"balls": 2}},
+        {"name": "Swimmer Lawrence", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [550, 61], "levels": [25, 25], "rewards": {"balls": 2}},
+        {"name": "Black Belt Ross", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [56], "levels": [26], "rewards": {"balls": 2}},
+        {"name": "Swimmer Alicia", "class": "SWIMMER", "sprite": "swimmer_f.png", "team": [279], "levels": [25], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {
@@ -2796,8 +2776,7 @@
         {"text": "Route 9", "target_area": "ALOLA_ROUTE_9"}
       ],
       "explore_options": [{"text": "Pokémon Center", "action": "HEAL"}, {"text": "Shop", "action": "SHOP"}],
-      "next_area": "DIGLETTS_TUNNEL",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "Captain Lana", "class": "CAPTAIN", "sprite": "lana.png", "is_boss_battle": true, "team": [170, 90, 752], "levels": [26, 26, 27], "rewards": {"balls": 6}, "victory_flag": "defeated_lana_konikoni", "dialogue": {"intro": ["Lana: You've cleared my trial, but how about a real battle?"], "player_won": ["Lana: That was great! Keep going on your island challenge!"]}}, "flag_check": "defeated_lana_konikoni", "condition": "has_rockium_z_badge"}]
+      "next_area": "DIGLETTS_TUNNEL"
     },
     "MALIE_CITY": {
       "area_type": "town",
@@ -2927,7 +2906,6 @@
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
-        {"text": "Lana's Water Trial (Totem Araquanid)", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD"},
         {"text": "Battle Captain Lana", "action": "EVENT", "color": "GOLD", "flag_condition": "not captain_rematch_lana", "event": {"lines": ["Lana: The Champion, here? Let's battle!"], "flag": "captain_rematch_lana", "battle": {"name": "Captain Lana", "class": "CAPTAIN", "sprite": "lana.png", "is_boss_battle": true, "team": [171, 91, 752], "levels": [60, 60, 60], "rewards": {"balls": 10}, "dialogue": {"intro": ["Lana: The Champion, here? Let's battle!"], "player_won": ["Lana: As expected of Alola's Champion!"]}}}, "condition": "beat_alola_champion"},
         {"text": "Route 5 (south)", "action": "EXIT", "target_area": "ALOLA_ROUTE_5", "condition": "can_exit", "color": "RED"}
       ],
@@ -2979,15 +2957,7 @@
       "battle_type": "indoor",
       "wild_pool_percentages": "ALOLA_AETHER_PARADISE_PERCENTAGES",
       "min_rounds": 0,
-      "trainer_pool": [
-        {"name": "Aether Employee Dana", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [758, 763], "rewards": {"balls": 3}},
-        {"name": "Aether Foundation Employee", "class": "AETHER_FOUNDATION", "sprite": "scientist.png", "team": [705], "rewards": {"balls": 2}, "levels": [37]},
-        {"name": "Team Skull Grunt", "class": "TEAM_SKULL", "sprite": "skull_grunt.png", "team": [42], "rewards": {"balls": 2}, "levels": [37]},
-        {"name": "{friend_name}", "class": "RIVAL", "sprite": "{friend_character}", "is_boss_battle": true, "team": [772, 42, 571], "levels": [44, 43, 43], "rewards": {"balls": 6}, "dialogue": {"intro": ["{friend_name}: Let me test you once more before we go in."]}},
-        {"name": "Aether Branch Chief Faba", "class": "AETHER", "sprite": "faba.png", "is_boss_battle": true, "team": [80, 779, 97], "levels": [39, 39, 40], "rewards": {"balls": 6}, "dialogue": {"intro": ["Faba: You think you can walk into Aether Paradise uninvited?"]}},
-        {"name": "Team Skull Boss Guzma", "class": "TEAM_SKULL", "sprite": "guzma.png", "is_boss_battle": true, "team": [768, 168, 284, 127], "levels": [41, 40, 40, 40], "rewards": {"balls": 6}, "dialogue": {"intro": ["Guzma: The President's busy. You'll have to go through me."]}},
-        {"name": "Lusamine", "class": "RIVAL", "sprite": "lusamine.png", "is_boss_battle": true, "team": [763, 778, 40, 756, 778, 769], "rewards": {"balls": 15}, "victory_flag": "aether_paradise_cleared", "dialogue": {"intro": ["alola_lusamine_villain"], "player_won": ["Lusamine: ...I see. You love your Pokémon. Perhaps I forgot what that feels like."], "player_lost": ["Lusamine: Perfect. Everything will be perfect, forever."]}}
-      ],
+      "trainer_pool": [],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
         {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"},
@@ -3459,8 +3429,15 @@
       "area_type": "dungeon",
       "route_name": "Diglett's Tunnel",
       "region": "ALOLA",
+      "trainer_pool": [
+        {"name": "Worker Frank", "class": "WORKER", "sprite": "b2_worker.png", "team": [410], "levels": [22], "rewards": {"balls": 2}},
+        {"name": "Worker Jeff", "class": "WORKER", "sprite": "b2_worker.png", "team": [2008, 2008], "levels": [22, 22], "rewards": {"balls": 2}},
+        {"name": "Worker Vaclav", "class": "WORKER", "sprite": "b2_worker.png", "team": [566], "levels": [22], "rewards": {"balls": 2}}
+      ],
       "battle_type": "cave",
-      "wild_pool_percentages": "ALOLA_DIGLETTS_TUNNEL_PERCENTAGES",
+      "wild_pool_percentages": "DIGLETTS_TUNNEL_PERCENTAGES",
+      "day_pool_percentages": "DIGLETTS_TUNNEL_DAY_PERCENTAGES",
+      "night_pool_percentages": "DIGLETTS_TUNNEL_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3469,15 +3446,22 @@
         { "text": "Heahea City", "action": "EXIT", "target_area": "HEAHEA_CITY", "condition": "can_exit", "color": "RED" },
         {"text": "Route 9", "action": "EXIT", "target_area": "ALOLA_ROUTE_9", "condition": "can_exit", "color": "RED"}
       ],
-        "sos_pool": "DIGLETTS_TUNNEL_SOS_PERCENTAGES",
-        "on_enter_event": [{"type": "trainer_battle", "trainer": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "is_boss_battle": true, "team": [133, 25, 714, 729], "levels": [23, 24, 23, 25], "team_choice": {"725": [133, 25, 714, 729], "728": [133, 25, 714, 723], "722": [133, 25, 714, 726]}, "rewards": {"balls": 6}, "victory_flag": "defeated_hau_diglett", "dialogue": {"intro": ["{rival_name}: I knew I'd catch up with you in here! Battle me!"], "player_won": ["{rival_name}: Aw, you're so strong! I'm going to keep at it!"], "player_lost": ["{rival_name}: Yes! I did it! Let's both keep going!"]}}, "flag_check": "defeated_hau_diglett", "condition": "has_fightinium_z_badge"}]
+        "sos_pool": "DIGLETTS_TUNNEL_SOS_PERCENTAGES"
     },
     "MEMORIAL_HILL": {
       "area_type": "dungeon",
       "route_name": "Memorial Hill",
       "region": "ALOLA",
+      "trainer_pool": [
+        {"name": "Preschooler Liam", "class": "PRESCHOOLER", "sprite": "preschooler_m.png", "team": [240, 166], "levels": [23, 23], "rewards": {"balls": 2}},
+        {"name": "Gentleman Smith", "class": "GENTLEMAN", "sprite": "gentleman.png", "team": [135], "levels": [24], "rewards": {"balls": 2}},
+        {"name": "Madame Sayuri", "class": "MADAME", "sprite": "lady.png", "team": [676, 764], "levels": [24, 24], "rewards": {"balls": 2}},
+        {"name": "Punk Girl Melissa", "class": "PUNK_GIRL", "sprite": "skull_grunt.png", "team": [168], "levels": [24], "rewards": {"balls": 2}}
+      ],
       "battle_type": "grass",
-      "wild_pool_percentages": "ALOLA_MEMORIAL_HILL_PERCENTAGES",
+      "wild_pool_percentages": "MEMORIAL_HILL_PERCENTAGES",
+      "day_pool_percentages": "MEMORIAL_HILL_DAY_PERCENTAGES",
+      "night_pool_percentages": "MEMORIAL_HILL_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "route_menu": [
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3529,8 +3513,8 @@
       "min_rounds": 0,
       "trainer_pool": [],
       "route_menu": [
-        { "text": "Meet Tapu Lele", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
-        { "text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED" },
+        {"text": "Meet Tapu Lele", "action": "BOSS", "condition": ["boss_not_defeated", "beat_alola_champion"], "color": "GOLD"},
+        {"text": "Route 8", "action": "EXIT", "target_area": "ALOLA_ROUTE_8", "condition": "can_exit", "color": "RED"},
         {"text": "Akala Outskirts", "action": "EXIT", "target_area": "AKALA_OUTSKIRTS", "condition": "can_exit", "color": "RED"}
       ],
       "area_boss": { "id": 786, "level": 60, "name": "Tapu Lele", "victory_flag": "RUINS_OF_LIFE_boss_defeated" },
