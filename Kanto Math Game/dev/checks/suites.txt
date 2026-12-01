@@ -245,6 +245,7 @@ kalos_exclusives       kalos    story
 kalos_closeout         kalos    story
 kalos_b14d             kalos    story
 kalos_b14f             kalos    story
+kalos_b15              kalos    story
 kalos_maison           kalos    story
 kalos_league_rematch   kalos    story
 kalos_battle_bg        kalos    ui

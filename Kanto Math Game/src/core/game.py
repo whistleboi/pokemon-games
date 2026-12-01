@@ -335,6 +335,9 @@ class Game:
     FADE_FRAMES = 6  # ~0.25 s crossfade between screens
 
     def change_state(self, new_state):
+        from src.pokemon.mechanics import TypeAdvantage   # (an Inverse Battle turns the type chart over while it's on: X's
+        _b = getattr(new_state, "battle_options", None)   #  Route 18 house, Batch 15; a transition or intro keeps it off)
+        TypeAdvantage.inverse = bool(isinstance(_b, dict) and _b.get("inverse"))
         from src.vfx import transitions
         if transitions.wants_transition(self, new_state):  # a battle intro first (src/vfx/transitions.py)
             new_state = transitions.BattleTransitionState(self, new_state)

@@ -1,0 +1,146 @@
+# Kalos Batch 15 (12-01): X's parked features - Sky Battles (src/world/sky_battle.py: X's eligible Pokemon and banned moves,
+# the fourteen Sky Trainers where X stands them, wingsuit pictures and sheets from Jordan) and Inverse Battles (Inver's
+# house on Route 18: every matchup turned over, once a day, his reward by how you battled). Glue after harness_head.py:
+#   bash dev/checks/run.sh kalos_b15
+import datetime
+import json
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() / walked() use them)
+
+fails = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True; g.player_character = "calem"
+said = []
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
+exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+from src.pokemon.mechanics import TypeAdvantage
+from src.states.overworld.common import _run_story_event
+from src.world import sky_battle, kalos_story
+flags = story.story_flags
+story.starting_region = "KALOS"
+story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC"]
+flags.update({"received_starter_kalos": True, "kalos_version": "X"})
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+
+
+def opts(m):
+    for o in m.get("people") or []:
+        for c in (o if isinstance(o, list) else [o]):
+            if isinstance(c, dict):
+                yield c
+
+
+def sky_opt(area, text):
+    return next(c for c in opts(_tm[area]) if str(c.get("text", "")).rstrip() == text and (c.get("event") or {}).get("sky"))
+
+
+def run(ev):
+    said.clear()
+    _run_story_event(g.current_state, ev, lambda c: True, lambda lines: said.extend(lines))
+    settle(60)
+
+
+def mon(pid, lv, moves=None):
+    p = mk(pid)
+    p.level = lv
+    p.current_hp = p.get_max_hp()
+    if moves:
+        p.moves = list(moves)
+    return p
+
+
+def battle_of(cur):
+    b = getattr(cur, "next_state", None) or cur
+    if g.current_state is not b:
+        g.change_state(b); settle(2)
+    return b
+
+
+print("1) Inverse Battles: the type chart turned over")
+chart = TypeAdvantage(g.loader.area_data.get("TYPE_CHART", {}))
+TypeAdvantage.inverse = True
+inv = (chart.get_multiplier("WATER", ["FIRE"]), chart.get_multiplier("GROUND", ["FLYING"]),
+       chart.get_multiplier("NORMAL", ["GHOST"]), chart.get_multiplier("FIRE", ["WATER"]), chart.get_multiplier("NORMAL", ["NORMAL"]))
+TypeAdvantage.inverse = False
+check(inv == (0.5, 2.0, 2.0, 2.0, 1.0), f"super effective now resisted, resisted and immune now super effective ({inv})")
+check(chart.get_multiplier("WATER", ["FIRE"]) == 2.0, "and back to normal outside one")
+check(kalos_story.inver_reward(0)[1] == "ORAN_BERRY" and kalos_story.inver_reward(2)[1] == "SITRUS_BERRY"
+      and kalos_story.inver_reward(5)[1] in kalos_story.INVER_TYPE_BERRIES and kalos_story.inver_reward(8)[1] in kalos_story.INVER_STONES
+      and kalos_story.inver_reward(12)[1] == "RARE_CANDY", "Inver's rewards by score, as X's")
+
+print("2) Inver's house on Route 18")
+story.player_team = [mon(658, 60), mon(6, 60)]
+inver = next(c for c in opts(_tm["KALOS_ROUTE_18"]["rooms"]["inverse"]) if str(c.get("text", "")).startswith("Psychic Inver"))
+walked("KALOS_ROUTE_18", (44, 21))
+run(inver["event"])
+cur = until(BATTLES, 800)
+b = battle_of(cur)
+check(b.battle_options.get("inverse") and len(b.opponent_team) == 3
+      and all(p.id in [i for i, _x in kalos_story.INVER_POOL] for p in b.opponent_team),
+      f"an Inverse Battle: three of Inver's pool ({team_of(b)})")
+check(TypeAdvantage.inverse, "the chart is turned over while it's on")
+b.inverse_score = 8
+win(b)
+check(not TypeAdvantage.inverse, "and back once it's over")
+due = flags.get(kalos_story.INVER_DUE) or {}
+check(due.get("item") in kalos_story.INVER_STONES and due.get("n") == 3, f"a score of 8, none fainted: three evolution stones due ({due})")
+walked("KALOS_ROUTE_18", (44, 21))
+before = sum(story.inventory.get(s, 0) for s in kalos_story.INVER_STONES)
+run(inver["event"])
+check(sum(story.inventory.get(s, 0) for s in kalos_story.INVER_STONES) == before + 3 and "perfectly" in heard(), f"his reward ({said[:2]})")
+run(inver["event"])
+check("tomorrow" in heard() and type(g.current_state).__name__ not in BATTLES, "once a day: come back tomorrow")
+flags[kalos_story.INVER_DAY] = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+run(inver["event"])
+cur = until(BATTLES, 800)
+check(type(cur).__name__ in BATTLES, "the next day, another")
+win(battle_of(cur))
+flags.pop(kalos_story.INVER_DUE, None)
+
+print("3) Sky Battles: who can fly")
+check(all(sky_battle.eligible(g, mk(p)) for p in (18, 663, 6, 93, 666)) and not any(sky_battle.eligible(g, mk(p)) for p in (16, 94, 701, 661, 25)),
+      "Pidgeot, Talonflame, Charizard, Haunter, Vivillon fly; Pidgey, Gengar, Hawlucha, Fletchling, Pikachu don't (X's list)")
+check(sky_battle.banned("Earthquake") and sky_battle.banned("SURF") and sky_battle.banned("body slam") and not sky_battle.banned("FLY"),
+      "the moves that can't be used up there")
+sky = [c for m in _tm.values() for c in opts(m) if (c.get("event") or {}).get("sky")]
+check(len(sky) == 14 and all(c["_look"].startswith("sheet:kx_sky_trainer_") and c["event"]["sky"]["sprite"].startswith("sky_trainer_") for c in sky),
+      f"all fourteen Sky Trainers stand where X has them, in their wingsuits ({len(sky)})")
+
+print("4) A Sky Battle on Route 9")
+orion = sky_opt("KALOS_ROUTE_9", "Sky Trainer Orion")
+story.player_team = [mon(4, 30), mon(25, 30)]
+walked("KALOS_ROUTE_9", (20, 20))
+run(orion["event"])
+check(type(g.current_state).__name__ not in BATTLES and "fly or float" in heard(), f"none of yours can fly: Orion says so ({said[:1]})")
+p18 = mon(18, 30, ["GUST", "SURF", "QUICK-ATTACK"])
+story.player_team = [mon(4, 30), p18, mon(25, 30)]
+run(orion["event"])
+cur = until(BATTLES, 800)
+b = battle_of(cur)
+check(b.battle_options.get("sky") and (166, 21) in team_of(b), f"a Sky Battle with X's Ledian ({team_of(b)})")
+check(story.player_team == [p18], "only your Pokemon that can fly take part")
+mv = b._battle_moves(b.player_pokemon)
+check("SURF" not in mv and "GUST" in mv, f"Surf can't be used up there ({mv})")
+win(b)
+check(flags.get("xy_sky_orion") and len(story.player_team) == 3, "Orion beaten; your whole team back after")
+
+print("5) Out of flyers is no white-out")
+anila = sky_opt("KALOS_ROUTE_17", "Sky Trainer Anila")
+walked("KALOS_ROUTE_17", (20, 20))
+run(anila["event"])
+cur = until(BATTLES, 800)
+b = battle_of(cur)
+p18.current_hp = 0
+check(b._sky_soft_loss(), "your flyers down, others still able")
+b.trigger_outro(False)
+check("whited out" not in " ".join(b.dialogue_box.text_lines), "no white-out")
+b.exit_battle(lost=True)
+check(len(story.player_team) == 3 and not flags.get("xy_sky_anila"), "your team back, Anila still to beat")
+
+print(f"##### {len(fails)} failures")
