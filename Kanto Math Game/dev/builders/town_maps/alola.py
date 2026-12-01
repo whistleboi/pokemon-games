@@ -824,7 +824,7 @@ MAPS.update({"ALOLA_ROUTE_2": ALOLA_ROUTE_2, "ALOLA_ROUTE_3": ALOLA_ROUTE_3, "KA
 # -> Kukui sends you to Hala's grand trial. The people are the file's own (by their scripts: 20 Ilima, 2 Kukui, 5 / 177
 # Lillie, 219 Hau, 346-349 the Ultra Recon Squad's group).
 TRIAL_DONE = "al_ilima_trial"
-SIDE_SUN = "world:alola_starter:side:SUN"
+SIDE_SUN = "world:alola_story:version_sun"   # (src/world/alola_story.py)
 _HAU = "sheet:al_hau.png"
 _people(ALOLA_ROUTE_2, "ALOLA_ROUTE_2", {
     1: [_say("Captain Ilima", "Ilima: My trial waits inside Verdant Cavern. The Pokemon in there are fierce - stock up "

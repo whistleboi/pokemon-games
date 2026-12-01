@@ -2363841,7 +2363841,7 @@
      "action": "EVENT",
      "condition": [
       "not:al_nebby_found",
-      "world:alola_starter:side:SUN"
+      "world:alola_story:version_sun"
      ],
      "event": {
       "lines": [
@@ -2363876,7 +2363876,7 @@
      "action": "EVENT",
      "condition": [
       "not:al_nebby_found",
-      "not:world:alola_starter:side:SUN"
+      "not:world:alola_story:version_sun"
      ],
      "event": {
       "lines": [
@@ -2364139,7 +2364139,7 @@
      "condition": [
       "al_den1",
       "not:al_den2",
-      "world:alola_starter:side:SUN"
+      "world:alola_story:version_sun"
      ],
      "event": {
       "lines": [
@@ -2364184,7 +2364184,7 @@
      "condition": [
       "al_den1",
       "not:al_den2",
-      "not:world:alola_starter:side:SUN"
+      "not:world:alola_story:version_sun"
      ],
      "event": {
       "lines": [
@@ -2364238,7 +2364238,7 @@
      "no_tag": true,
      "condition": [
       "not:al_den1",
-      "world:alola_starter:side:SUN"
+      "world:alola_story:version_sun"
      ],
      "event": {
       "lines": [
@@ -2364282,7 +2364282,7 @@
      "no_tag": true,
      "condition": [
       "not:al_den1",
-      "not:world:alola_starter:side:SUN"
+      "not:world:alola_story:version_sun"
      ],
      "event": {
       "lines": [
@@ -2364335,7 +2364335,7 @@
      "condition": [
       "al_trial_grunt",
       "not:al_den3",
-      "world:alola_starter:side:SUN"
+      "world:alola_story:version_sun"
      ],
      "event": {
       "lines": [
@@ -2364381,7 +2364381,7 @@
      "condition": [
       "al_trial_grunt",
       "not:al_den3",
-      "not:world:alola_starter:side:SUN"
+      "not:world:alola_story:version_sun"
      ],
      "event": {
       "lines": [
@@ -2364544,7 +2364544,7 @@
        "condition": [
         "al_den3",
         "not:al_ilima_trial",
-        "world:alola_starter:side:SUN"
+        "world:alola_story:version_sun"
        ],
        "event": {
         "lines": [
@@ -2364600,7 +2364600,7 @@
        "condition": [
         "al_den3",
         "not:al_ilima_trial",
-        "not:world:alola_starter:side:SUN"
+        "not:world:alola_story:version_sun"
        ],
        "event": {
         "lines": [
