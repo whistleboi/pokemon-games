@@ -1795241,7 +1795241,7 @@
            "HYPER-BEAM",
            "METAL-SOUND"
           ],
-          "643": [
+          "644": [
            "EXTRASENSORY",
            "HYPER-BEAM",
            "REFLECT",
@@ -2520115,7 +2520115,7 @@
      "c..ccc.N.ccc..ccccccccccccc",
      "c..ccccmcc.c..ccccccccccccc",
      "c..N.N........ccccccccccccc",
-     "c.............ccccccccccccc",
+     "c.N...........ccccccccccccc",
      "c...N......cccccccccccccccc",
      "cc........ccc.ccccccccccccc",
      "cc........c.ccccccccccccccc",
@@ -2520917,24 +2520917,40 @@
       "_look": "sheet:b2_c78.png"
      },
      {
-      "text": "Medal Box painter",
+      "text": "Man by the bench",
       "action": "EVENT",
       "event": {
-       "world": "unova_story",
-       "medal_paint": true
+       "lines": [
+        "I came to Black City with nothing. Now I've got a little less than nothing!"
+       ]
       },
       "_look": "sheet:b2_c34.png"
      },
      {
-      "text": "Mr. Medal  ",
+      "text": "Girl by the bench",
       "action": "EVENT",
-      "condition": [
-       "b2_gym_open"
-      ],
       "event": {
-       "medal_rally": true
+       "lines": [
+        "My Pokemon and I are saving up for something from the Market!"
+       ]
       },
       "_look": "sheet:b2_c360.png"
+     },
+     {
+      "text": "Trainer with a C-Gear",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Your C-Gear's Memory Link is still connected. Go back to your own time?",
+        "Your C-Gear hums... You're back in Nuvema, today!"
+       ],
+       "travel": "NUVEMA_TOWN",
+       "land": [
+        "lab",
+        6,
+        12
+       ]
+      }
      },
      {
       "text": "Woman by the PC",
@@ -2522095,7 +2522111,7 @@
          "double": true
         }
        },
-       "flag": "w1bc_win_johnny",
+       "flag": "w1bc_market_johnny",
        "done": [
         "Johnny: Strength is worth something here, and you've got plenty!"
        ]
@@ -2522255,7 +2522271,7 @@
          "double": true
         }
        },
-       "flag": "w1bc_win_kiyo",
+       "flag": "w1bc_market_kiyo",
        "done": [
         "Kiyo: Strength is worth something here, and you've got plenty!"
        ]
