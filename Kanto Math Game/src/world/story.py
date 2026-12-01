@@ -1188,6 +1188,9 @@ class StoryManager:
                              ("{friend_name}", getattr(game, "friend_name", None) or "your friend")):
             m_copy["desc"] = m_copy["desc"].replace(token, str(value))
             m_copy["text"] = m_copy["text"].replace(token, str(value))
+        from src.world.guide import mission_words   # (a White 2 player's past names its own dragons: Unova-14, 12-01)
+        m_copy["desc"] = mission_words(self, mission.get("id"), m_copy["desc"])
+        m_copy["text"] = mission_words(self, mission.get("id"), m_copy["text"])
         m_copy["details"] = m_copy["desc"]
 
         cond = mission.get("condition", {})
