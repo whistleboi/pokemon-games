@@ -153,4 +153,21 @@ check(_w0[0].min() >= _s0[0].min() - 1 and _w0[1].max() <= _s0[1].max() + 1,
 check(3 in _w0[2] and 3 not in _s0[2], "...its snow lies over the ground as see-through sheets (kisetu_yuki with its own alpha)")
 check(_box("assets/b2_3d/446_autumn.npz")[3] != _box("assets/b2_3d/446.npz")[3],
       "Route 20 in autumn: Black 2's own autumn blocks, the leaf piles (its story map walks them)")
+if _l3.available(g):   # (12-01: Unova's seasonal walk maps, each drawn from its own season's scene, whole under its tiles)
+    _real_season = _seasons.current_season
+    _seas = [(k, w[7:]) for k, m in _json.load(open("assets/town_maps.json", encoding="utf-8")).items() if isinstance(m, dict)
+             for sm in m.get("story_maps") or [] for w in sm.get("when") or [] if w.startswith("season:")]
+    _flat = []
+    story.story_flags["unova_version"] = "BLACK_2"
+    story.enter_region("UNOVA")
+    for _key, _sea in _seas:
+        _seasons.current_season = lambda date=None, _s=_sea: _s
+        story.current_area_key = _key
+        g.walk_town_room = None; g.walk_town_pos = None
+        g.change_state(_CS(g)); _t = g.current_state
+        _t.update()
+        if not _t._live():
+            _flat.append(f"{_key} {_sea}")
+    _seasons.current_season = _real_season
+    check(len(_seas) >= 9 and not _flat, f"every seasonal walk map live in its season's scene ({len(_seas)}; flat: {_flat})")
 print(f"##### {fails} failures")
