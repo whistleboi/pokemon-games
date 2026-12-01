@@ -2407884,7 +2407884,7 @@
    "cccccccccccc....c\"\"\"\"\"\"\"\"\"\"c\".....ccccccccccc",
    "cccccccccccc...c\"\"\"\"\"\"\"\"\"\"\"\".....cccccccccccc",
    "ccccccccccccc...c\"\"\"\"\"\"\"\"........cccccccccccc",
-   "cccccccccccccc.N\"\"\"\"\"\"..........ccccccccccccc",
+   "cccccccccccccc.N\"\"\"\"\"\"N.........ccccccccccccc",
    "cccccccccccc\"N\"\"\"\"\"\"\"\"cc........ccccccccccccc",
    "ccccccccccf\"\"\"\"\"\"\"\"\"\"ccc.......cccccccccccccc",
    "ccccccccccc\"\"\"\"\"\"\"\"\"\"cccNcccccccccccccccccccc",
@@ -2407940,6 +2407940,20 @@
       "NET_BALL": 1
      },
      "flag": "al_item_melemele_meadow_2573"
+    }
+   },
+   {
+    "text": "Sparkling flowers",
+    "action": "EVENT",
+    "_look": "unseen",
+    "event": {
+     "lines": [
+      "(The yellow flowers sparkle... A little nectar has gathered in them.)",
+      "{player_name} found Yellow Nectar!"
+     ],
+     "gift_item": {
+      "YELLOW_NECTAR": 1
+     }
     }
    },
    {
@@ -2413412,7 +2413426,7 @@
    "cccc..................................................cccc....ccc......cc",
    "cccc..................................................ccccccccccc......cc",
    "cccc...................................................................cc",
-   "cccc...................................................................cc",
+   "cccc................................N..................................cc",
    "cccc..................................................................ccc",
    "cccc..................................................................ccc",
    "cccc....................................N.............................ccc",
@@ -2413511,6 +2413525,20 @@
       "ULTRA_BALL": 1
      },
      "flag": "al_item_royal_2653"
+    }
+   },
+   {
+    "text": "Sparkling flowers",
+    "action": "EVENT",
+    "_look": "unseen",
+    "event": {
+     "lines": [
+      "(The pink flowers sparkle... A little nectar has gathered in them.)",
+      "{player_name} found Pink Nectar!"
+     ],
+     "gift_item": {
+      "PINK_NECTAR": 1
+     }
     }
    },
    {
@@ -2430209,7 +2430237,7 @@
    "cccccccc.cccccccccccccccccccccc..c.\"\"\"\"\"\"\"Nc...ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.....\"\"\"\"\"\".c...ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.....\"\"\"\"\"\".c...ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......\"\"\".c.....ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......\"\"\"Nc.....ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc...ccccccc....ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccccc",
@@ -2430344,6 +2430372,20 @@
       "REPEAT_BALL": 1
      },
      "flag": "al_item_meadow_2841"
+    }
+   },
+   {
+    "text": "Sparkling flowers",
+    "action": "EVENT",
+    "_look": "unseen",
+    "event": {
+     "lines": [
+      "(The red flowers sparkle... A little nectar has gathered in them.)",
+      "{player_name} found Red Nectar!"
+     ],
+     "gift_item": {
+      "RED_NECTAR": 1
+     }
     }
    }
   ],
@@ -2445460,7 +2445502,7 @@
    "cccccccccccccccccccc..............cccccccccccccccccccccccccc",
    "ccccccccccccccccccc................ccccccccccccccccccccccccc",
    "ccccccccccccccccccc.................cccccccccccccccccccccccc",
-   "ccccccccccccccccccc...................cccccccccccccccccccccc",
+   "ccccccccccccccccccc...........N.......cccccccccccccccccccccc",
    "ccccccccccccccccccc...cccccc..X........ccccccccccccccccccccc",
    "cccccccccccccccccc....cccccccccc........cccccccccccccccccccc",
    "cccccccccccccccccc....cccccccccccc.......ccccccccccccccccccc",
@@ -2445571,6 +2445613,20 @@
       "TM50": 1
      },
      "flag": "al_item_poni_meadow_2752"
+    }
+   },
+   {
+    "text": "Sparkling flowers",
+    "action": "EVENT",
+    "_look": "unseen",
+    "event": {
+     "lines": [
+      "(The purple flowers sparkle... A little nectar has gathered in them.)",
+      "{player_name} found Purple Nectar!"
+     ],
+     "gift_item": {
+      "PURPLE_NECTAR": 1
+     }
     }
    },
    {

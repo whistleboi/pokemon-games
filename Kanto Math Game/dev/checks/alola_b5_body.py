@@ -116,8 +116,8 @@ _mm = [c for c in _opts_of(RA["rooms"]["megamart"]["people"]) if (c.get("event")
 check(len(_mm) == 1 and _mm[0]["event"]["pay"] == 1000, "the Megamart's Hypno: TM44 Rest (our TM085) for $1,000")
 
 print("3) wild Pokemon from the file")
-check("506" in _ad.get("ALOLA_ROUTE_6_PERCENTAGES", {}) and "741" in _ad["ALOLA_ROUTE_6_PERCENTAGES"],
-      "Route 6: Ultra Sun + Ultra Moon's table (Lillipup, Oricorio)")
+check("506" in _ad.get("ALOLA_ROUTE_6_PERCENTAGES", {}) and "7042" in _ad["ALOLA_ROUTE_6_PERCENTAGES"],
+      "Route 6: Ultra Sun + Ultra Moon's table (Lillipup, Oricorio in the Pa'u Style: batch 17)")
 check(_ad.get("ALOLA_ROUTE_7_PERCENTAGES") == {"2008": 100}, "Route 7's beach: Alolan Diglett's dirt clouds")
 
 print("4) walking: Heahea -> Route 6 -> Royal Avenue -> Route 7, and back")

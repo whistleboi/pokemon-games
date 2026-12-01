@@ -2,7 +2,7 @@
 copied from art already in ~/Downloads, Essentials-named (NAME_<form number>.png, shiny in their own folder):
   * Pokemon Everlasting X / Devastating Y (Beta v1.5, kalos/...): Graphics/Characters/Followers and Followers shiny
     (the set import_followers.py took the species from): Deoxys, Rotom, Giratina, Shaymin, the Therians, Kyurem,
-    Keldeo, Meloetta, Genesect, Zygarde 10%, Vivillon, Necrozma, Lycanroc, Zacian, Zamazenta, Urshifu, Calyrex,
+    Keldeo, Meloetta, Genesect, Zygarde 10%, Vivillon, Oricorio, Necrozma, Lycanroc, Zacian, Zamazenta, Urshifu, Calyrex,
     Darmanitan's Zen Mode and Unown's letters;
   * the ZA Megas pack (import_follower_packs.py left Mega Raichu X and Y out): RAICHU_3 / RAICHU_4.
 -> assets/dungeon/followers/<dex>_<form>.png and shiny/, the form named as the game's FORM_MAP names it
@@ -32,7 +32,7 @@ FORMS = {
     "KELDEO_1": "647_resolute", "MELOETTA_1": "648_pirouette", "GENESECT_2": "649_burn",
     "VIVILLON_18": "666_fancy", "VIVILLON_19": "666_poke_ball",
     "ZYGARDE_1": "718_ten_percent",
-    "LYCANROC_2": "745_dusk",
+    "LYCANROC_2": "745_dusk", "ORICORIO_1": "741_pompom", "ORICORIO_2": "741_pau", "ORICORIO_3": "741_sensu",   # (Alola batch 17)
     "NECROZMA_1": "800_dusk_mane", "NECROZMA_2": "800_dawn_wings",
     "ZACIAN_1": "888_crowned", "ZAMAZENTA_1": "889_crowned",
     "URSHIFU_1": "892_rapid",
