@@ -99,6 +99,7 @@ from src.world.story_events import EVENTS
 _br = EVENTS["al_battle_royal"]["battle"]
 check(_br["team"] == [744] and _br["levels"] == [20], "the Royal: Rockruff Lv. 20 (trainer 81)")
 from src.states.overworld import common as _cm
+from types import SimpleNamespace as _NS
 try:
     st = _cm._start_event_battle(g, "ROYAL_AVENUE", dict(_br), "al_battle_royal")
     _ot = getattr(getattr(st, "next_state", None), "opponent_team", None) or []
@@ -132,5 +133,51 @@ through("ROYAL_AVENUE", "<", "ALOLA_ROUTE_6")
 story.story_flags["al_battle_royal"] = True
 through("ROYAL_AVENUE", "^", "ALOLA_ROUTE_7", "03_route7")
 through("ALOLA_ROUTE_7", "v", "ROYAL_AVENUE")
+
+print("5) Wela Volcano Park: its pieces, tunnels and slopes; Kiawe's trial on the summit")
+W = _tm["WELA_VOLCANO_PARK"]
+check(W["roofs"]["_picture"]["f"] == "sm_ground/A_WELA_VOLCANO_PARK.png" and W["exits"] == {"e": "ALOLA_ROUTE_7"}
+      and "summit" in W["rooms"], "Wela: field set 83, Route 7 below, the summit (set 84) up the Captain's Gate")
+check(len(W.get("warps") or []) == 6, "two tunnels (303 <-> 304, 305 <-> 306) and two slopes join its four pieces")
+check([t["name"] for t in _sp["WELA_VOLCANO_PARK"]["trainer_pool"]] == W.get("trainer_spots")
+      == ["Ace Trainer Jim", "Hiker Calhoun", "Sightseer Mariah"] or set(W.get("trainer_spots") or []) ==
+      {"Ace Trainer Jim", "Hiker Calhoun", "Sightseer Mariah"}, f"Wela's trainers ({W.get('trainer_spots')})")
+check("661" in _ad.get("ALOLA_WELA_VOLCANO_PERCENTAGES", {}) and "757" in _ad["ALOLA_WELA_VOLCANO_PERCENTAGES"],
+      "Wela's table from the file (Fletchling, Salandit...)")
+_kt = next(c for c in _opts_of(W["rooms"]["summit"]["people"]) if c.get("text") == "Captain Kiawe")
+_stg = _kt["event"]["stages"]
+check([bool(x.get("quiz")) for x in _stg] == [True, False, True, False, True, False, False], "Kiawe: three dances, two battles, the Totem, the gifts")
+_tb = _stg[5]["battle"]
+check(_tb["team"] == [2018] and _tb["levels"] == [22] and _tb["totem"]["aura"] == {"SPE": 2} and _tb["totem"]["ally"]["id"] == 758
+      and _tb["held"] == ["THICK_CLUB"], "Totem Alolan Marowak Lv. 22 (+2 Speed, Thick Club), ally Salazzle")
+check(_stg[3]["battle"]["team"] == [126] and _stg[3]["battle"]["levels"] == [19], "Hiker David: Magmar Lv. 19 (trainer 186)")
+check(_stg[6]["gift_item"] == {"FIRIUM_Z": 1, "QUICK_BALL": 10} and "al_ride_charizard" in _stg[6]["also_flags"],
+      "Kiawe's gifts: the Firium Z, ten Quick Balls, Charizard")
+picked = []
+from src.states.systems.pick_list import PickListState as _PLS
+story.story_flags["al_battle_royal"] = True
+for f in ("al_wela_d1", "al_wela_m1", "al_wela_d2", "al_wela_david", "al_wela_d3", "al_kiawe_trial", "al_firium"):
+    story.story_flags.pop(f, None)
+_cm._run_story_event(_NS(game=g), dict(_kt["event"]), lambda c: (story.story_flags.get(c[4:]) is None) if c.startswith("not:")
+                     else bool(story.story_flags.get(c)), lambda ls: picked.extend(ls))
+check(isinstance(g.current_state, _PLS), f"talk to Kiawe: the first dance's question ({type(g.current_state).__name__})")
+story.story_flags["al_wela_d1"] = True
+try:
+    st = _cm._start_event_battle(g, "WELA_VOLCANO_PARK", dict(_tb), "al_kiawe_trial")
+    _ot = getattr(getattr(st, "next_state", None), "opponent_team", None) or []
+    check([(p.id, p.level) for p in _ot][:1] == [(2018, 22)], f"the Totem's battle starts ({[(p.id, p.level) for p in _ot]})")
+except Exception as e:
+    check(False, f"the Totem's battle starts ({e!r})")
+through("ALOLA_ROUTE_7", "e", "WELA_VOLCANO_PARK", "04_wela")
+through("WELA_VOLCANO_PARK", "e", "ALOLA_ROUTE_7")
+_w = {tuple(x["at"]): tuple(x["to"]) for x in W["warps"]}
+_a = sorted(_w)[0]
+_nb = next(((_a[0] + dx, _a[1] + dy, -dx, -dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))
+            if W["art"][_a[1] + dy][_a[0] + dx] in '.",s' and (_a[0] + dx, _a[1] + dy) not in _w), None)
+walked("WELA_VOLCANO_PARK", _nb[:2])
+go(*_nb[2:])
+settle(80)
+_pl = tuple(getattr(getattr(g.current_state, "run", None), "player", None) or ())
+check(_pl == _w[_a], f"a tunnel carries you across the mountain ({_a} -> {_pl}, want {_w[_a]})")
 
 print(f"\n##### {len(fails)} failures")

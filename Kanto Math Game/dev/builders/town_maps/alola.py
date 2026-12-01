@@ -1611,6 +1611,110 @@ _bar(ALOLA_ROUTE_7, _tiles(ALOLA_ROUTE_7, "f"), [KIAWE_DONE],
 _items(ALOLA_ROUTE_7, "ALOLA_ROUTE_7", "route7")
 MAPS.update({"ALOLA_ROUTE_6": ALOLA_ROUTE_6, "ALOLA_ROUTE_7": ALOLA_ROUTE_7})
 
+# ------------------------------------------------------------------------------------------------------- Wela Volcano Park
+# Its own world (zone 100, set 83). The file's floor comes in four pieces: the switchbacks up from Route 7 (301), the
+# Captain's Gate ledge (302 up to the summit, zone 101), the "prettiest" Seismic Sister's west ledge and the "most
+# charming" one's east side. USUM joins them by two tunnels (warp pairs 303 <-> 304, 305 <-> 306: here same-map lifts,
+# dungeon.py "warps") and by slopes the walk grid has no floor on: the path down the west side from the gate, the
+# ledges down the east side back to the switchbacks (one-way drops, as USUM's ledges). The "cutest" Seismic Sister by
+# the first tunnel heals your team. Trainers: Sightseer Mariah, Ace Trainer Jim, Hiker Calhoun (Ultra Moon's teams).
+# Kiawe's trial (USUM part 9) on the summit: three dances - our questions are about each dance's numbers (a math game) -
+# then Kiawe's Marowak, Hiker David (trainer 186), and Totem Alolan Marowak (Lv. 22, Thick Club, +2 Speed aura; ally
+# Salazzle Lv. 20). After: the Firium Z, ten Quick Balls, Charizard on the Ride Pager (a flag, al_ride_charizard: the
+# RIDE_PAGER item itself waits for Olivia's grand trial - main 11-30).
+
+
+def _lift(at, to, kind="lift", lines=None):
+    w = {"at": list(at), "to": list(to), "kind": kind}
+    if lines:
+        w["lines"] = list(lines)
+    return w
+
+
+def _wela_door(wid):
+    d = next(d for d in GEO["WELA_VOLCANO_PARK"]["doors"] if d["id"] == wid)
+    return d["x"], d["y"]
+
+
+WELA_VOLCANO_PARK = route("WELA_VOLCANO_PARK", {
+    4: [{"text": "Seismic Sister", "action": "EVENT",
+         "event": {"lines": ["Seismic Sister: I'm the cutest of the three Seismic Sisters! This tunnel goes straight up to "
+                             "the trial site. Let me get your team ready!", "(Your Pokemon were fully healed!)"],
+                   "heal": True}}],
+    3: _say("Seismic Sister", "Seismic Sister: I'm the prettiest Seismic Sister. The tunnel behind me comes out on the far "
+                              "side of the mountain."),
+    5: _say("Seismic Sister", "Seismic Sister: Most charming Seismic Sister, at your service! Mind the ledges going down."),
+    1: [_say("Trial Guide", "Trial Guide: The Captain's Gate! Captain Kiawe waits at the summit.", condition=[B5_ROYAL]),
+        _say("Trial Guide", "Trial Guide: The trial site is closed for now.", condition=["not:" + B5_ROYAL])],
+}, exits={301: ("e", "ALOLA_ROUTE_7")}, doors={302: ("house", "summit")},
+    rooms={"summit": _room("WELA_SUMMIT", {}, 100)})
+_rooms_out(WELA_VOLCANO_PARK, {r: tuple(int(v) for v in xy.split(",")) for xy, r in WELA_VOLCANO_PARK["inside"].items()})
+_w303, _w304, _w305, _w306 = (_wela_door(i) for i in (303, 304, 305, 306))
+WELA_VOLCANO_PARK["warps"] = [
+    _lift(_w303, _open_near("WELA_VOLCANO_PARK", _w304[0], _w304[1] + 1), lines=["(Through the tunnel, up the mountain.)"]),
+    _lift(_w304, _open_near("WELA_VOLCANO_PARK", _w303[0], _w303[1] + 1), lines=["(Through the tunnel, back down.)"]),
+    _lift(_w305, _open_near("WELA_VOLCANO_PARK", _w306[0], _w306[1] + 1), lines=["(Through the tunnel to the west side.)"]),
+    _lift(_w306, _open_near("WELA_VOLCANO_PARK", _w305[0], _w305[1] + 1), lines=["(Through the tunnel to the east side.)"]),
+    # (the slopes: west from the gate's ledge down to the prettiest sister; down the east side's ledges to the switchbacks)
+    _lift(_open_near("WELA_VOLCANO_PARK", 28, 33), _open_near("WELA_VOLCANO_PARK", 5, 17), "drop",
+          ["(You slide down the slope to the west.)"]),
+    _lift(_open_near("WELA_VOLCANO_PARK", 66, 34), _open_near("WELA_VOLCANO_PARK", 49, 63), "drop",
+          ["(You hop down the ledges.)"]),
+]
+_bar(WELA_VOLCANO_PARK, [_wela_door(302)], [B5_ROYAL], ["(The Captain's Gate is shut.)"])
+_spots(WELA_VOLCANO_PARK, "WELA_VOLCANO_PARK", [(40, 63, "Sightseer Mariah", "l"), (72, 18, "Ace Trainer Jim", "d"),
+                                                (70, 30, "Hiker Calhoun", "u")])
+_items(WELA_VOLCANO_PARK, "WELA_VOLCANO_PARK", "wela")
+_KIAWE = "sheet:al_kiawe.png"
+
+
+def _dance(n, flag, ask, options, right, after, need):
+    return {"requires": list(need) + ["not:" + flag], "lines": ["(Kiawe and the Marowak dance by the firelight...)"] + ask[:-1],
+            "quiz": [{"q": ask[-1], "options": options, "right": right}], "quiz_flag": flag, "must_be_right": True,
+            "wrong": ["Kiawe: Not quite! Watch the dance again and think it through."], "after": after}
+
+
+_TOTEM_MAROWAK = {"name": "Totem Marowak", "class": "POKEMON", "sprite": "kiawe.png", "team": [2018], "levels": [22],
+                  "movesets": {"2018": ["HEX", "FLAME-WHEEL", "BRICK-BREAK", "DETECT"]}, "held": ["THICK_CLUB"],
+                  "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                  "totem": {"aura": {"SPE": 2}, "ally": {"id": 758, "level": 20,
+                                                          "moves": ["POISON-GAS", "VENOSHOCK", "EMBER", "SMOG"]}},
+                  "dialogue": {"player_won": ["(Totem Marowak drops its flaming bone and backs away into the smoke.)"]}}
+_KIAWE_TRIAL = {"text": "Captain Kiawe", "action": "EVENT", "_look": _KIAWE, "event": {"stages": [
+    _dance(1, "al_wela_d1", ["Kiawe: My trial is a test of the eyes! Watch my dance, then answer.",
+                             "Four Marowak each spun their flaming bone 3 times. How many spins in all?"],
+           ["7", "12", "10"], 1, ["Kiawe: Right! ...Hm? Marowak, what are you doing?!"], [B5_ROYAL]),
+    {"requires": ["al_wela_d1"], "flag": "al_wela_m1", "lines": ["(Kiawe's Marowak leaps at you!)"],
+     "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "kiawe.png", "team": [2018], "levels": [18],
+                "movesets": {"2018": ["FLAME-WHEEL", "BONE-CLUB", "TAIL-WHIP", "GROWL"]}, "rewards": {"balls": 0},
+                "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["(Marowak hops back into line.)"]}}},
+    _dance(2, "al_wela_d2", ["Kiawe: The second dance! Count carefully.",
+                             "The first dance had 9 steps, the second had 15. How many more steps?"],
+           ["6", "24", "5"], 0, ["Kiawe: Right again! ...Who's that dancing with us?"], ["al_wela_m1"]),
+    {"requires": ["al_wela_d2"], "flag": "al_wela_david", "lines": ["Hiker David: Heh, you caught me! Battle me instead!"],
+     "battle": {"name": "Hiker David", "class": "HIKER", "sprite": "hiker.png", "team": [126], "levels": [19],
+                "movesets": {"126": ["SMOKESCREEN", "FEINT-ATTACK", "FIRE-SPIN", "CLEAR-SMOG"]}, "rewards": {"balls": 2},
+                "dialogue": {"player_won": ["Hiker David: My dancing's better than my battling!"]}}},
+    _dance(3, "al_wela_d3", ["Kiawe: The last dance - the Totem's own!",
+                             "Three rows of 5 Marowak danced. How many Marowak?"],
+           ["8", "15", "35"], 1, ["Kiawe: That's it! ...The ground shakes - the Totem Pokemon is here!"], ["al_wela_david"]),
+    {"requires": ["al_wela_d3"], "flag": KIAWE_DONE, "also_flags": ["WELA_VOLCANO_PARK_boss_defeated"],
+     "lines": ["Totem Marowak appears! Its aura flares up!"], "battle": _TOTEM_MAROWAK},
+    {"requires": [KIAWE_DONE], "flag": "al_firium",
+     "lines": ["Kiawe: Your fire burns hot! My trial is complete. Take the Firium Z - and the pose for Inferno Overdrive!",
+               "{player_name} received the Firium Z!", "Kiawe: And ten Quick Balls. Catch them fast!",
+               "Kiawe: Charizard will carry you to any place you've been - it's on your Ride Pager now.",
+               "(Charizard was registered to the Ride Pager!)",
+               "Kiawe: The tunnel north of Route 7 leads on to Route 8 - Mallow's trial is in Lush Jungle."],
+     "gift_item": {"FIRIUM_Z": 1, "QUICK_BALL": 10}, "also_flags": ["al_ride_charizard"], "heal": True},
+], "done": ["Kiawe: Mallow's trial is next, in Lush Jungle. Head north from Route 7, through the tunnel to Route 8."]}}
+_summit = WELA_VOLCANO_PARK["rooms"]["summit"]
+_people(_summit, "WELA_SUMMIT", {
+    1: _KIAWE_TRIAL,
+    2: _say("Marowak", "Marowak: Rawk! (It twirls its flaming bone.)", _look="mon:2018", no_tag=True),
+    4: _say("Marowak", "Marowak: Rawk rawk! (It keeps the beat.)", _look="mon:2018", no_tag=True),
+})
+MAPS["WELA_VOLCANO_PARK"] = WELA_VOLCANO_PARK
 # ===================================================================================================== batch 6 (main)
 # Akala's south (USUM parts 11-13, Bulbapedia; 11-30 main): the Dimensional Research Lab meeting (after Mallow's trial),
 # Diglett's Tunnel (the Skull grunts, Hau; Olivia), Route 9 (Looker's Thunder Stone, the police station), Konikoni City

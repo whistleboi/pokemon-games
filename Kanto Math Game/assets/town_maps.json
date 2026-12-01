@@ -2374715,5 +2374715,665 @@
    "9,49": "PEARL",
    "10,34": "SODA_POP"
   }
+ },
+ "WELA_VOLCANO_PARK": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN....ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccc",
+   "cccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccc",
+   "ccccccc.Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"ccccccc",
+   "ccc.cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"ccccccc",
+   "ccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"ccccccc",
+   "ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....\"\"\"\"\"cccccc",
+   "cccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"...\"\"\"\"ccccccc",
+   "cccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"..\"\"\"\"ccccccc",
+   "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"....\"\"ccccccc",
+   "ccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"X......ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"......ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\".......cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\".......cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"......cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"c\"\"\"ccccc",
+   "ccccccccccccccccccccccccccccccccccccc.cccccc..ccccccccccccccccccccccc.\"\"\"\"\"......ccccc",
+   "cccccccccccccccccccccccccccccccccc....ccccc...ccccccccccccccccccccc...\"\"\"\"\"......ccccc",
+   "ccccccccccccccccccccccccccccccccccc.D.ccc....cccccccccccccccccccccc...\"\"\"\"......cccccc",
+   "ccccccccccccccccccccccccccccccccccN..........ccccccccccccccc.c........X\"\"\"\".....cccccc",
+   "cccccccccccccccccccccccccccc.................ccccccccccccccc.........\"\"\"\"\"\"....ccccccc",
+   "cccccccccccccccccccccccccccc................cccccccccccccccc.........\"\"\"\"\"\".cccccccccc",
+   "cccccccccccccccccccccccccccc...............ccccccccccccccccc........\"\"\"\"\"\"cccccccccccc",
+   "cccccccccccccccccccccccccccc............cccccccccccccccccccccccc..cc\"\"\"\"\"ccccccccccccc",
+   "cccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc..cc.ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.N.....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...\"\"cccccccccccc..c..ccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....\"\"\"\"cccc....c...c..ccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....\"\"\"\"\"\".....cc......ccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....\"\"\"\"\"c.............\"\"ccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.....\"\"\"\"c............\"\"\"\"\"ccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc......\"\"\"\"........X..\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.......c\"\".....c...\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc......c\"\"\"\"\"\".....\"\"\"\"\"\"\"..cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.....\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"...cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.c....\"\"\"\"\"\"\"c....\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..\"\"\"\"\"\"\"\"c....\"\"\"\".....ccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.\"\"\"\"\"\"\"Nc....\"\"\"\"\".......ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc\"\"\"\"\"\"\"....\"\"\"\"\"...........cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc....\"\"\"\"c............ccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc...........c..ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc........e........ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALOLA_ROUTE_7"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_WELA_VOLCANO_PARK.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Seismic Sister",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Seismic Sister: Most charming Seismic Sister, at your service! Mind the ledges going down."
+     ]
+    }
+   },
+   {
+    "text": "Seismic Sister",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Seismic Sister: I'm the prettiest Seismic Sister. The tunnel behind me comes out on the far side of the mountain."
+     ]
+    }
+   },
+   [
+    {
+     "text": "Trial Guide",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Trial Guide: The Captain's Gate! Captain Kiawe waits at the summit."
+      ]
+     },
+     "condition": [
+      "al_battle_royal"
+     ]
+    },
+    {
+     "text": "Trial Guide",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Trial Guide: The trial site is closed for now."
+      ]
+     },
+     "condition": [
+      "not:al_battle_royal"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Seismic Sister",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Seismic Sister: I'm the cutest of the three Seismic Sisters! This tunnel goes straight up to the trial site. Let me get your team ready!",
+       "(Your Pokemon were fully healed!)"
+      ],
+      "heal": true
+     }
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_wela_2688",
+    "event": {
+     "lines": [
+      "You found Hyper Potion!"
+     ],
+     "gift_item": {
+      "HYPER_POTION": 1
+     },
+     "flag": "al_item_wela_2688"
+    }
+   }
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "summit": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc.........ccccccccccccc",
+     "cccccccccccc............cccccccccccc",
+     "ccccccccccc..............ccccccccccc",
+     "cccccccccc.....c....c.....cccccccccc",
+     "cccccccccc.....c....c.....cccccccccc",
+     "ccccccccc..................ccccccccc",
+     "ccccccccc..................ccccccccc",
+     "ccccccccc...c..........c...ccccccccc",
+     "cccccccc....c..........c....cccccccc",
+     "cccccccc........N..N........cccccccc",
+     "cccccccc....................cccccccc",
+     "cccccccc....c..........c....cccccccc",
+     "ccccccccc...c.....N....c...ccccccccc",
+     "ccccccccc....c........c....ccccccccc",
+     "ccccccccc.....c......c.....ccccccccc",
+     "cccccccccc.....c....c.....cccccccccc",
+     "cccccccccc.....c....c....ccccccccccc",
+     "ccccccccccc.............cccccccccccc",
+     "ccccccccccccc..........ccccccccccccc",
+     "cccccccccccccccc.....ccccccccccccccc",
+     "cccccccccccccccc.....ccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc.....ccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc....cccccccccccccccc",
+     "cccccccccccccccc...ccccccccccccccccc",
+     "cccccccccccccccc...ccccccccccccccccc",
+     "cccccccccccccccc.....ccccccccccccccc",
+     "ccccccccccccc....v.....ccccccccccccc",
+     "ccccccccccccc.........cccccccccccccc",
+     "ccccccccccccc.....cccccccccccccccccc",
+     "cccccccccccccc.ccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:36,29"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_WELA_SUMMIT.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Marowak",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Marowak: Rawk! (It twirls its flaming bone.)"
+       ]
+      },
+      "_look": "mon:2018",
+      "no_tag": true
+     },
+     {
+      "text": "Marowak",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Marowak: Rawk rawk! (It keeps the beat.)"
+       ]
+      },
+      "_look": "mon:2018",
+      "no_tag": true
+     },
+     {
+      "text": "Captain Kiawe",
+      "action": "EVENT",
+      "_look": "sheet:al_kiawe.png",
+      "event": {
+       "stages": [
+        {
+         "requires": [
+          "al_battle_royal",
+          "not:al_wela_d1"
+         ],
+         "lines": [
+          "(Kiawe and the Marowak dance by the firelight...)",
+          "Kiawe: My trial is a test of the eyes! Watch my dance, then answer."
+         ],
+         "quiz": [
+          {
+           "q": "Four Marowak each spun their flaming bone 3 times. How many spins in all?",
+           "options": [
+            "7",
+            "12",
+            "10"
+           ],
+           "right": 1
+          }
+         ],
+         "quiz_flag": "al_wela_d1",
+         "must_be_right": true,
+         "wrong": [
+          "Kiawe: Not quite! Watch the dance again and think it through."
+         ],
+         "after": [
+          "Kiawe: Right! ...Hm? Marowak, what are you doing?!"
+         ]
+        },
+        {
+         "requires": [
+          "al_wela_d1"
+         ],
+         "flag": "al_wela_m1",
+         "lines": [
+          "(Kiawe's Marowak leaps at you!)"
+         ],
+         "battle": {
+          "name": "Wild Pokemon",
+          "class": "POKEMON",
+          "sprite": "kiawe.png",
+          "team": [
+           2018
+          ],
+          "levels": [
+           18
+          ],
+          "movesets": {
+           "2018": [
+            "FLAME-WHEEL",
+            "BONE-CLUB",
+            "TAIL-WHIP",
+            "GROWL"
+           ]
+          },
+          "rewards": {
+           "balls": 0
+          },
+          "is_boss_battle": true,
+          "no_catch": true,
+          "dialogue": {
+           "player_won": [
+            "(Marowak hops back into line.)"
+           ]
+          }
+         }
+        },
+        {
+         "requires": [
+          "al_wela_m1",
+          "not:al_wela_d2"
+         ],
+         "lines": [
+          "(Kiawe and the Marowak dance by the firelight...)",
+          "Kiawe: The second dance! Count carefully."
+         ],
+         "quiz": [
+          {
+           "q": "The first dance had 9 steps, the second had 15. How many more steps?",
+           "options": [
+            "6",
+            "24",
+            "5"
+           ],
+           "right": 0
+          }
+         ],
+         "quiz_flag": "al_wela_d2",
+         "must_be_right": true,
+         "wrong": [
+          "Kiawe: Not quite! Watch the dance again and think it through."
+         ],
+         "after": [
+          "Kiawe: Right again! ...Who's that dancing with us?"
+         ]
+        },
+        {
+         "requires": [
+          "al_wela_d2"
+         ],
+         "flag": "al_wela_david",
+         "lines": [
+          "Hiker David: Heh, you caught me! Battle me instead!"
+         ],
+         "battle": {
+          "name": "Hiker David",
+          "class": "HIKER",
+          "sprite": "hiker.png",
+          "team": [
+           126
+          ],
+          "levels": [
+           19
+          ],
+          "movesets": {
+           "126": [
+            "SMOKESCREEN",
+            "FEINT-ATTACK",
+            "FIRE-SPIN",
+            "CLEAR-SMOG"
+           ]
+          },
+          "rewards": {
+           "balls": 2
+          },
+          "dialogue": {
+           "player_won": [
+            "Hiker David: My dancing's better than my battling!"
+           ]
+          }
+         }
+        },
+        {
+         "requires": [
+          "al_wela_david",
+          "not:al_wela_d3"
+         ],
+         "lines": [
+          "(Kiawe and the Marowak dance by the firelight...)",
+          "Kiawe: The last dance - the Totem's own!"
+         ],
+         "quiz": [
+          {
+           "q": "Three rows of 5 Marowak danced. How many Marowak?",
+           "options": [
+            "8",
+            "15",
+            "35"
+           ],
+           "right": 1
+          }
+         ],
+         "quiz_flag": "al_wela_d3",
+         "must_be_right": true,
+         "wrong": [
+          "Kiawe: Not quite! Watch the dance again and think it through."
+         ],
+         "after": [
+          "Kiawe: That's it! ...The ground shakes - the Totem Pokemon is here!"
+         ]
+        },
+        {
+         "requires": [
+          "al_wela_d3"
+         ],
+         "flag": "al_kiawe_trial",
+         "also_flags": [
+          "WELA_VOLCANO_PARK_boss_defeated"
+         ],
+         "lines": [
+          "Totem Marowak appears! Its aura flares up!"
+         ],
+         "battle": {
+          "name": "Totem Marowak",
+          "class": "POKEMON",
+          "sprite": "kiawe.png",
+          "team": [
+           2018
+          ],
+          "levels": [
+           22
+          ],
+          "movesets": {
+           "2018": [
+            "HEX",
+            "FLAME-WHEEL",
+            "BRICK-BREAK",
+            "DETECT"
+           ]
+          },
+          "held": [
+           "THICK_CLUB"
+          ],
+          "rewards": {
+           "balls": 0
+          },
+          "is_boss_battle": true,
+          "no_catch": true,
+          "totem": {
+           "aura": {
+            "SPE": 2
+           },
+           "ally": {
+            "id": 758,
+            "level": 20,
+            "moves": [
+             "POISON-GAS",
+             "VENOSHOCK",
+             "EMBER",
+             "SMOG"
+            ]
+           }
+          },
+          "dialogue": {
+           "player_won": [
+            "(Totem Marowak drops its flaming bone and backs away into the smoke.)"
+           ]
+          }
+         }
+        },
+        {
+         "requires": [
+          "al_kiawe_trial"
+         ],
+         "flag": "al_firium",
+         "lines": [
+          "Kiawe: Your fire burns hot! My trial is complete. Take the Firium Z - and the pose for Inferno Overdrive!",
+          "{player_name} received the Firium Z!",
+          "Kiawe: And ten Quick Balls. Catch them fast!",
+          "Kiawe: Charizard will carry you to any place you've been - it's on your Ride Pager now.",
+          "(Charizard was registered to the Ride Pager!)",
+          "Kiawe: The tunnel north of Route 7 leads on to Route 8 - Mallow's trial is in Lush Jungle."
+         ],
+         "gift_item": {
+          "FIRIUM_Z": 1,
+          "QUICK_BALL": 10
+         },
+         "also_flags": [
+          "al_ride_charizard"
+         ],
+         "heal": true
+        }
+       ],
+       "done": [
+        "Kiawe: Mallow's trial is next, in Lush Jungle. Head north from Route 7, through the tunnel to Route 8."
+       ]
+      }
+     }
+    ],
+    "signs": []
+   }
+  },
+  "inside": {
+   "36,29": "summit"
+  },
+  "warps": [
+   {
+    "at": [
+     29,
+     40
+    ],
+    "to": [
+     44,
+     29
+    ],
+    "kind": "lift",
+    "lines": [
+     "(Through the tunnel, up the mountain.)"
+    ]
+   },
+   {
+    "at": [
+     44,
+     28
+    ],
+    "to": [
+     29,
+     41
+    ],
+    "kind": "lift",
+    "lines": [
+     "(Through the tunnel, back down.)"
+    ]
+   },
+   {
+    "at": [
+     68,
+     7
+    ],
+    "to": [
+     11,
+     13
+    ],
+    "kind": "lift",
+    "lines": [
+     "(Through the tunnel to the west side.)"
+    ]
+   },
+   {
+    "at": [
+     11,
+     12
+    ],
+    "to": [
+     68,
+     8
+    ],
+    "kind": "lift",
+    "lines": [
+     "(Through the tunnel to the east side.)"
+    ]
+   },
+   {
+    "at": [
+     28,
+     33
+    ],
+    "to": [
+     5,
+     17
+    ],
+    "kind": "drop",
+    "lines": [
+     "(You slide down the slope to the west.)"
+    ]
+   },
+   {
+    "at": [
+     66,
+     33
+    ],
+    "to": [
+     48,
+     63
+    ],
+    "kind": "drop",
+    "lines": [
+     "(You hop down the ledges.)"
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      36,
+      29
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_battle_royal"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(The Captain's Gate is shut.)"
+    ]
+   }
+  ],
+  "trainer_spots": [
+   "Ace Trainer Jim",
+   "Hiker Calhoun",
+   "Sightseer Mariah"
+  ],
+  "moves": {
+   "40,63": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "72,18": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "70,30": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  }
  }
 }
