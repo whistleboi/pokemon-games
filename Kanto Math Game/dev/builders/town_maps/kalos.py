@@ -6029,6 +6029,62 @@ _add_room(KILOUDE, 241, (36, 32), "maison", MAISON_LOBBY)
 KILOUDE["rooms"]["maison_hall"] = MAISON_HALL
 
 
+# ======================================================================== every species in one playthrough (11-30)
+# Region Checklist "Every species obtainable in one playthrough": the Kalos dex's 457, each met the way X / Y give them
+# (Bulbapedia's species and place pages, 11-30) where our maps had no way yet - the Lost Hotel's shaking trash cans
+# (Trubbish Lv. 35; Rotom Lv. 38 on Tuesdays), the caves' ceilings (Woobat / Ferroseed: Glittering Cave Lv. 15-17,
+# Reflection Cave Lv. 21-23), Route 6's rustling bush (Audino Lv. 10-12), Glittering Cave's Old Amber and Ambrette's lab
+# (Aerodactyl Lv. 20) - and Jordan's two picks (questions/KALOS.md): Shuppet in the Lost Hotel (X: the Friend Safari only),
+# and Sycamore's gift of the two Kanto Pokemon you didn't choose once you're Champion. kalos_story's "wild" / "kanto_others".
+
+
+def _exit_spot(m, x, y):
+    """The open tile nearest (x, y) that you can walk to from the map's ways in (its exit tiles)."""
+    rows = m["art"]
+    starts = [(a, b) for b, r in enumerate(rows) for a, ch in enumerate(r) if ch in (m.get("exits") or {})]
+    seen, todo = set(starts), list(starts)
+    while todo:
+        a, b = todo.pop()
+        for n in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+            if 0 <= n[1] < len(rows) and 0 <= n[0] < len(rows[0]) and n not in seen and rows[n[1]][n[0]] in '."':
+                seen.add(n)
+                todo.append(n)
+    return list(min((t for t in seen if rows[t[1]][t[0]] == "."), key=lambda t: abs(t[0] - x) + abs(t[1] - y)))
+
+
+def _wild_spot(text, rows, look, lines, **more):
+    return {"text": text, "action": "EVENT", "_look": look, "event": dict({"world": "kalos_story", "wild": rows, "lines": lines}, **more)}
+
+
+TRASH = "sheet:b2_item_ball.png"
+_add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 12, 20), _wild_spot(
+    "Shaking trash can", [[568, 1, 35, 35]], TRASH, ["(The trash can is shaking... A Pokemon pops out!)"]))
+_add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 26, 20), _wild_spot(
+    "Rattling trash can", [[479, 1, 38, 38]], TRASH, ["(The trash can rattles and sparks... A Pokemon jumps out!)"],
+    weekday=1, quiet=["(The trash can is still. Something rattled in it once - on a Tuesday, someone said.)"]))
+_add_person(LOST_HOTEL, *_exit_spot(LOST_HOTEL, 20, 30), _wild_spot(
+    "Eerie shadow", [[353, 1, 36, 38]], "mon:353", ["(A shadow flickers between the broken walls...)"]))
+for _m, _lo, _hi, _w, _f, _at in ((GLITTERING, 15, 17, 85, 15, (20, 50)), (REFLECTION, 21, 23, 80, 20, (26, 30))):
+    _add_person(_m, *_exit_spot(_m, *_at), _wild_spot("Something on the ceiling", [[527, _w, _lo, _hi], [597, _f, _lo, _hi]],
+                                                      "mon:527", ["(Something drops from the ceiling!)"]))
+_add_person(ROUTE_6, *_exit_spot(ROUTE_6, 36, 40), _wild_spot(
+    "Rustling bush", [[531, 1, 10, 12]], "sheet:b2_item_ball.png", ["(The bush is rustling... A Pokemon leaps out!)"]))
+_GB1 = GLITTERING["rooms"]["b1f"]
+_add_person(_GB1, *_exit_spot(_GB1, 20, 10), {"text": "Cracked rock", "action": "EVENT", "_look": TRASH, "condition": ["not:xy_old_amber"],
+                                               "event": {"lines": ["(You smash the cracked rock. Inside, a piece of amber glows!)"],
+                                                         "gift_item": {"OLD_AMBER": 1}, "flag": "xy_old_amber"}})
+_FL = AMBRETTE["rooms"]["fossil_lab"]
+for _o in _FL["people"]:
+    if isinstance(_o, list) and any(isinstance(c, dict) and c.get("text") == "Fossil restorer" for c in _o):
+        _o.insert(len(_o) - 1, {"text": "Fossil restorer", "action": "EVENT", "condition": ["world:kalos_story:item:OLD_AMBER"], "event": {
+            "lines": ["The lab's restorer: Old Amber! Leave it with us... There! Your Pokemon is alive again!"],
+            "take_item": {"OLD_AMBER": 1}, "gift_pokemon": 142, "gift_level": 20, "flag": "xy_fossil_142"}})
+        _o[-1]["condition"] = list(_o[-1].get("condition") or []) + ["not:world:kalos_story:item:OLD_AMBER"]
+_add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), {"text": "Professor Sycamore ", "action": "EVENT", "_look": "sheet:kx_sycamore.png",
+                                                  "condition": [CHAMPION, "xy_kanto_starter", "not:xy_kanto_others"],
+                                                  "event": {"world": "kalos_story", "kanto_others": True}})
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
