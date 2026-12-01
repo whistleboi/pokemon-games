@@ -325,6 +325,7 @@ alola_b11              alola    story
 alola_b12              alola    story
 alola_played           alola    battle
 alola_canon            alola    world
+canon_species_alola    alola    wild
 alola_b10              alola    story
 alola_b13              alola    story
 alola_b14              alola    story
