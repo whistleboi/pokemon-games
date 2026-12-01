@@ -4445,7 +4445,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if not __import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_STRENGTH"):
             _b = __import__("src.world.hms", fromlist=["badge_wanted"]).badge_wanted(story, "HM_STRENGTH")   # (you carry the HM: it's the badge that's missing)
-            self.say(["A huge boulder is in the way.", f"Strength can't be used here without the {_b} Badge." if _b else "A Pokemon that knows Strength could push it!"])
+            _rw = __import__("src.world.hms", fromlist=["ride_words"]).ride_words(story, "HM_STRENGTH")   # (Alola: Machamp Shove)
+            self.say(list(_rw) if _rw and not _b else ["A huge boulder is in the way.", f"Strength can't be used here without the {_b} Badge." if _b else "A Pokemon that knows Strength could push it!"])
             return
         from src.states.slide_puzzle import SlidePuzzleState
 
@@ -4568,7 +4569,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if m.get("smash_wild") and __import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_ROCK_SMASH"):
                 self._smash(t)
                 return True
-            self.say(["A cracked rock is in the way.", "A Pokemon that knows Rock Smash could break it."])
+            self.say(list(__import__("src.world.hms", fromlist=["ride_words"]).ride_words(self.game.story_manager, "HM_ROCK_SMASH")
+                          or ("A cracked rock is in the way.", "A Pokemon that knows Rock Smash could break it.")))   # (Alola: Tauros Charge)
             return True
         if what.startswith("falls:"):
             self.say(["A wall of rushing water!", "A Pokemon that knows Waterfall could climb it."])

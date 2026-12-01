@@ -5117,6 +5117,44 @@ for _mm, _key in ((ALOLA_ROUTE_10, "ALOLA_ROUTE_10"), (ALOLA_ROUTE_14, "ALOLA_RO
         _mm["boss_spot"] = list(_bs)
 
 
+# ==================================================================================================== batch 18a (main)
+# The Ride Pager's obstacles (12-01, Jordan via the hub: "make the open spots real obstacles"), from Ultra Moon's own
+# placed models (kanto_handoff/alola_rom_tools/ride_obstacles.py -> alola_ride_spots.json): the ride rocks (model 0x0c) are
+# cracked rocks ("0") that Tauros Charge smashes, the boulders (0x0b) are boulders ("b") that Machamp Shove moves
+# (hms.RIDE_FLAGS: al_ride_tauros from Hala after the grand trial, al_ride_machamp from Hapu's grandmother); Route 12's
+# rough ground (floor kinds 20 / 22, smgrid) is barred till Hapu registers Mudsdale Gallop (al_ride_mudsdale). The Ruins
+# of Life's and Abundance's halls: the file has no placed blocks there (their blocks are scripted), so two boulders across
+# each hall's lower lanes stand in for them - shoved aside to reach the shrine's corridor.
+_RIDE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_ride_spots.json"), encoding="utf-8"))
+
+
+def _by_picture(geo_key):
+    """The map or room whose picture is this field crop's (sm_ground/A_<key>.png)."""
+    want = "A_%s.png" % geo_key
+    for _mk, _mv in MAPS.items():
+        if str((_mv.get("roofs") or {}).get("_picture", {}).get("f", "")).endswith(want):
+            return _mv
+        for _rv in (_mv.get("rooms") or {}).values():
+            if str((_rv.get("roofs") or {}).get("_picture", {}).get("f", "")).endswith(want):
+                return _rv
+    return None
+
+
+RIDE_PLACED = {"rocks": 0, "boulders": 0}
+for _kind, _ch in (("rocks", "0"), ("boulders", "b")):
+    for _gk, _tiles in _RIDE[_kind].items():
+        _m = _by_picture(_gk)
+        if _m is None:
+            continue
+        _ok = [(x, y) for x, y in _tiles if 0 <= y < len(_m["art"]) and 0 <= x < len(_m["art"][0]) and _m["art"][y][x] in '."']
+        _rows_set(_m, _ok, _ch)
+        RIDE_PLACED[_kind] += len(_ok)
+for _hk in ("RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE"):
+    _rows_set(MAPS[_hk]["rooms"]["hall"], [(10, 24), (11, 24), (15, 24), (16, 24), (17, 24)], "b")
+_r12 = [(x, y) for x, y in _RIDE["rough"]["ALOLA_ROUTE_12"] if ALOLA_ROUTE_12["art"][y][x] in '."']
+_bar(ALOLA_ROUTE_12, _r12, ["al_ride_mudsdale"], ["(Rough, rocky ground. Mudsdale Gallop could cross it.)"])
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
