@@ -21,6 +21,10 @@ def condition(story, arg):
         return line.get(int(sid or 0)) == int(arg[8:])
     if arg.startswith("za_starter:"):   # (your Legends Z-A starter: Chikorita / Tepig / Totodile, batch 14)
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
+    if arg.startswith("hof_with:"):   # (a Kalos Hall of Fame team with this species in it: Sycamore's other Charizardite, 12-01)
+        want = int(arg[9:])
+        return any(str(r.get("region")).upper() == "KALOS" and any(int(p.get("id") or 0) == want for p in r.get("team") or [])
+                   for r in (story.story_flags or {}).get("hall_of_fame_records") or [])
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False
@@ -49,6 +53,8 @@ def event(state, ev, lines, show):
         return _za_starter(state, ev, lines, show)
     if ev.get("legend"):
         return _legend(state, ev, lines)
+    if ev.get("rift"):
+        return _rift(state, ev, show)
     if ev.get("maison"):
         return _maison(state, ev)
     if ev.get("wild"):
@@ -152,6 +158,17 @@ def _maison(state, ev):
     intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), None)
     battle = getattr(intro, "next_state", None) or intro
     battle.frontier = fac
+    try:   # (the streak's battles in X's Maison arena: battle_bg's KALOS index, "facility")
+        import os as _os
+        import pygame as _pg
+        from src.world import battle_bg as _bbg
+        from src.utils import Utils as _U
+        _pic = (_bbg.index(game, "KALOS") or {}).get("facility", {}).get("maison")
+        if _pic:
+            _raw = _pg.image.load(_os.path.join(_bbg.folder(game, "KALOS"), _pic)).convert()
+            battle.background = _pg.transform.scale(_raw, (game.width, _U.get_full_dialogue_rect(game).top))
+    except Exception:
+        pass
     _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
     return True
 
@@ -177,6 +194,29 @@ def _legend(state, ev, lines):
         battle.back_to_town = True
         game.change_state(battle)
     _say_then(state, list(lines or []), go)
+    return True
+
+
+def _rift(state, ev, show):
+    """{"rift": area}: one of Hyperspace Lumiose's five rift portals (Jordan 12-01, the walked hub): it opens for the donut
+    of its taste with the stars it needs (donuts.zone_for), and in you go - hyperspace.py eats the donut on the way in."""
+    from src.world import donuts
+    game = state.game
+    key = ev["rift"]
+    area = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(key) or {}
+    hs = area.get("hyperspace") or {}
+    theme, taste, stars = hs.get("theme", "rift"), str(hs.get("taste", "")).lower(), int(hs.get("stars", 0))
+    donut = game.story_manager.story_flags.get(donuts.FLAG) or None
+    need = "a %s donut" % taste + (" with %d star%s" % (stars, "" if stars == 1 else "s") if stars else "")
+    if not donut:
+        show(["(A swirling rift: the %s. It smells %s...)" % (theme, taste),
+              "(It needs %s to open. Ansha's Donut Shop is right here.)" % need])
+        return True
+    if donuts.zone_for(game, donut) != key:
+        show(["(The %s shimmers, but your %s doesn't open it.)" % (theme, donut.get("name", "donut")),
+              "(It needs %s.)" % need])
+        return True
+    state.go_to_area(key, "You took a bite of the %s... the %s opens up around you!" % (donut.get("name", "donut"), theme))
     return True
 
 
@@ -283,7 +323,7 @@ def _cab(state, ev, lines, show):
     def fare(s):
         if ev.get("free"):
             return 0
-        f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "GATE" in s[1] else 2)
+        f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "gate" in str(s[0]).lower() else 2)   # (a Route gate stop, by its name: every stop's area is a boulevard; 12-01)
         return f // 2 if style(story) >= 140 else f
     rows = [("%s  $%d" % (s[0], fare(s)) if fare(s) else s[0], i) for i, s in enumerate(stops)][:12]
 

@@ -19,7 +19,7 @@ SKIP = {"friend-safari", "roaming-kalos", "unknown-dungeon", "kalos-berry-fields
 RENAME = {"kalos-victory-road": "VICTORY_ROAD_KALOS"}
 # Towns can't be searched for wild Pokemon here: their X/Y grass/surf species live on the next route.
 TOWN_TO_ROUTE = {"AQUACORDE_TOWN": "KALOS_ROUTE_2", "LUMIOSE_CITY": "KALOS_ROUTE_5", "CYLLAGE_CITY": "KALOS_ROUTE_8",
-                 "AMBRETTE_TOWN": "KALOS_ROUTE_8", "SHALOUR_CITY": "KALOS_ROUTE_12", "TOWER_OF_MASTERY": "KALOS_ROUTE_12",
+                 "AMBRETTE_TOWN": "KALOS_ROUTE_8", "SHALOUR_CITY": "KALOS_ROUTE_12",
                  "LAVERRE_CITY": "KALOS_ROUTE_14", "COURIWAY_TOWN": "KALOS_ROUTE_18", "POKEMON_VILLAGE": "KALOS_ROUTE_20"}
 RODS = {"old-rod": "OLD", "good-rod": "GOOD", "super-rod": "SUPER"}
 SKIP_METHODS = {"gift", "gift-egg", "only-one", "roaming-grass", "roaming-water", "pokeflute", "squirt-bottle",

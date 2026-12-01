@@ -525,6 +525,10 @@ def settle(limit=9000):
                     _say(f"[list: {st.title}: {st.choices[0][0]}]")                                                     #  Sycamore's Kanto starter, X - no
                     st.pick(st.choices[0][1])                                                                            #  going on without one; 11-30)
                     continue
+                if str(st.title) == "WHICH BUTTON?" and st.choices:   # (Xerosic's red and blue buttons, Lysandre Labs B3F: X has you
+                    _say(f"[list: {st.title}: {st.choices[0][0]}]")   #  push one to go on - either wakes the weapon; 11-30)
+                    st.pick(st.choices[0][1])
+                    continue
                 _say(f"[list: {st.title}: BACK]")
                 st.pick(None)
                 continue
@@ -1990,7 +1994,7 @@ def play_through():
     return ended
 
 
-PAST_ONLY = False   # (Unova's past-leg save: not Kalos's)
+PAST_ONLY = os.environ.get("KPT_PAST_ONLY") == "1"   # (12-01: from the Champion save, Legends Z-A only)
 CHAMP_SAVE = os.path.join(SAVES, "_champion.json")
 
 
@@ -2107,27 +2111,25 @@ if ENDED == "CHAMPION" and os.environ.get("KPT_POST", "1") != "0":
     _missions = g.loader.area_data.setdefault("JOURNAL_MISSIONS", [])
     if os.environ.get("KPT_PAST", "0") == "1":   # (11-26, the Journal's ask: Unova two years ago, after the title - fly to
         _t0, _b0, _f0 = time.time(), STATE["battles"], len(FIND)   #  today's Nuvema, then the Journal's w1_m1 - w1_m14 by the
-        GOAL = "past_hall_of_fame"                                   #  marker: Juniper's Memory Link to the past's Hall of Fame)
-        TIME_LIMIT = (time.time() - T0) + float(os.environ.get("UPT_PAST_TIME", "3600"))
+        GOAL = "za_zygarde"                                   #  marker: Juniper's Memory Link to the past's Hall of Fame)
+        TIME_LIMIT = (time.time() - T0) + float(os.environ.get("KPT_PAST_TIME", "3600"))
         _how = "?"
         try:
             if not _got(GOAL):
-                put_at("NUVEMA_TOWN")
-                story.story_flags["visited_NUVEMA_TOWN"] = True
                 _how = play_through()
             else:
                 _how = "already done"
         except Exception:
-            crash("two years ago")
+            crash("Legends Z-A")
         _forced = [f for f in FIND[_f0:] if f.get("kind") in ("STUCK", "CRASH", "HANG")]
         _ok = _got(GOAL) and not _forced
-        POST.append({"job": "w1_past", "what": "Two years ago: the Memory Link to the Hall of Fame", "ok": _ok, "how": _how,
+        POST.append({"job": "kalos_za", "what": "Legends Z-A: five years later, to Zygarde", "ok": _ok, "how": _how,
                      "battles": STATE["battles"] - _b0, "s": round(time.time() - _t0), "ended": here(),
                      "found": [str(f.get("what") or f.get("why") or f.get("kind")) for f in FIND[_f0:]][:4]})
         if not _ok:
-            FIND.append({"kind": "POST", "mission": "w1_past", "where": here(), "what": f"two years ago: not done ({_how})", "extra": None})
-            shot("POST_w1_past")
-        out(f"  two years ago: Memory Link -> Hall of Fame: {'DONE' if _ok else 'NOT DONE'} ({_how}; {POST[-1]['battles']} battles, "
+            FIND.append({"kind": "POST", "mission": "kalos_za", "where": here(), "what": f"Legends Z-A: not done ({_how})", "extra": None})
+            shot("POST_kalos_za")
+        out(f"  Legends Z-A: the train to Zygarde: {'DONE' if _ok else 'NOT DONE'} ({_how}; {POST[-1]['battles']} battles, "
             f"{POST[-1]['s']} s, at {here()})")
     for _id, _what, _fly, _steps, _flag in []:   # (Johto's post-title jobs aren't Unova's)
         _t0, _b0, _f0 = time.time(), STATE["battles"], len(FIND)
@@ -2225,9 +2227,9 @@ print(f"==== BY THE MARKER ALONE: {len(_alone)} of {len(PER)} missions | stuck p
       f" | things done not by the marker {sum(p['wander'] for p in PER.values())}")
 print("==== not by the marker alone: " + (", ".join(_not) or "none"))
 never = [m for m in MISSIONS.values() if str(m.get("type")).upper() == "MAIN" and m["id"] not in PER
-         and str(m["id"]).startswith("kalos_m")]   # (w1_m: the past, when its leg ran)
+         and str(m["id"]).startswith(("kalos_m", "kalos_za") if os.environ.get("KPT_PAST", "0") == "1" else "kalos_m")]   # (Z-A, when its leg ran)
 never = [m for m in never if not _not_built(m["id"]) and not _before_save(m["id"])
-         and not (CHAMP_LOADED and str(m["id"]).startswith("kalos_"))]   # (from the Champion save: Black 2 was played before)   # (not built yet; played by an earlier run)
+         and not (CHAMP_LOADED and str(m["id"]).startswith("kalos_m"))]   # (from the Champion save: Black 2 was played before)   # (not built yet; played by an earlier run)
 print("==== MAIN missions the Journal never showed:", [(m["id"], m.get("title") or m.get("text")) for m in never])
 kinds = collections.Counter(f["kind"] for f in FIND)
 print(f"==== findings: {dict(kinds)}")
