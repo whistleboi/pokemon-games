@@ -1680,6 +1680,7 @@ class StoryManager:
             "special": getattr(p, "special", None),   # (one of a kind: "rowdy_pikachu", src/pokemon/rowdy.py)
             "nickname": getattr(p, "nickname", None), "traded": bool(getattr(p, "traded", False)),   # (the Name Rater, 11-18)
             "shadow": dict(p.shadow) if getattr(p, "shadow", None) else None,   # (Orre's Heart Gauge: src/world/shadow.py)
+            "fused_with": getattr(p, "fused_with", None),   # (Necrozma fused: its partner - src/pokemon/fusion.py)
         }
 
     TEMPORARY_FORMS = ("mega", "mega_x", "mega_y", "primal")
@@ -1725,6 +1726,7 @@ class StoryManager:
         pokemon.affection = p_data.get("affection", 0)
         pokemon.everstone = bool(p_data.get("everstone", False))
         pokemon.special = p_data.get("special")
+        pokemon.fused_with = p_data.get("fused_with")   # (Necrozma fused with Solgaleo / Lunala: src/pokemon/fusion.py)
         pokemon.counters = dict(p_data.get("counters", {}))
         if p_data.get("ivs"):
             pokemon.ivs = dict(p_data["ivs"])

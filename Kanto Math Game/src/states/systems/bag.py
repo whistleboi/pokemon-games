@@ -138,6 +138,7 @@ class BagState(GameState):
         from src.pokemon import tms, zpower
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
                 or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
+                or key in ("N_SOLARIZER", "N_LUNARIZER")
                 or key == "EVERSTONE" or key in self.evo_keys or key in POKEBLOCKS or tms.is_tm(key)
                 or bool(zpower.shard_type(key)) or zpower.is_crystal(key) or key in itemlib.HELD)
 
@@ -305,6 +306,10 @@ class BagState(GameState):
         if item_key == "TIME_FLUTE" and self.context != "battle":  # (Orre: Vander's flute purifies one Shadow Pokemon at once, a single use)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_time_flute))
+            return
+        if item_key in ("N_SOLARIZER", "N_LUNARIZER") and self.context != "battle":   # (USUM: Necrozma + Solgaleo / Lunala)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_fusion))
             return
         if item_key == "REVEAL_GLASS":  # (ORAS / B2W2: the Forces of Nature, Incarnate <-> Therian)
             self.game.change_state(PokemonPartyMenuState(
@@ -654,6 +659,12 @@ class BagState(GameState):
         style = {741: "Baile", 7041: "Pom-Pom", 7042: "Pa'u", 7043: "Sensu"}[to]
         self._back_to_bag([f"{p.display_name} drank the {item.replace('_', ' ').title()}!", f"It changed to the {style} Style!"])
 
+    def on_pokemon_select_fusion(self, slot_index):
+        """The N-Solarizer / N-Lunarizer: Necrozma fuses with Solgaleo / Lunala in the party, or splits from it
+        (src/pokemon/fusion.py)."""
+        from src.pokemon import fusion
+        self._back_to_bag(fusion.use(self.game, self.selected_item, slot_index))
+
     def on_pokemon_select_reveal_glass(self, slot_index):
         """The Reveal Glass: Tornadus, Thundurus or Landorus switches between Incarnate and Therian Forme (any time)."""
         story = self.game.story_manager
@@ -774,6 +785,9 @@ class BagState(GameState):
             return int(getattr(p, "id", 0) or 0) == 492
         if item == "REVEAL_GLASS":
             return int(getattr(p, "id", 0) or 0) in self.FORCES_OF_NATURE
+        if item in ("N_SOLARIZER", "N_LUNARIZER"):
+            from src.pokemon import fusion
+            return fusion.works(item, p, self.game.story_manager.player_team)
         if item in self.NECTARS:
             return int(getattr(p, "id", 0) or 0) in self.NECTARS.values() and int(p.id) != self.NECTARS[item]
         if zpower.is_crystal(item) or (itemlib.holdable(item) and item not in itemlib.MEDICINE and item not in self.evo_keys):

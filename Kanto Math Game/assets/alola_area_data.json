@@ -603,7 +603,6 @@
   "DIVIDING_PEAK_TUNNEL_PERCENTAGES": {"352": 67, "767": 33},
   "MALIE_GARDEN_PERCENTAGES": {"61": 20, "2010": 20, "752": 10, "166": 10, "54": 10, "284": 10, "168": 10, "548": 5, "546": 5},
   "ALOLA_ROUTE_12_PERCENTAGES": {"2013": 30, "749": 30, "324": 20, "310": 10, "229": 10},
-  "SECLUDED_SHORE_PERCENTAGES": {"456": 26, "129": 15, "746": 15, "779": 15, "72": 11, "279": 11, "739": 7},
   "ULAULA_BEACH_PERCENTAGES": {"739": 100},
   "BLUSH_MOUNTAIN_PERCENTAGES": {"2013": 20, "749": 20, "324": 15, "702": 10, "737": 10, "777": 10, "239": 10, "776": 5},
   "HAINA_DESERT_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
@@ -660,7 +659,6 @@
   "RESOLUTION_CAVE_SOS_PERCENTAGES": {"42": 25, "2009": 21, "621": 20, "169": 17, "715": 16},
   "SEAFOLK_VILLAGE_SOS_PERCENTAGES": {"781": 33, "130": 19, "321": 19, "129": 14, "320": 14},
   "SEAWARD_CAVE_SOS_PERCENTAGES": {"41": 29, "54": 12, "225": 10, "340": 10, "129": 8, "238": 7, "130": 7, "86": 5, "339": 5, "124": 3, "440": 3},
-  "SECLUDED_SHORE_SOS_PERCENTAGES": {"746": 33, "779": 33, "130": 22, "129": 11},
   "THRIFTY_MEGAMART_SOS_PERCENTAGES": {"42": 21, "707": 21, "778": 21, "353": 14, "94": 12, "93": 12},
   "ULAULA_MEADOW_SOS_PERCENTAGES": {"741": 20, "670": 20, "166": 17, "168": 17, "743": 13, "546": 7, "548": 7},
   "VAST_PONI_CANYON_SOS_PERCENTAGES": {"525": 16, "302": 11, "703": 10, "67": 9, "745": 7, "227": 7, "42": 6, "619": 5, "784": 5, "783": 5, "2009": 4, "198": 3, "130": 2, "550": 2, "340": 2, "129": 1, "339": 1, "342": 1, "341": 1, "148": 1, "147": 1},
@@ -1534,63 +1532,6 @@
         }
       ],
       "next_area": "ALOLA_ROUTE_12"
-    },
-    "SECLUDED_SHORE": {
-      "area_type": "wild_route",
-      "route_name": "Secluded Shore",
-      "region": "ALOLA",
-      "battle_type": "water",
-      "wild_pool_percentages": "SECLUDED_SHORE_PERCENTAGES",
-      "min_rounds": 2,
-      "trainer_pool": [
-        {
-          "name": "Swimmer Sara",
-          "class": "SWIMMER",
-          "sprite": "sm_swimmer_gen7.png",
-          "team": [594],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Swimmer Robert",
-          "class": "SWIMMER",
-          "sprite": "sm_swimmerf_gen7.png",
-          "team": [340, 769],
-          "rewards": {
-            "balls": 4
-          }
-        }
-      ],
-      "route_menu": [
-        {
-          "text": "CATCH WILD PKMN",
-          "action": "CATCH",
-          "condition": "has_balls",
-          "color": "BLUE"
-        },
-        {
-          "text": "BATTLE WILD PKMN",
-          "action": "BATTLE",
-          "condition": "can_battle",
-          "color": "GREEN"
-        },
-        {
-          "text": "BATTLE TRAINER",
-          "action": "TRAINER",
-          "condition": "has_trainers",
-          "color": "GREEN"
-        },
-        {
-          "text": "Route 12",
-          "action": "EXIT",
-          "target_area": "ALOLA_ROUTE_12",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "ALOLA_ROUTE_12",
-        "sos_pool": "SECLUDED_SHORE_SOS_PERCENTAGES"
     },
     "ALOLA_ROUTE_12": {
       "area_type": "wild_route",
@@ -3129,31 +3070,6 @@
       "area_boss": { "id": 802, "name": "Marshadow", "victory_flag": "MEMORIAL_HILL_boss_defeated" },
         "sos_pool": "MEMORIAL_HILL_SOS_PERCENTAGES"
     },
-    "ULTRA_SPACE": {
-      "area_type": "dungeon",
-      "route_name": "Ultra Space",
-      "region": "ALOLA",
-      "battle_type": "cave",
-      "backgrounds": { "main": "ultra_space.png" },
-      "wild_pool_percentages": "ALOLA_ULTRA_SPACE_PERCENTAGES",
-      "min_rounds": 2,
-      "trainer_pool": [],
-      "route_menu": [
-        { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
-        { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN" },
-        { "text": "Encounter Necrozma", "action": "BOSS", "condition": "boss_not_defeated", "color": "GOLD" },
-        { "text": "Aether Paradise", "action": "EXIT", "target_area": "AETHER_PARADISE", "condition": "can_exit", "color": "RED" },
-        {"text": "Ultra Deep Sea", "action": "EXIT", "target_area": "ULTRA_DEEP_SEA", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"},
-        {"text": "Ultra Jungle", "action": "EXIT", "target_area": "ULTRA_JUNGLE", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"},
-        {"text": "Ultra Desert", "action": "EXIT", "target_area": "ULTRA_DESERT", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"},
-        {"text": "Ultra Plant", "action": "EXIT", "target_area": "ULTRA_PLANT", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"},
-        {"text": "Ultra Crater", "action": "EXIT", "target_area": "ULTRA_CRATER", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"},
-        {"text": "Ultra Forest", "action": "EXIT", "target_area": "ULTRA_FOREST", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"},
-        {"text": "Ultra Ruin", "action": "EXIT", "target_area": "ULTRA_RUIN", "condition": ["can_exit", "beat_alola_champion"], "color": "RED"}
-      ],
-      "area_boss": { "id": 800, "name": "Necrozma", "victory_flag": "ULTRA_SPACE_boss_defeated" },
-      "next_area": "AETHER_PARADISE"
-    },
     "RUINS_OF_LIFE": {
       "area_type": "dungeon",
       "route_name": "Ruins of Life",
@@ -3287,7 +3203,6 @@
     }
   },
   "ALOLA_AETHER_PARADISE_PERCENTAGES": {"749": 34, "771": 33, "777": 33},
-  "ALOLA_ULTRA_SPACE_PERCENTAGES": { "793": 10, "794": 10, "795": 10, "796": 10, "797": 10, "798": 10, "799": 10, "805": 10, "806": 10, "803": 10 },
   "ALOLA_ROUTE_1_DAY_PERCENTAGES": {"734": 35, "10": 35, "427": 30},
   "ALOLA_ROUTE_1_NIGHT_PERCENTAGES": {"2001": 35, "10": 35, "427": 30},
   "ALOLA_ROUTE_2_DAY_PERCENTAGES": {"296": 20, "23": 20, "235": 10, "734": 10, "96": 10, "676": 6, "2010": 6, "63": 6, "58": 4, "742": 4, "21": 4},

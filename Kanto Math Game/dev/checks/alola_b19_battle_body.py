@@ -255,4 +255,111 @@ check(_lg["team"] == BT.LEGEND_PAIRS["Red"][1] and _lg["battle_options"]["second
       "the Super Multi's end: Red and Blue's second pairs")
 check(any(c.get("text") == "Pokemon Breeder Rada" for c in opts(TM["BATTLE_TREE"]["people"])), "Rada stands by the Multi counter")
 
+print("5) the walkthrough's gaps (12-01): species crystals' givers, Dusk Lycanroc, Necrozma's fusions, caught level")
+_hand = {k for c in all_opts() for k in list(((c.get("event") or {}).get("gift_item") or {}))
+         + list((((c.get("event") or {}).get("battle") or {}).get("rewards") or {}))}
+_hand |= {"LYCANIUM_Z"}   # (Hau's reward in Malie: story_events)
+check(set(zpower.SPECIES_Z) <= _hand, f"every species Z-Crystal is handed out somewhere ({sorted(set(zpower.SPECIES_Z) - _hand)} not)")
+_gent = opts(TM["HEAHEA_CITY"]["rooms"]["hotel_128"]["people"])
+_want = {list(c["event"]["gift_item"])[0]: c["condition"][0] for c in _gent if (c.get("event") or {}).get("gift_item")}
+check(_want == {"SNORLIUM_Z": "world:alola_side:has_mon:143", "MEWNIUM_Z": "world:alola_side:has_mon:151",
+                "MARSHADIUM_Z": "world:alola_side:has_mon:802"},
+      "the Tide Song Hotel's 3F Gentleman (first room left of the lift): Snorlium / Mewnium / Marshadium Z for showing the Pokemon")
+_vet = [c for c in opts(TM["SEAFOLK_VILLAGE"]["rooms"]["steelix"]["people"]) if (c.get("event") or {}).get("gift_item") == {"ALORAICHIUM_Z": 1}]
+check(len(_vet) == 1 and _vet[0]["condition"][0] == "world:alola_side:has_mon:26:alolan", "the Steelix ship's Veteran: Aloraichium Z for an Alolan Raichu")
+story.player_team = [mk(26)]
+_no = story.special_condition("world:alola_side:has_mon:26:alolan")
+story.player_team = [mk(2003)]
+_yes = story.special_condition("world:alola_side:has_mon:26:alolan") and story.special_condition("world:alola_side:has_mon:26")
+check(_yes and not _no, f"has_mon: an Alolan Raichu counts, a Kanto one doesn't ({_yes}, {_no})")
+check(any((c.get("event") or {}).get("gift_item") == {"KOMMONIUM_Z": 1} for c in opts(TM["PONI_PLAINS"]["rooms"]["grotto"]["people"])),
+      "the Kommonium Z on the Plains Grotto's pedestal")
+_mim = [c for c in opts(TM["THRIFTY_MEGAMART"]["rooms"]["back_room"]["people"]) if (c.get("event") or {}).get("gift_item") == {"MIMIKIUM_Z": 1}]
+check(len(_mim) == 1 and {"al_nanu_grand_trial", "time:night"} <= set(_mim[0]["condition"]),
+      "the Mimikium Z: the Megamart's back room, at night, after Nanu's grand trial")
+
+_dl = [(k, r) for k, m in TM.items() for r in [m] + list((m.get("rooms") or {}).values())
+       if isinstance(r, dict) and any(c.get("text") == "Deliveryman" for c in opts(r.get("people") or []))]
+_heal = [r for m in TM.values() for r in [m] + list((m.get("rooms") or {}).values())
+         if isinstance(r, dict) and any(c.get("action") == "HEAL" and c.get("_look") == "sheet:al_nurse.png" for c in opts(r.get("people") or []))]
+check(len(_dl) >= 10 and len(_dl) == len(_heal), f"the Mystery Gift deliveryman in every Alola Pokemon Center ({len(_dl)} of {len(_heal)})")
+_gifts = [c["event"] for c in opts(_dl[0][1]["people"]) if (c.get("event") or {}).get("gift_pokemon")]
+check(len(_gifts) == 2 and all(e["gift_pokemon"] == 7006 and e["gift_level"] == 10 and e["gift_held"] == "FOCUS_BAND" for e in _gifts)
+      and {e["gift_moves"]["else"][-1] for e in _gifts} == {"FIRE-FANG", "THUNDER-FANG"}
+      and all(movelib.info(g, m) for e in _gifts for m in e["gift_moves"]["else"]),
+      "his gift: Own Tempo Rockruff Lv. 10, Focus Band, Tackle / Bite / Happy Hour + Fire Fang (Sun) or Thunder Fang (Moon)")
+_ck, _cr = _dl[0]
+_room = next((rk for rk, rv in (TM[_ck].get("rooms") or {}).items() if rv is _cr), None)
+story.player_team = [mk(724)]
+story.story_flags.pop("al_gift_rockruff", None)
+_cell = next((x, y) for y, r in enumerate(_cr["art"]) for x, c in enumerate(r) if c == ".")
+st = town(_ck, _cell, room=_room)
+_ok = talk(st, "Deliveryman")
+_rr = story.player_team[-1]
+check(_ok and int(_rr.id) == 7006 and _rr.level == 10 and _rr.held_item == "FOCUS_BAND" and "HAPPY-HOUR" in _rr.moves
+      and story.story_flags.get("al_gift_rockruff"), f"talked to: the Rockruff joins ({_rr.id}, {_rr.moves}, {heard()[-80:]})")
+_rr.level, _rr.evo_due, _rr.caught_level = 25, True, 10
+at(17)
+_dk = evolution.ready_evolutions(g, _rr, [_rr])
+game_clock.now = _real_now
+check(_dk == ["LYCANROC_DUSK"], f"and at 5 PM it's ready to be Dusk Lycanroc ({_dk})")
+check(_ad.get("VAST_PONI_CANYON_NIGHT_PERCENTAGES", {}).get("7044") and '"7006"' not in json.dumps(
+      {k: v for k, v in _ad.items() if k.endswith("PERCENTAGES")}), "wild Rockruff never Own Tempo; Vast Poni's night Lycanroc still Midnight")
+
+from src.pokemon import fusion
+from src.world import hms as _hms
+check({"N_SOLARIZER", "N_LUNARIZER"} <= zpower.KEY_ITEMS and all(k in zpower.ITEM_TEXT for k in fusion.FUSERS)
+      and _hms.item_name("N_SOLARIZER") == "N-Solarizer", "the N-Solarizer / N-Lunarizer: key items with their Bag text")
+_col = [c for c in opts(TM["MOUNT_LANAKILA"]["people"]) if ((c.get("event") or {}).get("gift_item") or {}).get("N_SOLARIZER")]
+check(len(_col) == 2 and any(c["event"]["gift_item"].get("ULTRANECROZIUM_Z") and "MOUNT_LANAKILA_boss_defeated" in c["condition"]
+                             for c in _col) and any(c["condition"] == ["al_colress_crater", "not:al_colress_nfuse"] for c in _col),
+      "Colress in the crater gives them with the Ultranecrozium Z (and to a save that met him before)")
+_nz, _sol = mk(800), mk(791)
+_nz.moves = ["PHOTON-GEYSER", "PSYCHO-CUT", "IRON-DEFENSE", "CONFUSION"]
+story.player_team = [_nz, _sol]
+check(fusion.works("N_SOLARIZER", _nz, story.player_team) and not fusion.works("N_LUNARIZER", _nz, story.player_team),
+      "the N-Solarizer works on Necrozma with Solgaleo along; the N-Lunarizer doesn't")
+_l = fusion.use(g, "N_SOLARIZER", 0)
+_dm = story.player_team[0]
+check(len(story.player_team) == 1 and int(_dm.id) == 7001 and str(_dm.form) == "dusk_mane" and "SUNSTEEL-STRIKE" in _dm.moves
+      and "CONFUSION" not in _dm.moves, f"fused: Dusk Mane Necrozma, Solgaleo inside it, Sunsteel Strike learned ({_dm.id}, {_dm.moves}, {_l})")
+_dm = story._load_pokemon(story._pokemon_record(_dm), g.loader)
+story.player_team[0] = _dm
+check(((_dm.fused_with or {}).get("mon") or {}).get("id") == 791, "saved and loaded, it still holds Solgaleo")
+_dm.held_item = "SOLGANIUM_Z"
+_s1 = zpower.species_z(_dm, "SUNSTEEL-STRIKE")
+_dm.held_item = "ULTRANECROZIUM_Z"
+_s2 = zpower.species_z(_dm, "PHOTON-GEYSER")
+_nz.held_item = "ULTRANECROZIUM_Z"
+check(_s1 and _s1[2] == "Searing Sunraze Smash" and _s2 and _s2[2] == "Light That Burns the Sky" and not zpower.species_z(_nz, "PHOTON-GEYSER"),
+      "Dusk Mane: Solganium Z and Ultranecrozium Z work; plain Necrozma: no Ultranecrozium Z")
+b, mon, foe = zbattle(7001, "SOLGANIUM_Z", "SUNSTEEL-STRIKE", foe_id=143, level=60)
+check(b._z_moves_for(mon) == ["SUNSTEEL-STRIKE"], f"in battle: the Z-MOVE button for Sunsteel Strike ({b._z_moves_for(mon)})")
+story.player_team = [_dm]
+_l = fusion.use(g, "N_SOLARIZER", 0)
+check([int(p.id) for p in story.player_team] == [800, 791] and "CONFUSION" in story.player_team[0].moves
+      and "SUNSTEEL-STRIKE" not in story.player_team[0].moves, f"used again: split, Solgaleo back in the party ({_l})")
+story.player_team = [mk(800), mk(792)] + [mk(19) for _ in range(4)]
+fusion.use(g, "N_LUNARIZER", 0)
+_dw = story.player_team[0]
+story.player_team.append(mk(19))
+check(int(_dw.id) == 7002 and not fusion.works("N_LUNARIZER", _dw, story.player_team)
+      and "room" in " ".join(fusion.use(g, "N_LUNARIZER", 0)), "Dawn Wings with Lunala; a full party: no room to split")
+
+from src.states.systems.evolution_scene import EvolutionState
+_pk = mk(25)
+_pk.level, _pk.caught_level, _pk.met_level = 40, 6, 6
+story.player_team = [_pk]
+_ev = EvolutionState(g, _pk, 26, 0)
+g.change_state(_ev)
+_ev.evolve_yes()
+for _ in range(3000):
+    if story.player_team[0] is not _pk:
+        break
+    _ev.timer = 0
+    _ev.update()
+_ra = story.player_team[0]
+check(_ra is not _pk and int(_ra.id) == 26 and _ra.caught_level == 6 and AR.met_level(_ra) == 6,
+      f"evolving keeps the caught level (the Footprint Ribbon's count) ({getattr(_ra, 'id', None)}, {getattr(_ra, 'caught_level', None)})")
+
 print(f"\n##### {len(fails)} failures")

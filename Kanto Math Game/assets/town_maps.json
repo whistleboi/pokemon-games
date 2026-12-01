@@ -2479773,7 +2479773,7 @@
      "cccccccccc....cccc....cccccccccc",
      "ccccccccc.....ccccN...NNcccccccc",
      "cccccccc......ccNc......cccccccc",
-     "cccccccc................cccccccc",
+     "cccccccc.............N..cccccccc",
      "cccccccc.Nc..........Ncccccccccc",
      "cccccccc.cc..........ccccccccccc",
      "cccccccccccc........cccccccccccc",
@@ -2479850,6 +2479850,87 @@
       "action": "HEAL",
       "_look": "sheet:al_nurse.png"
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      {
       "text": "Shop ",
       "action": "SHOP"
@@ -2481554,7 +2481635,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc..N.cccc....cccccccccc",
-     "ccccccccc.....cccc.....Ncccccccc",
+     "ccccccccc.....cccc....NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2481606,6 +2481687,87 @@
        11
       ]
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2483413,7 +2483575,7 @@
      "cccccccccc",
      "cccc...ccc",
      "ccc..N.ccc",
-     "ccc..ccccc",
+     "cccN.ccccc",
      "ccc.^ccccc",
      "cccccccccc",
      "cccccccccc"
@@ -2483506,10 +2483668,24 @@
        },
        "_look": "sheet:al_anabel.png",
        "condition": [
-        "al_ub2"
+        "al_ub2",
+        "not:al_ub3"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Looker",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Looker: Ah, the Champion! I'm resting here before my next job. But that night I saw something black, shining, flying over Ula'ula toward Mount Lanakila... Not an Ultra Beast, they say. Hmm."
+       ]
+      },
+      "_look": "sheet:al_looker.png",
+      "condition": [
+       "al_ub_done"
+      ]
+     }
     ],
     "signs": []
    },
@@ -2483632,7 +2483808,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....ccccN...cccccccccc",
-     "ccccccccc.....cccc.....Ncccccccc",
+     "ccccccccc.....cccc....NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2483684,6 +2483860,87 @@
        8
       ]
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2487735,7 +2487992,7 @@
      "ccccccccccc....cc",
      "cc....cc.......cc",
      "cc..c.cc.......cc",
-     "cc.....c.......cc",
+     "cc..N..c.......cc",
      "cc.............cc",
      "ccccc..........cc",
      "cccccc.........cc",
@@ -2487760,7 +2488017,77 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "world:alola_side:has_mon:143",
+        "not:al_hotel_snorlium"
+       ],
+       "event": {
+        "lines": [
+         "Gentleman: My word - a Snorlax! I collect rare Z-Crystals, and this one belongs with it.",
+         "{player_name} received the Snorlium Z!"
+        ],
+        "gift_item": {
+         "SNORLIUM_Z": 1
+        },
+        "flag": "al_hotel_snorlium"
+       }
+      },
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "world:alola_side:has_mon:151",
+        "not:al_hotel_mewnium"
+       ],
+       "event": {
+        "lines": [
+         "Gentleman: My word - a Mew! I collect rare Z-Crystals, and this one belongs with it.",
+         "{player_name} received the Mewnium Z!"
+        ],
+        "gift_item": {
+         "MEWNIUM_Z": 1
+        },
+        "flag": "al_hotel_mewnium"
+       }
+      },
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "_look": "sheet:kx_gentleman.png",
+       "condition": [
+        "world:alola_side:has_mon:802",
+        "not:al_hotel_marshadium"
+       ],
+       "event": {
+        "lines": [
+         "Gentleman: My word - a Marshadow! I collect rare Z-Crystals, and this one belongs with it.",
+         "{player_name} received the Marshadium Z!"
+        ],
+        "gift_item": {
+         "MARSHADIUM_Z": 1
+        },
+        "flag": "al_hotel_marshadium"
+       }
+      },
+      {
+       "text": "Gentleman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Gentleman: I collect Z-Crystals made for one Pokemon alone. Show me a Snorlax, a Mew or a Marshadow, and I'll share the right one."
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png"
+      }
+     ]
+    ],
     "signs": [],
     "hidden": {
      "3,8": "TOTEM_STICKER"
@@ -2487977,7 +2488304,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc.N.NNccccccccc",
      "cccccccccc..N.cccc....cccccccccc",
-     "ccccccccc.....cccc.....Ncccccccc",
+     "ccccccccc.....cccc....NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2488043,6 +2488370,87 @@
        11
       ]
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2489423,7 +2489831,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc.....Ncccccccc",
+     "ccccccccc.....cccc....NNcccccccc",
      "cccccccc......ccNc..N...cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc.........N.cccccccccc",
@@ -2489461,6 +2489869,87 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2490339,7 +2490828,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc.N..cccccccccc",
-     "ccccccccc.....ccccN....Ncccccccc",
+     "ccccccccc.....ccccN...NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2490405,6 +2490894,87 @@
        5
       ]
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2491886,7 +2492456,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc.N...Ncccccccc",
+     "ccccccccc.....cccc.N..NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc...N............cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2491938,6 +2492508,87 @@
        9
       ]
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2495472,7 +2496123,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc.N...Ncccccccc",
+     "ccccccccc.....cccc.N..NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2495524,6 +2496175,87 @@
        3
       ]
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2502374,7 +2503106,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc.N.cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc.....Ncccccccc",
+     "ccccccccc....Ncccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2502426,6 +2503158,87 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2505326,7 +2506139,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc.N.cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc.....Ncccccccc",
+     "ccccccccc....Ncccc.....Ncccccccc",
      "cccccccc......ccNc.N....cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2505378,6 +2506191,87 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2507730,7 +2508624,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc....Ncccc.....Ncccccccc",
+     "ccccccccc....Ncccc....NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc.......N...cccccccccc",
@@ -2507782,6 +2508676,87 @@
        9
       ]
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2512828,34 +2513803,6 @@
         "not:world:alola_story:version_sun",
         "not:al_ub5"
        ]
-      },
-      {
-       "text": "Looker",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "(A note on the table: \"Task Force at Seafolk Village's restaurant. - L\")"
-        ]
-       },
-       "_look": "sheet:al_looker.png",
-       "condition": [
-        "al_ub5",
-        "not:world:beast_hunt:own_799"
-       ]
-      },
-      {
-       "text": "Looker",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "(A note on the table: \"Task Force at Seafolk Village's restaurant. - L\")"
-        ]
-       },
-       "_look": "sheet:al_looker.png",
-       "condition": [
-        "al_ub5",
-        "world:beast_hunt:own_799"
-       ]
       }
      ]
     ],
@@ -2513700,7 +2514647,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc.....Ncccccccc",
+     "ccccccccc.....cccc....NNcccccccc",
      "cccccccc......ccNc......cccccccc",
      "cccccccc................cccccccc",
      "cccccccc.Nc..........Ncccccccccc",
@@ -2513738,6 +2514685,87 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      [
       {
        "text": "Island Scan",
@@ -2515191,7 +2516219,7 @@
     "art": [
      "cccccccc",
      "cccccccc",
-     "cc...ccc",
+     "ccN..ccc",
      "cc..Nccc",
      "cc..Nccc",
      "ccc.cccc",
@@ -2515217,6 +2516245,30 @@
      "_shadows": true
     },
     "people": [
+     [
+      {
+       "text": "Mimikyu",
+       "action": "EVENT",
+       "_look": "mon:778",
+       "no_tag": true,
+       "condition": [
+        "al_nanu_grand_trial",
+        "time:night",
+        "not:al_mega_mimikium"
+       ],
+       "event": {
+        "lines": [
+         "(A Mimikyu shuffles out from behind the shelves... You follow it all round the store.)",
+         "(Back where it started, it drops something and slips away into the dark.)",
+         "You found the Mimikium Z!"
+        ],
+        "gift_item": {
+         "MIMIKIUM_Z": 1
+        },
+        "flag": "al_mega_mimikium"
+       }
+      }
+     ],
      [
       {
        "text": "Totem's den",
@@ -2515736,7 +2516788,7 @@
      "cccccccccc..NNcccc...Ncccccccccc",
      "ccccccccc..N..cccc.....Ncccccccc",
      "cccccccc......ccNc......cccccccc",
-     "cccccccc................cccccccc",
+     "cccccccc.......N........cccccccc",
      "cccccccc..c........N..cccccccccc",
      "cccccccc.cc..........ccccccccccc",
      "cccccccccccc........cccccccccccc",
@@ -2515875,6 +2516927,87 @@
       "action": "HEAL",
       "_look": "sheet:al_nurse.png"
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      {
       "text": "Man",
       "action": "EVENT",
@@ -2518365,12 +2519498,36 @@
       "lines": [
        "Colress: Remarkable! You reached out to Necrozma - and it answered.",
        "Colress: Take these. The Ultranecrozium Z, and my own devices: with them, Necrozma can merge with the legendary Pokemon of the sun or the moon.",
-       "{player_name} received the Ultranecrozium Z!"
+       "{player_name} received the Ultranecrozium Z, the N-Solarizer and the N-Lunarizer!"
       ],
       "gift_item": {
-       "ULTRANECROZIUM_Z": 1
+       "ULTRANECROZIUM_Z": 1,
+       "N_SOLARIZER": 1,
+       "N_LUNARIZER": 1
       },
-      "flag": "al_colress_crater"
+      "flag": "al_colress_crater",
+      "also_flags": [
+       "al_colress_nfuse"
+      ]
+     }
+    },
+    {
+     "text": "Colress",
+     "action": "EVENT",
+     "condition": [
+      "al_colress_crater",
+      "not:al_colress_nfuse"
+     ],
+     "event": {
+      "lines": [
+       "Colress: Ah, I nearly forgot my machines! The N-Solarizer and N-Lunarizer - use one on Necrozma, with Solgaleo or Lunala in your party.",
+       "{player_name} received the N-Solarizer and the N-Lunarizer!"
+      ],
+      "gift_item": {
+       "N_SOLARIZER": 1,
+       "N_LUNARIZER": 1
+      },
+      "flag": "al_colress_nfuse"
      }
     },
     {
@@ -2520499,7 +2521656,7 @@
      "cccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccc...NNccccccccc",
      "cccccccccc....cccc....cccccccccc",
-     "ccccccccc.....cccc......cccccccc",
+     "ccccccccc.....cccc.....Ncccccccc",
      "cccccccc......ccNc.N....cccccccc",
      "cccccccc..N.............cccccccc",
      "cccccccc.Nc...........cccccccccc",
@@ -2520537,6 +2521694,87 @@
       "text": "Shop ",
       "action": "SHOP"
      },
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
+      }
+     ],
      {
       "text": "Nurse",
       "action": "HEAL",
@@ -2524767,7 +2526005,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccN..cccc...NNccccccccccccc",
      "ccccccccccccccN...cccc....cccccccccccccc",
-     "ccccccccccccc.....cccc.....Ncccccccccccc",
+     "ccccccccccccc....Ncccc.....Ncccccccccccc",
      "cccccccccccc......ccNc....N.cccccccccccc",
      "cccccccccccc....N...........cccccccccccc",
      "cccccccccccc.Nc...........cccccccccccccc",
@@ -2524850,6 +2526088,87 @@
          "price": "tm"
         }
        }
+      }
+     ],
+     [
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "FIRE-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "not:world:alola_story:version_sun",
+        "not:al_gift_rockruff"
+       ],
+       "event": {
+        "lines": [
+         "Deliveryman: A Mystery Gift for you! A special Rockruff - one with the Own Tempo Ability.",
+         "Deliveryman: They say it evolves into a rare form, if it's around sunset."
+        ],
+        "gift_pokemon": 7006,
+        "gift_level": 10,
+        "gift_held": "FOCUS_BAND",
+        "gift_moves": {
+         "moves": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ],
+         "else": [
+          "TACKLE",
+          "BITE",
+          "HAPPY-HOUR",
+          "THUNDER-FANG"
+         ]
+        },
+        "flag": "al_gift_rockruff"
+       }
+      },
+      {
+       "text": "Deliveryman",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Deliveryman: No more gifts for you today. Check back with us sometime!"
+        ]
+       },
+       "_look": "sheet:hg_delivery.png",
+       "condition": [
+        "al_gift_rockruff"
+       ]
       }
      ],
      [
@@ -2524940,7 +2526259,7 @@
      "cc..cc.Ncc..ccccccc.cccccccccccccccccccc",
      "cc..cc..cc..ccccccc.cccccccccccccccccccc",
      "cc..cc..cc..........cccccccccccccccccccc",
-     "cc.............N....cccccccccccccccccccc",
+     "cc...........N.N....cccccccccccccccccccc",
      "cc..................cccccccccccccccccccc",
      "ccccccccccccc..ccccccccccccccccccccccccc",
      "ccccccccccccccvccccccccccccccccccccccccc",
@@ -2525004,6 +2526323,21 @@
         "HEART_SCALE": 1
        }
       }
+     },
+     {
+      "text": "Anabel",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Anabel: Looker sent me the wrong way on purpose, didn't he? ...Never mind. Thank you - every last one of them is safe."
+       ]
+      },
+      "_look": "sheet:al_anabel.png",
+      "condition": [
+       "al_ub5",
+       "world:beast_hunt:own_799",
+       "not:al_ub_done"
+      ]
      },
      [
       {
@@ -2525209,7 +2526543,8 @@
        "_look": "sheet:al_looker.png",
        "condition": [
         "al_ub5",
-        "world:beast_hunt:own_799"
+        "world:beast_hunt:own_799",
+        "not:al_ub_done"
        ]
       }
      ]
@@ -2525325,7 +2526660,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc......cc..cccccccccccccccccccccccccc",
-     "cccc.Nc....c.ccccccccccccccccccccccccccc",
+     "cccc.Nc....cNccccccccccccccccccccccccccc",
      "cccc....N....ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc......N...cccccccccccccccccccccccccc",
@@ -2525392,6 +2526727,53 @@
        1
       ]
      },
+     [
+      {
+       "text": "Veteran",
+       "action": "EVENT",
+       "_look": "sheet:kx_veteran_f.png",
+       "condition": [
+        "world:alola_side:has_mon:26:alolan",
+        "not:al_seafolk_aloraichium"
+       ],
+       "event": {
+        "lines": [
+         "Veteran: An Alolan Raichu, surfing on its own tail! It's earned this crystal.",
+         "{player_name} received the Aloraichium Z!"
+        ],
+        "gift_item": {
+         "ALORAICHIUM_Z": 1
+        },
+        "flag": "al_seafolk_aloraichium"
+       }
+      },
+      {
+       "text": "Veteran",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Veteran: Raichu here ride their tails like surfboards. Show me one, and I've a crystal for it."
+        ]
+       },
+       "_look": "sheet:kx_veteran_f.png",
+       "condition": [
+        "not:al_seafolk_aloraichium"
+       ]
+      },
+      {
+       "text": "Veteran",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Veteran: Stoked Sparksurfer! Ride that wave, you two."
+        ]
+       },
+       "_look": "sheet:kx_veteran_f.png",
+       "condition": [
+        "al_seafolk_aloraichium"
+       ]
+      }
+     ],
      [
       {
        "text": "Sylveon User Kira",
@@ -2525801,7 +2527183,7 @@
    "cccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.c.....ccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccc........cc.Nccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccc...N....cc.Nccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc...........Xccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc...ccc..........ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2525819,13 +2527201,13 @@
    "cccccccsooc.....c....ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccssooc.....cc...ccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccsoooNc....cc...cccccccc.X...cccccccccccccccccccccccccccccccccc",
-   "cccccsooooooc........cccccc...........cccccccccccccccccccccccccccccc",
+   "cccccsooooooc........cccccc.N.........cccccccccccccccccccccccccccccc",
    "cccccsooooooo........ccccc...c..........cccccccccccccccccccccccccccc",
    "ccccsooooooooc.......ccccc...............ccccccccccccccccccccccccccc",
    "ccccsooccooooo.......cccc..........ccc...cccc..N.ccccccccccccccccccc",
    "ccccsooocoooooc......cccc.........ccccc............ccccccccccccccccc",
    "ccccsoooooooooo......cccc.........ccccc..\"\"\"\".......cccccccccccccccc",
-   "ccccsoooooccooc......ccccc.......cccccc..\"\"\"ccc......ccccccccccccccc",
+   "ccccsoooooccooc......ccccc.......cccccc..\"\"\"ccc.....Nccccccccccccccc",
    "ccccsoooooccooc......ccccc.......cccccc.\"\"\"cccccc...\"ccccccccccccccc",
    "ccccsooooocoooc......cccccc\"\"\"\"\"\"\"ccccc.\"\"\"\"ccccc.\"\"\"\"cc....cccccccc",
    "ccccsoooocccoo......ccccccc\"\"\"\"\"\"\"\"cccc\"\"\"\"\"ccccc\"\"\"\"c.X.....ccccccc",
@@ -2525897,6 +2527279,35 @@
   "signs": [],
   "people": [
    {
+    "text": "Berry pile",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "event": {
+     "world": "alola_side",
+     "berry_pile": {
+      "key": "al_poni_pile_nw",
+      "crab": [
+       739,
+       41,
+       44
+      ],
+      "first": "SALAC_BERRY",
+      "berries": [
+       "CHILAN_BERRY",
+       "CHARTI_BERRY",
+       "CHOPLE_BERRY",
+       "COLBUR_BERRY",
+       "OCCA_BERRY",
+       "SHUCA_BERRY"
+      ]
+     },
+     "lines": [
+      "(A pile of Berries lies under the Berry tree.)"
+     ]
+    }
+   },
+   {
     "text": "Poke Ball",
     "action": "EVENT",
     "no_tag": true,
@@ -2525927,6 +2527338,35 @@
     }
    },
    {
+    "text": "Berry pile",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "event": {
+     "world": "alola_side",
+     "berry_pile": {
+      "key": "al_poni_pile_n",
+      "crab": [
+       739,
+       41,
+       44
+      ],
+      "first": "PETAYA_BERRY",
+      "berries": [
+       "PASSHO_BERRY",
+       "ROSELI_BERRY",
+       "BABIRI_BERRY",
+       "YACHE_BERRY",
+       "PAYAPA_BERRY",
+       "WACAN_BERRY"
+      ]
+     },
+     "lines": [
+      "(A pile of Berries lies under the Berry tree.)"
+     ]
+    }
+   },
+   {
     "text": "Poke Ball",
     "action": "EVENT",
     "no_tag": true,
@@ -2525939,6 +2527379,35 @@
       "MAX_POTION": 1
      },
      "flag": "al_item_poni_wilds_2771"
+    }
+   },
+   {
+    "text": "Berry pile",
+    "action": "EVENT",
+    "_look": "unseen",
+    "no_tag": true,
+    "event": {
+     "world": "alola_side",
+     "berry_pile": {
+      "key": "al_poni_pile_ne",
+      "crab": [
+       739,
+       41,
+       44
+      ],
+      "first": "LIECHI_BERRY",
+      "berries": [
+       "RINDO_BERRY",
+       "COBA_BERRY",
+       "KASIB_BERRY",
+       "HABAN_BERRY",
+       "KEBIA_BERRY",
+       "TANGA_BERRY"
+      ]
+     },
+     "lines": [
+      "(A pile of Berries lies under the Berry tree.)"
+     ]
     }
    },
    {
@@ -2531516,7 +2532985,7 @@
      "ccccccccccccccccc......ccccccccccccccccc",
      "cccccccccccccccc........cccccccccccccccc",
      "ccccccccccccccc..........ccccccccccccccc",
-     "cccccccccccccc............cccccccccccccc",
+     "cccccccccccccc......N.....cccccccccccccc",
      "ccccccccccccc.......c.....cccccccccccccc",
      "cccccccccccccc.............ccccccccccccc",
      "ccccccccccccccccc..........ccccccccccccc",
@@ -2531560,7 +2533029,24 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_grotto_kommonium",
+      "event": {
+       "lines": [
+        "(Something glints on the pedestal in the middle of the cave.)",
+        "You found the Kommonium Z!"
+       ],
+       "gift_item": {
+        "KOMMONIUM_Z": 1
+       },
+       "flag": "al_grotto_kommonium"
+      }
+     }
+    ],
     "signs": [],
     "title": "Plains Grotto",
     "parts": true

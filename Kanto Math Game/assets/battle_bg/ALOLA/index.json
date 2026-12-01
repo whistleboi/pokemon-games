@@ -258,11 +258,6 @@
    "trainer": "hama3.png",
    "water": "sea3.png"
   },
-  "SECLUDED_SHORE": {
-   "wild": "hama3.png",
-   "trainer": "hama3.png",
-   "water": "sea3.png"
-  },
   "HAINA_DESERT": {
    "wild": "saba.png",
    "trainer": "saba.png"
@@ -372,7 +367,6 @@
    "leader": "cham.png",
    "gym": "cham.png"
   },
-  "ULTRA_SPACE": "para.png",
   "ULTRA_DEEP_SEA": "para.png",
   "MEGALO_TOWER": "m_ub2.png",
   "ULTRA_RUIN": {
