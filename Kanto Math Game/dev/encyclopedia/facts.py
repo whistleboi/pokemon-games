@@ -125,6 +125,7 @@ for k, v in UNOVA.items():   # (Unova's own file, merged the same way)
         DATA[k] = v
 KALOS = load("kalos_area_data.json")
 ALOLA = load("alola_area_data.json") if os.path.exists(os.path.join(A, "alola_area_data.json")) else {"STORY_PROGRESSION": {}}
+ALOLA_READY = any(m.get("id") == "alola_rr" for m in ALOLA.get("JOURNAL_MISSIONS", []))   # (the walkthrough shows Alola once its last batch is on the branch)
 for k, v in list(KALOS.items()) + list(ALOLA.items()):   # (Kalos's and Alola's own files, merged the same way; Alola only once it's on the branch)
     if k == "STORY_PROGRESSION":
         DATA[k] = dict(DATA[k], **v)
