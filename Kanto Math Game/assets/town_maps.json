@@ -2493006,7 +2493006,7 @@
     {
      "text": "Man in a kimono",
      "action": "EVENT",
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:al_grimsley.png",
      "condition": [
       "al_plumeria_r15",
       "not:al_ride_sharpedo"
@@ -2493028,7 +2493028,7 @@
        "Man in a kimono: Life is a gamble. Win or lose, you keep going."
       ]
      },
-     "_look": "sheet:kx_gentleman.png",
+     "_look": "sheet:al_grimsley.png",
      "condition": [
       "al_ride_sharpedo"
      ]
