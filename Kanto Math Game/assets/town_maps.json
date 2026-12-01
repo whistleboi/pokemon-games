@@ -2361305,7 +2361305,7 @@
       "battle": {
        "name": "Youngster Kevin",
        "class": "YOUNGSTER",
-       "sprite": "youngster.png",
+       "sprite": "sm_youngster_gen7.png",
        "team": [
         686
        ],
@@ -2361355,7 +2361355,7 @@
       "battle": {
        "name": "Lass Madison",
        "class": "LASS",
-       "sprite": "lass.png",
+       "sprite": "sm_lass_gen7.png",
        "team": [
         734
        ],
@@ -2361405,7 +2361405,7 @@
       "battle": {
        "name": "Swimmer Natasha",
        "class": "SWIMMER",
-       "sprite": "swimmer_f.png",
+       "sprite": "sm_swimmerf_gen7.png",
        "team": [
         278
        ],
@@ -2362101,7 +2362101,7 @@
         "battle": {
          "name": "Rising Star Joseph",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sm_acetrainer_gen7.png",
          "team": [
           23
          ],
@@ -2362228,7 +2362228,7 @@
         "battle": {
          "name": "Youngster Joey",
          "class": "YOUNGSTER",
-         "sprite": "youngster.png",
+         "sprite": "sm_youngster_gen7.png",
          "team": [
           2015
          ],
@@ -2362375,7 +2362375,7 @@
         "battle": {
          "name": "Preschooler Mia",
          "class": "PRESCHOOLER",
-         "sprite": "preschooler_f.png",
+         "sprite": "sm_preschoolerf.png",
          "team": [
           11
          ],
@@ -2363663,7 +2363663,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         41
        ],
@@ -2363699,7 +2363699,7 @@
       "battle": {
        "name": "Captain Ilima",
        "class": "TRIAL_CAPTAIN",
-       "sprite": "ilima_trial_captain.png",
+       "sprite": "sm_ilima.png",
        "team": [
         734,
         235
@@ -2363749,7 +2363749,7 @@
       "battle": {
        "name": "Captain Ilima",
        "class": "TRIAL_CAPTAIN",
-       "sprite": "ilima_trial_captain.png",
+       "sprite": "sm_ilima.png",
        "team": [
         734,
         235
@@ -2363799,7 +2363799,7 @@
       "battle": {
        "name": "Captain Ilima",
        "class": "TRIAL_CAPTAIN",
-       "sprite": "ilima_trial_captain.png",
+       "sprite": "sm_ilima.png",
        "team": [
         734,
         235
@@ -2364194,7 +2364194,7 @@
         "battle": {
          "name": "Gentleman Reginald",
          "class": "GENTLEMAN",
-         "sprite": "gentleman.png",
+         "sprite": "sm_gentleman_gen7.png",
          "team": [
           206
          ],
@@ -2366032,7 +2366032,7 @@
       "battle": {
        "name": "Pokemon Trainer Hau",
        "class": "PKMN_TRAINER",
-       "sprite": "hau.png",
+       "sprite": "sm_hau.png",
        "team": [
         728,
         714,
@@ -2366512,7 +2366512,7 @@
       "battle": {
        "name": "Captain Ilima",
        "class": "CAPTAIN",
-       "sprite": "ilima_trial_captain.png",
+       "sprite": "sm_ilima.png",
        "team": [
         735,
         235,
@@ -2366875,7 +2366875,7 @@
       "battle": {
        "name": "Ultra Recon Squad Dulse",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "sm_acetrainer_gen7.png",
        "team": [
         676
        ],
@@ -2366910,7 +2366910,7 @@
       "battle": {
        "name": "Ultra Recon Squad Soliera",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_f.png",
+       "sprite": "sm_acetrainerf_gen7.png",
        "team": [
         676
        ],
@@ -2367068,7 +2367068,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         96
        ],
@@ -2367139,7 +2367139,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "hau.png",
+       "sprite": "sm_hau.png",
        "team": [
         734
        ],
@@ -2367184,7 +2367184,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "hau.png",
+       "sprite": "sm_hau.png",
        "team": [
         2001
        ],
@@ -2367238,7 +2367238,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "hau.png",
+       "sprite": "sm_hau.png",
        "team": [
         734
        ],
@@ -2367282,7 +2367282,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "hau.png",
+       "sprite": "sm_hau.png",
        "team": [
         2001
        ],
@@ -2367335,7 +2367335,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "hau.png",
+       "sprite": "sm_hau.png",
        "team": [
         735
        ],
@@ -2367381,7 +2367381,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "hau.png",
+       "sprite": "sm_hau.png",
        "team": [
         2002
        ],
@@ -2367545,7 +2367545,7 @@
         "battle": {
          "name": "Totem Gumshoos",
          "class": "POKEMON",
-         "sprite": "hau.png",
+         "sprite": "sm_hau.png",
          "team": [
           735
          ],
@@ -2367604,7 +2367604,7 @@
         "battle": {
          "name": "Totem Raticate",
          "class": "POKEMON",
-         "sprite": "hau.png",
+         "sprite": "sm_hau.png",
          "team": [
           2002
          ],
@@ -2369508,7 +2369508,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         2001
        ],
@@ -2370461,7 +2370461,7 @@
       "battle": {
        "name": "Team Skull Gladion",
        "class": "SKULL",
-       "sprite": "gladion.png",
+       "sprite": "sm_gladion.png",
        "team": [
         570,
         772,
@@ -2371017,7 +2371017,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "lana.png",
+       "sprite": "sm_lana.png",
        "team": [
         751
        ],
@@ -2371064,7 +2371064,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "lana.png",
+       "sprite": "sm_lana.png",
        "team": [
         746
        ],
@@ -2371126,7 +2371126,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "lana.png",
+       "sprite": "sm_lana.png",
        "team": [
         746
        ],
@@ -2371173,7 +2371173,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "lana.png",
+       "sprite": "sm_lana.png",
        "team": [
         751
        ],
@@ -2371397,7 +2371397,7 @@
         "battle": {
          "name": "Totem Araquanid",
          "class": "POKEMON",
-         "sprite": "lana.png",
+         "sprite": "sm_lana.png",
          "team": [
           752
          ],
@@ -2371716,7 +2371716,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         96
        ],
@@ -2372912,7 +2372912,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         96
        ],
@@ -2373330,7 +2373330,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         23
        ],
@@ -2373366,7 +2373366,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         757
        ],
@@ -2373802,7 +2373802,7 @@
       "battle": {
        "name": "Office Worker Dugal",
        "class": "OFFICE_WORKER",
-       "sprite": "gentleman.png",
+       "sprite": "sm_gentleman_gen7.png",
        "team": [
         366
        ],
@@ -2374616,7 +2374616,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         2002
        ],
@@ -2374783,7 +2374783,7 @@
       "battle": {
        "name": "Team Skull Admin Plumeria",
        "class": "SKULL",
-       "sprite": "plumeria.png",
+       "sprite": "sm_plumeria.png",
        "team": [
         42,
         757
@@ -2374993,7 +2374993,7 @@
       "battle": {
        "name": "Island Kahuna Olivia",
        "class": "KAHUNA",
-       "sprite": "olivia_kahuna_akala_grand_trial.png",
+       "sprite": "sm_olivia.png",
        "team": [
         347,
         345,
@@ -2376178,7 +2376178,7 @@
       "battle": {
        "name": "Captain Kiawe",
        "class": "CAPTAIN",
-       "sprite": "kiawe.png",
+       "sprite": "sm_kiawe.png",
        "team": [
         59,
         663,
@@ -2376435,7 +2376435,7 @@
          "battle": {
           "name": "Wild Pokemon",
           "class": "POKEMON",
-          "sprite": "kiawe.png",
+          "sprite": "sm_kiawe.png",
           "team": [
            2018
           ],
@@ -2376502,7 +2376502,7 @@
          "battle": {
           "name": "Hiker David",
           "class": "HIKER",
-          "sprite": "hiker.png",
+          "sprite": "sm_hiker_gen7.png",
           "team": [
            126
           ],
@@ -2376570,7 +2376570,7 @@
          "battle": {
           "name": "Totem Marowak",
           "class": "POKEMON",
-          "sprite": "kiawe.png",
+          "sprite": "sm_kiawe.png",
           "team": [
            2018
           ],
@@ -2376954,7 +2376954,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "scientist.png",
+       "sprite": "sm_scientist_gen7.png",
        "team": [
         2009,
         733
@@ -2377001,7 +2377001,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "scientist.png",
+       "sprite": "sm_scientist_gen7.png",
        "team": [
         59
        ],
@@ -2377046,7 +2377046,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "scientist.png",
+       "sprite": "sm_scientist_gen7.png",
        "team": [
         57
        ],
@@ -2377105,7 +2377105,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "scientist.png",
+       "sprite": "sm_scientist_gen7.png",
        "team": [
         24,
         754
@@ -2377152,7 +2377152,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "scientist.png",
+       "sprite": "sm_scientist_gen7.png",
        "team": [
         352,
         508
@@ -2377199,7 +2377199,7 @@
       "battle": {
        "name": "Aether Employee",
        "class": "AETHER_EMPLOYEE",
-       "sprite": "scientist.png",
+       "sprite": "sm_scientist_gen7.png",
        "team": [
         47,
         426,
@@ -2377422,7 +2377422,7 @@
         "battle": {
          "name": "Team Skull Boss Guzma",
          "class": "SKULL_BOSS",
-         "sprite": "guzma.png",
+         "sprite": "sm_guzma.png",
          "team": [
           768,
           284,
@@ -2377499,7 +2377499,7 @@
         "battle": {
          "name": "Team Skull Grunt",
          "class": "SKULL",
-         "sprite": "skull_grunt.png",
+         "sprite": "sm_skullgrunt.png",
          "team": [
           42
          ],
@@ -2377544,7 +2377544,7 @@
         "battle": {
          "name": "Team Skull Grunt",
          "class": "SKULL",
-         "sprite": "skull_grunt.png",
+         "sprite": "sm_skullgrunt.png",
          "team": [
           2002
          ],
@@ -2377632,7 +2377632,7 @@
           "partner": {
            "name": "Gladion",
            "class": "SKULL",
-           "sprite": "gladion.png",
+           "sprite": "sm_gladion.png",
            "team": [
             772,
             42,
@@ -2377666,7 +2377666,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "scientist.png",
+           "sprite": "sm_scientist_gen7.png",
            "team": [
             166,
             247
@@ -2377729,7 +2377729,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "scientist.png",
+         "sprite": "sm_scientist_gen7.png",
          "team": [
           345
          ],
@@ -2377744,7 +2377744,7 @@
           "partner": {
            "name": "Hau",
            "class": "PKMN_TRAINER",
-           "sprite": "hau.png",
+           "sprite": "sm_hau.png",
            "team": [
             2003,
             136,
@@ -2377825,7 +2377825,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "scientist.png",
+           "sprite": "sm_scientist_gen7.png",
            "team": [
             347
            ],
@@ -2377874,7 +2377874,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "scientist.png",
+         "sprite": "sm_scientist_gen7.png",
          "team": [
           126,
           229
@@ -2377891,7 +2377891,7 @@
           "partner": {
            "name": "Hau",
            "class": "PKMN_TRAINER",
-           "sprite": "hau.png",
+           "sprite": "sm_hau.png",
            "team": [
             2003,
             136,
@@ -2377972,7 +2377972,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "scientist.png",
+           "sprite": "sm_scientist_gen7.png",
            "team": [
             125,
             310
@@ -2378636,7 +2378636,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "scientist.png",
+         "sprite": "sm_scientist_gen7.png",
          "team": [
           2016
          ],
@@ -2378681,7 +2378681,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "scientist.png",
+         "sprite": "sm_scientist_gen7.png",
          "team": [
           82
          ],
@@ -2378726,7 +2378726,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "scientist.png",
+         "sprite": "sm_scientist_gen7.png",
          "team": [
           233
          ],
@@ -2378953,7 +2378953,7 @@
         "battle": {
          "name": "Aether Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "scientist.png",
+         "sprite": "sm_scientist_gen7.png",
          "team": [
           367
          ],
@@ -2378968,7 +2378968,7 @@
           "second_trainer": {
            "name": "Aether Employee",
            "class": "AETHER_EMPLOYEE",
-           "sprite": "scientist.png",
+           "sprite": "sm_scientist_gen7.png",
            "team": [
             368
            ],
@@ -2379085,7 +2379085,7 @@
         "battle": {
          "name": "Ultra Recon Squad Dulse",
          "class": "ULTRA_RECON_SQUAD",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sm_acetrainer_gen7.png",
          "team": [
           803
          ],
@@ -2379123,7 +2379123,7 @@
         "battle": {
          "name": "Ultra Recon Squad Soliera",
          "class": "ULTRA_RECON_SQUAD",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           803
          ],
@@ -2379261,7 +2379261,7 @@
         "battle": {
          "name": "Aether President Lusamine",
          "class": "AETHER_PRESIDENT",
-         "sprite": "lusamine.png",
+         "sprite": "sm_lusamine.png",
          "team": [
           36,
           549,
@@ -2379658,7 +2379658,7 @@
       "battle": {
        "name": "Rising Star Nainoa",
        "class": "ACE_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "sm_acetrainer_gen7.png",
        "team": [
         225,
         749
@@ -2379723,7 +2379723,7 @@
       "battle": {
        "name": "Janitor Shawn",
        "class": "JANITOR",
-       "sprite": "b2_worker.png",
+       "sprite": "sm_janitor_gen7.png",
        "team": [
         2016
        ],
@@ -2379771,7 +2379771,7 @@
       "battle": {
        "name": "Ace Trainer Chase",
        "class": "ACE_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "sm_acetrainer_gen7.png",
        "team": [
         2015
        ],
@@ -2379821,7 +2379821,7 @@
       "battle": {
        "name": "Island Kahuna Nanu",
        "class": "KAHUNA",
-       "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+       "sprite": "sm_nanu.png",
        "team": [
         302,
         552,
@@ -2379920,7 +2379920,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         747
        ],
@@ -2380601,7 +2380601,7 @@
         "battle": {
          "name": "Kantonian Gym Leader",
          "class": "KANTONIAN_GYM",
-         "sprite": "blackbelt.png",
+         "sprite": "sm_blackbelt_gen7.png",
          "team": [
           67
          ],
@@ -2380639,7 +2380639,7 @@
         "battle": {
          "name": "Kantonian Gym Leader",
          "class": "KANTONIAN_GYM",
-         "sprite": "blackbelt.png",
+         "sprite": "sm_blackbelt_gen7.png",
          "team": [
           68
          ],
@@ -2380683,7 +2380683,7 @@
         "battle": {
          "name": "Kantonian Gym Lee",
          "class": "KANTONIAN_GYM",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           572
          ],
@@ -2380716,7 +2380716,7 @@
         "battle": {
          "name": "Kantonian Gym Lee",
          "class": "KANTONIAN_GYM",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           573
          ],
@@ -2380762,7 +2380762,7 @@
         "battle": {
          "name": "Kantonian Gym Adrian",
          "class": "KANTONIAN_GYM",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           238
          ],
@@ -2380795,7 +2380795,7 @@
         "battle": {
          "name": "Kantonian Gym Adrian",
          "class": "KANTONIAN_GYM",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           124
          ],
@@ -2380975,7 +2380975,7 @@
         "battle": {
          "name": "Kantonian Gym Dallas",
          "class": "KANTONIAN_GYM",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           753
          ],
@@ -2381008,7 +2381008,7 @@
         "battle": {
          "name": "Kantonian Gym Dallas",
          "class": "KANTONIAN_GYM",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           754
          ],
@@ -2381054,7 +2381054,7 @@
         "battle": {
          "name": "Kantonian Gym Blair",
          "class": "KANTONIAN_GYM",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           742
          ],
@@ -2381087,7 +2381087,7 @@
         "battle": {
          "name": "Kantonian Gym Blair",
          "class": "KANTONIAN_GYM",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           743
          ],
@@ -2381627,7 +2381627,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         228
        ],
@@ -2381663,7 +2381663,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         42
        ],
@@ -2381970,7 +2381970,7 @@
       "battle": {
        "name": "Captain Sophocles",
        "class": "CAPTAIN",
-       "sprite": "sophocles.png",
+       "sprite": "sm_sophocles.png",
        "team": [
         777,
         462,
@@ -2382270,7 +2382270,7 @@
           "battle": {
            "name": "Wild Pokemon",
            "class": "POKEMON",
-           "sprite": "sophocles.png",
+           "sprite": "sm_sophocles.png",
            "team": [
             239
            ],
@@ -2382336,7 +2382336,7 @@
           "battle": {
            "name": "Wild Pokemon",
            "class": "POKEMON",
-           "sprite": "sophocles.png",
+           "sprite": "sm_sophocles.png",
            "team": [
             125
            ],
@@ -2382403,7 +2382403,7 @@
           "battle": {
            "name": "Totem Togedemaru",
            "class": "POKEMON",
-           "sprite": "sophocles.png",
+           "sprite": "sm_sophocles.png",
            "team": [
             777
            ],
@@ -2383461,7 +2383461,7 @@
         "battle": {
          "name": "Island Kahuna Nanu",
          "class": "KAHUNA",
-         "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+         "sprite": "sm_nanu.png",
          "team": [
           302,
           359,
@@ -2383550,7 +2383550,7 @@
         "battle": {
          "name": "Island Kahuna Nanu",
          "class": "KAHUNA",
-         "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+         "sprite": "sm_nanu.png",
          "team": [
           302,
           359,
@@ -2384215,7 +2384215,7 @@
       "battle": {
        "name": "Veteran Angus",
        "class": "VETERAN",
-       "sprite": "veteran.png",
+       "sprite": "sm_veteran_gen7.png",
        "team": [
         372,
         705,
@@ -2384498,7 +2384498,7 @@
       "battle": {
        "name": "Sandygast",
        "class": "WILD",
-       "sprite": "youngster.png",
+       "sprite": "sm_youngster_gen7.png",
        "team": [
         769
        ],
@@ -2384602,7 +2384602,7 @@
       "battle": {
        "name": "Team Skull Admin Plumeria",
        "class": "SKULL",
-       "sprite": "plumeria.png",
+       "sprite": "sm_plumeria.png",
        "team": [
         42,
         758
@@ -2384688,7 +2384688,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         568
        ],
@@ -2384902,7 +2384902,7 @@
         "battle": {
          "name": "Team Skull Gladion",
          "class": "SKULL",
-         "sprite": "gladion.png",
+         "sprite": "sm_gladion.png",
          "team": [
           42,
           571,
@@ -2385022,7 +2385022,7 @@
         "battle": {
          "name": "Kahuna Nanu",
          "class": "KAHUNA",
-         "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+         "sprite": "sm_nanu.png",
          "team": [
           302,
           359,
@@ -2385525,7 +2385525,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "acerola.png",
+       "sprite": "sm_acerola.png",
        "team": [
         94
        ],
@@ -2385573,7 +2385573,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "acerola.png",
+       "sprite": "sm_acerola.png",
        "team": [
         93
        ],
@@ -2385620,7 +2385620,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "acerola.png",
+       "sprite": "sm_acerola.png",
        "team": [
         92
        ],
@@ -2385762,7 +2385762,7 @@
         "battle": {
          "name": "Totem Mimikyu",
          "class": "POKEMON",
-         "sprite": "acerola.png",
+         "sprite": "sm_acerola.png",
          "team": [
           778
          ],
@@ -2386344,7 +2386344,7 @@
         "battle": {
          "name": "Pokemon Trainer Anabel",
          "class": "PKMN_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           65,
           461,
@@ -2386440,7 +2386440,7 @@
         "battle": {
          "name": "Captain Mina",
          "class": "CAPTAIN",
-         "sprite": "mina.png",
+         "sprite": "sm_mina.png",
          "team": [
           707,
           210,
@@ -2386529,7 +2386529,7 @@
         "battle": {
          "name": "Captain Mina",
          "class": "CAPTAIN",
-         "sprite": "mina.png",
+         "sprite": "sm_mina.png",
          "team": [
           707,
           210,
@@ -2387054,7 +2387054,7 @@
       "battle": {
        "name": "Captain Mallow",
        "class": "CAPTAIN",
-       "sprite": "mallow.png",
+       "sprite": "sm_mallow.png",
        "team": [
         709,
         756,
@@ -2387133,7 +2387133,7 @@
       "battle": {
        "name": "Captain Lana",
        "class": "CAPTAIN",
-       "sprite": "lana.png",
+       "sprite": "sm_lana.png",
        "team": [
         171,
         91,
@@ -2387228,7 +2387228,7 @@
        "battle": {
         "name": "Totem Lurantis",
         "class": "POKEMON",
-        "sprite": "mallow.png",
+        "sprite": "sm_mallow.png",
         "team": [
          754
         ],
@@ -2387413,7 +2387413,7 @@
         "battle": {
          "name": "Wild Pokemon",
          "class": "POKEMON",
-         "sprite": "mallow.png",
+         "sprite": "sm_mallow.png",
          "team": [
           753
          ],
@@ -2387658,7 +2387658,7 @@
         "battle": {
          "name": "Wild Pokemon",
          "class": "POKEMON",
-         "sprite": "mallow.png",
+         "sprite": "sm_mallow.png",
          "team": [
           764
          ],
@@ -2387892,7 +2387892,7 @@
         "battle": {
          "name": "Wild Pokemon",
          "class": "POKEMON",
-         "sprite": "mallow.png",
+         "sprite": "sm_mallow.png",
          "team": [
           185
          ],
@@ -2388552,7 +2388552,7 @@
         "battle": {
          "name": "Team Skull Grunt",
          "class": "SKULL",
-         "sprite": "skull_grunt.png",
+         "sprite": "sm_skullgrunt.png",
          "team": [
           568
          ],
@@ -2388678,7 +2388678,7 @@
         "battle": {
          "name": "Pokemon Trainer Dexio",
          "class": "PKMN_TRAINER",
-         "sprite": "dexio.png",
+         "sprite": "sm_dexio.png",
          "team": [
           196,
           2003,
@@ -2390319,7 +2390319,7 @@
         "battle": {
          "name": "Team Skull Grunt",
          "class": "SKULL",
-         "sprite": "skull_grunt.png",
+         "sprite": "sm_skullgrunt.png",
          "team": [
           2002
          ],
@@ -2390367,7 +2390367,7 @@
         "battle": {
          "name": "Team Skull Grunt",
          "class": "SKULL",
-         "sprite": "skull_grunt.png",
+         "sprite": "sm_skullgrunt.png",
          "team": [
           2001
          ],
@@ -2390517,7 +2390517,7 @@
         "battle": {
          "name": "Team Skull Boss Guzma",
          "class": "SKULL",
-         "sprite": "guzma.png",
+         "sprite": "sm_guzma.png",
          "team": [
           768,
           284,
@@ -2391180,7 +2391180,7 @@
         "battle": {
          "name": "Pokemon Trainer Gladion",
          "class": "PKMN_TRAINER",
-         "sprite": "gladion.png",
+         "sprite": "sm_gladion.png",
          "team": [
           169,
           571,
@@ -2391476,7 +2391476,7 @@
         "battle": {
          "name": "Hiker Anuhea",
          "class": "HIKER",
-         "sprite": "hiker.png",
+         "sprite": "sm_hiker_gen7.png",
          "team": [
           526
          ],
@@ -2391728,7 +2391728,7 @@
         "battle": {
          "name": "Ace Trainer Seth",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sm_acetrainer_gen7.png",
          "team": [
           123,
           687
@@ -2391773,7 +2391773,7 @@
         "battle": {
          "name": "Ace Trainer Kailee",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           756,
           36
@@ -2391818,7 +2391818,7 @@
         "battle": {
          "name": "Veteran Alonsa",
          "class": "VETERAN",
-         "sprite": "veteran.png",
+         "sprite": "sm_veteran_gen7.png",
          "team": [
           108,
           706
@@ -2391875,7 +2391875,7 @@
         "battle": {
          "name": "Worker Ovid",
          "class": "WORKER",
-         "sprite": "b2_worker.png",
+         "sprite": "sm_janitor_gen7.png",
          "team": [
           369
          ],
@@ -2392070,7 +2392070,7 @@
         "battle": {
          "name": "Black Belt Allon",
          "class": "BLACK_BELT",
-         "sprite": "blackbelt.png",
+         "sprite": "sm_blackbelt_gen7.png",
          "team": [
           619,
           68
@@ -2392115,7 +2392115,7 @@
         "battle": {
          "name": "Black Belt Eimar",
          "class": "BLACK_BELT",
-         "sprite": "blackbelt.png",
+         "sprite": "sm_blackbelt_gen7.png",
          "team": [
           760
          ],
@@ -2392158,7 +2392158,7 @@
         "battle": {
          "name": "Black Belt Craig",
          "class": "BLACK_BELT",
-         "sprite": "blackbelt.png",
+         "sprite": "sm_blackbelt_gen7.png",
          "team": [
           740
          ],
@@ -2392201,7 +2392201,7 @@
         "battle": {
          "name": "Black Belt Jason",
          "class": "BLACK_BELT",
-         "sprite": "blackbelt.png",
+         "sprite": "sm_blackbelt_gen7.png",
          "team": [
           701,
           675
@@ -2392395,7 +2392395,7 @@
         "battle": {
          "name": "Backpacker Peren",
          "class": "BACKPACKER",
-         "sprite": "b2_backpacker_f.png",
+         "sprite": "sm_backpackerf.png",
          "team": [
           587
          ],
@@ -2392438,7 +2392438,7 @@
         "battle": {
          "name": "Veteran Ella",
          "class": "VETERAN",
-         "sprite": "veteran.png",
+         "sprite": "sm_veteran_gen7.png",
          "team": [
           668,
           344,
@@ -2392499,7 +2392499,7 @@
         "battle": {
          "name": "Collector Minty",
          "class": "COLLECTOR",
-         "sprite": "pt_collector.png",
+         "sprite": "sm_collector_gen7.png",
          "team": [
           671
          ],
@@ -2392542,7 +2392542,7 @@
         "battle": {
          "name": "Ace Trainer Jada",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_f.png",
+         "sprite": "sm_acetrainerf_gen7.png",
          "team": [
           584,
           429
@@ -2392602,7 +2392602,7 @@
         "battle": {
          "name": "Veteran Breon",
          "class": "VETERAN",
-         "sprite": "veteran.png",
+         "sprite": "sm_veteran_gen7.png",
          "team": [
           362,
           625,
@@ -2392668,7 +2392668,7 @@
         "battle": {
          "name": "Ace Trainer Kaimana",
          "class": "ACE_TRAINER",
-         "sprite": "acetrainer_m.png",
+         "sprite": "sm_acetrainer_gen7.png",
          "team": [
           738,
           205
@@ -2393055,7 +2393055,7 @@
         "battle": {
          "name": "Veteran Aristo",
          "class": "VETERAN",
-         "sprite": "veteran.png",
+         "sprite": "sm_veteran_gen7.png",
          "team": [
           703,
           324,
@@ -2393435,7 +2393435,7 @@
         "battle": {
          "name": "Elite Four Molayne",
          "class": "ELITE_FOUR",
-         "sprite": "molayne.png",
+         "sprite": "sm_molayne.png",
          "team": [
           707,
           625,
@@ -2393516,7 +2393516,7 @@
         "battle": {
          "name": "Elite Four Molayne",
          "class": "ELITE_FOUR",
-         "sprite": "molayne.png",
+         "sprite": "sm_molayne.png",
          "team": [
           707,
           625,
@@ -2393670,7 +2393670,7 @@
         "battle": {
          "name": "Elite Four Olivia",
          "class": "ELITE_FOUR",
-         "sprite": "olivia.png",
+         "sprite": "sm_olivia.png",
          "team": [
           348,
           346,
@@ -2393751,7 +2393751,7 @@
         "battle": {
          "name": "Elite Four Olivia",
          "class": "ELITE_FOUR",
-         "sprite": "olivia.png",
+         "sprite": "sm_olivia.png",
          "team": [
           348,
           346,
@@ -2393902,7 +2393902,7 @@
         "battle": {
          "name": "Elite Four Acerola",
          "class": "ELITE_FOUR",
-         "sprite": "acerola.png",
+         "sprite": "sm_acerola.png",
          "team": [
           354,
           426,
@@ -2393983,7 +2393983,7 @@
         "battle": {
          "name": "Elite Four Acerola",
          "class": "ELITE_FOUR",
-         "sprite": "acerola.png",
+         "sprite": "sm_acerola.png",
          "team": [
           354,
           426,
@@ -2394137,7 +2394137,7 @@
         "battle": {
          "name": "Elite Four Kahili",
          "class": "ELITE_FOUR",
-         "sprite": "kahili.png",
+         "sprite": "sm_kahili.png",
          "team": [
           628,
           701,
@@ -2394218,7 +2394218,7 @@
         "battle": {
          "name": "Elite Four Kahili",
          "class": "ELITE_FOUR",
-         "sprite": "kahili.png",
+         "sprite": "sm_kahili.png",
          "team": [
           628,
           701,
@@ -2394407,7 +2394407,7 @@
         "battle": {
          "name": "Pokemon Trainer Hau",
          "class": "PKMN_TRAINER",
-         "sprite": "hau.png",
+         "sprite": "sm_hau.png",
          "team": [
           2003,
           136,
@@ -2397678,7 +2397678,7 @@
         "battle": {
          "name": "Captain Mina",
          "class": "CAPTAIN",
-         "sprite": "mina.png",
+         "sprite": "sm_mina.png",
          "team": [
           303,
           210,
@@ -2397745,7 +2397745,7 @@
         "battle": {
          "name": "Totem Ribombee",
          "class": "POKEMON",
-         "sprite": "mina.png",
+         "sprite": "sm_mina.png",
          "team": [
           743
          ],
@@ -2398312,7 +2398312,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         23
        ],
@@ -2398348,7 +2398348,7 @@
       "battle": {
        "name": "Team Skull Grunt",
        "class": "SKULL",
-       "sprite": "skull_grunt.png",
+       "sprite": "sm_skullgrunt.png",
        "team": [
         753,
         747,
@@ -2399388,7 +2399388,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "lillie.png",
+       "sprite": "sm_lillie.png",
        "team": [
         127
        ],
@@ -2399446,7 +2399446,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "lillie.png",
+       "sprite": "sm_lillie.png",
        "team": [
         127
        ],
@@ -2399506,7 +2399506,7 @@
       "battle": {
        "name": "Island Kahuna Hapu",
        "class": "KAHUNA",
-       "sprite": "hapu_kahuna_poni_grand_trial.png",
+       "sprite": "sm_hapu.png",
        "team": [
         623,
         423,
@@ -2401583,7 +2401583,7 @@
       "battle": {
        "name": "Ultra Recon Squad Dulse",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_m.png",
+       "sprite": "sm_acetrainer_gen7.png",
        "team": [
         803
        ],
@@ -2401625,7 +2401625,7 @@
       "battle": {
        "name": "Ultra Recon Squad Soliera",
        "class": "PKMN_TRAINER",
-       "sprite": "acetrainer_f.png",
+       "sprite": "sm_acetrainerf_gen7.png",
        "team": [
         803
        ],
@@ -2402690,7 +2402690,7 @@
         "battle": {
          "name": "Totem Kommo-o",
          "class": "POKEMON",
-         "sprite": "hapu_kahuna_poni_grand_trial.png",
+         "sprite": "sm_hapu.png",
          "team": [
           784
          ],
@@ -2402846,7 +2402846,7 @@
         "battle": {
          "name": "Wild Pokemon",
          "class": "POKEMON",
-         "sprite": "hapu_kahuna_poni_grand_trial.png",
+         "sprite": "sm_hapu.png",
          "team": [
           783
          ],
@@ -2402892,7 +2402892,7 @@
         "battle": {
          "name": "Wild Pokemon",
          "class": "POKEMON",
-         "sprite": "hapu_kahuna_poni_grand_trial.png",
+         "sprite": "sm_hapu.png",
          "team": [
           782
          ],
@@ -2403394,7 +2403394,7 @@
       "battle": {
        "name": "Pokemon Trainer Dexio",
        "class": "PKMN_TRAINER",
-       "sprite": "dexio.png",
+       "sprite": "sm_dexio.png",
        "team": [
         196,
         2003,
@@ -2404559,7 +2404559,7 @@
         "battle": {
          "name": "Necrozma",
          "class": "POKEMON",
-         "sprite": "lillie.png",
+         "sprite": "sm_lillie.png",
          "team": [
           7001
          ],
@@ -2404611,7 +2404611,7 @@
         "battle": {
          "name": "Necrozma",
          "class": "POKEMON",
-         "sprite": "lillie.png",
+         "sprite": "sm_lillie.png",
          "team": [
           7002
          ],
@@ -2404817,7 +2404817,7 @@
       "battle": {
        "name": "Ultra Necrozma",
        "class": "POKEMON",
-       "sprite": "lillie.png",
+       "sprite": "sm_lillie.png",
        "team": [
         7003
        ],
@@ -2405242,7 +2405242,7 @@
         "partner": {
          "name": "Pokemon Trainer Lillie",
          "class": "PKMN_TRAINER",
-         "sprite": "lillie.png",
+         "sprite": "sm_lillie.png",
          "team": [
           35
          ],
@@ -2405262,7 +2405262,7 @@
         "second_trainer": {
          "name": "Aether Foundation Employee",
          "class": "AETHER_EMPLOYEE",
-         "sprite": "scientist.png",
+         "sprite": "sm_scientist_gen7.png",
          "team": [
           210,
           560,
@@ -2405628,7 +2405628,7 @@
           "partner": {
            "name": "Pokemon Trainer Guzma",
            "class": "PKMN_TRAINER",
-           "sprite": "guzma.png",
+           "sprite": "sm_guzma.png",
            "team": [
             768,
             738,

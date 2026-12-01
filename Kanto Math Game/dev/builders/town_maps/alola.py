@@ -391,11 +391,11 @@ def _town_trainer(name, cls, sprite, sheet, team, levels, flag, won, after, cond
 # The outskirts' trainers (Ultra Moon's 26 Kevin, 1 Madison, 512 Natasha; Bulbapedia part 2: by the grass north of the
 # beach and on the sand), standing where the file's Youngster (943), Lass (896) and swimmer (929) people are.
 OUTSKIRTS_PEOPLE = {
-    13: _town_trainer("Youngster Kevin", "YOUNGSTER", "youngster.png", "kx_youngster.png", [686], [6], "sm_tr_kevin",
+    13: _town_trainer("Youngster Kevin", "YOUNGSTER", "sm_youngster_gen7.png", "kx_youngster.png", [686], [6], "sm_tr_kevin",
                       "Kevin: Whoa, you're good!", "Kevin: Inkay's Topsy-Turvy... I'll get it working next time!", [STARTED]),
-    11: _town_trainer("Lass Madison", "LASS", "lass.png", "kx_lass.png", [734], [6], "sm_tr_madison",
+    11: _town_trainer("Lass Madison", "LASS", "sm_lass_gen7.png", "kx_lass.png", [734], [6], "sm_tr_madison",
                       "Madison: My Yungoos! You win this time.", "Madison: Yungoos just loves to eat. Like me!", [STARTED]),
-    12: _town_trainer("Swimmer Natasha", "SWIMMER", "swimmer_f.png", "kx_swimmer_f.png", [278], [7], "sm_tr_natasha",
+    12: _town_trainer("Swimmer Natasha", "SWIMMER", "sm_swimmerf_gen7.png", "kx_swimmer_f.png", [278], [7], "sm_tr_natasha",
                       "Natasha: Splash! You swept me away!", "Natasha: The sea here is so warm. I could swim all day!", [STARTED]),
 }
 HAUOLI_OUTSKIRTS = town("HAUOLI_OUTSKIRTS", OUTSKIRTS_PEOPLE, {301: ("house", "home"), 302: ("house", "lab")}, OUTSKIRTS_ROOMS,
@@ -603,7 +603,7 @@ _people(_school, "ALOLA_SCHOOL_62", {
                  "Hiromi: The incinerator's hot - I train by it to get used to tough spots!"),
     9: _student("Youngster Joey", "sheet:kx_youngster.png", "al_school_joey", (),
                 ["Joey: You're the new kid! Let's see what you've got!"],
-                _fight("Youngster Joey", "YOUNGSTER", "youngster.png", [2015], [7],
+                _fight("Youngster Joey", "YOUNGSTER", "sm_youngster_gen7.png", [2015], [7],
                        {2015: ["POUND", "POISON-GAS"]}, "Joey: My Grimer... it's still the best!"),
                 "Joey: Alolan Grimer have crystals in their mouths, from the toxins they eat."),
     11: [{"text": "Rising Star Joseph", "action": "EVENT", "_look": "sheet:kx_rising_star_m.png",
@@ -612,7 +612,7 @@ _people(_school, "ALOLA_SCHOOL_62", {
          {"text": "Rising Star Joseph", "action": "EVENT", "_look": "sheet:kx_rising_star_m.png",
           "condition": [B0_DONE, "not:al_school_joseph"] + list(_SCHOOL_KIDS),
           "event": {"lines": ["Joseph: You beat the others? Then you face the top student!"], "flag": "al_school_joseph",
-                    "battle": _fight("Rising Star Joseph", "ACE_TRAINER", "acetrainer_m.png", [23], [8],
+                    "battle": _fight("Rising Star Joseph", "ACE_TRAINER", "sm_acetrainer_gen7.png", [23], [8],
                                      {23: ["WRAP", "BITE"]}, "Joseph: You're the real deal. Take this!", balls=2)}},
          {"text": "Rising Star Joseph", "action": "EVENT", "_look": "sheet:kx_rising_star_m.png",
           "condition": ["al_school_joseph", "not:al_school_tm"],
@@ -627,7 +627,7 @@ _c58 = HAUOLI_OUTSKIRTS["rooms"]["school_58"]
 _people(_c58, "ALOLA_SCHOOL_58", {
     1: _student("Preschooler Mia", "sheet:kx_preschooler_f.png", "al_school_mia", (),
                 ["Mia: I'm the class helper! Battle me!"],
-                _fight("Preschooler Mia", "PRESCHOOLER", "preschooler_f.png", [11], [7], {11: ["HARDEN", "TACKLE"]},
+                _fight("Preschooler Mia", "PRESCHOOLER", "sm_preschoolerf.png", [11], [7], {11: ["HARDEN", "TACKLE"]},
                        "Mia: My Metapod tried its best..."),
                 "Mia: Metapod just hardens. But one day it'll be a Butterfree!")})
 _EMILY = {"725": [728], "728": [722], "722": [725]}   # (yours -> hers: Ultra Moon 485-487, the starter that beats yours)
@@ -658,14 +658,14 @@ _HAU_SKULL = [
                          "Team Skull Grunt: Yo yo! Hand over those island challenge amulets!",
                          "Hau: Two of them? I'll take this one - you get the other!"],
                "flag": "al_hauoli_skull",
-               "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [41], [9], None,
+               "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [41], [9], None,
                                 "Grunt: Ugh... We're outta here! Skull out!", balls=2)}},
 ] + [
     {"text": "Captain Ilima", "action": "EVENT", "_look": _ILIMA,
      "condition": ["al_hauoli_skull", "not:al_ilima_battled", "world:alola_starter:%d" % yours],
      "event": {"lines": ["Ilima: Bravo! Team Skull is no match for you. I'll heal your Pokemon - then show me what "
                          "you can do before my trial!"], "heal": True, "flag": "al_ilima_battled",
-               "battle": _fight("Captain Ilima", "TRIAL_CAPTAIN", "ilima_trial_captain.png", *_ILIMA_TEAM,
+               "battle": _fight("Captain Ilima", "TRIAL_CAPTAIN", "sm_ilima.png", *_ILIMA_TEAM,
                                 {734: ["TACKLE", "PURSUIT", "LEER"], 235: [move, "TACKLE"]},
                                 "Ilima: Superb! I'll be waiting in Verdant Cavern, past Route 2.", balls=3,
                                 is_boss_battle=True)}}
@@ -852,7 +852,7 @@ _people(ALOLA_ROUTE_3, "ALOLA_ROUTE_3", {
     2: [{"text": "Hau", "action": "EVENT", "_look": _HAU, "condition": ["al_nebby_found", "not:al_r3_hau"],
          "event": {"lines": ["Hau: There you are! You found Nebby? Awesome! Now let's see how strong you've gotten!"],
                    "flag": "al_r3_hau",
-                   "battle": _fight("Pokemon Trainer Hau", "PKMN_TRAINER", "hau.png", [728, 714, 25], [13, 11, 12], None,
+                   "battle": _fight("Pokemon Trainer Hau", "PKMN_TRAINER", "sm_hau.png", [728, 714, 25], [13, 11, 12], None,
                                     "Hau: Whoa! You're getting really tough!", balls=3,
                                     team_choice={"722": [728, 714, 25], "725": [722, 714, 25], "728": [725, 714, 25]})}},
         _say("Hau", "Hau: Grandpa's grand trial is next! I can't wait to see you take it on!", _look=_HAU,
@@ -870,7 +870,7 @@ _RECON = [
                "flag": "al_nebby_found",
                "battle": _fight("Ultra Recon Squad %s" % who, "PKMN_TRAINER", sprite, [676], [13], None,
                                 "%s: So this is how Alola's Trainers battle. Keep the little one safe." % who, balls=3)}}
-    for cond, who, sprite in ((SIDE_SUN, "Dulse", "acetrainer_m.png"), ("not:" + SIDE_SUN, "Soliera", "acetrainer_f.png"))]
+    for cond, who, sprite in ((SIDE_SUN, "Dulse", "sm_acetrainer_gen7.png"), ("not:" + SIDE_SUN, "Soliera", "sm_acetrainerf_gen7.png"))]
 _people(SEAWARD_CAVE, "SEAWARD_CAVE", {
     1: _say("Lillie", "Lillie: Thank you for finding Nebby! Let's head back to Route 3.", _look=_LILLIE,
             condition=["al_nebby_found"]),
@@ -897,7 +897,7 @@ def _den_battle(flag, mons, level, lines, cond):
         out.append({"text": "Den", "action": "EVENT", "_look": "unseen", "no_tag": True,
                     "condition": list(cond) + ["not:" + flag, side],
                     "event": {"lines": lines, "flag": flag,
-                              "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "hau.png", "team": [sid],
+                              "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_hau.png", "team": [sid],
                                          "levels": [level], "rewards": {"balls": 0}, "is_boss_battle": True,
                                          "no_catch": True, **({"movesets": {str(sid): moves}} if moves else {}),
                                          "dialogue": {"player_won": ["(The Pokemon flees deeper into the cave.)"]}}}})
@@ -938,7 +938,7 @@ _add_person(VERDANT_CAVERN, 19, 16, [
      "condition": ["al_den_hop2", "not:al_trial_grunt"],
      "event": {"lines": ["Team Skull Grunt: Yo! Remember us from the beach? We're here to wreck your trial!"],
                "flag": "al_trial_grunt",
-               "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [96], [11], {96: ["POUND"]},
+               "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [96], [11], {96: ["POUND"]},
                                 "Grunt: Tch... Fine! Then we'll block these dens - see how you like that!", balls=2)}},
     _say("Team Skull Grunt", "Grunt: We're blocking the dens! ...Wait, it ran into the first one? Aw, man.",
          _look="sheet:al_skull_m.png", condition=["al_trial_grunt", "not:" + TRIAL_DONE])])
@@ -947,7 +947,7 @@ _TOTEM = [
      "event": {"lines": ["(A Z-Crystal glitters on the pedestal. As you reach for it, a piercing gaze stops you cold...)",
                          "The Totem %s attacks! Its aura flares up!" % name],
                "flag": TRIAL_DONE,
-               "battle": {"name": "Totem %s" % name, "class": "POKEMON", "sprite": "hau.png", "team": [sid], "levels": [12],
+               "battle": {"name": "Totem %s" % name, "class": "POKEMON", "sprite": "sm_hau.png", "team": [sid], "levels": [12],
                           "movesets": {str(sid): moves}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                           "held": ["PECHA_BERRY"],   # (USUM's Totem holds one)
                           "totem": {"aura": {"DEF": 1}, "ally": {"id": ally, "level": 10}},
@@ -1029,7 +1029,7 @@ _people(BIG_WAVE_BEACH, "BIG_WAVE_BEACH", {
     4: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png", "condition": ["not:al_bwb_grunts"],
          "event": {"lines": ["Team Skull Grunt: Yo! We're borrowing this Mantine. Got a problem with that?"],
                    "flag": "al_bwb_grunts",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [96], [9], {96: ["POUND"]},
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [96], [9], {96: ["POUND"]},
                                     "Grunt: Ugh! Fine, keep your dumb fish! Come on, we're leaving!", balls=2)}}],
     5: _say("Team Skull Grunt", "Grunt: Hey, don't look at me! Talk to my bro over there.", _look="sheet:al_skull_f.png",
             condition=["not:al_bwb_grunts"]),
@@ -1282,7 +1282,7 @@ PANIOLA_TOWN["scenes"] = [
                          "Hau: I've been dying to see my partner's Z-Move. Battle me!"],
                "then": "event:al_paniola_hau"}]}]
 _people(PANIOLA_TOWN, "PANIOLA_TOWN", {
-    7: _town_trainer("Team Skull Grunt", "SKULL", "skull_grunt.png", "al_skull_m.png", [2001], [14], "al_paniola_grunt",
+    7: _town_trainer("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", "al_skull_m.png", [2001], [14], "al_paniola_grunt",
                      "Grunt: Aw, man! Skull's gettin' beat all over Akala!", "Grunt: Tch. We were just messin' around...",
                      ["al_paniola_hau"]),
     8: _say("Team Skull Grunt", "Grunt: Yo, this town's got nothin' but Tauros and hay. Borin'!", _look="sheet:al_skull_m.png",
@@ -1345,7 +1345,7 @@ _people(ALOLA_ROUTE_5, "ALOLA_ROUTE_5", {
                              "???: ...You're the one who's been clearing trials. I'm Gladion. I do jobs for Team Skull.",
                              "Gladion: Type: Null and I need to get stronger. You'll do. Battle me."],
                    "flag": "al_r5_gladion",
-                   "battle": _fight("Team Skull Gladion", "SKULL", "gladion.png", [570, 772, 41], [17, 18, 17],
+                   "battle": _fight("Team Skull Gladion", "SKULL", "sm_gladion.png", [570, 772, 41], [17, 18, 17],
                                     {570: ["FEINT-ATTACK", "SCRATCH"], 772: ["TACKLE", "PURSUIT"], 41: ["BITE", "WING-ATTACK"]},
                                     "Gladion: ...Not strong enough. Not yet.", balls=3, is_boss_battle=True)}}],
     2: [_say("Hau", "Hau: That guy's Pokemon was something else...", _look=_HAU, condition=["not:al_r5_gladion"]),
@@ -1395,7 +1395,7 @@ _add_person(BROOKLET_HILL, *_open_near("BROOKLET_HILL", 44, 41), [
 def _splash(flag, sid, level, moves, cond):
     return [{"text": "Splash", "action": "EVENT", "_look": "mon:%d" % sid, "no_tag": True, "condition": list(cond) + ["not:" + flag],
              "event": {"lines": ["(The water churns... A Pokemon leaps out of the splash!)"], "flag": flag,
-                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "lana.png", "team": [sid],
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_lana.png", "team": [sid],
                                   "levels": [level], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
                                   "is_boss_battle": True, "no_catch": True,
                                   "dialogue": {"player_won": ["(The splash dies down.)"]}}}}]
@@ -1419,7 +1419,7 @@ _add_person(_den, *_open_near("BROOKLET_HILL_DEN", 38, 28, ok="o"), [
      "event": {"lines": ["(A small splash ripples in the middle of the den... The Wishiwashi scatter - something huge rises "
                          "from the water!)", "Totem Araquanid appears! Its aura flares up!"],
                "flag": LANA_DONE, "also_flags": ["BROOKLET_HILL_boss_defeated"],
-               "battle": {"name": "Totem Araquanid", "class": "POKEMON", "sprite": "lana.png", "team": [752], "levels": [20],
+               "battle": {"name": "Totem Araquanid", "class": "POKEMON", "sprite": "sm_lana.png", "team": [752], "levels": [20],
                           "movesets": {"752": ["LEECH-LIFE", "BUBBLE", "BITE", "AURORA-BEAM"]}, "held": ["WACAN_BERRY"],
                           "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                           "totem": {"aura": {"SPE": 1},
@@ -1527,7 +1527,7 @@ _people(HAUOLI_CITY["rooms"]["city_hall"], "HAUOLI_ROOM_71", {
                      "event": {"lines": ["Reginald: Marry that young fellow? Not while I have breath in me!",
                                          "Woman: Grandpa! You there - battle him and knock some sense into him!"],
                                "flag": "al_reginald",
-                               "battle": _fight("Gentleman Reginald", "GENTLEMAN", "gentleman.png", [206], [14], None,
+                               "battle": _fight("Gentleman Reginald", "GENTLEMAN", "sm_gentleman_gen7.png", [206], [14], None,
                                                 "Reginald: Hmph... Perhaps the young are stronger than I give them credit for.",
                                                 balls=2, rewards={"balls": 2, "NUGGET": 1})}},
                     _say("Gentleman Reginald", "Reginald: Very well. If he's half as strong as you, I'll allow it.",
@@ -1559,7 +1559,7 @@ ALOLA_ROUTE_6 = route("ALOLA_ROUTE_6", {
          "event": {"lines": ["Grunt: Yo, this girl's Mudsdale is lookin' real nice. Hand it over - or else!",
                              "Grunt: Huh? Who're you? You wanna get schooled too?"],
                    "flag": "al_r6_grunt",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [96], [17], None,
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [96], [17], None,
                                     "Grunt: Not again! This island's full of tough kids! We're outta here!", balls=2)}}],
     5: _say("Team Skull Grunt", "Grunt: Talk to my bro, yo. He's the one doin' the talkin'.", _look="sheet:al_skull_f.png",
             condition=["not:al_r6_grunt"]),
@@ -1696,7 +1696,7 @@ def _dance(n, flag, ask, options, right, after, need):
             "wrong": ["Kiawe: Not quite! Watch the dance again and think it through."], "after": after}
 
 
-_TOTEM_MAROWAK = {"name": "Totem Marowak", "class": "POKEMON", "sprite": "kiawe.png", "team": [2018], "levels": [22],
+_TOTEM_MAROWAK = {"name": "Totem Marowak", "class": "POKEMON", "sprite": "sm_kiawe.png", "team": [2018], "levels": [22],
                   "movesets": {"2018": ["HEX", "FLAME-WHEEL", "BRICK-BREAK", "DETECT"]}, "held": ["THICK_CLUB"],
                   "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                   "totem": {"aura": {"SPE": 2}, "ally": {"id": 758, "level": 20,
@@ -1707,14 +1707,14 @@ _KIAWE_TRIAL = {"text": "Captain Kiawe", "action": "EVENT", "_look": _KIAWE, "ev
                              "Four Marowak each spun their flaming bone 3 times. How many spins in all?"],
            ["7", "12", "10"], 1, ["Kiawe: Right! ...Hm? Marowak, what are you doing?!"], [B5_ROYAL]),
     {"requires": ["al_wela_d1"], "flag": "al_wela_m1", "lines": ["(Kiawe's Marowak leaps at you!)"],
-     "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "kiawe.png", "team": [2018], "levels": [18],
+     "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_kiawe.png", "team": [2018], "levels": [18],
                 "movesets": {"2018": ["FLAME-WHEEL", "BONE-CLUB", "TAIL-WHIP", "GROWL"]}, "rewards": {"balls": 0},
                 "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["(Marowak hops back into line.)"]}}},
     _dance(2, "al_wela_d2", ["Kiawe: The second dance! Count carefully.",
                              "The first dance had 9 steps, the second had 15. How many more steps?"],
            ["6", "24", "5"], 0, ["Kiawe: Right again! ...Who's that dancing with us?"], ["al_wela_m1"]),
     {"requires": ["al_wela_d2"], "flag": "al_wela_david", "lines": ["Hiker David: Heh, you caught me! Battle me instead!"],
-     "battle": {"name": "Hiker David", "class": "HIKER", "sprite": "hiker.png", "team": [126], "levels": [19],
+     "battle": {"name": "Hiker David", "class": "HIKER", "sprite": "sm_hiker_gen7.png", "team": [126], "levels": [19],
                 "movesets": {"126": ["SMOKESCREEN", "FEINT-ATTACK", "FIRE-SPIN", "CLEAR-SMOG"]}, "rewards": {"balls": 2},
                 "dialogue": {"player_won": ["Hiker David: My dancing's better than my battling!"]}}},
     _dance(3, "al_wela_d3", ["Kiawe: The last dance - the Totem's own!",
@@ -1785,12 +1785,12 @@ _people(DIGLETTS_TUNNEL, "DIGLETTS_TUNNEL", {
     4: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png", "condition": ["not:al_tunnel_grunt1"],
          "event": {"lines": ["Grunt: Yo! This tunnel's Team Skull turf now!", "Hau: Not if we've got anything to say about it!"],
                    "flag": "al_tunnel_grunt1",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [23], [23], None,
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [23], [23], None,
                                     "Grunt: Tch! My partner'll get you!", balls=2)}}],
     5: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_f.png",
          "condition": ["al_tunnel_grunt1", "not:al_tunnel_grunts"],
          "event": {"lines": ["Grunt: You think you can just walk past us?!"], "flag": "al_tunnel_grunts",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [757], [23], None,
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [757], [23], None,
                                     "Grunt: Ugh, whatever! Skull out!", balls=2)}}],
     6: [_say("Hau", "Hau: Team Skull, blocking the tunnel? Let's show 'em!", _look=_HAU, condition=["not:al_tunnel_grunts"]),
         {"text": "Hau", "action": "EVENT", "_look": _HAU, "condition": ["al_tunnel_grunts", "not:al_tunnel_ether"],
@@ -1854,7 +1854,7 @@ _rooms_out(KONIKONI_CITY, {r: tuple(int(v) for v in xy.split(",")) for xy, r in 
 _shut(KONIKONI_CITY, _rect(0, 72, 65, 91) + _rect(58, 0, 65, 71))   # (Route 9's ground: south of the seam, east of 113)
 KONIKONI_CITY["split"] = True   # (Lighthouse Point, behind a ledge line: reached from Diglett's Tunnel's west branch)
 _add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 36), _town_trainer(
-    "Office Worker Dugal", "OFFICE_WORKER", "gentleman.png", "kx_tourist_m.png", [366], [23], "al_tr_dugal",
+    "Office Worker Dugal", "OFFICE_WORKER", "sm_gentleman_gen7.png", "kx_tourist_m.png", [366], [23], "al_tr_dugal",
     "Dugal: My Clamperl! I should get back to the office...", "Dugal: Konikoni's market is the best on Akala, I swear."))
 _items(KONIKONI_CITY, "KONIKONI_CITY", "konikoni")
 
@@ -1871,7 +1871,7 @@ _people(MEMORIAL_HILL, "MEMORIAL_HILL", {
          "event": {"lines": ["???: You there! A Trainer? I am Faba, branch chief of the Aether Foundation. This ruffian "
                              "is tormenting a poor Slowpoke - deal with him!",
                              "Grunt: Huh? Some kid's gonna stop me? Bring it!"], "flag": "al_faba_grunt",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [2002], [24], None,
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [2002], [24], None,
                                     "Grunt: Aw, man! Everybody scatter!", balls=2)}}],
     1: [_say("Aether Branch Chief Faba", "Faba: Hmm? A child on the island challenge, wandering among the graves?",
              _look=_FABA, condition=["not:al_faba_grunt"]),
@@ -1882,7 +1882,7 @@ _people(AKALA_OUTSKIRTS, "AKALA_OUTSKIRTS", {
     8: [{"text": "Team Skull Admin Plumeria", "action": "EVENT", "_look": _PLUMERIA, "condition": ["not:al_plumeria"],
          "event": {"lines": ["???: So you're the kid who keeps messing with my grunts. I'm Plumeria - their big sister.",
                              "Plumeria: Leave Team Skull alone. Or I'll make you."], "flag": "al_plumeria",
-                   "battle": _fight("Team Skull Admin Plumeria", "SKULL", "plumeria.png", [42, 757], [26, 27],
+                   "battle": _fight("Team Skull Admin Plumeria", "SKULL", "sm_plumeria.png", [42, 757], [26, 27],
                                     {42: ["POISON-FANG", "WING-ATTACK", "CONFUSE-RAY"],
                                      757: ["FLAME-BURST", "DRAGON-RAGE", "POISON-GAS"]},
                                     "Plumeria: ...Fine. But next time, I won't go easy.", balls=3, is_boss_battle=True)}}],
@@ -1908,7 +1908,7 @@ _people(RUINS_OF_LIFE, "RUINS_OF_LIFE", {
          "event": {"lines": ["Olivia: Sorry about the change of plans - Tapu Lele called me here to tidy up the ruins.",
                              "Olivia: Now then. I'm Olivia, kahuna of Akala Island. Let's see your grand trial!"],
                    "flag": AKALA_DONE, "heal": True,
-                   "battle": _fight("Island Kahuna Olivia", "KAHUNA", "olivia_kahuna_akala_grand_trial.png", [347, 345, 745],
+                   "battle": _fight("Island Kahuna Olivia", "KAHUNA", "sm_olivia.png", [347, 345, 745],
                                     [27, 27, 28], {347: ["BUG-BITE", "SMACK-DOWN", "METAL-CLAW"],
                                                    345: ["GIGA-DRAIN", "ANCIENT-POWER", "BRINE"],
                                                    745: ["BITE", "ROCK-TOMB"]},
@@ -2131,7 +2131,7 @@ MAPS["ALOLA_ROUTE_8"] = ALOLA_ROUTE_8
 def _ingredient(text, flag, need, sid, lv, moves, said, got):
     return [{"text": text, "action": "EVENT", "no_tag": True, "condition": [need, "not:" + flag],
              "event": {"lines": said, "flag": flag,
-                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "mallow.png", "team": [sid],
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_mallow.png", "team": [sid],
                                   "levels": [lv], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
                                   "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": got}}}},
             _say(text, "(Nothing more to gather here.)", no_tag=True, condition=[flag])]
@@ -2162,7 +2162,7 @@ _cv = _LUSH_ROOMS["cave"]
 _cd = next(d for d in GEO["LUSH_JUNGLE_CAVE"]["doors"] if d["id"] == 302)
 _cv["art"][_cd["y"]] = _cv["art"][_cd["y"]][:_cd["x"]] + "f" + _cv["art"][_cd["y"]][_cd["x"] + 1:]
 _cv["exits"]["f"] = "ALOLA_ROUTE_8"
-_TOTEM_LURANTIS = {"name": "Totem Lurantis", "class": "POKEMON", "sprite": "mallow.png", "team": [754], "levels": [24],
+_TOTEM_LURANTIS = {"name": "Totem Lurantis", "class": "POKEMON", "sprite": "sm_mallow.png", "team": [754], "levels": [24],
                    "movesets": {"754": ["LOW-SWEEP", "X-SCISSOR", "SOLAR-BLADE", "SYNTHESIS"]}, "held": ["POWER_HERB"],
                    "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                    "totem": {"aura": {"SPE": 2},
@@ -2243,15 +2243,15 @@ MALIE_CITY["scenes"] = [
                "lines": ["Hau: Welcome to Ula'ula! Malie City's got Johto-style everything - and I've got a new Z-Move to show you!"],
                "then": "event:al_malie_hau"}]}]
 _people(MALIE_CITY, "MALIE_CITY", {
-    2: _town_trainer("Team Skull Grunt", "SKULL", "skull_grunt.png", "al_skull_f.png", [747], [28], "al_malie_grunt",
+    2: _town_trainer("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", "al_skull_f.png", [747], [28], "al_malie_grunt",
                      "Grunt: Ugh, a Mareanie can't do everything!", "Grunt: Skull's got bigger fish to fry, yo.",
                      ["al_malie_hau"]),
 })
-for _xy, _args in (((26, 30), ("Janitor Shawn", "JANITOR", "b2_worker.png", "kx_worker_1.png", [2016], [28], "al_tr_shawn",
+for _xy, _args in (((26, 30), ("Janitor Shawn", "JANITOR", "sm_janitor_gen7.png", "kx_worker_1.png", [2016], [28], "al_tr_shawn",
                                "Shawn: My son's tougher than me - go see him!", "Shawn: The Grimer here eat Alola's garbage.")),
-                   ((28, 30), ("Ace Trainer Chase", "ACE_TRAINER", "acetrainer_m.png", "kx_ace_m.png", [2015], [30], "al_tr_chase",
+                   ((28, 30), ("Ace Trainer Chase", "ACE_TRAINER", "sm_acetrainer_gen7.png", "kx_ace_m.png", [2015], [30], "al_tr_chase",
                                "Chase: Dad, I'll run the plant - I promise!", "Chase: Thanks for the battle. Here - Dad wants you to have this.")),
-                   ((22, 22), ("Rising Star Nainoa", "ACE_TRAINER", "acetrainer_m.png", "kx_rising_star_m.png", [225, 749], [29, 28],
+                   ((22, 22), ("Rising Star Nainoa", "ACE_TRAINER", "sm_acetrainer_gen7.png", "kx_rising_star_m.png", [225, 749], [29, 28],
                                "al_tr_nainoa", "Nainoa: You're the real deal!", "Nainoa: The cape's breeze is the best in Malie."))):
     _add_person(MALIE_CITY, *_open_near("MALIE_CITY", *_xy), _town_trainer(*_args))
 _lib = MALIE_CITY["rooms"]["library"]
@@ -2287,12 +2287,12 @@ _people(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", {
     1: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
          "condition": ["al_malie_library", "not:al_bus_grunt1"],
          "event": {"lines": ["Grunt: Yo, this bus stop sign's comin' with us! Skull's takin' it!"], "flag": "al_bus_grunt1",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [228], [29], None,
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [228], [29], None,
                                     "Grunt: Aw, man! My partner'll show you!", balls=2)}}],
     10: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
           "condition": ["al_bus_grunt1", "not:al_bus_grunts"],
           "event": {"lines": ["Grunt: Fine! You want the sign? Get through me!"], "flag": "al_bus_grunts",
-                    "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [42], [29], None,
+                    "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [42], [29], None,
                                      "Grunt: Forget the sign! Skull out!", balls=2)}}],
     2: _say("Professor Kukui", "Kukui: Nice work, cousin! If only Team Skull would challenge a real League instead... "
             "The Exeggutor Express runs up to Hokulani - I'll ride along.", _look=_KUKUI, condition=["al_bus_grunts"]),
@@ -2313,12 +2313,12 @@ _sl = (lambda n, flag, q, opts, right, after, need: {
 
 def _pinger(flag, need, sid, level, moves, line):
     return {"requires": list(need), "flag": flag, "lines": [line],
-            "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sophocles.png", "team": [sid], "levels": [level],
+            "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_sophocles.png", "team": [sid], "levels": [level],
                        "movesets": {str(sid): moves}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                        "dialogue": {"player_won": ["(The Pokemon zaps off into the night sky.)"]}}}
 
 
-_TOTEM_TOGEDEMARU = {"name": "Totem Togedemaru", "class": "POKEMON", "sprite": "sophocles.png", "team": [777], "levels": [33],
+_TOTEM_TOGEDEMARU = {"name": "Totem Togedemaru", "class": "POKEMON", "sprite": "sm_sophocles.png", "team": [777], "levels": [33],
                      "movesets": {"777": ["ZING-ZAP", "SPIKY-SHIELD", "IRON-HEAD", "BOUNCE"]}, "held": ["SITRUS_BERRY"],
                      "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                      "totem": {"aura": {"DEF": 2},
@@ -2481,7 +2481,7 @@ _people(TAPU_VILLAGE, "TAPU_VILLAGE", {
              % a, condition=[side]) for side, (a, b) in _SQUAD.items()],
 })
 _add_person(TAPU_VILLAGE, *_open_near("TAPU_VILLAGE", 82, 37), _town_trainer(
-    "Veteran Angus", "VETERAN", "veteran.png", "kx_veteran_m.png", [372, 705, 444], [36, 36, 36], "al_tr_angus",
+    "Veteran Angus", "VETERAN", "sm_veteran_gen7.png", "kx_veteran_m.png", [372, 705, 444], [36, 36, 36], "al_tr_angus",
     "Angus: Hah! Tapu Bulu itself would tip its hat.", "Angus: This village was flattened by the guardian's anger."))
 _items(TAPU_VILLAGE, "TAPU_VILLAGE", "tapu")
 
@@ -2502,7 +2502,7 @@ _people(ALOLA_ROUTE_15, "ALOLA_ROUTE_15", {
          "condition": ["al_acerola_met", "not:al_r15_grunt"],
          "event": {"lines": ["Lillie: Please, leave Nebby alone!", "Grunt: Hand over that weird Pokemon, girlie! ...Huh? "
                              "You wanna fight instead?"], "flag": "al_r15_grunt",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [568], [35], None,
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [568], [35], None,
                                     "Grunt: Tch! You'll regret this - the boss'll hear about you!", balls=2)}}],
     12: _say("Lillie", "Lillie: Thank you... Nebby and I are all right. Go on - Acerola's trial is waiting!", _look=_LILLIE,
              condition=["al_r15_grunt"]),
@@ -2532,7 +2532,7 @@ def _ghost(flag, need, sid, level, moves, lines):
     return [{"text": "Something", "action": "EVENT", "_look": "unseen", "no_tag": True,
              "condition": list(need) + ["not:" + flag],
              "event": {"lines": lines, "flag": flag,
-                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "acerola.png", "team": [sid],
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_acerola.png", "team": [sid],
                                   "levels": [level], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
                                   "is_boss_battle": True, "no_catch": True,
                                   "dialogue": {"player_won": ["(The ghost vanishes with a giggle.)"]}}}}]
@@ -2561,7 +2561,7 @@ _add_person(_back_room, *_open_near("MEGAMART_BACK", 4, 4), [
     {"text": "Something", "action": "EVENT", "_look": "mon:778", "no_tag": True, "condition": ["not:" + ACEROLA_DONE],
      "event": {"lines": ["(The Poke Finder switches itself on... You turn around. A Mimikyu stands right behind you.)",
                          "(Snap! Totem Mimikyu's aura flares up!)"], "flag": ACEROLA_DONE,
-               "battle": {"name": "Totem Mimikyu", "class": "POKEMON", "sprite": "acerola.png", "team": [778], "levels": [35],
+               "battle": {"name": "Totem Mimikyu", "class": "POKEMON", "sprite": "sm_acerola.png", "team": [778], "levels": [35],
                           "movesets": {"778": ["SHADOW-CLAW", "PLAY-ROUGH", "LEECH-LIFE", "SLASH"]}, "held": ["LUM_BERRY"],
                           "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                           "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1},
@@ -2637,7 +2637,7 @@ _add_person(ALOLA_ROUTE_15, *_open_near("ALOLA_ROUTE_15", 115, 66), [
     {"text": "Plumeria", "action": "EVENT", "_look": _PLUMERIA, "condition": ["al_ghostium", "not:" + PLUMERIA_DONE],
      "event": {"lines": ["Plumeria: So you're the kid my grunts keep crying about. Hau and the little captain can deal with "
                          "my escort - you're mine.", "Plumeria: Let's see how tough you really are!"], "flag": PLUMERIA_DONE,
-               "battle": _fight("Team Skull Admin Plumeria", "SKULL", "plumeria.png", [42, 758], [37, 38],
+               "battle": _fight("Team Skull Admin Plumeria", "SKULL", "sm_plumeria.png", [42, 758], [37, 38],
                                 {42: ["WING-ATTACK", "POISON-FANG"], 758: ["DRAGON-PULSE", "FLAMETHROWER", "SLUDGE-BOMB"]},
                                 "Plumeria: Tch... Want that Yungoos back? Come and get it in Po Town. If you dare.",
                                 balls=4, is_boss_battle=True)}},
@@ -2669,7 +2669,7 @@ _rooms_out(ALOLA_ROUTE_16, {r: tuple(int(v) for v in xy.split(",")) for xy, r in
 _add_person(ALOLA_ROUTE_16["rooms"]["center"], *_open_near("ALOLA_R16_ROOM_261", 11, 15), [
     {"text": "Team Skull Grunt", "action": "EVENT", "_look": _SKULL, "condition": ["not:al_r16_cafe"],
      "event": {"lines": ["Grunt: Yo, barkeep! Where's my free drink?! ...What're YOU lookin' at?"], "flag": "al_r16_cafe",
-               "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [568], [35], None,
+               "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [568], [35], None,
                                 "Grunt: Fine, fine! I'm goin'!", rewards={"balls": 2, "MOOMOO_MILK": 1})}},
     _say("Barista", "Barista: Thank you for chasing that grunt off. Enjoy the Moomoo Milk - it's on the house.",
          condition=["al_r16_cafe"])])
@@ -2746,11 +2746,11 @@ _shady_rooms = {
     "shady_w2": _room("SHADY_216", {
         1: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": _SKULL, "condition": ["not:al_shady_216a"],
              "event": {"lines": ["Grunt: Intruder! Get 'em!"], "flag": "al_shady_216a",
-                       "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [2001], [38], None,
+                       "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [2001], [38], None,
                                         "Grunt: Aw man... the last password's %s. Don't tell Guzma!" % _SHADY_WORDS[2])}},
             _say("Team Skull Grunt", "Grunt: Password three's %s, yo. Shh." % _SHADY_WORDS[2], _look=_SKULL,
                  condition=["al_shady_216a"])],
-        2: _town_trainer("Team Skull Grunt", "SKULL", "skull_grunt.png", "al_skull_f.png", [2002], [38], "al_shady_216b",
+        2: _town_trainer("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", "al_skull_f.png", [2002], [38], "al_shady_216b",
                          "Grunt: My Raticate... noooo!", "Grunt: The roof's the only way to the boss's room.")},
         None, {301: "shady_2f"}, title="Shady House 2F"),
     "shady_sw2": _room("SHADY_217", {}, None, {301: "shady_2f"}, title="Shady House 2F"),
@@ -2759,7 +2759,7 @@ _shady_rooms = {
              "event": {"lines": ["Guzma: Well, well. You came all the way into my house, huh? That Yungoos? It's ours now.",
                                  "Guzma: You know what's scarier than me? NOTHING. Guzma is the hardest-hitting dude around!"],
                        "flag": GUZMA_DONE,
-                       "battle": _fight("Team Skull Boss Guzma", "SKULL", "guzma.png", [768, 284, 127], [41, 41, 41],
+                       "battle": _fight("Team Skull Boss Guzma", "SKULL", "sm_guzma.png", [768, 284, 127], [41, 41, 41],
                                         {768: ["SUCKER-PUNCH", "RAZOR-SHELL", "FIRST-IMPRESSION"],
                                          284: ["AIR-SLASH", "BUG-BUZZ", "ICY-WIND"],
                                          127: ["THROAT-CHOP", "STORM-THROW", "X-SCISSOR"]},
@@ -2845,7 +2845,7 @@ _add_person(_ah, *_open_near("AETHER_HOUSE", 9, 5), [
      "event": {"lines": ["Hau: You're back! It's bad - Plumeria took Lillie and Nebby! Stealing the Yungoos was just to get "
                          "you away from here!", "Gladion: ...Lillie. She hid that Pokemon from everyone - even me.",
                          "Gladion: You're coming with me. But first, show me you're strong enough!"], "flag": GLADION_DONE,
-               "battle": _fight("Team Skull Gladion", "SKULL", "gladion.png", [42, 571, 772], [42, 42, 43],
+               "battle": _fight("Team Skull Gladion", "SKULL", "sm_gladion.png", [42, 571, 772], [42, 42, 43],
                                 {42: ["ACROBATICS", "POISON-FANG", "VENOSHOCK"], 571: ["SNARL", "HYPER-VOICE"],
                                  772: ["PURSUIT", "CRUSH-CLAW", "X-SCISSOR"]},
                                 "Gladion: ...Fine. You'll do.", balls=5, is_boss_battle=True)}},
@@ -2863,7 +2863,7 @@ _add_person(MALIE_CITY, *_open_near("MALIE_CITY", _mc[0] + 3, _mc[1] + 2), [
     {"text": "Kahuna Nanu", "action": "EVENT", "_look": _NANU, "condition": ["al_nanu_call", "not:" + NANU_DONE],
      "event": {"lines": ["Nanu: ...You came. Figures. Grand trial of Ula'ula Island. Let's get this over with."],
                "flag": NANU_DONE, "heal": True,
-               "battle": _fight("Island Kahuna Nanu", "KAHUNA", "nanu_kahuna_ula_ula_grand_trial.png", [302, 552, 2011],
+               "battle": _fight("Island Kahuna Nanu", "KAHUNA", "sm_nanu.png", [302, 552, 2011],
                                 [43, 43, 44], {302: ["POWER-GEM", "SHADOW-BALL", "FAKE-OUT"],
                                                552: ["CRUNCH", "ASSURANCE", "SWAGGER", "EARTHQUAKE"],
                                                2011: ["POWER-GEM", "FAKE-OUT", "DARK-PULSE"]},
@@ -2911,7 +2911,7 @@ def _aether_trainer(flag, look, lines, battle, after, cond=(AETHER2,)):
             _say(battle["name"], after, _look=look, condition=list(cond) + [flag])]
 
 
-_HAU_PARTNER = {"name": "Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [2003, 136, 715, 128, 730],
+_HAU_PARTNER = {"name": "Hau", "class": "PKMN_TRAINER", "sprite": "sm_hau.png", "team": [2003, 136, 715, 128, 730],
                 "levels": [43, 42, 42, 42, 44],
                 "team_choice": {"722": [2003, 136, 715, 128, 730], "725": [2003, 134, 715, 128, 724],
                                 "728": [2003, 470, 715, 128, 727]},
@@ -2920,7 +2920,7 @@ _HAU_PARTNER = {"name": "Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "te
                              "715": ["DRAGON-PULSE", "AIR-CUTTER"], "128": ["PURSUIT", "HORN-ATTACK"],
                              "730": ["WATER-PULSE", "DISARMING-VOICE"], "724": ["RAZOR-LEAF", "SPIRIT-SHACKLE"],
                              "727": ["FIRE-FANG", "DARKEST-LARIAT"]}}
-_GLADION_PARTNER = {"name": "Gladion", "class": "SKULL", "sprite": "gladion.png", "team": [772, 42, 571], "levels": [44, 43, 43],
+_GLADION_PARTNER = {"name": "Gladion", "class": "SKULL", "sprite": "sm_gladion.png", "team": [772, 42, 571], "levels": [44, 43, 43],
                     "movesets": {"772": ["PURSUIT", "CRUSH-CLAW", "X-SCISSOR", "IRON-HEAD"],
                                  "42": ["ACROBATICS", "POISON-FANG", "VENOSHOCK", "STEEL-WING"],
                                  "571": ["SNARL", "HYPER-VOICE", "GRASS-KNOT"]}}
@@ -2933,7 +2933,7 @@ for _n, _f, _t, _l, _at in _DOCK_FOES:
     _x, _y = _open_near("AETHER_DOCKS", *_at)
     _add_person(AETHER_PARADISE, _x, _y, _aether_trainer(
         _f, _EMPLOYEE_M if _n % 2 else _EMPLOYEE_F, ["Employee: Intruders! The president's orders - nobody gets through!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", _t, _l),
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t, _l),
         "Employee: ...Go on, then. You won't get past the Branch Chief."))
 _DOCKS_CLEAR = [f for _n, f, _t, _l, _at in _DOCK_FOES]
 _bar(AETHER_PARADISE, _tiles(AETHER_PARADISE, "D"), _DOCKS_CLEAR, ["Employee: The lift's locked down! Not one step further!"])
@@ -2979,11 +2979,11 @@ for _n, _f, _t, _l in ((2, "al_a2_hall1", [2016], [41]), (3, "al_a2_hall2", [82]
     _gp = next(p for p in GEO["AETHER_B2F_HALL"]["people"] if p["n"] == _n)
     _add_person(_hall, *_open_near("AETHER_B2F_HALL", _gp["x"], _gp["y"]), _aether_trainer(
         _f, _EMPLOYEE_F if _n % 2 else _EMPLOYEE_M, ["Employee: The labs are classified! Halt!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", _t, _l), "Employee: The files... they're in Lab B."))
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t, _l), "Employee: The files... they're in Lab B."))
 _add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 7, 12), _aether_trainer(
     "al_a2_labb", _EMPLOYEE_M, ["Employees: The Cosmog files are ours! Both of us - get them!"],
-    _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", [367], [41],
-        battle_options={"double": True, "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png",
+    _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", [367], [41],
+        battle_options={"double": True, "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png",
                                                                [368], [41])}),
     "Employee: The files say it all: Cosmog, the Ultra Beasts... the president wants them all."))
 _add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 4, 14), [
@@ -3008,9 +3008,9 @@ for _xy, _f, (_t1, _l1), (_t2, _l2) in (((58, 44), "al_a2_multi1", ([345], [41])
                                         ((68, 44), "al_a2_multi2", ([126, 229], [42, 42]), ([125, 310], [42, 42]))):
     _add_person(_ent, *_open_near("AETHER_PARADISE", *_xy), _aether_trainer(
         _f, _EMPLOYEE_M, ["Employees: Two of us, two of you? Fine - Hau, is it? You're going down too!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", _t1, _l1,
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t1, _l1,
             battle_options={"double": True, "partner": _HAU_PARTNER,
-                            "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", _t2, _l2)}),
+                            "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t2, _l2)}),
         "Employee: ...The Branch Chief still holds the north doors.", cond=(AETHER2, "al_a2_wicke")))
 _add_person(_ent, *_open_near("AETHER_PARADISE", 63, 40), _aether_trainer(
     "al_faba2", "sheet:al_aether_m.png",
@@ -3021,7 +3021,7 @@ _add_person(_ent, *_open_near("AETHER_PARADISE", 63, 40), _aether_trainer(
          779: ["AQUA-JET", "CRUNCH", "PSYCHIC-FANGS", "WATERFALL"], 97: ["PSYCHIC", "HYPNOSIS", "FOCUS-BLAST", "NIGHTMARE"]},
         is_boss_battle=True, rewards={"balls": 4},
         battle_options={"double": True, "partner": _GLADION_PARTNER,
-                        "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "scientist.png", [166, 247], [42, 42],
+                        "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", [166, 247], [42, 42],
                                               {166: ["LIGHT-SCREEN", "REFLECT", "BUG-BUZZ", "AIR-SLASH"], 247: ["SNARL"]})}),
     "Faba: Fine! Take the key - the president's mansion is yours to fall in. Hmph!",
     cond=(AETHER2, "al_a2_multi1", "al_a2_multi2")))
@@ -3032,14 +3032,14 @@ _ent["barred"][-1]["when"] = {"condition": [AETHER2]}
 # ---- the courtyard: Skull grunts, Guzma at the mansion door; the mansion
 _add_person(_ent, *_open_near("AETHER_PARADISE", 55, 18), _aether_trainer(
     "al_a2_grunt1", "sheet:al_skull_m.png", ["Grunt: Yo, Team Skull's workin' with Aether now! Get lost!"],
-    _ab("Team Skull Grunt", "SKULL", "skull_grunt.png", [42], [42]), "Grunt: The Boss is up by the mansion. Good luck, heh."))
+    _ab("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [42], [42]), "Grunt: The Boss is up by the mansion. Good luck, heh."))
 _add_person(_ent, *_open_near("AETHER_PARADISE", 72, 18), _aether_trainer(
     "al_a2_grunt2", "sheet:al_skull_f.png", ["Grunt: Big Boss Guzma said nobody gets near the mansion!"],
-    _ab("Team Skull Grunt", "SKULL", "skull_grunt.png", [2002], [42]), "Grunt: Ugh... whatever."))
+    _ab("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [2002], [42]), "Grunt: Ugh... whatever."))
 _add_person(_ent, *_open_near("AETHER_PARADISE", 63, 15), _aether_trainer(
     "al_a2_guzma", "sheet:al_guzma.png",
     ["Guzma: Gladion went down like the rest. You think you're any different? Guzma is the name destruction wears!"],
-    _ab("Team Skull Boss Guzma", "SKULL_BOSS", "guzma.png", [768, 284, 127, 738], [45, 45, 45, 45],
+    _ab("Team Skull Boss Guzma", "SKULL_BOSS", "sm_guzma.png", [768, 284, 127, 738], [45, 45, 45, 45],
         {768: ["SUCKER-PUNCH", "RAZOR-SHELL", "FIRST-IMPRESSION"], 284: ["AIR-SLASH", "BUG-BUZZ", "ICY-WIND"],
          127: ["THROAT-CHOP", "STORM-THROW", "X-SCISSOR", "STONE-EDGE"],
          738: ["FLASH-CANNON", "THUNDERBOLT", "BUG-BUZZ", "ENERGY-BALL"]}, is_boss_battle=True, rewards={"balls": 4}),
@@ -3056,7 +3056,7 @@ AETHER_PARADISE["rooms"].update({
                    "battle": _ab("Ultra Recon Squad %s" % who, "ULTRA_RECON_SQUAD", spr, [803], [47],
                                  {803: ["NASTY-PLOT", "POISON-JAB", "TOXIC", "FELL-STINGER"]}, is_boss_battle=True,
                                  rewards={"balls": 3})}}
-        for side, who, spr in ((SIDE_SUN, "Dulse", "acetrainer_m.png"), (_SIDE_MOON, "Soliera", "acetrainer_f.png"))] + [
+        for side, who, spr in ((SIDE_SUN, "Dulse", "sm_acetrainer_gen7.png"), (_SIDE_MOON, "Soliera", "sm_acetrainerf_gen7.png"))] + [
         _say("Ultra Recon Squad", "(The Ultra Recon Squad steps aside.)", condition=["al_a2_squad"])]},
         None, {302: "mansion_room"}),
     "mansion_room": _room("AETHER_MANSION_ROOM", {}, None),
@@ -3078,7 +3078,7 @@ _add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 15, 15), [
      "event": {"lines": ["Lusamine: You came all this way for that Cosmog? It's mine - its power opens the way to my "
                          "beautiful Ultra Beasts!", "Lusamine: Show me your strength, then. I'll show you mine!"],
                "flag": "al_lusamine1",
-               "battle": _ab("Aether President Lusamine", "AETHER_PRESIDENT", "lusamine.png", [36, 549, 428, 350, 760],
+               "battle": _ab("Aether President Lusamine", "AETHER_PRESIDENT", "sm_lusamine.png", [36, 549, 428, 350, 760],
                              [47, 47, 47, 47, 47],
                              {36: ["MOONBLAST", "CHARM", "PSYCHIC", "HYPER-VOICE"], 549: ["PETAL-DANCE", "TEETER-DANCE", "STUN-SPORE"],
                               428: ["DIZZY-PUNCH", "THUNDER-PUNCH", "ICE-PUNCH", "FIRE-PUNCH"],
@@ -3152,7 +3152,7 @@ def _set_ch(m, x, y, ch, target):
 
 
 # ---- the mountain's rooms
-_GLADION_FINAL = {"name": "Pokemon Trainer Gladion", "class": "PKMN_TRAINER", "sprite": "gladion.png",
+_GLADION_FINAL = {"name": "Pokemon Trainer Gladion", "class": "PKMN_TRAINER", "sprite": "sm_gladion.png",
                   "team": [169, 571, 773, 448], "levels": [53, 53, 55, 53], "is_boss_battle": True,
                   "held": [None, "DARKINIUM_Z", "FIRE_MEMORY", None],
                   "movesets": {"169": ["ACROBATICS", "CROSS-POISON"], "571": ["NIGHT-DAZE", "HYPER-VOICE", "GRASS-KNOT"],
@@ -3211,7 +3211,7 @@ _add_person(_p, *_open_near("LANAKILA_PEAK", 8, 21), [
          condition=[ALOLA_CHAMP])])
 _add_person(_p, *_open_near("LANAKILA_PEAK", 13, 24), _t13(
     "al_aristo", "sheet:kx_veteran_m.png", ["Aristo: So, the new Champion. My weather team has waited for a worthy Trainer."],
-    {"name": "Veteran Aristo", "class": "VETERAN", "sprite": "veteran.png", "team": [703, 324, 279, 2007, 526],
+    {"name": "Veteran Aristo", "class": "VETERAN", "sprite": "sm_veteran_gen7.png", "team": [703, 324, 279, 2007, 526],
      "levels": [65, 65, 65, 65, 65], "held": ["LIGHT_CLAY", "HEAT_ROCK", "DAMP_ROCK", "ICY_ROCK", "SMOOTH_ROCK"],
      "movesets": {"703": ["STEALTH-ROCK", "LIGHT-SCREEN", "REFLECT"], "324": ["FIRE-BLAST", "SOLAR-BEAM"],
                   "279": ["HYDRO-PUMP", "HURRICANE"], "2007": ["BLIZZARD", "DAZZLING-GLEAM"], "526": ["STONE-EDGE", "EARTHQUAKE"]},
@@ -3219,25 +3219,25 @@ _add_person(_p, *_open_near("LANAKILA_PEAK", 13, 24), _t13(
     "Aristo: Whatever the weather, you came through.", cond=[ALOLA_CHAMP]))
 # the trainers, as people (USUM part 27; Ultra Moon's teams) - each room's open floor, spread along it
 _LK_TRAINERS = {
-    "reaches": [("Hiker Anuhea", "HIKER", "hiker.png", "sheet:kx_hiker.png", [526], [51], {})],
-    "cave206": [("Ace Trainer Seth", "ACE_TRAINER", "acetrainer_m.png", "sheet:kx_rising_star_m.png", [123, 687], [51, 52], {}),
-                ("Ace Trainer Kailee", "ACE_TRAINER", "acetrainer_f.png", "sheet:kx_rising_star_f.png", [756, 36], [51, 52], {}),
-                ("Veteran Alonsa", "VETERAN", "veteran.png", "sheet:kx_veteran_m.png", [108, 706], [52, 52],
+    "reaches": [("Hiker Anuhea", "HIKER", "sm_hiker_gen7.png", "sheet:kx_hiker.png", [526], [51], {})],
+    "cave206": [("Ace Trainer Seth", "ACE_TRAINER", "sm_acetrainer_gen7.png", "sheet:kx_rising_star_m.png", [123, 687], [51, 52], {}),
+                ("Ace Trainer Kailee", "ACE_TRAINER", "sm_acetrainerf_gen7.png", "sheet:kx_rising_star_f.png", [756, 36], [51, 52], {}),
+                ("Veteran Alonsa", "VETERAN", "sm_veteran_gen7.png", "sheet:kx_veteran_m.png", [108, 706], [52, 52],
                  {"108": ["POWER-WHIP", "ROLLOUT", "CHIP-AWAY"], "706": ["AQUA-TAIL", "POWER-WHIP", "OUTRAGE"]}),
-                ("Worker Ovid", "WORKER", "b2_worker.png", "sheet:kx_worker_1.png", [369], [50], {})],
-    "r204": [("Black Belt Allon", "BLACK_BELT", "blackbelt.png", "sheet:kx_blackbelt.png", [619, 68], [51, 51], {}),
-             ("Black Belt Eimar", "BLACK_BELT", "blackbelt.png", "sheet:kx_blackbelt.png", [760], [51], {}),
-             ("Black Belt Craig", "BLACK_BELT", "blackbelt.png", "sheet:kx_blackbelt.png", [740], [51], {}),
-             ("Black Belt Jason", "BLACK_BELT", "blackbelt.png", "sheet:kx_blackbelt.png", [701, 675], [51, 51], {})],
-    "r205": [("Backpacker Peren", "BACKPACKER", "b2_backpacker_f.png", "sheet:kx_backpacker.png", [587], [51], {}),
-             ("Veteran Ella", "VETERAN", "veteran.png", "sheet:kx_veteran_m.png", [668, 344, 350], [53, 53, 53],
+                ("Worker Ovid", "WORKER", "sm_janitor_gen7.png", "sheet:kx_worker_1.png", [369], [50], {})],
+    "r204": [("Black Belt Allon", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [619, 68], [51, 51], {}),
+             ("Black Belt Eimar", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [760], [51], {}),
+             ("Black Belt Craig", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [740], [51], {}),
+             ("Black Belt Jason", "BLACK_BELT", "sm_blackbelt_gen7.png", "sheet:kx_blackbelt.png", [701, 675], [51, 51], {})],
+    "r205": [("Backpacker Peren", "BACKPACKER", "sm_backpackerf.png", "sheet:kx_backpacker.png", [587], [51], {}),
+             ("Veteran Ella", "VETERAN", "sm_veteran_gen7.png", "sheet:kx_veteran_m.png", [668, 344, 350], [53, 53, 53],
               {"668": ["HYPER-VOICE", "FLAMETHROWER"], "344": ["EXTRASENSORY", "EARTH-POWER"], "350": ["HYDRO-PUMP", "BLIZZARD"]}),
-             ("Collector Minty", "COLLECTOR", "pt_collector.png", "sheet:kx_pokefan_m.png", [671], [51], {}),
-             ("Ace Trainer Jada", "ACE_TRAINER", "acetrainer_f.png", "sheet:kx_rising_star_f.png", [584, 429], [52, 53], {}),
-             ("Veteran Breon", "VETERAN", "veteran.png", "sheet:kx_veteran_m.png", [362, 625, 248], [53, 53, 53],
+             ("Collector Minty", "COLLECTOR", "sm_collector_gen7.png", "sheet:kx_pokefan_m.png", [671], [51], {}),
+             ("Ace Trainer Jada", "ACE_TRAINER", "sm_acetrainerf_gen7.png", "sheet:kx_rising_star_f.png", [584, 429], [52, 53], {}),
+             ("Veteran Breon", "VETERAN", "sm_veteran_gen7.png", "sheet:kx_veteran_m.png", [362, 625, 248], [53, 53, 53],
               {"362": ["BLIZZARD", "FREEZE-DRY", "ICE-SHARD", "DARK-PULSE"], "625": ["IRON-HEAD", "NIGHT-SLASH", "X-SCISSOR", "AERIAL-ACE"],
                "248": ["EARTHQUAKE", "CRUNCH", "STONE-EDGE"]}),
-             ("Ace Trainer Kaimana", "ACE_TRAINER", "acetrainer_m.png", "sheet:kx_rising_star_m.png", [738, 205], [52, 53], {})],
+             ("Ace Trainer Kaimana", "ACE_TRAINER", "sm_acetrainer_gen7.png", "sheet:kx_rising_star_m.png", [738, 205], [52, 53], {})],
 }
 for _rk, _list in _LK_TRAINERS.items():
     _gk = {"reaches": "LANAKILA_REACHES", "cave206": "LANAKILA_CAVE_206", "r204": "LANAKILA_ICY_RIGHT", "r205": "LANAKILA_ICY_LEFT"}[_rk]
@@ -3279,28 +3279,28 @@ for _bb in TAPU_VILLAGE.get("barred", []):   # (Tapu Village's stairway: open on
 
 # ---- the League: the main chamber, the Elite Four's chambers, the Champion's
 _E4_13 = [
-    ("Molayne", "ALOLA_LEAGUE_E4_1", "molayne.png", [707, 625, 462, 376, 2009], [56, 56, 56, 56, 57],
+    ("Molayne", "ALOLA_LEAGUE_E4_1", "sm_molayne.png", [707, 625, 462, 376, 2009], [56, 56, 56, 56, 57],
      {"707": ["SPIKES", "THUNDER-WAVE", "FLASH-CANNON", "REFLECT"], "625": ["NIGHT-SLASH", "IRON-HEAD", "X-SCISSOR", "METAL-SOUND"],
       "462": ["FLASH-CANNON", "THUNDERBOLT", "TRI-ATTACK", "SCREECH"], "376": ["HAMMER-ARM", "METEOR-MASH", "BULLET-PUNCH", "ZEN-HEADBUTT"],
       "2009": ["EARTHQUAKE", "IRON-HEAD", "SUCKER-PUNCH", "FISSURE"]}, "STEELIUM_Z",
      "Molayne: I'm Molayne of the Elite Four. My Steel-types and I will test you properly!"),
-    ("Olivia", "ALOLA_LEAGUE_E4_2", "olivia.png", [348, 346, 526, 476, 745], [56, 56, 56, 56, 57],
+    ("Olivia", "ALOLA_LEAGUE_E4_2", "sm_olivia.png", [348, 346, 526, 476, 745], [56, 56, 56, 56, 57],
      {"348": ["CRUSH-CLAW", "X-SCISSOR", "ROCK-BLAST"], "346": ["ROCK-TOMB", "ENERGY-BALL", "STEALTH-ROCK"],
       "526": ["STONE-EDGE", "BULLDOZE", "IRON-HEAD"], "476": ["EARTH-POWER", "POWER-GEM", "THUNDER-WAVE", "SANDSTORM"],
       "745": ["CRUNCH", "STONE-EDGE", "COUNTER", "ROCK-CLIMB"]}, "ROCKIUM_Z",
      "Olivia: No small talk. You came to battle - so battle!"),
-    ("Acerola", "ALOLA_LEAGUE_E4_3", "acerola.png", [354, 426, 781, 478, 770], [56, 56, 56, 56, 57],
+    ("Acerola", "ALOLA_LEAGUE_E4_3", "sm_acerola.png", [354, 426, 781, 478, 770], [56, 56, 56, 56, 57],
      {"354": ["SHADOW-CLAW", "FEINT-ATTACK", "INFESTATION", "SCREECH"], "426": ["OMINOUS-WIND", "FOCUS-ENERGY", "AMNESIA", "BATON-PASS"],
       "781": ["SLAM", "SHADOW-BALL", "ENERGY-BALL", "WHIRLPOOL"], "478": ["BLIZZARD", "SHADOW-BALL", "CONFUSE-RAY", "ICE-SHARD"],
       "770": ["SHADOW-BALL", "EARTH-POWER", "GIGA-DRAIN", "IRON-DEFENSE"]}, "GHOSTIUM_Z",
      "Acerola: Ehehe! Uncle Nanu turned down the seat, so here I am. Let's battle!"),
-    ("Kahili", "ALOLA_LEAGUE_E4_4", "kahili.png", [628, 701, 741, 630, 733], [56, 56, 56, 56, 57],
+    ("Kahili", "ALOLA_LEAGUE_E4_4", "sm_kahili.png", [628, 701, 741, 630, 733], [56, 56, 56, 56, 57],
      {"628": ["CRUSH-CLAW", "BRAVE-BIRD", "AIR-SLASH", "SCARY-FACE"], "701": ["FLYING-PRESS", "THROAT-CHOP", "DUAL-CHOP", "POISON-JAB"],
       "741": ["REVELATION-DANCE", "TEETER-DANCE", "AIR-SLASH", "FEATHER-DANCE"], "630": ["BONE-RUSH", "BRAVE-BIRD", "PUNISHMENT", "FLATTER"],
       "733": ["BULLET-SEED", "ROCK-BLAST", "BEAK-BLAST", "SCREECH"]}, "FLYINIUM_Z",
      "Kahili: Oh, a challenger. I'm Kahili of the Elite Four. Shall we tee off?")]
 E4_FLAGS_13 = ["al_e4_" + e[0].lower() for e in _E4_13]
-_HAU_FINAL = {"name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png",
+_HAU_FINAL = {"name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "sm_hau.png",
               "team": [2003, 136, 128, 715, 740, 730], "levels": [59, 58, 58, 58, 59, 60], "is_boss_battle": True,
               "team_choice": {"722": [2003, 136, 128, 715, 740, 730], "725": [2003, 134, 128, 715, 740, 724],
                               "728": [2003, 470, 128, 715, 740, 727]},
@@ -3604,12 +3604,12 @@ ANCIENT_PONI_PATH = route("ANCIENT_PONI_PATH", {
             condition=["not:" + PATH_CLEAR]),
     5: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": _SKULL, "condition": [PONI_FLUTE, "not:al_path_grunt1"],
          "event": {"lines": ["Grunts: Where's Big Bro Guzma?! You know somethin', don't ya?"], "flag": "al_path_grunt1",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [23], [45], None,
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [23], [45], None,
                                     "Grunt: Ugh! Tell us where the boss is!", balls=2)}}],
     6: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_f.png",
          "condition": ["al_path_grunt1", "not:al_path_grunt2"],
          "event": {"lines": ["Grunt: My turn! The whole posse's behind me, yo!"], "flag": "al_path_grunt2",
-                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [753, 747, 228, 42, 2002],
+                   "battle": _fight("Team Skull Grunt", "SKULL", "sm_skullgrunt.png", [753, 747, 228, 42, 2002],
                                     [45, 45, 45, 45, 45], None, "Grunt: Five of 'em... and you still won!", balls=3)}}],
     11: [{"text": "Plumeria", "action": "EVENT", "_look": _PLUMERIA, "condition": ["al_path_grunt2", "not:" + PATH_CLEAR],
           "event": {"lines": ["Plumeria: That's enough! Back off, all of you.",
@@ -3666,7 +3666,7 @@ for _n, (_xy, _flag, _need, _lv, _mv) in enumerate((
     _add_person(EXEGGUTOR_ISLAND, *_open_near("EXEGGUTOR_ISLAND", *_xy), [
         {"text": "Exeggutor", "action": "EVENT", "_look": "mon:2017", "condition": list(_need) + ["not:" + _flag],
          "event": {"lines": ["(The Exeggutor shakes in fright - a Pinsir is clamping its trunk!)"], "flag": _flag,
-                   "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "lillie.png", "team": [127],
+                   "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_lillie.png", "team": [127],
                               "levels": [_lv], "movesets": {"127": _mv}, "rewards": {"balls": 0}, "is_boss_battle": True,
                               "no_catch": True, "dialogue": {"player_won": ["(The Pinsir scuttles off into the brush.)"]}}}},
         _say("Exeggutor", "(The Exeggutor sways happily. It lifts you up the hill path with its long neck.)", _look="mon:2017",
@@ -3780,19 +3780,19 @@ def _brief(flag, cond, lines, battle=None, look=_LOOKER, who="Looker"):
     return {"text": who, "action": "EVENT", "_look": look, "condition": [ALOLA_CHAMP] + list(cond) + ["not:" + flag], "event": ev}
 
 
-_ANABEL_FIGHT = {"name": "Pokemon Trainer Anabel", "class": "PKMN_TRAINER", "sprite": "acetrainer_f.png",
+_ANABEL_FIGHT = {"name": "Pokemon Trainer Anabel", "class": "PKMN_TRAINER", "sprite": "sm_acetrainerf_gen7.png",
                  "team": [65, 461, 429, 373, 143], "levels": [61] * 5, "is_boss_battle": True, "rewards": {"balls": 5},
                  "movesets": {"65": ["PSYCHIC", "FOCUS-BLAST", "PSYSHOCK", "DISABLE"], "461": ["NIGHT-SLASH", "QUICK-ATTACK", "X-SCISSOR", "BRICK-BREAK"],
                               "429": ["SHADOW-BALL", "DAZZLING-GLEAM", "ENERGY-BALL", "THUNDERBOLT"],
                               "373": ["DRAGON-CLAW", "ZEN-HEADBUTT", "FIRE-FANG", "THUNDER-FANG"], "143": ["BODY-SLAM", "CRUNCH", "HEAVY-SLAM", "YAWN"]},
                  "dialogue": {"player_won": ["Anabel: You're as strong as they say. Welcome to the UB Task Force."]}}
-_MINA_FIGHT = {"name": "Captain Mina", "class": "CAPTAIN", "sprite": "mina.png", "team": [707, 210, 756, 40, 743], "levels": [61] * 5,
+_MINA_FIGHT = {"name": "Captain Mina", "class": "CAPTAIN", "sprite": "sm_mina.png", "team": [707, 210, 756, 40, 743], "levels": [61] * 5,
                "held": [None, None, None, None, "FAIRIUM_Z"], "is_boss_battle": True, "rewards": {"balls": 5},
                "movesets": {"707": ["DAZZLING-GLEAM", "FLASH-CANNON", "LIGHT-SCREEN", "REFLECT"], "210": ["CRUNCH", "PLAY-ROUGH", "EARTHQUAKE", "STONE-EDGE"],
                             "756": ["SPORE", "MOONBLAST", "DREAM-EATER", "GIGA-DRAIN"], "40": ["DAZZLING-GLEAM", "HYPER-VOICE", "FLAMETHROWER", "ICE-BEAM"],
                             "743": ["POLLEN-PUFF", "DAZZLING-GLEAM", "PSYCHIC", "ENERGY-BALL"]},
                "dialogue": {"player_won": ["Mina: Fun! Whoever sent me said you'd be worth a real battle. They were right."]}}
-_NANU_FIGHT = {"name": "Island Kahuna Nanu", "class": "KAHUNA", "sprite": "nanu_kahuna_ula_ula_grand_trial.png",
+_NANU_FIGHT = {"name": "Island Kahuna Nanu", "class": "KAHUNA", "sprite": "sm_nanu.png",
                "team": [302, 359, 430, 553, 2011], "levels": [63] * 5, "held": [None, None, None, None, "DARKINIUM_Z"],
                "is_boss_battle": True, "rewards": {"balls": 5},
                "movesets": {"302": ["POWER-GEM", "DARK-PULSE", "SHADOW-BALL", "TOXIC"], "359": ["NIGHT-SLASH", "PSYCHO-CUT", "SUCKER-PUNCH", "AERIAL-ACE"],
@@ -3977,7 +3977,7 @@ for _nm, _c in _cv.items():   # (and where the pads from the other caves set you
 _same_map(_cv["cave1"], "PONI_CAVE_276", ((304, 305), (305, 304)), "hole", ["(You squeeze through the gap.)"])
 _same_map(_cv["cave3"], "PONI_CAVE_278", ((305, 306), (306, 305)), "slide", ["(Down the slide!)"])
 
-_TOTEM_KOMMOO = {"name": "Totem Kommo-o", "class": "POKEMON", "sprite": "hapu_kahuna_poni_grand_trial.png", "team": [784], "levels": [49],
+_TOTEM_KOMMOO = {"name": "Totem Kommo-o", "class": "POKEMON", "sprite": "sm_hapu.png", "team": [784], "levels": [49],
                  "movesets": {"784": ["DRAIN-PUNCH", "DRAGON-CLAW", "THUNDER-PUNCH", "POISON-JAB"]}, "held": ["ROSELI_BERRY"],
                  "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                  "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1},
@@ -3989,7 +3989,7 @@ _TOTEM_KOMMOO = {"name": "Totem Kommo-o", "class": "POKEMON", "sprite": "hapu_ka
 def _dragon(flag, need, sid, level, moves, lines):
     return [{"text": "Something", "action": "EVENT", "_look": "unseen", "no_tag": True, "condition": list(need) + ["not:" + flag],
              "event": {"lines": lines, "flag": flag,
-                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "hapu_kahuna_poni_grand_trial.png", "team": [sid],
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_hapu.png", "team": [sid],
                                   "levels": [level], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
                                   "is_boss_battle": True, "no_catch": True,
                                   "dialogue": {"player_won": ["(It bounds off up the rocks.)"]}}}}]
@@ -4022,7 +4022,7 @@ VAST_PONI_CANYON = route("VAST_PONI_CANYON", {
                    "battle": _fight("Ultra Recon Squad %s" % a, "PKMN_TRAINER", sp, [803], [49],
                                     {803: ["NASTY-PLOT", "POISON-JAB", "TOXIC", "FELL-STINGER"]},
                                     "%s: ...Yes. When the time comes, we leave it to you." % a, balls=3)}}
-        for side, a, sp in ((SIDE_SUN, "Dulse", "acetrainer_m.png"), (_SIDE_MOON, "Soliera", "acetrainer_f.png"))],
+        for side, a, sp in ((SIDE_SUN, "Dulse", "sm_acetrainer_gen7.png"), (_SIDE_MOON, "Soliera", "sm_acetrainerf_gen7.png"))],
     1: [{"text": "Lillie", "action": "EVENT", "_look": _LILLIE, "condition": ["al_canyon_urs", "not:al_canyon_lillie"],
          "event": {"lines": ["Lillie: Please, take this. A Max Revive - for whatever's waiting up there."],
                    "gift_item": {"MAX_REVIVE": 1}, "flag": "al_canyon_lillie"}},
@@ -4117,7 +4117,7 @@ _dx = next(p for p in GEO["PONI_PLAINS"]["people"] if p["n"] == 2)
 _add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _dx["x"], _dx["y"] + 2), _t13(
     "al_dexio", "sheet:kx_dexio.png",
     ["Dexio: The Champion! Sina and I studied the Z-Ring and Mega Evolution - easier to show you. A battle!"],
-    {"name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "dexio.png", "team": [196, 2003, 199, 376, 65],   # (Ultra Moon 412)
+    {"name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "sm_dexio.png", "team": [196, 2003, 199, 376, 65],   # (Ultra Moon 412)
      "levels": [60] * 5, "held": [None, None, None, None, "ALAKAZITE"], "is_boss_battle": True, "rewards": {"balls": 5, "ALAKAZITE": 1},
      "movesets": {"196": ["PSYCHIC", "SHADOW-BALL", "DAZZLING-GLEAM", "POWER-SWAP"], "2003": ["PSYCHIC", "THUNDERBOLT", "LIGHT-SCREEN", "REFLECT"],
                   "199": ["PSYCHIC", "POWER-GEM", "ICE-BEAM", "FLAMETHROWER"], "376": ["METEOR-MASH", "ZEN-HEADBUTT", "BULLET-PUNCH", "BRICK-BREAK"],
@@ -4152,7 +4152,7 @@ _rows_set(_trial, [(_ad["x"], _ad["y"])], "k")
 _trial["exits"]["k"] = "ALTAR_SUNNE_MOONE"
 _bar(_trial, [(_ad["x"], _ad["y"])], ["al_dragonium"], ["(The way up to the altar... the trial isn't done yet.)"])
 
-_FUSED = {s: {"name": "Necrozma", "class": "POKEMON", "sprite": "lillie.png", "team": [sid], "levels": [50],
+_FUSED = {s: {"name": "Necrozma", "class": "POKEMON", "sprite": "sm_lillie.png", "team": [sid], "levels": [50],
               "movesets": {str(sid): mv}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
               "dialogue": {"player_won": ["(Necrozma tears itself free of Nebby and flees back into the wormhole.)"]}}
           for s, sid, mv in ((SIDE_SUN, 7001, ["SUNSTEEL-STRIKE", "MORNING-SUN", "PSYCHO-CUT", "NIGHT-SLASH"]),
@@ -4191,7 +4191,7 @@ _add_person(MEGALO_TOWER, *_open_near("MEGALO_TOP", 19, 19), [
     {"text": "Necrozma", "action": "EVENT", "_look": "mon:800", "condition": ["not:" + ULTRA_DONE],
      "event": {"lines": ["(Necrozma floats above the tower, drinking in the last of the light...)",
                          "(It blazes up - Ultra Burst! Ultra Necrozma, the dragon of light!)"], "flag": ULTRA_DONE,
-               "battle": {"name": "Ultra Necrozma", "class": "POKEMON", "sprite": "lillie.png", "team": [7003], "levels": [60],
+               "battle": {"name": "Ultra Necrozma", "class": "POKEMON", "sprite": "sm_lillie.png", "team": [7003], "levels": [60],
                           "movesets": {"7003": ["PHOTON-GEYSER", "SMART-STRIKE", "POWER-GEM", "DRAGON-PULSE"]},
                           "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                           "totem": {"aura": {"ATK": 1, "DEF": 1, "SPA": 1, "SPD": 1, "SPE": 1}},
@@ -4244,7 +4244,7 @@ _bar(SEAFOLK_VILLAGE, [_sd[304], _sd[305]], ["al_beast_balls"], ["(The houseboat
 _add_person(_hb, *_open_near("SEAFOLK_ROOM_296", 13, 8), [
     {"text": "Mina", "action": "EVENT", "_look": _MINA, "condition": ["not:" + MINA_MET],
      "event": {"lines": ["Mina: There you are! My trial starts now - with me!"], "flag": MINA_MET,
-               "battle": _fight("Captain Mina", "CAPTAIN", "mina.png", [303, 210, 743], [51, 51, 51],
+               "battle": _fight("Captain Mina", "CAPTAIN", "sm_mina.png", [303, 210, 743], [51, 51, 51],
                                 {303: ["IRON-HEAD", "PLAY-ROUGH", "SUCKER-PUNCH"], 210: ["STONE-EDGE", "PLAY-ROUGH", "EARTHQUAKE"],
                                  743: ["POLLEN-PUFF", "DAZZLING-GLEAM", "PSYCHIC"]},
                                 "Mina: Lovely! Here's the Pink Petal. Now bring me the other captains' petals - all six!",
@@ -4253,7 +4253,7 @@ _add_person(_hb, *_open_near("SEAFOLK_ROOM_296", 13, 8), [
      "event": {"lines": ["Mina: All seven! I'll weave them into a Rainbow Flower... smell that?",
                          "(The flower's scent fills the room - and something huge buzzes in through the window!)"],
                "flag": MINA_DONE,
-               "battle": {"name": "Totem Ribombee", "class": "POKEMON", "sprite": "mina.png", "team": [743], "levels": [55],
+               "battle": {"name": "Totem Ribombee", "class": "POKEMON", "sprite": "sm_mina.png", "team": [743], "levels": [55],
                           "movesets": {"743": ["BUG-BUZZ", "DRAINING-KISS", "QUIVER-DANCE", "DAZZLING-GLEAM"]},
                           "held": ["OCCA_BERRY"], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
                           "totem": {"aura": {"ATK": 2, "DEF": 2, "SPA": 2, "SPD": 2, "SPE": 2},
@@ -4271,7 +4271,7 @@ _add_person(_hb, *_open_near("SEAFOLK_ROOM_296", 13, 8), [
 
 # ---- the captains' petals
 _add_person(HAUOLI_CEMETERY, *_open_near("HAUOLI_CEMETERY", 20, 20), _captain(
-    "al_petal_orange", [MINA_MET], "Captain Ilima", _ILIMA_S, "CAPTAIN", "ilima_trial_captain.png", [735, 235, 775], [51, 51, 51],
+    "al_petal_orange", [MINA_MET], "Captain Ilima", _ILIMA_S, "CAPTAIN", "sm_ilima.png", [735, 235, 775], [51, 51, 51],
     {735: ["CRUNCH", "HYPER-FANG", "SUPER-FANG"], 235: ["EXTREME-SPEED", "FLAMETHROWER", "SURF", "ENERGY-BALL"],
      775: ["SUCKER-PUNCH", "WOOD-HAMMER", "SLAM"]}, [None, None, "NORMALIUM_Z"],
     ["Ilima: Splendid! The Orange Petal is yours.", "Ilima: Give my best to Mina!"]))
@@ -4284,17 +4284,17 @@ for _s, _who, _look, _team, _mv, _z in (
                                                             752: ["LIQUIDATION", "LEECH-LIFE", "CRUNCH"]}, "WATERIUM_Z")):
     _add_person(LUSH_JUNGLE, *_open_near("LUSH_JUNGLE", 30 if _s == SIDE_SUN else 32, 30), [
         dict(o, condition=list(o["condition"]) + [_s]) for o in _captain(
-            "al_petal_green", [MINA_MET], _who, _look, "CAPTAIN", "mallow.png" if _s == SIDE_SUN else "lana.png", _team, [51, 51, 51],
+            "al_petal_green", [MINA_MET], _who, _look, "CAPTAIN", "sm_mallow.png" if _s == SIDE_SUN else "sm_lana.png", _team, [51, 51, 51],
             _mv, [None, None, _z], ["%s: You win! The Green Petal - and the Blue one too." % _who.split()[-1],
                                     "%s: Mina's trial is the prettiest one!" % _who.split()[-1]])])
 _add_person(WELA_VOLCANO_PARK, *_open_near("WELA_VOLCANO_PARK", 20, 20), _captain(
-    "al_petal_red", [MINA_MET], "Captain Kiawe", _KIAWE_S, "CAPTAIN", "kiawe.png", [59, 663, 2018], [51, 51, 51],
+    "al_petal_red", [MINA_MET], "Captain Kiawe", _KIAWE_S, "CAPTAIN", "sm_kiawe.png", [59, 663, 2018], [51, 51, 51],
     {59: ["CRUNCH", "FLARE-BLITZ", "EXTREME-SPEED"], 663: ["QUICK-ATTACK", "FLAME-CHARGE", "BRAVE-BIRD"],
      2018: ["FLAME-WHEEL", "SHADOW-BONE", "BONEMERANG"]}, [None, None, "FIRIUM_Z"],
     ["Kiawe: Burning bright! The Red Petal is yours.", "Kiawe: Dance on to the next captain!"]))
 _add_person(MOUNT_HOKULANI, *_open_near("MOUNT_HOKULANI", 30, 30), [
     dict(o, condition=list(o["condition"]) + [SIDE_SUN]) for o in _captain(
-        "al_petal_yellow", [MINA_MET], "Captain Sophocles", "sheet:al_sophocles.png", "CAPTAIN", "sophocles.png", [777, 462, 2014],
+        "al_petal_yellow", [MINA_MET], "Captain Sophocles", "sheet:al_sophocles.png", "CAPTAIN", "sm_sophocles.png", [777, 462, 2014],
         [51, 51, 51], {777: ["SPIKY-SHIELD", "ZING-ZAP", "FELL-STINGER"], 462: ["FLASH-CANNON", "DISCHARGE", "TRI-ATTACK"],
                        2014: ["STONE-EDGE", "THUNDER-PUNCH", "STEAMROLLER"]}, [None, None, "ELECTRIUM_Z"],
         ["Sophocles: Power down... You win. The Yellow Petal!", "Sophocles: Molayne says hi!"])] + [
@@ -4305,7 +4305,7 @@ _add_person(MOUNT_HOKULANI, *_open_near("MOUNT_HOKULANI", 30, 30), [
 _ahs = ALOLA_ROUTE_15["rooms"]["aether_house"]
 _add_person(_ahs, *_open_near("AETHER_HOUSE", 10, 7), [
     dict(o, condition=list(o["condition"]) + [_SIDE_MOON]) for o in _captain(
-        "al_petal_purple", [MINA_MET], "Kahuna Nanu", _NANU, "KAHUNA", "nanu_kahuna_ula_ula_grand_trial.png", [302, 359, 2011],
+        "al_petal_purple", [MINA_MET], "Kahuna Nanu", _NANU, "KAHUNA", "sm_nanu.png", [302, 359, 2011],
         [52, 52, 53], {302: ["POWER-GEM", "SHADOW-BALL", "DARK-PULSE"], 359: ["NIGHT-SLASH", "PSYCHO-CUT", "SUCKER-PUNCH"],
                        2011: ["POWER-GEM", "FAKE-OUT", "DARK-PULSE"]}, [None, None, "DARKINIUM_Z"],
         ["Nanu: ...Fine. The Purple Petal. Acerola left it with me.", "Nanu: Go on, kid."])] + [
@@ -4322,7 +4322,7 @@ _add_person(EXEGGUTOR_ISLAND, *_open_near("EXEGGUTOR_ISLAND", 24, 68), [
     {"text": "Kahuna Hapu", "action": "EVENT", "_look": _HAPU, "condition": ["al_fairium", "not:" + HAPU_DONE],
      "event": {"lines": ["Hapu: You've come. Poni's grand trial - the last of your island challenge. Show me everything!"],
                "flag": HAPU_DONE, "heal": True,
-               "battle": _fight("Island Kahuna Hapu", "KAHUNA", "hapu_kahuna_poni_grand_trial.png", [623, 423, 330, 750],
+               "battle": _fight("Island Kahuna Hapu", "KAHUNA", "sm_hapu.png", [623, 423, 330, 750],
                                 [53, 53, 53, 54], {623: ["HAMMER-ARM", "EARTHQUAKE", "SHADOW-PUNCH", "STEALTH-ROCK"],
                                                    423: ["MUDDY-WATER", "MUD-BOMB", "RECOVER"], 330: ["EARTH-POWER", "DRAGON-BREATH"],
                                                    750: ["HEAVY-SLAM", "EARTHQUAKE", "DOUBLE-KICK", "PAYBACK"]},
@@ -4380,8 +4380,8 @@ def _rr_sided(flag, look, lines, sun, moon, after, cond=()):
 
 
 _GRUNT = lambda tid, f=False: _rr(tid, "Team Rainbow Rocket Grunt", "ROCKET", "rocket_grunt_f.png" if f else "rocket_grunt_m.png")  # noqa: E731
-_LILLIE_PARTNER = dict(_rr(582, "Pokemon Trainer Lillie", "PKMN_TRAINER", "lillie.png"), rewards={})
-_GUZMA_PARTNER = dict(_rr(558, "Pokemon Trainer Guzma", "PKMN_TRAINER", "guzma.png"), rewards={})
+_LILLIE_PARTNER = dict(_rr(582, "Pokemon Trainer Lillie", "PKMN_TRAINER", "sm_lillie.png"), rewards={})
+_GUZMA_PARTNER = dict(_rr(558, "Pokemon Trainer Guzma", "PKMN_TRAINER", "sm_guzma.png"), rewards={})
 
 # ---- the start: your TV, Lillie at home
 _hh = HAUOLI_OUTSKIRTS["rooms"]["home"]
@@ -4542,7 +4542,7 @@ _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 63, 30), _rr_fight(
     "al_rr_faba1", _FABA, ["Faba: The Foundation abandoned me - Team Rainbow Rocket did not! You and the girl? Then my partner and I!"],
     dict(_rr(561, "Aether Branch Chief Faba", "AETHER_BRANCH_CHIEF", "faba.png", is_boss_battle=True),
          battle_options={"double": True, "partner": _LILLIE_PARTNER,
-                         "second_trainer": _rr(544, "Aether Foundation Employee", "AETHER_EMPLOYEE", "scientist.png")}),
+                         "second_trainer": _rr(544, "Aether Foundation Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png")}),
     "Faba: Not over! Not over yet!", cond=_COURT4))
 _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 66, 28), _rr_fight(
     "al_rr_faba2", _FABA, ["Faba: Again! Just you and me - the great Faba!"],
@@ -4619,19 +4619,19 @@ for _n, (_nm, _t1, _t2) in zip((1, 2, 5, 6), (("Adrian", 547, 551), ("Blair", 54
     _add_person(_KG, *_art_near(_KG, *_kgp[_n]), [
         {"text": "Kantonian Gym " + _nm, "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["not:" + _f1],
          "event": {"lines": ["%s: Welcome to the Kantonian Gym! A Kanto-style Gym battle - ready?" % _nm], "flag": _f1,
-                   "battle": _k16(_t1, "Kantonian Gym " + _nm, "KANTONIAN_GYM", "acetrainer_f.png")}},
+                   "battle": _k16(_t1, "Kantonian Gym " + _nm, "KANTONIAN_GYM", "sm_acetrainerf_gen7.png")}},
         {"text": "Kantonian Gym " + _nm, "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": [ALOLA_CHAMP, _f1, "not:" + _f2],
          "event": {"lines": ["%s: We've trained hard since then. Again!" % _nm], "flag": _f2,
-                   "battle": _k16(_t2, "Kantonian Gym " + _nm, "KANTONIAN_GYM", "acetrainer_f.png")}},
+                   "battle": _k16(_t2, "Kantonian Gym " + _nm, "KANTONIAN_GYM", "sm_acetrainerf_gen7.png")}},
         _say("Kantonian Gym " + _nm, "%s: The Leader's at the back. Good luck!" % _nm, _look="sheet:kx_ace_f.png", condition=[_f1])])
 _add_person(_KG, *_art_near(_KG, *_kgp[7]), [
     {"text": "Kantonian Gym Leader", "action": "EVENT", "_look": "sheet:kx_blackbelt.png", "condition": _KG4 + ["not:al_kg_leader"],
      "event": {"lines": ["Leader: You beat all four? Then face the Kantonian Gym's Leader!"], "flag": "al_kg_leader",
-               "battle": _k16(555, "Kantonian Gym Leader", "KANTONIAN_GYM", "blackbelt.png", is_boss_battle=True)}},
+               "battle": _k16(555, "Kantonian Gym Leader", "KANTONIAN_GYM", "sm_blackbelt_gen7.png", is_boss_battle=True)}},
     {"text": "Kantonian Gym Leader", "action": "EVENT", "_look": "sheet:kx_blackbelt.png",
      "condition": [ALOLA_CHAMP, "al_kg_leader"] + _KG4b + ["not:al_kg2_leader"],
      "event": {"lines": ["Leader: The Champion! My Machamp's been waiting."], "flag": "al_kg2_leader",
-               "battle": _k16(556, "Kantonian Gym Leader", "KANTONIAN_GYM", "blackbelt.png", is_boss_battle=True)}},
+               "battle": _k16(556, "Kantonian Gym Leader", "KANTONIAN_GYM", "sm_blackbelt_gen7.png", is_boss_battle=True)}},
     _say("Kantonian Gym Leader", "Leader: Beat my four Trainers first!", _look="sheet:kx_blackbelt.png")])
 _add_person(_KG, *_art_near(_KG, *_kgp[4]), [
     {"text": "Ryuki", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["al_kg_leader", "not:al_ryuki1"],
@@ -4702,7 +4702,7 @@ _add_person(_sv["center"], *_art_near(_sv["center"], 12, 6), [
 _add_person(ALOLA_ROUTE_15, *_art_near(ALOLA_ROUTE_15, 40, 8), [
     {"text": "Boy", "action": "EVENT", "_look": "sheet:kx_youngster.png", "condition": ["not:" + _SUN16, "not:al_r15_sandygast"],
      "event": {"lines": ["Boy: Help me build my sandcastle? ...H-hey! The sand's moving!", "The sandcastle was a Sandygast!"],
-               "flag": "al_r15_sandygast", "battle": {"name": "Sandygast", "class": "WILD", "sprite": "youngster.png",
+               "flag": "al_r15_sandygast", "battle": {"name": "Sandygast", "class": "WILD", "sprite": "sm_youngster_gen7.png",
                                                       "team": [769], "levels": [30], "rewards": {"balls": 2}}}},
     _say("Boy", "Boy: Building sandcastles is fun!", _look="sheet:kx_youngster.png")])
 _add_person(ALOLA_ROUTE_14, *_art_near(ALOLA_ROUTE_14, 20, 20), [
@@ -4836,7 +4836,7 @@ _add_person(_ab, *_art_near(_ab, 6, 6), [
     {"text": "Dexio", "action": "EVENT", "_look": "sheet:kx_dexio.png", "condition": ["RESOLUTION_CAVE_boss_defeated", "not:al_dexio_cube"],
      "event": {"lines": ["Dexio: You caught Zygarde! We've a Zygarde of our own for you - if you can beat me. Sina, the Cube!"],
                "flag": "al_dexio_cube",
-               "battle": {"name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "dexio.png",
+               "battle": {"name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "sm_dexio.png",
                           "team": [196, 2003, 199, 376, 65, 6001], "levels": [63] * 6, "is_boss_battle": True, "rewards": {"balls": 5},
                           "movesets": {"196": ["PSYCHIC", "SHADOW-BALL", "DAZZLING-GLEAM", "POWER-SWAP"],
                                        "2003": ["PSYCHIC", "THUNDERBOLT", "LIGHT-SCREEN", "REFLECT"],
