@@ -573,11 +573,11 @@ EVENTS = {
                         "gift_item": {"LETTER": 1, "DEVON_PARTS": 1}, "flag": "met_mr_stone",   # (no second PokeNav: your rival gives it on Route 101, 11-24)
                         "done": ["Mr. Stone: Steven is in Granite Cave, in Dewford. Thank you again!"]},
     "hyperspace_guide": {"lines": [
-        "Researcher: Hyperspace is Lumiose itself, twisted - its streets and alleys, shimmering with wild energy.",
-        "Bake a donut at the Donut Shop and take a bite: its taste takes you to one of the zones.",
-        "Each zone has a clock. Beat every trainer and wild Pokemon on its streets before it runs out!",
-        "Battles in Hyperspace happen right where you stand, fast. Answer the math, then pick your moves!",
-        "Clear a zone for Rare Candy, and keep the star berries you find: they open the deeper zones."]},
+        "Researcher: Hyperspace is Lumiose itself, twisted - all of it, every street and alley, shimmering with wild energy.",
+        "Bake a donut at the Donut Shop and take a bite: its taste picks the rift, and the rift colours the whole city.",
+        "Somewhere far off, the rift core glows. Reach it before your time runs out - about ten minutes. The clock waits while you battle.",
+        "A Rainbow donut of the rift's own taste buys you more time. Mind the tears in the streets!",
+        "Reach the core for Rare Candy, and keep the star berries you find: they open the deeper rifts."]},
     "slateport_market": {"lines": ["The Slateport Market is busy. Merchants call out their best deals.",
                                    "Use the Shop to buy what you need."]},
     "captain_stern": {"lines": ["Captain Stern: Those are the Devon Parts? Wonderful!",

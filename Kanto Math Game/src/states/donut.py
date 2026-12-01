@@ -130,9 +130,9 @@ class DonutShopState(_MenuState):
         if self.donut["recipe"] == "perfect":
             lines.append("A PERFECT donut! It earned an extra star!")
         elif self.donut["recipe"] == "rainbow":
-            lines.append(f"A RAINBOW donut! {donuts.RAINBOW_SECONDS} more seconds on every floor!")
+            lines.append(f"A RAINBOW donut! {donuts.RAINBOW_SECONDS * donuts.BONUS_X} more seconds in its rift!")
         if zone:
-            lines.append(f"It opens {self.game.loader.area_data['STORY_PROGRESSION'][zone]['route_name']}! Tap GO IN! when you're ready.")
+            lines.append(f"It opens {donuts.themes(self.game)[zone]['route_name']}! Tap GO IN! when you're ready.")
         else:
             need = next((a["hyperspace"]["stars"] for k, a in donuts.zones(self.game)
                          if a["hyperspace"]["taste"] == self.donut["taste"]), 0)
@@ -144,8 +144,9 @@ class DonutShopState(_MenuState):
         if not zone:
             return
         self.set_buttons([])
+        name, start = self.donut["name"], donuts.start_run(self.game, zone, self.donut)   # (12-01: a run in Hyperspace Lumiose)
         self.game.change_state(self.town)
-        self.town.go_to_area(zone, f"You took a bite of the {self.donut['name']}... Hyperspace opens up around you!")
+        self.town.go_to_area(start, f"You took a bite of the {name}... Hyperspace opens up around you! Find the rift core!")
 
     def leave(self):
         self.set_buttons([])

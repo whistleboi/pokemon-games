@@ -199,7 +199,7 @@ def _rift(state, ev, show):
     from src.world import donuts
     game = state.game
     key = ev["rift"]
-    area = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(key) or {}
+    area = donuts.themes(game).get(key) or {}
     hs = area.get("hyperspace") or {}
     theme, taste, stars = hs.get("theme", "rift"), str(hs.get("taste", "")).lower(), int(hs.get("stars", 0))
     donut = game.story_manager.story_flags.get(donuts.FLAG) or None
@@ -212,7 +212,9 @@ def _rift(state, ev, show):
         show(["(The %s shimmers, but your %s doesn't open it.)" % (theme, donut.get("name", "donut")),
               "(It needs %s.)" % need])
         return True
-    state.go_to_area(key, "You took a bite of the %s... the %s opens up around you!" % (donut.get("name", "donut"), theme))
+    name = donut.get("name", "donut")
+    start = donuts.start_run(game, key, donut)   # (12-01: one Hyperspace Lumiose, the rift its theme; find its core)
+    state.go_to_area(start, "You took a bite of the %s... the %s opens up around you! Find the rift core!" % (name, theme))
     return True
 
 

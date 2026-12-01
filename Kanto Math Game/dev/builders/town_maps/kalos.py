@@ -6367,23 +6367,28 @@ HYPERSPACE["rooms"] = {}   # (a place of one room, as X's gates are: walked as a
 HYPERSPACE["landings"] = [[6, 7]]   # (no road out: you arrive by a portal, from Lumiose or back from a rift)
 MAPS["HYPERSPACE_LUMIOSE"] = HYPERSPACE
 
-# ------------------------------------------------------- the rifts: Lumiose itself, twisted (Jordan 12-01)
-# ("For hyperspace, use real lumiose assets, its alleys and streets. Dont draw it. Make a duplicate lumiose map and that is
-#  where the player goes to hyperspace with the iridescent layer over everything") Each rift is a copy of one of X's walked
-# Lumiose maps - its own scene, streets and alleys - emptied of its people, doors, rooms and signs, every way out leading
-# back to the hub. dungeon.recipe_for walks a non-town area with a map of its own on that map, so hyperspace.py's clock,
-# wild Pokemon, trainers and loot play out on real Lumiose; src/vfx/sheen.py lays the rift's iridescence over it all.
-RIFT_MAPS = {"HYPERSPACE_VERDANT": LUMIOSE_SOUTH_W, "HYPERSPACE_EMBER": LUMIOSE_PLAZAS_S, "HYPERSPACE_TIDAL": LUMIOSE_SOUTH,
-             "HYPERSPACE_FROST": LUMIOSE_NORTH_E, "HYPERSPACE_VOLT": CENTRICO}
+# ------------------------------------------------------- Hyperspace Lumiose: the whole city, twisted (Jordan 12-01)
+# ("For hyperspace, use real lumiose assets, its alleys and streets. Dont draw it" ... "I want the player to have plenty of
+#  space to explore since ZA hyperspace is so large ... keep 1 map but throw different things in it") One Hyperspace
+# Lumiose for every rift: a copy of each of the seven walked Lumiose districts - X's own scenes, streets and alleys - joined
+# as the real city is (each copy's ways into the others kept, its ways out of town walled), emptied of people, doors, rooms
+# and signs, with a portal home in the middle of its biggest stretch of street. The rift you enter by is only a theme
+# (kalos_area_data's HYPERSPACE_THEMES: the sheen's tint, Pokemon, trainers, holes, props); hyperspace.py lays it over the
+# city as you walk, and the goal is the rift core it hides somewhere far off (kanto_handoff/kalos_check/khyperspace_city.py).
+CITY = {"LUMIOSE_CITY": "HYPERSPACE_LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST": "HYPERSPACE_LUMIOSE_SOUTH_WEST",
+        "LUMIOSE_NORTH": "HYPERSPACE_LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST": "HYPERSPACE_LUMIOSE_NORTH_EAST",
+        "LUMIOSE_PLAZAS": "HYPERSPACE_LUMIOSE_PLAZAS", "LUMIOSE_PLAZAS_SOUTH": "HYPERSPACE_LUMIOSE_PLAZAS_SOUTH",
+        "LUMIOSE_CENTRICO": "HYPERSPACE_LUMIOSE_CENTRICO"}
 
 
-def _rift_copy(src):
+def _city_copy(src):
     import copy as _copy
-    out = {k: _copy.deepcopy(v) for k, v in src.items() if k in ("art", "roofs", "theme", "overheads")}
-    rows = [["." if c in "NX" else c if c in '.c"~wuo' else "c" for c in r] for r in out["art"]]   # (every old way out, door and
-    h, w = len(rows), len(rows[0])                                                                   #  sign: wall)
+    out = {k: _copy.deepcopy(v) for k, v in src.items() if k in ("art", "roofs", "theme", "overheads", "edge_to")}
+    keep = {c: CITY[t] for c, t in src.get("exits", {}).items() if t in CITY and not c.isupper()}   # (its streets into the others)
+    rows = [["." if c in "NX" else c if (c in keep or c in '.c"~wuo') else "c" for c in r] for r in out["art"]]
+    h, w = len(rows), len(rows[0])
     best, seen = [], set()
-    for y0 in range(h):   # (the biggest stretch of street you can walk: where the rift is)
+    for y0 in range(h):   # (the biggest stretch of street you can walk: the portal home in its middle)
         for x0 in range(w):
             if rows[y0][x0] != "." or (x0, y0) in seen:
                 continue
@@ -6402,16 +6407,19 @@ def _rift_copy(src):
     open_ = set(best)
     px, py = min((t for t in best if all(n in open_ for n in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)))),
                  key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2)
-    rows[py][px] = "v"   # (the portal home, in the middle of it all: you arrive beside it)
+    home = next(c for c in "v^<>efjkn" if c not in keep)
+    rows[py][px] = home
     out["art"] = ["".join(r) for r in rows]
-    out["exits"] = {"v": "HYPERSPACE_LUMIOSE"}
+    out["exits"] = dict(keep, **{home: "HYPERSPACE_LUMIOSE"})
+    out["edge_to"] = {k: v for k, v in (out.get("edge_to") or {}).items()
+                      if out["art"][int(k.split(",")[1])][int(k.split(",")[0])] in keep}
     out["buildings"] = {}
     out["people"] = []
     return out
 
 
-for _k, _src in RIFT_MAPS.items():
-    MAPS[_k] = _rift_copy(_src)
+for _src_key, _k in CITY.items():
+    MAPS[_k] = _city_copy(MAPS[_src_key])
 
 
 # ------------------------------------------------------------ Diancie, Hoopa, Volcanion: post-game events (Jordan 12-01)

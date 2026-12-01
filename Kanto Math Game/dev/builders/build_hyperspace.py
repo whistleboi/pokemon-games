@@ -8,6 +8,10 @@ as text (the files keep their own layout). Run once: a second run changes nothin
     python dev/builders/build_hyperspace.py
 """
 import json
+import sys
+
+sys.exit("(12-01) Superseded: the rifts are themes over one Hyperspace Lumiose now - kalos_area_data's HYPERSPACE_THEMES, "
+         "made by kanto_handoff/kalos_check/khyperspace_city.py. This builder would undo that; it stays only as the record.")
 
 HUB = "HYPERSPACE_LUMIOSE"
 # key, name, style, level, taste, stars needed, wild {dex: %}, trainers [(name, class, sprite, team)], stones

@@ -248,18 +248,24 @@ _d = _dn.bake(["PECHA_BERRY"] * 3)
 check(_d["recipe"] == "perfect" and _d["stars"] == 1 and _dn.zone_for(g, _d) == "HYPERSPACE_VERDANT",
       "a Perfect Sweet donut (1 star) opens the Verdant Rift")
 _r = _dn.bake(["CHERI_BERRY", "PECHA_BERRY", "ASPEAR_BERRY"])
-check(_r["recipe"] == "rainbow" and _r["bonus_seconds"] == 30, "a Rainbow donut: 30 more seconds a floor")
+check(_r["recipe"] == "rainbow" and _r["bonus_seconds"] == 30, "a Rainbow donut: 30 more seconds (three times that in its rift)")
 check(_dn.zone_for(g, _dn.bake(["CHESTO_BERRY"] * 3)) is None and
       _dn.zone_for(g, _dn.bake(["CHESTO_BERRY", "NANAB_BERRY", "CHESTO_BERRY"], burnt=False) | {"stars": 2}) == "HYPERSPACE_FROST",
       "the Frost Rift needs 2 stars (star berries)")
 story.player_team = [mk(4)]
 story.player_team[0].level = 10  # (under the level cap: the win's XP shows)
 story.story_flags[_dn.FLAG] = _d
-story.current_area_key = "HYPERSPACE_VERDANT"
+_start = _dn.start_run(g, "HYPERSPACE_VERDANT", _d)   # (12-01: one Hyperspace Lumiose, the rift its theme, a core to reach)
+_run = story.story_flags.get(_dn.RUN) or {}
+check(_start.startswith("HYPERSPACE_LUMIOSE_") and story.story_flags.get(_dn.FLAG) is None and _run.get("left") == 600
+      and _run.get("core") and _run["core"][0] != _start, f"a run: the donut eaten, ten minutes, the core in another district ({_run.get('core')})")
+story.current_area_key = _start
 _h = PlayState(g); g.change_state(_h)
-check(type(_h).__name__ == "HyperspaceState" and _h.run.fog is False and _h.run.floor.w >= 40
-      and _h._enemies() and story.story_flags.get(_dn.FLAG) is None, "into the Verdant Rift: big, open, the donut eaten")
-check(_h._stairs_blocked(), "the stairs wait until the floor is clear")
+check(type(_h).__name__ == "HyperspaceState" and _h.run.fog is False and _h.run.floor.w >= 40 and _h._enemies()
+      and _h.area_data.get("trainer_pool") == _dn.themes(g)["HYPERSPACE_VERDANT"]["trainer_pool"],
+      "into Hyperspace Lumiose: a whole district, the Verdant Rift's own trainers and Pokemon")
+check(not _h._stairs_blocked() and _h.hs_run.get("left") == 600 and _h.clock > 0 and getattr(_h, "gaps", None) is not None,
+      f"no floor to clear: the core's the goal; tears in the street ({len(_h.gaps)})")
 _w = next(m for m in _h.run.floor.movers if m.kind == "wild")
 _h._meet_wild(_w)
 check(_h.mode == "CHOICE", "a wild one: the usual catch-or-battle choice (battles are turn-based, Jordan 11-07)")

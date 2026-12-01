@@ -20,7 +20,7 @@ def _strip(view_w, view_h, tint):
         r, g, b = colorsys.hsv_to_rgb(x / PERIOD, 0.65, 1.0)
         c = (r * 255, g * 255, b * 255)
         if tint:
-            c = tuple(0.45 * v + 0.55 * t for v, t in zip(c, tint))
+            c = tuple(0.3 * v + 0.7 * t for v, t in zip(c, tint))   # (the rift's own colour, its bands still shifting)
         c = tuple(int(max(0, min(255, v))) for v in c)
         for i in range(x, view_w + PERIOD * 2, PERIOD):
             row.set_at((i, 0), c)
