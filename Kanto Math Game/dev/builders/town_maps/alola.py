@@ -4047,6 +4047,90 @@ for _rk, _gk in (("cave1", "PONI_CAVE_276"), ("cave2", "PONI_CAVE_275"), ("cave2
 _items(_vp, "VAST_PONI_CANYON", "canyon")
 MAPS["VAST_PONI_CANYON"] = VAST_PONI_CANYON
 
+# ================================================================================ batch 14e (alola-ahead, 12-01)
+# Post-game 1, part e (USUM part 33): Poni's north, past Breaker Coast's gate - Poni Grove, Poni Plains (+ Plains Grotto),
+# Poni Coast, Poni Gauntlet to the Battle Tree, and Poni Meadow up to Resolution Cave. Ultra Moon's world 197 (Meadow:
+# 198), each place its own field set (alola_import PLACES, batch 14e) - but the sets share their ground: the Grove lies
+# inside the Plains' crop, the Coast overlaps the Plains and the Gauntlet. Each map keeps its own zone's part, split on the
+# lines the file's own seam warps sit on: the Grove's maze (west of world x 283 from z 141) and the channel south of
+# its seam (z 159-167), the Coast from z 58 to 98
+# east of x 278, the Gauntlet north of that, the Plains the rest; none keeps ground main's Breaker Coast / Ancient Poni
+# Path walk (their built maps). Ways across are the seam warps themselves. Trainers: the areas' pools, stood along each
+# map. Dexio on the Plains (Ultra Moon 623), Looker and Anabel there too (the Red Card); the Grove's Ultra Beast hunt
+# (Blacephalon / Stakataka) is 14c's.
+def _wcells(m, key):
+    x0, z0 = GEO[key]["origin"]
+    return {(x + x0, y + z0) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in '."so'}
+
+
+def _keep_world(m, key, ok):
+    """Shut every open tile of m (key's geo) whose world tile fails ok(wx, wz)."""
+    x0, z0 = GEO[key]["origin"]
+    _shut(m, [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in '."so' and not ok(x + x0, y + z0)])
+
+
+def _stand(m, key, names, sight=3):
+    """The area's trainers stood along the map's open ground (the file doesn't say who's a trainer)."""
+    cells = sorted(((x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in '."s'), key=lambda t: (t[1], t[0]))
+    if not cells or not names:
+        return
+    x0, z0 = GEO[key]["origin"]
+    _spots(m, key, [(cells[int((i + 0.5) * len(cells) / len(names))][0], cells[int((i + 0.5) * len(cells) / len(names))][1],
+                     n, "d") for i, n in enumerate(names)], sight)
+
+
+_POOL14 = lambda k: [t["name"] for t in (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",  # noqa: E731
+                                                                   "assets", "alola_area_data.json"), encoding="utf-8"))
+                                          ["STORY_PROGRESSION"][k].get("trainer_pool") or []) if t["name"] != "Pokemon Trainer Dexio"]
+_PATHS = _wcells(PONI_BREAKER_COAST, "PONI_BREAKER_COAST") | _wcells(ANCIENT_PONI_PATH, "ANCIENT_PONI_PATH")
+_in_grove = lambda wx, wz: wz < 168 and (wz >= 159 or (wx < 283 and wz >= 141))   # noqa: E731
+#  (the Grove: its tree maze south-west, and the channel south of the seam warps (z 158 / 160); Breaker Coast below z 168)
+_in_coast = lambda wx, wz: wx >= 278 and 58 <= wz <= 98     # noqa: E731
+
+PONI_GROVE = route("PONI_GROVE", {}, exits={301: ("e", "PONI_BREAKER_COAST"), 302: ("f", "PONI_PLAINS")})
+_keep_world(PONI_GROVE, "PONI_GROVE", lambda wx, wz: _in_grove(wx, wz) and (wx, wz) not in _PATHS)
+PONI_PLAINS = route("PONI_PLAINS", {}, exits={301: ("e", "PONI_GROVE"), 302: ("f", "PONI_COAST"), 303: ("g", "PONI_MEADOW")},
+                    doors={304: ("house", "grotto")},
+                    rooms={"grotto": _room("PLAINS_GROTTO", {}, 268, title="Plains Grotto", parts=True)})
+_rooms_out(PONI_PLAINS, {r: tuple(int(v) for v in xy.split(",")) for xy, r in PONI_PLAINS["inside"].items()})
+_keep_world(PONI_PLAINS, "PONI_PLAINS", lambda wx, wz: wz < 159 and not _in_grove(wx, wz) and not _in_coast(wx, wz)
+            and (wx, wz) not in _PATHS)
+PONI_COAST = route("PONI_COAST", {}, exits={301: ("e", "PONI_PLAINS"), 302: ("f", "PONI_GAUNTLET")})
+_keep_world(PONI_COAST, "PONI_COAST", _in_coast)
+PONI_GAUNTLET = route("PONI_GAUNTLET", {}, exits={301: ("e", "PONI_COAST"), 302: ("f", "BATTLE_TREE")})
+_keep_world(PONI_GAUNTLET, "PONI_GAUNTLET", lambda wx, wz: not _in_coast(wx, wz))
+PONI_MEADOW = route("PONI_MEADOW", {}, exits={301: ("e", "PONI_PLAINS"), 302: ("f", "RESOLUTION_CAVE")})
+for _pm, _pk in ((PONI_GROVE, "PONI_GROVE"), (PONI_PLAINS, "PONI_PLAINS"), (PONI_COAST, "PONI_COAST"),
+                 (PONI_GAUNTLET, "PONI_GAUNTLET"), (PONI_MEADOW, "PONI_MEADOW")):
+    _pm["split"] = True   # (each its zone's part of shared ground: reached from its own ways in)
+    _stand(_pm, _pk, _POOL14(_pk))
+    _items(_pm, _pk, _pk.lower())
+# Breaker Coast's gate north (main's map: the path's warp 302, its local 9,9) -> the Grove
+_bc = next(d for d in GEO["PONI_BREAKER_COAST"]["doors"] if d["id"] == 302) if any(
+    d["id"] == 302 for d in GEO["PONI_BREAKER_COAST"]["doors"]) else {"x": 9, "y": 9}
+_set_ch(PONI_BREAKER_COAST, _bc["x"], _bc["y"], "q", "PONI_GROVE")
+_bar(PONI_BREAKER_COAST, [(_bc["x"], _bc["y"])], [ALOLA_CHAMP], ["(The gate to Poni Grove is closed. Come back once you're Champion.)"])
+# the Plains: Dexio (and Sina), Looker and Anabel
+_dx = next(p for p in GEO["PONI_PLAINS"]["people"] if p["n"] == 2)
+_add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _dx["x"], _dx["y"] + 2), _t13(
+    "al_dexio", "sheet:kx_dexio.png",
+    ["Dexio: The Champion! Sina and I studied the Z-Ring and Mega Evolution - easier to show you. A battle!"],
+    {"name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "dexio.png", "team": [196, 2003, 199, 376, 65, 718],
+     "levels": [63] * 6, "held": [None, None, None, None, "ALAKAZITE", None], "is_boss_battle": True, "rewards": {"balls": 5, "ALAKAZITE": 1},
+     "movesets": {"196": ["PSYCHIC", "SHADOW-BALL", "DAZZLING-GLEAM", "POWER-SWAP"], "2003": ["PSYCHIC", "THUNDERBOLT", "LIGHT-SCREEN", "REFLECT"],
+                  "199": ["PSYCHIC", "POWER-GEM", "ICE-BEAM", "FLAMETHROWER"], "376": ["ZEN-HEADBUTT", "METEOR-MASH", "BULLET-PUNCH", "EARTHQUAKE"],
+                  "65": ["PSYCHIC", "SHADOW-BALL", "FOCUS-BLAST", "ENERGY-BALL"], "718": ["THOUSAND-ARROWS", "DRAGON-PULSE", "EXTREME-SPEED", "COIL"]},
+     "dialogue": {"player_won": ["Dexio: Magnificent. Keep that Alakazite - Mega Evolution suits you."]}},
+    "Dexio: Sina's off chasing Zygarde Cells again. Good luck, Champion!", cond=[ALOLA_CHAMP]))
+_lk = next(p for p in GEO["PONI_PLAINS"]["people"] if p["n"] == 4)
+_add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _lk["x"], _lk["y"] + 2), [
+    {"text": "Looker", "action": "EVENT", "_look": _LOOKER, "condition": [ALOLA_CHAMP, "not:al_red_card"],
+     "event": {"lines": ["Looker: Anabel is training at the Battle Tree - I am her bodyguard! For the Champion, a gift.",
+                         "{player_name} received a Red Card!"], "flag": "al_red_card", "gift_item": {"RED_CARD": 1}}},
+    _say("Looker", "Looker: The Battle Tree is past Poni Coast and the Gauntlet. Anabel awaits!", _look=_LOOKER,
+         condition=["al_red_card"])])
+MAPS.update({"PONI_GROVE": PONI_GROVE, "PONI_PLAINS": PONI_PLAINS, "PONI_COAST": PONI_COAST, "PONI_GAUNTLET": PONI_GAUNTLET,
+             "PONI_MEADOW": PONI_MEADOW})
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)

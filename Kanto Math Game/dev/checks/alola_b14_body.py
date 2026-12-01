@@ -277,4 +277,31 @@ _nx = getattr(_cur, "next_state", None) or _cur
 check(_ok and "Battle" in type(_nx).__name__ and [p.id for p in getattr(_nx, "opponent_team", [])][:1] == [_at.challenger(story, 1)["team"][0]],
       f"talk to the challenger: the next defense's battle ({type(_cur).__name__}, {[p.id for p in getattr(_nx, 'opponent_team', [])]})")
 
+print("10) 14e: Poni's post-game north")
+_PN = ["PONI_GROVE", "PONI_PLAINS", "PONI_COAST", "PONI_GAUNTLET", "PONI_MEADOW"]
+_lk = {k: dict(_tm[k]["exits"]) for k in _PN}
+check(_tm["PONI_BREAKER_COAST"]["exits"].get("q") == "PONI_GROVE" and _lk["PONI_GROVE"].get("f") == "PONI_PLAINS"
+      and _lk["PONI_PLAINS"].get("e") == "PONI_GROVE" and _lk["PONI_PLAINS"].get("f") == "PONI_COAST" and _lk["PONI_PLAINS"].get("g") == "PONI_MEADOW"
+      and _lk["PONI_COAST"].get("f") == "PONI_GAUNTLET" and _lk["PONI_GAUNTLET"].get("f") == "BATTLE_TREE"
+      and _lk["PONI_MEADOW"].get("f") == "RESOLUTION_CAVE", f"Breaker Coast's gate -> Grove -> Plains -> Coast -> Gauntlet -> Battle Tree; Plains -> Meadow -> Resolution Cave ({_lk})")
+check("grotto" in (_tm["PONI_PLAINS"].get("inside") or {}).values(), "the Plains Grotto off the Plains")
+_geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
+_wc = {k: {(x + _geo[k]["origin"][0], y + _geo[k]["origin"][1]) for y, r in enumerate(_tm[k]["art"]) for x, c in enumerate(r) if c in '."s'}
+       for k in ("PONI_GROVE", "PONI_PLAINS", "PONI_COAST", "PONI_GAUNTLET", "PONI_BREAKER_COAST", "ANCIENT_PONI_PATH")}
+_ov = {(a, b): len(_wc[a] & _wc[b]) for a in _wc for b in _wc if a < b and _wc[a] & _wc[b]}
+check(not _ov, f"no ground walked twice: each place keeps its own zone's part of the shared ground ({_ov})")
+_tr = {k: len(_tm[k].get("trainer_spots") or []) for k in _PN}
+check(_tr["PONI_PLAINS"] >= 5 and _tr["PONI_GAUNTLET"] >= 8 and _tr["PONI_COAST"] >= 6, f"the areas' trainers stand on the maps ({_tr})")
+check(_ev(_tm["PONI_PLAINS"]["people"], "al_dexio") and _ev(_tm["PONI_PLAINS"]["people"], "al_red_card"), "Dexio's battle, Looker's Red Card")
+for _i, _k in enumerate(_PN):
+    _m = _tm[_k]
+    _e = next((x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c == "e")
+    st = walked(_k, _e)
+    if hasattr(st, "draw"):
+        st.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_1{_i}_{_k.lower()}.png")
+    _p = (_m.get("roofs") or {}).get("_picture") or {}
+    _sc = _l3.scene_of(g, _p.get("f"), _p.get("at"))
+    _h = _sc.holes([(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in '.",s1']) if _sc else ["no scene"]
+    check(not _h, f"{_k}: its scene covers every walked tile ({_h[:4]})")
+
 print(f"\n##### {len(fails)} failures")
