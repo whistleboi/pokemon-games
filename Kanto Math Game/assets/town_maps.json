@@ -2420562,20 +2420562,6 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Lillie: Mother, please - stop this!"
-        ]
-       },
-       "_look": "sheet:al_lillie.png",
-       "condition": [
-        "al_aether2",
-        "not:al_a2_wormhole"
-       ]
-      },
-      {
-       "text": "Lillie",
-       "action": "EVENT",
-       "event": {
-        "lines": [
          "Lillie: Thank you for coming for me - and for Nebby. Mother went through to the Ultra Beasts... I'll go to Poni Island. The legends there might help us reach her."
         ]
        },

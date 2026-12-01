@@ -3106,10 +3106,9 @@ _add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 18, 21), [
 _add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 15, 20), _say(
     "Hau", "Hau: Lillie's safe, and Nebby too! Now we just have to go after them - right, Nebby?", _look=_HAU,
     condition=["al_a2_wormhole"]))
-# (Lillie, brought here by Guzma, is in her mother's room when you win - USUM: she stays when the wormhole closes, and
+# (Lillie, brought here by Guzma, is free once the wormhole closes - USUM part 21: you meet her the next day, and she
 #  sets out for Poni with you; the encyclopedia's Alola card 6: she was never seen at Aether)
 _add_person(_mr, *_open_near("AETHER_MANSION_ROOM", 13, 18), [
-    _say("Lillie", "Lillie: Mother, please - stop this!", _look=_LILLIE, condition=[AETHER2, "not:al_a2_wormhole"]),
     _say("Lillie", "Lillie: Thank you for coming for me - and for Nebby. Mother went through to the Ultra Beasts... "
          "I'll go to Poni Island. The legends there might help us reach her.", _look=_LILLIE, condition=["al_a2_wormhole"])])
 
