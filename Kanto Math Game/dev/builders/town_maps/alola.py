@@ -118,13 +118,28 @@ def town(key, people, doors, rooms, exits=None, extra_people=(), signs=(), **mor
     return m
 
 
-def route(key, people, exits=None, doors=None, rooms=None, trainers=None, **more):
+def route(key, people, exits=None, doors=None, rooms=None, trainers=None, extra_trainers=(), **more):
     """A route, walked on the route maps (dungeon.py): exits / doors as town() (routes take rooms too: dungeon.py
-    with_rooms); trainers later."""
+    with_rooms); trainers {person n: (name in the area's trainer_pool, sight)}: they stand where the file has them;
+    extra_trainers [(x, y, name, facing "u"/"d"/"l"/"r", sight)]: one the file stands elsewhere (its own zone's state)."""
     g = _geo(key)
     rows, ppl = _place(g, people)
     out, buildings, inside = _doors(g, rows, doors, exits)
+    spots, moves = [], {}
+    for p_ in g["people"]:
+        t = (trainers or {}).get(p_["n"])
+        if t:
+            spots.append((p_["y"], p_["x"], t[0]))
+            moves["%d,%d" % (p_["x"], p_["y"])] = {"m": "face", "d": FACE.get(p_["dir"], "d"), "s": max(1, int(t[1]))}
+    for x, y, name, face, sight in extra_trainers:
+        spots.append((y, x, name))
+        moves["%d,%d" % (x, y)] = {"m": "face", "d": face, "s": max(1, int(sight))}
+    for y, x, _n in spots:
+        rows[y][x] = "X"
     m = {"art": ["".join(r) for r in rows], "exits": out, "roofs": _picture(g), "signs": [], "people": ppl, "edge_to": {}}
+    if spots:
+        m["trainer_spots"] = [n for _y, _x, n in sorted(spots)]
+        m["moves"] = moves
     if rooms:
         m.update(buildings=buildings, rooms=rooms, inside=inside)
     m.update(more)
@@ -224,7 +239,8 @@ HOME_SCENES = [   # (in order: each plays once, the next day's on the next visit
     {"trigger": "enter", "condition": ["sm_day2_done", "not:sm_lillie_guide"], "flag": "sm_lillie_guide", "cast": [],
      "call": ["(The next day. The doorbell rings again - this time it's Lillie.)",
               "Lillie: Good morning! The professor asked me to show you the way to his Pokemon Research Lab.",
-              "Mom: Oh, so you're Lillie! Thank you for looking after my child. Have fun, you two!"]},
+              "Mom: Oh, so you're Lillie! Thank you for looking after my child. Have fun, you two!"],
+     "then": "event:sm_mom_money"},
 ]
 OUTSKIRTS_SCENES = [
     {"trigger": {"zone": [86, 1, 91, 4]}, "condition": ["sm_home_morning", "not:" + STARTED], "flag": "sm_yungoos",
@@ -346,7 +362,11 @@ IKI_TOWN = town("IKI_TOWN", {}, {306: ("house", "hala"), 303: ("house", "house_4
 #   lab, the beach, the road west to Hau'oli City (still a menu: batch 1 joins it).
 # Doors (the warps' own destination zones, smevents "dest"): 301 -> 36 your house (37 and 38 off it), 302 -> 46 Kukui's
 # lab (47 below), 303 -> 77 the Pokemon Center, 305 -> 62 the Trainers' School (batch 1), 304 -> 12, 306 -> 26.
-ALOLA_ROUTE_1 = route("ALOLA_ROUTE_1", {}, scenes=ROUTE_1_SCENES)
+# Trainers (Ultra Moon's 25 Jimmy, 459 Audrey, 28 Oliver; their teams in alola_area_data's trainer_pool): Jimmy and
+# Audrey stand where the file's Youngster (model 942) and Lass (900, up on the cliffs over the bay) people are; Oliver,
+# whom these zones don't hold, by the grass near the Iki Town path (Bulbapedia's part 2 lists him on Route 1).
+ALOLA_ROUTE_1 = route("ALOLA_ROUTE_1", {}, scenes=ROUTE_1_SCENES, trainers={15: ("Youngster Jimmy", 3), 20: ("Lass Audrey", 3)},
+                      extra_trainers=[(38, 9, "Preschooler Oliver", "l", 3)])
 OUTSKIRTS_ROOMS = {
     "home": room("ALOLA_R1_ROOM_36", {}, (302, _out("HAUOLI_OUTSKIRTS", 301)),
                  links={305: ("1", "ROOM:home_37"), 304: ("3", "ROOM:home_38"), 303: ("4", "ROOM:bedroom")},
@@ -359,7 +379,26 @@ OUTSKIRTS_ROOMS = {
                 scenes=LAB_SCENES),
     "lab_b1": room("ALOLA_R1_ROOM_47", {}, (0, ""), links={301: ("3", "ROOM:lab")}),
 }
-HAUOLI_OUTSKIRTS = town("HAUOLI_OUTSKIRTS", {}, {301: ("house", "home"), 302: ("house", "lab")}, OUTSKIRTS_ROOMS,
+def _town_trainer(name, cls, sprite, sheet, team, levels, flag, won, after, cond=()):
+    """A trainer on a town map (the town walker has no trainer spots): talk to them for their battle, once."""
+    return [{"text": name, "action": "EVENT", "_look": "sheet:" + sheet, "condition": list(cond) + ["not:" + flag],
+             "event": {"flag": flag, "lines": ["%s: Hey! You're a Trainer too? Let's battle!" % name.split()[-1]],
+                       "battle": {"name": name, "class": cls, "sprite": sprite, "team": list(team), "levels": list(levels),
+                                  "rewards": {"balls": 1}, "dialogue": {"player_won": [won]}}}},
+            _say(name, after, _look="sheet:" + sheet, condition=list(cond) + [flag])]
+
+
+# The outskirts' trainers (Ultra Moon's 26 Kevin, 1 Madison, 512 Natasha; Bulbapedia part 2: by the grass north of the
+# beach and on the sand), standing where the file's Youngster (943), Lass (896) and swimmer (929) people are.
+OUTSKIRTS_PEOPLE = {
+    13: _town_trainer("Youngster Kevin", "YOUNGSTER", "youngster.png", "kx_youngster.png", [686], [6], "sm_tr_kevin",
+                      "Kevin: Whoa, you're good!", "Kevin: Inkay's Topsy-Turvy... I'll get it working next time!", [STARTED]),
+    11: _town_trainer("Lass Madison", "LASS", "lass.png", "kx_lass.png", [734], [6], "sm_tr_madison",
+                      "Madison: My Yungoos! You win this time.", "Madison: Yungoos just loves to eat. Like me!", [STARTED]),
+    12: _town_trainer("Swimmer Natasha", "SWIMMER", "swimmer_f.png", "kx_swimmer_f.png", [278], [7], "sm_tr_natasha",
+                      "Natasha: Splash! You swept me away!", "Natasha: The sea here is so warm. I could swim all day!", [STARTED]),
+}
+HAUOLI_OUTSKIRTS = town("HAUOLI_OUTSKIRTS", OUTSKIRTS_PEOPLE, {301: ("house", "home"), 302: ("house", "lab")}, OUTSKIRTS_ROOMS,
                         scenes=OUTSKIRTS_SCENES,
                         split=True)   # (split: its parts are reached through Route 1 and Hau'oli, as in the game)
 _link("IKI_TOWN", IKI_TOWN, "ALOLA_ROUTE_1", ALOLA_ROUTE_1)
@@ -691,6 +730,13 @@ def _items(m, key, prefix):
 _items(HAUOLI_CITY, "HAUOLI_CITY", "hauoli")
 _items(HAUOLI_OUTSKIRTS["rooms"]["school"], "ALOLA_SCHOOL_62", "school")
 _items(HAUOLI_OUTSKIRTS, "HAUOLI_OUTSKIRTS", "outskirts")
+
+# (main, the pilot's day 3: after the lab Lillie shows you round Route 1's Pokemon Center - USUM part 2)
+HAUOLI_OUTSKIRTS["rooms"]["center"].setdefault("scenes", []).append(
+    {"trigger": "enter", "condition": ["sm_rotom_dex", "not:sm_center_tour"], "flag": "sm_center_tour", "cast": [],
+     "call": ["Lillie: This is a Pokemon Center. The nurse at the counter will heal your Pokemon for free, any time.",
+              "Lillie: The PC on the counter keeps the Pokemon you catch, and the Poke Mart sells Potions and Poke Balls.",
+              "Lillie: There's even a cafe! ...The Trainers' School is just up the road. Good luck!"]})
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)

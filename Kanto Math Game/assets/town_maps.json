@@ -2359003,10 +2359003,10 @@
    "cccccccccccccc....cccccccccccc.......c................................cccccccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\".cccccccccccccccccccccccc",
    "cccccc\"\"\"\"cccc.....ccccccccccc..\"\"\"\"...............................cccccccccccccccccccccccccc\"\"\"\"\"\"\"..........\"\"\"\"\"\"cccccccccccccccccccccccc",
    "ccccc.\"\"\"\"cccc.....ccccccccccc.\"\"\"\"\"\".c.........................cccccccccccccccccccccccccccccccc\"\"\"\"..........\"\"\"\"\"\"cccccccccccccccccccccccc",
-   "ccccc.\"\"\"\"cccc.....ccccccccc...\"\"\"\"\"\"..............cc.cccccccccccccccccccccccccc.cccccccccccccccccc..........\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+   "ccccc.\"\"\"\"cccc.....ccccccccc...\"\"\"\"\"\"..X...........cc.cccccccccccccccccccccccccc.cccccccccccccccccc..........\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
    "cccccc\"\"\"\"ccc\".....ccccc....\"\"\"\"\"\"\"\"\"..c..........c........ccccccccccccccccccc....cccccccccccccccccc......\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
-   "cccccc\"\"\"\"\"\"\"\"\".....cccc.\"\"\"\"\"\"\"\"\"\"cc..c........c..........cccccccccccccccccc......ccccccccccccccccccc..\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
-   "cccccc\"\"\"\"\"\"\"\"\".....cccc.\"\"\"\"\"\"\"\"\"\"cc..........c...........cccccccccccccccccc.....cccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\".....cccc.\"\"\"\"\"\"\"\"\"\"cc..c........c.X........cccccccccccccccccc......ccccccccccccccccccc..\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccc",
+   "cccccc\"\"\"\"\"\"\"\"\".....cccc.\"\"\"\"\"\"\"\"\"\"cc.X........c...........cccccccccccccccccc.....cccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
    "cccccc\"\"\"\"\"\"\"\"\"......ccc.\"\"\"\"\"\"\"\"\"..................cc.....cccccc\"\"...cccccc.......cccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
    "ccccccc\"\"\"\"\"\"\"\".......c....ccc\"\"...................cccc..cccc..\"\"\"\"................ccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
    "cccccccc\"\"\"\"\"\"..............c........................ccccc....\"\"\"\".................cccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
@@ -2359117,6 +2359117,28 @@
     0
    ]
   },
+  "trainer_spots": [
+   "Lass Audrey",
+   "Youngster Jimmy",
+   "Preschooler Oliver"
+  ],
+  "moves": {
+   "50,8": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "39,6": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "38,9": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   }
+  },
   "scenes": [
    {
     "trigger": {
@@ -2359196,8 +2359218,8 @@
    "ccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cc.............ccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cccccc",
    "cc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccD...................cccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...ccccc",
    "cc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................c....cccc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....ccccc",
-   "c.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccc....cccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...csccc",
-   "c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c..............ccccccc....c.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..cssscc",
+   "c.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......N.........cccc....cccc...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...csccc",
+   "c................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c........N.....ccccccc....c.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..cssscc",
    "<.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c............ccccccccc............\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...cosssc",
    "<..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccc................\"\"\"\"\"\"\"\"\"\"..c.cooossc",
    "<.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccc..................\"\"\"\"\"\"\"\"\"\"....oooosss",
@@ -2359218,7 +2359240,7 @@
    "coooooooooocooo......o........................cccc.............cccccccccccccccccccccccccccccccccccccccccccc......ooocccccccoooooooossssscccc",
    "ooooooooooooooo.....cooc.....................................cccccccccccccccccccccccccccccccccccccccccccccc......oooccccccoooooooosssssccccc",
    "soooooooooooooooo...oooocc.................................ccccccccccccccccccccccccccccccccccccccccccccccccc\"....oooccccccooooooossssscccccc",
-   "sssoooooooooooooooocoooooooc.............................cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
+   "sssoooooooooooooooocoooooooc...................N.........cccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...ooocccBDBoooooosssssccccccc",
    "sssssoooooooooooooooooooooooo..........................cccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"...oooccc...ooooossssscccccccc",
    "ssssssoooooooooooooooooooooossc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooc.ooooosssssccccccccc",
    "sssssssooooooooooooooooooooossssc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"..ooooooo.ooooosssscccccccccc",
@@ -2359284,7 +2359306,157 @@
      },
      "flag": "al_item_outskirts_2525"
     }
-   }
+   },
+   [
+    {
+     "text": "Youngster Kevin",
+     "action": "EVENT",
+     "_look": "sheet:kx_youngster.png",
+     "condition": [
+      "received_starter_alola",
+      "not:sm_tr_kevin"
+     ],
+     "event": {
+      "flag": "sm_tr_kevin",
+      "lines": [
+       "Kevin: Hey! You're a Trainer too? Let's battle!"
+      ],
+      "battle": {
+       "name": "Youngster Kevin",
+       "class": "YOUNGSTER",
+       "sprite": "youngster.png",
+       "team": [
+        686
+       ],
+       "levels": [
+        6
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Kevin: Whoa, you're good!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Youngster Kevin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kevin: Inkay's Topsy-Turvy... I'll get it working next time!"
+      ]
+     },
+     "_look": "sheet:kx_youngster.png",
+     "condition": [
+      "received_starter_alola",
+      "sm_tr_kevin"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Lass Madison",
+     "action": "EVENT",
+     "_look": "sheet:kx_lass.png",
+     "condition": [
+      "received_starter_alola",
+      "not:sm_tr_madison"
+     ],
+     "event": {
+      "flag": "sm_tr_madison",
+      "lines": [
+       "Madison: Hey! You're a Trainer too? Let's battle!"
+      ],
+      "battle": {
+       "name": "Lass Madison",
+       "class": "LASS",
+       "sprite": "lass.png",
+       "team": [
+        734
+       ],
+       "levels": [
+        6
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Madison: My Yungoos! You win this time."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Lass Madison",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Madison: Yungoos just loves to eat. Like me!"
+      ]
+     },
+     "_look": "sheet:kx_lass.png",
+     "condition": [
+      "received_starter_alola",
+      "sm_tr_madison"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Swimmer Natasha",
+     "action": "EVENT",
+     "_look": "sheet:kx_swimmer_f.png",
+     "condition": [
+      "received_starter_alola",
+      "not:sm_tr_natasha"
+     ],
+     "event": {
+      "flag": "sm_tr_natasha",
+      "lines": [
+       "Natasha: Hey! You're a Trainer too? Let's battle!"
+      ],
+      "battle": {
+       "name": "Swimmer Natasha",
+       "class": "SWIMMER",
+       "sprite": "swimmer_f.png",
+       "team": [
+        278
+       ],
+       "levels": [
+        7
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Natasha: Splash! You swept me away!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Swimmer Natasha",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Natasha: The sea here is so warm. I could swim all day!"
+      ]
+     },
+     "_look": "sheet:kx_swimmer_f.png",
+     "condition": [
+      "received_starter_alola",
+      "sm_tr_natasha"
+     ]
+    }
+   ]
   ],
   "rooms": {
    "home": {
@@ -2359429,7 +2359601,8 @@
        "(The next day. The doorbell rings again - this time it's Lillie.)",
        "Lillie: Good morning! The professor asked me to show you the way to his Pokemon Research Lab.",
        "Mom: Oh, so you're Lillie! Thank you for looking after my child. Have fun, you two!"
-      ]
+      ],
+      "then": "event:sm_mom_money"
      }
     ]
    },
@@ -2360569,7 +2360742,23 @@
       "action": "SHOP"
      }
     ],
-    "signs": []
+    "signs": [],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "sm_rotom_dex",
+       "not:sm_center_tour"
+      ],
+      "flag": "sm_center_tour",
+      "cast": [],
+      "call": [
+       "Lillie: This is a Pokemon Center. The nurse at the counter will heal your Pokemon for free, any time.",
+       "Lillie: The PC on the counter keeps the Pokemon you catch, and the Poke Mart sells Potions and Poke Balls.",
+       "Lillie: There's even a cafe! ...The Trainers' School is just up the road. Good luck!"
+      ]
+     }
+    ]
    }
   },
   "inside": {

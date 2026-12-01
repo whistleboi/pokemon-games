@@ -754,6 +754,8 @@ EVENTS.update({
                      "player_lost": ["Hau: Yeah! Tapu Koko, did you see that?"]}}},
     "sm_z_ring": {"gift_item": {"Z_RING": 1}, "flag": "sm_z_ring"},   # (made from the Sparkling Stone: zpower.Z_RING)
     "sm_rotom_dex": {"lines": ["Your Pokedex became the Rotom Dex!"], "flag": "sm_rotom_dex"},
+    "sm_mom_money": {"lines": ["Mom: Here, sweetie - a little something for your travels."], "gift_item": {"money": 30000},
+                     "flag": "sm_mom_money"},   # (USUM: Mom's $30,000 as Lillie takes you to the lab)
 })
 
 # Route buttons that already have their own handler in PlayState.

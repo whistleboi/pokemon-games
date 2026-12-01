@@ -243,5 +243,26 @@ t = town("HAUOLI_OUTSKIRTS", (11, 17), room="lab"); settle(600)
 check(flags.get("sm_rotom_dex") and any("Rotom" in x for x in said), f"Kukui turns your Pokedex into the Rotom Dex ({said[:2]})")
 if isinstance(g.current_state, _WTS):
     g.current_state.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_07_lab.png")
+check(flags.get("sm_mom_money"), "Mom gives you money for your travels as Lillie arrives")
+said.clear()
+t = town("HAUOLI_OUTSKIRTS", (1, 1), room="center"); settle(400)
+check(flags.get("sm_center_tour") and any("Pokemon Center" in x for x in said), f"Lillie shows you round the Pokemon Center ({said[:1]})")
+
+print("12) Route 1's and the outskirts' trainers and wild Pokemon, from the file")
+_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_ad = g.loader.area_data
+check(_tm["ALOLA_ROUTE_1"].get("trainer_spots") == ["Lass Audrey", "Youngster Jimmy", "Preschooler Oliver"]
+      and [t_["team"] for t_ in _ad["STORY_PROGRESSION"]["ALOLA_ROUTE_1"]["trainer_pool"]] == [[427], [10], [2001]],
+      "Route 1's trainers: Audrey (Buneary), Jimmy (Caterpie), Oliver (Alolan Rattata), Lv. 3 - Ultra Moon's own")
+_o = [o for p_ in _tm["HAUOLI_OUTSKIRTS"]["people"] for o in (p_ if isinstance(p_, list) else [p_])
+      if isinstance(o, dict) and (o.get("event") or {}).get("battle")]
+check(sorted(o["event"]["battle"]["team"][0] for o in _o) == [278, 686, 734],
+      "the outskirts' trainers: Kevin (Inkay), Madison (Yungoos), Natasha (Wingull)")
+_r1d, _r1n = _ad["ALOLA_ROUTE_1_DAY_PERCENTAGES"], _ad["ALOLA_ROUTE_1_NIGHT_PERCENTAGES"]
+check(set(_r1d) == {"734", "10", "427"} and set(_r1n) == {"2001", "10", "427"},
+      f"Route 1's grass: Yungoos by day, Alolan Rattata by night, Caterpie, Buneary ({_r1d}, {_r1n})")
+_os = _ad["STORY_PROGRESSION"]["HAUOLI_OUTSKIRTS"]["grass_pool_percentages"]
+check(_os == "HAUOLI_OUTSKIRTS_PERCENTAGES" and {"731", "736", "172"} <= set(_ad[_os]),
+      f"the outskirts' grass: Pikipek, Grubbin, Pichu and the rest ({_ad[_os]})")
 
 print(f"\n##### {len(fails)} failures")
