@@ -194,7 +194,7 @@ check(any((c.get("event") or {}).get("gift_item") == {"TM038": 1} for c in _opts
 check(set(LJ["rooms"]) == {"nw", "n", "e", "cave"} and LJ["rooms"]["cave"]["exits"].get("f") == "ALOLA_ROUTE_8"
       and all((LJ["rooms"][r].get("wild_tables") or {}).get("ALL", {}).get("grass") for r in ("nw", "n", "e", "cave")),
       "Lush Jungle: its four parts, each with its own wild table; the cave out to Route 8")
-_mt = next(c for c in _opts_of(LJ["people"]) if c.get("text") == "Captain Mallow")["event"]["stages"]
+_mt = next(c for c in _opts_of(LJ["people"]) if c.get("text") == "Captain Mallow" and (c.get("event") or {}).get("stages"))["event"]["stages"]   # (Mina's trial options stand first since batch 12)
 _lt = _mt[1]["battle"]
 check(_lt["team"] == [754] and _lt["levels"] == [24] and _lt["totem"]["ally"]["id"] == 352 and _lt["totem"]["ally2"]["id"] == 764
       and _lt["held"] == ["POWER_HERB"], "Totem Lurantis Lv. 24 (Power Herb), allies Kecleon and Comfey")
