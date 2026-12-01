@@ -1912866,6 +1912866,7 @@
       "color": "RED",
       "_look": "sheet:w1_c121.png",
       "condition": [
+       "past_hall_of_fame",
        "not:w1_kyurem"
       ],
       "boss": {
