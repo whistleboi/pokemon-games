@@ -106,8 +106,8 @@ _hau = [c for c in _opts_of(R3["people"]) if (c.get("event") or {}).get("battle"
 check(len(_hau) == 1 and _hau[0]["event"]["battle"]["team_choice"]["722"] == [728, 714, 25]
       and _hau[0]["condition"] == ["al_nebby_found", "not:al_r3_hau"], "Route 3: Hau's battle once Nebby is found")
 story.story_flags["alola_version"] = "SUN"
-from src.world import alola_starter as _as
-check(_as.condition(story, "side:SUN") and not _as.condition(story, "side:MOON"), "the side condition (world:alola_starter:side:)")
+from src.world import alola_story as _as
+check(_as.condition(story, "version_sun") and not _as.condition(story, "version_moon"), "the side condition (world:alola_story:version_sun)")
 
 print("6b) Ilima's trial (Jordan 13-14: the dens walked, the full Totem battle)")
 _V = _tm["VERDANT_CAVERN"]
