@@ -725,9 +725,10 @@ def _items(m, key, prefix, water=False):
             if name.endswith(" Plate"):
                 m.setdefault("hidden_when", {})["%d,%d" % (x, y)] = [NANU_DONE]
             continue
-        if water and rows[y][x] == "c":   # (a ball just off the walk grid - a rock in the lake: the nearest tile within 2)
+        if (water and rows[y][x] == "c") or rows[y][x] == "X":   # (a ball just off the walk grid - a rock in the lake - or under a
+            #  trainer's spot (alola_canon, 12-01): the nearest open tile within 2)
             near = [(abs(a_ - x) + abs(b_ - y), a_, b_) for b_ in range(max(0, y - 2), min(len(rows), y + 3))
-                    for a_ in range(max(0, x - 2), min(len(rows[0]), x + 3)) if rows[b_][a_] in '."so']
+                    for a_ in range(max(0, x - 2), min(len(rows[0]), x + 3)) if rows[b_][a_] in ('."so' if water else '."s')]
             if near:
                 _d, x, y = min(near)
         if rows[y][x] not in ('."so' if water else '."s'):   # (water: a ball out on a lake, reached with Lapras - Brooklet Hill)
@@ -1089,7 +1090,7 @@ MAPS.update({"BIG_WAVE_BEACH": BIG_WAVE_BEACH, "SANDY_CAVE": SANDY_CAVE, "TEN_CA
              "FARTHEST_HOLLOW": FARTHEST_HOLLOW})
 for _k, _m in (("BIG_WAVE_BEACH", BIG_WAVE_BEACH), ("TEN_CARAT_HILL", TEN_CARAT_HILL), ("FARTHEST_HOLLOW", FARTHEST_HOLLOW),
                ("SANDY_CAVE", SANDY_CAVE)):
-    _items(_m, _k, _k.lower())
+    _items(_m, _k, _k.lower(), water=_k in ("BIG_WAVE_BEACH",))   # (its White Herb on the water: alola_canon)
 # ===================================================================================================== batch 4 (main)
 # Akala (USUM parts 7-8, Bulbapedia; 11-30 main): Heahea City (the ferry from Hau'oli, Lillie, Dexio / Sina, the Tide
 # Song Hotel), Route 4, Paniola Town (Hau's fourth battle, the Skull grunt, Kiawe's house), Paniola Ranch (Moomoo
@@ -2524,7 +2525,7 @@ _add_person(ALOLA_ROUTE_14, *_open_near("ALOLA_ROUTE_14", _mart_door[0] - 2, _ma
          condition=["al_ghostium"])])
 _spots(ALOLA_ROUTE_14, "ALOLA_ROUTE_14", [(70, 20, "Fisherman Hisato", "r"), (80, 18, "Collector Kawika", "d"),
                                           (88, 26, "Veteran Brone", "l"), (68, 28, "Swimmer Keoni", "u")])
-_items(ALOLA_ROUTE_14, "ALOLA_ROUTE_14", "route14")
+_items(ALOLA_ROUTE_14, "ALOLA_ROUTE_14", "route14", water=True)
 
 
 def _ghost(flag, need, sid, level, moves, lines):
@@ -2993,6 +2994,7 @@ _bar(_hall, [tuple(d) for d in [(next(d["x"] for d in GEO["AETHER_B2F_HALL"]["do
                                   next(d["y"] for d in GEO["AETHER_B2F_HALL"]["doors"] if d["id"] == 303))]],
      ["al_a2_hall1", "al_a2_hall2", "al_a2_hall3"], ["Employee: Lab B is classified! You'll have to get past us first!"])
 _items(AETHER_PARADISE["rooms"]["lab_a"], "AETHER_LAB_A", "aether_lab_a")
+_items(AETHER_PARADISE["rooms"]["entrance"], "AETHER_PARADISE", "aether_1f")   # (1F's own balls: alola_canon, 12-01)
 
 # ---- back on 1F: Wicke heals you; two multi battles beside Hau; Faba and an Employee beside Gladion; the key
 _add_person(_ent, *_open_near("AETHER_PARADISE", 60, 52), [

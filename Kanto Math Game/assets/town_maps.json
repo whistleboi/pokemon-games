@@ -2371542,7 +2371542,7 @@
    "ccccccccccccccccccssssoooooooooooooooooooooooooccoooooooooooossccccccccccccccccc",
    "ccccccccccccccccccssssoooooooooooooooooooooooooccoccooooooooossscccccccccccccccc",
    "ccccccccccccccccccssssooooooooooooooooooooooooccccccccooooooossssccccccccccccccc",
-   "ccccccccccccccccccssssoooooooooooooooooooooooocccccoocccoooooosssscccccccccccccc",
+   "ccccccccccccccccccssssoooooooooooooooooooooooocccccoNcccoooooosssscccccccccccccc",
    "ccccccccccccccccccssssoooooooooooooooooooooooocccccooccccoooooossssscccccccccccc",
    "cccccccccccccccccccsssoooooooooooooooooooooooocccccoooccccoooooosssscccccccccccc",
    "cccccccccccccccccccsssoooooooooooooooooooooooocccccoooccccoooooooosccccccccccccc",
@@ -2371716,7 +2371716,22 @@
       }
      }
     }
-   ]
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_big_wave_beach_2862",
+    "event": {
+     "lines": [
+      "You found White Herb!"
+     ],
+     "gift_item": {
+      "WHITE_HERB": 1
+     },
+     "flag": "al_item_big_wave_beach_2862"
+    }
+   }
   ],
   "rooms": {},
   "inside": {},
@@ -2373102,7 +2373117,7 @@
    "cccccccccccccccc...ccccccccccccccccccccc...ccccccc...................cccccccc....ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc...ccccccccccccccccccccc...ccccccc..cc.....c.cccccccccccccccccc.....cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc....cccccccccccccc...ccc...ccccccc..cc...cccccccccccccccccccccc..c...cccccXccccccccccccccccccccccccccccc",
-   "cccccccccccccccc....cccccccccccc..c........ccccccc..cccccccccccccccccccccccccccc.cc...ccc..ccccccccccccccccccccccccccccc",
+   "cccccccccccccccc....cccccccccccc..c........ccccccc..cccccccccccccccccccccccccccc.cc...ccc.Nccccccccccccccccccccccccccccc",
    "ccccccccccccccccc.............X............ccccccccccccccccccccccccccccccccccccc..cc....c..ccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccc..ccc...c..ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccc.ccc...cc.ccccccccccccccccccccccccccccc",
@@ -2373197,6 +2373212,21 @@
     "condition": [
      "al_burnet_lab"
     ]
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_digletts_2659",
+    "event": {
+     "lines": [
+      "You found Dusk Ball!"
+     ],
+     "gift_item": {
+      "DUSK_BALL": 1
+     },
+     "flag": "al_item_digletts_2659"
+    }
    },
    {
     "text": "Poke Ball",
@@ -2374674,7 +2374704,7 @@
    "cc\"\"\"\"\"\"\"\".\"\"\"\"\"\"ccccccccc",
    "cc\"\"\"\"\"\"\".\"\"\"\"\"\"\"\"cccccccc",
    "cc.\"\"\"\"\"\".\"\"\"\"\"\"\"\"ccX..ccc",
-   "ccc\"\"\"\"\"..\"\"\"\"\"\"\"ccc...ccc",
+   "ccc\"\"\"\"\"..\"\"\"\"\"\"\"cccN..ccc",
    "ccc\"\"\"\"\"...\"\"\"\"\"\"ccc...ccc",
    "ccc\"\"\"\".......\"\"\"ccc...ccc",
    "ccc\"\"\"\"..\"\".....\"ccc...ccc",
@@ -2374763,7 +2374793,22 @@
       }
      }
     }
-   ]
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_outskirts_akala_2690",
+    "event": {
+     "lines": [
+      "You found TM28!"
+     ],
+     "gift_item": {
+      "TM095": 1
+     },
+     "flag": "al_item_outskirts_akala_2690"
+    }
+   }
   ],
   "edge_to": {
    "0,32": [
@@ -2374842,7 +2374887,7 @@
    "5,21": "BIG_MUSHROOM",
    "14,24": "TINY_MUSHROOM",
    "6,31": "TINY_MUSHROOM",
-   "11,26": "ZYGARDE_CELL"
+   "12,26": "ZYGARDE_CELL"
   }
  },
  "RUINS_OF_LIFE": {
@@ -2377263,18 +2377308,18 @@
      "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc...ccccc........................................ccccccccccc...cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc........Ncccccccccccccccccccc",
      "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
      "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
      "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
      "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
      "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
      "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
-     "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
-     "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
+     "cccccccccccccccccccccccccc.N.......ccccc........................................ccccccccccc.........cccccccccccccccccccc",
      "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
      "cccccccccccccccccccccccccc.........ccccc........................................ccccccccccc.........cccccccccccccccccccc",
      "ccccccccccccccccccccc................ccc........................................ccccccccc................ccccccccccccccc",
-     "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccc",
+     "ccccccccccccccccccccc..............N.cccccccccccccccccccccccccccccccccccccccccccccccccccc.N..............ccccccccccccccc",
      "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccc",
      "ccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccc",
      "cccccccccccccccccccc....cccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccccc....cccccccccccccc",
@@ -2378024,6 +2378069,66 @@
        ]
       }
      ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_aether_1f_2925",
+      "event": {
+       "lines": [
+        "You found Full Heal!"
+       ],
+       "gift_item": {
+        "FULL_HEAL": 1
+       },
+       "flag": "al_item_aether_1f_2925"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_aether_1f_2831",
+      "event": {
+       "lines": [
+        "You found Full Heal!"
+       ],
+       "gift_item": {
+        "FULL_HEAL": 1
+       },
+       "flag": "al_item_aether_1f_2831"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_aether_1f_2926",
+      "event": {
+       "lines": [
+        "You found Heal Ball!"
+       ],
+       "gift_item": {
+        "HEAL_BALL": 1
+       },
+       "flag": "al_item_aether_1f_2926"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_aether_1f_2832",
+      "event": {
+       "lines": [
+        "You found Hyper Potion!"
+       ],
+       "gift_item": {
+        "HYPER_POTION": 1
+       },
+       "flag": "al_item_aether_1f_2832"
+      }
+     },
      {
       "text": "Aether Employee",
       "action": "HEAL",
@@ -2385085,7 +2385190,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooocc.......cccccc.X...c............ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooocc.......N..cc.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccssooooocc..........c.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooooccX..................c...ccccccccccooscccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooooccX..................c...ccccccccccNoscccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsoooooocccc.................c...ccccccccccooscccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooooocccccc...c.........ccX..ccccccccccooscccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsooooooocccccccccc....cccccc...cccccccccoooscccccccccccccccccccccccccccccccccccc",
@@ -2385235,6 +2385340,21 @@
       "MAX_POTION": 1
      },
      "flag": "al_item_route14_2702"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route14_2915",
+    "event": {
+     "lines": [
+      "You found Max Revive!"
+     ],
+     "gift_item": {
+      "MAX_REVIVE": 1
+     },
+     "flag": "al_item_route14_2915"
     }
    }
   ],
@@ -2402230,7 +2402350,7 @@
      "ccccccccccccccccc........cccccc.........cc.....ccccccccccccccc...ccccccccccccccc",
      "cccccccccccccccc......ccccccccc................cccccccccccccccc..ccccccccccccccc",
      "ccccccccccccccc......cccccccccc................cccccccccccccccc..ccccccccccccccc",
-     "ccccccccccccccc.....ccccccccX..........cccc.....cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccN....ccccccccX..........cccc.....cccccccccccccccccccccccccccccccc",
      "cccccccccccccccX...ccccccccN...........cccc.....cccccccccccccccccccccccccccccccc",
      "cccccccccccccc.....cccccccc............cccc.....cccccccccccccccccccccccccccccccc",
      "cccccccccccccc.....cccccccccccc...ccc..cccc....ccccccccccccccccccccccccccccccccc",
@@ -2402277,6 +2402397,21 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_poni_cave_278_2922",
+      "event": {
+       "lines": [
+        "You found Nugget!"
+       ],
+       "gift_item": {
+        "NUGGET": 1
+       },
+       "flag": "al_item_poni_cave_278_2922"
+      }
+     },
      {
       "text": "Poke Ball",
       "action": "EVENT",
@@ -2403688,7 +2403823,7 @@
    "cccccccccccccccc..ccX..............ccccccccc........cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc..............ccccccccc........ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc............cccccccc........ccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc..............cccccc......cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccN.............cccccc......cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccX.....cc......cccccc.......ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccc...ccc.......ccccc.......c....cccc...Nccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc.......ccccc...........ccc.....cccc....ccccccccccccc",
@@ -2403760,6 +2403895,21 @@
       "MISTY_SEED": 1
      },
      "flag": "al_item_poni_gauntlet_2821"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_poni_gauntlet_2920",
+    "event": {
+     "lines": [
+      "You found Full Restore!"
+     ],
+     "gift_item": {
+      "FULL_RESTORE": 1
+     },
+     "flag": "al_item_poni_gauntlet_2920"
     }
    },
    {
