@@ -1576,9 +1576,20 @@ CYLLAGE = town(
                                 2: _say("Poke Fan", "Pokemon and people are good at different things. Together, we can do anything!")}, {}),
         "house_gts": room(169, {0: _say("Scientist", "Pokemon trading all around the world! Isn't that something?"),
                                 2: _say("Woman", "Even a Pokemon you've only heard the name of shows up in your Pokedex!")}, {}),
-        "house_cream": room(170, {1: _gift("Gentleman", ["Hi, Trainer! Take this with you!"], "WHIPPED_DREAM", "xy_whipped_dream",
-                                           ["Some Pokemon like whipped cream; others like perfumes."],
-                                           condition=["world:kalos_story:version_x"]),
+        "house_cream": room(170, {1: [   # (Jordan 12-01: both items in both versions - your version's first, the other's after a few
+                                      #  more Badges: the Voltage Badge, your fifth)
+            _gift("Gentleman", ["Back again! You've earned a few more Badges since. Then take this one too!"], "SACHET", "xy_cream_other",
+                  ["Whipped cream and perfume - now you have both. Some Pokemon evolve holding them when traded!"],
+                  condition=["xy_whipped_dream", "has_voltage_badge", "world:kalos_story:version_x"]),
+            _gift("Gentleman", ["Back again! You've earned a few more Badges since. Then take this one too!"], "WHIPPED_DREAM", "xy_cream_other",
+                  ["Whipped cream and perfume - now you have both. Some Pokemon evolve holding them when traded!"],
+                  condition=["xy_whipped_dream", "has_voltage_badge", "world:kalos_story:version_y"]),
+            _gift("Gentleman", ["Hi, Trainer! Take this with you!"], "WHIPPED_DREAM", "xy_whipped_dream",
+                  ["Some Pokemon like whipped cream; others like perfumes. I have a perfume too - come back once you've a few more Badges!"],
+                  condition=["world:kalos_story:version_x"]),
+            _gift("Gentleman", ["Hi, Trainer! Take this with you!"], "SACHET", "xy_whipped_dream",
+                  ["Some Pokemon like perfumes; others like whipped cream. I have some cream too - come back once you've a few more Badges!"],
+                  condition=["world:kalos_story:version_y"])],
                                   2: _say("Woman", "Some Pokemon evolve when they're traded holding an item!")}, {}),
         "house_sea": room(171, {1: _gift("Child", ["Trainer! Please have this! A Charti Berry."], "CHARTI_BERRY", "xy_charti",
                                          ["A Charti Berry weakens a super-effective Rock-type move!"]),
@@ -1828,8 +1839,17 @@ SHALOUR = town(
                                     condition=["xy_tower_rival_battled", "not:has_rumble_badge"])},
                       {}, box=(0, 0, 40, 38), links={186: ("g", "ROOM:guru"), 184: ("^", "ROOM:tower_5f")},
                       stairs={(19, 27): ("h", "ROOM:tower_2f"), (21, 27): ("i", "ROOM:tower_4f")}),
-        "guru": room(186, {3: _say("Guru", "Guru: Mega Evolution is a bond between Trainer and Pokemon. Never forget it.",
-                                   condition=["xy_tower_rival_battled"])},
+        "guru": room(186, {3: [_gift("Guru", ["Guru: You hold a Mega Ring now. Then this stone belongs with you too.",
+                                              "Guru: It came to the tower from far away - the stone of the forest's other bug."],
+                                     "HERACRONITE", "xy_guru_forest_mega", ["Guru: Mega Evolution is a bond between Trainer and Pokemon."],
+                                     condition=["xy_mega_ring_got", "world:kalos_story:version_x"]),
+                               _gift("Guru", ["Guru: You hold a Mega Ring now. Then this stone belongs with you too.",
+                                              "Guru: It came to the tower from far away - the stone of the forest's other bug."],
+                                     "PINSIRITE", "xy_guru_forest_mega", ["Guru: Mega Evolution is a bond between Trainer and Pokemon."],
+                                     condition=["xy_mega_ring_got", "world:kalos_story:version_y"]),
+                               _say("Guru", "Guru: Mega Evolution is a bond between Trainer and Pokemon. Never forget it.",
+                                    condition=["xy_tower_rival_battled", "not:xy_mega_ring_got"])]},   # (12-01: the version
+                     #  exclusives - Santalune Forest has your version's stone, the guru the other's after the Mega Ring)
                      {}, links={181: ("v", "ROOM:tower")}, scenes=TOWER_GURU),
         "tower_2f": room(183, {1: _say("Roller Skater", "Want to know a secret? The guru's real name is Gurkinn!"),
                                0: _say("Man", "Long ago, a Trainer and a Lucario found two strange stones here...")}, {},
@@ -6175,6 +6195,19 @@ for _o in _FL["people"]:
 _add_person(LAB_3F, *_near_open(LAB_3F, 12, 6), {"text": "Professor Sycamore ", "action": "EVENT", "_look": "sheet:kx_sycamore.png",
                                                   "condition": [CHAMPION, "xy_kanto_starter", "not:xy_kanto_others"],
                                                   "event": {"world": "kalos_story", "kanto_others": True}})
+# (12-01, Jordan: the version exclusives in both versions - Sycamore's Lab gives your version's Charizardite with the Kanto
+#  starter; enter the Hall of Fame with a Charizard on your team and he hands over the other one: SIDE kalos_s15)
+_add_person(LAB_3F, *_near_open(LAB_3F, 10, 6), [
+    _gift("Professor Sycamore", ["Sycamore: A Charizard in your Hall of Fame team! Then you've earned this - the other Charizardite.",
+                                 "Sycamore: One stone, two Mega Evolutions. Which will you choose, I wonder?"],
+          "CHARIZARDITE_Y", "xy_charizardite_other", ["Sycamore: Charizard X or Charizard Y... It's your choice, and Charizard's."],
+          _look="sheet:kx_sycamore.png", condition=[CHAMPION, "world:kalos_story:hof_with:6", "world:kalos_story:version_x"]),
+    _gift("Professor Sycamore", ["Sycamore: A Charizard in your Hall of Fame team! Then you've earned this - the other Charizardite.",
+                                 "Sycamore: One stone, two Mega Evolutions. Which will you choose, I wonder?"],
+          "CHARIZARDITE_X", "xy_charizardite_other", ["Sycamore: Charizard X or Charizard Y... It's your choice, and Charizard's."],
+          _look="sheet:kx_sycamore.png", condition=[CHAMPION, "world:kalos_story:hof_with:6", "world:kalos_story:version_y"]),
+    _say("Professor Sycamore", "Sycamore: Charizard can Mega Evolve two ways, you know. Enter the Hall of Fame with one on your team, and I'll show you the other.",
+         _look="sheet:kx_sycamore.png", condition=[CHAMPION, "not:world:kalos_story:hof_with:6"])])
 
 
 # (11-30, the playthrough: Korrina's Gym's skate ramps are X's ledge tags, and a walked town has no ledges - they were walls,

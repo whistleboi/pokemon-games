@@ -21,6 +21,10 @@ def condition(story, arg):
         return line.get(int(sid or 0)) == int(arg[8:])
     if arg.startswith("za_starter:"):   # (your Legends Z-A starter: Chikorita / Tepig / Totodile, batch 14)
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
+    if arg.startswith("hof_with:"):   # (a Kalos Hall of Fame team with this species in it: Sycamore's other Charizardite, 12-01)
+        want = int(arg[9:])
+        return any(str(r.get("region")).upper() == "KALOS" and any(int(p.get("id") or 0) == want for p in r.get("team") or [])
+                   for r in (story.story_flags or {}).get("hall_of_fame_records") or [])
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False
