@@ -3514,6 +3514,171 @@ _bar(ULAULA_MEADOW, [_mw[-1]], [ALOLA_CHAMP, "not:" + _SUN],
 MAPS.update({"RUINS_OF_CONFLICT": RUINS_OF_CONFLICT, "RUINS_OF_ABUNDANCE": RUINS_OF_ABUNDANCE, "HAINA_DESERT": HAINA_DESERT,
              "LAKE_OF_THE_SUNNE_MOONE": LAKE_OF_THE_SUNNE_MOONE, "LAKE_OF_THE_MOONE": LAKE_OF_THE_MOONE})
 
+# ==================================================================================================== batch 11a (main)
+# Poni's west, USUM parts 22-24 (Bulbapedia, in our words): Gladion's ship from Aether's docks lands you at Seafolk
+# Village (a town of ships); Mina on the Wailord ship's roof points you to Hapu's farm; Poni Wilds (its beach is part of
+# the map: Poni Beach's own zone lies in the crop) and Ancient Poni Path, where Hapu and Mudsdale ride off and her
+# grandmother registers Machamp Shove; Poni Breaker Coast to the Ruins of Hope, where Tapu Fini names Hapu kahuna and she
+# tells you of the second flute on Exeggutor Island; the Seafolk chief's boat across, two Pinsir chasing the Exeggutor,
+# the flute on its pedestal; back on the path, Team Skull's grunts block the way north until Plumeria calls them off
+# (the Poisonium Z). Then Vast Poni Canyon: batch 11b. Left for later: the Ruins of Hope's Machamp Shove block puzzle (the
+# hall's way to the shrine is the Champion's, as the other ruins), Mina's houseboat (her trial, batch 12), Poni Grove
+# past the coast's gate (post-game), Mantine Surf at Poni Beach, the Seafolk trades and Z-Noodles (side batch 16).
+HAPU_MET, HOPE_DONE, PONI_FLUTE, PATH_CLEAR = "al_hapu_met", "al_hope_hapu", "al_poni_flute", "al_path_plumeria"
+_HAPU, _MINA = "sheet:kx_lass.png", "sheet:al_mina.png"   # (no Sun/Moon sheet for Hapu yet: a stand-in look)
+
+
+def _outs(room, room_key, out_key, chars="vzyt"):
+    """Each of a room's ways back outside its own way out: out at the outdoor door it pairs with (the file's warp "to"),
+    not all at the first (Hapu's house: three doors onto the farm)."""
+    od = {d["id"]: (d["x"], d["y"]) for d in GEO[out_key]["doors"]}
+    rows = [list(r) for r in room["art"]]
+    ex = {c: t for c, t in room["exits"].items() if not str(t).startswith("OUT:")}
+    it = iter(chars)
+    for d in GEO[room_key]["doors"]:
+        if d.get("to") in od and str(room["exits"].get(rows[d["y"]][d["x"]], "")).startswith("OUT:"):
+            ch = next(it)
+            rows[d["y"]][d["x"]] = ch
+            ex[ch] = "OUT:%d,%d" % od[d["to"]]
+    room["exits"], room["art"] = ex, ["".join(r) for r in rows]
+
+
+# ---------------------------------------------------------------------------------------- the ship from Aether to Poni
+_ap = _open_near("AETHER_DOCKS", 44, 54)
+_add_person(AETHER_PARADISE, _ap[0], _ap[1], [
+    {"text": "Gladion", "action": "EVENT", "_look": _GLADION, "condition": [AETHER2_DONE],
+     "event": {"lines": ["Gladion: Lillie's set on going to Poni Island. ...Look after her. The ship's ready - get on."],
+               "travel": "SEAFOLK_VILLAGE", "land": [None, 40, 59]}}])
+
+# ------------------------------------------------------------------------------------------------------ Seafolk Village
+SEAFOLK_VILLAGE = town("SEAFOLK_VILLAGE", {
+    20: [{"text": "Mina", "action": "EVENT", "_look": _MINA, "condition": ["not:al_seafolk_mina"],
+          "event": {"lines": ["???: Heeey! Up here! On the roof!", "Mina: I'm Mina, a trial captain. You're looking for Poni's "
+                              "kahuna? Hmm... go see Hapu. Her house is up the path past Poni Wilds - the only one still "
+                              "standing."], "flag": "al_seafolk_mina"}},
+         _say("Mina", "Mina: My trial? Not yet - I'm still painting. Hapu's farm is past the wilds!", _look=_MINA,
+              condition=["al_seafolk_mina"])],
+    13: _say("Lillie", "Lillie: A village built from ships... Let's find the kahuna. Nebby and I are counting on you!",
+             _look=_LILLIE, condition=["not:" + HOPE_DONE]),
+    1: [_say("Seafolk Chief", "Chief: Welcome to Seafolk. We live on our boats, same as our ancestors.",
+             condition=["not:" + HOPE_DONE]),
+        {"text": "Seafolk Chief", "action": "EVENT", "condition": [HOPE_DONE],
+         "event": {"lines": ["Chief: Exeggutor Island? The S.S. Magikarp can take you. Hop aboard!"],
+                   "travel": "EXEGGUTOR_ISLAND", "land_floor": [0, 21, 72]}}],
+}, {302: ("center", "center"), 303: ("house", "restaurant"), 306: ("house", "huntail"), 307: ("house", "steelix")}, {
+    "center": _room("SEAFOLK_ROOM_299", _center_people("SEAFOLK_ROOM_299"), 272),
+    "restaurant": _room("SEAFOLK_ROOM_293", {}, 272),
+    "huntail": _room("SEAFOLK_ROOM_292", {}, 272),
+    "steelix": _room("SEAFOLK_ROOM_295", {}, 272),
+}, exits={301: ("g", "PONI_WILDS")})
+_rooms_out(SEAFOLK_VILLAGE, {r: tuple(int(v) for v in xy.split(",")) for xy, r in SEAFOLK_VILLAGE["inside"].items()})
+_items(SEAFOLK_VILLAGE, "SEAFOLK_VILLAGE", "seafolk")
+
+# ------------------------------------------------------------------------------------------------- Poni Wilds (+ beach)
+PONI_WILDS = route("PONI_WILDS", {}, exits={301: ("e", "SEAFOLK_VILLAGE")})
+_shut(PONI_WILDS, _rect(0, 61, 50, 87))   # (Seafolk Village's north walkways, past the gate: the crop reaches south to the path's seam)
+_spots(PONI_WILDS, "PONI_WILDS", [(30, 30, "Ace Trainer Elwood", "d"), (40, 45, "Black Belt Douglas", "l"),
+                                  (42, 45, "Dancer Cara", "l"), (55, 40, "Ace Trainer Lindsey", "d"),
+                                  (60, 50, "Ace Trainer Kekoa", "l"), (35, 54, "Cook Fil", "u"),
+                                  (24, 14, "Dancer Julia", "d")])
+_items(PONI_WILDS, "PONI_WILDS", "poni_wilds", water=True)
+
+# ------------------------------------------------------------------------------------- Ancient Poni Path: Hapu's farm
+_GRUNT_LINE = [(x, 55) for x in range(28, 41)]
+ANCIENT_PONI_PATH = route("ANCIENT_PONI_PATH", {
+    2: [{"text": "Hapu", "action": "EVENT", "_look": _HAPU, "condition": ["al_seafolk_mina", "not:" + HAPU_MET],
+         "event": {"lines": ["Hapu: Who might you be? ...Poni's kahuna? There isn't one. Not since my grandfather.",
+                             "Hapu: Mudsdale and I have somewhere to be. The Ruins of Hope - south, past the Breaker Coast.",
+                             "(Hapu and Mudsdale gallop off.)",
+                             "Hapu's grandmother: Oh my, guests! Take this along - Machamp will shove any boulder aside for "
+                             "you.", "Machamp Shove was registered to the Ride Pager!"],
+                   "flag": HAPU_MET, "also_flags": ["al_ride_machamp"]}}],
+    14: _say("Grandmother", "Grandmother: The Ruins of Hope are past the Breaker Coast, to the south. Mind the geysers!",
+             condition=[HAPU_MET]),
+    9: _say("Lillie", "Lillie: Once I've met the kahuna, I'll know how to help Nebby. Let's keep going!", _look=_LILLIE,
+            condition=["not:" + PATH_CLEAR]),
+    5: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": _SKULL, "condition": [PONI_FLUTE, "not:al_path_grunt1"],
+         "event": {"lines": ["Grunts: Where's Big Bro Guzma?! You know somethin', don't ya?"], "flag": "al_path_grunt1",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [23], [45], None,
+                                    "Grunt: Ugh! Tell us where the boss is!", balls=2)}}],
+    6: [{"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_f.png",
+         "condition": ["al_path_grunt1", "not:al_path_grunt2"],
+         "event": {"lines": ["Grunt: My turn! The whole posse's behind me, yo!"], "flag": "al_path_grunt2",
+                   "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [753, 747, 228, 42, 2002],
+                                    [45, 45, 45, 45, 45], None, "Grunt: Five of 'em... and you still won!", balls=3)}}],
+    11: [{"text": "Plumeria", "action": "EVENT", "_look": _PLUMERIA, "condition": ["al_path_grunt2", "not:" + PATH_CLEAR],
+          "event": {"lines": ["Plumeria: That's enough! Back off, all of you.",
+                              "Plumeria: ...Guzma went off with Lusamine, and nobody's seen him since. I'm asking you - save "
+                              "him, if you can. You're the one who stood up to all of us.",
+                              "Plumeria: Take this. The Poisonium Z. Don't make me regret it.",
+                              "{player_name} received the Poisonium Z!",
+                              "Lillie: Let me heal your Pokemon... There! Vast Poni Canyon is just ahead.",
+                              "(Your Pokemon were fully healed!)"],
+                    "gift_item": {"POISONIUM_Z": 1}, "heal": True, "flag": PATH_CLEAR}}],
+}, exits={303: ("e", "VAST_PONI_CANYON")}, doors={304: ("house", "hapu"), 305: ("house", "hapu"), 306: ("house", "hapu")},
+    rooms={"hapu": _room("HAPU_HOUSE", {
+        1: _say("Hapu's grandmother", "Grandmother: Hapu's grandfather was the kahuna, you know. She's carried that alone."),
+    }, 265, {304: "hapu_back"}, title="Hapu's House"),
+        "hapu_back": _room("HAPU_HOUSE_298", {}, None, {305: "hapu"}, title="Hapu's House")})
+_rooms_out(ANCIENT_PONI_PATH, {"hapu": next((d["x"], d["y"]) for d in GEO["ANCIENT_PONI_PATH"]["doors"] if d["id"] == 304)})
+_outs(ANCIENT_PONI_PATH["rooms"]["hapu"], "HAPU_HOUSE", "ANCIENT_PONI_PATH")
+_bar(ANCIENT_PONI_PATH, [t for t in _GRUNT_LINE if ANCIENT_PONI_PATH["art"][t[1]][t[0]] in '."'], [PATH_CLEAR],
+     ["Grunts: Nobody gets past us, yo!"])
+_spots(ANCIENT_PONI_PATH, "ANCIENT_PONI_PATH", [(20, 74, "Collector Raymond", "r")])
+_items(ANCIENT_PONI_PATH, "ANCIENT_PONI_PATH", "poni_path")
+
+# ----------------------------------------------------------------------------------------------- Poni Breaker Coast
+PONI_BREAKER_COAST = route("PONI_BREAKER_COAST", {}, exits={307: ("e", "RUINS_OF_HOPE")})
+_shut(PONI_BREAKER_COAST, _rect(0, 0, 25, 8))   # (Poni Grove past its gate: post-game)
+_spots(PONI_BREAKER_COAST, "PONI_BREAKER_COAST", [(20, 25, "Sightseer Jamie", "l"), (10, 15, "Swimmer Derek", "r")], ok='."so')
+_items(PONI_BREAKER_COAST, "PONI_BREAKER_COAST", "breaker", water=True)
+_link("PONI_WILDS", PONI_WILDS, "ANCIENT_PONI_PATH", ANCIENT_PONI_PATH)
+_link("ANCIENT_PONI_PATH", ANCIENT_PONI_PATH, "PONI_BREAKER_COAST", PONI_BREAKER_COAST)
+
+# ----------------------------------------------------------------------------- the Ruins of Hope: Hapu becomes kahuna
+RUINS_OF_HOPE = _ruin("HOPE_FRONT", "HOPE_HALL", "HOPE_SHRINE", 284, {301: ("e", "PONI_BREAKER_COAST")}, "Tapu Fini",
+                      "RUINS_OF_HOPE_boss_defeated")
+_add_person(RUINS_OF_HOPE["rooms"]["hall"], *_open_near("HOPE_HALL", 13, 6), [
+    {"text": "Hapu", "action": "EVENT", "_look": _HAPU, "condition": [HAPU_MET, "not:" + HOPE_DONE],
+     "event": {"lines": ["(A great light pours from the inner chamber. Hapu stands before it.)",
+                         "Hapu: Tapu Fini... it gave me this. A Sparkling Stone. It's chosen me as Poni's kahuna.",
+                         "Lillie: The Altar of the Sunne and Moone - do you know how to reach it?",
+                         "Hapu: There's a ceremony. It needs two flutes. You carry one, Lillie... the other waits on "
+                         "Exeggutor Island. Ask the chief at Seafolk Village for a boat."], "flag": HOPE_DONE}},
+    _say("Hapu", "Hapu: Exeggutor Island, off Seafolk's shore. The second flute is there.", _look=_HAPU,
+         condition=[HOPE_DONE])])
+_items(RUINS_OF_HOPE, "HOPE_FRONT", "hope")
+
+# ---------------------------------------------------------------------------- Exeggutor Island: Pinsir, the second flute
+EXEGGUTOR_ISLAND = route("EXEGGUTOR_ISLAND", {
+    2: [{"text": "Boatman", "action": "EVENT",
+         "event": {"lines": ["Boatman: Back to Seafolk? All aboard the S.S. Magikarp!"],
+                   "travel": "SEAFOLK_VILLAGE", "land": [None, 40, 59]}}],
+})
+for _n, (_xy, _flag, _need, _lv, _mv) in enumerate((
+        ((21, 58), "al_pinsir_1", [], 42, ["X-SCISSOR", "SUBMISSION", "STORM-THROW", "SWORDS-DANCE"]),
+        ((21, 40), "al_pinsir_2", ["al_pinsir_1"], 43, ["SUBMISSION", "STORM-THROW", "SWORDS-DANCE", "THRASH"]))):
+    _add_person(EXEGGUTOR_ISLAND, *_open_near("EXEGGUTOR_ISLAND", *_xy), [
+        {"text": "Exeggutor", "action": "EVENT", "_look": "mon:2017", "condition": list(_need) + ["not:" + _flag],
+         "event": {"lines": ["(The Exeggutor shakes in fright - a Pinsir is clamping its trunk!)"], "flag": _flag,
+                   "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "lillie.png", "team": [127],
+                              "levels": [_lv], "movesets": {"127": _mv}, "rewards": {"balls": 0}, "is_boss_battle": True,
+                              "no_catch": True, "dialogue": {"player_won": ["(The Pinsir scuttles off into the brush.)"]}}}},
+        _say("Exeggutor", "(The Exeggutor sways happily. It lifts you up the hill path with its long neck.)", _look="mon:2017",
+             condition=[_flag])])
+_add_person(EXEGGUTOR_ISLAND, *_open_near("EXEGGUTOR_ISLAND", 24, 18), [
+    {"text": "Pedestal", "action": "EVENT", "_look": "unseen", "condition": ["al_pinsir_2", "not:" + PONI_FLUTE, _s],
+     "event": {"lines": ["(An old stone pedestal. A flute rests on top.)", "{player_name} took the %s!" % _f.replace("_", " ").title(),
+                         "Lillie: The other flute! Now we can play them together at the altar."],
+               "gift_item": {_f: 1}, "flag": PONI_FLUTE}}
+    for _s, _f in ((SIDE_SUN, "SUN_FLUTE"), (_SIDE_MOON, "MOON_FLUTE"))])
+_items(EXEGGUTOR_ISLAND, "EXEGGUTOR_ISLAND", "exeggutor")
+EXEGGUTOR_ISLAND["landings"] = [[21, 72]]   # (reached only by the Seafolk boat: the build's reach check starts there)
+
+MAPS.update({"SEAFOLK_VILLAGE": SEAFOLK_VILLAGE, "PONI_WILDS": PONI_WILDS, "ANCIENT_PONI_PATH": ANCIENT_PONI_PATH,
+             "PONI_BREAKER_COAST": PONI_BREAKER_COAST, "RUINS_OF_HOPE": RUINS_OF_HOPE, "EXEGGUTOR_ISLAND": EXEGGUTOR_ISLAND})
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),

@@ -57,7 +57,13 @@
   "ALOLA_ROUTE_16": "nj_r_05",
   "ALOLA_ROUTE_17": "nj_r_05",
   "ULAULA_MEADOW": "nj_r_05",
-  "PO_TOWN": "nj_t03"
+  "PO_TOWN": "nj_t03",
+  "SEAFOLK_VILLAGE": "nj_t04",
+  "PONI_WILDS": "nj_r_06",
+  "ANCIENT_PONI_PATH": "nj_r_06",
+  "PONI_BREAKER_COAST": "nj_r_06",
+  "EXEGGUTOR_ISLAND": "nj_r_06",
+  "RUINS_OF_HOPE": "nj_ruin"
  },
  "rooms": {
   "HAUOLI_OUTSKIRTS:home": "nj_e11_02",

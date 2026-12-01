@@ -76,6 +76,10 @@ PLACES = {
     "ALOLA_ROUTE_16": (140, [6, 7]),     # (Gumshoos, Scraggy, Pelipper, Alolan Grimer...)
     "ALOLA_ROUTE_17": (141, [0, 2, 3, 4, 5, 6, 7, 8]),  # (Fearow, Scraggy, Gumshoos, Alolan Raticate... the grass by Po Town)
     "ULAULA_MEADOW": (147, [0, 1, 2, 3]),  # (Ribombee, Petilil, Floette, Cottonee...)
+    # batch 11a (12-01, main): Poni's west (Breaker Coast: only the sea and fishing - left out)
+    "PONI_WILDS": (224, [0, 4, 5, 6, 7, 8, 9, 10]),   # (Granbull, Pelipper, Gastrodon, Furfrou, Inkay)
+    "ANCIENT_PONI_PATH": (225, [8, 9, 10]),          # (the same grass as the wilds)
+    "EXEGGUTOR_ISLAND": (248, [0, 1]),               # (Exeggcute, Alolan Exeggutor, Pinsir, Pelipper, Tropius, Gastrodon)
 }
 
 

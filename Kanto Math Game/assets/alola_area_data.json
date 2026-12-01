@@ -1,4 +1,28 @@
 {
+  "EXEGGUTOR_ISLAND_MOON_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "EXEGGUTOR_ISLAND_MOON_NIGHT_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "EXEGGUTOR_ISLAND_MOON_DAY_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "EXEGGUTOR_ISLAND_SUN_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "EXEGGUTOR_ISLAND_SUN_NIGHT_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "EXEGGUTOR_ISLAND_SUN_DAY_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "EXEGGUTOR_ISLAND_NIGHT_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "EXEGGUTOR_ISLAND_DAY_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "ANCIENT_PONI_PATH_MOON_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "ANCIENT_PONI_PATH_MOON_NIGHT_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "ANCIENT_PONI_PATH_MOON_DAY_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "ANCIENT_PONI_PATH_SUN_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "ANCIENT_PONI_PATH_SUN_NIGHT_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "ANCIENT_PONI_PATH_SUN_DAY_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "ANCIENT_PONI_PATH_NIGHT_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "ANCIENT_PONI_PATH_DAY_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "PONI_WILDS_MOON_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "PONI_WILDS_MOON_NIGHT_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "PONI_WILDS_MOON_DAY_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "PONI_WILDS_SUN_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "PONI_WILDS_SUN_NIGHT_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "PONI_WILDS_SUN_DAY_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "PONI_WILDS_NIGHT_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "PONI_WILDS_DAY_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
   "HAINA_DESERT_MOON_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
   "HAINA_DESERT_MOON_NIGHT_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
   "HAINA_DESERT_MOON_DAY_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
@@ -498,9 +522,9 @@
   "BLUSH_MOUNTAIN_PERCENTAGES": {"2013": 20, "749": 20, "324": 15, "702": 10, "737": 10, "777": 10, "239": 10, "776": 5},
   "HAINA_DESERT_PERCENTAGES": {"552": 70, "2009": 24, "328": 6},
   "ULAULA_MEADOW_PERCENTAGES": {"743": 20, "670": 20, "741": 20, "166": 10, "548": 10, "546": 10, "168": 10},
-  "EXEGGUTOR_ISLAND_PERCENTAGES": {"351": 35, "102": 23, "279": 10, "2017": 8, "423": 8, "705": 8, "357": 6, "127": 4},
-  "PONI_WILDS_PERCENTAGES": {"279": 12, "210": 9, "423": 8, "102": 8, "320": 6, "686": 5, "739": 4, "457": 4, "129": 4, "369": 4, "735": 3, "2002": 3, "73": 3, "131": 3, "676": 2, "767": 2, "321": 2, "722": 6, "725": 6, "728": 6},
-  "ANCIENT_PONI_PATH_PERCENTAGES": {"279": 20, "210": 20, "102": 18, "423": 13, "686": 11, "735": 7, "2002": 7, "676": 4},
+  "EXEGGUTOR_ISLAND_PERCENTAGES": {"2017": 20, "279": 20, "102": 20, "357": 20, "127": 10, "423": 10},
+  "PONI_WILDS_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
+  "ANCIENT_PONI_PATH_PERCENTAGES": {"279": 30, "676": 20, "686": 20, "210": 20, "423": 10},
   "PONI_BREAKER_COAST_PERCENTAGES": {"320": 19, "129": 15, "457": 8, "767": 8, "318": 8, "369": 8, "319": 8, "73": 6, "279": 6, "131": 6, "423": 4, "321": 4, "693": 2, "691": 2},
   "PONI_GROVE_PERCENTAGES": {"732": 18, "447": 18, "127": 12, "427": 11, "571": 9, "210": 9, "214": 6, "735": 5, "2002": 5, "733": 4, "428": 1, "448": 1, "440": 1},
   "PONI_PLAINS_PERCENTAGES": {"546": 13, "548": 13, "732": 12, "241": 10, "128": 10, "735": 8, "2002": 8, "22": 4, "297": 3, "97": 3, "279": 3, "750": 3, "57": 1, "587": 1, "668": 1, "123": 1, "739": 1, "190": 1, "628": 1, "630": 1, "113": 1},
@@ -1379,42 +1403,8 @@
       "wild_pool_percentages": "PONI_BREAKER_COAST_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Sightseer Jamie",
-          "class": "PKMN_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [2004, 2011],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Swimmer Derek",
-          "class": "SWIMMER",
-          "sprite": "swimmer_f.png",
-          "team": [691],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Swimmer Kylie",
-          "class": "SWIMMER",
-          "sprite": "swimmer_m.png",
-          "team": [457],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Swimmer Ashlyn",
-          "class": "SWIMMER",
-          "sprite": "swimmer_f.png",
-          "team": [171],
-          "rewards": {
-            "balls": 3
-          }
-        }
+        {"name": "Sightseer Jamie", "class": "SIGHTSEER", "sprite": "b2_backpacker_f.png", "team": [27, 53], "levels": [44, 44], "rewards": {"balls": 2}},
+        {"name": "Swimmer Derek", "class": "SWIMMER", "sprite": "swimmer_m.png", "team": [691], "levels": [44], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
@@ -1431,37 +1421,12 @@
       "area_type": "wild_route",
       "route_name": "Ancient Poni Path",
       "region": "ALOLA",
+      "version_pools": {"SUN": {"ANCIENT_PONI_PATH_DAY_PERCENTAGES": "ANCIENT_PONI_PATH_SUN_DAY_PERCENTAGES", "ANCIENT_PONI_PATH_NIGHT_PERCENTAGES": "ANCIENT_PONI_PATH_SUN_NIGHT_PERCENTAGES", "ANCIENT_PONI_PATH_PERCENTAGES": "ANCIENT_PONI_PATH_SUN_PERCENTAGES"}, "MOON": {"ANCIENT_PONI_PATH_DAY_PERCENTAGES": "ANCIENT_PONI_PATH_MOON_DAY_PERCENTAGES", "ANCIENT_PONI_PATH_NIGHT_PERCENTAGES": "ANCIENT_PONI_PATH_MOON_NIGHT_PERCENTAGES", "ANCIENT_PONI_PATH_PERCENTAGES": "ANCIENT_PONI_PATH_MOON_PERCENTAGES"}},
       "battle_type": "field",
-      "wild_pool_percentages": "ANCIENT_PONI_PATH_PERCENTAGES",
+      "wild_pool_percentages": "ANCIENT_PONI_PATH_PERCENTAGES", "day_pool_percentages": "ANCIENT_PONI_PATH_DAY_PERCENTAGES", "night_pool_percentages": "ANCIENT_PONI_PATH_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Collector Raymond",
-          "class": "POKEMANIAC",
-          "sprite": "pokemaniac.png",
-          "team": [776, 780],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Team Skull Grunt",
-          "class": "SKULL_GRUNT",
-          "sprite": "skull_grunt.png",
-          "team": [23],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Team Skull Grunt",
-          "class": "SKULL_GRUNT",
-          "sprite": "skull_grunt.png",
-          "team": [753, 747, 228, 42, 2002],
-          "rewards": {
-            "balls": 5
-          }
-        }
+        {"name": "Collector Raymond", "class": "COLLECTOR", "sprite": "pt_collector.png", "team": [776, 780], "levels": [44, 44], "rewards": {"balls": 2}}
       ],
       "route_menu": [
         {
@@ -1520,74 +1485,19 @@
       "area_type": "wild_route",
       "route_name": "Poni Wilds",
       "region": "ALOLA",
+      "version_pools": {"SUN": {"PONI_WILDS_DAY_PERCENTAGES": "PONI_WILDS_SUN_DAY_PERCENTAGES", "PONI_WILDS_NIGHT_PERCENTAGES": "PONI_WILDS_SUN_NIGHT_PERCENTAGES", "PONI_WILDS_PERCENTAGES": "PONI_WILDS_SUN_PERCENTAGES"}, "MOON": {"PONI_WILDS_DAY_PERCENTAGES": "PONI_WILDS_MOON_DAY_PERCENTAGES", "PONI_WILDS_NIGHT_PERCENTAGES": "PONI_WILDS_MOON_NIGHT_PERCENTAGES", "PONI_WILDS_PERCENTAGES": "PONI_WILDS_MOON_PERCENTAGES"}},
       "battle_type": "grass",
       "can_fish": true,
-      "wild_pool_percentages": "PONI_WILDS_PERCENTAGES",
+      "wild_pool_percentages": "PONI_WILDS_PERCENTAGES", "day_pool_percentages": "PONI_WILDS_DAY_PERCENTAGES", "night_pool_percentages": "PONI_WILDS_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [
-        {
-          "name": "Ace Trainer Elwood",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [357, 549],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Black Belt Douglas",
-          "class": "BLACKBELT",
-          "sprite": "blackbelt.png",
-          "team": [619],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Dancer Cara",
-          "class": "BEAUTY",
-          "sprite": "beauty.png",
-          "team": [619],
-          "rewards": {
-            "balls": 3
-          }
-        },
-        {
-          "name": "Ace Trainer Lindsey",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_f.png",
-          "team": [569, 748],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Ace Trainer Kekoa",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [210, 319, 181],
-          "rewards": {
-            "balls": 5
-          }
-        },
-        {
-          "name": "Cook Fil",
-          "class": "GENTLEMAN",
-          "sprite": "gentleman.png",
-          "team": [102, 743],
-          "rewards": {
-            "balls": 4
-          }
-        },
-        {
-          "name": "Dancer Julia",
-          "class": "BEAUTY",
-          "sprite": "beauty.png",
-          "team": [741, 741, 741, 741],
-          "rewards": {
-            "balls": 5
-          }
-        }
+        {"name": "Ace Trainer Elwood", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [357, 549], "levels": [45, 46], "rewards": {"balls": 2}, "movesets": {"357": ["SOLAR-BEAM"], "549": ["SOLAR-BEAM"]}},
+        {"name": "Black Belt Douglas", "class": "BLACK_BELT", "sprite": "blackbelt.png", "team": [619], "levels": [45], "rewards": {"balls": 2}, "movesets": {"619": ["SWORDS-DANCE", "HIGH-JUMP-KICK", "U-TURN", "HELPING-HAND"]}},
+        {"name": "Dancer Cara", "class": "DANCER", "sprite": "b2_dancer.png", "team": [619], "levels": [44], "rewards": {"balls": 2}, "movesets": {"619": ["SWORDS-DANCE", "HIGH-JUMP-KICK", "U-TURN", "HELPING-HAND"]}},
+        {"name": "Ace Trainer Lindsey", "class": "ACE_TRAINER", "sprite": "acetrainer_f.png", "team": [569, 748], "levels": [45, 46], "rewards": {"balls": 2}, "movesets": {"569": ["TOXIC", "GUNK-SHOT", "PROTECT", "BODY-SLAM"], "748": ["POISON-JAB", "LIQUIDATION", "PIN-MISSILE"]}},
+        {"name": "Ace Trainer Kekoa", "class": "ACE_TRAINER", "sprite": "acetrainer_m.png", "team": [210, 319, 181], "levels": [45, 45, 46], "rewards": {"balls": 2}, "movesets": {"210": ["PLAY-ROUGH", "ICE-FANG", "FIRE-FANG", "THUNDER-FANG"], "319": ["AQUA-JET", "NIGHT-SLASH", "LIQUIDATION"], "181": ["DISCHARGE", "POWER-GEM", "DRAGON-PULSE"]}},
+        {"name": "Cook Fil", "class": "COOK", "sprite": "veteran.png", "team": [102, 743], "levels": [44, 44], "rewards": {"balls": 2}},
+        {"name": "Dancer Julia", "class": "DANCER", "sprite": "b2_dancer.png", "team": [741, 741, 741, 741], "levels": [46, 46, 46, 46], "rewards": {"balls": 2}, "movesets": {"741": ["AIR-SLASH", "REVELATION-DANCE", "TEETER-DANCE"]}}
       ],
       "route_menu": [
         {
@@ -1643,8 +1553,9 @@
       "area_type": "wild_route",
       "route_name": "Exeggutor Island",
       "region": "ALOLA",
+      "version_pools": {"SUN": {"EXEGGUTOR_ISLAND_DAY_PERCENTAGES": "EXEGGUTOR_ISLAND_SUN_DAY_PERCENTAGES", "EXEGGUTOR_ISLAND_NIGHT_PERCENTAGES": "EXEGGUTOR_ISLAND_SUN_NIGHT_PERCENTAGES", "EXEGGUTOR_ISLAND_PERCENTAGES": "EXEGGUTOR_ISLAND_SUN_PERCENTAGES"}, "MOON": {"EXEGGUTOR_ISLAND_DAY_PERCENTAGES": "EXEGGUTOR_ISLAND_MOON_DAY_PERCENTAGES", "EXEGGUTOR_ISLAND_NIGHT_PERCENTAGES": "EXEGGUTOR_ISLAND_MOON_NIGHT_PERCENTAGES", "EXEGGUTOR_ISLAND_PERCENTAGES": "EXEGGUTOR_ISLAND_MOON_PERCENTAGES"}},
       "battle_type": "field",
-      "wild_pool_percentages": "EXEGGUTOR_ISLAND_PERCENTAGES",
+      "wild_pool_percentages": "EXEGGUTOR_ISLAND_PERCENTAGES", "day_pool_percentages": "EXEGGUTOR_ISLAND_DAY_PERCENTAGES", "night_pool_percentages": "EXEGGUTOR_ISLAND_NIGHT_PERCENTAGES",
       "min_rounds": 2,
       "trainer_pool": [],
       "route_menu": [
