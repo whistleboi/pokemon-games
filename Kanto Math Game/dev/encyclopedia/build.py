@@ -469,8 +469,9 @@ def battle_box(f, t, note=None):
     cls = ("Team Magma/Aqua" if t.get("villain") or re.search(r"(Magma|Aqua)", t.get("name") or "")
            else "Boss" if t.get("class") == "ROCKET_LEADER" and CAP["region"] == "HOENN"
            else class_word(t.get("class")))   # (Hoenn's leader is ROCKET_LEADER for the classic screen)
-    return (f'<div class="battle"><div><div class="who">{esc(who)}</div><div class="small">{esc(cls)}'
-            f' · {style}</div>'
+    cls_part = "" if cls and str(who).lower().startswith(cls.lower()) else f"{esc(cls)} · "   # ("Pkmn Trainer Emma · Pkmn Trainer")
+    return (f'<div class="battle"><div><div class="who">{esc(who)}</div><div class="small">{cls_part}'
+            f'{style}</div>'
             f'{rw_html}</div><div class="teams">{teams}{note_html}</div></div>')
 
 
