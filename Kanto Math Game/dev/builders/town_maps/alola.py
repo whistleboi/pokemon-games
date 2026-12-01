@@ -5259,6 +5259,15 @@ _add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 51), {
                         "again": ["Dancer: My hands need a rest. Come back tomorrow!"]}}})
 
 
+# ==================================================================================================== batch 19 (12-01)
+# Jordan via the hub: build batch 19 before closing. Each part lives in its own file beside this one (so the sessions
+# building them don't edit the same lines), run here in this file's namespace once every map is in MAPS.
+for _b19 in ("alola_b19_world.py", "alola_b19_scripts.py", "alola_b19_battle.py"):
+    _b19p = os.path.join(os.path.dirname(os.path.abspath(__file__)), _b19)
+    if os.path.exists(_b19p):
+        exec(compile(open(_b19p, encoding="utf-8").read(), _b19p, "exec"))
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_holes.json"),
