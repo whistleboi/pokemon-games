@@ -38,6 +38,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if cls is TrainerBattleState and (kwargs.get("options") or {}).get("double"):
             from src.states.battle_double import DoubleBattleState
             cls = DoubleBattleState
+        if cls is TrainerBattleState and (kwargs.get("options") or {}).get("royal"):   # (Alola's Battle Royal: four at once)
+            from src.states.battle_royal import BattleRoyalState
+            cls = BattleRoyalState
         return super().__new__(cls)
 
     def __init__(

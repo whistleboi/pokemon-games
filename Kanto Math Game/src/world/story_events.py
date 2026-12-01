@@ -769,12 +769,20 @@ EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 
                       "flag": "al_ride_tauros"},
 })
 
-EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 - the Battle Royal Dome's demonstration round.
-    #  USUM's is a four-way Battle Royal (you, Gladion, Hau, the Masked Royal); our battles are one-on-one, so the round
-    #  is the Masked Royal's own team (Ultra Moon trainer 81: Rockruff Lv. 20); USUM moves on win or lose - here you win it to move on)
+EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 - the Battle Royal Dome's demonstration round:
+    #  Jordan 11-30, a real four-way Battle Royal (src/states/battle_royal.py): you, the Masked Royal (Ultra Moon trainer 81),
+    #  Gladion (185) and Hau (82-84: his starter strong against yours). It ends when anyone is out of Pokemon; the round
+    #  counts as done whoever wins, as in USUM)
     "al_battle_royal": {"flag": "al_battle_royal", "battle": {
         "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "kukui.png", "team": [744], "levels": [20],
         "movesets": {"744": ["ROCK-THROW", "BITE", "PROTECT"]}, "rewards": {"balls": 3},
+        "battle_options": {"royal": [
+            {"name": "Gladion", "class": "SKULL", "sprite": "gladion.png", "team": [772], "levels": [20],
+             "movesets": {"772": ["TACKLE", "PURSUIT"]}},
+            {"name": "Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [729], "levels": [20],
+             "team_choice": {"722": [729], "725": [723], "728": [726]},
+             "movesets": {"729": ["AQUA-JET", "DISARMING-VOICE", "POUND"], "723": ["RAZOR-LEAF", "PECK", "TACKLE"],
+                          "726": ["FIRE-FANG", "LICK", "SCRATCH"]}}]},
         "dialogue": {"player_won": ["The Royal: WOOOO! That's the spirit of the Battle Royal, cousin!"],
                      "player_lost": ["The Royal: A fine showing! Battle Royals are all about the thrill!"]}}},
 })
