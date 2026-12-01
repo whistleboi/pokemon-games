@@ -1097,8 +1097,9 @@ class StarterSelectionState(GameState):
         story.note_rival_starter(self.region)
         if not story.game_started:
             story.game_started = True
-            story.current_area_key = self.region_cfg.get(
-                "start_area", "PALLET_TOWN")
+            if not (self.region_cfg.get("starter_in_town") and story.current_area_key):   # (game_started isn't saved: after a load, a starter given away from
+                story.current_area_key = self.region_cfg.get(                               #  the start town - Aquacorde's table, X - kept you where you stood)
+                    "start_area", "PALLET_TOWN")
 
         self.selection_complete = True
         self.dialogue_box.reset(msg_text)
