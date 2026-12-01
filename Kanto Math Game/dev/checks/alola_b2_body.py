@@ -109,6 +109,39 @@ story.story_flags["alola_version"] = "SUN"
 from src.world import alola_starter as _as
 check(_as.condition(story, "side:SUN") and not _as.condition(story, "side:MOON"), "the side condition (world:alola_starter:side:)")
 
+print("6b) Ilima's trial (Jordan 13-14: the dens walked, the full Totem battle)")
+_V = _tm["VERDANT_CAVERN"]
+_vo = _opts_of(_V["people"])
+_flags = [c["event"].get("flag") for c in _vo if c.get("text") == "Den" and c.get("event")]
+check(all(f in _flags for f in ("al_den1", "al_den2", "al_den_hop", "al_den_hop2", "al_den3")),
+      f"the dens in USUM's order: two battles, the hopper up and west, the cornered third ({sorted(set(f for f in _flags if f))})")
+_db = [c["event"]["battle"] for c in _vo if c.get("text") == "Den" and (c.get("event") or {}).get("battle")]
+check(sorted({tuple(b["team"]) for b in _db}) == [(734,), (735,), (2001,), (2002,)] and all(b["levels"] == [11] for b in _db),
+      "the den Pokemon by side: Yungoos / Gumshoos (Sun), Alolan Rattata / Raticate (Moon), Lv. 11")
+_gr = [c for c in _vo if (c.get("event") or {}).get("flag") == "al_trial_grunt"]
+check(len(_gr) == 1 and _gr[0]["event"]["battle"]["team"] == [96] and _gr[0]["event"]["battle"]["levels"] == [11],
+      "the Skull grunt's Drowzee Lv. 11 before the last den")
+_to = [c["event"]["battle"] for c in _opts_of(_V["rooms"]["den"]["people"]) if (c.get("event") or {}).get("flag") == "al_ilima_trial"]
+check(len(_to) == 2 and all(b.get("totem", {}).get("aura") == {"DEF": 1} and b.get("is_boss_battle") and b["levels"] == [12]
+                            for b in _to)
+      and sorted((b["team"][0], b["totem"]["ally"]["id"]) for b in _to) == [(735, 734), (2002, 2001)],
+      "the Totem: Gumshoos (ally Yungoos) / Raticate (ally Alolan Rattata), Lv. 12, aura +1 Defense, a boss battle")
+from src.states.overworld import common as _cm
+story.current_area_key = "VERDANT_CAVERN"
+_sun = next(b for b in _to if b["team"] == [735])
+try:
+    st = _cm._start_event_battle(g, "VERDANT_CAVERN", dict(_sun), "al_ilima_trial")   # (the intro, handed back)
+    _ot = getattr(getattr(st, "next_state", None), "opponent_team", None) or getattr(st, "opponent_team", None) or []
+    check([(p.id, p.level) for p in _ot][:1] == [(735, 12)], f"the Totem battle starts: {[(p.id, p.level) for p in _ot]} ({type(st).__name__})")
+except Exception as e:
+    check(False, f"the Totem battle starts ({e!r})")
+_gift = [c for c in _opts_of(_V["rooms"]["den"]["people"]) if (c.get("event") or {}).get("flag") == "al_normalium"]
+check(len(_gift) == 1 and _gift[0]["event"]["gift_item"] == {"NORMALIUM_Z": 1, "GREAT_BALL": 10}, "Ilima's Normalium Z and ten Great Balls")
+_ad2 = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+check(_ad2["STORY_PROGRESSION"]["VERDANT_CAVERN"]["wild_pool_percentages"] == "VERDANT_CAVERN_PERCENTAGES"
+      and "2008" in _ad2["VERDANT_CAVERN_PERCENTAGES"] and "92" in _ad2["HAUOLI_CEMETERY_PERCENTAGES"],
+      "wild Pokemon from Ultra Sun + Ultra Moon's own tables (Verdant Cavern's Alolan Diglett, the cemetery's Gastly)")
+
 print("7) items and music from the file")
 _vb = [p["event"]["gift_item"] for p in _tm["VERDANT_CAVERN"]["people"] if isinstance(p, dict) and p.get("text") == "Poke Ball"]
 check({"TM058": 1} in _vb, f"Verdant Cavern's TM31 Brick Break (our TM058) and its balls ({_vb})")

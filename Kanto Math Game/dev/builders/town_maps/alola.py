@@ -866,6 +866,94 @@ _people(SEAWARD_CAVE, "SEAWARD_CAVE", {
             condition=["al_nebby_found"]),
     2: _RECON})
 
+# Ilima's trial (Jordan 11-30, questions/ALOLA.md 13-14: the dens walked as in USUM; the full Totem battle - engine card
+# clean-main-alola-totem-battles reads "totem": {"aura", "ally"}; till then it plays as a boss battle). Bulbapedia's USUM
+# part 3: the first two dens (the file's EB records 905 / 904) each hold a Pokemon that attacks when inspected (Yungoos
+# on the Sun side, Alolan Rattata on the Moon side, Lv. 11); the third pops out of a den on the upper level (902), runs
+# into one to the west (901), then back toward the first; the Skull grunts meet you crossing back (trainer 43: Drowzee
+# Lv. 11), block the other dens, and corner it in the first den (Gumshoos / Alolan Raticate Lv. 11). Then the Totem's den
+# (zone 34): Totem Gumshoos / Raticate Lv. 12, aura +1 Defense, its ally Yungoos / Rattata Lv. 10 on turn 1; Ilima gives
+# the Normalium Z and ten Great Balls; outside, Kukui shows you Z-Moves. The dens are holes in the rock: each is "seen"
+# from the open tile in front of it (an unseen person).
+_SUN = SIDE_SUN
+_MOON = "not:" + SIDE_SUN
+_DEN_MON = ((_SUN, 734, ["SAND-ATTACK", "TACKLE", "HYPER-FANG"]), (_MOON, 2001, None))
+_DEN_MON3 = ((_SUN, 735, ["SAND-ATTACK", "BITE", "SUPER-FANG", "LEER"]), (_MOON, 2002, None))
+
+
+def _den_battle(flag, mons, level, lines, cond):
+    out = []
+    for side, sid, moves in mons:
+        out.append({"text": "Den", "action": "EVENT", "_look": "unseen", "no_tag": True,
+                    "condition": list(cond) + ["not:" + flag, side],
+                    "event": {"lines": lines, "flag": flag,
+                              "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "hau.png", "team": [sid],
+                                         "levels": [level], "rewards": {"balls": 0}, "is_boss_battle": True,
+                                         "no_catch": True, **({"movesets": {str(sid): moves}} if moves else {}),
+                                         "dialogue": {"player_won": ["(The Pokemon flees deeper into the cave.)"]}}}})
+    return out
+
+
+def _den_note(flag_cond, lines, flag=None):
+    o = {"text": "Den", "action": "EVENT", "_look": "unseen", "no_tag": True, "condition": list(flag_cond),
+         "event": {"lines": lines}}
+    if flag:
+        o["event"]["flag"] = flag
+    return o
+
+
+_people(VERDANT_CAVERN, "VERDANT_CAVERN", {
+    5: [_say("Captain Ilima", "Ilima: Defeat the three Pokemon hiding in this cave's dens, then claim the Z-Crystal on "
+             "the pedestal beyond. And beware - a Totem Pokemon waits at the end!", _look=_ILIMA,
+             condition=["not:" + TRIAL_DONE]),
+        _say("Captain Ilima", "Ilima: Splendid work. Your trial is complete!", _look=_ILIMA, condition=[TRIAL_DONE])]})
+_add_person(VERDANT_CAVERN, 20, 43, _den_battle("al_den1", _DEN_MON, 11, ["(Something stirs in the den...)"], []) + [
+    _den_note(["al_den1", "not:al_trial_grunt"], ["(The den is empty now.)"])] + _den_battle(
+    "al_den3", _DEN_MON3, 11, ["(The last Pokemon is cornered in the first den - it attacks!)"], ["al_trial_grunt"]))
+_add_person(VERDANT_CAVERN, 24, 28, [_den_note(["not:al_den1"], ["(A dark den. Better check the first one first.)"])]
+            + _den_battle("al_den2", _DEN_MON, 11, ["(A Pokemon bursts out of the den!)"], ["al_den1"]))
+_add_person(VERDANT_CAVERN, 25, 5, _den_note(["al_den2", "not:al_den_hop"], [
+    "(A Pokemon pops out of the den... and dashes off into a den to the west!)"], "al_den_hop"))
+_add_person(VERDANT_CAVERN, 6, 10, _den_note(["al_den_hop", "not:al_den_hop2"], [
+    "(It darts out again - and races back toward the first den!)"], "al_den_hop2"))
+_add_person(VERDANT_CAVERN, 19, 16, [
+    {"text": "Team Skull Grunt", "action": "EVENT", "_look": "sheet:al_skull_m.png",
+     "condition": ["al_den_hop2", "not:al_trial_grunt"],
+     "event": {"lines": ["Team Skull Grunt: Yo! Remember us from the beach? We're here to wreck your trial!"],
+               "flag": "al_trial_grunt",
+               "battle": _fight("Team Skull Grunt", "SKULL", "skull_grunt.png", [96], [11], {96: ["POUND"]},
+                                "Grunt: Tch... Fine! Then we'll block these dens - see how you like that!", balls=2)}},
+    _say("Team Skull Grunt", "Grunt: We're blocking the dens! ...Wait, it ran into the first one? Aw, man.",
+         _look="sheet:al_skull_m.png", condition=["al_trial_grunt", "not:" + TRIAL_DONE])])
+_TOTEM = [
+    {"text": "Pedestal", "action": "EVENT", "_look": "unseen", "no_tag": True, "condition": ["al_den3", "not:" + TRIAL_DONE, side],
+     "event": {"lines": ["(A Z-Crystal glitters on the pedestal. As you reach for it, a piercing gaze stops you cold...)",
+                         "The Totem %s attacks! Its aura flares up!" % name],
+               "flag": TRIAL_DONE,
+               "battle": {"name": "Totem %s" % name, "class": "POKEMON", "sprite": "hau.png", "team": [sid], "levels": [12],
+                          "movesets": {str(sid): moves}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                          "totem": {"aura": {"DEF": 1}, "ally": {"id": ally, "level": 10}},
+                          "dialogue": {"player_won": ["(The Totem %s backs down. The Z-Crystal is yours to take!)" % name]}}}}
+    for side, name, sid, ally, moves in ((_SUN, "Gumshoos", 735, 734, ["SUPER-FANG", "BITE", "TACKLE", "SCARY-FACE"]),
+                                        (_MOON, "Raticate", 2002, 2001, ["SUPER-FANG", "BITE", "FURY-SWIPES", "SCARY-FACE"]))]
+_den = VERDANT_CAVERN["rooms"]["den"]
+_add_person(_den, 17, 8, _TOTEM)
+_people_den = {1: [_say("Captain Ilima", "Ilima: The Totem Pokemon waits beyond. Show me your strength!", _look=_ILIMA,
+                        condition=["not:" + TRIAL_DONE]),
+                   {"text": "Captain Ilima", "action": "EVENT", "_look": _ILIMA, "condition": [TRIAL_DONE, "not:al_normalium"],
+                    "event": {"lines": ["Ilima: Bravo! You've cleared my trial! The Normalium Z is yours - and these "
+                                        "Great Balls too.", "{player_name} received the Normalium Z!",
+                                        "{player_name} received 10 Great Balls!"],
+                              "gift_item": {"NORMALIUM_Z": 1, "GREAT_BALL": 10}, "flag": "al_normalium", "heal": True}},
+                   _say("Captain Ilima", "Ilima: The barricade on Route 2 is open. Onward to Route 3!", _look=_ILIMA,
+                        condition=["al_normalium"])]}
+for _p in GEO["VERDANT_CAVERN_DEN"]["people"]:
+    if _p["n"] in _people_den:
+        _add_person(_den, _p["x"], _p["y"], _people_den[_p["n"]])
+_add_person(ALOLA_ROUTE_2, 80, 48, _say("Professor Kukui", "Kukui: Woo! A Normalium Z! Let your Z-Ring and your Pokemon "
+                                        "share the same feeling, then strike a pose - that's a Z-Move! Now, I've lost "
+                                        "track of Lillie on Route 3...", _look=_KUKUI, condition=["al_normalium"]))
+
 # batch 2's trainers: Ultra Moon's teams (kanto_handoff/alola_rom_tools/smpools.py 2 -> each area's trainer_pool), stood
 # on the file's own people where the walkthrough's places match (the person -> trainer link is in the scripts, not read
 # yet; feedback: a spot decided from the walkthrough is fine), else on an open tile near where Bulbapedia puts them.
