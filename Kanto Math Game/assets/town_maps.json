@@ -2395346,7 +2395346,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1023",
       "event": {
@@ -2411157,7 +2411157,7 @@
        "no_tag": true,
        "_look": "sheet:b2_item_ball.png",
        "condition": [
-        "beat_kalos_champion",
+        "xy_mega_ring_power",
         "world:kalos_story:version_x"
        ],
        "flag_condition": "not xy_glint_1020",
@@ -2411178,7 +2411178,7 @@
        "no_tag": true,
        "_look": "sheet:b2_item_ball.png",
        "condition": [
-        "beat_kalos_champion",
+        "xy_mega_ring_power",
         "world:kalos_story:version_y"
        ],
        "flag_condition": "not xy_glint_1020",
@@ -2415232,7 +2415232,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1015",
       "event": {
@@ -2418502,7 +2418502,7 @@
    "cccccccccccccccccccccc...........c......c....cccc.....c!cADAcc",
    "cccccccccccccccccccccc...........N.............N............cc",
    "cccccccccccccccccccccc......................................cc",
-   "cccccccccccccccccccccc.!....................................cc",
+   "cccccccccccccccccccccc.!N...................................cc",
    "cccccccccccccccccccccc......................................cc",
    "cccccccccccccccccccccc....................................N.cc",
    "cccccccccccccccccccccc.......................c..............cc",
@@ -2418615,6 +2418615,30 @@
      ]
     },
     "_look": "sheet:kx_worker_1.png"
+   },
+   {
+    "text": "Berry on the table",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "event": {
+     "lines": [
+      "There's a Berry on the stall's table."
+     ],
+     "daily_gift": {
+      "key": "xy_berry_stall",
+      "items": [
+       "CHERI_BERRY",
+       "CHESTO_BERRY",
+       "PECHA_BERRY",
+       "RAWST_BERRY",
+       "ASPEAR_BERRY"
+      ],
+      "wait": [
+       "The table is empty. The sign says one Berry a day."
+      ]
+     }
+    }
    },
    {
     "text": "Woman by the station",
@@ -2425730,20 +2425754,34 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Receptionist",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Welcome to the Battle Institute. We rate Trainers' battling skill here.",
-        "Our Battle Tests are tough - five Trainers in a row, all at Lv. 50. Only the strongest take them."
-       ]
+     [
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "world": "kalos_story",
+        "battle_test": true
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_clerk.png"
       },
-      "condition": [
-       "beat_kalos_champion"
-      ],
-      "_look": "sheet:kx_clerk.png"
-     },
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Welcome to the Battle Institute. We rate Trainers' battling skill here.",
+         "Our Battle Tests are tough - five Trainers in a row, all at Lv. 50. Only the strongest take them."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_clerk.png"
+      }
+     ],
      {
       "text": "Ace Trainer",
       "action": "EVENT",
@@ -2441419,7 +2441457,7 @@
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
     "condition": [
-     "beat_kalos_champion"
+     "xy_mega_ring_power"
     ],
     "flag_condition": "not xy_glint_1019",
     "event": {
@@ -2444911,7 +2444949,7 @@
      "no_tag": true,
      "_look": "sheet:b2_item_ball.png",
      "condition": [
-      "beat_kalos_champion",
+      "xy_mega_ring_power",
       "world:kalos_story:version_x"
      ],
      "flag_condition": "not xy_glint_1025",
@@ -2444932,7 +2444970,7 @@
      "no_tag": true,
      "_look": "sheet:b2_item_ball.png",
      "condition": [
-      "beat_kalos_champion",
+      "xy_mega_ring_power",
       "world:kalos_story:version_y"
      ],
      "flag_condition": "not xy_glint_1025",
@@ -2446719,17 +2446757,40 @@
      "_shadows": true
     },
     "people": [
-     {
-      "text": "Monsieur",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Hoo ha! You have a Pokedex! The Mountain Kalos Pokedex is the finest of the three.",
-        "Fill it, and you'll have seen the best of Kalos!"
-       ]
+     [
+      {
+       "text": "Monsieur",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hoo ha! 70 Pokemon of the Mountain Kalos Pokedex seen! A true mountaineer.",
+         "Take this Shell Bell - may it ring on every peak."
+        ],
+        "gift_item": {
+         "SHELL_BELL": 1
+        },
+        "flag": "xy_shell_bell",
+        "done": [
+         "A Shell Bell heals its holder a little with every hit it lands."
+        ]
+       },
+       "condition": [
+        "world:kalos_story:mountain_seen:70"
+       ],
+       "_look": "sheet:kx_gentleman.png"
       },
-      "_look": "sheet:kx_gentleman.png"
-     },
+      {
+       "text": "Monsieur",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hoo ha! You have a Pokedex! The Mountain Kalos Pokedex is the finest of the three.",
+         "Fill it, and you'll have seen the best of Kalos!"
+        ]
+       },
+       "_look": "sheet:kx_gentleman.png"
+      }
+     ],
      {
       "text": "Schoolboy",
       "action": "EVENT",
@@ -2448343,7 +2448404,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1026",
       "event": {
@@ -2452462,7 +2452523,7 @@
      "cccccc....ccccccccccccc....cccccc",
      "ccccc.......................ccccc",
      "cccc.........................cccc",
-     "cccc.........................cccc",
+     "cccc....N....................cccc",
      "ccc.......ccccccccccccc.......ccc",
      "ccc..........ccccccc..........ccc",
      "ccc.........ccccccccc.........ccc",
@@ -2452515,6 +2452576,26 @@
      "_shadows": true
     },
     "people": [
+     {
+      "text": "Professor Sycamore",
+      "action": "EVENT",
+      "_look": "sheet:kx_sycamore.png",
+      "condition": [
+       "beat_kalos_champion"
+      ],
+      "event": {
+       "lines": [
+        "Sycamore: The sundial... It's said it was made from the same light that made the first Mega Stones.",
+        "Hold up your Mega Ring - there! Feel that? It's resonating with the sundial.",
+        "Your Mega Ring is powered up! Now it can sense Mega Stones that were hidden from it.",
+        "Look for something sparkling around Kalos - Mega Stones, waiting for you."
+       ],
+       "flag": "xy_mega_ring_power",
+       "done": [
+        "Sycamore: Your Mega Ring will lead you to Mega Stones all over Kalos. Bon voyage!"
+       ]
+      }
+     },
      {
       "text": "Backpacker",
       "action": "EVENT",
@@ -2456987,7 +2457068,7 @@
     "no_tag": true,
     "_look": "sheet:b2_item_ball.png",
     "condition": [
-     "beat_kalos_champion"
+     "xy_mega_ring_power"
     ],
     "flag_condition": "not xy_glint_1018",
     "event": {
@@ -2467604,7 +2467685,7 @@
       "no_tag": true,
       "_look": "sheet:b2_item_ball.png",
       "condition": [
-       "beat_kalos_champion"
+       "xy_mega_ring_power"
       ],
       "flag_condition": "not xy_glint_1024",
       "event": {

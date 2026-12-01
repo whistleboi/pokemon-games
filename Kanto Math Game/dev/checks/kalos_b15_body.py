@@ -235,4 +235,61 @@ lead.ivs = {"HP": 31, "ATTACK": 20, "DEFENSE": 20, "SPATK": 20, "SPDEF": 20, "SP
 run(jd["event"])
 check("relatively superior" in heard() and "HP" in heard() and "can't be beat" in heard(), f"the Judge rates its IVs ({said[-2:]})")
 
+print("9) The Mountain Dex, the Mega Ring, the Berry stall")
+dex = story.get_region_start("KALOS")["dex_list"]
+mtn = dex[kalos_story.MOUNTAIN_FROM:]
+check(len(mtn) == 151 and mtn[0] != 146, f"the Mountain Kalos Pokedex: X's 151 ({len(mtn)})")
+mons_opt = next(c for o in _tm["DENDEMILLE_TOWN"]["rooms"]["house_dex"]["people"] for c in (o if isinstance(o, list) else [o])
+                if isinstance(c, dict) and (c.get("event") or {}).get("gift_item", {}).get("SHELL_BELL"))
+check(mons_opt["condition"] == ["world:kalos_story:mountain_seen:70"], "Dendemille's Monsieur: a Shell Bell at 70 seen")
+seen0 = list(g.data.data.get("seen_pokemon", []) or [])
+g.data.data["seen_pokemon"] = seen0 + mtn[:69]
+c69 = kalos_story.condition(story, "mountain_seen:70")
+g.data.data["seen_pokemon"] = seen0 + mtn[:70]
+check(not c69 and kalos_story.condition(story, "mountain_seen:70"), "69 seen: not yet; 70: yes")
+g.data.data["seen_pokemon"] = seen0
+syc = next(c for c in opts(_tm["ANISTAR_CITY"]["rooms"]["sundial"]) if (c.get("event") or {}).get("flag") == "xy_mega_ring_power")
+gl = []
+def _walk(o):
+    if isinstance(o, list):
+        [_walk(v) for v in o]
+    elif isinstance(o, dict):
+        if o.get("text") == "Something sparkling" and "xy_mega_ring_power" in (o.get("condition") or []):
+            gl.append(o)
+        [_walk(v) for v in o.values() if isinstance(v, (dict, list))]
+_walk(_tm)
+check(syc["condition"] == ["beat_kalos_champion"] and len(gl) >= 8,
+      f"after the League Sycamore powers up your Mega Ring at the sundial; the post-game Mega Stones wait for it ({len(gl)})")
+stall = next(c for c in opts(_tm["COUMARINE_CITY"]) if (c.get("event") or {}).get("daily_gift", {}).get("key") == "xy_berry_stall")
+before = sum(story.inventory.get(b, 0) for b in stall["event"]["daily_gift"]["items"])
+run(stall["event"])
+run(stall["event"])
+check(sum(story.inventory.get(b, 0) for b in stall["event"]["daily_gift"]["items"]) == before + 1 and "empty" in heard(),
+      "Coumarine's stall: one Berry a day")
+
+print("10) The Battle Test")
+from src.world import battle_test, battle_points
+flags["beat_kalos_champion"] = True
+story.player_team = [mon(6, 70), mon(9, 70), mon(3, 70)]
+bt = next(c for o in _tm["LUMIOSE_NORTH_EAST"]["rooms"]["institute"]["people"] for c in (o if isinstance(o, list) else [o])
+          if isinstance(c, dict) and (c.get("event") or {}).get("battle_test"))
+check(bt["condition"] == ["beat_kalos_champion"], "the receptionist's Battle Test after the League")
+bp0 = battle_points.bp(story)
+walked("KALOS_ROUTE_9", (20, 20))
+run(bt["event"])
+pl = until(("PickListState",), 300)
+pl.pick("single")
+rounds = []
+for r in range(5):
+    cur = until(BATTLES, 800)
+    b = battle_of(cur)
+    rounds.append((b.facility or {}).get("round"))
+    check(b.battle_options.get("level_cap") == 50 and all(p.level == 50 for p in b.opponent_team), f"battle {r + 1}: everyone at Lv. 50") if r == 0 else None
+    win(b)
+settle(100)
+check(rounds == [0, 1, 2, 3, 4], f"five battles in a row ({rounds})")
+best = (flags.get(battle_test.FLAG) or {}).get("single", 0)
+check(best >= 5000 and battle_points.bp(story) > bp0 and battle_test.rank(best)[1] in ("Elite", "Master"),
+      f"scored, ranked, BP and an item ({best} points, {battle_test.rank(best)[1]}, +{battle_points.bp(story) - bp0} BP)")
+
 print(f"##### {len(fails)} failures")

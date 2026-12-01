@@ -21,6 +21,8 @@ def condition(story, arg):
         return line.get(int(sid or 0)) == int(arg[8:])
     if arg.startswith("za_starter:"):   # (your Legends Z-A starter: Chikorita / Tepig / Totodile, batch 14)
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
+    if arg.startswith("mountain_seen:"):   # (at least this many of the Mountain Kalos Pokedex seen: Dendemille's Shell Bell, X)
+        return len(mountain_seen(story)) >= int(arg[14:])
     if arg.startswith("weekday:"):   # (that day of the week by the real clock, 0 Monday: the hotels' ribbon Tourists, Batch 15)
         import datetime
         return datetime.date.today().weekday() == int(arg[8:])
@@ -33,6 +35,20 @@ def condition(story, arg):
     if arg in ("version_x", "version_y"):   # (the version picked at the start: src/world/kalos_version.py)
         return (story.story_flags or {}).get("kalos_version") == arg[-1].upper()
     return False
+
+
+MOUNTAIN_FROM = 306   # (X's Kalos Pokedex in our dex_list: Central, then Coastal (to Moltres), then the Mountain dex's 151)
+
+
+def mountain_seen(story):
+    """The Mountain Kalos Pokedex's Pokemon you've seen or caught."""
+    from src.ui import theme
+    game = theme.GAME
+    dex = (story.get_region_start("KALOS") or {}).get("dex_list") or []
+    data = getattr(getattr(game, "data", None), "data", None) or {}
+    have = {int(v) for v in data.get("seen_pokemon", []) or [] if str(v).isdigit()}
+    have |= {int(v.get("id", 0)) for v in (data.get("pokedex") or {}).values() if isinstance(v, dict)}
+    return [p for p in dex[MOUNTAIN_FROM:] if p in have]
 
 
 KANTO = {1: ("Bulbasaur", "VENUSAURITE"), 4: ("Charmander", None), 7: ("Squirtle", "BLASTOISINITE")}
@@ -72,6 +88,8 @@ def event(state, ev, lines, show):
         return _ribbon(state, ev, lines, show)
     if ev.get("safari"):
         return _safari(state, show)
+    if ev.get("battle_test"):
+        return _battle_test(state, show)
     if ev.get("wild"):
         return _wild(state, ev, lines, show)
     if ev.get("kanto_others"):
@@ -376,6 +394,31 @@ def _ribbon(state, ev, lines, show):
                                              "%s received the %s!" % (lead.display_name, sg._label("FOOTPRINT"))]) or True
         return show(list(lines or []) + ["Show me a Pokemon that's grown a great deal since you met it, and I'll show you something special."]) or True
     return False
+
+
+def _battle_test(state, show):
+    """{"world": "kalos_story", "battle_test": true}: the Battle Institute's receptionist (after the League; X) - a Battle
+    Test of single or double battles (src/world/battle_test.py)."""
+    from src.world import battle_test
+    game = state.game
+    story = game.story_manager
+    able = [p for p in story.player_team if p is not None and not getattr(p, "is_egg", False)]
+    best = story.story_flags.get(battle_test.FLAG) or {}
+    rows = [("SINGLE BATTLES (3)", "single"), ("DOUBLE BATTLES (4)", "double")]
+
+    def picked(mode):
+        if mode is None:
+            return show(["Receptionist: Please come again."])
+        need = 4 if mode == "double" else 3
+        if len(able) < need:
+            return show(["Receptionist: The %s Battle Test needs %d Pokemon. Please bring more." % (mode, need)])
+        battle_test.start(game, mode)
+    hello = ["Receptionist: The master returns!" if story.story_flags.get(battle_test.FLAG + "_master")
+             else "Receptionist: Welcome to the Battle Institute! Would you like to take a Battle Test?",
+             "Five battles in a row, every Pokemon at Lv. 50. Your best: singles %d, doubles %d points."
+             % (int(best.get("single", 0) or 0), int(best.get("double", 0) or 0))]
+    _pick(state, hello, "WHICH TEST?", rows, picked)
+    return True
 
 
 def _sky(state, ev, show):

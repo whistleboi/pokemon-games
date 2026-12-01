@@ -6594,6 +6594,61 @@ for _o in KILOUDE["rooms"]["center"]["people"]:
             _c["event"] = dict(_c["event"], judge=True)
 
 
+# The Mountain Dex reward (X: Dendemille's Monsieur, a Shell Bell once you've seen 70 of the Mountain Kalos Pokedex).
+_DX = DENDEMILLE["rooms"]["house_dex"]
+for _i, _o in enumerate(_DX["people"]):
+    if isinstance(_o, dict) and _o.get("text") == "Monsieur":
+        _DX["people"][_i] = [_gift("Monsieur", ["Hoo ha! %d Pokemon of the Mountain Kalos Pokedex seen! A true mountaineer." % 70,
+                                                "Take this Shell Bell - may it ring on every peak."],
+                                   "SHELL_BELL", "xy_shell_bell", ["A Shell Bell heals its holder a little with every hit it lands."],
+                                   condition=["world:kalos_story:mountain_seen:70"], _look=_o.get("_look")), _o]
+
+
+# The Mega Ring's power-up (X; Jordan 12-01: "Power-up, any time"): after the League Sycamore waits by Anistar's sundial
+# and powers up your Mega Ring - only then do the eight post-game Mega Stones glint (at any hour; X: 8-9 PM).
+_SD = ANISTAR["rooms"]["sundial"]
+_add_person(_SD, *_near_open(_SD, 8, 6), {"text": "Professor Sycamore", "action": "EVENT", "_look": "sheet:kx_sycamore.png",
+                                          "condition": [CHAMPION],
+                                          "event": {"lines": ["Sycamore: The sundial... It's said it was made from the same light that made the first Mega Stones.",
+                                                              "Hold up your Mega Ring - there! Feel that? It's resonating with the sundial.",
+                                                              "Your Mega Ring is powered up! Now it can sense Mega Stones that were hidden from it.",
+                                                              "Look for something sparkling around Kalos - Mega Stones, waiting for you."],
+                                                    "flag": "xy_mega_ring_power",
+                                                    "done": ["Sycamore: Your Mega Ring will lead you to Mega Stones all over Kalos. Bon voyage!"]}})
+
+
+def _ring_glints(o):
+    if isinstance(o, list):
+        for v in o:
+            _ring_glints(v)
+    elif isinstance(o, dict):
+        if o.get("text") == "Something sparkling" and "beat_kalos_champion" in (o.get("condition") or []):
+            o["condition"] = ["xy_mega_ring_power" if c == "beat_kalos_champion" else c for c in o["condition"]]
+        for v in o.values():
+            if isinstance(v, (dict, list)):
+                _ring_glints(v)
+
+
+_ring_glints(MAPS)
+# Coumarine's unattended Berry stall (X): one Berry a day - Cheri, Chesto, Pecha, Rawst or Aspear.
+_si = next(i for i, l in enumerate(COUMARINE["signs"]) if "one Berry here a day" in str(l))   # (signs in their tiles' reading order)
+_sg = [(y, x) for y, r in enumerate(COUMARINE["art"]) for x, c in enumerate(r) if c == "!"][_si]
+_add_person(COUMARINE, *_near_open(COUMARINE, _sg[1] + 1, _sg[0]), {"text": "Berry on the table", "action": "EVENT", "no_tag": True,
+                                                                     "_look": "sheet:b2_item_ball.png",
+                                                                     "event": {"lines": ["There's a Berry on the stall's table."],
+                                                                               "daily_gift": {"key": "xy_berry_stall",
+                                                                                              "items": ["CHERI_BERRY", "CHESTO_BERRY", "PECHA_BERRY", "RAWST_BERRY", "ASPEAR_BERRY"],
+                                                                                              "wait": ["The table is empty. The sign says one Berry a day."]}}})
+
+
+# The Battle Test (X): after the League the Battle Institute's receptionist runs it - kalos_story "battle_test",
+# src/world/battle_test.py (five Maison battles at Lv. 50, X's scoring, rank, BP and an item).
+_BI = LUMIOSE_NORTH_E["rooms"]["institute"]
+for _i, _o in enumerate(_BI["people"]):
+    if isinstance(_o, dict) and _o.get("text") == "Receptionist":
+        _BI["people"][_i] = [dict(_o, condition=[CHAMPION], event={"world": "kalos_story", "battle_test": True}), _o]
+
+
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
 #  live3d's covers() would drop you through them. Listed by the game's own Scene.holes(), kalos_holes.json.)
 for _k, _tiles in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_holes.json"),
