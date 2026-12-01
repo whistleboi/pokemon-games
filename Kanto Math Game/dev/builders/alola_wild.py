@@ -38,6 +38,11 @@ PLACES = {
     "MELEMELE_MEADOW": (23, [0]),            # (the flowers: Cutiefly, Petilil / Cottonee, Flabebe, Oricorio)
     "SEAWARD_CAVE": (24, [0]),               # (Psyduck, Delibird, Smoochum, Zubat)
     "VERDANT_CAVERN": (27, [0]),             # (Zubat, Alolan Diglett, Noibat)
+    # batch 4 (11-30, main): the grass tables (Brooklet's surf / fishing and the den's left out with the others')
+    "ALOLA_ROUTE_4": (66, [0]),          # (Eevee, Igglybuff, Lillipup, Pikipek, Yungoos, Gumshoos, Mudbray; 6 the Berry pile)
+    "PANIOLA_RANCH": (121, [0]),         # (Tauros, Mareep, Miltank, Lillipup, Mudbray)
+    "ALOLA_ROUTE_5": (68, [4]),          # (the south fields: the Caterpie line, Lillipup, Pikipek, Gumshoos, Fomantis)
+    "BROOKLET_HILL": (85, [0]),          # (Paras, Psyduck, Poliwag, Wingull, Dewpider / Surskit)
 }
 
 

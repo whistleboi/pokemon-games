@@ -2364046,7 +2364046,7 @@
      "cccccccccccccccccccccccccc",
      "cccccccccc..cc..cccccccccc",
      "cccccccccc..cc..cccccccccc",
-     "cc.....................ccc",
+     "cc...........N.........ccc",
      "cc......................cc",
      "cc.....................ccc",
      "cc.....................ccc",
@@ -2364076,7 +2364076,42 @@
      "_signs_in_picture": true,
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Sailor",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sailor: The ferry to Akala Island runs for trial-goers - clear Melemele's grand trial first!"
+        ]
+       },
+       "_look": "sheet:orre_trainer_sailor.png",
+       "condition": [
+        "not:al_grand_trial"
+       ]
+      },
+      {
+       "text": "Ferry",
+       "action": "EVENT",
+       "_look": "sheet:orre_trainer_sailor.png",
+       "condition": [
+        "al_grand_trial"
+       ],
+       "event": {
+        "lines": [
+         "Sailor: Off to Akala Island? Heahea City, here we come!"
+        ],
+        "travel": "HEAHEA_CITY",
+        "land": [
+         "ferry",
+         13,
+         18
+        ]
+       }
+      }
+     ]
+    ],
     "signs": []
    }
   },
@@ -2366834,6 +2366869,3305 @@
   ],
   "hidden": {
    "25,35": "REVIVE"
+  }
+ },
+ "HEAHEA_CITY": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccBDBc..............ccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc..................cc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc...cccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccch..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.>.ccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............g.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccc.cccccccccccc...................cc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccc..cccccccccc.....................c",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccHD..cccccccc.................ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccc.....ccccc............cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccc......ccc............ccccccccccccccc",
+   "cccccccccccccccccccccccccccccc..h...ccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccc.......cc...........ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccc...........cc..........cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccc.cc.................ccccccccccccccccccccc",
+   "ccccccccccccccccCDCcccccccccccc.....ccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccc..cc..........ccccccccccccccccccccccc",
+   "cccccccccccccccc...cccccccccccc.....ccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccc.c...........cccccccccccccccccccccccc",
+   "cc...ccccccccccc...cccccccccccc.....ccccccccccccccccccccccccccc.........c.AD.cccc..D...ccccccccccccccccccccccc...........ccccccccccccccccccccccccc",
+   "cc...ccccccccccc...ccccccccccc......ccEDEccccccccccccFDFccccccc.........c....cc..cc..cccccccccccccc.DGcccccc.............ccccccccccccccccccccccccc",
+   "cc...ccccccccccc...ccccccccccc........................................................................................cccccccccccccccccccccccccccc",
+   "cc..................................................................................................................cccccccccccccccccccccccccccccc",
+   "cc.................................................................................................................ccccccccccccccccccccccccccccccc",
+   "cc...............................................................................................................ccccccccccccccccccccccccccccccccc",
+   "cc...ccc.......................................................................................................ccccccccccccccccccccccccccccccccccc",
+   "cc...c...............................................................................c........................cccccccccccccccccccccccccccccccccccc",
+   "ccc..c....c..........cc..........c..........cc..........cc..........c.........cc...........................ccccccccccccccccccccccccccccccccccccccc",
+   "cc...c....c..........cc..........c..........cc..........cc..........c.........cc............cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "g": "ALOLA_ROUTE_4",
+   ">": "ALOLA_ROUTE_6",
+   "h": "HEAHEA_BEACH"
+  },
+  "buildings": {
+   "A": "center",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house",
+   "G": "house",
+   "H": "house",
+   "I": "house"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_HEAHEA_CITY.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "rooms": {
+   "ferry": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc",
+     "cccccccccc..cc..cccccccccc",
+     "cccccccccc..cN..cccccccccc",
+     "cc.....................ccc",
+     "cc......................cc",
+     "cc.....................ccc",
+     "cc.....................ccc",
+     "cc..c.cc.c......c.cc...ccc",
+     "cc....................cccc",
+     "cc....................cccc",
+     "ccccccccccc....ccccccccccc",
+     "cccccccccccc..cccccccccccc",
+     "ccccccccccc....ccccccccccc",
+     "cccccccccccccvcccccccccccc",
+     "cccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:17,41"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_123.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Ferry",
+      "action": "EVENT",
+      "_look": "sheet:orre_trainer_sailor.png",
+      "event": {
+       "lines": [
+        "Sailor: The ferry to Hau'oli City? All aboard!"
+       ],
+       "travel": "HAUOLI_CITY",
+       "land": [
+        "marina",
+        13,
+        18
+       ]
+      }
+     }
+    ],
+    "signs": []
+   },
+   "hotel": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccccc.....cc..cccccccccc.kcccc...ccccccc",
+     "ccccc.........cccccccccc.........ccccccc",
+     "ccccc.........cc......cc.........ccccccc",
+     "ccccc............................ccccccc",
+     "ccccc............................ccccccc",
+     "ccccc.............................cccccc",
+     "ccccc.........cc......cc..........cccccc",
+     "ccccc...c..c..............c..cc..ccccccc",
+     "ccccc..cccccc............ccc.cc...cccccc",
+     "ccccc..cccccc............cccccc..ccccccc",
+     "ccccc....cc...cc......cc....c....ccccccc",
+     "ccccc..........c......c..........ccccccc",
+     "ccccc..........c......c..........ccccccc",
+     "ccccc...................N........ccccccc",
+     "ccccc............................ccccccc",
+     "cc.................v..................cc",
+     "cc....................................cc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:51,8",
+     "k": "ROOM:hotel_3f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_124.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "al_heahea_lillie",
+        "not:al_hotel_lillie"
+       ],
+       "event": {
+        "lines": [
+         "Lillie: You came! Nebby's resting in the room - it's been so quiet today.",
+         "Lillie: Hau went on ahead up Route 4, to Paniola Town. The captains' trials on Akala start from there. Good luck!"
+        ],
+        "flag": "al_hotel_lillie"
+       }
+      },
+      {
+       "text": "Lillie",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lillie: Route 4 starts just east of here, past the hotel's loop. Paniola Town is up the road."
+        ]
+       },
+       "_look": "sheet:al_lillie.png",
+       "condition": [
+        "al_hotel_lillie"
+       ]
+      }
+     ]
+    ],
+    "signs": []
+   },
+   "hotel_3f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc...ccccccc...ccccc",
+     "ccccccccccccccccccccccccccccccccccc.<.........^.ccccc",
+     "cccccccccccccccccccccc...c......................ccccc",
+     "cccccccccccccccccccc...k........................ccccc",
+     "cccccccccccccccccccc............................ccccc",
+     "ccccccccccccccccc.cc.....cccccccccccccccccccccccccccc",
+     "cccccccccccccccc.>......ccccccccccccccccccccccccccccc",
+     "cccccccccccccccc.......cccccccccccccccccccccccccccccc",
+     "cccccccccccccccc......ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.....ccccccccccccccccccccccccccccccccc",
+     "cccccccccccccc.....cccccccccccccccccccccccccccccccccc",
+     "cccccccccc........ccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.g.....cccccccccccccccccccccccccccccccccccc",
+     "cccccccccc......ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc.....cccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc.....ccccccccccccccccccccccccccccccccccccccc",
+     "cccccccc.....cccccccccccccccccccccccccccccccccccccccc",
+     "ccccccc.....ccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccc...cccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc.ccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hotel_126",
+     "<": "ROOM:hotel_127",
+     ">": "ROOM:hotel_128",
+     "g": "ROOM:hotel_129",
+     "k": "ROOM:hotel"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_125.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "hotel_126": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "ccccc....ccccc",
+     "ccccc....ccccc",
+     "ccccc..c.ccccc",
+     "cccc.....ccccc",
+     "ccc....ccccccc",
+     "ccc...cccccccc",
+     "ccc......ccccc",
+     "ccc......ccccc",
+     "ccc......ccccc",
+     "ccc........ccc",
+     "cccc.......ccc",
+     "ccccccccc..ccc",
+     "cccccccccc^ccc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hotel_3f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_126.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "hotel_127": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "ccccc....ccccc",
+     "ccccc...Nccccc",
+     "ccccc..c.ccccc",
+     "cccc.....ccccc",
+     "ccc....ccccccc",
+     "ccc...cccccccc",
+     "ccc......ccccc",
+     "ccc......ccccc",
+     "ccc......ccccc",
+     "ccc........ccc",
+     "cccc.......ccc",
+     "ccccccccc..ccc",
+     "cccccccccc^ccc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hotel_3f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_127.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_heahea_room_127_2932",
+      "event": {
+       "lines": [
+        "You found Swift Wing!"
+       ],
+       "gift_item": {
+        "SWIFT_WING": 1
+       },
+       "flag": "al_item_heahea_room_127_2932"
+      }
+     }
+    ],
+    "signs": []
+   },
+   "hotel_128": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "ccccccccccccccccc",
+     "ccccccccccc....cc",
+     "ccccccccccc...^cc",
+     "ccccccccccc....cc",
+     "cc....cc.......cc",
+     "cc..c.cc.......cc",
+     "cc.....c.......cc",
+     "cc.............cc",
+     "ccccc..........cc",
+     "cccccc.........cc",
+     "ccccccccccccccccc",
+     "ccccccccccccccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hotel_3f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_128.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "hotel_129": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "ccccccccccccccccc",
+     "ccccccccccc....cc",
+     "ccccccccccc...^cc",
+     "ccccccccccc....cc",
+     "cc.N..ccN......cc",
+     "cc..c.cc.......cc",
+     "cc.....c.......cc",
+     "cc.............cc",
+     "ccccc..........cc",
+     "cccccc.........cc",
+     "ccccccccccccccccc",
+     "ccccccccccccccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:hotel_3f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_129.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_heahea_room_129_2933",
+      "event": {
+       "lines": [
+        "You found Health Wing!"
+       ],
+       "gift_item": {
+        "HEALTH_WING": 1
+       },
+       "flag": "al_item_heahea_room_129_2933"
+      }
+     },
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_heahea_room_129_2867",
+      "event": {
+       "lines": [
+        "You found Revive!"
+       ],
+       "gift_item": {
+        "REVIVE": 1
+       },
+       "flag": "al_item_heahea_room_129_2867"
+      }
+     }
+    ],
+    "signs": []
+   },
+   "tourist_bureau": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "cccccc..ccccccccccc",
+     "cccccc........ccccc",
+     "cccccccccc..c.ccccc",
+     "cccccccc....c.ccccc",
+     "cccccc......c.ccccc",
+     "cccccc......ccccccc",
+     "cccccccc......ccccc",
+     "ccccccccc.v.ccccccc",
+     "ccccccccc...ccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:39,44"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_130.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "boutique": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccc.ccccc",
+     "ccc..........ccccc",
+     "ccc..........ccccc",
+     "ccc..........ccccc",
+     "ccc............ccc",
+     "ccc...cc..ccc..ccc",
+     "cccc..cc..ccc..ccc",
+     "cccc...........ccc",
+     "ccc............ccc",
+     "cc..ccc..v.cccc.cc",
+     "cc..............cc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:54,44"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_152.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccc...cccc...NNccccccccc",
+     "cccccccccc....cccc....cccccccccc",
+     "ccccccccc.....cccc......cccccccc",
+     "cccccccc......ccNc......cccccccc",
+     "cccccccc................cccccccc",
+     "cccccccc..c...........cccccccccc",
+     "cccccccc.cc..........ccccccccccc",
+     "cccccccccccc........cccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.v.cccccccccccccc",
+     "ccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:75,43"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_158.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     }
+    ],
+    "signs": []
+   },
+   "surf_association": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccccccccc",
+     "cccccccc....cc",
+     "cccc.....ccccc",
+     "cccc....cccccc",
+     "ccccc...cccccc",
+     "cccc.......ccc",
+     "cccccc...ccccc",
+     "cccccccvcccccc",
+     "cccccccccccccc",
+     "cccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:83,43"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_156.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "gamefreak": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccc....cccc",
+     "ccccc.cc^cccc",
+     "ccccc.cc.cccc",
+     "ccccc.ccccccc",
+     "ccccc.c..cccc",
+     "cccc.....cccc",
+     "cccc.....cccc",
+     "cccc.....cccc",
+     "cccc.....cccc",
+     "cccccc.vccccc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:100,44",
+     "^": "ROOM:gamefreak_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_131.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "gamefreak_2f": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "cccc....ccccccccccc",
+     "cccc.cc<ccccccccccc",
+     "cccc.cc.ccccccccccc",
+     "cccc.cc.ccccccccccc",
+     "cccc.cc.ccccccccccc",
+     "ccc....^ccccccccccc",
+     "ccc.....cccc>cccccc",
+     "ccc.............ccc",
+     "ccc.............ccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:gamefreak",
+     "<": "ROOM:gamefreak_3f",
+     ">": "ROOM:gamefreak_office"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_132.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "gamefreak_3f": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccc.ccccccccccc",
+     "cccccc.ccccccccccc",
+     "cccccc.ccccccccccc",
+     "cccccc.ccccccccccc",
+     "cccccc.ccccccccccc",
+     "cc....^ccccccccccc",
+     "cc.....cccc<cccccc",
+     "cc.............ccc",
+     "cc.............ccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:gamefreak_2f",
+     "<": "ROOM:aether_office"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_133.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "gamefreak_office": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "cccccc.cccccc.cccc",
+     "ccc............ccc",
+     "ccc........cc..ccc",
+     "ccc............ccc",
+     "ccc............ccc",
+     "ccc..cc....cc..ccc",
+     "ccc.......ccc..ccc",
+     "ccc...c....cc..ccc",
+     "ccc..c.....ccc.ccc",
+     "ccc............ccc",
+     "cccc...........ccc",
+     "cccccccccc^ccccccc",
+     "cccccccccccccccccc",
+     "cccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:gamefreak_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_134.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "aether_office": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccc",
+     "cccccccccccccccccccccc",
+     "cccccccccccccccccccccc",
+     "cccccccccccccccccccccc",
+     "cccccccccccccccccccccc",
+     "ccccc...cccccc...ccccc",
+     "ccccc...cccccc...ccccc",
+     "ccccc...cccccc...ccccc",
+     "ccccc............ccccc",
+     "ccccc...c....c...ccccc",
+     "ccccc..cc....cc..ccccc",
+     "ccccc............ccccc",
+     "cccccccc......cccccccc",
+     "cccccccccc.^cccccccccc",
+     "cccccccccccccccccccccc",
+     "cccccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:gamefreak_3f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_135.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "lab": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc",
+     "cccccc....ccc",
+     "cccccc....ccc",
+     "cccccc....ccc",
+     "cc........ccc",
+     "cc........ccc",
+     "cc.....c.cccc",
+     "ccc..cccccccc",
+     "ccccvcccccccc",
+     "ccccccccccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:111,34"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HEAHEA_ROOM_136.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   }
+  },
+  "inside": {
+   "75,43": "center",
+   "51,8": "hotel",
+   "17,41": "ferry",
+   "39,44": "tourist_bureau",
+   "54,44": "boutique",
+   "100,44": "gamefreak",
+   "111,34": "lab",
+   "83,43": "surf_association"
+  },
+  "edge_to": {},
+  "barred": [
+   {
+    "tiles": [
+     [
+      93,
+      45
+     ],
+     [
+      93,
+      46
+     ],
+     [
+      93,
+      47
+     ],
+     [
+      93,
+      48
+     ],
+     [
+      93,
+      49
+     ],
+     [
+      93,
+      50
+     ],
+     [
+      93,
+      51
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_lana_trial"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Workers are fixing the road east. (It opens after Lana's trial at Brooklet Hill.)"
+    ]
+   },
+   {
+    "tiles": [
+     [
+      135,
+      26
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_lana_trial"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Route 6 is closed for now - Lillie said Paniola Town is the way to go."
+    ]
+   },
+   {
+    "tiles": [
+     [
+      70,
+      28
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_hotel_lillie"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Lillie went on to the Tide Song Hotel, up the road north. Better meet her there first."
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      8,
+      42,
+      60,
+      56
+     ]
+    },
+    "condition": [
+     "al_grand_trial",
+     "not:al_heahea_lillie"
+    ],
+    "flag": "al_heahea_lillie",
+    "cast": [
+     {
+      "sheet": "al_lillie.png",
+      "from": [
+       24,
+       47
+      ],
+      "to": "player",
+      "lines": [
+       "Lillie: Oh! You made it to Akala Island!",
+       "Lillie: Professor Kukui booked rooms at the Tide Song Hotel. I'm heading there now - it's just up the road, north of the shops. Please come by!"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      60,
+      30,
+      75,
+      44
+     ]
+    },
+    "condition": [
+     "al_heahea_lillie",
+     "not:al_heahea_tourist",
+     "world:alola_story:version_sun"
+    ],
+    "flag": "al_heahea_tourist_seen",
+    "cast": [
+     {
+      "sheet": "kx_dexio.png",
+      "from": [
+       68,
+       33
+      ],
+      "to": "player",
+      "lines": [
+       "Dexio: You're doing the island challenge? We're visiting from Kalos - show us an Alolan battle!"
+      ],
+      "then": "event:al_dexio"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      60,
+      30,
+      75,
+      44
+     ]
+    },
+    "condition": [
+     "al_heahea_lillie",
+     "not:al_heahea_tourist",
+     "not:world:alola_story:version_sun"
+    ],
+    "flag": "al_heahea_tourist_seen",
+    "cast": [
+     {
+      "sheet": "kx_sina.png",
+      "from": [
+       68,
+       33
+      ],
+      "to": "player",
+      "lines": [
+       "Sina: You're doing the island challenge? We're visiting from Kalos - show us an Alolan battle!"
+      ],
+      "then": "event:al_sina"
+     }
+    ]
+   }
+  ],
+  "hidden": {
+   "120,43": "SUPER_REPEL"
+  }
+ },
+ "ALOLA_ROUTE_4": {
+  "art": [
+   "cccccc......cc..c..........cccccc^^^^^cccccccc",
+   "cccccc......cc..............ccccc.....cccccccc",
+   "ccccc......ccc...\"\"\"ccccc....cccc.....cccccccc",
+   "ccccc....cccc...c\"\"\"cccccc....cccc....cccccccc",
+   "cccc....ccc....c\"\"\"ccccccc...\"\"\".......ccccccc",
+   "cccc....cc....c\"\"\"\"cccccccc\"\"\"\"\"\".............",
+   "cccc....X...c..\"\"\"cccccccc\"\"\"\"\"\"....X.....X...",
+   "ccccc.....cc....cccccccccc\"\"\"\"\"\"\".............",
+   "ccccc.....ccc..N.ccccccccc.\"\"\"\"\"\".............",
+   "ccccc...cccccccccccccccccc..\"\"\"ccc\"\"\"\"...ccccc",
+   "cccc\"....ccccccccccccccccc\"\"\"\"ccccc\"\"\"..cccccc",
+   "ccc\"\"\"...ccccccccccccccccc\"\"\"\"ccccc\"\"\"\"\"cccccc",
+   "ccc\"\"\"\"...ccc.cccccccccccc.....cccc\"\"\"\"\"cccccc",
+   "c\"\"\"\"\"\".........ccccccccccc....ccc\"\"\"\"\"ccccccc",
+   "c\"\"\"\"\"\".........ccccccccccccc..cc\"\"\"cccccccccc",
+   ".\"\"\"\"\"\"\".........cccccccccccccccc\"\"ccccccccccc",
+   "N..\"\"\"ccc.........cccccccccccccccN\"ccccccccccc",
+   ".....cccccc...........cccccccccc..cccccccccccc",
+   "cccccccccccc...c......cccccccccccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccccccccc",
+   "cccccccccccccccc..X...........cccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccccccccc",
+   "cccccccccccccccc.......ccccccccccccccccccccccc",
+   "cccccccccccccccc......cccccccccccccccccccccccc",
+   "cccccccccccccccc......cccccccccccccccccccccccc",
+   "cccccccccccccccc......cccccccccccccccccccccccc",
+   "cccccccccccccccc.........Xcccccccccccccccccccc",
+   "ccccccccccccccc............ccccccccccccccccccc",
+   "cccccccccccccc.........\"\"\"\"\"cccccccccccccccccc",
+   "ccccccccccccc........\"\"\"\"\"\"ccccccccccccccccccc",
+   "cccccccccccc\"\"....cccc\"\"\"\"\"ccccccccccccccccccc",
+   "cccccccccc\"\"\"\"\".cccccc\"\"\"\"cccccccccccccccccccc",
+   "ccccccccc\"\"\"\"\"\"ccccccc\"\"\"ccccccccccccccccccccc",
+   "ccccc....\"\"\"\"\"\"ccccccc\"\"\"ccccccccccccccccccccc",
+   "..........\"\"\"\"\"\"\"\"ccc.\"\"cccccccccccccccccccccc",
+   ".e........\"\"\"\"\"\"\"\"......cccccccccccccccccccccc",
+   "..........\"\"\"\"ccc\".......ccccccccccccccccccccc",
+   "..c.....cccccccccccc...Ncccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "HEAHEA_CITY",
+   "^": "PANIOLA_TOWN"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_ROUTE_4.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route4_2620",
+    "event": {
+     "lines": [
+      "You found Adrenaline Orb!"
+     ],
+     "gift_item": {
+      "ADRENALINE_ORB": 1
+     },
+     "flag": "al_item_route4_2620"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route4_2619",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "al_item_route4_2619"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route4_2622",
+    "event": {
+     "lines": [
+      "You found Energy Root!"
+     ],
+     "gift_item": {
+      "ENERGY_ROOT": 1
+     },
+     "flag": "al_item_route4_2622"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route4_2618",
+    "event": {
+     "lines": [
+      "You found Great Ball!"
+     ],
+     "gift_item": {
+      "GREAT_BALL": 1
+     },
+     "flag": "al_item_route4_2618"
+    }
+   }
+  ],
+  "edge_to": {
+   "33,0": [
+    19,
+    39
+   ],
+   "34,0": [
+    20,
+    39
+   ],
+   "35,0": [
+    21,
+    39
+   ],
+   "36,0": [
+    22,
+    39
+   ],
+   "37,0": [
+    23,
+    39
+   ]
+  },
+  "trainer_spots": [
+   "Cook Ernie",
+   "Sightseer Scotty",
+   "Sightseer Perdita",
+   "Bellhop Jody",
+   "Collector Bryan"
+  ],
+  "moves": {
+   "18,20": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "25,26": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "36,6": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "42,6": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "8,6": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "11,1": "DIRE_HIT",
+   "45,8": "BIG_MUSHROOM",
+   "13,18": "SUPER_POTION"
+  }
+ },
+ "PANIOLA_TOWN": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...ccccccccccccccccc",
+   "cccccccccccccccccccc...ccccccccccccccccc",
+   "ccccccccccccccccccc.....cccccccccccccccc",
+   "ccccccccccccccccccc..g..cccccccccccccccc",
+   "ccccccccccccccccccc......ccccccccccccccc",
+   "ccccccccccccccccccc......ccccccccccccccc",
+   "ccccccccccccccccccc......ccccccccccccccc",
+   "ccccccccccccccccccc......ccccccccccccccc",
+   "ccccccccccccccccccc......ccccccccccccccc",
+   "ccccccccccccccADAcc.......cccccccccccccc",
+   "ccccccccccccccc.ccc........BDB..cccccccc",
+   "ccccccc.........................cccccccc",
+   "cccc............................cccccccc",
+   "cccc............................cccccccc",
+   "cccc.................c..........cccccccc",
+   "cccc............................cccccccc",
+   "cccc............................cccccccc",
+   "cccc....N.......................cccccccc",
+   "cccc.....N..............cccccccccccccccc",
+   "ccccc...................cccccccccccccccc",
+   "ccccccccc....ccccc......cccccccccccccccc",
+   "ccccccccccc.cccccc......cccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "cccccccccccccccccc.......ccccccccccccccc",
+   "cccccccccccccccccc.......ccccccccccccccc",
+   "cccccccccccccccccc.......ccccccccccccccc",
+   "cccccccccccccccccc.......ccccccccccccccc",
+   "cccccccccccccccccc.......ccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "ccccccccccccccccccc.....cccccccccccccccc",
+   "cccccccccccccccccccvvvvvcccccccccccccccc"
+  ],
+  "exits": {
+   "g": "PANIOLA_RANCH",
+   "v": "ALOLA_ROUTE_4"
+  },
+  "buildings": {
+   "A": "house",
+   "B": "center"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_PANIOLA_TOWN.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Team Skull Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Yo, this town's got nothin' but Tauros and hay. Borin'!"
+     ]
+    },
+    "_look": "sheet:al_skull_m.png",
+    "condition": [
+     "not:al_paniola_grunt"
+    ]
+   },
+   [
+    {
+     "text": "Team Skull Grunt",
+     "action": "EVENT",
+     "_look": "sheet:al_skull_m.png",
+     "condition": [
+      "al_paniola_hau",
+      "not:al_paniola_grunt"
+     ],
+     "event": {
+      "flag": "al_paniola_grunt",
+      "lines": [
+       "Grunt: Hey! You're a Trainer too? Let's battle!"
+      ],
+      "battle": {
+       "name": "Team Skull Grunt",
+       "class": "SKULL",
+       "sprite": "skull_grunt.png",
+       "team": [
+        2001
+       ],
+       "levels": [
+        14
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Grunt: Aw, man! Skull's gettin' beat all over Akala!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Team Skull Grunt",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Grunt: Tch. We were just messin' around..."
+      ]
+     },
+     "_look": "sheet:al_skull_m.png",
+     "condition": [
+      "al_paniola_hau",
+      "al_paniola_grunt"
+     ]
+    }
+   ]
+  ],
+  "rooms": {
+   "kiawe": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc",
+     "cccccccc...^.cccccc",
+     "cccccccc.....cccccc",
+     "cccc........ccccccc",
+     "cccc........ccccccc",
+     "ccccccccc..cccccccc",
+     "ccc..........cc.ccc",
+     "ccc.............ccc",
+     "ccc.ccc.....ccc.ccc",
+     "ccc..........cc.ccc",
+     "ccc........c....ccc",
+     "ccccccccc.ccccccccc",
+     "cccccccccvccccccccc",
+     "ccccccccccccccccccc",
+     "ccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:15,11",
+     "^": "ROOM:kiawe_2f"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_PANIOLA_ROOM_110.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "kiawe_2f": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc.........cc",
+     "cccccccc.<........cc",
+     "cccccccc.....cc...cc",
+     "cccccccc.....cc.^.cc",
+     "cccccccccc...ccccccc",
+     "cccccccccc.N.ccccccc",
+     "cccccccccc...ccccccc",
+     "ccccccccc....ccccccc",
+     "cccccccc.>...ccccccc",
+     "cccccccc.....ccccccc",
+     "cccccccc.....ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccc...ccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:kiawe",
+     "<": "ROOM:kiawe_112",
+     ">": "ROOM:kiawe_113"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_PANIOLA_ROOM_111.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Magmar",
+       "action": "EVENT",
+       "_look": "mon:126",
+       "no_tag": true,
+       "condition": [
+        "not:al_kiawe_quickball"
+       ],
+       "event": {
+        "lines": [
+         "Magmar: Maag! (It holds out a Quick Ball.)",
+         "{player_name} received a Quick Ball!"
+        ],
+        "gift_item": {
+         "QUICK_BALL": 1
+        },
+        "flag": "al_kiawe_quickball"
+       }
+      },
+      {
+       "text": "Magmar",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Magmar: Mag mag! (It looks pleased with itself.)"
+        ]
+       },
+       "_look": "mon:126",
+       "no_tag": true,
+       "condition": [
+        "al_kiawe_quickball"
+       ]
+      }
+     ]
+    ],
+    "signs": []
+   },
+   "kiawe_112": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc.....cccccc",
+     "ccccccccc....^.ccccc",
+     "ccccccccc......ccccc",
+     "ccccccccc......ccccc",
+     "ccccccccc....ccccccc",
+     "ccccccccc....ccccccc",
+     "ccccc.....<.......cc",
+     "ccccc.............cc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:kiawe_2f",
+     "<": "ROOM:kiawe_113"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_PANIOLA_ROOM_112.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "kiawe_113": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "ccccccccc<cccccccccc",
+     "ccccccccc.....cccccc",
+     "ccccccccc....^.ccccc",
+     "ccccccccc......ccccc",
+     "ccccccccc......ccccc",
+     "ccccccccccc..ccccccc",
+     "ccccccccccc..ccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc",
+     "cccccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:kiawe_2f",
+     "<": "ROOM:kiawe_112"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_PANIOLA_ROOM_113.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [],
+    "signs": []
+   },
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccc...cccc...NNccccccccc",
+     "cccccccccc....cccc....cccccccccc",
+     "ccccccccc.....cccc......cccccccc",
+     "cccccccc......ccNc......cccccccc",
+     "cccccccc................cccccccc",
+     "cccccccc..c...........cccccccccc",
+     "cccccccc.cc..........ccccccccccc",
+     "cccccccccccc........cccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.v.cccccccccccccc",
+     "ccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:28,12"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_PANIOLA_ROOM_162.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     }
+    ],
+    "signs": []
+   }
+  },
+  "inside": {
+   "15,11": "kiawe",
+   "28,12": "center"
+  },
+  "edge_to": {
+   "19,39": [
+    33,
+    0
+   ],
+   "20,39": [
+    34,
+    0
+   ],
+   "21,39": [
+    35,
+    0
+   ],
+   "22,39": [
+    36,
+    0
+   ],
+   "23,39": [
+    37,
+    0
+   ]
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      16,
+      28,
+      28,
+      39
+     ]
+    },
+    "condition": [
+     "al_hotel_lillie",
+     "not:al_paniola_hau"
+    ],
+    "flag": "al_paniola_hau_seen",
+    "cast": [
+     {
+      "sheet": "al_hau.png",
+      "from": [
+       22,
+       30
+      ],
+      "to": "player",
+      "lines": [
+       "Hau: There you are! Guess what - Tutu gave me a Z-Ring too, after his grand trial!",
+       "Hau: I've been dying to see my partner's Z-Move. Battle me!"
+      ],
+      "then": "event:al_paniola_hau"
+     }
+    ]
+   }
+  ],
+  "hidden": {
+   "11,23": "FRESH_WATER"
+  }
+ },
+ "PANIOLA_RANCH": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc...cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc...cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc...cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.f.cccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc....ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc......ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc......ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc......ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc......ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc......ccccccccc",
+   "ccccccccccccccccccccccccccccccccccccBDBcc.........cccccccc",
+   "cccccccccccccccccccccccccccccccccccc...c..........c.cccccc",
+   "ccccccccccccccccc...ccccccccccccc.............c....Ncccccc",
+   "ccccccccccccccccc.D.ccccccccccccc.............c..c..cccccc",
+   "cccccccccccc........X..cccccccccc...............cccccccccc",
+   "ccccccccccc............cccccccccc.............cccccccccccc",
+   "cccccccccc..X..........cccccccccc.....X.......ccc..\"cccccc",
+   "ccccccccc..............cccccccccc..............c.\"\"\"\"ccccc",
+   "cccccccc...............cccccccccc.....cc.c......\"\"\"\"\"\"cccc",
+   "ccccccc................cccccccccc....ccc.......\"\"\"\"\"\"\"cccc",
+   "cccccc........ccc......cccccccccc....ccc.c.....\"\"\"\"\"\"\"cccc",
+   "ccccc........ccccc....\"\"\"\"\"..........ccccc.....\"\"\"\"\"\"\"cccc",
+   "ccccc.......cccccc...\"\"\"\"\"\"\"....c.....cccc.....\"\"\"\"\"\"\"cccc",
+   "cccc.......ccccccc..\"\"\"\"\"\"\"\"....c\"\"\"\"\"\"ccc....\"\"\"\"\"\"\"\"cccc",
+   "cccc.......ccccccc..\"\"\"\"\"\"\"\"\"\"\".c\"\"\"\"\"\"\"\"c.....\"\"\"\"\"\"\"cccc",
+   "cccc......cccc........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"c...X..\"\"\"\"\".cccc",
+   "cccc......c...........\"\"\"\"\"\"\"\"\"\".c\"\"\"\"\"\"\"c.....ccc....cccc",
+   "cccc......c...........\"\"\"\"\"\"\"\"\"\"cc\"\"\"\"\"\"\"c....ccccc...cccc",
+   "cccc......c...........\"\"\"\"\"\"\"\"\"\"cc\"\"\"\"\"\"\"c....ccccc...cccc",
+   "cccc......c.\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"cc\"\"\"\"\"\"\"c.....ccccc.N.ccc",
+   "cccc......c\"\"\"\"\"\"\"\"\"\"....\"\"\".......\"\"\"\"\"\"c.....cccccc.cccc",
+   "cccc......c\"\"\"\"\"\"\"\"\"\"..............\"\"\"\"\"\"c.....ccccccccccc",
+   "cccc......c\"\"\"\"\"\"\"\"\"\"...............\"\"\"\"\"c.......ccccccccc",
+   "cccc......c\"\"\"\"\"\"\"\"\"\"....................c.......ccccccccc",
+   "cccc......cN\"\"\"\"\"\"\"\"\".......cccccccc.....c.......ccccccccc",
+   "cccc......cccccccccccccccccccccccccccccccc..>.cccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccc....cccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccc....cccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccc....cccccccccccc",
+   "ccccc..e..cccccccccccccccccccccccccccccccc....cccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc.....cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   ">": "ALOLA_ROUTE_6",
+   "f": "ALOLA_ROUTE_5",
+   "e": "PANIOLA_TOWN"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_PANIOLA_RANCH.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_ranch_2797",
+    "event": {
+     "lines": [
+      "You found Amulet Coin!"
+     ],
+     "gift_item": {
+      "AMULET_COIN": 1
+     },
+     "flag": "al_item_ranch_2797"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_ranch_2663",
+    "event": {
+     "lines": [
+      "You found Heal Ball!"
+     ],
+     "gift_item": {
+      "HEAL_BALL": 1
+     },
+     "flag": "al_item_ranch_2663"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_ranch_2664",
+    "event": {
+     "lines": [
+      "You found Paralyze Heal!"
+     ],
+     "gift_item": {
+      "PARALYZE_HEAL": 1
+     },
+     "flag": "al_item_ranch_2664"
+    }
+   }
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "house",
+   "B": "house"
+  },
+  "rooms": {
+   "nursery": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "ccccc.cccc...ccc",
+     "ccc...cccc...ccc",
+     "ccc.........Nccc",
+     "ccc.........cccc",
+     "ccccccc..ccccccc",
+     "ccccccccvccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:37,21"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_PANIOLA_NURSERY.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Nursery Lady",
+       "action": "EVENT",
+       "_look": "sheet:kx_breeder_f.png",
+       "condition": [
+        "not:al_nursery_egg"
+       ],
+       "event": {
+        "lines": [
+         "Nursery Lady: Welcome to the Pokemon Nursery! Oh, a Trainer on the island challenge? This Egg turned up on the ranch this morning - would you look after it?"
+        ],
+        "gift_egg": 133,
+        "flag": "al_nursery_egg"
+       }
+      },
+      {
+       "text": "Nursery Lady",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Nursery Lady: Keep that Egg with you as you walk - it'll hatch in no time!"
+        ]
+       },
+       "_look": "sheet:kx_breeder_f.png",
+       "condition": [
+        "al_nursery_egg"
+       ]
+      }
+     ]
+    ],
+    "signs": []
+   },
+   "paddock": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc",
+     "cc.....cccccc.................ccccc",
+     "cc..........................ccccccc",
+     "ccc.........................ccccccc",
+     "cccc............................ccc",
+     "ccccc.........N...N.............ccc",
+     "ccccc.........N.................ccc",
+     "ccccc...........................ccc",
+     "ccccc...........................ccc",
+     "ccccc...........................ccc",
+     "cccc.............................cc",
+     "cccc.............................cc",
+     "cccc...........................cccc",
+     "cccc.................cccccc.v.ccccc",
+     "ccc...............cc.cccccc...ccccc",
+     "ccc..............cccccccccccccccccc",
+     "ccc...............ccccccccccccccccc",
+     "cccc..............ccccccccccccccccc",
+     "cccc.............cccccccccccccccccc",
+     "cccc............ccccccccccccccccccc",
+     "cccc.........c.cccccccccccccccccccc",
+     "ccc....cccccccccccccccccccccccccccc",
+     "cc.....cccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:18,24"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_MOOMOO_PADDOCK.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Tauros",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Tauros: Brrrooh! (It paws at the ground.)"
+       ]
+      },
+      "_look": "mon:128",
+      "no_tag": true
+     },
+     [
+      {
+       "text": "Pokemon Breeder Wesley",
+       "action": "EVENT",
+       "_look": "sheet:kx_breeder_m.png",
+       "condition": [
+        "not:al_paddock_tauros"
+       ],
+       "event": {
+        "lines": [
+         "Wesley: My Tauros wants a fight - and so do I! Let's go!"
+        ],
+        "flag": "al_paddock_tauros",
+        "battle": {
+         "name": "Pokemon Breeder Wesley",
+         "class": "POKEMON_BREEDER",
+         "sprite": "pt_breeder_m.png",
+         "team": [
+          128
+         ],
+         "levels": [
+          15
+         ],
+         "rewards": {
+          "balls": 2,
+          "SCOPE_LENS": 1
+         },
+         "dialogue": {
+          "player_won": [
+           "Wesley: Whoa! You tamed that charge! Take this Scope Lens."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Pokemon Breeder Wesley",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Wesley: Keep that Scope Lens - it helps a Pokemon land critical hits."
+        ]
+       },
+       "_look": "sheet:kx_breeder_m.png",
+       "condition": [
+        "al_paddock_tauros"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Mallow",
+       "action": "EVENT",
+       "_look": "sheet:al_mallow.png",
+       "condition": [
+        "not:al_ride_stoutland"
+       ],
+       "event": {
+        "lines": [
+         "Mallow: Oh, hi! I'm Mallow - a trial captain! I'm getting Moomoo Milk for my recipes.",
+         "Mallow: Here, let me register Stoutland to your Ride Pager. It sniffs out hidden items!",
+         "(Stoutland was registered to the Ride Pager!)",
+         "Mallow: My friend Lana's trial is at Brooklet Hill, past Route 5. Mine's after that, in Lush Jungle!"
+        ],
+        "flag": "al_ride_stoutland"
+       }
+      },
+      {
+       "text": "Mallow",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mallow: Lana's waiting at Brooklet Hill - north up Route 5, then west!"
+        ]
+       },
+       "_look": "sheet:al_mallow.png",
+       "condition": [
+        "al_ride_stoutland"
+       ]
+      }
+     ]
+    ],
+    "signs": [],
+    "hidden": {
+     "4,12": "FRESH_WATER",
+     "20,14": "REPEL",
+     "14,3": "MOOMOO_MILK"
+    }
+   }
+  },
+  "inside": {
+   "18,24": "paddock",
+   "37,21": "nursery"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      44,
+      46
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_lana_trial"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Hay bales block the road south to Route 6 for now."
+    ]
+   }
+  ],
+  "trainer_spots": [
+   "Pokemon Breeder Glenn",
+   "Madame Elizabeth",
+   "Rising Star Micah",
+   "Gentleman Gerald"
+  ],
+  "moves": {
+   "12,27": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "20,25": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "45,36": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   },
+   "38,27": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "40,30": "X_SP__DEF",
+   "17,41": "SUPER_REPEL",
+   "29,38": "SODA_POP",
+   "51,32": "BIG_MUSHROOM"
+  }
+ },
+ "ALOLA_ROUTE_5": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc\"........cccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc\"\".........ccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.ccccccccccccccccccccc\"\"\"\"........ccccccccccccccccccccccccc",
+   "ccccc......ccccccccccc...ADAcccccccccccccccc\"\"\"\"\"........cccccc.cccccccccccccccccc",
+   "ccccc........................ccccccccccccccc\"\"\"\"cc......cccc.......ccccccccccccccc",
+   "cccccc......X.................ccccccccccccc\"\"\"\"cccc.....cccc...........ccccccccccc",
+   "cccccccc....X....f................cccccccc\"\"\"cccccc.....cc....c.Xc.......ccccccccc",
+   "ccccccccccc.........................ccccc..\"\"cccccc............cXcN.c...cccccccccc",
+   "cccccccccccccccccccc.....cc................\"ccccccc.......c.c...\".cccc......cccccc",
+   "cccccccccccccccccccc..cccccccc..............ccccccc....ccccccc..\"\"\"cc........ccccc",
+   "ccccccccccccccccccc...cccccccccc............ccccccc...Xcccccccc\"\"\"\"\"c...X.....cccc",
+   "ccccccccccccccc.c.....cccc.Ncccccc...........cccccc....cccccccc\"\"\"\"\"\"c..c......ccc",
+   "ccccccccccccc.........cccc\"\"cccccccc.........cccccc....cccccccc\"\"\"\"\"\"\"cccccc...ccc",
+   "ccccccccccccc.c.....cccccc\"\"cccccccccc.......cccccc.......ccccc..\"\"\"\"\"\"..cccc...cc",
+   "cccccccccccc.......ccccccc\"\"ccccccccccc......cccccc......Nccccc....\"\"\"\"..cccc...cc",
+   "cccccccccccc.......ccccccc\"\"cccccccccccc...N.cccccc........cccc....\"\"\"\"..cccc..ccc",
+   "cccccccccccc.......ccccccc\"\"ccccccccccccc.....ccccc...........\"\"\"\"\"\"\"\"\"ccccc...ccc",
+   "ccccccccccccc\"..\"ccccccccc\"\"ccccccccccccc.....cccccc...c...\"\"\"\"\"\"\"\"\"\"\"c..ccc..cccc",
+   "ccccccccccccc\"\"\"\"ccccccccc\"\"\"cccccccccccc...N.cccccc..cccc.\"\"\"\"\"\"\"\"\"\"\"........cccc",
+   "ccccccccccccc\"\"\"\"\"ccccccc\"\"\"\"cccccccccccc......ccccc..cccccc\"\"\"\"\"\"\"\"\"c.......ccccc",
+   "ccccccccccccc\"\"\"\"\"\"\"\".cc\"\"\"\"\"ccccccccccc........cccc..ccccccccc\"\"\".........Xcccccc",
+   "cccccccccccccc\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"cccc...............c...cccccccccccc.........ccccccc",
+   "cccccccccccccc\"\"\"\"\"\"\"\"....\"\"\"\"\"\"\"\"....................cccccccccccc.......ccccccccc",
+   "ccccccccccccccc..\"\"\"cccc...\"\"\"\"\".....ccccccc..........ccccccccccccccc...cccccccccc",
+   "cccccccccccccccccccccccccc........ccccccccccccc.......cccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc.e..ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "PANIOLA_RANCH",
+   "f": "BROOKLET_HILL"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_ALOLA_ROUTE_5.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route5_2624",
+    "event": {
+     "lines": [
+      "You found TM41!"
+     ],
+     "gift_item": {
+      "TM41": 1
+     },
+     "flag": "al_item_route5_2624"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route5_2623",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "al_item_route5_2623"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_route5_2627",
+    "event": {
+     "lines": [
+      "You found Super Potion!"
+     ],
+     "gift_item": {
+      "SUPER_POTION": 1
+     },
+     "flag": "al_item_route5_2627"
+    }
+   },
+   [
+    {
+     "text": "Gladion",
+     "action": "EVENT",
+     "_look": "sheet:al_gladion.png",
+     "condition": [
+      "not:al_r5_gladion"
+     ],
+     "event": {
+      "lines": [
+       "Hau: Aww... he beat me flat.",
+       "???: ...You're the one who's been clearing trials. I'm Gladion. I do jobs for Team Skull.",
+       "Gladion: Type: Null and I need to get stronger. You'll do. Battle me."
+      ],
+      "flag": "al_r5_gladion",
+      "battle": {
+       "name": "Team Skull Gladion",
+       "class": "SKULL",
+       "sprite": "gladion.png",
+       "team": [
+        570,
+        772,
+        41
+       ],
+       "levels": [
+        17,
+        18,
+        17
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Gladion: ...Not strong enough. Not yet."
+        ]
+       },
+       "movesets": {
+        "570": [
+         "FEINT-ATTACK",
+         "SCRATCH"
+        ],
+        "772": [
+         "TACKLE",
+         "PURSUIT"
+        ],
+        "41": [
+         "BITE",
+         "WING-ATTACK"
+        ]
+       },
+       "is_boss_battle": true
+      }
+     }
+    }
+   ],
+   [
+    {
+     "text": "Hau",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hau: That guy's Pokemon was something else..."
+      ]
+     },
+     "_look": "sheet:al_hau.png",
+     "condition": [
+      "not:al_r5_gladion"
+     ]
+    },
+    {
+     "text": "Hau",
+     "action": "EVENT",
+     "_look": "sheet:al_hau.png",
+     "condition": [
+      "al_r5_gladion",
+      "not:al_r5_revives"
+     ],
+     "event": {
+      "lines": [
+       "Hau: Did you see those Skull grunts come and drag Gladion off? Saying he'll never be one of them...",
+       "Hau: Anyway - you beat him! Take these, for your trial at Brooklet Hill.",
+       "{player_name} received 3 Revives!"
+      ],
+      "gift_item": {
+       "REVIVE": 3
+      },
+      "flag": "al_r5_revives"
+     }
+    },
+    {
+     "text": "Hau",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hau: I'm gonna train some more. Lana's trial is at Brooklet Hill - just west of here!"
+      ]
+     },
+     "_look": "sheet:al_hau.png",
+     "condition": [
+      "al_r5_revives"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "center"
+  },
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "ccccccccccc...cccc...NNccccccccc",
+     "cccccccccc....cccc....cccccccccc",
+     "ccccccccc.....cccc......cccccccc",
+     "cccccccc......ccNc......cccccccc",
+     "cccccccc................cccccccc",
+     "cccccccc..c...........cccccccccc",
+     "cccccccc.cc..........ccccccccccc",
+     "cccccccccccc........cccccccccccc",
+     "cccccccccccccc....cccccccccccccc",
+     "ccccccccccccccc.v.cccccccccccccc",
+     "ccccccccccccccc...cccccccccccccc",
+     "cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:26,13"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ALOLA_R5_ROOM_163.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP"
+     },
+     {
+      "text": "Shop ",
+      "action": "SHOP"
+     },
+     {
+      "text": "Nurse",
+      "action": "HEAL",
+      "_look": "sheet:al_nurse.png"
+     }
+    ],
+    "signs": []
+   }
+  },
+  "inside": {
+   "26,13": "center"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      17,
+      16
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_r5_gladion"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(Voices and the sounds of a battle carry from up the path... Better see what's going on first.)"
+    ]
+   }
+  ],
+  "trainer_spots": [
+   "Preschooler Isa",
+   "Preschooler Nico",
+   "Rising Star Lauren",
+   "Rising Star Justin",
+   "Pokemon Breeder Yuka",
+   "Pokemon Breeder Cory",
+   "Trial Guide Bronson"
+  ],
+  "moves": {
+   "12,15": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "12,16": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "54,20": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "64,16": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "64,17": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "72,20": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "75,30": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  }
+ },
+ "BROOKLET_HILL": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccscccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccooosscccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccooossccccccccccccccc.....cccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccoo...........................N..........ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccoooo.................................e....ccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc.c..oooo......................................ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.....ooooossoooooooooooooooo....cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc......ooooossoooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc......ooooosssooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc....ccccoooossooooooooooooooooooccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc....cccccoooossooooooooooooooooooccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccoooossooooooooooooooooooocccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...ccccccNooossooooooooooooooooooccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc...Xcccccccooossooooooooooooooooocccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccoosssoooooooooccccNoccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc....ccccccccooossooooooooccccccoccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc\"\".ccccccccooossoooooooocccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc\"\"\"ccccccccccccccooooccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"cccccccccccccoccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"Xccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\".cccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc...\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccN....ccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc..ccccccccc..........X....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc....cccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc..X.ccccccccooo...........N.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc.cc....ccccccccooooooooooooo.....ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc.......coocccooooooooooooooooo.....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccc......oooooooooooooooooooooooo....cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc....oooooooooooooooooooooooooo...cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccooooooooooooooNoooooooooooooo...cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccooooooooooooooooooooooooooooo....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccooooooooooooooooooooooooooooo....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccooooooooooooooooooooooooooooo....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccoooooooooooooooooooooooooooooo....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccooooooooooooooooooooo.............ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccooooooooooooooooooooo.............ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccooooooooooooooooooooo..............cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccooooooooooooooooooooooooo....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccooocccccccccoooooooooooooooooooooooooo...ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccoooooccccccccoooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccoooooooccccccccooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccooooooooocccccccooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccooooooooooccccccooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccooooooooocccccccoooooooooooNooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccoooooooooccccccoooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccoooooooooocccccoooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccooooooooocccccoooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccoooooooocccccooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccooooooocccccN..ooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccoooocccccc........ccooocoooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.......ccccccccccccc.\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc....ccccccccccc\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...........\"\"\"\"\"\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..........\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccc\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc\".\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc..c....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccoooo.........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccooooooo..o......ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccooooooooooooo..oooccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccoooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccooooooooooooooNoooooooccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccoooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccoooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccoooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccooooooooooooooNooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccoooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc..ooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....X.ooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc........ooooooccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc.......ccooocccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccoooooooccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccooooooccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccoDocccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccooo.cccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccooo........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.oo........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "e": "ALOLA_ROUTE_5"
+  },
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_BROOKLET_HILL.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Captain Lana",
+     "action": "EVENT",
+     "_look": "sheet:al_lana.png",
+     "condition": [
+      "not:al_lana_start"
+     ],
+     "event": {
+      "lines": [
+       "Lana: ...Oh. You're the challenger? I'm Lana, captain of the water trial.",
+       "Lana: Something's making splashes in the lakes up ahead. Find out what - and deal with it. Meet me at the second lake."
+      ],
+      "flag": "al_lana_start"
+     }
+    },
+    {
+     "text": "Captain Lana",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lana: The second lake is past the first one, down the path south."
+      ]
+     },
+     "_look": "sheet:al_lana.png",
+     "condition": [
+      "al_lana_start"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_brooklet_2600",
+    "event": {
+     "lines": [
+      "You found Net Ball!"
+     ],
+     "gift_item": {
+      "NET_BALL": 1
+     },
+     "flag": "al_item_brooklet_2600"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_brooklet_2599",
+    "event": {
+     "lines": [
+      "You found Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "al_item_brooklet_2599"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_brooklet_2602",
+    "event": {
+     "lines": [
+      "You found X Sp. Atk!"
+     ],
+     "gift_item": {
+      "X_SP__ATK": 1
+     },
+     "flag": "al_item_brooklet_2602"
+    }
+   },
+   [
+    {
+     "text": "Captain Lana",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lana: Talk to me at the entrance first."
+      ]
+     },
+     "_look": "sheet:al_lana.png",
+     "condition": [
+      "not:al_lana_start"
+     ]
+    },
+    {
+     "text": "Captain Lana",
+     "action": "EVENT",
+     "_look": "sheet:al_lana.png",
+     "condition": [
+      "al_lana_start",
+      "not:al_lapras_paddle"
+     ],
+     "event": {
+      "lines": [
+       "Lana: Here's the second lake. You'll need to swim it - let me register Lapras to your Ride Pager.",
+       "(Lapras Paddle was registered to the Ride Pager! You can swim across water now.)",
+       "Lana: Check the splashes. Something's in there... and it's not alone."
+      ],
+      "gift_item": {
+       "LAPRAS_PADDLE": 1
+      },
+      "flag": "al_lapras_paddle"
+     }
+    },
+    {
+     "text": "Captain Lana",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lana: Clear the splashes in this lake and the next. Then the Captain's Gate opens."
+      ]
+     },
+     "_look": "sheet:al_lana.png",
+     "condition": [
+      "al_lapras_paddle",
+      "not:al_lana_trial"
+     ]
+    },
+    {
+     "text": "Captain Lana",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lana: Nicely done. ...I'm going to go fishing now."
+      ]
+     },
+     "_look": "sheet:al_lana.png",
+     "condition": [
+      "al_lana_trial"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Splash",
+     "action": "EVENT",
+     "_look": "mon:751",
+     "no_tag": true,
+     "condition": [
+      "not:al_lana_trial",
+      "not:al_bh_dew1"
+     ],
+     "event": {
+      "lines": [
+       "(The water churns... A Pokemon leaps out of the splash!)"
+      ],
+      "flag": "al_bh_dew1",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "lana.png",
+       "team": [
+        751
+       ],
+       "levels": [
+        17
+       ],
+       "movesets": {
+        "751": [
+         "INFESTATION",
+         "SPIDER-WEB",
+         "BUG-BITE",
+         "BUBBLE-BEAM"
+        ]
+       },
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "(The splash dies down.)"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   [
+    {
+     "text": "Splash",
+     "action": "EVENT",
+     "_look": "mon:746",
+     "no_tag": true,
+     "condition": [
+      "not:al_lana_trial",
+      "not:al_bh_wishi1"
+     ],
+     "event": {
+      "lines": [
+       "(The water churns... A Pokemon leaps out of the splash!)"
+      ],
+      "flag": "al_bh_wishi1",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "lana.png",
+       "team": [
+        746
+       ],
+       "levels": [
+        17
+       ],
+       "movesets": {
+        "746": [
+         "HELPING-HAND",
+         "FEINT-ATTACK",
+         "BRINE",
+         "AQUA-RING"
+        ]
+       },
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "(The splash dies down.)"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not al_item_brooklet_2604",
+    "event": {
+     "lines": [
+      "You found Revive!"
+     ],
+     "gift_item": {
+      "REVIVE": 1
+     },
+     "flag": "al_item_brooklet_2604"
+    }
+   },
+   [
+    {
+     "text": "Splash",
+     "action": "EVENT",
+     "_look": "mon:746",
+     "no_tag": true,
+     "condition": [
+      "not:al_lana_trial",
+      "not:al_bh_wishi2"
+     ],
+     "event": {
+      "lines": [
+       "(The water churns... A Pokemon leaps out of the splash!)"
+      ],
+      "flag": "al_bh_wishi2",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "lana.png",
+       "team": [
+        746
+       ],
+       "levels": [
+        18
+       ],
+       "movesets": {
+        "746": [
+         "HELPING-HAND",
+         "FEINT-ATTACK",
+         "BRINE",
+         "AQUA-RING"
+        ]
+       },
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "(The splash dies down.)"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   [
+    {
+     "text": "Splash",
+     "action": "EVENT",
+     "_look": "mon:751",
+     "no_tag": true,
+     "condition": [
+      "not:al_lana_trial",
+      "not:al_bh_dew2"
+     ],
+     "event": {
+      "lines": [
+       "(The water churns... A Pokemon leaps out of the splash!)"
+      ],
+      "flag": "al_bh_dew2",
+      "battle": {
+       "name": "Wild Pokemon",
+       "class": "POKEMON",
+       "sprite": "lana.png",
+       "team": [
+        751
+       ],
+       "levels": [
+        18
+       ],
+       "movesets": {
+        "751": [
+         "INFESTATION",
+         "SPIDER-WEB",
+         "BUG-BITE",
+         "BUBBLE-BEAM"
+        ]
+       },
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "(The splash dies down.)"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  ],
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "den": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccscccccc",
+     "cccccccccccccccccccccccccccccccccccccccssccsscc",
+     "ccccccccccccccccccccccccccccccccccccccssscssscc",
+     "ccccccccccccccccccccccccccccccccccsssssoooooocc",
+     "ccccccccccccccccccccccccccccccccsssssoooooooccc",
+     "ccccccccccccccccccccccccccccccccsssNooooooooccc",
+     "ccccccccccccccccccccccccccccccccsssoooooooooccc",
+     "ccccccccccccccccccccccccccccccccssooooNoooooccc",
+     "cccccccccccccccccccccccccccccccsssooooooooooccc",
+     "cccccccccccccccccccccccccccccccssoooooooooooccc",
+     "ccccccccccccccccccccccccccccccsssoooooooooocccc",
+     "ccccccccccccccccccccccccccccccssooocccovocccccc",
+     "cccccccccccccccccccccccccccccssoNoocccooocccccc",
+     "ccccccccccccccccccccccccccccccccooccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:23,113"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_BROOKLET_HILL_DEN.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Captain Lana",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lana: The Totem waits out there. It rains in every battle here - Water moves hit harder."
+        ]
+       },
+       "_look": "sheet:al_lana.png",
+       "condition": [
+        "not:al_lana_trial"
+       ]
+      },
+      {
+       "text": "Captain Lana",
+       "action": "EVENT",
+       "_look": "sheet:al_lana.png",
+       "condition": [
+        "al_lana_trial",
+        "not:al_waterium"
+       ],
+       "event": {
+        "lines": [
+         "Lana: You did it. My trial is complete. Take the Waterium Z - and this pose: Hydro Vortex.",
+         "{player_name} received the Waterium Z!",
+         "Lana: And a Fishing Rod I made, with ten Dive Balls. Cast it at the rock piles under the water.",
+         "{player_name} received the Fishing Rod and 10 Dive Balls!",
+         "Lana: Kiawe's trial is next - at Wela Volcano Park."
+        ],
+        "gift_item": {
+         "WATERIUM_Z": 1,
+         "SUPER_ROD": 1,
+         "DIVE_BALL": 10
+        },
+        "flag": "al_waterium",
+        "heal": true
+       }
+      },
+      {
+       "text": "Captain Lana",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lana: Kiawe's waiting at Wela Volcano Park. Route 6 is open now - the road south from Paniola."
+        ]
+       },
+       "_look": "sheet:al_lana.png",
+       "condition": [
+        "al_waterium"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Totem",
+       "action": "EVENT",
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "not:al_lana_trial"
+       ],
+       "event": {
+        "lines": [
+         "(A small splash ripples in the middle of the den... The Wishiwashi scatter - something huge rises from the water!)",
+         "Totem Araquanid appears! Its aura flares up!"
+        ],
+        "flag": "al_lana_trial",
+        "also_flags": [
+         "BROOKLET_HILL_boss_defeated"
+        ],
+        "battle": {
+         "name": "Totem Araquanid",
+         "class": "POKEMON",
+         "sprite": "lana.png",
+         "team": [
+          752
+         ],
+         "levels": [
+          20
+         ],
+         "movesets": {
+          "752": [
+           "LEECH-LIFE",
+           "BUBBLE",
+           "BITE",
+           "AURORA-BEAM"
+          ]
+         },
+         "held": [
+          "WACAN_BERRY"
+         ],
+         "rewards": {
+          "balls": 0
+         },
+         "is_boss_battle": true,
+         "no_catch": true,
+         "totem": {
+          "aura": {
+           "SPE": 1
+          },
+          "ally": {
+           "id": 751,
+           "level": 18,
+           "moves": [
+            "STICKY-WEB",
+            "RAIN-DANCE",
+            "BUG-BITE",
+            "BUBBLE"
+           ]
+          },
+          "ally2": {
+           "id": 284,
+           "level": 18,
+           "moves": [
+            "SCARY-FACE",
+            "STUN-SPORE",
+            "TAILWIND",
+            "BUG-BITE"
+           ]
+          }
+         },
+         "dialogue": {
+          "player_won": [
+           "(Totem Araquanid sinks back beneath the water.)"
+          ]
+         }
+        }
+       }
+      }
+     ],
+     {
+      "text": "Poke Ball",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not al_item_brooklet_den_2606",
+      "event": {
+       "lines": [
+        "You found Hyper Potion!"
+       ],
+       "gift_item": {
+        "HYPER_POTION": 1
+       },
+       "flag": "al_item_brooklet_den_2606"
+      }
+     }
+    ],
+    "signs": []
+   }
+  },
+  "inside": {
+   "23,113": "den"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      23,
+      113
+     ]
+    ],
+    "until": {
+     "condition": [
+      "al_bh_wishi1",
+      "al_bh_wishi2"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(The Captain's Gate is shut.) Lana: Deal with the splashes in both lakes first - the Wishiwashi."
+    ]
+   }
+  ],
+  "trainer_spots": [
+   "Fisherman Ernest",
+   "Backpacker Mikiko",
+   "Fisherman Herbert",
+   "Fisherman Hal",
+   "Fisherman Carl"
+  ],
+  "moves": {
+   "48,21": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "52,28": {
+    "m": "face",
+    "d": "l",
+    "s": 3
+   },
+   "40,39": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "20,41": {
+    "m": "face",
+    "d": "r",
+    "s": 3
+   },
+   "37,99": {
+    "m": "face",
+    "d": "u",
+    "s": 3
+   }
+  },
+  "hidden": {
+   "40,73": "MAX_REPEL"
   }
  }
 }

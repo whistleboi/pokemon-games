@@ -753,6 +753,32 @@ EVENTS.update({   # (Alola batch 2, alola-ahead 11-30: Bulbapedia's USUM part 3 
         "dialogue": {"player_won": ["(The Ekans slithers back into the grass.)"]}}},
 })
 
+EVENTS.update({   # (Alola batch 4, main 11-30: Bulbapedia's USUM part 7 - Dexio (Ultra Sun) / Sina (Ultra Moon) in Heahea City,
+    #  Ultra Moon trainers 74 / 75, a Full Restore for the win; Hau's fourth battle in Paniola Town, trainers 76-78: his
+    #  starter strong against yours, holding the Normalium Z; a Dire Hit after)
+    "al_dexio": {"flag": "al_heahea_tourist", "battle": {
+        "name": "Pokemon Trainer Dexio", "class": "PKMN_TRAINER", "sprite": "dexio.png", "team": [439, 196], "levels": [15, 15],
+        "movesets": {"439": ["CONFUSION", "POUND"], "196": ["PSYBEAM", "QUICK-ATTACK"]},
+        "rewards": {"balls": 2, "FULL_RESTORE": 1},
+        "dialogue": {"player_won": ["Dexio: Superb! So that's the strength of an island challenger. Take this Full Restore!"]}}},
+    "al_sina": {"flag": "al_heahea_tourist", "battle": {
+        "name": "Pokemon Trainer Sina", "class": "PKMN_TRAINER", "sprite": "sina.png", "team": [238, 471], "levels": [15, 15],
+        "movesets": {"238": ["POWDER-SNOW", "POUND"], "471": ["ICY-WIND", "QUICK-ATTACK"]},
+        "rewards": {"balls": 2, "FULL_RESTORE": 1},
+        "dialogue": {"player_won": ["Sina: Wow, you're good! Here - a Full Restore, for your next trial!"]}}},
+    "al_paniola_hau": {"flag": "al_paniola_hau", "battle": {
+        "name": "Pokemon Trainer Hau", "class": "PKMN_TRAINER", "sprite": "hau.png", "team": [729, 25, 714, 133],
+        "levels": [16, 15, 14, 14], "held": ["NORMALIUM_Z", None, None, None], "rewards": {"balls": 3, "DIRE_HIT": 1},
+        "team_choice": {"722": [729, 25, 714, 133], "725": [723, 25, 714, 133], "728": [726, 25, 714, 133]},
+        "movesets": {"729": ["AQUA-JET", "DISARMING-VOICE", "POUND"], "723": ["RAZOR-LEAF", "PECK", "TACKLE"],
+                     "726": ["FIRE-FANG", "LICK", "SCRATCH"], "25": ["ELECTRO-BALL", "QUICK-ATTACK"],
+                     "714": ["TACKLE", "BITE"], "133": ["BABY-DOLL-EYES", "QUICK-ATTACK"]},
+        "is_boss_battle": True,
+        "dialogue": {"player_won": ["Hau: Aww, man! Even my Z-Move couldn't do it! Here - take this Dire Hit. I'm off to "
+                                    "the ranch!"],
+                     "player_lost": ["Hau: Yes! Our Z-Move was awesome! Let's both keep training!"]}}},
+})
+
 # Route buttons that already have their own handler in PlayState.
 ROUTE_METHODS = {"sage_li": "visit_sage_li", "director_radio": "visit_director_radio",
                  "pretty_petal": "visit_pretty_petal",

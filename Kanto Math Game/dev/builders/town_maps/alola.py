@@ -706,7 +706,7 @@ def _item_key(name):
     return "".join(c if c.isalnum() else "_" for c in name.upper().replace("É", "E").replace("'", "")).strip("_")
 
 
-def _items(m, key, prefix):
+def _items(m, key, prefix, water=False):
     """key's geo items onto map m (a town or a room): balls as people, hidden ones in "hidden"."""
     rows = m["art"]
     for it in GEO[key].get("items") or []:
@@ -721,7 +721,12 @@ def _items(m, key, prefix):
             if name.endswith(" Plate"):
                 m.setdefault("hidden_when", {})["%d,%d" % (x, y)] = [NANU_DONE]
             continue
-        if rows[y][x] not in '."s':
+        if water and rows[y][x] == "c":   # (a ball just off the walk grid - a rock in the lake: the nearest tile within 2)
+            near = [(abs(a_ - x) + abs(b_ - y), a_, b_) for b_ in range(max(0, y - 2), min(len(rows), y + 3))
+                    for a_ in range(max(0, x - 2), min(len(rows[0]), x + 3)) if rows[b_][a_] in '."so']
+            if near:
+                _d, x, y = min(near)
+        if rows[y][x] not in ('."so' if water else '."s'):   # (water: a ball out on a lake, reached with Lapras - Brooklet Hill)
             continue
         flag = "al_item_%s_%d" % (prefix, it["flag"])
         _add_person(m, x, y, {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not " + flag,
@@ -1002,6 +1007,361 @@ for _k, _m in (("ALOLA_ROUTE_2", ALOLA_ROUTE_2), ("ALOLA_ROUTE_3", ALOLA_ROUTE_3
                ("VERDANT_CAVERN", VERDANT_CAVERN), ("BERRY_FIELDS", ALOLA_ROUTE_2["rooms"]["berry_fields"]),
                ("VERDANT_CAVERN_DEN", VERDANT_CAVERN["rooms"]["den"])):
     _items(_m, _k, _k.lower())
+
+# ===================================================================================================== batch 4 (main)
+# Akala (USUM parts 7-8, Bulbapedia; 11-30 main): Heahea City (the ferry from Hau'oli, Lillie, Dexio / Sina, the Tide
+# Song Hotel), Route 4, Paniola Town (Hau's fourth battle, the Skull grunt, Kiawe's house), Paniola Ranch (Moomoo
+# Paddock: Mallow and Stoutland, the Tauros breeder; the Nursery's Egg), Route 5 (Gladion), Brooklet Hill (Lana's trial,
+# Totem Araquanid). Ultra Moon's world 58 holds Akala's towns and routes, one field set per zone (alola_import PLACES);
+# where a crop holds the next zone's ground (no walls on the seams) it's shut (_shut) and the seam warp is the way across.
+# Heahea's east side (the Game Freak building, the Dimensional Research Lab, the Surf Association) opens after Brooklet
+# Hill (USUM part 8); Route 6, Hano and Diglett's Tunnel are batches 5-6. Mantine Surf (batch 3) lands on Heahea Beach,
+# still a menu place: Heahea's beach seams lead there.
+GRAND_DONE = "al_grand_trial"   # (batch 3: Hala's grand trial)
+LANA_DONE = "al_lana_trial"
+_OPEN = '."s'
+_SAILOR = "sheet:orre_trainer_sailor.png"
+
+
+def _open_near(key, x, y, ok=_OPEN):
+    """The nearest open tile of key's geo to (x, y) (a spot read off the map, kept off walls)."""
+    rows = GEO[key]["rows"]
+    return min(((a, b) for b, r in enumerate(rows) for a, c in enumerate(r) if c in ok),
+               key=lambda t: (abs(t[0] - x) + abs(t[1] - y), t[1], t[0]))
+
+
+def _shut(m, cells):
+    """Tiles of the next zone's ground (the crop holds it) closed off: only open floor, never a way out or a door."""
+    rows = [list(r) for r in m["art"]]
+    for x, y in cells:
+        if 0 <= y < len(rows) and 0 <= x < len(rows[0]) and rows[y][x] in '."so':
+            rows[y][x] = "c"
+    m["art"] = ["".join(r) for r in rows]
+
+
+def _geo_cells(of_key, in_key):
+    """of_key's open tiles, in in_key's tiles (both crops of one world)."""
+    a, b = GEO[of_key], GEO[in_key]
+    dx, dz = a["origin"][0] - b["origin"][0], a["origin"][1] - b["origin"][1]
+    return [(x + dx, y + dz) for y, r in enumerate(a["rows"]) for x, c in enumerate(r) if c in '."so']
+
+
+def _rect(x0, y0, x1, y1):
+    return [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
+
+
+def _tiles(m, ch):
+    return [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c == ch]
+
+
+def _bar(m, tiles, cond, lines, look="unseen"):
+    m.setdefault("barred", []).append({"tiles": [list(t) for t in tiles], "until": {"condition": list(cond)}, "look": look,
+                                       "lines": list(lines)})
+
+
+def _spots(m, key, wanted, sight=3):
+    """Route trainers at chosen spots, each moved to the nearest open tile (the file's people don't say who's a trainer):
+    [(x, y, pool name, facing)]."""
+    rows = [list(r) for r in m["art"]]
+    moves = dict(m.get("moves") or {})
+    have = []
+    for x, y, name, face in wanted:
+        x, y = _open_near(key, x, y)
+        rows[y][x] = "X"
+        moves["%d,%d" % (x, y)] = {"m": "face", "d": face, "s": sight}
+        have.append((y, x, name))
+    m["art"] = ["".join(r) for r in rows]
+    m["trainer_spots"] = [n for _y, _x, n in sorted(have)]
+    m["moves"] = moves
+
+
+def _land(key):
+    """The tile just inside a room's way out (its first door): where a ferry sets you down."""
+    d = GEO[key]["doors"][0]
+    return _open_near(key, d["x"], d["y"] - 1, '."')
+
+
+_LANA, _MALLOW, _GLADION = "sheet:al_lana.png", "sheet:al_mallow.png", "sheet:al_gladion.png"
+_SIDE_MOON = "not:" + SIDE_SUN
+
+# ------------------------------------------------------------------------------------------------------------ Heahea City
+# Doors (Ultra Moon zone 90's warps): 312 -> 123 the ferry terminal, 311 -> 124 the Tide Song Hotel (its lift to 125, the
+# 3F hall: guest rooms 126-129), 313 -> 130 the Akala Tourist Bureau, 314 -> 152 the apparel shop, 310 -> 158 the
+# Pokemon Center, 307 -> 156 the Surf Association, 303 -> 131 the Game Freak building (132 / 133 up the stairs, 134 the
+# Game Freak office, 135 the Aether office), 304 -> 136 the Dimensional Research Lab. Seams: 301 Route 4, 305 / 306
+# Heahea Beach, 302 Route 6, 308 Hano Grand Resort; 309 Diglett's Tunnel.
+HEAHEA_CITY = town("HEAHEA_CITY", {}, {
+    312: ("house", "ferry"), 311: ("house", "hotel"), 313: ("house", "tourist_bureau"), 314: ("house", "boutique"),
+    310: ("center", "center"), 307: ("house", "surf_association"), 303: ("house", "gamefreak"), 304: ("house", "lab"),
+}, {
+    "ferry": _room("HEAHEA_ROOM_123", {6: {"text": "Ferry", "action": "EVENT", "_look": _SAILOR,
+                                           "event": {"lines": ["Sailor: The ferry to Hau'oli City? All aboard!"],
+                                                     "travel": "HAUOLI_CITY",
+                                                     "land": ["marina"] + list(_land("HAUOLI_ROOM_68"))}}}, 90),
+    "hotel": _room("HEAHEA_ROOM_124", {}, 90),
+    "hotel_3f": _room("HEAHEA_ROOM_125", {}, None, {301: "hotel_126", 302: "hotel_127", 303: "hotel_128", 304: "hotel_129"}),
+    "hotel_126": _room("HEAHEA_ROOM_126", {}, None, {301: "hotel_3f"}),
+    "hotel_127": _room("HEAHEA_ROOM_127", {}, None, {301: "hotel_3f"}),
+    "hotel_128": _room("HEAHEA_ROOM_128", {}, None, {301: "hotel_3f"}),
+    "hotel_129": _room("HEAHEA_ROOM_129", {}, None, {301: "hotel_3f"}),
+    "tourist_bureau": _room("HEAHEA_ROOM_130", {}, 90),
+    "boutique": _room("HEAHEA_ROOM_152", {}, 90),
+    "center": _room("HEAHEA_ROOM_158", _center_people("HEAHEA_ROOM_158"), 90),
+    "surf_association": _room("HEAHEA_ROOM_156", {}, 90),
+    "gamefreak": _room("HEAHEA_ROOM_131", {}, 90, {302: "gamefreak_2f"}),
+    "gamefreak_2f": _room("HEAHEA_ROOM_132", {}, None, {303: "gamefreak", 304: "gamefreak_3f", 305: "gamefreak_office"}),
+    "gamefreak_3f": _room("HEAHEA_ROOM_133", {}, None, {306: "gamefreak_2f", 307: "aether_office"}),
+    "gamefreak_office": _room("HEAHEA_ROOM_134", {}, None, {301: "gamefreak_2f"}),
+    "aether_office": _room("HEAHEA_ROOM_135", {}, None, {301: "gamefreak_3f"}),
+    "lab": _room("HEAHEA_ROOM_136", {}, 90),
+}, exits={301: ("g", "ALOLA_ROUTE_4"), 305: ("h", "HEAHEA_BEACH"), 306: ("h", "HEAHEA_BEACH"), 302: (">", "ALOLA_ROUTE_6")})
+_rooms_out(HEAHEA_CITY, {r: tuple(int(v) for v in xy.split(",")) for xy, r in HEAHEA_CITY["inside"].items()})
+_shut(HEAHEA_CITY, _rect(0, 0, 38, 36) + _geo_cells("ALOLA_ROUTE_4", "HEAHEA_CITY") + _rect(118, 0, 145, 25)
+      + _rect(139, 34, 145, 66))   # (the beach, Route 4, Route 6, the road to Hano)
+# The hotel's lift (no warp in the file: a lift scene in USUM) - the lobby's lift alcove and the 3F hall's landing.
+for _rk, _gk, _xy, _to in (("hotel", "HEAHEA_ROOM_124", (25, 6), "hotel_3f"), ("hotel_3f", "HEAHEA_ROOM_125", (23, 7), "hotel")):
+    _r = HEAHEA_CITY["rooms"][_rk]
+    _x, _y = _open_near(_gk, *_xy)
+    _r["art"][_y] = _r["art"][_y][:_x] + "k" + _r["art"][_y][_x + 1:]
+    _r["exits"]["k"] = "ROOM:" + _to
+_bar(HEAHEA_CITY, [(93, y) for y in range(45, 52)], [LANA_DONE],
+     ["Workers are fixing the road east. (It opens after Lana's trial at Brooklet Hill.)"])
+_bar(HEAHEA_CITY, _tiles(HEAHEA_CITY, ">"), [LANA_DONE], ["Route 6 is closed for now - Lillie said Paniola Town is the way to go."])
+_bar(HEAHEA_CITY, _tiles(HEAHEA_CITY, "g"), ["al_hotel_lillie"],
+     ["Lillie went on to the Tide Song Hotel, up the road north. Better meet her there first."])
+# Arriving (the ferry, or the beach from Mantine Surf): Lillie by the terminal; Dexio (Sun side) / Sina (Moon side) on the
+# way to the hotel - win: a Full Restore; Lillie in the hotel lobby sends you up Route 4 toward Paniola Town.
+HEAHEA_CITY["scenes"] = [
+    {"trigger": {"zone": [8, 42, 60, 56]}, "condition": [GRAND_DONE, "not:al_heahea_lillie"], "flag": "al_heahea_lillie",
+     "cast": [{"sheet": LILLIE, "from": list(_open_near("HEAHEA_CITY", 24, 47)), "to": "player",
+               "lines": ["Lillie: Oh! You made it to Akala Island!",
+                         "Lillie: Professor Kukui booked rooms at the Tide Song Hotel. I'm heading there now - it's just up "
+                         "the road, north of the shops. Please come by!"]}]}] + [
+    {"trigger": {"zone": [60, 30, 75, 44]}, "condition": ["al_heahea_lillie", "not:al_heahea_tourist", side],
+     "flag": "al_heahea_tourist_seen",
+     "cast": [{"sheet": sheet, "from": list(_open_near("HEAHEA_CITY", 68, 33)), "to": "player",
+               "lines": ["%s: You're doing the island challenge? We're visiting from Kalos - show us an Alolan battle!" % who],
+               "then": "event:" + ev}]}
+    for side, sheet, who, ev in ((SIDE_SUN, "kx_dexio.png", "Dexio", "al_dexio"), (_SIDE_MOON, "kx_sina.png", "Sina", "al_sina"))]
+_add_person(HEAHEA_CITY["rooms"]["hotel"], *_open_near("HEAHEA_ROOM_124", 24, 19), [
+    {"text": "Lillie", "action": "EVENT", "_look": _LILLIE, "condition": ["al_heahea_lillie", "not:al_hotel_lillie"],
+     "event": {"lines": ["Lillie: You came! Nebby's resting in the room - it's been so quiet today.",
+                         "Lillie: Hau went on ahead up Route 4, to Paniola Town. The captains' trials on Akala start "
+                         "from there. Good luck!"], "flag": "al_hotel_lillie"}},
+    _say("Lillie", "Lillie: Route 4 starts just east of here, past the hotel's loop. Paniola Town is up the road.",
+         _look=_LILLIE, condition=["al_hotel_lillie"])])
+_items(HEAHEA_CITY, "HEAHEA_CITY", "heahea")
+for _rk, _gk in (("hotel", "HEAHEA_ROOM_124"), ("hotel_3f", "HEAHEA_ROOM_125"), ("hotel_126", "HEAHEA_ROOM_126"),
+                 ("hotel_127", "HEAHEA_ROOM_127"), ("hotel_128", "HEAHEA_ROOM_128"), ("hotel_129", "HEAHEA_ROOM_129"),
+                 ("lab", "HEAHEA_ROOM_136")):
+    _items(HEAHEA_CITY["rooms"][_rk], _gk, _gk.lower())
+# (Hau'oli's marina: the ferry to Heahea once Melemele's grand trial is done - SM's way across; USUM's is Mantine Surf)
+_add_person(HAUOLI_CITY["rooms"]["marina"], *_open_near("HAUOLI_ROOM_68", 13, 9), [
+    _say("Sailor", "Sailor: The ferry to Akala Island runs for trial-goers - clear Melemele's grand trial first!",
+         _look=_SAILOR, condition=["not:" + GRAND_DONE]),
+    {"text": "Ferry", "action": "EVENT", "_look": _SAILOR, "condition": [GRAND_DONE],
+     "event": {"lines": ["Sailor: Off to Akala Island? Heahea City, here we come!"], "travel": "HEAHEA_CITY",
+               "land": ["ferry"] + list(_land("HEAHEA_ROOM_123"))}}])
+
+# ------------------------------------------------------------------------------------------------------------ Route 4
+ALOLA_ROUTE_4 = route("ALOLA_ROUTE_4", {}, exits={301: ("e", "HEAHEA_CITY")})
+_spots(ALOLA_ROUTE_4, "ALOLA_ROUTE_4", [(18, 20, "Bellhop Jody", "l"), (26, 26, "Collector Bryan", "l"),
+                                        (36, 6, "Sightseer Scotty", "d"), (42, 6, "Sightseer Perdita", "l"),
+                                        (8, 6, "Cook Ernie", "r")])
+_items(ALOLA_ROUTE_4, "ALOLA_ROUTE_4", "route4")
+
+# ------------------------------------------------------------------------------------------------------------ Paniola Town
+# Doors: 304 -> 110 Kiawe's house (111 the 2F hall, 112 / 113 rooms), 305 -> 162 the Pokemon Center; 301 north -> Paniola
+# Ranch; its south edge meets Route 4 (world row 238).
+_MAGMAR = [{"text": "Magmar", "action": "EVENT", "_look": "mon:126", "no_tag": True, "condition": ["not:al_kiawe_quickball"],
+            "event": {"lines": ["Magmar: Maag! (It holds out a Quick Ball.)", "{player_name} received a Quick Ball!"],
+                      "gift_item": {"QUICK_BALL": 1}, "flag": "al_kiawe_quickball"}},
+           _say("Magmar", "Magmar: Mag mag! (It looks pleased with itself.)", _look="mon:126", no_tag=True,
+                condition=["al_kiawe_quickball"])]
+PANIOLA_TOWN = town("PANIOLA_TOWN", {}, {304: ("house", "kiawe"), 305: ("center", "center")}, {
+    "kiawe": _room("PANIOLA_ROOM_110", {}, 89, {302: "kiawe_2f"}),
+    "kiawe_2f": _room("PANIOLA_ROOM_111", {8: _MAGMAR}, None, {303: "kiawe", 304: "kiawe_112", 305: "kiawe_113"}),
+    "kiawe_112": _room("PANIOLA_ROOM_112", {}, None, {306: "kiawe_2f", 307: "kiawe_113"}),
+    "kiawe_113": _room("PANIOLA_ROOM_113", {}, None, {308: "kiawe_2f", 309: "kiawe_112"}),
+    "center": _room("PANIOLA_ROOM_162", _center_people("PANIOLA_ROOM_162"), 89),
+}, exits={301: ("g", "PANIOLA_RANCH")})
+_rooms_out(PANIOLA_TOWN, {r: tuple(int(v) for v in xy.split(",")) for xy, r in PANIOLA_TOWN["inside"].items()})
+_link("PANIOLA_TOWN", PANIOLA_TOWN, "ALOLA_ROUTE_4", ALOLA_ROUTE_4)
+_shut(PANIOLA_TOWN, _rect(28, 22, 39, 31))   # (the corner east of the hay: Route 6's side - USUM reaches it from
+#  Route 6 (its warp 303, TM88): batch 5)
+# Hau meets you as you come in from Route 4 (USUM part 7: his Z-Ring from Hala, his starter's Z-Move - Ultra Moon's 76-78:
+# the starter strong against yours, holding the Normalium Z) - a Dire Hit after; then the Skull grunt in the town's
+# north-west (trainer 646, Alolan Rattata Lv. 14).
+PANIOLA_TOWN["scenes"] = [
+    {"trigger": {"zone": [16, 28, 28, 39]}, "condition": ["al_hotel_lillie", "not:al_paniola_hau"], "flag": "al_paniola_hau_seen",
+     "cast": [{"sheet": HAU, "from": list(_open_near("PANIOLA_TOWN", 22, 30)), "to": "player",
+               "lines": ["Hau: There you are! Guess what - Tutu gave me a Z-Ring too, after his grand trial!",
+                         "Hau: I've been dying to see my partner's Z-Move. Battle me!"],
+               "then": "event:al_paniola_hau"}]}]
+_people(PANIOLA_TOWN, "PANIOLA_TOWN", {
+    7: _town_trainer("Team Skull Grunt", "SKULL", "skull_grunt.png", "al_skull_m.png", [2001], [14], "al_paniola_grunt",
+                     "Grunt: Aw, man! Skull's gettin' beat all over Akala!", "Grunt: Tch. We were just messin' around...",
+                     ["al_paniola_hau"]),
+    8: _say("Team Skull Grunt", "Grunt: Yo, this town's got nothin' but Tauros and hay. Borin'!", _look="sheet:al_skull_m.png",
+            condition=["not:al_paniola_grunt"]),
+})
+_items(PANIOLA_TOWN, "PANIOLA_TOWN", "paniola")
+_items(PANIOLA_TOWN["rooms"]["kiawe"], "PANIOLA_ROOM_110", "kiawe")
+
+# ------------------------------------------------------------------------------------------------------------ Paniola Ranch
+# Its own world (zone 150): 303 -> Paniola Town, 302 -> Route 5, 301 -> Route 6 (blocked: USUM's south road till later),
+# 305 -> 149 the Pokemon Nursery, 304 -> 151 Moomoo Paddock. Nursery: an Egg on your first visit (USUM's Eevee).
+# Paddock: Mallow registers Stoutland (Stoutland Search: a flag till the Ride Pager card - questions/ALOLA.md 9), the
+# Tauros spoiling for a fight and its breeder Wesley (trainer 390, Lv. 15): a Scope Lens.
+_NURSERY = {3: [{"text": "Nursery Lady", "action": "EVENT", "_look": "sheet:kx_breeder_f.png", "condition": ["not:al_nursery_egg"],
+                 "event": {"lines": ["Nursery Lady: Welcome to the Pokemon Nursery! Oh, a Trainer on the island challenge? "
+                                     "This Egg turned up on the ranch this morning - would you look after it?"],
+                           "gift_egg": 133, "flag": "al_nursery_egg"}},
+                _say("Nursery Lady", "Nursery Lady: Keep that Egg with you as you walk - it'll hatch in no time!",
+                     _look="sheet:kx_breeder_f.png", condition=["al_nursery_egg"])]}
+_PADDOCK = {
+    8: [{"text": "Mallow", "action": "EVENT", "_look": _MALLOW, "condition": ["not:al_ride_stoutland"],
+         "event": {"lines": ["Mallow: Oh, hi! I'm Mallow - a trial captain! I'm getting Moomoo Milk for my recipes.",
+                             "Mallow: Here, let me register Stoutland to your Ride Pager. It sniffs out hidden items!",
+                             "(Stoutland was registered to the Ride Pager!)",
+                             "Mallow: My friend Lana's trial is at Brooklet Hill, past Route 5. Mine's after that, in Lush Jungle!"],
+                   "flag": "al_ride_stoutland"}},
+        _say("Mallow", "Mallow: Lana's waiting at Brooklet Hill - north up Route 5, then west!", _look=_MALLOW,
+             condition=["al_ride_stoutland"])],
+    1: [{"text": "Pokemon Breeder Wesley", "action": "EVENT", "_look": "sheet:kx_breeder_m.png", "condition": ["not:al_paddock_tauros"],
+         "event": {"lines": ["Wesley: My Tauros wants a fight - and so do I! Let's go!"], "flag": "al_paddock_tauros",
+                   "battle": dict(_fight("Pokemon Breeder Wesley", "POKEMON_BREEDER", "pt_breeder_m.png", [128], [15], None,
+                                         "Wesley: Whoa! You tamed that charge! Take this Scope Lens."),
+                                  rewards={"balls": 2, "SCOPE_LENS": 1})}},
+        _say("Pokemon Breeder Wesley", "Wesley: Keep that Scope Lens - it helps a Pokemon land critical hits.",
+             _look="sheet:kx_breeder_m.png", condition=["al_paddock_tauros"])],
+    10: _say("Tauros", "Tauros: Brrrooh! (It paws at the ground.)", _look="mon:128", no_tag=True),
+}
+PANIOLA_RANCH = route("PANIOLA_RANCH", {}, exits={303: ("e", "PANIOLA_TOWN"), 302: ("f", "ALOLA_ROUTE_5"),
+                                                  301: (">", "ALOLA_ROUTE_6")},
+                      doors={305: ("house", "nursery"), 304: ("house", "paddock")},
+                      rooms={"nursery": _room("PANIOLA_NURSERY", _NURSERY, 150), "paddock": _room("MOOMOO_PADDOCK", _PADDOCK, 150)})
+_rooms_out(PANIOLA_RANCH, {r: tuple(int(v) for v in xy.split(",")) for xy, r in PANIOLA_RANCH["inside"].items()})
+_bar(PANIOLA_RANCH, _tiles(PANIOLA_RANCH, ">"), [LANA_DONE], ["Hay bales block the road south to Route 6 for now."])
+_spots(PANIOLA_RANCH, "PANIOLA_RANCH", [(12, 27, "Madame Elizabeth", "d"), (20, 25, "Pokemon Breeder Glenn", "l"),
+                                        (45, 36, "Gentleman Gerald", "u"), (38, 27, "Rising Star Micah", "d")])
+_items(PANIOLA_RANCH, "PANIOLA_RANCH", "ranch")
+_items(PANIOLA_RANCH["rooms"]["paddock"], "MOOMOO_PADDOCK", "paddock")
+
+# ------------------------------------------------------------------------------------------------------------ Route 5
+# The south half (zone 81): 301 -> Paniola Ranch, 302 -> Brooklet Hill, 305 -> 163 the Pokemon Center. Gladion (the file's
+# person 1, by Hau - person 2) has just beaten Hau: his battle (Ultra Moon 79: Zorua 17, Type: Null 18, Zubat 17), then
+# Hau's three Revives. (USUM's Trial Guide Bronson waits for the others to be beaten: here he simply stands.)
+ALOLA_ROUTE_5 = route("ALOLA_ROUTE_5", {}, exits={301: ("e", "PANIOLA_RANCH"), 302: ("f", "BROOKLET_HILL")},
+                      doors={305: ("center", "center")},
+                      rooms={"center": _room("ALOLA_R5_ROOM_163", _center_people("ALOLA_R5_ROOM_163"), 81)})
+_rooms_out(ALOLA_ROUTE_5, {r: tuple(int(v) for v in xy.split(",")) for xy, r in ALOLA_ROUTE_5["inside"].items()})
+_people(ALOLA_ROUTE_5, "ALOLA_ROUTE_5", {
+    1: [{"text": "Gladion", "action": "EVENT", "_look": _GLADION, "condition": ["not:al_r5_gladion"],
+         "event": {"lines": ["Hau: Aww... he beat me flat.",
+                             "???: ...You're the one who's been clearing trials. I'm Gladion. I do jobs for Team Skull.",
+                             "Gladion: Type: Null and I need to get stronger. You'll do. Battle me."],
+                   "flag": "al_r5_gladion",
+                   "battle": _fight("Team Skull Gladion", "SKULL", "gladion.png", [570, 772, 41], [17, 18, 17],
+                                    {570: ["FEINT-ATTACK", "SCRATCH"], 772: ["TACKLE", "PURSUIT"], 41: ["BITE", "WING-ATTACK"]},
+                                    "Gladion: ...Not strong enough. Not yet.", balls=3, is_boss_battle=True)}}],
+    2: [_say("Hau", "Hau: That guy's Pokemon was something else...", _look=_HAU, condition=["not:al_r5_gladion"]),
+        {"text": "Hau", "action": "EVENT", "_look": _HAU, "condition": ["al_r5_gladion", "not:al_r5_revives"],
+         "event": {"lines": ["Hau: Did you see those Skull grunts come and drag Gladion off? Saying he'll never be one of them...",
+                             "Hau: Anyway - you beat him! Take these, for your trial at Brooklet Hill.",
+                             "{player_name} received 3 Revives!"], "gift_item": {"REVIVE": 3}, "flag": "al_r5_revives"}},
+        _say("Hau", "Hau: I'm gonna train some more. Lana's trial is at Brooklet Hill - just west of here!", _look=_HAU,
+             condition=["al_r5_revives"])]})
+_bar(ALOLA_ROUTE_5, _tiles(ALOLA_ROUTE_5, "f"), ["al_r5_gladion"],
+     ["(Voices and the sounds of a battle carry from up the path... Better see what's going on first.)"])
+_spots(ALOLA_ROUTE_5, "ALOLA_ROUTE_5", [(12, 15, "Preschooler Isa", "r"), (12, 16, "Preschooler Nico", "r"),
+                                        (55, 20, "Pokemon Breeder Yuka", "d"), (64, 16, "Rising Star Lauren", "l"),
+                                        (64, 17, "Rising Star Justin", "l"), (72, 20, "Pokemon Breeder Cory", "l"),
+                                        (75, 30, "Trial Guide Bronson", "u")])
+_items(ALOLA_ROUTE_5, "ALOLA_ROUTE_5", "route5")
+
+# ------------------------------------------------------------------------------------------------------------ Brooklet Hill
+# Lana's trial (USUM part 8; Jordan 11-30, questions/ALOLA.md 9, 13-14: walked as in USUM, the full Totem battle): Lana at
+# the entrance; at the second lake she registers Lapras (LAPRAS_PADDLE: swims the water - hms.RIDE_ITEMS); a splash each
+# of Dewpider and Wishiwashi in the second and third lakes; only the Wishiwashi must be beaten. With both beaten it rains
+# over the hill (the area's story_weather) till the trial's done, and the Captain's Gate (the den's door) opens. The den:
+# Totem Araquanid Lv. 20 (aura +1 Speed, a Wacan Berry; allies Dewpider, then Masquerain, Lv. 18), then the Waterium Z,
+# the Fishing Rod (SUPER_ROD: USUM has one rod) and ten Dive Balls.
+BROOKLET_HILL = route("BROOKLET_HILL", {}, exits={301: ("e", "ALOLA_ROUTE_5")}, doors={302: ("house", "den")},
+                      rooms={"den": _room("BROOKLET_HILL_DEN", {}, 103)})
+_rooms_out(BROOKLET_HILL, {r: tuple(int(v) for v in xy.split(",")) for xy, r in BROOKLET_HILL["inside"].items()})
+_add_person(BROOKLET_HILL, *_open_near("BROOKLET_HILL", 84, 11), [
+    {"text": "Captain Lana", "action": "EVENT", "_look": _LANA, "condition": ["not:al_lana_start"],
+     "event": {"lines": ["Lana: ...Oh. You're the challenger? I'm Lana, captain of the water trial.",
+                         "Lana: Something's making splashes in the lakes up ahead. Find out what - and deal with it. "
+                         "Meet me at the second lake."], "flag": "al_lana_start"}},
+    _say("Captain Lana", "Lana: The second lake is past the first one, down the path south.", _look=_LANA,
+         condition=["al_lana_start"])])
+_add_person(BROOKLET_HILL, *_open_near("BROOKLET_HILL", 44, 41), [
+    _say("Captain Lana", "Lana: Talk to me at the entrance first.", _look=_LANA, condition=["not:al_lana_start"]),
+    {"text": "Captain Lana", "action": "EVENT", "_look": _LANA, "condition": ["al_lana_start", "not:al_lapras_paddle"],
+     "event": {"lines": ["Lana: Here's the second lake. You'll need to swim it - let me register Lapras to your Ride Pager.",
+                         "(Lapras Paddle was registered to the Ride Pager! You can swim across water now.)",
+                         "Lana: Check the splashes. Something's in there... and it's not alone."],
+               "gift_item": {"LAPRAS_PADDLE": 1}, "flag": "al_lapras_paddle"}},
+    _say("Captain Lana", "Lana: Clear the splashes in this lake and the next. Then the Captain's Gate opens.", _look=_LANA,
+         condition=["al_lapras_paddle", "not:" + LANA_DONE]),
+    _say("Captain Lana", "Lana: Nicely done. ...I'm going to go fishing now.", _look=_LANA, condition=[LANA_DONE])])
+
+
+def _splash(flag, sid, level, moves, cond):
+    return [{"text": "Splash", "action": "EVENT", "_look": "mon:%d" % sid, "no_tag": True, "condition": list(cond) + ["not:" + flag],
+             "event": {"lines": ["(The water churns... A Pokemon leaps out of the splash!)"], "flag": flag,
+                       "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "lana.png", "team": [sid],
+                                  "levels": [level], "movesets": {str(sid): moves}, "rewards": {"balls": 0},
+                                  "is_boss_battle": True, "no_catch": True,
+                                  "dialogue": {"player_won": ["(The splash dies down.)"]}}}}]
+
+
+_WISHI = ["HELPING-HAND", "FEINT-ATTACK", "BRINE", "AQUA-RING"]
+_DEW = ["INFESTATION", "SPIDER-WEB", "BUG-BITE", "BUBBLE-BEAM"]
+for _xy, _f, _sid, _lv, _mv, _c in (((30, 46), "al_bh_dew1", 751, 17, _DEW, ["not:" + LANA_DONE]),
+                                    ((32, 60), "al_bh_wishi1", 746, 17, _WISHI, ["not:" + LANA_DONE]),
+                                    ((45, 86), "al_bh_wishi2", 746, 18, _WISHI, ["not:" + LANA_DONE]),
+                                    ((44, 96), "al_bh_dew2", 751, 18, _DEW, ["not:" + LANA_DONE])):
+    _add_person(BROOKLET_HILL, *_open_near("BROOKLET_HILL", *_xy, ok="o"), _splash(_f, _sid, _lv, _mv, _c))
+_bar(BROOKLET_HILL, _tiles(BROOKLET_HILL, "D"), ["al_bh_wishi1", "al_bh_wishi2"],
+     ["(The Captain's Gate is shut.) Lana: Deal with the splashes in both lakes first - the Wishiwashi."])
+_spots(BROOKLET_HILL, "BROOKLET_HILL", [(48, 21, "Fisherman Ernest", "r"), (52, 28, "Backpacker Mikiko", "l"),
+                                        (40, 39, "Fisherman Herbert", "d"), (20, 41, "Fisherman Hal", "r"),
+                                        (37, 99, "Fisherman Carl", "u")])
+_den = BROOKLET_HILL["rooms"]["den"]
+_add_person(_den, *_open_near("BROOKLET_HILL_DEN", 38, 28, ok="o"), [
+    {"text": "Totem", "action": "EVENT", "_look": "unseen", "no_tag": True, "condition": ["not:" + LANA_DONE],
+     "event": {"lines": ["(A small splash ripples in the middle of the den... The Wishiwashi scatter - something huge rises "
+                         "from the water!)", "Totem Araquanid appears! Its aura flares up!"],
+               "flag": LANA_DONE, "also_flags": ["BROOKLET_HILL_boss_defeated"],
+               "battle": {"name": "Totem Araquanid", "class": "POKEMON", "sprite": "lana.png", "team": [752], "levels": [20],
+                          "movesets": {"752": ["LEECH-LIFE", "BUBBLE", "BITE", "AURORA-BEAM"]}, "held": ["WACAN_BERRY"],
+                          "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+                          "totem": {"aura": {"SPE": 1},
+                                    "ally": {"id": 751, "level": 18, "moves": ["STICKY-WEB", "RAIN-DANCE", "BUG-BITE", "BUBBLE"]},
+                                    "ally2": {"id": 284, "level": 18,
+                                              "moves": ["SCARY-FACE", "STUN-SPORE", "TAILWIND", "BUG-BITE"]}},
+                          "dialogue": {"player_won": ["(Totem Araquanid sinks back beneath the water.)"]}}}}])
+_add_person(_den, *_open_near("BROOKLET_HILL_DEN", 35, 26), [
+    _say("Captain Lana", "Lana: The Totem waits out there. It rains in every battle here - Water moves hit harder.",
+         _look=_LANA, condition=["not:" + LANA_DONE]),
+    {"text": "Captain Lana", "action": "EVENT", "_look": _LANA, "condition": [LANA_DONE, "not:al_waterium"],
+     "event": {"lines": ["Lana: You did it. My trial is complete. Take the Waterium Z - and this pose: Hydro Vortex.",
+                         "{player_name} received the Waterium Z!",
+                         "Lana: And a Fishing Rod I made, with ten Dive Balls. Cast it at the rock piles under the water.",
+                         "{player_name} received the Fishing Rod and 10 Dive Balls!",
+                         "Lana: Kiawe's trial is next - at Wela Volcano Park."],
+               "gift_item": {"WATERIUM_Z": 1, "SUPER_ROD": 1, "DIVE_BALL": 10}, "flag": "al_waterium", "heal": True}},
+    _say("Captain Lana", "Lana: Kiawe's waiting at Wela Volcano Park. Route 6 is open now - the road south from Paniola.",
+         _look=_LANA, condition=["al_waterium"])])
+_items(BROOKLET_HILL, "BROOKLET_HILL", "brooklet", water=True)
+_items(_den, "BROOKLET_HILL_DEN", "brooklet_den", water=True)
+
+MAPS.update({"HEAHEA_CITY": HEAHEA_CITY, "ALOLA_ROUTE_4": ALOLA_ROUTE_4, "PANIOLA_TOWN": PANIOLA_TOWN,
+             "PANIOLA_RANCH": PANIOLA_RANCH, "ALOLA_ROUTE_5": ALOLA_ROUTE_5, "BROOKLET_HILL": BROOKLET_HILL})
+
 
 # (Last, once every map is in MAPS - open tiles over gaps in the file's 3D scene (crop edges, ground another world holds):
 #  live3d's covers() would fall back to flat tiles. Listed from the game's own Scene.holes(), alola_holes.json.)
