@@ -432,7 +432,7 @@ def trainer_team_levels(game, area_key, size, boss=False):
     top = trainer_level(game, area_key, boss)
     band = capped_band(game, area_key)
     low = band[0] if band else 2   # (at the cap, the rest of the team stays in the band too)
-    return [max(low, top - (size - 1 - i)) for i in range(size)]
+    return [min(100, max(low, top - (size - 1 - i))) for i in range(size)]   # (never above Lv 100, 11-30)
 
 
 def elite_levels(region, index, size):

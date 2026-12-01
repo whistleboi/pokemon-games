@@ -290,6 +290,25 @@
    612
   ]
  },
+ "168": {
+  "b2_id": 168,
+  "class": "CLERK_M",
+  "levels": [
+   27,
+   27,
+   27
+  ],
+  "name": "Clerk M Isaac",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "b2_clerk_m.png",
+  "team": [
+   551,
+   551,
+   536
+  ]
+ },
  "196": {
   "b2_id": 196,
   "class": "HARLEQUIN",
@@ -322,6 +341,55 @@
   "team": [
    543,
    540
+  ]
+ },
+ "201": {
+  "b2_id": 201,
+  "class": "WORKER",
+  "levels": [
+   28,
+   28
+  ],
+  "name": "Worker Felix",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   536,
+   529
+  ]
+ },
+ "202": {
+  "b2_id": 202,
+  "class": "WORKER",
+  "levels": [
+   28,
+   28
+  ],
+  "name": "Worker Sterling",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   551,
+   529
+  ]
+ },
+ "203": {
+  "b2_id": 203,
+  "class": "WORKER",
+  "levels": [
+   29
+  ],
+  "name": "Worker Don",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_worker.png",
+  "team": [
+   552
   ]
  },
  "21": {
@@ -513,6 +581,25 @@
    544,
    557,
    542
+  ]
+ },
+ "221": {
+  "b2_id": 221,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   34,
+   34,
+   34
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   505,
+   552,
+   552
   ]
  },
  "222": {
@@ -1426,6 +1513,55 @@
    551
   ]
  },
+ "302": {
+  "b2_id": 302,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   32,
+   32,
+   32
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   505,
+   552,
+   559
+  ]
+ },
+ "303": {
+  "b2_id": 303,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   34
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   505
+  ]
+ },
+ "304": {
+  "b2_id": 304,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   34
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   559
+  ]
+ },
  "309": {
   "b2_id": 309,
   "class": "TEAM_PLASMA",
@@ -1439,6 +1575,23 @@
   "sprite": "team_plasma.png",
   "team": [
    509
+  ]
+ },
+ "312": {
+  "b2_id": 312,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   33,
+   33
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 3
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   510,
+   510
   ]
  },
  "403": {
@@ -1814,6 +1967,50 @@
    511,
    517,
    499
+  ]
+ },
+ "513": {
+  "b2_id": 513,
+  "battle_options": {
+   "double": true
+  },
+  "class": "ACE_TRAINER",
+  "levels": [
+   39,
+   39,
+   39
+  ],
+  "name": "Ace Trainer Eileen",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   512,
+   514,
+   516
+  ]
+ },
+ "514": {
+  "b2_id": 514,
+  "battle_options": {
+   "double": true
+  },
+  "class": "ACE_TRAINER",
+  "levels": [
+   39,
+   39,
+   39
+  ],
+  "name": "Ace Trainer Lou",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   514,
+   516,
+   512
   ]
  },
  "520": {
@@ -2905,6 +3102,50 @@
    495
   ]
  },
+ "604": {
+  "b2_id": 604,
+  "battle_options": {
+   "double": true
+  },
+  "class": "ACE_TRAINER",
+  "levels": [
+   39,
+   39,
+   39
+  ],
+  "name": "Ace Trainer Eileen",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   619,
+   605,
+   624
+  ]
+ },
+ "605": {
+  "b2_id": 605,
+  "battle_options": {
+   "double": true
+  },
+  "class": "ACE_TRAINER",
+  "levels": [
+   39,
+   39,
+   39
+  ],
+  "name": "Ace Trainer Lou",
+  "rewards": {
+   "balls": 4
+  },
+  "sprite": "ace_trainer.png",
+  "team": [
+   619,
+   605,
+   624
+  ]
+ },
  "61": {
   "b2_id": 61,
   "class": "TRAINER",
@@ -2918,6 +3159,21 @@
   "sprite": "trainer.png",
   "team": [
    498
+  ]
+ },
+ "612": {
+  "b2_id": 612,
+  "class": "TEAM_PLASMA",
+  "levels": [
+   34
+  ],
+  "name": "Team Plasma Grunt",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "team_plasma.png",
+  "team": [
+   510
   ]
  },
  "62": {
@@ -3139,6 +3395,21 @@
    532
   ]
  },
+ "86": {
+  "b2_id": 86,
+  "class": "SCHOOL_KID",
+  "levels": [
+   17
+  ],
+  "name": "School Kid Carter",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "school_kid.png",
+  "team": [
+   504
+  ]
+ },
  "89": {
   "b2_id": 89,
   "class": "TEAM_PLASMA",
@@ -3248,6 +3519,21 @@
    515,
    520,
    496
+  ]
+ },
+ "95": {
+  "b2_id": 95,
+  "class": "CLERK_F",
+  "levels": [
+   29
+  ],
+  "name": "Clerk F Katie",
+  "rewards": {
+   "balls": 2
+  },
+  "sprite": "b2_clerk_f.png",
+  "team": [
+   529
   ]
  },
  "97": {

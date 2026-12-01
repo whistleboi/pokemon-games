@@ -26,7 +26,7 @@ KINDS = {   # kind: (shop name, the dream, goods by shop rank: rank 1 first, eac
     "dojo": ("Dojo", "I want to train other people's Pokemon and make them strong!",
              ["HEALTH_WING", "MUSCLE_WING", "RESIST_WING", "GENIUS_WING", "CLEVER_WING", "SWIFT_WING", "PROTEIN", "IRON",
               "CARBOS", "HP_UP"]),
-    "antique": ("Antique Shop", "I want to collect rare things and surprise everyone!",
+    "antique": ("Antique Shop", "I want to collect rare things and surprise everyone!",   # (goods: ANTIQUE below - these only for the old Mart list)
                 ["RED_SHARD", "BLUE_SHARD", "YELLOW_SHARD", "GREEN_SHARD", "FIRE_STONE", "WATER_STONE", "THUNDER_STONE",
                  "LEAF_STONE", "MOON_STONE", "SUN_STONE"]),
     "raffle": ("Raffle Shop", "I want to run a raffle where anyone can win something great!",
@@ -39,6 +39,47 @@ KINDS = {   # kind: (shop name, the dream, goods by shop rank: rank 1 first, eac
                 ["EVERSTONE", "DESTINY_KNOT", "POWER_WEIGHT", "POWER_BRACER", "POWER_BELT", "POWER_LENS", "POWER_BAND",
                  "POWER_ANKLET", "LAX_INCENSE", "FULL_INCENSE"]),   # (11-24: Black 2's Nursery sells no charms: breeding incenses)
 }
+# The Antique Shop (11-30, B2W2's own - Bulbapedia's Join Avenue table): it sells unidentified things, and its owner appraises
+# what you buy into a Hard Stone or a surprise item. (min shop rank, name, price, contents for every owner, contents by the
+# owner's variation A-D). Rocks hold the Fossils (the Cover and Plume Fossils: variations C and D), Boxes the evolution items,
+# Stones the evolution stones. The Rocks' and Stones' two variation lists are shared A / B and C / D (the page lists two).
+_ROCK = (["HARD_STONE", "FLOAT_STONE", "EVERSTONE", "RARE_BONE"],
+         {"A": ["HELIX_FOSSIL", "ROOT_FOSSIL", "ARMOR_FOSSIL", "OLD_AMBER", "ROCK_GEM"],
+          "B": ["HELIX_FOSSIL", "ROOT_FOSSIL", "ARMOR_FOSSIL", "OLD_AMBER", "ROCK_GEM"],
+          "C": ["DOME_FOSSIL", "CLAW_FOSSIL", "SKULL_FOSSIL", "COVER_FOSSIL", "PLUME_FOSSIL"],
+          "D": ["DOME_FOSSIL", "CLAW_FOSSIL", "SKULL_FOSSIL", "COVER_FOSSIL", "PLUME_FOSSIL"]})
+_BOX = (["HARD_STONE", "TINY_MUSHROOM", "BIG_MUSHROOM", "HEART_SCALE", "PEARL", "BIG_PEARL", "SACRED_ASH"],
+        {"A": ["MAGMARIZER", "PROTECTOR", "REAPER_CLOTH"], "B": ["KINGS_ROCK", "DEEP_SEA_SCALE", "DEEP_SEA_TOOTH"],
+         "C": ["ELECTIRIZER", "PRISM_SCALE", "DUBIOUS_DISC"], "D": ["METAL_COAT", "DRAGON_SCALE", "UPGRADE"]})
+_STONE = (["HARD_STONE", "FLOAT_STONE", "EVERSTONE"],
+          {"A": ["WATER_STONE", "THUNDER_STONE", "MOON_STONE", "DUSK_STONE", "DAWN_STONE"],
+           "B": ["WATER_STONE", "THUNDER_STONE", "MOON_STONE", "DUSK_STONE", "DAWN_STONE"],
+           "C": ["FIRE_STONE", "LEAF_STONE", "SUN_STONE", "SHINY_STONE", "ODD_KEYSTONE"],
+           "D": ["FIRE_STONE", "LEAF_STONE", "SUN_STONE", "SHINY_STONE", "ODD_KEYSTONE"]})
+_CHUNK = (["HARD_STONE", "RED_SHARD", "GREEN_SHARD", "BLUE_SHARD", "YELLOW_SHARD", "POKE_BALLS", "GREAT_BALL", "ULTRA_BALL", "NUGGET",
+           "BIG_NUGGET"], {})
+ANTIQUE = [(1, "Chunk C Rank", 500, _CHUNK), (3, "Chunk B Rank", 750, _CHUNK), (6, "Chunk A Rank", 1500, _CHUNK),
+           (9, "Chunk S Rank", 2000, _CHUNK),
+           (3, "Jagged Rock", 300, _ROCK), (7, "Rugged Rock", 400, _ROCK), (8, "Rough Rock", 500, _ROCK), (10, "Polished Rock", 600, _ROCK),
+           (1, "Super Big Box", 350, _BOX), (4, "Big Box", 450, _BOX), (7, "Ordinary Box", 650, _BOX), (10, "Small Box", 750, _BOX),
+           (2, "Dirty Stone", 200, _STONE), (5, "Black Stone", 300, _STONE), (8, "Dingy Stone", 400, _STONE), (10, "Dusty Stone", 500, _STONE)]
+
+
+def variant(lot):
+    """The owner's variation (A-D), fixed by their name (B2W2: each owner's shop finds its own kind of surprise)."""
+    return "ABCD"[sum(map(ord, str(lot.get("owner", "")))) % 4]
+
+
+def appraise(lot, which, rng=random):
+    """What the owner finds in it: a Hard Stone or a surprise item, from every owner's list and theirs."""
+    _r, _n, _p, (common, by) = which
+    return rng.choice(list(common) + list(by.get(variant(lot), [])))
+
+
+def antique_stock(lot):
+    return [a for a in ANTIQUE if a[0] <= shop_rank(lot)]
+
+
 NAMES = ["Kirk", "Rosa", "Dean", "Amira", "Lewis", "Pia", "Omar", "Celia", "Hank", "Mina", "Theo", "Lila", "Ravi", "Noor",
          "Bram", "Iris", "Jude", "Vera", "Otto", "Sana"]
 REWARDS = {2: "POTION", 3: "GREAT_BALL", 5: "HYPER_POTION", 8: "RARE_CANDY", 10: "NUGGET", 15: "PP_UP", 20: "MASTER_BALL",
@@ -221,6 +262,25 @@ def event(state, ev, lines, show):
             show(["An empty lot. A visitor's dream could open a shop here."])
             return
         r = shop_rank(lot)
+        if lot["kind"] == "antique":   # (B2W2's: unidentified things, appraised by the owner)
+            def bought(c):
+                game.change_state(state)
+                if c is None:
+                    show([f"{lot['owner']}: Come by again! Who knows what turns up?"])
+                    return
+                if story.money < c[2]:
+                    show([f"{lot['owner']}: That's ${c[2]:,}... you've got ${story.money:,}. Come back with a little more!"])
+                    return
+                story.money -= c[2]
+                got = appraise(lot, c)
+                story.add_item(got)
+                from src.world import hms
+                show([f"You bought the {c[1]} for ${c[2]:,}.", f"{lot['owner']}: Let's have a look... Oh! It's a {hms.item_name(got)}!",
+                      f"You received the {hms.item_name(got)}!"] + _grow(story, d, lot, 1))
+            choices = [(f"{a[1]}  ${a[2]:,}", a) for a in antique_stock(lot)]
+            _say_then(state, [f"{lot['owner']}: Welcome to my Antique Shop! (Shop rank {r}) Buy something, and I'll appraise it for you."],
+                      lambda: game.change_state(PickListState(game, state, "ANTIQUE SHOP", choices, bought)))
+            return
         goods = KINDS[lot["kind"]][2][:r]
         from src.pokemon import items as _items
         goods = [g for g in goods if _items.info(g) or _items.price(g)]

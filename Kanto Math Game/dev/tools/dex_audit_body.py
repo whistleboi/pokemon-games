@@ -105,6 +105,8 @@ def items_in(o, out, _seen=None):
                 out.update(str(x) for x in v.values())
             elif k == "gift_cycle" and isinstance(v, list):
                 out.update(str(x) for x in v)
+            elif k == "fossil_choice" and isinstance(v, dict):   # (Nacrene's Lenora: the Cover or the Plume Fossil, 11-30)
+                out.update(str(c) for c in v.get("choices") or [])
             elif k == "choose" and isinstance(v, dict) and v.get("gift"):   # (pick one item: Gateon's Eevee expert, the Bay Cave fossil)
                 out.update(str(c.get("value")) for c in v.get("choices") or [])
             elif isinstance(v, str) and v in SE and v not in _seen:   # (each story event once: they can name each other)
@@ -215,6 +217,21 @@ for region in regions:
         from src.pokemon import items as _it                                                                 #  Pokemon here can use)
         evo_items = set(g.loader.evolution_map.get("EVOLUTION_ITEMS", {})) | set(getattr(_it, "DEPARTMENT", []))
         have_items |= {i for i in evo_items if i not in getattr(_PM, "NEVER_SOLD", ())}
+    if "JOIN_AVENUE" in areas:   # (B2W2's Join Avenue: its shops' goods, the Antique Shop's appraisals - src/world/join_avenue.py)
+        from src.world import join_avenue as _ja
+        for _kind, (_n, _d, _goods) in _ja.KINDS.items():
+            if _kind != "antique":
+                have_items.update(_goods)
+        for _a in _ja.ANTIQUE:
+            have_items.update(_a[3][0])
+            for _l in _a[3][1].values():
+                have_items.update(_l)
+    _revive = any(t in json.dumps(P[k]) + json.dumps(T.get(k) or {}) for k in areas
+                  for t in ('"stoneman"', '"fossil_lab"', '"nacrene_museum"', '"ambrette_fossil_lab"'))
+    if _revive:   # (a Fossil this region gives, restored at its own lab or museum: town_kanto FOSSILS, 11-30)
+        for _it, _pid in FOSSILS.items():
+            if _it in have_items:
+                got.setdefault(int(_pid), set()).add(f"fossil:{_it}")
     need_item = {}
     base = set(got)
     # closure: evolution into this region's dex, breeding back down where there's a Day Care

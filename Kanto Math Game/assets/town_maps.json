@@ -444411,7 +444411,8 @@
   },
   "hidden": {
    "53,36": "HEART_SCALE",
-   "22,27": "BIG_MUSHROOM"
+   "22,27": "BIG_MUSHROOM",
+   "28,0": "POKE_BALLS"
   },
   "scenes": [
    {
@@ -449756,7 +449757,8 @@
      },
      "hidden": {
       "53,36": "HEART_SCALE",
-      "22,27": "BIG_MUSHROOM"
+      "22,27": "BIG_MUSHROOM",
+      "28,0": "POKE_BALLS"
      },
      "scenes": [
       {
@@ -451506,10 +451508,7 @@
     "Meet lots of Pokemon! Just off Floccesy Town."
    ]
   ],
-  "people": [],
-  "hidden": {
-   "28,31": "balls"
-  }
+  "people": []
  },
  "FLOCCESY_RANCH": {
   "art": [
@@ -459974,7 +459973,7 @@
  "VIRBANK_CITY": {
   "art": [
    "cccccccccccccccccccccccADAcccccccccccccccccccccccccccccccccccccc",
-   "ccccccccc.....ccccccccc.....cccccccccccccccccccccccccccccccccccc",
+   "ccccccccc....Nccccccccc.....cccccccccccccccccccccccccccccccccccc",
    "ccccccccc.cccccccccccc!..N..cccccccccccccccccccccccccccccccccccc",
    "ccccccccc.....cccccccc.......cccccccccc...cccccccccccccccccccccc",
    "ccccccccccccc.cccccccc.......cccccccccc....ccccccccccccccccccccc",
@@ -459982,11 +459981,11 @@
    "ccccccccccoooccccccccc.......ccccccccccNN..ccccccccccccccccccccc",
    "cccccccccooooocccccccc.......cccccccccc....ccccccccccccccccccccc",
    "cccccccccoooooc.cBDBc........ccCDCccccc......N.ccccccccccccccccc",
-   "cc...c!cccccccc................................ccccccccccccccccc",
+   "cc...c!cc.ccccc................................ccccccccccccccccc",
    "ED........;;;..................................ccccccccccccccccc",
    "cc........;;;..................................ccccccccccccccccc",
    "cc........;;;.............N....................ccccccccccccccccc",
-   "ccccccccccccccccc...cccccccc.cccccccccccccc....ccccccccccccccccc",
+   "ccccccccc.ccccccc...cccccccc.cccccccccccccc....ccccccccccccccccc",
    "ccc......ooooo...|||..oooooc......N............ccccccccccccccccc",
    "ccccccccccooocooc|||cocooooccccccccccccccccc...ccccccccccccccccc",
    "cccccccccccoooooc|||cooooooooooocccccccooooc...ccccccccccccccccc",
@@ -462327,6 +462326,21 @@
    ]
   ],
   "people": [
+   {
+    "text": "Poke Ball up the north path",
+    "action": "EVENT",
+    "flag_condition": "not b2_virbank_rare_candy",
+    "event": {
+     "lines": [
+      "You found a Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "b2_virbank_rare_candy"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
    {
     "text": "Pokestar guard",
     "action": "EVENT",
@@ -891947,7 +891961,7 @@
     ],
     "title": "Reversal Mountain",
     "hidden": {
-     "26,12": "WATER_GEM"
+     "25,11": "WATER_GEM"
     },
     "wild_tables": {
      "ALL": {
@@ -1044035,7 +1044049,10 @@
       "_look": "sheet:b2_c61.png"
      }
     ],
-    "title": "House"
+    "title": "House",
+    "hidden": {
+     "9,5": "FULL_RESTORE"
+    }
    },
    "honeymoon": {
     "theme": "room",
@@ -1156760,6 +1156777,10 @@
         2,
         2
        ],
+       "clear": [
+        "hall_of_fame_due_UNOVA_POKEMON_LEAGUE"
+       ],
+       "flag": "b2_hall_of_fame",
        "lines": [
         "...The new Champion headed for home."
        ]
@@ -1367414,7 +1367435,7 @@
      "c.................cc",
      "cccccc.......ccccccc",
      "cccccc.......ccccccc",
-     "ccc..........c...ccc",
+     "ccc...N......c...ccc",
      "cccccc.......ccccccc",
      "cccccc.....N.ccccccc",
      "cccccc.......ccccccc",
@@ -1368160,6 +1368181,38 @@
        ]
       },
       "_look": "sheet:w1_c16.png"
+     },
+     {
+      "text": "School Kid Carter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "School Kid Carter: Quiet in the library! ...But a quiet battle is fine."
+       ],
+       "battle": {
+        "class": "SCHOOL_KID",
+        "levels": [
+         17
+        ],
+        "name": "School Kid Carter",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "school_kid.png",
+        "team": [
+         504
+        ],
+        "dialogue": {
+         "player_won": [
+          "School Kid Carter: Shh... I lost."
+         ]
+        }
+       },
+       "flag": "w1_gym_carter",
+       "done": [
+        "School Kid Carter: Shh... I lost."
+       ]
+      }
      },
      {
       "text": "Gym guide",
@@ -1493478,7 +1493531,7 @@
      "cccccccccccccccccc.....cc",
      "cccccccccccccccccc.....cc",
      "ccccccccccccc...cc.....cc",
-     "ccccccccccccv..........cc",
+     "ccccccccccccv.........Ncc",
      "ccccccccccccc..........cc",
      "cccccccccc.............cc",
      "ccccccccccccccccccccccccc",
@@ -1494179,11 +1494232,51 @@
        "flag": "w1_rc_revive"
       },
       "_look": "sheet:w1_item_ball.png"
+     },
+     {
+      "text": "Team Plasma Grunt",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: Team Plasma is searching these ruins! Get lost!"
+       ],
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         34,
+         34,
+         34
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "team_plasma.png",
+        "team": [
+         505,
+         552,
+         552
+        ],
+        "dialogue": {
+         "player_won": [
+          "Grunt: Tch... the others are further down."
+         ]
+        }
+       },
+       "flag": "w1_rc_221",
+       "done": [
+        "Grunt: Tch... the others are further down."
+       ]
+      },
+      "condition": [
+       "w1_dt_reshiram",
+       "not:w1_rc_221"
+      ]
      }
     ],
     "title": "Relic Castle B1F",
     "hidden": {
-     "10,10": "ELIXIR"
+     "4,9": "ELIXIR"
     },
     "split": true,
     "barred": [
@@ -1497061,7 +1497154,10 @@
      }
     ],
     "title": "Relic Castle B4F",
-    "split": true
+    "split": true,
+    "hidden": {
+     "24,24": "SUPER_POTION"
+    }
    },
    "r165": {
     "theme": "room",
@@ -1508180,7 +1508276,10 @@
     },
     "people": [],
     "title": "Relic Castle",
-    "split": true
+    "split": true,
+    "hidden": {
+     "8,11": "PP_MAX"
+    }
    },
    "r188": {
     "theme": "room",
@@ -1557177,11 +1557276,11 @@
      "ccccccccccccccc.cccccccccccccccc",
      "ccccccccccccc.c.c.cccccccccccccc",
      "ccccccccccccc.c.c.cccccccccccccc",
-     "ccccccccccccccc.cccccccccccccccc",
-     "cccccccccccccc...ccccccccccccccc",
-     "cccccccccccccc...ccccccccccccccc",
-     "cccccccccccccc...ccccccccccccccc",
-     "ccccccccccccccc.cccccccccccccccc",
+     "ccccccccccccccc..N..Nccccccccccc",
+     "cccccccccccccc...ccc.ccccccccccc",
+     "cccccccccccccc...ccc.ccccccccccc",
+     "cccccccccccccc...ccc.ccccccccccc",
+     "cccccccccccN...NccccNccccccccccc",
      "cccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccc",
@@ -1558380,7 +1558479,175 @@
        ],
        "_look": "sheet:w1_c89.png"
       }
-     ]
+     ],
+     {
+      "text": "Clerk F Katie",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk Katie: Even a clerk digs in Clay's mine!"
+       ],
+       "battle": {
+        "class": "CLERK_F",
+        "levels": [
+         29
+        ],
+        "name": "Clerk F Katie",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "b2_clerk_f.png",
+        "team": [
+         529
+        ],
+        "dialogue": {
+         "player_won": [
+          "Clerk Katie: I'll stick to paperwork..."
+         ]
+        }
+       },
+       "flag": "w1_gym_katie",
+       "done": [
+        "Clerk Katie: I'll stick to paperwork..."
+       ]
+      }
+     },
+     {
+      "text": "Worker Sterling",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Worker Sterling: Hard hats on! Let's battle!"
+       ],
+       "battle": {
+        "class": "WORKER",
+        "levels": [
+         28,
+         28
+        ],
+        "name": "Worker Sterling",
+        "rewards": {
+         "balls": 3
+        },
+        "sprite": "b2_worker.png",
+        "team": [
+         551,
+         529
+        ],
+        "dialogue": {
+         "player_won": [
+          "Worker Sterling: Back to the drill, then."
+         ]
+        }
+       },
+       "flag": "w1_gym_sterling",
+       "done": [
+        "Worker Sterling: Back to the drill, then."
+       ]
+      }
+     },
+     {
+      "text": "Worker Don",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Worker Don: Clay's mine runs on hard work. And battles!"
+       ],
+       "battle": {
+        "class": "WORKER",
+        "levels": [
+         29
+        ],
+        "name": "Worker Don",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "b2_worker.png",
+        "team": [
+         552
+        ],
+        "dialogue": {
+         "player_won": [
+          "Worker Don: You dug deeper than me."
+         ]
+        }
+       },
+       "flag": "w1_gym_don",
+       "done": [
+        "Worker Don: You dug deeper than me."
+       ]
+      }
+     },
+     {
+      "text": "Clerk M Isaac",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Clerk Isaac: I keep the books down here. Let's tally a win!"
+       ],
+       "battle": {
+        "class": "CLERK_M",
+        "levels": [
+         27,
+         27,
+         27
+        ],
+        "name": "Clerk M Isaac",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "b2_clerk_m.png",
+        "team": [
+         551,
+         551,
+         536
+        ],
+        "dialogue": {
+         "player_won": [
+          "Clerk Isaac: That doesn't add up..."
+         ]
+        }
+       },
+       "flag": "w1_gym_isaac",
+       "done": [
+        "Clerk Isaac: That doesn't add up..."
+       ]
+      }
+     },
+     {
+      "text": "Worker Felix",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Worker Felix: Clay's at the bottom. You have to get past me!"
+       ],
+       "battle": {
+        "class": "WORKER",
+        "levels": [
+         28,
+         28
+        ],
+        "name": "Worker Felix",
+        "rewards": {
+         "balls": 3
+        },
+        "sprite": "b2_worker.png",
+        "team": [
+         536,
+         529
+        ],
+        "dialogue": {
+         "player_won": [
+          "Worker Felix: Go on down, then."
+         ]
+        }
+       },
+       "flag": "w1_gym_felix",
+       "done": [
+        "Worker Felix: Go on down, then."
+       ]
+      }
+     }
     ],
     "scenes": [
      {
@@ -1573342,7 +1573609,11 @@
       "_look": "sheet:w1_c64.png"
      }
     ],
-    "title": "Mistralton Cave"
+    "title": "Mistralton Cave",
+    "hidden": {
+     "20,3": "HYPER_POTION",
+     "3,17": "ELIXIR"
+    }
    },
    "mc2": {
     "theme": "room",
@@ -1574564,7 +1574835,12 @@
       "_look": "sheet:w1_item_ball.png"
      }
     ],
-    "title": "Mistralton Cave"
+    "title": "Mistralton Cave",
+    "hidden": {
+     "5,9": "PP_UP",
+     "19,27": "HYPER_POTION",
+     "7,28": "ULTRA_BALL"
+    }
    },
    "guidance": {
     "theme": "room",
@@ -1575807,7 +1576083,11 @@
       "_look": "sheet:w1_item_ball.png"
      }
     ],
-    "title": "Guidance Chamber"
+    "title": "Guidance Chamber",
+    "hidden": {
+     "28,7": "ULTRA_BALL",
+     "7,9": "CARBOS"
+    }
    }
   },
   "inside": {
@@ -1582835,9 +1583115,9 @@
    }
   },
   "hidden": {
-   "25,54": "HP_UP",
-   "40,11": "MAX_POTION",
-   "28,10": "ELIXIR"
+   "23,54": "HP_UP",
+   "38,11": "MAX_POTION",
+   "26,10": "ELIXIR"
   },
   "title": "Chargestone Cave (two years ago)",
   "stones": [
@@ -1586371,8 +1586651,8 @@
    }
   },
   "hidden": {
-   "56,42": "REVIVE",
-   "31,44": "PARALYZE_HEAL"
+   "42,42": "REVIVE",
+   "17,44": "PARALYZE_HEAL"
   },
   "title": "Chargestone Cave (two years ago)",
   "stones": [
@@ -1614075,7 +1614355,7 @@
    "cccccccc..cccccccccccDc...ccccc........ccc..ccccccccc..ccccccccc",
    "cccccccc..ccccccccc.......ccccc........ccc..ccccccccc..ccccccccc",
    "cccccccc..ccccccccc.......ccccc........ccc..ccccccccc..ccccccccc",
-   "cccccccc..ccccc.Ncc.......ccccc........ccc..>cccccccc..ccccccccc",
+   "cccccccc..ccccc.Ncc.......ccccc........ccc..>..cccccc..ccccccccc",
    "cccccccc..ccccc..cc.......ccccc........ccc..ccccccccc..ccccccccc",
    "cccccccc..ccccc..cc...ccccccccc...cccccccc..ccccccN.c..ccccccccc",
    "cccccccc..ccccc..cc...ccc>ccccc...cccccccc..cccccc..c..ccccccccc",
@@ -1618363,9 +1618643,9 @@
    }
   },
   "hidden": {
-   "39,10": "IRON",
-   "47,33": "RARE_CANDY",
-   "27,11": "STARDUST"
+   "39,8": "IRON",
+   "47,31": "RARE_CANDY",
+   "27,9": "STARDUST"
   },
   "rooms": {
    "side": {
@@ -1629013,7 +1629293,7 @@
    "ccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccN.N.......ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccN............ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc........cccccccc...........cccccccc>>>>>>cccccccccc",
    "ccccccccccccc........cccccccc...........ccccc..c......cccccccccc",
@@ -1633388,6 +1633668,20 @@
      ]
     },
     "_look": "sheet:w1_c22.png"
+   },
+   {
+    "text": "Poke Ball by the west houses",
+    "action": "EVENT",
+    "flag_condition": "not w1_icirrus_rare_candy",
+    "event": {
+     "lines": [
+      "You found a Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "w1_icirrus_rare_candy"
+    }
    },
    {
     "text": "Parasol Lady in the wetlands",
@@ -1640046,7 +1640340,7 @@
    "ccccccccccccccccc......ccccccccc",
    "ccccccccccccccccc......ccccccccc",
    "ccccccccccccccccc......ccccccccc",
-   "ccccccccccccccccc......ccccccccc",
+   "ccccccccccccccN........ccccccccc",
    "ccccccccccccccccc......ccccccccc",
    "ccccccccccccccccc......ccccccccc",
    "ccccccccccccccccc......ccccccccc",
@@ -1641178,7 +1641472,22 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Poke Ball at the tower's foot",
+    "action": "EVENT",
+    "flag_condition": "not w1_dt_nugget",
+    "event": {
+     "lines": [
+      "You found a Nugget!"
+     ],
+     "gift_item": {
+      "NUGGET": 1
+     },
+     "flag": "w1_dt_nugget"
+    }
+   }
+  ],
   "rooms": {
    "grounds": {
     "theme": "room",
@@ -1648927,7 +1649236,7 @@
      "cccccccccc...ccccccccccccccc",
      "ccccc..ccc...ccccc...ccccccc",
      "ccccc..ccc...ccccc.N.ccccccc",
-     "ccccc..ccc...........ccccccc",
+     "ccccc.Nccc...........ccccccc",
      ".....................ccccccc",
      ".....................ccccccc",
      "...ccccccccccccccccccccccccc",
@@ -1648936,14 +1649245,14 @@
      "...cccccc..................c",
      "...cccccc..................v",
      "...cccccc..................c",
-     "...cccccc........ccccccccccc",
+     "N..cccccc........ccccccccccc",
      "...cccccc........ccccccccccc",
      "........c..........ccccccccc",
      "........ccccccc....ccccccccc",
-     "........cccccccc...ccccccccc",
+     "........cccccccc..Nccccccccc",
      "cccccc..cccccccc...ccccccccc",
      "cccccc..cccccccc...ccccccccc",
-     "cccccc.............ccccccccc",
+     "ccccccN........N...ccccccccc",
      "cccccc.............ccccccccc",
      "cccccc.............ccccccccc",
      "cccccc..cccccccccccccccccccc"
@@ -1649834,6 +1650143,192 @@
        "flag": "w1_dt_dragon_fang"
       },
       "_look": "sheet:w1_item_ball.png"
+     },
+     {
+      "text": "Team Plasma Grunt ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: This tower's ours now! Turn back!"
+       ],
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         32,
+         32,
+         32
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "team_plasma.png",
+        "team": [
+         505,
+         552,
+         559
+        ],
+        "dialogue": {
+         "player_won": [
+          "Grunt: Hmph... Our king's already above us!"
+         ]
+        }
+       },
+       "flag": "w1_dt4_302",
+       "done": [
+        "Grunt: Hmph... Our king's already above us!"
+       ]
+      },
+      "condition": [
+       "not:w1_dt_reshiram",
+       "not:w1_dt4_302"
+      ]
+     },
+     {
+      "text": "Team Plasma Grunt  ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: This tower's ours now! Turn back!"
+       ],
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         33,
+         33
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 3
+        },
+        "sprite": "team_plasma.png",
+        "team": [
+         510,
+         510
+        ],
+        "dialogue": {
+         "player_won": [
+          "Grunt: Hmph... Our king's already above us!"
+         ]
+        }
+       },
+       "flag": "w1_dt4_312",
+       "done": [
+        "Grunt: Hmph... Our king's already above us!"
+       ]
+      },
+      "condition": [
+       "not:w1_dt_reshiram",
+       "not:w1_dt4_312"
+      ]
+     },
+     {
+      "text": "Team Plasma Grunt   ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: This tower's ours now! Turn back!"
+       ],
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         34
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "team_plasma.png",
+        "team": [
+         505
+        ],
+        "dialogue": {
+         "player_won": [
+          "Grunt: Hmph... Our king's already above us!"
+         ]
+        }
+       },
+       "flag": "w1_dt4_303",
+       "done": [
+        "Grunt: Hmph... Our king's already above us!"
+       ]
+      },
+      "condition": [
+       "not:w1_dt_reshiram",
+       "not:w1_dt4_303"
+      ]
+     },
+     {
+      "text": "Team Plasma Grunt    ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: This tower's ours now! Turn back!"
+       ],
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         34
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "team_plasma.png",
+        "team": [
+         559
+        ],
+        "dialogue": {
+         "player_won": [
+          "Grunt: Hmph... Our king's already above us!"
+         ]
+        }
+       },
+       "flag": "w1_dt4_304",
+       "done": [
+        "Grunt: Hmph... Our king's already above us!"
+       ]
+      },
+      "condition": [
+       "not:w1_dt_reshiram",
+       "not:w1_dt4_304"
+      ]
+     },
+     {
+      "text": "Team Plasma Grunt     ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Grunt: This tower's ours now! Turn back!"
+       ],
+       "battle": {
+        "class": "TEAM_PLASMA",
+        "levels": [
+         34
+        ],
+        "name": "Team Plasma Grunt",
+        "rewards": {
+         "balls": 2
+        },
+        "sprite": "team_plasma.png",
+        "team": [
+         510
+        ],
+        "dialogue": {
+         "player_won": [
+          "Grunt: Hmph... Our king's already above us!"
+         ]
+        }
+       },
+       "flag": "w1_dt4_612",
+       "done": [
+        "Grunt: Hmph... Our king's already above us!"
+       ]
+      },
+      "condition": [
+       "not:w1_dt_reshiram",
+       "not:w1_dt4_612"
+      ]
      }
     ],
     "title": "Dragonspiral Tower 4F"
@@ -1682728,7 +1683223,7 @@
      "c.......cccc",
      "c..........c",
      "c.c.....c..c",
-     "c..........c",
+     "c....N.....c",
      "c..........c",
      "c.c.....c..c",
      "c..........c",
@@ -1682962,7 +1683457,68 @@
      },
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Ace Trainers Eileen & Lou",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Ace Trainer Eileen: Welcome to the Rotation Battle House! Lou and I battle together - ready?"
+       ],
+       "battle": {
+        "battle_options": {
+         "double": true,
+         "second_trainer": {
+          "battle_options": {
+           "double": true
+          },
+          "class": "ACE_TRAINER",
+          "levels": [
+           39,
+           39,
+           39
+          ],
+          "name": "Ace Trainer Lou",
+          "rewards": {
+           "balls": 4
+          },
+          "sprite": "ace_trainer.png",
+          "team": [
+           514,
+           516,
+           512
+          ]
+         }
+        },
+        "class": "ACE_TRAINER",
+        "levels": [
+         39,
+         39,
+         39
+        ],
+        "name": "Ace Trainer Eileen",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "ace_trainer.png",
+        "team": [
+         512,
+         514,
+         516
+        ],
+        "dialogue": {
+         "player_won": [
+          "Ace Trainer Lou: Well spun! Come see us upstairs, too."
+         ]
+        }
+       },
+       "flag": "w1_rotation_1f",
+       "done": [
+        "Ace Trainer Lou: Well spun! Come see us upstairs, too."
+       ]
+      }
+     }
+    ],
     "title": "House"
    },
    "house_ne_2f": {
@@ -1682975,7 +1683531,7 @@
      ".cccc......cc.",
      ".cccc......cc.",
      ".cccc......cc.",
-     ".cc........cc.",
+     ".cc...N....cc.",
      ".cc..ccc...cc.",
      ".cc..ccc...cc.",
      ".c........ccc.",
@@ -1683288,7 +1683844,68 @@
      },
      "_shadows": true
     },
-    "people": [],
+    "people": [
+     {
+      "text": "Ace Trainers Eileen & Lou ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Ace Trainer Lou: Upstairs we use our other team. Let's go!"
+       ],
+       "battle": {
+        "battle_options": {
+         "double": true,
+         "second_trainer": {
+          "battle_options": {
+           "double": true
+          },
+          "class": "ACE_TRAINER",
+          "levels": [
+           39,
+           39,
+           39
+          ],
+          "name": "Ace Trainer Lou",
+          "rewards": {
+           "balls": 4
+          },
+          "sprite": "ace_trainer.png",
+          "team": [
+           619,
+           605,
+           624
+          ]
+         }
+        },
+        "class": "ACE_TRAINER",
+        "levels": [
+         39,
+         39,
+         39
+        ],
+        "name": "Ace Trainer Eileen",
+        "rewards": {
+         "balls": 4
+        },
+        "sprite": "ace_trainer.png",
+        "team": [
+         619,
+         605,
+         624
+        ],
+        "dialogue": {
+         "player_won": [
+          "Ace Trainer Eileen: You've mastered the rotation!"
+         ]
+        }
+       },
+       "flag": "w1_rotation_2f",
+       "done": [
+        "Ace Trainer Eileen: You've mastered the rotation!"
+       ]
+      }
+     }
+    ],
     "title": "House 2F"
    },
    "house_w": {
@@ -1708921,7 +1709538,7 @@
      }
     ],
     "hidden": {
-     "7,11": "HYPER_POTION"
+     "6,10": "HYPER_POTION"
     },
     "title": "Victory Road",
     "split": true
@@ -1709612,7 +1710229,7 @@
     },
     "people": [],
     "hidden": {
-     "3,9": "ULTRA_BALL"
+     "2,8": "ULTRA_BALL"
     },
     "title": "Victory Road",
     "split": true
@@ -1715896,8 +1716513,8 @@
      }
     ],
     "hidden": {
-     "20,24": "FULL_HEAL",
-     "16,12": "CARBOS"
+     "20,16": "FULL_HEAL",
+     "16,4": "CARBOS"
     },
     "title": "Victory Road",
     "split": true
@@ -1803481,7 +1804098,8 @@
   },
   "hidden": {
    "4,38": "STARDUST",
-   "5,43": "PEARL"
+   "5,43": "PEARL",
+   "24,16": "HEART_SCALE"
   },
   "title": "Undella Bay (two years ago)",
   "split": true,
@@ -1863301,7 +1863919,10 @@
     ]
    }
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "2,22": "ULTRA_BALL"
+  }
  },
  "UNOVA_ROUTE_17": {
   "art": [
@@ -1863342,7 +1863963,7 @@
    "<ooocccccccccccccccccccccccoo........oooooo}}}cccccccccccccccccc",
    "<ooocccccccccccccccccccccccooooo.....oooocc}}}cccccccccccccccccc",
    "<ooocccccccccccccccccccccccoooooo....oocccc}}}cccc}}}ccccccccccc",
-   "<oooccccccccc]]]]]]]]]]]]}cccccco....ooccoo}}}cccc}}}ccccccccccc",
+   "<oooccccccccc]]]]]]]]]]]]}cccccco.N..ooccoo}}}cccc}}}ccccccccccc",
    "<cccccccccccc{]]]]]]]]]]}}ccccccooooooocooo}}}cccc}}}ccccccccccc",
    "ccccccccccccc{{]]]]]]]]}}}ccccccoocooccoooo}}}cccc}}}ccccccccccc",
    "ccccccccccccc{{{ooooooo}}}cccccccccccccoo..ooocccc}}}ccccccccccc",
@@ -1867639,22 +1868260,7 @@
   "signs": [],
   "people": [
    {
-    "text": "Poke Ball on a shoal",
-    "action": "EVENT",
-    "flag_condition": "not b2_r17_dive_ball",
-    "event": {
-     "lines": [
-      "You found a Dive Ball!"
-     ],
-     "gift_item": {
-      "DIVE_BALL": 1
-     },
-     "flag": "b2_r17_dive_ball"
-    },
-    "_look": "sheet:b2_item_ball.png"
-   },
-   {
-    "text": "Poke Ball on the sandbar",
+    "text": "Poke Ball in the shallows",
     "action": "EVENT",
     "flag_condition": "not b2_r17_pearl_string",
     "event": {
@@ -1867665,6 +1868271,36 @@
       "PEARL_STRING": 1
      },
      "flag": "b2_r17_pearl_string"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball on a shoal",
+    "action": "EVENT",
+    "flag_condition": "not b2_r17_blue_shard",
+    "event": {
+     "lines": [
+      "You found a Blue Shard!"
+     ],
+     "gift_item": {
+      "BLUE_SHARD": 1
+     },
+     "flag": "b2_r17_blue_shard"
+    },
+    "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Poke Ball on the sandbar",
+    "action": "EVENT",
+    "flag_condition": "not b2_r17_dive_ball",
+    "event": {
+     "lines": [
+      "You found a Dive Ball!"
+     ],
+     "gift_item": {
+      "DIVE_BALL": 1
+     },
+     "flag": "b2_r17_dive_ball"
     },
     "_look": "sheet:b2_item_ball.png"
    }
@@ -1867710,8 +1868346,9 @@
    }
   },
   "hidden": {
-   "31,5": "BLUE_SHARD",
-   "11,20": "BLUE_SHARD"
+   "29,16": "SHOAL_SALT",
+   "35,33": "SHOAL_SHELL",
+   "40,51": "BLUE_SHARD"
   },
   "title": "Route 17",
   "edge_to": {
@@ -1872521,7 +1873158,12 @@
    }
   },
   "hidden": {
-   "16,46": "RARE_CANDY"
+   "26,6": "PP_MAX",
+   "57,13": "HEART_SCALE",
+   "43,26": "PEARL",
+   "49,40": "PRISM_SCALE",
+   "34,57": "RARE_CANDY",
+   "13,58": "PEARL_STRING"
   },
   "dark_grass": [
    [
@@ -1884346,7 +1884988,10 @@
     51
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "28,24": "FULL_RESTORE"
+  }
  },
  "TWIST_MOUNTAIN_UPPER": {
   "art": [
@@ -1888791,7 +1889436,12 @@
     40
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "49,8": "RARE_CANDY",
+   "3,60": "ULTRA_BALL",
+   "55,60": "YELLOW_SHARD"
+  }
  },
  "TWIST_MOUNTAIN_NORTH": {
   "art": [
@@ -1893209,7 +1893859,10 @@
     35
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "7,11": "RARE_BONE"
+  }
  },
  "TWIST_MOUNTAIN_DEPTHS": {
   "art": [
@@ -1898316,7 +1898969,11 @@
     25,
     15
    ]
-  ]
+  ],
+  "hidden": {
+   "15,28": "FULL_HEAL",
+   "5,36": "BLUE_SHARD"
+  }
  },
  "CLAY_TUNNEL_WEST": {
   "art": [
@@ -1900673,7 +1901330,11 @@
     28,
     12
    ]
-  ]
+  ],
+  "hidden": {
+   "14,29": "STEEL_GEM",
+   "11,39": "WATER_STONE"
+  }
  },
  "CLAY_TUNNEL_DEPTHS": {
   "art": [
@@ -1907090,7 +1907751,11 @@
     27,
     63
    ]
-  ]
+  ],
+  "hidden": {
+   "23,30": "BIG_NUGGET",
+   "26,49": "IRON"
+  }
  },
  "UNDERGROUND_RUINS": {
   "art": [
@@ -1924604,7 +1925269,7 @@
    "ccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccN.N.......ccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccN............ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc........cccccccc...........cccccccc>>>>>>cccccccccc",
    "ccccccccccccc........cccccccc...........ccccc..c......ccc...cccc",
@@ -1929037,6 +1929702,20 @@
      ]
     },
     "_look": "sheet:b2_c19.png"
+   },
+   {
+    "text": "Poke Ball by the west houses",
+    "action": "EVENT",
+    "flag_condition": "not b2_icirrus_max_elixir",
+    "event": {
+     "lines": [
+      "You found a Max Elixir!"
+     ],
+     "gift_item": {
+      "MAX_ELIXIR": 1
+     },
+     "flag": "b2_icirrus_max_elixir"
+    }
    },
    {
     "text": "Shadow Triad",
@@ -1935758,7 +1936437,7 @@
    "ccccccccccccccccc......ccccccccc",
    "ccccccccccccccccc......ccccccccc",
    "ccccccccccccccccc......ccccccccc",
-   "ccccccccccccccccc......ccccccccc",
+   "ccccccccccccccN........ccccccccc",
    "ccccccccccccccccc......ccccccccc",
    "ccccccccccccccccc......ccccccccc",
    "ccccccccccccccccc......ccccccccc",
@@ -1936890,7 +1937569,22 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   {
+    "text": "Poke Ball at the tower's foot",
+    "action": "EVENT",
+    "flag_condition": "not b2_dt_never_melt_ice",
+    "event": {
+     "lines": [
+      "You found a NeverMeltIce!"
+     ],
+     "gift_item": {
+      "NEVER_MELT_ICE": 1
+     },
+     "flag": "b2_dt_never_melt_ice"
+    }
+   }
+  ],
   "rooms": {
    "grounds": {
     "theme": "room",

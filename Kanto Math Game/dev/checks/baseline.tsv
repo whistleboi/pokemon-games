@@ -9,6 +9,7 @@ canon_species	9	2026-11-24
 canon_species_hoenn	17	2026-11-24
 canon_species_johto	9	2026-11-24
 canon_species_orange	7	2026-11-24
+canon_species_unova	5	2026-11-30
 catch	7	2026-11-24
 catch_date	5	2026-11-25
 doors	3	2026-11-24
@@ -16,7 +17,7 @@ doubles	84	2026-11-24
 ds3d	15	2026-11-25
 dungeon	108	2026-11-24
 dungeon_johto	171	2026-11-24
-events	159	2026-11-24
+events	138	2026-11-30
 exp_mode	8	2026-11-24
 faces	8	2026-11-24
 flyrule	10	2026-11-24
@@ -49,6 +50,8 @@ kalos_b10	22	2026-11-30
 kalos_b11	33	2026-11-30
 kalos_b12	22	2026-11-30
 kalos_b13	38	2026-11-30
+kalos_b14c	40	2026-11-30
+kalos_b14d	22	2026-11-30
 kalos_b2	24	2026-11-29
 kalos_b3	36	2026-11-29
 kalos_b4	30	2026-11-29
@@ -170,6 +173,7 @@ unova_b8b	19	2026-11-24
 unova_b9a	27	2026-11-24
 unova_b9b	14	2026-11-24
 unova_b9c	35	2026-11-25
+unova_canon	3	2026-11-30
 unova_grottoes	22	2026-11-24
 unova_gusts	10	2026-11-24
 unova_liberty	11	2026-11-24
@@ -180,7 +184,7 @@ unova_start	24	2026-11-24
 vsseeker	59	2026-11-24
 walk:hoenn	2	2026-11-24
 walk:unova	6	2026-11-25
-walkup	92	2026-11-24
+walkup	93	2026-11-30
 water_arrival	4	2026-11-24
 za_megas	64	2026-11-30
 kalos_b14c	40	2026-11-30

@@ -198,6 +198,103 @@ check(50 < len(_hit) < 110 and all(x[0] == _t[1] and 40 <= x[1] <= 55 for x in _
       f"on that place 40% of grass meetings are the outbreak, Lv 40-55 ({len(_hit)} of 200)")
 check(_sw.news(g, "UNOVA")[0].startswith("The electric bulletin board says"), "told on the gates' electric bulletin boards")
 
+print("11) roadmap: Blue-Striped Basculin (form 5010, its pictures from Black 2's own palettes)")
+from src.world import wild_tables as _wt
+from src.pokemon import breeding as _br
+check(prog["FORM_MAP"].get("5010", {}).get("id") == 550 and prog["FORM_MAP"]["5010"]["form"] == "blue_striped",
+      "Unova's FORM_MAP 5010: Basculin's Blue-Striped Form")
+_sd = json.load(open("assets/species_data.json", encoding="utf-8"))["5010"]
+check(_sd["abilities"][0] == "ROCKHEAD" and _sd["form_of"] == 550, "its ability: Rock Head where the Red-Striped has Reckless")
+import os as _os
+_files = ["assets/sprites/pokemon/5010.png", "assets/sprites/pokemon/back/5010.png", "assets/sprites/pokemon/shiny/5010.png",
+          "assets/sprites/pokemon/back/shiny/5010.png", "assets/dungeon/followers/5010.png", "assets/dungeon/followers/shiny/5010.png",
+          "assets/sprites/icons/5010.png"]
+check(all(_os.path.isfile(f) for f in _files), "its battle, follower and icon pictures (dev/builders/basculin_blue.py)")
+_area = {"wild_tables": {"ALL": {"surf": [[550, 1, 100, 20, 20]], "fish": [[550, 0, 100, 20, 20]]}}}
+check(_wt.pick(_area, "surf", _rnd.Random(1))[0] == 5010 and _wt.pick(_area, "fish", _rnd.Random(1))[0] == 550,
+      "a wild slot's form 1 is the Blue-Striped Basculin, form 0 the Red-Striped")
+_n = sum(1 for a in SP.values() for t in (a.get("wild_tables") or {}).values() for sl in t.values() for r in sl if r[0] == 550 and r[1] == 1)
+check(_n > 100, f"Blue-Striped slots in Unova's tables ({_n})")
+_raw = g.loader._fetch_raw(id_pool=[5010], area_data=SP["UNOVA_ROUTE_1"])
+_bb = Pokemon(_raw, g.assets, size_mult=3.125)
+check(_bb.form == "blue_striped" and int(getattr(_bb, "meta_id", 0) or 0) == 550, f"a wild one is built in its form ({_bb.form}, {getattr(_bb, 'meta_id', None)})")
+check(_br.egg_species(g, _bb) == 5010, "its Egg hatches a Blue-Striped Basculin")
+from src.pokemon import abilities as _ab
+check(_bb.types == ["WATER"] and _bb.base_stats.get("ATTACK") == 92, f"a Water type with Basculin's stats ({_bb.types}, {_bb.base_stats.get('ATTACK')})")
+check(_ab.key_for(g, _bb.id, 0) == "ROCKHEAD", f"its first ability is Rock Head ({_ab.key_for(g, _bb.id, 0)})")
+_red = open("assets/sprites/pokemon/550.png", "rb").read()
+check(_raw["img"] and _raw["img"] != _red and _raw["back_img"] == open("assets/sprites/pokemon/back/5010.png", "rb").read(),
+      "drawn in its blue stripes (its own front and back)")
+
+print("12) roadmap: a battle played turn by turn (the suites end battles as won): Route 4's Policeman Neagle, Black 2's own moves")
+from src.states.battle import TrainerBattleState as _TBS
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+
+
+def _click(pos):
+    for t_ in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP):
+        ev = pygame.event.Event(t_, button=1, pos=pos)
+        if not g.ui_manager.handle_events([ev]):
+            g.current_state.handle_events([ev])
+
+
+def _run(b, frames=900, log=None):
+    """Play frames like the game loop, clicking through what's said; stop when the menu waits (or the battle is over)."""
+    log = log if log is not None else []
+    for _ in range(frames):
+        st_ = g.current_state
+        box = getattr(st_, "dialogue_box", None)
+        if box is not None and box.visible:
+            shown = tuple(box.text_lines)
+            if getattr(_run, "_last", None) != (id(box), shown):
+                _run._last = (id(box), shown)
+                log.extend(shown)
+            _click(box.rect.center)
+        st_.update()
+        if st_ is not b:
+            break
+        if b.phase == "MENU" and not b.dialogue_box.visible and not b.turn_actions:
+            break
+    return log
+
+
+flags["unova_version"] = "BLACK_2"
+story.level_cap_mode = "NONE"
+_ace = mk(502); _ace.level = 26; _ace.preset_moves = ["RAZOR-SHELL", "WATER-GUN"]; _ace.moves = []   # (Dewott, Lv 26 to his Lv 22)
+from src.pokemon import moves as _mvl
+_mvl.ensure_moves(g, _ace) if hasattr(_mvl, "ensure_moves") else None
+_ace.current_hp = _ace.get_max_hp()
+story.player_team = [_ace]
+_money = story.money
+st = walked("UNOVA_ROUTE_4", (43, 21))
+st.trigger_trainer_battle(specific_index=5)
+cur = until(("TrainerIntroState",) + BATTLES, 300)
+b = getattr(cur, "next_state", None) or cur
+g.change_state(b); settle(1)
+_foe = (getattr(b, "opponent_team", None) or [None])[0]
+check(isinstance(b, _TBS) and _foe is not None and _foe.id == 507 and _foe.level == 22
+      and sorted(str(getattr(m_, "name", m_)).upper().replace(" ", "-") for m_ in _foe.moves) == ["BITE", "ODOR-SLEUTH", "TACKLE", "WORK-UP"],
+      f"Neagle's Herdier Lv 22 with Black 2's four moves ({_foe and [getattr(m_, 'name', m_) for m_ in _foe.moves]})")
+_log = _run(b)
+_turns, _foe_moves = 0, set()
+while g.current_state is b and b.phase == "MENU" and _turns < 20:
+    _click(b.action_menu.buttons[0].rect.center)
+    if b.phase != "MOVE_SELECT":
+        break
+    _click(next((x for x in b.move_buttons[:-1] if x.text.upper().startswith("RAZOR")), b.move_buttons[0]).rect.center)
+    b.math_ui.on_click(b.options.index(b.correct_ans))   # (the right answer: your move lands)
+    _turns += 1
+    _log += _run(b)
+for ln in _log:
+    for mv in ("TACKLE", "BITE", "ODOR SLEUTH", "WORK UP"):
+        if ln.upper().startswith("FOE HERDIER USED") and mv in ln.upper().replace("-", " "):
+            _foe_moves.add(mv)
+settle(200)
+check(_turns >= 1 and g.current_state is not b and 507 not in [] and (story.defeated_trainers.get("UNOVA_ROUTE_4") or set()) and story.money > _money,
+      f"played through with Razor Shell, {_turns} turn(s) answered: Neagle beaten, his prize paid (${story.money - _money})")
+check(_turns >= 2 and _foe_moves and _foe_moves <= {"TACKLE", "BITE", "ODOR SLEUTH", "WORK UP"},
+      f"turn after turn, his Herdier using its own moves ({_turns} turns: {sorted(_foe_moves)})")
+
 for f_ in fails:
     print("  -", f_)
 print(f"##### {len(fails)} failures")

@@ -2519,7 +2519,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             from src.states.overworld.gym_lobby import in_room, back_to_room
             from src.states.overworld.walk_town import story_map as _town_map
             _rooms = (_town_map(self.game, story.current_area_key) or {}).get("rooms") or {}
-            if in_room(self.game) and "hall_of_fame" in _rooms:   # (a walked League with its Hall of Fame: FireRed's Indigo
+            _hof_room = "hall_of_fame" in _rooms or any(   # (or a room whose scene is the Hall of Fame: Unova's "hof", 11-30 -
+                (sc.get("event") or {}).get("scene") == "hall_of_fame"   #  Iris's win went straight to the screen and home,
+                for r in _rooms.values() if isinstance(r, dict) for sc in (r.get("scenes") or []) if isinstance(sc, dict))   #  never into the Hall)
+            _walked_room = (getattr(self.game, "walk_town_room", None) or (None,))[0] == story.current_area_key   # (an event battle in
+            if (in_room(self.game) or _walked_room) and _hof_room:   # one of its rooms: Unova's Iris) (a walked League with its Hall of Fame: FireRed's Indigo
                 story.story_flags[f"hall_of_fame_due_{story.current_area_key}"] = True   # Plateau; back in the Champion's
                 from src.states.overworld import CityState                                # room, Oak walks you there, then home)
                 back_to_room(self.game, CityState(self.game))
