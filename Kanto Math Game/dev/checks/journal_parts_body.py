@@ -146,14 +146,11 @@ check("PAST_VICTORY_ROAD" in (_r10.run.recipe.get("exit_floors_all") or {}),
 for _b in ("trio", "basic", "insect", "bolt", "quake", "jet", "freeze", "legend"):
     story.story_flags.pop("past_badge_" + _b, None)
 print("Past Twist Mountain: its floors are pockets; the marker looks ahead part by part (11-29)")
-from src.world import seasons as _seas
-import datetime as _dt
-_seas._today = lambda: _dt.date(2026, 1, 15)   # (a spring day: in winter the snow tunnels join the pockets, Black 2 / White's winter map, 12-01)
 guide.WALKED_REGIONS |= {"UNOVA"}
 import datetime as _dt
 from src.world import seasons as _seasons
 _real_today = _seasons._today
-_seasons._today = lambda: _dt.date(2026, 3, 15)   # (12-01: Unova's seasons turn by the month - these are the plain maps' pockets;
+_seasons._today = lambda: _dt.date(2026, 1, 15)   # (12-01: Unova's seasons turn by the month - spring: the plain maps' pockets;
 #                                                     the winter map is checked after them)
 for _b in ("trio", "basic", "insect", "bolt", "quake", "jet"):
     story.story_flags["past_badge_" + _b] = True
@@ -175,7 +172,7 @@ _wg = guide.place_groups(g, "PAST_TWIST_MOUNTAIN_MIDDLE")
 check(_wg is not None and _wg != guide._GROUPS["table"]["PAST_TWIST_MOUNTAIN_MIDDLE"]["sets"][""] and any(
     [0, 33, 52, "PAST_TWIST_MOUNTAIN"] in grp and [0, 13, 45, "PAST_TWIST_MOUNTAIN"] in grp for grp in _wg),
     f"in winter the middle floor goes by its winter walls: both ways down join ({len(_wg or [])} parts)")
-_seasons._today = lambda: _dt.date(2026, 3, 15)
+_seasons._today = lambda: _dt.date(2026, 1, 15)
 story.story_flags["past_badge_freeze"] = story.story_flags["w1_dt_reshiram"] = True   # (w1_m10: back south to Relic Castle)
 story.tracked_mission = "w1_m10"
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
