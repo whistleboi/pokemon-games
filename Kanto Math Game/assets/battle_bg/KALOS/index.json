@@ -1,5 +1,6 @@
 {
  "_about": "Pokemon X's own battle scenes (a/1/4/6), rendered by kanto_handoff/kalos_map_tools/xbattlebg.py (Jordan 11-30: render X's own), placed the way X uses them: each Gym its own, the Elite Four by room, Diantha's stained glass, caves by kind, forests, snow, beach, autumn, the sea and rivers.",
+ "facility": {"maison": "vs1.png"},
  "terrain": {
   "grass": "kusa.png",
   "cave": "do_0.png",

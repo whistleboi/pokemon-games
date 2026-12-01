@@ -6106,10 +6106,12 @@ _SG = SHALOUR["rooms"]["gym"]
 _SG["art"] = [r.replace("_", ".").replace("(", ".").replace(")", ".") for r in _SG["art"]]
 
 
-# ============================================================================ trainer portraits from X's models (11-30)
-# Region Checklist "trainer portraits" (Jordan 11-30: render X's own): every battle on the maps wears the portrait of the
-# model X stands that trainer in - by team and levels, or name - else the one its class and old stand-in now wear
-# (kalos_portraits.json, from kalos_map_tools/xtrainers.py apply; the pictures are assets/sprites/trainers/kx_tp_<model>.png).
+# ===================================================================================== trainer portraits (11-30)
+# Region Checklist "trainer portraits" (Jordan 11-30: "All 2d fan made sprites. Find a comparable 5th Gen sprite for basic
+# trainer classes missing"): every battle on the maps wears a 2D sprite - a named person their own, a trainer X stands on
+# its maps the Everlasting X Devastating Y sprite of the class X stands them as (by team and levels, or name), else by the
+# name's first words or the class with its old Gen 5 sprite, else that Gen 5 sprite (kalos_portraits.json, from
+# kalos_map_tools/xportraits2d.py; the pictures are assets/sprites/trainers/exdy_<class>.png).
 import re  # noqa: E402
 _PORTRAITS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kalos_portraits.json"), encoding="utf-8"))
 
@@ -6121,12 +6123,16 @@ def _plain_name(n):
 def _portrait(d):
     if not isinstance(d.get("team"), list) or not isinstance(d.get("sprite"), str) or d.get("class") == "POKEMON":
         return None
-    for word, spr in _PORTRAITS.get("by_person", {}).items():   # (the story's named people: their own models first)
+    for word, spr in _PORTRAITS.get("by_person", {}).items():   # (the story's named people: their own sprites first)
         if re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(word), _plain_name(d.get("name"))):
             return spr
     k = None
     if isinstance(d.get("levels"), list):
         k = "%s|%s" % (",".join(str(int(x)) for x in d["team"] if str(x).isdigit()), ",".join(str(int(x)) for x in d["levels"]))
+    for pre, spr in _PORTRAITS.get("by_prefix", {}).items():   # (a class filed under another: Rising Stars, Chefs...)
+        p, _, old = pre.partition("|")
+        if _plain_name(d.get("name")).startswith(p + " ") and d["sprite"] == old:
+            return spr
     return (_PORTRAITS["by_key"].get(k) or _PORTRAITS["by_name"].get(_plain_name(d.get("name")))
             or _PORTRAITS["by_class"].get("%s|%s" % (d.get("class"), d["sprite"])))
 

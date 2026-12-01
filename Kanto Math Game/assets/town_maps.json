@@ -2283079,7 +2283079,7 @@
      "battle": {
       "name": "Roller Skater Rinka",
       "class": "ROLLER_SKATER",
-      "sprite": "kx_tp_75.png",
+      "sprite": "exdy_rollerskater_f.png",
       "team": [
        263
       ],
@@ -2283493,7 +2283493,7 @@
        "battle": {
         "name": "Lass Charlotte",
         "class": "LASS",
-        "sprite": "kx_tp_71.png",
+        "sprite": "exdy_lass.png",
         "team": [
          14,
          415
@@ -2283537,7 +2283537,7 @@
        "battle": {
         "name": "Youngster Zachary",
         "class": "YOUNGSTER",
-        "sprite": "kx_tp_67.png",
+        "sprite": "exdy_youngster.png",
         "team": [
          665
         ],
@@ -2283576,7 +2283576,7 @@
        "battle": {
         "name": "Youngster David",
         "class": "YOUNGSTER",
-        "sprite": "kx_tp_67.png",
+        "sprite": "exdy_youngster.png",
         "team": [
          165
         ],
@@ -2288886,7 +2288886,7 @@
        "battle": {
         "name": "Waiter Rintaro",
         "class": "WAITER",
-        "sprite": "b2_waiter.png",
+        "sprite": "exdy_waiter.png",
         "team": [
          512,
          516,
@@ -2289724,7 +2289724,7 @@
         "battle": {
          "name": "Waiter Pierre",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_waiter.png",
          "team": [
           427,
           52
@@ -2289761,7 +2289761,7 @@
         "battle": {
          "name": "Diner Luc",
          "class": "GENTLEMAN",
-         "sprite": "gentleman.png",
+         "sprite": "exdy_gentleman.png",
          "team": [
           300,
           506
@@ -2289798,7 +2289798,7 @@
         "battle": {
          "name": "Chef Jacques",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           679,
           676
@@ -2290054,7 +2290054,7 @@
        "battle": {
         "name": "Schoolboy Macon",
         "class": "SCHOOL_KID",
-        "sprite": "kx_tp_48.png",
+        "sprite": "exdy_schoolboy.png",
         "team": [
          442
         ],
@@ -2290091,7 +2290091,7 @@
        "battle": {
         "name": "Schoolgirl Callie",
         "class": "SCHOOL_KID",
-        "sprite": "kx_tp_44.png",
+        "sprite": "exdy_schoolgirl.png",
         "team": [
          78,
          99,
@@ -2290132,7 +2290132,7 @@
        "battle": {
         "name": "Preschooler Lily",
         "class": "PRESCHOOLER",
-        "sprite": "kx_tp_40.png",
+        "sprite": "exdy_preschooler_f.png",
         "team": [
          174
         ],
@@ -2290169,7 +2290169,7 @@
        "battle": {
         "name": "Preschooler Natalie",
         "class": "PRESCHOOLER",
-        "sprite": "kx_tp_40.png",
+        "sprite": "exdy_preschooler_f.png",
         "team": [
          220,
          438
@@ -2292106,7 +2292106,7 @@
        "battle": {
         "name": "Tarragon",
         "class": "WORKER",
-        "sprite": "kx_tp_97.png",
+        "sprite": "exdy_worker.png",
         "team": [
          450,
          660,
@@ -2301167,7 +2301167,7 @@
    "cccccccccc.cccccccccccXccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
-   "cccccccccc.cccccccccccNccccccccccc.ccccccc",
+   "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccc.ccccccc",
    "ccccccccccXccccccccccc.............ccccccc",
    "cccccccccc.ccccccccccc.ccccccccccccccccccc",
@@ -2301930,7 +2301930,7 @@
        "battle": {
         "name": "Rising Star Manon",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_78.png",
+        "sprite": "exdy_risingstar_f.png",
         "team": [
          338,
          337
@@ -2301965,7 +2301965,7 @@
        "battle": {
         "name": "Hiker Craig",
         "class": "HIKER",
-        "sprite": "kx_tp_112.png",
+        "sprite": "exdy_hiker.png",
         "team": [
          524
         ],
@@ -2302021,7 +2302021,7 @@
        "battle": {
         "name": "Rising Star Didier",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_89.png",
+        "sprite": "exdy_risingstar_m.png",
         "team": [
          557,
          369
@@ -2302056,7 +2302056,7 @@
        "battle": {
         "name": "Hiker Bernard",
         "class": "HIKER",
-        "sprite": "kx_tp_112.png",
+        "sprite": "exdy_hiker.png",
         "team": [
          111,
          299,
@@ -2304101,7 +2304101,7 @@
         "flag": "xy_hq_door_grunt",
         "battle": {
          "class": "FLARE_GRUNT",
-         "sprite": "kx_tp_26.png",
+         "sprite": "exdy_teamflare_m.png",
          "name": "Team Flare Grunt",
          "team": [
           560
@@ -2306426,7 +2306426,7 @@
        "battle": {
         "name": "Roller Skater Rolanda",
         "class": "ROLLER_SKATER",
-        "sprite": "kx_tp_75.png",
+        "sprite": "exdy_rollerskater_f.png",
         "team": [
          539,
          297
@@ -2306484,7 +2306484,7 @@
        "battle": {
         "name": "Roller Skater Shun",
         "class": "ROLLER_SKATER",
-        "sprite": "kx_tp_76.png",
+        "sprite": "exdy_rollerskater_m.png",
         "team": [
          674,
          538,
@@ -2306521,7 +2306521,7 @@
        "battle": {
         "name": "Roller Skater Dash",
         "class": "ROLLER_SKATER",
-        "sprite": "kx_tp_76.png",
+        "sprite": "exdy_rollerskater_m.png",
         "team": [
          214
         ],
@@ -2306554,7 +2306554,7 @@
        "battle": {
         "name": "Roller Skater Kate",
         "class": "ROLLER_SKATER",
-        "sprite": "kx_tp_75.png",
+        "sprite": "exdy_rollerskater_f.png",
         "team": [
          307,
          619
@@ -2307380,7 +2307380,7 @@
        "battle": {
         "name": "Successor Korrina",
         "class": "GYM_LEADER",
-        "sprite": "kx_tp_17.png",
+        "sprite": "korrina.png",
         "team": [
          448
         ],
@@ -2309661,7 +2309661,7 @@
        "battle": {
         "name": "Pokemon Ranger Brooke",
         "class": "POKEMON_RANGER",
-        "sprite": "kx_tp_93.png",
+        "sprite": "exdy_pokemonranger_f.png",
         "team": [
          315,
          413
@@ -2309696,7 +2309696,7 @@
        "battle": {
         "name": "Pokemon Ranger Maurice",
         "class": "POKEMON_RANGER",
-        "sprite": "kx_tp_92.png",
+        "sprite": "exdy_pokemonranger_m.png",
         "team": [
          597,
          455,
@@ -2309756,7 +2309756,7 @@
        "battle": {
         "name": "Pokemon Ranger Twiggy",
         "class": "POKEMON_RANGER",
-        "sprite": "pt_ranger_f.png",
+        "sprite": "exdy_pokemonranger_f.png",
         "team": [
          44,
          103
@@ -2309791,7 +2309791,7 @@
        "battle": {
         "name": "Pokemon Ranger Chaise",
         "class": "POKEMON_RANGER",
-        "sprite": "kx_tp_92.png",
+        "sprite": "exdy_pokemonranger_m.png",
         "team": [
          512
         ],
@@ -2310682,7 +2310682,7 @@
       "battle": {
        "name": "Team Flare Grunt",
        "class": "TEAM_FLARE",
-       "sprite": "kx_tp_26.png",
+       "sprite": "exdy_teamflare_m.png",
        "team": [
         229,
         42
@@ -2311434,7 +2311434,7 @@
         "battle": {
          "name": "Team Flare Admin",
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "team": [
           229
          ],
@@ -2311500,7 +2311500,7 @@
         "battle": {
          "name": "Team Flare Aliana",
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_24.png",
+         "sprite": "exdy_teamflare_aliana.png",
          "team": [
           262
          ],
@@ -2315625,7 +2315625,7 @@
        "battle": {
         "name": "Lumiose Gang Member Eris",
         "class": "LUMIOSE_GANG",
-        "sprite": "kx_tp_58.png",
+        "sprite": "exdy_punktrainer_f.png",
         "team": [
          675,
          626
@@ -2315665,7 +2315665,7 @@
        "battle": {
         "name": "Lumiose Gang Member Sedna",
         "class": "LUMIOSE_GANG",
-        "sprite": "kx_tp_58.png",
+        "sprite": "exdy_punktrainer_f.png",
         "team": [
          630
         ],
@@ -2315703,7 +2315703,7 @@
        "battle": {
         "name": "Lumiose Gang Member Nix",
         "class": "LUMIOSE_GANG",
-        "sprite": "kx_tp_58.png",
+        "sprite": "exdy_punktrainer_m.png",
         "team": [
          621,
          553
@@ -2317887,7 +2317887,7 @@
        "battle": {
         "name": "Malva",
         "class": "ELITE_FOUR",
-        "sprite": "kx_tp_12.png",
+        "sprite": "malva.png",
         "team": [
          668
         ],
@@ -2319374,7 +2319374,7 @@
      "battle": {
       "name": "Lebanne",
       "class": "MAID",
-      "sprite": "b2_waitress.png",
+      "sprite": "exdy_maid.png",
       "team": [
        715,
        697,
@@ -2319458,7 +2319458,7 @@
      "battle": {
       "name": "Waitress Brigitte",
       "class": "WAITRESS",
-      "sprite": "b2_waitress.png",
+      "sprite": "exdy_waitress.png",
       "team": [
        173,
        659
@@ -2319511,7 +2319511,7 @@
      "battle": {
       "name": "SBC member",
       "class": "LADY",
-      "sprite": "b2_lady.png",
+      "sprite": "exdy_lady.png",
       "team": [
        148,
        372
@@ -2319607,7 +2319607,7 @@
      "battle": {
       "name": "SBC member",
       "class": "GENTLEMAN",
-      "sprite": "gentleman.png",
+      "sprite": "exdy_gentleman.png",
       "team": [
        303,
        707
@@ -2320091,7 +2320091,7 @@
        "flag": "xy_cafe_grunt_1",
        "battle": {
         "class": "FLARE_GRUNT",
-        "sprite": "kx_tp_26.png",
+        "sprite": "exdy_teamflare_m.png",
         "name": "Team Flare Grunt",
         "team": [
          560
@@ -2320138,7 +2320138,7 @@
        "flag": "xy_cafe_grunt_2",
        "battle": {
         "class": "FLARE_GRUNT",
-        "sprite": "kx_tp_26.png",
+        "sprite": "exdy_teamflare_m.png",
         "name": "Team Flare Grunt ",
         "team": [
          510
@@ -2320685,7 +2320685,7 @@
         "battle": {
          "name": "Garcon Andre",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_waiter.png",
          "team": [
           585,
           608
@@ -2320723,7 +2320723,7 @@
         "battle": {
          "name": "Waitress Odile",
          "class": "WAITRESS",
-         "sprite": "b2_waitress.png",
+         "sprite": "exdy_waitress.png",
          "team": [
           676,
           700
@@ -2320761,7 +2320761,7 @@
         "battle": {
          "name": "Chef Marcel",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           668,
           707
@@ -2321124,7 +2321124,7 @@
        "battle": {
         "name": "Butler Chalmers",
         "class": "BUTLER",
-        "sprite": "gentleman.png",
+        "sprite": "exdy_butler.png",
         "team": [
          628
         ],
@@ -2321760,7 +2321760,7 @@
         "battle": {
          "name": "Garcon Remy",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_waiter.png",
          "team": [
           700,
           683
@@ -2321799,7 +2321799,7 @@
         "battle": {
          "name": "Waitress Celine",
          "class": "WAITRESS",
-         "sprite": "b2_waitress.png",
+         "sprite": "exdy_waitress.png",
          "team": [
           671,
           681
@@ -2321838,7 +2321838,7 @@
         "battle": {
          "name": "Chef Bastien",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           715,
           706
@@ -2322157,7 +2322157,7 @@
         "battle": {
          "name": "Sushi Chef Ryo",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           130,
           319
@@ -2322196,7 +2322196,7 @@
         "battle": {
          "name": "Waitress Mai",
          "class": "WAITRESS",
-         "sprite": "b2_waitress.png",
+         "sprite": "exdy_waitress.png",
          "team": [
           350,
           593
@@ -2322235,7 +2322235,7 @@
         "battle": {
          "name": "Sushi Chef Ken",
          "class": "WAITER",
-         "sprite": "b2_waiter.png",
+         "sprite": "exdy_chef.png",
          "team": [
           134,
           693
@@ -2327134,7 +2327134,7 @@
      "battle": {
       "name": "Connoisseur Francois",
       "class": "GENTLEMAN",
-      "sprite": "gentleman.png",
+      "sprite": "exdy_gentleman.png",
       "team": [
        444,
        705
@@ -2327173,7 +2327173,7 @@
      "battle": {
       "name": "Connoisseur Vivica",
       "class": "LADY",
-      "sprite": "b2_lady.png",
+      "sprite": "exdy_lady.png",
       "team": [
        683,
        685
@@ -2327359,7 +2327359,7 @@
       "battle": {
        "name": "Tarragon",
        "class": "WORKER",
-       "sprite": "kx_tp_97.png",
+       "sprite": "exdy_worker.png",
        "team": [
         450,
         618,
@@ -2327490,7 +2327490,7 @@
       "battle": {
        "name": "Lebanne",
        "class": "MAID",
-       "sprite": "b2_waitress.png",
+       "sprite": "exdy_maid.png",
        "team": [
         715,
         697,
@@ -2327621,7 +2327621,7 @@
       "battle": {
        "name": "Waiter Rintaro",
        "class": "WAITER",
-       "sprite": "b2_waiter.png",
+       "sprite": "exdy_waiter.png",
        "team": [
         512,
         197,
@@ -2327935,7 +2327935,7 @@
       "battle": {
        "name": "Lady Jacinthe",
        "class": "LADY",
-       "sprite": "b2_lady.png",
+       "sprite": "exdy_lady.png",
        "team": [
         703,
         303,
@@ -2328682,7 +2328682,7 @@
         "battle": {
          "name": "Schoolboy Arno",
          "class": "SCHOOL_KID",
-         "sprite": "kx_tp_48.png",
+         "sprite": "exdy_schoolboy.png",
          "team": [
           417
          ],
@@ -2328747,7 +2328747,7 @@
         "battle": {
          "name": "Schoolboy Sherlock",
          "class": "SCHOOL_KID",
-         "sprite": "kx_tp_48.png",
+         "sprite": "exdy_schoolboy.png",
          "team": [
           618
          ],
@@ -2328812,7 +2328812,7 @@
         "battle": {
          "name": "Schoolboy Finnian",
          "class": "SCHOOL_KID",
-         "sprite": "kx_tp_48.png",
+         "sprite": "exdy_schoolboy.png",
          "team": [
           702
          ],
@@ -2329043,7 +2329043,7 @@
         "battle": {
          "name": "Rising Star Estel",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_79.png",
+         "sprite": "exdy_risingstar_f.png",
          "team": [
           26
          ],
@@ -2329108,7 +2329108,7 @@
         "battle": {
          "name": "Rising Star Nelly",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_79.png",
+         "sprite": "exdy_risingstar_f.png",
          "team": [
           82
          ],
@@ -2329173,7 +2329173,7 @@
         "battle": {
          "name": "Rising Star Helene",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_79.png",
+         "sprite": "exdy_risingstar_f.png",
          "team": [
           310
          ],
@@ -2329404,7 +2329404,7 @@
         "battle": {
          "name": "Ace Trainer Mathis",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_90.png",
+         "sprite": "exdy_cooltrainer_m.png",
          "team": [
           171
          ],
@@ -2329469,7 +2329469,7 @@
         "battle": {
          "name": "Ace Trainer Maxim",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_90.png",
+         "sprite": "exdy_cooltrainer_m.png",
          "team": [
           101
          ],
@@ -2329534,7 +2329534,7 @@
         "battle": {
          "name": "Ace Trainer Rico",
          "class": "ACE_TRAINER",
-         "sprite": "kx_tp_90.png",
+         "sprite": "exdy_cooltrainer_m.png",
          "team": [
           181
          ],
@@ -2329765,7 +2329765,7 @@
         "battle": {
          "name": "Poke Fan Abigail",
          "class": "POKEFAN",
-         "sprite": "kx_tp_69.png",
+         "sprite": "exdy_pokefan_f.png",
          "team": [
           312
          ],
@@ -2329830,7 +2329830,7 @@
         "battle": {
          "name": "Poke Fan Lydie",
          "class": "POKEFAN",
-         "sprite": "kx_tp_69.png",
+         "sprite": "exdy_pokefan_f.png",
          "team": [
           311
          ],
@@ -2329895,7 +2329895,7 @@
         "battle": {
          "name": "Poke Fan Tara",
          "class": "POKEFAN",
-         "sprite": "kx_tp_69.png",
+         "sprite": "exdy_pokefan_f.png",
          "team": [
           25
          ],
@@ -2331553,7 +2331553,7 @@
        "battle": {
         "name": "Furisode Girl Kali",
         "class": "FURISODE_GIRL",
-        "sprite": "kx_tp_105.png",
+        "sprite": "exdy_furisodegirl2.png",
         "team": [
          702,
          184
@@ -2331650,7 +2331650,7 @@
        "battle": {
         "name": "Furisode Girl Katherine",
         "class": "FURISODE_GIRL",
-        "sprite": "kx_tp_104.png",
+        "sprite": "exdy_furisodegirl.png",
         "team": [
          685
         ],
@@ -2331683,7 +2331683,7 @@
        "battle": {
         "name": "Furisode Girl Linnea",
         "class": "FURISODE_GIRL",
-        "sprite": "kx_tp_107.png",
+        "sprite": "exdy_furisodegirl4.png",
         "team": [
          683
         ],
@@ -2331767,7 +2331767,7 @@
        "battle": {
         "name": "Furisode Girl Blossom",
         "class": "FURISODE_GIRL",
-        "sprite": "kx_tp_106.png",
+        "sprite": "exdy_furisodegirl3.png",
         "team": [
          707,
          281,
@@ -2333540,7 +2333540,7 @@
        "battle": {
         "name": "Team Flare Admin",
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_32.png",
+        "sprite": "flare_admin.png",
         "team": [
          559,
          229
@@ -2338095,7 +2338095,7 @@
        "battle": {
         "name": "Team Flare Mable",
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_29.png",
+        "sprite": "mable.png",
         "team": [
          229
         ],
@@ -2338157,7 +2338157,7 @@
        "battle": {
         "name": "Team Flare Grunt",
         "class": "TEAM_FLARE",
-        "sprite": "kx_tp_26.png",
+        "sprite": "exdy_teamflare_m.png",
         "team": [
          42
         ],
@@ -2338172,7 +2338172,7 @@
          "partner": {
           "name": "Pokemon Trainer Trevor",
           "class": "PKMN_TRAINER",
-          "sprite": "kx_tp_5.png",
+          "sprite": "trevor.png",
           "team": [
            26,
            142,
@@ -2338187,7 +2338187,7 @@
          "second_trainer": {
           "name": "Team Flare Grunt",
           "class": "TEAM_FLARE",
-          "sprite": "kx_tp_26.png",
+          "sprite": "exdy_teamflare_m.png",
           "team": [
            310
           ],
@@ -2341331,7 +2341331,7 @@
        "battle": {
         "name": "Psychic Harry",
         "class": "PSYCHIC",
-        "sprite": "kx_tp_88.png",
+        "sprite": "exdy_psychic_m.png",
         "team": [
          308
         ],
@@ -2341363,7 +2341363,7 @@
        "battle": {
         "name": "Hex Maniac Melanie",
         "class": "HEX_MANIAC",
-        "sprite": "kx_tp_99.png",
+        "sprite": "exdy_hexmaniac.png",
         "team": [
          282
         ],
@@ -2341396,7 +2341396,7 @@
        "battle": {
         "name": "Psychic Arthur",
         "class": "PSYCHIC",
-        "sprite": "kx_tp_88.png",
+        "sprite": "exdy_psychic_m.png",
         "team": [
          579
         ],
@@ -2341451,7 +2341451,7 @@
        "battle": {
         "name": "Psychic Paschal",
         "class": "PSYCHIC",
-        "sprite": "kx_tp_88.png",
+        "sprite": "exdy_psychic_m.png",
         "team": [
          103
         ],
@@ -2342810,7 +2342810,7 @@
         "flag": "xy_celosia_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_30.png",
+         "sprite": "flare_grunt.png",
          "name": "Celosia",
          "team": [
           310,
@@ -2342861,7 +2342861,7 @@
         "flag": "xy_bryony_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_31.png",
+         "sprite": "bryony.png",
          "name": "Bryony",
          "team": [
           510,
@@ -2342949,7 +2342949,7 @@
         "flag": "xy_mable_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_29.png",
+         "sprite": "mable.png",
          "name": "Mable",
          "team": [
           229,
@@ -2343375,7 +2343375,7 @@
         "flag": "xy_xerosic_labs",
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_28.png",
+         "sprite": "flare_grunt.png",
          "name": "Xerosic",
          "team": [
           169,
@@ -2343886,7 +2343886,7 @@
        "flag": "xy_hq_pair_2",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_32.png",
+        "sprite": "flare_admin.png",
         "name": "Team Flare Admin ",
         "team": [
          262,
@@ -2343945,7 +2343945,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "kx_tp_26.png",
+          "sprite": "exdy_teamflare_m.png",
           "name": "Team Flare Grunt ",
           "team": [
            510
@@ -2343973,7 +2343973,7 @@
        "flag": "xy_hq_pair_1",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_32.png",
+        "sprite": "flare_admin.png",
         "name": "Team Flare Admin",
         "team": [
          510,
@@ -2344032,7 +2344032,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "kx_tp_26.png",
+          "sprite": "exdy_teamflare_m.png",
           "name": "Team Flare Grunt",
           "team": [
            560
@@ -2344060,7 +2344060,7 @@
        "flag": "xy_hq_pair_3",
        "battle": {
         "class": "FLARE_ADMIN",
-        "sprite": "kx_tp_32.png",
+        "sprite": "flare_admin.png",
         "name": "Team Flare Admin  ",
         "team": [
          560
@@ -2344117,7 +2344117,7 @@
          },
          "second_trainer": {
           "class": "FLARE_GRUNT",
-          "sprite": "kx_tp_26.png",
+          "sprite": "exdy_teamflare_m.png",
           "name": "Team Flare Grunt  ",
           "team": [
            262
@@ -2344387,7 +2344387,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin",
          "team": [
           454
@@ -2344423,7 +2344423,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin   ",
          "team": [
           42
@@ -2344459,7 +2344459,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin ",
          "team": [
           262
@@ -2344495,7 +2344495,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin    ",
          "team": [
           560
@@ -2344531,7 +2344531,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin  ",
          "team": [
           229
@@ -2344567,7 +2344567,7 @@
         "also_flags": [],
         "battle": {
          "class": "FLARE_ADMIN",
-         "sprite": "kx_tp_32.png",
+         "sprite": "flare_admin.png",
          "name": "Team Flare Admin     ",
          "team": [
           510
@@ -2348908,7 +2348908,7 @@
        "battle": {
         "name": "Ace Trainer Theo",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_90.png",
+        "sprite": "exdy_cooltrainer_m.png",
         "team": [
          614,
          584
@@ -2348943,7 +2348943,7 @@
        "battle": {
         "name": "Ace Trainer Shannon",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_79.png",
+        "sprite": "exdy_cooltrainer_f.png",
         "team": [
          615,
          221,
@@ -2348980,7 +2348980,7 @@
        "battle": {
         "name": "Ace Trainer Imelda",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_79.png",
+        "sprite": "exdy_cooltrainer_f.png",
         "team": [
          215,
          91
@@ -2349015,7 +2349015,7 @@
        "battle": {
         "name": "Ace Trainer Viktor",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_90.png",
+        "sprite": "exdy_cooltrainer_m.png",
         "team": [
          225,
          473
@@ -2356218,7 +2356218,7 @@
       "battle": {
        "name": "Ace Trainer Robbie",
        "class": "ACE_TRAINER",
-       "sprite": "kx_tp_90.png",
+       "sprite": "exdy_cooltrainer_m.png",
        "team": [
         703,
         26,
@@ -2357576,7 +2357576,7 @@
         "battle": {
          "name": "Elite Four Malva",
          "class": "ELITE_FOUR",
-         "sprite": "kx_tp_12.png",
+         "sprite": "malva.png",
          "team": [
           668,
           324,
@@ -2357867,7 +2357867,7 @@
         "battle": {
          "name": "Elite Four Siebold",
          "class": "ELITE_FOUR",
-         "sprite": "kx_tp_14.png",
+         "sprite": "siebold.png",
          "team": [
           693,
           130,
@@ -2358158,7 +2358158,7 @@
         "battle": {
          "name": "Elite Four Wikstrom",
          "class": "ELITE_FOUR",
-         "sprite": "kx_tp_11.png",
+         "sprite": "wikstrom.png",
          "team": [
           707,
           476,
@@ -2358448,7 +2358448,7 @@
         "battle": {
          "name": "Elite Four Drasna",
          "class": "ELITE_FOUR",
-         "sprite": "kx_tp_13.png",
+         "sprite": "drasna.png",
          "team": [
           691,
           621,
@@ -2358843,7 +2358843,7 @@
         "battle": {
          "name": "Champion Diantha",
          "class": "CHAMPION",
-         "sprite": "kx_tp_10.png",
+         "sprite": "diantha.png",
          "team": [
           701,
           697,
@@ -2360259,7 +2360259,7 @@
        "battle": {
         "name": "Ace Trainer Anton",
         "class": "ACE_TRAINER",
-        "sprite": "kx_tp_90.png",
+        "sprite": "exdy_cooltrainer_m.png",
         "team": [
          110,
          437,
@@ -2361264,7 +2361264,7 @@
      "battle": {
       "name": "Scientist Sonia",
       "class": "SCIENTIST",
-      "sprite": "kx_tp_96.png",
+      "sprite": "exdy_scientist_m.png",
       "team": [
        605,
        601
@@ -2361702,566 +2361702,353 @@
    ]
   ]
  },
- "ALOLA_IKI_TOWN_DECOR": {
+ "MAHALO_TRAIL": {
   "art": [
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTT.^.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTT..=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "..............TT...=..T``TTTTTTTTTTTTTTTTTTTTTTT",
-   "..............``...=......TTTTTTTTTTTTTTTTTTTTTT",
-   "...............```.==.....TTTTTTTTTTTTTTTTTTTTTT",
-   "..................===......TTTTTTTTTTTTTTTTTTTTT",
-   ".................======.....TTTT`TTTTTTTTTTTTTTT",
-   "...AAAAAAAAA...==========............TTTTTTTTTTT",
-   "...AAAAAAAAA==============...........TTTTTTTTTTT",
-   "...AAAAAAAAA===============..........``TTTTTTTTT",
-   "...AAAAAAAAA================...........TTTTTTTTT",
-   "...AAAADDAAA================.............TTTTTTT",
-   ".......=..==================..........f..k`TTTTT",
-   "T......=========FFFFFFFF=====............TTTTTTT",
-   "TT........======FFFFFFFF==========......`TTTTTTT",
-   "TTT........=====FFFFFFFF===========.....kTTTTTTT",
-   "TTT`.f.....=====FFFFFFFF============....cTTTTTTT",
-   "TTT........=================.=======....cTTTTTTT",
-   "TTTT........================.....===.`.ccTTTTTTT",
-   "TTTTTT......================....c===cc.cc.TTTTTT",
-   "TTTTTTT......==============...ccc==.ccccT.TTTTTT",
-   "TTTTTTT`...f..============...cccc===cccT..TTTTTT",
-   "TTTTTTTTT......==========....ccTT.dddTcc.``TTTTT",
-   "TTTTTTTTT`........====......ccT...ddd.....TTTTTT",
-   "TTTTTTTTTTccc.f........ccccccc....ddd..EEEETTTTT",
-   "TTTTTTTTTTcccccccccc.kkccccccc....ddd.`EEEETTTTT",
-   "TTTTTTTTTTcccccccccccTccccccc.....ddd..EEEE.TTTT",
-   "TTTTTTTTTT``cccccccccccc...```....ddd..EEEE..TTT",
-   "TTTTTTTTTT.....CCCCccccc.BBBB.....ddd..EDEE..TTT",
-   "TTTTTTTTTT.....CCCC`````.BBBB.....ddd..ddd..TTTT",
-   "TTTTTTTTTT.....CCCC......BBBB.....ddd..ddd.TTTTT",
-   "TTTTTTTTTT``...CCCC...`..BBBB.....ddddddddTTTTTT",
-   "TTTTTTTTTT.....CDCC......BDBB.....ddddddd.`TTTTT",
-   "TTTTTTTTTT.....ddd.......ddd......dddddd..TTTTTT",
-   "TTTTTTTTTT.....ddd.......ddd.```f.ddd....TTTTTTT",
-   "TTTTTTTTT``....ddd.......ddd.f....ddd....TTTTTTT",
-   "TTTTTTTTTT.....dddddddddddddddddddddd....TTTTTTT",
-   "TTTTTTTTTT.....dddddddddddddddddddddd....TTTTTTT",
-   "TTTTTTTTTTT.....ddddddddddddddddddddd....`TTTTTT",
-   "TTTTTTTTTTTT.....................cdddcccTTTTTTTT",
-   "TTTTTTTTTTTTT...``.``..``.``..cccT===cccTTTTTTTT",
-   "TTTTTTTTTTTTTT...............ccccc===cTcTTTTTTTT",
-   "TTTTTTTTTTTTTTTTT..kkkkkkkkkcccTccdddcTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...``..TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......`TTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.==...TTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.vv...TTTTTTTT"
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc..^.ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc..v...ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   ],
-  "buildings": {
-   "A": "house",
-   "B": "house",
-   "C": "house",
-   "E": "house",
-   "F": "house"
+  "exits": {
+   "v": "IKI_TOWN",
+   "^": "MAHALO_BRIDGE"
   },
+  "buildings": {},
   "roofs": {
-   "_cliffs": {
-    "set": "rock_bp",
-    "rock": [
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "........................................a.......",
-     "........................................g.......",
-     ".......................................ae.......",
-     "................................abbbbc.gi.......",
-     "..............................abehhhhebe........",
-     ".............................aehhkkkkhh.........",
-     ".............................gh.......kl........",
-     "............................ae..................",
-     "..........bbc..........abbbbei..................",
-     "..........hhebbbbbbc...ghhhhhl..................",
-     "..........kkhhhhhhheb.bekkkkl...................",
-     "............jkkkkkkhhhhi........................",
-     "...................jkkkl........................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     ".................................abbbbbb........",
-     "..............................abb.hhheeh........",
-     ".............................aehhhkkkh.k........",
-     "............................aeh.kl...j..........",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................"
+   "_picture": {
+    "f": "sm_ground/A_MAHALO_TRAIL.png",
+    "at": [
+     0,
+     0
     ],
-    "steps": [
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     ".................................opq............",
-     ".................................rst............",
-     ".................................rst............",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "..................................opq...........",
-     "..................................rst...........",
-     "..................................rst...........",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................"
-    ]
+    "px": 32
    },
-   "A": {
-    "model": "alola:hut_big"
-   },
-   "B": {
-    "model": "alola:hut_small"
-   },
-   "C": {
-    "model": "alola:hut_small"
-   },
-   "E": {
-    "model": "alola:hut_small"
-   },
-   "F": {
-    "model": "alola:stage"
-   },
-   "_objects": [
-    {
-     "k": "alola:bush_green",
-     "at": [
-      14,
-      8
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      7,
-      26
-     ]
-    },
-    {
-     "k": "alola:palm_teal_short",
-     "at": [
-      3,
-      21
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      23,
-      34
-     ]
-    },
-    {
-     "k": "alola:wood_sign",
-     "at": [
-      15,
-      9
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      23,
-      45
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      26,
-      45
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      19,
-      45
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      16,
-      45
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      9,
-      40
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      9,
-      28
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      10,
-      36
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      19,
-      34
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      10,
-      32
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      23,
-      7
-     ]
-    },
-    {
-     "k": "alola:palm_teal_short",
-     "at": [
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "rooms": {},
+  "inside": {},
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      0,
       40,
-      19
+      79,
+      48
      ]
     },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      41,
-      27
-     ]
-    },
-    {
-     "k": "biome:tree_dark",
-     "at": [
-      38,
-      14
-     ]
-    },
-    {
-     "k": "biome:tree_dark",
-     "at": [
-      32,
-      11
-     ]
-    },
-    {
-     "k": "biome:tree_dark",
-     "at": [
-      42,
-      17
-     ]
-    },
-    {
-     "k": "alola:tiki_heads",
-     "at": [
-      37,
-      14
-     ]
-    },
-    {
-     "k": "alola:tiki_heads",
-     "at": [
-      37,
-      23
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      36,
-      50
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      41,
-      43
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      42,
-      37
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      29,
-      32
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      40,
-      51
-     ]
-    },
-    {
-     "k": "alola:palm_teal",
-     "at": [
-      22,
-      36
-     ]
-    },
-    {
-     "k": "biome:tree_dark",
-     "at": [
-      38,
-      30
-     ]
-    },
-    {
-     "k": "tc_kingtapir:117_alola_tile_dump_1_check__7",
-     "at": [
-      29,
-      39
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      27,
-      32
-     ]
-    },
-    {
-     "k": "alola:bush_green",
-     "at": [
-      21,
-      34
-     ]
-    }
-   ],
-   "_paint": {
-    "key": {
-     "a": "dirt"
-    },
-    "rows": [
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa..aaa......",
-     "..................................aaa..aaa......",
-     "..................................aaaaaaaa......",
-     "..................................aaaaaaa.......",
-     "...............aaa.......aaa......aaaaaa........",
-     "...............aaa.......aaa......aaa...........",
-     "...............aaa.......aaa......aaa...........",
-     "...............aaaaaaaaaaaaaaaaaaaaaa...........",
-     "...............aaaaaaaaaaaaaaaaaaaaaa...........",
-     "................aaaaaaaaaaaaaaaaaaaaa...........",
-     "..................................aaa...........",
-     "................................................",
-     "................................................",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "..................................aaa...........",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................"
-    ]
-   },
-   "_fences": {
-    "key": {
-     "a": "white_picket"
-    },
-    "rows": [
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     ".........................................a......",
-     "................................................",
-     "................................................",
-     "........................................a.......",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     ".....................aa.........................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "...................aaaaaaaaa....................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................",
-     "................................................"
+    "condition": [
+     "sm_iki_arrived",
+     "not:sm_lillie_seen"
+    ],
+    "flag": "sm_lillie_seen",
+    "cast": [],
+    "call": [
+     "(A girl in a white hat hurries up the path ahead, whispering to her bag.)",
+     "Girl: Nebby, stay inside! Please... someone might see you!"
     ]
    }
-  },
+  ]
+ },
+ "MAHALO_BRIDGE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccc.....ccccccccccccccccccc",
+   "cccccccccccccc........cc..cccccccccccccc",
+   "cccccccccccc...............ccccccccccccc",
+   "cccccccccc..................cccccccccccc",
+   "ccccccccc...................cccccccccccc",
+   "ccccccccc...................cccccccccccc",
+   "cccccccccc................cccccccccccccc",
+   "ccccccccccc............ccccccccccccccccc",
+   "cccccccccccccccccc....cccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "cccccccccccccccccc..cccccccccccccccccccc",
+   "ccccccccccccccccc...cccccc..cccccccccccc",
+   "ccccccccccccccc........c.....ccccccccccc",
+   "cccccccccccccc.................ccccccccc",
+   "cccccccccccc...................ccccccccc",
+   "ccccccccccc...................cccccccccc",
+   "ccccccccc.....................cccccccccc",
+   "cccccccccc....................cccccccccc",
+   "cccccccccc.................ccccccccccccc",
+   "cccccccccc................cccccccccccccc",
+   "cccccccccccc..........cccccccccccccccccc",
+   "cccccccccccccc..c.v.cccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "ccccccccccccccccc....ccccccccccccccccccc",
+   "cccccccccccccccc......cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
   "exits": {
-   "^": "RUINS_OF_CONFLICT",
-   "v": "ALOLA_ROUTE_1"
+   "v": "MAHALO_TRAIL"
   },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/A_MAHALO_BRIDGE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
   "people": [],
-  "signs": []
+  "rooms": {},
+  "inside": {},
+  "edge_to": {},
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "sm_lillie_seen",
+     "not:sm_bridge_plea"
+    ],
+    "flag": "sm_bridge_plea",
+    "cast": [
+     {
+      "sheet": "al_lillie.png",
+      "from": [
+       17,
+       63
+      ],
+      "to": "player",
+      "heal": true,
+      "lines": [
+       "Girl: Oh no - Nebby! It jumped out onto the bridge, and the Spearow are after it!",
+       "Girl: I'm not a Trainer... I can't battle them. Please, help Nebby!",
+       "Girl: Here - let me make your Pokemon feel better first."
+      ],
+      "stay": true
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      17,
+      54,
+      20,
+      58
+     ]
+    },
+    "condition": [
+     "sm_bridge_plea",
+     "not:sm_spearow_beaten"
+    ],
+    "flag": "sm_spearow_dive",
+    "cast": [],
+    "call": [
+     "(A Spearow dives at you!)"
+    ],
+    "then": "event:sm_spearow"
+   },
+   {
+    "trigger": {
+     "zone": [
+      17,
+      44,
+      20,
+      48
+     ]
+    },
+    "condition": [
+     "sm_spearow_beaten",
+     "not:sm_tapu_koko"
+    ],
+    "flag": "sm_tapu_koko",
+    "shake": true,
+    "cast": [],
+    "call": [
+     "(You shield Nebby from the Spearow - and Nebby glows. The old bridge snaps!)",
+     "(You fall toward the river... and a crackling yellow Pokemon swoops down and catches you both.)",
+     "(Tapu Koko! It looks you over, cries out, and flies away.)",
+     "Girl: Nebby! You mustn't use your power... Thank you so much. I'm Lillie.",
+     "Lillie: Nebby found this when we fell. Please, take it. And please don't tell anyone about Nebby!",
+     "Lillie: Let's go back down to Iki Town, before more Spearow come."
+    ],
+    "then": "event:sm_sparkling_stone"
+   }
+  ]
  },
  "IKI_TOWN": {
   "art": [
@@ -2364755,354 +2364542,6 @@
     "al_nanu_grand_trial"
    ]
   }
- },
- "MAHALO_TRAIL": {
-  "art": [
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc..^.ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc.......cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc...................ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc.........................ccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc........................ccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc..v...ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-  ],
-  "exits": {
-   "v": "IKI_TOWN",
-   "^": "MAHALO_BRIDGE"
-  },
-  "buildings": {},
-  "roofs": {
-   "_picture": {
-    "f": "sm_ground/A_MAHALO_TRAIL.png",
-    "at": [
-     0,
-     0
-    ],
-    "px": 32
-   },
-   "_buildings_in_picture": true,
-   "_signs_in_picture": true,
-   "_shadows": true
-  },
-  "signs": [],
-  "people": [],
-  "rooms": {},
-  "inside": {},
-  "edge_to": {},
-  "scenes": [
-   {
-    "trigger": {
-     "zone": [
-      0,
-      40,
-      79,
-      48
-     ]
-    },
-    "condition": [
-     "sm_iki_arrived",
-     "not:sm_lillie_seen"
-    ],
-    "flag": "sm_lillie_seen",
-    "cast": [],
-    "call": [
-     "(A girl in a white hat hurries up the path ahead, whispering to her bag.)",
-     "Girl: Nebby, stay inside! Please... someone might see you!"
-    ]
-   }
-  ]
- },
- "MAHALO_BRIDGE": {
-  "art": [
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccc.....ccccccccccccccccccc",
-   "cccccccccccccc........cc..cccccccccccccc",
-   "cccccccccccc...............ccccccccccccc",
-   "cccccccccc..................cccccccccccc",
-   "ccccccccc...................cccccccccccc",
-   "ccccccccc...................cccccccccccc",
-   "cccccccccc................cccccccccccccc",
-   "ccccccccccc............ccccccccccccccccc",
-   "cccccccccccccccccc....cccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "cccccccccccccccccc..cccccccccccccccccccc",
-   "ccccccccccccccccc...cccccc..cccccccccccc",
-   "ccccccccccccccc........c.....ccccccccccc",
-   "cccccccccccccc.................ccccccccc",
-   "cccccccccccc...................ccccccccc",
-   "ccccccccccc...................cccccccccc",
-   "ccccccccc.....................cccccccccc",
-   "cccccccccc....................cccccccccc",
-   "cccccccccc.................ccccccccccccc",
-   "cccccccccc................cccccccccccccc",
-   "cccccccccccc..........cccccccccccccccccc",
-   "cccccccccccccc..c.v.cccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "ccccccccccccccccc....ccccccccccccccccccc",
-   "cccccccccccccccc......cccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccc"
-  ],
-  "exits": {
-   "v": "MAHALO_TRAIL"
-  },
-  "buildings": {},
-  "roofs": {
-   "_picture": {
-    "f": "sm_ground/A_MAHALO_BRIDGE.png",
-    "at": [
-     0,
-     0
-    ],
-    "px": 32
-   },
-   "_buildings_in_picture": true,
-   "_signs_in_picture": true,
-   "_shadows": true
-  },
-  "signs": [],
-  "people": [],
-  "rooms": {},
-  "inside": {},
-  "edge_to": {},
-  "scenes": [
-   {
-    "trigger": "enter",
-    "condition": [
-     "sm_lillie_seen",
-     "not:sm_bridge_plea"
-    ],
-    "flag": "sm_bridge_plea",
-    "cast": [
-     {
-      "sheet": "al_lillie.png",
-      "from": [
-       17,
-       63
-      ],
-      "to": "player",
-      "heal": true,
-      "lines": [
-       "Girl: Oh no - Nebby! It jumped out onto the bridge, and the Spearow are after it!",
-       "Girl: I'm not a Trainer... I can't battle them. Please, help Nebby!",
-       "Girl: Here - let me make your Pokemon feel better first."
-      ],
-      "stay": true
-     }
-    ]
-   },
-   {
-    "trigger": {
-     "zone": [
-      17,
-      54,
-      20,
-      58
-     ]
-    },
-    "condition": [
-     "sm_bridge_plea",
-     "not:sm_spearow_beaten"
-    ],
-    "flag": "sm_spearow_dive",
-    "cast": [],
-    "call": [
-     "(A Spearow dives at you!)"
-    ],
-    "then": "event:sm_spearow"
-   },
-   {
-    "trigger": {
-     "zone": [
-      17,
-      44,
-      20,
-      48
-     ]
-    },
-    "condition": [
-     "sm_spearow_beaten",
-     "not:sm_tapu_koko"
-    ],
-    "flag": "sm_tapu_koko",
-    "shake": true,
-    "cast": [],
-    "call": [
-     "(You shield Nebby from the Spearow - and Nebby glows. The old bridge snaps!)",
-     "(You fall toward the river... and a crackling yellow Pokemon swoops down and catches you both.)",
-     "(Tapu Koko! It looks you over, cries out, and flies away.)",
-     "Girl: Nebby! You mustn't use your power... Thank you so much. I'm Lillie.",
-     "Lillie: Nebby found this when we fell. Please, take it. And please don't tell anyone about Nebby!",
-     "Lillie: Let's go back down to Iki Town, before more Spearow come."
-    ],
-    "then": "event:sm_sparkling_stone"
-   }
-  ]
  },
  "HAUOLI_CITY": {
   "art": [
@@ -2368719,5 +2368158,566 @@
   "hidden": {
    "25,35": "REVIVE"
   }
+ },
+ "ALOLA_IKI_TOWN_DECOR": {
+  "art": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT.^.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT..=.TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "..............TT...=..T``TTTTTTTTTTTTTTTTTTTTTTT",
+   "..............``...=......TTTTTTTTTTTTTTTTTTTTTT",
+   "...............```.==.....TTTTTTTTTTTTTTTTTTTTTT",
+   "..................===......TTTTTTTTTTTTTTTTTTTTT",
+   ".................======.....TTTT`TTTTTTTTTTTTTTT",
+   "...AAAAAAAAA...==========............TTTTTTTTTTT",
+   "...AAAAAAAAA==============...........TTTTTTTTTTT",
+   "...AAAAAAAAA===============..........``TTTTTTTTT",
+   "...AAAAAAAAA================...........TTTTTTTTT",
+   "...AAAADDAAA================.............TTTTTTT",
+   ".......=..==================..........f..k`TTTTT",
+   "T......=========FFFFFFFF=====............TTTTTTT",
+   "TT........======FFFFFFFF==========......`TTTTTTT",
+   "TTT........=====FFFFFFFF===========.....kTTTTTTT",
+   "TTT`.f.....=====FFFFFFFF============....cTTTTTTT",
+   "TTT........=================.=======....cTTTTTTT",
+   "TTTT........================.....===.`.ccTTTTTTT",
+   "TTTTTT......================....c===cc.cc.TTTTTT",
+   "TTTTTTT......==============...ccc==.ccccT.TTTTTT",
+   "TTTTTTT`...f..============...cccc===cccT..TTTTTT",
+   "TTTTTTTTT......==========....ccTT.dddTcc.``TTTTT",
+   "TTTTTTTTT`........====......ccT...ddd.....TTTTTT",
+   "TTTTTTTTTTccc.f........ccccccc....ddd..EEEETTTTT",
+   "TTTTTTTTTTcccccccccc.kkccccccc....ddd.`EEEETTTTT",
+   "TTTTTTTTTTcccccccccccTccccccc.....ddd..EEEE.TTTT",
+   "TTTTTTTTTT``cccccccccccc...```....ddd..EEEE..TTT",
+   "TTTTTTTTTT.....CCCCccccc.BBBB.....ddd..EDEE..TTT",
+   "TTTTTTTTTT.....CCCC`````.BBBB.....ddd..ddd..TTTT",
+   "TTTTTTTTTT.....CCCC......BBBB.....ddd..ddd.TTTTT",
+   "TTTTTTTTTT``...CCCC...`..BBBB.....ddddddddTTTTTT",
+   "TTTTTTTTTT.....CDCC......BDBB.....ddddddd.`TTTTT",
+   "TTTTTTTTTT.....ddd.......ddd......dddddd..TTTTTT",
+   "TTTTTTTTTT.....ddd.......ddd.```f.ddd....TTTTTTT",
+   "TTTTTTTTT``....ddd.......ddd.f....ddd....TTTTTTT",
+   "TTTTTTTTTT.....dddddddddddddddddddddd....TTTTTTT",
+   "TTTTTTTTTT.....dddddddddddddddddddddd....TTTTTTT",
+   "TTTTTTTTTTT.....ddddddddddddddddddddd....`TTTTTT",
+   "TTTTTTTTTTTT.....................cdddcccTTTTTTTT",
+   "TTTTTTTTTTTTT...``.``..``.``..cccT===cccTTTTTTTT",
+   "TTTTTTTTTTTTTT...............ccccc===cTcTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT..kkkkkkkkkcccTccdddcTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.ddd...TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...``..TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......`TTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.==...TTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.vv...TTTTTTTT"
+  ],
+  "buildings": {
+   "A": "house",
+   "B": "house",
+   "C": "house",
+   "E": "house",
+   "F": "house"
+  },
+  "roofs": {
+   "_cliffs": {
+    "set": "rock_bp",
+    "rock": [
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "........................................a.......",
+     "........................................g.......",
+     ".......................................ae.......",
+     "................................abbbbc.gi.......",
+     "..............................abehhhhebe........",
+     ".............................aehhkkkkhh.........",
+     ".............................gh.......kl........",
+     "............................ae..................",
+     "..........bbc..........abbbbei..................",
+     "..........hhebbbbbbc...ghhhhhl..................",
+     "..........kkhhhhhhheb.bekkkkl...................",
+     "............jkkkkkkhhhhi........................",
+     "...................jkkkl........................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     ".................................abbbbbb........",
+     "..............................abb.hhheeh........",
+     ".............................aehhhkkkh.k........",
+     "............................aeh.kl...j..........",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................"
+    ],
+    "steps": [
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     ".................................opq............",
+     ".................................rst............",
+     ".................................rst............",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "..................................opq...........",
+     "..................................rst...........",
+     "..................................rst...........",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................"
+    ]
+   },
+   "A": {
+    "model": "alola:hut_big"
+   },
+   "B": {
+    "model": "alola:hut_small"
+   },
+   "C": {
+    "model": "alola:hut_small"
+   },
+   "E": {
+    "model": "alola:hut_small"
+   },
+   "F": {
+    "model": "alola:stage"
+   },
+   "_objects": [
+    {
+     "k": "alola:bush_green",
+     "at": [
+      14,
+      8
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      7,
+      26
+     ]
+    },
+    {
+     "k": "alola:palm_teal_short",
+     "at": [
+      3,
+      21
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      23,
+      34
+     ]
+    },
+    {
+     "k": "alola:wood_sign",
+     "at": [
+      15,
+      9
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      23,
+      45
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      26,
+      45
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      19,
+      45
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      16,
+      45
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      9,
+      40
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      9,
+      28
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      10,
+      36
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      19,
+      34
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      10,
+      32
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      23,
+      7
+     ]
+    },
+    {
+     "k": "alola:palm_teal_short",
+     "at": [
+      40,
+      19
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      41,
+      27
+     ]
+    },
+    {
+     "k": "biome:tree_dark",
+     "at": [
+      38,
+      14
+     ]
+    },
+    {
+     "k": "biome:tree_dark",
+     "at": [
+      32,
+      11
+     ]
+    },
+    {
+     "k": "biome:tree_dark",
+     "at": [
+      42,
+      17
+     ]
+    },
+    {
+     "k": "alola:tiki_heads",
+     "at": [
+      37,
+      14
+     ]
+    },
+    {
+     "k": "alola:tiki_heads",
+     "at": [
+      37,
+      23
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      36,
+      50
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      41,
+      43
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      42,
+      37
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      29,
+      32
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      40,
+      51
+     ]
+    },
+    {
+     "k": "alola:palm_teal",
+     "at": [
+      22,
+      36
+     ]
+    },
+    {
+     "k": "biome:tree_dark",
+     "at": [
+      38,
+      30
+     ]
+    },
+    {
+     "k": "tc_kingtapir:117_alola_tile_dump_1_check__7",
+     "at": [
+      29,
+      39
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      27,
+      32
+     ]
+    },
+    {
+     "k": "alola:bush_green",
+     "at": [
+      21,
+      34
+     ]
+    }
+   ],
+   "_paint": {
+    "key": {
+     "a": "dirt"
+    },
+    "rows": [
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa..aaa......",
+     "..................................aaa..aaa......",
+     "..................................aaaaaaaa......",
+     "..................................aaaaaaa.......",
+     "...............aaa.......aaa......aaaaaa........",
+     "...............aaa.......aaa......aaa...........",
+     "...............aaa.......aaa......aaa...........",
+     "...............aaaaaaaaaaaaaaaaaaaaaa...........",
+     "...............aaaaaaaaaaaaaaaaaaaaaa...........",
+     "................aaaaaaaaaaaaaaaaaaaaa...........",
+     "..................................aaa...........",
+     "................................................",
+     "................................................",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "..................................aaa...........",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................"
+    ]
+   },
+   "_fences": {
+    "key": {
+     "a": "white_picket"
+    },
+    "rows": [
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     ".........................................a......",
+     "................................................",
+     "................................................",
+     "........................................a.......",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     ".....................aa.........................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "...................aaaaaaaaa....................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................",
+     "................................................"
+    ]
+   }
+  },
+  "exits": {
+   "^": "RUINS_OF_CONFLICT",
+   "v": "ALOLA_ROUTE_1"
+  },
+  "people": [],
+  "signs": []
  }
 }
