@@ -2388571,7 +2388571,7 @@
    "cc.....................cc",
    "cc.....................cc",
    "cc.....................cc",
-   "cc.......N.....N.......cc",
+   "cc.......N.....N...N...cc",
    "cccccccc.........cccccccc",
    "ccccccccccvvvvvcccccccccc",
    "ccccccccccccccccccccccccc"
@@ -2388619,7 +2388619,536 @@
      ]
     },
     "_look": "sheet:kx_beauty.png"
-   }
+   },
+   [
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "not:xy_chateau_1"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Baron Moray."
+      ],
+      "flag": "xy_chateau_1",
+      "battle": {
+       "name": "Baron Moray",
+       "class": "NOBILITY",
+       "sprite": "sd_gentleman-gen6xy.png",
+       "team": [
+        661
+       ],
+       "levels": [
+        22
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Baron Moray: Splendid. You battle with true nobility."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_1",
+      "not:xy_chateau_2"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Baroness Francine."
+      ],
+      "flag": "xy_chateau_2",
+      "battle": {
+       "name": "Baroness Francine",
+       "class": "NOBILITY",
+       "sprite": "sd_madame-gen6.png",
+       "team": [
+        669
+       ],
+       "levels": [
+        23
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Baroness Francine: Splendid. You battle with true nobility.",
+         "Hennessy: Bravo! I hereby grant you the title of Viscount!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_2",
+      "not:xy_chateau_3",
+      "has_rumble_badge"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Viscount Braine."
+      ],
+      "flag": "xy_chateau_3",
+      "battle": {
+       "name": "Viscount Braine",
+       "class": "NOBILITY",
+       "sprite": "sd_gentleman-gen6xy.png",
+       "team": [
+        690,
+        688
+       ],
+       "levels": [
+        31,
+        32
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Viscount Braine: Splendid. You battle with true nobility."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
+      ]
+     },
+     "condition": [
+      "xy_chateau_2",
+      "not:xy_chateau_3",
+      "not:has_rumble_badge"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_3",
+      "not:xy_chateau_4",
+      "has_rumble_badge"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Viscountess Beatrice."
+      ],
+      "flag": "xy_chateau_4",
+      "battle": {
+       "name": "Viscountess Beatrice",
+       "class": "NOBILITY",
+       "sprite": "sd_madame-gen6.png",
+       "team": [
+        72,
+        692
+       ],
+       "levels": [
+        32,
+        33
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Viscountess Beatrice: Splendid. You battle with true nobility.",
+         "Hennessy: Bravo! I hereby grant you the title of Earl!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
+      ]
+     },
+     "condition": [
+      "xy_chateau_3",
+      "not:xy_chateau_4",
+      "not:has_rumble_badge"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_4",
+      "not:xy_chateau_5",
+      "has_voltage_badge"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Earl Glen."
+      ],
+      "flag": "xy_chateau_5",
+      "battle": {
+       "name": "Earl Glen",
+       "class": "NOBILITY",
+       "sprite": "sd_gentleman-gen6xy.png",
+       "team": [
+        702,
+        397,
+        676
+       ],
+       "levels": [
+        40,
+        41,
+        42
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Earl Glen: Splendid. You battle with true nobility."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
+      ]
+     },
+     "condition": [
+      "xy_chateau_4",
+      "not:xy_chateau_5",
+      "not:has_voltage_badge"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_5",
+      "not:xy_chateau_6",
+      "has_voltage_badge"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Countess Patricia."
+      ],
+      "flag": "xy_chateau_6",
+      "battle": {
+       "name": "Countess Patricia",
+       "class": "NOBILITY",
+       "sprite": "sd_madame-gen6.png",
+       "team": [
+        324,
+        679,
+        683
+       ],
+       "levels": [
+        41,
+        42,
+        43
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Countess Patricia: Splendid. You battle with true nobility.",
+         "Hennessy: Bravo! I hereby grant you the title of Marquis!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
+      ]
+     },
+     "condition": [
+      "xy_chateau_5",
+      "not:xy_chateau_6",
+      "not:has_voltage_badge"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_6",
+      "not:xy_chateau_7",
+      "has_psychic_badge"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Marquis Grant."
+      ],
+      "flag": "xy_chateau_7",
+      "battle": {
+       "name": "Marquis Grant",
+       "class": "NOBILITY",
+       "sprite": "grant.png",
+       "team": [
+        697,
+        699,
+        698
+       ],
+       "levels": [
+        50,
+        51,
+        52
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Marquis Grant: Splendid. You battle with true nobility."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
+      ]
+     },
+     "condition": [
+      "xy_chateau_6",
+      "not:xy_chateau_7",
+      "not:has_psychic_badge"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_7",
+      "not:xy_chateau_8",
+      "has_psychic_badge"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Marchioness Armandine."
+      ],
+      "flag": "xy_chateau_8",
+      "battle": {
+       "name": "Marchioness Armandine",
+       "class": "NOBILITY",
+       "sprite": "sd_madame-gen6.png",
+       "team": [
+        470,
+        713,
+        471
+       ],
+       "levels": [
+        51,
+        52,
+        53
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Marchioness Armandine: Splendid. You battle with true nobility.",
+         "Hennessy: Bravo! I hereby grant you the title of Duke!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
+      ]
+     },
+     "condition": [
+      "xy_chateau_7",
+      "not:xy_chateau_8",
+      "not:has_psychic_badge"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_8",
+      "not:xy_chateau_9",
+      "beat_kalos_champion"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Duke Wikstrom."
+      ],
+      "flag": "xy_chateau_9",
+      "battle": {
+       "name": "Duke Wikstrom",
+       "class": "NOBILITY",
+       "sprite": "wikstrom.png",
+       "team": [
+        212,
+        476,
+        681,
+        707
+       ],
+       "levels": [
+        62,
+        62,
+        63,
+        64
+       ],
+       "is_boss_battle": false,
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Duke Wikstrom: Splendid. You battle with true nobility."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
+      ]
+     },
+     "condition": [
+      "xy_chateau_8",
+      "not:xy_chateau_9",
+      "not:beat_kalos_champion"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "_look": "sheet:kx_gentleman.png",
+     "condition": [
+      "xy_chateau_9",
+      "not:battle_chateau_cleared",
+      "beat_kalos_champion"
+     ],
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent awaits: Duchess Malva."
+      ],
+      "flag": "battle_chateau_cleared",
+      "battle": {
+       "name": "Duchess Malva",
+       "class": "NOBILITY",
+       "sprite": "malva.png",
+       "team": [
+        668,
+        663,
+        609,
+        324
+       ],
+       "levels": [
+        65,
+        65,
+        66,
+        68
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5
+       },
+       "dialogue": {
+        "player_won": [
+         "Duchess Malva: Splendid. You battle with true nobility.",
+         "Hennessy: Bravo! I hereby grant you the title of Grand Duke!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Hennessy ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Your next opponent battles only Trainers with more Badges. Come back when you've grown!"
+      ]
+     },
+     "condition": [
+      "xy_chateau_9",
+      "not:battle_chateau_cleared",
+      "not:beat_kalos_champion"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    },
+    {
+     "text": "Hennessy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hennessy: Grand Duke! The Chateau has no higher title to give. Do come and battle for the fun of it!"
+      ]
+     },
+     "condition": [
+      "battle_chateau_cleared"
+     ],
+     "_look": "sheet:kx_gentleman.png"
+    }
+   ]
   ],
   "rooms": {
    "salon_w": {
@@ -2448172,7 +2448701,89 @@
         ]
        },
        "condition": [
-        "xy_e4_malva"
+        "xy_e4_malva",
+        "not:beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_malva.png"
+      },
+      {
+       "text": "Malva  ",
+       "action": "EVENT",
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "beat_kalos_champion",
+        "not:xy_e4r_malva"
+       ],
+       "event": {
+        "lines": [
+         "Malva: Back again, Champion? Then this time, nothing held back!"
+        ],
+        "flag": "xy_e4r_malva",
+        "battle": {
+         "name": "Elite Four Malva",
+         "class": "ELITE_FOUR",
+         "sprite": "malva.png",
+         "team": [
+          668,
+          324,
+          609,
+          663
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          82
+         ],
+         "movesets": {
+          "668": [
+           "HYPER-VOICE",
+           "FLAMETHROWER",
+           "WILD-CHARGE",
+           "NOBLE-ROAR"
+          ],
+          "324": [
+           "CURSE",
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "FLAME-WHEEL"
+          ],
+          "609": [
+           "FLAMETHROWER",
+           "SHADOW-BALL",
+           "CONFUSE-RAY",
+           "CONFIDE"
+          ],
+          "663": [
+           "BRAVE-BIRD",
+           "QUICK-ATTACK",
+           "FLARE-BLITZ",
+           "FLAIL"
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Malva: ...I lost. Even I won't deny it."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Malva   ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Malva: Go on, Champion - the others, and Diantha, are waiting."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion",
+        "xy_e4r_malva"
        ],
        "_look": "sheet:kx_malva.png"
       }
@@ -2448463,7 +2449074,89 @@
         ]
        },
        "condition": [
-        "xy_e4_siebold"
+        "xy_e4_siebold",
+        "not:beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_siebold.png"
+      },
+      {
+       "text": "Siebold  ",
+       "action": "EVENT",
+       "_look": "sheet:kx_siebold.png",
+       "condition": [
+        "beat_kalos_champion",
+        "not:xy_e4r_siebold"
+       ],
+       "event": {
+        "lines": [
+         "Siebold: Back again, Champion? Then this time, nothing held back!"
+        ],
+        "flag": "xy_e4r_siebold",
+        "battle": {
+         "name": "Elite Four Siebold",
+         "class": "ELITE_FOUR",
+         "sprite": "siebold.png",
+         "team": [
+          693,
+          130,
+          121,
+          689
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          82
+         ],
+         "movesets": {
+          "693": [
+           "WATER-PULSE",
+           "AURA-SPHERE",
+           "DARK-PULSE",
+           "DRAGON-PULSE"
+          ],
+          "130": [
+           "WATERFALL",
+           "EARTHQUAKE",
+           "ICE-FANG",
+           "DRAGON-DANCE"
+          ],
+          "121": [
+           "SURF",
+           "PSYCHIC",
+           "LIGHT-SCREEN",
+           "THUNDERBOLT"
+          ],
+          "689": [
+           "RAZOR-SHELL",
+           "CROSS-CHOP",
+           "STONE-EDGE",
+           "X-SCISSOR"
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Siebold: A feast for the eyes. Thank you."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Siebold   ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Siebold: Go on, Champion - the others, and Diantha, are waiting."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion",
+        "xy_e4r_siebold"
        ],
        "_look": "sheet:kx_siebold.png"
       }
@@ -2448754,7 +2449447,89 @@
         ]
        },
        "condition": [
-        "xy_e4_wikstrom"
+        "xy_e4_wikstrom",
+        "not:beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_wikstrom.png"
+      },
+      {
+       "text": "Wikstrom  ",
+       "action": "EVENT",
+       "_look": "sheet:kx_wikstrom.png",
+       "condition": [
+        "beat_kalos_champion",
+        "not:xy_e4r_wikstrom"
+       ],
+       "event": {
+        "lines": [
+         "Wikstrom: Back again, Champion? Then this time, nothing held back!"
+        ],
+        "flag": "xy_e4r_wikstrom",
+        "battle": {
+         "name": "Elite Four Wikstrom",
+         "class": "ELITE_FOUR",
+         "sprite": "wikstrom.png",
+         "team": [
+          707,
+          476,
+          212,
+          681
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          82
+         ],
+         "movesets": {
+          "707": [
+           "DAZZLING-GLEAM",
+           "FLASH-CANNON",
+           "SPIKES",
+           "SWAGGER"
+          ],
+          "476": [
+           "EARTH-POWER",
+           "POWER-GEM",
+           "FLASH-CANNON",
+           "SANDSTORM"
+          ],
+          "212": [
+           "BULLET-PUNCH",
+           "X-SCISSOR",
+           "NIGHT-SLASH",
+           "IRON-HEAD"
+          ],
+          "681": [
+           "KINGS-SHIELD",
+           "SACRED-SWORD",
+           "IRON-HEAD",
+           "SHADOW-CLAW"
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Wikstrom: Glorious! Your bond is the truest steel."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Wikstrom   ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Wikstrom: Go on, Champion - the others, and Diantha, are waiting."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion",
+        "xy_e4r_wikstrom"
        ],
        "_look": "sheet:kx_wikstrom.png"
       }
@@ -2449044,7 +2449819,89 @@
         ]
        },
        "condition": [
-        "xy_e4_drasna"
+        "xy_e4_drasna",
+        "not:beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_drasna.png"
+      },
+      {
+       "text": "Drasna  ",
+       "action": "EVENT",
+       "_look": "sheet:kx_drasna.png",
+       "condition": [
+        "beat_kalos_champion",
+        "not:xy_e4r_drasna"
+       ],
+       "event": {
+        "lines": [
+         "Drasna: Back again, Champion? Then this time, nothing held back!"
+        ],
+        "flag": "xy_e4r_drasna",
+        "battle": {
+         "name": "Elite Four Drasna",
+         "class": "ELITE_FOUR",
+         "sprite": "drasna.png",
+         "team": [
+          691,
+          621,
+          334,
+          715
+         ],
+         "levels": [
+          80,
+          80,
+          80,
+          82
+         ],
+         "movesets": {
+          "691": [
+           "SURF",
+           "THUNDERBOLT",
+           "DRAGON-PULSE",
+           "SLUDGE-BOMB"
+          ],
+          "621": [
+           "REVENGE",
+           "RETALIATE",
+           "DRAGON-CLAW",
+           "CHIP-AWAY"
+          ],
+          "334": [
+           "COTTON-GUARD",
+           "SING",
+           "MOONBLAST",
+           "DRAGON-PULSE"
+          ],
+          "715": [
+           "AIR-SLASH",
+           "SUPER-FANG",
+           "FLAMETHROWER",
+           "DRAGON-PULSE"
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Drasna: Oh, my! You're simply marvellous!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Drasna   ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Drasna: Go on, Champion - the others, and Diantha, are waiting."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion",
+        "xy_e4r_drasna"
        ],
        "_look": "sheet:kx_drasna.png"
       }
@@ -2449458,7 +2450315,125 @@
         ]
        },
        "condition": [
-        "beat_kalos_champion"
+        "beat_kalos_champion",
+        "not:xy_hall_of_fame"
+       ],
+       "_look": "sheet:kx_diantha.png"
+      },
+      {
+       "text": "Diantha  ",
+       "action": "EVENT",
+       "_look": "sheet:kx_diantha.png",
+       "condition": [
+        "beat_kalos_champion",
+        "xy_home_champion",
+        "world:kalos_story:e4_again",
+        "not:xy_diantha_again"
+       ],
+       "event": {
+        "lines": [
+         "Diantha: You beat all four of them again? Then let's see if you're still the Champion!"
+        ],
+        "flag": "xy_diantha_again",
+        "battle": {
+         "name": "Champion Diantha",
+         "class": "CHAMPION",
+         "sprite": "diantha.png",
+         "team": [
+          701,
+          697,
+          699,
+          711,
+          706,
+          282
+         ],
+         "levels": [
+          81,
+          82,
+          82,
+          82,
+          83,
+          85
+         ],
+         "mega": 282,
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 10
+         },
+         "movesets": {
+          "701": [
+           "FLYING-PRESS",
+           "X-SCISSOR",
+           "POISON-JAB",
+           "SWORDS-DANCE"
+          ],
+          "697": [
+           "HEAD-SMASH",
+           "EARTHQUAKE",
+           "CRUNCH",
+           "DRAGON-CLAW"
+          ],
+          "699": [
+           "BLIZZARD",
+           "THUNDER",
+           "REFLECT",
+           "LIGHT-SCREEN"
+          ],
+          "711": [
+           "TRICK-OR-TREAT",
+           "SHADOW-SNEAK",
+           "PHANTOM-FORCE",
+           "SEED-BOMB"
+          ],
+          "706": [
+           "MUDDY-WATER",
+           "FIRE-BLAST",
+           "DRAGON-PULSE",
+           "FOCUS-BLAST"
+          ],
+          "282": [
+           "MOONBLAST",
+           "PSYCHIC",
+           "SHADOW-BALL",
+           "THUNDERBOLT"
+          ]
+         },
+         "dialogue": {
+          "player_won": [
+           "Diantha: Still the Champion - and still wonderful.",
+           "Diantha: Up the lift with you: the Hall of Fame will record this team too."
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "Diantha   ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Diantha: The Hall of Fame is waiting to record your team, Champion. Up the lift!"
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion",
+        "xy_diantha_again"
+       ],
+       "_look": "sheet:kx_diantha.png"
+      },
+      {
+       "text": "Diantha    ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Diantha: Beat the Elite Four again, and I'll be glad to battle you once more."
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion",
+        "xy_hall_of_fame",
+        "not:world:kalos_story:e4_again",
+        "not:xy_diantha_again"
        ],
        "_look": "sheet:kx_diantha.png"
       }
@@ -2449625,6 +2450600,28 @@
        "travel": "LUMIOSE_CENTRICO",
        "lines": [
         "A few days later... Lumiose City holds a parade."
+       ],
+       "flag": "xy_hall_of_fame"
+      }
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "xy_diantha_again"
+      ],
+      "cast": [],
+      "call": [
+       "Diantha: Once more, the Hall of Fame records a Champion's team."
+      ],
+      "event": {
+       "scene": "hall_of_fame",
+       "clear": [
+        "xy_diantha_again",
+        "xy_e4r_malva",
+        "xy_e4r_siebold",
+        "xy_e4r_wikstrom",
+        "xy_e4r_drasna"
        ]
       }
      }
