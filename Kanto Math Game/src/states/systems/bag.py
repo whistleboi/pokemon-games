@@ -620,7 +620,7 @@ class BagState(GameState):
             self._back_to_bag(["It won't have any effect."])
             return
         sky = str(getattr(p, "form", "normal")) != "sky"
-        if sky and not 6 <= datetime.datetime.now().hour < 20:
+        if sky and not 6 <= __import__("src.world.game_clock", fromlist=["now"]).now().hour < 20:
             self._back_to_bag(["Nothing happened... Shaymin changes in the daytime."])
             return
         rec = story._pokemon_record(p)

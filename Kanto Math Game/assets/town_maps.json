@@ -2440672,7 +2440672,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "sm_lillie.png",
+       "sprite": "mon:127",
        "team": [
         127
        ],
@@ -2440730,7 +2440730,7 @@
       "battle": {
        "name": "Wild Pokemon",
        "class": "POKEMON",
-       "sprite": "sm_lillie.png",
+       "sprite": "mon:127",
        "team": [
         127
        ],
@@ -2443974,7 +2443974,7 @@
         "battle": {
          "name": "Totem Kommo-o",
          "class": "POKEMON",
-         "sprite": "sm_hapu.png",
+         "sprite": "mon:784",
          "team": [
           784
          ],
@@ -2444130,7 +2444130,7 @@
         "battle": {
          "name": "Wild Pokemon",
          "class": "POKEMON",
-         "sprite": "sm_hapu.png",
+         "sprite": "mon:783",
          "team": [
           783
          ],
@@ -2444176,7 +2444176,7 @@
         "battle": {
          "name": "Wild Pokemon",
          "class": "POKEMON",
-         "sprite": "sm_hapu.png",
+         "sprite": "mon:782",
          "team": [
           782
          ],
@@ -2445843,7 +2445843,7 @@
         "battle": {
          "name": "Necrozma",
          "class": "POKEMON",
-         "sprite": "sm_lillie.png",
+         "sprite": "mon:7001",
          "team": [
           7001
          ],
@@ -2445895,7 +2445895,7 @@
         "battle": {
          "name": "Necrozma",
          "class": "POKEMON",
-         "sprite": "sm_lillie.png",
+         "sprite": "mon:7002",
          "team": [
           7002
          ],
@@ -2446101,7 +2446101,7 @@
       "battle": {
        "name": "Ultra Necrozma",
        "class": "POKEMON",
-       "sprite": "sm_lillie.png",
+       "sprite": "mon:7003",
        "team": [
         7003
        ],

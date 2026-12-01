@@ -225,6 +225,10 @@ def _trainer_sprite(game, sprite_name):
         img = rival_image(game, getattr(game, "friend_character", None))
         if img:
             return img
+    elif str(sprite_name or "").startswith("mon:") and str(sprite_name)[4:].isdigit():   # (a lone Pokemon's story battle - Necrozma
+        img = game.assets.get_pokemon_image(int(str(sprite_name)[4:]), "normal", False)   #  at the altar: itself in the intro,
+        if img:                                                                          #  not a person; Alola 12-01)
+            return img
     elif sprite_name != "{rival_character}":
         img = game.assets.get_trainer_image(sprite_name or "rival.png")
         if img:

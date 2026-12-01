@@ -115,7 +115,7 @@ def ball_bonus(ball, game, target, turn=1, fishing=False, terrain=""):
         return min(4.0, 1 + turn * 1229 / 4096)
     if ball == "QUICK_BALL" and turn <= 1:
         return 5.0
-    if ball == "DUSK_BALL" and (terrain in ("cave", "dungeon") or not 6 <= datetime.datetime.now().hour < 20):
+    if ball == "DUSK_BALL" and (terrain in ("cave", "dungeon") or not 6 <= __import__("src.world.game_clock", fromlist=["now"]).now().hour < 20):
         return 3.0
     if ball == "LEVEL_BALL":
         mine = max((int(p.level) for p in story.player_team if p), default=1)

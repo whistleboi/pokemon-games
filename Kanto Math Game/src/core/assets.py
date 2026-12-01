@@ -366,7 +366,7 @@ class AssetManager:
     def time_of_day(now=None):
         """"night" (8pm-6am), "eve" (5pm-8pm) or "" (day), from the clock."""
         import datetime
-        hour = (now or datetime.datetime.now()).hour
+        hour = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
         return "night" if hour < 6 or hour >= 20 else "eve" if hour >= 17 else ""
 
     def _for_time_of_day(self, files, now=None):
