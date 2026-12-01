@@ -123,6 +123,15 @@ _PARTS = {}
 _GROUPS = {}
 
 
+def _season_entry(game, entry):
+    """A place's table entry for today: its season's own ("seasons": {"WINTER": {...}}) when that season's map is the one
+    walked (12-01: past Twist Mountain's winter map has its own walls; Unova's seasons turn by the month)."""
+    for season, own in ((entry or {}).get("seasons") or {}).items():
+        if _ok(game.story_manager, "season:" + season):
+            return own
+    return entry
+
+
 def place_groups(game, area_key):
     """A walked place whose ways out don't all join (assets/journal_parts.json, made by dev/builders/journal_parts_body.py
     with the walker's own reach; Jordan 11-24): its groups of ways out as they stand with the HMs you carry now -
@@ -134,7 +143,7 @@ def place_groups(game, area_key):
                 _GROUPS["table"] = json.load(f)
         except (OSError, ValueError, AttributeError):
             _GROUPS["table"] = {}
-    entry = _GROUPS["table"].get(area_key)
+    entry = _season_entry(game, _GROUPS["table"].get(area_key))
     if not entry or map_ways(game, area_key) is None:
         return None
     inv = game.story_manager.inventory
@@ -188,7 +197,7 @@ def place_from(game, area_key):
     each way in, the ways out you can walk to with the HMs you carry (ledges drop you into pockets). None: not in the table."""
     if place_groups(game, area_key) is None:
         return None
-    entry = _GROUPS["table"].get(area_key) or {}
+    entry = _season_entry(game, _GROUPS["table"].get(area_key)) or {}
     inv = game.story_manager.inventory
     held = sorted(h for h in entry.get("hms") or [] if inv.get(h, 0) > 0)
     return (entry.get("from") or {}).get(",".join(held))
