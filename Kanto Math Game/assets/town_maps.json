@@ -2343687,9 +2343687,6 @@
      "fail": [
       "It won't move without the Elevator Key."
      ],
-     "lines": [
-      "You used the Elevator Key."
-     ],
      "lift": [
       [
        "B1F",
@@ -2343707,7 +2343704,7 @@
        "B3F",
        "b3",
        13,
-       29
+       31
       ]
      ]
     }

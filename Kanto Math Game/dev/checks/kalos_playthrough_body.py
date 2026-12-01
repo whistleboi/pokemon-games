@@ -525,6 +525,10 @@ def settle(limit=9000):
                     _say(f"[list: {st.title}: {st.choices[0][0]}]")                                                     #  Sycamore's Kanto starter, X - no
                     st.pick(st.choices[0][1])                                                                            #  going on without one; 11-30)
                     continue
+                if str(st.title) == "WHICH BUTTON?" and st.choices:   # (Xerosic's red and blue buttons, Lysandre Labs B3F: X has you
+                    _say(f"[list: {st.title}: {st.choices[0][0]}]")   #  push one to go on - either wakes the weapon; 11-30)
+                    st.pick(st.choices[0][1])
+                    continue
                 _say(f"[list: {st.title}: BACK]")
                 st.pick(None)
                 continue

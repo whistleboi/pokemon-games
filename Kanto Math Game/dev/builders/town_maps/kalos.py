@@ -3717,7 +3717,8 @@ CAFE7["barred"] = [{"tiles": [[6, 1]], "flag": "xy_cafe_grunt_2", "look": "unsee
                     "lines": ["A fine china cabinet stands against the wall. It doesn't budge."]}]
 
 # ---------------------------------------------------------------------------------------------- Lysandre Labs, B1F (96)
-LIFT_LABS = [["B1F", None, 25, 27], ["The hallway", "hall", 35, 5], ["B3F", "b3", 13, 29]]
+LIFT_LABS = [["B1F", None, 25, 27], ["The hallway", "hall", 35, 5], ["B3F", "b3", 13, 31]]   # (B3F: you step out below its lift
+#  tile at (13, 30) - (13, 29) was the wall above it, so the lift left you inside the wall with no way to Xerosic, 11-30)
 LABS_SCENE = [{"trigger": "enter", "condition": ["not:xy_labs_lysandre"], "flag": "xy_labs_hello", "cast": [{"person": "Lysandre",
                "lines": ["Lysandre: Welcome. You are here to stop me. But I ask you to wait.",
                          "Lysandre: I tried to save people - the world - with this lab's profits. It changed nothing.",
@@ -3815,7 +3816,8 @@ def _add_sign(m, x, y, lines, event=None):
 _add_sign(LABS, 25, 26, ["A lift. It needs a key."],   # (X's lift: a menu of floors, once you have the Elevator Key - no figure stands here)
           {"text": "Elevator", "action": "EVENT", "event": {"requires": ["world:kalos_story:item:XY_ELEVATOR_KEY"],
                                                            "fail": ["It won't move without the Elevator Key."],
-                                                           "lines": ["You used the Elevator Key."], "lift": LIFT_LABS}})
+                                                           "lift": LIFT_LABS}})   # (no "lines": a lift's lines come back up after the
+#  ride and the game waits on them - the playthrough's HANG at B3F, 11-30; no other lift in the game has lines)
 for _rn, _x, _y in (("hall", 36, 5), ("b3", 13, 30)):   # (the lift back down: B1F's lift menu picks the floor)
     _rows = [list(r) for r in LABS["rooms"][_rn]["art"]]
     _rows[_y][_x] = "h"
