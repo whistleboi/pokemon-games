@@ -7,6 +7,12 @@ Sources (credited in CREDITS.md; downloaded with Jordan's OK 12-01 into pokemon-
   bigboykrow_faba.png    bigboykrow, "Pokemon SM Faba Overworld" - a JPEG 4 x 4 sheet in a green frame on white: the white
                          area inside the frame is the grid; each cell's white is cleared from its edges (JPEG noise
                          tolerated), the figure bottom-centred in its 64 px cell
+  shiningstar5022_sm_overworlds_v2.png  ShiningStar5022's recolours of Silentninja's, Previous for TSR's and Furs the
+                         Fox's DS-style sheets ("Pokemon Sun and Moon Custom Overworld Sprites V2", DeviantArt; Jordan saved it
+                         12-01): Hapu, Kahili, Molayne, Anabel. Each person is a row of 6-7 small frames - front, back, facing
+                         left, front step, back step, left step(s) - doubled (nearest) into the 4 x 4: right is left mirrored,
+                         the second step of front / back their first mirrored
+  (Dexio and Sina: Kalos's own kx_dexio / kx_sina, from Taiga's Trainer Collection.)
 
     python dev/builders/alola_fan_sheets.py
 """
@@ -70,6 +76,41 @@ def framed_grid(path):
     return sheet
 
 
+# ShiningStar5022's sheet: each person's frame boxes (x0, y0, x1, y1), in its order: front, back, left, front step,
+# back step, left step [, left step 2]
+DS_ROWS = {
+    "al_hapu": [(479, 120, 494, 139), (498, 120, 513, 139), (519, 120, 532, 139), (534, 120, 549, 139), (551, 120, 566, 139),
+                (571, 120, 583, 139), (588, 120, 600, 139)],
+    "al_kahili": [(15, 400, 28, 424), (30, 400, 43, 424), (45, 400, 58, 424), (60, 400, 73, 424), (75, 400, 88, 424),
+                  (90, 400, 104, 424)],
+    "al_molayne": [(14, 491, 27, 510), (29, 491, 42, 510), (44, 491, 55, 510), (57, 491, 71, 510), (73, 491, 86, 510),
+                   (88, 491, 99, 510), (101, 491, 112, 510)],
+    "al_anabel": [(14, 462, 27, 480), (32, 462, 45, 480), (51, 462, 66, 480), (70, 462, 85, 480), (89, 462, 102, 480),
+                  (106, 462, 121, 480)],
+}
+
+
+def ds_row(img, boxes):
+    """A DS-style row of frames (see DS_ROWS) as an Essentials 4 x 4: rows down, left, right, up; columns stand, step,
+    stand, step. Each frame doubled, bottom-centred in its cell."""
+    fr = []
+    for x0, y0, x1, y1 in boxes:
+        f = img.subsurface(pygame.Rect(x0, y0, x1 - x0 + 1, y1 - y0 + 1)).copy()
+        fr.append(pygame.transform.scale(f, (f.get_width() * 2, f.get_height() * 2)))
+    flip = lambda f: pygame.transform.flip(f, True, False)   # noqa: E731
+    down, up, left, down_s, up_s, left_s = fr[:6]
+    left_s2 = fr[6] if len(fr) > 6 else left_s
+    grid = [[down, down_s, down, flip(down_s)], [left, left_s, left, left_s2],
+            [flip(left), flip(left_s), flip(left), flip(left_s2)], [up, up_s, up, flip(up_s)]]
+    sheet = pygame.Surface((CELL * 4, CELL * 4), pygame.SRCALPHA)
+    for r, row in enumerate(grid):
+        for c, f in enumerate(row):
+            bb = f.get_bounding_rect()
+            f = f.subsurface(bb)
+            sheet.blit(f, (c * CELL + (CELL - f.get_width()) // 2, r * CELL + CELL - 4 - f.get_height()))
+    return sheet
+
+
 def main():
     pygame.display.init()
     pygame.display.set_mode((1, 1))
@@ -77,7 +118,10 @@ def main():
     assert nanu.get_size() == (CELL * 4, CELL * 4)
     pygame.image.save(nanu, os.path.join(OUT, "al_nanu.png"))
     pygame.image.save(framed_grid(os.path.join(SRC, "bigboykrow_faba.png")), os.path.join(OUT, "al_faba.png"))
-    print("al_nanu.png, al_faba.png")
+    ss = pygame.image.load(os.path.join(SRC, "shiningstar5022_sm_overworlds_v2.png")).convert_alpha()
+    for name, boxes in DS_ROWS.items():
+        pygame.image.save(ds_row(ss, boxes), os.path.join(OUT, name + ".png"))
+    print("al_nanu.png, al_faba.png, " + ", ".join(DS_ROWS))
 
 
 if __name__ == "__main__":

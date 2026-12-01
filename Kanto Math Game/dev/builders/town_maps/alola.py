@@ -2212,7 +2212,7 @@ MAPS["LUSH_JUNGLE"] = LUSH_JUNGLE
 # Dedenne), the Electrium Z. Malie City and Route 10 share world 117's ground on the diagonal between their seam warps
 # (Malie's 301, Route 10's 301): each map shuts the other's part. The Charjabug hunt and the Stufful roundup are left out.
 SOPHOCLES_DONE = "al_sophocles_trial"
-_SOPHOCLES, _MOLAYNE = "sheet:al_sophocles.png", "sheet:kx_scientist_m.png"
+_SOPHOCLES, _MOLAYNE = "sheet:al_sophocles.png", "sheet:al_molayne.png"
 
 # ------------------------------------------------------------------------------------------------------------ Malie City
 # Doors (zone 174): 303 -> 223 the ferry terminal, 309 -> 224 the library (225 2F), 310 -> 229 the community center
@@ -2395,7 +2395,7 @@ for _p in AETHER_PARADISE["rooms"]["conservation"]["people"]:   # (Wicke's ferry
 # ground is cut at its seam (Route 11 / 12, Route 12 / 13, Tapu / Route 15 / Route 14).
 ACEROLA_DONE = "al_acerola_trial"
 _ACEROLA, _GUZMA, _HAPU = "sheet:al_acerola.png", "sheet:al_guzma.png", "sheet:al_olivia.png"
-_HAPU = "sheet:kx_hiker.png"   # (no Hapu sheet yet: a stand-in look)
+_HAPU = "sheet:al_hapu.png"   # (ShiningStar5022's sheet: alola_fan_sheets.py)
 
 # ------------------------------------------------------------------------------------------------ Malie Garden: Guzma
 MALIE_GARDEN.setdefault("scenes", []).append(
@@ -3343,8 +3343,8 @@ def _back_pad(r, key, to):
 
 
 _LG_ROOMS = {}
-_E4_LOOK = {"molayne": "sheet:kx_scientist_m.png", "olivia": "sheet:al_olivia.png", "acerola": "sheet:al_acerola.png",
-            "kahili": "sheet:kx_lady.png"}   # (no Molayne / Kahili sheets yet: nearest fan sheets)
+_E4_LOOK = {"molayne": "sheet:al_molayne.png", "olivia": "sheet:al_olivia.png", "acerola": "sheet:al_acerola.png",
+            "kahili": "sheet:al_kahili.png"}   # (Molayne / Kahili: ShiningStar5022's sheets, alola_fan_sheets.py)
 for _nm, _gk, _spr, _team, _lv, _mv, _z, _intro in _E4_13:
     _flag = "al_e4_" + _nm.lower()
     _held = [None] * (len(_team) - 1) + [_z]
@@ -3537,7 +3537,7 @@ MAPS.update({"RUINS_OF_CONFLICT": RUINS_OF_CONFLICT, "RUINS_OF_ABUNDANCE": RUINS
 # hall's way to the shrine is the Champion's, as the other ruins), Mina's houseboat (her trial, batch 12), Poni Grove
 # past the coast's gate (post-game), Mantine Surf at Poni Beach, the Seafolk trades and Z-Noodles (side batch 16).
 HAPU_MET, HOPE_DONE, PONI_FLUTE, PATH_CLEAR = "al_hapu_met", "al_hope_hapu", "al_poni_flute", "al_path_plumeria"
-_HAPU, _MINA = "sheet:kx_lass.png", "sheet:al_mina.png"   # (no Sun/Moon sheet for Hapu yet: a stand-in look)
+_HAPU, _MINA = "sheet:al_hapu.png", "sheet:al_mina.png"   # (Hapu: ShiningStar5022's sheet, alola_fan_sheets.py)
 
 
 def _outs(room, room_key, out_key, chars="vzyt"):
@@ -3775,7 +3775,7 @@ MAPS.update({"RESOLUTION_CAVE": RESOLUTION_CAVE, "BATTLE_TREE": BATTLE_TREE})
 # Cavern); 3 Xurkitree (Lush Jungle, Memorial Hill); 4 Kartana (Sun: Malie Garden, Route 17) / Celesteela (Moon: Malie
 # Garden, Haina Desert); 5 Guzzlord (Resolution Cave). (Nanu's last briefing is at Seafolk Village's restaurant in the
 # game: here in the Route 13 motel, as Seafolk is main's batch 11.) After: Wicke's thanks in Aether's Lab B.
-_LOOKER, _ANABEL = "sheet:pt_policeman.png", "sheet:kx_ace_f.png"   # (no Sun / Moon sheets for them yet: stand-ins)
+_LOOKER, _ANABEL = "sheet:pt_policeman.png", "sheet:al_anabel.png"   # (Anabel: ShiningStar5022's sheet; Looker: a stand-in yet)
 _OWN = lambda pid: "world:beast_hunt:own_%d" % pid   # noqa: E731
 _BB = {"BEAST_BALL": 10}
 
@@ -4863,17 +4863,17 @@ _add_person(_ab, *_art_near(_ab, 6, 6), [
     _say("Dexio", "Dexio: Gather Cells all over Alola - Sina's Cube will do the rest.", _look="sheet:kx_dexio.png",
          condition=["al_dexio_cube"])])
 _add_person(_ab, *_art_near(_ab, 9, 6), [
-    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_dexio_cube", "not:al_sina_cube"],
+    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_sina.png", "condition": ["al_dexio_cube", "not:al_sina_cube"],
      "event": {"lines": ["Sina: The Zygarde Cube - with 40 Cells already inside! And our Zygarde, the 10% Forme.",
                          "{player_name} received the Zygarde Cube, 40 Zygarde Cells and Zygarde!"],
                "gift_pokemon": 6001, "gift_level": 50, "gift_item": {"ZYGARDE_CUBE": 1, "ZYGARDE_CELL": 40}, "flag": "al_sina_cube"}},
-    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_sina_cube", "world:alola_side:cells_50", "not:al_cube50"],
+    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_sina.png", "condition": ["al_sina_cube", "world:alola_side:cells_50", "not:al_cube50"],
      "event": {"lines": ["Sina: 50 Cells! The Cube made a new Zygarde - its 50% Forme!"], "gift_pokemon": 718, "gift_level": 60,
                "flag": "al_cube50"}},
-    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_sina_cube", "world:alola_side:cells_100", "not:al_cube100"],
+    {"text": "Sina", "action": "EVENT", "_look": "sheet:kx_sina.png", "condition": ["al_sina_cube", "world:alola_side:cells_100", "not:al_cube100"],
      "event": {"lines": ["Sina: All 100! A Zygarde that knows Power Construct - its Complete Forme waits inside!"],
                "gift_pokemon": 6002, "gift_level": 70, "flag": "al_cube100"}},
-    _say("Sina", "Sina: Zygarde Cells glow green - day or night, look all around Alola!", _look="sheet:kx_ace_f.png")])
+    _say("Sina", "Sina: Zygarde Cells glow green - day or night, look all around Alola!", _look="sheet:kx_sina.png")])
 
 print("  (batch 16b: %d Totem Stickers, %d Zygarde Cells / Cores placed; cells' places not walked: %s)" % (_stk_placed, _zc_placed, sorted(set(_zc_missed))))
 
