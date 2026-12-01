@@ -28,6 +28,8 @@ REGIONS = [("kanto", "Kanto + Sevii Islands", "FireRed and LeafGreen, with Heart
            ("unova", "Unova", "Black 2 and White 2 on their own maps, with Black and White's places"),
            ("orre", "Orre", "Colosseum and XD: Gale of Darkness as one journey, on the Orre fan game's maps"),
            ("kalos", "Kalos", "X and Y on X's own maps, in live 3D")]
+if F.ALOLA_READY:   # (Alola joins once its file is on the branch: region/alola, then main)
+    REGIONS.append(("alola", "Alola", "Ultra Sun and Ultra Moon's story on Ultra Moon's own maps, with Sun and Moon's Aether story"))
 LATER = []
 IMPORTANT = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION", "RIVAL", "ROCKET_LEADER")
 
@@ -143,7 +145,8 @@ NAV = {"kanto": [("Kanto", "KANTO", "kanto", "Settlements", ["Sevii Islands", "J
        "sinnoh": [("Sinnoh", "SINNOH", list(range(25, 33)), "Settlements", [])],
        "unova": [("Unova", "UNOVA", list(range(33, 41)), "Settlements", [])],
        "orre": [("Orre", "ORRE", None, "Settlements", [])],
-       "kalos": [("Kalos", "KALOS", [43, 47, 44, 45, 46, 48, 49, 50], "Settlements", [])]}   # (Sinnoh's badges: REGION_START badge_images
+       "kalos": [("Kalos", "KALOS", [43, 47, 44, 45, 46, 48, 49, 50], "Settlements", [])],
+       "alola": [("Alola", "ALOLA", None, "Settlements", [])]}   # (Sinnoh's badges: REGION_START badge_images
 
 
 def starter_place(region):
@@ -419,7 +422,7 @@ def main(out):
     for name, obj in (("pokedex.json", pd), ("movedex.json", md)):
         with open(os.path.join(out, "data", name), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(obj, fh, ensure_ascii=False, separators=(",", ":"))
-    keep = {"KANTO", "SEVII", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS"} & {k.upper() for k, _t, _s in REGIONS} | {"SEVII"}
+    keep = {"KANTO", "SEVII", "JOHTO", "ORANGE", "HOENN", "SINNOH", "UNOVA", "ORRE", "KALOS", "ALOLA"} & {k.upper() for k, _t, _s in REGIONS} | {"SEVII"}
     rmaps = {r: v for r, v in M.region_maps(slug).items() if r in keep and v["pts"]}
     with open(os.path.join(out, "data", "regionmaps.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(rmaps, fh, ensure_ascii=False, separators=(",", ":"))
