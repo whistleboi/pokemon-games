@@ -45,7 +45,6 @@ cases = [("KALOS_ROUTE_2", {}, "kusa.png", "Route 2: the grass field"),
          ("FROST_CAVERN", {}, "do_y.png", "Frost Cavern: the ice cave"),
          ("PARFUM_PALACE", {}, "pala.png", "Parfum Palace"),
          ("POKEBALL_FACTORY", {}, "fact.png", "the Poke Ball Factory"),
-         ("TOWER_OF_MASTERY", {"trainer": True}, "mega.png", "the Tower of Mastery's Mega battle"),
          ("SANTALUNE_CITY", {"gym": True, "leader": True}, "gym1.png", "Viola's Gym"),
          ("SNOWBELLE_CITY", {"gym": True, "trainer": True}, "gym8.png", "Wulfric's Gym trainers"),
          ("LUMIOSE_CENTRICO", {"gym": True, "leader": True}, "gym5.png", "Clemont's Gym in Prism Tower"),
@@ -59,6 +58,15 @@ for i, want in enumerate(("4hi.png", "4miz.png", "4hag.png", "4dor.png")):
     who = g.loader.area_data["STORY_PROGRESSION"]["KALOS_POKEMON_LEAGUE"]["gym"]["trainers"][i]["name"]
     got = name(bbg.pick(g, "KALOS_POKEMON_LEAGUE", gym=True, elite_index=i, water=False, now=noon))
     check(got == want, f"{who}'s room: {got}")
+# (12-01: the menu-era TOWER_OF_MASTERY is gone; the walked tower is Shalour's rooms "tower" / "tower_top", which name
+#  X's Mega Evolution scene for every battle in them - Korrina the Leader's too - and Shalour's streets stay the city)
+for room, kw, want, what in (("tower_top", {"gym": True, "leader": True}, "mega.png", "Korrina's Mega battle atop the Tower of Mastery"),
+                             ("tower", {"trainer": True}, "mega.png", "the rival's battle in the Tower of Mastery"),
+                             (None, {"trainer": True}, "city.png", "Shalour's streets")):
+    g.walk_town_room = ("SHALOUR_CITY", room) if room else None
+    got = name(bbg.pick(g, "SHALOUR_CITY", water=False, now=noon, **kw))
+    check(got == want, f"{what}: {got}")
+g.walk_town_room = None
 
 print("3) in a battle")
 from src.states.battle import WildBattleState   # noqa: E402

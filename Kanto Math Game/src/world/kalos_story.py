@@ -53,6 +53,8 @@ def event(state, ev, lines, show):
         return _za_starter(state, ev, lines, show)
     if ev.get("legend"):
         return _legend(state, ev, lines)
+    if ev.get("rift"):
+        return _rift(state, ev, show)
     if ev.get("maison"):
         return _maison(state, ev)
     if ev.get("wild"):
@@ -195,6 +197,29 @@ def _legend(state, ev, lines):
     return True
 
 
+def _rift(state, ev, show):
+    """{"rift": area}: one of Hyperspace Lumiose's five rift portals (Jordan 12-01, the walked hub): it opens for the donut
+    of its taste with the stars it needs (donuts.zone_for), and in you go - hyperspace.py eats the donut on the way in."""
+    from src.world import donuts
+    game = state.game
+    key = ev["rift"]
+    area = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(key) or {}
+    hs = area.get("hyperspace") or {}
+    theme, taste, stars = hs.get("theme", "rift"), str(hs.get("taste", "")).lower(), int(hs.get("stars", 0))
+    donut = game.story_manager.story_flags.get(donuts.FLAG) or None
+    need = "a %s donut" % taste + (" with %d star%s" % (stars, "" if stars == 1 else "s") if stars else "")
+    if not donut:
+        show(["(A swirling rift: the %s. It smells %s...)" % (theme, taste),
+              "(It needs %s to open. Ansha's Donut Shop is right here.)" % need])
+        return True
+    if donuts.zone_for(game, donut) != key:
+        show(["(The %s shimmers, but your %s doesn't open it.)" % (theme, donut.get("name", "donut")),
+              "(It needs %s.)" % need])
+        return True
+    state.go_to_area(key, "You took a bite of the %s... the %s opens up around you!" % (donut.get("name", "donut"), theme))
+    return True
+
+
 def _za_starter(state, ev, lines, show):
     """{"za_starter": true, "level": n}: Legends Z-A's first partner (batch 14, five years later): your Team MZ partner lends
     you one of the three that chased the Pancham, at the chapter's level (Jordan 11-30: no cakewalk)."""
@@ -298,7 +323,7 @@ def _cab(state, ev, lines, show):
     def fare(s):
         if ev.get("free"):
             return 0
-        f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "GATE" in s[1] else 2)
+        f = int(ev.get("fare", 100)) * (1 if s[1] == here else 3 if "gate" in str(s[0]).lower() else 2)   # (a Route gate stop, by its name: every stop's area is a boulevard; 12-01)
         return f // 2 if style(story) >= 140 else f
     rows = [("%s  $%d" % (s[0], fare(s)) if fare(s) else s[0], i) for i, s in enumerate(stops)][:12]
 

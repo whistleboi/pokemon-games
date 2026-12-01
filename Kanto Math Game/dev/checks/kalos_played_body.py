@@ -236,4 +236,36 @@ for _area, _walk in (("SANTALUNE_CITY", "town"), ("KALOS_ROUTE_13", "route")):
     settle(120)
     check(story.inventory.get(_item, 0) == _again, f"{_area}: found once only")
 
+print("6) Hyperspace Lumiose walked, and the post-game Mythicals (Jordan 12-01)")
+_tm = _tm2.get("maps", _tm2)
+story.badges.setdefault("KALOS", [])
+if "VOLTAGE" not in story.badges["KALOS"]:
+    story.badges["KALOS"].append("VOLTAGE")
+st = town("LUMIOSE_SOUTH_WEST", near("LUMIOSE_SOUTH_WEST", None, "Hyperspace portal"))
+talk(st, "Hyperspace portal")
+cur = until(("WalkTownState", "CityState"), 1500)
+settle(200)
+check(story.current_area_key == "HYPERSPACE_LUMIOSE" and type(g.current_state).__name__ in ("WalkTownState", "CityState"),
+      f"South Boulevard West's portal: walked into the Hyperspace hub ({story.current_area_key})")
+from src.world import donuts as _dn   # noqa: E402
+story.story_flags.pop(_dn.FLAG, None)
+st = town("HYPERSPACE_LUMIOSE", near("HYPERSPACE_LUMIOSE", None, "Rift 1"))
+talk(st, "Rift 1")
+settle(60)
+check(story.current_area_key == "HYPERSPACE_LUMIOSE", "a rift stays shut without a donut")
+story.story_flags[_dn.FLAG] = _dn.bake(["PECHA_BERRY", "PECHA_BERRY", "PECHA_BERRY"])
+talk(g.current_state, "Rift 1")
+cur = until(("HyperspaceState",), 1500)
+check(type(cur).__name__ == "HyperspaceState" and story.current_area_key == "HYPERSPACE_VERDANT",
+      f"a sweet donut opens Rift 1: in the Verdant Rift ({type(cur).__name__}, {story.current_area_key})")
+story.story_flags["beat_kalos_champion"] = True
+for _area, _who, _pid in (("REFLECTION_CAVE", "Diancie", 719), ("PARFUM_PALACE", "Hoopa", 720), ("KALOS_ROUTE_18", "Volcanion", 721)):
+    team()
+    st = town(_area, near(_area, None, _who))
+    talk(st, _who)
+    cur = until(("WildBattleState",), 1500)
+    foe = getattr(cur, "opponent_pokemon", None)
+    check(type(cur).__name__ == "WildBattleState" and getattr(foe, "id", None) == _pid and getattr(cur, "victory_flag", None) == "xy_" + _who.lower(),
+          f"{_area}: {_who} waits for the Champion, a battle you can catch it in ({type(cur).__name__}, {getattr(foe, 'id', None)})")
+
 print(f"##### {len(fails)} failures")

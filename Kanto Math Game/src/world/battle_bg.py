@@ -14,6 +14,8 @@ How a battle's background is found (pick):
   - the area's entry, by the kind of battle: on the water "water" first; a Gym trainer "gym", its Leader "leader" (else
     "gym"); the Elite Four "elite" by their place in the League (else "leader"); a trainer "trainer" (else "wild"); wild
     "wild"; a plain string for every battle but a Gym / League one (those look only at their own keys);
+  - a walked town's room with an entry "AREA/room" of its own (a plain string): that picture for every battle in it,
+    the Leader's too (Shalour's Tower of Mastery rooms: X's Mega Evolution scene);
   - else the region's "terrain" by how the area looks (its battle_type: grass, cave, water, sand, inside, snow...);
   - time of day as the games do: a picture "<name>_eve.png" / "<name>_night.png" beside the chosen one is used in the
     evening / at night (assets.time_of_day: eve 5-8pm, night 8pm-6am); the season too: "<name>_summer.png" / _autumn /
@@ -86,6 +88,10 @@ def pick(game, area_key, *, trainer=False, gym=False, leader=False, elite_index=
     water = _on_water() if water is None else water
     entry = (ix.get("areas") or {}).get(area_key)
     name = None
+    room = getattr(game, "walk_town_room", None) or (None, None)   # (a room of a walked town with a picture of its own,
+    own = (ix.get("areas") or {}).get("%s/%s" % (area_key, room[-1])) if room[0] == area_key else None   # "AREA/room":
+    if isinstance(own, str):                                         # every battle there, the Leader's too: Kalos's
+        entry, gym, leader, elite_index = own, False, False, None     # Tower of Mastery, 12-01)
     if isinstance(entry, str):
         name = None if (gym or leader or elite_index is not None) else entry
     elif isinstance(entry, dict):

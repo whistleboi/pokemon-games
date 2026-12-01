@@ -83,9 +83,8 @@
    "3": {
     "who": "Receptionist (entrance)",
     "lines": [
-     "Welcome to the Lumiose Museum! Anyone can view the art for free. Come on in?",
-     "We also rent audio guides that explain each piece in detail, for $200. Check the box beside a painting to hear it.",
-     "Stylish visitors get the audio guide on the house! Please, enjoy yourself."
+     "Welcome to the Lumiose Museum! Anyone can view the art for free. Come on in!",
+     "Take your time with each piece. Every painting has a story."
     ],
     "special": "audio guide $200 (free entry; free guide for stylish players)"
    },
@@ -332,11 +331,10 @@
    "2": {
     "who": "Receptionist",
     "lines": [
-     "I'll rate your battling skill with a Battle Test: five Trainers in a row, all at Lv. 50.",
-     "Bring three different Pokemon for Singles or four for Doubles, each with a different held item.",
-     "You'll earn BP and prizes based on your rank. Good luck!"
+     "Welcome to the Battle Institute. We rate Trainers' battling skill here.",
+     "Our Battle Tests are tough - five Trainers in a row, all at Lv. 50. Only the strongest take them."
     ],
-    "special": "battle institute (post-game)",
+    "special": "battle institute (post-game): the Battle Test not built yet - talk only",
     "post_game": true
    }
   },
@@ -804,9 +802,9 @@
     "who": "Mr. Bonding",
     "lines": [
      "Hello! I'm Mr. Bonding, and I share the power of connecting with others.",
-     "Take this O-Power, Bargain Power. It'll make shopping a little cheaper!"
+     "Bonds between people and Pokemon are a power all their own!"
     ],
-    "special": "Mr. Bonding (O-Powers)"
+    "special": "Mr. Bonding (O-Powers not built) - talk only"
    },
    "10": {
     "who": "Beauty",
@@ -1168,7 +1166,7 @@
    "5": {
     "who": "Gentleman",
     "lines": [
-     "A guest over there gave me this...",
+     "A guest over there was telling me about a sunset over the Lumiose skyline...",
      "I'd truly love to see a scene like that someday."
     ]
    },
@@ -1624,11 +1622,9 @@
    "3": {
     "who": "Stylist",
     "lines": [
-     "Bienvenue! For $500 I can give your Furfrou any trim you like: Heart, Star, Diamond and more.",
-     "Snip, snippity-snip... Voila! Your Furfrou was a perfect little model!",
-     "Only Furfrou, please, and no Eggs - they have no fur to cut! Come back for a new look anytime."
+     "Bienvenue! This is Friseur Furfrou. Heart, Star, Diamond - a Furfrou's trim says everything about its Trainer!"
     ],
-    "special": "Furfrou grooming"
+    "special": "Furfrou grooming: not built yet (no trims) - talk only"
    },
    "4": {
     "who": "Receptionist",
@@ -1640,11 +1636,10 @@
    "5": {
     "who": "Owner",
     "lines": [
-     "I am the owner and head stylist, darling. Shall I tell you how long your Furfrou has kept its trim?",
-     "Ooh, {} days and still gorgeous! Magnifique!",
-     "Not even one day yet? Such a pity... A bientot!"
+     "I am the owner and head stylist, darling.",
+     "A trim lasts about five days before it grows out. Magnifique while it lasts!"
     ],
-    "special": "Furfrou trim check"
+    "special": "Furfrou trim check: not built yet - talk only"
    }
   },
   "118": {
@@ -1752,9 +1747,9 @@
    "5": {
     "who": "Berry blender",
     "lines": [
-     "Bring me two Berries and I'll blend them into a juice just for your Pokemon."
+     "Berries make the best juice. Pokemon go wild for a good blend!"
     ],
-    "special": "juice: blend two Berries"
+    "special": "juice: Berry blending not built yet - talk only"
    },
    "6": {
     "who": "Apprentice",
@@ -2035,11 +2030,9 @@
    "6": {
     "who": "Trim judge",
     "lines": [
-     "Confident in how long your Furfrou's trim has lasted? Then let me judge!",
-     "Gasp! You're a true pro... Here, take this.",
-     "Hmph, nothing special. Keep that trim for {} days and then impress me!"
+     "Confident in how long your Furfrou's trim has lasted? A true pro keeps it fresh!"
     ],
-    "special": "gift: judges how long your Furfrou has kept its trim"
+    "special": "Furfrou trim judge: not built yet - talk only"
    },
    "10": {
     "who": "Natural fan",
@@ -2348,7 +2341,7 @@
    "6": {
     "who": "Battle gourmet",
     "lines": [
-     "Five courses of battles: Doubles, Triples and Rotations!",
+     "Three courses of Double Battles - the finest meal in Kalos!",
      "Here, both the food and the battles arrive one course at a time."
     ]
    },
@@ -2564,8 +2557,7 @@
     "who": "Bobby the bouncer",
     "lines": [
      "Hold it! VIPs only in here! No rookies allowed!",
-     "Beat it before I toss you out. Get famous first, then come back!",
-     "(After you're Champion:) Why, sir...? Yes sir! ...Hey, rookie, how's it going?"
+     "Beat it before I toss you out. Get famous first, then come back!"
     ]
    }
   },
