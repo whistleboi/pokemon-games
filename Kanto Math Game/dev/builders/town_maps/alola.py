@@ -273,7 +273,7 @@ _CENTER = {1: {"text": "Nurse", "action": "HEAL", "_look": "sheet:al_nurse.png"}
 # ---------------------------------------------------------------------- Route 1: the Trainers' School + the Pokemon Center
 # The school's hall (zone 62) <- Route 1 door 305; its warps 302 / 303 into the west hall (55): classroom 58 off it, the
 # stairs (55's 304) up to the 2F hall (56): classrooms 59 and 60, the east wing (57) and classroom 61 off that.
-ALOLA_ROUTE_1["rooms"] = {
+ALOLA_ROUTE_1.setdefault("rooms", {}).update({
     "school": _room("ALOLA_SCHOOL_62", {}, 0, {302: "school_hall", 303: "school_hall"}),
     "school_hall": _room("ALOLA_SCHOOL_55", {}, None, {301: "school", 302: "school", 303: "school_58",
                                                          304: "school_2f"}),
@@ -285,7 +285,7 @@ ALOLA_ROUTE_1["rooms"] = {
     "school_2f_east": _room("ALOLA_SCHOOL_57", {}, None, {301: "school_2f", 302: "school_61"}),
     "school_61": _room("ALOLA_SCHOOL_61", {}, None, {301: "school_2f_east"}),
     "center": _room("ALOLA_R1_ROOM_77", _CENTER, 0),
-}
+})
 _rooms_out(ALOLA_ROUTE_1, {"school": _route_door(ALOLA_ROUTE_1, "ALOLA_ROUTE_1", 305, "school"),
                            "center": _route_door(ALOLA_ROUTE_1, "ALOLA_ROUTE_1", 303, "center")})
 

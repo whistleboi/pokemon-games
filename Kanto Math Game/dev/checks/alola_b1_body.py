@@ -36,7 +36,7 @@ check(all(_os.path.exists("assets/sm_3d/" + _os.path.basename(f)[:-4] + ".npz") 
       f"every Hau'oli room has its own Ultra Moon scene ({len(_scenes)})")
 R1 = _tm["ALOLA_ROUTE_1"]
 _school = {"school", "school_hall", "school_58", "school_2f", "school_59", "school_60", "school_2f_east", "school_61", "center"}
-check(_school <= set(R1.get("rooms", {})) and set(R1.get("inside", {}).values()) == {"school", "center"},
+check(_school <= set(R1.get("rooms", {})) and {"school", "center"} <= set(R1.get("inside", {}).values()),
       f"Route 1's rooms: the Trainers' School (8) and the Pokemon Center ({sorted(R1.get('rooms', {}))})")
 _nurse = [p for p in H["rooms"]["center"]["people"] if isinstance(p, dict) and p.get("action") == "HEAL"]
 _shop = [p for p in H["rooms"]["center"]["people"] if isinstance(p, dict) and p.get("action") == "SHOP"]
