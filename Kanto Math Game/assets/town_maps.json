@@ -2409189,7 +2409189,7 @@
    "cccccccccccooooooooooooooooo...ooooooooooooooo...........ccccccccc.c\"\".X\"\"ccccc",
    "cccccccccccooooooooooooooooo...ooooooooooooooo...........ccccccccc.c\"..\"\"\"ccccc",
    "cccccccccccooooooooooooooooo...ooooooooooooooo...........ccccccccc.c\"\"\"\"\"\"ccccc",
-   "cccccccccccooooooooooooooooooooooooooooooooooooo....X.......cccccc.c\"\"\"cc\"ccccc",
+   "cccccccccccooooooooooooooooooooooooooooooooooooo....X......Ncccccc.c\"\"\"cc\"ccccc",
    "cccccccccccooooooooooooooooooooooooooooooooooooo.............cccccNc.\"\"cc\"ccccc",
    "cccccccccccooooooooooooooooooooooooooooooooooooo.............ccccccc.\"\"\"\"\"..ccc",
    "cccccccccccooooooooooooooooooooooooooooooooooooooooooooo.....ccccccc.\"\"\"\"\"..ccc",
@@ -2409207,7 +2409207,7 @@
    "cccccccccccccoooooooooooooooooooooooooooo...........oo..N....cccccccccc.ccccccc",
    "cccccccccccccoooooooooooooooooooooooooooo....ooooooooo......cccccccccc..ccccccc",
    "cccccccccccccoooooooooooooooooooooooooooo....ooooooooo.....ccccccc......ccccccc",
-   "cccccccccccccoooooooooooooooooo..............ooooo.........ccccccc......ccccccc",
+   "cccccccccccccooooooooooooooooooN.............ooooo.........ccccccc......ccccccc",
    "ccccccccccccccccooooooooooooooo..............ooooo.........ccccccc......ccccccc",
    "ccccccccccccccccooooooooooooooo.................oo.........cccccccc\"\"\"ccccccccc",
    "ccccccccccccccccooooooooooooooo.................oo........ccccccccc\"\"\"ccccccccc",
@@ -2409229,7 +2409229,7 @@
    "ccccccccccccccccccoooooooooooooooooooo...........cc.......cccc........ccccccccc",
    "ccccccccccccccccccoooooooooooooooooooo...........cc.....c.cccc..ccccc.ccccccccc",
    "ccccccccccccccccccoooooooooooooooooooo..............c.....cccc..ccccc.ccccccccc",
-   "ccccccccccccccccccoooooooooooooooooooo.............cc.....cccc..ccccc.ccccccccc",
+   "ccccccccccccccccccoooooooooooooooooooo.............cc....Ncccc..ccccc.ccccccccc",
    "ccccccccccccccccccoooooooooooooooooooo.................ccccccc..ccc.....ccccccc",
    "ccccccccccccccccccccccoooooooooooooooooo...............ccccccc..ccc.c.ccccccccc",
    "ccccccccccccccccccccccoooooooooooooooooo................cccccc..ccc...ccccccccc",
@@ -2409293,6 +2409293,54 @@
     },
     "_look": "sheet:b2_item_ball.png"
    },
+   [
+    {
+     "text": "Sky Trainer Aveza",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "not:xy_sky_aveza"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_aveza",
+      "sky": {
+       "name": "Sky Trainer Aveza",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_f.png",
+       "team": [
+        188,
+        528
+       ],
+       "levels": [
+        19,
+        22
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Aveza: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Aveza",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "xy_sky_aveza"
+     ],
+     "event": {
+      "lines": [
+       "Aveza: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball on the cliff",
     "action": "EVENT",
@@ -2409326,6 +2409374,102 @@
     },
     "_look": "sheet:kx_swimmer_f.png"
    },
+   [
+    {
+     "text": "Sky Trainer Howe",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_howe"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_howe",
+      "sky": {
+       "name": "Sky Trainer Howe",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        425,
+        17
+       ],
+       "levels": [
+        15,
+        18
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Howe: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Howe",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_howe"
+     ],
+     "event": {
+      "lines": [
+       "Howe: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sky Trainer Colm",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_colm"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_colm",
+      "sky": {
+       "name": "Sky Trainer Colm",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        458,
+        189
+       ],
+       "levels": [
+        28,
+        29
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Colm: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Colm",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_colm"
+     ],
+     "event": {
+      "lines": [
+       "Colm: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball beyond the pillars",
     "action": "EVENT",
@@ -2410692,7 +2410836,7 @@
    "ccccccccccc....................cccccccccccccccccccccccccccc.............cccccc..c............ccccc",
    "cccccccccccc...................ccccccccccccccccccccccccccccccc........cccccccc..c..cccccccc..ccccc",
    "cccccccccccc..................cccccccccccccccccccccccccccccccc..................c.....ccccc..ccccc",
-   "ccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccc........cc..ccccc",
+   "ccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccc........cc.Nccccc",
    "ccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccc..ccccc",
    "ccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.Nccccc",
    "cccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2410798,6 +2410942,52 @@
     },
     "_look": "sheet:b2_item_ball.png"
    },
+   [
+    {
+     "text": "Sky Trainer Orion",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_orion"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_orion",
+      "sky": {
+       "name": "Sky Trainer Orion",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        166
+       ],
+       "levels": [
+        21
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Orion: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Orion",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_orion"
+     ],
+     "event": {
+      "lines": [
+       "Orion: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball in a dead end",
     "action": "EVENT",
@@ -2414872,7 +2415062,7 @@
    "c...........ccccccc\".\"\"\"cc.......\"\"\"\"ccccccccccccccccccccccc",
    "c............cccccc\".\"\"\"\"c.X....\"\"\"\"\"ccccccccccccccccccccccc",
    "c............cccccc\"\".\"\"\"c......\"\"\"\".ccccccccccccccccccccccc",
-   "ccccc........cccccc\"\"\".\"\"c......\"\"\"\".ccccccccccccccc...ccccc",
+   "ccccc........cccccc\"\"\".\"\"c......\"\"\"\".ccccccccccccccc.N.ccccc",
    "ccccc.........ccccc\"\"\".\"\"c......\"\"\".cccccccccccccccc...ccccc",
    "ccccc.N.......ccccc\"\"\"...ccc...cc\"\"\"cccccccccccccccc...ccccc",
    "ccccc............ccccccc........c\"\"\"cccccccccccccccc....cccc",
@@ -2414933,6 +2415123,56 @@
     },
     "_look": "sheet:kx_backpacker.png"
    },
+   [
+    {
+     "text": "Sky Trainer Yvette",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "not:xy_sky_yvette"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_yvette",
+      "sky": {
+       "name": "Sky Trainer Yvette",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_f.png",
+       "team": [
+        587,
+        278,
+        397
+       ],
+       "levels": [
+        23,
+        23,
+        24
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Yvette: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Yvette",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "xy_sky_yvette"
+     ],
+     "event": {
+      "lines": [
+       "Yvette: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    {
     "text": "Hiker",
     "action": "EVENT",
@@ -2416258,7 +2416498,7 @@
      "c.......ccccccccccccccccccc.........ccccccccccccccccccc.......cc",
      "c.......cccccccccccccccccc.....N.....cccccccccccccccccc.......cc",
      "c........cccccccccccccccc.............cccccccccccccccc........cc",
-     "c.....................................cccccccccccccccc........cc",
+     "c.............................................................cc",
      "c........cccccccccccccccc.............cccccccccccccccc.........c",
      "c.......cccccccccccccccccc...........cccccccccccccccccc........c",
      "c.......ccccccccccccccccccc.........ccccccccccccccccccc........c",
@@ -2416487,6 +2416727,292 @@
        ]
       },
       "_look": "sheet:kx_gym_guide.png"
+     }
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        9,
+        26
+       ],
+       [
+        10,
+        26
+       ],
+       [
+        11,
+        26
+       ],
+       [
+        12,
+        26
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "any": [
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_1"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_2"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_3"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_4"
+         ]
+        }
+       ]
+      },
+      "lines": [
+       "This part of the rail isn't up yet. Beat more of the roller skaters!"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        13,
+        26
+       ],
+       [
+        14,
+        26
+       ],
+       [
+        15,
+        26
+       ],
+       [
+        16,
+        26
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "any": [
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_1",
+          "gym_trainer_SHALOUR_CITY_2"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_1",
+          "gym_trainer_SHALOUR_CITY_3"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_1",
+          "gym_trainer_SHALOUR_CITY_4"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_2",
+          "gym_trainer_SHALOUR_CITY_3"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_2",
+          "gym_trainer_SHALOUR_CITY_4"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_3",
+          "gym_trainer_SHALOUR_CITY_4"
+         ]
+        }
+       ]
+      },
+      "lines": [
+       "This part of the rail isn't up yet. Beat more of the roller skaters!"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        17,
+        26
+       ],
+       [
+        18,
+        26
+       ],
+       [
+        19,
+        26
+       ],
+       [
+        20,
+        26
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "any": [
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_1",
+          "gym_trainer_SHALOUR_CITY_2",
+          "gym_trainer_SHALOUR_CITY_3"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_1",
+          "gym_trainer_SHALOUR_CITY_2",
+          "gym_trainer_SHALOUR_CITY_4"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_1",
+          "gym_trainer_SHALOUR_CITY_3",
+          "gym_trainer_SHALOUR_CITY_4"
+         ]
+        },
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_2",
+          "gym_trainer_SHALOUR_CITY_3",
+          "gym_trainer_SHALOUR_CITY_4"
+         ]
+        }
+       ]
+      },
+      "lines": [
+       "This part of the rail isn't up yet. Beat more of the roller skaters!"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        21,
+        26
+       ],
+       [
+        22,
+        26
+       ],
+       [
+        23,
+        26
+       ],
+       [
+        24,
+        26
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "any": [
+        {
+         "condition": [
+          "gym_trainer_SHALOUR_CITY_1",
+          "gym_trainer_SHALOUR_CITY_2",
+          "gym_trainer_SHALOUR_CITY_3",
+          "gym_trainer_SHALOUR_CITY_4"
+         ]
+        }
+       ]
+      },
+      "lines": [
+       "This part of the rail isn't up yet. Beat more of the roller skaters!"
+      ]
+     },
+     {
+      "tiles": [
+       [
+        38,
+        26
+       ],
+       [
+        39,
+        26
+       ],
+       [
+        40,
+        26
+       ],
+       [
+        41,
+        26
+       ],
+       [
+        42,
+        26
+       ],
+       [
+        43,
+        26
+       ],
+       [
+        44,
+        26
+       ],
+       [
+        45,
+        26
+       ],
+       [
+        46,
+        26
+       ],
+       [
+        47,
+        26
+       ],
+       [
+        48,
+        26
+       ],
+       [
+        49,
+        26
+       ],
+       [
+        50,
+        26
+       ],
+       [
+        51,
+        26
+       ],
+       [
+        52,
+        26
+       ],
+       [
+        53,
+        26
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "gym_trainer_SHALOUR_CITY_1",
+        "gym_trainer_SHALOUR_CITY_2",
+        "gym_trainer_SHALOUR_CITY_3",
+        "gym_trainer_SHALOUR_CITY_4"
+       ]
+      },
+      "lines": [
+       "The rail to the entrance rises once every roller skater is beaten."
+      ]
      }
     ]
    },
@@ -2418375,7 +2418901,7 @@
    "ccoooooooooooooooooooocooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc",
    "ccoooooooooooooooooooooocooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc",
    "ccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc",
-   "ccooooo.......oooooooooooocooocoooooooooooooooooooocooooooocoooooooooooooooooooooooooooooooooooooooooocc",
+   "ccooooo...N...oooooooooooocooocoooooooooooooooooooocooooooocoooooooooooooooooooooooooooooooooooooooooocc",
    "ccooooo.......ooooooooooooocoocoooooooooooooooooooooooooocooocoocoooooooooooooooooooooooooooocoooocooocc",
    "ccoo..............oooooooooooocooooooooooooooooocoooooccoooooooooooccoooooooooooooooooooooooooooocoooocc",
    "ccoo......N.......oooooooooooocooooooooooooooocoooooooccoooooooooooooooooooooooooooooooooooooooocooooocc",
@@ -2418482,7 +2419008,7 @@
    "ccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".cccccccccoooooooooooooooooooooo.............ooooocccccccoooooooooooocccccc",
    "ccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".cccccccccoooooooooooooooooooooo..X..........ooooocccccccoooooooooooocccccc",
    "ccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".cccccccccoooooooooooooooooo.................ooooocc...ccoooooooooooocccccc",
-   "ccccccccccccccccc.\"\"\"\"\"\"c\"\"\"\".cccccccccoooooooooooooooooo.............c...ooooocc...ccoooooooooooocccccc",
+   "ccccccccccccccccc.\"\"\"\"\"\"c\"\"\"\".cccccccccoooooooooooooooooo.............c..Nooooocc...ccoooooooooooocccccc",
    "ccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".cccccccccoooooooooooooooooo.................ooooocc...ccoooooooooooocccccc",
    "ccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".cccccccccoooooooooooooooooo...N.............ooooocccccccoooooooooooocccccc",
    "ccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\".cccccccccoooooooooooooooooo.....c...........ooooocccccccoooooooooooocccccc",
@@ -2418560,6 +2419086,54 @@
    ]
   ],
   "people": [
+   [
+    {
+     "text": "Sky Trainer Elata",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "not:xy_sky_elata"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_elata",
+      "sky": {
+       "name": "Sky Trainer Elata",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_f.png",
+       "team": [
+        662,
+        279
+       ],
+       "levels": [
+        28,
+        29
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Elata: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Elata",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "xy_sky_elata"
+     ],
+     "event": {
+      "lines": [
+       "Elata: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball on the northwest isle",
     "action": "EVENT",
@@ -2418624,6 +2419198,52 @@
     },
     "_look": "sheet:b2_item_ball.png"
    },
+   [
+    {
+     "text": "Sky Trainer Indra",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_indra"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_indra",
+      "sky": {
+       "name": "Sky Trainer Indra",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        561
+       ],
+       "levels": [
+        31
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Indra: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Indra",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_indra"
+     ],
+     "event": {
+      "lines": [
+       "Indra: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    [
     {
      "text": "Old man",
@@ -2419522,7 +2420142,7 @@
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N..ccccccccccccccccccccccccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2419535,18 +2420155,18 @@
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..N...ccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..N..cccccccc.....cccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cccc......c.cccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccc....N...cccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......N......cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c..c..c......ccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cN......cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c......cccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c..c..c.c....ccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.......c..cccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.cccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..Nccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2419649,41 +2420269,6 @@
     },
     "people": [
      {
-      "text": "Pokemon Ranger Brooke",
-      "action": "EVENT",
-      "_look": "sheet:kx_ranger_f.png",
-      "event": {
-       "lines": [
-        "Pokemon Ranger Brooke: The tree is our home - and our battlefield!"
-       ],
-       "battle": {
-        "name": "Pokemon Ranger Brooke",
-        "class": "POKEMON_RANGER",
-        "sprite": "exdy_pokemonranger_f.png",
-        "team": [
-         315,
-         413
-        ],
-        "levels": [
-         30,
-         30
-        ],
-        "rewards": {
-         "balls": 2
-        },
-        "dialogue": {
-         "player_won": [
-          "Pokemon Ranger Brooke: Withered..."
-         ]
-        }
-       },
-       "flag": "gym_trainer_COUMARINE_CITY_2",
-       "done": [
-        "Pokemon Ranger Brooke: Withered..."
-       ]
-      }
-     },
-     {
       "text": "Pokemon Ranger Maurice",
       "action": "EVENT",
       "_look": "sheet:kx_ranger_m.png",
@@ -2419717,6 +2420302,41 @@
        "flag": "gym_trainer_COUMARINE_CITY_4",
        "done": [
         "Pokemon Ranger Maurice: Go on, he's waiting."
+       ]
+      }
+     },
+     {
+      "text": "Pokemon Ranger Brooke",
+      "action": "EVENT",
+      "_look": "sheet:kx_ranger_f.png",
+      "event": {
+       "lines": [
+        "Pokemon Ranger Brooke: The tree is our home - and our battlefield!"
+       ],
+       "battle": {
+        "name": "Pokemon Ranger Brooke",
+        "class": "POKEMON_RANGER",
+        "sprite": "exdy_pokemonranger_f.png",
+        "team": [
+         315,
+         413
+        ],
+        "levels": [
+         30,
+         30
+        ],
+        "rewards": {
+         "balls": 2
+        },
+        "dialogue": {
+         "player_won": [
+          "Pokemon Ranger Brooke: Withered..."
+         ]
+        }
+       },
+       "flag": "gym_trainer_COUMARINE_CITY_2",
+       "done": [
+        "Pokemon Ranger Brooke: Withered..."
        ]
       }
      },
@@ -2419821,6 +2420441,349 @@
       },
       "_look": "sheet:kx_gym_guide.png"
      }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        63,
+        81,
+        63,
+        81
+       ]
+      },
+      "every": true,
+      "cast": [
+       {
+        "you": [
+         [
+          65,
+          79
+         ],
+         [
+          68,
+          76
+         ],
+         [
+          71,
+          74
+         ],
+         [
+          70,
+          74
+         ]
+        ]
+       }
+      ],
+      "call": [
+       "{player_name} grabbed a vine and swung across!"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        71,
+        74,
+        71,
+        74
+       ]
+      },
+      "every": true,
+      "cast": [
+       {
+        "you": [
+         [
+          68,
+          76
+         ],
+         [
+          65,
+          79
+         ],
+         [
+          63,
+          81
+         ],
+         [
+          62,
+          81
+         ]
+        ]
+       }
+      ],
+      "call": [
+       "{player_name} grabbed a vine and swung across!"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        76,
+        68,
+        76,
+        68
+       ]
+      },
+      "every": true,
+      "cast": [
+       {
+        "you": [
+         [
+          77,
+          66
+         ],
+         [
+          76,
+          66
+         ]
+        ]
+       }
+      ],
+      "call": [
+       "{player_name} grabbed a vine and swung across!"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        77,
+        66,
+        77,
+        66
+       ]
+      },
+      "every": true,
+      "cast": [
+       {
+        "you": [
+         [
+          76,
+          68
+         ],
+         [
+          75,
+          68
+         ]
+        ]
+       }
+      ],
+      "call": [
+       "{player_name} grabbed a vine and swung across!"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        78,
+        62,
+        78,
+        62
+       ]
+      },
+      "every": true,
+      "cast": [
+       {
+        "you": [
+         [
+          78,
+          57
+         ],
+         [
+          77,
+          52
+         ],
+         [
+          76,
+          52
+         ]
+        ]
+       }
+      ],
+      "call": [
+       "{player_name} grabbed a vine and swung across!"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        77,
+        52,
+        77,
+        52
+       ]
+      },
+      "every": true,
+      "cast": [
+       {
+        "you": [
+         [
+          78,
+          57
+         ],
+         [
+          78,
+          62
+         ],
+         [
+          78,
+          63
+         ]
+        ]
+       }
+      ],
+      "call": [
+       "{player_name} grabbed a vine and swung across!"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        70,
+        46,
+        70,
+        46
+       ]
+      },
+      "every": true,
+      "cast": [
+       {
+        "you": [
+         [
+          66,
+          52
+         ],
+         [
+          61,
+          60
+         ],
+         [
+          58,
+          66
+         ],
+         [
+          57,
+          71
+         ],
+         [
+          58,
+          71
+         ]
+        ]
+       }
+      ],
+      "call": [
+       "{player_name} grabbed a vine and swung across!"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        57,
+        71,
+        57,
+        71
+       ]
+      },
+      "every": true,
+      "cast": [
+       {
+        "you": [
+         [
+          58,
+          66
+         ],
+         [
+          61,
+          60
+         ],
+         [
+          66,
+          52
+         ],
+         [
+          70,
+          46
+         ],
+         [
+          71,
+          46
+         ]
+        ]
+       }
+      ],
+      "call": [
+       "{player_name} grabbed a vine and swung across!"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        64,
+        73,
+        64,
+        73
+       ]
+      },
+      "every": true,
+      "condition": [
+       "has_plant_badge"
+      ],
+      "call": [
+       "The gate by Ramos is open. {player_name} rode the slide down!"
+      ],
+      "cast": [
+       {
+        "you": [
+         [
+          64,
+          78
+         ],
+         [
+          60,
+          81
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "landings": [
+     [
+      62,
+      81
+     ],
+     [
+      70,
+      74
+     ],
+     [
+      75,
+      68
+     ],
+     [
+      76,
+      66
+     ],
+     [
+      78,
+      63
+     ],
+     [
+      76,
+      52
+     ],
+     [
+      71,
+      46
+     ],
+     [
+      58,
+      71
+     ],
+     [
+      60,
+      81
+     ]
     ]
    },
    "house_sync": {
@@ -2444900,14 +2445863,14 @@
    "ccccccoocccccccccc..cccccooccccccccccccccc......ccccccccccccccccccccccccccccccc\".......ccccc.................cc",
    "ccccccooc...............cooccccccccccccccc......ccccccccccccccccccccccccccccccc\"\"\".....ccccc.................cc",
    "ccccccooc............X..cooccccccccccccccc......ccccccccccccccccccccccccccccccc\"\"\"\"....ccccc.................cc",
-   "ccccccooc..ccccccccccccccooccccccccccccccc......cccccccccccccccccccccccccccccccccccccc.ccccc.................cc",
+   "ccccccooc..ccccccccccccccooccccccccccccccc......cccccccccccccccccccccccccccccccccccccc.ccccc.........N.......cc",
    "ccccccooc..coooooooooooooooccccccccc..........cccccccccccccccccccccccccccccccccccccccc.ccccc.....cccccccccccccc",
    "ccccccooc..coooooooooooooooccccccccc..........cccccccccccccccccccccccccccccccccc\"\"\"\"....\"\"\"\".....cccccccccccccc",
    "ccccccooc..cooccccccoooooooccccccccc....cccccccccccccccccccccccccccccccccccccccc\"\"\".....\"\"\"\".....cccccccccccccc",
    "ccccccooc..cooc....coooooooccccccccc....ccccccccccccc....\"\"\"\".!c.ccccccccccccccccccccc.\"\"\"\"\".....cccccccccccccc",
    "ccccccooc..cooc....ccccccooccccccccc....ccccccccccccc....\"\"\"\"....ccccccccccccccccccccc.\"\"\"\"\".....cccccccccccccc",
    "ccccccooc..cooc.........cooccccccccc....ccccccccccccc..\"\"\"\"\"\"....ccccccccccccccccccccc.\"\"\"\"\".....cccccccccccccc",
-   "ccccccooc..cooc.X.......cooccccccccc\"\"..ccccccccccccc..\"\"\"\"\"\"....ccccccccccccccccccccc.\"\"\"\"\".....cccccccccccccc",
+   "ccccccooc..cooc.X.......cooccccccccc\"\"..ccccccccccccc..\"\"\"\"\"\".N..ccccccccccccccccccccc.\"\"\"\"\".....cccccccccccccc",
    "ccccccooc..coocccccccc..cooccccccccc\"\"\".ccccccccccccc..ccccccccccccccccccccccccccccccc.\"\"\"\"\".....cccccccccccccc",
    "ccccccooc..coooooooooc..cooccccccccc\"\"\".ccccccccccccc..ccccccccccccccccccccccccccccccc.\"\"\"\"\".....cccccccccccccc",
    "ccccccooc..ccccccccccc..cooccccccccc\"\"\"\"ccccccccccccc..ccccccccccccccccccccccccccccccc.\"\"\"\"\".....cccccccccccccc",
@@ -2445027,6 +2445990,104 @@
     },
     "_look": "sheet:b2_item_ball.png"
    },
+   [
+    {
+     "text": "Sky Trainer Clara",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "not:xy_sky_clara"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_clara",
+      "sky": {
+       "name": "Sky Trainer Clara",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_f.png",
+       "team": [
+        587,
+        277
+       ],
+       "levels": [
+        38,
+        40
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Clara: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Clara",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "xy_sky_clara"
+     ],
+     "event": {
+      "lines": [
+       "Clara: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "text": "Sky Trainer Gavin",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_gavin"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_gavin",
+      "sky": {
+       "name": "Sky Trainer Gavin",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        358,
+        329,
+        663
+       ],
+       "levels": [
+        37,
+        37,
+        39
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Gavin: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Gavin",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_gavin"
+     ],
+     "event": {
+      "lines": [
+       "Gavin: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    [
     {
      "text": "Something sparkling",
@@ -2447305,7 +2448366,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....!.........ccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccX.............cccccccccccc....cccccc....ccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccc....cccccc....ccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccc...Ncccccc....ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccccccccccc....cccccc....ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccc..ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..Nc....N.........cccc..ccccccccccccccccccccccc",
@@ -2447323,7 +2448384,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccc|||ccccccccccccccccccccccccc..ccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccc........ccccccccccccccccccccccc..ccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccc........ccccccccccccccccccccccc..ccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccc........ccccccccccccccccccccccc..ccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccc.......Nccccccccccccccccccccccc..ccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccc..........ccccccccccccccccccccccc..ccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc..................ccccccccccccccccccccccc..ccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc....X.....................ccccccccccccccccccccccc.....cc",
@@ -2447364,6 +2448425,52 @@
    ]
   ],
   "people": [
+   [
+    {
+     "text": "Sky Trainer Era",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "not:xy_sky_era"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_era",
+      "sky": {
+       "name": "Sky Trainer Era",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_f.png",
+       "team": [
+        615
+       ],
+       "levels": [
+        45
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Era: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Era",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "xy_sky_era"
+     ],
+     "event": {
+      "lines": [
+       "Era: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball by the bridge",
     "action": "EVENT",
@@ -2447430,6 +2448537,54 @@
       "frost_cavern_cleared"
      ],
      "_look": "sheet:kx_ace_m.png"
+    }
+   ],
+   [
+    {
+     "text": "Sky Trainer Celso",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_celso"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_celso",
+      "sky": {
+       "name": "Sky Trainer Celso",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        455,
+        581
+       ],
+       "levels": [
+        41,
+        44
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Celso: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Celso",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_celso"
+     ],
+     "event": {
+      "lines": [
+       "Celso: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
     }
    ],
    {
@@ -2449163,7 +2450318,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN....N...ccccccccccccccccc..cccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN....N...ccccccccccccccccc..ccccccccccccccccccNcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc....!ccc.........ccccccccccccccccc..cccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc<....................ccccccccccccccccc..ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc<..................N.ccccccccccccccccc..ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2449382,6 +2450537,54 @@
       "frost_cavern_cleared"
      ],
      "_look": "sheet:kx_ace_m.png"
+    }
+   ],
+   [
+    {
+     "text": "Sky Trainer Anila",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "not:xy_sky_anila"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_anila",
+      "sky": {
+       "name": "Sky Trainer Anila",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_f.png",
+       "team": [
+        479,
+        12
+       ],
+       "levels": [
+        42,
+        44
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Anila: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Anila",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "xy_sky_anila"
+     ],
+     "event": {
+      "lines": [
+       "Anila: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
     }
    ],
    {
@@ -2455124,7 +2456327,7 @@
    "ccccccccccccccccccccccccccccccccc.X..............cc.cccccc......cc",
    "cccccccccccccccccccccccccccccccc.........ccc.......c.!cccccccccccc",
    "cccccccccccccccccccccccccccccccc.........cccc........ccccccccccccc",
-   "cccccccccccccccccccccccccccccccc...\"\"\"\"\"\"cccc........ccccccccccccc",
+   "cccccccccccccccccccccccccccccccc...\"\"\"\"\"\"cccc......N.ccccccccccccc",
    "cccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
@@ -2455253,7 +2456456,57 @@
      "flag": "xy_ball_r18_3"
     },
     "_look": "sheet:b2_item_ball.png"
-   }
+   },
+   [
+    {
+     "text": "Sky Trainer Jeremy",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "not:xy_sky_jeremy"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_jeremy",
+      "sky": {
+       "name": "Sky Trainer Jeremy",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_m.png",
+       "team": [
+        291,
+        426,
+        330
+       ],
+       "levels": [
+        46,
+        47,
+        50
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Jeremy: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Jeremy",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_m.png",
+     "condition": [
+      "xy_sky_jeremy"
+     ],
+     "event": {
+      "lines": [
+       "Jeremy: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ]
   ],
   "edge_to": {
    "36,65": [
@@ -2455694,10 +2456947,8 @@
       "text": "Psychic Inver",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Inver: My Inverse Battles turn type matchups upside down! Fire beats Water, Dragon hits Fairy...",
-        "It's a whole new way to think about types. Remember that next time you plan a battle!"
-       ]
+       "world": "kalos_story",
+       "inverse": true
       },
       "_look": "sheet:kx_psychic.png"
      },
@@ -2457561,7 +2458812,7 @@
    "ccccccccccc\"c\"\"\"ooooooooooccccc.ccccccc...c....)..........\"\"\"\"......cccc",
    "cccccccccccNc\"\"\"oooooooooooocccccccccccccccccccc..........\"\"\"\".....ccccc",
    "ccccccccccccc\"\"\"oooooooooooocccccccc...................c..\"\"\"\".....ccccc",
-   "ccccccccccccccccoooooccoooooccccccc....................c..\"\"\"\".....ccccc",
+   "ccccccccccccccccoooooccoooooccccccc....................c..\"\"\"\"....Nccccc",
    "ccccccccccccccccoooooccoooocooccccc...............X...cc..\"\"\"\".....ccccc",
    "ccccccccccccccccccccccccooooooccccc..ccccccccccc.ccc.ccccccccc.....ccccc",
    "ccccccccccccccccccccccccooooooocccc...........cccccccccccccccc.....\"\"\"\"c",
@@ -2457679,6 +2458930,54 @@
     },
     "_look": "sheet:b2_item_ball.png"
    },
+   [
+    {
+     "text": "Sky Trainer Sera",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "not:xy_sky_sera"
+     ],
+     "event": {
+      "world": "kalos_story",
+      "flag": "xy_sky_sera",
+      "sky": {
+       "name": "Sky Trainer Sera",
+       "class": "SKY_TRAINER",
+       "sprite": "sky_trainer_f.png",
+       "team": [
+        164,
+        142
+       ],
+       "levels": [
+        50,
+        52
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Sera: We were beaten fair and square, up there in the sky."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Sky Trainer Sera",
+     "action": "EVENT",
+     "_look": "sheet:kx_sky_trainer_f.png",
+     "condition": [
+      "xy_sky_sera"
+     ],
+     "event": {
+      "lines": [
+       "Sera: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle."
+      ]
+     }
+    }
+   ],
    {
     "text": "Poke Ball near the Couriway gate",
     "action": "EVENT",
@@ -2459252,7 +2460551,7 @@
      "ccccccc...ccc...ccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.....................ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.....................ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
-     "c.....................ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+     "c.........ccc.........ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "cc...ccccc...ccccc...cccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "cN....cccc...cccc....Nccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "cc...ccccc...ccccc...cccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
@@ -2459268,7 +2460567,7 @@
      "cc...ccccc...ccccc...cccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c....Ncccc...ccccN....ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "cc...ccccc...ccccc...cccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
-     "c.....................ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
+     "c.........ccc.........ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.....................ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "c.....................ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
      "ccccccc...ccc...ccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
@@ -2459486,7 +2460785,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "What's the dice, chunk of ice? This Gym's all Ice types! Step on a trainer's button and the floor turns."
+        "Each platform has a switch on it. Step on it and the platform turns!"
        ]
       },
       "_look": "sheet:kx_gym_guide.png"
@@ -2459502,6 +2460801,311 @@
       "SNOWBELLE CITY POKEMON GYM",
       "Leader: Wulfric",
       "Certified Trainers:"
+     ]
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        2,
+        47
+       ],
+       [
+        3,
+        47
+       ],
+       [
+        4,
+        47
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "xy_snowbelle_turn_0"
+       ]
+      },
+      "lines": [
+       "The platform doesn't point this way. Its switch turns it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        2,
+        51
+       ],
+       [
+        3,
+        51
+       ],
+       [
+        4,
+        51
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "not:xy_snowbelle_turn_0"
+       ]
+      },
+      "lines": [
+       "The platform doesn't point this way. Its switch turns it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        18,
+        47
+       ],
+       [
+        19,
+        47
+       ],
+       [
+        20,
+        47
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "not:xy_snowbelle_turn_1"
+       ]
+      },
+      "lines": [
+       "The platform doesn't point this way. Its switch turns it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        18,
+        51
+       ],
+       [
+        19,
+        51
+       ],
+       [
+        20,
+        51
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "xy_snowbelle_turn_1"
+       ]
+      },
+      "lines": [
+       "The platform doesn't point this way. Its switch turns it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        2,
+        35
+       ],
+       [
+        3,
+        35
+       ],
+       [
+        4,
+        35
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "not:xy_snowbelle_turn_2"
+       ]
+      },
+      "lines": [
+       "The platform doesn't point this way. Its switch turns it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        2,
+        39
+       ],
+       [
+        3,
+        39
+       ],
+       [
+        4,
+        39
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "xy_snowbelle_turn_2"
+       ]
+      },
+      "lines": [
+       "The platform doesn't point this way. Its switch turns it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        18,
+        35
+       ],
+       [
+        19,
+        35
+       ],
+       [
+        20,
+        35
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "xy_snowbelle_turn_3"
+       ]
+      },
+      "lines": [
+       "The platform doesn't point this way. Its switch turns it."
+      ]
+     },
+     {
+      "tiles": [
+       [
+        18,
+        39
+       ],
+       [
+        19,
+        39
+       ],
+       [
+        20,
+        39
+       ]
+      ],
+      "look": "unseen",
+      "until": {
+       "condition": [
+        "not:xy_snowbelle_turn_3"
+       ]
+      },
+      "lines": [
+       "The platform doesn't point this way. Its switch turns it."
+      ]
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        1,
+        49,
+        1,
+        49
+       ]
+      },
+      "every": true,
+      "cast": [],
+      "call": [
+       "{player_name} stepped on the switch. The platform turned!"
+      ],
+      "then": "event:xy_snowbelle_switch_0"
+     },
+     {
+      "trigger": {
+       "zone": [
+        21,
+        49,
+        21,
+        49
+       ]
+      },
+      "every": true,
+      "cast": [],
+      "call": [
+       "{player_name} stepped on the switch. The platform turned!"
+      ],
+      "then": "event:xy_snowbelle_switch_1"
+     },
+     {
+      "trigger": {
+       "zone": [
+        5,
+        37,
+        5,
+        37
+       ]
+      },
+      "every": true,
+      "cast": [],
+      "call": [
+       "{player_name} stepped on the switch. The platform turned!"
+      ],
+      "then": "event:xy_snowbelle_switch_2"
+     },
+     {
+      "trigger": {
+       "zone": [
+        17,
+        37,
+        17,
+        37
+       ]
+      },
+      "every": true,
+      "cast": [],
+      "call": [
+       "{player_name} stepped on the switch. The platform turned!"
+      ],
+      "then": "event:xy_snowbelle_switch_3"
+     },
+     {
+      "trigger": {
+       "zone": [
+        15,
+        15,
+        15,
+        15
+       ]
+      },
+      "every": true,
+      "condition": [
+       "has_iceberg_badge"
+      ],
+      "call": [
+       "An icy slide has formed! {player_name} slid back to the entrance!"
+      ],
+      "cast": [
+       {
+        "you": [
+         [
+          15,
+          74
+         ],
+         [
+          13,
+          74
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "landings": [
+     [
+      13,
+      74
      ]
     ]
    },

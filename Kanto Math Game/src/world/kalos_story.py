@@ -59,10 +59,20 @@ def event(state, ev, lines, show):
         return _rift(state, ev, show)
     if ev.get("maison"):
         return _maison(state, ev)
+    if ev.get("inverse"):
+        return _inverse(state, show)
+    if ev.get("sky"):
+        return _sky(state, ev, show)
     if ev.get("wild"):
         return _wild(state, ev, lines, show)
     if ev.get("kanto_others"):
         return _kanto_others(state, show)
+    if ev.get("toggle"):   # (a switch that flips a flag each press: Snowbelle Gym's turning platforms, batch 15)
+        flags = state.game.story_manager.story_flags
+        flags[ev["toggle"]] = not flags.get(ev["toggle"])
+        if lines:
+            show(lines)
+        return
     if not ev.get("kanto_starter"):
         return False
     from src.states.systems.pick_list import PickListState
@@ -172,6 +182,105 @@ def _maison(state, ev):
     except Exception:
         pass
     _say_then(state, frontier.intro_lines(game, fac), lambda: game.change_state(intro))
+    return True
+
+
+# Inver's Inverse Battles (Route 18's house; X, Batch 15 - Bulbapedia's Inver page, 12-01): once a day, three of his pool
+# with their held items at Lv. 55 (65 after the Hall of Fame); his reward goes by how you battled - super effective hits
+# less not very effective ones - three of it if none of yours fainted, else one.
+INVER_POOL = [(105, "THICK_CLUB"), (122, "LIGHT_CLAY"), (134, "CHOICE_SPECS"), (135, "MAGNET"), (136, "MUSCLE_BAND"),
+              (143, "LIFE_ORB"), (184, "LUM_BERRY"), (208, "WIDE_LENS"), (210, "EXPERT_BELT"), (219, "LAX_INCENSE"),
+              (229, "CHARCOAL"), (284, "QUICK_CLAW"), (292, "SAFETY_GOGGLES"), (308, "ASSAULT_VEST"), (326, "SITRUS_BERRY"),
+              (330, "KINGS_ROCK"), (334, "PETAYA_BERRY"), (352, "RED_CARD"), (435, "RAZOR_CLAW"), (460, "ICY_ROCK"),
+              (461, "CHOICE_SCARF"), (464, "BRIGHT_POWDER"), (476, "ORAN_BERRY"), (539, "WEAKNESS_POLICY"),
+              (558, "SCOPE_LENS"), (587, "RAZOR_FANG"), (591, "BLACK_SLUDGE"), (598, "LEFTOVERS"), (623, "CHOICE_BAND"),
+              (625, "FOCUS_SASH"), (663, "SHELL_BELL"), (668, "WHITE_HERB"), (673, "LIECHI_BERRY"), (695, "WISE_GLASSES"),
+              (701, "SALAC_BERRY"), (709, "BIG_ROOT"), (711, "ROCKY_HELMET")]
+INVER_TYPE_BERRIES = ["OCCA_BERRY", "PASSHO_BERRY", "WACAN_BERRY", "RINDO_BERRY", "YACHE_BERRY", "CHOPLE_BERRY", "KEBIA_BERRY",
+                      "SHUCA_BERRY", "COBA_BERRY", "PAYAPA_BERRY", "TANGA_BERRY", "CHARTI_BERRY", "KASIB_BERRY", "HABAN_BERRY",
+                      "COLBUR_BERRY", "BABIRI_BERRY", "CHILAN_BERRY", "ROSELI_BERRY"]
+INVER_STONES = ["FIRE_STONE", "WATER_STONE", "LEAF_STONE", "THUNDER_STONE", "MOON_STONE", "SUN_STONE", "SHINY_STONE",
+                "DUSK_STONE", "DAWN_STONE", "EVERSTONE"]
+INVER_DAY, INVER_DUE = "xy_inver_day", "xy_inver_due"
+
+
+def inver_reward(score, rng=None):
+    """(Inver's word, the item) for a score."""
+    import random as _r
+    rng = rng or _r
+    if score >= 10:
+        return "You're an expert at Inverse Battles. I'm no match for you.", "RARE_CANDY"
+    if score >= 7:
+        return "You understand Inverse Battles perfectly.", rng.choice(INVER_STONES)
+    if score >= 4:
+        return "You understand Inverse Battles pretty well.", rng.choice(INVER_TYPE_BERRIES)
+    if score >= 1:
+        return "You understand Inverse Battles...", "SITRUS_BERRY"
+    return "I'm not sure if you understand Inverse Battles...", "ORAN_BERRY"
+
+
+def _inverse_after(battle, won):
+    if not won:
+        return
+    story = battle.game.story_manager
+    word, item = inver_reward(int(getattr(battle, "inverse_score", 0)))
+    whole = all(p is None or p.current_hp > 0 for p in (story.player_team or []))
+    story.story_flags[INVER_DUE] = {"word": word, "item": item, "n": 3 if whole else 1}
+
+
+def _inverse(state, show):
+    """{"world": "kalos_story", "inverse": true}: Psychic Inver's Inverse Battle - every type matchup turned over (the battle's
+    "inverse" option: src/pokemon/mechanics.py) - once a day, then his reward when you talk to him after."""
+    import datetime
+    import random as _r
+    from src.pokemon import forms
+    from src.states.overworld.common import _say_then, _start_event_battle
+    game = state.game
+    story = game.story_manager
+    due = story.story_flags.pop(INVER_DUE, None)
+    if isinstance(due, dict):
+        story.add_item(due["item"], int(due["n"]))
+        name = forms.item_label(due["item"])
+        show(["Inver: " + due["word"], "%s received %s%s!" % (getattr(game, "player_name", "You"),
+                                                              "%d " % due["n"] if due["n"] > 1 else "", name)])
+        return True
+    today = datetime.date.today().isoformat()
+    if story.story_flags.get(INVER_DAY) == today:
+        show(["Inver: This strange power that reverses type matchups... Unfortunately, I can't use it very often.",
+              "Please come back tomorrow."])
+        return True
+    picks = _r.sample(INVER_POOL, 3)
+    lv = 65 if story.story_flags.get("xy_hall_of_fame") else 55
+    info = {"name": "Psychic Inver", "class": "PSYCHIC", "sprite": "exdy_psychic_m.png",
+            "team": [p for p, _i in picks], "levels": [lv] * 3, "held": [i for _p, i in picks],
+            "battle_options": {"inverse": True}, "rewards": {"balls": 3},
+            "dialogue": {"player_won": ["That battle may have tired me out even more than my Pokemon..."]},
+            "_intro_lines": ["Inver: With my mysterious power, I will reverse type matchups for a while...",
+                             "Super effective moves will not be very effective, and moves that are not very effective will be super effective."]}
+    intro = _start_event_battle(game, getattr(state, "area_key", None) or story.current_area_key, info, None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.after_battle = _inverse_after
+    story.story_flags[INVER_DAY] = today
+    _say_then(state, ["Inver: Shall we have a rather strange Pokemon battle? I call it an Inverse Battle."],
+              lambda: game.change_state(intro))
+    return True
+
+
+def _sky(state, ev, show):
+    """{"world": "kalos_story", "sky": {trainer}, "flag": ...}: a Sky Trainer's Sky Battle (X; Batch 15) - only Pokemon that
+    can fly or float take part (src/world/sky_battle.py); with none of yours able, they say so."""
+    from src.world import sky_battle
+    from src.states.overworld.common import _say_then, _start_event_battle
+    game, t = state.game, ev["sky"]
+    who = t["name"].replace("Sky Trainer ", "")
+    if not sky_battle.ready(game):
+        show(["%s: Let's have a Sky Battle! ...Oh. None of your Pokemon can fly or float." % who,
+              "Only Pokemon that can take to the air can battle up here. Come back with one."])
+        return True
+    info = dict(t, battle_options={"sky": True}, _intro_lines=["%s: Up here, it's a Sky Battle!" % who])
+    intro = _start_event_battle(game, getattr(state, "area_key", None) or game.story_manager.current_area_key, info, ev.get("flag"))
+    _say_then(state, ["%s: You there! How about a Sky Battle? Only Pokemon that can fly or float may take part." % who],
+              lambda: game.change_state(intro))
     return True
 
 

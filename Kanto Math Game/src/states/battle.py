@@ -71,6 +71,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         # Pokemon is still replaced; a string is the line shown instead of the usual one).
         self.battle_options = dict(options or {})
         self.no_switch = self.battle_options.get("no_switch") or False
+        self._sky_apply()   # ("sky": X's Sky Battles - only eligible Pokemon take part: src/world/sky_battle.py)
         self._level_cap_apply()   # ("level_cap": N - yours above it battle at N, this battle only: Black 2's Battle Subway, Lv 50)
         # First rival battle with starters: Normal-type starter moves, and a loss still moves the story on.
         self.starter_battle = starter_battle
@@ -424,6 +425,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self.show_message([f"There's no PP left for {name.replace('-', ' ')}!"], callback=self.return_to_menu)
 
     def choose_move(self, name):
+        if self.battle_options.get("sky"):
+            from src.world import sky_battle
+            if sky_battle.banned(name):   # (X: the move can't be picked up there)
+                self.close_move_menu()
+                self.show_message([f"{name.replace('-', ' ').title()} can't be used in a Sky Battle!"], callback=self.return_to_menu)
+                return
         self._clear_move_buttons()
         self.chosen_move = name
         self.phase = "MENU"
@@ -471,7 +478,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if self.starter_battle:
                 text = lines + ["Your partner is worn out, but that was a great first battle!",
                                 "Your team was healed. Time to set off on your journey!"]
-            elif getattr(self, "frontier", None) or getattr(self, "facility", None):  # (a Battle Frontier streak, a facility's battle: it ends, no whiting out)
+            elif getattr(self, "frontier", None) or getattr(self, "facility", None) or self._sky_soft_loss():  # (a Battle Frontier streak, a facility's battle, a Sky Battle with others still able: it ends, no whiting out)
                 text = lines + ["Player is out of usable Pokémon!"]
             else:
                 text = lines + ["Player is out of usable Pokémon!", "Player whited out!"]
@@ -519,6 +526,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                else getattr(self, "player_pokemon", None))
         if foe is not None and not any(self._move_can_affect(n, foe) for n in moves):
             return [movelib.STRUGGLE]  # nothing it knows can touch the foe: Struggle instead
+        if self.battle_options.get("sky"):   # (moves that can't be used in the air: Sky Battles)
+            from src.world import sky_battle
+            moves = [n for n in moves if not sky_battle.banned(n)] or [movelib.STRUGGLE]
         v = self.vol(mon)
         if v.get("tormented") and len(moves) > 1 and v.get("last_move") in moves:  # (Torment: not the same move twice)
             moves = [n for n in moves if n != v.get("last_move")]
@@ -1441,6 +1451,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                                 if self.player_won:
 
                                     self.exit_battle()
+                                elif self._sky_soft_loss():   # (a Sky Battle lost with others still able: back where you stood, X)
+                                    self.exit_battle(lost=True)
                                 elif self.starter_battle or getattr(self, "frontier", None) or getattr(self, "xd_colo", None) or getattr(self, "facility", None):
                                     self.continue_after_starter_loss()  # (healed, back where you were)
                                 else:
@@ -2018,6 +2030,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 lines.append("It's super effective!")
             elif eff < 1.0:
                 lines.append("It's not very effective...")
+            if self.battle_options.get("inverse") and eff != 1.0 and attacker is getattr(self, "player_pokemon", None):
+                self.inverse_score = getattr(self, "inverse_score", 0) + (1 if eff > 1.0 else -1)   # (Inver's reckoning, X)
         if damage and name in movelib.RECHARGE:
             self.__dict__.setdefault("_recharging", set()).add(id(attacker))
         flinch = self.ability_flinch(attacker, defender, self.held_flinch(attacker, d.get("flinch") or 0))  # King's Rock; Stench, Inner Focus...
@@ -2467,8 +2481,36 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             p.current_hp = max(1, round(share * p.get_max_hp())) if share > 0 else 0
         self._cap_saved = []
 
+    def _sky_apply(self):
+        """A Sky Battle: only your eligible Pokemon take part (the rest wait out of it, as in X)."""
+        self._sky_saved = None
+        if not self.battle_options.get("sky"):
+            return
+        from src.world import sky_battle
+        story = self.game.story_manager
+        full = list(getattr(story, "player_team", None) or [])
+        fit = [p for p in full if sky_battle.eligible(self.game, p)]
+        if fit:
+            self._sky_saved = full
+            story.player_team = fit
+
+    def _sky_restore(self):
+        if getattr(self, "_sky_saved", None) is not None:
+            self.game.story_manager.player_team = self._sky_saved
+            self._sky_saved = None
+
+    def _sky_soft_loss(self):
+        """Out of eligible Pokemon with others still able: no white-out - back where you stood (X)."""
+        return bool(self.battle_options.get("sky") and any(
+            p is not None and p.current_hp > 0 and p not in (self.game.story_manager.player_team or [])
+            for p in (getattr(self, "_sky_saved", None) or [])))
+
     def exit_battle(self, lost=False):
+        self._sky_restore()
         self._level_cap_restore()
+        _after = getattr(self, "after_battle", None)   # (a battle's own reckoning once it's over: Inver's rewards, Batch 15)
+        if callable(_after):
+            _after(self, bool(self.player_won and not lost))
         for _foe in (self.opponent_team or []):   # (a Poke Spot's snack visitor: battled, caught or run from - it's gone; Orre 8d)
             if _foe is not None and getattr(_foe, "snack_visitor", None):
                 from src.world import poke_snacks
@@ -2501,7 +2543,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             area_key = self.game.story_manager.current_area_key
             self.game.story_manager.mark_trainer_defeated(area_key, self.trainer_index)
 
-        if self.victory_flag and not (self.battle_type == "gym" and not self.player_won):
+        if self.victory_flag and not (self.battle_type == "gym" and not self.player_won)                 and not (self.battle_options.get("sky") and not self.player_won):   # (a lost Sky Battle: try again, as in X)
             # (a lost gym/League match must not count: Lance's beat_elite_four, beat_champion)
             self.game.story_manager.story_flags[self.victory_flag] = True
         if self.player_won and self.battle_options.get("heal_after"):   # (a tag partner patches your team up after: Barry at Spear Pillar)

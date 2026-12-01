@@ -4177,8 +4177,8 @@ ROUTE_18 = _open(route(
     exits={"^": ("ANISTAR_CITY", [(x, 1) for x in range(3, 6)]), "e": ("TERMINUS_CAVE", [(x, 22) for x in range(50, 53)])},
     trainers={13: ("Battle Girl Justine", 3), 14: ("Hiker Orestes", 3), 15: ("Black Belt Yanis", 3), 16: ("Lass Sara", 3),
               17: ("Youngster Jayden", 3)},
-    rooms={"inverse": room(280, {0: _say("Psychic Inver", "Inver: My Inverse Battles turn type matchups upside down! Fire beats Water, Dragon hits Fairy...",
-                                         "It's a whole new way to think about types. Remember that next time you plan a battle!"),
+    rooms={"inverse": room(280, {0: {"text": "Psychic Inver", "action": "EVENT",   # (Batch 15: his once-a-day Inverse Battle - kalos_story)
+                                     "event": {"world": "kalos_story", "inverse": True}},
                                  1: _say("Hex Maniac", "Let me tell you about my brother's mysterious power! He can reverse Pokemon type matchups!")}, {}),
            "tunnel_w": room(347, {0: _ball("Poke Ball in the side tunnel", "DRAGON_SCALE", "xy_ball_r18_5", name="a Dragon Scale")}, {}),
            "tunnel_e": room(348, {0: _ball("Poke Ball in the side tunnel", "TM058", "xy_ball_r18_6", name="TM058 (Brick Break)")}, {})},
@@ -6420,6 +6420,111 @@ _SG = SHALOUR["rooms"]["gym"]
 _SG["art"] = [r.replace("_", ".").replace("(", ".").replace(")", ".") for r in _SG["art"]]
 
 
+# ===== batch 15: Gym puzzles (12-01)
+# ROADMAP_KALOS batch 15 "Gym puzzles": Korrina's rails, Ramos's vines and Wulfric's turning platforms, as X plays them
+# (Bulbapedia's Gym pages), on X's own walk grid. X raises its rails, swings its vines and turns its platforms as moving
+# models the static 3D scene doesn't hold, so each moving part is a tile rule here: a bar that lifts, a scene that carries
+# you, a switch whose flag says which way a platform points. The Journal's marker and the playthrough read all three
+# (bars "until" flags, rides as "every" scenes with a "you" path, switches as scenes whose event toggles a flag).
+def _b15_set(m, tiles, ch):
+    rows = [list(r) for r in m["art"]]
+    for x, y in tiles:
+        rows[y][x] = ch
+    m["art"] = ["".join(r) for r in rows]
+
+
+def _b15_move(m, frm, to):
+    """Someone moved to another spot of the same room (their option kept, slotted in the walker's reading order again)."""
+    ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
+    opt = m["people"].pop(ns.index((frm[1], frm[0])))
+    _b15_set(m, [frm], ".")
+    _add_person(m, to[0], to[1], opt)
+
+
+def _b15_ride(a, a_off, b, b_off, via=(), lines=None, condition=None):
+    """Two "every" scenes, one at each end: step on a or b and you are carried (straight over the gap, through the stops
+    in via) to the far end, stepping off onto its off tile - Nimbasa's coaster cars' way (unova.py _coaster_scenes)."""
+    out = []
+    for frm, to, off, path in ((a, b, b_off, list(via)), (b, a, a_off, list(via)[::-1])):
+        sc = {"trigger": {"zone": [frm[0], frm[1], frm[0], frm[1]]}, "every": True,
+              "cast": [{"you": [list(p) for p in path] + [list(to), list(off)]}]}
+        if lines:
+            sc["call"] = list(lines)
+        if condition:
+            sc["condition"] = list(condition)
+        out.append(sc)
+    return out
+
+
+# ---------------------------------------------------------------------------------------- Shalour Gym (Korrina)
+# X: "Defeating the Trainers skating around the Gym floor will raise sections of the rail leading to the Gym Leader. Once
+# all Trainers have been defeated, the rail will be complete ... A rail leading to the entrance will also open." Korrina
+# skates on the middle island (X's grid: walled all round but for the two rail rows, 26, west and east; X's rail ends,
+# model 138, stand at the ring's ends of both). Here the west rail (batch 6's open row) rises in four sections, the k-th
+# from the ring once any k skaters are beaten; the east rail, down to the entrance's corridor, once all four are.
+import itertools as _it   # noqa: E402
+_SKATERS = ["gym_trainer_SHALOUR_CITY_%d" % n for n in range(1, 5)]
+_SG["barred"] = [{"tiles": [[x, 26] for x in range(9 + 4 * k, 13 + 4 * k)], "look": "unseen",
+                  "until": {"any": [{"condition": list(c)} for c in _it.combinations(_SKATERS, k + 1)]},
+                  "lines": ["This part of the rail isn't up yet. Beat more of the roller skaters!"]} for k in range(4)]
+_b15_set(_SG, [(x, 26) for x in range(38, 54)], ".")
+_SG["barred"].append({"tiles": [[x, 26] for x in range(38, 54)], "look": "unseen", "until": {"condition": _SKATERS},
+                      "lines": ["The rail to the entrance rises once every roller skater is beaten."]})
+
+# ---------------------------------------------------------------------------------------- Coumarine Gym (Ramos)
+# X: "a giant central tree, on which a vine-based obstacle course has been built ... climbing up and down the vines, as
+# well as swinging on them to get from one platform to another. Once the player has ascended to the top ... Ramos may be
+# challenged. After he is defeated, a gate will open next to him, having a slide back to the bottom." X's grid lays the
+# tree's floors one over another (its 3D: Ramos's top floor, ~40 up, over the entrance hall; a spiral of platforms ~30 up
+# round the trunk to the east). Split here by the scene's own heights into platforms the vines join, in X's order up:
+# the entrance hall -> the low platform (Chaise, Twiggy) -> the trunk's ledge (Brooke) -> the high platform (Maurice, who
+# says Ramos is just above) -> Ramos's top floor. Each vine swings both ways; the slide opens with the Plant Badge.
+_CG = COUMARINE["rooms"]["gym"]
+_b15_set(_CG, [(x, 77) for x in range(55, 65)], "c")          # (the top floor's edge over the entrance hall)
+_b15_set(_CG, [(65, y) for y in range(68, 78)], "c")          # (the top floor's east edge, over the low platform)
+_b15_set(_CG, [(x, 67) for x in range(73, 77)], "c")          # (between the low platform and the trunk's ledge)
+_b15_move(_CG, (74, 66), (74, 53))                            # (Maurice up to the high platform, "Ramos is just above")
+_VINE = ["{player_name} grabbed a vine and swung across!"]
+_CG["scenes"] = (list(_CG.get("scenes") or [])
+                 + _b15_ride((63, 81), (62, 81), (71, 74), (70, 74), via=[(65, 79), (68, 76)], lines=_VINE)
+                 + _b15_ride((76, 68), (75, 68), (77, 66), (76, 66), lines=_VINE)
+                 + _b15_ride((78, 62), (78, 63), (77, 52), (76, 52), via=[(78, 57)], lines=_VINE)
+                 + _b15_ride((70, 46), (71, 46), (57, 71), (58, 71), via=[(66, 52), (61, 60), (58, 66)], lines=_VINE))
+_CG["scenes"].append({"trigger": {"zone": [64, 73, 64, 73]}, "every": True, "condition": ["has_plant_badge"],
+                      "call": ["The gate by Ramos is open. {player_name} rode the slide down!"],
+                      "cast": [{"you": [[64, 78], [60, 81]]}]})
+_CG["landings"] = [[62, 81], [70, 74], [75, 68], [76, 66], [78, 63], [76, 52], [71, 46], [58, 71], [60, 81]]
+
+# ---------------------------------------------------------------------------------------- Snowbelle Gym (Wulfric)
+# X: "rotate huge platforms in order to progress to the next platform. There are four movable platforms, with Wulfric
+# waiting at the end of the path. After he is defeated, an icy slide will form across the Gym, giving the player a
+# shortcut back to the entrance." X's 3D keeps the four turntables' hubs (3x3, centres 3,37 / 19,37 / 3,49 / 19,49) and
+# the fixed middle spine; its turning platforms are models of their own. X's four switches are its triggers 1-4 (1,49 /
+# 21,49 / 5,37 / 17,37), each on a platform's side arm across from its trainer. Here each platform points one way, north
+# or south: its arm toward the walkway it points at is open, the other barred, and its switch turns it half round. The
+# fixed spine (the middle hubs and corridor) joins only the two bands' inner walkways; the platforms join the rest.
+_SB = SNOWBELLE["rooms"]["gym"]
+_b15_set(_SB, [(x, 51) for x in range(10, 13)] + [(x, 35) for x in range(10, 13)], "c")
+_SB["people"] = [dict(o, event=dict(o["event"], lines=["Each platform has a switch on it. Step on it and the platform turns!"]))
+                 if isinstance(o, dict) and o.get("text") == "Gym guide" else o for o in _SB["people"]]
+_SB["barred"] = []
+_SB["scenes"] = list(_SB.get("scenes") or [])
+for _k, ((_cx, _cy), _home, _sw) in enumerate((((3, 49), "S", (1, 49)), ((19, 49), "N", (21, 49)),
+                                                 ((3, 37), "N", (5, 37)), ((19, 37), "S", (17, 37)))):
+    _f = "xy_snowbelle_turn_%d" % _k
+    for _side, _dy in (("N", -2), ("S", 2)):   # (the arm toward that side: barred while the platform points the other way)
+        _SB["barred"].append({"tiles": [[_cx + d, _cy + _dy] for d in (-1, 0, 1)], "look": "unseen",
+                              "until": {"condition": ["not:" + _f if _side == _home else _f]},
+                              "lines": ["The platform doesn't point this way. Its switch turns it."]})
+    _SB["scenes"].append({"trigger": {"zone": [_sw[0], _sw[1], _sw[0], _sw[1]]}, "every": True, "cast": [],
+                          "call": ["{player_name} stepped on the switch. The platform turned!"],
+                          "then": "event:xy_snowbelle_switch_%d" % _k})
+_SB["scenes"].append({"trigger": {"zone": [15, 15, 15, 15]}, "every": True, "condition": ["has_iceberg_badge"],
+                      "call": ["An icy slide has formed! {player_name} slid back to the entrance!"],
+                      "cast": [{"you": [[15, 74], [13, 74]]}]})
+_SB["landings"] = [[13, 74]]
+
+
 # ===================================================================================== trainer portraits (11-30)
 # Region Checklist "trainer portraits" (Jordan 11-30: "All 2d fan made sprites. Find a comparable 5th Gen sprite for basic
 # trainer classes missing"): every battle on the maps wears a 2D sprite - a named person their own, a trainer X stands on
@@ -6467,6 +6572,80 @@ def _dress(o, seen):
 
 
 _dress(MAPS, set())
+
+
+# ======================================================================== batch 15: Sky / Inverse Battles (helper's line)
+# (Kalos Batch 15, 12-01 - the parked X features, split with the Kalos session: this block is the helper's Sky / Inverse
+#  line; Inver's own option is in Route 18's house above. Added last, once every map edit is done, before the holes step.)
+# Sky Trainers: X's Sky Battles - each stands where X has them (its people models 108 / 109), with X's
+# team and levels (Bulbapedia's Sky Battle page); src/world/sky_battle.py has the rules, kalos_story's "sky" event starts
+# one (none of yours can fly: they say so). Route 8's two men: Howe on the mountain side (24, 64), Colm by the sea (77, 94).
+SKY_TRAINERS = {
+    (266, 13): ("Howe", "m", [425, 17], [15, 18]), (266, 14): ("Aveza", "f", [188, 528], [19, 22]),
+    (266, 12): ("Colm", "m", [458, 189], [28, 29]), (267, 17): ("Orion", "m", [166], [21]),
+    (269, 6): ("Yvette", "f", [587, 278, 397], [23, 23, 24]), (357, 13): ("Indra", "m", [561], [31]),
+    (357, 14): ("Elata", "f", [662, 279], [28, 29]), (276, 13): ("Clara", "f", [587, 277], [38, 40]),
+    (276, 12): ("Gavin", "m", [358, 329, 663], [37, 37, 39]), (313, 5): ("Celso", "m", [455, 581], [41, 44]),
+    (313, 6): ("Era", "f", [615], [45]), (278, 14): ("Anila", "f", [479, 12], [42, 44]),
+    (279, 9): ("Jeremy", "m", [291, 426, 330], [46, 47, 50]), (281, 11): ("Sera", "f", [164, 142], [50, 52]),
+}
+
+
+def _sky_trainer(zone, n):
+    t = SKY_TRAINERS.get((zone, n))
+    if not t:
+        return None
+    name, sex, team, levels = t
+    flag, label = "xy_sky_%s" % name.lower(), "Sky Trainer %s" % name
+    look = "sheet:kx_sky_trainer_%s.png" % sex
+    return [{"text": label, "action": "EVENT", "_look": look, "condition": ["not:" + flag],
+             "event": {"world": "kalos_story", "flag": flag, "sky": {
+                 "name": label, "class": "SKY_TRAINER", "sprite": "sky_trainer_%s.png" % sex,   # (Jordan 12-01: wingsuit pictures)
+                 "team": team, "levels": levels, "rewards": {"balls": 3},
+                 "dialogue": {"player_won": ["%s: We were beaten fair and square, up there in the sky." % name]}}}},
+            {"text": label, "action": "EVENT", "_look": look, "condition": [flag],
+             "event": {"lines": ["%s: Pokemon that can fly, Pokemon that float... Up in the sky, it's a whole other battle." % name]}}]
+
+
+def _sky_spot(rows, x, y, seeds=(), taken=()):
+    """X stands its Sky Trainers on cliff edges our walk grids don't join up: the nearest open tile of the stretch you walk
+    in by (grown from X's doors and the edges; else the biggest), so they can be talked to (memory: moving a trainer to
+    match the game is fine)."""
+    h, w = len(rows), len(rows[0])
+    walk = set('.=s"f<>^v+-Xobuapedx%$/n,[]{}:|;1345689')   # (build_town_maps' OPEN less people: ice, ledges and Surf water join)
+    edge = [(a, b) for b in range(h) for a in range(w) if (a in (0, w - 1) or b in (0, h - 1)) and rows[b][a] in walk]
+    starts = [t for t in list(seeds) + edge if 0 <= t[0] < w and 0 <= t[1] < h]
+    parts, seen = [], set()
+    for st in starts + [(a, b) for b in range(h) for a in range(w)]:
+        cand = [st] + [(st[0] + c, st[1] + d) for c, d in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        st = next((t for t in cand if 0 <= t[0] < w and 0 <= t[1] < h and t not in seen and rows[t[1]][t[0]] in walk), None)
+        if st is None:
+            continue
+        part, todo = [], [st]
+        seen.add(st)
+        while todo:
+            a, b = todo.pop()
+            part.append((a, b))
+            for c, d in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if 0 <= c < w and 0 <= d < h and (c, d) not in seen and rows[d][c] in walk:
+                    seen.add((c, d))
+                    todo.append((c, d))
+        parts.append(part)
+        if len(parts) == 1 and starts:
+            break
+    best = parts[0] if parts and starts else max(parts, key=len, default=[])
+    free = [t for t in best if rows[t[1]][t[0]] == "." and t not in taken]
+    return min(free or best, key=lambda t: (t[0] - x) ** 2 + (t[1] - y) ** 2) if best else (x, y)
+
+
+SKY_MAPS = {266: "KALOS_ROUTE_8", 267: "KALOS_ROUTE_9", 269: "KALOS_ROUTE_11", 357: "AZURE_BAY", 276: "KALOS_ROUTE_16",
+            313: "FROST_CAVERN", 278: "KALOS_ROUTE_17", 279: "KALOS_ROUTE_18", 281: "KALOS_ROUTE_19"}
+for (_z, _n), _t in SKY_TRAINERS.items():
+    _m = MAPS[SKY_MAPS[_z]]
+    _p = next(q for q in _geo(_z)["people"] if q["n"] == _n)
+    _rows = [list(r) for r in _m["art"]]
+    _seeds = [(x, y) for y, r in enumerate(_rows) for x, c in enumerate(r) if c in (_m.get("exits") or {}) or c == "D"]
+    _add_person(_m, *_sky_spot(_rows, _p["x"], _p["y"], _seeds), _sky_trainer(_z, _n))
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:
