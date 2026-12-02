@@ -88,6 +88,20 @@ ok("Kalos region" in str(_seen.get("m")), "arrival line is the portal's")
 from src.states.menus import RegionSelectionState as R
 m = R(g, mode="move")
 ok("Where will Mom" not in "" and not m.host, "Mom's picker has no host")
+# Hisui's rides (Jordan 12-01: "do riding", Alola's way - key-item style rides doing the HM's job; Wyrdeer = speed)
+from src.world import hms as _hms
+from src.states.overworld import dungeon as _dng
+story.get_current_region = lambda: "HISUI"
+for _f in ("hi_ride_basculegion", "hi_ride_sneasler", "hi_ride_braviary", "hi_ride_wyrdeer"):
+    story.story_flags.pop(_f, None)
+ok(not _hms.field(story, "HM_SURF") and not _dng.skating(g), "Hisui: no rides till their wardens give them")
+story.story_flags.update({"hi_ride_basculegion": True, "hi_ride_sneasler": True, "hi_ride_braviary": True, "hi_ride_wyrdeer": True})
+ok(_hms.field(story, "HM_SURF") and _hms.field(story, "HM_ROCK_CLIMB") and story.can_fly() and _dng.skating(g),
+   "Basculegion swims, Sneasler climbs, Braviary flies between camps, Wyrdeer runs")
+ok(_hms.ride_words(story, "HM_SURF")[1].startswith("Basculegion"), "the water says Basculegion could carry you")
+for _f in ("hi_ride_basculegion", "hi_ride_sneasler", "hi_ride_braviary", "hi_ride_wyrdeer"):
+    story.story_flags.pop(_f, None)
+story.get_current_region = _orig_region
 # the follower walks 2 tiles behind on Hisui's maps (questions/HISUI.md 10a), 1 elsewhere
 from src.world import follow_gap as _fg
 class _W: pass

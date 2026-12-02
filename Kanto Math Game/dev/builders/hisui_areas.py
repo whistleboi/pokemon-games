@@ -21,6 +21,7 @@ CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui"}
 BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot - the balm-math Noble battle is its own engine card)
     "GRANDTREE_ARENA": {"id": 900, "name": "Noble Kleavor", "level": 18, "victory_flag": "hi_kleavor_calmed",
                         "condition": "hi_irida_battled", "no_catch": True,
+                        "noble": {"gauge": 4, "balm": "FOREST_BALM"},
                         "won": ["Kleavor's frenzy fades. It shakes its axes, looks at you... and lowers them.",
                                 "Lian: Lord Kleavor! You're yourself again!"]},
 }

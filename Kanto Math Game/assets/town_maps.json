@@ -2556099,7 +2556099,7 @@
     {
      "text": "Warden Mai",
      "action": "EVENT",
-     "_look": "sheet:hi_melli.png",
+     "_look": "sheet:hi_mai.png",
      "event": {
       "flag": "hi_mai_met",
       "lines": [
@@ -2556121,7 +2556121,7 @@
        "Mai: Grandtree Arena is south-east, past The Heartwood. Hurry!"
       ]
      },
-     "_look": "sheet:hi_melli.png",
+     "_look": "sheet:hi_mai.png",
      "condition": [
       "hi_mai_met",
       "not:hi_kleavor_calmed"
@@ -2556130,7 +2556130,7 @@
     {
      "text": "Warden Mai",
      "action": "EVENT",
-     "_look": "sheet:hi_melli.png",
+     "_look": "sheet:hi_mai.png",
      "event": {
       "flag": "hi_ride_wyrdeer",
       "gift_item": {
@@ -2556155,7 +2556155,7 @@
        "Mai: Wyrdeer will come whenever you play the flute."
       ]
      },
-     "_look": "sheet:hi_melli.png",
+     "_look": "sheet:hi_mai.png",
      "condition": [
       "hi_ride_wyrdeer"
      ]
@@ -2561909,10 +2561909,13 @@
     {
      "text": "Warden Lian",
      "action": "EVENT",
-     "_look": "sheet:hi_townsfolk_9.png",
+     "_look": "sheet:hi_lian.png",
      "event": {
       "flag": "hi_lian_battled",
       "heal": true,
+      "gift_item": {
+       "FOREST_BALM": 10
+      },
       "lines": [
        "Lian: Mai sent you? I'm Lian, Lord Kleavor's warden. If you mean to face him, first face me!"
       ],
@@ -2561931,7 +2561934,9 @@
        },
        "dialogue": {
         "player_won": [
-         "Lian: ...You're the real thing. Lord Kleavor waits in the middle of the arena."
+         "Lian: ...You're the real thing. Lord Kleavor waits in the middle of the arena.",
+         "Lian: Take these Forest Balms - Lord Kleavor loves them. Throw them at him to calm his frenzy!",
+         "{player_name} received 10 Forest Balms!"
         ]
        }
       }
@@ -2561949,7 +2561954,7 @@
        "Lian: Lord Kleavor... please be careful."
       ]
      },
-     "_look": "sheet:hi_townsfolk_9.png",
+     "_look": "sheet:hi_lian.png",
      "condition": [
       "hi_lian_battled",
       "not:hi_kleavor_calmed"
@@ -2561963,7 +2561968,7 @@
        "Lian: Lord Kleavor is himself again. Thank you, truly."
       ]
      },
-     "_look": "sheet:hi_townsfolk_9.png",
+     "_look": "sheet:hi_lian.png",
      "condition": [
       "hi_kleavor_calmed"
      ]
