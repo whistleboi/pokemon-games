@@ -66,6 +66,29 @@ check(all(opts(_tm[k], "Back to Jubilife") for k in ("WAYWARD_WOOD", "SONOROUS_P
                                            ("MOONVIEW_ARENA", "Summit Camp"))),
       "the Highlands, Mountain and Summit Camps: rest, and back to Jubilife")
 
+print("2b) Sneasler's climb walls: steep rock faces ('/', plagrid's climb rule) stop you till Ingo's ride")
+_cl = {k: sum(r.count("/") for r in _tm[k]["art"]) for k in HIGH if k != "WAYWARD_CAVE"}
+check(all(5 <= n <= 250 for n in _cl.values()), f"every Highlands map has its climb walls ({_cl})")
+_ww = _tm["WAYWARD_WOOD"]["art"]
+_spot = next(((x, y, dx, dy) for y, r in enumerate(_ww) for x, c in enumerate(r) if c == "/"
+              for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))
+              if 0 <= y - dy < len(_ww) and 0 <= x - dx < len(_ww[0]) and _ww[y - dy][x - dx] in OPEN_T), None)
+if _spot:
+    _x, _y, _dx, _dy = _spot
+    flags.pop("hi_ride_sneasler", None)
+    walked("WAYWARD_WOOD", (_x - _dx, _y - _dy))
+    go(_dx, _dy)
+    _p1 = tuple(g.current_state.run.player)
+    flags["hi_ride_sneasler"] = True
+    walked("WAYWARD_WOOD", (_x - _dx, _y - _dy))
+    go(_dx, _dy)
+    _p2 = tuple(g.current_state.run.player)
+    flags.pop("hi_ride_sneasler", None)
+    check(_p1 == (_x - _dx, _y - _dy) and _p2 == (_x, _y),
+          f"Wayward Wood's climb wall at ({_x}, {_y}): stops you without Sneasler ({_p1}), climbed with it ({_p2})")
+else:
+    check(False, "Wayward Wood has a climb wall beside open ground")
+
 print("3) mission 12")
 t = town("HISUI_JUBILIFE", (10, 17), room="hall_3f")
 check(talk(t, "Commander Kamado") and flags.get("hi_m12"), f"Kamado, Adaman and Melli: Lord Electrode ({said[:1]})")

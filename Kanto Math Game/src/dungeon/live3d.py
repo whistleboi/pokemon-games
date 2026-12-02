@@ -200,8 +200,10 @@ class Scene:
             kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts)
             if kind in (0, 1):
                 solid.append(verts[:, :3].reshape(-1, 3, 3))
-            if kind == 0 and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
+            if kind in (0, 5) and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
                 self.__dict__.setdefault("_water", []).append(verts[:, :3].reshape(-1, 3, 3))   # Liberty Garden's runs under the island)
+                # (kind 5 too, 12-02: Hisui's seas and lakes - a water mesh whose origin is off the map's crop was exported as
+                #  scenery, yet it lies under the map: you surf on its top, not on the bed under it)
             elif kind == 0:
                 self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))
             elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
@@ -431,6 +433,10 @@ class Scene:
         for t, ys in S.items():
             if ys and (t in high or t in low):
                 H[t] = ys[-1] if t in high else ys[0]
+                if t in low:   # (12-02, Hisui: a lake or sea with its bed under it - its floor heights give the bed; the water's
+                    w = self._top(t[0], t[1], "_water", max)   # own sheet, where it lies over the bed: you surf on top, and
+                    if w is not None and w > H[t]:              # the Pokemon carrying you shows)
+                        H[t] = w
                 heapq.heappush(todo, (H[t], t))
             elif ys and self.bdhc is not None and ys[-1] - ys[0] >= 1.0:
                 # (two floors on a plain tile: the one the ground you SEE there lies on. The Safari Zone's raised grass has
