@@ -886,7 +886,7 @@
      "target_area": "SANDGEM_FLATS"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Windswept Run",
      "target_area": "WINDSWEPT_RUN"
     }
    ],
@@ -937,7 +937,7 @@
      "color": "RED"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Windswept Run",
      "action": "EXIT",
      "target_area": "WINDSWEPT_RUN",
      "condition": "can_exit",
@@ -1080,7 +1080,7 @@
      "target_area": "DEERTRACK_HEIGHTS"
     },
     {
-     "text": "The Heartwood",
+     "text": "The Heartwood (north)",
      "target_area": "THE_HEARTWOOD_NORTH"
     },
     {
@@ -1121,7 +1121,7 @@
      "color": "RED"
     },
     {
-     "text": "The Heartwood",
+     "text": "The Heartwood (north)",
      "action": "EXIT",
      "target_area": "THE_HEARTWOOD_NORTH",
      "condition": "can_exit",
@@ -1156,11 +1156,11 @@
      "target_area": "DEERTRACK_PATH"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Windswept Run",
      "target_area": "WINDSWEPT_RUN"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Sandgem Flats (south)",
      "target_area": "SANDGEM_FLATS_SOUTH"
     }
    ],
@@ -1190,14 +1190,14 @@
      "color": "RED"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Windswept Run",
      "action": "EXIT",
      "target_area": "WINDSWEPT_RUN",
      "condition": "can_exit",
      "color": "RED"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Sandgem Flats (south)",
      "action": "EXIT",
      "target_area": "SANDGEM_FLATS_SOUTH",
      "condition": "can_exit",
@@ -1217,7 +1217,7 @@
   },
   "WINDSWEPT_RUN": {
    "area_type": "wild_route",
-   "route_name": "Sandgem Flats",
+   "route_name": "Windswept Run",
    "region": "HISUI",
    "travel_options": [
     {
@@ -1305,7 +1305,7 @@
      "target_area": "DEERTRACK_HEIGHTS"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Windswept Run",
      "target_area": "WINDSWEPT_RUN"
     },
     {
@@ -1339,7 +1339,7 @@
      "color": "RED"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Windswept Run",
      "action": "EXIT",
      "target_area": "WINDSWEPT_RUN",
      "condition": "can_exit",
@@ -1366,7 +1366,7 @@
   },
   "THE_HEARTWOOD_NORTH": {
    "area_type": "wild_route",
-   "route_name": "The Heartwood",
+   "route_name": "The Heartwood (north)",
    "region": "HISUI",
    "travel_options": [
     {
@@ -1435,7 +1435,7 @@
   },
   "SANDGEM_FLATS_SOUTH": {
    "area_type": "wild_route",
-   "route_name": "Sandgem Flats",
+   "route_name": "Sandgem Flats (south)",
    "region": "HISUI",
    "travel_options": [
     {
@@ -1497,11 +1497,11 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Sandgem Flats",
+     "text": "Windswept Run",
      "target_area": "WINDSWEPT_RUN"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Sandgem Flats (south)",
      "target_area": "SANDGEM_FLATS_SOUTH"
     },
     {
@@ -1535,14 +1535,14 @@
      "color": "GREEN"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Windswept Run",
      "action": "EXIT",
      "target_area": "WINDSWEPT_RUN",
      "condition": "can_exit",
      "color": "RED"
     },
     {
-     "text": "Sandgem Flats",
+     "text": "Sandgem Flats (south)",
      "action": "EXIT",
      "target_area": "SANDGEM_FLATS_SOUTH",
      "condition": "can_exit",
@@ -1652,7 +1652,7 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "The Heartwood",
+     "text": "The Heartwood (north)",
      "target_area": "THE_HEARTWOOD_NORTH"
     },
     {
@@ -1686,7 +1686,7 @@
      "color": "GREEN"
     },
     {
-     "text": "The Heartwood",
+     "text": "The Heartwood (north)",
      "action": "EXIT",
      "target_area": "THE_HEARTWOOD_NORTH",
      "condition": "can_exit",
@@ -1737,7 +1737,7 @@
      "target_area": "OBSIDIAN_FALLS"
     },
     {
-     "text": "The Heartwood",
+     "text": "The Heartwood (north)",
      "target_area": "THE_HEARTWOOD_NORTH"
     }
    ],
@@ -1774,7 +1774,7 @@
      "color": "RED"
     },
     {
-     "text": "The Heartwood",
+     "text": "The Heartwood (north)",
      "action": "EXIT",
      "target_area": "THE_HEARTWOOD_NORTH",
      "condition": "can_exit",
@@ -1808,7 +1808,7 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Solaceon Ruins",
+     "text": "Diamond Settlement",
      "target_area": "DIAMOND_SETTLEMENT"
     },
     {
@@ -1835,7 +1835,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Solaceon Ruins",
+     "text": "Diamond Settlement",
      "action": "EXIT",
      "target_area": "DIAMOND_SETTLEMENT",
      "condition": "can_exit",
@@ -1862,7 +1862,7 @@
   },
   "DIAMOND_SETTLEMENT": {
    "area_type": "wild_route",
-   "route_name": "Solaceon Ruins",
+   "route_name": "Diamond Settlement",
    "region": "HISUI",
    "travel_options": [
     {
@@ -1958,7 +1958,7 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Solaceon Ruins",
+     "text": "Diamond Settlement",
      "target_area": "DIAMOND_SETTLEMENT"
     },
     {
@@ -1989,7 +1989,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Solaceon Ruins",
+     "text": "Diamond Settlement",
      "action": "EXIT",
      "target_area": "DIAMOND_SETTLEMENT",
      "condition": "can_exit",
@@ -2152,7 +2152,7 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Solaceon Ruins",
+     "text": "Diamond Settlement",
      "target_area": "DIAMOND_SETTLEMENT"
     },
     {
@@ -2160,7 +2160,7 @@
      "target_area": "GOLDEN_LOWLANDS"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Scarlet Bog",
      "target_area": "SCARLET_BOG"
     },
     {
@@ -2187,7 +2187,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Solaceon Ruins",
+     "text": "Diamond Settlement",
      "action": "EXIT",
      "target_area": "DIAMOND_SETTLEMENT",
      "condition": "can_exit",
@@ -2201,7 +2201,7 @@
      "color": "RED"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Scarlet Bog",
      "action": "EXIT",
      "target_area": "SCARLET_BOG",
      "condition": "can_exit",
@@ -2294,7 +2294,7 @@
      "target_area": "GOLDEN_LOWLANDS"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Scarlet Bog",
      "target_area": "SCARLET_BOG"
     },
     {
@@ -2328,7 +2328,7 @@
      "color": "RED"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Scarlet Bog",
      "action": "EXIT",
      "target_area": "SCARLET_BOG",
      "condition": "can_exit",
@@ -2355,7 +2355,7 @@
   },
   "SCARLET_BOG": {
    "area_type": "wild_route",
-   "route_name": "Gapejaw Bog",
+   "route_name": "Scarlet Bog",
    "region": "HISUI",
    "travel_options": [
     {
@@ -2367,7 +2367,7 @@
      "target_area": "GAPEJAW_BOG"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Sludge Mound",
      "target_area": "SLUDGE_MOUND"
     },
     {
@@ -2418,7 +2418,7 @@
      "color": "RED"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Sludge Mound",
      "action": "EXIT",
      "target_area": "SLUDGE_MOUND",
      "condition": "can_exit",
@@ -2573,7 +2573,7 @@
      "target_area": "GAPEJAW_BOG"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Sludge Mound",
      "target_area": "SLUDGE_MOUND"
     }
    ],
@@ -2603,7 +2603,7 @@
      "color": "RED"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Sludge Mound",
      "action": "EXIT",
      "target_area": "SLUDGE_MOUND",
      "condition": "can_exit",
@@ -2623,11 +2623,11 @@
   },
   "SLUDGE_MOUND": {
    "area_type": "wild_route",
-   "route_name": "Gapejaw Bog",
+   "route_name": "Sludge Mound",
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Gapejaw Bog",
+     "text": "Scarlet Bog",
      "target_area": "SCARLET_BOG"
     },
     {
@@ -2658,7 +2658,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Scarlet Bog",
      "action": "EXIT",
      "target_area": "SCARLET_BOG",
      "condition": "can_exit",
@@ -2700,7 +2700,7 @@
      "target_area": "DRONING_MEADOW"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Sludge Mound",
      "target_area": "SLUDGE_MOUND"
     }
    ],
@@ -2737,7 +2737,7 @@
      "color": "RED"
     },
     {
-     "text": "Gapejaw Bog",
+     "text": "Sludge Mound",
      "action": "EXIT",
      "target_area": "SLUDGE_MOUND",
      "condition": "can_exit",
@@ -3214,7 +3214,7 @@
      "target_area": "VEILSTONE_CAPE"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "target_area": "TRANQUILITY_COVE_WEST"
     },
     {
@@ -3262,7 +3262,7 @@
      "color": "RED"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "action": "EXIT",
      "target_area": "TRANQUILITY_COVE_WEST",
      "condition": "can_exit",
@@ -3457,7 +3457,7 @@
      "target_area": "WINDBREAK_STAND"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "target_area": "TRANQUILITY_COVE_WEST"
     },
     {
@@ -3498,7 +3498,7 @@
      "color": "RED"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "action": "EXIT",
      "target_area": "TRANQUILITY_COVE_WEST",
      "condition": "can_exit",
@@ -3574,7 +3574,7 @@
   },
   "TRANQUILITY_COVE_WEST": {
    "area_type": "wild_route",
-   "route_name": "Tranquility Cove",
+   "route_name": "Tranquility Cove West",
    "region": "HISUI",
    "travel_options": [
     {
@@ -3594,7 +3594,7 @@
      "target_area": "AIPOM_HILL"
     },
     {
-     "text": "Hideaway Bay",
+     "text": "Bathers’ Lagoon",
      "target_area": "BATHERS_LAGOON"
     }
    ],
@@ -3645,7 +3645,7 @@
      "color": "RED"
     },
     {
-     "text": "Hideaway Bay",
+     "text": "Bathers’ Lagoon",
      "action": "EXIT",
      "target_area": "BATHERS_LAGOON",
      "condition": "can_exit",
@@ -3673,7 +3673,7 @@
      "target_area": "VEILSTONE_CAPE"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "target_area": "TRANQUILITY_COVE_WEST"
     },
     {
@@ -3681,7 +3681,7 @@
      "target_area": "SANDS_REACH"
     },
     {
-     "text": "Hideaway Bay",
+     "text": "Bathers’ Lagoon",
      "target_area": "BATHERS_LAGOON"
     },
     {
@@ -3715,7 +3715,7 @@
      "color": "RED"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "action": "EXIT",
      "target_area": "TRANQUILITY_COVE_WEST",
      "condition": "can_exit",
@@ -3729,7 +3729,7 @@
      "color": "RED"
     },
     {
-     "text": "Hideaway Bay",
+     "text": "Bathers’ Lagoon",
      "action": "EXIT",
      "target_area": "BATHERS_LAGOON",
      "condition": "can_exit",
@@ -3850,11 +3850,11 @@
      "target_area": "GINKGO_LANDING"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "target_area": "TRANQUILITY_COVE_WEST"
     },
     {
-     "text": "Hideaway Bay",
+     "text": "Bathers’ Lagoon",
      "target_area": "BATHERS_LAGOON"
     }
    ],
@@ -3884,14 +3884,14 @@
      "color": "RED"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "action": "EXIT",
      "target_area": "TRANQUILITY_COVE_WEST",
      "condition": "can_exit",
      "color": "RED"
     },
     {
-     "text": "Hideaway Bay",
+     "text": "Bathers’ Lagoon",
      "action": "EXIT",
      "target_area": "BATHERS_LAGOON",
      "condition": "can_exit",
@@ -3911,11 +3911,11 @@
   },
   "BATHERS_LAGOON": {
    "area_type": "wild_route",
-   "route_name": "Hideaway Bay",
+   "route_name": "Bathers’ Lagoon",
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "target_area": "TRANQUILITY_COVE_WEST"
     },
     {
@@ -3950,7 +3950,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Tranquility Cove",
+     "text": "Tranquility Cove West",
      "action": "EXIT",
      "target_area": "TRANQUILITY_COVE_WEST",
      "condition": "can_exit",
@@ -3999,7 +3999,7 @@
      "target_area": "TRANQUILITY_COVE"
     },
     {
-     "text": "Hideaway Bay",
+     "text": "Bathers’ Lagoon",
      "target_area": "BATHERS_LAGOON"
     },
     {
@@ -4033,7 +4033,7 @@
      "color": "RED"
     },
     {
-     "text": "Hideaway Bay",
+     "text": "Bathers’ Lagoon",
      "action": "EXIT",
      "target_area": "BATHERS_LAGOON",
      "condition": "can_exit",
@@ -5360,7 +5360,7 @@
      "target_area": "ICEPEAK_CAMP"
     },
     {
-     "text": "Avalanche Slopes",
+     "text": "Arena's Approach",
      "target_area": "ARENAS_APPROACH"
     }
    ],
@@ -5397,7 +5397,7 @@
      "color": "RED"
     },
     {
-     "text": "Avalanche Slopes",
+     "text": "Arena's Approach",
      "action": "EXIT",
      "target_area": "ARENAS_APPROACH",
      "condition": "can_exit",
@@ -5453,7 +5453,7 @@
      "target_area": "AVALUGGS_LEGACY"
     },
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "target_area": "ICE_ROCK"
     },
     {
@@ -5519,7 +5519,7 @@
      "color": "RED"
     },
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "action": "EXIT",
      "target_area": "ICE_ROCK",
      "condition": "can_exit",
@@ -5751,7 +5751,7 @@
   },
   "ARENAS_APPROACH": {
    "area_type": "wild_route",
-   "route_name": "Avalanche Slopes",
+   "route_name": "Arena's Approach",
    "region": "HISUI",
    "travel_options": [
     {
@@ -5759,7 +5759,7 @@
      "target_area": "ICEPEAK_ARENA"
     },
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "target_area": "ICE_ROCK"
     },
     {
@@ -5797,7 +5797,7 @@
      "color": "RED"
     },
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "action": "EXIT",
      "target_area": "ICE_ROCK",
      "condition": "can_exit",
@@ -5831,7 +5831,7 @@
   },
   "ICE_ROCK": {
    "area_type": "wild_route",
-   "route_name": "Arena's Approach",
+   "route_name": "Icebound Falls (east)",
    "region": "HISUI",
    "travel_options": [
     {
@@ -5839,7 +5839,7 @@
      "target_area": "ICEPEAK_CAMP"
     },
     {
-     "text": "Avalanche Slopes",
+     "text": "Arena's Approach",
      "target_area": "ARENAS_APPROACH"
     },
     {
@@ -5847,7 +5847,7 @@
      "target_area": "BONECHILL_WASTES"
     },
     {
-     "text": "Hibernal Cave",
+     "text": "Icebound Falls",
      "target_area": "ICEBOUND_FALLS"
     },
     {
@@ -5881,7 +5881,7 @@
      "color": "RED"
     },
     {
-     "text": "Avalanche Slopes",
+     "text": "Arena's Approach",
      "action": "EXIT",
      "target_area": "ARENAS_APPROACH",
      "condition": "can_exit",
@@ -5895,7 +5895,7 @@
      "color": "RED"
     },
     {
-     "text": "Hibernal Cave",
+     "text": "Icebound Falls",
      "action": "EXIT",
      "target_area": "ICEBOUND_FALLS",
      "condition": "can_exit",
@@ -5934,7 +5934,7 @@
      "target_area": "HEARTS_CRAG"
     },
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "target_area": "ICE_ROCK"
     },
     {
@@ -5982,7 +5982,7 @@
      "color": "RED"
     },
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "action": "EXIT",
      "target_area": "ICE_ROCK",
      "condition": "can_exit",
@@ -6023,7 +6023,7 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Avalanche Slopes",
+     "text": "Arena's Approach",
      "target_area": "ARENAS_APPROACH"
     },
     {
@@ -6050,7 +6050,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Avalanche Slopes",
+     "text": "Arena's Approach",
      "action": "EXIT",
      "target_area": "ARENAS_APPROACH",
      "condition": "can_exit",
@@ -6077,11 +6077,11 @@
   },
   "ICEBOUND_FALLS": {
    "area_type": "wild_route",
-   "route_name": "Hibernal Cave",
+   "route_name": "Icebound Falls",
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "target_area": "ICE_ROCK"
     },
     {
@@ -6112,7 +6112,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "action": "EXIT",
      "target_area": "ICE_ROCK",
      "condition": "can_exit",
@@ -6154,7 +6154,7 @@
      "target_area": "BONECHILL_WASTES"
     },
     {
-     "text": "Hibernal Cave",
+     "text": "Icebound Falls",
      "target_area": "ICEBOUND_FALLS"
     },
     {
@@ -6195,7 +6195,7 @@
      "color": "RED"
     },
     {
-     "text": "Hibernal Cave",
+     "text": "Icebound Falls",
      "action": "EXIT",
      "target_area": "ICEBOUND_FALLS",
      "condition": "can_exit",
@@ -6369,7 +6369,7 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Avalanche Slopes",
+     "text": "Arena's Approach",
      "target_area": "ARENAS_APPROACH"
     },
     {
@@ -6396,7 +6396,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Avalanche Slopes",
+     "text": "Arena's Approach",
      "action": "EXIT",
      "target_area": "ARENAS_APPROACH",
      "condition": "can_exit",
@@ -6427,7 +6427,7 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "target_area": "ICE_ROCK"
     }
    ],
@@ -6450,7 +6450,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Arena's Approach",
+     "text": "Icebound Falls (east)",
      "action": "EXIT",
      "target_area": "ICE_ROCK",
      "condition": "can_exit",
@@ -6474,7 +6474,7 @@
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Hibernal Cave",
+     "text": "Icebound Falls",
      "target_area": "ICEBOUND_FALLS"
     }
    ],
@@ -6497,7 +6497,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Hibernal Cave",
+     "text": "Icebound Falls",
      "action": "EXIT",
      "target_area": "ICEBOUND_FALLS",
      "condition": "can_exit",
@@ -7037,7 +7037,7 @@
      "target_area": "CELESTICA_RUINS"
     },
     {
-     "text": "Mount Coronet",
+     "text": "Mount Coronet (summit)",
      "target_area": "TEMPLE_OF_SINNOH"
     }
    ],
@@ -7067,7 +7067,7 @@
      "color": "RED"
     },
     {
-     "text": "Mount Coronet",
+     "text": "Mount Coronet (summit)",
      "action": "EXIT",
      "target_area": "TEMPLE_OF_SINNOH",
      "condition": "can_exit",
@@ -7087,7 +7087,7 @@
   },
   "TEMPLE_OF_SINNOH": {
    "area_type": "wild_route",
-   "route_name": "Mount Coronet",
+   "route_name": "Mount Coronet (summit)",
    "region": "HISUI",
    "travel_options": [
     {
@@ -7176,11 +7176,11 @@
   },
   "TEMPLE_STAIRWAY": {
    "area_type": "wild_route",
-   "route_name": "Temple of Sinnoh",
+   "route_name": "Temple Stairway",
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Temple of Sinnoh",
+     "text": "Temple Stairway (top)",
      "target_area": "TEMPLE_STAIRWAY_TOP"
     }
    ],
@@ -7203,7 +7203,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Temple of Sinnoh",
+     "text": "Temple Stairway (top)",
      "action": "EXIT",
      "target_area": "TEMPLE_STAIRWAY_TOP",
      "condition": "can_exit",
@@ -7223,11 +7223,11 @@
   },
   "TEMPLE_STAIRWAY_TOP": {
    "area_type": "wild_route",
-   "route_name": "Temple of Sinnoh",
+   "route_name": "Temple Stairway (top)",
    "region": "HISUI",
    "travel_options": [
     {
-     "text": "Temple of Sinnoh",
+     "text": "Temple Stairway",
      "target_area": "TEMPLE_STAIRWAY"
     }
    ],
@@ -7257,7 +7257,7 @@
      "color": "GREEN"
     },
     {
-     "text": "Temple of Sinnoh",
+     "text": "Temple Stairway",
      "action": "EXIT",
      "target_area": "TEMPLE_STAIRWAY",
      "condition": "can_exit",
@@ -7719,14 +7719,13 @@
   }
  },
  "FLOARO_GARDENS_PERCENTAGES": {
-  "265": 19,
-  "267": 19,
-  "269": 19,
-  "425": 18,
-  "266": 7,
-  "268": 7,
+  "265": 20,
+  "267": 20,
+  "269": 20,
+  "425": 19,
+  "266": 8,
+  "268": 8,
   "404": 5,
-  "492": 5,
   "172": 1
  },
  "GRUELING_GROVE_PERCENTAGES": {
@@ -7867,9 +7866,9 @@
  },
  "RAMANAS_ISLAND_PERCENTAGES": {
   "427": 13,
-  "425": 11,
+  "425": 12,
   "41": 11,
-  "396": 10,
+  "396": 11,
   "422": 9,
   "190": 8,
   "426": 6,
@@ -7882,7 +7881,6 @@
   "390": 2,
   "428": 2,
   "392": 2,
-  "645": 2,
   "391": 1
  },
  "THE_HEARTWOOD_PERCENTAGES": {
@@ -8030,7 +8028,7 @@
   "55": 1
  },
  "SCARLET_BOG_PERCENTAGES": {
-  "92": 27,
+  "92": 28,
   "453": 17,
   "93": 14,
   "434": 12,
@@ -8041,8 +8039,7 @@
   "193": 2,
   "450": 2,
   "435": 1,
-  "455": 1,
-  "905": 1
+  "455": 1
  },
  "DRONING_MEADOW_PERCENTAGES": {
   "92": 27,
@@ -8302,13 +8299,12 @@
   "93": 12,
   "2041": 12,
   "125": 12,
-  "404": 8,
+  "404": 9,
   "112": 8,
   "200": 6,
   "436": 4,
   "405": 4,
   "466": 4,
-  "488": 4,
   "92": 4,
   "437": 2,
   "111": 2,
@@ -8336,15 +8332,14 @@
   "66": 1
  },
  "CLAMBERCLAW_CLIFFS_PERCENTAGES": {
-  "436": 13,
-  "437": 13,
-  "207": 13,
-  "75": 13,
-  "93": 13,
-  "455": 6,
-  "55": 6,
-  "443": 6,
-  "491": 6,
+  "436": 14,
+  "437": 14,
+  "207": 14,
+  "75": 14,
+  "93": 14,
+  "455": 7,
+  "55": 7,
+  "443": 7,
   "74": 4,
   "92": 4,
   "54": 2
@@ -8614,7 +8609,6 @@
   "424": 3,
   "426": 3,
   "460": 3,
-  "641": 1,
   "478": 1,
   "425": 1,
   "133": 1,
@@ -8687,9 +8681,9 @@
   "463": 1
  },
  "BONECHILL_CAVE_PERCENTAGES": {
-  "93": 18,
+  "93": 19,
   "361": 17,
-  "362": 13,
+  "362": 14,
   "200": 10,
   "712": 8,
   "426": 6,
@@ -8699,7 +8693,6 @@
   "459": 4,
   "220": 4,
   "125": 2,
-  "641": 2,
   "425": 1,
   "478": 1,
   "2049": 1
@@ -8745,23 +8738,15 @@
   "207": 4
  },
  "ANCIENT_RETREAT_PERCENTAGES": {},
- "HISUI_VERITY_CAVERN_PERCENTAGES": {
-  "481": 100
- },
- "HISUI_VALOR_CAVERN_PERCENTAGES": {
-  "482": 100
- },
- "HISUI_ACUITY_CAVERN_PERCENTAGES": {
-  "480": 100
- },
+ "HISUI_VERITY_CAVERN_PERCENTAGES": {},
+ "HISUI_VALOR_CAVERN_PERCENTAGES": {},
+ "HISUI_ACUITY_CAVERN_PERCENTAGES": {},
  "STONE_PORTAL_PERCENTAGES": {},
  "TEMPLE_OF_SINNOH_PERCENTAGES": {},
  "TEMPLE_STAIRWAY_PERCENTAGES": {},
  "TEMPLE_STAIRWAY_TOP_PERCENTAGES": {},
  "TEMPLE_OF_SINNOH_SKY_PERCENTAGES": {},
- "LAVA_DOME_SANCTUM_PERCENTAGES": {
-  "485": 100
- },
+ "LAVA_DOME_SANCTUM_PERCENTAGES": {},
  "SNOWPOINT_TEMPLE_B1_PERCENTAGES": {},
  "SNOWPOINT_TEMPLE_B2_PERCENTAGES": {},
  "HISUI_WAYWARD_CAVE_PERCENTAGES": {

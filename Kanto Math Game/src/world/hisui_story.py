@@ -24,7 +24,7 @@ Events:
 from src.world.unova_story import female
 
 RUNAWAYS = (722, 155, 501)
-DEX_EXTRAS = {489, 490, 491, 492}   # (Phione, Manaphy, Darkrai, Shaymin: not needed for "dex_complete" - batch 7's Arceus)
+DEX_EXTRAS = {489, 490, 491, 492, 493}   # (and Arceus itself: the Azure Flute is how you meet it - 12-02, the encyclopedia's #14)   # (Phione, Manaphy, Darkrai, Shaymin: not needed for "dex_complete" - batch 7's Arceus)
 # Snowpoint Temple's great doors (2F): the titans' marks in order, as the statues before each show (PLA's own orders)
 SEALS = {"d1": ("ROCK", "STEEL", "ICE"), "d2": ("ICE", "ROCK", "STEEL", "ROCK", "ICE"),
          "d3": ("STEEL", "ICE", "ROCK", "ICE", "STEEL", "ROCK")}   # (Rowlet, Cyndaquil, Oshawott: Laventon's three, lost on Prelude Beach)
