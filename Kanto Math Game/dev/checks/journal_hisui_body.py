@@ -9,6 +9,7 @@ g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True   # (the 
 
 hm = [m for m in g.loader.area_data["JOURNAL_MISSIONS"] if (m.get("condition") or {}).get("required_region") == "HISUI"]
 main = [m for m in hm if str(m.get("type")).upper() == "MAIN"]
+PLATES = {"hisui_m21", "hisui_m22", "hisui_m23", "hisui_m24", "hisui_m25"}
 print("Hisui: the missions")
 check(len(main) >= 30 and len(hm) - len(main) >= 50, f"Hisui has its story and side pages ({len(main)} MAIN, {len(hm) - len(main)} SIDE)")
 check("HISUI" in guide.WALKED_REGIONS and "HISUI" in guide.PEOPLE_LINKS, "Hisui is on the walked marker, its lifts count as ways")
@@ -19,6 +20,15 @@ check(not bad, f"every step is on a walked map, at a tile ({bad[:4]})")
 chs = {c["mission"] for a in book["HISUI"] for c in a["chapters"]}
 check({m["id"] for m in main} <= chs, "every story mission is a Quest Book chapter")
 check(any(f["id"] == "variants" for f in ft["HISUI"]), "Hisui has its Hisuian Variants Feat")
+_done = [json.dumps(m.get("completed_flag")) for m in hm]
+check(len(_done) == len(set(_done)), f"no two Hisui pages end on the same flag ({sorted({d for d in _done if _done.count(d) > 1})})")
+_names = {k: str(a.get("route_name") or "") for k, a in g.loader.area_data["STORY_PROGRESSION"].items() if isinstance(a, dict)}
+_wrong = [m["id"] for m in hm if m["id"].startswith("hisui_rq") and _names.get(m["target"]) and _names[m["target"]] not in m["description"]]
+check(not _wrong, f"every request page names its giver's own place ({_wrong[:5]})")
+_plates = ["hi_draco_plate", "hi_iron_plate", "hi_dread_plate", "hi_blank_plate", "hi_fist_plate"]
+_m26 = next(m for m in main if m["id"] == "hisui_m26")
+check(sorted(_m26["condition"]["flag"]) == sorted(_plates) and all(next(m for m in main if m["id"] == i)["condition"]["flag"] == "hi_plate_tasks"
+      for i in PLATES), "the five Plate missions open together; Volo's waits on all five Plates (as Cogita's Pixie Plate)")
 
 
 def open_path(a, b):
@@ -70,14 +80,17 @@ story.badges["HISUI"] = []
 story.starting_region = "HISUI"
 story.current_area_key = here = "PRELUDE_BEACH"
 flags["male_player"] = True
-stuck = []
-for m in main:
-    for f in ([m["condition"].get("flag")] if isinstance(m["condition"].get("flag"), str) else m["condition"].get("flag") or []):
-        set_flag(f)
+stuck, order = [], []
+byid = {m["id"]: m for m in main}
+for _ in range(len(main) + 2):   # (follow the mission the Journal tracks, as a player would: the last open story mission)
     story.current_area_key = here
-    t = (guide.tracked_mission(g) or {}).get("id")
-    if t != m["id"]:
-        stuck.append((m["id"], "tracked " + str(t)))
+    m = guide.tracked_mission(g)
+    if not m or m["id"] in order:
+        if m:
+            stuck.append((m["id"], "tracked again"))
+        break
+    m = byid.get(m["id"], m)
+    order.append(m["id"])
     for s in m.get("steps") or []:
         cur = guide.current_step(g, m)
         if not cur or (cur.get("area"), cur.get("at")) != (s["area"], s["at"]):
@@ -88,6 +101,9 @@ for m in main:
         story.current_area_key = here
         set_flag(s["done"])
     set_flag(m["completed_flag"])
+print("   order:", " ".join(i.replace("hisui_", "") for i in order))
+left = [m["id"] for m in main if m["id"] not in order]
+check(not left, f"the Journal leads to every story mission in turn ({left})")
 open_now = [x for x in stuck if x[:2] not in KNOWN]
 for x in stuck:
     print("   open " if x[:2] in KNOWN else "   stuck", x)
