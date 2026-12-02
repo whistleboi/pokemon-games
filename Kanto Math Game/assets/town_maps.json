@@ -2552714,12 +2552714,13 @@
      "event": {
       "flag": "hi_azure_flute",
       "gift_item": {
-       "AZURE_FLUTE": 1
+       "AZURE_FLUTE": 1,
+       "AZURE_BALM": 10
       },
       "lines": [
        "Laventon: Every Pokemon of Hisui, caught! Do you know what you've done? ...Then this is yours.",
-       "Laventon: A flute of the sky's own blue. Play it at the Temple of Sinnoh.",
-       "{player_name} received the Azure Flute!"
+       "Laventon: A flute of the sky's own blue. Play it at the Temple of Sinnoh - and take these balms; it won't come quietly.",
+       "{player_name} received the Azure Flute and 10 Azure Balms!"
       ]
      },
      "condition": [

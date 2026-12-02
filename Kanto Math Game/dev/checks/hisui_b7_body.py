@@ -90,6 +90,12 @@ check(g1[:4] == (487, "Giratina", 70, "hi_giratina1") and g2[:4] == (487, "Origi
       f"the altar after the credits: Giratina, its Origin Forme, the Spooky Plate; Arceus with the Azure Flute ({g1}, {g2}, {ar})")
 fl = [c for c in opts(_tm["HISUI_JUBILIFE"], "Professor Laventon") if (c.get("event") or {}).get("flag") == "hi_azure_flute"]
 check(bool(fl) and "world:hisui_story:dex_complete" in fl[0]["condition"], "Laventon's Azure Flute waits on the Hisui Pokedex")
+story.current_area_key = "TEMPLE_OF_SINNOH_SKY"
+_nb = (story.get_current_area_data().get("area_boss") or {}).get("noble") or {}
+check(_nb.get("balm") == "AZURE_BALM" and fl and fl[0]["event"]["gift_item"].get("AZURE_BALM") == 10,
+      f"Arceus: a Noble battle with the Azure Balms Laventon gives with the flute ({_nb})")
+from src.world import noble as _noble
+check("AZURE_BALM" in _noble.BALMS, "noble.BALMS knows the Azure Balm")
 arc = [c for c in opts(_tm["TEMPLE_OF_SINNOH_SKY"]) if (c.get("event") or {}).get("gift_pokemon") == 493]
 check(bool(arc) and arc[0]["event"]["gift_level"] == 75, "Arceus gives itself to you, Lv. 75")
 

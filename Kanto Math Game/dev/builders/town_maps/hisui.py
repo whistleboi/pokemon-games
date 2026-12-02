@@ -1868,7 +1868,9 @@ for _m in MAPS.values():
 # Thundurus, Landorus; Enamorus once the three are caught). Levels: the game's own tables (the legends Lv. 70; the
 # story's alpha Vespiquen isn't in them: 60), teams its trainer files (trdata_trainer09_02 Kamado, 10_01 Volo).
 # Places opened here (shut till now): the Lava Dome Sanctum off Firespit Island, Turnback Cave off Spring Path, the
-# Snowpoint Temple's B1 / B2 behind the Plate Door.
+# Snowpoint Temple's B1 / B2 behind the Plate Door. Left out: Heatran's fire barrier that PLA has you break with mud balls
+# before the battle (the Hisui session OK'd it) - Heatran is fought straight away. Arceus is a Noble battle (Azure Balms,
+# noble.BALMS), then gives itself to you.
 POST = "beat_hisui_champion"
 DEX_DONE = W + "dex_complete"   # (the Hisui Pokedex caught: asked of the Hisui session 12-02)
 LATE7 = {}
@@ -2013,9 +2015,10 @@ _add6(SKY, "TEMPLE_OF_SINNOH_SKY", _ax + 2, _ay + 3, [
 
 # ---- mission 27: the deified Pokemon
 _add6(JUB, "JUBILIFE_VILLAGE", 78, 31, [
-    _ev("Professor Laventon", LAVENTON, {"flag": "hi_azure_flute", "gift_item": {"AZURE_FLUTE": 1}, "lines": [
+    _ev("Professor Laventon", LAVENTON, {"flag": "hi_azure_flute", "gift_item": {"AZURE_FLUTE": 1, "AZURE_BALM": 10}, "lines": [
         "Laventon: Every Pokemon of Hisui, caught! Do you know what you've done? ...Then this is yours.",
-        "Laventon: A flute of the sky's own blue. Play it at the Temple of Sinnoh.", "{player_name} received the Azure Flute!"]},
+        "Laventon: A flute of the sky's own blue. Play it at the Temple of Sinnoh - and take these balms; it won't come"
+        " quietly.", "{player_name} received the Azure Flute and 10 Azure Balms!"]},
         ["hi_spooky_plate", DEX_DONE, "not:hi_azure_flute"]),
 ])
 _add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", _px + 3, _py + 5, _go(

@@ -5890,7 +5890,10 @@
       "level": 75,
       "victory_flag": "hi_arceus",
       "condition": "hi_azure_flute",
-      "noble": null,
+      "noble": {
+       "gauge": 7,
+       "balm": "AZURE_BALM"
+      },
       "won": [
        "Arceus lowers its head."
       ]
