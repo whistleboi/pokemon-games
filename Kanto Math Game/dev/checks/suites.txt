@@ -367,3 +367,4 @@ hisui_pilot            hisui    story,start
 hisui_b1               hisui    story,maps
 hisui_b2               hisui    story,maps
 hisui_b3               hisui    story,maps
+hisui_b4               hisui    story,maps
