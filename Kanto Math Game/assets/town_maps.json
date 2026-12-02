@@ -2555718,6 +2555718,41 @@
    }
   ],
   "split": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      0,
+      28
+     ],
+     [
+      0,
+      29
+     ],
+     [
+      0,
+      30
+     ],
+     [
+      0,
+      31
+     ],
+     [
+      0,
+      32
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
+    },
+    "lines": [
+     "Guard: Sorry. The Commander's orders - you're not to set foot in the village."
+    ]
+   }
+  ],
   "hidden": {
    "34,112": "COMET_SHARD",
    "27,122": "TINY_MUSHROOM",
@@ -2568167,7 +2568202,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Mirelands Camp",
@@ -2571003,7 +2571041,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    }
   ],
   "edge_to": {
@@ -2584411,7 +2584452,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Beachside Camp",
@@ -2593967,7 +2594011,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    }
   ],
   "edge_to": {
@@ -2595173,7 +2595220,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    [
     {
@@ -2598562,7 +2598612,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Mountain Camp",
@@ -2600859,7 +2600912,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Highlands Camp",
@@ -2604648,7 +2604704,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Icepeak Camp",
@@ -2612853,7 +2612912,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    [
     {
@@ -2616399,7 +2616461,38 @@
    },
    [
     {
-     "text": "60131",
+     "text": "Uxie",
+     "action": "EVENT",
+     "_look": "mon:480",
+     "event": {
+      "quiz": [
+       {
+        "q": "Uxie: Combee, Zubat, Unown, Magneton, Dusclops. How many eyes has each - one by one, yet all at once?",
+        "options": [
+         "60131",
+         "50131",
+         "60213",
+         "61031"
+        ],
+        "right": "60131"
+       }
+      ],
+      "must_be_right": true,
+      "quiz_flag": "hi_uxie_answer",
+      "wrong": [
+       "Uxie: No. Count again - each one, in order."
+      ],
+      "after": [
+       "Uxie: Six, zero, one, three, one. ...Correct."
+      ]
+     },
+     "condition": [
+      "hi_zoroark_beaten",
+      "not:hi_uxie_answer"
+     ]
+    },
+    {
+     "text": "Uxie",
      "action": "EVENT",
      "_look": "mon:480",
      "event": {
@@ -2616408,43 +2616501,12 @@
        "UXIE_CLAW": 1
       },
       "lines": [
-       "Uxie: Show me your knowledge. Combee, Zubat, Unown, Magneton, Dusclops - how many eyes has each, one by one, yet all at once?",
-       "Uxie: Six, zero, one, three, one. ...Correct. Take my claw.",
+       "Uxie: Knowledge, shown. Take my claw.",
        "{player_name} received Uxie's Claw!"
       ]
      },
      "condition": [
-      "hi_zoroark_beaten",
-      "not:hi_uxie_claw"
-     ]
-    },
-    {
-     "text": "50131",
-     "action": "EVENT",
-     "_look": "mon:480",
-     "event": {
-      "lines": [
-       "Uxie: Show me your knowledge. Combee, Zubat, Unown, Magneton, Dusclops - how many eyes has each, one by one, yet all at once?",
-       "Uxie: No. Count again - each one, in order."
-      ]
-     },
-     "condition": [
-      "hi_zoroark_beaten",
-      "not:hi_uxie_claw"
-     ]
-    },
-    {
-     "text": "60213",
-     "action": "EVENT",
-     "_look": "mon:480",
-     "event": {
-      "lines": [
-       "Uxie: Show me your knowledge. Combee, Zubat, Unown, Magneton, Dusclops - how many eyes has each, one by one, yet all at once?",
-       "Uxie: No. Count again - each one, in order."
-      ]
-     },
-     "condition": [
-      "hi_zoroark_beaten",
+      "hi_uxie_answer",
       "not:hi_uxie_claw"
      ]
     }
@@ -2617059,9 +2617121,9 @@
    "ccccccc..................................................ccccccc",
    "ccccccc..................................................ccccccc",
    "cccccccc................................................cccccccc",
-   "cccccccc........................N.......................cccccccc",
    "cccccccc................................................cccccccc",
-   "ccccccccc..............................................ccccccccc",
+   "cccccccc........................N.......................cccccccc",
+   "ccccccccc....................N.........................ccccccccc",
    "cccccccccc............................................cccccccccc",
    "cccccccccc............................................cccccccccc",
    "ccccccccccc..........................................ccccccccccc",
@@ -2617107,13 +2617169,137 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Commander Kamado",
+     "action": "EVENT",
+     "_look": "sheet:hi_kamado.png",
+     "event": {
+      "flag": "hi_ultra_balls",
+      "gift_item": {
+       "ULTRA_BALL": 10
+      },
+      "lines": [
+       "Adaman: (in a voice not their own) You who hold the Red Chain... catch me. For the battle to come.",
+       "Kamado: Take these Ultra Balls. Whatever comes through the rift - catch it.",
+       "{player_name} received 10 Ultra Balls!",
+       "The rift tears open above the plaza - Dialga steps through! The Red Chain wraps it... and it breaks free!"
+      ]
+     },
+     "condition": [
+      "hi_kamado_battled",
+      "hi_ally_adaman",
+      "not:hi_ultra_balls"
+     ]
+    },
+    {
+     "text": "Commander Kamado",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kamado: There - Dialga! Weaken it and catch it!"
+      ]
+     },
+     "_look": "sheet:hi_kamado.png",
+     "condition": [
+      "hi_ultra_balls",
+      "hi_ally_adaman",
+      "not:hi_legend1"
+     ]
+    },
+    {
+     "text": "Commander Kamado",
+     "action": "EVENT",
+     "_look": "sheet:hi_kamado.png",
+     "event": {
+      "lines": [
+       "Adaman: (the voice again) Space-time is torn. The frenzied one comes to fight.",
+       "The rift roars - and Palkia bursts out of it, raging!",
+       "Kamado: Everyone - back to the Summit Camp! Now!"
+      ],
+      "travel": "MOONVIEW_ARENA",
+      "land_floor": [
+       0,
+       71,
+       83
+      ],
+      "flag": "hi_m18"
+     },
+     "condition": [
+      "hi_legend1",
+      "hi_ally_adaman",
+      "not:hi_m18"
+     ]
+    },
+    {
+     "text": "Commander Kamado",
+     "action": "EVENT",
+     "_look": "sheet:hi_kamado.png",
+     "event": {
+      "flag": "hi_ultra_balls",
+      "gift_item": {
+       "ULTRA_BALL": 10
+      },
+      "lines": [
+       "Irida: (in a voice not their own) You who hold the Red Chain... catch me. For the battle to come.",
+       "Kamado: Take these Ultra Balls. Whatever comes through the rift - catch it.",
+       "{player_name} received 10 Ultra Balls!",
+       "The rift tears open above the plaza - Palkia steps through! The Red Chain wraps it... and it breaks free!"
+      ]
+     },
+     "condition": [
+      "hi_kamado_battled",
+      "hi_ally_irida",
+      "not:hi_ultra_balls"
+     ]
+    },
+    {
+     "text": "Commander Kamado",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kamado: There - Palkia! Weaken it and catch it!"
+      ]
+     },
+     "_look": "sheet:hi_kamado.png",
+     "condition": [
+      "hi_ultra_balls",
+      "hi_ally_irida",
+      "not:hi_legend1"
+     ]
+    },
+    {
+     "text": "Commander Kamado",
+     "action": "EVENT",
+     "_look": "sheet:hi_kamado.png",
+     "event": {
+      "lines": [
+       "Irida: (the voice again) Space-time is torn. The frenzied one comes to fight.",
+       "The rift roars - and Dialga bursts out of it, raging!",
+       "Kamado: Everyone - back to the Summit Camp! Now!"
+      ],
+      "travel": "MOONVIEW_ARENA",
+      "land_floor": [
+       0,
+       71,
+       83
+      ],
+      "flag": "hi_m18"
+     },
+     "condition": [
+      "hi_legend1",
+      "hi_ally_irida",
+      "not:hi_m18"
+     ]
+    }
+   ],
    {
     "text": "The Temple of Sinnoh",
     "action": "EVENT",
     "_look": "sheet:hi_security_m.png",
     "event": {
      "lines": [
-      "The temple's great doors stand open..."
+      "The temple's great doors stand open. Something waits inside..."
      ],
      "travel": "TEMPLE_OF_SINNOH_SKY",
      "land_floor": [
@@ -2617123,7 +2617309,8 @@
      ]
     },
     "condition": [
-     "hi_kamado_battled"
+     "hi_origin_ball",
+     "not:hi_credits"
     ]
    }
   ],
@@ -2617154,6 +2617341,10 @@
    ]
   },
   "theme": "cave",
+  "boss_spot": [
+   32,
+   96
+  ],
   "split": true
  },
  "TEMPLE_OF_SINNOH_SKY": {
@@ -2617394,10 +2617585,10 @@
    "ccccccc..........ccccc................................................................cccc...........ccccccc",
    "ccccccc.........cc...c................................................................c...cc.........ccccccc",
    "ccccccc.........c....cc..............................................................cc....c.........ccccccc",
-   "ccccccc..............c................................N..............................cc....c.........ccccccc",
+   "ccccccc..............c...............................................................cc....c.........ccccccc",
    "ccccccc..........c...c................................................................c...c..........ccccccc",
    "ccccccc...........ccc...................................................................cc...........ccccccc",
-   "ccccccc..............................................................................................ccccccc",
+   "ccccccc...............................................N..............................................ccccccc",
    "ccccccc..............................................................................................ccccccc",
    "ccccccc..............................................................................................ccccccc",
    "ccccccc..............................................................................................ccccccc",
@@ -2617430,178 +2617621,14 @@
     {
      "text": "Commander Kamado",
      "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kamado: It's waiting at the altar. Your legend is with you - go."
+      ]
+     },
      "_look": "sheet:hi_kamado.png",
-     "event": {
-      "flag": "hi_ultra_balls",
-      "gift_item": {
-       "ULTRA_BALL": 10
-      },
-      "lines": [
-       "Adaman: (a voice not their own) You who hold the Red Chain... catch me. For the battle to come.",
-       "Kamado: Take these Ultra Balls. Whatever comes through - catch it.",
-       "{player_name} received 10 Ultra Balls!"
-      ]
-     },
-     "condition": [
-      "hi_kamado_battled",
-      "hi_ally_adaman",
-      "not:hi_ultra_balls"
-     ]
-    },
-    {
-     "text": "The rift",
-     "action": "EVENT",
-     "_look": "mon:483",
-     "event": {
-      "world": "kalos_story",
-      "legend": {
-       "id": 483,
-       "name": "Dialga",
-       "level": 65,
-       "victory_flag": "hi_legend1"
-      },
-      "lines": [
-       "The rift tears open - Dialga steps through! The Red Chain wraps it... and it breaks free!"
-      ]
-     },
-     "condition": [
-      "hi_ultra_balls",
-      "hi_ally_adaman",
-      "not:hi_legend1"
-     ]
-    },
-    {
-     "text": "Commander Kamado",
-     "action": "EVENT",
-     "_look": "sheet:hi_kamado.png",
-     "event": {
-      "lines": [
-       "(the voice again) Space-time is torn. The frenzied one comes to fight.",
-       "The rift roars - and Palkia bursts out of it, raging!",
-       "Kamado: Everyone - back to the Summit Camp! Now!"
-      ],
-      "travel": "MOONVIEW_ARENA",
-      "land_floor": [
-       0,
-       71,
-       83
-      ],
-      "flag": "hi_m18"
-     },
-     "condition": [
-      "hi_legend1",
-      "hi_ally_adaman",
-      "not:hi_m18"
-     ]
-    },
-    {
-     "text": "The rift",
-     "action": "EVENT",
-     "_look": "mon:484",
-     "event": {
-      "world": "kalos_story",
-      "legend": {
-       "id": 484,
-       "name": "Origin Palkia",
-       "level": 65,
-       "victory_flag": "hi_origin_calmed"
-      },
-      "lines": [
-       "Light splits the temple in two. Palkia's Origin Forme - frenzied! Your Dialga answers it!"
-      ]
-     },
      "condition": [
       "hi_origin_ball",
-      "hi_ally_adaman",
-      "not:hi_origin_calmed"
-     ]
-    },
-    {
-     "text": "Commander Kamado",
-     "action": "EVENT",
-     "_look": "sheet:hi_kamado.png",
-     "event": {
-      "flag": "hi_ultra_balls",
-      "gift_item": {
-       "ULTRA_BALL": 10
-      },
-      "lines": [
-       "Irida: (a voice not their own) You who hold the Red Chain... catch me. For the battle to come.",
-       "Kamado: Take these Ultra Balls. Whatever comes through - catch it.",
-       "{player_name} received 10 Ultra Balls!"
-      ]
-     },
-     "condition": [
-      "hi_kamado_battled",
-      "hi_ally_irida",
-      "not:hi_ultra_balls"
-     ]
-    },
-    {
-     "text": "The rift",
-     "action": "EVENT",
-     "_look": "mon:484",
-     "event": {
-      "world": "kalos_story",
-      "legend": {
-       "id": 484,
-       "name": "Palkia",
-       "level": 65,
-       "victory_flag": "hi_legend1"
-      },
-      "lines": [
-       "The rift tears open - Palkia steps through! The Red Chain wraps it... and it breaks free!"
-      ]
-     },
-     "condition": [
-      "hi_ultra_balls",
-      "hi_ally_irida",
-      "not:hi_legend1"
-     ]
-    },
-    {
-     "text": "Commander Kamado",
-     "action": "EVENT",
-     "_look": "sheet:hi_kamado.png",
-     "event": {
-      "lines": [
-       "(the voice again) Space-time is torn. The frenzied one comes to fight.",
-       "The rift roars - and Dialga bursts out of it, raging!",
-       "Kamado: Everyone - back to the Summit Camp! Now!"
-      ],
-      "travel": "MOONVIEW_ARENA",
-      "land_floor": [
-       0,
-       71,
-       83
-      ],
-      "flag": "hi_m18"
-     },
-     "condition": [
-      "hi_legend1",
-      "hi_ally_irida",
-      "not:hi_m18"
-     ]
-    },
-    {
-     "text": "The rift",
-     "action": "EVENT",
-     "_look": "mon:483",
-     "event": {
-      "world": "kalos_story",
-      "legend": {
-       "id": 483,
-       "name": "Origin Dialga",
-       "level": 65,
-       "victory_flag": "hi_origin_calmed"
-      },
-      "lines": [
-       "Light splits the temple in two. Dialga's Origin Forme - frenzied! Your Palkia answers it!"
-      ]
-     },
-     "condition": [
-      "hi_origin_ball",
-      "hi_ally_irida",
       "not:hi_origin_calmed"
      ]
     },
@@ -2617631,6 +2617658,10 @@
     54,
     4
    ]
+  ],
+  "boss_spot": [
+   54,
+   236
   ],
   "split": true
  }

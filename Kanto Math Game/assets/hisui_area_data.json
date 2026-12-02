@@ -371,7 +371,10 @@
    "travel_options": [
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "HISUI_JUBILIFE"
@@ -424,7 +427,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     },
     {
      "text": "Floaro Gardens",
@@ -1636,7 +1642,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "CLOUDPOOL_RIDGE",
@@ -1883,7 +1892,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "HISUI_SOLACEON_RUINS",
@@ -2743,7 +2755,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "WINDBREAK_STAND",
@@ -3218,7 +3233,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "SANDS_REACH",
@@ -3314,7 +3332,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "CELESTICA_RUINS",
@@ -3651,7 +3672,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "CLAMBERCLAW_CLIFFS",
@@ -3835,7 +3859,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "SONOROUS_PATH",
@@ -4239,7 +4266,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "GLACIER_TERRACE",
@@ -4794,7 +4824,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "BONECHILL_WASTES",
@@ -5566,6 +5599,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE DIALGA",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_ultra_balls",
+     "flag_condition": "not hi_legend1"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -5584,7 +5624,26 @@
      "condition": "can_exit",
      "color": "RED"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 483,
+    "name": "Dialga",
+    "level": 65,
+    "victory_flag": "hi_legend1",
+    "condition": "hi_ultra_balls",
+    "won": [
+     "The Red Chain flares - and the legend is yours."
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_ally_irida"
+      ],
+      "id": 484,
+      "name": "Palkia"
+     }
+    ]
+   }
   },
   "TEMPLE_OF_SINNOH_SKY": {
    "area_type": "wild_route",
@@ -5598,6 +5657,13 @@
    "trainer_pool": [],
    "route_menu": [
     {
+     "text": "FACE ORIGIN PALKIA",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_origin_ball",
+     "flag_condition": "not hi_origin_calmed"
+    },
+    {
      "text": "CATCH WILD PKMN",
      "action": "CATCH",
      "condition": "has_balls",
@@ -5609,7 +5675,35 @@
      "condition": "can_battle",
      "color": "GREEN"
     }
-   ]
+   ],
+   "area_boss": {
+    "id": 484,
+    "name": "Origin Palkia",
+    "level": 65,
+    "victory_flag": "hi_origin_calmed",
+    "condition": "hi_origin_ball",
+    "no_catch": true,
+    "noble": {
+     "gauge": 6,
+     "balm": "TIME_BALM"
+    },
+    "won": [
+     "The frenzy breaks. You throw the Origin Ball..."
+    ],
+    "variants": [
+     {
+      "when": [
+       "hi_ally_irida"
+      ],
+      "id": 483,
+      "name": "Origin Dialga",
+      "noble": {
+       "gauge": 6,
+       "balm": "SPACE_BALM"
+      }
+     }
+    ]
+   }
   }
  },
  "FLOARO_GARDENS_PERCENTAGES": {
