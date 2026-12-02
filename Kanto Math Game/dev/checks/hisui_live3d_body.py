@@ -195,6 +195,31 @@ check(len(_tp) == 5 and all(_l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=
 print("8) Jubilife's homes: the row houses, the Photography Studio, the homes and huts")
 _rooms([(k, "JUBILIFE_VILLAGE") for k in sorted(_geo) if k.startswith(("JUBILIFE_ROW_", "JUBILIFE_HOME_", "JUBILIFE_HUT_"))]
        + [("PHOTOGRAPHY_STUDIO", "JUBILIFE_VILLAGE")])
+_bad = []   # (the five Noble arenas, at their battle walls' centres (metres): walked into from the map round them)
+for _k, _cx, _cz in (("GRANDTREE_ARENA", 905, 905), ("DIAMOND_SETTLEMENT", 415, 122), ("FIRESPIT_ISLAND", 836, 127),
+                     ("MOONVIEW_ARENA", 116, 433), ("ICEPEAK_ARENA", 213, 510)):
+    _e = _geo[_k]
+    _R, (_x0, _z0) = _e["rows"], _e["origin"]
+    _lab, _size = {}, []   # (the map's open pieces; the arena's middle must be in the biggest, or (Brava, on Diamond
+    for _y, _r in enumerate(_R):   # Settlement's west edge) in one that runs off the map's edge onto its neighbour)
+        for _x, _c in enumerate(_r):
+            if _c in '.s"' and (_x, _y) not in _lab:
+                _st, _lab[(_x, _y)], _n_, _edge = [(_x, _y)], len(_size), 0, False
+                while _st:
+                    _a, _b = _st.pop()
+                    _n_ += 1
+                    _edge |= _a in (0, len(_r) - 1) or _b in (0, len(_R) - 1)
+                    for _dx, _dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        _q = (_a + _dx, _b + _dy)
+                        if 0 <= _q[1] < len(_R) and 0 <= _q[0] < len(_r) and _R[_q[1]][_q[0]] in '.s"' and _q not in _lab:
+                            _lab[_q] = len(_size)
+                            _st.append(_q)
+                _size.append((_n_, _edge))
+    _big = max(range(len(_size)), key=lambda i: _size[i][0])
+    _X, _Z = _cx // 2 - _x0, _cz // 2 - _z0
+    if not any(abs(x - _X) + abs(y - _Z) <= 4 and (c == _big or _size[c][1]) for (x, y), c in _lab.items()):
+        _bad.append(_k)
+check(not _bad, f"each Noble arena's middle is joined to its map's main ground (or, Brava, its neighbour's) ({_bad or 'all five'})")
 _dang = sorted((k, d["id"]) for k, e in _geo.items() for d in e["doors"] if not d.get("to"))
 check(not _dang, f"every door leads to a built map (the Stone Portal's way up to the Temple of Sinnoh's path too): {_dang or 'none left'}")
 
