@@ -7,6 +7,8 @@ Conditions:
 - "caught:<id>": that species caught (in the Pokedex as caught), anywhere.
 - "caught_all:<id>,<id>,...": every one of them caught (Kamado's entry trial: Bidoof, Starly, Shinx).
 - "laventon_three": all three of Laventon's runaways caught back on Prelude Beach.
+- "dex_complete": every Hisui Pokedex entry caught (REGION_START.HISUI.dex_list, Hisuian forms by their own ids), bar
+  Phione / Manaphy / Darkrai / Shaymin - the Azure Flute's mission (batch 7).
 - "banished": Kamado has banished you (hi_banished) and you're not yet taken back (hi_reinstated) - Jubilife shut.
 - "rank:<n>": the Galaxy Team star rank reached (story.badges["HISUI"] holds "STAR_1".."STAR_10").
 
@@ -20,6 +22,7 @@ Events:
 from src.world.unova_story import female
 
 RUNAWAYS = (722, 155, 501)
+DEX_EXTRAS = {489, 490, 491, 492}   # (Phione, Manaphy, Darkrai, Shaymin: not needed for "dex_complete" - batch 7's Arceus)
 # Snowpoint Temple's great doors (2F): the titans' marks in order, as the statues before each show (PLA's own orders)
 SEALS = {"d1": ("ROCK", "STEEL", "ICE"), "d2": ("ICE", "ROCK", "STEEL", "ROCK", "ICE"),
          "d3": ("STEEL", "ICE", "ROCK", "ICE", "STEEL", "ROCK")}   # (Rowlet, Cyndaquil, Oshawott: Laventon's three, lost on Prelude Beach)
@@ -46,6 +49,9 @@ def condition(story, arg):
         return int(arg[7:]) in caught_ids(story)
     if arg == "laventon_three":
         return all((story.story_flags or {}).get("hi_runaway_%d" % s) for s in RUNAWAYS)
+    if arg == "dex_complete":   # (every Hisui Pokedex entry caught, bar the four PLA gives only from other games' saves)
+        want = set(story.get_region_start("HISUI").get("dex_list") or []) - DEX_EXTRAS
+        return bool(want) and want <= caught_ids(story)
     if arg == "banished":   # (Kamado's banishment, batch 6: Jubilife shut to you till you're taken back)
         flags = story.story_flags or {}
         return bool(flags.get("hi_banished")) and not flags.get("hi_reinstated")

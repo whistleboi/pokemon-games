@@ -196,7 +196,12 @@ _add(BEACH, "PRELUDE_BEACH", 78, 28, [
         " fell from the sky - and handles Pokemon like you do!"]},
         ["hi_met_laventon", W + "laventon_three", "not:hi_to_village"]),
     _say("Professor Laventon", "Laventon: Jubilife Village is just north, up the path. After you!", _look=LAVENTON,
-         condition=["hi_to_village"]),
+         condition=["hi_to_village", "not:beat_hisui_champion"]),
+    # (after the credits, batch 6: the rift you fell through opens again - every region you haven't played, Sinnoh first)
+    _ev("Professor Laventon", LAVENTON, {"world": "region_portal", "lines": [
+        "Laventon: Look - the tear in the sky, right where I found you! It's open again.",
+        "Laventon: Wherever it leads, you'll always have a home in Hisui. Go on, if you wish!"]},
+        ["beat_hisui_champion"]),
 ])
 
 # ============================================================================================== Jubilife Village + rooms
@@ -1476,6 +1481,377 @@ _more(_r["hall_1f"], "Cyllene", [
     _say("Cyllene", "Cyllene: Six stars. Don't let the sky fall on your head.", _look=CYLLENE, condition=[W + "rank:6"]),
 ], "hi_avalugg_calmed")
 for _k, _m in ICE_MAPS.items():
+    _m["split"] = True
+    MAPS[_key(_k)] = _m
+for _m in MAPS.values():
+    _m["art"] = ["".join(r) for r in _m["art"]]
+
+
+# ======================================================================================= batch 6: the red sky to the credits
+# (hisui-2, 12-02, the split agreed with the Hisui session: this block only.) Maps: the Ancient Retreat (Cogita's home a
+# room off it), the three lake caverns off their lakes, the Stone Portal between Celestica Ruins and the Temple of Sinnoh's
+# summit path, the temple stairway (foot and top, its landings joined) and the Temple of Sinnoh under the red sky - the
+# stairway and the sky temple reached as the game takes you there (a word with the people at the door), not by walking.
+# Story (missions 13-18, in our words): the sky turns red; Kamado blames you and banishes you; Cyllene sees you out to the
+# Fieldlands Camp; Lian and Mai can't help; Volo takes you to Cogita's Ancient Retreat; Adaman or Irida (the choice picks
+# Dialga or Palkia first); the three lake trials - alpha Goodra, Overqwil and Zoroark Lv. 58, then Mesprit's Plume,
+# Azelf's Fang and Uxie's Claw; the Red Chain at the Shrouded Ruins; Cyllene takes you back; Volo at the Summit Camp; Beni
+# in the Stone Portal; Kamado at the temple steps; Dialga or Palkia caught at the altar; the other bursts out of the rift;
+# the Origin Ore at Primeval Grotto (Charm); the Origin Ball; the Origin Forme battle; the festival - the credits.
+# Teams: the game's own trainer files (trdata_trainer08_01 Beni, 09_01 Kamado, 01_02 Charm). Stand-ins, the Hisui
+# session's to swap (questions sent 12-02): the plume / fang / claw / chain / ore / Origin Ball and Space / Time Balms are
+# bag items by key; Jubilife isn't shut while you're banished; the legends are Kalos's "legend" event (a catchable boss);
+# the Origin Forme is the plain species named so, fought as a boss (no balm gauge yet); the credits are the flag hi_credits.
+KEYS.update({"VERITY_CAVERN": "HISUI_VERITY_CAVERN", "VALOR_CAVERN": "HISUI_VALOR_CAVERN", "ACUITY_CAVERN": "HISUI_ACUITY_CAVERN"})
+COGITA, BENI, MELLI6 = "sheet:hi_elder_f2.png", "sheet:hi_beni.png", "sheet:hi_melli.png"   # (Cogita: an elder sheet, stand-in)
+LAKES = {"VERITY_CAVERN": (FIELD_MAPS, "LAKE_VERITY"), "VALOR_CAVERN": (MIRE_MAPS, "LAKE_VALOR"),
+         "ACUITY_CAVERN": (ICE_MAPS, "LAKE_ACUITY")}
+LATE_MAPS = {}
+
+
+def _far(m, key):
+    """The open tile farthest from a map's ways in (a cavern's back: where its guardian waits)."""
+    a = m["art"]
+    H, W = len(a), len(a[0])
+    start = [tuple(map(int, k.split(","))) for k in m["edge_to"]]
+    seen = {s: 0 for s in start}
+    todo = list(start)
+    while todo:
+        x, y = todo.pop(0)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (x + dx, y + dy)
+            if 0 <= n[0] < W and 0 <= n[1] < H and n not in seen and a[n[1]][n[0]] in OPEN:
+                seen[n] = seen[(x, y)] + 1
+                todo.append(n)
+    return max(seen, key=seen.get)
+
+
+def _go(text, look, where, x, y, lines, cond, flag=None, **kw):
+    """Someone who takes you somewhere (Volo's lifts, Cyllene's escort): lines, then you're on map `where` at (x, y)."""
+    ev = {"lines": list(lines), "travel": _key(where)}
+    ev["land" if where == "HISUI_JUBILIFE" else "land_floor"] = [None if where == "HISUI_JUBILIFE" else 0, x, y]
+    if flag:
+        ev["flag"] = flag
+    ev.update(kw)
+    return _ev(text, look, ev, cond)
+
+
+def _add6(m, key, x, y, opt):
+    """_add on ground you can walk to from the map's ways in (the file's spots and the places' middles can sit on a ledge);
+    a map with no way out (the sky temple, reached by the story) as _add."""
+    if any(c in "".join(m["art"]) for c in "<>^vjkqyzn" + DOOR_LETTERS):
+        x, y = _reach_near(m, x, y)
+    _add(m, key, x, y, opt)
+
+
+# ---- maps
+AR = _base("ANCIENT_RETREAT")
+_route_room(AR, "ANCIENT_RETREAT", "DOOR_AREA06_TO_AREA06_S01", "COGITAS_HOME", "home")
+LATE_MAPS["ANCIENT_RETREAT"] = AR
+for _cv, (_maps, _lake) in LAKES.items():
+    _c = _base(_cv)
+    _c["theme"] = "cave"
+    _wire(_cv, _c, {_lake: 1})
+    _wire(_lake, _maps[_lake], {_cv: 1})
+    LATE_MAPS[_cv] = _c
+PORTAL = _base("STONE_PORTAL")
+PORTAL["theme"] = "cave"
+SUMMIT = _base("TEMPLE_OF_SINNOH")
+_wire("STONE_PORTAL", PORTAL, {"CELESTICA_RUINS": 1, "TEMPLE_OF_SINNOH": 1})
+_wire("CELESTICA_RUINS", HIGH_MAPS["CELESTICA_RUINS"], {"STONE_PORTAL": 1})
+_wire("TEMPLE_OF_SINNOH", SUMMIT, {"STONE_PORTAL": 1})
+STAIR_FOOT, STAIR_TOP, SKY = _base("TEMPLE_STAIRWAY"), _base("TEMPLE_STAIRWAY_TOP"), _base("TEMPLE_OF_SINNOH_SKY")
+for _m in (STAIR_FOOT, STAIR_TOP, SKY):
+    _m["theme"] = "cave"
+_wire("TEMPLE_STAIRWAY", STAIR_FOOT, {"TEMPLE_STAIRWAY_TOP": 1})
+_wire("TEMPLE_STAIRWAY_TOP", STAIR_TOP, {"TEMPLE_STAIRWAY": 1})
+LATE_MAPS.update({"STONE_PORTAL": PORTAL, "TEMPLE_OF_SINNOH": SUMMIT, "TEMPLE_STAIRWAY": STAIR_FOOT,
+                  "TEMPLE_STAIRWAY_TOP": STAIR_TOP, "TEMPLE_OF_SINNOH_SKY": SKY})
+AR_LAND = _open_near("ANCIENT_RETREAT", 46, 26)       # (where the story's lifts set you down: the builder starts from them)
+SKY_LAND = _open_near("TEMPLE_OF_SINNOH_SKY", 54, 4)
+FOOT_LAND = _open_near("TEMPLE_STAIRWAY", 31, 5)
+AR["landings"], SKY["landings"] = [list(AR_LAND)], [list(SKY_LAND)]
+_ALTAR = _open_near("TEMPLE_OF_SINNOH_SKY", 54, 236)   # (the sky temple's top platform: the altar end; no ways out to walk from)
+
+# ---- mission 13: the red sky, the banishment
+ADAMAN6, IRIDA6, LIAN6, MAI6 = "sheet:hi_adaman.png", IRIDA, LIAN, MAI
+_add6(JUB, "JUBILIFE_VILLAGE", 45, 26, [
+    _ev("Professor Laventon", LAVENTON, {"flag": "hi_red_sky", "lines": [
+        "Laventon: You felt that blast too? Look up - the whole sky has gone red!",
+        "Laventon: The rift's grown bigger, not smaller. Something's pouring out of it. The Commander wants you - now."]},
+        [W + "rank:6", "not:hi_red_sky"]),
+    _say("Professor Laventon", "Laventon: Banished? That's... I'm so sorry, my friend. We'll set this right.",
+         _look=LAVENTON, condition=["hi_banished", "not:hi_reinstated"]),
+])
+_more(_r["hall_3f"], "Commander Kamado", [
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_banished", "lines": [
+        "Kamado: Kleavor was struck by the rift's lightning the night you fell from it. That's no coincidence.",
+        "Kamado: You came from the rift, like that lightning. Calming the Nobles only won you the trust you needed.",
+        "Irida: That's not fair! Nothing they've done says so.",
+        "Adaman: A kid can't make the sky change colour, Commander.",
+        "Kamado: Then prove it. Until the sky is as it was, you are no longer one of the Galaxy Team.",
+        "Kamado: You are banished from Jubilife Village. Be grateful I let you walk out."]},
+        ["hi_red_sky", "not:hi_banished"]),
+    _say("Commander Kamado", "Kamado: Out. Until you can explain the sky.", _look=KAMADO,
+         condition=["hi_banished", "not:hi_reinstated"]),
+], "hi_red_sky")
+_more(_r["hall_1f"], "Cyllene", [
+    _say("Cyllene", "Cyllene: The Commander wants you upstairs. Immediately.", _look=CYLLENE,
+         condition=["hi_red_sky", "not:hi_banished"]),
+    _go("Cyllene", CYLLENE, "ASPIRATION_HILL", 58, 61, [
+        "Cyllene: I admitted you to the Galaxy Team. So I'll see you out myself.",
+        "Cyllene: The clans owe you. Find their wardens. And do not die - that's an order.",
+        "Cyllene: You can't choose how people see you. Only whether you hold to what you are."],
+        ["hi_banished", "not:hi_escorted"], flag="hi_escorted"),
+    _say("Cyllene", "Cyllene: You shouldn't be in here. ...Be careful out there.", _look=CYLLENE,
+         condition=["hi_escorted", "not:hi_red_chain"]),
+], "hi_red_sky")
+_more(_GA, "Warden Lian", [
+    _ev("Warden Lian", LIAN, {"flag": "hi_lian6", "lines": [
+        "Lian: You... The whole Pearl Clan's in a panic over that sky. I can't take you in - it'd put Lady Irida in a"
+        " terrible spot.", "Lian: Try Mai of the Diamond Clan. She's at the Worn Bridge, by Obsidian Falls."]},
+        ["hi_escorted", "not:hi_lian6"]),
+], "hi_escorted")
+_OF = FIELD_MAPS["OBSIDIAN_FALLS"]
+_add6(_OF, "OBSIDIAN_FALLS", 19, 21, [
+    _ev("Warden Mai", MAI, {"flag": "hi_mai6", "lines": [
+        "Mai: I heard. Adaman told me. ...I'm sorry. If the Diamond Clan hid you, the Galaxy Team could turn on us.",
+        "Mai: You'll find a way. Just... not with me."]}, ["hi_lian6", "not:hi_mai6"]),
+])
+_add6(_OF, "OBSIDIAN_FALLS", 22, 21, [
+    _go("Volo", VOLO, "ANCIENT_RETREAT", *AR_LAND, [
+        "Volo: There you are! The Ginkgo Guild doesn't abandon its best customers.",
+        "Volo: I know a hideaway no one else does. Follow me!"], ["hi_mai6", "not:hi_retreat"], flag="hi_retreat"),
+])
+
+# ---- the Ancient Retreat: Cogita, then Adaman or Irida
+_add6(AR, "ANCIENT_RETREAT", 41, 26, [
+    _ev("Cogita", COGITA, {"flag": "hi_cogita_duty", "lines": [
+        "Cogita: Volo. Again. ...And this is the one who calmed the Nobles? Then my duty is finally at hand.",
+        "Cogita: The rift is a door to other worlds. In one of them dwells almighty Sinnoh - the one the Diamond Clan calls"
+        " time and the Pearl Clan calls space. Both are true; one doesn't exist without the other.",
+        "Cogita: At each of the three great lakes lives a being of the mind. Pass their trials, and their gifts will make"
+        " the Red Chain - the thing that binds the world together.",
+        "Cogita: That's the tale as it was handed to me. Whether it's true... you'll find out."]},
+        ["hi_retreat", "not:hi_cogita_duty"]),
+    _say("Cogita", "Cogita: The lakes: Verity, Valor, Acuity. Their caverns open to whoever the tale is about.",
+         _look=COGITA, condition=["hi_cogita_duty", "not:hi_red_chain"]),
+])
+_CHOOSE = ["hi_cogita_duty", "not:hi_ally_adaman", "not:hi_ally_irida"]
+_add6(AR, "ANCIENT_RETREAT", 44, 25, [
+    _ev("Adaman", ADAMAN6, {"flag": "hi_ally_adaman", "lines": [
+        "Adaman: We can't be seen helping you - but one of us can slip away. Pick me, and the Diamond Clan's god of time"
+        " goes with you.", "Irida: Then I'll stay and keep an eye on the Commander. Good luck."]}, _CHOOSE),
+    _say("Adaman", "Adaman: Which lake first? Just tell me when you're ready.", _look=ADAMAN6,
+         condition=["hi_ally_adaman", "not:hi_red_chain"]),
+])
+_add6(AR, "ANCIENT_RETREAT", 45, 24, [
+    _ev("Irida", IRIDA6, {"flag": "hi_ally_irida", "lines": [
+        "Irida: Only one of us can come without the Commander noticing. Choose me, and the Pearl Clan's god of space is with"
+        " you.", "Adaman: Fine, fine. I'll watch Kamado. Look after each other."]}, _CHOOSE),
+    _say("Irida", "Irida: Which lake first? I'll meet you there.", _look=IRIDA6,
+         condition=["hi_ally_irida", "not:hi_red_chain"]),
+])
+_ALLY = ["hi_cogita_duty", "not:hi_red_chain"]
+_LANDS = {"VERITY_CAVERN": "Lake Verity", "VALOR_CAVERN": "Lake Valor", "ACUITY_CAVERN": "Lake Acuity"}
+_opts = []
+for _cv, (_maps, _lake) in LAKES.items():
+    _d = next(d for d in GEO[_lake]["doors"] if d.get("to") == _cv)
+    _lx, _ly = _open_near(_lake, _d["x"], _d["y"] + 2)
+    _opts.append(_go("To " + _LANDS[_cv], VOLO, _lake, _lx, _ly, [
+        "Volo: %s, then! Off we go." % _LANDS[_cv]], _ALLY))
+_add6(AR, "ANCIENT_RETREAT", 47, 27, _opts)   # (Volo by the way out: a lake each, a pick-one menu)
+
+# ---- the lake trials (missions 14-16)
+GUARD = {"VERITY_CAVERN": ("Mesprit", 481, "hi_goodra_beaten", "hi_mesprit_plume", {"MESPRIT_PLUME": 1}, [
+             "Mesprit: ...You came. Share your feelings with me - your joy, and your sorrow.",
+             "Mesprit: Yes. I felt them. Take my plume.", "{player_name} received Mesprit's Plume!"]),
+         "VALOR_CAVERN": ("Azelf", 482, "hi_overqwil_beaten", "hi_azelf_fang", {"AZELF_FANG": 1}, [
+             "Azelf: Strike me, if you can. ...Missed. Will you give up?", "You keep throwing. Again. And again.",
+             "Azelf: ...Such will. Very well - it hits! Take my fang.", "{player_name} received Azelf's Fang!"]),
+         "ACUITY_CAVERN": ("Uxie", 480, "hi_zoroark_beaten", "hi_uxie_claw", {"UXIE_CLAW": 1}, [])}
+for _cv, (_name, _sid, _beaten, _flag, _gift, _lines) in GUARD.items():
+    _c = LATE_MAPS[_cv]
+    _c["boss_spot"] = list(_far(_c, _cv))   # (its alpha: hisui_areas BOSSES)
+    _bx, _by = _c["boss_spot"]
+    _ally = [_say("Adaman", "Adaman: Something strong's in there. Careful.", _look=ADAMAN6, condition=["hi_ally_adaman", "not:" + _flag]),
+             _say("Irida", "Irida: Something's waiting inside. Be careful.", _look=IRIDA6, condition=["hi_ally_irida", "not:" + _flag])]
+    _add6(_c, _cv, 21, 56, _ally)
+    if _lines:
+        _add6(_c, _cv, _bx, _by - 2, _ev(_name, "mon:%d" % _sid, {"flag": _flag, "gift_item": _gift, "lines": _lines},
+                                         [_beaten, "not:" + _flag]))
+    _back = _go("Volo", VOLO, "ANCIENT_RETREAT", *AR_LAND, [
+        "Volo: You did it! Let's tell Mistress Cogita."], [_flag, "not:hi_red_chain"])
+    _add6(_c, _cv, 23, 58, _back)
+# Uxie's riddle (PLA's own): how many eyes - Combee, Zubat, Unown, Magneton, Dusclops - "one by one, yet all at once"
+_cv = "ACUITY_CAVERN"
+_bx, _by = LATE_MAPS[_cv]["boss_spot"]
+_add6(LATE_MAPS[_cv], _cv, _bx, _by - 2, [
+    _ev("Uxie", "mon:480", {"quiz": [{
+        "q": "Uxie: Combee, Zubat, Unown, Magneton, Dusclops. How many eyes has each - one by one, yet all at once?",
+        "options": ["60131", "50131", "60213", "61031"], "right": "60131"}],
+        "must_be_right": True, "quiz_flag": "hi_uxie_answer",
+        "wrong": ["Uxie: No. Count again - each one, in order."],
+        "after": ["Uxie: Six, zero, one, three, one. ...Correct."]}, ["hi_zoroark_beaten", "not:hi_uxie_answer"]),
+    _ev("Uxie", "mon:480", {"flag": "hi_uxie_claw", "gift_item": {"UXIE_CLAW": 1}, "lines": [
+        "Uxie: Knowledge, shown. Take my claw.", "{player_name} received Uxie's Claw!"]},
+        ["hi_uxie_answer", "not:hi_uxie_claw"]),
+])
+
+# ---- the Red Chain (the Shrouded Ruins, Diamond Settlement), back to Jubilife
+_THREE = ["hi_mesprit_plume", "hi_azelf_fang", "hi_uxie_claw"]
+_add6(AR, "ANCIENT_RETREAT", 40, 28, _go("Cogita", COGITA, "DIAMOND_SETTLEMENT", *_open_near("DIAMOND_SETTLEMENT", 94, 75), [
+    "Cogita: The plume, the fang and the claw. Then the tale is true. The Shrouded Ruins - come."],
+    _THREE + ["not:hi_red_chain"]))
+_add6(MIRE_MAPS["DIAMOND_SETTLEMENT"], "DIAMOND_SETTLEMENT", 94, 73, [
+    _ev("Cogita", COGITA, {"flag": "hi_red_chain", "gift_item": {"RED_CHAIN": 1}, "lines": [
+        "Mesprit, Azelf and Uxie appear around you. Their gifts glow... and twist together into a chain of red light.",
+        "{player_name} received the Red Chain!",
+        "Cogita: My family carried that tale for generations. ...It's done. I can rest.",
+        "Volo: News from the Guild: Commander Kamado is climbing Mount Coronet himself. Hurry to Jubilife!"]},
+        _THREE + ["not:hi_red_chain"]),
+    _go("Volo", VOLO, "HISUI_JUBILIFE", 76, 28, ["Volo: To Jubilife - before the Commander does something rash!"],
+        ["hi_red_chain", "not:hi_reinstated"]),
+])
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"flag": "hi_reinstated", "lines": [
+        "Cyllene: You didn't die. Good - orders are orders.",
+        "Cyllene: The Red Chain? ...The Commander went to the Temple of Sinnoh without knowing it exists.",
+        "Cyllene: New orders: you're back in the Galaxy Team at your old rank. Take the chain to the summit, by the Summit"
+        " Camp and the Stone Portal - and come back alive."]}, ["hi_red_chain", "not:hi_reinstated"]),
+    _say("Cyllene", "Cyllene: The summit. The Stone Portal is above the Summit Camp.", _look=CYLLENE,
+         condition=["hi_reinstated", "not:hi_credits"]),
+], "hi_red_chain")
+
+# ---- mission 17: atop Mount Coronet
+_add6(_MV, "MOONVIEW_ARENA", 73, 79, [
+    _ev("Volo", VOLO, {"flag": "hi_volo_summit", "gift_item": {"MAX_POTION": 3}, "lines": [
+        "Volo: Back in the Galaxy Team! Congratulations - have these Max Potions.",
+        "Volo: Both clan leaders went up ahead. I'll set up shop near the top."]}, ["hi_reinstated", "not:hi_volo_summit"]),
+])
+_add6(HIGH_MAPS["CELESTICA_RUINS"], "CELESTICA_RUINS", 19, 15, _say(
+    "Security Corps", "Guard: Guarding the Stone Portal... what's the point any more? Go on through.", _look=GUARD_M,
+    condition=["hi_reinstated", "not:hi_credits"]))
+_add6(PORTAL, "STONE_PORTAL", 8, 37, [
+    _ev("Beni", BENI, {"flag": "hi_beni_battled", "heal": True, "lines": [
+        "Beni: I'd rather be at the Wallflower. But the Commander's right hand has a job: no one gets past.",
+        "(A puff of smoke - Beni's in a ninja's garb!) Beni: Show me what you've got!"],
+        "battle": {"name": "Beni", "class": "GALAXY_TEAM", "sprite": "beni.png", "team": [429, 903, 282, 475],
+                   "levels": [59, 59, 60, 60], "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Beni: Hm. You'll do. Kamado only wants Hisui safe - save him from himself, if it comes to it."]}}},
+        ["hi_reinstated", "not:hi_beni_battled"]),
+])
+_add6(SUMMIT, "TEMPLE_OF_SINNOH", 21, 48, [
+    _say("Adaman", "Adaman: The Commander won't let us near. If anyone can talk sense into him, it's you.", _look=ADAMAN6,
+         condition=["hi_beni_battled", "not:hi_kamado_battled"]),
+])
+_add6(SUMMIT, "TEMPLE_OF_SINNOH", 22, 48, [
+    _say("Irida", "Irida: You brought the Red Chain? Then you're the only one who can stop this.", _look=IRIDA6,
+         condition=["hi_beni_battled", "not:hi_kamado_battled"]),
+])
+_add6(SUMMIT, "TEMPLE_OF_SINNOH", 25, 62, {"text": "Volo's Shop", "action": "SHOP", "_look": VOLO})
+_add6(SUMMIT, "TEMPLE_OF_SINNOH", 21, 43, [
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_kamado_battled", "heal": True, "lines": [
+        "Kamado: A red chain from a children's tale. You expect me to stake Hisui on that?",
+        "Kamado: Then show me your strength. Beat me, and I'll believe you."],
+        "battle": {"name": "Commander Kamado", "class": "GALAXY_TEAM", "sprite": "kamado.png", "team": [2050, 76, 36, 143],
+                   "levels": [61, 61, 61, 62], "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Kamado: ...I was wrong about you. I have no right to ask - but please. Whatever waits past the"
+                       " rift, face it. For everyone in Hisui."]}}},
+        ["hi_beni_battled", "not:hi_kamado_battled"]),
+    _go("Commander Kamado", KAMADO, "TEMPLE_STAIRWAY", *FOOT_LAND, ["Kamado: The temple. We'll be right behind you."],
+        ["hi_kamado_battled", "not:hi_credits"]),
+])
+STAIR_TOP["boss_spot"] = list(_open_near("TEMPLE_STAIRWAY_TOP", 32, 96))   # (the plaza at the top: Dialga or Palkia)
+SKY["boss_spot"] = list(_ALTAR)                                               # (the altar: the Origin Forme)
+_px, _py = STAIR_TOP["boss_spot"]
+_voice = {"hi_ally_adaman": ("Adaman", "Dialga", "Palkia"), "hi_ally_irida": ("Irida", "Palkia", "Dialga")}
+_plaza = []
+for _ally_f, (_who, _n1, _n2) in _voice.items():
+    _plaza += [
+        _ev("Commander Kamado", KAMADO, {"flag": "hi_ultra_balls", "gift_item": {"ULTRA_BALL": 10}, "lines": [
+            "%s: (in a voice not their own) You who hold the Red Chain... catch me. For the battle to come." % _who,
+            "Kamado: Take these Ultra Balls. Whatever comes through the rift - catch it.",
+            "{player_name} received 10 Ultra Balls!",
+            "The rift tears open above the plaza - %s steps through! The Red Chain wraps it... and it breaks free!" % _n1]},
+            ["hi_kamado_battled", _ally_f, "not:hi_ultra_balls"]),
+        _say("Commander Kamado", "Kamado: There - %s! Weaken it and catch it!" % _n1, _look=KAMADO,
+             condition=["hi_ultra_balls", _ally_f, "not:hi_legend1"]),
+        _go("Commander Kamado", KAMADO, "MOONVIEW_ARENA", 71, 83, [
+            "%s: (the voice again) Space-time is torn. The frenzied one comes to fight." % _who,
+            "The rift roars - and %s bursts out of it, raging!" % _n2,
+            "Kamado: Everyone - back to the Summit Camp! Now!"], ["hi_legend1", _ally_f, "not:hi_m18"], flag="hi_m18"),
+    ]
+_add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", _px, _py + 3, _plaza)
+_add6(STAIR_TOP, "TEMPLE_STAIRWAY_TOP", _px - 3, _py + 4, _go(
+    "The Temple of Sinnoh", "sheet:hi_security_m.png", "TEMPLE_OF_SINNOH_SKY", *SKY_LAND,
+    ["The temple's great doors stand open. Something waits inside..."], ["hi_origin_ball", "not:hi_credits"]))
+_ax, _ay = _ALTAR
+_add6(SKY, "TEMPLE_OF_SINNOH_SKY", _ax, _ay + 3, [
+    _say("Commander Kamado", "Kamado: It's waiting at the altar. Your legend is with you - go.", _look=KAMADO,
+         condition=["hi_origin_ball", "not:hi_origin_calmed"]),
+] + [   # (the Origin Ball catches it - yours, Lv. 65; Hisui session 12-02)
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_credits", "gift_pokemon": _sid, "gift_level": 65, "lines": [
+        "The Origin Ball flies true - %s is caught! The sky turns blue again, and the rift closes." % _nm,
+        "Kamado: ...It's over. (He wipes his eyes.) Tonight Jubilife holds the greatest festival Hisui has ever seen -"
+        " the Galaxy Team, the Diamond Clan, the Pearl Clan. All of us.", "You look back at the temple one last time..."]},
+        ["hi_origin_calmed", _ally_f, "not:hi_credits"])
+    for _ally_f, _sid, _nm in (("hi_ally_adaman", 484, "Palkia"), ("hi_ally_irida", 483, "Dialga"))
+] + [
+    # (the festival: the credits are Hisui's title, beat_hisui_champion - its Hall of Fame, with no call from Mom (Hisui
+    #  has none of its own), then down to Prelude Beach, where the rift you fell through waits: Agreed 12-01, the portal)
+    _ev("Commander Kamado", KAMADO, {"scene": "hall_of_fame", "flag": "beat_hisui_champion", "call": False,
+                                     "travel": "PRELUDE_BEACH", "land": [None, 76, 30], "lines": [
+        "(Jubilife's festival lasts all night. Lanterns, songs, and every clan together.)",
+        "(At dawn, something pulls you back toward the beach where it all began...)"]},
+        ["hi_credits", "not:beat_hisui_champion"]),
+])
+
+# ---- the banishment (world:hisui_story:banished - hi_banished and not hi_reinstated): Jubilife shut to you
+ASP.setdefault("barred", []).append({"tiles": [[0, y] for y in range(28, 33)], "look": "unseen",
+                                     "until": {"condition": ["not:world:hisui_story:banished"]},
+                                     "lines": ["Guard: Sorry. The Commander's orders - you're not to set foot in the village."]})
+for _m in MAPS.values():   # (every camp's "Back to Jubilife": not while you're banished)
+    for _o in _m.get("people", []):
+        for _c in (_o if isinstance(_o, list) else [_o]):
+            if isinstance(_c, dict) and _c.get("text") == "Back to Jubilife":
+                _c["condition"] = list(_c.get("condition") or []) + ["not:world:hisui_story:banished"]
+
+# ---- mission 18: the counterpart
+_add6(_MV, "MOONVIEW_ARENA", 70, 84, [
+    _ev("Professor Laventon", LAVENTON, {"flag": "hi_ore_task", "lines": [
+        "Kamado: I owe the clans an apology. And you most of all. I'm sorry.",
+        "Laventon: The rift's energy sent the Nobles into frenzies, and now this second legend. The voice said: the Red"
+        " Chain, a vessel of human make - a Poke Ball! - and a stone of creation's beginning.",
+        "Laventon: Your Plates! An ore of the same stuff... Origin Ore, let's call it. Lian was looking into it for Volo.",
+        "Lian: The Primeval Grotto, on Celestica Trail. Meet me there."]}, ["hi_m18", "not:hi_ore_task"]),
+    _go("Professor Laventon", LAVENTON, "HISUI_JUBILIFE", 76, 28, [
+        "Laventon: Origin Ore! Back to the village - your senior can craft the rest."], ["hi_origin_ore", "not:hi_origin_ball"]),
+])
+_CT = HIGH_MAPS["CELESTICA_TRAIL"]
+_add6(_CT, "CELESTICA_TRAIL", 45, 12, [
+    _ev("Charm", CHARM, {"flag": "hi_charm6_battled", "heal": True, "lines": [
+        "Coin: Those ore deposits are ours!", "Adaman and Irida square off against Coin and Clover...",
+        "Charm: Which leaves you with me, survey kid."],
+        "battle": {"name": "Charm", "class": "BANDIT", "sprite": "charm.png", "team": [112, 94], "levels": [61, 62],
+                   "rewards": {"balls": 3}, "dialogue": {"player_won": ["Charm: Not again! Sisters - smoke!"]}}},
+        ["hi_ore_task", "not:hi_charm6_battled"]),
+    _ev("Warden Lian", LIAN, {"flag": "hi_origin_ore", "gift_item": {"ORIGIN_ORE": 1}, "lines": [
+        "Lian: Sliggoo, dig gently... there! Origin Ore.", "{player_name} received the Origin Ore!"]},
+        ["hi_charm6_battled", "not:hi_origin_ore"]),
+])
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"flag": "hi_origin_ball", "gift_item": {"ORIGIN_BALL": 1, "TIME_BALM": 10, "SPACE_BALM": 10},
+                             "lines": [
+        "Your senior works the chain's pieces, the Origin Ore and a plain Poke Ball together...",
+        "Laventon: The Origin Ball! One of a kind - made for that one Pokemon.",
+        "Cyllene: And balms for the fight, from Calaba's recipes. Go.",
+        "{player_name} received the Origin Ball, 10 Time Balms and 10 Space Balms!"]}, ["hi_origin_ore", "not:hi_origin_ball"]),
+], "hi_origin_ore")   # ("The summit..." stays till the ore is found)
+_add6(JUB, "JUBILIFE_VILLAGE", 74, 30, _say(
+    "Cogita", "Cogita: Take the legend you caught with you. Time and space must stand together against it.", _look=COGITA,
+    condition=["hi_origin_ball", "not:hi_credits"]))
+for _k, _m in LATE_MAPS.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m
 for _m in MAPS.values():
