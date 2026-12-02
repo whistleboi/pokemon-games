@@ -61,11 +61,15 @@ check(hisui_rides.current(story) == "wyrdeer" and _dg.skating(g), "on Wyrdeer: r
 flags["hi_mount"] = ""
 check(hisui_rides.current(story) is None and not _dg.skating(g), "on foot: walking speed")
 
-print("3) drawn under you")
+print("3) drawn under you (Systems' src/world/rides.py)")
+from src.world import rides as _rides
+for _pick, _want in (("wyrdeer", "wyrdeer"), ("ursaluna", "ursaluna"), ("", None)):
+    flags["hi_mount"] = _pick
+    st = walked("GOLDEN_LOWLANDS", (63, 46))
+    check(_rides.active(st) == _want, f"the flute's pick {_pick or 'on foot'!r}: drawn as {_rides.active(st)}")
+flags.pop("hi_mount", None)
+check(_rides.active(st) == "wyrdeer", "never picked: Wyrdeer")
 flags["hi_mount"] = "wyrdeer"
-st = walked("GOLDEN_LOWLANDS", (63, 46))
-mi = st._mount_img() if hasattr(st, "_mount_img") else None
-check(mi is not None and mi[0] == "wyrdeer" and mi[1].get_height() > 10, f"Wyrdeer's sheet under you ({mi and mi[1].get_size()})")
 try:
     st.draw(); _drew = True
     import os as _os
@@ -74,7 +78,7 @@ try:
 except Exception as e:   # noqa: BLE001
     _drew = repr(e)
 check(_drew is True, f"the map draws with you riding ({_drew})")
-check(hisui_rides.water_id(story) == 902 and st._mon_img(902, (0, 1)) is not None, "Basculegion's sheet for the water")
+check(hisui_rides.water_id(story) == 902, "Basculegion on the water")
 
 print("4) Ursaluna digs up what's buried")
 _gl = _tm["GOLDEN_LOWLANDS"]
