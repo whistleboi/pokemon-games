@@ -612,6 +612,27 @@ for _k, _t in OGERPON_MASKS.items():
 
 # Story and key items: what each is for (the Bag shows it). Kept short, in our own words.
 STORY_TEXT = {
+    # (Hisui, hisui-2 12-02: Legends: Arceus's story items, in our words)
+    "AZELF_FANG": "A fang Azelf left behind at Lake Valor's cavern. Proof you passed its trial.",
+    "MESPRIT_PLUME": "A plume Mesprit left behind at Lake Verity's cavern. Proof you passed its trial.",
+    "UXIE_CLAW": "A claw Uxie left behind at Lake Acuity's cavern. Proof you passed its trial.",
+    "RED_CHAIN": "A chain woven from the lake beings' gifts. It can bind the mighty Pokemon of time and space.",
+    "ORIGIN_ORE": "A strange ore from Primeval Grotto, full of power from the rift. Made into the Origin Ball.",
+    "ORIGIN_BALL": "A Poke Ball made with Origin Ore, strong enough to hold a Pokemon from beyond the rift.",
+    "FOREST_BALM": "A balm Kleavor loves. Throw it at the frenzied Lord of the Woods to calm it.",
+    "MARSH_BALM": "A balm Lilligant loves. Throw it at the frenzied Lady of the Ridge to calm her.",
+    "VOLCANO_BALM": "A balm Arcanine loves. Throw it at the frenzied Lord of the Isle to calm it.",
+    "MOUNTAIN_BALM": "A balm Electrode loves. Throw it at the frenzied Lord of the Hollow to calm it.",
+    "SNOW_BALM": "A balm Avalugg loves. Throw it at the frenzied Lord of the Tundra to calm it.",
+    "SPACE_BALM": "A balm made for the frenzied Palkia. Throw it to calm the Pokemon of space.",
+    "TIME_BALM": "A balm made for the frenzied Dialga. Throw it to calm the Pokemon of time.",
+    "AZURE_BALM": "A balm for Arceus, given with the Azure Flute. Throw it while Arceus tests you.",
+    "AZURE_FLUTE": "A flute as blue as the sky. Play it at the Temple of Sinnoh to call Arceus.",
+    "CELESTICA_FLUTE": "A flute of the Celestica people. Play it to call the Pokemon you ride through Hisui.",
+    "BASCULEGION_FOOD": "Food Basculegion loves: a treat for your ride on the water.",
+    "ETERNAL_ICE": "Ice that never melts, from the Alabaster Icelands. Mysterious and very cold.",
+    "BLANK_PLATE": "A plate with no type of its own, left by Regigigas. One of Arceus's plates.",
+    "WALL_FRAGMENT": "A fragment of an old carved wall. Its markings tell a story of Hisui's past.",
     "AMULET_COIN": "While you have it, battles pay out twice the prize money.",
     "SHINY_CHARM": "A shining charm: shiny Pokemon turn up more often while you have it.",
     "OVAL_CHARM": "An oval charm: while you have it, the Day Care finds Eggs sooner.",

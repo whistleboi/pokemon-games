@@ -18,8 +18,21 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
 A = os.path.join(GAME, "assets")
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.normpath(os.path.join(
-    GAME, "..", "..", "..", "..", "sources", "Revival CH3 ENG 1.11", "Revival CH3 ENG 1.11", "Graphics"))
+
+
+def _sources():
+    """pokemon-games/sources: the nearest parent folder that holds it (a main checkout or a worktree)."""
+    d = GAME
+    while True:
+        if os.path.isdir(os.path.join(d, "sources")):
+            return os.path.join(d, "sources")
+        up = os.path.dirname(d)
+        if up == d:
+            return os.path.join(GAME, "..", "..", "sources")
+        d = up
+
+
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_sources(), "Revival CH3 ENG 1.11", "Revival CH3 ENG 1.11", "Graphics")
 FORMS = {("DIALGA_1", 483, "origin"), ("PALKIA_1", 484, "origin"), ("BURMY_1", 412, "sandy"), ("BURMY_2", 412, "trash")}
 
 

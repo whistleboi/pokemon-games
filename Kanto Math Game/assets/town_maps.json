@@ -2555557,7 +2555557,7 @@
       "Cogita: Take the legend you caught with you. Time and space must stand together against it."
      ]
     },
-    "_look": "sheet:hi_elder_f2.png",
+    "_look": "sheet:hi_cogita.png",
     "condition": [
      "hi_origin_ball",
      "not:hi_credits"
@@ -2574631,7 +2574631,7 @@
     {
      "text": "Cogita",
      "action": "EVENT",
-     "_look": "sheet:hi_elder_f2.png",
+     "_look": "sheet:hi_cogita.png",
      "event": {
       "flag": "hi_red_chain",
       "gift_item": {
@@ -2607642,7 +2607642,7 @@
       "battle": {
        "name": "Warden Ingo",
        "class": "WARDEN",
-       "sprite": "ingo.png",
+       "sprite": "ingo_hisui.png",
        "team": [
         67,
         114,
@@ -2629610,7 +2629610,7 @@
     {
      "text": "Cogita",
      "action": "EVENT",
-     "_look": "sheet:hi_elder_f2.png",
+     "_look": "sheet:hi_cogita.png",
      "event": {
       "flag": "hi_cogita_duty",
       "lines": [
@@ -2629633,7 +2629633,7 @@
        "Cogita: The lakes: Verity, Valor, Acuity. Their caverns open to whoever the tale is about."
       ]
      },
-     "_look": "sheet:hi_elder_f2.png",
+     "_look": "sheet:hi_cogita.png",
      "condition": [
       "hi_cogita_duty",
       "not:hi_red_chain"
@@ -2629677,7 +2629677,7 @@
     {
      "text": "Cogita",
      "action": "EVENT",
-     "_look": "sheet:hi_elder_f2.png",
+     "_look": "sheet:hi_cogita.png",
      "event": {
       "flag": "hi_plate_tasks",
       "lines": [
@@ -2629693,7 +2629693,7 @@
     {
      "text": "Cogita",
      "action": "EVENT",
-     "_look": "sheet:hi_elder_f2.png",
+     "_look": "sheet:hi_cogita.png",
      "event": {
       "flag": "hi_pixie_plate",
       "gift_item": {
@@ -2629719,7 +2629719,7 @@
     {
      "text": "Cogita",
      "action": "EVENT",
-     "_look": "sheet:hi_elder_f2.png",
+     "_look": "sheet:hi_cogita.png",
      "event": {
       "flag": "hi_rq94_task",
       "lines": [
@@ -2629735,7 +2629735,7 @@
     {
      "text": "Cogita",
      "action": "EVENT",
-     "_look": "sheet:hi_elder_f2.png",
+     "_look": "sheet:hi_cogita.png",
      "event": {
       "flag": "hi_rq94_done",
       "lines": [
@@ -2629762,7 +2629762,7 @@
        "Cogita: Thanks again for your help!"
       ]
      },
-     "_look": "sheet:hi_elder_f2.png",
+     "_look": "sheet:hi_cogita.png",
      "condition": [
       "hi_rq94_done"
      ]
@@ -2629833,7 +2629833,7 @@
    {
     "text": "Cogita",
     "action": "EVENT",
-    "_look": "sheet:hi_elder_f2.png",
+    "_look": "sheet:hi_cogita.png",
     "event": {
      "lines": [
       "Cogita: The plume, the fang and the claw. Then the tale is true. The Shrouded Ruins - come."
