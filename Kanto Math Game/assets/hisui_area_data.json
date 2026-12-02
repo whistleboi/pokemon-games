@@ -394,6 +394,11 @@
      "text": "Golden Lowlands",
      "target_area": "GOLDEN_LOWLANDS",
      "condition": "world:hisui_story:rank:2"
+    },
+    {
+     "text": "Ginkgo Landing",
+     "target_area": "GINKGO_LANDING",
+     "condition": "world:hisui_story:rank:3"
     }
    ],
    "next_area": "ASPIRATION_HILL"
@@ -2158,6 +2163,1109 @@
      "color": "RED"
     }
    ]
+  },
+  "SPRING_PATH": {
+   "area_type": "wild_route",
+   "route_name": "Spring Path",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Islespy Shore",
+     "target_area": "ISLESPY_SHORE"
+    },
+    {
+     "text": "Windbreak Stand",
+     "target_area": "WINDBREAK_STAND"
+    }
+   ],
+   "next_area": "ISLESPY_SHORE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SPRING_PATH_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Islespy Shore",
+     "action": "EXIT",
+     "target_area": "ISLESPY_SHORE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Windbreak Stand",
+     "action": "EXIT",
+     "target_area": "WINDBREAK_STAND",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "ISLESPY_SHORE": {
+   "area_type": "wild_route",
+   "route_name": "Islespy Shore",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Spring Path",
+     "target_area": "SPRING_PATH"
+    },
+    {
+     "text": "Seagrass Haven",
+     "target_area": "SEAGRASS_HAVEN"
+    },
+    {
+     "text": "Castaway Shore",
+     "target_area": "CASTAWAY_SHORE"
+    }
+   ],
+   "next_area": "SPRING_PATH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "ISLESPY_SHORE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Spring Path",
+     "action": "EXIT",
+     "target_area": "SPRING_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Seagrass Haven",
+     "action": "EXIT",
+     "target_area": "SEAGRASS_HAVEN",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Castaway Shore",
+     "action": "EXIT",
+     "target_area": "CASTAWAY_SHORE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SEAGRASS_HAVEN": {
+   "area_type": "wild_route",
+   "route_name": "Seagrass Haven",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Islespy Shore",
+     "target_area": "ISLESPY_SHORE"
+    },
+    {
+     "text": "Firespit Island",
+     "target_area": "FIRESPIT_ISLAND"
+    },
+    {
+     "text": "Veilstone Cape",
+     "target_area": "VEILSTONE_CAPE"
+    }
+   ],
+   "next_area": "ISLESPY_SHORE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SEAGRASS_HAVEN_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Islespy Shore",
+     "action": "EXIT",
+     "target_area": "ISLESPY_SHORE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Firespit Island",
+     "action": "EXIT",
+     "target_area": "FIRESPIT_ISLAND",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Veilstone Cape",
+     "action": "EXIT",
+     "target_area": "VEILSTONE_CAPE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "FIRESPIT_ISLAND": {
+   "area_type": "wild_route",
+   "route_name": "Firespit Island",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Seagrass Haven",
+     "target_area": "SEAGRASS_HAVEN"
+    },
+    {
+     "text": "Veilstone Cape",
+     "target_area": "VEILSTONE_CAPE"
+    },
+    {
+     "text": "Lunker’s Lair",
+     "target_area": "LUNKERS_LAIR"
+    }
+   ],
+   "next_area": "SEAGRASS_HAVEN",
+   "battle_type": "grass",
+   "wild_pool_percentages": "FIRESPIT_ISLAND_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE NOBLE ARCANINE",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_volcano_balms",
+     "flag_condition": "not hi_arcanine_calmed"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Seagrass Haven",
+     "action": "EXIT",
+     "target_area": "SEAGRASS_HAVEN",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Veilstone Cape",
+     "action": "EXIT",
+     "target_area": "VEILSTONE_CAPE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Lunker’s Lair",
+     "action": "EXIT",
+     "target_area": "LUNKERS_LAIR",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 2040,
+    "name": "Noble Arcanine",
+    "level": 36,
+    "victory_flag": "hi_arcanine_calmed",
+    "condition": "hi_volcano_balms",
+    "no_catch": true,
+    "noble": {
+     "gauge": 5,
+     "balm": "VOLCANO_BALM"
+    },
+    "won": [
+     "The fire round Arcanine dies down. It lifts its head - a lord, calm at last.",
+     "Palina: Lord Arcanine!"
+    ]
+   }
+  },
+  "WINDBREAK_STAND": {
+   "area_type": "wild_route",
+   "route_name": "Windbreak Stand",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Spring Path",
+     "target_area": "SPRING_PATH"
+    },
+    {
+     "text": "Castaway Shore",
+     "target_area": "CASTAWAY_SHORE"
+    },
+    {
+     "text": "Ginkgo Landing",
+     "target_area": "GINKGO_LANDING"
+    }
+   ],
+   "next_area": "SPRING_PATH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "WINDBREAK_STAND_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Spring Path",
+     "action": "EXIT",
+     "target_area": "SPRING_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Castaway Shore",
+     "action": "EXIT",
+     "target_area": "CASTAWAY_SHORE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ginkgo Landing",
+     "action": "EXIT",
+     "target_area": "GINKGO_LANDING",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "CASTAWAY_SHORE": {
+   "area_type": "wild_route",
+   "route_name": "Castaway Shore",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Islespy Shore",
+     "target_area": "ISLESPY_SHORE"
+    },
+    {
+     "text": "Windbreak Stand",
+     "target_area": "WINDBREAK_STAND"
+    },
+    {
+     "text": "Veilstone Cape",
+     "target_area": "VEILSTONE_CAPE"
+    },
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE_WEST"
+    },
+    {
+     "text": "Seaside Hollow",
+     "target_area": "SEASIDE_HOLLOW"
+    }
+   ],
+   "next_area": "ISLESPY_SHORE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "CASTAWAY_SHORE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Islespy Shore",
+     "action": "EXIT",
+     "target_area": "ISLESPY_SHORE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Windbreak Stand",
+     "action": "EXIT",
+     "target_area": "WINDBREAK_STAND",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Veilstone Cape",
+     "action": "EXIT",
+     "target_area": "VEILSTONE_CAPE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE_WEST",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Seaside Hollow",
+     "action": "EXIT",
+     "target_area": "SEASIDE_HOLLOW",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "VEILSTONE_CAPE": {
+   "area_type": "wild_route",
+   "route_name": "Veilstone Cape",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Seagrass Haven",
+     "target_area": "SEAGRASS_HAVEN"
+    },
+    {
+     "text": "Firespit Island",
+     "target_area": "FIRESPIT_ISLAND"
+    },
+    {
+     "text": "Castaway Shore",
+     "target_area": "CASTAWAY_SHORE"
+    },
+    {
+     "text": "Lunker’s Lair",
+     "target_area": "LUNKERS_LAIR"
+    },
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE"
+    }
+   ],
+   "next_area": "SEAGRASS_HAVEN",
+   "battle_type": "grass",
+   "wild_pool_percentages": "VEILSTONE_CAPE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Seagrass Haven",
+     "action": "EXIT",
+     "target_area": "SEAGRASS_HAVEN",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Firespit Island",
+     "action": "EXIT",
+     "target_area": "FIRESPIT_ISLAND",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Castaway Shore",
+     "action": "EXIT",
+     "target_area": "CASTAWAY_SHORE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Lunker’s Lair",
+     "action": "EXIT",
+     "target_area": "LUNKERS_LAIR",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "LUNKERS_LAIR": {
+   "area_type": "wild_route",
+   "route_name": "Lunker’s Lair",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Firespit Island",
+     "target_area": "FIRESPIT_ISLAND"
+    },
+    {
+     "text": "Veilstone Cape",
+     "target_area": "VEILSTONE_CAPE"
+    },
+    {
+     "text": "Sand’s Reach",
+     "target_area": "SANDS_REACH"
+    }
+   ],
+   "next_area": "FIRESPIT_ISLAND",
+   "battle_type": "grass",
+   "wild_pool_percentages": "LUNKERS_LAIR_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Firespit Island",
+     "action": "EXIT",
+     "target_area": "FIRESPIT_ISLAND",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Veilstone Cape",
+     "action": "EXIT",
+     "target_area": "VEILSTONE_CAPE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sand’s Reach",
+     "action": "EXIT",
+     "target_area": "SANDS_REACH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "GINKGO_LANDING": {
+   "area_type": "wild_route",
+   "route_name": "Ginkgo Landing",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Windbreak Stand",
+     "target_area": "WINDBREAK_STAND"
+    },
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE_WEST"
+    },
+    {
+     "text": "Aipom Hill",
+     "target_area": "AIPOM_HILL"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "WINDBREAK_STAND",
+   "battle_type": "grass",
+   "wild_pool_percentages": "GINKGO_LANDING_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Windbreak Stand",
+     "action": "EXIT",
+     "target_area": "WINDBREAK_STAND",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE_WEST",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Aipom Hill",
+     "action": "EXIT",
+     "target_area": "AIPOM_HILL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "TRANQUILITY_COVE_WEST": {
+   "area_type": "wild_route",
+   "route_name": "Tranquility Cove",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Castaway Shore",
+     "target_area": "CASTAWAY_SHORE"
+    },
+    {
+     "text": "Ginkgo Landing",
+     "target_area": "GINKGO_LANDING"
+    },
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE"
+    },
+    {
+     "text": "Aipom Hill",
+     "target_area": "AIPOM_HILL"
+    },
+    {
+     "text": "Hideaway Bay",
+     "target_area": "BATHERS_LAGOON"
+    }
+   ],
+   "next_area": "CASTAWAY_SHORE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "TRANQUILITY_COVE_WEST_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Castaway Shore",
+     "action": "EXIT",
+     "target_area": "CASTAWAY_SHORE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Ginkgo Landing",
+     "action": "EXIT",
+     "target_area": "GINKGO_LANDING",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Aipom Hill",
+     "action": "EXIT",
+     "target_area": "AIPOM_HILL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Hideaway Bay",
+     "action": "EXIT",
+     "target_area": "BATHERS_LAGOON",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "TRANQUILITY_COVE": {
+   "area_type": "wild_route",
+   "route_name": "Tranquility Cove",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Veilstone Cape",
+     "target_area": "VEILSTONE_CAPE"
+    },
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE_WEST"
+    },
+    {
+     "text": "Sand’s Reach",
+     "target_area": "SANDS_REACH"
+    },
+    {
+     "text": "Hideaway Bay",
+     "target_area": "BATHERS_LAGOON"
+    },
+    {
+     "text": "Deadwood Haunt",
+     "target_area": "DEADWOOD_HAUNT"
+    }
+   ],
+   "next_area": "VEILSTONE_CAPE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "TRANQUILITY_COVE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Veilstone Cape",
+     "action": "EXIT",
+     "target_area": "VEILSTONE_CAPE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE_WEST",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sand’s Reach",
+     "action": "EXIT",
+     "target_area": "SANDS_REACH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Hideaway Bay",
+     "action": "EXIT",
+     "target_area": "BATHERS_LAGOON",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Deadwood Haunt",
+     "action": "EXIT",
+     "target_area": "DEADWOOD_HAUNT",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SANDS_REACH": {
+   "area_type": "wild_route",
+   "route_name": "Sand’s Reach",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Lunker’s Lair",
+     "target_area": "LUNKERS_LAIR"
+    },
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE"
+    },
+    {
+     "text": "Tombolo Walk",
+     "target_area": "TOMBOLO_WALK"
+    }
+   ],
+   "next_area": "LUNKERS_LAIR",
+   "battle_type": "grass",
+   "wild_pool_percentages": "SANDS_REACH_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Lunker’s Lair",
+     "action": "EXIT",
+     "target_area": "LUNKERS_LAIR",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tombolo Walk",
+     "action": "EXIT",
+     "target_area": "TOMBOLO_WALK",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "AIPOM_HILL": {
+   "area_type": "wild_route",
+   "route_name": "Aipom Hill",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Ginkgo Landing",
+     "target_area": "GINKGO_LANDING"
+    },
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE_WEST"
+    },
+    {
+     "text": "Hideaway Bay",
+     "target_area": "BATHERS_LAGOON"
+    }
+   ],
+   "next_area": "GINKGO_LANDING",
+   "battle_type": "grass",
+   "wild_pool_percentages": "AIPOM_HILL_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Ginkgo Landing",
+     "action": "EXIT",
+     "target_area": "GINKGO_LANDING",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE_WEST",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Hideaway Bay",
+     "action": "EXIT",
+     "target_area": "BATHERS_LAGOON",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "BATHERS_LAGOON": {
+   "area_type": "wild_route",
+   "route_name": "Hideaway Bay",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE_WEST"
+    },
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE"
+    },
+    {
+     "text": "Aipom Hill",
+     "target_area": "AIPOM_HILL"
+    },
+    {
+     "text": "Deadwood Haunt",
+     "target_area": "DEADWOOD_HAUNT"
+    }
+   ],
+   "next_area": "TRANQUILITY_COVE_WEST",
+   "battle_type": "grass",
+   "wild_pool_percentages": "BATHERS_LAGOON_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE_WEST",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Aipom Hill",
+     "action": "EXIT",
+     "target_area": "AIPOM_HILL",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Deadwood Haunt",
+     "action": "EXIT",
+     "target_area": "DEADWOOD_HAUNT",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "DEADWOOD_HAUNT": {
+   "area_type": "wild_route",
+   "route_name": "Deadwood Haunt",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Tranquility Cove",
+     "target_area": "TRANQUILITY_COVE"
+    },
+    {
+     "text": "Hideaway Bay",
+     "target_area": "BATHERS_LAGOON"
+    },
+    {
+     "text": "Tombolo Walk",
+     "target_area": "TOMBOLO_WALK"
+    }
+   ],
+   "next_area": "TRANQUILITY_COVE",
+   "battle_type": "grass",
+   "wild_pool_percentages": "DEADWOOD_HAUNT_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Tranquility Cove",
+     "action": "EXIT",
+     "target_area": "TRANQUILITY_COVE",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Hideaway Bay",
+     "action": "EXIT",
+     "target_area": "BATHERS_LAGOON",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Tombolo Walk",
+     "action": "EXIT",
+     "target_area": "TOMBOLO_WALK",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "TOMBOLO_WALK": {
+   "area_type": "wild_route",
+   "route_name": "Tombolo Walk",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Sand’s Reach",
+     "target_area": "SANDS_REACH"
+    },
+    {
+     "text": "Deadwood Haunt",
+     "target_area": "DEADWOOD_HAUNT"
+    },
+    {
+     "text": "Jubilife Village",
+     "target_area": "HISUI_JUBILIFE"
+    }
+   ],
+   "next_area": "SANDS_REACH",
+   "battle_type": "grass",
+   "wild_pool_percentages": "TOMBOLO_WALK_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Sand’s Reach",
+     "action": "EXIT",
+     "target_area": "SANDS_REACH",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Deadwood Haunt",
+     "action": "EXIT",
+     "target_area": "DEADWOOD_HAUNT",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Jubilife Village",
+     "action": "EXIT",
+     "target_area": "HISUI_JUBILIFE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "SEASIDE_HOLLOW": {
+   "area_type": "wild_route",
+   "route_name": "Seaside Hollow",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Castaway Shore",
+     "target_area": "CASTAWAY_SHORE"
+    }
+   ],
+   "next_area": "CASTAWAY_SHORE",
+   "battle_type": "cave",
+   "wild_pool_percentages": "SEASIDE_HOLLOW_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Castaway Shore",
+     "action": "EXIT",
+     "target_area": "CASTAWAY_SHORE",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
   }
  },
  "FLOARO_GARDENS_PERCENTAGES": {
@@ -2550,5 +3658,193 @@
   "415": 1,
   "41": 1,
   "42": 1
+ },
+ "SPRING_PATH_PERCENTAGES": {
+  "454": 29,
+  "400": 23,
+  "55": 17,
+  "398": 11,
+  "393": 7,
+  "198": 7,
+  "414": 6,
+  "394": 1
+ },
+ "ISLESPY_SHORE_PERCENTAGES": {
+  "198": 35,
+  "364": 25,
+  "224": 15,
+  "365": 12,
+  "425": 5,
+  "395": 5,
+  "426": 3
+ },
+ "SEAGRASS_HAVEN_PERCENTAGES": {
+  "422": 65,
+  "423": 35
+ },
+ "FIRESPIT_ISLAND_PERCENTAGES": {
+  "126": 45,
+  "75": 27,
+  "414": 15,
+  "38": 7,
+  "240": 5
+ },
+ "WINDBREAK_STAND_PERCENTAGES": {
+  "47": 13,
+  "396": 10,
+  "425": 10,
+  "2039": 10,
+  "414": 10,
+  "267": 7,
+  "269": 7,
+  "234": 7,
+  "397": 6,
+  "426": 6,
+  "198": 3,
+  "114": 3,
+  "454": 3,
+  "67": 3
+ },
+ "CASTAWAY_SHORE_PERCENTAGES": {
+  "198": 43,
+  "66": 11,
+  "451": 11,
+  "414": 8,
+  "431": 6,
+  "46": 5,
+  "234": 3,
+  "267": 3,
+  "269": 3,
+  "47": 3,
+  "67": 2,
+  "37": 2,
+  "224": 1,
+  "25": 1
+ },
+ "VEILSTONE_CAPE_PERCENTAGES": {
+  "431": 24,
+  "198": 24,
+  "267": 15,
+  "269": 15,
+  "422": 10,
+  "432": 5,
+  "2039": 3,
+  "37": 3,
+  "423": 2
+ },
+ "LUNKERS_LAIR_PERCENTAGES": {
+  "425": 33,
+  "72": 22,
+  "426": 20,
+  "73": 15,
+  "2044": 11
+ },
+ "GINKGO_LANDING_PERCENTAGES": {
+  "198": 21,
+  "425": 18,
+  "431": 12,
+  "396": 9,
+  "363": 9,
+  "451": 9,
+  "397": 5,
+  "426": 5,
+  "414": 3,
+  "114": 3,
+  "432": 2,
+  "365": 2,
+  "452": 2
+ },
+ "TRANQUILITY_COVE_WEST_PERCENTAGES": {
+  "425": 25,
+  "397": 20,
+  "426": 14,
+  "418": 13,
+  "396": 13,
+  "419": 8,
+  "398": 4,
+  "175": 3,
+  "176": 1
+ },
+ "TRANQUILITY_COVE_PERCENTAGES": {
+  "422": 39,
+  "397": 20,
+  "425": 20,
+  "426": 10,
+  "398": 6,
+  "175": 4,
+  "176": 1
+ },
+ "SANDS_REACH_PERCENTAGES": {
+  "396": 31,
+  "425": 31,
+  "397": 19,
+  "426": 19
+ },
+ "AIPOM_HILL_PERCENTAGES": {
+  "190": 27,
+  "198": 13,
+  "418": 13,
+  "431": 12,
+  "414": 10,
+  "415": 10,
+  "419": 7,
+  "432": 3,
+  "114": 2,
+  "424": 2,
+  "133": 1
+ },
+ "BATHERS_LAGOON_PERCENTAGES": {
+  "198": 15,
+  "267": 9,
+  "269": 9,
+  "396": 8,
+  "425": 8,
+  "397": 8,
+  "426": 8,
+  "54": 7,
+  "55": 6,
+  "363": 5,
+  "175": 4,
+  "418": 3,
+  "190": 3,
+  "364": 2,
+  "419": 2,
+  "424": 2,
+  "113": 1,
+  "440": 1
+ },
+ "DEADWOOD_HAUNT_PERCENTAGES": {
+  "396": 23,
+  "425": 23,
+  "397": 14,
+  "426": 14,
+  "441": 11,
+  "355": 7,
+  "356": 4,
+  "477": 2,
+  "398": 2
+ },
+ "TOMBOLO_WALK_PERCENTAGES": {
+  "396": 24,
+  "425": 24,
+  "113": 23,
+  "397": 14,
+  "426": 14
+ },
+ "SEASIDE_HOLLOW_PERCENTAGES": {
+  "198": 43,
+  "66": 11,
+  "451": 11,
+  "414": 8,
+  "431": 6,
+  "46": 5,
+  "234": 3,
+  "267": 3,
+  "269": 3,
+  "47": 3,
+  "67": 2,
+  "37": 2,
+  "224": 1,
+  "25": 1
  }
 }
