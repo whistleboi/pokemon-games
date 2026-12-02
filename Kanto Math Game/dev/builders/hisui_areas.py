@@ -160,6 +160,23 @@ def outbreaks(hisui, hisui_wild):
     return {"source": src and "kanto_handoff/hisui_rom_tools/ploutbreaks.py", "areas": out}
 
 
+def training():
+    """Batch 8 (hisui-2): the Training Grounds' teams for src/world/hisui_training.py - town_maps/hisui_training.json
+    (pltraining.py, the file's trainer files); moves our game lacks dropped (none today)."""
+    src = json.load(open(os.path.join(HERE, "town_maps", "hisui_training.json"), encoding="utf-8"))
+    moves = set(json.load(open(os.path.join(GAME, "assets", "moves.json"), encoding="utf-8")))
+
+    def keep(e):
+        e = dict(e)
+        e["moves"] = {k: [m for m in v if m in moves] for k, v in (e.get("moves") or {}).items()}
+        if e.get("by_starter"):
+            e["by_starter"] = {k: keep(v) for k, v in e["by_starter"].items()}
+        return e
+    return {"regular": {k: keep(v) for k, v in src["regular"].items()},
+            "tenacity": {c: [dict(p, tiers=[keep(t) for t in p["tiers"]]) for p in ps] for c, ps in src["tenacity"].items()},
+            "solitude": {k: keep(v) for k, v in src["solitude"].items()}}
+
+
 def main():
     from town_maps import hisui
     import hisui_wild
@@ -201,6 +218,7 @@ def main():
                                    "weather": "SNOW" if ar == "ha_area05" else "RAIN", "show": True}]
         sp[key] = e
     data["HISUI_OUTBREAKS"] = outbreaks(hisui, hisui_wild)
+    data["HISUI_TRAINING"] = training()
     json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     hisui_wild.PLACES.clear()
     hisui_wild.PLACES.update(dict(routes))

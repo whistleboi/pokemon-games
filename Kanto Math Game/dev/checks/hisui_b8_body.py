@@ -162,4 +162,82 @@ shown.clear()
 MO.event(_St(), {"world": "hisui_outbreaks", "aguav": True}, [], shown.append)
 check(story.inventory["AGUAV_BERRY"] == 0 and len(shown[0]) >= 2, f"an Aguav Berry: Munchlax tells the outbreaks ({shown[0][1:3]})")
 _se.area_weather = _real
+
+print("6) the Training Grounds (src/world/hisui_training.py)")
+from src.world import hisui_training as TG
+TD = g.loader.area_data.get("HISUI_TRAINING", {})
+check(len(TD.get("regular", {})) == 12 and sorted(TD.get("tenacity", {})) == ["diamond", "galaxy", "pearl"]
+      and len(TD.get("solitude", {})) == 242, "Ingo's 12 regular battles, three Tenacity groups, 242 Solitude foes")
+check(TD["solitude"]["63"]["team"] == [122] and TD["solitude"]["63"]["moves"]["122"] == ["MIMIC"]
+      and TD["solitude"]["399"]["team"] == [133] and TD["solitude"]["399"]["levels"] == [50],
+      "Solitude: Abra meets the Mimic-only Mr. Mime 84 (Gared's hint); Bidoof an Eevee 50 (Serebii)")
+ing = [c for c in opts(J) if (c.get("event") or {}).get("world") == "hisui_training"]
+check(len(ing) == 3 + 1 + 12 + 1 and all("hi_db_training" in c["condition"] for c in ing),
+      f"Ingo (3 paths + Solitude), the two boards (12 battles), Gared - after Kamado's word ({len(ing)})")
+check(live(ev(J, "hi_db_training")), "Kamado sends you to the Training Grounds after Daybreak")
+flags["hi_db_training"] = True
+went = []
+_go0 = TG._go
+TG._go = lambda state, info, flag, lines: went.append((info["name"], info["team"], info["levels"], flag))
+class _St2:
+    game = g
+said2 = []
+for k in [k for k in flags if k.startswith(("hi_ten_", "hi_solo_", "hi_db_adaman_hope"))]:
+    del flags[k]
+TG.event(_St2(), {"world": "hisui_training", "tenacity": "diamond"}, [], said2.append)
+check(not went and "isn't riding" in said2[-1][-1], "the Diamond Clan's path waits on Adaman's Hope")
+TG.event(_St2(), {"world": "hisui_training", "tenacity": "galaxy"}, [], said2.append)
+for _ in range(3):
+    flags[TG.WON] = True
+    TG.event(_St2(), {"world": "hisui_training", "tenacity": "galaxy"}, [], said2.append)
+check([w[0] for w in went] == ["Zisu", "Beni", "Commander Kamado"] and went[0][1:3] == ([78, 428, 392], [62, 62, 63])
+      and TG.tier(g, "galaxy") == 2, f"Tenacity: Zisu, Beni, Kamado in a row (tier 1: the file's), then tier 2 ({went[0]})")
+went.clear()
+TG.event(_St2(), {"world": "hisui_training", "tenacity": "galaxy"}, [], said2.append)
+TG.event(_St2(), {"world": "hisui_training", "tenacity": "galaxy"}, [], said2.append)   # (lost: no win flag)
+check(len(went) == 1 and went[0][2] == [64, 65, 65] and "ends here" in said2[-1][-1] and not flags.get(TG.RUN),
+      "a loss ends the run; tier 2 is the file's _02 team")
+team0 = list(story.player_team)
+from src.pokemon.data import Pokemon
+abra = Pokemon(g.loader.fetch_specific(63), g.assets, size_mult=3.125); abra.level = 30
+story.player_team[:] = [abra]
+went.clear()
+TG.event(_St2(), {"world": "hisui_training", "solitude": True}, [], said2.append)
+check(went and went[0][1:] == ([122], [84], "hi_solo_63"), f"Solitude with a lone Abra: Mr. Mime 84, mark hi_solo_63 ({went})")
+flags["hi_solo_63"] = True
+c0 = story.inventory.get("RARE_CANDY", 0)
+TG.event(_St2(), {"world": "hisui_training", "solitude": True}, [], said2.append)
+check(story.inventory.get("RARE_CANDY", 0) == c0 + 1, "a first Solitude win pays a Rare Candy, once")
+story.player_team[:] = team0
+for s_ in TG.GARED:
+    flags["hi_solo_%d" % s_] = True
+TG.event(_St2(), {"world": "hisui_training", "gared": True}, [], said2.append)
+check(flags.get("hi_gared_paid") and TG.condition(story, "gared_done"), "Gared's fifteen: his prize")
+
+print("7) in the game: Ingo's board on Jubilife's map, an outbreak spot on a walked map")
+TG._go = _go0
+flags["move_offer_hisui"] = True   # (the Champion's move offer: not this check's)
+st = town("HISUI_JUBILIFE", (20, 18))
+ok = talk(st, "Battle Bren")
+_btn = next((x for x in getattr(st, "hover_buttons", []) if "Bren" in str(getattr(x, "text", ""))), None)
+if _btn is not None:   # (six battles on the board: the pick menu - press Bren's)
+    _btn.callback(); settle(80)
+b = until({"TrainerIntroState", "TrainerBattleState"})
+check(ok and team_of(b) == [(413, 55), (700, 55), (423, 56)], f"Ingo's board: Bren's file team ({ok}, {team_of(b)}, {type(b).__name__}, {said[-3:]})")
+flags["hi_db_mmo1_brief"] = True
+flags.pop("hi_mmo_done_ha_area01", None)
+flags.pop("hi_db_mmo1", None)
+flags[MO.STATE] = {}
+spots = MO.today(g, "ha_area01")
+area_spots = {s_[3]: s_ for s_ in OB["ha_area01"]["spots"]}
+fl = next(f for f in spots if area_spots[f][0] in _tm)
+mk = area_spots[fl][0]
+spot = next(c for c in opts(_tm[mk]) if (c.get("event") or {}).get("spot") == fl)
+x, y = spot["event"]["at"]
+st = walked(mk, (x, y + 1))
+pk = MO.pack(g, fl)["waves"][0]["species"]
+MO.event(st, spot["event"], [], lambda ls: said.extend(ls))
+enc = getattr(st, "encounter", None)
+check(enc is not None and int(enc.payload.id) == int(pk) and getattr(st, "mode", "") == "CHOICE",
+      f"walking up to {fl} on {mk}: one of its pack meets you on the map ({pk}, {getattr(enc, 'payload', None) and enc.payload.id})")
 print(f"##### {len(fails)} failures")

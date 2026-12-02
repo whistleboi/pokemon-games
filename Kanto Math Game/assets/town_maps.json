@@ -2552908,13 +2552908,13 @@
    "ccccccccccc...cccccc........c........ccccccccccccccccccccc..cc...............cccccccccccccccccccccccccccc",
    "cccccccccc...ccccccc.........cc......ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
    "cccccccccc...cccccccc..........c.....cccccccccccccccccccc....................cccccccccccccccccccccccccccc",
-   "ccccccccc....cccccccc.........ccc.....ccccccccccccccccccc....................cccccccccccccccccccccccccccc",
-   "ccccccccc...cccccccc.........ccc.....ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
+   "ccccccccc....ccccccccN...N....ccc.....ccccccccccccccccccc....................cccccccccccccccccccccccccccc",
+   "ccccccccc...ccccccccN........ccc.....ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
    "cccccccc....cccccccN.........cc......ccccccccccccccccccccc....c...........ccc.ccccccccccccccccccccccccccc",
-   "cccccccc...cccccccc.........c...c....ccccccccccccccccccccc..\".ccccccc....cc...ccccccccccccccccccccccccccc",
+   "cccccccc...cccccccc.....N...c...c....ccccccccccccccccccccc..\".ccccccc....cc...ccccccccccccccccccccccccccc",
    "cccccccc...ccccccc....N.....c...c....ccccc..cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
    "cccccccc.....cc....N.......c.........ccccc...ccccc...cccccccccccccc.......c....cccccccccccccccccccccccccc",
-   "ccccccccc.................cc.....cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
+   "ccccccccc..............N..cc.....cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
    "ccccccccccc.........NN....c......c......cc....sD.....ccc..cccccccccccccc.......cccccccccccccccccccccccccc",
    "cccccccccccc.......cc....cc..........................cccc.ccccccccccccccc......cccccccccccccccccccccccccc",
    "cccccccccccccc.....cc...c........................N.N.......cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
@@ -2553009,6 +2553009,223 @@
    },
    [
     {
+     "text": "Path of Tenacity: Galaxy Team",
+     "action": "EVENT",
+     "_look": "sheet:hi_ingo.png",
+     "event": {
+      "world": "hisui_training",
+      "tenacity": "galaxy",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training",
+      "world:hisui_training:clan:galaxy"
+     ]
+    },
+    {
+     "text": "Path of Tenacity: Diamond Clan",
+     "action": "EVENT",
+     "_look": "sheet:hi_ingo.png",
+     "event": {
+      "world": "hisui_training",
+      "tenacity": "diamond",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training",
+      "world:hisui_training:clan:diamond"
+     ]
+    },
+    {
+     "text": "Path of Tenacity: Pearl Clan",
+     "action": "EVENT",
+     "_look": "sheet:hi_ingo.png",
+     "event": {
+      "world": "hisui_training",
+      "tenacity": "pearl",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training",
+      "world:hisui_training:clan:pearl"
+     ]
+    },
+    {
+     "text": "Path of Solitude",
+     "action": "EVENT",
+     "_look": "sheet:hi_ingo.png",
+     "event": {
+      "world": "hisui_training",
+      "solitude": true,
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Battle Ingo",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "ingo",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Ingo - tougher",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "ingo2",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Mai",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "mai",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Sabi",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "sabi",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Ress",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "ress",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Ingo - with alphas",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "ingo3",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Battle Bren",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "bren",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Wenton",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "wenton",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Zisu",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "zisu",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Your senior",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "senior",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Kamado",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "kamado",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    },
+    {
+     "text": "Battle Beni",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "world": "hisui_training",
+      "regular": "beni",
+      "lines": []
+     },
+     "condition": [
+      "hi_db_training"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Zisu",
      "action": "EVENT",
      "event": {
@@ -2553051,6 +2553268,22 @@
      ]
     }
    ],
+   {
+    "text": "Commander Kamado",
+    "action": "EVENT",
+    "_look": "sheet:hi_kamado.png",
+    "event": {
+     "flag": "hi_db_training",
+     "lines": [
+      "Kamado: I once thought Pokemon were terrifying. You helped me see otherwise - and now some in this village enjoy battling with them.",
+      "Kamado: I've had Ingo lay out new kinds of battle at the Training Grounds. Ask him about them."
+     ]
+    },
+    "condition": [
+     "hi_daybreak",
+     "not:hi_db_training"
+    ]
+   },
    [
     {
      "text": "Akari",
@@ -2553184,6 +2553417,21 @@
      ]
     }
    ],
+   {
+    "text": "Gared",
+    "action": "EVENT",
+    "_look": "sheet:hi_security_m.png",
+    "event": {
+     "world": "hisui_training",
+     "gared": true,
+     "lines": [
+      "Gared: Have you tried Ingo's Path of Solitude? Here's my challenge: win it with Bidoof, Wormadam, Kleavor, Bastiodon, Wurmple, Rotom, Magikarp, Lilligant, Eevee, Kricketot, Abra, Roselia, Sneasel, Blissey and Roserade!"
+     ]
+    },
+    "condition": [
+     "hi_db_training"
+    ]
+   },
    [
     {
      "text": "Ingo",

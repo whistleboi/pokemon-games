@@ -2301,6 +2301,30 @@ for _area, _a in OUTBREAKS.items():
                                                                      "at": [_x, _y]},
                                   ["world:hisui_outbreaks:spot:" + _fl], no_tag=True))
 
+# ---- the Training Grounds after Daybreak (src/world/hisui_training.py): Kamado asks you there; Ingo's Path of Tenacity /
+# Path of Solitude; two Security Corps boards for Ingo's regular battles (PLA's list); Gared's fifteen (requests 261-275)
+_TGO = ["hi_db_training"]
+_add6(JUB, "JUBILIFE_VILLAGE", 24, 19, _ev("Commander Kamado", KAMADO, {"flag": "hi_db_training", "lines": [
+    "Kamado: I once thought Pokemon were terrifying. You helped me see otherwise - and now some in this village enjoy"
+    " battling with them.", "Kamado: I've had Ingo lay out new kinds of battle at the Training Grounds. Ask him about them."]},
+    [DAWN, "not:hi_db_training"]))
+_add6(JUB, "JUBILIFE_VILLAGE", 21, 16, [
+    _ev("Path of Tenacity: " + _cn, INGO, {"world": "hisui_training", "tenacity": _ck, "lines": []},
+        _TGO + ["world:hisui_training:clan:" + _ck])
+    for _ck, _cn in (("galaxy", "Galaxy Team"), ("diamond", "Diamond Clan"), ("pearl", "Pearl Clan"))] + [
+    _ev("Path of Solitude", INGO, {"world": "hisui_training", "solitude": True, "lines": []}, _TGO),
+])
+_REG = [("bren", "Bren"), ("wenton", "Wenton"), ("zisu", "Zisu"), ("senior", "Your senior"), ("kamado", "Kamado"),
+        ("beni", "Beni"), ("ingo", "Ingo"), ("ingo2", "Ingo - tougher"), ("mai", "Mai"), ("sabi", "Sabi"), ("ress", "Ress"),
+        ("ingo3", "Ingo - with alphas")]
+for _i, (_x, _y) in enumerate(((17, 16), (25, 16))):
+    _add6(JUB, "JUBILIFE_VILLAGE", _x, _y, [
+        _ev("Battle " + _nm, GUARD_M if _i == 0 else GUARD_F, {"world": "hisui_training", "regular": _rk, "lines": []}, _TGO)
+        for _rk, _nm in _REG[_i * 6:_i * 6 + 6]])
+_add6(JUB, "JUBILIFE_VILLAGE", 23, 22, _ev("Gared", GUARD_M, {"world": "hisui_training", "gared": True, "lines": [
+    "Gared: Have you tried Ingo's Path of Solitude? Here's my challenge: win it with Bidoof, Wormadam, Kleavor, Bastiodon,"
+    " Wurmple, Rotom, Magikarp, Lilligant, Eevee, Kricketot, Abra, Roselia, Sneasel, Blissey and Roserade!"]}, _TGO))
+
 for _k, _m in LATE7.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m
