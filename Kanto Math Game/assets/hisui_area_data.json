@@ -782,7 +782,8 @@
     "condition": "hi_volo_lead",
     "won": [
      "The alpha Vespiquen drops - something gleams where it hovered."
-    ]
+    ],
+    "alpha": true
    },
    "story_weather": [
     {
@@ -1795,7 +1796,8 @@
     "condition": "hi_db_onix_task",
     "won": [
      "The alpha Onix stops thrashing... and starts to dig."
-    ]
+    ],
+    "alpha": true
    },
    "story_weather": [
     {
@@ -7273,9 +7275,11 @@
       "condition": "hi_plate_tasks",
       "won": [
        "Mesprit is calm."
-      ]
+      ],
+      "alpha": false
      }
-    ]
+    ],
+    "alpha": true
    },
    "story_weather": [
     {
@@ -7352,9 +7356,11 @@
       "condition": "hi_plate_tasks",
       "won": [
        "Azelf is calm."
-      ]
+      ],
+      "alpha": false
      }
-    ]
+    ],
+    "alpha": true
    },
    "alt_forms": {
     "enabled": true,
@@ -7437,9 +7443,11 @@
       "condition": "hi_plate_tasks",
       "won": [
        "Uxie is calm."
-      ]
+      ],
+      "alpha": false
      }
-    ]
+    ],
+    "alpha": true
    },
    "alt_forms": {
     "enabled": true,

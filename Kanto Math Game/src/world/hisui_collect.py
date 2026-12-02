@@ -98,11 +98,11 @@ def event(state, ev, lines, show):
     if ev.get("seal"):
         if not f.get("hi_wisps_sealed"):
             f["hi_wisps_sealed"] = True
-            story.add_item("RARE_CANDY", 3)
+            story.add_item("EXP_CANDY_L", 3)
             out += ["Vessa: A confession... there are 108 wisps. I kept the last one. Close your eyes...",
                     "The Odd Keystone glows - and disappears without a trace...",
                     "Vessa: All that gathering was my last bit of mischief. Thanks for playing along... Don't forget me.",
-                    "%s received 3 Rare Candies!" % game.player_name, "You sense the presence of a strange Pokemon..."]
+                    "%s received 3 Exp. Candies!" % game.player_name, "You sense the presence of a strange Pokemon..."]
         return show(out)
     if ev.get("spiritomb"):   # (the strange presence where Vessa stood: Spiritomb, once)
         f["hi_spiritomb_met"] = True

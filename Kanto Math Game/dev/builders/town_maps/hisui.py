@@ -2091,7 +2091,7 @@ _add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20, 40), [
 # 12_05 Irida). An area's outbreaks done = flag "hi_mmo_done_<area>" (set by the outbreak spots - the Hisui session's
 # engine call); 3 spots each, as PLA.
 # Left out / changed: PLA's crafting (questions 10 open): Mai's fake errand wants no Mushroom Cakes - the Zorua just runs;
-# Gaeric's Sticky Globs and Adaman's materials are words only; PLA's Grit Rock is a Rare Candy. The senior's starter
+# Gaeric's Sticky Globs and Adaman's materials are words only; PLA's Grit Rock is an Exp. Candy L. The senior's starter
 # (PLA picks a Sinnoh starter against yours) is left out of the team. The alpha Onix's level isn't in the file's tables
 # (a scripted spawn): Lv. 70, the post-game's legends' level. The balloon race (257), the Training Grounds' new formats
 # and the Eternal Battle Reverie wait on the Hisui session (engine).
@@ -2218,9 +2218,9 @@ _add6(_SHW, "SECRET_HOLLOW", *_far(_SHW, "SECRET_HOLLOW"), _ev("Warden Mai", MAI
     "When you open them, a Zorua is bounding off into the dark - and \"Mai\" is gone."]},
     ["hi_db_trick_task", "not:hi_db_trick"]))
 _add6(JUB, "JUBILIFE_VILLAGE", 68, 31, [
-    _ev("Warden Lian", LIAN, {"flag": "hi_db_lian_gift", "gift_item": {"AGUAV_BERRY": 10, "RARE_CANDY": 1}, "lines": [
+    _ev("Warden Lian", LIAN, {"flag": "hi_db_lian_gift", "gift_item": {"AGUAV_BERRY": 10, "EXP_CANDY_L": 1}, "lines": [
         "Lian: Melli came all the way to the icelands to boast about his berries. So - mine. Far better than his, naturally.",
-        "Lian: Oh, and Mai's waiting for you here in the village.", "{player_name} received 10 Aguav Berries and a Rare Candy!"]},
+        "Lian: Oh, and Mai's waiting for you here in the village.", "{player_name} received 10 Aguav Berries and an Exp. Candy L!"]},
         ["hi_db_trick", "not:hi_db_lian_gift"]),
 ])
 _add6(JUB, "JUBILIFE_VILLAGE", 76, 31, _ev("Warden Mai", MAI, {"flag": "hi_db_mai_real", "lines": [
@@ -2296,9 +2296,9 @@ _add6(TUNNEL, "OREBURROW_TUNNEL", *_open_near("OREBURROW_TUNNEL", 10, 10), [
     _ev("Kochika", _KO, {"flag": "hi_db_onix_task", "lines": [
         "Kochika: I want to dig for good stone here, but something's raging in the tunnel - glowing red eyes. Calm it down?"]},
         [POST, "not:hi_db_onix_task"]),
-    _ev("Kochika", _KO, {"flag": "hi_db_kochika", "gift_item": {"RARE_CANDY": 1}, "lines": [
+    _ev("Kochika", _KO, {"flag": "hi_db_kochika", "gift_item": {"EXP_CANDY_L": 1}, "lines": [
         "Kochika: It calmed right down... Wait - were you just trying to dig a tunnel? Then we'll dig together, partner!",
-        "Kochika: Take this, for helping. {player_name} received a Rare Candy!"]}, ["hi_db_onix_calmed", "not:hi_db_kochika"]),
+        "Kochika: Take this, for helping. {player_name} received an Exp. Candy L!"]}, ["hi_db_onix_calmed", "not:hi_db_kochika"]),
 ])
 TUNNEL["boss_spot"] = list(_far(TUNNEL, "OREBURROW_TUNNEL"))
 
@@ -2438,9 +2438,9 @@ _add6(JUB, "JUBILIFE_VILLAGE", 52, 33, [
         ["hi_odd_keystone", "time:night", "not:hi_wisps_sealed"]),
 ])
 _add6(JUB, "JUBILIFE_VILLAGE", 77, 33, [
-    _ev("Professor Laventon", LAVENTON, {"flag": "hi_unown_prize", "gift_item": {"RARE_CANDY": 5}, "lines": [
+    _ev("Professor Laventon", LAVENTON, {"flag": "hi_unown_prize", "gift_item": {"EXP_CANDY_L": 5}, "lines": [
         "Laventon: All twenty-eight shapes of Unown! The carvings at the Solaceon Ruins were them all along.",
-        "Laventon: Splendid research - take these. {player_name} received 5 Rare Candies!"]},
+        "Laventon: Splendid research - take these. {player_name} received 5 Exp. Candy L!"]},
         [_COL + "unown_all", "not:hi_unown_prize"]),
 ])
 
@@ -2448,7 +2448,7 @@ _add6(JUB, "JUBILIFE_VILLAGE", 77, 33, [
 # ---- the side requests (the game's shown numbers; flags hi_rq<n>_task / hi_rq<n>_done; src/world/hisui_requests.py)
 # From the file's text (script/sub_NNN; the inventory: side-session notes hisui_requests_1_94.md), in our words. Each
 # request opens at the star rank its area opens (Fieldlands 1, Mirelands 2, Coastlands 3, Highlands 4, Icelands 5).
-# Rewards: the text's where it names one; otherwise ours (a Star Piece; a Rare Candy for a finished Pokedex entry; a
+# Rewards: the text's where it names one; otherwise ours (a Star Piece; an Exp. Candy L for a finished Pokedex entry; a
 # Nugget after a battle). "Pokedex entry finished" = that species caught (our Pokedex has no research tasks). Levels of
 # the request battles aren't in the text: ours, by area (Fieldlands 15 .. Icelands 55). Left out / changed: sizes (#4
 # takes any Buizel), where a Pokemon was caught (#57: any Combee), alphas (no alphas: any one is "normal"), the Burmy /
@@ -2526,7 +2526,7 @@ def _show(n, who, look, where, rank, sid, ask, done, gift=None, **kw):
 def _dex(n, who, look, where, rank, sid, name, **kw):
     _rq(n, who, look, where, rank, ["%s: I'd love to know everything about %s. Could you catch one and finish its"
                                     " Pokedex entry?" % (who, name)],
-        [W + "caught:%d" % sid], ["%s: So that's %s! Thank you." % (who, name)], gift={"RARE_CANDY": 1},
+        [W + "caught:%d" % sid], ["%s: So that's %s! Thank you." % (who, name)], gift={"EXP_CANDY_L": 1},
         wait="%s: Have you caught a %s yet?" % (who, name), **kw)
 
 
@@ -2548,9 +2548,10 @@ _show(2, "Marli", V_F, ("J", 46, 34), 1, 396, ["Marli: A Starly's the cutest thi
       ["Marli: Look at it! Thank you!"])
 _show(3, "Toshi", V_M, ("J", 52, 36), 1, 403, ["Toshi: I've forgotten what a Shinx's ears look like... could you show me one?"],
       ["Toshi: Those ears! Now I remember."])
-_givemon(4, "Dorian", GUARD_M, ("J", 58, 30), 1, 418, "Buizel",
-         ["Dorian: My Buizel's tiny. Bring me a bigger one and I'll trade you something good for it."],
-         ["Dorian: Now that's a Buizel!"])
+_rq(4, "Dorian", GUARD_M, ("J", 58, 30), 1, ["Dorian: My Buizel's tiny. Bring me a bigger one - bigger than most - and I'll"
+                                                " trade you something good for it."],
+    [_RQW + "size_over:418:155"], ["Dorian: Now that's a Buizel!"], gift={"STAR_PIECE": 1}, give=418,
+    extra={"min_size": 155}, wait="Dorian: A big Buizel, please - an L or bigger!")   # (Jordan 12-02: SV's sizes - over M)
 _rq(5, "Sho", V_M, ("J", 34, 40), 1, ["Sho: Awesome people carry loads of Poke Balls. Can you give me five?"],
     [_RQW + "item:POKE_BALLS:5"], ["Sho: Five Poke Balls! I'm awesome now."], gift={"STARDUST": 1},
     take={"POKE_BALLS": 5}, wait="Sho: Five Poke Balls, please!")
@@ -2615,6 +2616,19 @@ _rq(35, "Ren", GUARD_M, ("J", 22, 22), 2, ["Ren: Think a lone Pachirisu can beat
     battle={"name": "Ren", "class": "GALAXY_TEAM", "sprite": "security.png", "team": [217], "levels": [25]})
 _dex(39, "Ceci", V_F, ("J", 38, 52), 1, 129, "Magikarp")
 _dex(30, "Berra", V_F, ("J", 32, 56), 2, 315, "Roselia")
+# #26 target practice (Jordan 12-02; src/minigames/target_practice.py): the practice field on Aspiration Hill, by the camp
+_rq(26, "Practice field host", GUARD_M, ("ASPIRATION_HILL", 50, 56), 1, ["Host: Fancy your aim? Score 10,000 at target"
+                                                                         " practice and I'll call you big-league material!"],
+    ["hi_target_won"], ["Host: Ten thousand! The big leagues are calling."], gift={"STAR_PIECE": 1})
+_add6(ASP, "ASPIRATION_HILL", 52, 56, _ev("Target practice", GUARD_M, {"minigame": "target_practice", "prize_flag": "hi_target_won",
+                                                                      "prize": {"EXP_CANDY_M": 1},
+                                                                      "lines": ["Host: Hit the target with the answer!"]},
+                                          [W + "rank:1"]))
+# #18 a Pokeshi Doll (Jordan 12-02: the item, the Poke Doll's icon): Anvin carves one for a Tiny Mushroom's paint
+_rq(18, "Anvin", ANVIN, ("J", 33, 30), 1, ["Anvin: I want to carve Pokeshi Dolls - little wooden Pokemon. Bring me a Tiny"
+                                           " Mushroom for the paint and the first one's yours!"],
+    [_RQW + "item:TINY_MUSHROOM:1"], ["Anvin: Here - your very own Pokeshi Doll!"], take={"TINY_MUSHROOM": 1},
+    gift={"POKESHI_DOLL": 1}, wait="Anvin: A Tiny Mushroom, for the paint!")
 # The close-out's species gaps (12-02): space-time distortions at the file's wormhole spots (src/world/hisui_distortions.py:
 # some days, one spot per area; the look a Porygon stand-in for the swirl) and Cherubi where the file's spawner stands in
 # The Heartwood (once a day - PLA's tree Pokemon have no tree data in our dumps).
@@ -2687,15 +2701,17 @@ _rq(80, "Radisa", V_F, ("J", 50, 40), 5, ["Radisa: The perfect pickle needs some
 _rq(73, "Leif", V_M, ("J", 64, 56), 4, ["Leif: Duna, Tarush and I can't agree what a real Burmy looks like. Show us one in a"
                                          " Plant Cloak and one in a Sandy Cloak - both with you!"],
     [_RQW + "form:412:normal", _RQW + "form:412:sandy", W + "caught:412"],
-    ["Leif: So every cloak is a real Burmy! Argument over."], gift={"RARE_CANDY": 1})   # (Jordan 12-02: Plant and Sandy, both with you)
+    ["Leif: So every cloak is a real Burmy! Argument over."], gift={"EXP_CANDY_L": 1})   # (Jordan 12-02: Plant and Sandy, both with you)
 _show(41, "Asabei", V_F, ("J", 44, 20), 2, 431, ["Asabei: There's a Bidoof-sized Pokemon with a curly tail. Show me one!"],
       ["Asabei: A Glameow! That tail is so elegant."])
 _show(50, "Netta", GUARD_F, ("J", 60, 44), 3, 456, ["Netta: A Pokemon with two tail fins swims off the coast. Show me?"],
       ["Netta: A Finneon - two tails indeed!"])
 _dex(53, "Radisa", V_F, ("J", 50, 48), 3, 224, "Octillery")
 _dex(56, "Bosley", GUARD_M, ("J", 66, 42), 1, 67, "Machoke")
-_show(57, "Almous", V_M, ("J", 20, 30), 1, 415, ["Almous: Honey from Combee! Show me a Combee, please."],
-      ["Almous: Busy little thing. Thank you!"])
+_rq(57, "Almous", V_M, ("J", 20, 30), 4, ["Almous: Honey tastes of where the Combee lives! Bring me three - one caught in"
+                                             " Grueling Grove, one on Aipom Hill, one on Ramanas Island."],
+    [_RQW + "caught_in:415:GRUELING_GROVE", _RQW + "caught_in:415:AIPOM_HILL", _RQW + "caught_in:415:RAMANAS_ISLAND"],
+    ["Almous: Three Combee, three kinds of honey. Thank you!"], gift={"STAR_PIECE": 1})   # (Jordan 12-02: where caught)
 _dex(64, "Ward", V_M, ("J", 72, 46), 1, 92, "Gastly")
 _rq(72, "Pesselle", "sheet:hi_pesselle.png", ("J", 42, 52), 2,
     ["Pesselle: An easy errand: twenty Oran Berries for the Medical Corps!"],
@@ -2818,7 +2834,7 @@ _rq(90, "Irida", IRIDA, ("PEARL_SETTLEMENT", 40, 40), 5, ["Irida: Our clan's tre
     battle={"name": "Irida", "class": "CLAN_LEADER", "sprite": "irida.png", "team": [471, 196, 136], "levels": [64, 32, 32]})
 _rq(91, "Professor Laventon", LAVENTON, ("J", 74, 36), 5, ["Laventon: A huge shadow's been seen in the Coastlands - near"
                                                            " Spring Path. Look into it?"],
-    ["hi_giratina_caught"], ["Laventon: Giratina itself! Remarkable."], gift={"RARE_CANDY": 1}, cond=["hi_spooky_plate"])
+    ["hi_giratina_caught"], ["Laventon: Giratina itself! Remarkable."], gift={"EXP_CANDY_L": 1}, cond=["hi_spooky_plate"])
 _rq(94, "Cogita", COGITA, ("ANCIENT_RETREAT", 41, 27), 5, ["Cogita: Four beings of wind, thunder, earth and love roam Hisui."
                                                              " Catch them all - then I'll show you their other faces."],
     ["hi_tornadus_caught", "hi_thundurus_caught", "hi_landorus_caught", "hi_enamorus_caught"],
@@ -2858,7 +2874,7 @@ _rq(60, "Miller", V_M, ("J", 26, 58), 4, ["Miller: Rocks in the fields! A Pokemo
     cond=["hi_rq42_done"], wait="Miller: Rock Smash, please!")
 _rq(66, "Warden Iscan", ISCAN, ("PRELUDE_BEACH", 60, 30), 3, ["Iscan: Laventon posted a riddle: the sea's legend comes to"
                                                                 " a Buizel, a Mantyke and an Overqwil together. Seaside Hollow!"],
-    ["hi_manaphy_caught"], ["Iscan: Manaphy! The sea's own legend."], gift={"RARE_CANDY": 1}, cond=["beat_hoenn_champion"])
+    ["hi_manaphy_caught"], ["Iscan: Manaphy! The sea's own legend."], gift={"EXP_CANDY_L": 1}, cond=["beat_hoenn_champion"])
 
 for _k, _m in LATE7.items():
     _m["split"] = True
@@ -2872,10 +2888,10 @@ for _m in MAPS.values():
 # (ours: PLA's race prizes aren't in our dumps)
 TAGGART = "sheet:hi_villager_m.png"
 for _k, _gk, (_tx, _ty), _course, _prize in (
-        ("DEERTRACK_HEIGHTS", "DEERTRACK_HEIGHTS", (21, 114), "ha_area01", {"STAR_PIECE": 1, "RARE_CANDY": 2}),
-        ("TOMBOLO_WALK", "TOMBOLO_WALK", (10, 14), "ha_area03", {"STAR_PIECE": 2, "RARE_CANDY": 3}),
-        ("MOONVIEW_ARENA", "MOONVIEW_ARENA", (76, 81), "ha_area04", {"COMET_SHARD": 1, "RARE_CANDY": 3}),
-        ("ICEPEAK_CAMP", "ICEPEAK_CAMP", (79, 39), "ha_area05", {"COMET_SHARD": 1, "RARE_CANDY": 5})):
+        ("DEERTRACK_HEIGHTS", "DEERTRACK_HEIGHTS", (21, 114), "ha_area01", {"STAR_PIECE": 1, "EXP_CANDY_L": 2}),
+        ("TOMBOLO_WALK", "TOMBOLO_WALK", (10, 14), "ha_area03", {"STAR_PIECE": 2, "EXP_CANDY_L": 3}),
+        ("MOONVIEW_ARENA", "MOONVIEW_ARENA", (76, 81), "ha_area04", {"COMET_SHARD": 1, "EXP_CANDY_L": 3}),
+        ("ICEPEAK_CAMP", "ICEPEAK_CAMP", (79, 39), "ha_area05", {"COMET_SHARD": 1, "EXP_CANDY_L": 5})):
     _m = MAPS[_key(_k)]
     _x, _y = _reach_near(_m, _tx, _ty)
     _add(_m, _gk, _x, _y, [
@@ -2887,7 +2903,7 @@ for _k, _gk, (_tx, _ty), _course, _prize in (
             ["hi_ride_braviary"]),
     ] + ([   # (PLA's Ultimate Balloon Race, request 105: 40 balloons - at Moonview once its own course is won)
         _ev("Ultimate race", TAGGART, {"minigame": "balloon_race", "course": "ultimate", "prize_flag": "hi_balloon_ultimate",
-                                       "prize": {"COMET_SHARD": 2, "RARE_CANDY": 10},
+                                       "prize": {"COMET_SHARD": 2, "EXP_CANDY_L": 10},
                                        "won": ["Taggart: Forty! I've never seen flying like it. The grand prize is yours!"],
                                        "lines": ["Taggart: The Ultimate Balloon Race: forty balloons. Only the best try it!"]},
             ["hi_balloon_ha_area04"])] if _course == "ha_area04" else []), snap=False)

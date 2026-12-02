@@ -124,7 +124,7 @@ import re as _re
 from src.world import hisui_requests as HR
 asks = {int(_re.findall(r"\d+", c["event"]["flag"])[0]): (k, c) for k, c in every(
     lambda e: str(e.get("flag", "")).startswith("hi_rq") and str(e.get("flag", "")).endswith("_task"))}
-WAIT = {18, 26}   # (no Pokeshi Doll item yet / no target-practice minigame yet)
+WAIT = set()   # (all built: Jordan 12-02's picks)
 BUILT = {15, 22, 47, 79, 92, 93}   # (earlier: the balloon races, the wisps, Shaymin, Darkrai)
 check(set(asks) | BUILT | WAIT == set(range(1, 95)), f"requests 1-94: {len(asks)} here, the rest built before or waiting"
       f" ({sorted(set(range(1, 95)) - set(asks) - BUILT - WAIT)})")
@@ -297,7 +297,7 @@ check(d73 and {"world:hisui_requests:form:412:normal", "world:hisui_requests:for
 
 print("10) the missing battle portraits (Jordan's directions via the hub, 12-02)")
 from src.states.overworld.common import _trainer_sprite, _start_event_battle
-for nm in ("ress", "security", "beni", "cogita"):
+for nm in ("ress", "security", "beni", "cogita", "mai"):
     img = _trainer_sprite(g, nm + ".png")
     check(img is not None and img.get_width() > 0, f"{nm}.png loads as a battle portrait")
 used = {c["event"]["battle"].get("sprite") for _k, c in every(lambda e: isinstance(e.get("battle"), dict))}
@@ -310,4 +310,95 @@ intro = _start_event_battle(g, "HISUI_JUBILIFE", dict(b35, _intro_lines=["..."])
 check(getattr(intro, "next_state", None) is not None, "a request battle with the Security Corps portrait starts")
 check(_os.path.exists("assets/dungeon/characters/hi_cogita.png") and "sheet:hi_cogita.png" in json.dumps(_tm["ANCIENT_RETREAT"]["people"]),
       "Cogita walks in her own colours (no longer the elder stand-in)")
+print("9) Jordan's 12-02 engine picks: size, where caught, alphas, Exp. Candy, Origin items, target practice")
+from src.pokemon import data as _pd, items as _it
+m = _mon(418, 20)
+check(m.size is None and m.caught_area is None and m.alpha is False,
+      "a new Pokemon: no size until it's kept (no roll in Pokemon() - other regions' seeded rolls don't move), no catch place")
+rec = story._pokemon_record(m)
+check(0 <= rec["size"] <= 255 and m.size == rec["size"], f"kept (saved): its size rolled then, and kept ({rec['size']})")
+rec2 = dict(rec); [rec2.pop(k) for k in ("size", "caught_area", "alpha")]
+old = story._load_pokemon(rec2, g.loader)
+check(old.size is None and old.caught_area is None and old.alpha is False, "an older save's Pokemon loads: no size yet, no catch place")
+check(0 <= story._pokemon_record(old)["size"] <= 255, "...its size rolled at its next save")
+import random as _random
+old2 = story._load_pokemon(rec2, g.loader)   # (loading rolls its own IVs: not the size's business)
+from src.world.story import _kept_size
+_st0 = _random.getstate()
+_kept_size(old2); _pd.roll_size()
+check(_random.getstate() == _st0, "a size roll never moves the shared random stream (its own RNG - the hub, 12-02)")
+m.size, m.caught_area = 240, "GRUELING_GROVE"
+back = story._load_pokemon(story._pokemon_record(m), g.loader)
+check(back.size == 240 and back.caught_area == "GRUELING_GROVE" and _pd.size_class(240) == "XXL" and _pd.size_class(0) == "XXXS"
+      and _pd.size_class(255) == "XXXL" and _pd.size_class(120) == "M", "saved and loaded: size and catch place; Scarlet / Violet's classes")
+a1, a2 = _mon(95, 50), _mon(95, 50)
+a2.ivs = dict(getattr(a1, "ivs", {}))   # (the same IVs: random ones could hide the boost on HP - flaky, 12-02)
+a2.make_alpha()
+check(a2.alpha and a2.get_stat("ATTACK") == int(a1.get_stat("ATTACK") * _pd.ALPHA_BOOST) and a2.get_max_hp() > a1.get_max_hp(),
+      "an alpha: stronger stats (x%.2f)" % _pd.ALPHA_BOOST)
+story.current_area_key = "OREBURROW_TUNNEL"
+check((story.get_current_area_data().get("area_boss") or {}).get("alpha") is True, "Kochika's Onix is fought as an alpha")
+story.current_area_key = "HISUI_VERITY_CAVERN"
+flags["hi_plate_tasks"] = True
+check((story.get_current_area_data().get("area_boss") or {}).get("alpha") is False, "...but the lake trio (a cavern's later variant) isn't")
+flags.pop("hi_plate_tasks", None)
+from src.world import hisui_training as TG
+TD = g.loader.area_data.get("HISUI_TRAINING", {})
+check(TD["regular"]["ingo3"]["alpha"] == [True, True, True] and TG.battle_info(g, TD["regular"]["ingo3"])["alpha"] == [True] * 3,
+      "Ingo's alphas: the file's alpha flags reach the battle")
+check(_it.EXP_CANDY["EXP_CANDY_L"] == 10000 and _it.info("EXP_CANDY_XS").get("text") and _it.ORIGIN_ITEMS["LUSTROUS_GLOBE"] == 484
+      and _os.path.exists("assets/sprites/items/pokeshi-doll.png") and _os.path.exists("assets/sprites/items/exp-candy-xl.png"),
+      "Exp. Candy XS-XL, the Pokeshi Doll (the Poke Doll's icon), the Adamant Crystal / Lustrous Globe / Griseous Core")
+lv0 = _mon(399, 10); x0 = lv0.level
+lv0.gain_xp(_it.EXP_CANDY["EXP_CANDY_M"], cap=100)
+check(lv0.level > x0, f"an Exp. Candy M's experience levels a Bidoof up (Lv {x0} -> {lv0.level})")
+for n in (4, 18, 26, 57):
+    check(n in asks, f"request #{n} built")
+k4, c4 = asks[4]
+d4 = [o for o in opts(_tm[k4]) if (o.get("event") or {}).get("flag") == "hi_rq4_done"]
+check(d4 and d4[0]["event"].get("min_size") == 155 and "world:hisui_requests:size_over:418:155" in d4[0]["condition"],
+      "#4: a Buizel bigger than Dorian's (over M)")
+story.player_team[:] = [_mon(25), _mon(418)]
+story.player_team[1].size = 100
+r1 = HR.condition(story, "size_over:418:155")
+story.player_team[1].size = 200
+check(not r1 and HR.condition(story, "size_over:418:155"), "...an M won't do, an XL will")
+cb = _mon(415); cb.caught_area = "AIPOM_HILL"
+story.player_team[:] = [cb]
+check(HR.condition(story, "caught_in:415:AIPOM_HILL") and not HR.condition(story, "caught_in:415:RAMANAS_ISLAND"),
+      "#57: a Combee by where it was caught")
+story.player_team[:] = team0
+from src.minigames.target_practice import TargetPractice
+done = []
+tp = TargetPractice(g, done.append)
+tp.setup()
+while tp.score < tp.target():
+    right = next(i for i, t in enumerate(tp.targets) if str(t[1]) == str(tp.question[1]))
+    tp._throw(right)
+check(tp.score >= 10000 and int(flags.get("target_best") or 0) >= 10000, f"target practice: right answers score up to 10,000 ({tp.score})")
+tm = [o for o in opts(_tm["ASPIRATION_HILL"]) if (o.get("event") or {}).get("minigame") == "target_practice"]
+check(tm and tm[0]["event"]["prize_flag"] == "hi_target_won", "the practice field on Aspiration Hill; a win finishes #26")
+
+print("11) battle backgrounds: a shot of each place (Jordan 12-02; dev/builders/hisui_battle_bg.py)")
+from src.world import battle_bg as _bb
+BI = json.load(open("assets/battle_bg/HISUI/index.json", encoding="utf-8"))
+check(len(BI["areas"]) >= 90 and all(_os.path.exists("assets/battle_bg/HISUI/" + v) for v in BI["areas"].values()),
+      f"every walked map with a live 3D scene has its own picture ({len(BI['areas'])})")
+pk = _bb.pick(g, "HORSESHOE_PLAINS")
+check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.png"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
+check(_bb.pick(g, "GINKGO_LANDING", trainer=True), "a trainer battle at Ginkgo Landing finds its picture too")
+
+print("12) Hisui's own music (Legends: Arceus's field themes; dev/builders/hisui_music.py)")
+from src.core import music as _mu
+MJ = json.load(open("assets/music/hisui/music.json", encoding="utf-8"))
+check(len(MJ["areas"]) >= 90 and all(_os.path.exists("assets/music/hisui/%s.ogg" % t) for t in list(MJ["areas"].values()) + list(MJ["rooms"].values())),
+      f"every walked map has its area's own track ({len(MJ['areas'])} maps, {len(set(MJ['areas'].values()))} tracks)")
+day = {MJ["areas"][k] for k in ("HORSESHOE_PLAINS", "GOLDEN_LOWLANDS", "GINKGO_LANDING", "WAYWARD_WOOD", "WHITEOUT_VALLEY")}
+check(len(day) == 5, f"the five field areas play five different themes (each its own Wwise switch, not their shared parent) ({sorted(day)})")
+mm = g.music if hasattr(g, "music") and hasattr(g.music, "region_track") else _mu.MusicManager(g)
+story.current_area_key = "HORSESHOE_PLAINS"
+tr = mm.region_track("route", "HISUI")
+check(tr and tr.replace("\\", "/").endswith("hisui/ha_fi_area01_day.ogg"), f"on the Horseshoe Plains: the Fieldlands' theme ({tr})")
+check(MJ["rooms"].get("HISUI_JUBILIFE:hall_1f") == "ha_fi_area00_s01" and MJ["rooms"].get("PEARL_SETTLEMENT:tent") == "ha_fi_area02_r07",
+      "the Galaxy Hall and the clans' tents their own themes")
 print(f"##### {len(fails)} failures")

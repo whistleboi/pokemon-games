@@ -10,8 +10,8 @@ the file's trainer files). Ingo runs it, as PLA's battle portal:
   the group's team tier goes up (the file's five) and a prize. (PLA's foes send out all their Pokemon at once: ours one
   at a time.)
 - The Path of Solitude: your one Pokemon (only it with you) against the file's set foe for its species; a win marks it
-  ("hi_solo_<id>"); each first win a Rare Candy (PLA's 3 Exp. Candy L: no Exp. Candy here), and Ingo's prizes at 10,
-  100 and every species, as PLA's (Rare Candies). Gared asks for the fifteen he names (PLA's requests 261-275).
+  ("hi_solo_<id>"); each first win 3 Exp. Candy L, and Ingo's prizes at 10, 100 and every species - PLA's own
+  (Exp. Candy L, then XL). Gared asks for the fifteen he names (PLA's requests 261-275).
 
 Conditions "world:hisui_training:<arg>": "clan:<galaxy|diamond|pearl>" open; "solo:<id>" that species' mark;
 "gared_done" all fifteen marked.
@@ -23,7 +23,7 @@ PAID = "hi_solo_paid"
 CLANS = {"galaxy": None, "diamond": "hi_db_adaman_hope", "pearl": "hi_db_irida_wish"}
 CLAN_NAME = {"galaxy": "the Galaxy Team", "diamond": "the Diamond Clan", "pearl": "the Pearl Clan"}
 GARED = (399, 413, 900, 411, 265, 479, 129, 2047, 133, 401, 63, 315, 215, 242, 407)   # (PLA 261-275; Lilligant: Hisui's)
-MILESTONES = {10: 1, 100: 3, 242: 10}
+MILESTONES = {10: ("EXP_CANDY_L", 1), 100: ("EXP_CANDY_XL", 2), 242: ("EXP_CANDY_XL", 10)}   # (PLA's: 10, 100, all)
 
 
 def data(game):
@@ -59,7 +59,8 @@ def battle_info(game, e, name=None, sprite=None):
     """A battle dict (src/states/overworld/common.py _start_event_battle) from one of the file's teams."""
     return {"name": name or e.get("name"), "class": "GALAXY_TEAM", "sprite": sprite or e.get("sprite"),
             "team": list(e["team"]), "levels": list(e["levels"]), "movesets": dict(e.get("moves") or {}),
-            "rewards": {"balls": 3}, "dialogue": {"player_won": ["A fine battle!"]}}
+            "rewards": {"balls": 3}, "dialogue": {"player_won": ["A fine battle!"]},
+            "alpha": list(e.get("alpha") or [])}   # (the file's alphas fight as alphas: Ingo's three, Jordan 12-02)
 
 
 def regular_info(game, key):
@@ -105,10 +106,10 @@ def tenacity(state, clan, show):
             f.pop(RUN, None)
             t = tier(game, clan)
             f["hi_ten_tier_" + clan] = min(5, t + 1)
-            game.story_manager.add_item("RARE_CANDY", t)
+            game.story_manager.add_item("EXP_CANDY_L", t)
             return show(["Ingo: Bravo! Excellent! You've pushed through the whole Path of Tenacity against %s!" % CLAN_NAME[clan]]
                         + (["They'll come at you harder next time."] if t < 5 else ["The very best they have - beaten!"])
-                        + ["{player_name} received %d Rare Cand%s!" % (t, "y" if t == 1 else "ies")])
+                        + ["{player_name} received %d Exp. Candy L!" % t])
         run["step"] += 1
     else:
         if not condition(game.story_manager, "clan:" + clan):
@@ -142,7 +143,7 @@ def solitude(state, show):
 
 
 def _pay(game):
-    """Prizes for Path of Solitude wins not yet paid: a Rare Candy each, and the milestones."""
+    """Prizes for Path of Solitude wins not yet paid: 3 Exp. Candy L each, and the milestones."""
     f = _flags(game)
     paid = set(f.get(PAID) or [])
     won = {k[8:] for k, v in f.items() if k.startswith("hi_solo_") and k[8:].isdigit() and v}
@@ -150,13 +151,13 @@ def _pay(game):
     if not new:
         return []
     story = game.story_manager
-    story.add_item("RARE_CANDY", len(new))
+    story.add_item("EXP_CANDY_L", 3 * len(new))
     out = ["Ingo: Most splendid! I've marked %d new Pokemon in your Pokedex for the Path of Solitude." % len(new),
-           "{player_name} received %d Rare Cand%s!" % (len(new), "y" if len(new) == 1 else "ies")]
-    for n, prize in MILESTONES.items():
+           "{player_name} received %d Exp. Candy L!" % (3 * len(new))]
+    for n, (item, prize) in MILESTONES.items():
         if len(paid) < n <= len(won):
-            story.add_item("RARE_CANDY", prize)
-            out.append("And for %d different Pokemon: %d more Rare Cand%s!" % (n, prize, "y" if prize == 1 else "ies"))
+            story.add_item(item, prize)
+            out.append("And for %d different Pokemon: %d %s!" % (n, prize, item.replace("EXP_CANDY_", "Exp. Candy ")))
     f[PAID] = sorted(won)
     return out
 
@@ -171,8 +172,8 @@ def gared(state, show):
     if f.get("hi_gared_paid"):
         return show(["Gared: Keep enjoying the Path of Solitude - it stretches forever onward!"])
     f["hi_gared_paid"] = True
-    game.story_manager.add_item("RARE_CANDY", 5)
-    show(["Gared: All fifteen! What battles! Please, take these.", "{player_name} received 5 Rare Candies!"])
+    game.story_manager.add_item("EXP_CANDY_L", 5)
+    show(["Gared: All fifteen! What battles! Please, take these.", "{player_name} received 5 Exp. Candies!"])
 
 
 def event(state, ev, lines, show):

@@ -27,6 +27,7 @@ import datetime
 import random
 
 SPOTS = 4
+ALPHA_CHANCE = 0.05
 PACK = 3
 DONE = 3
 STATE = "hi_mmo_state"
@@ -153,6 +154,8 @@ def _make(game, wave, rng):
     lo, hi = wave["levels"]
     p.level = rng.randint(int(lo), int(hi))
     p.current_hp = p.get_max_hp()
+    if rng.random() < ALPHA_CHANCE:   # (now and then an alpha among the pack - Jordan 12-02; the odds ours)
+        p.make_alpha()
     return p
 
 

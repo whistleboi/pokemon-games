@@ -313,6 +313,9 @@ def _story_team(game, area_key, t_info):
         levels.set_team(team, levels.follow_team(game, [max(2, top - (len(team) - 1 - i)) for i in range(len(team))]))
     else:
         levels.set_team(team, levels.trainer_team_levels(game, area_key, len(team), boss=True))
+    for p, al in zip(team, t_info.get("alpha") or []):   # (opt-in: a team's alphas - Ingo's, Hisui 12-02)
+        if al:
+            p.make_alpha()
     return team
 
 
@@ -707,6 +710,8 @@ def _run_story_event(state, key, check, show):
             new.ivs = {k: int(tr["ivs"].get(k, v)) for k, v in new.ivs.items()}
         new.current_hp = new.get_max_hp()
         new.caught_region = story.get_current_region()
+        new.caught_area = story.current_area_key   # (Hisui 12-02: where it was caught)
+        new.size = __import__("src.pokemon.data", fromlist=["roll_size"]).roll_size()   # (its size, kept from now)
         if tr.get("item"):
             new.held_item = tr["item"]
             from src.pokemon import items as _itemlib
@@ -1104,6 +1109,25 @@ def _run_story_event(state, key, check, show):
             if out:
                 show(_resolve_lines(game, (ev.get("won") or []) + out))
         _say_then(state, list(lines), lambda: game.change_state(BalloonRace(game, raced, course=ev.get("course", "ha_area01"))))
+        return
+    if ev.get("minigame") == "target_practice":   # (Legends: Arceus's target practice, request #26: src/minigames/target_practice.py;
+        from src.minigames.target_practice import TargetPractice   #  Hisui, Jordan 12-02. "prize" {item: n} once, on the
+                                                                   #  first win: "prize_flag")
+
+        def thrown(won):
+            out = []
+            pf = ev.get("prize_flag")
+            if won and pf and not story.story_flags.get(pf):
+                story.story_flags[pf] = True
+                for k, n in (ev.get("prize") or {}).items():
+                    story.add_item(k, int(n))
+                    out.append(f"{game.player_name} received {int(n)} {forms.item_label(k).upper()}!")
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+            if out:
+                show(_resolve_lines(game, (ev.get("won") or []) + out))
+        _say_then(state, list(lines), lambda: game.change_state(TargetPractice(game, thrown)))
         return
     if ev.get("minigame") == "poke_finder":   # (the Rotom Dex's camera at a USUM photo spot: src/minigames/poke_finder.py;
         from src.minigames.poke_finder import PokeFinder   #  Alola after closing, A5)

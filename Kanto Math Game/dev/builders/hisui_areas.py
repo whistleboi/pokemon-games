@@ -306,7 +306,12 @@ def main():
                                + [{"text": t["text"], "action": "EXIT", "target_area": t["target_area"],
                                    "condition": "can_exit", "color": "RED"} for t in travel])
         if key in BOSSES:
-            b = BOSSES[key]
+            b = dict(BOSSES[key])
+            if str(b.get("name", "")).startswith("Alpha "):   # (Jordan 12-02: alphas fight as alphas - bigger, stronger;
+                b["alpha"] = True                                #  a variant that isn't one says so)
+                b["variants"] = [dict(v, alpha=str(v.get("name", b["name"])).startswith("Alpha ")) for v in b.get("variants") or []]
+                if not b["variants"]:
+                    b.pop("variants")
             e["area_boss"] = b
             e["route_menu"].insert(0, {"text": "FACE " + b["name"].upper(), "action": "BOSS", "color": "PURPLE",
                                        "condition": b["condition"], "flag_condition": "not " + b["victory_flag"]})
