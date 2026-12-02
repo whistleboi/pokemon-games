@@ -99,8 +99,8 @@ if std.get("region") == "GALAR":
 G.save()
 
 N = TextJSON("assets/sinnoh_area_data.json")
-of = N.data()["STORY_PROGRESSION"]["OBSIDIAN_FIELDLANDS"]
-if not any(o.get("target_area") == "SPACE_TIME_DISTORTION" for o in of.get("route_menu", [])):
+of = N.data()["STORY_PROGRESSION"].get("OBSIDIAN_FIELDLANDS")   # (menu-era Hisui, retired 12-01: the walked Hisui replaced it)
+if of is not None and not any(o.get("target_area") == "SPACE_TIME_DISTORTION" for o in of.get("route_menu", [])):
     N.append("OBSIDIAN_FIELDLANDS", "route_menu", {"text": "Space-Time Distortion", "action": "EXIT",
                                                    "target_area": "SPACE_TIME_DISTORTION", "condition": "can_exit",
                                                    "color": "RED"})
