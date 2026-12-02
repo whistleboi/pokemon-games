@@ -2685,9 +2685,10 @@ _rq(80, "Radisa", V_F, ("J", 50, 40), 5, ["Radisa: The perfect pickle needs some
     [_RQW + "item:GRAIN_CAKE:2", _RQW + "item:BEAN_CAKE:2"], ["Radisa: Perfect! My pickles have never been better."],
     take={"GRAIN_CAKE": 2, "BEAN_CAKE": 2}, gift={"STAR_PIECE": 1}, cond=["hi_rq12_done"])
 
-_rq(73, "Leif", V_M, ("J", 64, 56), 4, ["Leif: Duna, Tarush and I can't agree what a real Burmy looks like. Catch one and"
-                                         " finish its Pokedex entry - then show us?"],
-    ["party_has:412", W + "caught:412"], ["Leif: So every cloak is a real Burmy! Argument over."], gift={"RARE_CANDY": 1})
+_rq(73, "Leif", V_M, ("J", 64, 56), 4, ["Leif: Duna, Tarush and I can't agree what a real Burmy looks like. Show us one in a"
+                                         " Plant Cloak and one in a Sandy Cloak - both with you!"],
+    [_RQW + "form:412:normal", _RQW + "form:412:sandy", W + "caught:412"],
+    ["Leif: So every cloak is a real Burmy! Argument over."], gift={"RARE_CANDY": 1})   # (Jordan 12-02: Plant and Sandy, both with you)
 _show(41, "Asabei", V_F, ("J", 44, 20), 2, 431, ["Asabei: There's a Bidoof-sized Pokemon with a curly tail. Show me one!"],
       ["Asabei: A Glameow! That tail is so elegant."])
 _show(50, "Netta", GUARD_F, ("J", 60, 44), 3, 456, ["Netta: A Pokemon with two tail fins swims off the coast. Show me?"],

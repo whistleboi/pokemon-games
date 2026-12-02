@@ -95,11 +95,11 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                             "condition": "hi_ultra_balls",
                             "won": ["The Red Chain flares - and the legend is yours."],
                             "variants": [{"when": ["hi_ally_irida"], "id": 484, "name": "Palkia"}]},
-    "TEMPLE_OF_SINNOH_SKY": {"id": 484, "name": "Origin Palkia", "level": 65, "victory_flag": "hi_origin_calmed",
+    "TEMPLE_OF_SINNOH_SKY": {"id": 484, "name": "Origin Palkia", "form": "origin", "level": 65, "victory_flag": "hi_origin_calmed",
                              "condition": "hi_origin_ball", "no_catch": True,
                              "noble": {"gauge": 6, "balm": "TIME_BALM"},
                              "won": ["The frenzy breaks. You throw the Origin Ball..."],
-                             "variants": [{"when": ["hi_azure_flute"], "id": 493, "name": "Arceus", "level": 75, "victory_flag": "hi_arceus", "condition": "hi_azure_flute", "noble": {"gauge": 7, "balm": "AZURE_BALM"}, "won": ["Arceus lowers its head."]}, {"when": ["hi_giratina1"], "id": 487, "name": "Origin Giratina", "level": 70, "victory_flag": "hi_giratina2", "condition": "hi_giratina1", "noble": None, "won": ["Giratina sinks back into the rift..."]}, {"when": ["hi_volo7_battled"], "id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina1", "condition": "hi_volo7_battled", "noble": None, "won": ["Giratina reels - and changes shape!"]}, {"when": ["hi_ally_irida"], "id": 483, "name": "Origin Dialga",
+                             "variants": [{"when": ["hi_azure_flute"], "id": 493, "name": "Arceus", "form": "normal", "level": 75, "victory_flag": "hi_arceus", "condition": "hi_azure_flute", "noble": {"gauge": 7, "balm": "AZURE_BALM"}, "won": ["Arceus lowers its head."]}, {"when": ["hi_giratina1"], "id": 487, "name": "Origin Giratina", "form": "origin", "level": 70, "victory_flag": "hi_giratina2", "condition": "hi_giratina1", "noble": None, "won": ["Giratina sinks back into the rift..."]}, {"when": ["hi_volo7_battled"], "id": 487, "name": "Giratina", "form": "normal", "level": 70, "victory_flag": "hi_giratina1", "condition": "hi_volo7_battled", "noble": None, "won": ["Giratina reels - and changes shape!"]}, {"when": ["hi_ally_irida"], "id": 483, "name": "Origin Dialga", "form": "origin",
                                            "noble": {"gauge": 6, "balm": "SPACE_BALM"}}]},
     # (batch 6, hisui-2: the lake caverns' alphas - catchable, as in the game)
     "HISUI_VERITY_CAVERN": {"id": 2052, "name": "Alpha Goodra", "level": 58, "victory_flag": "hi_goodra_beaten",
@@ -296,8 +296,16 @@ def main():
             e["area_boss"] = b
             e["route_menu"].insert(0, {"text": "FACE " + b["name"].upper(), "action": "BOSS", "color": "PURPLE",
                                        "condition": b["condition"], "flag_condition": "not " + b["victory_flag"]})
-        if (geo.get(gk) or {}).get("area", "")[:9] == "ha_area03" and key not in TOWNS:   # (Jordan 12-02, #45: the Coastlands'
-            e["alt_forms"] = {"enabled": True, "weights": {"422_east": 1.0, "423_east": 1.0}}   #  Shellos are the East Sea's)
+        _ar = (geo.get(gk) or {}).get("area", "")[:9]
+        _w = {}
+        if _ar == "ha_area03":   # (Jordan 12-02, #45: the Coastlands' Shellos are the East Sea's)
+            _w.update({"422_east": 1.0, "423_east": 1.0})
+        if _ar in ("ha_area02", "ha_area03"):   # (Jordan 12-02, #73: Burmy's cloaks - Sandy in the Mirelands and Coastlands,
+            _w["412_sandy"] = 1.0                #  Trash in the Highlands and Icelands, Plant in the Fieldlands: ours)
+        elif _ar in ("ha_area04", "ha_area05"):
+            _w["412_trash"] = 1.0
+        if _w and key not in TOWNS:
+            e["alt_forms"] = {"enabled": True, "weights": _w}
         if (geo.get(gk) or {}).get("area", "")[:9] in MMO_STEP:   # (batch 8: Mai's investigation there - the storm, PLA's)
             ar = geo[gk]["area"][:9]
             e["story_weather"] = [{"when": ["hi_db_mmo%d_brief" % MMO_STEP[ar], "not:hi_mmo_done_" + ar],

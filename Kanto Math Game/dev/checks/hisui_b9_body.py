@@ -267,4 +267,31 @@ check(902 in opts_wb and int(wb.id) == 2059, f"White-Striped Basculin (2059) evo
 import os as _os
 check(_os.path.exists("assets/sprites/pokemon/2059.png") and _os.path.exists("assets/dungeon/followers/2059.png")
       and _os.path.exists("assets/dungeon/followers/shiny/2059.png"), "its battle sprite (Jordan's) and walking sheets (the Red-Striped's, white)")
+
+print("8) Origin Formes and Burmy's cloaks (Jordan 12-02: Revival's sprites)")
+for sid in (483, 484, 487):
+    ro, rb = g.loader.fetch_specific(sid, "origin"), g.loader.fetch_specific(sid)
+    check("ORIGIN" in str(ro.get("display_name") or ro.get("name")).upper() and ro.get("stats") and ro.get("stats") != rb.get("stats"),
+          f"{sid}: its Origin Forme - its own name and stats ({ro.get('display_name')}, {ro.get('stats')})")
+for f in ("altform/483_origin.png", "altform/484_origin.png", "back/483-origin.png", "shiny/484-origin.png",
+          "altform/412_sandy.png", "altform/412_trash.png"):
+    check(_os.path.exists("assets/sprites/pokemon/" + f), "sprite " + f)
+check(all(_os.path.exists("assets/dungeon/followers/%s.png" % n) for n in ("483_origin", "484_origin", "412_sandy", "412_trash")),
+      "their walking sheets")
+SP = g.loader.area_data["STORY_PROGRESSION"]
+flags.pop("hi_azure_flute", None); flags.pop("hi_giratina1", None); flags.pop("hi_volo7_battled", None); flags.pop("hi_ally_irida", None)
+story.current_area_key = "TEMPLE_OF_SINNOH_SKY"
+b0 = story.get_current_area_data().get("area_boss") or {}
+flags["hi_azure_flute"] = True
+b1 = story.get_current_area_data().get("area_boss") or {}
+flags.pop("hi_azure_flute", None)
+check(b0.get("form") == "origin" and b1.get("id") == 493 and b1.get("form") == "normal",
+      f"the temple: Origin Palkia in its Origin Forme; Arceus (a variant) in its own ({b0.get('form')}, {b1.get('form')})")
+check(SP["GAPEJAW_BOG"].get("alt_forms", {}).get("weights", {}).get("412_sandy") == 1.0
+      and SP["CELESTICA_TRAIL"].get("alt_forms", {}).get("weights", {}).get("412_trash") == 1.0,
+      "Burmy's cloaks in the wild: Sandy in the Mirelands, Trash in the Highlands")
+k, c = asks[73]
+d73 = [o for o in opts(_tm[k]) if (o.get("event") or {}).get("flag") == "hi_rq73_done"]
+check(d73 and {"world:hisui_requests:form:412:normal", "world:hisui_requests:form:412:sandy"} <= set(d73[0]["condition"]),
+      "#73: a Plant and a Sandy Cloak Burmy (Jordan 12-02)")
 print(f"##### {len(fails)} failures")
