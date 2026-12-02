@@ -69,7 +69,9 @@ check(me.held_item == "EJECT_BUTTON", "nobody left to send in: it stays")
 
 print("4) Adrenaline Orb: Intimidate turned on it, Speed +1, used up")
 me = _mon(25, item="ADRENALINE_ORB")
-b = _trainer([me], [_mon(130)])   # (Gyarados: Intimidate as it comes out)
+_gy = _mon(130)
+_gy.ability_override = "INTIMIDATE"   # (its own ability pinned: 1 in 20 rolls its hidden Moxie - the hub's flake, 12-02)
+b = _trainer([me], [_gy])   # (Gyarados: Intimidate as it comes out)
 check(b.ab(b.opponent_pokemon) == "INTIMIDATE" and b.stages(me).get("SPEED") == 1 and b.stages(me).get("ATTACK") == -1
       and me.held_item is None, f"Gyarados's Intimidate as the battle starts: Attack -1, Speed +1 from the orb ({b.stages(me)})")
 me = _mon(25, item="ADRENALINE_ORB")
