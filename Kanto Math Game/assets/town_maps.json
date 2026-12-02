@@ -2396309,7 +2396309,7 @@
    {
     "text": "Black Pokemon",
     "action": "EVENT",
-    "_look": "mon:718",
+    "_look": "mon:6001",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2396326,7 +2396326,7 @@
      "battle": {
       "name": "Rogue Mega Absol",
       "class": "POKEMON",
-      "sprite": "ow:359",
+      "sprite": "ow:3045",
       "team": [
        359
       ],
@@ -2396412,7 +2396412,7 @@
      "battle": {
       "name": "Rogue Mega Aerodactyl",
       "class": "POKEMON",
-      "sprite": "ow:142",
+      "sprite": "ow:3018",
       "team": [
        142
       ],
@@ -2396818,7 +2396818,7 @@
    {
     "text": "Rogue Mega Banette",
     "action": "EVENT",
-    "_look": "mon:354",
+    "_look": "mon:3043",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2396833,7 +2396833,7 @@
      "battle": {
       "name": "Rogue Mega Banette",
       "class": "POKEMON",
-      "sprite": "ow:354",
+      "sprite": "ow:3043",
       "team": [
        354
       ],
@@ -2400177,7 +2400177,7 @@
    {
     "text": "Rogue Mega Camerupt",
     "action": "EVENT",
-    "_look": "mon:323",
+    "_look": "mon:3041",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2400192,7 +2400192,7 @@
      "battle": {
       "name": "Rogue Mega Camerupt",
       "class": "POKEMON",
-      "sprite": "ow:323",
+      "sprite": "ow:3041",
       "team": [
        323
       ],
@@ -2400228,7 +2400228,7 @@
      "battle": {
       "name": "Rogue Mega Blastoise",
       "class": "POKEMON",
-      "sprite": "ow:9",
+      "sprite": "ow:3004",
       "team": [
        9
       ],
@@ -2400440,7 +2400440,7 @@
    {
     "text": "Rogue Mega Venusaur",
     "action": "EVENT",
-    "_look": "mon:3",
+    "_look": "mon:3001",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2400455,7 +2400455,7 @@
      "battle": {
       "name": "Rogue Mega Venusaur",
       "class": "POKEMON",
-      "sprite": "ow:3",
+      "sprite": "ow:3001",
       "team": [
        3
       ],
@@ -2400510,7 +2400510,7 @@
    {
     "text": "Rogue Mega Mawile",
     "action": "EVENT",
-    "_look": "mon:303",
+    "_look": "mon:3036",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2400525,7 +2400525,7 @@
      "battle": {
       "name": "Rogue Mega Mawile",
       "class": "POKEMON",
-      "sprite": "ow:303",
+      "sprite": "ow:3036",
       "team": [
        303
       ],
@@ -2400548,7 +2400548,7 @@
    {
     "text": "Rogue Mega Tyranitar",
     "action": "EVENT",
-    "_look": "mon:248",
+    "_look": "mon:3030",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2400563,7 +2400563,7 @@
      "battle": {
       "name": "Rogue Mega Tyranitar",
       "class": "POKEMON",
-      "sprite": "ow:248",
+      "sprite": "ow:3030",
       "team": [
        248
       ],
@@ -2429805,7 +2429805,7 @@
    {
     "text": "Rogue Mega Victreebel",
     "action": "EVENT",
-    "_look": "mon:71",
+    "_look": "mon:3011",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2429820,7 +2429820,7 @@
      "battle": {
       "name": "Rogue Mega Victreebel",
       "class": "POKEMON",
-      "sprite": "ow:71",
+      "sprite": "ow:3011",
       "team": [
        71
       ],
@@ -2430065,7 +2430065,7 @@
        "battle": {
         "name": "Rogue Mega Victreebel",
         "class": "POKEMON",
-        "sprite": "ow:71",
+        "sprite": "ow:3011",
         "team": [
          71
         ],
@@ -2430106,7 +2430106,7 @@
        "battle": {
         "name": "Rogue Mega Hawlucha",
         "class": "POKEMON",
-        "sprite": "ow:701",
+        "sprite": "ow:6015",
         "team": [
          701
         ],
@@ -2430147,7 +2430147,7 @@
        "battle": {
         "name": "Rogue Mega Tyranitar",
         "class": "POKEMON",
-        "sprite": "ow:248",
+        "sprite": "ow:3030",
         "team": [
          248
         ],
@@ -2431952,7 +2431952,7 @@
    {
     "text": "Rogue Mega Hawlucha",
     "action": "EVENT",
-    "_look": "mon:701",
+    "_look": "mon:6015",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2431967,7 +2431967,7 @@
      "battle": {
       "name": "Rogue Mega Hawlucha",
       "class": "POKEMON",
-      "sprite": "ow:701",
+      "sprite": "ow:6015",
       "team": [
        701
       ],
@@ -2432073,7 +2432073,7 @@
      "battle": {
       "name": "Rogue Mega Aggron",
       "class": "POKEMON",
-      "sprite": "ow:306",
+      "sprite": "ow:3037",
       "team": [
        306
       ],
@@ -2436380,7 +2436380,7 @@
    {
     "text": "Rogue Mega Ampharos",
     "action": "EVENT",
-    "_look": "mon:181",
+    "_look": "mon:3024",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2436395,7 +2436395,7 @@
      "battle": {
       "name": "Rogue Mega Ampharos",
       "class": "POKEMON",
-      "sprite": "ow:181",
+      "sprite": "ow:3024",
       "team": [
        181
       ],
@@ -2436897,7 +2436897,7 @@
    {
     "text": "Rogue Mega Beedrill",
     "action": "EVENT",
-    "_look": "mon:15",
+    "_look": "mon:3005",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2436912,7 +2436912,7 @@
      "battle": {
       "name": "Rogue Mega Beedrill",
       "class": "POKEMON",
-      "sprite": "ow:15",
+      "sprite": "ow:3005",
       "team": [
        15
       ],
@@ -2436980,7 +2436980,7 @@
    {
     "text": "Zygarde",
     "action": "EVENT",
-    "_look": "mon:718",
+    "_look": "mon:6001",
     "condition": [
      "world:kalos_story:za_mode",
      "za_mm10_meet",
@@ -2436997,7 +2436997,7 @@
      "battle": {
       "name": "Zygarde",
       "class": "POKEMON",
-      "sprite": "ow:718",
+      "sprite": "ow:6001",
       "team": [
        718
       ],
@@ -2437241,7 +2437241,7 @@
      "battle": {
       "name": "Rogue Mega Heracross",
       "class": "POKEMON",
-      "sprite": "ow:214",
+      "sprite": "ow:3028",
       "team": [
        214
       ],
@@ -2437453,7 +2437453,7 @@
    {
     "text": "Rogue Mega Starmie",
     "action": "EVENT",
-    "_look": "mon:121",
+    "_look": "mon:3015",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2437468,7 +2437468,7 @@
      "battle": {
       "name": "Rogue Mega Starmie",
       "class": "POKEMON",
-      "sprite": "ow:121",
+      "sprite": "ow:3015",
       "team": [
        121
       ],
@@ -2441309,7 +2441309,7 @@
      {
       "text": "Floette",
       "action": "EVENT",
-      "_look": "mon:670",
+      "_look": "mon:6003",
       "event": {
        "lines": [
         "Floette: Flo-ette!"
@@ -2442519,7 +2442519,7 @@
    {
     "text": "Rogue Mega Dragonite",
     "action": "EVENT",
-    "_look": "mon:149",
+    "_look": "mon:3019",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2442534,7 +2442534,7 @@
      "battle": {
       "name": "Rogue Mega Dragonite",
       "class": "POKEMON",
-      "sprite": "ow:149",
+      "sprite": "ow:3019",
       "team": [
        149
       ],
@@ -2442570,7 +2442570,7 @@
      "battle": {
       "name": "Rogue Mega Gardevoir",
       "class": "POKEMON",
-      "sprite": "ow:282",
+      "sprite": "ow:3034",
       "team": [
        282
       ],
@@ -2442676,7 +2442676,7 @@
    {
     "text": "Rogue Mega Slowbro",
     "action": "EVENT",
-    "_look": "mon:80",
+    "_look": "mon:3012",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2442691,7 +2442691,7 @@
      "battle": {
       "name": "Rogue Mega Slowbro",
       "class": "POKEMON",
-      "sprite": "ow:80",
+      "sprite": "ow:3012",
       "team": [
        80
       ],
@@ -2444758,7 +2444758,7 @@
    {
     "text": "Ange Floette",
     "action": "EVENT",
-    "_look": "mon:670",
+    "_look": "mon:6003",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2444774,7 +2444774,7 @@
      "battle": {
       "name": "Ange Floette",
       "class": "POKEMON",
-      "sprite": "ow:670",
+      "sprite": "ow:6003",
       "team": [
        670
       ],
@@ -2444861,7 +2444861,7 @@
    {
     "text": "Rogue Mega Altaria",
     "action": "EVENT",
-    "_look": "mon:334",
+    "_look": "mon:3042",
     "color": "RED",
     "condition": [
      "world:kalos_story:za_mode",
@@ -2444876,7 +2444876,7 @@
      "battle": {
       "name": "Rogue Mega Altaria",
       "class": "POKEMON",
-      "sprite": "ow:334",
+      "sprite": "ow:3042",
       "team": [
        334
       ],
@@ -2446290,7 +2446290,7 @@
       "text": "Zygarde",
       "action": "EVENT",
       "color": "RED",
-      "_look": "mon:718",
+      "_look": "mon:6002",
       "condition": [
        "world:kalos_story:za_mode",
        "za_mm42_rise",
