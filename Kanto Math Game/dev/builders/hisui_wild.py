@@ -86,6 +86,23 @@ def pool(key, geo_key, water=False):
     return pct, lvl
 
 
+def dump_area_data(data, p):
+    """hisui_area_data.json as it's kept: indent 1, the Journal lane's JOURNAL_MISSIONS one mission a line at the end (its
+    own layout - rewritten the same way so a rebuild doesn't reflow it; 12-02)."""
+    rest = {k: v for k, v in data.items() if k != "JOURNAL_MISSIONS"}
+    s = json.dumps(rest, ensure_ascii=False, indent=1)
+    jm = data.get("JOURNAL_MISSIONS")
+    if jm is not None:
+        s = s[:-2] + ',
+  "JOURNAL_MISSIONS": [
+' + ",
+".join("    " + json.dumps(m, ensure_ascii=False) for m in jm) + "
+  ]
+}"
+    open(p, "w", encoding="utf-8").write(s + "
+")
+
+
 def main():
     p = os.path.join(GAME, "assets", "hisui_area_data.json")
     data = json.load(open(p, encoding="utf-8"))
@@ -104,7 +121,7 @@ def main():
         same = sorted(lv[k] for k, g2 in PLACES.items() if GEO[g2]["area"].split("_s")[0] == area and data.get(k + "_PERCENTAGES"))
         if same:
             lv[key] = same[len(same) // 2]
-    json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    dump_area_data(data, p)
     json.dump(lv, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
