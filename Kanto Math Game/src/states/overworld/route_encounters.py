@@ -631,6 +631,10 @@ class RouteEncounters:
         battle_state.victory_flag = flag_name
         # Titans and other story bosses that are beaten, not caught.
         battle_state.no_catch = bool(boss_data.get("no_catch"))
+        if boss_data.get("noble"):   # (a Noble: its frenzy gauge and the BALM button - src/world/noble.py, Hisui 12-01)
+            from src.world import noble as _noble
+            battle_state.noble = _noble.setup(boss_data["noble"])
+            battle_state.setup_action_menu()
         battle_state.win_lines = _resolve_lines(self.game, boss_data["won"]) if boss_data.get("won") else []
         battle_state.boss_rewards = dict(boss_data.get("rewards") or {})
         battle_state.play_state_data = {
