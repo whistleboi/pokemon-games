@@ -2557719,7 +2557719,7 @@
      "event": {
       "flag": "hi_rq73_task",
       "lines": [
-       "Leif: Duna, Tarush and I can't agree what a real Burmy looks like. Catch one and finish its Pokedex entry - then show us?"
+       "Leif: Duna, Tarush and I can't agree what a real Burmy looks like. Show us one in a Plant Cloak and one in a Sandy Cloak - both with you!"
       ]
      },
      "condition": [
@@ -2557742,7 +2557742,8 @@
      },
      "condition": [
       "hi_rq73_task",
-      "party_has:412",
+      "world:hisui_requests:form:412:normal",
+      "world:hisui_requests:form:412:sandy",
       "world:hisui_story:caught:412",
       "not:hi_rq73_done"
      ]
