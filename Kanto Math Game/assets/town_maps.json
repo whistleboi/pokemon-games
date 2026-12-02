@@ -2552508,7 +2552508,23 @@
      },
      "_look": "sheet:hi_laventon.png",
      "condition": [
-      "hi_to_village"
+      "hi_to_village",
+      "not:beat_hisui_champion"
+     ]
+    },
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "_look": "sheet:hi_laventon.png",
+     "event": {
+      "world": "region_portal",
+      "lines": [
+       "Laventon: Look - the tear in the sky, right where I found you! It's open again.",
+       "Laventon: Wherever it leads, you'll always have a home in Hisui. Go on, if you wish!"
+      ]
+     },
+     "condition": [
+      "beat_hisui_champion"
      ]
     }
    ],
@@ -2552637,6 +2552653,77 @@
      "(You open your eyes to the sound of waves. A man in a long coat is peering down at you.)",
      "Man: Goodness, you fell right out of that tear in the sky! Are you hurt? I'm Laventon - Professor Laventon, Pokemon researcher with the Galaxy Expedition Team.",
      "Laventon: You've no Pokemon of your own? And my three have run off along the beach... Would you catch them back for me? Walk up to each one - I'll lend you some Poke Balls."
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      54,
+      0
+     ],
+     [
+      55,
+      0
+     ],
+     [
+      56,
+      0
+     ],
+     [
+      57,
+      0
+     ],
+     [
+      58,
+      0
+     ],
+     [
+      59,
+      0
+     ],
+     [
+      60,
+      0
+     ],
+     [
+      61,
+      0
+     ],
+     [
+      62,
+      0
+     ],
+     [
+      63,
+      0
+     ],
+     [
+      64,
+      0
+     ],
+     [
+      67,
+      0
+     ],
+     [
+      68,
+      0
+     ],
+     [
+      69,
+      0
+     ]
+    ],
+    "until": {
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Security Corps: Halt. Commander Kamado's orders - you're banished from the village."
     ]
    }
   ]
@@ -2555718,6 +2555805,41 @@
    }
   ],
   "split": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      0,
+      28
+     ],
+     [
+      0,
+      29
+     ],
+     [
+      0,
+      30
+     ],
+     [
+      0,
+      31
+     ],
+     [
+      0,
+      32
+     ]
+    ],
+    "until": {
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "Security Corps: Halt. Commander Kamado's orders - you're banished from the village."
+    ]
+   }
+  ],
   "hidden": {
    "34,112": "COMET_SHARD",
    "27,122": "TINY_MUSHROOM",
@@ -2566949,7 +2567071,8 @@
      },
      "condition": [
       "hi_red_chain",
-      "not:hi_reinstated"
+      "not:hi_reinstated",
+      "not:world:hisui_story:banished"
      ]
     }
    ],
@@ -2568167,7 +2568290,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Mirelands Camp",
@@ -2571003,7 +2571129,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    }
   ],
   "edge_to": {
@@ -2584411,7 +2584540,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Beachside Camp",
@@ -2593967,7 +2594099,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    }
   ],
   "edge_to": {
@@ -2595173,7 +2595308,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    [
     {
@@ -2595211,7 +2595349,8 @@
      },
      "condition": [
       "hi_origin_ore",
-      "not:hi_origin_ball"
+      "not:hi_origin_ball",
+      "not:world:hisui_story:banished"
      ]
     }
    ]
@@ -2598562,7 +2598701,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Mountain Camp",
@@ -2600859,7 +2601001,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Highlands Camp",
@@ -2604648,7 +2604793,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    {
     "text": "Icepeak Camp",
@@ -2612853,7 +2613001,10 @@
       76,
       28
      ]
-    }
+    },
+    "condition": [
+     "not:world:hisui_story:banished"
+    ]
    },
    [
     {
@@ -2617453,7 +2617604,7 @@
      "action": "EVENT",
      "_look": "mon:483",
      "event": {
-      "world": "kalos_story",
+      "world": "hisui_story",
       "legend": {
        "id": 483,
        "name": "Dialga",
@@ -2617499,12 +2617650,16 @@
      "action": "EVENT",
      "_look": "mon:484",
      "event": {
-      "world": "kalos_story",
+      "world": "hisui_story",
       "legend": {
        "id": 484,
        "name": "Origin Palkia",
        "level": 65,
-       "victory_flag": "hi_origin_calmed"
+       "victory_flag": "hi_origin_calmed",
+       "noble": {
+        "gauge": 6,
+        "balm": "SPACE_BALM"
+       }
       },
       "lines": [
        "Light splits the temple in two. Palkia's Origin Forme - frenzied! Your Dialga answers it!"
@@ -2617542,7 +2617697,7 @@
      "action": "EVENT",
      "_look": "mon:484",
      "event": {
-      "world": "kalos_story",
+      "world": "hisui_story",
       "legend": {
        "id": 484,
        "name": "Palkia",
@@ -2617588,12 +2617743,16 @@
      "action": "EVENT",
      "_look": "mon:483",
      "event": {
-      "world": "kalos_story",
+      "world": "hisui_story",
       "legend": {
        "id": 483,
        "name": "Origin Dialga",
        "level": 65,
-       "victory_flag": "hi_origin_calmed"
+       "victory_flag": "hi_origin_calmed",
+       "noble": {
+        "gauge": 6,
+        "balm": "TIME_BALM"
+       }
       },
       "lines": [
        "Light splits the temple in two. Dialga's Origin Forme - frenzied! Your Palkia answers it!"
@@ -2617611,15 +2617770,62 @@
      "_look": "sheet:hi_kamado.png",
      "event": {
       "flag": "hi_credits",
+      "gift_pokemon": 484,
+      "gift_level": 65,
       "lines": [
-       "The Origin Ball flies true. The sky turns blue again, and the rift closes.",
+       "The Origin Ball flies true - Palkia is caught! The sky turns blue again, and the rift closes.",
        "Kamado: ...It's over. (He wipes his eyes.) Tonight Jubilife holds the greatest festival Hisui has ever seen - the Galaxy Team, the Diamond Clan, the Pearl Clan. All of us.",
        "You look back at the temple one last time..."
       ]
      },
      "condition": [
       "hi_origin_calmed",
+      "hi_ally_adaman",
       "not:hi_credits"
+     ]
+    },
+    {
+     "text": "Commander Kamado",
+     "action": "EVENT",
+     "_look": "sheet:hi_kamado.png",
+     "event": {
+      "flag": "hi_credits",
+      "gift_pokemon": 483,
+      "gift_level": 65,
+      "lines": [
+       "The Origin Ball flies true - Dialga is caught! The sky turns blue again, and the rift closes.",
+       "Kamado: ...It's over. (He wipes his eyes.) Tonight Jubilife holds the greatest festival Hisui has ever seen - the Galaxy Team, the Diamond Clan, the Pearl Clan. All of us.",
+       "You look back at the temple one last time..."
+      ]
+     },
+     "condition": [
+      "hi_origin_calmed",
+      "hi_ally_irida",
+      "not:hi_credits"
+     ]
+    },
+    {
+     "text": "Commander Kamado",
+     "action": "EVENT",
+     "_look": "sheet:hi_kamado.png",
+     "event": {
+      "scene": "hall_of_fame",
+      "flag": "beat_hisui_champion",
+      "call": false,
+      "travel": "PRELUDE_BEACH",
+      "land": [
+       null,
+       76,
+       30
+      ],
+      "lines": [
+       "(Jubilife's festival lasts all night. Lanterns, songs, and every clan together.)",
+       "(At dawn, something pulls you back toward the beach where it all began...)"
+      ]
+     },
+     "condition": [
+      "hi_credits",
+      "not:beat_hisui_champion"
      ]
     }
    ]

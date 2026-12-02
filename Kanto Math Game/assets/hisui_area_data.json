@@ -424,7 +424,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     },
     {
      "text": "Floaro Gardens",
@@ -1636,7 +1639,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "CLOUDPOOL_RIDGE",
@@ -1883,7 +1889,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "HISUI_SOLACEON_RUINS",
@@ -2743,7 +2752,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "WINDBREAK_STAND",
@@ -3218,7 +3230,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "SANDS_REACH",
@@ -3314,7 +3329,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "CELESTICA_RUINS",
@@ -3651,7 +3669,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "CLAMBERCLAW_CLIFFS",
@@ -3835,7 +3856,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "SONOROUS_PATH",
@@ -4239,7 +4263,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "GLACIER_TERRACE",
@@ -4794,7 +4821,10 @@
     },
     {
      "text": "Jubilife Village",
-     "target_area": "HISUI_JUBILIFE"
+     "target_area": "HISUI_JUBILIFE",
+     "condition": [
+      "not:world:hisui_story:banished"
+     ]
     }
    ],
    "next_area": "BONECHILL_WASTES",

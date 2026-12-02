@@ -102,8 +102,13 @@ def main():
                 targets.append(camp)
         if key in {c for c, _xy, _r, _n in hisui.CAMPS.values()} | CAMP_MAPS and "HISUI_JUBILIFE" not in targets:
             targets.append("HISUI_JUBILIFE")
+        def cond_of(t):   # (back to Jubilife: never while you're banished - batch 6)
+            c = CONDITIONS.get((key, t))
+            if t == "HISUI_JUBILIFE" and key not in TOWNS:
+                return [c, "not:world:hisui_story:banished"] if c else ["not:world:hisui_story:banished"]
+            return c
         travel = [dict({"text": name_of(t, rev.get(t, t), geo), "target_area": t},
-                       **({"condition": CONDITIONS[(key, t)]} if (key, t) in CONDITIONS else {})) for t in targets]
+                       **({"condition": cond_of(t)} if cond_of(t) else {})) for t in targets]
         e = {"area_type": "town" if key in TOWNS else "wild_route", "route_name": name_of(key, gk, geo), "region": "HISUI",
              "travel_options": travel, "next_area": targets[0] if targets else None}
         if key not in TOWNS:

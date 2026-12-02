@@ -131,4 +131,43 @@ t = town("HISUI_JUBILIFE", (35, 10), room="hall_1f")
 check(talk(t, "Cyllene") and flags.get("hi_origin_ball") and story.inventory.get("ORIGIN_BALL"),
       "the Origin Ball crafted in the Galaxy Hall")
 check(bool(ev_of(sky, "Commander Kamado", "hi_credits")), "after the Origin Forme: the festival (hi_credits)")
+
+print("4) the end (Hisui session): the Origin Noble battle, the credits, the portal, the banishment")
+_org = [c for c in opts(sky, "The rift") if ((c.get("event") or {}).get("legend") or {}).get("victory_flag") == "hi_origin_calmed"]
+check(len(_org) == 2 and all(c["event"]["legend"].get("noble", {}).get("balm") in ("TIME_BALM", "SPACE_BALM") for c in _org)
+      and all(c["event"].get("world") == "hisui_story" for c in _org), "the Origin Forme: a Noble battle with Time / Space Balms")
+from src.world import hisui_story as _hs6
+
+
+class _S6:
+    pass
+
+
+_s6 = _S6(); _s6.game = g; _s6.area_key = "TEMPLE_OF_SINNOH_SKY"
+story.inventory["SPACE_BALM"] = 5
+_hs6.event(_s6, dict(_org[0]["event"]), [], lambda l: None)
+cur = until(("WildBattleState",), 200)
+check(type(cur).__name__ == "WildBattleState" and bool(getattr(cur, "noble", None)) and getattr(cur, "no_catch", False),
+      f"walking into it: a Noble battle, balms not balls ({type(cur).__name__})")
+_cred = [c for c in opts(sky, "Commander Kamado") if (c.get("event") or {}).get("flag") == "hi_credits"]
+check(len(_cred) == 2 and {c["event"]["gift_pokemon"] for c in _cred} == {483, 484}, "the Origin Ball: Dialga or Palkia is yours")
+_hof = [c for c in opts(sky, "Commander Kamado") if (c.get("event") or {}).get("scene") == "hall_of_fame"]
+check(bool(_hof) and _hof[0]["event"]["flag"] == "beat_hisui_champion" and _hof[0]["event"]["call"] is False
+      and _hof[0]["event"]["travel"] == "PRELUDE_BEACH", "the festival: Hisui's Hall of Fame, then Prelude Beach")
+_port = [c for c in opts(_tm["PRELUDE_BEACH"], "Professor Laventon") if (c.get("event") or {}).get("world") == "region_portal"]
+check(bool(_port) and "beat_hisui_champion" in _port[0]["condition"], "Prelude Beach: the rift, every region not yet played")
+_asp = _tm["ASPIRATION_HILL"]
+_bar = [b for b in _asp.get("barred", []) if "not:world:hisui_story:banished" in b["until"]["condition"]]
+check(bool(_bar), "banished: Aspiration Hill's road into Jubilife barred")
+_home = [c for k in ("GOLDEN_LOWLANDS", "WHITEOUT_VALLEY") for c in opts(_tm[k], "Back to Jubilife")]
+check(_home and all("not:world:hisui_story:banished" in c["condition"] for c in _home), "banished: no camp takes you home")
+_tr = [t for t in _sp["ASPIRATION_HILL"]["travel_options"] if t["target_area"] == "HISUI_JUBILIFE"]
+check(_tr and "not:world:hisui_story:banished" in _tr[0]["condition"], "banished: the route menu's way home shut too")
+flags.update({"hi_banished": True}); flags.pop("hi_reinstated", None)
+_bt = tuple(_bar[0]["tiles"][0])
+st = walked("ASPIRATION_HILL", (58, 61))
+check(not st.run.floor.walkable(*_bt), "banished: the edge into the village won't let you through")
+flags["hi_reinstated"] = True
+st = walked("ASPIRATION_HILL", (58, 61))
+check(_bt in st.run.floor.exits or st.run.floor.walkable(*_bt), "taken back: the road home open again")
 print(f"##### {len(fails)} failures")

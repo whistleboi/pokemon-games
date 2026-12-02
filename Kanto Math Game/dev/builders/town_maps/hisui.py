@@ -196,7 +196,12 @@ _add(BEACH, "PRELUDE_BEACH", 78, 28, [
         " fell from the sky - and handles Pokemon like you do!"]},
         ["hi_met_laventon", W + "laventon_three", "not:hi_to_village"]),
     _say("Professor Laventon", "Laventon: Jubilife Village is just north, up the path. After you!", _look=LAVENTON,
-         condition=["hi_to_village"]),
+         condition=["hi_to_village", "not:beat_hisui_champion"]),
+    # (after the credits, batch 6: the rift you fell through opens again - every region you haven't played, Sinnoh first)
+    _ev("Professor Laventon", LAVENTON, {"world": "region_portal", "lines": [
+        "Laventon: Look - the tear in the sky, right where I found you! It's open again.",
+        "Laventon: Wherever it leads, you'll always have a home in Hisui. Go on, if you wish!"]},
+        ["beat_hisui_champion"]),
 ])
 
 # ============================================================================================== Jubilife Village + rooms
@@ -1770,7 +1775,7 @@ for _ally_f, (_s1, _n1, _s2, _n2, _balm, _bn) in _L1.items():
             ("Adaman" if _ally_f == "hi_ally_adaman" else "Irida"),
             "Kamado: Take these Ultra Balls. Whatever comes through - catch it.", "{player_name} received 10 Ultra Balls!"]},
             ["hi_kamado_battled", _ally_f, "not:hi_ultra_balls"]),
-        _ev("The rift", "mon:%d" % _s1, {"world": "kalos_story", "legend": {
+        _ev("The rift", "mon:%d" % _s1, {"world": "hisui_story", "legend": {
             "id": _s1, "name": _n1, "level": 65, "victory_flag": "hi_legend1"}, "lines": [
             "The rift tears open - %s steps through! The Red Chain wraps it... and it breaks free!" % _n1]},
             ["hi_ultra_balls", _ally_f, "not:hi_legend1"]),
@@ -1778,16 +1783,25 @@ for _ally_f, (_s1, _n1, _s2, _n2, _balm, _bn) in _L1.items():
             "(the voice again) Space-time is torn. The frenzied one comes to fight.",
             "The rift roars - and %s bursts out of it, raging!" % _n2,
             "Kamado: Everyone - back to the Summit Camp! Now!"], ["hi_legend1", _ally_f, "not:hi_m18"], flag="hi_m18"),
-        _ev("The rift", "mon:%d" % _s2, {"world": "kalos_story", "legend": {
-            "id": _s2, "name": "Origin " + _n2, "level": 65, "victory_flag": "hi_origin_calmed"}, "lines": [
+        _ev("The rift", "mon:%d" % _s2, {"world": "hisui_story", "legend": {   # (the Noble battle: balms + math)
+            "id": _s2, "name": "Origin " + _n2, "level": 65, "victory_flag": "hi_origin_calmed",
+            "noble": {"gauge": 6, "balm": "SPACE_BALM" if _s2 == 484 else "TIME_BALM"}}, "lines": [
             "Light splits the temple in two. %s's Origin Forme - frenzied! Your %s answers it!" % (_n2, _n1)]},
             ["hi_origin_ball", _ally_f, "not:hi_origin_calmed"]),
     ]
-_alt.append(_ev("Commander Kamado", KAMADO, {"flag": "hi_credits", "lines": [
-    "The Origin Ball flies true. The sky turns blue again, and the rift closes.",
-    "Kamado: ...It's over. (He wipes his eyes.) Tonight Jubilife holds the greatest festival Hisui has ever seen - the"
-    " Galaxy Team, the Diamond Clan, the Pearl Clan. All of us.", "You look back at the temple one last time..."]},
-    ["hi_origin_calmed", "not:hi_credits"]))
+for _ally_f, (_s1, _n1, _s2, _n2, _balm, _bn) in _L1.items():   # (the Origin Ball catches it: yours, Lv. 65)
+    _alt.append(_ev("Commander Kamado", KAMADO, {"flag": "hi_credits", "gift_pokemon": _s2, "gift_level": 65, "lines": [
+        "The Origin Ball flies true - %s is caught! The sky turns blue again, and the rift closes." % _n2,
+        "Kamado: ...It's over. (He wipes his eyes.) Tonight Jubilife holds the greatest festival Hisui has ever seen - the"
+        " Galaxy Team, the Diamond Clan, the Pearl Clan. All of us.", "You look back at the temple one last time..."]},
+        ["hi_origin_calmed", _ally_f, "not:hi_credits"]))
+# The festival: the credits are Hisui's title (beat_hisui_champion) - the Hall of Fame (no call from Mom: Hisui has none
+# of its own), then down to Prelude Beach, where the rift you fell through waits (Agreed 12-01: the space-time portal).
+_alt.append(_ev("Commander Kamado", KAMADO, {"scene": "hall_of_fame", "flag": "beat_hisui_champion", "call": False,
+                                             "travel": "PRELUDE_BEACH", "land": [None, 76, 30], "lines": [
+    "(Jubilife's festival lasts all night. Lanterns, songs, and every clan together.)",
+    "(At dawn, something pulls you back toward the beach where it all began...)"]},
+    ["hi_credits", "not:beat_hisui_champion"]))
 _add6(SKY, "TEMPLE_OF_SINNOH_SKY", _ax, _ay, _alt)
 
 # ---- mission 18: the counterpart
@@ -1829,6 +1843,24 @@ for _k, _m in LATE_MAPS.items():
     MAPS[_key(_k)] = _m
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
+
+
+# ---- the banishment (batch 6, hisui_story "banished"): Jubilife shut to you - Aspiration Hill's road into it barred,
+# every camp's way back home hidden (the route menus' travel to it: dev/builders/hisui_areas.py)
+_BAN = W + "banished"
+for _k, _m in MAPS.items():
+    if _k == "HISUI_JUBILIFE":
+        continue
+    _jub = [c for c, t in _m.get("exits", {}).items() if t == "HISUI_JUBILIFE"]
+    _tiles = [[x, y] for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in _jub]
+    if _tiles:
+        _m.setdefault("barred", []).append({"tiles": _tiles, "until": {"condition": ["not:" + _BAN]}, "look": "unseen",
+                                            "lines": ["Security Corps: Halt. Commander Kamado's orders - you're banished"
+                                                      " from the village."]})
+    for _o in _m.get("people", []):
+        for _c in (_o if isinstance(_o, list) else [_o]):
+            if isinstance(_c, dict) and (_c.get("event") or {}).get("travel") == "HISUI_JUBILIFE":
+                _c["condition"] = list(_c.get("condition", [])) + ["not:" + _BAN]
 
 
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)

@@ -526,7 +526,8 @@ def _run_story_event(state, key, check, show):
         after = list(lines or [])
         game.change_state(HallOfFameState(game, story.get_current_region(),
                                           lambda said: game.change_state(AreaTransitionState(game, to, initial_message=said + after))
-                                          if to else show(said + after)))
+                                          if to else show(said + after), call=ev.get("call", True)))   # ("call": False -
+        #  no phone call after it: Hisui's credits, 12-02)
         return
     if ev.get("scene") == "xtransceiver":   # a story call on the Xtransceiver (B2W2's video phone, src/states/xtransceiver.py; 11-20)
         from src.states.xtransceiver import XtransceiverCallState
