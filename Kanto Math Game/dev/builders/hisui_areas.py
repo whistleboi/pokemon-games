@@ -29,7 +29,10 @@ NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tu
          "ANCIENT_RETREAT": "Ancient Retreat", "HISUI_VERITY_CAVERN": "Verity Cavern", "HISUI_VALOR_CAVERN": "Valor Cavern",
          "HISUI_ACUITY_CAVERN": "Acuity Cavern", "STONE_PORTAL": "Stone Portal", "TEMPLE_OF_SINNOH": "Mount Coronet",
          "TEMPLE_STAIRWAY": "Temple of Sinnoh", "TEMPLE_STAIRWAY_TOP": "Temple of Sinnoh",
-         "TEMPLE_OF_SINNOH_SKY": "Temple of Sinnoh"}
+         "TEMPLE_OF_SINNOH_SKY": "Temple of Sinnoh",
+         # (batch 7, hisui-2)
+         "LAVA_DOME_SANCTUM": "Lava Dome Sanctum", "TURNBACK_CAVE": "Turnback Cave",
+         "SNOWPOINT_TEMPLE_B1": "Snowpoint Temple B1", "SNOWPOINT_TEMPLE_B2": "Snowpoint Temple B2"}
 CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
               ("HISUI_JUBILIFE", "GOLDEN_LOWLANDS"): "world:hisui_story:rank:2",
               ("HISUI_JUBILIFE", "GINKGO_LANDING"): "world:hisui_story:rank:3",
@@ -54,6 +57,25 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                         "condition": "hi_volcano_balms", "no_catch": True, "noble": {"gauge": 5, "balm": "VOLCANO_BALM"},
                         "won": ["The fire round Arcanine dies down. It lifts its head - a lord, calm at last.",
                                 "Palina: Lord Arcanine!"]},
+    # (batch 7, hisui-2: the post-game's legends - catchable; levels from the game's own tables)
+    "GRUELING_GROVE": {"id": 416, "name": "Alpha Vespiquen", "level": 60, "victory_flag": "hi_vespiquen_beaten",
+                       "condition": "hi_volo_lead", "won": ["The alpha Vespiquen drops - something gleams where it hovered."]},
+    "LAVA_DOME_SANCTUM": {"id": 485, "name": "Heatran", "level": 70, "victory_flag": "hi_heatran_caught",
+                          "condition": "hi_heatran_task", "won": ["The fire around Heatran dies down."]},
+    "SNOWPOINT_TEMPLE_B2": {"id": 486, "name": "Regigigas", "level": 70, "victory_flag": "hi_regigigas_caught",
+                            "condition": "hi_plate_door", "won": ["Regigigas goes still."]},
+    "TURNBACK_CAVE": {"id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina_caught",
+                      "condition": "hi_spooky_plate", "won": ["The cave falls silent."]},
+    "BONECHILL_WASTES": {"id": 641, "name": "Tornadus", "level": 70, "victory_flag": "hi_tornadus_caught",
+                         "condition": "beat_hisui_champion", "won": ["The wind drops."]},
+    "SANDS_REACH": {"id": 642, "name": "Thundurus", "level": 70, "victory_flag": "hi_thundurus_caught",
+                    "condition": "beat_hisui_champion", "won": ["The thunderclouds part."]},
+    "RAMANAS_ISLAND": {"id": 645, "name": "Landorus", "level": 70, "victory_flag": "hi_landorus_caught",
+                       "condition": "beat_hisui_champion", "won": ["The ground stops shaking."]},
+    "SCARLET_BOG": {"id": 905, "name": "Enamorus", "level": 70, "victory_flag": "hi_enamorus_caught",
+                    "condition": "hi_forces3", "won": ["A warm breeze, and Enamorus settles."],
+                    "variants": [{"when": ["hi_tornadus_caught", "hi_thundurus_caught", "hi_landorus_caught"],
+                                  "condition": "beat_hisui_champion"}]},
     # (batch 6, hisui-2: Dialga or Palkia at the top of the temple stairway - caught to go on; then the other's Origin Forme
     #  at the altar, a Noble battle. Which is which: your ally (hi_ally_adaman: Dialga first; hi_ally_irida: Palkia))
     "TEMPLE_STAIRWAY_TOP": {"id": 483, "name": "Dialga", "level": 65, "victory_flag": "hi_legend1",
@@ -64,18 +86,21 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                              "condition": "hi_origin_ball", "no_catch": True,
                              "noble": {"gauge": 6, "balm": "TIME_BALM"},
                              "won": ["The frenzy breaks. You throw the Origin Ball..."],
-                             "variants": [{"when": ["hi_ally_irida"], "id": 483, "name": "Origin Dialga",
+                             "variants": [{"when": ["hi_azure_flute"], "id": 493, "name": "Arceus", "level": 75, "victory_flag": "hi_arceus", "condition": "hi_azure_flute", "noble": None, "won": ["Arceus lowers its head."]}, {"when": ["hi_giratina1"], "id": 487, "name": "Origin Giratina", "level": 70, "victory_flag": "hi_giratina2", "condition": "hi_giratina1", "noble": None, "won": ["Giratina sinks back into the rift..."]}, {"when": ["hi_volo7_battled"], "id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina1", "condition": "hi_volo7_battled", "noble": None, "won": ["Giratina reels - and changes shape!"]}, {"when": ["hi_ally_irida"], "id": 483, "name": "Origin Dialga",
                                            "noble": {"gauge": 6, "balm": "SPACE_BALM"}}]},
     # (batch 6, hisui-2: the lake caverns' alphas - catchable, as in the game)
     "HISUI_VERITY_CAVERN": {"id": 2052, "name": "Alpha Goodra", "level": 58, "victory_flag": "hi_goodra_beaten",
                             "condition": "hi_cogita_duty",
-                            "won": ["The alpha Goodra settles. Something stirs deeper in the cavern..."]},
+                            "won": ["The alpha Goodra settles. Something stirs deeper in the cavern..."],
+        "variants": [{"when": ["hi_plate_tasks"], "id": 481, "name": "Mesprit", "level": 70, "victory_flag": "hi_mesprit_caught", "condition": "hi_plate_tasks", "won": ["Mesprit is calm."]}]},
     "HISUI_VALOR_CAVERN": {"id": 904, "name": "Alpha Overqwil", "level": 58, "victory_flag": "hi_overqwil_beaten",
                            "condition": "hi_cogita_duty",
-                           "won": ["The alpha Overqwil backs off. Something stirs deeper in the cavern..."]},
+                           "won": ["The alpha Overqwil backs off. Something stirs deeper in the cavern..."],
+        "variants": [{"when": ["hi_plate_tasks"], "id": 482, "name": "Azelf", "level": 70, "victory_flag": "hi_azelf_caught", "condition": "hi_plate_tasks", "won": ["Azelf is calm."]}]},
     "HISUI_ACUITY_CAVERN": {"id": 2049, "name": "Alpha Zoroark", "level": 58, "victory_flag": "hi_zoroark_beaten",
                             "condition": "hi_cogita_duty",
-                            "won": ["The alpha Zoroark's illusion fades. Something stirs deeper in the cavern..."]},
+                            "won": ["The alpha Zoroark's illusion fades. Something stirs deeper in the cavern..."],
+        "variants": [{"when": ["hi_plate_tasks"], "id": 480, "name": "Uxie", "level": 70, "victory_flag": "hi_uxie_caught", "condition": "hi_plate_tasks", "won": ["Uxie is calm."]}]},
     # (batch 4, hisui-2: the Noble Electrode at Moonview Arena)
     "SNOWPOINT_TEMPLE_TOP": {"id": 2050, "name": "Sabi's Braviary", "level": 54, "victory_flag": "hi_braviary_won",
                              "condition": "hi_sabi_battled", "no_catch": True,
@@ -87,7 +112,8 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
     "MOONVIEW_ARENA": {"id": 2042, "name": "Noble Electrode", "level": 46, "victory_flag": "hi_electrode_calmed",
                        "condition": "hi_mountain_balms", "no_catch": True, "noble": {"gauge": 5, "balm": "MOUNTAIN_BALM"},
                        "won": ["Electrode's crackling dies down. It spins once, slowly... and rolls to a calm stop.",
-                               "Melli: Lord Electrode!"]},
+                               "Melli: Lord Electrode!"],
+        "variants": [{"when": ["hi_cresselia_task"], "id": 488, "name": "Cresselia", "level": 70, "victory_flag": "hi_cresselia_caught", "condition": "hi_cresselia_task", "noble": None, "no_catch": False, "won": ["Cresselia's glow softens."]}]},
 }
 
 
