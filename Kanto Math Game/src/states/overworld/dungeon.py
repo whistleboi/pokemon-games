@@ -52,6 +52,8 @@ import weakref
 
 import pygame
 
+from src.world import follow_gap as _follow_gap   # (how far behind you your Pokemon walks: Hisui 2 tiles)
+
 from src.config import FPS
 from src.dungeon import core
 from src.pokemon import balance, catching, forms, tms
@@ -1756,7 +1758,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         self.facing = (t[0] - p[0], t[1] - p[1])
         self.anim_from, self.anim = p, STEP_FRAMES
-        self.partner_from, self.partner = self.partner, p
+        self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, p)
         self.run.player = t
         self.run.reveal()   # (walked by a scene: you see where you go, 11-18)
 
@@ -2486,7 +2488,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if ramp:   # (through the air off a bike ramp: longer the further you fly)
                 self.anim = STEP_FRAMES * (2 if abs(ramp[0] - before[0]) + abs(ramp[1] - before[1]) <= 2 else 3)
                 self.flash("You jumped the ramp!" if self._ramp_far() else "A short hop off the ramp!", 45)
-            self.partner_from, self.partner = self.partner, before  # it steps where you were
+            self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, before)  # it steps where you were (Hisui: 2 back)
             self._ctrail_from = list(self._ctrail); self._ctrail = [before] + self._ctrail[:3]   # (companions: a step behind each other)
             self.steps += 1
             from src.world import vs_seeker as _vs

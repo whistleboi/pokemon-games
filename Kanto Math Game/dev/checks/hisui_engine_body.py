@@ -76,6 +76,17 @@ ok("Kalos region" in str(_seen.get("m")), "arrival line is the portal's")
 from src.states.menus import RegionSelectionState as R
 m = R(g, mode="move")
 ok("Where will Mom" not in "" and not m.host, "Mom's picker has no host")
+# the follower walks 2 tiles behind on Hisui's maps (questions/HISUI.md 10a), 1 elsewhere
+from src.world import follow_gap as _fg
+class _W: pass
+_w = _W(); _w.game = g
+story.get_current_region = lambda: "HISUI"
+_got = [_fg.next_partner(_w, (5, y)) for y in (10, 9, 8, 7)]
+ok(_got == [(5, 10), (5, 10), (5, 9), (5, 8)], "Hisui: follower 2 tiles back " + str(_got))
+ok(_fg.next_partner(_w, (40, 40)) == (40, 40), "a jump (door, warp) starts the path again")
+story.get_current_region = lambda: "SINNOH"
+_w2 = _W(); _w2.game = g
+ok([_fg.next_partner(_w2, (5, y)) for y in (10, 9)] == [(5, 10), (5, 9)], "elsewhere: one step behind, as before")
 story.get_current_region = _orig_region
 g.loader.area_data["REGION_START"]["HISUI"]["hidden"] = True
 print(f"##### {len(_fails)} failures")
