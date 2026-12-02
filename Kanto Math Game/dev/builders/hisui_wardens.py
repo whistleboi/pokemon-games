@@ -32,6 +32,9 @@ WARDENS = {   # name: (clan base, head donor or None, hair colour or None[, coat
     # (Coin of the Miss Fortune sisters, Jordan 12-01: "use the pearl clan base and swap whatever is needed to match her
     #  look" - dark blue hair with bangs and pointed tufts, a cream jacket over a brown vest)
     "coin": ("pearl_clan", "woman", (46, 70, 150), (196, 150, 96)),
+    # (her sisters, batch 3 - the same base and jacket, their own hair: Charm pink, Clover green; to check with Jordan)
+    "charm": ("pearl_clan", "villager_f", (206, 92, 160), (196, 150, 96)),
+    "clover": ("pearl_clan", "woman", (96, 160, 70), (196, 150, 96)),
 }
 
 

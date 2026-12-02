@@ -90,6 +90,10 @@ def _add(m, key, x, y, opt, snap=True):
     """Someone on the map at (x, y) (or the nearest open tile), slotted in the reading order the walker pairs them by."""
     if snap:
         x, y = _open_near(key, x, y, ok=OPEN) if m["art"][y][x] not in OPEN else (x, y)
+        if m["art"][y][x] not in OPEN:   # (that tile's taken now - someone else snapped there: the nearest still open)
+            best = min(((abs(xx - x) + abs(yy - y), xx, yy) for yy, r in enumerate(m["art"]) for xx, c in enumerate(r)
+                        if c in OPEN), default=None)
+            x, y = best[1], best[2]
     ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
     i = sum(1 for t in ns if t < (y, x))
     m["art"][y] = m["art"][y][:x] + "N" + m["art"][y][x + 1:]
@@ -551,13 +555,14 @@ _add(_GA, "GRANDTREE_ARENA", 26, 47, [
 ])
 
 
-def _reach_near(m, x, y):
+def _reach_near(m, x, y, sea=False):
     """The nearest tile to (x, y) you can walk to from the map's ways out (the arena's middle is a raised platform in the
-    grid: the Noble waits at the nearest tile you can reach)."""
+    grid: the Noble waits at the nearest tile you can reach). sea: reached by water too (an island: Basculegion)."""
     a = m["art"]
     H, W = len(a), len(a[0])
-    ok = set(OPEN) | set("<>^vjkqyzn")
-    todo = [(c, r) for r in range(H) for c in range(W) if a[r][c] in "<>^vjkqyzn"]
+    outs = "<>^vjkqyzn" + ("".join(m.get("surf_exits", ())) if sea else "")
+    ok = set(OPEN) | set(outs) | (set("o") if sea else set())
+    todo = [(c, r) for r in range(H) for c in range(W) if a[r][c] in outs]
     seen = set(todo)
     while todo:
         cx, cy = todo.pop()
@@ -764,6 +769,220 @@ _more(_r["hall_1f"], "Cyllene", [
     _say("Cyllene", "Cyllene: Three stars. Don't let it go to your head.", _look=CYLLENE, condition=[W + "rank:3"]),
 ], "hi_lilligant_calmed")
 for _k, _m in MIRE_MAPS.items():
+    _m["split"] = True
+    MAPS[_key(_k)] = _m
+for _m in MAPS.values():
+    _m["art"] = ["".join(r) for r in _m["art"]]
+
+
+
+# ============================================================================================ batch 3: the Cobalt Coastlands
+# hisui-2's 16 maps of ha_area03 (Jordan's cut), routes joined edge to edge on land (_join) and, where the sea runs on
+# across a cut, by sea too (_join_sea: a letter of its own, listed in the map's "surf_exits" - you surf across it on
+# Basculegion). Firespit Island is reached by sea only, as in the game. Iscan's home is a room off Aipom Hill; Seaside
+# Hollow's cave by its mouth on Castaway Shore. Turnback Cave and Lava Dome Sanctum stay shut till the post-game.
+# Story (missions 10-11, in our words): Kamado and Irida - the Coastlands have no Noble since their old lord, an Arcanine,
+# died; Irida tests you at the Beachside Camp; Palina, its warden, at the tip of Veilstone Cape with the lord's shy heir;
+# only Basculegion crosses to Firespit Island - Iscan of the Diamond Clan, at Aipom Hill (Volo passing), needs a Dusclops
+# from Deadwood Haunt for its food; Basculegion fed at Ginkgo Landing, and its ride; the Miss Fortune sisters take the
+# wrong Growlithe to Firespit Island; the three of them at Molten Arena; the heir comes, evolves, and the rift's light
+# sends it into a frenzy; Iscan's Volcano Balms; the Noble Arcanine; Cyllene's fourth star (the Coronet Highlands).
+COAST = [k for k, e in GEO.items() if e["area"] == "ha_area03" and e.get("outdoor")]
+COAST_MAPS = {k: _base(k) for k in COAST}
+SEA_LETTERS = "wuapedf"   # (dungeon's art: open letters, free for ways out)
+
+
+def _join_sea(a_key, a, b_key, b):
+    """Where the sea runs on across the cut between two maps: a surf way out each side (its own letter, in "surf_exits")."""
+    meet = _meet(a_key, b_key)
+    if not meet:
+        return 0
+    side, pairs = meet
+    pairs = [(p, q) for p, q in pairs if a["art"][p[1]][p[0]] == "o" and b["art"][q[1]][q[0]] == "o"]
+    if not pairs:
+        return 0
+
+    def letter(m, target):
+        return next(c for c in SEA_LETTERS if m["exits"].get(c) in (None, target))
+    ca, cb = letter(a, _key(b_key)), letter(b, _key(a_key))
+    for (x1, y1), (x2, y2) in pairs:
+        _set(a, x1, y1, ca)
+        _set(b, x2, y2, cb)
+        a["edge_to"]["%d,%d" % (x1, y1)] = [x2, y2]
+        b["edge_to"]["%d,%d" % (x2, y2)] = [x1, y1]
+    a["exits"][ca], b["exits"][cb] = _key(b_key), _key(a_key)
+    for m, c in ((a, ca), (b, cb)):
+        if c not in m.setdefault("surf_exits", []):
+            m["surf_exits"].append(c)
+    return len(pairs)
+
+
+for _i, _a in enumerate(COAST):
+    for _b in COAST[_i + 1:]:
+        _join(_a, COAST_MAPS[_a], _b, COAST_MAPS[_b])
+        _join_sea(_a, COAST_MAPS[_a], _b, COAST_MAPS[_b])
+
+
+def _cave(key, out_key, out_map, ch="n"):
+    """A cave or hollow off a route by its one mouth (the file's own link), joined both ways."""
+    c = _base(key)
+    c["theme"] = "cave"
+    d = GEO[key]["doors"][0]
+    _set(c, d["x"], d["y"], "^")
+    c["exits"]["^"] = _key(out_key)
+    c["edge_to"]["%d,%d" % (d["x"], d["y"])] = list(d["arrive"])
+    back = next(d for d in GEO[out_key]["doors"] if d.get("to") == key)
+    _set(out_map, back["x"], back["y"], ch)
+    out_map["exits"][ch] = key
+    out_map["edge_to"]["%d,%d" % (back["x"], back["y"])] = list(back["arrive"])
+    return c
+
+
+COAST_MAPS["SEASIDE_HOLLOW"] = _cave("SEASIDE_HOLLOW", "CASTAWAY_SHORE", COAST_MAPS["CASTAWAY_SHORE"])
+_route_room(COAST_MAPS["AIPOM_HILL"], "AIPOM_HILL", "DOOR_AREA03_TO_AREA03_S01", "ISCANS_HOME", "home")
+
+# ---- travel: Jubilife's gate to the Beachside Camp (three stars); both camps back to Jubilife
+CAMPS["ha_area03"] = ("GINKGO_LANDING", (21, 55), 3, "the Cobalt Coastlands")
+
+
+def _gate_add(area):
+    """One more of the gate guard's ways out (beside the ones already there: the guard's pick-one menu)."""
+    camp, (x, y), rank, name = CAMPS[area]
+    for i, p in enumerate(JUB["people"]):
+        lst = p if isinstance(p, list) else [p]
+        if any(isinstance(o, dict) and o.get("event", {}).get("travel") for o in lst):
+            JUB["people"][i] = lst + [{"text": "To " + name.split(" ", 1)[1], "action": "EVENT", "_look": GUARD_M,
+                                       "condition": [STARTED, W + "rank:%d" % rank],
+                                       "event": {"lines": ["Guard: Off to %s? Mind yourself out there." % name],
+                                                 "travel": camp, "land_floor": [0, x, y]}}]
+            return
+    raise KeyError("gate guard")
+
+
+_gate_add("ha_area03")
+_GK = COAST_MAPS["GINKGO_LANDING"]
+_add(_GK, "GINKGO_LANDING", 18, 53, {"text": "Beachside Camp", "action": "HEAL", "_look": GUARD_M})
+_camp_home(_GK, "GINKGO_LANDING", 26, 52)
+_TW = COAST_MAPS["TOMBOLO_WALK"]
+_add(_TW, "TOMBOLO_WALK", 2, 13, {"text": "Coastlands Camp", "action": "HEAL", "_look": GUARD_M})
+_camp_home(_TW, "TOMBOLO_WALK", 8, 14)
+
+# ---- the story (missions 10-11)
+ISCAN, PALINA = "sheet:hi_iscan.png", "sheet:hi_palina.png"
+CHARM, CLOVER = "sheet:hi_charm.png", "sheet:hi_clover.png"   # (the Pearl base recoloured, like Coin: hisui_wardens.py)
+_more(_r["hall_3f"], "Commander Kamado", [
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_m10", "lines": [
+        "Irida: Commander. The Cobalt Coastlands have had no Noble since their lord, an Arcanine, died a few years ago.",
+        "Irida: But people see strange shadows on his island now, and talk of ghosts attacking. I want it looked into.",
+        "Kamado: Then the Survey Corps will go. Irida will meet you at the Beachside Camp - take the front gate."]},
+        ["hi_m9", W + "rank:3", "not:hi_m10"]),
+    _say("Commander Kamado", "Kamado: Irida is waiting at the Beachside Camp in the Coastlands.", _look=KAMADO,
+         condition=["hi_m10", "not:hi_arcanine_calmed"]),
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_m11", "lines": [
+        "Kamado: A new lord for the Coastlands, and the Pearl Clan in our debt. Good work.",
+        "Kamado: See Cyllene. The Coronet Highlands are next - the Diamond Clan's own Noble lives there."]},
+        ["hi_arcanine_calmed", "not:hi_m11"]),
+    _say("Commander Kamado", "Kamado: The Coronet Highlands. Be ready.", _look=KAMADO, condition=["hi_m11"]),
+], W + "rank:3")
+_add(_GK, "GINKGO_LANDING", 41, 57, [
+    _ev("Irida", IRIDA, {"flag": "hi_irida3_battled", "heal": True, "lines": [
+        "Irida: You came. Before we go on, let's see if you've grown since Grandtree Arena!"],
+        "battle": {"name": "Irida", "class": "CLAN_LEADER", "sprite": "irida.png", "team": [471, 133], "levels": [30, 15],
+                   "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Irida: Stronger again! Listen - the island's warden is Palina. She hasn't raised a new lord yet.",
+                       "Irida: The old lord left a pup, a Growlithe. Help her, please. She's at the tip of Veilstone Cape."]}}},
+        ["hi_m10", "not:hi_irida3_battled"]),
+    _say("Irida", "Irida: Palina is at the tip of Veilstone Cape, north-east along the shore.", _look=IRIDA,
+         condition=["hi_irida3_battled", "not:hi_arcanine_calmed"]),
+])
+_VC = COAST_MAPS["VEILSTONE_CAPE"]
+_add(_VC, "VEILSTONE_CAPE", 100, 68, [
+    _ev("Warden Palina", PALINA, {"flag": "hi_palina_met", "lines": [
+        "Palina: Hello there! I'm Palina, warden of the Coastlands' lord. Or I would be, if we had one.",
+        "Palina: These two Growlithe... the little shy one is the old lord's child. His father died saving him from the sea.",
+        "Palina: He isn't ready to be a lord, and I won't push him. You want to reach Firespit Island? Only Basculegion"
+        " can swim that far. Ask Iscan of the Diamond Clan - he lives on Aipom Hill, south-west."]},
+        ["hi_irida3_battled", "not:hi_palina_met"]),
+    _say("Warden Palina", "Palina: Iscan's on Aipom Hill. Tell him I sent you - he'll go red, it's very funny.",
+         _look=PALINA, condition=["hi_palina_met", "not:hi_ride_basculegion"]),
+])
+_add(_VC, "VEILSTONE_CAPE", 98, 70, _say("Pearl Clan", "Pearl Clan: A lord who's scared of water... Palina is too soft on him.",
+                                          _look=PEARL))
+_AH = COAST_MAPS["AIPOM_HILL"]
+_add(_AH, "AIPOM_HILL", 100, 66, _say("Volo", "Volo: Why, hello! I'm hunting for old plates here - they say Sinnoh left"
+                                      " them all over Hisui. Iscan's home is just there. He's... a bit jumpy.",
+                                      _look=VOLO, condition=["hi_palina_met", "not:hi_iscan_task"]))
+_add(_AH, "AIPOM_HILL", 113, 70, [
+    _ev("Warden Iscan", ISCAN, {"flag": "hi_iscan_task", "lines": [
+        "Iscan: W-who's there? Oh. A person. I'm Iscan, the Diamond Clan's warden of Basculegion.",
+        "Iscan: You need Basculegion to cross the sea? It only comes for its favourite food, and that needs a Dusclops to"
+        " make. Dusclops live in Deadwood Haunt, east of here... I am NOT going in there. Could you catch one?"]},
+        ["hi_palina_met", "not:hi_iscan_task"]),
+    _say("Warden Iscan", "Iscan: A Dusclops, from Deadwood Haunt. Please. I'll wait. Inside. With the door shut.",
+         _look=ISCAN, condition=["hi_iscan_task", "not:" + W + "caught:356", "not:hi_basculegion_food"]),
+    _ev("Warden Iscan", ISCAN, {"flag": "hi_basculegion_food", "gift_item": {"BASCULEGION_FOOD": 1}, "lines": [
+        "Iscan: You really caught one?! ...Right. With Dusclops' help - there. A ball of Basculegion's favourite food.",
+        "Iscan: Meet me on the beach at Ginkgo Landing, by the camp. We'll call it there.",
+        "{player_name} received the Basculegion Food!"]},
+        ["hi_iscan_task", W + "caught:356", "not:hi_basculegion_food"]),
+    _say("Warden Iscan", "Iscan: Ginkgo Landing - I'll be there!", _look=ISCAN,
+         condition=["hi_basculegion_food", "not:hi_ride_basculegion"]),
+])
+_add(_GK, "GINKGO_LANDING", 111, 60, [
+    _ev("Warden Iscan", ISCAN, {"flag": "hi_ride_basculegion", "lines": [
+        "Iscan: Here it comes - Basculegion! Give it the food... It likes you! Now play your flute for it.",
+        "Palina: Iscan and Basculegion saved my life the day the old lord died. ...Don't tell anyone about us two, okay?",
+        "Bandit: Thanks for the tip! That big Growlithe must be the new lord - we'll take him! See you on Firespit Island!",
+        "Palina: The Miss Fortune sisters! They took the wrong one - but he's still one of mine!",
+        "{player_name} can now ride Basculegion across the water! Firespit Island is out to the north-east."]},
+        ["hi_basculegion_food", "not:hi_ride_basculegion"]),
+    _say("Warden Iscan", "Iscan: Firespit Island's to the north-east... I'll, uh, meet you there.", _look=ISCAN,
+         condition=["hi_ride_basculegion", "not:hi_arcanine_calmed"]),
+])
+_FS = COAST_MAPS["FIRESPIT_ISLAND"]
+_SIS = (("Coin", COIN, 454, 33, "hi_ride_basculegion", "hi_fs_coin",
+         "Coin: You followed us across the sea?! This Growlithe's ours - the new lord!"),
+        ("Charm", CHARM, 94, 33, "hi_fs_coin", "hi_fs_charm", "Charm: Coin lost? Then it's my turn, little survey kid."),
+        ("Clover", CLOVER, 432, 34, "hi_fs_charm", "hi_fs_sisters", "Clover: Nobody beats all three Miss Fortune sisters!"))
+for (_n, _look, _sid, _lv, _need, _flag, _line), (_x, _y) in zip(_SIS, ((47, 49), (48, 50), (46, 49))):
+    _add(_FS, "FIRESPIT_ISLAND", _x, _y, [
+        _ev(_n, _look, {"flag": _flag, "heal": True, "lines": [_line],
+                        "battle": {"name": _n, "class": "BANDIT", "sprite": _n.lower() + ".png", "team": [_sid],
+                                   "levels": [_lv], "rewards": {"balls": 3},
+                                   "dialogue": {"player_won": ["%s: No fair!" % _n]}}}, [_need, "not:" + _flag]),
+        _say(_n, "%s: That Growlithe... it's glowing!" % _n, _look=_look, condition=[_flag, "not:hi_arcanine_calmed"]),
+    ])
+_add(_FS, "FIRESPIT_ISLAND", 56, 58, [
+    _say("Warden Iscan", "Iscan: The sisters are up at Molten Arena... you first. I'll guard the rear. From here.",
+         _look=ISCAN, condition=["hi_ride_basculegion", "not:hi_fs_sisters"]),
+    _ev("Warden Iscan", ISCAN, {"flag": "hi_volcano_balms", "gift_item": {"VOLCANO_BALM": 10}, "lines": [
+        "Palina: The lord's son swam all the way here - he's not afraid of the sea any more! ...He's evolving!",
+        "Palina: That light from the sky - it struck him! He's in a frenzy, just like the other Nobles!",
+        "Iscan: I've got what we need for balms. Give me a moment... Here! Volcano Balms - throw them at the new lord!",
+        "{player_name} received 10 Volcano Balms!"]}, ["hi_fs_sisters", "not:hi_volcano_balms"]),
+    _say("Warden Iscan", "Iscan: The new lord is in Molten Arena. Go on - throw the balms!", _look=ISCAN,
+         condition=["hi_volcano_balms", "not:hi_arcanine_calmed"]),
+    _say("Warden Iscan", "Iscan: The Coastlands have their lord again. ...I think I'll sleep for a week.", _look=ISCAN,
+         condition=["hi_arcanine_calmed"]),
+])
+_add(_FS, "FIRESPIT_ISLAND", 68, 47, [
+    _say("Warden Palina", "Palina: Lord Arcanine is himself again. His father was watching over him all along, I think.",
+         _look=PALINA, condition=["hi_arcanine_calmed"]),
+])
+_add(_FS, "FIRESPIT_ISLAND", 66, 47, [
+    _say("Irida", "Irida: I took over the clan so young, I never knew what kind of leader to be. Now I do: one who"
+         " protects Hisui. Battle me again some day - we'll both get stronger.", _look=IRIDA,
+         condition=["hi_arcanine_calmed"]),
+])
+_FS["boss_spot"] = list(_reach_near(_FS, 47, 46, sea=True))   # (Molten Arena's middle: the Noble Arcanine)
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"world": "hisui_story", "rank": 4, "flag": "hi_rank4", "lines": [
+        "Cyllene: The Coastlands have a lord again, and the Pearl Clan owes us. Your fourth star.",
+        "Cyllene: The Coronet Highlands are open to you now."]}, ["hi_arcanine_calmed", "not:" + W + "rank:4"]),
+    _say("Cyllene", "Cyllene: Four stars. Even Zisu is impressed - don't tell her I said so.", _look=CYLLENE,
+         condition=[W + "rank:4"]),
+], "hi_arcanine_calmed")
+for _k, _m in COAST_MAPS.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m
 for _m in MAPS.values():
