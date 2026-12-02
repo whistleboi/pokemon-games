@@ -268,6 +268,10 @@ class RouteLive:
         me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
         lead = self.follower()
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
+        from src.world import rides as _rides
+        if surfing and _rides.active(self) in _rides.WATER:   # (12-02: your own ride Pokemon: you on it is your picture)
+            surfing = False
+            lead = None
         if surfing and me is not None:   # (on the water you ride your Pokemon, as the flat map draws it: 11-22, the Johto
             # review: "no Surf mount, you stand on the water". The same sheet, bobbing; you sit a little up on it.)
             ride = self._sheet_frame("base_surf.png", self.facing, col=(pygame.time.get_ticks() // 160) % 4, height=int(TILE * 0.95))

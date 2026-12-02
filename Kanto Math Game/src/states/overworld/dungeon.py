@@ -5157,6 +5157,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _surf_draw(self, me, pr, at, k):
         """(bottom, image, rect) for you surfing: the Pokemon carrying you (Pokemon Orre's base_surf sheet,
         bobbing), you on its back; stepping on or off the sea you hop across (an arc) while it stays put."""
+        from src.world import rides as _rides
+        if _rides.active(self) in _rides.WATER:   # (12-02: on your own ride Pokemon - its picture is you on it: no Surf mount under you)
+            return [(pr.bottom, me, me.get_rect(midbottom=(pr.centerx, pr.bottom + 4)))]
         frame = (pygame.time.get_ticks() // 160) % 4
         from src.pokemon import rowdy   # (Pokemon Yellow: with the rowdy Pikachu along, you ride its surfboard; Jordan's sheet, 11-16)
         pika = self._pika_surf(frame) if rowdy.in_party(self.game.story_manager) is not None else None
@@ -5323,6 +5326,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not sheet:
             return None
         frame = (1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0
+        from src.world import rides as _rides   # (12-02: on a ride Pokemon - Hisui's, Alola's, Kalos's - you seated on its back)
+        _rd = _rides.player_img(self, frame, self._sheet_frame(sheet, self.facing, frame=0)) if _rides.active(self) else None
+        if _rd is not None:
+            return _rd
         _surf = getattr(self, "_on_surf", None) if hasattr(self, "run") else None
         if _surf and (_surf() or (self.anim > 0 and _surf(self.anim_from))):
             frame = 0   # (riding a Pokemon on the water: you sit still, no walking steps - Jordan 11-16)
