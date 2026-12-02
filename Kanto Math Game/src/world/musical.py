@@ -91,6 +91,10 @@ def after_show(game, result):
     return said
 
 
+# (12-02: what of a world event this module sees to itself - common._run_story_event does the rest: the guitar's flag, set when the prop is given)
+EVENT_HANDLES = ("flag",)
+
+
 def event(state, ev, lines, show):
     game = state.game
     f = _flags(game)

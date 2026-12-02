@@ -40,6 +40,10 @@ def _menu(story):
     return rng.sample(DISHES, len(DISHES))
 
 
+# (12-02: what of a world event this module sees to itself - common._run_story_event does the rest: its daily flag, set as you pay)
+EVENT_HANDLES = ("flag",)
+
+
 def event(state, ev, lines, show):
     """The waitress: today's flag comes dated from common.py ("daily"); the fee is taken here (common.py runs a "world"
     event before its own "pay"), then the meal starts."""

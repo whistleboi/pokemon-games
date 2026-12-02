@@ -344,6 +344,24 @@ def _start_event_battle(game, area_key, t_info, flag):
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)
 
 
+def _give_items(game, story, ev, lines):
+    """An event's "gift_item" {item: count} into the Bag ("balls": the ball count, "money": dollars), a line for each."""
+    for item, qty in (ev.get("gift_item") or {}).items():
+        if item == "balls":
+            story.balls_left = getattr(story, "balls_left", 0) + qty  # the one ball count
+            lines.append(f"You received {qty} Poke Balls!")
+            continue
+        if item == "money":   # (money from someone: Mom's $30,000 as you leave for Kukui's lab, USUM; 11-30)
+            story.money = getattr(story, "money", 0) + qty
+            lines.append(f"{getattr(game, 'player_name', 'You')} received ${qty:,}!")
+            continue
+        story.inventory[item] = story.inventory.get(item, 0) + qty
+        lines.append(f"{getattr(game, 'player_name', 'You')} received the {forms.item_label(item).upper()}!")
+        if item.endswith("_APRICORN"):
+            from src.world import feats as _feats
+            _feats.note(story, "apricorns", qty)   # (a Feat: Apricorns picked; Johto)
+
+
 def _run_story_event(state, key, check, show):
     """Play a story NPC event (see src/world/story_events.py).
     check(condition) tests a menu condition; show(lines) shows dialogue and returns to the menu."""
@@ -427,7 +445,19 @@ def _run_story_event(state, key, check, show):
         return
     if ev.get("world"):   # (a region's own mechanic: src/world/<world>.py event(state, ev, lines, show); Unova's Hidden Grottoes, 11-23)
         import importlib
-        importlib.import_module("src.world." + str(ev["world"])).event(state, ev, lines, show)
+        mod = importlib.import_module("src.world." + str(ev["world"]))
+        # (12-02, the hub: an event's own "gift_item" and "flag" went missing on the way to its module - Mai's Wyrdeer flute.
+        #  A module that sees to them itself says so (EVENT_HANDLES); for any other, the gifts are given first, their lines
+        #  going with the module's own, and the flag set once it returns.)
+        handles = set(getattr(mod, "EVENT_HANDLES", ()))
+        if "gift_item" not in handles:
+            _give_items(game, story, ev, lines)
+        mod.event(state, ev, lines, show)
+        if "flag" not in handles:
+            if flag:
+                story.story_flags[flag] = True
+            for f in ev.get("also_flags") or []:
+                story.story_flags[f] = True
         return
     if ev.get("cruise"):   # (the Royal Unova: boarding, its crew's counts and hints, long talkers; src/world/royal_unova.py, 11-21)
         from src.world import royal_unova
@@ -585,20 +615,7 @@ def _run_story_event(state, key, check, show):
         lines.append(f"{getattr(game, 'player_name', 'You')} received the {forms.item_label(_item).upper()}!")
     if ev.get("show_request"):   # (Lady Selphy, Resort Gorgeous, FireRed: she wishes to see one of the Pokemon you've caught; bring
         lines += _show_request(game, ev["show_request"])   #  it along and she gives one of her rewards at random, then wishes for another)
-    for item, qty in (ev.get("gift_item") or {}).items():
-        if item == "balls":
-            story.balls_left = getattr(story, "balls_left", 0) + qty  # the one ball count
-            lines.append(f"You received {qty} Poke Balls!")
-            continue
-        if item == "money":   # (money from someone: Mom's $30,000 as you leave for Kukui's lab, USUM; 11-30)
-            story.money = getattr(story, "money", 0) + qty
-            lines.append(f"{getattr(game, 'player_name', 'You')} received ${qty:,}!")
-            continue
-        story.inventory[item] = story.inventory.get(item, 0) + qty
-        lines.append(f"{getattr(game, 'player_name', 'You')} received the {forms.item_label(item).upper()}!")
-        if item.endswith("_APRICORN"):
-            from src.world import feats as _feats
-            _feats.note(story, "apricorns", qty)   # (a Feat: Apricorns picked; Johto)
+    _give_items(game, story, ev, lines)
     for item, qty in (ev.get("take_item") or {}).items():
         story.inventory[item] = max(0, story.inventory.get(item, 0) - qty)
     if ev.get("heal"):  # a nurse in a building (Silph Co.): like a Pokemon Center
