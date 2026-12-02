@@ -291,7 +291,8 @@ def cap_mode(story):
 # Patch 12: Alola 63 -> 68 (its title-defense rematch raised +5 like its first run: Elite Four 68, Kukui 70).
 # 11-24: Sinnoh 65 -> 66, never below its Champion's first-battle ace (the encyclopedia's check).
 LEAGUE_REMATCH_FLOOR = {"KANTO": 63, "JOHTO": 58, "HOENN": 70, "SINNOH": 66, "UNOVA": 71,
-                        "KALOS": 73, "ALOLA": 68, "GALAR": 72, "PALDEA": 67}
+                        "KALOS": 73, "ALOLA": 68, "GALAR": 72, "PALDEA": 67,
+                        "LUMIOSE": 80}   # (Lumiose City / Legends Z-A, 12-01: its story ends at L's Lv. 80 battle)
 # League rosters: only these classes keep the League's own (rematch) levels. Anyone else in a
 # League lobby (Galar's Marnie/Hop, Paldea's Nemona) is a post-game rematch on the cap rules.
 LEAGUE_CLASSES = ("ELITE_FOUR", "CHAMPION")
@@ -343,6 +344,12 @@ def story_ace(story):
     region = story.get_current_region()
     if is_postgame(story, region):
         return postgame_cap(story, region)
+    ladder = story.get_region_start(region).get("level_ladder")
+    if ladder:   # (a region with no Gyms whose story climbs anyway - Lumiose City's Legends Z-A, 12-01: REGION_START
+        #          "level_ladder" [[flag, ace], ...] in story order; the next step after the last one done is the next "Leader")
+        flags = story.story_flags or {}
+        done = max((i for i, (f, _a) in enumerate(ladder) if flags.get(f)), default=-1)
+        return max(int(a) for _f, a in ladder[:min(done + 2, len(ladder))])
     badges = len(story.badges.get(region, []))
     aces = gym_aces(region)
     if badges < len(aces):
