@@ -113,12 +113,15 @@ def _regional_only_targets(game):
 
 
 def native_region(game, pid):
-    """The region whose Pokedex range (REGION_START dex_range, = PokeAPI generation) holds pid."""
+    """The region whose Pokedex range (REGION_START dex_range, = PokeAPI generation) holds pid. The narrowest range wins:
+    a region whose dex spans many generations (Lumiose City's Legends Z-A dex, 1-870) isn't every species' home - Kalos's
+    Pokemon are Kalos's (12-01: a Kalos game couldn't evolve Froakie, Lumiose City being the "native" region)."""
+    best = None
     for region, cfg in game.loader.area_data.get("REGION_START", {}).items():
-        lo, hi = cfg.get("dex_range", [0, -1])
-        if lo <= int(pid) <= hi:
-            return region.upper()
-    return None
+        lo, hi = cfg.get("dex_range") or [0, -1]
+        if lo <= int(pid) <= hi and (best is None or hi - lo < best[0]):
+            best = (hi - lo, region.upper())
+    return best[1] if best else None
 
 
 def _descendants(game, pid, seen=None):
