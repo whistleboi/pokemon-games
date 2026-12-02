@@ -17,11 +17,15 @@ sys.path.insert(0, GAME)
 TOWNS = {"PRELUDE_BEACH", "HISUI_JUBILIFE"}
 NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tunnel", "HISUI_LAKE_VERITY": "Lake Verity",
          "SANDGEM_FLATS_SOUTH": "Sandgem Flats", "THE_HEARTWOOD_NORTH": "The Heartwood", "NATURES_PANTRY": "Nature's Pantry",
-         "CASTAWAY_SHORE": "Castaway Shore", "GINKGO_LANDING": "Ginkgo Landing"}
+         "CASTAWAY_SHORE": "Castaway Shore", "GINKGO_LANDING": "Ginkgo Landing",
+         # (batch 4, hisui-2: the Highlands maps whose first place label is a neighbour's)
+         "MOONVIEW_ARENA": "Moonview Arena", "SACRED_PLAZA": "Sacred Plaza", "SONOROUS_PATH": "Sonorous Path",
+         "ANCIENT_QUARRY": "Ancient Quarry", "WAYWARD_WOOD": "Wayward Wood", "WAYWARD_CAVE": "Wayward Cave"}
 CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
               ("HISUI_JUBILIFE", "GOLDEN_LOWLANDS"): "world:hisui_story:rank:2",
-              ("HISUI_JUBILIFE", "GINKGO_LANDING"): "world:hisui_story:rank:3"}
-CAMP_MAPS = {"SCARLET_BOG", "TOMBOLO_WALK"}   # (TOMBOLO_WALK: the Coastlands Camp)   # (a second camp in an area, with its own way back to Jubilife: Bogbound Camp)
+              ("HISUI_JUBILIFE", "GINKGO_LANDING"): "world:hisui_story:rank:3",
+              ("HISUI_JUBILIFE", "WAYWARD_WOOD"): "world:hisui_story:rank:4"}   # (batch 4: the Highlands Camp)
+CAMP_MAPS = {"SCARLET_BOG", "TOMBOLO_WALK", "SONOROUS_PATH", "MOONVIEW_ARENA"}   # (batch 4: Mountain Camp, Summit Camp)   # (TOMBOLO_WALK: the Coastlands Camp)   # (a second camp in an area, with its own way back to Jubilife: Bogbound Camp)
 BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a Noble battle - src/world/noble.py)
     "GRANDTREE_ARENA": {"id": 900, "name": "Noble Kleavor", "level": 18, "victory_flag": "hi_kleavor_calmed",
                         "condition": "hi_irida_battled", "no_catch": True,
@@ -39,6 +43,11 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                         "condition": "hi_volcano_balms", "no_catch": True, "noble": {"gauge": 5, "balm": "VOLCANO_BALM"},
                         "won": ["The fire round Arcanine dies down. It lifts its head - a lord, calm at last.",
                                 "Palina: Lord Arcanine!"]},
+    # (batch 4, hisui-2: the Noble Electrode at Moonview Arena)
+    "MOONVIEW_ARENA": {"id": 2042, "name": "Noble Electrode", "level": 46, "victory_flag": "hi_electrode_calmed",
+                       "condition": "hi_mountain_balms", "no_catch": True, "noble": {"gauge": 5, "balm": "MOUNTAIN_BALM"},
+                       "won": ["Electrode's crackling dies down. It spins once, slowly... and rolls to a calm stop.",
+                               "Melli: Lord Electrode!"]},
 }
 
 

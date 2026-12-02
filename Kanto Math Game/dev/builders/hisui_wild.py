@@ -47,6 +47,9 @@ def pool(key, geo_key, water=False):
     g = GEO[geo_key]
     data = json.load(open(os.path.join(CONTENT, g["area"] + ".json"), encoding="utf-8"))
     tables = {t["TableID"]: t for t in data["wild_tables"]["Table"]}
+    if not tables and "_s" in g["area"]:   # (a sub-area's spawners draw on its parent's tables: Wayward Cave, batch 4)
+        tables = {t["TableID"]: t for t in json.load(open(os.path.join(CONTENT, g["area"].split("_s")[0] + ".json"),
+                                                          encoding="utf-8"))["wild_tables"]["Table"]}
     (ox, oz), w, h = g["origin"], g["w"], g["h"]
     hisuian = _forms()
     weights, levels = {}, []

@@ -991,3 +991,203 @@ for _k, _m in COAST_MAPS.items():
     MAPS[_key(_k)] = _m
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
+
+
+
+# ============================================================================================ batch 4: the Coronet Highlands
+# (hisui-2, 12-02, the split agreed with the Hisui session: this block only.) hisui-2's 9 maps of ha_area04 (Jordan's
+# 3 x 3 cut) as routes joined edge to edge (_join); Wayward Cave by its two mouths (Wayward Wood, Sonorous Path). The
+# Temple of Sinnoh and the Stone Portal up to it wait for batch 6's story (the game opens them there). Three camps:
+# Highlands Camp (Wayward Wood: Jubilife's gate leads there at four stars), Mountain Camp (Sonorous Path), Summit Camp
+# (Moonview Arena).
+# Story (mission 12, "Scaling Perilous Heights", in our words): Kamado with Adaman - the Highlands' Noble, Electrode, is
+# in a frenzy - and Melli, its warden, who won't have the Galaxy Team near it; Adaman battles you outside the hall
+# (Leafeon 36, Eevee 18); Cyllene sends you to the Training Grounds, where Irida introduces Ingo, warden of Sneasler;
+# Laventon at the Highlands Camp; Ingo and Melli by Wayward Cave; Ingo lights the cave's torches Melli put out; Melli
+# blocks the way out (Skuntank 40); Volo in the Ancient Quarry; Ingo's battle at Clamberclaw Cliffs (Machoke 41,
+# Tangela 41, Gliscor 42) and Sneasler's ride (rock climbing) with the Toxic Plate; Melli again at Moonview Arena
+# (Skuntank 44, Zubat 22, Skorupi 22); Adaman makes him help with the Mountain Balms; the Noble Electrode Lv. 46 and
+# the Zap Plate; Cyllene's fifth star (the Alabaster Icelands). Teams and levels: the game's own trainer files
+# (trdata_trainer11_02 / 05_02 / 04_01 / 05_01).
+HIGH = [k for k, e in GEO.items() if e["area"] == "ha_area04" and e.get("outdoor") and k != "TEMPLE_OF_SINNOH"]
+HIGH_MAPS = {k: _base(k) for k in HIGH}
+for _i, _a in enumerate(HIGH):
+    for _b in HIGH[_i + 1:]:
+        _join(_a, HIGH_MAPS[_a], _b, HIGH_MAPS[_b])
+
+# Wayward Cave: its two mouths (the file's own links), a letter each, both ways.
+WAYWARD = _base("WAYWARD_CAVE")
+WAYWARD["theme"] = "cave"
+for _i, _d in enumerate(GEO["WAYWARD_CAVE"]["doors"]):
+    _ch = "^v"[_i]
+    _set(WAYWARD, _d["x"], _d["y"], _ch)
+    WAYWARD["exits"][_ch] = _d["to"]
+    WAYWARD["edge_to"]["%d,%d" % (_d["x"], _d["y"])] = list(_d["arrive"])
+    _out = HIGH_MAPS[_d["to"]]
+    _back = next(d for d in GEO[_d["to"]]["doors"] if d.get("to") == "WAYWARD_CAVE")
+    _ch2 = next(c for c in "nkqyz" if c not in _out["exits"])
+    _set(_out, _back["x"], _back["y"], _ch2)
+    _out["exits"][_ch2] = "WAYWARD_CAVE"
+    _out["edge_to"]["%d,%d" % (_back["x"], _back["y"])] = list(_back["arrive"])
+HIGH_MAPS["WAYWARD_CAVE"] = WAYWARD
+
+# ---- travel: Jubilife's gate to the Highlands Camp (four stars); the three camps back to Jubilife
+_WW, _SP, _MV = HIGH_MAPS["WAYWARD_WOOD"], HIGH_MAPS["SONOROUS_PATH"], HIGH_MAPS["MOONVIEW_ARENA"]
+CAMPS["ha_area04"] = ("WAYWARD_WOOD", _open_near("WAYWARD_WOOD", 129, 75), 4, "the Coronet Highlands")
+_gate_add("ha_area04")
+for _m, _k, (_hx, _hy), (_bx, _by), _name in ((_WW, "WAYWARD_WOOD", (131, 75), (127, 73), "Highlands Camp"),
+                                               (_SP, "SONOROUS_PATH", (96, 62), (93, 61), "Mountain Camp"),
+                                               (_MV, "MOONVIEW_ARENA", (71, 81), (68, 82), "Summit Camp")):
+    _add(_m, _k, _hx, _hy, {"text": _name, "action": "HEAL", "_look": GUARD_M})
+    _camp_home(_m, _k, _bx, _by)
+
+# ---- the story (mission 12)
+ADAMAN, MELLI, INGO = "sheet:hi_adaman.png", "sheet:hi_melli.png", "sheet:hi_ingo.png"
+_more(_r["hall_3f"], "Commander Kamado", [
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_m12", "lines": [
+        "Kamado: The Coronet Highlands. Their Noble, Electrode, has been blasting the mountainside since its frenzy began.",
+        "Adaman: Lord Electrode stores up lightning and lets it go all at once. Now every blast is huge. I'm Adaman, leader"
+        " of the Diamond Clan - the Highlands are our land.",
+        "Melli: And Lord Electrode is MY charge! Its warden, Melli. Nobody asked me about sending some Galaxy newbie.",
+        "Kamado: The decision is made. The Pearl Clan will see you safely up the mountain. Dismissed."]},
+        ["hi_m11", W + "rank:4", "not:hi_m12"]),
+    _say("Commander Kamado", "Kamado: The Highlands, and Lord Electrode. Ingo of the Pearl Clan will guide you.",
+         _look=KAMADO, condition=["hi_m12", "not:hi_electrode_calmed"]),
+    _ev("Commander Kamado", KAMADO, {"flag": "hi_m13", "lines": [
+        "Kamado: Four Nobles calmed. Even the Diamond Clan can't argue with that.",
+        "Kamado: See Cyllene. The Alabaster Icelands are all that's left."]},
+        ["hi_electrode_calmed", "not:hi_m13"]),
+    _say("Commander Kamado", "Kamado: The Alabaster Icelands. Dress warmly.", _look=KAMADO, condition=["hi_m13"]),
+], W + "rank:4")   # (rank:4 hides "The Coronet Highlands. Be ready." as batch 3 hid its own last line on rank:3)
+_add(JUB, "JUBILIFE_VILLAGE", 49, 25, [
+    _ev("Adaman", ADAMAN, {"flag": "hi_adaman4_battled", "heal": True, "lines": [
+        "Adaman: Melli says you can't handle Lord Electrode. Let's prove him wrong - battle me, right here!"],
+        "battle": {"name": "Adaman", "class": "CLAN_LEADER", "sprite": "adaman.png", "team": [470, 133], "levels": [36, 18],
+                   "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Adaman: Ha! See, Melli? Told you.", "Melli: ...Hmph. Lucky. I'm going back up the mountain.",
+                       "Adaman: Cyllene wanted a word with you before you go. See you in the Highlands!"]}}},
+        ["hi_m12", "not:hi_adaman4_battled"]),
+    _say("Adaman", "Adaman: Cyllene's in the hall. Then the Highlands!", _look=ADAMAN,
+         condition=["hi_adaman4_battled", "not:hi_ingo_met"]),
+])
+_add(JUB, "JUBILIFE_VILLAGE", 51, 25, _say("Warden Melli", "Melli: Galaxy people. Building fences round the mountain"
+                                           " now, are you?", _look=MELLI, condition=["hi_m12", "not:hi_adaman4_battled"]))
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"flag": "hi_cyllene_ingo", "lines": [
+        "Cyllene: The Highlands sit right under the rift. Four stars is the least I'd send.",
+        "Cyllene: And you'll need a guide who knows the mountain. Go to the Training Grounds - he's waiting there."]},
+        ["hi_adaman4_battled", "not:hi_cyllene_ingo"]),
+    _say("Cyllene", "Cyllene: Your guide is at the Training Grounds.", _look=CYLLENE,
+         condition=["hi_cyllene_ingo", "not:hi_electrode_calmed"]),
+    _ev("Cyllene", CYLLENE, {"world": "hisui_story", "rank": 5, "flag": "hi_rank5", "lines": [
+        "Cyllene: Lord Electrode, calmed - and the Diamond Clan grateful. Your fifth star.",
+        "Cyllene: The Alabaster Icelands are open to you now."]}, ["hi_electrode_calmed", "not:" + W + "rank:5"]),
+    _say("Cyllene", "Cyllene: Five stars. The Commander barely frowned today.", _look=CYLLENE, condition=[W + "rank:5"]),
+], "hi_adaman4_battled")   # ("Four stars..." stays till Adaman's battle, so two of hers never show at once)
+_add(JUB, "JUBILIFE_VILLAGE", 20, 23, [
+    _ev("Ingo", INGO, {"flag": "hi_ingo_met", "lines": [
+        "Irida: There you are. This is Ingo, warden of the Pearl Clan's Sneasler.",
+        "Irida: He came out of nowhere one day too - no memory of where from. Sound familiar?",
+        "Ingo: A pleasure. I know the mountain's ways well. Take the front gate to the Highlands Camp - I will meet you"
+        " there!"]}, ["hi_cyllene_ingo", "not:hi_ingo_met"]),
+    _say("Ingo", "Ingo: The Highlands Camp, through the front gate. All aboard!", _look=INGO,
+         condition=["hi_ingo_met", "not:hi_wayward_brief"]),
+])
+_add(JUB, "JUBILIFE_VILLAGE", 21, 23, _say("Irida", "Irida: Ingo knows the Highlands better than anyone. Trust him.",
+                                           _look=IRIDA, condition=["hi_cyllene_ingo", "not:hi_electrode_calmed"]))
+_add(_WW, "WAYWARD_WOOD", 126, 76, [
+    _say("Professor Laventon", "Laventon: Look at that - the rift, right over Mount Coronet. Splendid and terrifying!",
+         "Laventon: Ingo's waiting by the cave, up the path to the north-west.", _look=LAVENTON,
+         condition=["hi_ingo_met", "not:hi_electrode_calmed"]),
+])
+_add(_WW, "WAYWARD_WOOD", 54, 40, [
+    _ev("Ingo", INGO, {"flag": "hi_wayward_brief", "lines": [
+        "Ingo: Lord Electrode suffers. Its blasts shake the whole mountain...",
+        "Melli: Battle? No. Not here. Lord Electrode's frenzy is a blessing from almighty Sinnoh - it makes him stronger!"
+        " Go home to your village.",
+        "Ingo: ...He has gone back up. I do not agree with him. Shall we press on? Meet me inside Wayward Cave."]},
+        ["hi_ingo_met", "not:hi_wayward_brief"]),
+    _say("Ingo", "Ingo: Wayward Cave, just here. Stay close inside - it is dark.", _look=INGO,
+         condition=["hi_wayward_brief", "not:hi_wayward_lit"]),
+])
+_add(WAYWARD, "WAYWARD_CAVE", 26, 60, [
+    _ev("Ingo", INGO, {"flag": "hi_wayward_lit", "lines": [
+        "Ingo: Before I came to Hisui I worked... on something long, that ran on rails. I cannot remember more.",
+        "Ingo: Look - the torches, all piled up and put out. Melli wants to slow us down. There - lit again.",
+        "Ingo: I came through the rift too. The Pearl Clan took me in. Go on ahead - the way out is just there."]},
+        ["hi_wayward_brief", "not:hi_wayward_lit"]),
+])
+_wd = next(d for d in GEO["SONOROUS_PATH"]["doors"] if d.get("to") == "WAYWARD_CAVE")
+_add(_SP, "SONOROUS_PATH", _wd["x"] + 2, _wd["y"] - 3, [
+    _ev("Warden Melli", MELLI, {"flag": "hi_melli1_battled", "heal": True, "lines": [
+        "Melli: You got through the dark? Ugh. Fine - you're not going one step further. Not past me!"],
+        "battle": {"name": "Warden Melli", "class": "WARDEN", "sprite": "melli.png", "team": [435], "levels": [40],
+                   "rewards": {"balls": 3}, "dialogue": {"player_won": [
+                       "Melli: ...A tactical retreat! That's all this is!"]}}},
+        ["hi_wayward_lit", "not:hi_melli1_battled"]),
+])
+_add(_SP, "SONOROUS_PATH", _wd["x"] - 1, _wd["y"] - 3, _say(
+    "Ingo", "Ingo: The Ancient Quarry is south-west. Then Clamberclaw Cliffs - I will wait for you there.", _look=INGO,
+    condition=["hi_melli1_battled", "not:hi_ingo_battled"]))
+_AQ = HIGH_MAPS["ANCIENT_QUARRY"]
+_add(_AQ, "ANCIENT_QUARRY", 119, 35, [
+    _ev("Volo", VOLO, {"flag": "hi_volo4_met", "lines": [
+        "Volo: Fancy meeting you here! They say the stones of the Temple of Sinnoh were cut from this very quarry.",
+        "Volo: You came through the rift, didn't you? Did you see anything inside? I think something on the other side is"
+        " making that strange lightning...",
+        "Volo: A rift opened over Hisui once before, you know. It closed. Now it's back. Curious, isn't it? Well, farewell!"]},
+        ["hi_melli1_battled", "not:hi_volo4_met"]),
+    _say("Volo", "Volo: Rifts and plates and old gods... Hisui never gets dull!", _look=VOLO,
+         condition=["hi_volo4_met", "not:hi_electrode_calmed"]),
+])
+_CC = HIGH_MAPS["CLAMBERCLAW_CLIFFS"]
+_add(_CC, "CLAMBERCLAW_CLIFFS", 44, 104, [
+    _ev("Ingo", INGO, {"flag": "hi_ingo_battled", "heal": True, "lines": [
+        "Ingo: Clamberclaw Cliffs. No person can climb them - but Sneasler can, as if it knew some hidden move...",
+        "Ingo: Battle me. Perhaps it will bring back more of what I have lost!"],
+        "battle": {"name": "Warden Ingo", "class": "WARDEN", "sprite": "ingo.png", "team": [67, 114, 472],
+                   "levels": [41, 41, 42], "rewards": {"balls": 5}, "dialogue": {"player_won": [
+                       "Ingo: Bravo! Yes... I battled like this every day, once. On the rails. I am sure of it."]}}},
+        ["hi_melli1_battled", "not:hi_ingo_battled"]),
+    _ev("Ingo", INGO, {"flag": "hi_ride_sneasler", "gift_item": {"TOXIC_PLATE": 1}, "lines": [
+        "Ingo: Now - the Celestica Flute! Sneasler, come! ...Play yours too, so it knows your tune.",
+        "Ingo: It likes you. It even brought you a gift - a stone tablet, the Toxic Plate.",
+        "Ingo: With Sneasler you can climb the cliffs to Moonview Arena. I must go back to the village. Good luck!",
+        "{player_name} received the Toxic Plate! Sneasler can now be called to climb."]},
+        ["hi_ingo_battled", "not:hi_ride_sneasler"]),
+])
+_add(_MV, "MOONVIEW_ARENA", 36, 70, [
+    _ev("Warden Melli", MELLI, {"flag": "hi_melli2_battled", "heal": True, "lines": [
+        "Melli: You climbed all the way up?! This is Lord Electrode's arena. You'll have to beat all three of us!"],
+        "battle": {"name": "Warden Melli", "class": "WARDEN", "sprite": "melli.png", "team": [435, 41, 451],
+                   "levels": [44, 22, 22], "rewards": {"balls": 3}, "dialogue": {"player_won": [
+                       "Melli: I didn't LOSE. I just didn't have time to train them properly!"]}}},
+        ["hi_ride_sneasler", "not:hi_melli2_battled"]),
+    _say("Warden Melli", "Melli: Hmph. Throw the balms, then. Gently.", _look=MELLI,
+         condition=["hi_mountain_balms", "not:hi_electrode_calmed"]),
+    _say("Warden Melli", "Melli: You took Sinnoh's blessing away from him... but he does look happier. Don't tell anyone"
+         " I said that.", _look=MELLI, condition=["hi_electrode_calmed"]),
+])
+_add(_MV, "MOONVIEW_ARENA", 38, 71, [
+    _ev("Adaman", ADAMAN, {"flag": "hi_mountain_balms", "gift_item": {"MOUNTAIN_BALM": 10}, "lines": [
+        "Melli: And anyway, I forgot what food Lord Electrode likes. So no balms. Too bad!",
+        "Adaman: Melli. Lord Electrode is hurting. You're its warden - act like it.",
+        "Melli: ...Fine! Fine. Here. Mix these in - there.",
+        "Adaman: Mountain Balms! Throw them at Lord Electrode when it stops to recharge.",
+        "{player_name} received 10 Mountain Balms!"]}, ["hi_melli2_battled", "not:hi_mountain_balms"]),
+    _say("Adaman", "Adaman: Lord Electrode is in the middle of the arena. Careful of the blasts!", _look=ADAMAN,
+         condition=["hi_mountain_balms", "not:hi_electrode_calmed"]),
+    _ev("Adaman", ADAMAN, {"flag": "hi_zap_plate", "gift_item": {"ZAP_PLATE": 1}, "lines": [
+        "Adaman: Lord Electrode rolled off - but it left you this. The Zap Plate. Thanks for ending its suffering.",
+        "Ingo: I came back up when the mountain went quiet. Where I came from, people and Pokemon worked side by side.",
+        "Ingo: Only by not fearing them can people move forward. ...I remember that much now.",
+        "{player_name} received the Zap Plate!"]}, ["hi_electrode_calmed", "not:hi_zap_plate"]),
+    _say("Adaman", "Adaman: The Highlands are quiet again. Report to your Commander - and tell him the Diamond Clan"
+         " says thanks.", _look=ADAMAN, condition=["hi_zap_plate"]),
+])
+_MV["boss_spot"] = list(_reach_near(_MV, 27, 66))   # (Moonview Arena's middle: the Noble Electrode)
+for _k, _m in HIGH_MAPS.items():
+    _m["split"] = True
+    MAPS[_key(_k)] = _m
+for _m in MAPS.values():
+    _m["art"] = ["".join(r) for r in _m["art"]]
