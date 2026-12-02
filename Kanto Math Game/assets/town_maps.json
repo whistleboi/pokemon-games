@@ -2544400,7 +2544400,7 @@
       {
        "text": "Team Plasma Ghetsis",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:b2_c301.png",
        "condition": [
         "al_rr_start",
         "al_rr_cyrus",
@@ -2544473,7 +2544473,7 @@
       {
        "text": "Team Plasma Ghetsis",
        "action": "EVENT",
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:b2_c301.png",
        "condition": [
         "al_rr_start",
         "al_rr_cyrus",
@@ -2544551,7 +2544551,7 @@
          "Colress: I despise every version of him I've met. Off home he goes - my machine will see to it. The way on is open."
         ]
        },
-       "_look": "sheet:kx_gentleman.png",
+       "_look": "sheet:b2_c301.png",
        "condition": [
         "al_rr_start",
         "al_rr_cyrus",
