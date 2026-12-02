@@ -290,6 +290,23 @@ check(_opened == [("FIRESPIT_ISLAND", "DOOR_AREA03_TO_AREA03_S03"), ("SPRING_PAT
       f"doors with no ground by them (reached riding in the game) open their own tile and say so: {_opened}")
 
 
+print("12) batch 4: the Coronet Highlands - 9 maps on Jordan's 3 x 3 grid, the Temple of Sinnoh apart, Wayward Cave and the Stone Portal")
+_fl = {k: e for k, e in _geo.items() if e["area"] == "ha_area04" and e.get("outdoor")}
+check(len(_fl) == 10 and "TEMPLE_OF_SINNOH" in _fl, f"10 maps from ha_area04 ({sorted(_fl)})")
+_bad = [k for k, e in _fl.items() if _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0)) is None
+        or sum(r.count(".") + r.count('"') for r in e["rows"]) < (300 if k == "TEMPLE_OF_SINNOH" else 1000)]
+check(not _bad, f"each draws live with open ground ({_bad or 'all'})")
+_g9 = {k: e for k, e in _fl.items() if k != "TEMPLE_OF_SINNOH"}
+_fl = _g9
+_pairs = [(a, b) for a in _fl for b in _fl if a != b and _joins(a, b) > 0]
+check(len(_pairs) >= 9, f"neighbours meet with open ground on {len(_pairs)} of 12 shared edges")
+for _k, _outs in (("WAYWARD_CAVE", {"WAYWARD_WOOD", "SONOROUS_PATH"}), ("STONE_PORTAL", {"CELESTICA_RUINS"})):
+    _e = _geo[_k]
+    _sc = _l3.scene_of(g, "la_ground/%s.png" % _e["scene"], at=(0, 0))
+    _to = {d.get("to") for d in _e["doors"]}
+    check(_sc is not None and _sc.indoor and _outs <= _to, f"{_k}: drawn as a cave, its ways out {sorted(t for t in _to if t)}")
+
+
 for _k, _v in _saved.items():   # (the stand-ins out again)
     if _v is None:
         _sp.pop(_k, None)
