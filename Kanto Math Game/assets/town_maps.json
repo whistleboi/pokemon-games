@@ -2489642,7 +2489642,7 @@
    "cccc.............ccccc.................................................................................N...........",
    "cccc...............N.ccc...........................................................................................",
    "cccc.................c.............................................................................................",
-   "cccc.................c.............................................................................................",
+   "cccc.................c......................................................................N......................",
    "cccc.................c............................................ccccccccccccccccccccccccc........................",
    "cccc.................cN.......ccccccccccccccccccccccccccccccccccccccc.......ccc............cccc....................",
    "cccc.................cN.......ccccccccccccccccccccccccccccccccccccccc.......ccc......cccc..cccccc..................",
@@ -2489703,7 +2489703,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N...........cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N....cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N......N....cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........N.cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...........ccccccccccccccc",
@@ -2489843,6 +2489843,29 @@
       "ETHER": 1
      },
      "flag": "al_item_hauoli_2555"
+    }
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "hauoli_shops",
+     "mons": [
+      25,
+      58,
+      206,
+      744,
+      52
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
     }
    },
    {
@@ -2490234,6 +2490257,28 @@
      "HAUOLI_CITY",
      30
     ]
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "hauoli_beach",
+     "mons": [
+      278,
+      279,
+      425,
+      198
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
    },
    {
     "text": "Man",
@@ -2493675,7 +2493720,7 @@
    "ccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccc",
    "cccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccc",
    "cccooooooooooooooooooooooooooooooooooosssssoooooooooooooooooooooooooooooooocccccccccccccccccccc",
-   "cccoooooooooooooooooooooooooooooooooossssssoooooooooooooooooooooooooooooooocccccccccccccccccccc",
+   "cccoooooooooooooooooooooooooooooooooossssNsoooooooooooooooooooooooooooooooocccccccccccccccccccc",
    "ccccoooooooooooooooooooooooooooooooosssssoooooooooooooooooooooooooooooooooocccccccccccccccccccc",
    "ccccooooooooooooooooooooooooooooooooosooooooooooooooooooooooooooooooooooooocccccccccccccccccccc",
    "ccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccc",
@@ -2493780,6 +2493825,28 @@
     }
    },
    {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "kalae_bay",
+     "mons": [
+      79,
+      222,
+      51,
+      238
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
+   },
+   {
     "text": "Poke Ball",
     "action": "EVENT",
     "no_tag": true,
@@ -2493857,7 +2493924,7 @@
    "cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccX.N...............ccccccccccc",
-   "ccccccccccccc..................ccccccccccc",
+   "ccccccccccccc................N.ccccccccccc",
    "ccccccccccccc..................ccccccccccc",
    "ccccccccccccc................N.ccccccccccc",
    "cccccccccccccc...ccccccc...cccccNccccccccc",
@@ -2493916,6 +2493983,28 @@
       "SUPER_POTION": 1
      },
      "flag": "al_item_hauoli_cemetery_2568"
+    }
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "cemetery",
+     "mons": [
+      731,
+      676,
+      41,
+      92
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
     }
    },
    {
@@ -2494155,7 +2494244,7 @@
    "ccccccccccccc...c\"\"\"\"\"\"\"\"........cccccccccccc",
    "cccccccccccccc.N\"\"\"\"\"\"N.........ccccccccccccc",
    "cccccccccccc\"N\"\"\"\"\"\"\"\"cc........ccccccccccccc",
-   "ccccccccccf\"\"\"\"\"\"\"\"\"\"ccc.......cccccccccccccc",
+   "ccccccccccf\"N\"\"\"\"\"\"\"\"ccc.......cccccccccccccc",
    "ccccccccccc\"\"\"\"\"\"\"\"\"\"cccNcccccccccccccccccccc",
    "cccccccccc\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccc",
    "cccccccccc\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccc",
@@ -2494237,6 +2494326,28 @@
     "condition": [
      "not:al_nebby_found"
     ]
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "melemele_meadow",
+     "mons": [
+      742,
+      741,
+      669,
+      670
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
    },
    {
     "text": "Poke Ball",
@@ -2499070,7 +2499181,7 @@
    "cccc......c.\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"cc\"\"\"\"\"\"\"c.....ccccc.N.ccc",
    "cccc.N....c\"\"\"\"\"\"\"\"\"\"....\"\"\".......\"\"\"\"\"\"c.....cccccc.cccc",
    "cccc......c\"\"\"\"\"\"\"\"\"\"..............\"\"\"\"\"\"c.....ccccccccccc",
-   "cccc......c\"\"\"\"\"\"\"\"\"\"...............\"\"\"\"\"c.......ccccccccc",
+   "cccc......c\"\"\"\"\"\"\"\"\"\"........N......\"\"\"\"\"c.......ccccccccc",
    "cccc......c\"\"\"\"\"\"\"\"\"\"....................c.......ccccccccc",
    "cccc......cN\"\"\"\"\"\"\"\"\".......cccccccc.....c...N...ccccccccc",
    "cccc......cccccccccccccccccccccccccccccccc..>.cccccccccccc",
@@ -2499163,6 +2499274,29 @@
      "PANIOLA_RANCH",
      13
     ]
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "paniola_ranch",
+     "mons": [
+      133,
+      179,
+      506,
+      196,
+      197
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
    },
    {
     "text": "Poke Ball",
@@ -2500100,7 +2500234,7 @@
    "ccccccccoooocccccc........ccooocoooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc.......ccccccccccccc.\"\".ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccc....ccccccccccc\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc....ccccccccccc\"\"\"\"Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...........\"\"\"\"\"\"\"\".cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc..........\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2500418,6 +2500552,29 @@
       "REVIVE": 1
      },
      "flag": "al_item_brooklet_2604"
+    }
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "brooklet_hill",
+     "mons": [
+      54,
+      60,
+      186,
+      751,
+      283
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
     }
    },
    [
@@ -2500885,7 +2501042,7 @@
    "cccc.....ccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccc",
    "cccc.....ccccccccccccccccc.......cccccccccccccccccccccccccccccccccccccccc",
    "cccc.....ccccccccccc...................cccccccccccccccccccccccccccccccccc",
-   "cccc.....ccccccccccc...............c...cccccccccccccccccccccccccccccccccc",
+   "cccc.....ccccccccccc...............cN..cccccccccccccccccccccccccccccccccc",
    "cccc.....ccccccccccc..c.............c..cccccccccccccccccccccccccccccccccc",
    "cccc...N.ccccccccccc........ccc......N.cccccccccccccccccccccccccccccccccc",
    "cccc.....cc.cccccccc.....ccccccccc.....cccccccccccccccccccccccccccccccccc",
@@ -2501093,6 +2501250,27 @@
      "ROYAL_AVENUE",
      6
     ]
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "royal_avenue",
+     "mons": [
+      39,
+      12,
+      741
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
    },
    {
     "text": "Old man",
@@ -2503068,7 +2503246,7 @@
    "cccccccccccccccccccccccccccccccccc....ccccc...ccccccccccccccccccccc...\"\"\"\"\"......ccccc",
    "ccccccccccccccccccccccccccccccccccc.D.ccc....cccccccccccccccccccccc...\"\"\"\"......cccccc",
    "ccccccccccccccccccccccccccccccccccN..........ccccccccccccccc.c........X\"\"\"\".....cccccc",
-   "cccccccccccccccccccccccccccc.................ccccccccccccccc.........\"\"\"\"\"\"....ccccccc",
+   "cccccccccccccccccccccccccccc.................ccccccccccccccc....N....\"\"\"\"\"\"....ccccccc",
    "cccccccccccccccccccccccccccc................cccccccccccccccc.........\"\"\"\"\"\".cccccccccc",
    "cccccccccccccccccccccccccccc...............ccccccccccccccccc........\"\"\"\"\"\"cccccccccccc",
    "cccccccccccccccccccccccccccc............cccccccccccccccccccccccc..cc\"\"\"\"\"ccccccccccccc",
@@ -2503257,6 +2503435,29 @@
      ]
     }
    ],
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "wela",
+     "mons": [
+      104,
+      240,
+      757,
+      661,
+      663
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
+   },
    [
     {
      "text": "Seismic Sister",
@@ -2511522,7 +2511723,7 @@
    "cccccccccccccccccccccccccc............cccccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccc.............ccc",
    "cccccccccccccccccccccccccc...........ccccccccccccccccccc.\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccc.........ccc",
    "ccccccccccccccccccccccccc............cccccccccccccccccc..\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccccccccccc........ccc",
-   "cccccccccccccccccccccccc.............ccccccccccccccccccc.\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccc.......ccc",
+   "cccccccccccccccccccccccc.............ccccccccccccccccccc.\"\"\"\"\"\"N\"cccccccccccccccccccccccccccccccccccccccccc.......ccc",
    "ccccccccccccccccccccccc.............Nccccccccccccccccccccccc..N.ccccccccccccccccccccccccccccccccccccccccccc.X.....ccc",
    "ccccccccccccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc",
    "ccccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc",
@@ -2511650,6 +2511851,28 @@
      ]
     }
    ],
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "route8",
+     "mons": [
+      19,
+      734,
+      739,
+      759
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
+   },
    {
     "text": "Man",
     "action": "EVENT",
@@ -2512633,7 +2512856,7 @@
    "ccccc.ccccccccccccc.....ccccccccccccccccccccccccccc",
    "cccc...cccccccccccc.....ccccccccccccccccccccccccccc",
    "cccc....ccccccccccc......cccccccccccccccccccccccccc",
-   "ccc.......ccccccccc.....\"N\"\"\"........Nccccccccccccc",
+   "ccc.....N.ccccccccc.....\"N\"\"\"........Nccccccccccccc",
    "cccc......ccccc.........\"\"\"\"\"ccccccc..ccccccccccccc",
    "ccccc......cccc.N.......\"\"\"\"\"cccccccccccccccccccccc",
    "cccccc......ccccccc.....\"\"\"\"\"cccccccccccccccccccccc",
@@ -2512688,6 +2512911,31 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "lush_jungle",
+     "mons": [
+      352,
+      764,
+      706,
+      46,
+      761,
+      755,
+      753
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
+   },
    [
     {
      "text": "Totem's den",
@@ -2516999,7 +2517247,7 @@
    "ccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"cccccccc..............ccccccccccc",
    "cccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"Xccccc................ccccccccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"ccccc................ccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccc\"\"\"\"\"\"....cccc..............ccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc\"\"\"\"\"\".N..cccc..............ccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"\"\"...ccccc.........ccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"\"...............cccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"\".............cccccccccccccccccccccccccccccc",
@@ -2517286,6 +2517534,30 @@
       "HEAVY_BALL": 1
      },
      "flag": "al_item_hokulani_2705"
+    }
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "hokulani",
+     "mons": [
+      374,
+      375,
+      605,
+      35,
+      36,
+      462
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
     }
    },
    {
@@ -2522644,7 +2522916,7 @@
    "......cc......c...................ccccccc......................ecccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "....................................ccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "..............D......................................N........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "..............D...............................N......N........cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    ".......................ccc................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.....................cccccccccc.................cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2522749,6 +2523021,29 @@
      "ALOLA_ROUTE_13",
      12
     ]
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "route13",
+     "mons": [
+      423,
+      443,
+      551,
+      330,
+      328
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
    },
    {
     "text": "Hau",
@@ -2523353,7 +2523648,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc...............0cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc..................D....ccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccc...N...................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc...N........N..........ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc...cc.......c..........cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc...ccccc.............c.cccccccccccccccccccccccccccccccccccccccccccc",
@@ -2523433,6 +2523728,29 @@
       "TIMER_BALL": 1
      },
      "flag": "al_item_blush_2717"
+    }
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "blush_mountain",
+     "mons": [
+      777,
+      82,
+      239,
+      474,
+      702
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
     }
    },
    {
@@ -2526605,7 +2526923,7 @@
    "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc........N.ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2526744,6 +2527062,29 @@
      "gift_item": {
       "RED_NECTAR": 1
      }
+    }
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "ulaula_meadow",
+     "mons": [
+      741,
+      166,
+      168,
+      670,
+      671
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
     }
    }
   ],
@@ -2528640,7 +2528981,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cccccc..cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccc",
    "ccccccccccccccccccccccccccc.....ccccccccccccccccccccccc.......D...cccccccccccccc",
-   "ccccccccccccccccccccccccc.......ccccccccccccccccccccc.........cccccccccccccccccc",
+   "ccccccccccccccccccccccccc.......ccccccccccccccccccccc.......N.cccccccccccccccccc",
    "ccccccccccccccccccccccc...........cccccccccccccccc...........ccccccccccccccccccc",
    "ccccccccccccccccccccc............ccccccccc.ccc............cccccccccccccccccccccc",
    "ccccccccccccccccccccc..........ccccccccccc............cccccccccccccccccccccccccc",
@@ -2528717,6 +2529058,30 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "lanakila",
+     "mons": [
+      582,
+      583,
+      359,
+      362,
+      478,
+      215
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
+   },
    [
     {
      "text": "Colress",
@@ -2540119,7 +2540484,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2540327,7 +2540692,30 @@
       "al_canyon_lillie"
      ]
     }
-   ]
+   ],
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "vast_poni",
+     "mons": [
+      782,
+      783,
+      526,
+      448,
+      620
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
+   }
   ],
   "edge_to": {},
   "buildings": {
@@ -2542317,7 +2542705,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccc.\"\"\"\"\"\"\"\"\"\"......\"\"\"\"\"c....cccc....cccccccccccccccccccccc",
-   "ccccc.\"\"\"..c\"\"\".cc....\"\"\"X\"c....cccc....cccccccccccccccccccccc",
+   "ccccc.\"\"\"..c\"\"\".cc....\"\"\"X\"c..N.cccc....cccccccccccccccccccccc",
    "cccc..cccccccc.ccccc...\"\"\"\"c...N.cccc....ccccccccccccccccccccc",
    "ccccccccccccccccccc....\"\"\"\"c.....cccc.f..ccccccccccccccccccccc",
    "ccccccccccccccccccccccc.\"\"c......ccccc...ccccccccccccccccccccc",
@@ -2542402,6 +2542790,27 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "poni_coast",
+     "mons": [
+      760,
+      22,
+      108
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
+   },
    {
     "text": "Poke Ball",
     "action": "EVENT",
@@ -2542755,7 +2543164,7 @@
    "ccccccccccccccccccc...........N.......cccccccccccccccccccccc",
    "ccccccccccccccccccc...cccccc..X........ccccccccccccccccccccc",
    "cccccccccccccccccc....cccccccccc........cccccccccccccccccccc",
-   "cccccccccccccccccc....cccccccccccc.......ccccccccccccccccccc",
+   "cccccccccccccccccc.N..cccccccccccc.......ccccccccccccccccccc",
    "cccccccccccccccccc......ccccccccccc......ccccccccccccccccccc",
    "cccccccccccccccccc.......ccccccccccccc....cccccccccccccccccc",
    "ccccccccccccccccccc............ccc...c....cccccccccccccccccc",
@@ -2542877,6 +2543286,28 @@
      "gift_item": {
       "PURPLE_NECTAR": 1
      }
+    }
+   },
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "poni_meadow",
+     "mons": [
+      743,
+      429,
+      741,
+      149
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
     }
    },
    {
@@ -2551199,10 +2551630,10 @@
    "cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccNcccccccc.....ccccc...cccc",
-   "cccccccccccccc.ccccccccc...........Ncccc",
+   "cccccccccccccc.ccccccccc.........N.Ncccc",
    "ccccccccccccc..ccccc.ccc............cccc",
    "ccccccccccccc.....cc.cc.N............ccc",
-   "ccccccccccccc.........N.............cccc",
+   "ccccccccccccc.......N.N.............cccc",
    "ccccccccccccc.......................cccc",
    "ccccccccccccc.......................cccc",
    "cccccccccccccc.....................ccccc",
@@ -2551280,6 +2551711,19 @@
       "MAGNET": 1
      },
      "flag": "al_item_pikachu_valley_2937"
+    }
+   },
+   {
+    "text": "Trailer",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:obj_trash_can.png",
+    "event": {
+     "lines": [
+      "(You open the trailer's door...)",
+      "(Pikachu after Pikachu tumbles out, squeaking happily, and scampers off across the valley!)",
+      "(...How did so many fit in there?)"
+     ]
     }
    },
    {
@@ -2551376,6 +2551820,25 @@
      ]
     }
    ],
+   {
+    "text": "Poke Finder spot",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:479",
+    "condition": [
+     "received_pokedex_alola"
+    ],
+    "event": {
+     "minigame": "poke_finder",
+     "spot": "pikachu_valley",
+     "mons": [
+      25
+     ],
+     "lines": [
+      "Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"
+     ]
+    }
+   },
    [
     {
      "text": "Pikachu",
