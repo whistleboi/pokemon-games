@@ -112,7 +112,7 @@ t = fight()
 check(flags.get("za_philippe") and (227, ZL(57)) in t, f"Philippe's cordon: Mega Skarmory ({t})")
 meet("LUMIOSE_PLAZAS", None, "Rogue Mega Starmie")
 t = fight()
-check(flags.get("za_rogue_starmie") and t and t[0][0] == 121, f"Rogue Mega Starmie in Bleu District, Lida beside you ({t})")
+check(flags.get("za_rogue_starmie") and t and t[0][0] == 121 and t[0][1] == 63, f"Rogue Mega Starmie Lv. 63 (Z-A's 58 + 5) in Bleu District, Lida beside you ({t})")
 shot("02_rogues")
 
 print("4) MM35 Rank A")

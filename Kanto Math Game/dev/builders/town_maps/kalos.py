@@ -5755,7 +5755,7 @@ _add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, *_BLEU), {
     "text": "Rogue Mega Starmie", "action": "EVENT", "_look": "mon:121", "color": "RED",
     "condition": ["za_philippe", "not:" + ZA_ROGUE["starmie"]],
     "event": {"lines": ["Lida: There it is - a Starmie gone Rogue. I'll keep the crowd back. Go!"], "flag": ZA_ROGUE["starmie"],
-              "battle": _za_battle("Rogue Mega Starmie", "POKEMON", "b2_clerk_f.png", [121], [58 + int(ROGUE_UP / 0.3)],
+              "battle": _za_battle("Rogue Mega Starmie", "POKEMON", "b2_clerk_f.png", [121], [58 + ROGUE_UP],
                                    "(The Starmie's core dims to a calm red. Lida: Starmie... you're all right now.)",
                                    mega=121, is_boss_battle=True)}})
 # (12-01: Z-A hands its Starminite to Lida (MM25); the menu-era Bleu District's button was the player's only one, and
