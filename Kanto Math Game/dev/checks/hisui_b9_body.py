@@ -377,4 +377,13 @@ while tp.score < tp.target():
 check(tp.score >= 10000 and int(flags.get("target_best") or 0) >= 10000, f"target practice: right answers score up to 10,000 ({tp.score})")
 tm = [o for o in opts(_tm["ASPIRATION_HILL"]) if (o.get("event") or {}).get("minigame") == "target_practice"]
 check(tm and tm[0]["event"]["prize_flag"] == "hi_target_won", "the practice field on Aspiration Hill; a win finishes #26")
+
+print("11) battle backgrounds: a shot of each place (Jordan 12-02; dev/builders/hisui_battle_bg.py)")
+from src.world import battle_bg as _bb
+BI = json.load(open("assets/battle_bg/HISUI/index.json", encoding="utf-8"))
+check(len(BI["areas"]) >= 90 and all(_os.path.exists("assets/battle_bg/HISUI/" + v) for v in BI["areas"].values()),
+      f"every walked map with a live 3D scene has its own picture ({len(BI['areas'])})")
+pk = _bb.pick(g, "HORSESHOE_PLAINS")
+check(pk and pk.replace("\\", "/").endswith("HISUI/HORSESHOE_PLAINS.png"), f"a battle on the Horseshoe Plains: the plains themselves ({pk})")
+check(_bb.pick(g, "GINKGO_LANDING", trainer=True), "a trainer battle at Ginkgo Landing finds its picture too")
 print(f"##### {len(fails)} failures")
