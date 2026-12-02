@@ -168,6 +168,36 @@ check({"GALAXY_HALL_1F", "GALAXY_HALL_3F", "YOUR_QUARTERS", "CRAFTWORKS"} <= _jd
       "Jubilife's doors (the game's own scene links) lead into the Galaxy Hall (front and rooftop), your quarters, the Craftworks")
 
 
+print("6) batch 1: the whole Obsidian Fieldlands, 16 maps on Jordan's 4 x 4 grid, joined edge to edge")
+_fl = {k: e for k, e in _geo.items() if e["area"] == "ha_area01"}
+check(len(_fl) == 16 and sum(e["w"] * e["h"] for e in _fl.values()) == 512 * 502,
+      f"16 maps cover ha_area01 from tile row 10 down, no gap or overlap ({len(_fl)} maps)")
+_bad = [k for k, e in _fl.items() if _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0)) is None
+        or sum(r.count(".") + r.count('"') for r in e["rows"]) < 1000]
+check(not _bad, f"each draws live from its own scene and has 1,000+ open tiles ({_bad or 'all'})")
+
+
+def _joins(a, b):
+    """Tiles open on both sides of the line two maps share."""
+    ea, eb = _fl[a], _fl[b]
+    (ax, az), (bx, bz) = ea["origin"], eb["origin"]
+    n = 0
+    if az + ea["h"] == bz:
+        for x in range(max(ax, bx), min(ax + ea["w"], bx + eb["w"])):
+            n += ea["rows"][-1][x - ax] in '.s"' and eb["rows"][0][x - bx] in '.s"'
+    elif ax + ea["w"] == bx:
+        for z in range(max(az, bz), min(az + ea["h"], bz + eb["h"])):
+            n += ea["rows"][z - az][-1] in '.s"' and eb["rows"][z - bz][0] in '.s"'
+    return n
+
+
+_pairs = [(a, b) for a in _fl for b in _fl if a != b and _joins(a, b) > 0]
+check(len(_pairs) >= 18, f"neighbouring maps meet with open ground on {len(_pairs)} shared edges (walk across each)")
+_lv = _fl["LAKE_VERITY"]
+check(sum(r.count("o") for r in _lv["rows"]) > 3000 and _fl["GRANDTREE_ARENA"]["places"],
+      "Lake Verity's water and Grandtree Arena's place both come from the file")
+
+
 for _k, _v in _saved.items():   # (the stand-ins out again)
     if _v is None:
         _sp.pop(_k, None)

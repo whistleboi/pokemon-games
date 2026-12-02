@@ -160,14 +160,13 @@ class Scene:
         self.parts = []
         solid = []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
-        for key in sorted(k for k in data.files if k.startswith("v")):
-            i = key[1:]
-            verts = data["v" + i].astype("f4")
+        for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
+            verts, corner, rgba0 = _part(data, i)
             if ox or oz:
                 verts[:, 0] -= ox
                 verts[:, 2] -= oz
             lo, hi = np.minimum(lo, verts[:, :3].min(0)), np.maximum(hi, verts[:, :3].max(0))
-            kind, rgba, verts = _fix(int(data["k" + i]), data["t" + i], verts)
+            kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts)
             if kind in (0, 1):
                 solid.append(verts[:, :3].reshape(-1, 3, 3))
             if kind == 0 and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
@@ -181,8 +180,8 @@ class Scene:
             tex.repeat_x = tex.repeat_y = True
             vbo = ctx.buffer(verts.tobytes())
             bufs = [(vbo, "3f 2f", "pos", "uv")]
-            if "c" + i in data.files and len(data["c" + i]) == len(verts):   # (a corner's colour: Kalos's xy_3d, X's vertex colours, 11-29)
-                bufs.append((ctx.buffer((1.0 - np.clip(data["c" + i], 0, 1)).astype("f4").tobytes()), "3f", "dark"))
+            if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's xy_3d, X's vertex colours, 11-29)
+                bufs.append((ctx.buffer((1.0 - np.clip(corner, 0, 1)).astype("f4").tobytes()), "3f", "dark"))
             vao = ctx.vertex_array(prog, bufs)
             self.parts.append((kind, tex, vao))
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
@@ -605,6 +604,38 @@ class Scene:
         if p[3] <= 1e-6:
             return None
         return ((p[0] / p[3] + 1) * size[0] / 2, (1 - p[1] / p[3]) * size[1] / 2)
+
+
+def _picture(raw):
+    """A part's picture stored as PNG / JPEG bytes (the compact scenes) -> (h, w, 4) uint8."""
+    import io
+    surf = pygame.image.load(io.BytesIO(np.asarray(raw, np.uint8).tobytes()))
+    w, h = surf.get_size()
+    return np.frombuffer(pygame.image.tobytes(surf, "RGBA"), np.uint8).reshape(h, w, 4).copy()
+
+
+def _part(data, i):
+    """Part i of a scene file: (its triangles' corners (n, 5) f4: x, y, z, u, v; each corner's colour (n, 3) 0..1 or
+    None; its picture (h, w, 4)). Two layouts (12-01, Hisui: the hub asked for smaller scenes before the big areas):
+      the first - v<i> every corner in full (f4), c<i> its colour, t<i> the picture;
+      compact  - q<i> the part's distinct corners as int16 over s<i> (offset x y z, step x y z), u<i> their UVs (f2 or
+                 f4), x<i> each triangle corner's index into them (or y<i>: those indexes as differences from the one before), g<i> their colour (uint8, 255 = 1), the picture
+                 as t<i> or as image bytes j<i> (JPEG: an opaque picture, the baked ground) / p<i> (PNG)."""
+    f = data.files
+    if "v" + i in f:
+        verts = data["v" + i].astype("f4")
+        corner = data["c" + i] if "c" + i in f else None
+    else:
+        idx = data["x" + i].astype(np.int64) if "x" + i in f else np.cumsum(data["y" + i].astype(np.int64))
+        st = data["s" + i].astype("f8")
+        pos = data["q" + i].astype("f8") * st[3:6] + st[0:3]
+        verts = np.concatenate([pos.astype("f4"), data["u" + i].astype("f4")], 1)[idx]
+        corner = (data["g" + i][idx].astype("f4") / 255.0) if "g" + i in f else None
+    if "t" + i in f:
+        rgba = data["t" + i]
+    else:
+        rgba = _picture(data[("j" if "j" + i in f else "p") + i])
+    return verts, corner, rgba
 
 
 def _panes(rgba, reach=12):
