@@ -81,7 +81,11 @@ _FOR = {"PIKANIUM_Z": "Pikachu", "PIKASHUNIUM_Z": "Pikachu", "ALORAICHIUM_Z": "A
 for _c, (_who, _mv, _zn, _pw, _cat, _fx) in SPECIES_Z.items():
     ITEM_TEXT[_c] = (f"A Z-Crystal for {_FOR[_c]}: with the Z-Ring, it turns {_mv.replace('-', ' ').title()} into "
                      f"{_zn}.")
-KEY_ITEMS = {Z_RING, TERA_ORB} | set(CRYSTAL.values()) | set(SPECIES_Z)
+# Colress's N-Solarizer / N-Lunarizer (batch 19): Necrozma fused with Solgaleo / Lunala, for the Solganium / Lunalium /
+# Ultranecrozium Z (src/pokemon/fusion.py).
+from src.pokemon import fusion as _fusion   # noqa: E402
+ITEM_TEXT.update(_fusion.ITEM_TEXT)
+KEY_ITEMS = {Z_RING, TERA_ORB} | set(CRYSTAL.values()) | set(SPECIES_Z) | set(_fusion.FUSERS)
 
 
 def is_crystal(item):
