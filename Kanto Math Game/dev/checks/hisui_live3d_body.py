@@ -195,6 +195,45 @@ check(len(_tp) == 5 and all(_l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=
 print("8) Jubilife's homes: the row houses, the Photography Studio, the homes and huts")
 _rooms([(k, "JUBILIFE_VILLAGE") for k in sorted(_geo) if k.startswith(("JUBILIFE_ROW_", "JUBILIFE_HOME_", "JUBILIFE_HUT_"))]
        + [("PHOTOGRAPHY_STUDIO", "JUBILIFE_VILLAGE")])
+print("9) batch 6: the Ancient Retreat, Cogita's home, the temple stairway, the Temple of Sinnoh under the red sky")
+
+
+def _one_piece(k):
+    """(open tiles, tiles in the biggest 4-way piece) of a map."""
+    R = _geo[k]["rows"]
+    seen, best = set(), 0
+    for y0, r in enumerate(R):
+        for x0, c in enumerate(r):
+            if c in '.s"' and (x0, y0) not in seen:
+                st, n = [(x0, y0)], 0
+                seen.add((x0, y0))
+                while st:
+                    x, y = st.pop()
+                    n += 1
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        q = (x + dx, y + dy)
+                        if 0 <= q[1] < len(R) and 0 <= q[0] < len(r) and R[q[1]][q[0]] in '.s"' and q not in seen:
+                            seen.add(q)
+                            st.append(q)
+                best = max(best, n)
+    return len(seen), best
+
+
+_ar = _geo["ANCIENT_RETREAT"]
+check(_l3.scene_of(g, "la_ground/%s.png" % _ar["scene"], at=(0, 0)) is not None and _one_piece("ANCIENT_RETREAT")[1] >= 150
+      and {d.get("to") for d in _ar["doors"]} == {"COGITAS_HOME"},
+      f"the Ancient Retreat drawn live, its walled clearing one piece ({_one_piece('ANCIENT_RETREAT')}), its door to Cogita's home")
+_rooms([("COGITAS_HOME", "ANCIENT_RETREAT")])
+for _k, _min, _to in (("TEMPLE_STAIRWAY", 250, {"TEMPLE_STAIRWAY_TOP"}), ("TEMPLE_STAIRWAY_TOP", 2500, {"TEMPLE_STAIRWAY"}),
+                     ("TEMPLE_OF_SINNOH_SKY", 15000, set())):
+    _sc = _l3.scene_of(g, "la_ground/%s.png" % _geo[_k]["scene"], at=(0, 0))
+    _n, _b = _one_piece(_k)
+    _ds = _geo[_k]["doors"]
+    check(_sc is not None and _sc.indoor and _b >= _min and _b == _n and {d["to"] for d in _ds} == _to
+          and all(_geo[d["to"]]["rows"][d["arrive"][1]][d["arrive"][0]] == "." for d in _ds),
+          f"{_k}: drawn live, walked surface by surface in one piece ({_b} of {_n} tiles, want {_min}+), doors only "
+          f"{sorted(_to) or 'none (the story moves you in)'}" + (" - the stairway shortened to half: its landings joined, a link a column" if _to else ""))
+
 _bad = []   # (the five Noble arenas, at their battle walls' centres (metres): walked into from the map round them)
 for _k, _cx, _cz in (("GRANDTREE_ARENA", 905, 905), ("DIAMOND_SETTLEMENT", 415, 122), ("FIRESPIT_ISLAND", 836, 127),
                      ("MOONVIEW_ARENA", 116, 433), ("ICEPEAK_ARENA", 213, 510)):
