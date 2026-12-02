@@ -1,6 +1,7 @@
 # Alola after closing (12-01, ROADMAP_ALOLA "Still open after closing", Dev Map alola-open-*). Glue after harness_head.py:
 #   bash dev/checks/run.sh alola_open
 import json
+import pygame
 
 fails = []
 
@@ -141,6 +142,26 @@ alola_side.event(st, {"zygarde_split": True}, [], show)
 check(story.inventory.get("ZYGARDE_CELL", 0) == _cells0 + 10 and len(story.player_team) == 1, "a 10% Zygarde splits into 10 Cells")
 story.player_team[:] = _team0
 story.inventory["ZYGARDE_CELL"] = _cells0
+print("A5) the Poke Finder")
+_spots = [(k, o) for k, m in T.items() for o in opts(m) if (o.get("event") or {}).get("minigame") == "poke_finder"]
+check(len(_spots) == 20, f"USUM's photo spots on the walked maps ({len(_spots)} of 21: the Megamart's is Acerola's trial)")
+from src.minigames import poke_finder as pf
+_fr = pygame.Rect(100, 100, 360, 240)
+check(pf.photo_score([{"x": 280, "y": 220}], _fr, 1.0) > pf.photo_score([{"x": 120, "y": 110}], _fr, 1.0) > 0
+      and pf.photo_score([{"x": 900, "y": 900}], _fr, 1.0) == 0, "a photo scores by how near the middle (none outside the frame)")
+check(pf.version(0) == 1 and pf.version(1500) == 2 and pf.version(10000) == 3 and pf.version(100000) == 4,
+      "Ver. 2 / 3 / 4 at 1,500 / 10,000 / 100,000 Thumbs-ups")
+_game_pf = pf.PokeFinder(g, lambda w: None, spot="t_spot", mons=[25, 54])
+_game_pf._play()
+for _ in range(pf.SHOTS):
+    _game_pf.flash = 0
+    _game_pf.aim = [_game_pf.mons[0]["x"], _game_pf.mons[0]["y"]]
+    _game_pf.snap()
+check(_game_pf.phase == "WON" and story.story_flags.get(pf.TOTAL_FLAG, 0) >= _game_pf.likes > 0, f"six photos, Thumbs-ups added ({_game_pf.likes})")
+_game_pf.phase = "PLAY"; _game_pf.flash = 0; _game_pf.popups = []; _game_pf.aim = [500, 330]; _game_pf.draw(); pygame.image.save(pygame.display.get_surface(), "dev/checks/out/alola_open_finder.png")
+_game_pf.phase = "WON"; _game_pf.draw()
+story.story_flags.pop(pf.TOTAL_FLAG, None); story.story_flags.pop(pf.BEST_FLAG % "t_spot", None)
+check(any(o.get("text") == "Trailer" for o in opts(T["PIKACHU_VALLEY"])), "Pikachu Valley's trailer")
 print("pictures of the new rooms (dev/checks/out/.../alola_open_*.png)")
 import os
 import pygame

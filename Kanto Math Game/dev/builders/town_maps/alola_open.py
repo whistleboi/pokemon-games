@@ -268,3 +268,50 @@ _add_person(_abr, *_art_near(_abr, 12, 6), {"text": "Reassembly Unit", "action":
                                             "_look": "sheet:obj_power_panel.png", "condition": ["al_sina_cube"],
                                             "event": {"world": "alola_side", "zygarde_split": True,
                                                       "lines": ["(The Reassembly Unit. Split a Zygarde into Cells?)"]}})
+
+# ---------------------------------------------------------------- A5: the Poke Finder (12-02)
+# USUM's 21 photo spots and each one's Pokemon (Bulbapedia's Rotom Dex page; every Pokemon a spot shows at any time of
+# day, USUM's lists), played with the Rotom Dex's camera (src/minigames/poke_finder.py). Where on the map: Ultra Moon's
+# file gives no spot we could find (its photo spots aren't placed models), so each stands by the page's words - a
+# fraction of the map across and down, then the nearest roomy open tile. The Megamart's photos stay Acerola's trial.
+_FINDER = [
+    ("HAUOLI_CITY", "hauoli_shops", (0.80, 0.35), [25, 58, 206, 744, 52]),        # (a chipped wall to the east, by the Tourist Bureau)
+    ("HAUOLI_CITY", "hauoli_beach", (0.75, 0.90), [278, 279, 425, 198]),         # (dark sand at the beach's south-east)
+    ("HAUOLI_CEMETERY", "cemetery", (0.85, 0.15), [731, 676, 41, 92]),           # (the grave at the north-east corner)
+    ("MELEMELE_MEADOW", "melemele_meadow", (0.10, 0.50), [742, 741, 669, 670]),  # (the cliff farthest west)
+    ("KALAE_BAY", "kalae_bay", (0.90, 0.50), [79, 222, 51, 238]),                 # (far east, by a fishing spot)
+    ("PIKACHU_VALLEY", "pikachu_valley", (0.50, 0.30), [25]),                    # (in front of the lake)
+    ("BROOKLET_HILL", "brooklet_hill", (0.50, 0.55), [54, 60, 186, 751, 283]),   # (the second lake's south shore)
+    ("PANIOLA_RANCH", "paniola_ranch", (0.50, 0.90), [133, 179, 506, 196, 197]), # (by the fence near Route 5's way in)
+    ("ROYAL_AVENUE", "royal_avenue", (0.50, 0.70), [39, 12, 741]),               # (the ring of flower bushes' southern bush)
+    ("WELA_VOLCANO_PARK", "wela", (0.75, 0.35), [104, 240, 757, 661, 663]),      # (east side of the volcano, the east ledge)
+    ("ALOLA_ROUTE_8", "route8", (0.55, 0.40), [19, 734, 739, 759]),              # (under the Aether building's beams)
+    ("LUSH_JUNGLE", "lush_jungle", (0.20, 0.30), [352, 764, 706, 46, 761, 755, 753]),   # (west area, north-west of the grass)
+    ("MOUNT_HOKULANI", "hokulani", (0.50, 0.80), [374, 375, 605, 35, 36, 462]),  # (the cliff north of the southernmost grass)
+    ("BLUSH_MOUNTAIN", "blush_mountain", (0.30, 0.40), [777, 82, 239, 474, 702]),   # (the fence west of the power plant)
+    ("ALOLA_ROUTE_13", "route13", (0.40, 0.50), [423, 443, 551, 330, 328]),      # (east of the man with the Gastrodon)
+    ("ULAULA_MEADOW", "ulaula_meadow", (0.50, 0.80), [741, 166, 168, 670, 671]),   # (the walkway after its first turn)
+    ("MOUNT_LANAKILA", "lanakila", (0.75, 0.50), [582, 583, 359, 362, 478, 215]),  # (an inlet east of the road up)
+    ("VAST_PONI_CANYON", "vast_poni", (0.30, 0.80), [782, 783, 526, 448, 620]),  # (the middle of the first bridge)
+    ("PONI_MEADOW", "poni_meadow", (0.30, 0.50), [743, 429, 741, 149]),          # (west of the tree at the water)
+    ("PONI_COAST", "poni_coast", (0.50, 0.20), [760, 22, 108]),                  # (the little hill by Poni Plains' way in)
+]
+_finder_n = 0
+for _mk, _spot, (_fx, _fy), _mons in _FINDER:
+    _m = MAPS[_mk]
+    _w, _h = len(_m["art"][0]), len(_m["art"])
+    _x, _y = _roomy(_m, int(_fx * _w), int(_fy * _h), need=6)
+    _add_person(_m, _x, _y, {"text": "Poke Finder spot", "action": "EVENT", "no_tag": True, "_look": "mon:479",
+                             "condition": ["received_pokedex_alola"],
+                             "event": {"minigame": "poke_finder", "spot": _spot, "mons": _mons,
+                                       "lines": ["Rotom Dex: Bzzt! A photo spot! Let's take some pictures, zzt!"]}})
+    _finder_n += 1
+print("  (after closing A5: %d Poke Finder spots)" % _finder_n)
+
+# Pikachu Valley's trailer (USUM): open it and Pikachu pour out - the guide counts them.
+_pv = MAPS["PIKACHU_VALLEY"]
+_add_person(_pv, *_roomy(_pv, 33, 27, need=5), {"text": "Trailer", "action": "EVENT", "no_tag": True,
+                                                 "_look": "sheet:obj_trash_can.png",
+                                                 "event": {"lines": ["(You open the trailer's door...)",
+                                                                     "(Pikachu after Pikachu tumbles out, squeaking happily, and scampers off across the valley!)",
+                                                                     "(...How did so many fit in there?)"]}})

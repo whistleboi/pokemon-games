@@ -1068,6 +1068,15 @@ def _run_story_event(state, key, check, show):
             game.change_state(state)
         _say_then(state, list(lines), lambda: game.change_state(MantineSurf(game, surfed, course=ev.get("course", 1))))
         return
+    if ev.get("minigame") == "poke_finder":   # (the Rotom Dex's camera at a USUM photo spot: src/minigames/poke_finder.py;
+        from src.minigames.poke_finder import PokeFinder   #  Alola after closing, A5)
+
+        def snapped(_won):
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        _say_then(state, list(lines), lambda: game.change_state(PokeFinder(game, snapped, spot=ev.get("spot"), mons=ev.get("mons"))))
+        return
     if ev.get("minigame") == "ultra_warp_ride":   # (USUM's Ultra Warp Ride, from the Ultra Wormhole: src/minigames/ultra_warp_ride.py;
         from src.minigames.ultra_warp_ride import UltraWarpRide, FLAG as _WR   #  Alola batch 14c)
 
