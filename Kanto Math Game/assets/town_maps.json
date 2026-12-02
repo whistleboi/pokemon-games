@@ -2550248,7 +2550248,7 @@
        "Laventon: My three are somewhere along the beach - a Rowlet, a Cyndaquil and an Oshawott. Walk up to each one!"
       ]
      },
-     "_look": "sheet:hi_townsfolk_21.png",
+     "_look": "sheet:hi_laventon.png",
      "condition": [
       "hi_met_laventon",
       "not:world:hisui_story:laventon_three"
@@ -2550257,7 +2550257,7 @@
     {
      "text": "Professor Laventon",
      "action": "EVENT",
-     "_look": "sheet:hi_townsfolk_21.png",
+     "_look": "sheet:hi_laventon.png",
      "event": {
       "flag": "hi_to_village",
       "lines": [
@@ -2550279,7 +2550279,7 @@
        "Laventon: Jubilife Village is just north, up the path. After you!"
       ]
      },
-     "_look": "sheet:hi_townsfolk_21.png",
+     "_look": "sheet:hi_laventon.png",
      "condition": [
       "hi_to_village"
      ]
@@ -2550540,7 +2550540,7 @@
        "Zisu: The Training Grounds are for the Security Corps. Come back once you've earned your first star!"
       ]
      },
-     "_look": "sheet:hi_security_f.png",
+     "_look": "sheet:hi_zisu.png",
      "condition": [
       "not:world:hisui_story:rank:1"
      ]
@@ -2550548,7 +2550548,7 @@
     {
      "text": "Zisu",
      "action": "EVENT",
-     "_look": "sheet:hi_security_f.png",
+     "_look": "sheet:hi_zisu.png",
      "event": {
       "flag": "hi_zisu_lesson",
       "lines": [
@@ -2550569,7 +2550569,7 @@
        "Zisu: Good form! Keep training, and come back any time."
       ]
      },
-     "_look": "sheet:hi_security_f.png",
+     "_look": "sheet:hi_zisu.png",
      "condition": [
       "hi_zisu_lesson"
      ]
@@ -2550762,13 +2550762,13 @@
    {
     "text": "General Store",
     "action": "SHOP",
-    "_look": "sheet:hi_townsfolk_19.png"
+    "_look": "sheet:hi_townsfolk_22.png"
    },
    [
     {
      "text": "Professor Laventon",
      "action": "EVENT",
-     "_look": "sheet:hi_townsfolk_21.png",
+     "_look": "sheet:hi_laventon.png",
      "event": {
       "starter": "HISUI",
       "lines": [
@@ -2550789,7 +2550789,7 @@
        "Laventon: Your senior in the Survey Corps is waiting at the Fieldlands Camp, out through the gate. Good luck!"
       ]
      },
-     "_look": "sheet:hi_townsfolk_21.png",
+     "_look": "sheet:hi_laventon.png",
      "condition": [
       "received_starter_hisui",
       "not:hi_joined"
@@ -2550836,7 +2550836,7 @@
        "Laventon: The Galaxy Hall is the big building at the top of the main street. Go on in - I'll meet you inside!"
       ]
      },
-     "_look": "sheet:hi_townsfolk_21.png",
+     "_look": "sheet:hi_laventon.png",
      "condition": [
       "hi_to_village",
       "not:hi_kamado_met"
@@ -2551075,7 +2551075,7 @@
          "Laventon: The Commander's office is at the very top of the hall - take the stairs up two floors. Don't be nervous!"
         ]
        },
-       "_look": "sheet:hi_townsfolk_21.png",
+       "_look": "sheet:hi_laventon.png",
        "condition": [
         "hi_to_village",
         "not:hi_kamado_met"
@@ -2551089,7 +2551089,7 @@
          "Laventon: Rest well tonight - your quarters are just across the street, east of the hall."
         ]
        },
-       "_look": "sheet:hi_townsfolk_21.png",
+       "_look": "sheet:hi_laventon.png",
        "condition": [
         "hi_kamado_met",
         "not:hi_rested"
@@ -2551098,7 +2551098,7 @@
       {
        "text": "Professor Laventon",
        "action": "EVENT",
-       "_look": "sheet:hi_townsfolk_21.png",
+       "_look": "sheet:hi_laventon.png",
        "event": {
         "flag": "received_pokedex_hisui",
         "lines": [
@@ -2551120,7 +2551120,7 @@
          "Laventon: A Buizel, from the Horseshoe Plains - east of Aspiration Hill, by the water!"
         ]
        },
-       "_look": "sheet:hi_townsfolk_21.png",
+       "_look": "sheet:hi_laventon.png",
        "condition": [
         "received_pokedex_hisui",
         "not:world:hisui_story:caught:418"
@@ -2551129,7 +2551129,7 @@
       {
        "text": "Professor Laventon",
        "action": "EVENT",
-       "_look": "sheet:hi_townsfolk_21.png",
+       "_look": "sheet:hi_laventon.png",
        "event": {
         "flag": "hi_buizel_shown",
         "lines": [
@@ -2551150,7 +2551150,7 @@
          "Laventon: Every Pokemon you catch tells us more about Hisui. Keep it up!"
         ]
        },
-       "_look": "sheet:hi_townsfolk_21.png",
+       "_look": "sheet:hi_laventon.png",
        "condition": [
         "hi_buizel_shown"
        ]
@@ -2551324,7 +2551324,7 @@
          "Kamado: The professor tells me you fell from the sky. I don't trust what I can't explain."
         ]
        },
-       "_look": "sheet:hi_townsfolk_23.png",
+       "_look": "sheet:hi_kamado.png",
        "condition": [
         "not:hi_to_village"
        ]
@@ -2551332,7 +2551332,7 @@
       {
        "text": "Commander Kamado",
        "action": "EVENT",
-       "_look": "sheet:hi_townsfolk_23.png",
+       "_look": "sheet:hi_kamado.png",
        "event": {
         "flag": "hi_kamado_met",
         "lines": [
@@ -2551355,7 +2551355,7 @@
          "Kamado: Bidoof, Starly, Shinx. Catch all three and report to me."
         ]
        },
-       "_look": "sheet:hi_townsfolk_23.png",
+       "_look": "sheet:hi_kamado.png",
        "condition": [
         "hi_kamado_met",
         "not:hi_trial_caught"
@@ -2551364,7 +2551364,7 @@
       {
        "text": "Commander Kamado",
        "action": "EVENT",
-       "_look": "sheet:hi_townsfolk_23.png",
+       "_look": "sheet:hi_kamado.png",
        "event": {
         "flag": "hi_joined",
         "lines": [
@@ -2551385,7 +2551385,7 @@
          "Kamado: The Galaxy Team brings order to this land. Do your part."
         ]
        },
-       "_look": "sheet:hi_townsfolk_23.png",
+       "_look": "sheet:hi_kamado.png",
        "condition": [
         "hi_joined"
        ]
