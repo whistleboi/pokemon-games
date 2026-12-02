@@ -6699,7 +6699,7 @@ def _b15r_unperson(m, text):
 # Here: X's rough ground (kind 0x25, and its rocky rims 0x20 / 0x31) is barred till you ride; the Rhyhorn kneels for you
 # as you come onto the route (from the gate or the cave), and you get off going into the gate or the cave. X's ten rocks
 # (model 8205) are cracked rocks Rhyhorn smashes. Not X-exact: X mounts by talking to Rhyhorn and lets you get off on
-# plain ground anywhere; there's no rider sheet, so you're drawn on foot.
+# plain ground anywhere. (You're drawn seated on it: src/world/rides.py, region/systems 12-02.)
 _R9 = ROUTE_9
 _R9["barred"] = list(_R9.get("barred") or []) + [{
     "tiles": [[x, y] for x, y in _RIDES["route9_rough"] if _R9["art"][y][x] == "."], "look": "unseen",
