@@ -509,10 +509,11 @@
     {"title": "The Kalos League", "chapters": [
       {"mission": "kalos_m20", "title": "Champion Diantha", "say": "Eight badges. Victory Road climbs to the Pokémon League, where four of Kalos's strongest wait, and then Champion Diantha."},
       {"mission": "kalos_m21", "title": "The Honor of Kalos", "say": "The Hall of Fame records the new Champion's team. Then Lumiose cheers Kalos's defenders, AZ has one question left, and the road leads home to Vaniville."}
-    ]},
-    {"title": "Five Years Later", "chapters": [
-      {"mission": "kalos_za1", "title": "Five Years Later", "say": "A train at Lumiose Station runs to a Lumiose City in the middle of a grand redevelopment."},
-      {"mission": "kalos_za2", "title": "The Bag Thief", "say": "A Pancham ran off with your bag outside the station. Team up with the Trainer who wants you for a hotel advert."},
+    ]}
+  ],
+  "LUMIOSE": [
+    {"title": "Welcome to Lumiose", "chapters": [
+      {"mission": "kalos_za2", "title": "The Bag Thief", "say": "Lumiose Station, and a new partner who offers Chikorita, Tepig or Totodile. Then a Pancham runs off with your bag, and a Trainer wants you for a hotel advert."},
       {"mission": "kalos_za3", "title": "Escape the Battle Zone", "say": "Night turns the streets into a Battle Zone. Get to Hotel Z, by Lysandre Cafe."},
       {"mission": "kalos_za4", "title": "A New Life in Lumiose", "say": "You're on Team MZ now. Battle your partner at Hotel Z, then see Mable at the Research Lab on South Boulevard."}
     ]},
