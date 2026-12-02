@@ -5167,7 +5167,8 @@ MAPS.update({"XEROSIC_HIDEOUT": HIDEOUT})
 # post-League range (ZL below) so it isn't a cakewalk; each rank-up is its promotion battle, no points. The Rogue Mega
 # battles wait for the Z-A Mega forms (main's card clean-main-kalos-za-mega-forms): their flags (ZA_ROGUE) are the hooks.
 # 14a: Main Missions 1-10 - the bag thief, Hotel Z and AZ, Team MZ, Ranks Z to V, Zygarde's chase, the Mega meeting.
-ZA_GO = "za_started"
+ZA_GO = "world:kalos_story:za_mode"   # (12-01, Jordan via the hub: Lumiose City is its own region on the start screen -
+#  Z-A is played there, not after Kalos: its content shows while that region is played - flag lumiose_active, kalos_story)
 ZA_ROGUE = {"absol": "za_rogue_absol", "slowbro": "za_rogue_slowbro", "camerupt": "za_rogue_camerupt",
             "victreebel": "za_rogue_victreebel"}   # (set by the Rogue Mega battles, built with the Z-A Megas)
 ZA_STARTERS = {152: "Chikorita", 498: "Tepig", 158: "Totodile"}
@@ -5176,8 +5177,9 @@ ZA_MID = {152: 153, 498: 499, 158: 159}   # (mid stages: Bayleef, Pignite, Croco
 
 
 def ZL(lv):
-    """Z-A's level lifted to the post-League range (Jordan 11-30: "I dont want it to be a cake walk to start")."""
-    return 60 + int(round(0.3 * (lv - 4)))
+    """Z-A's own level (12-01: Lumiose City starts Z-A from Lv. 5 - the post-League lift of 11-30 is dropped, as no Kalos
+    player reaches Z-A any more)."""
+    return int(lv)
 
 
 def _za_battle(name, cls, sprite, team, levels, won, **kw):
@@ -5252,13 +5254,8 @@ def _borrow_room(town_map, from_xy, name, rm, skip=0):
     rm["exits"]["v"] = "OUT:%d,%d" % out
 
 
-# ------------------------------------------------------------------------- the train (Lumiose Station, after the Champion)
-_add_person(_STATION, *_near_open(_STATION, 5, 16), {
-    "text": "Train attendant", "action": "EVENT", "_look": "sheet:kx_clerk.png", "condition": [CHAMPION, "xy_home_champion", "not:" + ZA_GO],
-    "event": {"lines": ["Attendant: The express to Lumiose City - a city in the middle of a grand redevelopment. All aboard!",
-                        "(The train rolls on... and on. Five years pass in Kalos.)",
-                        "(FIVE YEARS LATER - Gare de Lumiose. Prism Tower glows over a city of new walls and old streets.)"],
-              "flag": ZA_GO}})
+# (12-01: the train from Kalos to Z-A is gone - Lumiose City is its own region on the start screen, and each story is
+#  played once; its arrival is the region's opening, REGION_START LUMIOSE's lumiose_newgame_intro)
 
 # --------------------------------------------------------------------- Main Mission 1: Get Your Travel Bag Back! (MM01)
 _ST_OUT = _door_spot(LUMIOSE_NORTH_E, 66, 109)
@@ -6973,6 +6970,54 @@ for _o in _PLAZA_ROOMS["juice"]["people"]:
     for _c in (_o if isinstance(_o, list) else [_o]):
         if isinstance(_c, dict) and _c.get("text") == "Berry blender":
             _c["event"] = {"world": "kalos_story", "blend": True}
+
+
+# ======================================================================== Lumiose City, its own region (12-01)
+# Jordan via the hub: Lumiose City on the start screen begins Legends Z-A; Kalos no longer leads into it. The Z-A region
+# (REGION_START LUMIOSE, "shares_areas") plays on these same walked Lumiose maps while flag lumiose_active is set: every
+# Z-A option and scene (any za_ flag it waits for) also needs ZA_GO, so a Kalos game never shows Z-A's cast whatever was
+# played before, and the city's ways out (its gates, the routes) are shut while Z-A is being played.
+ZA_AREAS = ["LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST", "LUMIOSE_PLAZAS",
+            "LUMIOSE_PLAZAS_SOUTH", "LUMIOSE_CENTRICO", "LYSANDRE_LABS"]
+
+
+def _za_gated(conds):
+    return any(isinstance(c, str) and c.startswith("za_") for c in conds or [])
+
+
+def _x_story(o):
+    """Kalos's own story on these maps (a scene, or someone whose talk sets a flag, gives, or battles): not in Z-A mode -
+    the save's flags are shared, and a Lumiose City player mustn't use up X's."""
+    ev = o.get("event") if isinstance(o.get("event"), dict) else {}
+    return ("trigger" in o) or bool(ev.get("flag") or ev.get("battle") or ev.get("gift_item") or ev.get("gift_pokemon")
+                                    or ev.get("world") or ev.get("scene"))
+
+
+def _za_tie(o):
+    if isinstance(o, list):
+        for v in o:
+            _za_tie(v)
+    elif isinstance(o, dict):
+        c = o.get("condition")
+        is_opt = "action" in o or "trigger" in o
+        if isinstance(c, list) and _za_gated(c) and ZA_GO not in c:
+            o["condition"] = [ZA_GO] + c
+        elif is_opt and _x_story(o) and not _za_gated(c or []) and ZA_GO not in (c or []) and "not:" + ZA_GO not in (c or []):
+            o["condition"] = list(c or []) + ["not:" + ZA_GO]
+        for v in list(o.values()):
+            if isinstance(v, (dict, list)):
+                _za_tie(v)
+
+
+for _k in ZA_AREAS:
+    _za_tie(MAPS[_k])
+    _m = MAPS[_k]
+    _out = {ch for ch, t in (_m.get("exits") or {}).items() if t not in ZA_AREAS and not str(t).startswith(("ROOM:", "OUT:", "WARP:"))
+            and t not in ("BOSS",)}
+    _tiles = [[x, y] for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in _out]
+    if _tiles:
+        _m.setdefault("barred", []).append({"tiles": _tiles, "look": "unseen", "until": {"flag_condition": "not lumiose_active"},
+                                            "lines": ["The city's gates are closed while Lumiose's redevelopment goes on."]})
 
 
 # (Last, once every map is in MAPS - open tiles over gaps in X's scene - the plaza grid's few strays, Prism Tower's square crops round its round floors:

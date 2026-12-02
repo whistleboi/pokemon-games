@@ -449,6 +449,7 @@ class RegionSelectionState(GameState):
         story.active_badge_region = region
         story.current_area_key = cfg.get("start_area", "PALLET_TOWN")
         story.region_stores, story.linked_regions = {}, set()  # a new run: one fresh party, PC and Bag
+        story.story_flags.update(cfg.get("start_flags") or {})   # (a region's own mode from the start: Lumiose's Z-A, 12-01)
         story.use_region_store(region)
 
         self.game.change_state(RivalSelectionState(self.game))

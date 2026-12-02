@@ -29,10 +29,8 @@ said = []
 BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TagBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
-story.starting_region = "KALOS"
-story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC", "ICEBERG"]
-flags.update({"received_starter_kalos": True, "kalos_version": "X", "beat_kalos_champion": True, "xy_home_champion": True,
-              "xy_tower_lit": True, "kalos_power_plant_cleared": True, "move_offer_kalos": True,
+story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
+flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True,
               "za_started": True, "za_starter": 152, "za_mm37": True, "za_got_zygardite": True})
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 
@@ -75,8 +73,8 @@ print("2) MM39: the Infinite Royale")
 flags.update({"za_royale_%d" % n: True for n in range(1, 15)})   # (the reward matches: kalos_b14g)
 meet("LUMIOSE_PLAZAS", None, "Taunie")
 t = fight()
-check(flags.get("za_mm39_battle") and (670, 80) in t and (160, 80) in t and (500, 80) in t,
-      f"Taunie's six at Lv. 80 (Z-A's 70-72): Feraligatr, Emboar, Mega Floette ({t})")
+check(flags.get("za_mm39_battle") and (670, 72) in t and (160, 71) in t and (500, 71) in t,
+      f"Taunie's six at Z-A's Lv. 70-72: Feraligatr, Emboar, Mega Floette ({t})")
 st = town("LUMIOSE_PLAZAS", near("LUMIOSE_PLAZAS", None, "Taunie") or (0, 0)); settle(900)
 check(flags.get("za_mm39") and any(p and p.id == 670 for p in story.player_team) and story.inventory.get("FLOETTITE", 0) >= 1,
       "Jett is Taunie's grandmother; Taunie takes over Quasartico and gives you Floette and the Floettite")

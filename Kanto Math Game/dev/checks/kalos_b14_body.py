@@ -1,7 +1,7 @@
-# Kalos batch 14a (11-30): Legends Z-A, five years later - the train to Lumiose after the Champion, the bag thief and
+# Kalos batch 14a (11-30): Legends Z-A, five years later - Lumiose City's own region from the station, the bag thief and
 # Z-A's starter, Hotel Z (X's hotel rooms) and AZ, Team MZ, Ranks Z to V (Zach, Yvon, Xavi at Academie Etoile, Rintaro),
-# Emma at the Bureau, Zygarde's chase, the Mega meeting, Vinnie at Quasartico and Zygarde's test. Levels lifted to the
-# post-League range (Jordan 11-30); the Rogue Mega battles wait for the Z-A Megas (their flags are set by hand here).
+# Emma at the Bureau, Zygarde's chase, the Mega meeting, Vinnie at Quasartico and Zygarde's test. Z-A's own levels (Lumiose
+# City is its own region, 12-01); the Rogue Mega battles wait for the Z-A Megas (their flags are set by hand here).
 # Screenshots: dev/checks/out/kalos_b14_*.png. Glue after harness_head.py:
 #   bash dev/checks/run.sh kalos_b14
 import json
@@ -26,10 +26,8 @@ said = []
 BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TagBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
-story.starting_region = "KALOS"
-story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT", "VOLTAGE", "FAIRY", "PSYCHIC", "ICEBERG"]
-flags.update({"received_starter_kalos": True, "kalos_version": "X", "beat_kalos_champion": True, "xy_home_champion": True,
-              "xy_tower_lit": True, "kalos_power_plant_cleared": True, "move_offer_kalos": True})
+story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
+flags.update({"lumiose_active": True, "za_started": True})
 _tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 
 
@@ -68,25 +66,25 @@ check({"hotel_z", "hotel_z_2f"} <= set(pl["rooms"]) and "xy_ground/" in json.dum
 check("academie" in _tm["LUMIOSE_NORTH"]["rooms"], "Academie Etoile: Santalune's Trainer School behind a North Boulevard door")
 check(pl["rooms"]["hotel_z"]["exits"].get("v", "").startswith("OUT:"), "Hotel Z's way out comes back to its Lumiose door")
 
-print("2) the train, the bag thief, the starter")
-meet("LUMIOSE_NORTH_EAST", "station", "Train attendant")
-settle(200)
-check(flags.get("za_started"), f"the train: five years later ({said[-1:]})")
+print("2) the station, the bag thief, the starter")
+check(flags.get("za_started") and not any(isinstance(c, dict) and c.get("text") == "Train attendant"
+      for o in _tm["LUMIOSE_NORTH_EAST"]["rooms"]["station"]["people"] for c in (o if isinstance(o, list) else [o])),
+      "Z-A begins at the station (its own region: no train from Kalos)")
 meet("LUMIOSE_NORTH_EAST", None, "Taunie")
 pk = g.current_state
 if type(pk).__name__ == "PickListState":
     pk.pick(152); settle(200)
 mine = [p for p in story.player_team if p and p.id == 152]
-check(flags.get("za_starter") == 152 and mine and mine[0].level == 60, "Taunie lends you Chikorita, Lv. 60")
+check(flags.get("za_starter") == 152 and mine and mine[0].level == 5, "Taunie lends you Chikorita, Lv. 5")
 meet("LUMIOSE_NORTH_EAST", None, "Andi")
 t = fight()
-check(flags.get("za_mm01") and (674, 60) in t, f"Andi's Pancham (Z-A's Lv. 4 -> 60): your bag back ({t})")
+check(flags.get("za_mm01") and (674, 4) in t, f"Andi's Pancham (Z-A's Lv. 4): your bag back ({t})")
 shot("01_station")
 
 print("3) Hotel Z, Team MZ")
 meet("LUMIOSE_PLAZAS", None, "Waitress Brigitte")
 t = fight()
-check(flags.get("za_brigitte") and (173, 60) in t, f"Brigitte in the Battle Zone ({t})")
+check(flags.get("za_brigitte") and (173, 4) in t, f"Brigitte in the Battle Zone ({t})")
 st = town("LUMIOSE_PLAZAS", (6, 8), room="hotel_z")
 settle(600)
 check(flags.get("za_mm02"), "Floette, AZ and the Zygarde Cell; room 202")
@@ -102,14 +100,14 @@ settle(200)
 check(flags.get("za_mm03"), "Mable directs the Research Lab")
 
 print("4) Ranks Y to V")
-for area, room_, who, flag, want in (("LUMIOSE_CITY", None, "Driver Zach", "za_mm04", (25, 62)),
-                                     ("LUMIOSE_PLAZAS", None, "Josee", "za_josee", (307, 62)),
-                                     ("LUMIOSE_PLAZAS", "vacant", "Emma", "za_mm05", (179, 63)),
-                                     ("LUMIOSE_PLAZAS_SOUTH", None, "Office Worker Yvon", "za_mm06", (666, 64)),
-                                     ("LUMIOSE_PLAZAS", "hotel_z", "Naveen", "za_naveen", (559, 64)),
-                                     ("LUMIOSE_NORTH", "academie", "Xavi", "za_mm07", (676, 65)),
-                                     ("LUMIOSE_PLAZAS", "hotel_z_2f", "Lida", "za_lida", (120, 66)),
-                                     ("LUMIOSE_CITY", "le_nah", "Waiter Rintaro", "za_mm08", (514, 66))):
+for area, room_, who, flag, want in (("LUMIOSE_CITY", None, "Driver Zach", "za_mm04", (25, 9)),
+                                     ("LUMIOSE_PLAZAS", None, "Josee", "za_josee", (307, 11)),
+                                     ("LUMIOSE_PLAZAS", "vacant", "Emma", "za_mm05", (179, 15)),
+                                     ("LUMIOSE_PLAZAS_SOUTH", None, "Office Worker Yvon", "za_mm06", (666, 16)),
+                                     ("LUMIOSE_PLAZAS", "hotel_z", "Naveen", "za_naveen", (559, 17)),
+                                     ("LUMIOSE_NORTH", "academie", "Xavi", "za_mm07", (676, 21)),
+                                     ("LUMIOSE_PLAZAS", "hotel_z_2f", "Lida", "za_lida", (120, 23)),
+                                     ("LUMIOSE_CITY", "le_nah", "Waiter Rintaro", "za_mm08", (514, 24))):
     meet(area, room_, who)
     t = fight()
     check(flags.get(flag) and want in t, f"{who}: {want} ({t})")
@@ -118,20 +116,20 @@ shot("03_ranks")
 print("5) Zygarde's chase; the Mega meeting")
 meet("LUMIOSE_CITY", None, "Black Pokemon")
 t = fight()
-check(flags.get("za_rogue_absol") and t and t[0][0] == 359 and t[0][1] >= 72, f"A black Pokemon (Zygarde) leads you to a Rogue Mega Absol, Lv. 72 ({t})")
+check(flags.get("za_rogue_absol") and t and t[0][0] == 359 and t[0][1] >= 44, f"A black Pokemon (Zygarde) leads you to a Rogue Mega Absol, Lv. 44 ({t})")
 st = town("LUMIOSE_CITY", near("LUMIOSE_CITY", None, "Black Pokemon"))
 settle(600)
 check(story.inventory.get("ABSOLITE", 0) >= 1 and any(p and p.id == 359 for p in story.player_team),
       "the Absolite, and Absol joins you")
 meet("LUMIOSE_PLAZAS", "hotel_z", "Taunie")
 t = fight()
-check(flags.get("za_mm10a") and (310, 67) in t and (153, 66) not in t, f"Taunie's Croconaw, Pignite and Mega Manectric ({t})")
+check(flags.get("za_mm10a") and (310, 26) in t and 153 not in [p for p, _l in t], f"Taunie's Croconaw, Pignite and Mega Manectric ({t})")
 meet("LUMIOSE_NORTH", None, "Dedenne")
 fight()
 check(flags.get("za_dedenne"), "two Dedenne at Quasartico's gate, side by side with Taunie")
 meet("LUMIOSE_NORTH", "office2", "Vinnie")
 t = fight()
-check(flags.get("za_vinnie") and (780, 68) in t, f"Vinnie's Drampa ({t})")
+check(flags.get("za_vinnie") and (780, 32) in t, f"Vinnie's Drampa ({t})")
 st = town("LUMIOSE_PLAZAS", (6, 8), room="hotel_z")
 settle(600)
 check(flags.get("za_mm10_meet"), "the strategy meeting: three Rogue Megas")
@@ -143,10 +141,10 @@ for area, name, stone in (("LUMIOSE_PLAZAS_SOUTH", "Slowbro", "SLOWBRONITE"), ("
     t = fight()
     st = town(area, near(area, None, "Rogue Mega " + name) or (0, 0))
     settle(600)
-    check(flags.get("za_rogue_" + name.lower()) and story.inventory.get(stone, 0) >= 1, f"Rogue Mega {name} Lv. 74, then the {stone} ({t})")
+    check(flags.get("za_rogue_" + name.lower()) and story.inventory.get(stone, 0) >= 1, f"Rogue Mega {name}, then the {stone} ({t})")
 meet("LUMIOSE_PLAZAS", None, "Zygarde")
 t = fight()
-check(flags.get("za_mm10") and (718, 69) in t, f"Zygarde's test outside Hotel Z; L watches ({t})")
+check(flags.get("za_mm10") and (718, 33) in t, f"Zygarde's test outside Hotel Z; L watches ({t})")
 shot("04_zygarde")
 
 print(f"##### {len(fails)} failures")

@@ -2396312,6 +2396312,7 @@
     "_look": "mon:718",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm08",
      "not:za_rogue_absol"
     ],
@@ -2396330,7 +2396331,7 @@
        359
       ],
       "levels": [
-       72
+       44
       ],
       "rewards": {
        "balls": 4
@@ -2396360,6 +2396361,7 @@
     "action": "EVENT",
     "_look": "mon:208",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm40_mable",
      "not:za_alpha_steelix"
     ],
@@ -2396376,7 +2396378,7 @@
        208
       ],
       "levels": [
-       80
+       70
       ],
       "rewards": {
        "balls": 4
@@ -2396399,6 +2396401,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_grisham.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37_5"
     ],
     "event": {
@@ -2396414,7 +2396417,7 @@
        142
       ],
       "levels": [
-       77
+       62
       ],
       "rewards": {
        "balls": 4
@@ -2396439,7 +2396442,7 @@
          668
         ],
         "levels": [
-         77
+         62
         ],
         "mega": 668
        },
@@ -2396452,8 +2396455,8 @@
          65
         ],
         "levels": [
-         77,
-         77
+         62,
+         62
         ],
         "rewards": {
          "balls": 4
@@ -2396482,7 +2396485,8 @@
     "action": "EVENT",
     "_look": "sheet:kx_man.png",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2396568,6 +2396572,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_woman_1.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm24"
     ],
     "event": {
@@ -2396589,9 +2396594,9 @@
          428
         ],
         "levels": [
-         75,
-         75,
-         75
+         53,
+         53,
+         54
         ],
         "rewards": {
          "balls": 4
@@ -2396626,6 +2396631,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_man_1.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm03"
     ],
     "event": {
@@ -2396643,9 +2396649,9 @@
        25
       ],
       "levels": [
-       61,
-       62,
-       62
+       8,
+       9,
+       9
       ],
       "rewards": {
        "balls": 4
@@ -2396689,6 +2396695,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_man_2.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm10"
     ],
     "event": {
@@ -2396706,9 +2396713,9 @@
        322
       ],
       "levels": [
-       68,
-       68,
-       68
+       30,
+       30,
+       30
       ],
       "rewards": {
        "balls": 4
@@ -2396729,7 +2396736,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2396770,7 +2396778,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2396812,6 +2396821,7 @@
     "_look": "mon:354",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm15_meet",
      "not:za_rogue_banette"
     ],
@@ -2396828,7 +2396838,7 @@
        354
       ],
       "levels": [
-       76
+       57
       ],
       "rewards": {
        "balls": 4
@@ -2396848,7 +2396858,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2397071,7 +2397082,8 @@
       "condition": [
        "xy_lab_done",
        "not:xy_met_lysandre",
-       "world:kalos_story:male_player"
+       "world:kalos_story:male_player",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_met_lysandre",
       "cast": [
@@ -2397131,7 +2397143,8 @@
       "condition": [
        "xy_lab_done",
        "not:xy_met_lysandre",
-       "world:kalos_story:female_player"
+       "world:kalos_story:female_player",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_met_lysandre",
       "cast": [
@@ -2397240,7 +2397253,10 @@
         "A Pokemon caught in a Luxury Ball becomes friendly more quickly."
        ]
       },
-      "_look": "sheet:kx_scientist_f.png"
+      "_look": "sheet:kx_scientist_f.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Researcher",
@@ -2397336,6 +2397352,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_mable_za.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm03b",
        "not:za_mm03"
       ],
@@ -2397355,7 +2397372,8 @@
        "condition": [
         "beat_kalos_champion",
         "xy_kanto_starter",
-        "not:xy_kanto_others"
+        "not:xy_kanto_others",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "world": "kalos_story",
@@ -2397383,7 +2397401,8 @@
         "beat_kalos_champion",
         "xy_kanto_others",
         "world:kalos_story:hof_with:6",
-        "world:kalos_story:version_x"
+        "world:kalos_story:version_x",
+        "not:world:kalos_story:za_mode"
        ]
       },
       {
@@ -2397407,7 +2397426,8 @@
         "beat_kalos_champion",
         "xy_kanto_others",
         "world:kalos_story:hof_with:6",
-        "world:kalos_story:version_y"
+        "world:kalos_story:version_y",
+        "not:world:kalos_story:za_mode"
        ]
       },
       {
@@ -2397431,6 +2397451,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_mable_za.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm40a",
        "not:za_mm40_mable"
       ],
@@ -2397459,7 +2397480,8 @@
        ]
       },
       "condition": [
-       "xy_lab_done"
+       "xy_lab_done",
+       "not:world:kalos_story:za_mode"
       ],
       "_look": "sheet:kx_scientist_m.png"
      },
@@ -2397468,6 +2397490,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_mable_za.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm35_emma",
        "not:za_mm35_mable"
       ],
@@ -2397512,6 +2397535,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_mable_za.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_alpha_steelix",
        "za_alpha_gallade",
        "za_alpha_pangoro",
@@ -2397531,7 +2397555,8 @@
       "trigger": "enter",
       "condition": [
        "not:xy_sycamore_battled",
-       "world:kalos_story:male_player"
+       "world:kalos_story:male_player",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_sycamore_hello",
       "cast": [
@@ -2397578,7 +2397603,8 @@
       "trigger": "enter",
       "condition": [
        "not:xy_sycamore_battled",
-       "world:kalos_story:female_player"
+       "world:kalos_story:female_player",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_sycamore_hello",
       "cast": [
@@ -2397625,7 +2397651,8 @@
       "trigger": "enter",
       "condition": [
        "xy_sycamore_battled",
-       "not:xy_kanto_starter"
+       "not:xy_kanto_starter",
+       "not:world:kalos_story:za_mode"
       ],
       "who": "Sycamore",
       "lines": [
@@ -2397645,7 +2397672,8 @@
       },
       "condition": [
        "xy_kanto_starter",
-       "not:xy_lab_done"
+       "not:xy_lab_done",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_lab_done",
       "cast": [
@@ -2398024,6 +2398052,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_man.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_lida"
       ],
       "event": {
@@ -2398041,9 +2398070,9 @@
          514
         ],
         "levels": [
-         66,
-         66,
-         66
+         24,
+         24,
+         24
         ],
         "rewards": {
          "balls": 4
@@ -2398085,6 +2398114,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm10",
         "not:za_sm029_1"
        ],
@@ -2398102,8 +2398132,8 @@
           672
          ],
          "levels": [
-          68,
-          68
+          30,
+          30
          ],
          "rewards": {
           "balls": 4
@@ -2398124,6 +2398154,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm10",
         "za_sm029_1",
         "not:za_sm029_2"
@@ -2398142,8 +2398173,8 @@
           318
          ],
          "levels": [
-          68,
-          68
+          30,
+          30
          ],
          "rewards": {
           "balls": 4
@@ -2398164,6 +2398195,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm10",
         "za_sm029_2"
        ],
@@ -2398181,8 +2398213,8 @@
           667
          ],
          "levels": [
-          68,
-          68
+          30,
+          30
          ],
          "rewards": {
           "balls": 4
@@ -2398205,6 +2398237,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm19",
         "za_sm029",
         "not:za_sm060_1"
@@ -2398224,9 +2398257,9 @@
           663
          ],
          "levels": [
-          72,
-          72,
-          72
+          45,
+          45,
+          45
          ],
          "rewards": {
           "balls": 4
@@ -2398247,6 +2398280,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm19",
         "za_sm029",
         "za_sm060_1",
@@ -2398267,9 +2398301,9 @@
           306
          ],
          "levels": [
-          72,
-          72,
-          72
+          45,
+          45,
+          45
          ],
          "rewards": {
           "balls": 4
@@ -2398290,6 +2398324,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm19",
         "za_sm029",
         "za_sm060_2",
@@ -2398310,9 +2398345,9 @@
           460
          ],
          "levels": [
-          72,
-          72,
-          72
+          45,
+          45,
+          45
          ],
          "rewards": {
           "balls": 4
@@ -2398333,6 +2398368,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm19",
         "za_sm029",
         "za_sm060_3",
@@ -2398353,9 +2398389,9 @@
           362
          ],
          "levels": [
-          72,
-          72,
-          72
+          45,
+          45,
+          45
          ],
          "rewards": {
           "balls": 4
@@ -2398376,6 +2398412,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm19",
         "za_sm029",
         "za_sm060_4"
@@ -2398395,9 +2398432,9 @@
           475
          ],
          "levels": [
-          72,
-          72,
-          72
+          45,
+          45,
+          45
          ],
          "rewards": {
           "balls": 4
@@ -2398420,6 +2398457,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "not:za_sm094_1"
@@ -2398439,9 +2398477,9 @@
           569
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398462,6 +2398500,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_1",
@@ -2398482,9 +2398521,9 @@
           668
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398505,6 +2398544,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_2",
@@ -2398525,9 +2398565,9 @@
           282
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398548,6 +2398588,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_3",
@@ -2398568,9 +2398609,9 @@
           715
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398591,6 +2398632,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_4",
@@ -2398611,9 +2398653,9 @@
           208
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398634,6 +2398676,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_5",
@@ -2398654,9 +2398697,9 @@
           681
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398677,6 +2398720,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_6",
@@ -2398697,9 +2398741,9 @@
           478
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398720,6 +2398764,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_7",
@@ -2398740,9 +2398785,9 @@
           407
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398763,6 +2398808,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_8",
@@ -2398783,9 +2398829,9 @@
           149
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398806,6 +2398852,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_man.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_mm26",
         "za_sm060",
         "za_sm094_9"
@@ -2398825,9 +2398872,9 @@
           248
          ],
          "levels": [
-          75,
-          75,
-          75
+          55,
+          55,
+          55
          ],
          "rewards": {
           "balls": 4
@@ -2398859,7 +2398906,8 @@
        "text": "Waiter",
        "action": "EVENT",
        "condition": [
-        "not:xy_le_nah_seated"
+        "not:xy_le_nah_seated",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2398880,7 +2398928,8 @@
        "action": "EVENT",
        "condition": [
         "xy_le_nah_seated",
-        "not:xy_le_nah_c0"
+        "not:xy_le_nah_c0",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2398918,7 +2398967,8 @@
        "condition": [
         "xy_le_nah_seated",
         "xy_le_nah_c0",
-        "not:xy_le_nah_c1"
+        "not:xy_le_nah_c1",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2398956,7 +2399006,8 @@
        "condition": [
         "xy_le_nah_seated",
         "xy_le_nah_c1",
-        "not:xy_le_nah_c2"
+        "not:xy_le_nah_c2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2398992,7 +2399043,8 @@
        "text": "Waiter",
        "action": "EVENT",
        "condition": [
-        "xy_le_nah_c2"
+        "xy_le_nah_c2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2399023,6 +2399075,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_sm029",
        "not:za_sm029_got"
       ],
@@ -2399047,6 +2399100,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_sm060",
        "not:za_sm060_got"
       ],
@@ -2399071,6 +2399125,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_sm094",
        "not:za_sm094_got"
       ],
@@ -2399150,7 +2399205,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_sting_2",
-       "not:xy_looker_sting_3"
+       "not:xy_looker_sting_3",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2399214,7 +2399270,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_2",
-       "not:xy_looker_kid_3"
+       "not:xy_looker_kid_3",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2399251,7 +2399308,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_2",
-       "not:xy_looker_kid_4"
+       "not:xy_looker_kid_4",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2399292,7 +2399350,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_2",
-       "not:xy_looker_kid_1"
+       "not:xy_looker_kid_1",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2399329,7 +2399388,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_2",
-       "not:xy_looker_kid_0"
+       "not:xy_looker_kid_0",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2399379,7 +2399439,8 @@
        "xy_looker_kid_1",
        "xy_looker_kid_4",
        "xy_looker_kid_3",
-       "not:xy_looker_3"
+       "not:xy_looker_3",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_looker_3",
       "cast": [
@@ -2399439,6 +2399500,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_punk_m.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm19"
       ],
       "event": {
@@ -2399455,8 +2399517,8 @@
          305
         ],
         "levels": [
-         72,
-         72
+         44,
+         44
         ],
         "rewards": {
          "balls": 4
@@ -2399477,6 +2399539,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_philippe.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm20_grunt",
        "not:za_mm31"
       ],
@@ -2399495,9 +2399558,9 @@
          227
         ],
         "levels": [
-         73,
-         73,
-         73
+         46,
+         46,
+         47
         ],
         "rewards": {
          "balls": 4
@@ -2399519,6 +2399582,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_corbeau.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm20",
        "not:za_mm30_ivor"
       ],
@@ -2399538,10 +2399602,10 @@
          545
         ],
         "levels": [
-         74,
-         74,
-         74,
-         74
+         50,
+         51,
+         51,
+         52
         ],
         "rewards": {
          "balls": 4
@@ -2399682,7 +2399746,8 @@
     "trigger": "enter",
     "condition": [
      "xy_dexio_tm",
-     "not:xy_lumiose_arrived"
+     "not:xy_lumiose_arrived",
+     "not:world:kalos_story:za_mode"
     ],
     "flag": "xy_lumiose_arrived",
     "cast": [
@@ -2399714,6 +2399779,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_absol",
      "not:za_got_absol"
     ],
@@ -2399727,7 +2399793,7 @@
       "ABSOLITE": 1
      },
      "gift_pokemon": 359,
-     "gift_level": 67
+     "gift_level": 28
     }
    },
    {
@@ -2399740,6 +2399806,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_banette",
      "not:za_got_banette"
     ],
@@ -2399764,6 +2399831,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_sm026",
      "not:za_sm026_got"
     ],
@@ -2399789,6 +2399857,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_sm088",
      "not:za_sm088_got"
     ],
@@ -2399849,6 +2399918,21 @@
       38,
       53
      ]
+    ]
+   },
+   {
+    "tiles": [
+     [
+      133,
+      65
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "not lumiose_active"
+    },
+    "lines": [
+     "The city's gates are closed while Lumiose's redevelopment goes on."
     ]
    }
   ]
@@ -2400043,6 +2400127,7 @@
     "action": "EVENT",
     "_look": "mon:675",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm40_mable",
      "not:za_alpha_pangoro"
     ],
@@ -2400059,7 +2400144,7 @@
        675
       ],
       "levels": [
-       80
+       70
       ],
       "rewards": {
        "balls": 4
@@ -2400092,6 +2400177,7 @@
     "_look": "mon:323",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm10_meet",
      "not:za_rogue_camerupt"
     ],
@@ -2400108,7 +2400194,7 @@
        323
       ],
       "levels": [
-       74
+       50
       ],
       "rewards": {
        "balls": 4
@@ -2400128,6 +2400214,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_canari.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37_2"
     ],
     "event": {
@@ -2400143,7 +2400230,7 @@
        9
       ],
       "levels": [
-       77
+       62
       ],
       "rewards": {
        "balls": 4
@@ -2400168,7 +2400255,7 @@
          604
         ],
         "levels": [
-         77
+         62
         ],
         "mega": 604
        },
@@ -2400180,7 +2400267,7 @@
          208
         ],
         "levels": [
-         77
+         62
         ],
         "rewards": {
          "balls": 4
@@ -2400208,7 +2400295,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2400264,7 +2400352,8 @@
     "action": "EVENT",
     "_look": "sheet:kx_man.png",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2400351,6 +2400440,7 @@
     "_look": "mon:3",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm26_dinner",
      "not:za_rogue_venusaur"
     ],
@@ -2400367,7 +2400457,7 @@
        3
       ],
       "levels": [
-       80
+       69
       ],
       "rewards": {
        "balls": 4
@@ -2400420,6 +2400510,7 @@
     "_look": "mon:303",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm20_philippe",
      "not:za_rogue_mawile"
     ],
@@ -2400436,7 +2400527,7 @@
        303
       ],
       "levels": [
-       78
+       64
       ],
       "rewards": {
        "balls": 4
@@ -2400457,6 +2400548,7 @@
     "_look": "mon:248",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm31",
      "not:za_rogue_tyranitar"
     ],
@@ -2400473,7 +2400565,7 @@
        248
       ],
       "levels": [
-       81
+       74
       ],
       "rewards": {
        "balls": 4
@@ -2400493,6 +2400585,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_hiker.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm14"
     ],
     "event": {
@@ -2400510,9 +2400603,9 @@
        569
       ],
       "levels": [
-       70,
-       70,
-       70
+       36,
+       36,
+       37
       ],
       "rewards": {
        "balls": 4
@@ -2400553,7 +2400646,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2400663,7 +2400757,8 @@
       "condition": [
        "xy_met_lysandre",
        "not:xy_cafe_soleil",
-       "world:kalos_story:male_player"
+       "world:kalos_story:male_player",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_cafe_soleil",
       "cast": [
@@ -2400735,7 +2400830,8 @@
       "condition": [
        "xy_met_lysandre",
        "not:xy_cafe_soleil",
-       "world:kalos_story:female_player"
+       "world:kalos_story:female_player",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_cafe_soleil",
       "cast": [
@@ -2401076,7 +2401172,10 @@
         "Even Pokemon of one species each have their own strengths."
        ]
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:kx_clerk.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      }
     ]
    },
@@ -2401344,6 +2401443,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_youngster.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm14_naveen"
       ],
       "event": {
@@ -2401361,9 +2401461,9 @@
          26
         ],
         "levels": [
-         69,
-         69,
-         69
+         34,
+         34,
+         34
         ],
         "rewards": {
          "balls": 4
@@ -2401384,6 +2401484,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_tarragon.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm14_fan"
       ],
       "event": {
@@ -2401401,9 +2401502,9 @@
          530
         ],
         "levels": [
-         70,
-         70,
-         70
+         36,
+         36,
+         37
         ],
         "rewards": {
          "balls": 4
@@ -2401425,6 +2401526,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_canari.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm14_tarragon",
        "not:za_mm19_josee"
       ],
@@ -2401444,10 +2401546,10 @@
          604
         ],
         "levels": [
-         70,
-         70,
-         70,
-         70
+         37,
+         38,
+         38,
+         39
         ],
         "rewards": {
          "balls": 4
@@ -2401469,6 +2401571,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_canari.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm19_josee",
        "not:za_mm26"
       ],
@@ -2401488,10 +2401591,10 @@
          604
         ],
         "levels": [
-         71,
-         72,
-         72,
-         72
+         42,
+         43,
+         43,
+         44
         ],
         "rewards": {
          "balls": 4
@@ -2401662,6 +2401765,21 @@
       39
      ]
     ]
+   },
+   {
+    "tiles": [
+     [
+      41,
+      131
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "not lumiose_active"
+    },
+    "lines": [
+     "The city's gates are closed while Lumiose's redevelopment goes on."
+    ]
    }
   ],
   "scenes": [
@@ -2401675,6 +2401793,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_camerupt",
      "not:za_got_camerupt"
     ],
@@ -2401699,6 +2401818,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_mawile",
      "not:za_got_mawile"
     ],
@@ -2401723,6 +2401843,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_venusaur",
      "not:za_got_venusaur"
     ],
@@ -2401747,6 +2401868,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_tyranitar",
      "not:za_got_tyranitar"
     ],
@@ -2401771,6 +2401893,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_sm041",
      "not:za_sm041_got"
     ],
@@ -2429288,7 +2429411,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2429330,6 +2429454,7 @@
      "action": "EVENT",
      "_look": "mon:702",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:male_player",
       "za_mm10a",
       "not:za_dedenne"
@@ -2429347,7 +2429472,7 @@
         702
        ],
        "levels": [
-        68
+        30
        ],
        "rewards": {
         "balls": 4
@@ -2429367,7 +2429492,7 @@
           702
          ],
          "levels": [
-          68
+          30
          ],
          "rewards": {
           "balls": 4
@@ -2429390,6 +2429515,7 @@
      "action": "EVENT",
      "_look": "mon:702",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:female_player",
       "za_mm10a",
       "not:za_dedenne"
@@ -2429407,7 +2429533,7 @@
         702
        ],
        "levels": [
-        68
+        30
        ],
        "rewards": {
         "balls": 4
@@ -2429427,7 +2429553,7 @@
           702
          ],
          "levels": [
-          68
+          30
          ],
          "rewards": {
           "balls": 4
@@ -2429452,6 +2429578,7 @@
     "_look": "mon:478",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm26_dinner",
      "not:za_rogue_froslass"
     ],
@@ -2429468,7 +2429595,7 @@
        478
       ],
       "levels": [
-       80
+       69
       ],
       "rewards": {
        "balls": 4
@@ -2429507,6 +2429634,7 @@
     "action": "EVENT",
     "_look": "mon:475",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm40_mable",
      "not:za_alpha_gallade"
     ],
@@ -2429523,7 +2429651,7 @@
        475
       ],
       "levels": [
-       80
+       70
       ],
       "rewards": {
        "balls": 4
@@ -2429546,6 +2429674,7 @@
     "action": "EVENT",
     "_look": "sheet:orre_trainer_birdkeeper.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm19"
     ],
     "event": {
@@ -2429563,9 +2429692,9 @@
        18
       ],
       "levels": [
-       71,
-       71,
-       72
+       42,
+       42,
+       43
       ],
       "rewards": {
        "balls": 4
@@ -2429588,7 +2429717,10 @@
     "event": {
      "world": "kalos_story",
      "galette": true
-    }
+    },
+    "condition": [
+     "not:world:kalos_story:za_mode"
+    ]
    },
    {
     "text": "Tourist by the stand",
@@ -2429605,6 +2429737,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_ivor.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37_1"
     ],
     "event": {
@@ -2429620,7 +2429753,7 @@
        445
       ],
       "levels": [
-       77
+       62
       ],
       "rewards": {
        "balls": 4
@@ -2429645,7 +2429778,7 @@
          870
         ],
         "levels": [
-         77
+         62
         ],
         "mega": 870
        },
@@ -2429658,8 +2429791,8 @@
          115
         ],
         "levels": [
-         77,
-         77
+         62,
+         62
         ],
         "rewards": {
          "balls": 4
@@ -2429689,6 +2429822,7 @@
     "_look": "mon:71",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm10_meet",
      "not:za_rogue_victreebel"
     ],
@@ -2429705,7 +2429839,7 @@
        71
       ],
       "levels": [
-       74
+       50
       ],
       "rewards": {
        "balls": 4
@@ -2429745,7 +2429879,8 @@
     "action": "EVENT",
     "_look": "sheet:kx_man.png",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2429850,7 +2429985,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2429931,6 +2430067,7 @@
       "action": "EVENT",
       "_look": "mon:71",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm41_vinnie",
        "not:za_sim_1"
       ],
@@ -2429947,7 +2430084,7 @@
          71
         ],
         "levels": [
-         80
+         70
         ],
         "rewards": {
          "balls": 4
@@ -2429970,6 +2430107,7 @@
       "action": "EVENT",
       "_look": "mon:701",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm41_vinnie",
        "za_sim_1",
        "not:za_sim_2"
@@ -2429987,7 +2430125,7 @@
          701
         ],
         "levels": [
-         80
+         70
         ],
         "rewards": {
          "balls": 4
@@ -2430010,6 +2430148,7 @@
       "action": "EVENT",
       "_look": "mon:248",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm41_vinnie",
        "za_sim_2",
        "not:za_sim_3"
@@ -2430027,7 +2430166,7 @@
          248
         ],
         "levels": [
-         80
+         70
         ],
         "rewards": {
          "balls": 4
@@ -2430056,7 +2430195,7 @@
       },
       "_look": "sheet:kx_preschooler_m.png",
       "condition": [
-       "not:za_started"
+       "not:world:kalos_story:za_mode"
       ]
      },
      {
@@ -2430070,7 +2430209,7 @@
       },
       "_look": "sheet:kx_clerk.png",
       "condition": [
-       "not:za_started"
+       "not:world:kalos_story:za_mode"
       ]
      },
      {
@@ -2430078,6 +2430217,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_jett.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm31a",
        "not:za_mm31"
       ],
@@ -2430100,7 +2430240,7 @@
       },
       "_look": "sheet:kx_preschooler_f.png",
       "condition": [
-       "not:za_started"
+       "not:world:kalos_story:za_mode"
       ]
      },
      {
@@ -2430108,6 +2430248,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_vinnie.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_dedenne"
       ],
       "event": {
@@ -2430126,10 +2430267,10 @@
          780
         ],
         "levels": [
-         68,
-         68,
-         68,
-         68
+         30,
+         30,
+         30,
+         32
         ],
         "rewards": {
          "balls": 4
@@ -2430156,7 +2430297,7 @@
       },
       "_look": "sheet:kx_woman.png",
       "condition": [
-       "not:za_started"
+       "not:world:kalos_story:za_mode"
       ]
      },
      {
@@ -2430164,6 +2430305,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_vinnie.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm40a",
        "not:za_mm41_vinnie"
       ],
@@ -2430186,7 +2430328,7 @@
       },
       "_look": "sheet:kx_waitress.png",
       "condition": [
-       "not:za_started"
+       "not:world:kalos_story:za_mode"
       ]
      }
     ],
@@ -2430201,6 +2430343,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_sim_3",
        "not:za_mm41_call"
       ],
@@ -2430253,7 +2430396,8 @@
       "text": "Girl",
       "action": "EVENT",
       "condition": [
-       "not:xy_ghost_girl"
+       "not:xy_ghost_girl",
+       "not:world:kalos_story:za_mode"
       ],
       "_look": "sheet:kx_schoolgirl.png",
       "event": {
@@ -2430330,7 +2430474,10 @@
         "It makes super-effective moves hit even harder. Neat, right?"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_waitress.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Battle Girl",
@@ -2430349,7 +2430496,10 @@
         "Winning battles also builds up base stats like Attack and Speed!"
        ]
       },
-      "_look": "sheet:kx_battle_girl.png"
+      "_look": "sheet:kx_battle_girl.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Dancer",
@@ -2430832,7 +2430982,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_3",
-       "not:xy_looker_mimi"
+       "not:xy_looker_mimi",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2430852,7 +2431003,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_sting_1",
-       "not:xy_looker_sting_2"
+       "not:xy_looker_sting_2",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2430953,7 +2431105,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_6",
-       "not:xy_looker_sting_1"
+       "not:xy_looker_sting_1",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2431047,6 +2431200,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_schoolboy.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_naveen"
       ],
       "event": {
@@ -2431065,10 +2431219,10 @@
          676
         ],
         "levels": [
-         65,
-         65,
-         65,
-         65
+         20,
+         20,
+         21,
+         21
         ],
         "rewards": {
          "balls": 4
@@ -2431224,7 +2431378,8 @@
     "trigger": "enter",
     "condition": [
      "kalos_power_plant_cleared",
-     "not:xy_shauna_north"
+     "not:xy_shauna_north",
+     "not:world:kalos_story:za_mode"
     ],
     "flag": "xy_shauna_north",
     "cast": [
@@ -2431259,6 +2431414,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_victreebel",
      "not:za_got_victreebel"
     ],
@@ -2431283,6 +2431439,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_froslass",
      "not:za_got_froslass"
     ],
@@ -2431307,6 +2431464,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_sm046",
      "not:za_sm046_got"
     ],
@@ -2431320,6 +2431478,31 @@
       "TM097": 1
      }
     }
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      143,
+      1
+     ],
+     [
+      145,
+      1
+     ],
+     [
+      4,
+      102
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "not lumiose_active"
+    },
+    "lines": [
+     "The city's gates are closed while Lumiose's redevelopment goes on."
+    ]
    }
   ]
  },
@@ -2431556,7 +2431739,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2431597,7 +2431781,8 @@
     "action": "EVENT",
     "_look": "sheet:kx_man.png",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2431693,7 +2431878,8 @@
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2431745,6 +2431931,7 @@
     "color": "RED",
     "_look": "mon:716",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm40_report",
      {
       "any": [
@@ -2431761,7 +2431948,7 @@
      "legend": {
       "id": 716,
       "name": "Xerneas",
-      "level": 81,
+      "level": 75,
       "victory_flag": "za_xerneas"
      }
     }
@@ -2431782,6 +2431969,7 @@
     "_look": "mon:701",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm15_meet",
      "not:za_rogue_hawlucha"
     ],
@@ -2431798,7 +2431986,7 @@
        701
       ],
       "levels": [
-       76
+       57
       ],
       "rewards": {
        "balls": 4
@@ -2431826,14 +2432014,18 @@
      "done": [
       "Fwip! Even you can do it..."
      ]
-    }
+    },
+    "condition": [
+     "not:world:kalos_story:za_mode"
+    ]
    },
    {
     "text": "Gogoat Shuttle",
     "action": "EVENT",
     "_look": "mon:673",
     "condition": [
-     "kalos_power_plant_cleared"
+     "kalos_power_plant_cleared",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2431884,6 +2432076,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lebanne.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37_3"
     ],
     "event": {
@@ -2431899,7 +2432092,7 @@
        306
       ],
       "levels": [
-       77
+       62
       ],
       "rewards": {
        "balls": 4
@@ -2431924,7 +2432117,7 @@
          691
         ],
         "levels": [
-         77
+         62
         ],
         "mega": 691
        },
@@ -2431936,7 +2432129,7 @@
          373
         ],
         "levels": [
-         77
+         62
         ],
         "rewards": {
          "balls": 4
@@ -2431985,13 +2432178,13 @@
      "_look": "sheet:kx_taunie.png",
      "condition": [
       "world:kalos_story:male_player",
-      "za_started",
+      "world:kalos_story:za_mode",
       "not:za_starter"
      ],
      "event": {
       "world": "kalos_story",
       "za_starter": true,
-      "level": 60,
+      "level": 5,
       "lines": [
        "Taunie: Hi! You there, fresh off the train! Would you be in an advert for Hotel Z?",
        "Jett: Pardon me. Jett, of Quasartico Inc. Lumiose's redevelopment plan needs people like you...",
@@ -2432006,13 +2432199,13 @@
      "_look": "sheet:kx_urbain.png",
      "condition": [
       "world:kalos_story:female_player",
-      "za_started",
+      "world:kalos_story:za_mode",
       "not:za_starter"
      ],
      "event": {
       "world": "kalos_story",
       "za_starter": true,
-      "level": 60,
+      "level": 5,
       "lines": [
        "Urbain: Hi! You there, fresh off the train! Would you be in an advert for Hotel Z?",
        "Jett: Pardon me. Jett, of Quasartico Inc. Lumiose's redevelopment plan needs people like you...",
@@ -2432033,6 +2432226,7 @@
      },
      "_look": "sheet:kx_taunie.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:male_player",
       "za_mm01",
       "not:za_mm02"
@@ -2432048,6 +2432242,7 @@
      },
      "_look": "sheet:kx_urbain.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:female_player",
       "za_mm01",
       "not:za_mm02"
@@ -2432070,6 +2432265,7 @@
      "action": "EVENT",
      "_look": "mon:807",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_ex3_candy",
       "not:za_ex3_rogue"
      ],
@@ -2432086,7 +2432282,7 @@
         807
        ],
        "levels": [
-        85
+        87
        ],
        "rewards": {
         "balls": 4
@@ -2432109,6 +2432305,7 @@
      "color": "RED",
      "_look": "mon:807",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_ex3_rogue",
       {
        "any": [
@@ -2432125,7 +2432322,7 @@
       "legend": {
        "id": 807,
        "name": "Zeraora",
-       "level": 85,
+       "level": 87,
        "victory_flag": "za_zeraora"
       }
      }
@@ -2432136,6 +2432333,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_youngster.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_ex1",
      "za_ex2",
      "not:za_ex3_candy"
@@ -2432154,6 +2432352,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_youngster.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_starter"
     ],
     "event": {
@@ -2432169,7 +2432368,7 @@
        674
       ],
       "levels": [
-       60
+       4
       ],
       "rewards": {
        "balls": 4
@@ -2432399,7 +2432598,8 @@
       "_look": "sheet:b2_item_ball.png",
       "condition": [
        "xy_looker_1",
-       "not:xy_looker_ticket_3"
+       "not:xy_looker_ticket_3",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2432439,7 +2432639,10 @@
         "My partner picked it up in the Village of Dragons. Use it well!"
        ]
       },
-      "_look": "sheet:kx_ace_m.png"
+      "_look": "sheet:kx_ace_m.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Lass",
@@ -2432704,7 +2432907,7 @@
      "c..............................N.............................c",
      "c.............cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.......ccc...cccccccccccccccccccccccccccccccccccccccccccccccc",
-     "c....N...N....cccccccccccccccccccccccccccccccccccccccccccccccc",
+     "c........N....cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.c.......N...cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c.c...........cccccccccccccccccccccccccccccccccccccccccccccccc",
      "c...ccc.....N.c.......................................N......c",
@@ -2432787,7 +2432990,8 @@
       "_look": "sheet:b2_item_ball.png",
       "condition": [
        "xy_looker_1",
-       "not:xy_looker_ticket_4"
+       "not:xy_looker_ticket_4",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2432800,28 +2433004,11 @@
       }
      },
      {
-      "text": "Train attendant",
-      "action": "EVENT",
-      "_look": "sheet:kx_clerk.png",
-      "condition": [
-       "beat_kalos_champion",
-       "xy_home_champion",
-       "not:za_started"
-      ],
-      "event": {
-       "lines": [
-        "Attendant: The express to Lumiose City - a city in the middle of a grand redevelopment. All aboard!",
-        "(The train rolls on... and on. Five years pass in Kalos.)",
-        "(FIVE YEARS LATER - Gare de Lumiose. Prism Tower glows over a city of new walls and old streets.)"
-       ],
-       "flag": "za_started"
-      }
-     },
-     {
       "text": "TMV pass scanner",
       "action": "EVENT",
       "condition": [
-       "world:kalos_story:item:TMV_PASS"
+       "world:kalos_story:item:TMV_PASS",
+       "not:world:kalos_story:za_mode"
       ],
       "_look": "sheet:kx_clerk.png",
       "event": {
@@ -2432865,7 +2433052,8 @@
        ]
       },
       "condition": [
-       "beat_kalos_champion"
+       "beat_kalos_champion",
+       "not:world:kalos_story:za_mode"
       ],
       "_look": "sheet:kx_sycamore.png"
      },
@@ -2432902,7 +2433090,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_5",
-       "not:xy_looker_gang_1"
+       "not:xy_looker_gang_1",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2432942,7 +2433131,8 @@
       "condition": [
        "xy_looker_5",
        "xy_looker_gang_1",
-       "not:xy_looker_gang_2"
+       "not:xy_looker_gang_2",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2432980,7 +2433170,8 @@
       "condition": [
        "xy_looker_5",
        "xy_looker_gang_2",
-       "not:xy_looker_gang_3"
+       "not:xy_looker_gang_3",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2433069,7 +2433260,8 @@
       "text": "Dexio",
       "action": "EVENT",
       "condition": [
-       "beat_kalos_champion"
+       "beat_kalos_champion",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2433178,7 +2433370,8 @@
         "battle_test": true
        },
        "condition": [
-        "beat_kalos_champion"
+        "beat_kalos_champion",
+        "not:world:kalos_story:za_mode"
        ],
        "_look": "sheet:kx_clerk.png"
       },
@@ -2433325,7 +2433518,10 @@
         "Combine Abilities wisely and you can do fantastic things in Double Battles!"
        ]
       },
-      "_look": "sheet:kx_scientist_m.png"
+      "_look": "sheet:kx_scientist_m.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      }
     ]
    },
@@ -2433538,7 +2433734,10 @@
         "Someone like you could really show off with this Prism Scale!"
        ]
       },
-      "_look": "sheet:kx_fairy_tale_girl.png"
+      "_look": "sheet:kx_fairy_tale_girl.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Gardener",
@@ -2433642,7 +2433841,8 @@
       "_look": "sheet:b2_item_ball.png",
       "condition": [
        "xy_looker_1",
-       "not:xy_looker_ticket_2"
+       "not:xy_looker_ticket_2",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2434068,7 +2434268,10 @@
        "world": "kalos_story",
        "hotel_job": true
       },
-      "_look": "sheet:kx_beauty.png"
+      "_look": "sheet:kx_beauty.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Escort",
@@ -2434130,7 +2434333,8 @@
       "_look": "sheet:b2_item_ball.png",
       "condition": [
        "xy_looker_1",
-       "not:xy_looker_ticket_5"
+       "not:xy_looker_ticket_5",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2434226,6 +2434430,7 @@
       },
       "_look": "sheet:kx_lebanne.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm26",
        "not:za_mm30"
       ]
@@ -2434256,6 +2434461,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_canari.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm26",
        "not:za_mm37_2"
       ],
@@ -2434275,10 +2434481,10 @@
          604
         ],
         "levels": [
-         75,
-         75,
-         75,
-         75
+         53,
+         54,
+         54,
+         55
         ],
         "rewards": {
          "balls": 4
@@ -2434300,6 +2434506,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_corbeau.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm30_ivor",
        "not:za_mm37_4"
       ],
@@ -2434319,10 +2434526,10 @@
          545
         ],
         "levels": [
-         75,
-         75,
-         75,
-         76
+         54,
+         55,
+         55,
+         56
         ],
         "rewards": {
          "balls": 4
@@ -2434344,6 +2434551,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_ivor.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm30_canari",
        "not:za_mm37_1"
       ],
@@ -2434363,10 +2434571,10 @@
          870
         ],
         "levels": [
-         75,
-         75,
-         75,
-         75
+         53,
+         54,
+         54,
+         55
         ],
         "rewards": {
          "balls": 4
@@ -2434398,6 +2434606,7 @@
       "action": "EVENT",
       "_look": "mon:718",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm30_corbeau",
        "not:za_mm30_zygarde"
       ],
@@ -2434416,7 +2434625,7 @@
          718
         ],
         "levels": [
-         76
+         57
         ],
         "rewards": {
          "balls": 4
@@ -2434449,6 +2434658,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_jacinthe.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm30_zygarde"
       ],
       "event": {
@@ -2434468,11 +2434678,11 @@
          36
         ],
         "levels": [
-         76,
-         76,
-         76,
-         76,
-         76
+         57,
+         58,
+         58,
+         58,
+         59
         ],
         "rewards": {
          "balls": 4
@@ -2434541,6 +2434751,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm30",
        "not:za_got_tm_play_rough"
       ],
@@ -2435213,7 +2435424,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_chalmers",
-       "not:xy_looker_malva"
+       "not:xy_looker_malva",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2435320,7 +2435532,10 @@
        "done": [
         "If we sang Echoed Voice together, we'd be unstoppable!"
        ]
-      }
+      },
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Rounds bassist",
@@ -2435419,6 +2435634,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm26_asami",
        "not:za_mm26_dinner"
       ],
@@ -2435548,6 +2435764,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_josee.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_rogue_beedrill",
        "za_rogue_hawlucha",
        "za_rogue_banette"
@@ -2435566,8 +2435783,8 @@
          308
         ],
         "levels": [
-         72,
-         72
+         43,
+         43
         ],
         "rewards": {
          "balls": 4
@@ -2435588,6 +2435805,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_ivor.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm19_gwynn",
        "not:za_mm30_canari"
       ],
@@ -2435607,10 +2435825,10 @@
          870
         ],
         "levels": [
-         72,
-         73,
-         73,
-         73
+         45,
+         46,
+         46,
+         47
         ],
         "rewards": {
          "balls": 4
@@ -2435764,6 +2435982,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_hawlucha",
      "not:za_got_hawlucha"
     ],
@@ -2435788,6 +2436007,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_xerneas",
      "not:za_mm40"
     ],
@@ -2435807,6 +2436027,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_zeraora",
      "not:za_ex3"
     ],
@@ -2435814,6 +2436035,23 @@
     "cast": [],
     "call": [
      "Korrina: Now THAT was a battle! Lumiose is never boring."
+    ]
+   }
+  ],
+  "barred": [
+   {
+    "tiles": [
+     [
+      87,
+      77
+     ]
+    ],
+    "look": "unseen",
+    "until": {
+     "flag_condition": "not lumiose_active"
+    },
+    "lines": [
+     "The city's gates are closed while Lumiose's redevelopment goes on."
     ]
    }
   ]
@@ -2436017,6 +2436255,7 @@
     "color": "RED",
     "_look": "mon:717",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm41_call",
      {
       "any": [
@@ -2436033,7 +2436272,7 @@
      "legend": {
       "id": 717,
       "name": "Yveltal",
-      "level": 81,
+      "level": 75,
       "victory_flag": "za_yveltal"
      }
     }
@@ -2436043,6 +2436282,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_gwynn.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm20_philippe"
     ],
     "event": {
@@ -2436061,10 +2436301,10 @@
        609
       ],
       "levels": [
-       72,
-       73,
-       73,
-       73
+       45,
+       46,
+       46,
+       47
       ],
       "rewards": {
        "balls": 4
@@ -2436086,6 +2436326,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_josee.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm04",
      "not:za_rogue_beedrill",
      "not:za_rogue_hawlucha",
@@ -2436105,8 +2436346,8 @@
        307
       ],
       "levels": [
-       62,
-       62
+       10,
+       11
       ],
       "rewards": {
        "balls": 4
@@ -2436128,6 +2436369,7 @@
     "color": "RED",
     "_look": "mon:719",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_ex1_carbink",
      {
       "any": [
@@ -2436144,7 +2436386,7 @@
      "legend": {
       "id": 719,
       "name": "Diancie",
-      "level": 80,
+      "level": 70,
       "victory_flag": "za_diancie"
      }
     }
@@ -2436155,6 +2436397,7 @@
     "_look": "mon:181",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm23_gwynn",
      "not:za_rogue_ampharos"
     ],
@@ -2436171,7 +2436414,7 @@
        181
       ],
       "levels": [
-       78
+       64
       ],
       "rewards": {
        "balls": 4
@@ -2436191,6 +2436434,7 @@
     "action": "EVENT",
     "_look": "mon:703",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_ex1_go",
      "not:za_ex1_carbink"
     ],
@@ -2436207,7 +2436451,7 @@
        703
       ],
       "levels": [
-       79
+       66
       ],
       "rewards": {
        "balls": 4
@@ -2436227,7 +2436471,7 @@
          703
         ],
         "levels": [
-         79
+         66
         ],
         "rewards": {
          "balls": 4
@@ -2436250,6 +2436494,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_woman.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm24"
     ],
     "event": {
@@ -2436267,9 +2436512,9 @@
        36
       ],
       "levels": [
-       74,
-       74,
-       74
+       51,
+       51,
+       52
       ],
       "rewards": {
        "balls": 4
@@ -2436311,6 +2436556,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_grisham.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm35_az",
      "not:za_mm37_5"
     ],
@@ -2436332,12 +2436578,12 @@
        6
       ],
       "levels": [
-       77,
-       77,
-       77,
-       77,
-       77,
-       78
+       61,
+       61,
+       61,
+       62,
+       62,
+       63
       ],
       "rewards": {
        "balls": 4
@@ -2436360,6 +2436606,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_taunie.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:152",
       "za_royale_14",
@@ -2436383,12 +2436630,12 @@
         670
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        70,
+        70,
+        71,
+        71,
+        71,
+        72
        ],
        "rewards": {
         "balls": 4
@@ -2436410,6 +2436657,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_taunie.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:498",
       "za_royale_14",
@@ -2436433,12 +2436681,12 @@
         670
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        70,
+        70,
+        71,
+        71,
+        71,
+        72
        ],
        "rewards": {
         "balls": 4
@@ -2436460,6 +2436708,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_taunie.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:158",
       "za_royale_14",
@@ -2436483,12 +2436732,12 @@
         670
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        70,
+        70,
+        71,
+        71,
+        71,
+        72
        ],
        "rewards": {
         "balls": 4
@@ -2436510,6 +2436759,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_urbain.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:152",
       "za_royale_14",
@@ -2436533,12 +2436783,12 @@
         670
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        70,
+        70,
+        71,
+        71,
+        71,
+        72
        ],
        "rewards": {
         "balls": 4
@@ -2436560,6 +2436810,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_urbain.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:498",
       "za_royale_14",
@@ -2436583,12 +2436834,12 @@
         670
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        70,
+        70,
+        71,
+        71,
+        71,
+        72
        ],
        "rewards": {
         "balls": 4
@@ -2436610,6 +2436861,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_urbain.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:158",
       "za_royale_14",
@@ -2436633,12 +2436885,12 @@
         670
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        70,
+        70,
+        71,
+        71,
+        71,
+        72
        ],
        "rewards": {
         "balls": 4
@@ -2436662,6 +2436914,7 @@
     "_look": "mon:15",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm15_meet",
      "not:za_rogue_beedrill"
     ],
@@ -2436678,7 +2436931,7 @@
        15
       ],
       "levels": [
-       76
+       57
       ],
       "rewards": {
        "balls": 4
@@ -2436698,6 +2436951,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lebanne.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm26_sbc2",
      "not:za_mm37_3"
     ],
@@ -2436717,10 +2436971,10 @@
        691
       ],
       "levels": [
-       75,
-       75,
-       75,
-       75
+       53,
+       53,
+       53,
+       54
       ],
       "rewards": {
        "balls": 4
@@ -2436742,6 +2436996,7 @@
     "action": "EVENT",
     "_look": "mon:718",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm10_meet",
      "za_rogue_slowbro",
      "za_rogue_camerupt",
@@ -2436761,7 +2437016,7 @@
        718
       ],
       "levels": [
-       69
+       33
       ],
       "rewards": {
        "balls": 4
@@ -2436785,6 +2437040,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_waitress.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm01"
     ],
     "event": {
@@ -2436801,8 +2437057,8 @@
        659
       ],
       "levels": [
-       60,
-       60
+       4,
+       4
       ],
       "rewards": {
        "balls": 4
@@ -2436828,6 +2437084,7 @@
     },
     "_look": "sheet:kx_grisham.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm40a",
      "not:za_mm41"
     ]
@@ -2436837,6 +2437094,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lady.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm26_sbc1"
     ],
     "event": {
@@ -2436853,8 +2437111,8 @@
        372
       ],
       "levels": [
-       74,
-       74
+       52,
+       52
       ],
       "rewards": {
        "balls": 4
@@ -2436881,6 +2437139,7 @@
     },
     "_look": "sheet:kx_grisham.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm35_mable",
      "not:za_mm35"
     ]
@@ -2436890,6 +2437149,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_psychic.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm10"
     ],
     "event": {
@@ -2436906,8 +2437166,8 @@
        64
       ],
       "levels": [
-       69,
-       69
+       34,
+       34
       ],
       "rewards": {
        "balls": 4
@@ -2436942,6 +2437202,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_gentleman.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_froslass",
      "za_rogue_altaria",
      "za_rogue_venusaur"
@@ -2436961,8 +2437222,8 @@
        707
       ],
       "levels": [
-       74,
-       74
+       52,
+       52
       ],
       "rewards": {
        "balls": 4
@@ -2436983,6 +2437244,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lida.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37a"
     ],
     "event": {
@@ -2436998,7 +2437260,7 @@
        214
       ],
       "levels": [
-       77
+       62
       ],
       "rewards": {
        "balls": 4
@@ -2437023,7 +2437285,7 @@
          121
         ],
         "levels": [
-         77
+         62
         ],
         "mega": 121
        },
@@ -2437035,7 +2437297,7 @@
          94
         ],
         "levels": [
-         77
+         62
         ],
         "rewards": {
          "balls": 4
@@ -2437074,6 +2437336,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lida.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm25_tip",
      "not:za_mm37a"
     ],
@@ -2437093,10 +2437356,10 @@
        120
       ],
       "levels": [
-       73,
-       73,
-       73,
-       73
+       46,
+       46,
+       47,
+       48
       ],
       "rewards": {
        "balls": 4
@@ -2437117,6 +2437380,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_naveen.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm25_lida"
     ],
     "event": {
@@ -2437135,10 +2437399,10 @@
        560
       ],
       "levels": [
-       73,
-       73,
-       74,
-       74
+       48,
+       48,
+       49,
+       50
       ],
       "rewards": {
        "balls": 4
@@ -2437160,6 +2437424,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_philippe.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm31"
     ],
     "event": {
@@ -2437179,10 +2437444,10 @@
        227
       ],
       "levels": [
-       76,
-       76,
-       76,
-       76
+       56,
+       56,
+       56,
+       57
       ],
       "rewards": {
        "balls": 4
@@ -2437205,6 +2437470,7 @@
     "_look": "mon:121",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_philippe",
      "not:za_rogue_starmie"
     ],
@@ -2437221,7 +2437487,7 @@
        121
       ],
       "levels": [
-       81
+       74
       ],
       "rewards": {
        "balls": 4
@@ -2437434,7 +2437700,8 @@
       "_look": "sheet:kx_flare_m.png",
       "condition": [
        "xy_lysandre_broadcast",
-       "not:xy_cafe_grunt_1"
+       "not:xy_cafe_grunt_1",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2437482,7 +2437749,8 @@
       "_look": "sheet:kx_flare_f.png",
       "condition": [
        "xy_cafe_grunt_1",
-       "not:xy_cafe_grunt_2"
+       "not:xy_cafe_grunt_2",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2437515,6 +2437783,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_griselle.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm35_mable"
       ],
       "event": {
@@ -2437534,11 +2437803,11 @@
          668
         ],
         "levels": [
-         76,
-         76,
-         77,
-         77,
-         77
+         59,
+         59,
+         60,
+         60,
+         61
         ],
         "rewards": {
          "balls": 4
@@ -2437581,7 +2437850,8 @@
       "trigger": "enter",
       "condition": [
        "has_voltage_badge",
-       "not:xy_kings_rock"
+       "not:xy_kings_rock",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_kings_rock",
       "cast": [
@@ -2437688,7 +2437958,8 @@
        "action": "EVENT",
        "condition": [
         "party_move:EERIE-IMPULSE",
-        "not:xy_eerie_revive"
+        "not:xy_eerie_revive",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2437792,7 +2438063,10 @@
       "event": {
        "world": "kalos_story",
        "juice": true
-      }
+      },
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Berry blender",
@@ -2437801,7 +2438075,10 @@
        "world": "kalos_story",
        "blend": true
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_waitress.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Juice master",
@@ -2438010,7 +2438287,8 @@
        "text": "Host",
        "action": "EVENT",
        "condition": [
-        "not:xy_le_yeah_seated"
+        "not:xy_le_yeah_seated",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438031,7 +2438309,8 @@
        "action": "EVENT",
        "condition": [
         "xy_le_yeah_seated",
-        "not:xy_le_yeah_c0"
+        "not:xy_le_yeah_c0",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438069,7 +2438348,8 @@
        "condition": [
         "xy_le_yeah_seated",
         "xy_le_yeah_c0",
-        "not:xy_le_yeah_c1"
+        "not:xy_le_yeah_c1",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438107,7 +2438387,8 @@
        "condition": [
         "xy_le_yeah_seated",
         "xy_le_yeah_c1",
-        "not:xy_le_yeah_c2"
+        "not:xy_le_yeah_c2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438143,7 +2438424,8 @@
        "text": "Host",
        "action": "EVENT",
        "condition": [
-        "xy_le_yeah_c2"
+        "xy_le_yeah_c2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438207,7 +2438489,8 @@
        "action": "EVENT",
        "condition": [
         "beat_kalos_champion",
-        "not:xy_looker_1"
+        "not:xy_looker_1",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438250,7 +2438533,8 @@
         "xy_looker_ticket_3",
         "xy_looker_ticket_4",
         "xy_looker_ticket_5",
-        "not:xy_looker_2"
+        "not:xy_looker_2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438281,7 +2438565,8 @@
        "action": "EVENT",
        "condition": [
         "xy_looker_4",
-        "not:xy_looker_5"
+        "not:xy_looker_5",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438298,7 +2438583,8 @@
        "action": "EVENT",
        "condition": [
         "xy_looker_gang_3",
-        "not:xy_looker_6"
+        "not:xy_looker_6",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438315,7 +2438601,8 @@
        "action": "EVENT",
        "condition": [
         "xy_looker_sting_3",
-        "not:xy_looker_7"
+        "not:xy_looker_7",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2438333,6 +2438620,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_emma_za.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm35a"
       ],
       "event": {
@@ -2438352,11 +2438640,11 @@
          687
         ],
         "levels": [
-         76,
-         76,
-         76,
-         76,
-         76
+         57,
+         57,
+         57,
+         57,
+         58
         ],
         "rewards": {
          "balls": 4
@@ -2438378,6 +2438666,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_emma_za.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_josee",
        "not:za_mm35a"
       ],
@@ -2438394,7 +2438683,7 @@
          179
         ],
         "levels": [
-         63
+         15
         ],
         "rewards": {
          "balls": 4
@@ -2438419,6 +2438708,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm19_josee",
        "not:za_mm19"
       ],
@@ -2438429,7 +2438719,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_8",
-       "not:xy_essentia_rematch"
+       "not:xy_essentia_rematch",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2438469,7 +2438760,8 @@
       "action": "EVENT",
       "condition": [
        "xy_looker_7",
-       "not:xy_looker_chalmers"
+       "not:xy_looker_chalmers",
+       "not:world:kalos_story:za_mode"
       ],
       "event": {
        "lines": [
@@ -2438506,6 +2438798,7 @@
       "action": "EVENT",
       "_look": "mon:677",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_zygarde",
        "not:za_ex1_go"
       ],
@@ -2438528,7 +2438821,8 @@
        "action": "EVENT",
        "condition": [
         "xy_looker_xerosic",
-        "not:xy_looker_8"
+        "not:xy_looker_8",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439083,7 +2439377,8 @@
        "action": "EVENT",
        "condition": [
         "beat_kalos_champion",
-        "not:xy_le_wow_seated"
+        "not:xy_le_wow_seated",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439105,7 +2439400,8 @@
        "condition": [
         "beat_kalos_champion",
         "xy_le_wow_seated",
-        "not:xy_le_wow_c0"
+        "not:xy_le_wow_c0",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439144,7 +2439440,8 @@
         "beat_kalos_champion",
         "xy_le_wow_seated",
         "xy_le_wow_c0",
-        "not:xy_le_wow_c1"
+        "not:xy_le_wow_c1",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439183,7 +2439480,8 @@
         "beat_kalos_champion",
         "xy_le_wow_seated",
         "xy_le_wow_c1",
-        "not:xy_le_wow_c2"
+        "not:xy_le_wow_c2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439220,7 +2439518,8 @@
        "action": "EVENT",
        "condition": [
         "beat_kalos_champion",
-        "xy_le_wow_c2"
+        "xy_le_wow_c2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439497,7 +2439796,8 @@
        "action": "EVENT",
        "condition": [
         "beat_kalos_champion",
-        "not:xy_sushi_seated"
+        "not:xy_sushi_seated",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439519,7 +2439819,8 @@
        "condition": [
         "beat_kalos_champion",
         "xy_sushi_seated",
-        "not:xy_sushi_c0"
+        "not:xy_sushi_c0",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439558,7 +2439859,8 @@
         "beat_kalos_champion",
         "xy_sushi_seated",
         "xy_sushi_c0",
-        "not:xy_sushi_c1"
+        "not:xy_sushi_c1",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439597,7 +2439899,8 @@
         "beat_kalos_champion",
         "xy_sushi_seated",
         "xy_sushi_c1",
-        "not:xy_sushi_c2"
+        "not:xy_sushi_c2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439634,7 +2439937,8 @@
        "action": "EVENT",
        "condition": [
         "beat_kalos_champion",
-        "xy_sushi_c2"
+        "xy_sushi_c2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2439978,7 +2440282,10 @@
         "Spin as you leave a ledge - that's the 360!"
        ]
       },
-      "_look": "sheet:kx_roller_f.png"
+      "_look": "sheet:kx_roller_f.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Lucario",
@@ -2440082,7 +2440389,10 @@
         "Welcome to the Loto-ID Center! One draw a day - let's see today's number!"
        ]
       },
-      "_look": "sheet:kx_stylist_1.png"
+      "_look": "sheet:kx_stylist_1.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Visitor from Azure Bay",
@@ -2440258,7 +2440568,10 @@
        ],
        "free": true
       },
-      "_look": "sheet:kx_alexa.png"
+      "_look": "sheet:kx_alexa.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Pokemon Ranger",
@@ -2440381,6 +2440694,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_l_za.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_xerneas",
        "za_yveltal"
       ],
@@ -2440404,12 +2440718,12 @@
          130
         ],
         "levels": [
-         82,
-         82,
-         82,
-         82,
-         82,
-         83
+         78,
+         78,
+         78,
+         79,
+         79,
+         80
         ],
         "rewards": {
          "balls": 4
@@ -2440432,6 +2440746,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_taunie.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:male_player",
         "world:kalos_story:za_starter:152",
         "za_mm03a",
@@ -2440451,8 +2440766,8 @@
           498
          ],
          "levels": [
-          60,
-          60
+          5,
+          5
          ],
          "rewards": {
           "balls": 4
@@ -2440473,6 +2440788,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_taunie.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:male_player",
         "world:kalos_story:za_starter:498",
         "za_mm03a",
@@ -2440492,8 +2440808,8 @@
           158
          ],
          "levels": [
-          60,
-          60
+          5,
+          5
          ],
          "rewards": {
           "balls": 4
@@ -2440514,6 +2440830,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_taunie.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:male_player",
         "world:kalos_story:za_starter:158",
         "za_mm03a",
@@ -2440533,8 +2440850,8 @@
           152
          ],
          "levels": [
-          60,
-          60
+          5,
+          5
          ],
          "rewards": {
           "balls": 4
@@ -2440555,6 +2440872,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_urbain.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:female_player",
         "world:kalos_story:za_starter:152",
         "za_mm03a",
@@ -2440574,8 +2440892,8 @@
           498
          ],
          "levels": [
-          60,
-          60
+          5,
+          5
          ],
          "rewards": {
           "balls": 4
@@ -2440596,6 +2440914,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_urbain.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:female_player",
         "world:kalos_story:za_starter:498",
         "za_mm03a",
@@ -2440615,8 +2440934,8 @@
           158
          ],
          "levels": [
-          60,
-          60
+          5,
+          5
          ],
          "rewards": {
           "balls": 4
@@ -2440637,6 +2440956,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_urbain.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:female_player",
         "world:kalos_story:za_starter:158",
         "za_mm03a",
@@ -2440656,8 +2440976,8 @@
           152
          ],
          "levels": [
-          60,
-          60
+          5,
+          5
          ],
          "rewards": {
           "balls": 4
@@ -2440678,6 +2440998,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_taunie.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:male_player",
         "world:kalos_story:za_starter:152",
         "za_rogue_absol",
@@ -2440698,9 +2441019,9 @@
           310
          ],
          "levels": [
-          66,
-          66,
-          67
+          25,
+          25,
+          26
          ],
          "rewards": {
           "balls": 4
@@ -2440722,6 +2441043,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_taunie.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:male_player",
         "world:kalos_story:za_starter:498",
         "za_rogue_absol",
@@ -2440742,9 +2441064,9 @@
           310
          ],
          "levels": [
-          66,
-          66,
-          67
+          25,
+          25,
+          26
          ],
          "rewards": {
           "balls": 4
@@ -2440766,6 +2441088,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_taunie.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:male_player",
         "world:kalos_story:za_starter:158",
         "za_rogue_absol",
@@ -2440786,9 +2441109,9 @@
           310
          ],
          "levels": [
-          66,
-          66,
-          67
+          25,
+          25,
+          26
          ],
          "rewards": {
           "balls": 4
@@ -2440810,6 +2441133,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_urbain.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:female_player",
         "world:kalos_story:za_starter:152",
         "za_rogue_absol",
@@ -2440830,9 +2441154,9 @@
           310
          ],
          "levels": [
-          66,
-          66,
-          67
+          25,
+          25,
+          26
          ],
          "rewards": {
           "balls": 4
@@ -2440854,6 +2441178,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_urbain.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:female_player",
         "world:kalos_story:za_starter:498",
         "za_rogue_absol",
@@ -2440874,9 +2441199,9 @@
           310
          ],
          "levels": [
-          66,
-          66,
-          67
+          25,
+          25,
+          26
          ],
          "rewards": {
           "balls": 4
@@ -2440898,6 +2441223,7 @@
        "action": "EVENT",
        "_look": "sheet:kx_urbain.png",
        "condition": [
+        "world:kalos_story:za_mode",
         "world:kalos_story:female_player",
         "world:kalos_story:za_starter:158",
         "za_rogue_absol",
@@ -2440918,9 +2441244,9 @@
           310
          ],
          "levels": [
-          66,
-          66,
-          67
+          25,
+          25,
+          26
          ],
          "rewards": {
           "balls": 4
@@ -2440947,6 +2441273,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm02"
       ],
       "_look": "sheet:kx_lida.png"
@@ -2440956,6 +2441283,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_naveen.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm06",
        "not:za_mm10"
       ],
@@ -2440974,9 +2441302,9 @@
          559
         ],
         "levels": [
-         64,
-         64,
-         64
+         16,
+         16,
+         17
         ],
         "rewards": {
          "balls": 4
@@ -2441007,6 +2441335,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_naveen.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm10",
        "not:za_mm25_lida"
       ],
@@ -2441025,9 +2441354,9 @@
          559
         ],
         "levels": [
-         69,
-         69,
-         69
+         33,
+         33,
+         33
         ],
         "rewards": {
          "balls": 4
@@ -2441048,6 +2441377,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_brigitte",
        "not:za_mm02"
       ],
@@ -2441064,6 +2441394,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm02",
        "not:za_mm03a"
       ],
@@ -2441078,6 +2441409,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_vinnie",
        "not:za_mm10_meet"
       ],
@@ -2441105,6 +2441437,7 @@
        "(AZ presses a Mega Stone into your hand.)"
       ],
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm10_meet",
        "world:kalos_story:za_starter:152",
        "not:za_got_starter_stone"
@@ -2441130,6 +2441463,7 @@
        "(AZ presses a Mega Stone into your hand.)"
       ],
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm10_meet",
        "world:kalos_story:za_starter:498",
        "not:za_got_starter_stone"
@@ -2441155,6 +2441489,7 @@
        "(AZ presses a Mega Stone into your hand.)"
       ],
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm10_meet",
        "world:kalos_story:za_starter:158",
        "not:za_got_starter_stone"
@@ -2441168,6 +2441503,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm14",
        "not:za_mm15_meet"
       ],
@@ -2441181,6 +2441517,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm24",
        "not:za_mm25_tip"
       ],
@@ -2441194,6 +2441531,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm30",
        "not:za_mm31a"
       ],
@@ -2441207,6 +2441545,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_rogue_dragonite",
        "za_rogue_tyranitar",
        "za_rogue_starmie",
@@ -2441222,6 +2441561,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm35",
        "not:za_mm36a"
       ],
@@ -2441236,6 +2441576,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_got_zygardite",
        "not:za_mm38a"
       ],
@@ -2441250,12 +2441591,13 @@
       ],
       "event": {
        "gift_pokemon": 448,
-       "gift_level": 80
+       "gift_level": 70
       }
      },
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm39",
        "not:za_mm40a"
       ],
@@ -2441316,6 +2441658,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_lida.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm07",
        "not:za_mm25_tip"
       ],
@@ -2441334,9 +2441677,9 @@
          120
         ],
         "levels": [
-         65,
-         65,
-         66
+         22,
+         22,
+         23
         ],
         "rewards": {
          "balls": 4
@@ -2441367,6 +2441710,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm35_labs",
        "not:za_mm35_az"
       ],
@@ -2441793,7 +2442137,8 @@
     "trigger": "enter",
     "condition": [
      "beat_kalos_champion",
-     "not:xy_looker_0"
+     "not:xy_looker_0",
+     "not:world:kalos_story:za_mode"
     ],
     "flag": "xy_looker_0",
     "cast": [],
@@ -2441812,6 +2442157,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_beedrill",
      "not:za_got_beedrill"
     ],
@@ -2441836,6 +2442182,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_ampharos",
      "not:za_got_ampharos"
     ],
@@ -2441860,6 +2442207,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_starmie",
      "not:za_got_starmie"
     ],
@@ -2441885,6 +2442233,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm39_battle",
      "not:za_mm39"
     ],
@@ -2441899,7 +2442248,7 @@
     ],
     "event": {
      "gift_pokemon": 670,
-     "gift_level": 80,
+     "gift_level": 72,
      "gift_item": {
       "FLOETTITE": 1
      }
@@ -2441915,6 +2442264,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_yveltal",
      "not:za_mm41"
     ],
@@ -2441935,6 +2442285,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_diancie",
      "not:za_ex1"
     ],
@@ -2441955,6 +2442306,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_sm034",
      "not:za_sm034_got"
     ],
@@ -2441979,6 +2442331,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_sm079",
      "not:za_sm079_got"
     ],
@@ -2442133,13 +2442486,17 @@
      "done": [
       "Drift-and-dash! Fly like the wind!"
      ]
-    }
+    },
+    "condition": [
+     "not:world:kalos_story:za_mode"
+    ]
    },
    {
     "text": "Girl",
     "action": "EVENT",
     "_look": "sheet:kx_schoolgirl.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm24"
     ],
     "event": {
@@ -2442156,8 +2442513,8 @@
        2030
       ],
       "levels": [
-       74,
-       74
+       50,
+       50
       ],
       "rewards": {
        "balls": 4
@@ -2442179,6 +2442536,7 @@
     "_look": "mon:149",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm31",
      "not:za_rogue_dragonite"
     ],
@@ -2442195,7 +2442553,7 @@
        149
       ],
       "levels": [
-       81
+       74
       ],
       "rewards": {
        "balls": 4
@@ -2442215,6 +2442573,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_corbeau.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37_4"
     ],
     "event": {
@@ -2442230,7 +2442589,7 @@
        282
       ],
       "levels": [
-       77
+       62
       ],
       "rewards": {
        "balls": 4
@@ -2442255,7 +2442614,7 @@
          545
         ],
         "levels": [
-         77
+         62
         ],
         "mega": 545
        },
@@ -2442267,7 +2442626,7 @@
          475
         ],
         "levels": [
-         77
+         62
         ],
         "rewards": {
          "balls": 4
@@ -2442296,6 +2442655,7 @@
     "_look": "mon:689",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm20_philippe",
      "not:za_rogue_barbaracle"
     ],
@@ -2442312,7 +2442672,7 @@
        689
       ],
       "levels": [
-       78
+       64
       ],
       "rewards": {
        "balls": 4
@@ -2442333,6 +2442693,7 @@
     "_look": "mon:80",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm10_meet",
      "not:za_rogue_slowbro"
     ],
@@ -2442349,7 +2442710,7 @@
        80
       ],
       "levels": [
-       74
+       50
       ],
       "rewards": {
        "balls": 4
@@ -2442369,6 +2442730,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_man_2.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm05"
     ],
     "event": {
@@ -2442386,9 +2442748,9 @@
        666
       ],
       "levels": [
-       63,
-       63,
-       64
+       15,
+       15,
+       16
       ],
       "rewards": {
        "balls": 4
@@ -2442497,6 +2442859,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_furisode_1.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm25"
       ],
       "event": {
@@ -2442513,7 +2442876,7 @@
          671
         ],
         "levels": [
-         74
+         50
         ],
         "rewards": {
          "balls": 4
@@ -2442536,7 +2442899,10 @@
        "world": "kalos_story",
        "style_door": 100
       },
-      "_look": "sheet:kx_clerk.png"
+      "_look": "sheet:kx_clerk.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Whispering shopper",
@@ -2442709,7 +2443075,10 @@
        "world": "kalos_story",
        "groom": true
       },
-      "_look": "sheet:kx_stylist_1.png"
+      "_look": "sheet:kx_stylist_1.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Receptionist",
@@ -2443471,6 +2443840,7 @@
       "action": "EVENT",
       "_look": "sheet:kx_gwynn.png",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm19_canari",
        "not:za_mm20_philippe"
       ],
@@ -2443490,9 +2443860,9 @@
          609
         ],
         "levels": [
-         72,
-         72,
-         72
+         43,
+         44,
+         45
         ],
         "rewards": {
          "balls": 4
@@ -2443809,6 +2444179,7 @@
     ],
     "until": {
      "condition": [
+      "world:kalos_story:za_mode",
       "za_mm19_canari"
      ]
     },
@@ -2443829,6 +2444200,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_slowbro",
      "not:za_got_slowbro"
     ],
@@ -2443853,6 +2444225,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_barbaracle",
      "not:za_got_barbaracle"
     ],
@@ -2443877,6 +2444250,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_dragonite",
      "not:za_got_dragonite"
     ],
@@ -2443901,6 +2444275,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_sm075",
      "not:za_sm075_got"
     ],
@@ -2444073,7 +2444448,8 @@
     "_look": "sheet:b2_item_ball.png",
     "condition": [
      "xy_looker_1",
-     "not:xy_looker_ticket_1"
+     "not:xy_looker_ticket_1",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "lines": [
@@ -2444091,6 +2444467,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_taunie.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:152",
       "za_mm36a",
@@ -2444114,12 +2444491,12 @@
         500
        ],
        "levels": [
-        77,
-        77,
-        77,
-        78,
-        78,
-        78
+        62,
+        62,
+        62,
+        63,
+        63,
+        64
        ],
        "rewards": {
         "balls": 4
@@ -2444141,6 +2444518,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_taunie.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:498",
       "za_mm36a",
@@ -2444164,12 +2444542,12 @@
         160
        ],
        "levels": [
-        77,
-        77,
-        77,
-        78,
-        78,
-        78
+        62,
+        62,
+        62,
+        63,
+        63,
+        64
        ],
        "rewards": {
         "balls": 4
@@ -2444191,6 +2444569,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_taunie.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:male_player",
       "world:kalos_story:za_starter:158",
       "za_mm36a",
@@ -2444214,12 +2444593,12 @@
         154
        ],
        "levels": [
-        77,
-        77,
-        77,
-        78,
-        78,
-        78
+        62,
+        62,
+        62,
+        63,
+        63,
+        64
        ],
        "rewards": {
         "balls": 4
@@ -2444241,6 +2444620,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_urbain.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:152",
       "za_mm36a",
@@ -2444264,12 +2444644,12 @@
         500
        ],
        "levels": [
-        77,
-        77,
-        77,
-        78,
-        78,
-        78
+        62,
+        62,
+        62,
+        63,
+        63,
+        64
        ],
        "rewards": {
         "balls": 4
@@ -2444291,6 +2444671,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_urbain.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:498",
       "za_mm36a",
@@ -2444314,12 +2444695,12 @@
         160
        ],
        "levels": [
-        77,
-        77,
-        77,
-        78,
-        78,
-        78
+        62,
+        62,
+        62,
+        63,
+        63,
+        64
        ],
        "rewards": {
         "balls": 4
@@ -2444341,6 +2444722,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_urbain.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "world:kalos_story:female_player",
       "world:kalos_story:za_starter:158",
       "za_mm36a",
@@ -2444364,12 +2444746,12 @@
         154
        ],
        "levels": [
-        77,
-        77,
-        77,
-        78,
-        78,
-        78
+        62,
+        62,
+        62,
+        63,
+        63,
+        64
        ],
        "rewards": {
         "balls": 4
@@ -2444393,6 +2444775,7 @@
     "_look": "mon:670",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37_cell",
      "not:za_mm37"
     ],
@@ -2444410,7 +2444793,7 @@
        670
       ],
       "levels": [
-       78
+       65
       ],
       "rewards": {
        "balls": 4
@@ -2444432,7 +2444815,7 @@
          718
         ],
         "levels": [
-         80
+         70
         ],
         "forms": [
          "complete"
@@ -2444447,6 +2444830,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_artist_f.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm26"
     ],
     "event": {
@@ -2444467,12 +2444851,12 @@
        711
       ],
       "levels": [
-       76,
-       76,
-       76,
-       76,
-       76,
-       76
+       57,
+       57,
+       57,
+       57,
+       57,
+       57
       ],
       "rewards": {
        "balls": 4
@@ -2444494,6 +2444878,7 @@
     "_look": "mon:334",
     "color": "RED",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm26_dinner",
      "not:za_rogue_altaria"
     ],
@@ -2444510,7 +2444895,7 @@
        334
       ],
       "levels": [
-       80
+       69
       ],
       "rewards": {
        "balls": 4
@@ -2444530,6 +2444915,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_gentleman.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_mawile",
      "za_rogue_barbaracle",
      "za_rogue_ampharos"
@@ -2444548,8 +2444934,8 @@
        705
       ],
       "levels": [
-       73,
-       73
+       47,
+       47
       ],
       "rewards": {
        "balls": 4
@@ -2444570,6 +2444956,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_lady.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm20_francois"
     ],
     "event": {
@@ -2444586,8 +2444973,8 @@
        685
       ],
       "levels": [
-       73,
-       73
+       48,
+       48
       ],
       "rewards": {
        "balls": 4
@@ -2444608,6 +2444995,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_jett.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm38a",
      "not:za_mm38"
     ],
@@ -2444628,6 +2445016,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_mm38",
       "not:za_royale_1"
      ],
@@ -2444646,9 +2445035,9 @@
         25
        ],
        "levels": [
-        62,
-        62,
-        62
+        9,
+        10,
+        10
        ],
        "rewards": {
         "balls": 4
@@ -2444667,6 +2445056,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_1",
       "not:za_royale_2"
      ],
@@ -2444687,11 +2445077,11 @@
         668
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        70,
+        70,
+        71
        ],
        "rewards": {
         "balls": 4
@@ -2444711,6 +2445101,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_2",
       "not:za_royale_3"
      ],
@@ -2444731,11 +2445122,11 @@
         121
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        69,
+        69,
+        70
        ],
        "rewards": {
         "balls": 4
@@ -2444755,6 +2445146,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_3",
       "not:za_royale_4"
      ],
@@ -2444775,11 +2445167,11 @@
         530
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        69,
+        69,
+        71
        ],
        "rewards": {
         "balls": 4
@@ -2444799,6 +2445191,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_4",
       "not:za_royale_5"
      ],
@@ -2444819,11 +2445212,11 @@
         676
        ],
        "levels": [
-        79,
-        79,
-        79,
-        79,
-        80
+        68,
+        68,
+        68,
+        68,
+        69
        ],
        "rewards": {
         "balls": 4
@@ -2444842,6 +2445235,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_5",
       "not:za_royale_6"
      ],
@@ -2444862,11 +2445256,11 @@
         609
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        69,
+        69,
+        70
        ],
        "rewards": {
         "balls": 4
@@ -2444886,6 +2445280,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_6",
       "not:za_royale_7"
      ],
@@ -2444906,11 +2445301,11 @@
         691
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        69,
+        69,
+        70
        ],
        "rewards": {
         "balls": 4
@@ -2444930,6 +2445325,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_7",
       "not:za_royale_8"
      ],
@@ -2444950,11 +2445346,11 @@
         560
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        69,
+        69,
+        70
        ],
        "rewards": {
         "balls": 4
@@ -2444974,6 +2445370,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_8",
       "not:za_royale_9"
      ],
@@ -2444994,11 +2445391,11 @@
         666
        ],
        "levels": [
-        79,
-        79,
-        79,
-        79,
-        80
+        68,
+        68,
+        68,
+        68,
+        69
        ],
        "rewards": {
         "balls": 4
@@ -2445017,6 +2445414,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_9",
       "not:za_royale_10"
      ],
@@ -2445037,11 +2445435,11 @@
         514
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        69,
+        69,
+        69
        ],
        "rewards": {
         "balls": 4
@@ -2445060,6 +2445458,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_10",
       "not:za_royale_11"
      ],
@@ -2445081,12 +2445480,12 @@
         604
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        70,
+        70,
+        70,
+        70,
+        71
        ],
        "rewards": {
         "balls": 4
@@ -2445106,6 +2445505,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_11",
       "not:za_royale_12"
      ],
@@ -2445126,11 +2445526,11 @@
         26
        ],
        "levels": [
-        79,
-        79,
-        79,
-        79,
-        80
+        68,
+        68,
+        68,
+        68,
+        69
        ],
        "rewards": {
         "balls": 4
@@ -2445156,6 +2445556,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_12",
       "not:za_royale_13"
      ],
@@ -2445177,12 +2445578,12 @@
         687
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        70,
+        70,
+        70,
+        70,
+        70,
+        71
        ],
        "rewards": {
         "balls": 4
@@ -2445202,6 +2445603,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_13",
       "not:za_royale_14"
      ],
@@ -2445223,12 +2445625,12 @@
         545
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        70,
+        70,
+        70,
+        70,
+        71
        ],
        "rewards": {
         "balls": 4
@@ -2445248,6 +2445650,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_mm39",
       "not:za_royale_16"
      ],
@@ -2445269,12 +2445672,12 @@
         870
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        70,
+        70,
+        70,
+        70,
+        71
        ],
        "rewards": {
         "balls": 4
@@ -2445294,6 +2445697,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_16",
       "not:za_royale_17"
      ],
@@ -2445314,11 +2445718,11 @@
         227
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        69,
+        69,
+        70
        ],
        "rewards": {
         "balls": 4
@@ -2445338,6 +2445742,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_17",
       "not:za_royale_18"
      ],
@@ -2445359,12 +2445764,12 @@
         36
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        70,
+        70,
+        70,
+        70,
+        71
        ],
        "rewards": {
         "balls": 4
@@ -2445384,6 +2445789,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_18",
       "not:za_royale_19"
      ],
@@ -2445405,12 +2445811,12 @@
         6
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        70,
+        70,
+        70,
+        71,
+        71,
+        72
        ],
        "rewards": {
         "balls": 4
@@ -2445430,6 +2445836,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_19",
       "not:za_royale_20"
      ],
@@ -2445450,11 +2445857,11 @@
         780
        ],
        "levels": [
-        80,
-        80,
-        80,
-        80,
-        80
+        69,
+        69,
+        69,
+        69,
+        71
        ],
        "rewards": {
         "balls": 4
@@ -2445479,6 +2445886,7 @@
      },
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_14",
       "not:za_mm39"
      ]
@@ -2445493,6 +2445901,7 @@
      },
      "_look": "sheet:kx_clerk.png",
      "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_20"
      ]
     }
@@ -2445502,6 +2445911,7 @@
     "action": "EVENT",
     "_look": "sheet:kx_man_2.png",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm20_vivica"
     ],
     "event": {
@@ -2445520,9 +2445930,9 @@
        362
       ],
       "levels": [
-       73,
-       73,
-       73
+       47,
+       48,
+       48
       ],
       "rewards": {
        "balls": 4
@@ -2445723,6 +2446133,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm36_partner",
        "not:za_mm36"
       ],
@@ -2445895,6 +2446306,7 @@
       "color": "RED",
       "_look": "mon:718",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm42_rise",
        {
         "any": [
@@ -2445930,7 +2446342,8 @@
       },
       "condition": [
        "not:has_voltage_badge",
-       "not:xy_clemont_hello"
+       "not:xy_clemont_hello",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_clemont_hello",
       "cast": [],
@@ -2445945,6 +2446358,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm42_l",
        "not:za_mm42_rise"
       ],
@@ -2445965,6 +2446379,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_zygarde",
        "not:za_mm42"
       ],
@@ -2446088,7 +2446503,8 @@
        "_look": "sheet:kx_schoolboy.png",
        "condition": [
         "xy_gym_quiz_2f",
-        "not:gym_trainer_LUMIOSE_CENTRICO_1"
+        "not:gym_trainer_LUMIOSE_CENTRICO_1",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446153,7 +2446569,8 @@
        "_look": "sheet:kx_schoolboy.png",
        "condition": [
         "xy_gym_quiz_2f",
-        "not:gym_trainer_LUMIOSE_CENTRICO_2"
+        "not:gym_trainer_LUMIOSE_CENTRICO_2",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446218,7 +2446635,8 @@
        "_look": "sheet:kx_schoolboy.png",
        "condition": [
         "xy_gym_quiz_2f",
-        "not:xy_gym_floor_2f"
+        "not:xy_gym_floor_2f",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446282,7 +2446700,8 @@
        "action": "EVENT",
        "_look": "sheet:kx_bonnie.png",
        "condition": [
-        "not:xy_gym_quiz_2f"
+        "not:xy_gym_quiz_2f",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446451,7 +2446870,8 @@
        "_look": "sheet:kx_rising_star_f.png",
        "condition": [
         "xy_gym_quiz_3f",
-        "not:xy_gym_floor_3f"
+        "not:xy_gym_floor_3f",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446516,7 +2446936,8 @@
        "_look": "sheet:kx_rising_star_f.png",
        "condition": [
         "xy_gym_quiz_3f",
-        "not:gym_trainer_LUMIOSE_CENTRICO_5"
+        "not:gym_trainer_LUMIOSE_CENTRICO_5",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446581,7 +2447002,8 @@
        "_look": "sheet:kx_rising_star_f.png",
        "condition": [
         "xy_gym_quiz_3f",
-        "not:gym_trainer_LUMIOSE_CENTRICO_6"
+        "not:gym_trainer_LUMIOSE_CENTRICO_6",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446645,7 +2447067,8 @@
        "action": "EVENT",
        "_look": "sheet:kx_bonnie.png",
        "condition": [
-        "not:xy_gym_quiz_3f"
+        "not:xy_gym_quiz_3f",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446814,7 +2447237,8 @@
        "_look": "sheet:kx_ace_m.png",
        "condition": [
         "xy_gym_quiz_4f",
-        "not:gym_trainer_LUMIOSE_CENTRICO_7"
+        "not:gym_trainer_LUMIOSE_CENTRICO_7",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446879,7 +2447303,8 @@
        "_look": "sheet:kx_ace_m.png",
        "condition": [
         "xy_gym_quiz_4f",
-        "not:gym_trainer_LUMIOSE_CENTRICO_8"
+        "not:gym_trainer_LUMIOSE_CENTRICO_8",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2446944,7 +2447369,8 @@
        "_look": "sheet:kx_ace_m.png",
        "condition": [
         "xy_gym_quiz_4f",
-        "not:xy_gym_floor_4f"
+        "not:xy_gym_floor_4f",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2447008,7 +2447434,8 @@
        "action": "EVENT",
        "_look": "sheet:kx_bonnie.png",
        "condition": [
-        "not:xy_gym_quiz_4f"
+        "not:xy_gym_quiz_4f",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2447177,7 +2447604,8 @@
        "_look": "sheet:kx_pokefan_f.png",
        "condition": [
         "xy_gym_quiz_5f",
-        "not:gym_trainer_LUMIOSE_CENTRICO_10"
+        "not:gym_trainer_LUMIOSE_CENTRICO_10",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2447242,7 +2447670,8 @@
        "_look": "sheet:kx_pokefan_f.png",
        "condition": [
         "xy_gym_quiz_5f",
-        "not:xy_gym_floor_5f"
+        "not:xy_gym_floor_5f",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2447307,7 +2447736,8 @@
        "_look": "sheet:kx_pokefan_f.png",
        "condition": [
         "xy_gym_quiz_5f",
-        "not:gym_trainer_LUMIOSE_CENTRICO_12"
+        "not:gym_trainer_LUMIOSE_CENTRICO_12",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2447371,7 +2447801,8 @@
        "action": "EVENT",
        "_look": "sheet:kx_bonnie.png",
        "condition": [
-        "not:xy_gym_quiz_5f"
+        "not:xy_gym_quiz_5f",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2447616,7 +2448047,8 @@
     "trigger": "enter",
     "condition": [
      "kalos_power_plant_cleared",
-     "not:xy_tower_lit"
+     "not:xy_tower_lit",
+     "not:world:kalos_story:za_mode"
     ],
     "flag": "xy_tower_lit",
     "cast": [
@@ -2447671,7 +2448103,8 @@
     "trigger": "enter",
     "condition": [
      "xy_hall_of_fame",
-     "not:xy_parade"
+     "not:xy_parade",
+     "not:world:kalos_story:za_mode"
     ],
     "flag": "xy_parade",
     "cast": [
@@ -2447713,7 +2448146,8 @@
     },
     "condition": [
      "xy_az_battled",
-     "not:xy_floette"
+     "not:xy_floette",
+     "not:world:kalos_story:za_mode"
     ],
     "flag": "xy_floette",
     "cast": [],
@@ -2447741,6 +2448175,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_rogue_altaria",
      "not:za_got_altaria"
     ],
@@ -2447758,6 +2448193,7 @@
    {
     "trigger": "enter",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm36",
      "not:za_mm37a"
     ],
@@ -2447771,6 +2448207,7 @@
    {
     "trigger": "enter",
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37_6",
      "not:za_mm37_cell"
     ],
@@ -2447792,6 +2448229,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_mm37",
      "not:za_got_zygardite"
     ],
@@ -2447819,6 +2448257,7 @@
      ]
     },
     "condition": [
+     "world:kalos_story:za_mode",
      "za_sm096",
      "not:za_sm096_got"
     ],
@@ -2462434,7 +2462873,10 @@
      },
      "flag": "xy_ball_x7185"
     },
-    "_look": "sheet:b2_item_ball.png"
+    "_look": "sheet:b2_item_ball.png",
+    "condition": [
+     "not:world:kalos_story:za_mode"
+    ]
    },
    {
     "text": "Poke Ball",
@@ -2462450,7 +2462892,10 @@
      },
      "flag": "xy_ball_x7184"
     },
-    "_look": "sheet:b2_item_ball.png"
+    "_look": "sheet:b2_item_ball.png",
+    "condition": [
+     "not:world:kalos_story:za_mode"
+    ]
    },
    {
     "text": "Lysandre",
@@ -2462471,7 +2462916,8 @@
     "_look": "sheet:kx_malva.png",
     "condition": [
      "xy_looker_malva",
-     "not:xy_looker_xerosic"
+     "not:xy_looker_xerosic",
+     "not:world:kalos_story:za_mode"
     ],
     "event": {
      "world": "kalos_story",
@@ -2462547,7 +2462993,7 @@
       },
       "_look": "sheet:kx_sina.png",
       "condition": [
-       "not:za_started"
+       "not:world:kalos_story:za_mode"
       ]
      },
      {
@@ -2462560,7 +2463006,7 @@
       },
       "_look": "sheet:kx_dexio.png",
       "condition": [
-       "not:za_started"
+       "not:world:kalos_story:za_mode"
       ]
      },
      {
@@ -2462568,6 +2463014,7 @@
       "action": "EVENT",
       "_look": "mon:681",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_card_c",
        "not:za_aegislash"
       ],
@@ -2462584,7 +2463031,7 @@
          681
         ],
         "levels": [
-         77
+         60
         ],
         "rewards": {
          "balls": 4
@@ -2462606,8 +2463053,8 @@
            679
           ],
           "levels": [
-           76,
-           76
+           58,
+           58
           ],
           "rewards": {
            "balls": 4
@@ -2462674,6 +2463121,7 @@
       "_look": "sheet:obj_power_panel.png",
       "no_tag": true,
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mm35_griselle",
        "not:za_card_a"
       ],
@@ -2462691,7 +2463139,8 @@
        "action": "EVENT",
        "_look": "sheet:kx_celosia.png",
        "condition": [
-        "not:xy_celosia_labs"
+        "not:xy_celosia_labs",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2462742,7 +2463191,8 @@
        "_look": "sheet:kx_bryony.png",
        "condition": [
         "xy_celosia_labs",
-        "not:xy_bryony_labs"
+        "not:xy_bryony_labs",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2462829,7 +2463279,8 @@
        "action": "EVENT",
        "_look": "sheet:kx_mable.png",
        "condition": [
-        "not:xy_mable_labs"
+        "not:xy_mable_labs",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2462918,6 +2463369,7 @@
       "_look": "sheet:obj_power_panel.png",
       "no_tag": true,
       "condition": [
+       "world:kalos_story:za_mode",
        "za_card_b",
        "not:za_card_c"
       ],
@@ -2462943,7 +2463395,10 @@
        },
        "flag": "xy_ball_x7186"
       },
-      "_look": "sheet:b2_item_ball.png"
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Team Flare Grunt",
@@ -2462960,7 +2463415,10 @@
         "Taunt leaves the foe only moves that hurt!"
        ]
       },
-      "_look": "sheet:kx_flare_m.png"
+      "_look": "sheet:kx_flare_m.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Bed",
@@ -2463031,7 +2463489,10 @@
        },
        "flag": "xy_ball_x7187"
       },
-      "_look": "sheet:b2_item_ball.png"
+      "_look": "sheet:b2_item_ball.png",
+      "condition": [
+       "not:world:kalos_story:za_mode"
+      ]
      },
      {
       "text": "Power panel",
@@ -2463039,6 +2463500,7 @@
       "_look": "sheet:obj_power_panel.png",
       "no_tag": true,
       "condition": [
+       "world:kalos_story:za_mode",
        "za_card_a",
        "not:za_card_b"
       ],
@@ -2463054,6 +2463516,7 @@
       "text": "Something sparkling",
       "action": "EVENT",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_card_b",
        "not:za_got_dawn_stone"
       ],
@@ -2463170,7 +2463633,8 @@
        ]
       },
       "condition": [
-       "not:xy_labs_az"
+       "not:xy_labs_az",
+       "not:world:kalos_story:za_mode"
       ],
       "flag": "xy_labs_az",
       "cast": [],
@@ -2463258,7 +2463722,8 @@
        "action": "EVENT",
        "_look": "sheet:kx_scientist_m.png",
        "condition": [
-        "not:xy_xerosic_labs"
+        "not:xy_xerosic_labs",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "lines": [
@@ -2463295,7 +2463760,8 @@
        "_look": "sheet:kx_scientist_m.png",
        "condition": [
         "xy_xerosic_labs",
-        "not:lysandre_labs_cleared"
+        "not:lysandre_labs_cleared",
+        "not:world:kalos_story:za_mode"
        ],
        "event": {
         "world": "kalos_story",
@@ -2463323,6 +2463789,7 @@
        "_look": "sheet:b2_item_ball.png",
        "no_tag": true,
        "condition": [
+        "world:kalos_story:za_mode",
         "za_zygarde",
         "not:za_ex2_go"
        ],
@@ -2463345,6 +2463812,7 @@
        "color": "RED",
        "_look": "mon:150",
        "condition": [
+        "world:kalos_story:za_mode",
         "za_ex2_go",
         {
          "any": [
@@ -2463361,7 +2463829,7 @@
         "legend": {
          "id": 150,
          "name": "Mewtwo",
-         "level": 80,
+         "level": 70,
          "victory_flag": "za_mewtwo"
         }
        }
@@ -2463372,6 +2463840,7 @@
      {
       "trigger": "enter",
       "condition": [
+       "world:kalos_story:za_mode",
        "za_aegislash",
        "not:za_mm35_labs"
       ],
@@ -2463395,6 +2463864,7 @@
        ]
       },
       "condition": [
+       "world:kalos_story:za_mode",
        "za_mewtwo",
        "not:za_ex2"
       ],
@@ -2463543,7 +2464013,8 @@
    {
     "trigger": "enter",
     "condition": [
-     "not:xy_labs_lysandre"
+     "not:xy_labs_lysandre",
+     "not:world:kalos_story:za_mode"
     ],
     "flag": "xy_labs_hello",
     "cast": [
@@ -2463563,7 +2464034,8 @@
     "trigger": "enter",
     "condition": [
      "xy_labs_lysandre",
-     "not:xy_labs_key_told"
+     "not:xy_labs_key_told",
+     "not:world:kalos_story:za_mode"
     ],
     "flag": "xy_labs_key_told",
     "cast": [],

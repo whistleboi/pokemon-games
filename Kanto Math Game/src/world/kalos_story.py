@@ -26,6 +26,8 @@ def condition(story, arg):
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
     if arg.startswith("mountain_seen:"):   # (at least this many of the Mountain Kalos Pokedex seen: Dendemille's Shell Bell, X)
         return len(mountain_seen(story)) >= int(arg[14:])
+    if arg == "za_mode":   # (Legends Z-A on the Lumiose maps: the Lumiose City region is being played - 12-01)
+        return bool((story.story_flags or {}).get("lumiose_active"))
     if arg.startswith("plot:"):   # (a Berry plot's stage, plot:<n>:<stage>: its look, Route 7's Berry fields - Batch 15)
         from src.world import berry_farm
         _p, n, st = arg.split(":")
@@ -657,6 +659,7 @@ def _za_starter(state, ev, lines, show):
             show(["Take your time - but that Pancham's getting away!"])
             return
         story.story_flags["za_starter"] = int(v)
+        story.story_flags["received_starter_lumiose"] = True   # (the Lumiose City region's first partner, 12-01)
         show([story_events.gift_pokemon(game, int(v), int(ev.get("level") or 60), None)])
     _pick(state, lines, "WHICH POKEMON?", [(name.upper(), pid) for pid, name in ZA.items()], picked)
     return True

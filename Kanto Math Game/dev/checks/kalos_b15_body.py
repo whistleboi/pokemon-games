@@ -275,7 +275,8 @@ flags["beat_kalos_champion"] = True
 story.player_team = [mon(6, 70), mon(9, 70), mon(3, 70)]
 bt = next(c for o in _tm["LUMIOSE_NORTH_EAST"]["rooms"]["institute"]["people"] for c in (o if isinstance(o, list) else [o])
           if isinstance(c, dict) and (c.get("event") or {}).get("battle_test"))
-check(bt["condition"] == ["beat_kalos_champion"], "the receptionist's Battle Test after the League")
+check(bt["condition"] in (["beat_kalos_champion"], ["beat_kalos_champion", "not:world:kalos_story:za_mode"]),
+      "the receptionist's Battle Test after the League (not while Z-A is played)")
 bp0 = battle_points.bp(story)
 walked("KALOS_ROUTE_9", (20, 20))
 run(bt["event"])

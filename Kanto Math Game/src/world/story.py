@@ -846,9 +846,23 @@ class StoryManager:
         self.game.data.data["pokedex"] = pokedex
 
 
+    TITLE_FLAGS = {"LUMIOSE": "za_mm42"}   # (a region whose "title" is its story's end: Legends Z-A's last mission, 12-01)
+
     @staticmethod
     def champion_flag(region):
+        if str(region).upper() in StoryManager.TITLE_FLAGS:
+            return StoryManager.TITLE_FLAGS[str(region).upper()]
         return "beat_champion" if region == "KANTO" else f"beat_{region.lower()}_champion"
+
+    def shared_region(self, area_key, region):
+        """A region whose areas are another's (REGION_START "shares_areas": {"region", "flag", "areas"}): while its flag is
+        set, those areas count as it - Lumiose City (Legends Z-A) on Kalos's walked Lumiose maps (12-01)."""
+        starts = (getattr(getattr(self, "game", None), "loader", None) and self.game.loader.area_data.get("REGION_START")) or {}
+        for key, cfg in starts.items():
+            sh = cfg.get("shares_areas") if isinstance(cfg, dict) else None
+            if sh and str(sh.get("region", "")).upper() == region and self.story_flags.get(sh.get("flag"))                     and area_key in (sh.get("areas") or []):
+                return str(key).upper()
+        return region
 
     def is_region_champion(self, region):
         return bool(self.story_flags.get(self.champion_flag(region)))
@@ -1028,6 +1042,9 @@ class StoryManager:
         from src.states.menus import StarterSelectionState
         src = self.get_current_region()
         cfg = self.get_region_start(region)
+        for flag in self.get_region_start(src).get("end_flags") or []:   # (leaving a region that lives on another's areas:
+            self.story_flags.pop(flag, None)                             #  Lumiose's Z-A mode ends - REGION_START "end_flags")
+        self.story_flags.update(cfg.get("start_flags") or {})   # (a region's own mode from the start: REGION_START "start_flags")
         self.story_flags["came_from_region"] = src  # the professor mentions it at the starter screen
         self.use_region_store(region)  # the new home region's own party, PC and Bag
         self.enter_region(region)
@@ -1139,7 +1156,7 @@ class StoryManager:
 
     def area_region(self, area_key):
         area = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key, {})
-        return str(area.get("region") or "KANTO").upper()
+        return self.shared_region(area_key, str(area.get("region") or "KANTO").upper())
 
     def area_has_center(self, area_key):
         area = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key, {})
@@ -1167,7 +1184,7 @@ class StoryManager:
         if area_data.get("border"):  # the League Reception Gate: still the region you came from
             return str(self.story_flags.get("border_region") or area_data.get("region") or "KANTO").upper()
         if area_data.get("region"):
-            return str(area_data["region"]).upper()
+            return self.shared_region(self.current_area_key, str(area_data["region"]).upper())
 
         if "_" in self.current_area_key:
             prefix = self.current_area_key.split("_")[0]
