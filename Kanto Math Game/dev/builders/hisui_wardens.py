@@ -29,6 +29,9 @@ WARDENS = {   # name: (clan base, head donor or None, hair colour or None[, coat
     "palina": ("pearl_clan", "villager_f", (150, 96, 56)),
     "ingo": ("pearl_clan", "townsfolk_20", (150, 150, 158)),
     "gaeric": ("pearl_clan", "cyllene", (40, 120, 230)),
+    # (Coin of the Miss Fortune sisters, Jordan 12-01: "use the pearl clan base and swap whatever is needed to match her
+    #  look" - dark blue hair with bangs and pointed tufts, a cream jacket over a brown vest)
+    "coin": ("pearl_clan", "woman", (46, 70, 150), (196, 150, 96)),
 }
 
 
@@ -152,7 +155,7 @@ def make(name):
                     for x in range(64):
                         p = out.getpixel((cx + x, cy + y))
                         h, s_, v = colorsys.rgb_to_hsv(*(q / 255.0 for q in p[:3]))
-                        if p[3] == 255 and v > 0.14 and s_ > 0.25 and not _skin(p):
+                        if p[3] == 255 and v > 0.14 and s_ > 0.1 and not _skin(p):   # (pastels too: the Pearl outfit)
                             r, g, b = colorsys.hsv_to_rgb(th, ts, min(1, v * (0.45 + tv)))
                             out.putpixel((cx + x, cy + y), (int(r * 255), int(g * 255), int(b * 255), p[3]))
     out.save(os.path.join(CH, "hi_%s.png" % name))

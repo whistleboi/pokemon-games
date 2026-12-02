@@ -243,6 +243,7 @@ kalos_b14e             kalos    story
 kalos_b14g             kalos    story
 kalos_exclusives       kalos    story
 kalos_closeout         kalos    story
+kalos_flowers         kalos    forms
 kalos_b15gym           kalos    story
 kalos_b15ride          kalos    story
 kalos_b14d             kalos    story
@@ -363,3 +364,4 @@ hisui_live3d           hisui    live3d
 hisui_engine           hisui    start,dex
 hisui_pilot            hisui    story,start
 hisui_b1               hisui    story,maps
+hisui_b2               hisui    story,maps

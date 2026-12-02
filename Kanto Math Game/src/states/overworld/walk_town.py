@@ -2291,11 +2291,11 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "room", None):
             return
         if not w or w.get("show") not in ("snow", "rain"):
-            from src.world import weather_fx   # (12-01: the day's Snow, falling over the town - src/world/weather_fx.py)
-            _l = self._live()
-            if (weather_fx.snowing(self.game, self.area_key) and weather_fx.outdoor_area(self.game, self.area_key)
-                    and not (_l and getattr(_l[0], "indoor", False))):   # (a tower or a cave walked as a town: no sky)
-                weather_fx.draw_snow(screen, view)
+            from src.world import weather_fx   # (12-01: the day's weather - rain, sun, sand, snow - over the town: src/world/weather_fx.py)
+            _w = weather_fx.shown(self.game, self.area_key)
+            _l = self._live() if _w else None
+            if _w and not (_l and getattr(_l[0], "indoor", False)):   # (a tower or a cave walked as a town: no sky)
+                weather_fx.draw(screen, view, _w)
             return
         if w.get("show") == "rain":   # (5.7's heavy rain over Shamouti while you look for the Fire Sphere: dark sky, streaks)
             veil = pygame.Surface(view.size, pygame.SRCALPHA)
@@ -2706,6 +2706,8 @@ class WalkTownState(TownWalkUps, CityState):
             fx, fy = self._live_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5   # (wz: a Johto room's moved grid put back on the real room, 11-21)
         py = self._live_height(fx, fy)
+        return live3d.play_cam(px, py, pz)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
             px, pz = px + _z[1][0], pz + _z[1][1]
