@@ -2285,6 +2285,27 @@ for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
 
 
+# ---- the balloon races (Jordan 12-02: "build it now"): Taggart at the file's own four balloon-race hosts (Fieldlands,
+# Coastlands, Highlands, Icelands), once Braviary carries you - src/minigames/balloon_race.py; a prize on each first win
+# (ours: PLA's race prizes aren't in our dumps)
+TAGGART = "sheet:hi_villager_m.png"
+for _k, _gk, (_tx, _ty), _course, _prize in (
+        ("DEERTRACK_HEIGHTS", "DEERTRACK_HEIGHTS", (21, 114), "ha_area01", {"STAR_PIECE": 1, "RARE_CANDY": 2}),
+        ("TOMBOLO_WALK", "TOMBOLO_WALK", (10, 14), "ha_area03", {"STAR_PIECE": 2, "RARE_CANDY": 3}),
+        ("MOONVIEW_ARENA", "MOONVIEW_ARENA", (76, 81), "ha_area04", {"COMET_SHARD": 1, "RARE_CANDY": 3}),
+        ("ICEPEAK_CAMP", "ICEPEAK_CAMP", (79, 39), "ha_area05", {"COMET_SHARD": 1, "RARE_CANDY": 5})):
+    _m = MAPS[_key(_k)]
+    _x, _y = _reach_near(_m, _tx, _ty)
+    _add(_m, _gk, _x, _y, [
+        _say("Balloon race", "Taggart: Balloon races, on the wings of a Braviary! Come back once one carries you.",
+             _look=TAGGART, condition=["not:hi_ride_braviary"]),
+        _ev("Balloon race", TAGGART, {"minigame": "balloon_race", "course": _course, "prize_flag": "hi_balloon_%s" % _course,
+                                      "prize": _prize, "won": ["Taggart: Splendid flying! Here's your prize."],
+                                      "lines": ["Taggart: Ready? Steer Braviary into the balloons and answer to pop them!"]},
+            ["hi_ride_braviary"]),
+    ], snap=False)
+
+
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)
 # The game's own buried things: each area's "search_items" (kanto_handoff/hisui_rom_tools/content/areas/<area>.json) -
 # a spot and up to five around it, where Ursaluna's nose finds something (loot table "common_01", not in our dumps: our

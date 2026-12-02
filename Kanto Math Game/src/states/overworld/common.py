@@ -1069,6 +1069,25 @@ def _run_story_event(state, key, check, show):
             game.change_state(state)
         _say_then(state, list(lines), lambda: game.change_state(MantineSurf(game, surfed, course=ev.get("course", 1))))
         return
+    if ev.get("minigame") == "balloon_race":   # (Legends: Arceus's balloon races on Braviary: src/minigames/balloon_race.py;
+        from src.minigames.balloon_race import BalloonRace   #  Hisui, Jordan 12-02. "prize" {item: n} once, on the first win:
+                                                             #  "prize_flag")
+
+        def raced(won):
+            out = []
+            pf = ev.get("prize_flag")
+            if won and pf and not story.story_flags.get(pf):
+                story.story_flags[pf] = True
+                for k, n in (ev.get("prize") or {}).items():
+                    story.add_item(k, int(n))
+                    out.append(f"{game.player_name} received {int(n)} {forms.item_label(k).upper()}!")
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+            if out:
+                show(_resolve_lines(game, (ev.get("won") or []) + out))
+        _say_then(state, list(lines), lambda: game.change_state(BalloonRace(game, raced, course=ev.get("course", "ha_area01"))))
+        return
     if ev.get("minigame") == "poke_finder":   # (the Rotom Dex's camera at a USUM photo spot: src/minigames/poke_finder.py;
         from src.minigames.poke_finder import PokeFinder   #  Alola after closing, A5)
 
