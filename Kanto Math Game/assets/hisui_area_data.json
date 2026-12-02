@@ -313,7 +313,8 @@
     "STAR_8",
     "STAR_9",
     "STAR_10"
-   ]
+   ],
+   "follower_gap": 2
   }
  },
  "GAME_TEXT": {
