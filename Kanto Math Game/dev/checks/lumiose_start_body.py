@@ -107,6 +107,18 @@ check(not any(isinstance(c, dict) and c.get("text") == "Train attendant" for o i
 story.story_flags["lumiose_active"] = True
 story.visited_region_set.discard("KALOS"); story.story_flags.pop("unlocked_kalos_badges", None)   # (step 4 walked Kalos's Lumiose only to look: a Lumiose player hasn't been to Kalos)
 
+print("4b) The story level cap climbs with Z-A's story (no Gyms: REGION_START level_ladder; the encyclopedia 12-01)")
+from src.world import levels
+_keep = dict(story.story_flags)
+_caps = []
+for _f in (None, "za_mm01", "za_mm24", "za_mm36_partner", "za_royale_14"):
+    if _f:
+        story.story_flags[_f] = True
+    _caps.append(levels.story_level_cap(story))
+story.story_flags.clear(); story.story_flags.update(_keep)
+check(story.get_current_region() == "LUMIOSE" and _caps == sorted(_caps) and _caps[0] <= 8 and _caps[2] >= 50 and _caps[-1] >= 80,
+      f"Lv. cap through Z-A: start, Bag Thief, Rank C, Ange Floette, before L ({_caps})")
+
 print("5) After Z-A's post-game: a move")
 check(not story.is_region_champion("LUMIOSE"), "not before Z-A's last mission")
 story.story_flags["za_mm42"] = True
