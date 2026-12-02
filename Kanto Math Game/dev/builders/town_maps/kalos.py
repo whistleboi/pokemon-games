@@ -7005,6 +7005,75 @@ def _gurkinn(o):
 _gurkinn(MAPS["SHALOUR_CITY"])
 
 
+# Pokemon in their own forms on the map and in their fights' intros (Jordan 12-01): each Rogue Mega as its Mega (the
+# follower packs' <species>_mega sheets; looks and "ow:" sprites by the form's id in FORM_MAP - Hoenn's Megas, Kalos's
+# Mega Hawlucha), Zygarde's test at Hotel Z as the 10% Forme and on the roof as the Complete Forme (Jordan's sheet), AZ's
+# Floette and Ange's fight as the Eternal Flower (Gen 9 pack: no Mega Floette walking art). No Mega sheet - Froslass,
+# Barbaracle - stays its plain look.
+def _form_ids():
+    here = os.path.dirname(os.path.abspath(__file__))
+    assets = os.path.normpath(os.path.join(here, "..", "..", "..", "assets"))
+    fm = {}
+    for f in sorted(os.listdir(assets)):
+        if f.endswith("area_data.json"):
+            fm.update(json.load(open(os.path.join(assets, f), encoding="utf-8")).get("FORM_MAP") or {})
+    sheets = set(os.listdir(os.path.join(assets, "dungeon", "followers")))
+    out = {}
+    for k, v in fm.items():
+        if isinstance(v, dict) and "%s_%s.png" % (v.get("id"), v.get("form")) in sheets:
+            out.setdefault((int(v["id"]), str(v["form"])), int(k))
+    return out
+
+
+_FORM_ID = _form_ids()
+
+
+def _rogue_megas(o):
+    if isinstance(o, list):
+        for v in o:
+            _rogue_megas(v)
+    elif isinstance(o, dict):
+        b = o.get("battle") if isinstance(o.get("battle"), dict) else None
+        if b and str(b.get("sprite", "")).startswith("ow:") and b.get("mega") and str(b.get("name", "")).startswith("Rogue Mega"):
+            pid = int(str(b["sprite"])[3:])
+            if (pid, "mega") in _FORM_ID:
+                b["sprite"] = "ow:%d" % _FORM_ID[(pid, "mega")]
+        if str(o.get("text", "")).startswith("Rogue Mega") and str(o.get("_look", "")).startswith("mon:"):
+            pid = int(str(o["_look"])[4:])
+            if (pid, "mega") in _FORM_ID:
+                o["_look"] = "mon:%d" % _FORM_ID[(pid, "mega")]
+        for v in list(o.values()):
+            if isinstance(v, (dict, list)):
+                _rogue_megas(v)
+
+
+def _set_form_look(o, text, needs, look, sprite=None):
+    """Everyone named `text` (whose condition or event mentions `needs`, if given): this look, and their fight this sprite."""
+    if isinstance(o, list):
+        for v in o:
+            _set_form_look(v, text, needs, look, sprite)
+    elif isinstance(o, dict):
+        if str(o.get("text", "")).strip() == text and (needs is None or needs in json.dumps([o.get("condition"), o.get("event")])):
+            if str(o.get("_look", "")).startswith("mon:"):
+                o["_look"] = look
+            b = o["event"].get("battle") if isinstance(o.get("event"), dict) else None
+            if sprite and isinstance(b, dict):
+                b["sprite"] = sprite
+        for v in list(o.values()):
+            if isinstance(v, (dict, list)):
+                _set_form_look(v, text, needs, look, sprite)
+
+
+for _k in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST", "LUMIOSE_PLAZAS",
+           "LUMIOSE_PLAZAS_SOUTH", "LUMIOSE_CENTRICO", "LYSANDRE_LABS"):
+    _rogue_megas(MAPS[_k])
+_set_form_look(MAPS["LUMIOSE_PLAZAS"], "Zygarde", '"za_mm10"', "mon:6001", "ow:6001")    # (the test: the 10% Forme)
+_set_form_look(MAPS["LUMIOSE_CITY"], "Black Pokemon", None, "mon:6001")                 # (by Le Nah: the 10% Forme, not yet named)
+_set_form_look(MAPS["LUMIOSE_CENTRICO"], "Zygarde", "za_mm42_rise", "mon:6002")          # (the roof: the Complete Forme)
+_set_form_look(MAPS["LUMIOSE_PLAZAS"], "Floette", None, "mon:6003")                      # (AZ's: the Eternal Flower)
+_set_form_look(MAPS["LUMIOSE_CENTRICO"], "Ange Floette", None, "mon:6003", "ow:6003")
+
+
 # ======================================================================== Lumiose City, its own region (12-01)
 # Jordan via the hub: Lumiose City on the start screen begins Legends Z-A; Kalos no longer leads into it. The Z-A region
 # (REGION_START LUMIOSE, "shares_areas") plays on these same walked Lumiose maps while flag lumiose_active is set: every
