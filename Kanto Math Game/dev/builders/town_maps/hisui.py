@@ -1501,7 +1501,7 @@ for _m in MAPS.values():
 # the Origin Ore at Primeval Grotto (Charm); the Origin Ball; the Origin Forme battle; the festival - the credits.
 # Teams: the game's own trainer files (trdata_trainer08_01 Beni, 09_01 Kamado, 01_02 Charm). Stand-ins, the Hisui
 # session's to swap (questions sent 12-02): the plume / fang / claw / chain / ore / Origin Ball and Space / Time Balms are
-# bag items by key; Jubilife isn't shut while you're banished; the legends are Kalos's "legend" event (a catchable boss);
+# bag items by key; while you're banished Jubilife is shut (Aspiration Hill barred, the camps' way home hidden); the legends are Kalos's "legend" event (a catchable boss);
 # the Origin Forme is the plain species named so, fought as a boss (no balm gauge yet); the credits are the flag hi_credits.
 KEYS.update({"VERITY_CAVERN": "HISUI_VERITY_CAVERN", "VALOR_CAVERN": "HISUI_VALOR_CAVERN", "ACUITY_CAVERN": "HISUI_ACUITY_CAVERN"})
 COGITA, BENI, MELLI6 = "sheet:hi_elder_f2.png", "sheet:hi_beni.png", "sheet:hi_melli.png"   # (Cogita: an elder sheet, stand-in)
@@ -1560,6 +1560,11 @@ PORTAL["theme"] = "cave"
 SUMMIT = _base("TEMPLE_OF_SINNOH")
 _wire("STONE_PORTAL", PORTAL, {"CELESTICA_RUINS": 1, "TEMPLE_OF_SINNOH": 1})
 _wire("CELESTICA_RUINS", HIGH_MAPS["CELESTICA_RUINS"], {"STONE_PORTAL": 1})
+for _d in GEO["CELESTICA_RUINS"]["doors"]:   # (the encyclopedia, 12-02: the portal waits for mission 17 - you're taken back first)
+    if _d.get("to") == "STONE_PORTAL":
+        HIGH_MAPS["CELESTICA_RUINS"].setdefault("barred", []).append({
+            "tiles": [[_d["x"], _d["y"]]], "until": {"condition": ["hi_reinstated"]},
+            "lines": ["Guard: The Stone Portal is shut. No one goes up the mountain without the Galaxy Team's say-so."]})
 _wire("TEMPLE_OF_SINNOH", SUMMIT, {"STONE_PORTAL": 1})
 STAIR_FOOT, STAIR_TOP, SKY = _base("TEMPLE_STAIRWAY"), _base("TEMPLE_STAIRWAY_TOP"), _base("TEMPLE_OF_SINNOH_SKY")
 for _m in (STAIR_FOOT, STAIR_TOP, SKY):
@@ -2156,6 +2161,8 @@ _STEPS = [   # area, the flag that opens it, the flag it gives, camp words, fini
         "Irida: Then come along, all of you. There's somewhere we have to be before morning!"]),
 ]
 _GATE_MAI = []
+_BRIEF = {"ha_area02": ("Warden Melli", MELLI), "ha_area03": ("Warden Gaeric", GAERIC), "ha_area04": ("Warden Sabi", SABI),
+          "ha_area05": ("Irida", IRIDA)}   # (the encyclopedia, 12-02: the brief's words are theirs, so are the people)
 for _area, _open, _done, _camp_words, _end in _STEPS:
     _cm, _cx, _cy = _camp_land(_area)
     _name = CAMPS[_area][3]
@@ -2163,7 +2170,7 @@ for _area, _open, _done, _camp_words, _end in _STEPS:
                          [_open, "not:" + _done], flag=_done + "_go"))
     _cmaps = next(d for d in (FIELD_MAPS, MIRE_MAPS, COAST_MAPS, HIGH_MAPS, ICE_MAPS) if _cm in d)
     _add6(_cmaps[_cm], _cm, _cx + 2, _cy + 1, [
-        _ev("Warden Mai", MAI, dict({"flag": _done + "_brief", "lines": [_camp_words]},
+        _ev(*_BRIEF.get(_area, ("Warden Mai", MAI)), dict({"flag": _done + "_brief", "lines": [_camp_words]},
                                    **({"gift_item": {"AGUAV_BERRY": 10}} if _area == "ha_area02" else {})),
             [_done + "_go", "not:" + _done + "_brief"]),
         _say("Warden Mai", "Mai: Three '?' spots on your map - catch or beat what's gathered there.", _look=MAI,
@@ -2549,7 +2556,7 @@ _rq(5, "Sho", V_M, ("J", 34, 40), 1, ["Sho: Awesome people carry loads of Poke B
     [_RQW + "item:POKE_BALLS:5"], ["Sho: Five Poke Balls! I'm awesome now."], gift={"STARDUST": 1},
     take={"POKE_BALLS": 5}, wait="Sho: Five Poke Balls, please!")
 _rq(7, "Miki", GUARD_F, ("J", 70, 34), 1, ["Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't"
-                                            " back. Could you look - in the evening?"],
+                                            " back. Could you look - after dark?"],
     ["hi_rq7_found"], ["Miki: The Drifloon wouldn't let him go? ...Well, he's home now. Thank you!"], gift={"STAR_PIECE": 1},
     spots=[("PRELUDE_BEACH", 40, 30, "mon:425", "Taki and a Drifloon",
             {"flag": "hi_rq7_found", "lines": ["Taki: My Drifloon friend won't let go of me! ...Oh, it's letting go now. I'll head home."]},
@@ -2582,7 +2589,7 @@ _rq(16, "Sanqua", "sheet:hi_villager_m.png", ("J", 64, 22), 1,
     spots=[("J", 66, 20, "mon:172", "A little shadow", {"flag": "hi_rq16_found", "lines": [
         "It's a Pichu! It squeaks happily - it must know Sanqua."]}, ["time:night"])])
 _dex(17, "Kichi", V_M, ("J", 24, 48), 1, 421, "Cherrim")
-_rq(19, "Yota", V_M, ("J", 48, 24), 1, ["Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Catch it?"],
+_rq(19, "Yota", V_M, ("J", 48, 24), 1, ["Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Find it for me?"],
     ["hi_rq19_met"], ["Yota: You found it! A Ponyta like no other."], gift={"STAR_PIECE": 1},
     spots=[("HORSESHOE_PLAINS", 60, 40, "mon:77", "A peculiar Ponyta", _meet(77, 15, "hi_rq19_met", shiny=True), [])])
 _rq(20, "Paira", V_F, ("J", 36, 22), 1, ["Paira: A red will-o'-the-wisp on Windswept Run, at night! Catch it to show Waka"
@@ -2700,16 +2707,18 @@ _rq(29, "Anise", V_F, ("J", 46, 40), 2, ["Anise: Bitter leaves make good medicin
     wait="Anise: A three-leaved Pokemon, from the Mirelands!")
 _rq(31, "Camp builder", GUARD_M, ("SCARLET_BOG", 60, 40), 2, ["Builder: Stunky keep stinking out the camp site. Drive"
                                                                 " them off?"],
-    [], ["Builder: Fresh air at last! The Bogbound Camp's yours to use."], gift={"STAR_PIECE": 1},
-    battle={"name": "Stunky pack", "class": "WILD", "sprite": "security.png", "team": [434, 434, 434], "levels": [24, 24, 25]})
+    ["hi_rq31_met"], ["Builder: Fresh air at last! The Bogbound Camp's yours to use."], gift={"STAR_PIECE": 1},
+    spots=[("SCARLET_BOG", 56, 44, "mon:434", "Three Stunky", {"world": "hisui_requests", "horde": [434, 434, 434],
+                                                                "level": 24, "flag": "hi_rq31_met", "lines": []}, [])])
 _rq(32, "Martia", DIAMOND, ("DIAMOND_SETTLEMENT", 40, 34), 2,
     ["Martia: My Psyduck's head hurts so. A man from my home in Jubilife has a Secret Medicine..."],
     ["hi_rq32_medicine"], ["Martia: Its headache's gone! Thank you!"], gift={"STAR_PIECE": 1},
     spots=[("J", 30, 36, V_M, "A man from the Mirelands", {"flag": "hi_rq32_medicine", "lines": [
         "Man: For Martia's Psyduck? Take this Secret Medicine to her."]}, [])])
 _rq(36, "Odo", V_M, ("SCARLET_BOG", 64, 44), 2, ["Odo: My plants want water - a Pokemon that knows Water Pulse would help."],
-    ["party_move:WATER-PULSE"], ["Odo: The 'tree' was a Sudowoodo all along! Thank you."], gift={"STAR_PIECE": 1},
-    battle={"name": "Angry Sudowoodo", "class": "WILD", "sprite": "security.png", "team": [185], "levels": [26]})
+    ["hi_rq36_met"], ["Odo: The 'tree' was a Sudowoodo all along! Thank you."], gift={"STAR_PIECE": 1},
+    spots=[("SCARLET_BOG", 68, 46, "mon:185", "A strange tree", dict(_meet(185, 26, "hi_rq36_met"), lines=[
+        "You water the 'tree' with Water Pulse - it jumps up, furious! A Sudowoodo!"]), ["party_move:WATER-PULSE"])])
 _show(37, "Risa", V_F, ("J", 52, 52), 2, 114, ["Risa: A Pokemon covered in blue vines - the smell takes me home. Show me?"],
       ["Risa: A Tangela! That scent..."])
 _rq(38, "Zeke", V_M, ("J", 34, 18), 2, ["Zeke: My sister Wanda's lost in the Mirelands! Your Ursaluna could sniff her out."],
@@ -2722,8 +2731,10 @@ _rq(40, "Yojiro", V_M, ("J", 64, 30), 2, ["Yojiro: I lost my charm in a Mireland
 # -- the Cobalt Coastlands (rank 3)
 _rq(46, "Gully", V_F, ("GINKGO_LANDING", 30, 50), 3, ["Gully: Yorrich went to build the Coastlands Camp and hasn't come"
                                                         " back. Find him?"],
-    ["hi_rq46_won"], ["Gully: Chatot scared him stiff? Thanks for chasing them off!"], gift={"STAR_PIECE": 1},
-    battle={"name": "Chatot flock", "class": "WILD", "sprite": "security.png", "team": [441, 441], "levels": [34, 35]})
+    ["hi_rq46_met"], ["Gully: Chatot scared him stiff? Thanks for chasing them off!"], gift={"STAR_PIECE": 1},
+    spots=[("GINKGO_LANDING", 60, 40, "mon:441", "Yorrich and the Chatot", {"world": "hisui_requests", "horde": [441, 441],
+                                                                             "level": 34, "flag": "hi_rq46_met",
+                                                                             "lines": ["Yorrich: H-help! These Chatot won't let me be!"]}, [])])
 _rq(49, "Hiko", V_M, ("GINKGO_LANDING", 34, 56), 3, ["Hiko: An Aipom stole my pack! It ran to Aipom Hill."],
     ["hi_rq49_met"], ["Hiko: My pack! Thank you."], gift={"STAR_PIECE": 1},
     spots=[("AIPOM_HILL", 40, 40, "mon:190", "An Aipom with a pack", _meet(190, 34, "hi_rq49_met"), [])])
@@ -2762,8 +2773,10 @@ _rq(76, "Morel", V_M, ("HEARTS_CRAG", 40, 40), 5, ["Morel: A Swinub's nose finds
                                                                   "lines": ["Your Swinub digs... a mushroom!"]}, ["party_has:220"])
            for hx, hy, f in ((30, 30, "hi_rq76_a"), (50, 40, "hi_rq76_b"), (40, 60, "hi_rq76_c"))])
 _rq(77, "Zeke", V_M, ("DEERTRACK_HEIGHTS", 30, 110), 5, ["Zeke: Wanda's in the Fieldlands and Paras are after her!"],
-    ["hi_rq77_won"], ["Zeke: Safe again. Thank you!"], gift={"STAR_PIECE": 1}, cond=["hi_rq69_done"],
-    battle={"name": "Paras", "class": "WILD", "sprite": "security.png", "team": [46, 46, 46], "levels": [20, 20, 21]})
+    ["hi_rq77_met"], ["Zeke: Safe again. Thank you!"], gift={"STAR_PIECE": 1}, cond=["hi_rq69_done"],
+    spots=[("NATURES_PANTRY", 40, 40, "mon:46", "Wanda and the Paras", {"world": "hisui_requests", "horde": [46, 46, 46],
+                                                                        "level": 20, "flag": "hi_rq77_met",
+                                                                        "lines": ["Wanda: Paras everywhere! Help!"]}, [])])
 _rq(78, "Brice", V_M, ("ICEPEAK_CAMP", 30, 30), 5, ["Brice: Craig from the Construction Corps went missing by the falls."],
     ["hi_rq78_found"], ["Brice: Craig's back! The Icepeak Camp's open for you."], gift={"STAR_PIECE": 1},
     spots=[("ICEBOUND_FALLS", 40, 40, GUARD_M, "Craig", {"flag": "hi_rq78_found", "lines": ["Craig: Lost in the snow... thanks!"]}, [])])
@@ -2782,8 +2795,9 @@ _rq(83, "Keaka", V_M, ("WHITEOUT_VALLEY", 14, 70), 5, ["Keaka: Five of my snow-w
             {"flag": "hi_rq83_%d" % i, "lines": ["The little Vulpix yips and runs home."]}, []) for i in range(5)])
 _dex(84, "Dominia", V_F, ("J", 58, 20), 5, 712, "Bergmite")
 _rq(86, "Wanda", V_F, ("WHITEOUT_VALLEY", 18, 74), 5, ["Wanda: Now Zeke's the one who's lost! A Glalie cornered him."],
-    ["hi_rq86_won"], ["Wanda: My brother's safe! Thank you."], gift={"STAR_PIECE": 1}, cond=["hi_rq77_done"],
-    battle={"name": "Glalie", "class": "WILD", "sprite": "security.png", "team": [362], "levels": [55]})
+    ["hi_rq86_met"], ["Wanda: My brother's safe! Thank you."], gift={"STAR_PIECE": 1}, cond=["hi_rq77_done"],
+    spots=[("AVALANCHE_SLOPES", 60, 60, "mon:362", "Zeke and a Glalie", dict(_meet(362, 55, "hi_rq86_met"), lines=[
+        "Zeke: That Glalie's had me cornered for hours!"]), [])])
 _rq(89, "Adaman", ADAMAN, ("DIAMOND_SETTLEMENT", 44, 30), 5, ["Adaman: Our clan's treasure goes to someone strong. Battle me!"],
     [], ["Adaman: The Diamond Clan's treasure - it's yours."], gift={"ADAMANT_ORB": 1}, cond=["beat_hisui_champion"],
     battle={"name": "Adaman", "class": "CLAN_LEADER", "sprite": "adaman.png", "team": [470, 197, 134], "levels": [64, 32, 32]})
@@ -2825,7 +2839,7 @@ _rq(27, "Miller", V_M, ("J", 22, 54), 1, ["Miller: The fields need plowing. Lend
     ["party_type:GROUND"], ["Miller: Plowed! More fields for the farm."], gift={"STAR_PIECE": 1}, flag_also=["hi_farm_1"],
     wait="Miller: A Ground-type Pokemon, please!")
 _rq(42, "Miller", V_M, ("J", 22, 58), 3, ["Miller: The fields need water now. A Pokemon with a Water-type move?"],
-    ["party_type:WATER"], ["Miller: Watered! More fields."], gift={"STAR_PIECE": 1}, flag_also=["hi_farm_2"],
+    [_RQW + "move_type:WATER"], ["Miller: Watered! More fields."], gift={"STAR_PIECE": 1}, flag_also=["hi_farm_2"],
     cond=["hi_rq27_done"], wait="Miller: Something that can water the fields, please!")
 _rq(60, "Miller", V_M, ("J", 26, 58), 4, ["Miller: Rocks in the fields! A Pokemon that knows Rock Smash?"],
     ["party_move:ROCK-SMASH"], ["Miller: Smashed! More fields."], gift={"STAR_PIECE": 1}, flag_also=["hi_farm_3"],

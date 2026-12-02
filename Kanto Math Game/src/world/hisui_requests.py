@@ -5,6 +5,7 @@ hi_rq<number>_task / _done; the game's own shown request numbers).
 Conditions "world:hisui_requests:<arg>":
 - "item:<KEY>:<n>": at least n of an item (Poke Balls: the story's ball count, "POKE_BALLS").
 - "gender:<id>:<M|F>": a Pokemon of that species and gender with you.
+- "move_type:<TYPE>": a Pokemon with you knows a move of that type (#42: a Water-type move).
 - "form:<id>:<form>": a Pokemon of that species and form with you ("normal" = its plain form: West Sea Shellos).
 - "starter:<id>": the Hisui starter you picked was that one (the starter screen's flag "starter_hisui").
 Events {"world": "hisui_requests", ...}:
@@ -28,6 +29,14 @@ def condition(story, arg):
     if arg.startswith("item:"):
         _, key, n = arg.split(":")
         return _count(story, key) >= int(n)
+    if arg.startswith("move_type:"):
+        want = arg[10:].upper()
+        moves = story.game.assets.moves if hasattr(story.game.assets, "moves") else {}
+        if not moves:
+            import json, os
+            moves = json.load(open(os.path.join("assets", "moves.json"), encoding="utf-8"))
+        return any(p and any(str((moves.get(str(m).upper()) or {}).get("type", "")).upper() == want
+                             for m in (getattr(p, "moves", None) or [])) for p in story.player_team)
     if arg.startswith("form:"):
         _, sid, form = arg.split(":")
         return any(p and int(p.id) == int(sid) and str(getattr(p, "form", "normal") or "normal").lower() == form.lower()

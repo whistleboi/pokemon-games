@@ -44,10 +44,14 @@ OURS = {
     "Clover": "Firespit / ambush levels ours (Bulbapedia's rematch sets for the ambushes)",
     "Volo": "the pilot's Togepi 5 and the Mirelands' Togepi + Gible 22 from Bulbapedia's walkthrough",
     "Survey Corps Senior": "batches 1-2: Bulbapedia's walkthrough levels",
+    # (hisui-2, 12-02: request battles PLA scripts outside its trainer files - the text names the Pokemon, not a team)
+    "Ren": "request #35: PLA's Ursaring is a scripted battle, not in the trainer files; Lv. 25 ours (the Mirelands' rank)",
+    "Lucario's trainer": "request #88: a scripted battle, not in the trainer files; Lv. 55 ours (the Icelands' rank)",
 }
 # (to settle, 12-02: hisui-2's request battles whose team isn't one of the file's - check each against the request's own
 #  data, then fix it or move it to OURS with the reason; the check fails if one listed here already matches)
-REVIEW = {"Lucario's trainer", "Ren", "Paras", "Stunky pack", "Angry Sudowoodo", "Chatot flock", "Glalie"}
+REVIEW = set()   # (settled 12-02: the wild packs - Stunky, Sudowoodo, Chatot, Paras, Glalie - are wild meetings on the map now, not
+#  trainer battles; Ren and Lucario's trainer are OURS above)
 
 
 def battles():

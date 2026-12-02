@@ -10,8 +10,9 @@ When: an area has an outbreak today
   (hisui_areas "story_weather"), as PLA's request does;
 - after that, on a day its camp's weather is rain or snow (src/world/seasons.py, Hisui's climate) - PLA's own rule:
   rainstorms, blizzards in the Icelands.
-Today's outbreak picks SPOTS of the area's spots (by the date) and a pack for each (rare1 1 in 6, rare2 1 in 20, else a
-common one, by the file's rates). A spot holds PACK Pokemon (PLA's 8-10 are many math battles: ours are fewer): each
+Today's outbreak picks SPOTS of the area's spots (by the date) and a pack for each: a rare2 pack 1 in 20 (5%), a
+rare1 pack about 1 in 6 (17%), else a common one, each by the file's rates (the file's common lists hold the rare packs
+too, at rates 1-2: kept as the file has them). A spot holds PACK Pokemon (PLA's 8-10 are many math battles: ours are fewer): each
 walk-up meets one on the map; when the last is met, the spot is cleared. Clearing DONE spots in an area in a day sets
 "hi_mmo_done_<area>" (Mai's chain, batch 8). A cleared spot may leave an Aguav Berry (the file's 10%).
 

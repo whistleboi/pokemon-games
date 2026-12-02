@@ -2554231,7 +2554231,7 @@
      "event": {
       "flag": "hi_rq19_task",
       "lines": [
-       "Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Catch it?"
+       "Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Find it for me?"
       ]
      },
      "condition": [
@@ -2555706,7 +2555706,7 @@
      "event": {
       "flag": "hi_rq7_task",
       "lines": [
-       "Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't back. Could you look - in the evening?"
+       "Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't back. Could you look - after dark?"
       ]
      },
      "condition": [
@@ -2558088,7 +2558088,7 @@
      },
      "condition": [
       "hi_rq42_task",
-      "party_type:WATER",
+      "world:hisui_requests:move_type:WATER",
       "not:hi_rq42_done"
      ]
     },
@@ -2558104,7 +2558104,7 @@
      "condition": [
       "hi_rq42_task",
       "not:hi_rq42_done",
-      "not:party_type:WATER"
+      "not:world:hisui_requests:move_type:WATER"
      ]
     },
     {
@@ -2565586,39 +2565586,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq77_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Paras",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        46,
-        46,
-        46
-       ],
-       "levels": [
-        20,
-        20,
-        21
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq77_task",
-      "hi_rq77_won",
-      "not:hi_rq77_won"
-     ]
-    },
-    {
-     "text": "Zeke",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
-     "event": {
       "flag": "hi_rq77_done",
       "lines": [
        "Zeke: Safe again. Thank you!"
@@ -2565629,8 +2565596,7 @@
      },
      "condition": [
       "hi_rq77_task",
-      "hi_rq77_won",
-      "hi_rq77_won",
+      "hi_rq77_met",
       "not:hi_rq77_done"
      ]
     },
@@ -2568498,7 +2568464,7 @@
    "<...c......ccccccccc......c\".\".\"ccc......ccccccccccc\"\"\".\".ccccc..\"..\"....\"ccc..........cc.............cccccccccc........ccc...ccccccccccco",
    "<...cc......cccc.......c.c....\"ccc.\"\"\"\"cccccccccccc\"\"\".\"\".cccc\"\"...........cc\"........ccc.............cccccccccc.........c....ccccccccccoo",
    "<...cc.................ccc....ccc.....\"ccc.cccccc\"\"\"\"\"..c.cccc.............cccc.....ccc...................ccc.cc..............ccccccccoooo",
-   "<...cc..\"....................ccccc\"\"cccc...........\".\".\"c.cccc\"\"...........\"cccc..cccc....................c.c.cc..............cccccccooooo",
+   "<...cc..\"....................ccccc\"\"ccccN..........\".\".\"c.cccc\"\"...........\"cccc..cccc....................c.c.cc..............cccccccooooo",
    "<....cc...............\".....cccc..\"ccccc......\"......\"..cccccc\"...........\"....ccccc........................c................ccccccccooooo",
    "<.\"..ccc.c......cc......\"\"...cc....cc.\"........\".....cc\"\"ccccc.........\"..........cc.........................................ccccccccooooo",
    "<\"....cc.c....\"cc...\"...c..ccc...ccc.......\"\"........\"...ccc.....\"\"\".\".......................................................ccccccccooooo",
@@ -2568657,6 +2568623,28 @@
     "condition": [
      "beat_hisui_champion"
     ]
+   },
+   {
+    "text": "Wanda and the Paras",
+    "action": "EVENT",
+    "_look": "mon:46",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      46,
+      46,
+      46
+     ],
+     "level": 20,
+     "flag": "hi_rq77_met",
+     "lines": [
+      "Wanda: Paras everywhere! Help!"
+     ]
+    },
+    "condition": [
+     "hi_rq77_task"
+    ],
+    "no_tag": true
    },
    {
     "text": "Massive mass outbreak",
@@ -2576015,9 +2576003,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Melli",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_melli.png",
      "event": {
       "flag": "hi_db_mmo2_brief",
       "lines": [
@@ -2578906,7 +2578894,7 @@
    "<......ccc......................cccc........ccccc......oooooooo....................oooooo...ccc................ccc........cccc...................",
    "<......ccc.cc.........c............cc.......cccccc....ooooooooo...........c......ooooooooo..cc..........................c..ccc...................",
    "<......cccccc.......................c.......cc..cc....oooocoooo.N.........c...c..oooooooo............................c.....ccc...................",
-   "<....cc.ccccc.......................cc......c...ccc.....oooooo.......o...........oooooo.....................................cc...................",
+   "<....cc.ccccc.......................cc......c...ccc....Noooooo......No...........oooooo.....................................cc...................",
    "<.......cccccc.......cc.............ccc.....cc..ccc.................oo............oooo.....................................ccc.................c.",
    "<........ccc......cc.c...............cc......c..cccc................oo...ooo..............................................cccccc.................",
    "<.........ccc..cccccc................ccc.....c..cccc........cc....ooo.ooooooo.............................................cccc.ccc...............",
@@ -2579068,38 +2579056,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_security_m.png",
      "event": {
-      "flag": "hi_rq31_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Stunky pack",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        434,
-        434,
-        434
-       ],
-       "levels": [
-        24,
-        24,
-        25
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq31_task",
-      "not:hi_rq31_won"
-     ]
-    },
-    {
-     "text": "Camp builder",
-     "action": "EVENT",
-     "_look": "sheet:hi_security_m.png",
-     "event": {
       "flag": "hi_rq31_done",
       "lines": [
        "Builder: Fresh air at last! The Bogbound Camp's yours to use."
@@ -2579110,7 +2579066,7 @@
      },
      "condition": [
       "hi_rq31_task",
-      "hi_rq31_won",
+      "hi_rq31_met",
       "not:hi_rq31_done"
      ]
     },
@@ -2579149,35 +2579105,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_m.png",
      "event": {
-      "flag": "hi_rq36_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Angry Sudowoodo",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        185
-       ],
-       "levels": [
-        26
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq36_task",
-      "party_move:WATER-PULSE",
-      "not:hi_rq36_won"
-     ]
-    },
-    {
-     "text": "Odo",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_m.png",
-     "event": {
       "flag": "hi_rq36_done",
       "lines": [
        "Odo: The 'tree' was a Sudowoodo all along! Thank you."
@@ -2579188,8 +2579115,7 @@
      },
      "condition": [
       "hi_rq36_task",
-      "party_move:WATER-PULSE",
-      "hi_rq36_won",
+      "hi_rq36_met",
       "not:hi_rq36_done"
      ]
     },
@@ -2579207,6 +2579133,50 @@
      ]
     }
    ],
+   {
+    "text": "Three Stunky",
+    "action": "EVENT",
+    "_look": "mon:434",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      434,
+      434,
+      434
+     ],
+     "level": 24,
+     "flag": "hi_rq31_met",
+     "lines": []
+    },
+    "condition": [
+     "hi_rq31_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A strange tree",
+    "action": "EVENT",
+    "_look": "mon:185",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 185,
+     "level": 26,
+     "flag": "hi_rq36_met",
+     "at": [
+      68,
+      45
+     ],
+     "shiny": false,
+     "lines": [
+      "You water the 'tree' with Water Pulse - it jumps up, furious! A Sudowoodo!"
+     ]
+    },
+    "condition": [
+     "hi_rq36_task",
+     "party_move:WATER-PULSE"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Coin",
     "action": "EVENT",
@@ -2593432,7 +2593402,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc...c.........................ssccccssssssssssssssooooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c..cc..........................ssssssssssssssssssssoooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c.....ccc..........................ssssssssssssssssssssssooooooooooooooooooow",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc..........................sssssssssssssssssssssoooooooooooooooooooow",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...ccc..........................sssssssssssssssssssssoooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cc.......................c...ssssssssssssssssssssssooooooooooooooooooow",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.ccc.........c.................cc...ccc.sssssssssssssssssssssssooooooooooooooooooow",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc....ccc.......cc................cc..ccc..ssssssssssssssssssssssoooooooooooooooooooow",
@@ -2593552,6 +2593522,27 @@
     ],
     "no_tag": true
    },
+   {
+    "text": "Yorrich and the Chatot",
+    "action": "EVENT",
+    "_look": "mon:441",
+    "event": {
+     "world": "hisui_requests",
+     "horde": [
+      441,
+      441
+     ],
+     "level": 34,
+     "flag": "hi_rq46_met",
+     "lines": [
+      "Yorrich: H-help! These Chatot won't let me be!"
+     ]
+    },
+    "condition": [
+     "hi_rq46_task"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Gully",
@@ -2593573,37 +2593564,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_f.png",
      "event": {
-      "flag": "hi_rq46_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Chatot flock",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        441,
-        441
-       ],
-       "levels": [
-        34,
-        35
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq46_task",
-      "hi_rq46_won",
-      "not:hi_rq46_won"
-     ]
-    },
-    {
-     "text": "Gully",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
-     "event": {
       "flag": "hi_rq46_done",
       "lines": [
        "Gully: Chatot scared him stiff? Thanks for chasing them off!"
@@ -2593614,8 +2593574,7 @@
      },
      "condition": [
       "hi_rq46_task",
-      "hi_rq46_won",
-      "hi_rq46_won",
+      "hi_rq46_met",
       "not:hi_rq46_done"
      ]
     },
@@ -2593666,9 +2593625,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Gaeric",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_gaeric.png",
      "event": {
       "flag": "hi_db_mmo3_brief",
       "lines": [
@@ -2607022,6 +2606981,24 @@
    ]
   },
   "split": true,
+  "barred": [
+   {
+    "tiles": [
+     [
+      17,
+      14
+     ]
+    ],
+    "until": {
+     "condition": [
+      "hi_reinstated"
+     ]
+    },
+    "lines": [
+     "Guard: The Stone Portal is shut. No one goes up the mountain without the Galaxy Team's say-so."
+    ]
+   }
+  ],
   "hidden": {
    "108,113": "NUGGET",
    "115,112": "STAR_PIECE",
@@ -2612494,9 +2612471,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Warden Sabi",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_sabi.png",
      "event": {
       "flag": "hi_db_mmo4_brief",
       "lines": [
@@ -2624656,7 +2624633,7 @@
    "ccccccccccc...................ccc.............................................................cc..cccccccccccccccccccccc",
    "cccccccccccc.................ccc................................................/..............ccccccccccccccccccccccccc",
    "cccccccccccc......./c....c..cccc................................................c...........c...cccccccccccccccccccccccc",
-   "ccccccccccccc....c./cccccccccccc............................cc..................c..........cccc.cccccccccccccccccccccccc",
+   "ccccccccccccc....c./cccccccccccc...........................Ncc..................c..........cccc.cccccccccccccccccccccccc",
    "cccccccccccccc...c..cccccccccc..............................cc..................cc.........ccc..cccccccccccccccccccccccc",
    "ccccccccccccccc.....................................................N........ccccc.........cc...cccccccccccccccccccccccc",
    "ccccccccccccccc............................../.................................................N/.cccccccccccccccccccccc",
@@ -2624838,6 +2624815,29 @@
     },
     "condition": [
      "hi_rq83_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Zeke and a Glalie",
+    "action": "EVENT",
+    "_look": "mon:362",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 362,
+     "level": 55,
+     "flag": "hi_rq86_met",
+     "at": [
+      59,
+      60
+     ],
+     "shiny": false,
+     "lines": [
+      "Zeke: That Glalie's had me cornered for hours!"
+     ]
+    },
+    "condition": [
+     "hi_rq86_task"
     ],
     "no_tag": true
    },
@@ -2626132,35 +2626132,6 @@
      "action": "EVENT",
      "_look": "sheet:hi_villager_f.png",
      "event": {
-      "flag": "hi_rq86_won",
-      "heal": true,
-      "lines": [],
-      "battle": {
-       "name": "Glalie",
-       "class": "WILD",
-       "sprite": "security.png",
-       "team": [
-        362
-       ],
-       "levels": [
-        55
-       ],
-       "rewards": {
-        "balls": 3
-       }
-      }
-     },
-     "condition": [
-      "hi_rq86_task",
-      "hi_rq86_won",
-      "not:hi_rq86_won"
-     ]
-    },
-    {
-     "text": "Wanda",
-     "action": "EVENT",
-     "_look": "sheet:hi_villager_f.png",
-     "event": {
       "flag": "hi_rq86_done",
       "lines": [
        "Wanda: My brother's safe! Thank you."
@@ -2626171,8 +2626142,7 @@
      },
      "condition": [
       "hi_rq86_task",
-      "hi_rq86_won",
-      "hi_rq86_won",
+      "hi_rq86_met",
       "not:hi_rq86_done"
      ]
     },
@@ -2626192,9 +2626162,9 @@
    ],
    [
     {
-     "text": "Warden Mai",
+     "text": "Irida",
      "action": "EVENT",
-     "_look": "sheet:hi_mai.png",
+     "_look": "sheet:hi_irida.png",
      "event": {
       "flag": "hi_db_mmo5_brief",
       "lines": [
