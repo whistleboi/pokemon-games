@@ -2,7 +2,6 @@
  "_about": "Hisui (Pokemon Legends: Arceus), its own region (Jordan 12-01; kanto_handoff/ROADMAP_HISUI.md). Pilot data: REGION_START + texts. Places arrive with the pilot maps (hisui-2's tools). Loader entry, region tables and SET_ADULT hi_ are a main card.",
  "REGION_START": {
   "HISUI": {
-   "hidden": true,
    "order": 4.5,
    "subtitle": "LEGENDS: ARCEUS",
    "start_area": "PRELUDE_BEACH",

@@ -1276,7 +1276,7 @@
             {"text": "Route 203", "target_area": "SINNOH_ROUTE_203"},
             {"text": "Route 204", "target_area": "SINNOH_ROUTE_204"},
             {"text": "Route 218", "target_area": "SINNOH_ROUTE_218", "condition": "has_item:HM_SURF"},
-            {"text": "Space-Time Rift (Hisui)", "target_area": "JUBILIFE_VILLAGE", "condition": "has_coal_badge"}
+            {"text": "Space-Time Rift (Hisui)", "target_area": "PRELUDE_BEACH", "condition": "beat_sinnoh_champion"}
         ],
         "explore_options": [
             {"text": "Heal", "action": "HEAL"},
