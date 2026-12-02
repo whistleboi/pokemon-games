@@ -361,3 +361,4 @@ alola_totem            alola    battle
 hisui_tools            hisui    canon,report
 hisui_live3d           hisui    live3d
 hisui_engine           hisui    start,dex
+hisui_pilot            hisui    story,start
