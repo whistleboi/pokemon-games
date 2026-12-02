@@ -5371,7 +5371,8 @@ ROGUE_UP = 5
 
 def _rogue(m, at, key, pid, name, zlv, stone, cond, lines, won, gift=None):
     flag = ZA_ROGUE.setdefault(key, "za_rogue_" + key)
-    b = _za_battle("Rogue Mega " + name, "POKEMON", "b2_clerk_f.png", [pid], [zlv + int(ROGUE_UP / 0.3)], won,
+    b = _za_battle("Rogue Mega " + name, "POKEMON", "b2_clerk_f.png", [pid], [zlv + ROGUE_UP], won,   # (12-01: + ROGUE_UP; the
+    #  / 0.3 was the old post-League lift's scale, dropped with ZL - it put Rogue Mega Absol at Lv. 44, the encyclopedia)
                    mega=pid, is_boss_battle=True)
     _add_person(m, *_near_open(m, *at), {"text": "Rogue Mega " + name, "action": "EVENT", "_look": "mon:%d" % pid, "color": "RED",
                                          "condition": list(cond) + ["not:" + flag],
@@ -5395,6 +5396,11 @@ _rogue(LUMIOSE_SOUTH, (_NAH[0] + 2, _NAH[1] + 2), "absol", 359, "Absol", 28, "AB
         "(Your own Pokemon will have to do. Here it comes!)"],
        "(The Absol calms. Emma: wild Pokemon are Mega Evolving on their own - and it hurts them.)",
        gift={"gift_pokemon": 359, "gift_level": ZL(28)})
+for _sc in LUMIOSE_SOUTH["scenes"]:   # (12-01, the encyclopedia: a Lumiose City game starts with no Mega Ring - Kalos's came from
+    if _sc.get("flag") == "za_got_absol":   #  Korrina. Here, as Z-A: after the Rogue Mega Absol, AZ gives you yours)
+        _sc["call"] = list(_sc["call"]) + ["AZ: You calmed it without Mega Evolution. Take this Mega Ring - you will need it.",
+                                           "AZ: And the Absol, it seems, wants to go with you."]
+        _sc["event"]["gift_item"] = dict(_sc["event"]["gift_item"], MEGA_RING=1)
 for _o in LUMIOSE_SOUTH["people"]:
     if isinstance(_o, dict) and _o.get("text") == "Rogue Mega Absol":
         _o["text"], _o["_look"] = "Black Pokemon", "mon:718"   # (Zygarde, not yet named, leads you to it by Le Nah)

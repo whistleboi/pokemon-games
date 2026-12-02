@@ -73,7 +73,7 @@ print("1) the Journal and the list")
 ms = {m["id"]: m for m in json.load(open("assets/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 za = ["kalos_za%d" % i for i in range(200, 211)]
 check(all(ms.get(k, {}).get("type") == "SIDE" for k in za), f"side missions kalos_za200-210 ({sum(k in ms for k in za)} of 11)")
-qb = json.load(open("assets/quest_book.json", encoding="utf-8"))["KALOS"]
+qb = json.load(open("assets/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
 check(any(a["title"] == "Lumiose Side Missions" and len(a["chapters"]) == 11 for a in qb), "their own Quest Book arc")
 check(not any("!" in c["title"] + c["say"] for a in qb for c in a["chapters"] if c["mission"] in za), "no '!' in any title or line")
 
