@@ -2555463,7 +2555463,20 @@
     ]
    }
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "34,112": "COMET_SHARD",
+   "27,122": "TINY_MUSHROOM",
+   "23,120": "BALM_MUSHROOM",
+   "27,126": "STAR_PIECE",
+   "39,125": "RARE_BONE",
+   "115,55": "TINY_MUSHROOM",
+   "120,54": "RARE_BONE",
+   "113,52": "RARE_BONE",
+   "110,57": "COMET_SHARD",
+   "112,61": "BALM_MUSHROOM",
+   "119,60": "TINY_MUSHROOM"
+  }
  },
  "HORSESHOE_PLAINS": {
   "art": [
@@ -2556286,7 +2556299,15 @@
     111
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "88,65": "COMET_SHARD",
+   "83,70": "STARDUST",
+   "91,64": "TINY_MUSHROOM",
+   "80,63": "STARDUST",
+   "85,67": "NUGGET",
+   "90,71": "STARDUST"
+  }
  },
  "FLOARO_GARDENS": {
   "art": [
@@ -2557256,7 +2557277,15 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "70,63": "STARDUST",
+   "68,67": "STARDUST",
+   "68,56": "NUGGET",
+   "75,61": "TINY_MUSHROOM",
+   "70,64": "STARDUST",
+   "71,58": "REVIVE"
+  }
  },
  "HISUI_LAKE_VERITY": {
   "art": [
@@ -2558677,7 +2558706,13 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "146,3": "BALM_MUSHROOM",
+   "137,6": "COMET_SHARD",
+   "155,5": "NUGGET",
+   "143,7": "RARE_BONE"
+  }
  },
  "DEERTRACK_HEIGHTS": {
   "art": [
@@ -2558872,12 +2558907,17 @@
      "event": {
       "flag": "hi_ride_wyrdeer",
       "gift_item": {
-       "CELESTICA_FLUTE": 1
+       "CELESTICA_FLUTE": 1,
+       "MIND_PLATE": 1
       },
+      "world": "hisui_story",
+      "mount": "wyrdeer",
       "lines": [
        "Mai: You calmed Lord Kleavor! The whole clan owes you.",
        "Mai: Take this Celestica Flute. Play it, and my Wyrdeer will come to carry you - nobody crosses the Fieldlands faster!",
-       "{player_name} received the Celestica Flute! Wyrdeer can now be called."
+       "{player_name} received the Celestica Flute! Wyrdeer can now be called.",
+       "Wyrdeer nuzzles you... and drops an old plate in your hands. {player_name} received the Mind Plate!",
+       "(Play the Celestica Flute from the Bag to change your ride, or to get down.)"
       ]
      },
      "condition": [
@@ -2559379,7 +2559419,15 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "40,79": "STAR_PIECE",
+   "37,75": "RARE_BONE",
+   "45,83": "STAR_PIECE",
+   "31,77": "BIG_MUSHROOM",
+   "44,79": "COMET_SHARD",
+   "42,77": "STAR_PIECE"
+  }
  },
  "OBSIDIAN_FALLS": {
   "art": [
@@ -2559854,7 +2559902,15 @@
     5
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "12,26": "BALM_MUSHROOM",
+   "10,23": "TINY_MUSHROOM",
+   "21,17": "BALM_MUSHROOM",
+   "14,30": "BIG_MUSHROOM",
+   "11,32": "TINY_MUSHROOM",
+   "17,21": "BALM_MUSHROOM"
+  }
  },
  "SANDGEM_FLATS": {
   "art": [
@@ -2560500,7 +2560556,17 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "66,31": "TINY_MUSHROOM",
+   "64,30": "STARDUST",
+   "67,32": "REVIVE",
+   "66,37": "NUGGET",
+   "68,25": "RARE_BONE",
+   "64,34": "BIG_MUSHROOM",
+   "146,74": "BIG_MUSHROOM",
+   "144,66": "TINY_MUSHROOM"
+  }
  },
  "WINDSWEPT_RUN": {
   "art": [
@@ -2561343,7 +2561409,19 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "4,67": "TINY_MUSHROOM",
+   "5,71": "NUGGET",
+   "1,61": "BIG_MUSHROOM",
+   "3,65": "COMET_SHARD",
+   "106,28": "STAR_PIECE",
+   "107,29": "RARE_BONE",
+   "110,26": "COMET_SHARD",
+   "102,38": "TINY_MUSHROOM",
+   "104,33": "STARDUST",
+   "112,29": "BIG_MUSHROOM"
+  }
  },
  "NATURES_PANTRY": {
   "art": [
@@ -2562105,7 +2562183,21 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "119,18": "COMET_SHARD",
+   "112,26": "TINY_MUSHROOM",
+   "118,16": "BALM_MUSHROOM",
+   "125,25": "REVIVE",
+   "108,16": "STAR_PIECE",
+   "125,18": "BALM_MUSHROOM",
+   "37,97": "TINY_MUSHROOM",
+   "30,96": "REVIVE",
+   "44,97": "STARDUST",
+   "42,102": "STARDUST",
+   "23,96": "BALM_MUSHROOM",
+   "36,103": "BIG_MUSHROOM"
+  }
  },
  "THE_HEARTWOOD_NORTH": {
   "art": [
@@ -2562563,7 +2562655,15 @@
     108
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "67,68": "STAR_PIECE",
+   "69,69": "NUGGET",
+   "71,73": "RARE_BONE",
+   "64,79": "REVIVE",
+   "69,64": "BIG_MUSHROOM",
+   "67,60": "NUGGET"
+  }
  },
  "SANDGEM_FLATS_SOUTH": {
   "art": [
@@ -2563232,7 +2563332,15 @@
     83
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "73,17": "STAR_PIECE",
+   "68,13": "STAR_PIECE",
+   "64,16": "REVIVE",
+   "83,12": "TINY_MUSHROOM",
+   "76,19": "STARDUST",
+   "75,10": "STARDUST"
+  }
  },
  "RAMANAS_ISLAND": {
   "art": [
@@ -2563934,7 +2564042,14 @@
     86
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "131,80": "REVIVE",
+   "130,75": "RARE_BONE",
+   "123,79": "TINY_MUSHROOM",
+   "127,84": "TINY_MUSHROOM",
+   "127,69": "STAR_PIECE"
+  }
  },
  "THE_HEARTWOOD": {
   "art": [
@@ -2564496,7 +2564611,17 @@
     17
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "1,78": "STARDUST",
+   "7,71": "COMET_SHARD",
+   "118,39": "BIG_MUSHROOM",
+   "119,33": "COMET_SHARD",
+   "127,43": "COMET_SHARD",
+   "120,40": "STARDUST",
+   "113,40": "TINY_MUSHROOM",
+   "127,37": "TINY_MUSHROOM"
+  }
  },
  "GRANDTREE_ARENA": {
   "art": [
@@ -2564701,6 +2564826,26 @@
     {
      "text": "Warden Lian",
      "action": "EVENT",
+     "_look": "sheet:hi_lian.png",
+     "event": {
+      "flag": "hi_insect_plate",
+      "gift_item": {
+       "INSECT_PLATE": 1
+      },
+      "lines": [
+       "Lian: Lord Kleavor is himself again. Thank you, truly.",
+       "Lian: Before he ran off, he left this for you - an old stone plate. He wants you to have it.",
+       "{player_name} received the Insect Plate!"
+      ]
+     },
+     "condition": [
+      "hi_kleavor_calmed",
+      "not:hi_insect_plate"
+     ]
+    },
+    {
+     "text": "Warden Lian",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Lian: Lord Kleavor is himself again. Thank you, truly."
@@ -2564708,7 +2564853,7 @@
      },
      "_look": "sheet:hi_lian.png",
      "condition": [
-      "hi_kleavor_calmed"
+      "hi_insect_plate"
      ]
     }
    ],
@@ -2566245,7 +2566390,20 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "101,41": "STAR_PIECE",
+   "106,40": "COMET_SHARD",
+   "97,44": "RARE_BONE",
+   "105,33": "STARDUST",
+   "97,35": "RARE_BONE",
+   "102,32": "BALM_MUSHROOM",
+   "55,150": "STARDUST",
+   "55,152": "TINY_MUSHROOM",
+   "56,146": "BALM_MUSHROOM",
+   "63,150": "STARDUST",
+   "58,146": "NUGGET"
+  }
  },
  "DIAMOND_SETTLEMENT": {
   "art": [
@@ -2566510,6 +2566668,26 @@
     {
      "text": "Warden Arezu",
      "action": "EVENT",
+     "_look": "sheet:hi_arezu.png",
+     "event": {
+      "flag": "hi_meadow_plate",
+      "gift_item": {
+       "MEADOW_PLATE": 1
+      },
+      "lines": [
+       "Arezu: Lord Lilligant is dancing again. ...Thank you.",
+       "Arezu: It left this where it danced - a plate. I think it was meant for you.",
+       "{player_name} received the Meadow Plate!"
+      ]
+     },
+     "condition": [
+      "hi_lilligant_calmed",
+      "not:hi_meadow_plate"
+     ]
+    },
+    {
+     "text": "Warden Arezu",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Arezu: Lord Lilligant is dancing again. ...Thank you."
@@ -2566517,7 +2566695,7 @@
      },
      "_look": "sheet:hi_arezu.png",
      "condition": [
-      "hi_lilligant_calmed"
+      "hi_meadow_plate"
      ]
     }
    ]
@@ -2567190,7 +2567368,20 @@
    7,
    46
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "10,129": "COMET_SHARD",
+   "8,126": "COMET_SHARD",
+   "14,125": "COMET_SHARD",
+   "10,134": "STAR_PIECE",
+   "14,131": "BALM_MUSHROOM",
+   "133,118": "COMET_SHARD",
+   "125,126": "COMET_SHARD",
+   "133,116": "RARE_BONE",
+   "135,120": "REVIVE",
+   "138,115": "STARDUST",
+   "128,117": "TINY_MUSHROOM"
+  }
  },
  "HISUI_LAKE_VALOR": {
   "art": [
@@ -2567457,7 +2567648,12 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "79,84": "STARDUST",
+   "80,87": "STAR_PIECE",
+   "84,89": "STARDUST"
+  }
  },
  "GOLDEN_LOWLANDS": {
   "art": [
@@ -2568203,7 +2568399,14 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "68,83": "STARDUST",
+   "69,87": "STAR_PIECE",
+   "64,82": "BALM_MUSHROOM",
+   "75,87": "TINY_MUSHROOM",
+   "66,78": "TINY_MUSHROOM"
+  }
  },
  "HISUI_SOLACEON_RUINS": {
   "art": [
@@ -2569133,7 +2569336,17 @@
     "theme": "room"
    }
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "81,34": "STARDUST",
+   "76,36": "STAR_PIECE",
+   "90,31": "RARE_BONE",
+   "85,38": "RARE_BONE",
+   "88,37": "COMET_SHARD",
+   "74,27": "BIG_MUSHROOM",
+   "22,95": "STAR_PIECE",
+   "38,103": "BALM_MUSHROOM"
+  }
  },
  "BOLDEROLL_SLOPE": {
   "art": [
@@ -2569449,7 +2569662,14 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "47,33": "TINY_MUSHROOM",
+   "47,31": "STARDUST",
+   "42,40": "BALM_MUSHROOM",
+   "50,40": "STAR_PIECE",
+   "60,35": "STARDUST"
+  }
  },
  "GAPEJAW_BOG": {
   "art": [
@@ -2571227,7 +2571447,22 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "30,4": "TINY_MUSHROOM",
+   "15,2": "TINY_MUSHROOM",
+   "117,39": "TINY_MUSHROOM",
+   "117,42": "RARE_BONE",
+   "121,40": "STARDUST",
+   "121,46": "BALM_MUSHROOM",
+   "118,46": "TINY_MUSHROOM",
+   "24,94": "BIG_MUSHROOM",
+   "28,94": "RARE_BONE",
+   "23,97": "STAR_PIECE",
+   "23,92": "STARDUST",
+   "18,93": "STAR_PIECE",
+   "28,98": "STARDUST"
+  }
  },
  "DRONING_MEADOW": {
   "art": [
@@ -2572541,12 +2572776,15 @@
      "event": {
       "flag": "hi_ride_ursaluna",
       "gift_item": {
-       "MARSH_BALM": 10
+       "MARSH_BALM": 10,
+       "EARTH_PLATE": 1
       },
       "lines": [
        "Calaba: My Ursaluna, calm as a pond! You've earned the recipe - here are ten Marsh Balms for Lord Lilligant.",
        "Calaba: And Ursaluna will come when you play your flute. Its nose finds what's buried under the ground!",
-       "{player_name} received 10 Marsh Balms! Ursaluna can now be called."
+       "{player_name} received 10 Marsh Balms! Ursaluna can now be called.",
+       "Ursaluna digs at your feet and turns up an old plate. {player_name} received the Earth Plate!",
+       "(Ride Ursaluna to sniff out buried things: walk onto the spot it points you to and it digs.)"
       ]
      },
      "condition": [
@@ -2573297,7 +2573535,15 @@
     79
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "31,78": "REVIVE",
+   "41,76": "BIG_MUSHROOM",
+   "34,78": "RARE_BONE",
+   "29,78": "STARDUST",
+   "24,78": "BALM_MUSHROOM",
+   "32,72": "STARDUST"
+  }
  },
  "URSAS_RING": {
   "art": [
@@ -2573822,7 +2574068,15 @@
    71,
    35
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "85,51": "STAR_PIECE",
+   "82,50": "TINY_MUSHROOM",
+   "88,49": "REVIVE",
+   "87,53": "COMET_SHARD",
+   "84,52": "STAR_PIECE",
+   "84,49": "STARDUST"
+  }
  },
  "SOLACEON_RUINS_INSIDE": {
   "art": [
@@ -2576861,7 +2577115,11 @@
    "u",
    "a"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "2,82": "TINY_MUSHROOM",
+   "7,80": "STAR_PIECE"
+  }
  },
  "FIRESPIT_ISLAND": {
   "art": [
@@ -2577250,6 +2577508,26 @@
     {
      "text": "Warden Iscan",
      "action": "EVENT",
+     "_look": "sheet:hi_iscan.png",
+     "event": {
+      "flag": "hi_flame_plate",
+      "gift_item": {
+       "FLAME_PLATE": 1
+      },
+      "lines": [
+       "Iscan: The Coastlands have their lord again. ...I think I'll sleep for a week.",
+       "Iscan: Oh - Lord Arcanine dropped this for you before he went. A plate, warm as a hearth stone.",
+       "{player_name} received the Flame Plate!"
+      ]
+     },
+     "condition": [
+      "hi_arcanine_calmed",
+      "not:hi_flame_plate"
+     ]
+    },
+    {
+     "text": "Warden Iscan",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Iscan: The Coastlands have their lord again. ...I think I'll sleep for a week."
@@ -2577257,7 +2577535,7 @@
      },
      "_look": "sheet:hi_iscan.png",
      "condition": [
-      "hi_arcanine_calmed"
+      "hi_flame_plate"
      ]
     }
    ]
@@ -2578877,7 +2579155,12 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "133,93": "BIG_MUSHROOM",
+   "132,98": "RARE_BONE",
+   "128,100": "STARDUST"
+  }
  },
  "CASTAWAY_SHORE": {
   "art": [
@@ -2580437,7 +2580720,16 @@
    "u",
    "a"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "1,95": "TINY_MUSHROOM",
+   "2,89": "BALM_MUSHROOM",
+   "83,43": "BIG_MUSHROOM",
+   "87,41": "STAR_PIECE",
+   "76,35": "BALM_MUSHROOM",
+   "84,39": "COMET_SHARD",
+   "74,39": "NUGGET"
+  }
  },
  "VEILSTONE_CAPE": {
   "art": [
@@ -2582312,7 +2582604,11 @@
    "p",
    "e"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "71,27": "COMET_SHARD",
+   "78,26": "REVIVE"
+  }
  },
  "LUNKERS_LAIR": {
   "art": [
@@ -2583819,8 +2584115,12 @@
        "Palina: Iscan and Basculegion saved my life the day the old lord died. ...Don't tell anyone about us two, okay?",
        "Bandit: Thanks for the tip! That big Growlithe must be the new lord - we'll take him! See you on Firespit Island!",
        "Palina: The Miss Fortune sisters! They took the wrong one - but he's still one of mine!",
+       "Basculegion surfaces with something in its jaws - an old plate. {player_name} received the Splash Plate!",
        "{player_name} can now ride Basculegion across the water! Firespit Island is out to the north-east."
-      ]
+      ],
+      "gift_item": {
+       "SPLASH_PLATE": 1
+      }
      },
      "condition": [
       "hi_basculegion_food",
@@ -2584860,7 +2585160,17 @@
   "surf_exits": [
    "w"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "44,11": "REVIVE",
+   "45,7": "BALM_MUSHROOM",
+   "41,16": "BALM_MUSHROOM",
+   "111,94": "REVIVE",
+   "104,100": "COMET_SHARD",
+   "112,97": "NUGGET",
+   "98,93": "TINY_MUSHROOM",
+   "105,96": "COMET_SHARD"
+  }
  },
  "TRANQUILITY_COVE_WEST": {
   "art": [
@@ -2588796,7 +2589106,11 @@
    "p",
    "e"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "83,30": "STARDUST",
+   "80,18": "BIG_MUSHROOM"
+  }
  },
  "SANDS_REACH": {
   "art": [
@@ -2590062,7 +2590376,14 @@
    "u",
    "a"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "52,71": "STARDUST",
+   "51,64": "STARDUST",
+   "48,74": "RARE_BONE",
+   "53,75": "REVIVE",
+   "56,66": "RARE_BONE"
+  }
  },
  "AIPOM_HILL": {
   "art": [
@@ -2591919,7 +2592240,19 @@
    "a",
    "p"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "36,20": "RARE_BONE",
+   "41,15": "RARE_BONE",
+   "30,14": "REVIVE",
+   "41,24": "RARE_BONE",
+   "23,21": "REVIVE",
+   "108,86": "TINY_MUSHROOM",
+   "113,88": "STARDUST",
+   "110,81": "TINY_MUSHROOM",
+   "103,90": "BIG_MUSHROOM",
+   "101,85": "STAR_PIECE"
+  }
  },
  "DEADWOOD_HAUNT": {
   "art": [
@@ -2593097,7 +2593430,14 @@
    "u",
    "a"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "56,26": "BALM_MUSHROOM",
+   "54,34": "BIG_MUSHROOM",
+   "55,20": "STARDUST",
+   "58,30": "BIG_MUSHROOM",
+   "61,29": "STAR_PIECE"
+  }
  },
  "TOMBOLO_WALK": {
   "art": [
@@ -2594047,7 +2594387,11 @@
    "w",
    "u"
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "63,82": "RARE_BONE",
+   "68,79": "RARE_BONE"
+  }
  },
  "SEASIDE_HOLLOW": {
   "art": [
@@ -2594784,7 +2595128,14 @@
    27,
    66
   ],
-  "split": true
+  "split": true,
+  "hidden": {
+   "85,120": "BIG_MUSHROOM",
+   "75,128": "STARDUST",
+   "77,122": "BALM_MUSHROOM",
+   "93,122": "REVIVE",
+   "72,128": "RARE_BONE"
+  }
  },
  "CELESTICA_RUINS": {
   "art": [
@@ -2595406,7 +2595757,15 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "108,113": "NUGGET",
+   "115,112": "STAR_PIECE",
+   "113,110": "TINY_MUSHROOM",
+   "103,119": "COMET_SHARD",
+   "106,110": "BIG_MUSHROOM",
+   "100,112": "STARDUST"
+  }
  },
  "CLAMBERCLAW_CLIFFS": {
   "art": [
@@ -2595919,7 +2596278,13 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "51,92": "STAR_PIECE",
+   "65,87": "BIG_MUSHROOM",
+   "62,100": "TINY_MUSHROOM",
+   "59,85": "REVIVE"
+  }
  },
  "SACRED_PLAZA": {
   "art": [
@@ -2596341,7 +2596706,17 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "35,76": "TINY_MUSHROOM",
+   "32,80": "REVIVE",
+   "32,74": "RARE_BONE",
+   "38,71": "STARDUST",
+   "42,69": "TINY_MUSHROOM",
+   "133,77": "RARE_BONE",
+   "128,79": "TINY_MUSHROOM",
+   "138,75": "STARDUST"
+  }
  },
  "CELESTICA_TRAIL": {
   "art": [
@@ -2597160,7 +2597535,15 @@
     0
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "87,81": "STARDUST",
+   "77,80": "COMET_SHARD",
+   "84,88": "REVIVE",
+   "91,72": "BALM_MUSHROOM",
+   "87,85": "REVIVE",
+   "95,84": "TINY_MUSHROOM"
+  }
  },
  "SONOROUS_PATH": {
   "art": [
@@ -2598304,7 +2598687,15 @@
     74
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "130,84": "TINY_MUSHROOM",
+   "121,89": "BALM_MUSHROOM",
+   "130,87": "REVIVE",
+   "134,78": "NUGGET",
+   "126,81": "BIG_MUSHROOM",
+   "127,88": "STARDUST"
+  }
  },
  "ANCIENT_QUARRY": {
   "art": [
@@ -2599207,7 +2599598,14 @@
     103
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "84,80": "BIG_MUSHROOM",
+   "84,86": "COMET_SHARD",
+   "85,76": "COMET_SHARD",
+   "75,87": "STARDUST",
+   "74,75": "BALM_MUSHROOM"
+  }
  },
  "WAYWARD_WOOD": {
   "art": [
@@ -2599876,6 +2600274,19 @@
     10
    ]
   },
-  "split": true
+  "split": true,
+  "hidden": {
+   "83,85": "NUGGET",
+   "82,81": "BIG_MUSHROOM",
+   "76,86": "STARDUST",
+   "92,82": "STAR_PIECE",
+   "85,84": "COMET_SHARD",
+   "33,9": "RARE_BONE",
+   "29,10": "NUGGET",
+   "17,15": "STARDUST",
+   "31,4": "STARDUST",
+   "34,13": "RARE_BONE",
+   "37,10": "RARE_BONE"
+  }
  }
 }

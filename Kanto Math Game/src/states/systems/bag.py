@@ -442,6 +442,19 @@ class BagState(GameState):
             self.game.change_state(PokeblockKitState(self.game, self))
             return
 
+        if item_key == "CELESTICA_FLUTE":   # (Hisui's rides: pick one, or get down - src/world/hisui_rides.py, 12-02)
+            from src.world import hisui_rides
+            from src.states.systems.pick_list import PickListState
+            story = self.game.story_manager
+            rides = hisui_rides.owned(story)
+            if not rides or str(story.get_current_region()).upper() != hisui_rides.REGION:
+                self._back_to_bag(["You play the Celestica Flute... but nothing comes. It only works out in Hisui's wilds."])
+                return
+            opts = [(label.upper(), n) for n, _pid, label in rides] + [("ON FOOT", "")]
+            self.game.change_state(PickListState(self.game, self, "Which ride will you call?", opts,
+                                                 lambda pick: self._back_to_bag([hisui_rides.set_mount(story, pick)])))
+            return
+
         if item_key == "DOWSING_MACHINE":   # (its screen on the map, on or off: src/world/itemfinder.py, 11-21)
             flags = self.game.story_manager.story_flags
             flags["dowsing_on"] = not flags.get("dowsing_on")

@@ -519,10 +519,13 @@ _add(_DH, "DEERTRACK_HEIGHTS", 19, 104, [
         ["hi_m6", "not:hi_mai_met"]),
     _say("Warden Mai", "Mai: Grandtree Arena is south-east, past The Heartwood. Hurry!", _look=MAI,
          condition=["hi_mai_met", "not:hi_kleavor_calmed"]),
-    _ev("Warden Mai", MAI, {"flag": "hi_ride_wyrdeer", "gift_item": {"CELESTICA_FLUTE": 1}, "lines": [
+    _ev("Warden Mai", MAI, {"flag": "hi_ride_wyrdeer", "gift_item": {"CELESTICA_FLUTE": 1, "MIND_PLATE": 1},
+                            "world": "hisui_story", "mount": "wyrdeer", "lines": [
         "Mai: You calmed Lord Kleavor! The whole clan owes you.",
         "Mai: Take this Celestica Flute. Play it, and my Wyrdeer will come to carry you - nobody crosses the Fieldlands"
-        " faster!", "{player_name} received the Celestica Flute! Wyrdeer can now be called."]},
+        " faster!", "{player_name} received the Celestica Flute! Wyrdeer can now be called.",
+        "Wyrdeer nuzzles you... and drops an old plate in your hands. {player_name} received the Mind Plate!",
+        "(Play the Celestica Flute from the Bag to change your ride, or to get down.)"]},
         ["hi_kleavor_calmed", "not:hi_ride_wyrdeer"]),
     _say("Warden Mai", "Mai: Wyrdeer will come whenever you play the flute.", _look=MAI, condition=["hi_ride_wyrdeer"]),
 ])
@@ -539,7 +542,11 @@ _add(_GA, "GRANDTREE_ARENA", 24, 46, [
         ["hi_mai_met", "not:hi_lian_battled"]),
     _say("Warden Lian", "Lian: Lord Kleavor... please be careful.", _look=LIAN,
          condition=["hi_lian_battled", "not:hi_kleavor_calmed"]),
-    _say("Warden Lian", "Lian: Lord Kleavor is himself again. Thank you, truly.", _look=LIAN, condition=["hi_kleavor_calmed"]),
+    _ev("Warden Lian", LIAN, {"flag": "hi_insect_plate", "gift_item": {"INSECT_PLATE": 1}, "lines": [
+        "Lian: Lord Kleavor is himself again. Thank you, truly.",
+        "Lian: Before he ran off, he left this for you - an old stone plate. He wants you to have it.",
+        "{player_name} received the Insect Plate!"]}, ["hi_kleavor_calmed", "not:hi_insect_plate"]),
+    _say("Warden Lian", "Lian: Lord Kleavor is himself again. Thank you, truly.", _look=LIAN, condition=["hi_insect_plate"]),
 ])
 _add(_GA, "GRANDTREE_ARENA", 26, 47, [
     _ev("Irida", IRIDA, {"flag": "hi_irida_battled", "heal": True, "lines": [
@@ -717,8 +724,12 @@ _add(_DS, "DIAMOND_SETTLEMENT", 31, 154, [
          condition=["hi_arezu_met", "not:hi_ride_ursaluna"]),
     _say("Warden Arezu", "Arezu: Marsh Balms! Then Lord Lilligant waits at Brava Arena, at the settlement's west end.",
          _look=AREZU, condition=["hi_ride_ursaluna", "not:hi_lilligant_calmed"]),
+    _ev("Warden Arezu", AREZU, {"flag": "hi_meadow_plate", "gift_item": {"MEADOW_PLATE": 1}, "lines": [
+        "Arezu: Lord Lilligant is dancing again. ...Thank you.",
+        "Arezu: It left this where it danced - a plate. I think it was meant for you.",
+        "{player_name} received the Meadow Plate!"]}, ["hi_lilligant_calmed", "not:hi_meadow_plate"]),
     _say("Warden Arezu", "Arezu: Lord Lilligant is dancing again. ...Thank you.", _look=AREZU,
-         condition=["hi_lilligant_calmed"]),
+         condition=["hi_meadow_plate"]),
 ])
 _DS["boss_spot"] = list(_reach_near(_DS, 7, 46))   # (Brava Arena's middle, on the settlement's west edge)
 for _x, _y, _line in ((96, 150, "Diamond Clan: We follow the god of time. The Galaxy Team just builds fences and calls it progress."),
@@ -750,10 +761,12 @@ _add(_SM, "SLUDGE_MOUND", 91, 20, [
         "gift_item": {"MARSH_BALM": 6}}, ["hi_volo2_battled", "not:hi_calaba_task"]),
     _say("Warden Calaba", "Calaba: Ursa's Ring is east. Throw the balms, child!", _look=CALABA,
          condition=["hi_calaba_task", "not:hi_ursaluna_calmed"]),
-    _ev("Warden Calaba", CALABA, {"flag": "hi_ride_ursaluna", "gift_item": {"MARSH_BALM": 10}, "lines": [
+    _ev("Warden Calaba", CALABA, {"flag": "hi_ride_ursaluna", "gift_item": {"MARSH_BALM": 10, "EARTH_PLATE": 1}, "lines": [
         "Calaba: My Ursaluna, calm as a pond! You've earned the recipe - here are ten Marsh Balms for Lord Lilligant.",
         "Calaba: And Ursaluna will come when you play your flute. Its nose finds what's buried under the ground!",
-        "{player_name} received 10 Marsh Balms! Ursaluna can now be called."]},
+        "{player_name} received 10 Marsh Balms! Ursaluna can now be called.",
+        "Ursaluna digs at your feet and turns up an old plate. {player_name} received the Earth Plate!",
+        "(Ride Ursaluna to sniff out buried things: walk onto the spot it points you to and it digs.)"]},
         ["hi_ursaluna_calmed", "not:hi_ride_ursaluna"]),
     _say("Warden Calaba", "Calaba: Go on - Lord Lilligant won't calm itself.", _look=CALABA,
          condition=["hi_ride_ursaluna"]),
@@ -934,7 +947,9 @@ _add(_GK, "GINKGO_LANDING", 111, 60, [
         "Palina: Iscan and Basculegion saved my life the day the old lord died. ...Don't tell anyone about us two, okay?",
         "Bandit: Thanks for the tip! That big Growlithe must be the new lord - we'll take him! See you on Firespit Island!",
         "Palina: The Miss Fortune sisters! They took the wrong one - but he's still one of mine!",
-        "{player_name} can now ride Basculegion across the water! Firespit Island is out to the north-east."]},
+        "Basculegion surfaces with something in its jaws - an old plate. {player_name} received the Splash Plate!",
+        "{player_name} can now ride Basculegion across the water! Firespit Island is out to the north-east."],
+        "gift_item": {"SPLASH_PLATE": 1}},
         ["hi_basculegion_food", "not:hi_ride_basculegion"]),
     _say("Warden Iscan", "Iscan: Firespit Island's to the north-east... I'll, uh, meet you there.", _look=ISCAN,
          condition=["hi_ride_basculegion", "not:hi_arcanine_calmed"]),
@@ -966,8 +981,12 @@ _add(_FS, "FIRESPIT_ISLAND", 56, 58, [
         "{player_name} received 10 Volcano Balms!"]}, ["hi_fs_sisters", "not:hi_volcano_balms"]),
     _say("Warden Iscan", "Iscan: The new lord is in Molten Arena. Go on - throw the balms!", _look=ISCAN,
          condition=["hi_volcano_balms", "not:hi_arcanine_calmed"]),
+    _ev("Warden Iscan", ISCAN, {"flag": "hi_flame_plate", "gift_item": {"FLAME_PLATE": 1}, "lines": [
+        "Iscan: The Coastlands have their lord again. ...I think I'll sleep for a week.",
+        "Iscan: Oh - Lord Arcanine dropped this for you before he went. A plate, warm as a hearth stone.",
+        "{player_name} received the Flame Plate!"]}, ["hi_arcanine_calmed", "not:hi_flame_plate"]),
     _say("Warden Iscan", "Iscan: The Coastlands have their lord again. ...I think I'll sleep for a week.", _look=ISCAN,
-         condition=["hi_arcanine_calmed"]),
+         condition=["hi_flame_plate"]),
 ])
 _add(_FS, "FIRESPIT_ISLAND", 68, 47, [
     _say("Warden Palina", "Palina: Lord Arcanine is himself again. His father was watching over him all along, I think.",
@@ -1191,3 +1210,66 @@ for _k, _m in HIGH_MAPS.items():
     MAPS[_key(_k)] = _m
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
+
+
+
+# ============================================================================== Ursaluna's dig spots (every walked area, 12-02)
+# The game's own buried things: each area's "search_items" (kanto_handoff/hisui_rom_tools/content/areas/<area>.json) -
+# a spot and up to five around it, where Ursaluna's nose finds something (loot table "common_01", not in our dumps: our
+# own pick below, the kinds PLA's Ursaluna turns up). They go in each map's "hidden" {"x,y": item}: only dug up while you
+# ride Ursaluna (src/world/hisui_rides.py; dungeon._hidden_item), its panel pointing the way. The Old Verse spots
+# (search_item_poem*) wait for the Old Verses (request 16, batch 9).
+_DIG_LOOT = ("STARDUST", "STARDUST", "TINY_MUSHROOM", "TINY_MUSHROOM", "BIG_MUSHROOM", "REVIVE", "STAR_PIECE",
+             "BALM_MUSHROOM", "RARE_BONE", "NUGGET", "COMET_SHARD")
+
+
+def _content_dir():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for up in range(10):
+        d = os.path.join(here, *([".."] * up), "kanto_handoff", "hisui_rom_tools", "content", "areas")
+        if os.path.isdir(d):
+            return d
+    return None
+
+
+def _dig_spots():
+    root = _content_dir()
+    if not root:
+        return 0
+    rev = {v: k for k, v in KEYS.items()}
+    tables, n = {}, 0
+    for key, m in MAPS.items():
+        g = GEO.get(rev.get(key, key))
+        if not g or not g.get("outdoor") or "_s" in g["area"]:
+            continue
+        if g["area"] not in tables:
+            p = os.path.join(root, g["area"] + ".json")
+            tables[g["area"]] = json.load(open(p, encoding="utf-8")).get("search_items", {}).get("Table", []) if os.path.isfile(p) else []
+        (ox, oz), w, h = g["origin"], g["w"], g["h"]
+        art = m["art"]
+        for t in tables[g["area"]]:
+            ident = str(t.get("Identifier", ""))
+            if "poem" in ident:
+                continue
+            for pt in t.get("Field_02") or []:
+                c = pt["Coordinates"]
+                offs = [{"X": 0, "Z": 0}] + [t.get(f) for f in ("Field_08", "Field_10", "Field_12", "Field_14", "Field_16")]
+                for i, o in enumerate(offs):
+                    if not o or (i and not (o.get("X") or o.get("Z"))):
+                        continue
+                    x, y = int((c["X"] + o["X"]) / 2.0 - ox), int((c["Z"] + o["Z"]) / 2.0 - oz)
+                    if not (0 <= x < w and 0 <= y < h):
+                        continue
+                    best = min(((abs(xx - x) + abs(yy - y), xx, yy) for yy in range(max(0, y - 3), min(h, y + 4))
+                                for xx in range(max(0, x - 3), min(w, x + 4)) if art[yy][xx] in OPEN), default=None)
+                    if best is None:
+                        continue
+                    spot = "%d,%d" % (best[1], best[2])
+                    hidden = m.setdefault("hidden", {})
+                    if spot not in hidden:
+                        hidden[spot] = _DIG_LOOT[sum(map(ord, ident + spot)) % len(_DIG_LOOT)]
+                        n += 1
+    return n
+
+
+DIG_COUNT = _dig_spots()

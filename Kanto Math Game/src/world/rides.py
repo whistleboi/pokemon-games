@@ -9,7 +9,8 @@ character's walking frame for that way, cut at the hips, so your side and back s
 you, you sit behind its head, which covers your lap. Where the seat is: SEATS, per ride and per way.
 
 Which ride, by what you're doing (active()):
-- Hisui: on the water Basculegion (hi_ride_basculegion); in the wild areas Wyrdeer (hi_ride_wyrdeer); towns on foot.
+- Hisui: on the water Basculegion (hi_ride_basculegion); in the wild areas the land ride the Celestica Flute picked
+  (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
   while you run (al_ride_tauros).
 - Kalos: Rhyhorn, Mamoswine or Skiddo while you're on it (xy_ride_rhyhorn / _mamoswine / _skiddo, batch 15's rides).
@@ -105,7 +106,8 @@ def active(state):
     if region == "HISUI":
         if water:
             return "basculegion" if _flag(story, "hi_ride_basculegion") else None
-        return "wyrdeer" if wild and _flag(story, "hi_ride_wyrdeer") else None
+        from src.world import hisui_rides   # (the land ride the Celestica Flute picked - Wyrdeer till you pick: Hisui 12-02)
+        return (hisui_rides.current(story) if wild else None) or None
     if region == "ALOLA":
         if water:
             if _running() and _flag(story, "al_ride_sharpedo"):

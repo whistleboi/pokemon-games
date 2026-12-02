@@ -263,8 +263,9 @@ def skating(game):
     Mai gives it - the same speed across Hisui's fields."""
     try:
         sm = game.story_manager
-        if sm.get_current_region() == "HISUI":
-            return bool(sm.story_flags.get("hi_ride_wyrdeer"))
+        if sm.get_current_region() == "HISUI":   # (12-02: on any of Hisui's land rides - src/world/hisui_rides.py)
+            from src.world import hisui_rides
+            return hisui_rides.current(sm) is not None
         return sm.get_current_region() == "KALOS" and sm.inventory.get("ROLLER_SKATES", 0) > 0
     except Exception:
         return False
@@ -2937,6 +2938,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         flag = f"hidden_{self.area_key}_{self.run.index}_{t[0]}_{t[1]}"
         if not item or story.story_flags.get(flag):
             return False
+        from src.world import hisui_rides
+        _dig = str(story.get_current_region()).upper() == hisui_rides.REGION
+        if _dig and not hisui_rides.digs(story):   # (Hisui's buried things: only Ursaluna's nose finds them, 12-02)
+            return False
         story.story_flags[flag] = True
         if item == "POKE_BALLS":  # (Poke Balls are the one ball count)
             story.balls_left = getattr(story, "balls_left", 0) + 1
@@ -2945,7 +2950,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.game.assets.heal_sfx:
             self.game.assets.heal_sfx.play()
         self.walk_goal = None
-        self.say([f"Something was hidden here... You found a {forms.item_label(item).upper()}!"])
+        self.say([f"Ursaluna digs at the ground... You found a {forms.item_label(item).upper()}!" if _dig else
+                  f"Something was hidden here... You found a {forms.item_label(item).upper()}!"])
         return True
 
     def _itemfinder(self, here):
