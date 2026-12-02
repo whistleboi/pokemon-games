@@ -73,8 +73,14 @@ class BadgeCaseState(GameState):
             if h_img:
                 self.badge_sprites["HOENN"][i] = pygame.transform.scale(h_img, (100, 100))
 
+        self.rank_regions = set()   # (regions ranked by stars instead of badges: Hisui's Galaxy Team ranks, REGION_START "ranks")
         for region, cfg in starts:
             if region in self.region_maps:
+                continue
+            if cfg.get("ranks"):
+                self.rank_regions.add(region)
+                self.region_maps[region] = {b: i + 1 for i, b in enumerate(cfg["ranks"])}
+                self.badge_sprites[region] = {i + 1: self._rank_sprite(i + 1) for i in range(len(cfg["ranks"]))}
                 continue
             badges = story.get_region_gym_badges(region)
             order = cfg.get("badge_order") or []   # (the games' order, when the areas' order isn't it: Unova's Humilau)
@@ -114,6 +120,13 @@ class BadgeCaseState(GameState):
                 at = self.unlocked_regions.index(region) + 1 if region in self.unlocked_regions else len(self.unlocked_regions)
                 self.unlocked_regions.insert(at, key)
 
+    def _rank_sprite(self, n):
+        """A star rank's pocket: a gold star with its number (Legends: Arceus's Galaxy Team ranks)."""
+        surf = pygame.Surface((100, 100), pygame.SRCALPHA)
+        BadgeCaseState._draw_star(surf, (50, 50), 44)
+        Utils.draw_text_outline(surf, str(n), self.game.assets.fonts["button"], WHITE, 50, 54)
+        return surf
+
     def _placeholder_badge(self, badge_name):
         surf = pygame.Surface((100, 100), pygame.SRCALPHA)
         pygame.draw.circle(surf, (200, 170, 60), (50, 50), 46)
@@ -151,10 +164,12 @@ class BadgeCaseState(GameState):
     REGION_COLORS = {"KANTO": (196, 58, 52), "JOHTO": (52, 84, 170), "HOENN": (44, 140, 84),
                      "SINNOH": (110, 78, 168), "UNOVA": (70, 74, 86), "KALOS": (40, 112, 178),
                      "ALOLA": (214, 128, 40), "GALAR": (168, 44, 92), "PALDEA": (200, 82, 44),
-                     "ORANGE": (226, 132, 30)}
+                     "ORANGE": (226, 132, 30), "HISUI": (46, 70, 120)}
 
     def _badge_name(self, region, i):
-        """The badge in pocket i ("Boulder Badge"), from the region's own list."""
+        """The badge in pocket i ("Boulder Badge"), from the region's own list; a star rank's name ("3-Star Rank")."""
+        if region in getattr(self, "rank_regions", ()):
+            return f"{i}-Star Rank"
         for name, n in self.region_maps.get(region, {}).items():
             if n == i:
                 words = name.replace("_", " ").title().replace("Badge", "").strip()
@@ -182,7 +197,9 @@ class BadgeCaseState(GameState):
         f = self.game.assets.fonts
         region = self.unlocked_regions[self.current_page_idx] if self.unlocked_regions else "KANTO"
         accent = self.REGION_COLORS.get(region, theme.ACCENT["journal"])
-        theme.menu_background(screen, accent, self.page_titles.get(region, f"{region} BADGES"), f["button"], title_x=176)
+        ranked = region in self.rank_regions
+        theme.menu_background(screen, accent, self.page_titles.get(region, f"{region} STAR RANKS" if ranked else f"{region} BADGES"),
+                              f["button"], title_x=176)
 
         badge_map = self.region_maps.get(region, {})
         earned_list = self.earned_badges.get(region, [])
@@ -195,7 +212,7 @@ class BadgeCaseState(GameState):
         # The case: a panel with a velvet pocket for each badge.
         theme.draw_panel(screen, self.case_rect)
         inner = self.case_rect.inflate(-32, -32)
-        cols = 4
+        cols = 5 if count > 8 else 4
         rows = (count + cols - 1) // cols
         gap = 16
         cw = (inner.w - gap * (cols - 1)) // cols
@@ -226,7 +243,7 @@ class BadgeCaseState(GameState):
             Utils.draw_text_outline(screen, name, f["label"] if f["label"].size(name)[0] <= cw - 12 else f["caption"],
                                     WHITE if earned else (150, 154, 170), pocket.centerx, pocket.bottom - 20,
                                     outline_color=theme.shade(velvet, 0.6), thickness=2)
-            starred = earned and self._starred(region, i)
+            starred = earned and not ranked and self._starred(region, i)
             if starred:  # won again in the League Redo
                 self._draw_star(screen, (pocket.right - 30, pocket.y + 30), 20)
                 stars += 1
@@ -237,9 +254,11 @@ class BadgeCaseState(GameState):
         if hovered:
             i, earned, starred = hovered
             line = (f"{self._badge_name(region, i)} - won again in the League Redo!" if starred
-                    else f"{self._badge_name(region, i)} - earned!" if earned else f"Badge #{i}: not yet earned.")
+                    else f"{self._badge_name(region, i)} - earned!" if earned
+                    else f"{i}-Star Rank: not yet reached." if ranked else f"Badge #{i}: not yet earned.")
         else:
             line = (f"{earned_n} of {count} badges from two years ago." if region in self.page_titles
+                    else f"Galaxy Team rank: {earned_n} of {count} stars." if ranked
                     else f"{earned_n} of {count} {region.title()} badges.")
             if stars:
                 line += f"  League Redo: {stars} of {count}."

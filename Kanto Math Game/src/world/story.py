@@ -993,7 +993,8 @@ class StoryManager:
     # Each region's Pokemon Storage System, by who runs it in the games (Bulbapedia); Galar and
     # Paldea name nobody, so they use the region (Jordan). Sub-regions use their parent's.
     PC_NAMES = {"KANTO": "Bill's PC", "JOHTO": "Bill's PC", "HOENN": "Lanette's PC", "SINNOH": "Bebe's PC",
-                "UNOVA": "Amanita's PC", "KALOS": "Cassius's PC", "ALOLA": "Molayne's PC"}
+                "UNOVA": "Amanita's PC", "KALOS": "Cassius's PC", "ALOLA": "Molayne's PC",
+                "HISUI": "Pastures"}   # (Legends: Arceus keeps your Pokemon in Jubilife's Pastures)
 
     def pc_name(self):
         try:

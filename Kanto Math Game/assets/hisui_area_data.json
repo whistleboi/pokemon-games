@@ -291,7 +291,29 @@
     "WINTER": {
      "SNOW": 40
     }
-   }
+   },
+   "obey_levels": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    65,
+    80,
+    100
+   ],
+   "ranks": [
+    "STAR_1",
+    "STAR_2",
+    "STAR_3",
+    "STAR_4",
+    "STAR_5",
+    "STAR_6",
+    "STAR_7",
+    "STAR_8",
+    "STAR_9",
+    "STAR_10"
+   ]
   }
  },
  "GAME_TEXT": {
