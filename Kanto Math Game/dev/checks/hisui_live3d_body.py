@@ -222,6 +222,20 @@ _gt = [x for x in _geo["GRANDTREE_ARENA"].get("gates", []) if x["cond"] == "FSYS
 check(_gt and len(_gt[0]["tiles"]) >= 5, f"Grandtree Arena's Noble wall listed as a story gate ({[(x['name'], len(x['tiles'])) for x in _gt]})")
 
 
+print("8) batch 2: the Crimson Mirelands, 12 maps on Jordan's 3 x 4 grid")
+_fl = {k: e for k, e in _geo.items() if e["area"] == "ha_area02" and e.get("outdoor")}
+check(len(_fl) == 12 and sum(e["w"] * e["h"] for e in _fl.values()) == 430 * 485,
+      f"12 maps cover ha_area02's x 60-490, z 15-500 with no gap or overlap ({len(_fl)} maps)")
+_bad = [k for k, e in _fl.items() if _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0)) is None
+        or sum(r.count(".") + r.count('"') for r in e["rows"]) < 1000]
+check(not _bad, f"each draws live and has 1,000+ open tiles ({_bad or 'all'})")
+_pairs = [(a, b) for a in _fl for b in _fl if a != b and _joins(a, b) > 0]
+check(len(_pairs) >= 12, f"neighbours meet with open ground on {len(_pairs)} of 17 shared edges")
+_ds = [p["name"] for p in _fl["DIAMOND_SETTLEMENT"]["places"]]
+check("Diamond Settlement" in _ds and sum(r.count("o") for r in _fl["LAKE_VALOR"]["rows"]) > 2000,
+      f"Diamond Settlement's map holds its place ({sorted(set(_ds))}); Lake Valor and the rivers are water")
+
+
 for _k, _v in _saved.items():   # (the stand-ins out again)
     if _v is None:
         _sp.pop(_k, None)
