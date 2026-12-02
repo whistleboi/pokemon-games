@@ -7,6 +7,7 @@
 import json
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() / walked() use them)
 from src.states.menus import RegionSelectionState
+from src.world import kalos_story
 
 fails = []
 
@@ -33,10 +34,15 @@ check("LUMIOSE" in rs.regions and rs.regions.index("LUMIOSE") == rs.regions.inde
       f"Lumiose City is on the start screen, after Kalos ({rs.regions})")
 rs.selected_idx = rs.regions.index("LUMIOSE")
 rs.confirm_selection()
-for _i in range(8):   # (no rival screen; the math level; then Lumiose's opening)
+picked = None
+for _i in range(8):   # (your partner; the math level; then Lumiose's opening)
     settle(5)
     c = g.current_state
-    if hasattr(c, "on_confirm") and type(c).__name__ == "DifficultySelectionState":
+    if type(c).__name__ == "RivalSelectionState" and picked is None:
+        picked = [k for _n, k in c.options]
+        c.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_a, unicode="a")])
+        c._move(1); c.confirm_selection()   # (the second: Urbain for a boy - not the one by look)
+    elif hasattr(c, "on_confirm") and type(c).__name__ == "DifficultySelectionState":
         c.on_confirm()
     elif type(c).__name__ in ("AreaTransitionState", "CityState", "WalkTownState"):
         break
@@ -49,14 +55,24 @@ check(story.story_flags.get("lumiose_active") and story.story_flags.get("za_star
 check(story.active_store == "LUMIOSE", f"its own party, PC and Bag ({story.active_store})")
 dex = story.get_region_start("LUMIOSE").get("dex_list") or []
 check(len(dex) == 232 and dex[:3] == [152, 153, 154] and dex[-1] == 150, f"Z-A's own Lumiose Pokedex ({len(dex)})")
+check(picked == ["sd_taunie", "sd_urbain"] and (story.region_rivals.get("LUMIOSE") or {}).get("character") == "sd_urbain"
+      and story.region_rivals["LUMIOSE"]["name"] == "URBAIN",
+      f"you choose your Team MZ partner at the start (Taunie shown first for a boy; Urbain picked, name kept) ({picked})")
+check(kalos_story.condition(story, "za_partner:urbain") and not kalos_story.condition(story, "za_partner:taunie"),
+      "your pick, not your look, decides your partner")
+g.player_character = "serena"
+check(story.rival_options("LUMIOSE")[0][1] == "sd_urbain", "for a girl Urbain is shown first (Z-A's other-look partner)")
+g.player_character = "calem"
 heard_open = " ".join(said)
 check("Gare de Lumiose" in heard_open or "redevelopment" in heard_open, "Z-A's opening at the station")
 
 print("2) Your first partner and the first mission")
 tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
 ne = tm["LUMIOSE_NORTH_EAST"]
-partner = next(c for o in ne["people"] for c in (o if isinstance(o, list) else [o])
-               if isinstance(c, dict) and (c.get("event") or {}).get("za_starter"))
+partners = [c for o in ne["people"] for c in (o if isinstance(o, list) else [o])
+            if isinstance(c, dict) and (c.get("event") or {}).get("za_starter")]
+partner = next((c for c in partners if "world:kalos_story:za_partner:urbain" in (c.get("condition") or [])), None)
+check(partner and partner.get("text") == "Urbain" and len(partners) == 2, f"Urbain, your pick, waits at the station ({[c.get('text') for c in partners]})")
 said.clear()
 _run_story_event(g.current_state, partner["event"], lambda c: True, lambda lines: said.extend(lines))
 pl = until(("PickListState",), 300)

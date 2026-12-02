@@ -191,7 +191,8 @@ class MainMenuState(GameState):
                           shadow=(10, 16, 36))
 
 
-def _pick_screen(game, accent, title, step, sprite, name_text, placeholder, arrows, next_label, hint):
+def _pick_screen(game, accent, title, step, sprite, name_text, placeholder, arrows, next_label, hint,
+                 footer="Type a name, or keep the one shown."):
     """Character / rival pick (the menu redesign): a stage card with the sprite and < > at the
     left, the name card at the right, NEXT in the text box. arrows: (left_rect, right_rect) or None;
     returns (stage, name_rect, next_rect)."""
@@ -229,7 +230,7 @@ def _pick_screen(game, accent, title, step, sprite, name_text, placeholder, arro
 
     theme.draw_textbox(screen, bar)
     next_rect = pygame.Rect(bar.right - 18 - 240, bar.y + 10, 240, bar.h - 26)
-    theme.shadow_text(screen, "Type a name, or keep the one shown.", f["s_med"], bar.x + 32,
+    theme.shadow_text(screen, footer, f["s_med"], bar.x + 32,
                       bar.centery - f["s_med"].get_height() // 2 - 2)
     theme.command_button(screen, next_rect, next_label, f["button"], theme.POKEMON,
                          hover=next_rect.collidepoint(mouse))
@@ -532,7 +533,7 @@ class RivalSelectionState(GameState):
     uses_keyboard = True  # its own arrow/Enter/typing handling
 
     def text_input_rect(self):  # the name box (a phone's keyboard opens on a tap: src/core/android.py)
-        return getattr(self, "name_rect", None)
+        return None if getattr(self, "partner", False) else getattr(self, "name_rect", None)   # (Z-A's partner: no typing)
 
     def __init__(self, game, region=None, on_done=None):
         super().__init__(game)
@@ -549,6 +550,7 @@ class RivalSelectionState(GameState):
         self.selected_idx = 0
         self.input_name = ""
         self.rival_name = None
+        self.partner = bool(story.RIVAL_CHOICES.get(self.region, {}).get("partner"))   # (Z-A: a partner picked, not named)
         self.sprites = [self._sprite(key) for _, key in self.options]
         self.friend_sprite = None
 
@@ -609,7 +611,7 @@ class RivalSelectionState(GameState):
                     self.input_name = (self.input_name + Utils.typable(self.game, event.unicode.upper()))[:12]
 
     def confirm_selection(self):
-        name = self.input_name.strip() or self.default_name()
+        name = (not self.partner and self.input_name.strip()) or self.default_name()
         if self.step == "rival" and self.friend:
             self.rival_name = name  # then the second friend (Shauna, Gladion; Unova: the other one)
             self.step = "friend"
@@ -668,16 +670,20 @@ class RivalSelectionState(GameState):
     def draw(self):
         from src.ui import theme
         friend = self.step == "friend"
-        title = ("CHOOSE YOUR SECOND RIVAL" if friend and len(self.friend_options) > 1 else "NAME YOUR FRIEND") if friend else             ("CHOOSE YOUR RIVAL" if len(self.options) > 1 else "YOUR RIVAL")
+        title = ("CHOOSE YOUR SECOND RIVAL" if friend and len(self.friend_options) > 1 else "NAME YOUR FRIEND") if friend else             ("CHOOSE YOUR PARTNER" if self.partner else "CHOOSE YOUR RIVAL" if len(self.options) > 1 else "YOUR RIVAL")
         sprite = self.friend_sprite if friend else self.sprites[self.selected_idx]
         arrows = (self.rect_left, self.rect_right) if (not friend and len(self.options) > 1) or (friend and len(self.friend_options) > 1) else None
         label = "NEXT" if (not friend and self.friend) else "SELECT"
         who = ("your second rival" if self.friend_options else "your friend") if friend else "your rival"
         hint = (f"{self.region.title()}: " + ("Tap < > to pick " + who + ", then " if arrows else "")
                 + f"type a name for {who}, or keep the one shown.")
+        if self.partner:   # (Z-A's partner keeps their name: nothing typed shows)
+            self.input_name = ""
+            hint = f"{self.region.title()}: Tap < > to pick your Team MZ partner, then SELECT."
         _, self.name_rect, _ = _pick_screen(
             self.game, theme.ACCENT["journal"], title, f"{self.region.title()}  -  Step 3 of 4",
-            sprite, self.input_name, self.default_name(), arrows, label, hint)
+            sprite, self.input_name, self.default_name(), arrows, label, hint,
+            **({"footer": "Pick who joins you in Lumiose."} if self.partner else {}))
 
 
 def region_opening_state(game, region):

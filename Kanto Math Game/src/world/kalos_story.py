@@ -26,6 +26,10 @@ def condition(story, arg):
         return (story.story_flags or {}).get("za_starter") == int(arg[11:])
     if arg.startswith("mountain_seen:"):   # (at least this many of the Mountain Kalos Pokedex seen: Dendemille's Shell Bell, X)
         return len(mountain_seen(story)) >= int(arg[14:])
+    if arg.startswith("za_partner:"):   # (your Team MZ partner, picked at the Lumiose start: taunie / urbain - 12-01;
+        r = (getattr(story, "region_rivals", None) or {}).get("LUMIOSE") or {}   #  no pick yet: by look, as Z-A)
+        who = str(r.get("character") or ("sd_urbain" if female(story) else "sd_taunie"))
+        return who == "sd_" + arg[11:]
     if arg == "za_mode":   # (Legends Z-A on the Lumiose maps: the Lumiose City region is being played - 12-01)
         return bool((story.story_flags or {}).get("lumiose_active"))
     if arg.startswith("plot:"):   # (a Berry plot's stage, plot:<n>:<stage>: its look, Route 7's Berry fields - Batch 15)

@@ -2429455,7 +2429455,7 @@
      "_look": "mon:702",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "za_mm10a",
       "not:za_dedenne"
      ],
@@ -2429516,7 +2429516,7 @@
      "_look": "mon:702",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "za_mm10a",
       "not:za_dedenne"
      ],
@@ -2432177,7 +2432177,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_taunie.png",
      "condition": [
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_mode",
       "not:za_starter"
      ],
@@ -2432198,7 +2432198,7 @@
      "action": "EVENT",
      "_look": "sheet:kx_urbain.png",
      "condition": [
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_mode",
       "not:za_starter"
      ],
@@ -2432227,7 +2432227,7 @@
      "_look": "sheet:kx_taunie.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "za_mm01",
       "not:za_mm02"
      ]
@@ -2432243,7 +2432243,7 @@
      "_look": "sheet:kx_urbain.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "za_mm01",
       "not:za_mm02"
      ]
@@ -2436607,7 +2436607,7 @@
      "_look": "sheet:kx_taunie.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:152",
       "za_royale_14",
       "not:za_mm39_battle"
@@ -2436658,7 +2436658,7 @@
      "_look": "sheet:kx_taunie.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:498",
       "za_royale_14",
       "not:za_mm39_battle"
@@ -2436709,7 +2436709,7 @@
      "_look": "sheet:kx_taunie.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:158",
       "za_royale_14",
       "not:za_mm39_battle"
@@ -2436760,7 +2436760,7 @@
      "_look": "sheet:kx_urbain.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:152",
       "za_royale_14",
       "not:za_mm39_battle"
@@ -2436811,7 +2436811,7 @@
      "_look": "sheet:kx_urbain.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:498",
       "za_royale_14",
       "not:za_mm39_battle"
@@ -2436862,7 +2436862,7 @@
      "_look": "sheet:kx_urbain.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:158",
       "za_royale_14",
       "not:za_mm39_battle"
@@ -2440747,7 +2440747,7 @@
        "_look": "sheet:kx_taunie.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:male_player",
+        "world:kalos_story:za_partner:taunie",
         "world:kalos_story:za_starter:152",
         "za_mm03a",
         "not:za_mm03b"
@@ -2440789,7 +2440789,7 @@
        "_look": "sheet:kx_taunie.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:male_player",
+        "world:kalos_story:za_partner:taunie",
         "world:kalos_story:za_starter:498",
         "za_mm03a",
         "not:za_mm03b"
@@ -2440831,7 +2440831,7 @@
        "_look": "sheet:kx_taunie.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:male_player",
+        "world:kalos_story:za_partner:taunie",
         "world:kalos_story:za_starter:158",
         "za_mm03a",
         "not:za_mm03b"
@@ -2440873,7 +2440873,7 @@
        "_look": "sheet:kx_urbain.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:female_player",
+        "world:kalos_story:za_partner:urbain",
         "world:kalos_story:za_starter:152",
         "za_mm03a",
         "not:za_mm03b"
@@ -2440915,7 +2440915,7 @@
        "_look": "sheet:kx_urbain.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:female_player",
+        "world:kalos_story:za_partner:urbain",
         "world:kalos_story:za_starter:498",
         "za_mm03a",
         "not:za_mm03b"
@@ -2440957,7 +2440957,7 @@
        "_look": "sheet:kx_urbain.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:female_player",
+        "world:kalos_story:za_partner:urbain",
         "world:kalos_story:za_starter:158",
         "za_mm03a",
         "not:za_mm03b"
@@ -2440999,7 +2440999,7 @@
        "_look": "sheet:kx_taunie.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:male_player",
+        "world:kalos_story:za_partner:taunie",
         "world:kalos_story:za_starter:152",
         "za_rogue_absol",
         "not:za_mm10a"
@@ -2441044,7 +2441044,7 @@
        "_look": "sheet:kx_taunie.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:male_player",
+        "world:kalos_story:za_partner:taunie",
         "world:kalos_story:za_starter:498",
         "za_rogue_absol",
         "not:za_mm10a"
@@ -2441089,7 +2441089,7 @@
        "_look": "sheet:kx_taunie.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:male_player",
+        "world:kalos_story:za_partner:taunie",
         "world:kalos_story:za_starter:158",
         "za_rogue_absol",
         "not:za_mm10a"
@@ -2441134,7 +2441134,7 @@
        "_look": "sheet:kx_urbain.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:female_player",
+        "world:kalos_story:za_partner:urbain",
         "world:kalos_story:za_starter:152",
         "za_rogue_absol",
         "not:za_mm10a"
@@ -2441179,7 +2441179,7 @@
        "_look": "sheet:kx_urbain.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:female_player",
+        "world:kalos_story:za_partner:urbain",
         "world:kalos_story:za_starter:498",
         "za_rogue_absol",
         "not:za_mm10a"
@@ -2441224,7 +2441224,7 @@
        "_look": "sheet:kx_urbain.png",
        "condition": [
         "world:kalos_story:za_mode",
-        "world:kalos_story:female_player",
+        "world:kalos_story:za_partner:urbain",
         "world:kalos_story:za_starter:158",
         "za_rogue_absol",
         "not:za_mm10a"
@@ -2444468,7 +2444468,7 @@
      "_look": "sheet:kx_taunie.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:152",
       "za_mm36a",
       "not:za_mm36_partner"
@@ -2444519,7 +2444519,7 @@
      "_look": "sheet:kx_taunie.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:498",
       "za_mm36a",
       "not:za_mm36_partner"
@@ -2444570,7 +2444570,7 @@
      "_look": "sheet:kx_taunie.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:male_player",
+      "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:158",
       "za_mm36a",
       "not:za_mm36_partner"
@@ -2444621,7 +2444621,7 @@
      "_look": "sheet:kx_urbain.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:152",
       "za_mm36a",
       "not:za_mm36_partner"
@@ -2444672,7 +2444672,7 @@
      "_look": "sheet:kx_urbain.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:498",
       "za_mm36a",
       "not:za_mm36_partner"
@@ -2444723,7 +2444723,7 @@
      "_look": "sheet:kx_urbain.png",
      "condition": [
       "world:kalos_story:za_mode",
-      "world:kalos_story:female_player",
+      "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:158",
       "za_mm36a",
       "not:za_mm36_partner"

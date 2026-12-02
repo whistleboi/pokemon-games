@@ -5203,9 +5203,11 @@ _ZA_SEQ = 0   # (the order the Z-A battlers were written in: story order - _za_s
 
 
 def _mz(fn):
-    """Your Team MZ partner: Taunie for a boy, Urbain for a girl (Z-A's other-look partner). fn(name, sheet) -> option(s)."""
+    """Your Team MZ partner: the one you picked at the Lumiose start (12-01; Taunie for a boy, Urbain for a girl until then,
+    Z-A's other-look partner). fn(name, sheet) -> option(s)."""
     out = []
-    for cond, name, sheet in ((BOY, "Taunie", "kx_taunie.png"), (GIRL, "Urbain", "kx_urbain.png")):
+    for cond, name, sheet in (("world:kalos_story:za_partner:taunie", "Taunie", "kx_taunie.png"),
+                              ("world:kalos_story:za_partner:urbain", "Urbain", "kx_urbain.png")):
         got = fn(name, sheet)
         for o in (got if isinstance(got, list) else [got]):
             o["condition"] = [cond] + list(o.get("condition") or [])

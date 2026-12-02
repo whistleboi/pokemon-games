@@ -893,6 +893,10 @@ class StoryManager:
         "GALAR": {"options": [("HOP", "hop")]},
         "PALDEA": {"options": [("NEMONA", "nemona")]},
         "ORANGE": {"options": [("GARY", "blue")]},   # (5.7's Gary is your Kanto rival: SHARED_RIVAL)
+        # Legends Z-A (Jordan 12-01): your Team MZ partner, picked at the start - Taunie or Urbain (Z-A gives the other
+        # look's; that one is shown first). Their names stay: Z-A's lines say them (kalos.py _mz; kalos_story "za_partner").
+        "LUMIOSE": {"options": [("TAUNIE", "sd_taunie"), ("URBAIN", "sd_urbain")], "partner": True,
+                    "by_look": {"female": "sd_urbain"}},
     }
     # Regions that share one rival (Jordan 11-17): Orange's "Gary" is whoever you picked as your Kanto rival, and a
     # player who starts in Orange names the rival Kanto then uses. The first one picked is copied to the other.
@@ -901,8 +905,13 @@ class StoryManager:
     def rival_options(self, region):
         """(canon name, sprite key) choices for a region's rival; the first is the default, except
         that a rival who looks like the player (May for a May player) moves to the back."""
-        opts = list(self.RIVAL_CHOICES.get(region.upper(), {}).get("options", []))
+        cfg = self.RIVAL_CHOICES.get(region.upper(), {})
+        opts = list(cfg.get("options", []))
         player = str(getattr(self.game, "player_character", "") or "").lower()
+        if cfg.get("by_look"):   # (Z-A: the other look's partner first - Urbain for a girl)
+            from src.world.unova_story import female
+            first = cfg["by_look"].get("female" if female(self) else "male")
+            return sorted(opts, key=lambda o: o[1] != first) if first else opts
         return sorted(opts, key=lambda o: o[1] == player)
 
     def default_friend(self, region, character):
