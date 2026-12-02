@@ -2613515,12 +2613515,6 @@
     2
    ]
   },
-  "landings": [
-   [
-    7,
-    74
-   ]
-  ],
   "split": true,
   "hidden": {
    "30,35": "STAR_PIECE",
@@ -2614329,7 +2614323,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc.......................ccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......ccc......................ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c!c......................ccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................ccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................ccccccccccccccccccc",
@@ -2614344,28 +2614338,28 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cc..................................cccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccc...........................cc.....cccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cc!...........................c!.....cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc................c...........................ccc....cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................ccc....cccccccc",
    "cccccccccccc...................................cc..........................................................cccccccc",
    "cccccccccccc...............................................................................................cccccccc",
    "cccccccccccc.....................................................cc........................................cccccccc",
-   "cccccccccccc.....................................................cc........................................cccccccc",
+   "cccccccccccc.....................................................c!........................................cccccccc",
    "ccccccc..ccc.....................................................cc............................c...........cccccccc",
-   "ccccccc......................................................................................ccc...........cccccccc",
+   "ccccccc......................................................................................cc!...........cccccccc",
    "ccccccc...........................................N...........................................c............cccccccc",
-   "ccccccc................ccccccccccccccccccccccccccccccc...N.................................................cccccccc",
+   "ccccccc................ccccccccccccccccccccccccccccccc.....................................................cccccccc",
    "ccccccc................cccccccccccccccccccccccccc......c...................................................cccccccc",
    "ccccccc................cccccccccccccccccccccccccccc....cc..................................................cccccccc",
    "ccccccc................cccccccccccccccccccccccccccc....c...................................................cccccccc",
    "ccccccc................cccccccccccccccccccccccccccc....ccccccccccccccccccccccccc......ccccccccccccc.....ccccccccccc",
-   "ccccccc................cccccccccccccccccccccccccccc......N....N...N....N....Nccc......cccccccccccc.......cccccccccc",
+   "ccccccc................cccccccccccccccccccccccccccc..........................ccc......cccccccccccc.......cccccccccc",
    "ccccccc................ccccccccccccccccccc......................c.........cccccc......cc...ccccccc.......cccccccccc",
    "ccccccc................cccccccccccccccccccccccccccccccccccccccccccccccc...c...............cccccccc.......cccccccccc",
    "ccccccc................cccccccccccccccccccc...........................ccccc...............cccccccc.......cccccccccc",
    "ccccccc................cccccccccccccccccccc................................................cccccccc.....ccccccccccc",
    "ccccccc................cccccccccccccccccccc.......................................N........c...............cccccccc",
-   "cccccccc...............ccccccccccccccccccc...............cc.......................cc.......c...............cccccccc",
+   "cccccccc...............ccccccccccccccccccc...............c!.......................!c.......c...............cccccccc",
    "cccccccc...............ccccccccccccccccccc...............cc.......................cc.......c...............cccccccc",
    "ccccccc................cccccccccccccccccccc................................................c...............cccccccc",
    "ccccccc................cccccccccccccccccccc................................................c...............cccccccc",
@@ -2614376,33 +2614370,33 @@
    "ccccccc................cccccccccccccccccccc................................................c...............cccccccc",
    "ccccccc.c..c......c..cccccccccccccccccccccc................................................c...............cccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc................................................c...............cccccccc",
-   "cccccccccccc......ccccccccccccccccccccccccc....c...........................................c.........c.....cccccccc",
-   "cccccccccccc......ccccccccccccccccccccccccc...cc..................................N........c........ccc....cccccccc",
-   "cccccccccccc......ccccccccccccccccccccccccc.........................N......................c........ccc....cccccccc",
+   "cccccccccccc......ccccccccccccccccccccccccc....c...........................................c.........!.....cccccccc",
+   "cccccccccccc......ccccccccccccccccccccccccc...c!...........................................c........ccc....cccccccc",
+   "cccccccccccc......ccccccccccccccccccccccccc................................................c........ccc....cccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc................................................c...............cccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc................................................c...............cccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccc...............cccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccc...............cccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc....................cc....cc..cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc..............cc....cc........cccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccc......ccccccccccccccccccccccccc..............cc.N..cc........ccc......cc......ccccccccccccccccccccccccc",
+   "cccccccccccc......ccccccccccccccccccccccccc..............c!....cc........ccc......cc......ccccccccccccccccccccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc..............cc....cc........ccc...............cccccccccccccccccccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc....................cc........ccc...............cccccccccccccccccccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc........cccccccccccccc........ccc...............cccccccccccccccccccccccc",
    "cccccccccccc......ccccccccccccccccccccccccc.........ccccccccccccc..........................cccccccccccccccccccccccc",
    "cccccccccccc..n...ccccccccccccccccccccccccc........cccccccccccccc..........................cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccc.....................cc...cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccc.....................cc...cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.........Nc...c..cc..c..........................cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.......................N........................cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccc.....................!c...cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..........c...c..cc..c..........................cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc................................................cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..............................ccc...............cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..............................ccc..N............cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..............................ccc...............cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc..............................cccccccccc..N.....cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..............................cccccccccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..............................cccccccccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..............................cccccccccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...cc................................ccc........cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc...cc................................ccc........cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc...c!................................ccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....................................ccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....................................ccc........cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc.....................................ccc........cccccccccccccccccccccccc",
@@ -2614413,12 +2614407,12 @@
    "ccccccccccccccccccccccccccccccccccccccccccc..........cc....................................cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cc....................................cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cc....................................cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc..........cc..cc................................cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc..........cc..ccc.........................cccc..cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..........cc..c!................................cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..........cc..ccc.........................c!cc..cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cc..cc...........................cc...cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cc....................................cccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cc....................................cccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc..........cc.............................N......cccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc..........cc....................................cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2614427,7 +2614421,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...N..ccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2614475,7 +2614469,64 @@
    "_signs_in_picture": true,
    "_shadows": true
   },
-  "signs": [],
+  "signs": [
+   [
+    "An old statue of Regice. Its chest bears the mark of Ice.",
+    "It gazes south."
+   ],
+   [
+    "An old statue of Registeel. Its chest bears the mark of Steel.",
+    "It gazes west."
+   ],
+   [
+    "An old statue of Regice. Its chest bears the mark of Ice.",
+    "It gazes south."
+   ],
+   [
+    "An old statue of Regirock. Its chest bears the mark of Rock.",
+    "It gazes west."
+   ],
+   [
+    "An old statue of Regirock. Its chest bears the mark of Rock.",
+    "It gazes west."
+   ],
+   [
+    "An old statue of Regirock. Its chest bears the mark of Rock.",
+    "It gazes east."
+   ],
+   [
+    "An old statue of Regice. Its chest bears the mark of Ice.",
+    "It gazes north."
+   ],
+   [
+    "An old statue of Registeel. Its chest bears the mark of Steel.",
+    "It gazes north."
+   ],
+   [
+    "An old statue of Regirock. Its chest bears the mark of Rock.",
+    "It gazes east."
+   ],
+   [
+    "An old statue of Registeel. Its chest bears the mark of Steel.",
+    "It gazes north."
+   ],
+   [
+    "An old statue of Regice. Its chest bears the mark of Ice.",
+    "It gazes west."
+   ],
+   [
+    "An old statue of Regice. Its chest bears the mark of Ice.",
+    "It gazes north."
+   ],
+   [
+    "An old statue of Regirock. Its chest bears the mark of Rock.",
+    "It gazes east."
+   ],
+   [
+    "An old statue of Registeel. Its chest bears the mark of Steel.",
+    "It gazes north."
+   ]
+  ],
   "people": [
    [
     {
@@ -2614540,66 +2614591,6 @@
      ]
     }
    ],
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regirock. Its chest bears the mark of Rock."
-     ]
-    },
-    "_look": "mon:377"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Registeel. Its chest bears the mark of Steel."
-     ]
-    },
-    "_look": "mon:379"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regice. Its chest bears the mark of Ice."
-     ]
-    },
-    "_look": "mon:378"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regirock. Its chest bears the mark of Rock."
-     ]
-    },
-    "_look": "mon:377"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regice. Its chest bears the mark of Ice."
-     ]
-    },
-    "_look": "mon:378"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Registeel. Its chest bears the mark of Steel."
-     ]
-    },
-    "_look": "mon:379"
-   },
    [
     {
      "text": "Press ROCK",
@@ -2614663,56 +2614654,6 @@
      ]
     }
    ],
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regice. Its chest bears the mark of Ice."
-     ]
-    },
-    "_look": "mon:378"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regirock. Its chest bears the mark of Rock."
-     ]
-    },
-    "_look": "mon:377"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Registeel. Its chest bears the mark of Steel."
-     ]
-    },
-    "_look": "mon:379"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regirock. Its chest bears the mark of Rock."
-     ]
-    },
-    "_look": "mon:377"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regice. Its chest bears the mark of Ice."
-     ]
-    },
-    "_look": "mon:378"
-   },
    [
     {
      "text": "Press ROCK",
@@ -2614775,37 +2614716,7 @@
       "hi_door_d1"
      ]
     }
-   ],
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regice. Its chest bears the mark of Ice."
-     ]
-    },
-    "_look": "mon:378"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Registeel. Its chest bears the mark of Steel."
-     ]
-    },
-    "_look": "mon:379"
-   },
-   {
-    "text": "Statue",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "An old statue of Regirock. Its chest bears the mark of Rock."
-     ]
-    },
-    "_look": "mon:377"
-   }
+   ]
   ],
   "edge_to": {
    "14,131": [

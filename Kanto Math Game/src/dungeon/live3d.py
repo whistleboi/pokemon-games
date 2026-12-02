@@ -240,7 +240,7 @@ class Scene:
         sky = (0, 0, 0) if self.indoor else GAP if self.bdhc is not None else (150, 190, 235)
         bad = np.argwhere((a[:, :, 0] == sky[0]) & (a[:, :, 1] == sky[1]) & (a[:, :, 2] == sky[2]))
         del a
-        if len(bad) < 3:
+        if not len(bad):   # (12-02: even a pixel - Solaceon's north-west corner showed one sliver)
             return []
         return [(float(x) - size[0] / 2, float(y) - size[1] / 2) for x, y in bad[:: max(1, len(bad) // 200)]]
 
@@ -640,6 +640,8 @@ class Scene:
             ctx.depth_mask = True
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)
+        if self.bdhc is not None and not self.indoor:   # (12-02: a hairline seam between two of the game's blocks, seen by the
+            raw = _close_seams(raw, size)                #  higher camera - Solaceon's: filled from the pixels beside it)
         return pygame.transform.flip(pygame.image.frombuffer(raw, size, "RGB"), False, True)
 
     def _draw_sprites(self, ctx, prog, cam, sprites):
@@ -884,6 +886,40 @@ def _mvp(size, cam):
     yax = np.cross(zax, xax)
     view = np.array([[*xax, -xax @ eye], [*yax, -yax @ eye], [*zax, -zax @ eye], [0, 0, 0, 1]], "f8")
     return proj @ view
+
+
+def _close_seams(raw, size, width=3):
+    """The picture (RGB bytes, size) with every run of the gap's colour (GAP) at most width pixels across, across or
+    down, filled with the pixel before it: a thin crack between two blocks of the game's map, never a wide gap past an
+    edge (that one the edge stop keeps out of view)."""
+    a = np.frombuffer(raw, np.uint8).reshape(size[1], size[0], 3)
+    gap = (a[:, :, 0] == GAP[0]) & (a[:, :, 1] == GAP[1]) & (a[:, :, 2] == GAP[2])
+    if not gap.any():
+        return raw
+    a = a.copy()
+    for axis in (1, 0):
+        full_m = gap if axis == 1 else gap.T
+        full_img = a if axis == 1 else a.transpose(1, 0, 2)
+        rows = np.nonzero(full_m.any(1))[0]   # (only the lines the gap's colour is on)
+        if not len(rows):
+            continue
+        m, img = full_m[rows], full_img[rows]
+        n = m.shape[1]
+        for k in range(1, width + 1):   # (a run of exactly k gap pixels, with picture on both sides of it)
+            L = n - k - 1
+            if L <= 0:
+                break
+            run = np.ones((m.shape[0], L), bool)
+            for jj in range(k):
+                run &= m[:, 1 + jj:1 + jj + L]
+            hit = run & ~m[:, 0:L] & ~m[:, 1 + k:1 + k + L]
+            ys, xs = np.nonzero(hit)
+            for jj in range(k):
+                img[ys, xs + 1 + jj] = img[ys, xs]
+                m[ys, xs + 1 + jj] = False
+        full_img[rows] = img
+        full_m[rows] = m
+    return a.tobytes()
 
 
 def play_cam(px, py, pz, sc=None):
