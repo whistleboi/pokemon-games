@@ -1,0 +1,8199 @@
+{
+ "source": "Legends: Arceus 1.1.1 (Jordan's file): new_huge_outbreak_*.bin + area spawners",
+ "areas": {
+  "ha_area01": {
+   "chance": 25,
+   "aguav": 10,
+   "total": [
+    11,
+    15
+   ],
+   "spots": [
+    [
+     "HORSESHOE_PLAINS",
+     22,
+     41,
+     "FSYS_NEW_OUTBREAK_AREA01_001"
+    ],
+    [
+     "HORSESHOE_PLAINS",
+     84,
+     85,
+     "FSYS_NEW_OUTBREAK_AREA01_002"
+    ],
+    [
+     "DEERTRACK_HEIGHTS",
+     75,
+     7,
+     "FSYS_NEW_OUTBREAK_AREA01_003"
+    ],
+    [
+     "DEERTRACK_PATH",
+     124,
+     20,
+     "FSYS_NEW_OUTBREAK_AREA01_004"
+    ],
+    [
+     "GRUELING_GROVE",
+     62,
+     44,
+     "FSYS_NEW_OUTBREAK_AREA01_005"
+    ],
+    [
+     "GRUELING_GROVE",
+     110,
+     135,
+     "FSYS_NEW_OUTBREAK_AREA01_006"
+    ],
+    [
+     "SANDGEM_FLATS_SOUTH",
+     129,
+     31,
+     "FSYS_NEW_OUTBREAK_AREA01_007"
+    ],
+    [
+     "FLOARO_GARDENS",
+     81,
+     100,
+     "FSYS_NEW_OUTBREAK_AREA01_008"
+    ],
+    [
+     "DEERTRACK_HEIGHTS",
+     42,
+     66,
+     "FSYS_NEW_OUTBREAK_AREA01_009"
+    ],
+    [
+     "DEERTRACK_HEIGHTS",
+     106,
+     86,
+     "FSYS_NEW_OUTBREAK_AREA01_010"
+    ],
+    [
+     "DEERTRACK_PATH",
+     85,
+     101,
+     "FSYS_NEW_OUTBREAK_AREA01_011"
+    ],
+    [
+     "NATURES_PANTRY",
+     87,
+     27,
+     "FSYS_NEW_OUTBREAK_AREA01_012"
+    ],
+    [
+     "DEERTRACK_PATH",
+     48,
+     15,
+     "FSYS_NEW_OUTBREAK_AREA01_013"
+    ],
+    [
+     "WINDSWEPT_RUN",
+     100,
+     32,
+     "FSYS_NEW_OUTBREAK_AREA01_014"
+    ],
+    [
+     "NATURES_PANTRY",
+     26,
+     69,
+     "FSYS_NEW_OUTBREAK_AREA01_015"
+    ],
+    [
+     "WINDSWEPT_RUN",
+     28,
+     22,
+     "FSYS_NEW_OUTBREAK_AREA01_016"
+    ],
+    [
+     "SANDGEM_FLATS",
+     121,
+     69,
+     "FSYS_NEW_OUTBREAK_AREA01_017"
+    ],
+    [
+     "SANDGEM_FLATS_SOUTH",
+     56,
+     60,
+     "FSYS_NEW_OUTBREAK_AREA01_018"
+    ],
+    [
+     "SANDGEM_FLATS",
+     121,
+     16,
+     "FSYS_NEW_OUTBREAK_AREA01_019"
+    ],
+    [
+     "SANDGEM_FLATS",
+     45,
+     91,
+     "FSYS_NEW_OUTBREAK_AREA01_020"
+    ],
+    [
+     "RAMANAS_ISLAND",
+     49,
+     32,
+     "FSYS_NEW_OUTBREAK_AREA01_021"
+    ],
+    [
+     "THE_HEARTWOOD_NORTH",
+     59,
+     61,
+     "FSYS_NEW_OUTBREAK_AREA01_022"
+    ],
+    [
+     "GRANDTREE_ARENA",
+     49,
+     40,
+     "FSYS_NEW_OUTBREAK_AREA01_023"
+    ],
+    [
+     "THE_HEARTWOOD",
+     111,
+     47,
+     "FSYS_NEW_OUTBREAK_AREA01_024"
+    ],
+    [
+     "THE_HEARTWOOD",
+     13,
+     52,
+     "FSYS_NEW_OUTBREAK_AREA01_025"
+    ]
+   ],
+   "groups": {
+    "common": [
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 42,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 41,
+        "form": 0,
+        "levels": [
+         19,
+         21
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 42,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 47,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 46,
+        "form": 0,
+        "levels": [
+         21,
+         23
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 47,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 64,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 63,
+        "form": 0,
+        "levels": [
+         13,
+         15
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 64,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 74,
+        "form": 0,
+        "levels": [
+         22,
+         24
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 78,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 77,
+        "form": 0,
+        "levels": [
+         37,
+         39
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 78,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 4,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 266,
+        "form": 0,
+        "levels": [
+         7,
+         9
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 265,
+        "form": 0,
+        "levels": [
+         4,
+         6
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 266,
+        "form": 0,
+        "levels": [
+         7,
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 4,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 268,
+        "form": 0,
+        "levels": [
+         7,
+         9
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 265,
+        "form": 0,
+        "levels": [
+         4,
+         6
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 268,
+        "form": 0,
+        "levels": [
+         7,
+         9
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 267,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 266,
+        "form": 0,
+        "levels": [
+         7,
+         9
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 267,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 269,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 268,
+        "form": 0,
+        "levels": [
+         7,
+         9
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 269,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 364,
+        "form": 0,
+        "levels": [
+         41,
+         43
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 363,
+        "form": 0,
+        "levels": [
+         29,
+         31
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 364,
+        "form": 0,
+        "levels": [
+         41,
+         43
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 397,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 396,
+        "form": 0,
+        "levels": [
+         11,
+         13
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 397,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 398,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 397,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 398,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 400,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 399,
+        "form": 0,
+        "levels": [
+         12,
+         14
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 400,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 402,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 401,
+        "form": 0,
+        "levels": [
+         7,
+         9
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 402,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 404,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 403,
+        "form": 0,
+        "levels": [
+         12,
+         14
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 404,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 405,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 404,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 405,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 419,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 418,
+        "form": 0,
+        "levels": [
+         23,
+         25
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 419,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 423,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 422,
+        "form": 1,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 423,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 426,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 425,
+        "form": 0,
+        "levels": [
+         25,
+         27
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 426,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 441,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 26,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 25,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 26,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 169,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 42,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 169,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 65,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 64,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 65,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 25,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 172,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 25,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 391,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 390,
+        "form": 0,
+        "levels": [
+         11,
+         13
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 391,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 428,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 427,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 428,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 122,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 439,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 122,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 143,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 446,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 143,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 900,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 123,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 900,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 899,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 234,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 899,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 392,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 391,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 392,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 571,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 570,
+        "form": 1,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 571,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ],
+    "rare1": [
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 26,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 25,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 26,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 169,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 42,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 169,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 65,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 64,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 65,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 25,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 172,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 25,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 391,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 390,
+        "form": 0,
+        "levels": [
+         11,
+         13
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 391,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 428,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 427,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 428,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 122,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 439,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 122,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 143,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 446,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 143,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ],
+    "rare2": [
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 900,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 123,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 900,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 899,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 234,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 899,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 392,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 391,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 392,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 571,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 570,
+        "form": 1,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 571,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ha_area02": {
+   "chance": 25,
+   "aguav": 10,
+   "total": [
+    11,
+    15
+   ],
+   "spots": [
+    [
+     "CLOUDPOOL_RIDGE",
+     52,
+     151,
+     "FSYS_NEW_OUTBREAK_AREA02_001"
+    ],
+    [
+     "GOLDEN_LOWLANDS",
+     110,
+     10,
+     "FSYS_NEW_OUTBREAK_AREA02_002"
+    ],
+    [
+     "GAPEJAW_BOG",
+     34,
+     62,
+     "FSYS_NEW_OUTBREAK_AREA02_003"
+    ],
+    [
+     "GAPEJAW_BOG",
+     83,
+     1,
+     "FSYS_NEW_OUTBREAK_AREA02_004"
+    ],
+    [
+     "SCARLET_BOG",
+     29,
+     96,
+     "FSYS_NEW_OUTBREAK_AREA02_005"
+    ],
+    [
+     "HOLM_OF_TRIALS",
+     74,
+     30,
+     "FSYS_NEW_OUTBREAK_AREA02_006"
+    ],
+    [
+     "HOLM_OF_TRIALS",
+     133,
+     33,
+     "FSYS_NEW_OUTBREAK_AREA02_007"
+    ],
+    [
+     "SLUDGE_MOUND",
+     90,
+     61,
+     "FSYS_NEW_OUTBREAK_AREA02_008"
+    ],
+    [
+     "URSAS_RING",
+     24,
+     71,
+     "FSYS_NEW_OUTBREAK_AREA02_009"
+    ],
+    [
+     "DRONING_MEADOW",
+     3,
+     64,
+     "FSYS_NEW_OUTBREAK_AREA02_010"
+    ],
+    [
+     "SCARLET_BOG",
+     67,
+     22,
+     "FSYS_NEW_OUTBREAK_AREA02_011"
+    ],
+    [
+     "SOLACEON_RUINS",
+     16,
+     78,
+     "FSYS_NEW_OUTBREAK_AREA02_012"
+    ],
+    [
+     "SOLACEON_RUINS",
+     78,
+     35,
+     "FSYS_NEW_OUTBREAK_AREA02_013"
+    ],
+    [
+     "URSAS_RING",
+     84,
+     30,
+     "FSYS_NEW_OUTBREAK_AREA02_014"
+    ],
+    [
+     "DRONING_MEADOW",
+     79,
+     83,
+     "FSYS_NEW_OUTBREAK_AREA02_015"
+    ],
+    [
+     "SCARLET_BOG",
+     88,
+     72,
+     "FSYS_NEW_OUTBREAK_AREA02_016"
+    ],
+    [
+     "DRONING_MEADOW",
+     87,
+     19,
+     "FSYS_NEW_OUTBREAK_AREA02_017"
+    ],
+    [
+     "DRONING_MEADOW",
+     32,
+     4,
+     "FSYS_NEW_OUTBREAK_AREA02_018"
+    ],
+    [
+     "BOLDEROLL_SLOPE",
+     76,
+     30,
+     "FSYS_NEW_OUTBREAK_AREA02_019"
+    ],
+    [
+     "LAKE_VALOR",
+     37,
+     73,
+     "FSYS_NEW_OUTBREAK_AREA02_020"
+    ],
+    [
+     "DIAMOND_SETTLEMENT",
+     113,
+     108,
+     "FSYS_NEW_OUTBREAK_AREA02_021"
+    ],
+    [
+     "DIAMOND_SETTLEMENT",
+     31,
+     117,
+     "FSYS_NEW_OUTBREAK_AREA02_022"
+    ],
+    [
+     "CLOUDPOOL_RIDGE",
+     80,
+     90,
+     "FSYS_NEW_OUTBREAK_AREA02_023"
+    ],
+    [
+     "CLOUDPOOL_RIDGE",
+     104,
+     46,
+     "FSYS_NEW_OUTBREAK_AREA02_024"
+    ],
+    [
+     "DIAMOND_SETTLEMENT",
+     61,
+     53,
+     "FSYS_NEW_OUTBREAK_AREA02_025"
+    ],
+    [
+     "DIAMOND_SETTLEMENT",
+     27,
+     158,
+     "FSYS_NEW_OUTBREAK_AREA02_026"
+    ]
+   ],
+   "groups": {
+    "common": [
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 47,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 46,
+        "form": 0,
+        "levels": [
+         21,
+         23
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 47,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 55,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 54,
+        "form": 0,
+        "levels": [
+         30,
+         32
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 55,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 92,
+        "form": 0,
+        "levels": [
+         22,
+         24
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 463,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 108,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 463,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 112,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 111,
+        "form": 0,
+        "levels": [
+         39,
+         41
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 112,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 465,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 114,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 465,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 469,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 193,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 469,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 221,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 220,
+        "form": 0,
+        "levels": [
+         30,
+         32
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 221,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 217,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 216,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 217,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 402,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 401,
+        "form": 0,
+        "levels": [
+         7,
+         9
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 402,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 315,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 406,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 315,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 417,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 435,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 434,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 435,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 437,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 436,
+        "form": 0,
+        "levels": [
+         30,
+         32
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 437,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 185,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 438,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 185,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 450,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 449,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 450,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 452,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 451,
+        "form": 0,
+        "levels": [
+         37,
+         39
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 452,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 454,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 453,
+        "form": 0,
+        "levels": [
+         34,
+         36
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 454,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 455,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 208,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 95,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 208,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 464,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 112,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 464,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 156,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 155,
+        "form": 0,
+        "levels": [
+         14,
+         16
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 156,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 430,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 198,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 430,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 407,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 315,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 407,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 388,
+        "form": 0,
+        "levels": [
+         29,
+         31
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 387,
+        "form": 0,
+        "levels": [
+         15,
+         17
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 388,
+        "form": 0,
+        "levels": [
+         29,
+         31
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 705,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 704,
+        "form": 0,
+        "levels": [
+         37,
+         39
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 705,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 157,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 156,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 157,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 901,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 217,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 901,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 389,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 388,
+        "form": 0,
+        "levels": [
+         29,
+         31
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 389,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 442,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 549,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 548,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 549,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 706,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 705,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 706,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ],
+    "rare1": [
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 208,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 95,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 208,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 464,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 112,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 464,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 156,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 155,
+        "form": 0,
+        "levels": [
+         14,
+         16
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 156,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 430,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 198,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 430,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 407,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 315,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 407,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 388,
+        "form": 0,
+        "levels": [
+         29,
+         31
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 387,
+        "form": 0,
+        "levels": [
+         15,
+         17
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 388,
+        "form": 0,
+        "levels": [
+         29,
+         31
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 705,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 704,
+        "form": 0,
+        "levels": [
+         37,
+         39
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 705,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ],
+    "rare2": [
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 157,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 156,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 157,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 901,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 217,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 901,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 389,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 388,
+        "form": 0,
+        "levels": [
+         29,
+         31
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 389,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 442,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 549,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 548,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 549,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 706,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 705,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 706,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ha_area03": {
+   "chance": 25,
+   "aguav": 10,
+   "total": [
+    11,
+    15
+   ],
+   "spots": [
+    [
+     "AIPOM_HILL",
+     45,
+     27,
+     "FSYS_NEW_OUTBREAK_AREA03_001"
+    ],
+    [
+     "GINKGO_LANDING",
+     71,
+     86,
+     "FSYS_NEW_OUTBREAK_AREA03_002"
+    ],
+    [
+     "AIPOM_HILL",
+     109,
+     34,
+     "FSYS_NEW_OUTBREAK_AREA03_003"
+    ],
+    [
+     "BATHERS_LAGOON",
+     2,
+     15,
+     "FSYS_NEW_OUTBREAK_AREA03_004"
+    ],
+    [
+     "BATHERS_LAGOON",
+     55,
+     91,
+     "FSYS_NEW_OUTBREAK_AREA03_005"
+    ],
+    [
+     "BATHERS_LAGOON",
+     75,
+     27,
+     "FSYS_NEW_OUTBREAK_AREA03_006"
+    ],
+    [
+     "DEADWOOD_HAUNT",
+     4,
+     55,
+     "FSYS_NEW_OUTBREAK_AREA03_007"
+    ],
+    [
+     "DEADWOOD_HAUNT",
+     61,
+     34,
+     "FSYS_NEW_OUTBREAK_AREA03_008"
+    ],
+    [
+     "TOMBOLO_WALK",
+     62,
+     81,
+     "FSYS_NEW_OUTBREAK_AREA03_009"
+    ],
+    [
+     "SANDS_REACH",
+     75,
+     87,
+     "FSYS_NEW_OUTBREAK_AREA03_010"
+    ],
+    [
+     "GINKGO_LANDING",
+     59,
+     8,
+     "FSYS_NEW_OUTBREAK_AREA03_011"
+    ],
+    [
+     "WINDBREAK_STAND",
+     110,
+     110,
+     "FSYS_NEW_OUTBREAK_AREA03_012"
+    ],
+    [
+     "CASTAWAY_SHORE",
+     75,
+     75,
+     "FSYS_NEW_OUTBREAK_AREA03_013"
+    ],
+    [
+     "CASTAWAY_SHORE",
+     18,
+     28,
+     "FSYS_NEW_OUTBREAK_AREA03_014"
+    ],
+    [
+     "CASTAWAY_SHORE",
+     125,
+     47,
+     "FSYS_NEW_OUTBREAK_AREA03_015"
+    ],
+    [
+     "VEILSTONE_CAPE",
+     89,
+     68,
+     "FSYS_NEW_OUTBREAK_AREA03_016"
+    ],
+    [
+     "FIRESPIT_ISLAND",
+     10,
+     51,
+     "FSYS_NEW_OUTBREAK_AREA03_017"
+    ],
+    [
+     "ISLESPY_SHORE",
+     13,
+     36,
+     "FSYS_NEW_OUTBREAK_AREA03_018"
+    ],
+    [
+     "SPRING_PATH",
+     77,
+     70,
+     "FSYS_NEW_OUTBREAK_AREA03_019"
+    ],
+    [
+     "WINDBREAK_STAND",
+     58,
+     20,
+     "FSYS_NEW_OUTBREAK_AREA03_020"
+    ],
+    [
+     "ISLESPY_SHORE",
+     100,
+     15,
+     "FSYS_NEW_OUTBREAK_AREA03_021"
+    ],
+    [
+     "FIRESPIT_ISLAND",
+     91,
+     119,
+     "FSYS_NEW_OUTBREAK_AREA03_022"
+    ],
+    [
+     "TRANQUILITY_COVE_WEST",
+     72,
+     51,
+     "FSYS_NEW_OUTBREAK_AREA03_023"
+    ],
+    [
+     "DEADWOOD_HAUNT",
+     75,
+     77,
+     "FSYS_NEW_OUTBREAK_AREA03_024"
+    ],
+    [
+     "VEILSTONE_CAPE",
+     93,
+     119,
+     "FSYS_NEW_OUTBREAK_AREA03_025"
+    ]
+   ],
+   "groups": {
+    "common": [
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 55,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 54,
+        "form": 0,
+        "levels": [
+         30,
+         32
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 55,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 67,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 66,
+        "form": 0,
+        "levels": [
+         25,
+         27
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 67,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 74,
+        "form": 0,
+        "levels": [
+         22,
+         24
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 424,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 190,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 424,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 126,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 240,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 126,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 364,
+        "form": 0,
+        "levels": [
+         41,
+         43
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 363,
+        "form": 0,
+        "levels": [
+         29,
+         31
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 364,
+        "form": 0,
+        "levels": [
+         41,
+         43
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 365,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 364,
+        "form": 0,
+        "levels": [
+         41,
+         43
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 365,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 397,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 396,
+        "form": 0,
+        "levels": [
+         11,
+         13
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 397,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 398,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 397,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 398,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 423,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 422,
+        "form": 1,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 423,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 432,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 431,
+        "form": 0,
+        "levels": [
+         35,
+         37
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 432,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 441,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 452,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 451,
+        "form": 0,
+        "levels": [
+         37,
+         39
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 452,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 38,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 37,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 38,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 68,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 67,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 68,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 208,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 95,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 208,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 242,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 113,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 242,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 467,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 126,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 467,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 173,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 176,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 175,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 176,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 468,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 176,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 468,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 394,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 393,
+        "form": 0,
+        "levels": [
+         13,
+         15
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 394,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 113,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 440,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 113,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 448,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 447,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 448,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 59,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 58,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 59,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 395,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 394,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 395,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ],
+    "rare1": [
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 38,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 37,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 38,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 68,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 67,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 68,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 208,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 95,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 208,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 242,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 113,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 242,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 467,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 126,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 467,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 173,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 176,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 175,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 176,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 468,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 176,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 468,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 394,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 393,
+        "form": 0,
+        "levels": [
+         13,
+         15
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 394,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 113,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 440,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 113,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 448,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 447,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 448,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ],
+    "rare2": [
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 59,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 58,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 59,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 395,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 394,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 395,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ha_area04": {
+   "chance": 25,
+   "aguav": 10,
+   "total": [
+    11,
+    15
+   ],
+   "spots": [
+    [
+     "WAYWARD_WOOD",
+     132,
+     5,
+     "FSYS_NEW_OUTBREAK_AREA04_001"
+    ],
+    [
+     "WAYWARD_WOOD",
+     58,
+     78,
+     "FSYS_NEW_OUTBREAK_AREA04_002"
+    ],
+    [
+     "SONOROUS_PATH",
+     73,
+     96,
+     "FSYS_NEW_OUTBREAK_AREA04_003"
+    ],
+    [
+     "ANCIENT_QUARRY",
+     130,
+     90,
+     "FSYS_NEW_OUTBREAK_AREA04_004"
+    ],
+    [
+     "ANCIENT_QUARRY",
+     88,
+     36,
+     "FSYS_NEW_OUTBREAK_AREA04_005"
+    ],
+    [
+     "SONOROUS_PATH",
+     2,
+     53,
+     "FSYS_NEW_OUTBREAK_AREA04_006"
+    ],
+    [
+     "SONOROUS_PATH",
+     118,
+     25,
+     "FSYS_NEW_OUTBREAK_AREA04_007"
+    ],
+    [
+     "CLAMBERCLAW_CLIFFS",
+     89,
+     74,
+     "FSYS_NEW_OUTBREAK_AREA04_008"
+    ],
+    [
+     "CELESTICA_RUINS",
+     134,
+     121,
+     "FSYS_NEW_OUTBREAK_AREA04_009"
+    ],
+    [
+     "CELESTICA_RUINS",
+     116,
+     73,
+     "FSYS_NEW_OUTBREAK_AREA04_010"
+    ],
+    [
+     "CELESTICA_RUINS",
+     41,
+     100,
+     "FSYS_NEW_OUTBREAK_AREA04_011"
+    ],
+    [
+     "CELESTICA_TRAIL",
+     45,
+     34,
+     "FSYS_NEW_OUTBREAK_AREA04_012"
+    ],
+    [
+     "ANCIENT_QUARRY",
+     15,
+     45,
+     "FSYS_NEW_OUTBREAK_AREA04_013"
+    ],
+    [
+     "FABLED_SPRING",
+     129,
+     84,
+     "FSYS_NEW_OUTBREAK_AREA04_014"
+    ],
+    [
+     "FABLED_SPRING",
+     48,
+     52,
+     "FSYS_NEW_OUTBREAK_AREA04_015"
+    ],
+    [
+     "FABLED_SPRING",
+     93,
+     7,
+     "FSYS_NEW_OUTBREAK_AREA04_016"
+    ],
+    [
+     "SACRED_PLAZA",
+     43,
+     80,
+     "FSYS_NEW_OUTBREAK_AREA04_017"
+    ],
+    [
+     "SACRED_PLAZA",
+     76,
+     38,
+     "FSYS_NEW_OUTBREAK_AREA04_018"
+    ],
+    [
+     "SACRED_PLAZA",
+     131,
+     22,
+     "FSYS_NEW_OUTBREAK_AREA04_019"
+    ],
+    [
+     "MOONVIEW_ARENA",
+     109,
+     94,
+     "FSYS_NEW_OUTBREAK_AREA04_020"
+    ],
+    [
+     "MOONVIEW_ARENA",
+     123,
+     35,
+     "FSYS_NEW_OUTBREAK_AREA04_021"
+    ],
+    [
+     "CELESTICA_RUINS",
+     46,
+     38,
+     "FSYS_NEW_OUTBREAK_AREA04_022"
+    ],
+    [
+     "CELESTICA_TRAIL",
+     89,
+     80,
+     "FSYS_NEW_OUTBREAK_AREA04_023"
+    ],
+    [
+     "CLAMBERCLAW_CLIFFS",
+     50,
+     122,
+     "FSYS_NEW_OUTBREAK_AREA04_024"
+    ],
+    [
+     "CELESTICA_TRAIL",
+     14,
+     70,
+     "FSYS_NEW_OUTBREAK_AREA04_025"
+    ]
+   ],
+   "groups": {
+    "common": [
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 74,
+        "form": 0,
+        "levels": [
+         22,
+         24
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 78,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 77,
+        "form": 0,
+        "levels": [
+         37,
+         39
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 78,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 92,
+        "form": 0,
+        "levels": [
+         22,
+         24
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 112,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 111,
+        "form": 0,
+        "levels": [
+         39,
+         41
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 112,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 469,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 193,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 469,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 125,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 239,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 125,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 356,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 355,
+        "form": 0,
+        "levels": [
+         34,
+         36
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 356,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 404,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 403,
+        "form": 0,
+        "levels": [
+         12,
+         14
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 404,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 405,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 404,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 405,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 435,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 434,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 435,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 437,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 436,
+        "form": 0,
+        "levels": [
+         30,
+         32
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 437,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 450,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 449,
+        "form": 0,
+        "levels": [
+         31,
+         33
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 450,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 460,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 459,
+        "form": 0,
+        "levels": [
+         37,
+         39
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 460,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 36,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 36,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 464,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 112,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 464,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 466,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 125,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 466,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 173,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 429,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 200,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 429,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 472,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 207,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 472,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 214,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 476,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 299,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 476,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 477,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 356,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 477,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 122,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 439,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 122,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 358,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 433,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 358,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 444,
+        "form": 0,
+        "levels": [
+         45,
+         47
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 443,
+        "form": 0,
+        "levels": [
+         21,
+         23
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 444,
+        "form": 0,
+        "levels": [
+         45,
+         47
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 479,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 723,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 722,
+        "form": 0,
+        "levels": [
+         14,
+         16
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 723,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 101,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 100,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 101,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 903,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 215,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 903,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 445,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 444,
+        "form": 0,
+        "levels": [
+         45,
+         47
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 445,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 724,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 723,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 724,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ],
+    "rare1": [
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 36,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 36,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 75,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 76,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 464,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 112,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 464,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 466,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 125,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 466,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 173,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 35,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 429,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 200,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 429,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 472,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 207,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 472,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 214,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 476,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 299,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 476,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 477,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 356,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 477,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 122,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 439,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 122,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 358,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 433,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 358,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 444,
+        "form": 0,
+        "levels": [
+         45,
+         47
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 443,
+        "form": 0,
+        "levels": [
+         21,
+         23
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 444,
+        "form": 0,
+        "levels": [
+         45,
+         47
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 479,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 723,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 722,
+        "form": 0,
+        "levels": [
+         14,
+         16
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 723,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     }
+    ],
+    "rare2": [
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 101,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 100,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 101,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 903,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 215,
+        "form": 1,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 903,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 445,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 444,
+        "form": 0,
+        "levels": [
+         45,
+         47
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 445,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 724,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 723,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 724,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "ha_area05": {
+   "chance": 25,
+   "aguav": 10,
+   "total": [
+    11,
+    15
+   ],
+   "spots": [
+    [
+     "WHITEOUT_VALLEY",
+     27,
+     1,
+     "FSYS_NEW_OUTBREAK_AREA05_001"
+    ],
+    [
+     "BONECHILL_WASTES",
+     29,
+     60,
+     "FSYS_NEW_OUTBREAK_AREA05_002"
+    ],
+    [
+     "BONECHILL_WASTES",
+     108,
+     13,
+     "FSYS_NEW_OUTBREAK_AREA05_003"
+    ],
+    [
+     "BONECHILL_WASTES",
+     43,
+     8,
+     "FSYS_NEW_OUTBREAK_AREA05_004"
+    ],
+    [
+     "AVALUGGS_LEGACY",
+     30,
+     76,
+     "FSYS_NEW_OUTBREAK_AREA05_005"
+    ],
+    [
+     "AVALUGGS_LEGACY",
+     83,
+     79,
+     "FSYS_NEW_OUTBREAK_AREA05_006"
+    ],
+    [
+     "HEARTS_CRAG",
+     41,
+     65,
+     "FSYS_NEW_OUTBREAK_AREA05_007"
+    ],
+    [
+     "LAKE_ACUITY",
+     84,
+     128,
+     "FSYS_NEW_OUTBREAK_AREA05_008"
+    ],
+    [
+     "ICE_ROCK",
+     68,
+     69,
+     "FSYS_NEW_OUTBREAK_AREA05_009"
+    ],
+    [
+     "ICEBOUND_FALLS",
+     41,
+     45,
+     "FSYS_NEW_OUTBREAK_AREA05_010"
+    ],
+    [
+     "ICE_ROCK",
+     21,
+     108,
+     "FSYS_NEW_OUTBREAK_AREA05_011"
+    ],
+    [
+     "ICE_ROCK",
+     13,
+     48,
+     "FSYS_NEW_OUTBREAK_AREA05_012"
+    ],
+    [
+     "ICEPEAK_ARENA",
+     63,
+     116,
+     "FSYS_NEW_OUTBREAK_AREA05_013"
+    ],
+    [
+     "ARENAS_APPROACH",
+     67,
+     69,
+     "FSYS_NEW_OUTBREAK_AREA05_014"
+    ],
+    [
+     "AVALANCHE_SLOPES",
+     48,
+     83,
+     "FSYS_NEW_OUTBREAK_AREA05_015"
+    ],
+    [
+     "AVALANCHE_SLOPES",
+     23,
+     32,
+     "FSYS_NEW_OUTBREAK_AREA05_016"
+    ],
+    [
+     "AVALANCHE_SLOPES",
+     78,
+     7,
+     "FSYS_NEW_OUTBREAK_AREA05_017"
+    ],
+    [
+     "ICEPEAK_CAMP",
+     13,
+     78,
+     "FSYS_NEW_OUTBREAK_AREA05_018"
+    ],
+    [
+     "ICEPEAK_CAMP",
+     79,
+     90,
+     "FSYS_NEW_OUTBREAK_AREA05_019"
+    ],
+    [
+     "GLACIER_TERRACE",
+     58,
+     89,
+     "FSYS_NEW_OUTBREAK_AREA05_020"
+    ],
+    [
+     "GLACIER_TERRACE",
+     93,
+     36,
+     "FSYS_NEW_OUTBREAK_AREA05_021"
+    ],
+    [
+     "LAKE_ACUITY",
+     65,
+     49,
+     "FSYS_NEW_OUTBREAK_AREA05_022"
+    ],
+    [
+     "WHITEOUT_VALLEY",
+     85,
+     48,
+     "FSYS_NEW_OUTBREAK_AREA05_023"
+    ],
+    [
+     "AVALUGGS_LEGACY",
+     8,
+     10,
+     "FSYS_NEW_OUTBREAK_AREA05_024"
+    ]
+   ],
+   "groups": {
+    "common": [
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 64,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 63,
+        "form": 0,
+        "levels": [
+         13,
+         15
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 64,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 67,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 66,
+        "form": 0,
+        "levels": [
+         25,
+         27
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 67,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 92,
+        "form": 0,
+        "levels": [
+         22,
+         24
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 463,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 108,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 463,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 424,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 190,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 424,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 221,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 220,
+        "form": 0,
+        "levels": [
+         30,
+         32
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 221,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 126,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 240,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 126,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 281,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 280,
+        "form": 0,
+        "levels": [
+         17,
+         19
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 281,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 282,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 281,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 282,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 356,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 355,
+        "form": 0,
+        "levels": [
+         34,
+         36
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 356,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 362,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 361,
+        "form": 0,
+        "levels": [
+         39,
+         41
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 362,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 400,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 399,
+        "form": 0,
+        "levels": [
+         12,
+         14
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 400,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 6,
+      "waves": [
+       {
+        "rate": 100,
+        "species": 417,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 426,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 425,
+        "form": 0,
+        "levels": [
+         25,
+         27
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 426,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 432,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 431,
+        "form": 0,
+        "levels": [
+         35,
+         37
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 432,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 437,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 436,
+        "form": 0,
+        "levels": [
+         30,
+         32
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 437,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 5,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 460,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 459,
+        "form": 0,
+        "levels": [
+         37,
+         39
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 460,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 38,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 37,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 38,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 65,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 64,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 65,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 68,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 67,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 68,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 429,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 200,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 429,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 473,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 221,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 473,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 475,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 281,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 475,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 477,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 356,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 477,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 478,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 361,
+        "form": 0,
+        "levels": [
+         39,
+         41
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 478,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 428,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 427,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 428,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 448,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 447,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 448,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 502,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 501,
+        "form": 0,
+        "levels": [
+         14,
+         16
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 502,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 503,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 502,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 503,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 571,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 570,
+        "form": 1,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 571,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 628,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 627,
+        "form": 0,
+        "levels": [
+         51,
+         53
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 628,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 713,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 712,
+        "form": 0,
+        "levels": [
+         34,
+         36
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 713,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ],
+    "rare1": [
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 38,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 37,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 38,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 65,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 64,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 65,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 68,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 67,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 68,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 93,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 94,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 429,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 200,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 429,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 473,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 221,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 473,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 475,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 281,
+        "form": 0,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 475,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 477,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 356,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 477,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 478,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 361,
+        "form": 0,
+        "levels": [
+         39,
+         41
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 478,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 428,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 427,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 428,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 448,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 447,
+        "form": 0,
+        "levels": [
+         60,
+         62
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 448,
+        "form": 0,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 2,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 502,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 501,
+        "form": 0,
+        "levels": [
+         14,
+         16
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 502,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       }
+      ]
+     }
+    ],
+    "rare2": [
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 503,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 502,
+        "form": 0,
+        "levels": [
+         33,
+         35
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 503,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 571,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 570,
+        "form": 1,
+        "levels": [
+         27,
+         29
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 571,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 628,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 627,
+        "form": 0,
+        "levels": [
+         51,
+         53
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 628,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     },
+     {
+      "rate": 1,
+      "waves": [
+       {
+        "rate": 81,
+        "species": 713,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       },
+       {
+        "rate": 10,
+        "species": 712,
+        "form": 0,
+        "levels": [
+         34,
+         36
+        ]
+       },
+       {
+        "rate": 9,
+        "species": 713,
+        "form": 1,
+        "levels": [
+         62,
+         64
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

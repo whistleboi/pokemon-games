@@ -11,6 +11,8 @@ Conditions:
   Phione / Manaphy / Darkrai / Shaymin - the Azure Flute's mission (batch 7).
 - "banished": Kamado has banished you (hi_banished) and you're not yet taken back (hi_reinstated) - Jubilife shut.
 - "rank:<n>": the Galaxy Team star rank reached (story.badges["HISUI"] holds "STAR_1".."STAR_10").
+- "weather:<rain|snow|sun|clear>": the weather where you are now (src/world/seasons.py: Hisui's climate, a story's
+  storm; hisui-2, batch 8).
 
 Events:
 - {"world": "hisui_story", "press": [door, mark]}: a mark pressed on one of Snowpoint Temple's doors (SEALS): the door
@@ -57,6 +59,10 @@ def condition(story, arg):
         return bool(flags.get("hi_banished")) and not flags.get("hi_reinstated")
     if arg.startswith("rank:"):
         return rank(story) >= int(arg[5:])
+    if arg.startswith("weather:"):
+        from src.world import seasons
+        now = seasons.area_weather(story.game, story.current_area_key)
+        return (now or "CLEAR") == arg[8:].upper()
     return False
 
 
