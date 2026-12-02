@@ -356483,5 +356483,885 @@
       }
     ],
     "evolution": null
+  },
+  "483_origin": {
+    "name": "DIALGA",
+    "types": [
+      "STEEL",
+      "DRAGON"
+    ],
+    "stats": {
+      "HP": 100,
+      "ATTACK": 100,
+      "DEFENSE": 120,
+      "SPECIAL-ATTACK": 150,
+      "SPECIAL-DEFENSE": 120,
+      "SPEED": 90
+    },
+    "base_xp": 306,
+    "capture_rate": 3,
+    "moves": [
+      {
+        "name": "SLASH",
+        "power": 70,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SCARY-FACE",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "DRAGON-BREATH",
+        "power": 60,
+        "type": "DRAGON",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "paralysis",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "PARALYSIS",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "METAL-CLAW",
+        "power": 50,
+        "type": "STEEL",
+        "accuracy": 95,
+        "category": "PHYSICAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ANCIENT-POWER",
+        "power": 60,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "DRAGON-CLAW",
+        "power": 80,
+        "type": "DRAGON",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "METAL-BURST",
+        "power": 0,
+        "type": "STEEL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "HEAL-BLOCK",
+        "power": 0,
+        "type": "PSYCHIC",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "heal-block",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "HEAL-BLOCK",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "AURA-SPHERE",
+        "power": 80,
+        "type": "FIGHTING",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "POWER-GEM",
+        "power": 80,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "EARTH-POWER",
+        "power": 90,
+        "type": "GROUND",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "FLASH-CANNON",
+        "power": 80,
+        "type": "STEEL",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ROAR-OF-TIME",
+        "power": 150,
+        "type": "DRAGON",
+        "accuracy": 90,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      }
+    ],
+    "evolution": null
+  },
+  "484_origin": {
+    "name": "PALKIA",
+    "types": [
+      "WATER",
+      "DRAGON"
+    ],
+    "stats": {
+      "HP": 90,
+      "ATTACK": 100,
+      "DEFENSE": 100,
+      "SPECIAL-ATTACK": 150,
+      "SPECIAL-DEFENSE": 120,
+      "SPEED": 120
+    },
+    "base_xp": 306,
+    "capture_rate": 3,
+    "moves": [
+      {
+        "name": "HYDRO-PUMP",
+        "power": 110,
+        "type": "WATER",
+        "accuracy": 80,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SLASH",
+        "power": 70,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SCARY-FACE",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "DRAGON-BREATH",
+        "power": 60,
+        "type": "DRAGON",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "paralysis",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "PARALYSIS",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ANCIENT-POWER",
+        "power": 60,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "DRAGON-CLAW",
+        "power": 80,
+        "type": "DRAGON",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "WATER-PULSE",
+        "power": 60,
+        "type": "WATER",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 20,
+        "is_inflicter": false,
+        "ailment": "confusion",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "CONFUSION",
+            "chance": 20
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "HEAL-BLOCK",
+        "power": 0,
+        "type": "PSYCHIC",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "heal-block",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "HEAL-BLOCK",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "AQUA-RING",
+        "power": 0,
+        "type": "WATER",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "AURA-SPHERE",
+        "power": 80,
+        "type": "FIGHTING",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "AQUA-TAIL",
+        "power": 90,
+        "type": "WATER",
+        "accuracy": 90,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "POWER-GEM",
+        "power": 80,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "EARTH-POWER",
+        "power": 90,
+        "type": "GROUND",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SPACIAL-REND",
+        "power": 100,
+        "type": "DRAGON",
+        "accuracy": 95,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      }
+    ],
+    "evolution": null
+  },
+  "487_origin": {
+    "name": "GIRATINA",
+    "types": [
+      "GHOST",
+      "DRAGON"
+    ],
+    "stats": {
+      "HP": 150,
+      "ATTACK": 120,
+      "DEFENSE": 100,
+      "SPECIAL-ATTACK": 120,
+      "SPECIAL-DEFENSE": 100,
+      "SPEED": 90
+    },
+    "base_xp": 306,
+    "capture_rate": 3,
+    "moves": [
+      {
+        "name": "SLASH",
+        "power": 70,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SCARY-FACE",
+        "power": 0,
+        "type": "NORMAL",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "DESTINY-BOND",
+        "power": 0,
+        "type": "GHOST",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "DRAGON-BREATH",
+        "power": 60,
+        "type": "DRAGON",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 30,
+        "is_inflicter": false,
+        "ailment": "paralysis",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "PARALYSIS",
+            "chance": 30
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "ANCIENT-POWER",
+        "power": 60,
+        "type": "ROCK",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "DRAGON-CLAW",
+        "power": 80,
+        "type": "DRAGON",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "HEAL-BLOCK",
+        "power": 0,
+        "type": "PSYCHIC",
+        "accuracy": 100,
+        "category": "STATUS",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "heal-block",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "HEAL-BLOCK",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "AURA-SPHERE",
+        "power": 80,
+        "type": "FIGHTING",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "EARTH-POWER",
+        "power": 90,
+        "type": "GROUND",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SHADOW-CLAW",
+        "power": 70,
+        "type": "GHOST",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SHADOW-SNEAK",
+        "power": 40,
+        "type": "GHOST",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 1,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "OMINOUS-WIND",
+        "power": 60,
+        "type": "GHOST",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 10,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 10
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "SHADOW-FORCE",
+        "power": 120,
+        "type": "GHOST",
+        "accuracy": 100,
+        "category": "PHYSICAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      },
+      {
+        "name": "HEX",
+        "power": 65,
+        "type": "GHOST",
+        "accuracy": 100,
+        "category": "SPECIAL",
+        "effect_chance": 0,
+        "is_inflicter": false,
+        "ailment": "none",
+        "secondary": [
+          {
+            "type": "ailment",
+            "ailment": "NONE",
+            "chance": 0
+          }
+        ],
+        "priority": 0,
+        "ohko": false,
+        "self_faint": false
+      }
+    ],
+    "evolution": null
   }
 }
