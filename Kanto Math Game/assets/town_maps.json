@@ -319576,141 +319576,290 @@
   }
  },
  "WAYWARD_CAVE": {
-  "art": [
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc......ccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccc..................ccccccccccccccccccccccccc.ccccccccccccccccccccccccc",
-   "cccccccccccc................cccccccccccccccccccccccc...cccccccccccccccccccccccc",
-   "cccccccccccc................cccccccccccccccccccccccc...cccccccccccccccccccccccc",
-   "ccccccccccc.................cccccccccccccccccccccccc...cccccccccccccccccccccccc",
-   "cccccccccc..................ccccccccccccccccccccccc...^..cccccccccccccccccccccc",
-   "cccccccccc..................ccccccccccccccccccccccccc...ccccccccccccccccccccccc",
-   "cccccccccc..................ccccccccccccccccccccccccc...ccccccccccccccccccccccc",
-   "cccccccccc...................cccccccccccccccccccccccc...ccccccccccccccccccccccc",
-   "cccccccccc.....................c.cccccc.ccccccccccccc...ccccccccccccccccccccccc",
-   "ccccccccc.c.............................ccccccccccccc....cccccccccccccccccccccc",
-   "ccccccccc.c..............................ccccccccccc......ccccccccccccccccccccc",
-   "ccccccccc.c...............ccc.cc..........cccccccccc.......cccccccccccccccccccc",
-   "ccccccccc................cccccccc.........cccccccccc........cccccccccccc.....cc",
-   "cccccccccc..............cccccccccc........ccccccccccc..cc.......cccc..c..ccc.cc",
-   "cccccccccc.............cccccccccccc.......ccccccccccc..ccc..............c..c.cc",
-   "cccccccccccc..........cccccccccccccc.......cccccccccccccccc....c........c..c.cc",
-   "cccccccccccc........cccccccccccccccc......cccccccccccccccc...cc...cc....c..c.cc",
-   "cccccccccccc......cccccccccccccccccc......ccccccccccccccccc..cccccccc.c.c..c.cc",
-   "ccccccccccccc...ccccccccccccccccccccc.....ccccccccccccccccc..cccccccc..cc..c.cc",
-   "ccccccccccccc..cccccccccccccccccccccc.....ccccccccccccccccc..cccccccc..cc..c.cc",
-   "cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccc..cccccccc..cc..c.cc",
-   "cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccc..cccccc.c..cc..c.cc",
-   "ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccc...ccccc....cc..c.cc",
-   "cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccc...........ccc..c.cc",
-   "cccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccc.cc....cccccc..c.cc",
-   "cccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccc..cc..ccccccc..c.cc",
-   "cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccc.ccc.cccccc...c.cc",
-   "ccccccccccccccccccccccccccc.cccccccc........ccccccccccc......cc...ccc......c.cc",
-   "ccccccccccccccccccccc....c.....................ccccccc............cc...cc..c.cc",
-   "cccccccccccccccccccc...............................cc...ccccc.........c..cccccc",
-   "ccccccccccccccccccc................................cc...ccccccccc....c....ccccc",
-   "ccccccccccccccccccc....................................cccccccc...c..c.cccccccc",
-   "cccccccccccccccccccc...................................ccccccccccc...c.cccccccc",
-   "cccccccccccccccccccc.....................................ccccccccc...c.cccccccc",
-   "cccccccccccccccccccc.....................................ccccccccc...c.cccccccc",
-   "cccccccccccccccccccc......................................ccccccccc....cccccccc",
-   "cccccccccccccccccccc......................................ccccccccc..c.cccccccc",
-   "cccccccccccccccccccc.....................................cccccccccc..c.cccccccc",
-   "ccccccccccccccccccccc....................................cccccccccc..c.cccccccc",
-   "cccccccccccccccccccc.....................................ccccccccccc.cccccccccc",
-   "cccccccccccccccccccc.....................................cccccccccccccccccccccc",
-   "cccccccccccccccccccc.....................................cccccccccccc.ccccccccc",
-   "cccccccccccccccccccc....................................cccccccccccc..cccc..ccc",
-   "cccccccccccccccccccc.......................................cccccccc....ccc..ccc",
-   "cccccccccccccccccccc.............................cccccccc...................ccc",
-   "cccccccccccccccccccc.............................cccccccccc........ccc......ccc",
-   "ccccccccccccccccccccc.........cccc....ccccc.......ccccccccccc....cccccccc...ccc",
-   "cccccccccccccccccccccc.......ccccccccccccccccccc....cccccccccc...ccccccccc..ccc",
-   "ccccccccccccccccccccccc....cccccccccccccccccccccc...cccccccccc...ccccccccc..ccc",
-   "cccccccccccccccccccccccc..cccccccccccccccccccccccc...ccccccccc...cccccccc..cccc",
-   "cccccccccccccccccccccc.....ccccccccccccccccccccccc...cccccccc....cccccccc..cccc",
-   "cccccccccccccccccccccc......ccccccccccccccccccccccc..cccccccc.c...ccccccc..cccc",
-   "cccccccccccccccccccccc......cccccccccccccccccccccc....ccccccc.c...ccccccc..cccc",
-   "cccccccccccccccccccccc....c.ccccccccccccccccccccc...ccccccccccc...ccccccc..cccc",
-   "cccccccccccccccccccccc...Nc.cccccccccccccccccccc....cccccccccc....ccccccc...ccc",
-   "cccccccccccccccccccccc....c.cccccccc.....ccccc......cccccccccc...cccccccc...ccc",
-   "cccccccccccccccccccccc....c.cccccccc................ccccccccc....cccccccccccccc",
-   "cccccccccccccccccccccc....ccccccccc................cccccccccc...ccccccccccccccc",
-   "cccccccccccccccccccccc.v..cccccccccc..............ccccccccccc...ccccccccccccccc",
-   "cccccccccccccccccccccc....cccccccccc...........ccccccccccccc.....cccccccccccccc",
-   "cccccccccccccccccccccc....cccccccccc.........ccccccccccccccc.....cccccccccccccc",
-   "cccccccccccccccccccccc.....ccccccccc........cccccccccccccccc.....cccccccccccccc",
-   "cccccccccccccccccccccc.....cccccccccc......ccccccccccccccccc.....cccccccccccccc",
-   "cccccccccccccccccccccc....ccccccccccccc....cccccccccccccccccc....cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-  ],
-  "exits": {
-   "^": "WAYWARD_WOOD",
-   "v": "SONOROUS_PATH"
-  },
-  "buildings": {},
-  "roofs": {
-   "_picture": {
-    "f": "la_ground/L_WAYWARD_CAVE.png",
-    "at": [
-     0,
+  "floors": [
+   {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc........r.....................r.............rccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc.......0.....................0...............ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc.....rr.r..................rr.r..............ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc....cccccccccccccccccc....ccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc....cccccccccccccccccc....ccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc....cccccccccccccccccc....ccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cc....cccccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccc...r..r.............rcccccc",
+     "cc....cccccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccc.....................cccccc",
+     "ccr...ccccccccccccccccccr...cccccccccccccccr...cccccccccccccccccccccc.......r.............cccccc",
+     "cc....cccccccccccccccccc....ccccccccccccccc....ccccccccccccccccccccccr.....rcccccccccc....cccccc",
+     "cc....cccccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccc.......cccccccccc....cccccc",
+     "cc....cccccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccc...N...cccccccccc....cccccc",
+     "ccX..Xcccccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccc.......cccccccccc....cccccc",
+     "cc.....Ncccccc.............r.............r..N..........rccccccccccccc...r...cccccccccc....cccccc",
+     "cc......cccccc............0.............r...............cccccccccccccccccccccccccccccc....cccccc",
+     "ccrr...rcccccc.....rr...rr.r..........rrcr..............cccccccccccccccccccccccccccccc....cccccc",
+     "cccccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc....cccccc",
+     "ccccccccccccccr...ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc....cccccc",
+     "cccccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc....cccccc",
+     "cccccccccccccc....cccccccccccccccr...cccccccccccccccr...ccccccccccccccccccccccccccccccr...cccccc",
+     "cccccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc....cccccc",
+     "cccccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc....cccccc",
+     "cccccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc....cccccc",
+     "cccccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc....cccccc",
+     "cccccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc...r....cc",
+     "cccccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccccccccccccccccc..0.....cc",
+     "cc...............r.......r..........r.......r..........r......r.................ccccccrr.r....cc",
+     "cc..............0.......r..........0.......r..........0.........................ccccccccccc...cc",
+     "cc.....r......rr.r....rrcr.......rr.r....rrcr.......rr.r....rr.r.......rrX...X.rccccccccccc...cc",
+     "cc....ccccccccccc....ccccccccccccccc....ccccccccccccccc....ccccccccccccccc...cccccccccccccc...cc",
+     "cc....ccccccccccc....ccccccccccccccc....ccccccccccccccc....ccccccccccccccc...cccccccccccccc...cc",
+     "cc....ccccccccccc....ccccccccccccccc....ccccccccccccccc....ccccccccccccccc...cccccccccccccc...cc",
+     "cc....ccccccccccc....ccccccccccccccc....ccccccccccccccc....cccccccccccccccr..cccccccccccccc...cc",
+     "cc....ccccccccccc....ccccccccccccccc....ccccccccccccccc....ccccccccccccccc...cccccccccccccc...cc",
+     "ccr...ccccccccccc....ccccccccccccccc....cccccccccccccccr...ccccccccccccccc...cccccccccccccc...cc",
+     "cc....ccccccccccc....ccccccccccccccc....ccccccccccccccc....ccccccccccccccc...r................cc",
+     "cc....cccccccccccX..Xccccccccccccccc....ccccccccccccccc....ccccccccccccccc..r.................cc",
+     "cc....ccccccccccc....ccccccccccccccc....ccccccccccccccc...r.........ccccccrrcr................cc",
+     "cc....ccccccccccc....ccccccccccccccc....ccccccccccccccc..0..........cccccccccc....ccccccccc...cc",
+     "cc....ccccccccccc...r..................r.........ccccccrr.r....r...rcccccccccc....ccccccccc...cc",
+     "ccX..Xccccccccccc..r..................0..........ccccccccccccccc....cccccccccc....ccccccccc...cc",
+     "cc...r.....ccccccrrcr...............rr.r....r...rccccccccccccccc....cccccccccc....ccccccccc...cc",
+     "cc..0...N..cccccccccccccccccccccccccccc....ccccccccccccccccccccc....ccccccccccr...ccccccccc...cc",
+     "ccrr.r....rcccccccccccccccccccccccccccc....ccccccccccccccccccccc....cccccccccc....ccccccccc...cc",
+     "ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccc....cccccccccc....ccccccccc...cc",
+     "ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccc....cccccccccc....ccccccccc...cc",
+     "ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccc....cccccccccc....cccccccccX.Xcc",
+     "ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccc....cccccccccc....ccccccccc..rcc",
+     "ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccc....cccccccccc....ccccccccc...cc",
+     "ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccc...r.................ccccccrr.cc",
+     "ccccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccccc..0..................ccccccccccc",
+     "ccccccccccccccccccccccccccccr....ccccccrrn.ccccccccccccr..ccccccrr.r..........rr.r..rccccccccccc",
+     "cccccccccccccccccccccccccccc+....cccccccccccccccccccccc+..cccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc..n.rcccccccccccccccccccccc.Nrcccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "parts": true,
+    "exits": {
+     "n": "SINNOH_ROUTE_206"
+    },
+    "trainer_spots": [
+     "Camper Diego",
+     "Picnicker Tori",
+     "Picnicker Ana",
+     "Camper Parker",
+     "Hiker Reginald",
+     "Hiker Lorenzo",
+     "Lass Cassidy",
+     "Youngster Wayne",
+     "Collector Terry",
+     "Ruin Maniac Gerald"
+    ],
+    "ladders": [
+     1,
      0
     ],
-    "px": 32
-   },
-   "_buildings_in_picture": true,
-   "_signs_in_picture": true,
-   "_shadows": true
-  },
-  "signs": [],
-  "people": [
-   [
-    {
-     "text": "Ingo",
-     "action": "EVENT",
-     "_look": "sheet:hi_ingo.png",
-     "event": {
-      "flag": "hi_wayward_lit",
-      "lines": [
-       "Ingo: Before I came to Hisui I worked... on something long, that ran on rails. I cannot remember more.",
-       "Ingo: Look - the torches, all piled up and put out. Melli wants to slow us down. There - lit again.",
-       "Ingo: I came through the rift too. The Pearl Clan took me in. Go on ahead - the way out is just there."
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       123,
+       98,
+       73
+      ],
+      "wall": [
+       82,
+       49,
+       41
       ]
      },
-     "condition": [
-      "hi_wayward_brief",
-      "not:hi_wayward_lit"
-     ]
+     "_picture": {
+      "f": "pt_ground/D21R0101.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    },
+    "people": [
+     "Mira",
+     "REVIVE",
+     "ESCAPE ROPE",
+     "TM275",
+     "TM149"
+    ],
+    "hidden": {
+     "72,15": "YELLOW_SHARD",
+     "74,34": "GREAT_BALL",
+     "17,43": "RED_SHARD",
+     "43,29": "GREEN_SHARD",
+     "55,41": "SUPER_POTION",
+     "92,51": "BLUE_SHARD"
     }
-   ]
+   },
+   {
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccc...ccccc....ccccc...r...r.........cc",
+     "ccccccccc...ccccc....ccccc...r...r..rrrrr..cc",
+     "cccc..........,;;;;;;;;,...».r.».r.......r.cc",
+     "cccc...cc___ccccc____ccccc...(...(..rr..r..cc",
+     "ccccc7ccc...ccccc....ccccc...(.N.(.r..r.«..cc",
+     "ccccc7ccc......r.«..N.r.ccc..(...(.r..rrrrrcc",
+     "cc...........».r.....r..cccrrc__rrcc..ccccccc",
+     "ccccc.ccc..ccccc..ccccc..r......rrc....cccccc",
+     "ccccc.ccc..ccccc..ccccc..r.r.....rc....cccccc",
+     "cccc.........,;;;;;;,....r.«......c....cccccc",
+     "ccccccccc..ccccc..cccccrr.rrrr....c....cccccc",
+     "ccccccccc.rccccc..ccccc.......r...cc..ccccccc",
+     "cc......rr...rrr__rrr___rr...N.r..(...ccccccc",
+     "cc......».r..».r..».r...».r....r..(...ccccccc",
+     "ccccc.rrr.r..r.r..r..r..r.ccccc...(...ccccccc",
+     "ccccc.rr..r.rr..r....r..r.ccccc...(...ccccccc",
+     "ccccc.....r.rr..r...rr..r.........cc..ccccccc",
+     "ccccc.ccc.r.....r...rr...rrrr.....c....cccccc",
+     "ccccc.ccc_________________________c....cccccc",
+     "cccc...cc.........................c....cccccc",
+     "cccc...ccr........................cc..ccccccc",
+     "cccc...ccr..cccccccccccccccccccccccc..ccccccc",
+     "ccccc7ccc...cccccccccccccccccccccccc..ccccccc",
+     "ccccc7ccc...cccccccccccccccccccccccc..ccccccc",
+     "ccrr........cccccccccccccccccccccccc..ccccccc",
+     "cc..........ccccccccccccccccccccccc....cccccc",
+     "cc..r.......ccccccccccccccccccccccc....cccccc",
+     "cc.r.....cccccccccccccccccccccccccc....cccccc",
+     "ccccc.cccccccccccccccccccccccccccccc..ccccccc",
+     "ccccc.cccccccccccccccccccccccccccccc..ccccccc",
+     "cccc...ccccccccccccccccccccccccccccc..ccccccc",
+     "cccc...ccccccccccccccccccccccccccccc..ccccccc",
+     "cccc...ccccccccccccccccccccccccccccc..ccccccc",
+     "ccccc7ccccccccccccccccccccccccccccc....r..ccc",
+     "ccccc7cccccccccccccccccccccccccccccr.....-ccc",
+     "ccr......ccccr.cccccccccccccccccccccrr....ccc",
+     "cc..r.........-cccccccccccccccccccccccccccccc",
+     "cc.r...........cccccccccccccccccccccccccccccc",
+     "ccccccccccccc.rcccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "parts": true,
+    "barred": [
+     {
+      "tiles": [
+       [
+        14,
+        11
+       ],
+       [
+        15,
+        4
+       ],
+       [
+        19,
+        11
+       ],
+       [
+        22,
+        4
+       ]
+      ],
+      "item": "BICYCLE",
+      "lines": [
+       "A narrow log bridge.",
+       "You'd need a Bicycle to keep your balance on it."
+      ]
+     }
+    ],
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       123,
+       98,
+       74
+      ],
+      "wall": [
+       139,
+       123,
+       74
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D21R0102.png",
+      "at": [
+       2,
+       2
+      ]
+     },
+     "_objects": [
+      {
+       "k": "pt:49_304",
+       "at": [
+        5.5,
+        25.0
+       ]
+      },
+      {
+       "k": "pt:49_304",
+       "at": [
+        5.5,
+        7.0
+       ]
+      },
+      {
+       "k": "pt:49_304",
+       "at": [
+        5.5,
+        36.0
+       ]
+      }
+     ],
+     "_models": true
+    },
+    "hidden": {
+     "1,8": "STARDUST",
+     "2,37": "DUSK_STONE"
+    },
+    "people": [
+     "RARE CANDY",
+     "GRIP CLAW",
+     "MAX ETHER"
+    ]
+   }
   ],
-  "edge_to": {
-   "54,10": [
-    52,
-    37
-   ],
-   "23,64": [
-    76,
-    108
-   ]
+  "floor_names": [
+   "1F",
+   "B1F"
+  ],
+  "figure_floors": {
+   "Pkmn Trainer Mira": 0,
+   "Camper Diego": 0,
+   "Picnicker Tori": 0,
+   "Lass Cassidy": 0,
+   "Youngster Wayne": 0,
+   "Hiker Reginald": 0,
+   "Collector Terry": 0,
+   "Picnicker Ana": 0,
+   "Mira": 0,
+   "Camper Parker": 0,
+   "Ruin Maniac Gerald": 0,
+   "Hiker Lorenzo": 0,
+   "TM149": 0,
+   "TM275": 0,
+   "REVIVE": 0,
+   "ESCAPE ROPE": 0,
+   "GRIP CLAW": 1,
+   "MAX ETHER": 1,
+   "RARE CANDY": 1
+  },
+  "roofs": {
+   "_bridge": "wood"
   },
   "theme": "cave",
-  "split": true
+  "dark": true,
+  "fog_floors": [
+   0
+  ]
  },
  "ETERNA_GALACTIC_BUILDING": {
   "floors": [
@@ -338698,86 +338847,796 @@
   "theme": "cave"
  },
  "TURNBACK_CAVE": {
-  "art": [
-   "cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc..ccccccccccccccccc",
-   "ccccccccccccccccc..ccccccccccccccccc",
-   "ccccccccccccccccc.nccccccccccccccccc",
-   "cccccccccccccccc...ccccccccccccccccc",
-   "cccccccccccccccc...ccccccccccccccccc",
-   "cccccccccccccccc....cccccccccccccccc",
-   "cccccccccccccccc....cccccccccccccccc",
-   "ccccccccccccccccc...cccccccccccccccc",
-   "ccccccccccccccccc..ccccccccccccccccc",
-   "cccccccccccccccc...ccccccccccccccccc",
-   "cccccccccccc...........ccccccccccccc",
-   "ccccccccccccc..........cc.cccccccccc",
-   "ccccccccc.ccc..........cc..ccccccccc",
-   "cccccccc....................cccccccc",
-   "ccccccc......................ccccccc",
-   "cccccccc....................cccccccc",
-   "cccccccc...................ccccccccc",
-   "cccccc......................c..ccccc",
-   "ccccc..........................ccccc",
-   "ccccc..........................ccccc",
-   "cccc............................cccc",
-   "cccc............................cccc",
-   "cccccc.......................cc.cccc",
-   "cccc.c........................c.cccc",
-   "cccc............................cccc",
-   "cccc...........................ccccc",
-   "ccccc..........................ccccc",
-   "ccccc..........................ccccc",
-   "ccccc.cc...................cc..ccccc",
-   "cccccccc...................cc.cccccc",
-   "cccccc........................cccccc",
-   "ccccccc......................ccccccc",
-   "cccccccc...c...........cc...cccccccc",
-   "ccccccccc.ccc..........cc..ccccccccc",
-   "cccccccccccc.....cc.......cccccccccc",
-   "cccccccccccc.....cc.....cccccccccccc",
-   "ccccccccccccccc......ccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc"
-  ],
-  "exits": {
-   "n": "SPRING_PATH"
-  },
-  "buildings": {},
-  "roofs": {
-   "_picture": {
-    "f": "la_ground/L_TURNBACK_CAVE.png",
-    "at": [
-     0,
-     0
+  "floors": [
+   {
+    "art": [
+     "ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ffffcccccc",
+     "ccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ffffcccccc",
+     "ccccccccc\"\"\"\"cccccccccc/cccccccffffcccc",
+     "ccccccccc\"\"\"\"cccccccccc/cccccccffffcccc",
+     "ccccccc\"\"\"\"cccccccccccc/cccccccccffffcc",
+     "ccccccc\"\"\"\"cccccccccc1c/cccccccccffffcc",
+     "ccccc\"\"\"\"ccccccccffffffffffccccccccffcc",
+     "ccccc\"\"\"\"ccccccccffffffffffccccccccffcc",
+     "ccccc\"\"\"\"ccccccooooooooooooooccccccffcc",
+     "ccccc\"\"\"\"ccccccooooooooooooooccccccffcc",
+     "ccccc\"\"\"\"ccccooooooooooooooooooccccffcc",
+     "ccccccc\"\"ccccooooooooooooooooooccccffcc",
+     "ccccccc\"\"ccccooooooooooooooooooccccffcc",
+     "ccccccc\"\"ccccooooooooooooooooooccccffcc",
+     "ccccccc\"\"ccccooooooooooooooooooccccffcc",
+     "ccccc\"\"\"\"ccccooooooooooooooooooccccffcc",
+     "ccccc\"\"\"\"ccccooooooooooooooooooccccffcc",
+     "ccccc\"\"\"\"ccccooooooooooooooooooccccffcc",
+     "ccccccc\"\"ccccccooooooooooooooccccccffcc",
+     "ccccccc\"\"ccccccooooooooooooooccccccffcc",
+     "ccccccc\"\"ccccccccoo||ooooooccccccccffcc",
+     "ccccccc\"\"ccccccccoo||ooooooccccccccffcc",
+     "ccccccc\"\"ffcccccccc||cccccccccccc\"\"\"\"cc",
+     "ccccccc\"\"ffcccccccc||cccccccccccc\"\"\"\"cc",
+     "cccccccccffffcccccc||cccccccccc\"\"\"\"cccc",
+     "cccccccccffffcccccc||cccccccccc\"\"\"\"cccc",
+     "cccccccccccffffffff,,ffffffff\"\"\"\"cccccc",
+     "cccccccccccffffffffffffffffff\"\"\"\"cccccc",
+     "cccccccccccccfffffffffffff\"\"\"\"\"cccccccc",
+     "cccccccccccccfffffffffffff\"\"\"\"\"cccccccc",
+     "cccccccccccccccccccccc/cccccccccccccccc",
+     "cccccccccccccccccccccc/cccccccccccccccc",
+     "cccccccccccccccccccccc/cccccccccccccccc",
+     "cccccccccccccccccccccc/cccccccccccccccc",
+     "cccccccccccccccccccccc/cccccccccccccccc",
+     "cccccccc\"\"\"\"\"\"\"\"\"\"\"\"cc\"\"ccccccccccccccc",
+     "cccccccc\"\"\"\"\"\"\"\"\"\"\"\"cc\"\"ccccccccccccccc",
+     "cccccc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccc",
+     "cccccc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccc",
+     "cc......\"\"\"\"\"\"\"\"\"\"\"\"cccc\"\"ccccccccccccc",
+     "cc......\"\"\"\"\"\"\"\"\"\"\"\"cccc\"\"ccccccccccccc",
+     "cc..cc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccc",
+     "cc..cc..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"ccccccccccccc",
+     "cc..cccc\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccc",
+     "cc..cccc\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccc",
+     "ccnnccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccccc"
     ],
-    "px": 32
+    "parts": true,
+    "exits": {
+     "n": "SENDOFF_SPRING"
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       82,
+       255,
+       148
+      ],
+      "wall": [
+       82,
+       255,
+       148
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0101.png",
+      "at": [
+       10,
+       9
+      ]
+     }
+    },
+    "links": {
+     "21,7": [
+      1,
+      11,
+      15
+     ]
+    }
    },
-   "_buildings_in_picture": true,
-   "_signs_in_picture": true,
-   "_shadows": true
-  },
-  "signs": [],
-  "people": [],
-  "edge_to": {
-   "18,7": [
-    64,
-    111
-   ]
+   {
+    "art": [
+     "ccccccccccccccccccccccc",
+     "ccccccccccc1ccccccccccc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc..cccccc...cccccc..cc",
+     "cc..cccccc...cccccc..cc",
+     "cc..cc...........cc..cc",
+     "cc..cc...........cc..cc",
+     "cc..cc..cc...cc..cc..cc",
+     "cc..cc..cc...cc..cc..cc",
+     "cc..cc...........cc..cc",
+     "cc1.cc...........cc.1cc",
+     "cc..cc...........cc..cc",
+     "cc..cc..cjjjjjc..cc..cc",
+     "cc..cc..cjjjjjc..cc..cc",
+     "cc..cc...........cc..cc",
+     "cc..cc.....1.....cc..cc",
+     "cc..ccccccccccccccc..cc",
+     "cc..ccccccccccccccc..cc",
+     "cc...................cc",
+     "cc.........1.........cc",
+     "ccccccccccccccccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ],
+     "11,16": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0102.png",
+      "at": [
+       0,
+       0
+      ]
+     },
+     "_objects": [
+      {
+       "k": "pt:52_479",
+       "at": [
+        11.5,
+        14.0
+       ]
+      }
+     ],
+     "_models": true
+    }
+   },
+   {
+    "art": [
+     "cccccccccc...cccccccccc",
+     "cccccccccc.1.cccccccccc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc......ccccccc......cc",
+     "cc......ccccccc......cc",
+     "........ccccccc........",
+     "..1.....ccc.ccc.....1..",
+     "........ccccccc........",
+     "cc......ccccccc......cc",
+     "cc......ccccccc......cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc.........1.........cc",
+     "cccccccccc...cccccccccc",
+     "cccccccccc...cccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0103.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccc...cccccccccc",
+     "cccccccccc.1.cccccccccc",
+     "cc...................cc",
+     "cc.ccccccc...ccccccc.cc",
+     "cc.ccccccc...ccccccc.cc",
+     "cc.cc.............cc.cc",
+     "cc.cc..ccccccccc..cc.cc",
+     "cc.cc..ccccccccc..cc.cc",
+     "cc.cc..ccccccccc..cc.cc",
+     "cc.cc..ccccccccc..cc.cc",
+     ".......ccccccccc.......",
+     "..1....ccccccccc....1..",
+     ".......ccccccccc.......",
+     "cc.cc..c...N...c..cc.cc",
+     "cc.cc..c...c...c..cc.cc",
+     "cc.cc..c...N...c..cc.cc",
+     "cc.cc..ccc...ccc..cc.cc",
+     "cc.cc.............cc.cc",
+     "cc.ccccccc...ccccccc.cc",
+     "cc.ccccccc...ccccccc.cc",
+     "cc.........1.........cc",
+     "cccccccccc...cccccccccc",
+     "cccccccccc...cccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0104.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    },
+    "people": [
+     "Giratina",
+     {
+      "text": "Item",
+      "action": "EVENT",
+      "condition": [
+       "world:turnback_cave:item"
+      ],
+      "event": {
+       "world": "turnback_cave",
+       "item": true,
+       "lines": [
+        "Something lies on the pedestal."
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "art": [
+     "cccccccccc...cccccccccc",
+     "cccccccccc.1.cccccccccc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc.........0.........cc",
+     "cc........0.0........cc",
+     "cc.......0...0.......cc",
+     "cc......cc...cc......cc",
+     "cc......cc...cc......cc",
+     ".......................",
+     "..1........0........1..",
+     ".......................",
+     "cc......cc...cc......cc",
+     "cc......cc...cc......cc",
+     "cc.......0...0.......cc",
+     "cc........0.0........cc",
+     "cc.........0.........cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc.........1.........cc",
+     "cccccccccc...cccccccccc",
+     "cccccccccc...cccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0105.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccc...cccccccccc",
+     "cccccccccc.1.cccccccccc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc......cc...cc......cc",
+     "cc.....0cc...cc0.....cc",
+     "......0.........0......",
+     "..1..0.....0.....0..1..",
+     "......0.........0......",
+     "cc.....0cc...cc0.....cc",
+     "cc......cc...cc......cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc.........1.........cc",
+     "cccccccccc...cccccccccc",
+     "cccccccccc...cccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0106.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccc...cccccccccc",
+     "cccccccccc.1.cccccccccc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc0.....cc...cc......cc",
+     "cc.0....cc...cc0.....cc",
+     "....0...cc...cc.0......",
+     "..1..0..cc.0.cc..0..1..",
+     "......0.cc...cc...0....",
+     "cc.....0cc...cc....0.cc",
+     "cc......cc...cc.....0cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc.........1.........cc",
+     "cccccccccc...cccccccccc",
+     "cccccccccc...cccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0107.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccc...cccccccccc",
+     "cccccccccc.1.cccccccccc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc......cc...cc.....0cc",
+     "cc.....0cc...cc....0.cc",
+     "......0.cc...cc...0....",
+     "..1..0..cc.0.cc..0..1..",
+     "....0...cc...cc.0......",
+     "cc.0....cc...cc0.....cc",
+     "cc0.....cc...cc......cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc...................cc",
+     "cc.........1.........cc",
+     "cccccccccc...cccccccccc",
+     "cccccccccc...cccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0108.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccc...cccccccccc",
+     "cccccccccc.1.cccccccccc",
+     "cc......0............cc",
+     "cc.......0...........cc",
+     "cc........0..........cc",
+     "cc.........0.........cc",
+     "cc..........0........cc",
+     "cc...........0.......cc",
+     "cc......ccccccc......cc",
+     "cc......ccccccc......cc",
+     ".......................",
+     "..1........0........1..",
+     ".......................",
+     "cc......ccccccc......cc",
+     "cc......ccccccc......cc",
+     "cc.......0...........cc",
+     "cc........0..........cc",
+     "cc.........0.........cc",
+     "cc..........0........cc",
+     "cc...........0.......cc",
+     "cc.........1..0......cc",
+     "cccccccccc...cccccccccc",
+     "cccccccccc...cccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0109.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "art": [
+     "cccccccccc...cccccccccc",
+     "cccccccccc.1.cccccccccc",
+     "cc............0......cc",
+     "cc...........0.......cc",
+     "cc..........0........cc",
+     "cc.........0.........cc",
+     "cc........0..........cc",
+     "cc.......0...........cc",
+     "cc......ccccccc......cc",
+     "cc......ccccccc......cc",
+     ".......................",
+     "..1........0........1..",
+     ".......................",
+     "cc......ccccccc......cc",
+     "cc......ccccccc......cc",
+     "cc...........0.......cc",
+     "cc..........0........cc",
+     "cc.........0.........cc",
+     "cc........0..........cc",
+     "cc.......0...........cc",
+     "cc......0..1.........cc",
+     "cccccccccc...cccccccccc",
+     "cccccccccc...cccccccccc"
+    ],
+    "parts": true,
+    "links": {
+     "11,1": [
+      0,
+      21,
+      8
+     ],
+     "20,11": [
+      0,
+      21,
+      8
+     ],
+     "11,20": [
+      0,
+      21,
+      8
+     ],
+     "2,11": [
+      0,
+      21,
+      8
+     ]
+    },
+    "roofs": {
+     "_bridge": "wood",
+     "_look": {
+      "floor": [
+       98,
+       115,
+       98
+      ],
+      "wall": [
+       138,
+       115,
+       73
+      ]
+     },
+     "_picture": {
+      "f": "pt_ground/D17R0110.png",
+      "at": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "floor_names": [
+   "Entrance",
+   "A room",
+   "A pillar room",
+   "Giratina's room",
+   "A room",
+   "A room",
+   "A room",
+   "A room",
+   "A room",
+   "A room"
+  ],
+  "fog": "defog",
+  "roofs": {
+   "_bridge": "wood"
   },
   "theme": "cave",
-  "boss_spot": [
-   6,
-   35
-  ],
-  "split": true
+  "warp_world": "turnback_cave",
+  "figure_floors": {
+   "Giratina": 3
+  }
  },
  "STARK_MOUNTAIN": {
   "floors": [
@@ -2574435,7 +2575294,7 @@
   "exits": {
    ">": "ISLESPY_SHORE",
    "v": "WINDBREAK_STAND",
-   "n": "TURNBACK_CAVE"
+   "n": "HISUI_TURNBACK_CAVE"
   },
   "buildings": {},
   "roofs": {
@@ -2598169,7 +2599028,7 @@
    "^": "CLAMBERCLAW_CLIFFS",
    "<": "CELESTICA_TRAIL",
    "v": "WAYWARD_WOOD",
-   "n": "WAYWARD_CAVE"
+   "n": "HISUI_WAYWARD_CAVE"
   },
   "buildings": {},
   "roofs": {
@@ -2600436,7 +2601295,7 @@
   "exits": {
    "^": "SONOROUS_PATH",
    "<": "ANCIENT_QUARRY",
-   "n": "WAYWARD_CAVE"
+   "n": "HISUI_WAYWARD_CAVE"
   },
   "buildings": {},
   "roofs": {
@@ -2618180,6 +2619039,225 @@
   "boss_spot": [
    5,
    152
+  ],
+  "split": true
+ },
+ "HISUI_WAYWARD_CAVE": {
+  "art": [
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc......ccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc..................ccccccccccccccccccccccccc.ccccccccccccccccccccccccc",
+   "cccccccccccc................cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccccc................cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "ccccccccccc.................cccccccccccccccccccccccc...cccccccccccccccccccccccc",
+   "cccccccccc..................ccccccccccccccccccccccc...^..cccccccccccccccccccccc",
+   "cccccccccc..................ccccccccccccccccccccccccc...ccccccccccccccccccccccc",
+   "cccccccccc..................ccccccccccccccccccccccccc...ccccccccccccccccccccccc",
+   "cccccccccc...................cccccccccccccccccccccccc...ccccccccccccccccccccccc",
+   "cccccccccc.....................c.cccccc.ccccccccccccc...ccccccccccccccccccccccc",
+   "ccccccccc.c.............................ccccccccccccc....cccccccccccccccccccccc",
+   "ccccccccc.c..............................ccccccccccc......ccccccccccccccccccccc",
+   "ccccccccc.c...............ccc.cc..........cccccccccc.......cccccccccccccccccccc",
+   "ccccccccc................cccccccc.........cccccccccc........cccccccccccc.....cc",
+   "cccccccccc..............cccccccccc........ccccccccccc..cc.......cccc..c..ccc.cc",
+   "cccccccccc.............cccccccccccc.......ccccccccccc..ccc..............c..c.cc",
+   "cccccccccccc..........cccccccccccccc.......cccccccccccccccc....c........c..c.cc",
+   "cccccccccccc........cccccccccccccccc......cccccccccccccccc...cc...cc....c..c.cc",
+   "cccccccccccc......cccccccccccccccccc......ccccccccccccccccc..cccccccc.c.c..c.cc",
+   "ccccccccccccc...ccccccccccccccccccccc.....ccccccccccccccccc..cccccccc..cc..c.cc",
+   "ccccccccccccc..cccccccccccccccccccccc.....ccccccccccccccccc..cccccccc..cc..c.cc",
+   "cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccc..cccccccc..cc..c.cc",
+   "cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccc..cccccc.c..cc..c.cc",
+   "ccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccc...ccccc....cc..c.cc",
+   "cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccc...........ccc..c.cc",
+   "cccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccc.cc....cccccc..c.cc",
+   "cccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccc..cc..ccccccc..c.cc",
+   "cccccccccccccccccccccccccccccccccccccc....ccccccccccccccccccc.ccc.cccccc...c.cc",
+   "ccccccccccccccccccccccccccc.cccccccc........ccccccccccc......cc...ccc......c.cc",
+   "ccccccccccccccccccccc....c.....................ccccccc............cc...cc..c.cc",
+   "cccccccccccccccccccc...............................cc...ccccc.........c..cccccc",
+   "ccccccccccccccccccc................................cc...ccccccccc....c....ccccc",
+   "ccccccccccccccccccc....................................cccccccc...c..c.cccccccc",
+   "cccccccccccccccccccc...................................ccccccccccc...c.cccccccc",
+   "cccccccccccccccccccc.....................................ccccccccc...c.cccccccc",
+   "cccccccccccccccccccc.....................................ccccccccc...c.cccccccc",
+   "cccccccccccccccccccc......................................ccccccccc....cccccccc",
+   "cccccccccccccccccccc......................................ccccccccc..c.cccccccc",
+   "cccccccccccccccccccc.....................................cccccccccc..c.cccccccc",
+   "ccccccccccccccccccccc....................................cccccccccc..c.cccccccc",
+   "cccccccccccccccccccc.....................................ccccccccccc.cccccccccc",
+   "cccccccccccccccccccc.....................................cccccccccccccccccccccc",
+   "cccccccccccccccccccc.....................................cccccccccccc.ccccccccc",
+   "cccccccccccccccccccc....................................cccccccccccc..cccc..ccc",
+   "cccccccccccccccccccc.......................................cccccccc....ccc..ccc",
+   "cccccccccccccccccccc.............................cccccccc...................ccc",
+   "cccccccccccccccccccc.............................cccccccccc........ccc......ccc",
+   "ccccccccccccccccccccc.........cccc....ccccc.......ccccccccccc....cccccccc...ccc",
+   "cccccccccccccccccccccc.......ccccccccccccccccccc....cccccccccc...ccccccccc..ccc",
+   "ccccccccccccccccccccccc....cccccccccccccccccccccc...cccccccccc...ccccccccc..ccc",
+   "cccccccccccccccccccccccc..cccccccccccccccccccccccc...ccccccccc...cccccccc..cccc",
+   "cccccccccccccccccccccc.....ccccccccccccccccccccccc...cccccccc....cccccccc..cccc",
+   "cccccccccccccccccccccc......ccccccccccccccccccccccc..cccccccc.c...ccccccc..cccc",
+   "cccccccccccccccccccccc......cccccccccccccccccccccc....ccccccc.c...ccccccc..cccc",
+   "cccccccccccccccccccccc....c.ccccccccccccccccccccc...ccccccccccc...ccccccc..cccc",
+   "cccccccccccccccccccccc...Nc.cccccccccccccccccccc....cccccccccc....ccccccc...ccc",
+   "cccccccccccccccccccccc....c.cccccccc.....ccccc......cccccccccc...cccccccc...ccc",
+   "cccccccccccccccccccccc....c.cccccccc................ccccccccc....cccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccc................cccccccccc...ccccccccccccccc",
+   "cccccccccccccccccccccc.v..cccccccccc..............ccccccccccc...ccccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccc...........ccccccccccccc.....cccccccccccccc",
+   "cccccccccccccccccccccc....cccccccccc.........ccccccccccccccc.....cccccccccccccc",
+   "cccccccccccccccccccccc.....ccccccccc........cccccccccccccccc.....cccccccccccccc",
+   "cccccccccccccccccccccc.....cccccccccc......ccccccccccccccccc.....cccccccccccccc",
+   "cccccccccccccccccccccc....ccccccccccccc....cccccccccccccccccc....cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "^": "WAYWARD_WOOD",
+   "v": "SONOROUS_PATH"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "la_ground/L_WAYWARD_CAVE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Ingo",
+     "action": "EVENT",
+     "_look": "sheet:hi_ingo.png",
+     "event": {
+      "flag": "hi_wayward_lit",
+      "lines": [
+       "Ingo: Before I came to Hisui I worked... on something long, that ran on rails. I cannot remember more.",
+       "Ingo: Look - the torches, all piled up and put out. Melli wants to slow us down. There - lit again.",
+       "Ingo: I came through the rift too. The Pearl Clan took me in. Go on ahead - the way out is just there."
+      ]
+     },
+     "condition": [
+      "hi_wayward_brief",
+      "not:hi_wayward_lit"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {
+   "54,10": [
+    52,
+    37
+   ],
+   "23,64": [
+    76,
+    108
+   ]
+  },
+  "theme": "cave",
+  "split": true
+ },
+ "HISUI_TURNBACK_CAVE": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc..ccccccccccccccccc",
+   "ccccccccccccccccc..ccccccccccccccccc",
+   "ccccccccccccccccc.nccccccccccccccccc",
+   "cccccccccccccccc...ccccccccccccccccc",
+   "cccccccccccccccc...ccccccccccccccccc",
+   "cccccccccccccccc....cccccccccccccccc",
+   "cccccccccccccccc....cccccccccccccccc",
+   "ccccccccccccccccc...cccccccccccccccc",
+   "ccccccccccccccccc..ccccccccccccccccc",
+   "cccccccccccccccc...ccccccccccccccccc",
+   "cccccccccccc...........ccccccccccccc",
+   "ccccccccccccc..........cc.cccccccccc",
+   "ccccccccc.ccc..........cc..ccccccccc",
+   "cccccccc....................cccccccc",
+   "ccccccc......................ccccccc",
+   "cccccccc....................cccccccc",
+   "cccccccc...................ccccccccc",
+   "cccccc......................c..ccccc",
+   "ccccc..........................ccccc",
+   "ccccc..........................ccccc",
+   "cccc............................cccc",
+   "cccc............................cccc",
+   "cccccc.......................cc.cccc",
+   "cccc.c........................c.cccc",
+   "cccc............................cccc",
+   "cccc...........................ccccc",
+   "ccccc..........................ccccc",
+   "ccccc..........................ccccc",
+   "ccccc.cc...................cc..ccccc",
+   "cccccccc...................cc.cccccc",
+   "cccccc........................cccccc",
+   "ccccccc......................ccccccc",
+   "cccccccc...c...........cc...cccccccc",
+   "ccccccccc.ccc..........cc..ccccccccc",
+   "cccccccccccc.....cc.......cccccccccc",
+   "cccccccccccc.....cc.....cccccccccccc",
+   "ccccccccccccccc......ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "n": "SPRING_PATH"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "la_ground/L_TURNBACK_CAVE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [],
+  "edge_to": {
+   "18,7": [
+    64,
+    111
+   ]
+  },
+  "theme": "cave",
+  "boss_spot": [
+   6,
+   35
   ],
   "split": true
  }

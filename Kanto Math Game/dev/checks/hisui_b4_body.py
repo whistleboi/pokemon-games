@@ -23,7 +23,7 @@ _sp = g.loader.area_data["STORY_PROGRESSION"]
 flags = story.story_flags
 OPEN_T = set('.",s')
 HIGH = ["MOONVIEW_ARENA", "CELESTICA_RUINS", "CLAMBERCLAW_CLIFFS", "SACRED_PLAZA", "CELESTICA_TRAIL", "SONOROUS_PATH",
-        "FABLED_SPRING", "ANCIENT_QUARRY", "WAYWARD_WOOD", "WAYWARD_CAVE"]
+        "FABLED_SPRING", "ANCIENT_QUARRY", "WAYWARD_WOOD", "HISUI_WAYWARD_CAVE"]
 
 
 def opts(m, text):
@@ -43,7 +43,7 @@ for key in HIGH:
                if not str(t).startswith(("OUT:", "ROOM:")))
     check(bool(m.get("art")) and a.get("region") == "HISUI" and bool(pool) and back,
           f"{key}: {a.get('route_name')}, {len(m.get('exits', {}))} ways out (each leads back), {len(pool)} species")
-wc = _tm["WAYWARD_CAVE"]
+wc = _tm["HISUI_WAYWARD_CAVE"]
 check(wc.get("theme") == "cave" and set(wc["exits"].values()) == {"WAYWARD_WOOD", "SONOROUS_PATH"},
       f"Wayward Cave: a cave between Wayward Wood and Sonorous Path ({sorted(set(wc['exits'].values()))})")
 check(set(_tm.get("TEMPLE_OF_SINNOH", {}).get("exits", {}).values()) <= {"STONE_PORTAL"},
@@ -68,7 +68,7 @@ check(all(opts(_tm[k], "Back to Jubilife") for k in ("WAYWARD_WOOD", "SONOROUS_P
       "the Highlands, Mountain and Summit Camps: rest, and back to Jubilife")
 
 print("2b) Sneasler's climb walls: steep rock faces ('/', plagrid's climb rule) stop you till Ingo's ride")
-_cl = {k: sum(r.count("/") for r in _tm[k]["art"]) for k in HIGH if k != "WAYWARD_CAVE"}
+_cl = {k: sum(r.count("/") for r in _tm[k]["art"]) for k in HIGH if k != "HISUI_WAYWARD_CAVE"}
 check(all(5 <= n <= 250 for n in _cl.values()), f"every Highlands map has its climb walls ({_cl})")
 _ww = _tm["WAYWARD_WOOD"]["art"]
 _spot = next(((x, y, dx, dy) for y, r in enumerate(_ww) for x, c in enumerate(r) if c == "/"
@@ -99,7 +99,7 @@ flags["hi_adaman4_battled"] = True
 t = town("HISUI_JUBILIFE", (35, 10), room="hall_1f")
 check(talk(t, "Cyllene") and flags.get("hi_cyllene_ingo"), "Cyllene: a guide at the Training Grounds")
 check(bool(opts(_tm["HISUI_JUBILIFE"], "Ingo")) and bool(opts(_tm["WAYWARD_WOOD"], "Ingo"))
-      and bool(opts(_tm["WAYWARD_CAVE"], "Ingo")) and bool(opts(_tm["WAYWARD_WOOD"], "Professor Laventon")),
+      and bool(opts(_tm["HISUI_WAYWARD_CAVE"], "Ingo")) and bool(opts(_tm["WAYWARD_WOOD"], "Professor Laventon")),
       "Ingo at the Training Grounds, by Wayward Cave and inside it; Laventon at the Highlands Camp")
 m1, m2 = battle_of(_tm["SONOROUS_PATH"], "Warden Melli"), battle_of(_tm["MOONVIEW_ARENA"], "Warden Melli")
 check(m1.get("team") == [435] and m1.get("levels") == [40] and m2.get("team") == [435, 41, 451]

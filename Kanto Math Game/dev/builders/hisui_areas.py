@@ -20,7 +20,7 @@ NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tu
          "CASTAWAY_SHORE": "Castaway Shore", "GINKGO_LANDING": "Ginkgo Landing",
          # (batch 4, hisui-2: the Highlands maps whose first place label is a neighbour's)
          "MOONVIEW_ARENA": "Moonview Arena", "SACRED_PLAZA": "Sacred Plaza", "SONOROUS_PATH": "Sonorous Path",
-         "ANCIENT_QUARRY": "Ancient Quarry", "WAYWARD_WOOD": "Wayward Wood", "WAYWARD_CAVE": "Wayward Cave",
+         "ANCIENT_QUARRY": "Ancient Quarry", "WAYWARD_WOOD": "Wayward Wood", "HISUI_WAYWARD_CAVE": "Wayward Cave",
          # (batch 5: the Icelands)
          "WHITEOUT_VALLEY": "Whiteout Valley", "ICEPEAK_CAMP": "Icepeak Camp", "ICEPEAK_ARENA": "Icepeak Arena",
          "ICE_ROCK": "Arena's Approach", "HISUI_LAKE_ACUITY": "Lake Acuity", "SNOWPOINT_TEMPLE_1F": "Snowpoint Temple 1F",
@@ -31,7 +31,7 @@ NAMES = {"HISUI_JUBILIFE": "Jubilife Village", "OREBURROW_TUNNEL": "Oreburrow Tu
          "TEMPLE_STAIRWAY": "Temple of Sinnoh", "TEMPLE_STAIRWAY_TOP": "Temple of Sinnoh",
          "TEMPLE_OF_SINNOH_SKY": "Temple of Sinnoh",
          # (batch 7, hisui-2)
-         "LAVA_DOME_SANCTUM": "Lava Dome Sanctum", "TURNBACK_CAVE": "Turnback Cave",
+         "LAVA_DOME_SANCTUM": "Lava Dome Sanctum", "HISUI_TURNBACK_CAVE": "Turnback Cave",
          "SNOWPOINT_TEMPLE_B1": "Snowpoint Temple B1", "SNOWPOINT_TEMPLE_B2": "Snowpoint Temple B2"}
 CONDITIONS = {("HISUI_JUBILIFE", "ASPIRATION_HILL"): "received_starter_hisui",
               ("HISUI_JUBILIFE", "GOLDEN_LOWLANDS"): "world:hisui_story:rank:2",
@@ -64,7 +64,7 @@ BOSSES = {   # (the Nobles: a boss battle on the map's boss_spot, fought as a No
                           "condition": "hi_heatran_task", "won": ["The fire around Heatran dies down."]},
     "SNOWPOINT_TEMPLE_B2": {"id": 486, "name": "Regigigas", "level": 70, "victory_flag": "hi_regigigas_caught",
                             "condition": "hi_plate_door", "won": ["Regigigas goes still."]},
-    "TURNBACK_CAVE": {"id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina_caught",
+    "HISUI_TURNBACK_CAVE": {"id": 487, "name": "Giratina", "level": 70, "victory_flag": "hi_giratina_caught",
                       "condition": "hi_spooky_plate", "won": ["The cave falls silent."]},
     "BONECHILL_WASTES": {"id": 641, "name": "Tornadus", "level": 70, "victory_flag": "hi_tornadus_caught",
                          "condition": "beat_hisui_champion", "won": ["The wind drops."]},

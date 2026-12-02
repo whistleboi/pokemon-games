@@ -2288,7 +2288,7 @@
     },
     {
      "text": "Turnback Cave",
-     "target_area": "TURNBACK_CAVE"
+     "target_area": "HISUI_TURNBACK_CAVE"
     }
    ],
    "next_area": "ISLESPY_SHORE",
@@ -2326,7 +2326,7 @@
     {
      "text": "Turnback Cave",
      "action": "EXIT",
-     "target_area": "TURNBACK_CAVE",
+     "target_area": "HISUI_TURNBACK_CAVE",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -3789,7 +3789,7 @@
     },
     {
      "text": "Wayward Cave",
-     "target_area": "WAYWARD_CAVE"
+     "target_area": "HISUI_WAYWARD_CAVE"
     },
     {
      "text": "Jubilife Village",
@@ -3841,7 +3841,7 @@
     {
      "text": "Wayward Cave",
      "action": "EXIT",
-     "target_area": "WAYWARD_CAVE",
+     "target_area": "HISUI_WAYWARD_CAVE",
      "condition": "can_exit",
      "color": "RED"
     },
@@ -3976,7 +3976,7 @@
     },
     {
      "text": "Wayward Cave",
-     "target_area": "WAYWARD_CAVE"
+     "target_area": "HISUI_WAYWARD_CAVE"
     },
     {
      "text": "Jubilife Village",
@@ -4021,7 +4021,7 @@
     {
      "text": "Wayward Cave",
      "action": "EXIT",
-     "target_area": "WAYWARD_CAVE",
+     "target_area": "HISUI_WAYWARD_CAVE",
      "condition": "can_exit",
      "color": "RED"
     },
@@ -4029,54 +4029,6 @@
      "text": "Jubilife Village",
      "action": "EXIT",
      "target_area": "HISUI_JUBILIFE",
-     "condition": "can_exit",
-     "color": "RED"
-    }
-   ]
-  },
-  "WAYWARD_CAVE": {
-   "area_type": "wild_route",
-   "route_name": "Wayward Cave",
-   "region": "HISUI",
-   "travel_options": [
-    {
-     "text": "Wayward Wood",
-     "target_area": "WAYWARD_WOOD"
-    },
-    {
-     "text": "Sonorous Path",
-     "target_area": "SONOROUS_PATH"
-    }
-   ],
-   "next_area": "WAYWARD_WOOD",
-   "battle_type": "cave",
-   "wild_pool_percentages": "WAYWARD_CAVE_PERCENTAGES",
-   "min_rounds": 1,
-   "trainer_pool": [],
-   "route_menu": [
-    {
-     "text": "CATCH WILD PKMN",
-     "action": "CATCH",
-     "condition": "has_balls",
-     "color": "BLUE"
-    },
-    {
-     "text": "BATTLE WILD PKMN",
-     "action": "BATTLE",
-     "condition": "can_battle",
-     "color": "GREEN"
-    },
-    {
-     "text": "Wayward Wood",
-     "action": "EXIT",
-     "target_area": "WAYWARD_WOOD",
-     "condition": "can_exit",
-     "color": "RED"
-    },
-    {
-     "text": "Sonorous Path",
-     "action": "EXIT",
-     "target_area": "SONOROUS_PATH",
      "condition": "can_exit",
      "color": "RED"
     }
@@ -5998,60 +5950,6 @@
     ]
    }
   },
-  "TURNBACK_CAVE": {
-   "area_type": "wild_route",
-   "route_name": "Turnback Cave",
-   "region": "HISUI",
-   "travel_options": [
-    {
-     "text": "Spring Path",
-     "target_area": "SPRING_PATH"
-    }
-   ],
-   "next_area": "SPRING_PATH",
-   "battle_type": "cave",
-   "wild_pool_percentages": "TURNBACK_CAVE_PERCENTAGES",
-   "min_rounds": 1,
-   "trainer_pool": [],
-   "route_menu": [
-    {
-     "text": "FACE GIRATINA",
-     "action": "BOSS",
-     "color": "PURPLE",
-     "condition": "hi_spooky_plate",
-     "flag_condition": "not hi_giratina_caught"
-    },
-    {
-     "text": "CATCH WILD PKMN",
-     "action": "CATCH",
-     "condition": "has_balls",
-     "color": "BLUE"
-    },
-    {
-     "text": "BATTLE WILD PKMN",
-     "action": "BATTLE",
-     "condition": "can_battle",
-     "color": "GREEN"
-    },
-    {
-     "text": "Spring Path",
-     "action": "EXIT",
-     "target_area": "SPRING_PATH",
-     "condition": "can_exit",
-     "color": "RED"
-    }
-   ],
-   "area_boss": {
-    "id": 487,
-    "name": "Giratina",
-    "level": 70,
-    "victory_flag": "hi_giratina_caught",
-    "condition": "hi_spooky_plate",
-    "won": [
-     "The cave falls silent."
-    ]
-   }
-  },
   "SNOWPOINT_TEMPLE_B1": {
    "area_type": "wild_route",
    "route_name": "Snowpoint Temple B1",
@@ -6151,6 +6049,108 @@
     "condition": "hi_plate_door",
     "won": [
      "Regigigas goes still."
+    ]
+   }
+  },
+  "HISUI_WAYWARD_CAVE": {
+   "area_type": "wild_route",
+   "route_name": "Wayward Cave",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Wayward Wood",
+     "target_area": "WAYWARD_WOOD"
+    },
+    {
+     "text": "Sonorous Path",
+     "target_area": "SONOROUS_PATH"
+    }
+   ],
+   "next_area": "WAYWARD_WOOD",
+   "battle_type": "cave",
+   "wild_pool_percentages": "HISUI_WAYWARD_CAVE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Wayward Wood",
+     "action": "EXIT",
+     "target_area": "WAYWARD_WOOD",
+     "condition": "can_exit",
+     "color": "RED"
+    },
+    {
+     "text": "Sonorous Path",
+     "action": "EXIT",
+     "target_area": "SONOROUS_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ]
+  },
+  "HISUI_TURNBACK_CAVE": {
+   "area_type": "wild_route",
+   "route_name": "Turnback Cave",
+   "region": "HISUI",
+   "travel_options": [
+    {
+     "text": "Spring Path",
+     "target_area": "SPRING_PATH"
+    }
+   ],
+   "next_area": "SPRING_PATH",
+   "battle_type": "cave",
+   "wild_pool_percentages": "HISUI_TURNBACK_CAVE_PERCENTAGES",
+   "min_rounds": 1,
+   "trainer_pool": [],
+   "route_menu": [
+    {
+     "text": "FACE GIRATINA",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "condition": "hi_spooky_plate",
+     "flag_condition": "not hi_giratina_caught"
+    },
+    {
+     "text": "CATCH WILD PKMN",
+     "action": "CATCH",
+     "condition": "has_balls",
+     "color": "BLUE"
+    },
+    {
+     "text": "BATTLE WILD PKMN",
+     "action": "BATTLE",
+     "condition": "can_battle",
+     "color": "GREEN"
+    },
+    {
+     "text": "Spring Path",
+     "action": "EXIT",
+     "target_area": "SPRING_PATH",
+     "condition": "can_exit",
+     "color": "RED"
+    }
+   ],
+   "area_boss": {
+    "id": 487,
+    "name": "Giratina",
+    "level": 70,
+    "victory_flag": "hi_giratina_caught",
+    "condition": "hi_spooky_plate",
+    "won": [
+     "The cave falls silent."
     ]
    }
   }
@@ -6902,12 +6902,6 @@
   "234": 2,
   "54": 1
  },
- "WAYWARD_CAVE_PERCENTAGES": {
-  "42": 43,
-  "443": 29,
-  "169": 14,
-  "41": 14
- },
  "GLACIER_TERRACE_PERCENTAGES": {
   "426": 36,
   "459": 12,
@@ -7205,7 +7199,13 @@
  "LAVA_DOME_SANCTUM_PERCENTAGES": {
   "485": 100
  },
- "TURNBACK_CAVE_PERCENTAGES": {},
  "SNOWPOINT_TEMPLE_B1_PERCENTAGES": {},
- "SNOWPOINT_TEMPLE_B2_PERCENTAGES": {}
+ "SNOWPOINT_TEMPLE_B2_PERCENTAGES": {},
+ "HISUI_WAYWARD_CAVE_PERCENTAGES": {
+  "42": 43,
+  "443": 29,
+  "169": 14,
+  "41": 14
+ },
+ "HISUI_TURNBACK_CAVE_PERCENTAGES": {}
 }
