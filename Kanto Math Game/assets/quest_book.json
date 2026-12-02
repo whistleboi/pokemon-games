@@ -805,5 +805,62 @@
     {"title": "Team Rainbow Rocket", "chapters": [
       {"mission": "alola_rr", "title": "Team Rainbow Rocket", "say": "Alola has its first Champion. Then a call from home: Lillie has come by, and something about Aether Paradise is wrong."}
     ]}
+  ],
+  "HISUI": [
+    {"title": "Into Hisui", "chapters": [
+      {"mission": "hisui_m1", "title": "Lost on Prelude Beach", "say": "A rift in the sky drops you on a beach in a Hisui long before Sinnoh had the name. Professor Laventon's three Pokemon have scattered across the sand."},
+      {"mission": "hisui_m2", "title": "Jubilife Village", "say": "Jubilife Village, the Galaxy Team's home behind its palisade. Commander Kamado has questions, and a bed to offer for the night."},
+      {"mission": "hisui_m3", "title": "The Entry Trial", "say": "A partner from the professor, then the commander's trial: Bidoof, Starly and Shinx, caught on Aspiration Hill."}
+    ]},
+    {"title": "The Galaxy Team", "chapters": [
+      {"mission": "hisui_m4", "title": "The Survey Corps", "say": "Captain Cyllene signs you into the Survey Corps, and the professor hands over the Pokedex. His notes still lack a Buizel."},
+      {"mission": "hisui_m5", "title": "Your Senior's Battle", "say": "Zisu's lesson at the Training Grounds, then a battle with your senior in the Survey Corps."}
+    ]},
+    {"title": "The Obsidian Fieldlands", "chapters": [
+      {"mission": "hisui_m6", "title": "The Frenzied Noble", "say": "Kleavor, the Noble of the Fieldlands, rages in Grandtree Arena. Mai, Lian and the Pearl Clan's Irida stand between you and it."},
+      {"mission": "hisui_m7", "title": "Wyrdeer's Back", "say": "Kleavor is calm at last. Mai lends Wyrdeer's back, and Cyllene pins on a second star."}
+    ]},
+    {"title": "The Crimson Mirelands", "chapters": [
+      {"mission": "hisui_m8", "title": "The Crimson Mirelands", "say": "The Diamond Clan's bogs and settlement. Arezu, Volo at the Solaceon Ruins, and Calaba's Ursaluna in its ring."},
+      {"mission": "hisui_m9", "title": "Lady Lilligant", "say": "With Ursaluna's nose, the balms come together. Lilligant dances in the Diamond Settlement, and a third star follows."}
+    ]},
+    {"title": "The Cobalt Coastlands", "chapters": [
+      {"mission": "hisui_m10", "title": "The Cobalt Coastlands", "say": "The Pearl Clan's coast. Irida at Ginkgo Landing, Palina at Veilstone Cape, and Iscan with a Basculegion to cross the sea."},
+      {"mission": "hisui_m11", "title": "Firespit Island", "say": "Coin, Clover and Charm on Firespit Island, then Arcanine by the volcano. A fourth star."}
+    ]},
+    {"title": "The Coronet Highlands", "chapters": [
+      {"mission": "hisui_m12", "title": "Scaling Perilous Heights", "say": "Ingo, out of his own time, and Melli on the climb past Wayward Cave and Clamberclaw Cliffs. Electrode waits on the Moonview Arena."}
+    ]},
+    {"title": "The Alabaster Icelands", "chapters": [
+      {"mission": "hisui_m13", "title": "The Alabaster Icelands", "say": "Sabi's errands across the snow, and the three great doors of Snowpoint Temple. Braviary at the top."},
+      {"mission": "hisui_m14", "title": "Lord Avalugg", "say": "Ice that never melts for the balms, and Avalugg on the Icepeak Arena. Six stars."}
+    ]},
+    {"title": "The Red Sky", "chapters": [
+      {"mission": "hisui_m15", "title": "The Red Sky", "say": "The sky turns red over Jubilife, and the commander sends you out of the village. Volo knows a place to hide."},
+      {"mission": "hisui_m16", "title": "The Plume, the Fang and the Claw", "say": "Cogita's tale of the lake guardians: a plume, a fang and a claw, from the caverns of Verity, Valor and Acuity. The Red Chain, and a way home."}
+    ]},
+    {"title": "The Ruler of the Sky", "chapters": [
+      {"mission": "hisui_m17", "title": "Atop Mount Coronet", "say": "Beni at the Stone Portal, the commander at the Temple of Sinnoh, and the ruler of the sky at the top of the stairway."},
+      {"mission": "hisui_m18", "title": "The Counterpart", "say": "Origin Ore from the Primeval Grotto and an Origin Ball from Cyllene. The rift closes over the temple."}
+    ]},
+    {"title": "The Plates", "chapters": [
+      {"mission": "hisui_m20", "title": "The Researcher of Myths", "say": "Volo's theory of the Plates, and an Alpha Vespiquen in the Grueling Grove."},
+      {"mission": "hisui_m21", "title": "The Lake Guardians", "say": "Mesprit, Azelf and Uxie in their caverns. The Draco Plate after."},
+      {"mission": "hisui_m22", "title": "The Lava Dome", "say": "Heatran in the Lava Dome, at Palina's word. The Iron Plate after."},
+      {"mission": "hisui_m23", "title": "The Lunar Wing", "say": "Cresselia on the Moonview Arena, with Calaba. The Dread Plate after."},
+      {"mission": "hisui_m24", "title": "The Plate Door", "say": "Regigigas under Snowpoint Temple, behind the Plate Door. The Blank Plate after."},
+      {"mission": "hisui_m25", "title": "The Commander's Test", "say": "The commander's own test on Prelude Beach. The Fist Plate after."}
+    ]},
+    {"title": "Arceus", "chapters": [
+      {"mission": "hisui_m26", "title": "The Researcher's Ambition", "say": "Every Plate in hand. Volo at the Sacred Plaza, then at the altar, and Giratina out of the rift."},
+      {"mission": "hisui_m27", "title": "Arceus", "say": "A Pokedex with every page filled, the Azure Flute, and the one at the top of the temple."}
+    ]},
+    {"title": "Daybreak", "chapters": [
+      {"mission": "hisui_db1", "title": "An Anomaly on Ramanas Island", "say": "A Zorua pack on Ramanas Island, Mai's report, and orders from Cyllene."},
+      {"mission": "hisui_db2", "title": "Outbreaks Everywhere", "say": "Outbreaks in the Fieldlands and the Mirelands, with Mai and her Munchlax."},
+      {"mission": "hisui_db3", "title": "The Coastlands' Outbreaks", "say": "Outbreaks on the coast, and your senior at Ginkgo Landing."},
+      {"mission": "hisui_db4", "title": "A Trick of the Light", "say": "Two Mais in Jubilife. One leads to the Secret Hollow."},
+      {"mission": "hisui_db5", "title": "Daybreak", "say": "Outbreaks in the mountains and the snow, and then a sunrise on Aspiration Hill with Irida."}
+    ]}
   ]
 }
