@@ -34,9 +34,10 @@ WARDENS = {   # name: (clan base, head donor or None, hair colour or None[, coat
     "coin": ("pearl_clan", "woman", (46, 70, 150), (196, 150, 96)),
     # (her sisters, Jordan 12-02 with the game's pictures: Charm, the eldest - grey hair swept to one side, a purple coat
     #  with a cream fur collar; Clover - black hair in two long pigtails, a yellow coat over a blue vest. Jordan: hair that
-    #  sits naturally over the head - Charm the Diamond member's swept bob, Clover the Pearl base's own pulled-back hair)
+    #  sits naturally over the head - Charm the Diamond member's swept bob; Clover, an ex-Diamond member, the same fuller
+    #  head with its swept fringe, in black (the Pearl base's own head looked squished, Jordan 12-02))
     "charm": ("pearl_clan", "diamond_clan", (150, 140, 165), (98, 80, 152)),
-    "clover": ("pearl_clan", None, (44, 44, 48), (214, 172, 60)),
+    "clover": ("pearl_clan", "diamond_clan", (24, 24, 28), (214, 172, 60)),
 }
 PIGTAILS = {"clover": ((24, 24, 28), (52, 52, 58), (84, 84, 94), (60, 170, 180))}   # (outline, hair, shine, the ties)
 
