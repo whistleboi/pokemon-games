@@ -236,6 +236,22 @@ check("Diamond Settlement" in _ds and sum(r.count("o") for r in _fl["LAKE_VALOR"
       f"Diamond Settlement's map holds its place ({sorted(set(_ds))}); Lake Valor and the rivers are water")
 
 
+print("9) batch 2's rooms: the Diamond clan's tents, Valor Cavern, the Solaceon Ruins under the ground")
+for _k, _out in (("DIAMOND_TENT", "DIAMOND_SETTLEMENT"), ("DIAMOND_TENT_A", "SOLACEON_RUINS"), ("DIAMOND_TENT_B", "DIAMOND_SETTLEMENT"),
+                 ("DIAMOND_TENT_C", "DIAMOND_SETTLEMENT"), ("DIAMOND_TENT_D", "SOLACEON_RUINS"), ("VALOR_CAVERN", "LAKE_VALOR"),
+                 ("SOLACEON_RUINS_INSIDE", "SOLACEON_RUINS")):
+    _e = _geo[_k]
+    _sc = _l3.scene_of(g, "la_ground/%s.png" % _e["scene"], at=(0, 0))
+    _open = sum(r.count(".") for r in _e["rows"])
+    _to = {d.get("to") for d in _e["doors"]}
+    _back = {d.get("to") for d in _geo[_out]["doors"]}
+    check(_sc is not None and _sc.indoor and _open >= 20 and _out in _to and _k in _back,
+          f"{_k}: drawn indoors, {_open} open, its door pairs with {_out}'s")
+_shut = [(k, d["id"]) for k, e in _geo.items() for d in e["doors"] if e["rows"][d["y"]][d["x"]] not in '.s"']
+check(_shut == [("JUBILIFE_VILLAGE", "DOOR_AREA00_TO_AREA00_S01_2")],
+      f"every door stands on an open tile but the Galaxy Hall's rooftop door (the roof isn't walked yet): {_shut}")
+
+
 for _k, _v in _saved.items():   # (the stand-ins out again)
     if _v is None:
         _sp.pop(_k, None)
