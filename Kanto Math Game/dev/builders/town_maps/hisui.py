@@ -2422,6 +2422,342 @@ _add6(JUB, "JUBILIFE_VILLAGE", 77, 33, [
         [_COL + "unown_all", "not:hi_unown_prize"]),
 ])
 
+
+# ---- the side requests (the game's shown numbers; flags hi_rq<n>_task / hi_rq<n>_done; src/world/hisui_requests.py)
+# From the file's text (script/sub_NNN; the inventory: side-session notes hisui_requests_1_94.md), in our words. Each
+# request opens at the star rank its area opens (Fieldlands 1, Mirelands 2, Coastlands 3, Highlands 4, Icelands 5).
+# Rewards: the text's where it names one; otherwise ours (a Star Piece; a Rare Candy for a finished Pokedex entry; a
+# Nugget after a battle). "Pokedex entry finished" = that species caught (our Pokedex has no research tasks). Levels of
+# the request battles aren't in the text: ours, by area (Fieldlands 15 .. Icelands 55). Left out / changed: sizes (#4
+# takes any Buizel), where a Pokemon was caught (#57: any Combee), alphas (no alphas: any one is "normal"), the Burmy /
+# Shellos cloaks and seas (#45, #73: the species), #62's photo Pokemon (the text doesn't name it), #26's target practice
+# (no minigame yet). Requests needing the Hisui session's systems only set their flag here: hi_store_wares_1-4 (#23,
+# #43, #61, #71), hi_clothier_open (#24), hi_hairdresser_open (#59), hi_farm_1-3 (#27, #42, #60); the crafted and
+# gathered items (#5 aside: Poke Balls) wait on its shops' item keys.
+_RQW = "world:hisui_requests:"
+_LV = {1: 15, 2: 25, 3: 35, 4: 45, 5: 55}
+
+
+def _jfree(hx, hy):
+    """A free spot in Jubilife near (hx, hy): open all round, nobody within three tiles."""
+    a = JUB["art"]
+    best = None
+    for y in range(2, len(a) - 2):
+        for x in range(2, len(a[0]) - 2):
+            if a[y][x] not in OPEN or any(a[y + dy][x + dx] not in OPEN for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                continue
+            if any(a[yy][xx] == "N" for yy in range(max(0, y - 3), min(len(a), y + 4))
+                   for xx in range(max(0, x - 3), min(len(a[0]), x + 4))):
+                continue
+            d = abs(x - hx) + abs(y - hy)
+            if best is None or d < best[0]:
+                best = (d, x, y)
+    return best[1], best[2]
+
+
+def _put(mk, x, y, opts):
+    if mk == "J":
+        x, y = _jfree(x, y)
+        _add(JUB, "JUBILIFE_VILLAGE", x, y, opts)
+        return x, y
+    return _spot9(mk, x, y, opts)
+
+
+def _rq(n, who, look, where, rank, ask, need, done, gift=None, give=None, take=None, battle=None, spots=(), cond=(),
+        wait=None, thanks=None, flag_also=None, extra=None):
+    """One request: its giver at `where` (map key, x, y; "J" = Jubilife, a free spot near x, y), asked once its rank is
+    reached; done once `need` holds (a give, a take, a battle first if any); `spots`: places of its own on the maps
+    (map key, x, y, look, text, event) - each sets its own flag."""
+    t, d = "hi_rq%d_task" % n, "hi_rq%d_done" % n
+    opts = [_ev(who, look, {"flag": t, "lines": list(ask)}, [W + "rank:%d" % rank] + list(cond) + ["not:" + t])]
+    need = list(need)
+    if battle:
+        bw = "hi_rq%d_won" % n
+        opts.append(_ev(who, look, {"flag": bw, "heal": True, "lines": [], "battle": dict(battle, rewards={"balls": 3})},
+                        [t] + need + ["not:" + bw]))
+        need = need + [bw]
+    if give:
+        ev = {"world": "hisui_requests", "give": give, "flag": d, "gift": dict(gift or {}), "lines": list(done)}
+    elif take:
+        ev = {"world": "hisui_requests", "take": dict(take), "flag": d, "gift": dict(gift or {}), "lines": list(done)}
+    else:
+        ev = {"flag": d, "lines": list(done)}
+        if gift:
+            ev["gift_item"] = dict(gift)
+    if flag_also:
+        ev["also_flags"] = list(flag_also)
+    ev.update(extra or {})
+    opts.append(_ev(who, look, ev, [t] + need + ["not:" + d]))
+    if wait and len(need) == 1:
+        opts.append(_say(who, wait, _look=look, condition=[t, "not:" + d, "not:" + need[0]]))
+    opts.append(_say(who, thanks or "%s: Thanks again for your help!" % who.split(" (")[0], _look=look, condition=[d]))
+    _put(where[0], where[1], where[2], opts)
+    for mk, x, y, look2, text, ev2, cond2 in spots:
+        _put(mk, x, y, _ev(text, look2, ev2, [t] + list(cond2), no_tag=True))
+
+
+def _show(n, who, look, where, rank, sid, ask, done, gift=None, **kw):
+    _rq(n, who, look, where, rank, ask, ["party_has:%d" % sid], done, gift=gift or {"STAR_PIECE": 1},
+        wait="%s: Have you found it yet?" % who, **kw)
+
+
+def _dex(n, who, look, where, rank, sid, name, **kw):
+    _rq(n, who, look, where, rank, ["%s: I'd love to know everything about %s. Could you catch one and finish its"
+                                    " Pokedex entry?" % (who, name)],
+        [W + "caught:%d" % sid], ["%s: So that's %s! Thank you." % (who, name)], gift={"RARE_CANDY": 1},
+        wait="%s: Have you caught a %s yet?" % (who, name), **kw)
+
+
+def _givemon(n, who, look, where, rank, sid, name, ask, done, gift=None, **kw):
+    _rq(n, who, look, where, rank, ask, ["party_has:%d" % sid], done, gift=gift or {"STAR_PIECE": 1}, give=sid,
+        wait="%s: Bring me a %s, please!" % (who, name), **kw)
+
+
+def _meet(sid, level, flag, shiny=False):
+    return {"world": "hisui_requests", "meet": sid, "level": level, "flag": flag, "at": [], "shiny": shiny}
+
+
+V_M, V_F = "sheet:hi_villager_m.png", "sheet:hi_villager_f.png"
+# -- Jubilife and the Obsidian Fieldlands (rank 1)
+_givemon(1, "Beauregard", GUARD_M, ("J", 40, 30), 1, 265, "Wurmple",
+         ["Beauregard: They say Wurmple evolve into two different things. I want to raise one myself - catch me a Wurmple?"],
+         ["Beauregard: A Wurmple! Let's see what it becomes."])
+_show(2, "Marli", V_F, ("J", 46, 34), 1, 396, ["Marli: A Starly's the cutest thing in the Fieldlands. Show me one?"],
+      ["Marli: Look at it! Thank you!"])
+_show(3, "Toshi", V_M, ("J", 52, 36), 1, 403, ["Toshi: I've forgotten what a Shinx's ears look like... could you show me one?"],
+      ["Toshi: Those ears! Now I remember."])
+_givemon(4, "Dorian", GUARD_M, ("J", 58, 30), 1, 418, "Buizel",
+         ["Dorian: My Buizel's tiny. Bring me a bigger one and I'll trade you something good for it."],
+         ["Dorian: Now that's a Buizel!"])
+_rq(5, "Sho", V_M, ("J", 34, 40), 1, ["Sho: Awesome people carry loads of Poke Balls. Can you give me five?"],
+    [_RQW + "item:POKE_BALLS:5"], ["Sho: Five Poke Balls! I'm awesome now."], gift={"STARDUST": 1},
+    take={"POKE_BALLS": 5}, wait="Sho: Five Poke Balls, please!")
+_rq(7, "Miki", GUARD_F, ("J", 70, 34), 1, ["Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't"
+                                            " back. Could you look - in the evening?"],
+    ["hi_rq7_found"], ["Miki: The Drifloon wouldn't let him go? ...Well, he's home now. Thank you!"], gift={"STAR_PIECE": 1},
+    spots=[("PRELUDE_BEACH", 40, 30, "mon:425", "Taki and a Drifloon",
+            {"flag": "hi_rq7_found", "lines": ["Taki: My Drifloon friend won't let go of me! ...Oh, it's letting go now. I'll head home."]},
+            ["time:night"])])
+_rq(8, "Tsumugi", GUARD_F, ("J", 62, 38), 1, ["Tsumugi: Wild Bidoof keep sneaking into the village. With a Bidoof of your own"
+                                               " you could find them - three of them!"],
+    ["hi_rq8_a", "hi_rq8_b", "hi_rq8_c"], ["Tsumugi: All three! The village is safe from Bidoof... for now."],
+    gift={"STAR_PIECE": 1},
+    spots=[("J", hx, hy, "mon:399", "A Bidoof", {"flag": f, "lines": ["Your Bidoof sniffs it out - a pest Bidoof! It scurries"
+                                                                       " out of the village."]}, ["party_has:399"])
+           for hx, hy, f in ((20, 40, "hi_rq8_a"), (45, 55, "hi_rq8_b"), (70, 50, "hi_rq8_c"))])
+_show(9, "Clarissa", GUARD_F, ("J", 26, 34), 1, 41, ["Clarissa: Do Zubat really have no eyes? Catch one and show me."],
+      ["Clarissa: ...No eyes at all. Fascinating!"])
+_show(10, "Beauregard", GUARD_M, ("J", 40, 34), 1, 266, ["Beauregard: Mine became a Cascoon! Is there another kind? Show me a"
+                                                         " Silcoon."], ["Beauregard: A Silcoon! So they DO split."],
+      cond=["hi_rq1_done"])
+_dex(11, "Yeo", V_M, ("J", 30, 26), 1, 401, "Kricketot")
+_givemon(12, "Radisa", V_F, ("J", 50, 44), 1, 74, "Geodude",
+         ["Radisa: I need a good pickling stone - a Geodude from Deertrack Heights would do nicely."],
+         ["Radisa: Perfect weight! My pickles will be the best."])
+_rq(13, "Bjorn", V_M, ("J", 28, 50), 1, ["Bjorn: Berry trees would help the farm. Can you spare three Cheri Berries?"],
+    [_RQW + "item:CHERI_BERRY:3"], ["Bjorn: Three Cheri Berries! A tip, then: Pokemon love shaking trees."],
+    take={"CHERI_BERRY": 3}, gift={"STAR_PIECE": 1}, wait="Bjorn: Three Cheri Berries, please!")
+_rq(14, "Andra", V_F, ("J", 56, 50), 1, ["Andra: Five Oran Berries would help me so much."],
+    [_RQW + "item:ORAN_BERRY:5"], ["Andra: Five! Thank you!"], take={"ORAN_BERRY": 5}, gift={"STAR_PIECE": 1},
+    wait="Andra: Five Oran Berries, please!")
+_rq(16, "Sanqua", "sheet:hi_villager_m.png", ("J", 64, 22), 1,
+    ["Sanqua: Something knocks around my quarters at midnight... Come by at night and look?"], ["hi_rq16_found"],
+    ["Sanqua: A Pichu I once helped? It came back to thank me!"], gift={"STAR_PIECE": 1},
+    spots=[("J", 66, 20, "mon:172", "A little shadow", {"flag": "hi_rq16_found", "lines": [
+        "It's a Pichu! It squeaks happily - it must know Sanqua."]}, ["time:night"])])
+_dex(17, "Kichi", V_M, ("J", 24, 48), 1, 421, "Cherrim")
+_rq(19, "Yota", V_M, ("J", 48, 24), 1, ["Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Catch it?"],
+    ["hi_rq19_met"], ["Yota: You found it! A Ponyta like no other."], gift={"STAR_PIECE": 1},
+    spots=[("HORSESHOE_PLAINS", 60, 40, "mon:77", "A peculiar Ponyta", _meet(77, 15, "hi_rq19_met", shiny=True), [])])
+_rq(20, "Paira", V_F, ("J", 36, 22), 1, ["Paira: A red will-o'-the-wisp on Windswept Run, at night! Catch it to show Waka"
+                                          " I'm not lying!"],
+    ["hi_rq20_met", "party_has:390"], ["Paira: A Chimchar's tail! Waka will have to believe me now."], gift={"STAR_PIECE": 1},
+    spots=[("WINDSWEPT_RUN", 40, 40, "mon:390", "A red glow", _meet(390, 15, "hi_rq20_met"), ["time:night"])])
+_rq(21, "Andra", V_F, ("J", 56, 54), 1, ["Andra: A Mr. Mime keeps lurking in the back alley. Sneak up on it?"],
+    ["hi_rq21_found"], ["Andra: It's been tidying the alley all this time? How sweet."], gift={"STAR_PIECE": 1},
+    cond=["hi_rq14_done"],
+    spots=[("J", 12, 52, "mon:122", "Mr. Mime", {"flag": "hi_rq21_found", "lines": [
+        "The Mr. Mime startles... then mimes sweeping the alley clean. It's been helping all along."]}, [])])
+_rq(28, "Belamy", V_M, ("J", 54, 26), 1, ["Belamy: Let me see how close you are to your lead Pokemon. Come back once you're"
+                                           " the best of friends!"],
+    ["lead_friend:200"], ["Belamy: Inseparable! What a bond."], gift={"SOOTHE_BELL": 1},
+    wait="Belamy: Not yet the best of friends - keep at it!")
+_givemon(33, "Morel", V_M, ("J", 32, 44), 2, 47, "Parasect",
+         ["Morel: A massive mushroom! A Parasect's would do - bring me one?"],
+         ["Morel: ...It's still attached. Never mind! Thank you."])
+_givemon(34, "Pesselle", "sheet:hi_pesselle.png", ("J", 42, 48), 2, 453, "Croagunk",
+         ["Pesselle: Croagunk's poison makes good medicine. Could you bring one from the Mirelands?"],
+         ["Pesselle: Wonderful - the Medical Corps thanks you."])
+_rq(35, "Ren", GUARD_M, ("J", 22, 22), 2, ["Ren: Think a lone Pachirisu can beat my Ursaring? Bring one - just the one."],
+    ["party_only:417"], ["Ren: Beaten by a Pachirisu! I've a lot to learn."], gift={"NUGGET": 1},
+    battle={"name": "Ren", "class": "GALAXY_TEAM", "sprite": "security.png", "team": [217], "levels": [25]})
+_dex(39, "Ceci", V_F, ("J", 38, 52), 1, 129, "Magikarp")
+_dex(30, "Berra", V_F, ("J", 32, 56), 2, 315, "Roselia")
+_rq(73, "Leif", V_M, ("J", 64, 56), 4, ["Leif: Duna, Tarush and I can't agree what a real Burmy looks like. Catch one and"
+                                         " finish its Pokedex entry - then show us?"],
+    ["party_has:412", W + "caught:412"], ["Leif: So every cloak is a real Burmy! Argument over."], gift={"RARE_CANDY": 1})
+_show(41, "Asabei", V_F, ("J", 44, 20), 2, 431, ["Asabei: There's a Bidoof-sized Pokemon with a curly tail. Show me one!"],
+      ["Asabei: A Glameow! That tail is so elegant."])
+_show(50, "Netta", GUARD_F, ("J", 60, 44), 3, 456, ["Netta: A Pokemon with two tail fins swims off the coast. Show me?"],
+      ["Netta: A Finneon - two tails indeed!"])
+_dex(53, "Radisa", V_F, ("J", 50, 48), 3, 224, "Octillery")
+_dex(56, "Bosley", GUARD_M, ("J", 66, 42), 1, 67, "Machoke")
+_show(57, "Almous", V_M, ("J", 20, 30), 1, 415, ["Almous: Honey from Combee! Show me a Combee, please."],
+      ["Almous: Busy little thing. Thank you!"])
+_dex(64, "Ward", V_M, ("J", 72, 46), 1, 92, "Gastly")
+_rq(72, "Pesselle", "sheet:hi_pesselle.png", ("J", 42, 52), 2,
+    ["Pesselle: An easy errand: a hundred Medicinal Leeks! ...From the Craftworks' stock, once it's there."],
+    [_RQW + "item:MEDICINAL_LEEK:100"], ["Pesselle: A hundred! You really did it."], take={"MEDICINAL_LEEK": 100},
+    gift={"NUGGET": 1}, wait="Pesselle: A hundred Medicinal Leeks, please!")
+_rq(85, "Ida", V_F, ("J", 68, 54), 1, ["Ida: The Chimecho under my eaves needs a new home. Help me find one?"],
+    ["hi_rq85_d"], ["Ida: Next door suits it - I can still hear it ring. Thank you!"], gift={"STAR_PIECE": 1},
+    spots=[("J", hx, hy, "mon:358", text, {"flag": f, "lines": [line]}, c)
+           for hx, hy, text, f, line, c in (
+               (26, 52, "The farmhouse", "hi_rq85_a", "Chimecho rings once... and drifts away. Not here.", []),
+               (76, 40, "The beach hut", "hi_rq85_b", "Too salty, it seems. Chimecho drifts on.", ["hi_rq85_a"]),
+               (18, 18, "The Training Grounds", "hi_rq85_c", "Too noisy! Chimecho flees.", ["hi_rq85_b"]),
+               (70, 52, "The house next door", "hi_rq85_d", "Chimecho settles under the eaves and rings softly.", ["hi_rq85_c"]))])
+_rq(88, "Lucario's trainer", GUARD_M, ("J", 24, 20), 5, ["Trainer: My Lucario reads auras. It wants to battle you."],
+    [], ["Trainer: Steely! Come back for a rematch any time."], gift={"NUGGET": 1},
+    battle={"name": "Lucario's trainer", "class": "GALAXY_TEAM", "sprite": "security.png", "team": [448], "levels": [55]})
+# -- the Crimson Mirelands (rank 2)
+_rq(29, "Anise", V_F, ("J", 46, 40), 2, ["Anise: Bitter leaves make good medicine - from a three-leaved Pokemon in the"
+                                           " Mirelands. Bring me one?"],
+    ["party_has:548"], ["Anise: A Petilil! Its leaves are just right."], gift={"STAR_PIECE": 1}, give=548,
+    wait="Anise: A three-leaved Pokemon, from the Mirelands!")
+_rq(31, "Camp builder", GUARD_M, ("SCARLET_BOG", 60, 40), 2, ["Builder: Stunky keep stinking out the camp site. Drive"
+                                                                " them off?"],
+    [], ["Builder: Fresh air at last! The Bogbound Camp's yours to use."], gift={"STAR_PIECE": 1},
+    battle={"name": "Stunky pack", "class": "WILD", "sprite": "security.png", "team": [434, 434, 434], "levels": [24, 24, 25]})
+_rq(32, "Martia", DIAMOND, ("DIAMOND_SETTLEMENT", 40, 34), 2,
+    ["Martia: My Psyduck's head hurts so. A man from my home in Jubilife has a Secret Medicine..."],
+    ["hi_rq32_medicine"], ["Martia: Its headache's gone! Thank you!"], gift={"STAR_PIECE": 1},
+    spots=[("J", 30, 36, V_M, "A man from the Mirelands", {"flag": "hi_rq32_medicine", "lines": [
+        "Man: For Martia's Psyduck? Take this Secret Medicine to her."]}, [])])
+_rq(36, "Odo", V_M, ("SCARLET_BOG", 64, 44), 2, ["Odo: My plants want water - a Pokemon that knows Water Pulse would help."],
+    ["party_move:WATER-PULSE"], ["Odo: The 'tree' was a Sudowoodo all along! Thank you."], gift={"STAR_PIECE": 1},
+    battle={"name": "Angry Sudowoodo", "class": "WILD", "sprite": "security.png", "team": [185], "levels": [26]})
+_show(37, "Risa", V_F, ("J", 52, 52), 2, 114, ["Risa: A Pokemon covered in blue vines - the smell takes me home. Show me?"],
+      ["Risa: A Tangela! That scent..."])
+_rq(38, "Zeke", V_M, ("J", 34, 18), 2, ["Zeke: My sister Wanda's lost in the Mirelands! Your Ursaluna could sniff her out."],
+    ["hi_rq38_found"], ["Zeke: Wanda's home! Thank you!"], gift={"STAR_PIECE": 1}, cond=["hi_ride_ursaluna"],
+    spots=[("GAPEJAW_BOG", 50, 50, V_F, "Wanda", {"flag": "hi_rq38_found", "lines": [
+        "Wanda: You found me! Ursaluna's nose is amazing. I'll head home."]}, [])])
+_rq(40, "Yojiro", V_M, ("J", 64, 30), 2, ["Yojiro: I lost my charm in a Mirelands swamp. An alpha Hippowdon sits on it!"],
+    ["hi_rq40_met"], ["Yojiro: My charm! Thank you!"], gift={"STAR_PIECE": 1},
+    spots=[("SCARLET_BOG", 40, 30, "mon:450", "A huge Hippowdon", _meet(450, 30, "hi_rq40_met"), [])])
+# -- the Cobalt Coastlands (rank 3)
+_rq(46, "Gully", V_F, ("GINKGO_LANDING", 30, 50), 3, ["Gully: Yorrich went to build the Coastlands Camp and hasn't come"
+                                                        " back. Find him?"],
+    ["hi_rq46_won"], ["Gully: Chatot scared him stiff? Thanks for chasing them off!"], gift={"STAR_PIECE": 1},
+    battle={"name": "Chatot flock", "class": "WILD", "sprite": "security.png", "team": [441, 441], "levels": [34, 35]})
+_rq(49, "Hiko", V_M, ("GINKGO_LANDING", 34, 56), 3, ["Hiko: An Aipom stole my pack! It ran to Aipom Hill."],
+    ["hi_rq49_met"], ["Hiko: My pack! Thank you."], gift={"STAR_PIECE": 1},
+    spots=[("AIPOM_HILL", 40, 40, "mon:190", "An Aipom with a pack", _meet(190, 34, "hi_rq49_met"), [])])
+_show(51, "Hiemo", V_M, ("RAMANAS_ISLAND", 24, 40), 3, 123, ["Hiemo: A Pokemon with a scythe on each arm cut my roses... show me?"],
+      ["Hiemo: A Scyther! Maybe it was trimming them."])
+_rq(58, "Zeke", V_M, ("GINKGO_LANDING", 26, 58), 3, ["Zeke: Wanda's stranded somewhere off the coast now!"],
+    ["hi_rq58_found"], ["Zeke: Home safe again!"], gift={"STAR_PIECE": 1}, cond=["hi_rq38_done"],
+    spots=[("CASTAWAY_SHORE", 40, 40, V_F, "Wanda", {"flag": "hi_rq58_found", "lines": ["Wanda: Again! ...Thank you."]}, [])])
+_givemon(68, "Gully", V_F, ("J", 74, 30), 4, 299, "Nosepass",
+         ["Gully: A Nosepass never wanders - one would keep me from getting lost in Wayward Cave!"],
+         ["Gully: It points north! I'll never be lost again."])
+# -- the Coronet Highlands (rank 4)
+_rq(65, "Merchant", V_M, ("SONOROUS_PATH", 40, 40), 4, ["Merchant: A Bronzor blocks the camp site. What does it want?"],
+    ["hi_rq65_found"], ["Merchant: Its friend was hurt? Now I can set up shop at the Mountain Camp."], gift={"STAR_PIECE": 1},
+    spots=[("SONOROUS_PATH", 50, 50, "mon:436", "A hurt Bronzor", {"flag": "hi_rq65_found", "lines": [
+        "A Bronzor lies cracked on the ground; another hovers by it. You tend to it - both drift off together."]}, [])])
+_rq(67, "Astair", V_F, ("J", 40, 56), 4, ["Astair: Do Clefairy really dance at Fabled Spring under the full moon? Go and"
+                                           " see - at night."],
+    ["hi_rq67_seen"], ["Astair: They do dance! How lovely."], gift={"STAR_PIECE": 1},
+    spots=[("FABLED_SPRING", 40, 40, "mon:35", "Clefairy", {"flag": "hi_rq67_seen", "lines": [
+        "Under the moon, a ring of Clefairy dances round the spring."]}, ["time:night"])])
+_rq(69, "Zeke", V_M, ("WAYWARD_WOOD", 120, 70), 4, ["Zeke: Honchkrow blew Wanda off a cliff in the Highlands!"],
+    ["hi_rq69_found"], ["Zeke: She's all right? Thank goodness."], gift={"STAR_PIECE": 1}, cond=["hi_rq58_done"],
+    spots=[("CLAMBERCLAW_CLIFFS", 60, 60, V_F, "Wanda", {"flag": "hi_rq69_found", "lines": ["Wanda: Caught on a ledge... thank you!"]}, [])])
+_rq(87, "Senki", V_F, ("SONOROUS_PATH", 44, 36), 4, ["Senki: My Spheal rolled away down the slopes!"],
+    ["hi_rq87_found"], ["Senki: My Spheal! This is for everything."], gift={"STAR_PIECE": 1},
+    spots=[("CELESTICA_TRAIL", 40, 40, "mon:363", "A Spheal", {"flag": "hi_rq87_found", "lines": [
+        "The Spheal stops rolling and claps. It bounces back toward Senki."]}, [])])
+# -- the Alabaster Icelands (rank 5)
+_rq(74, "Pippa", V_F, ("AVALUGGS_LEGACY", 40, 40), 5, ["Pippa: An angry Abomasnow won't let me pass!"],
+    ["hi_rq74_met"], ["Pippa: Calm at last. Blissey and I thank you."], gift={"STAR_PIECE": 1},
+    spots=[("AVALUGGS_LEGACY", 50, 50, "mon:460", "An angry Abomasnow", _meet(460, 55, "hi_rq74_met"), [])])
+_rq(76, "Morel", V_M, ("HEARTS_CRAG", 40, 40), 5, ["Morel: A Swinub's nose finds mushrooms in the snow. Dig up three?"],
+    ["hi_rq76_a", "hi_rq76_b", "hi_rq76_c"], ["Morel: Three mushrooms! Delicious."], gift={"BIG_MUSHROOM": 1},
+    spots=[("HEARTS_CRAG", hx, hy, "mon:220", "A snowy patch", {"flag": f, "gift_item": {"TINY_MUSHROOM": 1},
+                                                                  "lines": ["Your Swinub digs... a mushroom!"]}, ["party_has:220"])
+           for hx, hy, f in ((30, 30, "hi_rq76_a"), (50, 40, "hi_rq76_b"), (40, 60, "hi_rq76_c"))])
+_rq(77, "Zeke", V_M, ("DEERTRACK_HEIGHTS", 30, 110), 5, ["Zeke: Wanda's in the Fieldlands and Paras are after her!"],
+    ["hi_rq77_won"], ["Zeke: Safe again. Thank you!"], gift={"STAR_PIECE": 1}, cond=["hi_rq69_done"],
+    battle={"name": "Paras", "class": "WILD", "sprite": "security.png", "team": [46, 46, 46], "levels": [20, 20, 21]})
+_rq(78, "Brice", V_M, ("ICEPEAK_CAMP", 30, 30), 5, ["Brice: Craig from the Construction Corps went missing by the falls."],
+    ["hi_rq78_found"], ["Brice: Craig's back! The Icepeak Camp's open for you."], gift={"STAR_PIECE": 1},
+    spots=[("ICEBOUND_FALLS", 40, 40, GUARD_M, "Craig", {"flag": "hi_rq78_found", "lines": ["Craig: Lost in the snow... thanks!"]}, [])])
+_rq(81, "Brice", V_M, ("ICEPEAK_CAMP", 34, 30), 5, ["Brice: The fire keeps dying. A Fire-type would keep it going."],
+    ["party_type:FIRE"], ["Brice: That's a fire! Thank you."], gift={"STAR_PIECE": 1}, cond=["hi_rq78_done"],
+    wait="Brice: A Fire-type Pokemon, please!")
+_rq(82, "Mani", V_M, ("J", 76, 26), 5, ["Mani: An old village stood on the Avalanche Slopes once. Search for its traces?"],
+    ["hi_rq82_found"], ["Mani: An old journal... from the lost village. Thank you."], gift={"STAR_PIECE": 1},
+    spots=[("AVALANCHE_SLOPES", 40, 40, "mon:478", "A Froslass", {"flag": "hi_rq82_found", "lines": [
+        "A Froslass hovers by the ruins - and drops an old journal at your feet."]}, [])])
+_rq(83, "Keaka", V_M, ("WHITEOUT_VALLEY", 14, 70), 5, ["Keaka: Five of my snow-white Vulpix are lost on the Avalanche"
+                                                         " Slopes!"],
+    ["hi_rq83_%d" % i for i in range(5)], ["Keaka: All five! Please - take one with you."], gift=None,
+    extra={"gift_pokemon": 2006, "gift_level": 50},
+    spots=[("AVALANCHE_SLOPES", 20 + 12 * i, 30 + 8 * i, "mon:2006", "A snow-white Vulpix",
+            {"flag": "hi_rq83_%d" % i, "lines": ["The little Vulpix yips and runs home."]}, []) for i in range(5)])
+_dex(84, "Dominia", V_F, ("J", 58, 20), 5, 712, "Bergmite")
+_rq(86, "Wanda", V_F, ("WHITEOUT_VALLEY", 18, 74), 5, ["Wanda: Now Zeke's the one who's lost! A Glalie cornered him."],
+    ["hi_rq86_won"], ["Wanda: My brother's safe! Thank you."], gift={"STAR_PIECE": 1}, cond=["hi_rq77_done"],
+    battle={"name": "Glalie", "class": "WILD", "sprite": "security.png", "team": [362], "levels": [55]})
+_rq(89, "Adaman", ADAMAN, ("DIAMOND_SETTLEMENT", 44, 30), 5, ["Adaman: Our clan's treasure goes to someone strong. Battle me!"],
+    [], ["Adaman: The Diamond Clan's treasure - it's yours."], gift={"ADAMANT_ORB": 1}, cond=["beat_hisui_champion"],
+    battle={"name": "Adaman", "class": "CLAN_LEADER", "sprite": "adaman.png", "team": [470, 197, 134], "levels": [64, 32, 32]})
+_rq(90, "Irida", IRIDA, ("PEARL_SETTLEMENT", 40, 40), 5, ["Irida: Our clan's treasure - win it from me!"],
+    [], ["Irida: The Pearl Clan's treasure, the Lustrous Globe - yours."], gift={"LUSTROUS_ORB": 1}, cond=["beat_hisui_champion"],
+    battle={"name": "Irida", "class": "CLAN_LEADER", "sprite": "irida.png", "team": [471, 196, 136], "levels": [64, 32, 32]})
+_rq(91, "Professor Laventon", LAVENTON, ("J", 74, 36), 5, ["Laventon: A huge shadow's been seen in the Coastlands - near"
+                                                           " Spring Path. Look into it?"],
+    ["hi_giratina_caught"], ["Laventon: Giratina itself! Remarkable."], gift={"RARE_CANDY": 1}, cond=["hi_spooky_plate"])
+_rq(94, "Cogita", COGITA, ("ANCIENT_RETREAT", 41, 27), 5, ["Cogita: Four beings of wind, thunder, earth and love roam Hisui."
+                                                             " Catch them all - then I'll show you their other faces."],
+    ["hi_tornadus_caught", "hi_thundurus_caught", "hi_landorus_caught", "hi_enamorus_caught"],
+    ["Cogita: All four. This Reveal Glass shows their other forms."], gift={"REVEAL_GLASS": 1}, cond=["beat_hisui_champion"])
+# -- people only, for the Hisui session's systems (shops, clothier, hairdresser, farm, photos): the request done sets
+# the flag its system reads; each check is a party check here
+_show(24, "Anthe", "sheet:hi_anthe.png", ("J", 46, 26), 2, 449, ["Anthe: Hippopotas give me ideas! Show me a male and a"
+                                                                 " female?"],
+      ["Anthe: Brilliant! New clothes are coming."], flag_also=["hi_clothier_open"])
+_show(63, "Anthe", "sheet:hi_anthe.png", ("J", 46, 30), 1, 413, ["Anthe: A Wormadam wears its cloak so well. Show me?"],
+      ["Anthe: So fashionable!"], cond=["hi_rq24_done"])
+_show(45, "Anthe", "sheet:hi_anthe.png", ("J", 48, 28), 3, 422, ["Anthe: Shellos of the east and west sea - show me?"],
+      ["Anthe: Such colours!"], cond=["hi_rq24_done"])
+_rq(70, "Anthe", "sheet:hi_anthe.png", ("J", 50, 26), 4, ["Anthe: Red, Blue and Green Shards from the distortions - one"
+                                                           " of each, for new colours?"],
+    [_RQW + "item:RED_SHARD:1", _RQW + "item:BLUE_SHARD:1", _RQW + "item:GREEN_SHARD:1"], ["Anthe: New colours!"],
+    take={"RED_SHARD": 1, "BLUE_SHARD": 1, "GREEN_SHARD": 1}, gift={"STAR_PIECE": 1}, cond=["hi_rq24_done"])
+_show(59, "Arezu", AREZU, ("J", 62, 26), 4, 200, ["Arezu: A Misdreavus's hair! I'm inspired. Show me one?"],
+      ["Arezu: New hairstyles, coming up!"], flag_also=["hi_hairdresser_open"])
+_show(75, "Arezu", AREZU, ("J", 62, 30), 5, 281, ["Arezu: Kirlia's hair is perfect! Show me one?"],
+      ["Arezu: More styles and colours!"], cond=["hi_rq59_done"])
+_show(25, "Dagero", V_M, ("J", 36, 30), 1, 427, ["Dagero: There's a fluffy Pokemon in my woodland photo."
+                                                                    " Find it and show me?"], ["Dagero: A Buneary! That's it."])
+_show(44, "Dagero", V_M, ("J", 36, 34), 2, 355, ["Dagero: My nighttime photo has a strange Pokemon in it. Find it?"],
+      ["Dagero: A Duskull! Spooky."], cond=["hi_rq25_done"])
+_rq(27, "Miller", V_M, ("J", 22, 54), 1, ["Miller: The fields need plowing. Lend me a Ground-type?"],
+    ["party_type:GROUND"], ["Miller: Plowed! More fields for the farm."], gift={"STAR_PIECE": 1}, flag_also=["hi_farm_1"],
+    wait="Miller: A Ground-type Pokemon, please!")
+_rq(42, "Miller", V_M, ("J", 22, 58), 3, ["Miller: The fields need water now. A Pokemon with a Water-type move?"],
+    ["party_type:WATER"], ["Miller: Watered! More fields."], gift={"STAR_PIECE": 1}, flag_also=["hi_farm_2"],
+    cond=["hi_rq27_done"], wait="Miller: Something that can water the fields, please!")
+_rq(60, "Miller", V_M, ("J", 26, 58), 4, ["Miller: Rocks in the fields! A Pokemon that knows Rock Smash?"],
+    ["party_move:ROCK-SMASH"], ["Miller: Smashed! More fields."], gift={"STAR_PIECE": 1}, flag_also=["hi_farm_3"],
+    cond=["hi_rq42_done"], wait="Miller: Rock Smash, please!")
+_rq(66, "Warden Iscan", ISCAN, ("PRELUDE_BEACH", 60, 30), 3, ["Iscan: Laventon posted a riddle: the sea's legend comes to"
+                                                                " a Buizel, a Mantyke and an Overqwil together. Seaside Hollow!"],
+    ["hi_manaphy_caught"], ["Iscan: Manaphy! The sea's own legend."], gift={"RARE_CANDY": 1}, cond=["beat_hoenn_champion"])
+
 for _k, _m in LATE7.items():
     _m["split"] = True
     MAPS[_key(_k)] = _m

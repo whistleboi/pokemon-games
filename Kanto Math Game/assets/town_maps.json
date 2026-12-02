@@ -2552559,8 +2552559,8 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................N........................cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc..ccccccccccccccccccccccc...............................cc................ccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccc...cccccccccccccccc..ccc................................cc................ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccc..c......ccc....c.....ccc...c...........................ccc............c...ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc...cccccccccccccccc..ccc......N.........................cc................ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc..c......cccN...c.....ccc...c...........................ccc............c...ccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc..cc..............cccc...cc...........................c.............cc..ccccccccccccccccccccc",
    "ooooooocccccccccc..c....ccccccccc.c...............cccc.................c...........................cccccccccccccccccccccccccc",
    "oooooooooccccocccc..s...cccc.cc....................ccc....N......ccc...cN.....c........c...........cccccccccccccccccccccccccc",
@@ -2552677,6 +2552677,72 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Warden Iscan",
+     "action": "EVENT",
+     "_look": "sheet:hi_iscan.png",
+     "event": {
+      "flag": "hi_rq66_task",
+      "lines": [
+       "Iscan: Laventon posted a riddle: the sea's legend comes to a Buizel, a Mantyke and an Overqwil together. Seaside Hollow!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "beat_hoenn_champion",
+      "not:hi_rq66_task"
+     ]
+    },
+    {
+     "text": "Warden Iscan",
+     "action": "EVENT",
+     "_look": "sheet:hi_iscan.png",
+     "event": {
+      "flag": "hi_rq66_done",
+      "lines": [
+       "Iscan: Manaphy! The sea's own legend."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq66_task",
+      "hi_manaphy_caught",
+      "not:hi_rq66_done"
+     ]
+    },
+    {
+     "text": "Warden Iscan",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Warden Iscan: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_iscan.png",
+     "condition": [
+      "hi_rq66_done"
+     ]
+    }
+   ],
+   {
+    "text": "Taki and a Drifloon",
+    "action": "EVENT",
+    "_look": "mon:425",
+    "event": {
+     "flag": "hi_rq7_found",
+     "lines": [
+      "Taki: My Drifloon friend won't let go of me! ...Oh, it's letting go now. I'll head home."
+     ]
+    },
+    "condition": [
+     "hi_rq7_task",
+     "time:night"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Cyndaquil",
     "action": "EVENT",
@@ -2552918,60 +2552984,60 @@
    "cccccccccccccc.......cc....c...c...ccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc...cc....cccc........c.ccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc...cccc.....c.........c.cccccccccccccccccccccN......cccccc....cccccccccccccccccccccccccccccc",
-   "cccccccccccc....ccccc.....c........c.ccccccccccccccccccccc...c....cccc......ccccccccccccccccccccccccccccc",
-   "ccccccccccc...cccccc........c........ccccccccccccccccccccc..cc...............cccccccccccccccccccccccccccc",
+   "cccccccccccc....ccccc.N...c......N.c.ccccccccccccccccccccc...c....cccc......ccccccccccccccccccccccccccccc",
+   "ccccccccccc...cccccc........c........ccccccccccccccccccccc..cc..N......N.....cccccccccccccccccccccccccccc",
    "cccccccccc..Nccccccc.........cc......ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
-   "cccccccccc...cccccccc..........c.....cccccccccccccccccccc....................cccccccccccccccccccccccccccc",
-   "ccccccccc....ccccccccN...N....ccc.....ccccccccccccccccccc....................cccccccccccccccccccccccccccc",
-   "ccccccccc...ccccccccN........ccc.....ccccccccccccccccccccc...................cccccccccccccccccccccccccccc",
+   "cccccccccc...cccccccc..........c.....cccccccccccccccccccc..N.................cccccccccccccccccccccccccccc",
+   "ccccccccc....ccccccccN...N....ccc.N...ccccccccccccccccccc..................N.cccccccccccccccccccccccccccc",
+   "ccccccccc...ccccccccN........ccc.....ccccccccccccccccccccc......N...N........cccccccccccccccccccccccccccc",
    "cccccccc....cccccccN.........cc......ccccccccccccccccccccc....c...........ccc.ccccccccccccccccccccccccccc",
    "cccccccc...cccccccc.....N...c...c....ccccccccccccccccccccc..N.ccccccc....cc...ccccccccccccccccccccccccccc",
-   "cccccccc...ccccccc....N.....c...c....cccccN.cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
-   "cccccccc.....cc....N.......c.........ccccc...ccccc...cccccccccccccc.......c....cccccccccccccccccccccccccc",
+   "cccccccc...ccccccc....N.....c.N.c..N.cccccN.cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
+   "cccccccc.....cc....N.......c.........ccccc...ccccc.N.cccccccccccccc.......c....cccccccccccccccccccccccccc",
    "ccccccccc..............N..cc.....cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
-   "ccccccccccc.........NN....c......c......cc....sD.....ccc..cccccccccccccc.......cccccccccccccccccccccccccc",
-   "cccccccccccc.......cc....cc..........................cccc.ccccccccccccccc......cccccccccccccccccccccccccc",
-   "cccccccccccccc.....cc...c........................N.N.......cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
-   "ccccccccccccccc.........c.c..................N.........................c......cc>cccccccccccccccccccccccc",
-   "ccccccccccccccccc......ccc............................................N.NNN...NN>cccccccccccccccccccccccc",
-   "cccccccccccccccccc.....cc.......................................................>cccccccccccccccccccccccc",
+   "ccccccccccc.........NN....c......c......cc....sD.....ccc..cccccccccccccc..N....cccccccccccccccccccccccccc",
+   "cccccccccccc.......cc....cc.........N................cccc.ccccccccccccccc......cccccccccccccccccccccccccc",
+   "cccccccccccccc..N..cc...c........................N.N.......cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
+   "ccccccccccccccc.........c.c...N..............N.........................c......cc>cccccccccccccccccccccccc",
+   "ccccccccccccccccc....N.ccc..............N.....................N.......N.NNN...NN>cccccccccccccccccccccccc",
+   "cccccccccccccccccc.....cc.................................N.....................>cccccccccccccccccccccccc",
    "cccccccccccccccccccc..cccccccc....NN....cc..........N........................N.N>cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc..cc..........cccc...c......N.N.....N...cc>cccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....ccccccccccccccc.cccccc...NN.Ncccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccc........Ncccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc...Ncccccccccccccccccccccc.....N....ccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....cccccccccccccccccccccc..........ccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccc...........cc....ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccc.....ccccccccccccccc........N..cc....ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc..cccccccccccccccc..................ccccccccccccccccccccccc",
    "cccccccccccccccccccccccoocccccccccccccccccc.oo...ooooooooooccccccccocccc...ccccoocccccccccccccccccccccccc",
-   "cccccccccccccooooooooooooooooooooooccccooo.......ooooooooooooooooooooooo...oooooooooccccccccccccccccccccc",
+   "cccccccccccccooooooooooooooooooooooccccooo.....N.ooooooooooooooooooooooo...oooooooooccccccccccccccccccccc",
    "ccccoooooooooooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooo...ooooooooocoooooooooooooooooooo",
-   "cooooooooooooooooocccccccccccccccooococccccccc...cccccccccoccccc..ccccoc....cccooooocoooooooooooooooooooo",
+   "cooooooooooooooooocccccccccccccccooococccccccc...cccccccccoccccc..ccccoc.N..cccooooocoooooooooooooooooooo",
    "cooooccccccccc...cc..c..................c..............Nc..........................co..c..ccccccccccccc..",
-   "ccccc......c......................c......................c...N............c.cccc...coc...................",
-   "cc.........c..............................................................c.cccc...coc.................c.",
-   "ccc..cc..c................................................................c..ccc..coo................c.cc",
-   "ccc..cc.............................cccc..........c.cc........cc..........c........oo....cc.........cc..c",
-   "ccccc..............................cccccccccc.....cccc.......cccc.......cc.......c.oo...ccc........cccccc",
-   "ccccc.......c......................cccccccccCD....ccccc......cccc......cc........ccoo....cc.......ccccccc",
-   "cccccc......c...cc.................cccccccccc.....ccccc......cccc......c.....c..c.coc.............ccccccc",
-   "ccccccc.....c...ccc................cccccccccc.....ccccc......cccc...ccc.........c.coc....cc.......ccccccc",
-   "cccccccc....cc..ccc.......N........cccccccccc.....ccccc......ccc....c..........c..coc....c.......cccccccc",
-   "cccccccc..ccc......................cccccccccc.....cccccccc....cc....c...cc.....c..coc...........ccccccccc",
+   "ccccc......c...N..........N.....N.c................N.....c...N...N...N....c.cccc.N.coc...................",
+   "cc.........c........N...............N...N.................................c.cccc...coc.................c.",
+   "ccc..cc..c.....................................N..........................c..ccc..coo................c.cc",
+   "ccc..cc.............................cccc..........c.cc...N....cc..........c........oo....cc.........cc..c",
+   "ccccc...................N...N...N..cccccccccc.....cccc.......cccc....N..cc..N....c.oo...ccc........cccccc",
+   "ccccc.......c.......N..............cccccccccCD....ccccc......cccc......cc........ccoo....cc.......ccccccc",
+   "cccccc......c...cc.................cccccccccc..N..ccccc......cccc......c.....c..c.coc.............ccccccc",
+   "ccccccc...N.c...ccc................cccccccccc.....ccccc.N....cccc...ccc.........c.coc....cc.......ccccccc",
+   "cccccccc....cc..ccc.......N...N....cccccccccc.....ccccc......ccc....c......N...c..coc....c.......cccccccc",
+   "cccccccc..ccc......................cccccccccc.....cccccccc....cc..N.c.N.cc.....c..coc...........ccccccccc",
    "cccccccc...c......c................cccccccccc.....cccccccc...cccc...c...ccc.......coc...........ccccccccc",
    "cccccccc..Nccc.cc..................cccccccccc.....cccccccc...ccc....c...ccc.ccc...coc..........cccccccccc",
-   "cccccccc...ccc.cc.................Ncccccccccc.....cccccccc...ccc....c........cc..cooc..........cccccccccc",
-   "ccccccccc..........................cccccccccc.....cccccccc...ccc....c........c..coooo......cccccccccccccc",
+   "cccccccc...ccc.cc.....N...N...N...Ncccccccccc.....cccccccc.N.ccc....c........cc..cooc..........cccccccccc",
+   "ccccccccc..........................cccccccccc.N...cccccccc...ccc.N..c.N......c..coooo......cccccccccccccc",
    "cccccccccc.........................cccccccccc.....cccccccc...ccc....c........c..cooooc....cc.cccccccccccc",
    "cccccccccc...c.....................cccccccccc.....cccccccc...ccccc..c.......c...cooooc...cc..cccccccccccc",
-   "cccccccccc..cc............c........cccccccccc.....cccccccc...ccccc..c.......c...cooooc...c...cccccccccccc",
-   "cccccccccc..cc.....................cccccccccc.....cccccccc...ccccc..c......c....coooc....c..ccccccccccccc",
+   "cccccccccc..cc........N...c.N...N..cccccccccc.....cccccccc.N.ccccc..c.......c...cooooc...c...cccccccccccc",
+   "cccccccccc..cc.....................cccccccccc...N.cccccccc...ccccc..c......c....coooc....c..ccccccccccccc",
    "cccccccccc.ccc.......................cccccccc.....cccccccc..cccccc..c......c.....ccc.....c..ccccccccccccc",
    "cccccccccc.ccc........................ccccccc.....cccccccc..cccccc..c.......................ccccccccccccc",
-   "cccccccccc..cc........c...............ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
-   "ccccccccccc...........................ccccccc.....cccc.......cccc...c..c..c.................ccccccccccccc",
-   "ccccccccccc...........................ccccccc.................ccc...c..ccc.................cccccccccccccc",
-   "cccccccccccc............................cccc..................cc....c.cccc...ccc..........ccccccccccccccc",
+   "cccccccccc..cc........c.............N.ccccccc.....cccccccc..cccccc..c.....c.................ccccccccccccc",
+   "ccccccccccc...........................ccccccc.N...cccc.......cccc...c..c..c.................ccccccccccccc",
+   "ccccccccccc...........................ccccccc..........N......ccc...c..ccc.................cccccccccccccc",
+   "cccccccccccc............................cccc.......N..........cc....c.cccc...ccc..........ccccccccccccccc",
    "cccccccccccc...........................ccccc........................c...cc.ccc.ccc.......cccccccccccccccc",
    "ccccccccccccc..c....................................................c...c.cc....ccccc..cccccccccccccccccc",
    "ccccccccccccccccccc............................N....................c..c..c.........ccccccccccccccccccccc",
@@ -2553036,6 +2553102,203 @@
     "no_tag": true
    },
    {
+    "text": "The Training Grounds",
+    "action": "EVENT",
+    "_look": "mon:358",
+    "event": {
+     "flag": "hi_rq85_c",
+     "lines": [
+      "Too noisy! Chimecho flees."
+     ]
+    },
+    "condition": [
+     "hi_rq85_task",
+     "hi_rq85_b"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "_look": "sheet:hi_anthe.png",
+     "event": {
+      "flag": "hi_rq24_task",
+      "lines": [
+       "Anthe: Hippopotas give me ideas! Show me a male and a female?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq24_task"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "_look": "sheet:hi_anthe.png",
+     "event": {
+      "flag": "hi_rq24_done",
+      "lines": [
+       "Anthe: Brilliant! New clothes are coming."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      },
+      "also_flags": [
+       "hi_clothier_open"
+      ]
+     },
+     "condition": [
+      "hi_rq24_task",
+      "party_has:449",
+      "not:hi_rq24_done"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anthe: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_anthe.png",
+     "condition": [
+      "hi_rq24_task",
+      "not:hi_rq24_done",
+      "not:party_has:449"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anthe: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_anthe.png",
+     "condition": [
+      "hi_rq24_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Yojiro",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq40_task",
+      "lines": [
+       "Yojiro: I lost my charm in a Mirelands swamp. An alpha Hippowdon sits on it!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq40_task"
+     ]
+    },
+    {
+     "text": "Yojiro",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq40_done",
+      "lines": [
+       "Yojiro: My charm! Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq40_task",
+      "hi_rq40_met",
+      "not:hi_rq40_done"
+     ]
+    },
+    {
+     "text": "Yojiro",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Yojiro: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq40_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "_look": "sheet:hi_anthe.png",
+     "event": {
+      "flag": "hi_rq45_task",
+      "lines": [
+       "Anthe: Shellos of the east and west sea - show me?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "hi_rq24_done",
+      "not:hi_rq45_task"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "_look": "sheet:hi_anthe.png",
+     "event": {
+      "flag": "hi_rq45_done",
+      "lines": [
+       "Anthe: Such colours!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq45_task",
+      "party_has:422",
+      "not:hi_rq45_done"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anthe: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_anthe.png",
+     "condition": [
+      "hi_rq45_task",
+      "not:hi_rq45_done",
+      "not:party_has:422"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anthe: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_anthe.png",
+     "condition": [
+      "hi_rq45_done"
+     ]
+    }
+   ],
+   {
     "text": "A wisp",
     "action": "EVENT",
     "_look": "mon:607",
@@ -2553049,6 +2553312,70 @@
     ],
     "no_tag": true
    },
+   [
+    {
+     "text": "Dominia",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq84_task",
+      "lines": [
+       "Dominia: I'd love to know everything about Bergmite. Could you catch one and finish its Pokedex entry?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "not:hi_rq84_task"
+     ]
+    },
+    {
+     "text": "Dominia",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq84_done",
+      "lines": [
+       "Dominia: So that's Bergmite! Thank you."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq84_task",
+      "world:hisui_story:caught:712",
+      "not:hi_rq84_done"
+     ]
+    },
+    {
+     "text": "Dominia",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dominia: Have you caught a Bergmite yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq84_task",
+      "not:hi_rq84_done",
+      "not:world:hisui_story:caught:712"
+     ]
+    },
+    {
+     "text": "Dominia",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dominia: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq84_done"
+     ]
+    }
+   ],
    [
     {
      "text": "Path of Tenacity: Galaxy Team",
@@ -2553188,6 +2553515,105 @@
    ],
    [
     {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq38_task",
+      "lines": [
+       "Zeke: My sister Wanda's lost in the Mirelands! Your Ursaluna could sniff her out."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "hi_ride_ursaluna",
+      "not:hi_rq38_task"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq38_done",
+      "lines": [
+       "Zeke: Wanda's home! Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq38_task",
+      "hi_rq38_found",
+      "not:hi_rq38_done"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Zeke: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq38_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Mani",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq82_task",
+      "lines": [
+       "Mani: An old village stood on the Avalanche Slopes once. Search for its traces?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "not:hi_rq82_task"
+     ]
+    },
+    {
+     "text": "Mani",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq82_done",
+      "lines": [
+       "Mani: An old journal... from the lost village. Thank you."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq82_task",
+      "hi_rq82_found",
+      "not:hi_rq82_done"
+     ]
+    },
+    {
+     "text": "Mani",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Mani: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq82_done"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Battle Bren",
      "action": "EVENT",
      "_look": "sheet:hi_security_m.png",
@@ -2553266,6 +2553692,71 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Sanqua",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq16_task",
+      "lines": [
+       "Sanqua: Something knocks around my quarters at midnight... Come by at night and look?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq16_task"
+     ]
+    },
+    {
+     "text": "Sanqua",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq16_done",
+      "lines": [
+       "Sanqua: A Pichu I once helped? It came back to thank me!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq16_task",
+      "hi_rq16_found",
+      "not:hi_rq16_done"
+     ]
+    },
+    {
+     "text": "Sanqua",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sanqua: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq16_done"
+     ]
+    }
+   ],
+   {
+    "text": "A little shadow",
+    "action": "EVENT",
+    "_look": "mon:172",
+    "event": {
+     "flag": "hi_rq16_found",
+     "lines": [
+      "It's a Pichu! It squeaks happily - it must know Sanqua."
+     ]
+    },
+    "condition": [
+     "hi_rq16_task",
+     "time:night"
+    ],
+    "no_tag": true
+   },
    [
     {
      "text": "Zisu",
@@ -2553459,6 +2553950,147 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Lucario's trainer",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq88_task",
+      "lines": [
+       "Trainer: My Lucario reads auras. It wants to battle you."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "not:hi_rq88_task"
+     ]
+    },
+    {
+     "text": "Lucario's trainer",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq88_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Lucario's trainer",
+       "class": "GALAXY_TEAM",
+       "sprite": "security.png",
+       "team": [
+        448
+       ],
+       "levels": [
+        55
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq88_task",
+      "not:hi_rq88_won"
+     ]
+    },
+    {
+     "text": "Lucario's trainer",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq88_done",
+      "lines": [
+       "Trainer: Steely! Come back for a rematch any time."
+      ],
+      "gift_item": {
+       "NUGGET": 1
+      }
+     },
+     "condition": [
+      "hi_rq88_task",
+      "hi_rq88_won",
+      "not:hi_rq88_done"
+     ]
+    },
+    {
+     "text": "Lucario's trainer",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lucario's trainer: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq88_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Asabei",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq41_task",
+      "lines": [
+       "Asabei: There's a Bidoof-sized Pokemon with a curly tail. Show me one!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq41_task"
+     ]
+    },
+    {
+     "text": "Asabei",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq41_done",
+      "lines": [
+       "Asabei: A Glameow! That tail is so elegant."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq41_task",
+      "party_has:431",
+      "not:hi_rq41_done"
+     ]
+    },
+    {
+     "text": "Asabei",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Asabei: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq41_task",
+      "not:hi_rq41_done",
+      "not:party_has:431"
+     ]
+    },
+    {
+     "text": "Asabei",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Asabei: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq41_done"
+     ]
+    }
+   ],
    {
     "text": "Unown",
     "action": "EVENT",
@@ -2553490,6 +2554122,55 @@
      "condition": [
       "beat_hisui_champion",
       "not:hi_db_ress_task"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Yota",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq19_task",
+      "lines": [
+       "Yota: I saw a Ponyta on the Horseshoe Plains that looked all wrong! Catch it?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq19_task"
+     ]
+    },
+    {
+     "text": "Yota",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq19_done",
+      "lines": [
+       "Yota: You found it! A Ponyta like no other."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq19_task",
+      "hi_rq19_met",
+      "not:hi_rq19_done"
+     ]
+    },
+    {
+     "text": "Yota",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Yota: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq19_done"
      ]
     }
    ],
@@ -2553555,6 +2554236,186 @@
      "not:hi_electrode_calmed"
     ]
    },
+   [
+    {
+     "text": "Gully",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq68_task",
+      "lines": [
+       "Gully: A Nosepass never wanders - one would keep me from getting lost in Wayward Cave!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "not:hi_rq68_task"
+     ]
+    },
+    {
+     "text": "Gully",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 299,
+      "flag": "hi_rq68_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Gully: It points north! I'll never be lost again."
+      ]
+     },
+     "condition": [
+      "hi_rq68_task",
+      "party_has:299",
+      "not:hi_rq68_done"
+     ]
+    },
+    {
+     "text": "Gully",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gully: Bring me a Nosepass, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq68_task",
+      "not:hi_rq68_done",
+      "not:party_has:299"
+     ]
+    },
+    {
+     "text": "Gully",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gully: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq68_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Paira",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq20_task",
+      "lines": [
+       "Paira: A red will-o'-the-wisp on Windswept Run, at night! Catch it to show Waka I'm not lying!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq20_task"
+     ]
+    },
+    {
+     "text": "Paira",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq20_done",
+      "lines": [
+       "Paira: A Chimchar's tail! Waka will have to believe me now."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq20_task",
+      "hi_rq20_met",
+      "party_has:390",
+      "not:hi_rq20_done"
+     ]
+    },
+    {
+     "text": "Paira",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Paira: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq20_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Almous",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq57_task",
+      "lines": [
+       "Almous: Honey from Combee! Show me a Combee, please."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq57_task"
+     ]
+    },
+    {
+     "text": "Almous",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq57_done",
+      "lines": [
+       "Almous: Busy little thing. Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq57_task",
+      "party_has:415",
+      "not:hi_rq57_done"
+     ]
+    },
+    {
+     "text": "Almous",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Almous: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq57_task",
+      "not:hi_rq57_done",
+      "not:party_has:415"
+     ]
+    },
+    {
+     "text": "Almous",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Almous: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq57_done"
+     ]
+    }
+   ],
    [
     {
      "text": "Adaman",
@@ -2553626,6 +2554487,70 @@
    },
    [
     {
+     "text": "Yeo",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq11_task",
+      "lines": [
+       "Yeo: I'd love to know everything about Kricketot. Could you catch one and finish its Pokedex entry?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq11_task"
+     ]
+    },
+    {
+     "text": "Yeo",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq11_done",
+      "lines": [
+       "Yeo: So that's Kricketot! Thank you."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq11_task",
+      "world:hisui_story:caught:401",
+      "not:hi_rq11_done"
+     ]
+    },
+    {
+     "text": "Yeo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Yeo: Have you caught a Kricketot yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq11_task",
+      "not:hi_rq11_done",
+      "not:world:hisui_story:caught:401"
+     ]
+    },
+    {
+     "text": "Yeo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Yeo: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq11_done"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Professor Laventon",
      "action": "EVENT",
      "_look": "sheet:hi_laventon.png",
@@ -2553653,6 +2554578,215 @@
      "condition": [
       "hi_banished",
       "not:hi_reinstated"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Ren",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq35_task",
+      "lines": [
+       "Ren: Think a lone Pachirisu can beat my Ursaring? Bring one - just the one."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq35_task"
+     ]
+    },
+    {
+     "text": "Ren",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq35_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Ren",
+       "class": "GALAXY_TEAM",
+       "sprite": "security.png",
+       "team": [
+        217
+       ],
+       "levels": [
+        25
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq35_task",
+      "party_only:417",
+      "not:hi_rq35_won"
+     ]
+    },
+    {
+     "text": "Ren",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq35_done",
+      "lines": [
+       "Ren: Beaten by a Pachirisu! I've a lot to learn."
+      ],
+      "gift_item": {
+       "NUGGET": 1
+      }
+     },
+     "condition": [
+      "hi_rq35_task",
+      "party_only:417",
+      "hi_rq35_won",
+      "not:hi_rq35_done"
+     ]
+    },
+    {
+     "text": "Ren",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ren: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq35_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Beauregard",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq1_task",
+      "lines": [
+       "Beauregard: They say Wurmple evolve into two different things. I want to raise one myself - catch me a Wurmple?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq1_task"
+     ]
+    },
+    {
+     "text": "Beauregard",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 265,
+      "flag": "hi_rq1_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Beauregard: A Wurmple! Let's see what it becomes."
+      ]
+     },
+     "condition": [
+      "hi_rq1_task",
+      "party_has:265",
+      "not:hi_rq1_done"
+     ]
+    },
+    {
+     "text": "Beauregard",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Beauregard: Bring me a Wurmple, please!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq1_task",
+      "not:hi_rq1_done",
+      "not:party_has:265"
+     ]
+    },
+    {
+     "text": "Beauregard",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Beauregard: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq1_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Belamy",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq28_task",
+      "lines": [
+       "Belamy: Let me see how close you are to your lead Pokemon. Come back once you're the best of friends!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq28_task"
+     ]
+    },
+    {
+     "text": "Belamy",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq28_done",
+      "lines": [
+       "Belamy: Inseparable! What a bond."
+      ],
+      "gift_item": {
+       "SOOTHE_BELL": 1
+      }
+     },
+     "condition": [
+      "hi_rq28_task",
+      "lead_friend:200",
+      "not:hi_rq28_done"
+     ]
+    },
+    {
+     "text": "Belamy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Belamy: Not yet the best of friends - keep at it!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq28_task",
+      "not:hi_rq28_done",
+      "not:lead_friend:200"
+     ]
+    },
+    {
+     "text": "Belamy",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Belamy: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq28_done"
      ]
     }
    ],
@@ -2553975,6 +2555109,72 @@
      "_look": "sheet:hi_security_m.png",
      "condition": [
       "hi_db_ress"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Dorian",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq4_task",
+      "lines": [
+       "Dorian: My Buizel's tiny. Bring me a bigger one and I'll trade you something good for it."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq4_task"
+     ]
+    },
+    {
+     "text": "Dorian",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 418,
+      "flag": "hi_rq4_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Dorian: Now that's a Buizel!"
+      ]
+     },
+     "condition": [
+      "hi_rq4_task",
+      "party_has:418",
+      "not:hi_rq4_done"
+     ]
+    },
+    {
+     "text": "Dorian",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dorian: Bring me a Buizel, please!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq4_task",
+      "not:hi_rq4_done",
+      "not:party_has:418"
+     ]
+    },
+    {
+     "text": "Dorian",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dorian: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq4_done"
      ]
     }
    ],
@@ -2554342,6 +2555542,135 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Miki",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_rq7_task",
+      "lines": [
+       "Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't back. Could you look - in the evening?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq7_task"
+     ]
+    },
+    {
+     "text": "Miki",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_rq7_done",
+      "lines": [
+       "Miki: The Drifloon wouldn't let him go? ...Well, he's home now. Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq7_task",
+      "hi_rq7_found",
+      "not:hi_rq7_done"
+     ]
+    },
+    {
+     "text": "Miki",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miki: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_f.png",
+     "condition": [
+      "hi_rq7_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Marli",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq2_task",
+      "lines": [
+       "Marli: A Starly's the cutest thing in the Fieldlands. Show me one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq2_task"
+     ]
+    },
+    {
+     "text": "Marli",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq2_done",
+      "lines": [
+       "Marli: Look at it! Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq2_task",
+      "party_has:396",
+      "not:hi_rq2_done"
+     ]
+    },
+    {
+     "text": "Marli",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Marli: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq2_task",
+      "not:hi_rq2_done",
+      "not:party_has:396"
+     ]
+    },
+    {
+     "text": "Marli",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Marli: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq2_done"
+     ]
+    }
+   ],
+   {
+    "text": "The beach hut",
+    "action": "EVENT",
+    "_look": "mon:358",
+    "event": {
+     "flag": "hi_rq85_b",
+     "lines": [
+      "Too salty, it seems. Chimecho drifts on."
+     ]
+    },
+    "condition": [
+     "hi_rq85_task",
+     "hi_rq85_a"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Villager",
     "action": "EVENT",
@@ -2554352,6 +2555681,266 @@
     },
     "_look": "sheet:hi_villager_m.png"
    },
+   [
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq25_task",
+      "lines": [
+       "Dagero: There's a fluffy Pokemon in my woodland photo. Find it and show me?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq25_task"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq25_done",
+      "lines": [
+       "Dagero: A Buneary! That's it."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq25_task",
+      "party_has:427",
+      "not:hi_rq25_done"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dagero: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq25_task",
+      "not:hi_rq25_done",
+      "not:party_has:427"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dagero: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq25_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Clarissa",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_rq9_task",
+      "lines": [
+       "Clarissa: Do Zubat really have no eyes? Catch one and show me."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq9_task"
+     ]
+    },
+    {
+     "text": "Clarissa",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_rq9_done",
+      "lines": [
+       "Clarissa: ...No eyes at all. Fascinating!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq9_task",
+      "party_has:41",
+      "not:hi_rq9_done"
+     ]
+    },
+    {
+     "text": "Clarissa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Clarissa: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_security_f.png",
+     "condition": [
+      "hi_rq9_task",
+      "not:hi_rq9_done",
+      "not:party_has:41"
+     ]
+    },
+    {
+     "text": "Clarissa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Clarissa: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_f.png",
+     "condition": [
+      "hi_rq9_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Sho",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq5_task",
+      "lines": [
+       "Sho: Awesome people carry loads of Poke Balls. Can you give me five?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq5_task"
+     ]
+    },
+    {
+     "text": "Sho",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "world": "hisui_requests",
+      "take": {
+       "POKE_BALLS": 5
+      },
+      "flag": "hi_rq5_done",
+      "gift": {
+       "STARDUST": 1
+      },
+      "lines": [
+       "Sho: Five Poke Balls! I'm awesome now."
+      ]
+     },
+     "condition": [
+      "hi_rq5_task",
+      "world:hisui_requests:item:POKE_BALLS:5",
+      "not:hi_rq5_done"
+     ]
+    },
+    {
+     "text": "Sho",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sho: Five Poke Balls, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq5_task",
+      "not:hi_rq5_done",
+      "not:world:hisui_requests:item:POKE_BALLS:5"
+     ]
+    },
+    {
+     "text": "Sho",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sho: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq5_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Toshi",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq3_task",
+      "lines": [
+       "Toshi: I've forgotten what a Shinx's ears look like... could you show me one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq3_task"
+     ]
+    },
+    {
+     "text": "Toshi",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq3_done",
+      "lines": [
+       "Toshi: Those ears! Now I remember."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq3_task",
+      "party_has:403",
+      "not:hi_rq3_done"
+     ]
+    },
+    {
+     "text": "Toshi",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Toshi: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq3_task",
+      "not:hi_rq3_done",
+      "not:party_has:403"
+     ]
+    },
+    {
+     "text": "Toshi",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Toshi: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq3_done"
+     ]
+    }
+   ],
    {
     "text": "A wisp",
     "action": "EVENT",
@@ -2554366,6 +2555955,940 @@
     ],
     "no_tag": true
    },
+   [
+    {
+     "text": "Tsumugi",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_rq8_task",
+      "lines": [
+       "Tsumugi: Wild Bidoof keep sneaking into the village. With a Bidoof of your own you could find them - three of them!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq8_task"
+     ]
+    },
+    {
+     "text": "Tsumugi",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_rq8_done",
+      "lines": [
+       "Tsumugi: All three! The village is safe from Bidoof... for now."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq8_task",
+      "hi_rq8_a",
+      "hi_rq8_b",
+      "hi_rq8_c",
+      "not:hi_rq8_done"
+     ]
+    },
+    {
+     "text": "Tsumugi",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Tsumugi: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_f.png",
+     "condition": [
+      "hi_rq8_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Bosley",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq56_task",
+      "lines": [
+       "Bosley: I'd love to know everything about Machoke. Could you catch one and finish its Pokedex entry?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq56_task"
+     ]
+    },
+    {
+     "text": "Bosley",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq56_done",
+      "lines": [
+       "Bosley: So that's Machoke! Thank you."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq56_task",
+      "world:hisui_story:caught:67",
+      "not:hi_rq56_done"
+     ]
+    },
+    {
+     "text": "Bosley",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Bosley: Have you caught a Machoke yet?"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq56_task",
+      "not:hi_rq56_done",
+      "not:world:hisui_story:caught:67"
+     ]
+    },
+    {
+     "text": "Bosley",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Bosley: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq56_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Arezu",
+     "action": "EVENT",
+     "_look": "sheet:hi_arezu.png",
+     "event": {
+      "flag": "hi_rq59_task",
+      "lines": [
+       "Arezu: A Misdreavus's hair! I'm inspired. Show me one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "not:hi_rq59_task"
+     ]
+    },
+    {
+     "text": "Arezu",
+     "action": "EVENT",
+     "_look": "sheet:hi_arezu.png",
+     "event": {
+      "flag": "hi_rq59_done",
+      "lines": [
+       "Arezu: New hairstyles, coming up!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      },
+      "also_flags": [
+       "hi_hairdresser_open"
+      ]
+     },
+     "condition": [
+      "hi_rq59_task",
+      "party_has:200",
+      "not:hi_rq59_done"
+     ]
+    },
+    {
+     "text": "Arezu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arezu: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_arezu.png",
+     "condition": [
+      "hi_rq59_task",
+      "not:hi_rq59_done",
+      "not:party_has:200"
+     ]
+    },
+    {
+     "text": "Arezu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arezu: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_arezu.png",
+     "condition": [
+      "hi_rq59_done"
+     ]
+    }
+   ],
+   {
+    "text": "A Bidoof",
+    "action": "EVENT",
+    "_look": "mon:399",
+    "event": {
+     "flag": "hi_rq8_a",
+     "lines": [
+      "Your Bidoof sniffs it out - a pest Bidoof! It scurries out of the village."
+     ]
+    },
+    "condition": [
+     "hi_rq8_task",
+     "party_has:399"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Pesselle",
+     "action": "EVENT",
+     "_look": "sheet:hi_pesselle.png",
+     "event": {
+      "flag": "hi_rq72_task",
+      "lines": [
+       "Pesselle: An easy errand: a hundred Medicinal Leeks! ...From the Craftworks' stock, once it's there."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq72_task"
+     ]
+    },
+    {
+     "text": "Pesselle",
+     "action": "EVENT",
+     "_look": "sheet:hi_pesselle.png",
+     "event": {
+      "world": "hisui_requests",
+      "take": {
+       "MEDICINAL_LEEK": 100
+      },
+      "flag": "hi_rq72_done",
+      "gift": {
+       "NUGGET": 1
+      },
+      "lines": [
+       "Pesselle: A hundred! You really did it."
+      ]
+     },
+     "condition": [
+      "hi_rq72_task",
+      "world:hisui_requests:item:MEDICINAL_LEEK:100",
+      "not:hi_rq72_done"
+     ]
+    },
+    {
+     "text": "Pesselle",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Pesselle: A hundred Medicinal Leeks, please!"
+      ]
+     },
+     "_look": "sheet:hi_pesselle.png",
+     "condition": [
+      "hi_rq72_task",
+      "not:hi_rq72_done",
+      "not:world:hisui_requests:item:MEDICINAL_LEEK:100"
+     ]
+    },
+    {
+     "text": "Pesselle",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Pesselle: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_pesselle.png",
+     "condition": [
+      "hi_rq72_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Beauregard",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq10_task",
+      "lines": [
+       "Beauregard: Mine became a Cascoon! Is there another kind? Show me a Silcoon."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "hi_rq1_done",
+      "not:hi_rq10_task"
+     ]
+    },
+    {
+     "text": "Beauregard",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq10_done",
+      "lines": [
+       "Beauregard: A Silcoon! So they DO split."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq10_task",
+      "party_has:266",
+      "not:hi_rq10_done"
+     ]
+    },
+    {
+     "text": "Beauregard",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Beauregard: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq10_task",
+      "not:hi_rq10_done",
+      "not:party_has:266"
+     ]
+    },
+    {
+     "text": "Beauregard",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Beauregard: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq10_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Radisa",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq12_task",
+      "lines": [
+       "Radisa: I need a good pickling stone - a Geodude from Deertrack Heights would do nicely."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq12_task"
+     ]
+    },
+    {
+     "text": "Radisa",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 74,
+      "flag": "hi_rq12_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Radisa: Perfect weight! My pickles will be the best."
+      ]
+     },
+     "condition": [
+      "hi_rq12_task",
+      "party_has:74",
+      "not:hi_rq12_done"
+     ]
+    },
+    {
+     "text": "Radisa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Radisa: Bring me a Geodude, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq12_task",
+      "not:hi_rq12_done",
+      "not:party_has:74"
+     ]
+    },
+    {
+     "text": "Radisa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Radisa: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq12_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Netta",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_rq50_task",
+      "lines": [
+       "Netta: A Pokemon with two tail fins swims off the coast. Show me?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "not:hi_rq50_task"
+     ]
+    },
+    {
+     "text": "Netta",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_f.png",
+     "event": {
+      "flag": "hi_rq50_done",
+      "lines": [
+       "Netta: A Finneon - two tails indeed!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq50_task",
+      "party_has:456",
+      "not:hi_rq50_done"
+     ]
+    },
+    {
+     "text": "Netta",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Netta: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_security_f.png",
+     "condition": [
+      "hi_rq50_task",
+      "not:hi_rq50_done",
+      "not:party_has:456"
+     ]
+    },
+    {
+     "text": "Netta",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Netta: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_f.png",
+     "condition": [
+      "hi_rq50_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Kichi",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq17_task",
+      "lines": [
+       "Kichi: I'd love to know everything about Cherrim. Could you catch one and finish its Pokedex entry?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq17_task"
+     ]
+    },
+    {
+     "text": "Kichi",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq17_done",
+      "lines": [
+       "Kichi: So that's Cherrim! Thank you."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq17_task",
+      "world:hisui_story:caught:421",
+      "not:hi_rq17_done"
+     ]
+    },
+    {
+     "text": "Kichi",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kichi: Have you caught a Cherrim yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq17_task",
+      "not:hi_rq17_done",
+      "not:world:hisui_story:caught:421"
+     ]
+    },
+    {
+     "text": "Kichi",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Kichi: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq17_done"
+     ]
+    }
+   ],
+   {
+    "text": "A man from the Mirelands",
+    "action": "EVENT",
+    "_look": "sheet:hi_villager_m.png",
+    "event": {
+     "flag": "hi_rq32_medicine",
+     "lines": [
+      "Man: For Martia's Psyduck? Take this Secret Medicine to her."
+     ]
+    },
+    "condition": [
+     "hi_rq32_task"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Morel",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq33_task",
+      "lines": [
+       "Morel: A massive mushroom! A Parasect's would do - bring me one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq33_task"
+     ]
+    },
+    {
+     "text": "Morel",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 47,
+      "flag": "hi_rq33_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Morel: ...It's still attached. Never mind! Thank you."
+      ]
+     },
+     "condition": [
+      "hi_rq33_task",
+      "party_has:47",
+      "not:hi_rq33_done"
+     ]
+    },
+    {
+     "text": "Morel",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Morel: Bring me a Parasect, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq33_task",
+      "not:hi_rq33_done",
+      "not:party_has:47"
+     ]
+    },
+    {
+     "text": "Morel",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Morel: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq33_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Ward",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq64_task",
+      "lines": [
+       "Ward: I'd love to know everything about Gastly. Could you catch one and finish its Pokedex entry?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq64_task"
+     ]
+    },
+    {
+     "text": "Ward",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq64_done",
+      "lines": [
+       "Ward: So that's Gastly! Thank you."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq64_task",
+      "world:hisui_story:caught:92",
+      "not:hi_rq64_done"
+     ]
+    },
+    {
+     "text": "Ward",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ward: Have you caught a Gastly yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq64_task",
+      "not:hi_rq64_done",
+      "not:world:hisui_story:caught:92"
+     ]
+    },
+    {
+     "text": "Ward",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ward: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq64_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "_look": "sheet:hi_laventon.png",
+     "event": {
+      "flag": "hi_rq91_task",
+      "lines": [
+       "Laventon: A huge shadow's been seen in the Coastlands - near Spring Path. Look into it?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "hi_spooky_plate",
+      "not:hi_rq91_task"
+     ]
+    },
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "_look": "sheet:hi_laventon.png",
+     "event": {
+      "flag": "hi_rq91_done",
+      "lines": [
+       "Laventon: Giratina itself! Remarkable."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq91_task",
+      "hi_giratina_caught",
+      "not:hi_rq91_done"
+     ]
+    },
+    {
+     "text": "Professor Laventon",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor Laventon: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_laventon.png",
+     "condition": [
+      "hi_rq91_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq44_task",
+      "lines": [
+       "Dagero: My nighttime photo has a strange Pokemon in it. Find it?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "hi_rq25_done",
+      "not:hi_rq44_task"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq44_done",
+      "lines": [
+       "Dagero: A Duskull! Spooky."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq44_task",
+      "party_has:355",
+      "not:hi_rq44_done"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dagero: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq44_task",
+      "not:hi_rq44_done",
+      "not:party_has:355"
+     ]
+    },
+    {
+     "text": "Dagero",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Dagero: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq44_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pesselle",
+     "action": "EVENT",
+     "_look": "sheet:hi_pesselle.png",
+     "event": {
+      "flag": "hi_rq34_task",
+      "lines": [
+       "Pesselle: Croagunk's poison makes good medicine. Could you bring one from the Mirelands?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq34_task"
+     ]
+    },
+    {
+     "text": "Pesselle",
+     "action": "EVENT",
+     "_look": "sheet:hi_pesselle.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 453,
+      "flag": "hi_rq34_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Pesselle: Wonderful - the Medical Corps thanks you."
+      ]
+     },
+     "condition": [
+      "hi_rq34_task",
+      "party_has:453",
+      "not:hi_rq34_done"
+     ]
+    },
+    {
+     "text": "Pesselle",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Pesselle: Bring me a Croagunk, please!"
+      ]
+     },
+     "_look": "sheet:hi_pesselle.png",
+     "condition": [
+      "hi_rq34_task",
+      "not:hi_rq34_done",
+      "not:party_has:453"
+     ]
+    },
+    {
+     "text": "Pesselle",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Pesselle: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_pesselle.png",
+     "condition": [
+      "hi_rq34_done"
+     ]
+    }
+   ],
+   {
+    "text": "Mr. Mime",
+    "action": "EVENT",
+    "_look": "mon:122",
+    "event": {
+     "flag": "hi_rq21_found",
+     "lines": [
+      "The Mr. Mime startles... then mimes sweeping the alley clean. It's been helping all along."
+     ]
+    },
+    "condition": [
+     "hi_rq21_task"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Andra",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq14_task",
+      "lines": [
+       "Andra: Five Oran Berries would help me so much."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq14_task"
+     ]
+    },
+    {
+     "text": "Andra",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "world": "hisui_requests",
+      "take": {
+       "ORAN_BERRY": 5
+      },
+      "flag": "hi_rq14_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Andra: Five! Thank you!"
+      ]
+     },
+     "condition": [
+      "hi_rq14_task",
+      "world:hisui_requests:item:ORAN_BERRY:5",
+      "not:hi_rq14_done"
+     ]
+    },
+    {
+     "text": "Andra",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Andra: Five Oran Berries, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq14_task",
+      "not:hi_rq14_done",
+      "not:world:hisui_requests:item:ORAN_BERRY:5"
+     ]
+    },
+    {
+     "text": "Andra",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Andra: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq14_done"
+     ]
+    }
+   ],
    {
     "text": "Colza",
     "action": "EVENT",
@@ -2554375,6 +2556898,171 @@
      ]
     },
     "_look": "sheet:hi_colza.png"
+   },
+   [
+    {
+     "text": "Bjorn",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq13_task",
+      "lines": [
+       "Bjorn: Berry trees would help the farm. Can you spare three Cheri Berries?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq13_task"
+     ]
+    },
+    {
+     "text": "Bjorn",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "world": "hisui_requests",
+      "take": {
+       "CHERI_BERRY": 3
+      },
+      "flag": "hi_rq13_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Bjorn: Three Cheri Berries! A tip, then: Pokemon love shaking trees."
+      ]
+     },
+     "condition": [
+      "hi_rq13_task",
+      "world:hisui_requests:item:CHERI_BERRY:3",
+      "not:hi_rq13_done"
+     ]
+    },
+    {
+     "text": "Bjorn",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Bjorn: Three Cheri Berries, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq13_task",
+      "not:hi_rq13_done",
+      "not:world:hisui_requests:item:CHERI_BERRY:3"
+     ]
+    },
+    {
+     "text": "Bjorn",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Bjorn: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq13_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Arezu",
+     "action": "EVENT",
+     "_look": "sheet:hi_arezu.png",
+     "event": {
+      "flag": "hi_rq75_task",
+      "lines": [
+       "Arezu: Kirlia's hair is perfect! Show me one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "hi_rq59_done",
+      "not:hi_rq75_task"
+     ]
+    },
+    {
+     "text": "Arezu",
+     "action": "EVENT",
+     "_look": "sheet:hi_arezu.png",
+     "event": {
+      "flag": "hi_rq75_done",
+      "lines": [
+       "Arezu: More styles and colours!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq75_task",
+      "party_has:281",
+      "not:hi_rq75_done"
+     ]
+    },
+    {
+     "text": "Arezu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arezu: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_arezu.png",
+     "condition": [
+      "hi_rq75_task",
+      "not:hi_rq75_done",
+      "not:party_has:281"
+     ]
+    },
+    {
+     "text": "Arezu",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arezu: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_arezu.png",
+     "condition": [
+      "hi_rq75_done"
+     ]
+    }
+   ],
+   {
+    "text": "The house next door",
+    "action": "EVENT",
+    "_look": "mon:358",
+    "event": {
+     "flag": "hi_rq85_d",
+     "lines": [
+      "Chimecho settles under the eaves and rings softly."
+     ]
+    },
+    "condition": [
+     "hi_rq85_task",
+     "hi_rq85_c"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A Bidoof",
+    "action": "EVENT",
+    "_look": "mon:399",
+    "event": {
+     "flag": "hi_rq8_c",
+     "lines": [
+      "Your Bidoof sniffs it out - a pest Bidoof! It scurries out of the village."
+     ]
+    },
+    "condition": [
+     "hi_rq8_task",
+     "party_has:399"
+    ],
+    "no_tag": true
    },
    {
     "text": "A wisp",
@@ -2554390,6 +2557078,152 @@
     ],
     "no_tag": true
    },
+   [
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq27_task",
+      "lines": [
+       "Miller: The fields need plowing. Lend me a Ground-type?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq27_task"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq27_done",
+      "lines": [
+       "Miller: Plowed! More fields for the farm."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      },
+      "also_flags": [
+       "hi_farm_1"
+      ]
+     },
+     "condition": [
+      "hi_rq27_task",
+      "party_type:GROUND",
+      "not:hi_rq27_done"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: A Ground-type Pokemon, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq27_task",
+      "not:hi_rq27_done",
+      "not:party_type:GROUND"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq27_done"
+     ]
+    }
+   ],
+   {
+    "text": "The farmhouse",
+    "action": "EVENT",
+    "_look": "mon:358",
+    "event": {
+     "flag": "hi_rq85_a",
+     "lines": [
+      "Chimecho rings once... and drifts away. Not here."
+     ]
+    },
+    "condition": [
+     "hi_rq85_task"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Ceci",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq39_task",
+      "lines": [
+       "Ceci: I'd love to know everything about Magikarp. Could you catch one and finish its Pokedex entry?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq39_task"
+     ]
+    },
+    {
+     "text": "Ceci",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq39_done",
+      "lines": [
+       "Ceci: So that's Magikarp! Thank you."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq39_task",
+      "world:hisui_story:caught:129",
+      "not:hi_rq39_done"
+     ]
+    },
+    {
+     "text": "Ceci",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ceci: Have you caught a Magikarp yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq39_task",
+      "not:hi_rq39_done",
+      "not:world:hisui_story:caught:129"
+     ]
+    },
+    {
+     "text": "Ceci",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ceci: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq39_done"
+     ]
+    }
+   ],
    {
     "text": "A wisp",
     "action": "EVENT",
@@ -2554404,6 +2557238,737 @@
     ],
     "no_tag": true
    },
+   [
+    {
+     "text": "Andra",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq21_task",
+      "lines": [
+       "Andra: A Mr. Mime keeps lurking in the back alley. Sneak up on it?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "hi_rq14_done",
+      "not:hi_rq21_task"
+     ]
+    },
+    {
+     "text": "Andra",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq21_done",
+      "lines": [
+       "Andra: It's been tidying the alley all this time? How sweet."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq21_task",
+      "hi_rq21_found",
+      "not:hi_rq21_done"
+     ]
+    },
+    {
+     "text": "Andra",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Andra: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq21_done"
+     ]
+    }
+   ],
+   {
+    "text": "A Bidoof",
+    "action": "EVENT",
+    "_look": "mon:399",
+    "event": {
+     "flag": "hi_rq8_b",
+     "lines": [
+      "Your Bidoof sniffs it out - a pest Bidoof! It scurries out of the village."
+     ]
+    },
+    "condition": [
+     "hi_rq8_task",
+     "party_has:399"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Leif",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq73_task",
+      "lines": [
+       "Leif: Duna, Tarush and I can't agree what a real Burmy looks like. Catch one and finish its Pokedex entry - then show us?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "not:hi_rq73_task"
+     ]
+    },
+    {
+     "text": "Leif",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq73_done",
+      "lines": [
+       "Leif: So every cloak is a real Burmy! Argument over."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq73_task",
+      "party_has:412",
+      "world:hisui_story:caught:412",
+      "not:hi_rq73_done"
+     ]
+    },
+    {
+     "text": "Leif",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Leif: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq73_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Ida",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq85_task",
+      "lines": [
+       "Ida: The Chimecho under my eaves needs a new home. Help me find one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "not:hi_rq85_task"
+     ]
+    },
+    {
+     "text": "Ida",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq85_done",
+      "lines": [
+       "Ida: Next door suits it - I can still hear it ring. Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq85_task",
+      "hi_rq85_d",
+      "not:hi_rq85_done"
+     ]
+    },
+    {
+     "text": "Ida",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Ida: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq85_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq42_task",
+      "lines": [
+       "Miller: The fields need water now. A Pokemon with a Water-type move?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "hi_rq27_done",
+      "not:hi_rq42_task"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq42_done",
+      "lines": [
+       "Miller: Watered! More fields."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      },
+      "also_flags": [
+       "hi_farm_2"
+      ]
+     },
+     "condition": [
+      "hi_rq42_task",
+      "party_type:WATER",
+      "not:hi_rq42_done"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Something that can water the fields, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq42_task",
+      "not:hi_rq42_done",
+      "not:party_type:WATER"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq42_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq60_task",
+      "lines": [
+       "Miller: Rocks in the fields! A Pokemon that knows Rock Smash?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "hi_rq42_done",
+      "not:hi_rq60_task"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq60_done",
+      "lines": [
+       "Miller: Smashed! More fields."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      },
+      "also_flags": [
+       "hi_farm_3"
+      ]
+     },
+     "condition": [
+      "hi_rq60_task",
+      "party_move:ROCK-SMASH",
+      "not:hi_rq60_done"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Rock Smash, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq60_task",
+      "not:hi_rq60_done",
+      "not:party_move:ROCK-SMASH"
+     ]
+    },
+    {
+     "text": "Miller",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Miller: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq60_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Berra",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq30_task",
+      "lines": [
+       "Berra: I'd love to know everything about Roselia. Could you catch one and finish its Pokedex entry?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq30_task"
+     ]
+    },
+    {
+     "text": "Berra",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq30_done",
+      "lines": [
+       "Berra: So that's Roselia! Thank you."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq30_task",
+      "world:hisui_story:caught:315",
+      "not:hi_rq30_done"
+     ]
+    },
+    {
+     "text": "Berra",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Berra: Have you caught a Roselia yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq30_task",
+      "not:hi_rq30_done",
+      "not:world:hisui_story:caught:315"
+     ]
+    },
+    {
+     "text": "Berra",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Berra: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq30_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Risa",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq37_task",
+      "lines": [
+       "Risa: A Pokemon covered in blue vines - the smell takes me home. Show me?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq37_task"
+     ]
+    },
+    {
+     "text": "Risa",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq37_done",
+      "lines": [
+       "Risa: A Tangela! That scent..."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq37_task",
+      "party_has:114",
+      "not:hi_rq37_done"
+     ]
+    },
+    {
+     "text": "Risa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Risa: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq37_task",
+      "not:hi_rq37_done",
+      "not:party_has:114"
+     ]
+    },
+    {
+     "text": "Risa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Risa: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq37_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Radisa",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq53_task",
+      "lines": [
+       "Radisa: I'd love to know everything about Octillery. Could you catch one and finish its Pokedex entry?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "not:hi_rq53_task"
+     ]
+    },
+    {
+     "text": "Radisa",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq53_done",
+      "lines": [
+       "Radisa: So that's Octillery! Thank you."
+      ],
+      "gift_item": {
+       "RARE_CANDY": 1
+      }
+     },
+     "condition": [
+      "hi_rq53_task",
+      "world:hisui_story:caught:224",
+      "not:hi_rq53_done"
+     ]
+    },
+    {
+     "text": "Radisa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Radisa: Have you caught a Octillery yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq53_task",
+      "not:hi_rq53_done",
+      "not:world:hisui_story:caught:224"
+     ]
+    },
+    {
+     "text": "Radisa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Radisa: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq53_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Astair",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq67_task",
+      "lines": [
+       "Astair: Do Clefairy really dance at Fabled Spring under the full moon? Go and see - at night."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "not:hi_rq67_task"
+     ]
+    },
+    {
+     "text": "Astair",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq67_done",
+      "lines": [
+       "Astair: They do dance! How lovely."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq67_task",
+      "hi_rq67_seen",
+      "not:hi_rq67_done"
+     ]
+    },
+    {
+     "text": "Astair",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Astair: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq67_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq29_task",
+      "lines": [
+       "Anise: Bitter leaves make good medicine - from a three-leaved Pokemon in the Mirelands. Bring me one?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq29_task"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "world": "hisui_requests",
+      "give": 548,
+      "flag": "hi_rq29_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Anise: A Petilil! Its leaves are just right."
+      ]
+     },
+     "condition": [
+      "hi_rq29_task",
+      "party_has:548",
+      "not:hi_rq29_done"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anise: A three-leaved Pokemon, from the Mirelands!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq29_task",
+      "not:hi_rq29_done",
+      "not:party_has:548"
+     ]
+    },
+    {
+     "text": "Anise",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anise: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq29_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "_look": "sheet:hi_anthe.png",
+     "event": {
+      "flag": "hi_rq70_task",
+      "lines": [
+       "Anthe: Red, Blue and Green Shards from the distortions - one of each, for new colours?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "hi_rq24_done",
+      "not:hi_rq70_task"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "_look": "sheet:hi_anthe.png",
+     "event": {
+      "world": "hisui_requests",
+      "take": {
+       "RED_SHARD": 1,
+       "BLUE_SHARD": 1,
+       "GREEN_SHARD": 1
+      },
+      "flag": "hi_rq70_done",
+      "gift": {
+       "STAR_PIECE": 1
+      },
+      "lines": [
+       "Anthe: New colours!"
+      ]
+     },
+     "condition": [
+      "hi_rq70_task",
+      "world:hisui_requests:item:RED_SHARD:1",
+      "world:hisui_requests:item:BLUE_SHARD:1",
+      "world:hisui_requests:item:GREEN_SHARD:1",
+      "not:hi_rq70_done"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anthe: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_anthe.png",
+     "condition": [
+      "hi_rq70_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "_look": "sheet:hi_anthe.png",
+     "event": {
+      "flag": "hi_rq63_task",
+      "lines": [
+       "Anthe: A Wormadam wears its cloak so well. Show me?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:1",
+      "hi_rq24_done",
+      "not:hi_rq63_task"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "_look": "sheet:hi_anthe.png",
+     "event": {
+      "flag": "hi_rq63_done",
+      "lines": [
+       "Anthe: So fashionable!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq63_task",
+      "party_has:413",
+      "not:hi_rq63_done"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anthe: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_anthe.png",
+     "condition": [
+      "hi_rq63_task",
+      "not:hi_rq63_done",
+      "not:party_has:413"
+     ]
+    },
+    {
+     "text": "Anthe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Anthe: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_anthe.png",
+     "condition": [
+      "hi_rq63_done"
+     ]
+    }
+   ],
    [
     {
      "text": "Professor Laventon",
@@ -2557143,7 +2560708,7 @@
    "<........cc.......\"\"........................................ccccccc............................cccccccccc\"..\"....>",
    "<.....................\".....................................cccccccc...........................cccccccccc..\"...\".>",
    "<...........................................................cccccccc...........................cccccccccc........>",
-   "<...........................................................cccccccc..........................ccccccccccc..\".....>",
+   "<..........................................................Ncccccccc..........................ccccccccccc..\".....>",
    "<.....................N.....................................cccccccc.........................\"ccccccccccc.\"...\"\".>",
    "<..c........................................................ccccccc...........................ccccccccccc........>",
    "<......................................\".....................cc................................ccccccccc.........>",
@@ -2557264,6 +2560829,26 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "A peculiar Ponyta",
+    "action": "EVENT",
+    "_look": "mon:77",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 77,
+     "level": 15,
+     "flag": "hi_rq19_met",
+     "at": [
+      59,
+      40
+     ],
+     "shiny": true
+    },
+    "condition": [
+     "hi_rq19_task"
+    ],
+    "no_tag": true
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2560760,7 +2564345,7 @@
    "cccc\"ccc.....................cccccc.......cc.....ccc.....\"\"\"........\"...........ccccc..........c............",
    "<ccc..c.\"....................cccccc.......cc....cc........\"\"\"......\"............ccccccc........c..........c.",
    "<.\"..\".\"......................cccccc......ccccccc.........\"..\"\"....................cccc...................c.",
-   "<\"\"\"..........................cccccc......ccc.............\".c\"\".......................c........c..........c.",
+   "<\"\"\".........................Ncccccc......ccc.............\".c\"\".......................c........c..........c.",
    "<\"cccc.....\".................cccccccc....ccc...............\"c........................cccc......c..........cc",
    "<ccccc.\"....\"................cccccccc....c................\"\"\"\"......\"\"................cccc........c........c",
    "cccccc\"\"..\"\"\"...................ccc.....cc................\"\"....c.c\"cc\".................ccccc...............",
@@ -2560935,6 +2564520,90 @@
      "_look": "sheet:hi_mai.png",
      "condition": [
       "hi_ride_wyrdeer"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq77_task",
+      "lines": [
+       "Zeke: Wanda's in the Fieldlands and Paras are after her!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "hi_rq69_done",
+      "not:hi_rq77_task"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq77_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Paras",
+       "class": "WILD",
+       "sprite": "security.png",
+       "team": [
+        46,
+        46,
+        46
+       ],
+       "levels": [
+        20,
+        20,
+        21
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq77_task",
+      "hi_rq77_won",
+      "not:hi_rq77_won"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq77_done",
+      "lines": [
+       "Zeke: Safe again. Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq77_task",
+      "hi_rq77_won",
+      "hi_rq77_won",
+      "not:hi_rq77_done"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Zeke: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq77_done"
      ]
     }
    ],
@@ -2562856,7 +2566525,7 @@
    "<........cccccc.........................oooooooooooooooooooooooooooooooooooooooooooooo...........................cccc.....cc.cc....>",
    "<ccc.........cc..\".\"c...................oooooooooooooooooooooooooooooooooooooooooooooo............................ccc.....c........>",
    "cccccc.......cc.cc\"\"\"\"..................oooooooooooooooooooooooooooooooooooooooooooooo......................c.c...ccc.....c.cc.....>",
-   "ccccccc......c.c.c....\"................oooooooooooooooooooooooooooooooooooooooooooooooo........................c..cccc....c........>",
+   "ccccccc......c.c.c....\"...............Noooooooooooooooooooooooooooooooooooooooooooooooo........................c..cccc....c........>",
    "ccccccc......c.c....\"\".\"\"..............oooooooooooooooooooooooooooooooooooooooooooooooo...........................cccc...c....cc...>",
    "ccccccc.........c..\".\"\".\".............ooooooooooooooooooooooooooooooooooooooooooooooooo...........................cccc...c....cc...>",
    "ccccccc..............\"\".cc.\"..........ooooooooooooooooooooooooooooooooooooooooooooooooo...........................cccc...c.....cc..>",
@@ -2562980,6 +2566649,27 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A red glow",
+    "action": "EVENT",
+    "_look": "mon:390",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 390,
+     "level": 15,
+     "flag": "hi_rq20_met",
+     "at": [
+      38,
+      40
+     ],
+     "shiny": false
+    },
+    "condition": [
+     "hi_rq20_task",
+     "time:night"
     ],
     "no_tag": true
    },
@@ -2565823,7 +2569513,7 @@
    "<.\"......c......cccc.......cc......cc...........................c..........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<\"\"...\".........\"c................ccc..........................cc.........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<\".\"\"\"\"...\"\"\".\"....\"\"...\".......ccc............................cc........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-   "<.......\"\"\"\".......\"cN\".\".......cc.............................c.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "<.......\"\"\"\".......\"cN\".N.......cc.............................c.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<..\"..\"........\"..cccc.........cc.............................cc.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "\"c.\"\"..\".........\"\"........c...c.............................c..........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "<......\"cc..\"..\".\".........cc.cc............................cc.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
@@ -2565961,6 +2569651,70 @@
     ],
     "no_tag": true
    },
+   [
+    {
+     "text": "Hiemo",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq51_task",
+      "lines": [
+       "Hiemo: A Pokemon with a scythe on each arm cut my roses... show me?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "not:hi_rq51_task"
+     ]
+    },
+    {
+     "text": "Hiemo",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq51_done",
+      "lines": [
+       "Hiemo: A Scyther! Maybe it was trimming them."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq51_task",
+      "party_has:123",
+      "not:hi_rq51_done"
+     ]
+    },
+    {
+     "text": "Hiemo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hiemo: Have you found it yet?"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq51_task",
+      "not:hi_rq51_done",
+      "not:party_has:123"
+     ]
+    },
+    {
+     "text": "Hiemo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hiemo: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq51_done"
+     ]
+    }
+   ],
    {
     "text": "A wisp",
     "action": "EVENT",
@@ -2569227,10 +2572981,10 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccNcccc..cccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc.ccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccc.N.......ccccccccccccccccccccccc.ccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccc..........cccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccc.................cc.cccccc......ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccc..................................ccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccN...........ccccccccccccc..................................ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...............cccccc.......................................cccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc............................................................ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc.............................................................ccccccccccccccccccccccccccccccccccccccccccc",
@@ -2569448,6 +2573202,137 @@
       "hi_db_irida_task",
       "party_only:484",
       "not:hi_db_irida_wish"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Adaman",
+     "action": "EVENT",
+     "_look": "sheet:hi_adaman.png",
+     "event": {
+      "flag": "hi_rq89_task",
+      "lines": [
+       "Adaman: Our clan's treasure goes to someone strong. Battle me!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "beat_hisui_champion",
+      "not:hi_rq89_task"
+     ]
+    },
+    {
+     "text": "Adaman",
+     "action": "EVENT",
+     "_look": "sheet:hi_adaman.png",
+     "event": {
+      "flag": "hi_rq89_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Adaman",
+       "class": "CLAN_LEADER",
+       "sprite": "adaman.png",
+       "team": [
+        470,
+        197,
+        134
+       ],
+       "levels": [
+        64,
+        32,
+        32
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq89_task",
+      "not:hi_rq89_won"
+     ]
+    },
+    {
+     "text": "Adaman",
+     "action": "EVENT",
+     "_look": "sheet:hi_adaman.png",
+     "event": {
+      "flag": "hi_rq89_done",
+      "lines": [
+       "Adaman: The Diamond Clan's treasure - it's yours."
+      ],
+      "gift_item": {
+       "ADAMANT_ORB": 1
+      }
+     },
+     "condition": [
+      "hi_rq89_task",
+      "hi_rq89_won",
+      "not:hi_rq89_done"
+     ]
+    },
+    {
+     "text": "Adaman",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Adaman: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_adaman.png",
+     "condition": [
+      "hi_rq89_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Martia",
+     "action": "EVENT",
+     "_look": "sheet:hi_diamond_clan.png",
+     "event": {
+      "flag": "hi_rq32_task",
+      "lines": [
+       "Martia: My Psyduck's head hurts so. A man from my home in Jubilife has a Secret Medicine..."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq32_task"
+     ]
+    },
+    {
+     "text": "Martia",
+     "action": "EVENT",
+     "_look": "sheet:hi_diamond_clan.png",
+     "event": {
+      "flag": "hi_rq32_done",
+      "lines": [
+       "Martia: Its headache's gone! Thank you!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq32_task",
+      "hi_rq32_medicine",
+      "not:hi_rq32_done"
+     ]
+    },
+    {
+     "text": "Martia",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Martia: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_diamond_clan.png",
+     "condition": [
+      "hi_rq32_done"
      ]
     }
    ],
@@ -2572997,7 +2576882,7 @@
    "ccccccccccccc.......................c.........cc..ccc....cccccccccoo.....oooooooooooo..............oooooo...........ccccoooooooooooooccc...>",
    "ccccccccccccc......................................cc....ccccccccc.......ooooooooooooo.c...........ooooooo..............ccooccoooooooooccc.>",
    "cccccccccccccc...........................................ccccccccc.......ooooooooooooo.c....o......oooocoo...........cc...ccc.ccoooooooooc.>",
-   "cccccccccccccc..cc.........................cc..cc.........ccccc..........oooooooooooooo.....o......ooooooo.............cc.......cccoooooooc>",
+   "cccccccccccccc..cc.........................cc..cc.........cccccN.........oooooooooooooo.....o......ooooooo.............cc.......cccoooooooc>",
    "cccccccccccccc..cc.........................cc.............ccccc...........oooooooooooo.............ooooooo..........cc........c...ccooooo..>",
    "cccccccccccccc..........................cc................ccccc...........oooooooooooo.............oooooo.....o....................c.......>",
    "cccccccccccccc...........................c................cccccc...........oooooooooo..............ooo.......ooo....cc.................oooc>",
@@ -2573121,6 +2577006,21 @@
     },
     "condition": [
      "world:hisui_collect:wisp:21"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Wanda",
+    "action": "EVENT",
+    "_look": "sheet:hi_villager_f.png",
+    "event": {
+     "flag": "hi_rq38_found",
+     "lines": [
+      "Wanda: You found me! Ursaluna's nose is amazing. I'll head home."
+     ]
+    },
+    "condition": [
+     "hi_rq38_task"
     ],
     "no_tag": true
    },
@@ -2573864,7 +2577764,7 @@
    "ccccccccc............c.cc........................ccc..cc........cc.oo..........ooo.............ooocooooooooo......................coooooooooooooo",
    "cccccccc................cc...........ccc..............cc........cccoo..................cc...ccoooocooooooooo......................coooooooooooooo",
    "<ccc.cc...............c.cccc.........ccc.......c......cc.........c.ooooo................c...cc.ooooooooooooo......................cocococoooooooo",
-   "<..c..c..c...............cccc....ooo.cc........c........ooo........oooooo.......................oooooooooooo.................c..cccccccccoooooooo",
+   "<..c..c..c...............cccc....ooo.cc.N......c........ooo........oooooo.......................oooooooooooo.................c..cccccccccoooooooo",
    "<..c..cc....................cc...ooo..........\"\"\"\"....oooooo........ooooooo......................oooooooooooc..............ccccccccccc..cccoooooo",
    "<..cc..c......ccc...........cc....oooo........\"\".\"..ooooooooo.......oooooooo......................ooooooo........ooo.......ccccccc......cccccooco",
    "<..cc....ccc.c..c....c.......cc....ooooo..........\"ooooooooooo......oooooooo.......................ooooo..........ooo.....ccc.............cccoccc",
@@ -2573873,12 +2577773,12 @@
    "<...ccccc......cc..........c...cc....oooo............oocoooooo........oooooo\"\"..........................oo..........o....ccc........c............",
    "<....cccc......c...............cc....ooo....cc........ooooooo..........\"ocoo.\"\".......................oooo..........o....ccc.....................",
    "<....ccccc.....cc...............c....oo.....cc........ooooooo..cc......coo\"\"\".\".......................ooo................cc......................",
-   "<.....cccc.......c..............cc......c..............oooooo...........oo..\"\"...........................................ccc.....................",
+   "<.....cccc.......c..............cc......c..............ooooooN..........oo..\"\"...........................................ccc.....................",
    "<......ccc.ccc..c................cc.....c..............ooooooo..................................................c.........cc...c................c",
    "<......ccc......c................cc....................oooooooo.............................ccc...............cccc........cc.....................",
    "<......ccc......................cccc........ccccc......oooooooo....................oooooo...ccc................ccc........cccc...................",
    "<......ccc.cc.........c............cc.......cccccc....ooooooooo...........c......ooooooooo..cc..........................c..ccc...................",
-   "<......cccccc.......................c.......cc..cc....oooocoooo...........c...c..oooooooo............................c.....ccc...................",
+   "<......cccccc.......................c.......cc..cc....oooocoooo.N.........c...c..oooooooo............................c.....ccc...................",
    "<....cc.ccccc.......................cc......c...ccc.....oooooo.......o...........oooooo.....................................cc...................",
    "<.......cccccc.......cc.............ccc.....cc..ccc.................oo............oooo.....................................ccc.................c.",
    "<........ccc......cc.c...............cc......c..cccc................oo...ooo..............................................cccccc.................",
@@ -2574000,6 +2577900,186 @@
     ],
     "no_tag": true
    },
+   {
+    "text": "A huge Hippowdon",
+    "action": "EVENT",
+    "_look": "mon:450",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 450,
+     "level": 30,
+     "flag": "hi_rq40_met",
+     "at": [
+      40,
+      30
+     ],
+     "shiny": false
+    },
+    "condition": [
+     "hi_rq40_task"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Camp builder",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq31_task",
+      "lines": [
+       "Builder: Stunky keep stinking out the camp site. Drive them off?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq31_task"
+     ]
+    },
+    {
+     "text": "Camp builder",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq31_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Stunky pack",
+       "class": "WILD",
+       "sprite": "security.png",
+       "team": [
+        434,
+        434,
+        434
+       ],
+       "levels": [
+        24,
+        24,
+        25
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq31_task",
+      "not:hi_rq31_won"
+     ]
+    },
+    {
+     "text": "Camp builder",
+     "action": "EVENT",
+     "_look": "sheet:hi_security_m.png",
+     "event": {
+      "flag": "hi_rq31_done",
+      "lines": [
+       "Builder: Fresh air at last! The Bogbound Camp's yours to use."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq31_task",
+      "hi_rq31_won",
+      "not:hi_rq31_done"
+     ]
+    },
+    {
+     "text": "Camp builder",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Camp builder: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_security_m.png",
+     "condition": [
+      "hi_rq31_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Odo",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq36_task",
+      "lines": [
+       "Odo: My plants want water - a Pokemon that knows Water Pulse would help."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:2",
+      "not:hi_rq36_task"
+     ]
+    },
+    {
+     "text": "Odo",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq36_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Angry Sudowoodo",
+       "class": "WILD",
+       "sprite": "security.png",
+       "team": [
+        185
+       ],
+       "levels": [
+        26
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq36_task",
+      "party_move:WATER-PULSE",
+      "not:hi_rq36_won"
+     ]
+    },
+    {
+     "text": "Odo",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq36_done",
+      "lines": [
+       "Odo: The 'tree' was a Sudowoodo all along! Thank you."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq36_task",
+      "party_move:WATER-PULSE",
+      "hi_rq36_won",
+      "not:hi_rq36_done"
+     ]
+    },
+    {
+     "text": "Odo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Odo: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq36_done"
+     ]
+    }
+   ],
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2583180,7 +2587260,7 @@
    "c...................c.cccccccccccccccc................................................................................c.....................",
    "c..cc.cc........c...c.ccc...c.c..cccccccccccc..c.....................................................................cc.................cc..",
    "c.....cc........c....ccc..........cc.....ccc.................................................c...................c.......c..............cc..",
-   "c...................ccc..................c..................................................c........................................c......",
+   "c...................ccc.................Nc..................................................c........................................c......",
    "ccc.................cc........................................................................................................ccc....c.....c",
    "ccccc...ccccccc....cc............................................cc...........................cc................................cccc......cc",
    "ccccccccccccccccc.ccc.............................................cccccc.......................ccc..............................c.ccccccccc>",
@@ -2583327,6 +2587407,21 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_014"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Wanda",
+    "action": "EVENT",
+    "_look": "sheet:hi_villager_f.png",
+    "event": {
+     "flag": "hi_rq58_found",
+     "lines": [
+      "Wanda: Again! ...Thank you."
+     ]
+    },
+    "condition": [
+     "hi_rq58_task"
     ],
     "no_tag": true
    },
@@ -2588072,14 +2592167,14 @@
    "ccccccccccccc..cc...cccccccccccccccccccccccccccc...........cc........cccc......cc..........sssssssssssscsssssssssooooooooooooooooooooow",
    "cccccccccccc...cc.c.ccccccccccccccccccccccccccc....\"..................ccc......cc..........sssssccssssssssssssssssoooooooooooooooooooow",
    "ccccccccccc.....c...ccccccc..cccccccccccccccc.\"cc\"cc\"...\"..............c............c.......ssssscssssssssssssssssoooooooooooooooooooow",
-   "cccccccccc...cc.c..cccccccc...ccccccccccccccc...\"...\"............\"\"\"................c.......ssssssssss.cssssssssssoooooooooooooooooooow",
+   "cccccccccc...cc.c..cccccccc..Nccccccccccccccc...\"...\"............\"\"\"................c.......ssssssssss.cssssssssssoooooooooooooooooooow",
    "ccccccccccc..cc....ccccc..N....ccccccccccccc.....\"..................\"...............c.......ssssssssssccsssssssssssooooooooooooooooooow",
    "ccccccccccccc.....N...c.........ccccccccccc.............................\".\".................sssssssssscsssssssssssoooooooooooooooooooow",
    "ccccccccccccc............................\"...........................\"....\"\"\"...............ssssss....cssssssssssssooooooooooooooooooow",
    "cccccccccccc............................\"\".........................................\"........ssssss....csssssssssssoooooooooooooooooooow",
-   "cccccccccccc...........N....................................................................sssssss...ssssssssssssoooooooooooooooooooow",
+   "cccccccccccc...........N..........N.........................................................sssssss...ssssssssssssoooooooooooooooooooow",
    "cccccccccccc.............................N...............\"\".....\"\"..\".......................sssssssssssssssssssssooooooooooooooooooooow",
-   "ccccccccccccc..............................N.....................\"\"\"\"\".\"......\"\".\".........ssssssssssssssssssssssooooooooooooooooooooow",
+   "ccccccccccccc.............N................N.....................\"\"\"\"\".\"......\"\".\".........ssssssssssssssssssssssooooooooooooooooooooow",
    "cccccccccccc.....c..........................c.....................................ccc......sssssssssssssssssssssssoooooooooooooooooooow",
    "cccccccccccc....cccccc..cc...ccc....N....cccccccc...............................ccc..c....sssssssssssssssssssssNssoooooooooooooooooooow",
    "cccccccccc...ccccccccccccc..cccccccc..cc.cccccccccc............................c.....cc...ssssssssssssssssssssssssoooooooooooooooooooow",
@@ -2588181,6 +2592276,87 @@
     ],
     "no_tag": true
    },
+   [
+    {
+     "text": "Gully",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq46_task",
+      "lines": [
+       "Gully: Yorrich went to build the Coastlands Camp and hasn't come back. Find him?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "not:hi_rq46_task"
+     ]
+    },
+    {
+     "text": "Gully",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq46_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Chatot flock",
+       "class": "WILD",
+       "sprite": "security.png",
+       "team": [
+        441,
+        441
+       ],
+       "levels": [
+        34,
+        35
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq46_task",
+      "hi_rq46_won",
+      "not:hi_rq46_won"
+     ]
+    },
+    {
+     "text": "Gully",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq46_done",
+      "lines": [
+       "Gully: Chatot scared him stiff? Thanks for chasing them off!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq46_task",
+      "hi_rq46_won",
+      "hi_rq46_won",
+      "not:hi_rq46_done"
+     ]
+    },
+    {
+     "text": "Gully",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Gully: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq46_done"
+     ]
+    }
+   ],
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2588253,6 +2592429,55 @@
    ],
    [
     {
+     "text": "Hiko",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq49_task",
+      "lines": [
+       "Hiko: An Aipom stole my pack! It ran to Aipom Hill."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "not:hi_rq49_task"
+     ]
+    },
+    {
+     "text": "Hiko",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq49_done",
+      "lines": [
+       "Hiko: My pack! Thank you."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq49_task",
+      "hi_rq49_met",
+      "not:hi_rq49_done"
+     ]
+    },
+    {
+     "text": "Hiko",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Hiko: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq49_done"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Irida",
      "action": "EVENT",
      "_look": "sheet:hi_irida.png",
@@ -2588302,6 +2592527,56 @@
      "condition": [
       "hi_irida3_battled",
       "not:hi_arcanine_calmed"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq58_task",
+      "lines": [
+       "Zeke: Wanda's stranded somewhere off the coast now!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:3",
+      "hi_rq38_done",
+      "not:hi_rq58_task"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq58_done",
+      "lines": [
+       "Zeke: Home safe again!"
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq58_task",
+      "hi_rq58_found",
+      "not:hi_rq58_done"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Zeke: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq58_done"
      ]
     }
    ],
@@ -2594903,7 +2599178,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccc..c...................ccccccccccccccccc...c...................N......c...................................cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccccccccccc..cc...........................cc.................................cccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc...cccccc.c...........ccccccccccccccccc...............................cc..................................ccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.cccccccc.c.......c...ccccccccccccccccc.........................cc.cc.....................................ccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccNcccccccc.c.......c...ccccccccccccccccc.........................cc.cc.....................................ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccc...................................................................\".ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cc.cc..........cccccccccccccc.............cc.c..................................................\".....c",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c..c.......c..cccccccccccccccc.............ccc...........................................cccc...\"...\"\">",
@@ -2595050,6 +2599325,26 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA03_003"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "An Aipom with a pack",
+    "action": "EVENT",
+    "_look": "mon:190",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 190,
+     "level": 34,
+     "flag": "hi_rq49_met",
+     "at": [
+      47,
+      37
+     ],
+     "shiny": false
+    },
+    "condition": [
+     "hi_rq49_task"
     ],
     "no_tag": true
    },
@@ -2601152,7 +2605447,7 @@
    "<.cccccc...............cccccccccccccccccccccccccccccccc.....ccc..c..cccccccccccccccccccccccccccccccccccccccccc........................ooooooooooocoooo",
    "<.cccccc\"\"\"\"...........cccccccccccccccccccc.ccccccccccc..c.c.cc......ccccccccccccccccccccccccccccccccccccccccccc...........\".....\"\"...ooooooooooocoooo",
    "<.c.cccc\"\"\"\"......ccccccccccccccccc..cc........ccccccccccccc.ccc...\"\"ccccccccccccccccccccccccccccccccccccccccccccc.........\"\".........ooooooooooocoooo",
-   "<...cc\"\"..\".....ccccccccccccccccccc....c......\"cc...ccccccc\"..ccccc\"..ccccccc...cccccccccccccccc..\"\"ccccccccccccccc...................\"oooooooooocoooo",
+   "<...cc\"\"..\".....ccccccccccccccccccc....c......\"cc..Nccccccc\"..ccccc\"..ccccccc...cccccccccccccccc..\"\"ccccccccccccccc...................\"oooooooooocoooo",
    "<......\"\"\"\"....cccccccccccccccccocc..c.....cc.....c.ccccc.../..cc.c.cc.cccccccc.....cc.ccc.cc.......c.ccccccccccccc........\"\"\".......\"\"ooooooooooooooo",
    "<............c/cccccoooooooocooooocc..............ccccccc......cc.......cccccccc........c...............cccccccccccc.......\"\"..........ooooooooooocooo",
    "<...........cc/ccc\"coooooooooooooocc...............ccccc.......ccc.......///.c.cc......................ccccccccccccc...................ooooooooooocooo",
@@ -2601211,6 +2605506,21 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Wanda",
+    "action": "EVENT",
+    "_look": "sheet:hi_villager_f.png",
+    "event": {
+     "flag": "hi_rq69_found",
+     "lines": [
+      "Wanda: Caught on a ledge... thank you!"
+     ]
+    },
+    "condition": [
+     "hi_rq69_task"
+    ],
+    "no_tag": true
+   },
    {
     "text": "A wisp",
     "action": "EVENT",
@@ -2601698,7 +2606008,7 @@
   ],
   "hidden": {
    "60,95": "NUGGET",
-   "51,92": "STAR_PIECE",
+   "50,92": "REVIVE",
    "65,87": "BIG_MUSHROOM",
    "62,100": "TINY_MUSHROOM",
    "59,85": "REVIVE"
@@ -2602324,7 +2606634,7 @@
    "cccc..........c..........................................ccc...cc.......ccccccccccc........................c/cccccccccccccccccccccccccc....>",
    "cc.cc.c.........................................................c...c...ccccccccccc..........c.............c.cccccccccccccccccccccc.///....>",
    "....c.c..c...................c......................c.............c/cccccccccccccccc......................ccc..ccccccccccccccccccc..cccc...>",
-   "<...................ccc..cc........................cc...c...cc..ccc/ccccccccc.ccccc............................cccccccccccccccccc..ccccc...>",
+   "<...................ccc..cc.............N..........cc...c...cc..ccc/ccccccccc.ccccc............................cccccccccccccccccc..ccccc...>",
    "<cc.................ccc.................................c.c...ccccc/ccccccc....c....c..........................cccccccccccccccccccccccc....>",
    "<.c...............ccccc......................................cccccc......cccc......cc..........................cccccccccccccccccccccccc....>",
    "<....................................cc........c........cc.ccccccc.................ccc........................ccccccccccccccccccccccc......>",
@@ -2602505,6 +2606815,21 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_012"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A Spheal",
+    "action": "EVENT",
+    "_look": "mon:363",
+    "event": {
+     "flag": "hi_rq87_found",
+     "lines": [
+      "The Spheal stops rolling and claps. It bounces back toward Senki."
+     ]
+    },
+    "condition": [
+     "hi_rq87_task"
     ],
     "no_tag": true
    },
@@ -2603431,11 +2607756,11 @@
    "cc................cccccccccccccccc.cccN.......///.........cccc...........ccc............cccc..................ooooooooooo...........cccc.......c......",
    "c..................ccccccccccccccccccc.......cccc.........cccc...........ccc............cccc..................oooooooooooo..........ccccc.............",
    "<...................ccccccccccccccccc.......ccccc.........cccc...........cccc...........ccccc.................oooooooooooo...........cccc.............",
-   "<....................cccccccccccccccc.......ccccccc.......cccc.........cccccc.............cccc................ooooooooooooo........ccccccc............",
+   "<....................cccccccccccccccc......Nccccccc.......cccc.........cccccc.............cccc................ooooooooooooo........ccccccc............",
    "<.......................ccccccccccccc.....ccccccccc\"......ccccc........ccccccc.......c....ccccc...c..........oooooooooooooo...........cccc..c......\"\".",
    "<.......................ccccccccccccc.....ccccccccc\"\"......cccc.........cc.///.............cccc..............oooooooooooooo...........cccc.......\"\"\"\"\"",
    "<.......................ccccccccccccc.....ccccccccc........cccccc..........ccc..............cccc.............ooooooooooooooo..........cccc........\"\"\"\"",
-   "<.........................ccccccccccc.....ccccccccc..\"\".....cccc...........cccc..............///...........coooooooooooooooo..........cccc.cc.........",
+   "<.........................ccccccccccc...N.ccccccccc..\"\".....cccc...........cccc..............///...........coooooooooooooooo..........cccc.cc.........",
    "<...........cc....c........cccccccccc......cccccccc\"\"\"......ccccc..........ccccc.............cccc..........cooooooooooooooo...........cccc............",
    "<..........cccc...c...........ccccccc......ccccccc..........ccccc...........cccc.............cccc..........cooooooooooooooo...........///.............",
    "<cccc......cccc...............cccc.........ccccccc..........ccccc...........ccccc..............ccccc......ccooooooooooooooo...........ccc...c.........",
@@ -2603448,7 +2607773,7 @@
    "<................cccc.........\".cccccccccccccccccccc....cccccccc...............cccccccc/cc......ccccccc..ooocc..............cccc......ccc......c..cccc",
    "<.............c..cccc....\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc...............cccccccc/ccc.....cccccc..ooooc.............c.c........cccc........ccccc",
    "<................cccc...\"\"\"..cccccccccccccccccccccccccccccccccc................\"..ccccc.ccccc..cccccc..oooo.c.........................cc........cccccc",
-   "<.N....\"\".........ccc\"\"\"\"\"\"ccccccccccccccccccc...cccccccccccc................\"\"\"\"\"\"......cccccccccccc.ooooo./.........................ccc.cc...ccccccc",
+   "<.N....\"\".........ccc\"\"\"\"\"\"ccccccccccccccccccc..Ncccccccccccc................\"\"\"\"\"\"......cccccccccccc.ooooo./.........................ccc.cc...ccccccc",
    "<....\"\"\"\"\"\"\"\"....\"\"c\"\"cccccccccccccc......cccc\"...ccccccc..........ccc.......\"...\"\"c.....cccccccccccc.ooooo.c......................c.///......cccccccc",
    "<.....\"\"\"\"\"\"\".....\"\"\"\"cccccccccccc.........ccc.....................ccc........\"\"\"\".cc.cc.ccccccccccccoooooo.c........................cccc....ccccccccc",
    "<......cc\"\"\"..........cccccccccc....................................c.................c...//.ccccc..ccooooo.c..c......................cccc..cccccccccc",
@@ -2603559,6 +2607884,104 @@
     ],
     "no_tag": true
    },
+   [
+    {
+     "text": "Senki",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq87_task",
+      "lines": [
+       "Senki: My Spheal rolled away down the slopes!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "not:hi_rq87_task"
+     ]
+    },
+    {
+     "text": "Senki",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq87_done",
+      "lines": [
+       "Senki: My Spheal! This is for everything."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq87_task",
+      "hi_rq87_found",
+      "not:hi_rq87_done"
+     ]
+    },
+    {
+     "text": "Senki",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Senki: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq87_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Merchant",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq65_task",
+      "lines": [
+       "Merchant: A Bronzor blocks the camp site. What does it want?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "not:hi_rq65_task"
+     ]
+    },
+    {
+     "text": "Merchant",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq65_done",
+      "lines": [
+       "Merchant: Its friend was hurt? Now I can set up shop at the Mountain Camp."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq65_task",
+      "hi_rq65_found",
+      "not:hi_rq65_done"
+     ]
+    },
+    {
+     "text": "Merchant",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Merchant: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq65_done"
+     ]
+    }
+   ],
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2603573,6 +2607996,21 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_006"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A hurt Bronzor",
+    "action": "EVENT",
+    "_look": "mon:436",
+    "event": {
+     "flag": "hi_rq65_found",
+     "lines": [
+      "A Bronzor lies cracked on the ground; another hovers by it. You tend to it - both drift off together."
+     ]
+    },
+    "condition": [
+     "hi_rq65_task"
     ],
     "no_tag": true
    },
@@ -2604409,7 +2608847,7 @@
    "c.cc..ccccccc..\"cccccccc............ccc..cc..........................................................oooooooooooooooooooooooc\"\"\"\"\"\"..................c",
    "......cc........ccccccccc.......ccccccc.cccc........................................................coooooooooooooooooooooooc\"\"\"\"\"\".................cc",
    "........c.......ccccccccccccccccccccccc.cccc....N...................................................coooooooooooooooooooooooc\"\"cc...................cc",
-   "................cccccccccccccccccccccccc.......cccc.................................................coooooooooooooooooooooooc..c.....................c",
+   "................ccccccccccccccccccccccccN......cccc.................................................coooooooooooooooooooooooc..c.....................c",
    "............\"\"\"\"c.cc.cccccccccccccccccccc...ccccccccccccc...........................................cooooooooooooooooooooooo.....................c...>",
    ".........\"\"\"\"...c\"...cccccccccccccccccccccccccccccccccccccccc.........cccc..........................ccoooooooooooooooooooooo.................c...c...c",
    ".........\"\"\"....c\"....cc.c.........cccccccccccccccccccccccccccc.....cccccc...........................coooooooooooooooooooooc.............c.ccc.ccccccc",
@@ -2604552,6 +2608990,22 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA04_015"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Clefairy",
+    "action": "EVENT",
+    "_look": "mon:35",
+    "event": {
+     "flag": "hi_rq67_seen",
+     "lines": [
+      "Under the moon, a ring of Clefairy dances round the spring."
+     ]
+    },
+    "condition": [
+     "hi_rq67_task",
+     "time:night"
     ],
     "no_tag": true
    },
@@ -2606028,7 +2610482,7 @@
    "<.....cc.ccccc.cccc....ccoooooooooooc............/cccccc......................c.............c........c..........c......................cccc...........",
    "<........cccc..cccc....cooooooooooooc.......cc.cc/cc\"\"..................................................................c...cc......c..ccccc......cc\".",
    "<cc......cccc..ccccc...coooooooooooocc.......cccc/c\"\".....cc......................................................c....cc...ccc.....cc..ccccc...ccc.\"c",
-   "<........///....cccc..ccoooooooooooooc......ccccc.........c......c..................cc......................cc..ccc....c.....cc.........cccccc...\"cccc",
+   "<........///....cccc..ccoooooooooooooc......ccccc.........c......c..................cc......................cc..ccc....cN....cc.........cccccc...\"cccc",
    "<....c..cccc....cccc..coooooooooooooooc....ccccc.c...................................c.....................cccccccccc........cccc.......ccccc.....\".\"\"",
    "c...c...ccccc....///..cooooooooooooooocc..ccccc........c...................................................ccccccccccccc.......N.......cccccc.......\"\"",
    "<.......ccccc...cccc..cooooooooooooooooccccccccc....................................................../cccccccccccccccccccc..cc........cccccc.c.......",
@@ -2606145,6 +2610599,56 @@
      "condition": [
       "hi_wayward_brief",
       "not:hi_wayward_lit"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq69_task",
+      "lines": [
+       "Zeke: Honchkrow blew Wanda off a cliff in the Highlands!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:4",
+      "hi_rq58_done",
+      "not:hi_rq69_task"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq69_done",
+      "lines": [
+       "Zeke: She's all right? Thank goodness."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq69_task",
+      "hi_rq69_found",
+      "not:hi_rq69_done"
+     ]
+    },
+    {
+     "text": "Zeke",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Zeke: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq69_done"
      ]
     }
    ],
@@ -2608687,7 +2613191,7 @@
    "ccccccccccccccccccccccccc......cccccccccccccc......\"\"\"\"cc\"\"\"\"\"ccccccccccccccc......ccc......................................................",
    "ccccccccccccccccccccccccc.....ccccccccccccc.c....\"\"\"\"\"\"cc\"\"\"\"..ccccccccccc..........///........................................c............",
    "ccccccccccccccccccccccccc/....cccccccc.//.......\"\"\"\"\"\"\"\"\"\"\"........//........c....cc.cc.....................................................",
-   "ccccccccccccccc.cccccc\"cc/c\"ccccccccc...........\"\"\"\"\"\"\"\"cc..........cc......cc...cccccc.....................................................",
+   "ccccccccccccccc.cccccc\"cc/c\"ccccccccc...N.......\"\"\"\"\"\"\"\"cc..........cc......cc...cccccc.....................................................",
    "ccccccccccccccc\"ccccc\"\"\"\"/cccccc...c.............\"\"\"\"..ccccc........ccccc/cccc....ccccc.....................................................",
    "ccccccccccccccc/cccc\"\"\"\"\"\".....c\"\"\"\"\"cc\"\"\".............cccccc........cccc/ccccc..c..ccc.....................................................",
    "ccccccccccccccc/ccc\".ccc.c....\"c\"\"\"cccccc\"\"\"............cc.c./.......cccc/cccc...cc.ccc....................................................\"",
@@ -2608784,6 +2613288,88 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Irida",
+     "action": "EVENT",
+     "_look": "sheet:hi_irida.png",
+     "event": {
+      "flag": "hi_rq90_task",
+      "lines": [
+       "Irida: Our clan's treasure - win it from me!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "beat_hisui_champion",
+      "not:hi_rq90_task"
+     ]
+    },
+    {
+     "text": "Irida",
+     "action": "EVENT",
+     "_look": "sheet:hi_irida.png",
+     "event": {
+      "flag": "hi_rq90_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Irida",
+       "class": "CLAN_LEADER",
+       "sprite": "irida.png",
+       "team": [
+        471,
+        196,
+        136
+       ],
+       "levels": [
+        64,
+        32,
+        32
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq90_task",
+      "not:hi_rq90_won"
+     ]
+    },
+    {
+     "text": "Irida",
+     "action": "EVENT",
+     "_look": "sheet:hi_irida.png",
+     "event": {
+      "flag": "hi_rq90_done",
+      "lines": [
+       "Irida: The Pearl Clan's treasure, the Lustrous Globe - yours."
+      ],
+      "gift_item": {
+       "LUSTROUS_ORB": 1
+      }
+     },
+     "condition": [
+      "hi_rq90_task",
+      "hi_rq90_won",
+      "not:hi_rq90_done"
+     ]
+    },
+    {
+     "text": "Irida",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Irida: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_irida.png",
+     "condition": [
+      "hi_rq90_done"
+     ]
+    }
+   ],
    {
     "text": "Pearl Clan",
     "action": "EVENT",
@@ -2610074,7 +2614660,7 @@
    "cccccccccccccccccccccccccccccc/....ccc....cc.....cccc.....cc................cc.........................c.........ccccccu",
    "cccccccccccccccccccccccccccccc/....ccc.....cc....cccc......cc....c..........ccc........................c...........cccc.",
    "cccccccccccccccccccccccccccccc.....ccc......c......ccc.....ccc/ccc.....ccc..ccc...cc......................cc.........cc/",
-   "ccccccccccccccccc..cccccccccc.......cc......cc......cccc........cc....cccc...c...ccc......................cc.........../",
+   "ccccccccccccccccc..cccccccccc.N...N.cc......cc......cccc........cc....cccc...c...ccc......................cc.........../",
    "ccccccccccccccccc.ccccccccccc................cc......ccc..cc.....c....cccc........c.......................cc...........>",
    "ccccccccccccccccc...cccccccccc...........c...cc.......///.ccc..cccc.................................../.....cc.........>",
    "cccccccccccccccccc.../.ccccccccc...cc...cc.....cc......ccc.......ccc.............N.......................ccc.c.........>",
@@ -2610191,6 +2614777,120 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Brice",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq78_task",
+      "lines": [
+       "Brice: Craig from the Construction Corps went missing by the falls."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "not:hi_rq78_task"
+     ]
+    },
+    {
+     "text": "Brice",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq78_done",
+      "lines": [
+       "Brice: Craig's back! The Icepeak Camp's open for you."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq78_task",
+      "hi_rq78_found",
+      "not:hi_rq78_done"
+     ]
+    },
+    {
+     "text": "Brice",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Brice: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq78_done"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Brice",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq81_task",
+      "lines": [
+       "Brice: The fire keeps dying. A Fire-type would keep it going."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "hi_rq78_done",
+      "not:hi_rq81_task"
+     ]
+    },
+    {
+     "text": "Brice",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq81_done",
+      "lines": [
+       "Brice: That's a fire! Thank you."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq81_task",
+      "party_type:FIRE",
+      "not:hi_rq81_done"
+     ]
+    },
+    {
+     "text": "Brice",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Brice: A Fire-type Pokemon, please!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq81_task",
+      "not:hi_rq81_done",
+      "not:party_type:FIRE"
+     ]
+    },
+    {
+     "text": "Brice",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Brice: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq81_done"
+     ]
+    }
+   ],
    {
     "text": "Back to Jubilife",
     "action": "EVENT",
@@ -2611640,7 +2616340,7 @@
    "<............................................................................ooooooooooooooooooooooooooooooooooooooooooc",
    "<..........................................................................ccccccooooooooooooooooooooooooooooooooooooooc",
    "<...............................................................................ccoooooooooooooooooooooooooooooooooooooc",
-   "<...............................................................................cccccooooooooooooooooooooooooooooooooooc",
+   "<.......................................N.......................................cccccooooooooooooooooooooooooooooooooooc",
    "<.................................................................................ccccoooooooooooooooooooooooooooooooooo",
    "<...................................................................................cccooooooooooooooooooooooooooooooooo",
    "<.....................................................................................ccoooooooooooooooooooooooooooooooo",
@@ -2611650,7 +2616350,7 @@
    "<.......................................................................................cccccoooooooooooooooooooooooooou",
    "<.........................................................................................cccoooooooooooooooooooooooooou",
    "<...........................................................................................coooooooooooooooooooooooooou",
-   "<....................................................c...................................../ccooooooooooooooooooooooooou",
+   "<.................................................N..c...................................../ccooooooooooooooooooooooooou",
    "<....................................................cc.....................................cccoooooooooooooooooooooooou",
    "<....................................................ccc......N................................oooooooooooooooooooooooou",
    "<....................................................cccc...cccc.............................cccooooooooooooooooooooooou",
@@ -2611760,6 +2616460,75 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_024"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Pippa",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq74_task",
+      "lines": [
+       "Pippa: An angry Abomasnow won't let me pass!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "not:hi_rq74_task"
+     ]
+    },
+    {
+     "text": "Pippa",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq74_done",
+      "lines": [
+       "Pippa: Calm at last. Blissey and I thank you."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq74_task",
+      "hi_rq74_met",
+      "not:hi_rq74_done"
+     ]
+    },
+    {
+     "text": "Pippa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Pippa: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq74_done"
+     ]
+    }
+   ],
+   {
+    "text": "An angry Abomasnow",
+    "action": "EVENT",
+    "_look": "mon:460",
+    "event": {
+     "world": "hisui_requests",
+     "meet": 460,
+     "level": 55,
+     "flag": "hi_rq74_met",
+     "at": [
+      50,
+      50
+     ],
+     "shiny": false
+    },
+    "condition": [
+     "hi_rq74_task"
     ],
     "no_tag": true
    },
@@ -2613525,7 +2618294,7 @@
    "<ooooooooooooooooocccc.......ccc...c...\".ccc....ccoooooooooooooccccccccccccccccccccccccccccccccccccccccccccccc",
    "<Nooooooooooooooooccccc............c......cc......ccoooooooooocccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.ooooooooooooooooccccc.........cc...............c...ccooooocccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<..oooooooooooooooccccc.........cc.............cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<.Noooooooooooooooccccc.........cc.............cccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..Nooooooooooooooccccccccc.....cc.........cc..ccc..cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...ooooooooooooooocccccc.c/..........\"\"\"\"ccc\"\".\"\"\"\"ccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<....oooooooooooooocccccc...ccccc.../.\"\"\"\"ccc..c/..\"c....ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2613535,15 +2618304,15 @@
    "<.....cccccooooccccccccccccccccccccccccccc\"...ccccc.ccc....ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<......cccccc..cccccccccccccccccccccccccccc.....cc..ccc...cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc......c.ccc/..ccccccccccccccccccccccccccccc.cccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccc........./cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccc.........cccccccccccccccccccccccccccccccccccccccc./.ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccc........N/cccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccc........Ncccccccccccccccccccccccccccccccccccccccc./.ccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<ccccc..c/ccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..cc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "<......cc.cccc..//...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "<......cc.cccc..//..Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<.......c.ccc..cc....Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<..............cc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "<...................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2613591,6 +2618360,25 @@
     "no_tag": true
    },
    {
+    "text": "A snowy patch",
+    "action": "EVENT",
+    "_look": "mon:220",
+    "event": {
+     "flag": "hi_rq76_c",
+     "gift_item": {
+      "TINY_MUSHROOM": 1
+     },
+     "lines": [
+      "Your Swinub digs... a mushroom!"
+     ]
+    },
+    "condition": [
+     "hi_rq76_task",
+     "party_has:220"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Unown",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2613604,6 +2618392,95 @@
     },
     "condition": [
      "world:hisui_collect:unown:u"
+    ],
+    "no_tag": true
+   },
+   [
+    {
+     "text": "Morel",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq76_task",
+      "lines": [
+       "Morel: A Swinub's nose finds mushrooms in the snow. Dig up three?"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "not:hi_rq76_task"
+     ]
+    },
+    {
+     "text": "Morel",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq76_done",
+      "lines": [
+       "Morel: Three mushrooms! Delicious."
+      ],
+      "gift_item": {
+       "BIG_MUSHROOM": 1
+      }
+     },
+     "condition": [
+      "hi_rq76_task",
+      "hi_rq76_a",
+      "hi_rq76_b",
+      "hi_rq76_c",
+      "not:hi_rq76_done"
+     ]
+    },
+    {
+     "text": "Morel",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Morel: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq76_done"
+     ]
+    }
+   ],
+   {
+    "text": "A snowy patch",
+    "action": "EVENT",
+    "_look": "mon:220",
+    "event": {
+     "flag": "hi_rq76_a",
+     "gift_item": {
+      "TINY_MUSHROOM": 1
+     },
+     "lines": [
+      "Your Swinub digs... a mushroom!"
+     ]
+    },
+    "condition": [
+     "hi_rq76_task",
+     "party_has:220"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A snowy patch",
+    "action": "EVENT",
+    "_look": "mon:220",
+    "event": {
+     "flag": "hi_rq76_b",
+     "gift_item": {
+      "TINY_MUSHROOM": 1
+     },
+     "lines": [
+      "Your Swinub digs... a mushroom!"
+     ]
+    },
+    "condition": [
+     "hi_rq76_task",
+     "party_has:220"
     ],
     "no_tag": true
    },
@@ -2617871,7 +2622748,7 @@
    "ccccccccccccccc................ccccc......cc......cc...c..ccc.................\"\"c....ccc...............ccccccccccccccccc",
    "ccccccccccccccc..........ccc....cccccc....cc......c.............................cc.cccc.................cccccccccccccccc",
    "cccccccccccccc...........ccc......ccccc...cc.....cc..............................cccccc.................cccccccccccccccc",
-   "ccccccccccccccc...........c........ccccc..cc.cccccc.............................cccc..c/..............cccccccccccccccccc",
+   "ccccccccccccccc.....N.....c........ccccc..cc.cccccc.............................cccc..c/..............cccccccccccccccccc",
    "ccccccccccccccc..c..................ccccc.ccccccccc.....................c......cccc..../c.............cccccccccccccccccc",
    "ccccccccccccc..........N............//.....ccc..c......................cc/ccc..cccc................ccccccccccccccccccccc",
    "ccccccccccccc/c...............cc.....c................................ccc/cccccccc.....cc.........cccccccccccccccccccccc",
@@ -2617879,15 +2622756,15 @@
    "ccccccccccccc.c......................cc...............................cc\"\"..\"\"\"..c....cc.........ccccccccccccccccccccccc",
    "ccccccccccccccc............cc.......ccc...............................c.\".............cc.........ccccccccccccccccccccccc",
    "cccccccccccc...............cc......cccc...............................c...............cc....c....ccccccccccccccccccccccc",
-   "cccccccccccc....c.................cccc................................................//.........//.cccccccccccccccccccc",
+   "cccccccccccc....c...............N.cccc................................................//.........//.cccccccccccccccccccc",
    "cccccccccccc...................cccccc..................................................cc........ccccccccccccccccccccccc",
-   "ccccccccccccc..../............///.cc................................./..................cc.......\".ccccccccccccccccccccc",
+   "ccccccccccccc..../............///.cc....N............................/..................cc.......\".ccccccccccccccccccccc",
    "cccccccccccc.....c...........ccc....................................cc...................cc.....cc.ccccccccccccccccccccc",
    "cccccccccccc.cc..............cc....................................cc.....................c......ccccccccccccccccccccccc",
    "ccccccccccc...c..c.........ccc...............................ccc..cc..............................cccccccccccccccccccccc",
    "cccccccccc.................cc.....c..................cc...\"ccccccccc......................cc.....ccccccccccccccccccccccc",
    "ccccccc.cc................cc.....ccc................ccccccccccccccc.........................c....ccccccccccccccccccccccc",
-   "ccccccc..ccc..............c.......ccc...............ccccccccccccccc...........................\"\"cccccccccccccccccccccccc",
+   "ccccccc..ccc..............c.......ccc.......N.......ccccccccccccccc...........................\"\"cccccccccccccccccccccccc",
    "ccccccc...cc......................ccc..............\"\"cccccccccccccc.\"\"...........................//.cccccccccccccccccccc",
    "cccccccc..ccc.....................cc................\".\"........cccc..............................cc.cccccccccccccccccccc",
    "cccccccc.ccc............./cc........................\"..\"\".......cc\"\"...........................c\".cccccccccccccccccccccc",
@@ -2617895,7 +2622772,7 @@
    "cccccccc.///...............ccc.....................\"\"........................................\"cc\"..ccccccccccccccccccccc",
    "cccccccccccc....c.......c...ccccc.............\"...............................................cc...ccccccccccccccccccccc",
    "cccccccccccc...ccc............ccc.............\"..............................................cc\"...ccccccccccccccccccccc",
-   "cccccccccccc...ccc.............cc............................................................cc....ccccccccccccccccccccc",
+   "cccccccccccc...ccc.............cc.......................N....................................cc....ccccccccccccccccccccc",
    "cccccccccccc..................ccc............................................................\"/....ccccccccccccccccccccc",
    "cccccccccccc..................///..........................................................c.\"c....ccccccccccccccccccccc",
    "ccccccccccc...................ccc.............................................................cc..cccccccccccccccccccccc",
@@ -2617903,7 +2622780,7 @@
    "cccccccccccc......./c....c..cccc................................................c...........c...cccccccccccccccccccccccc",
    "ccccccccccccc....c./cccccccccccc............................cc..................c..........cccc.cccccccccccccccccccccccc",
    "cccccccccccccc...c..cccccccccc..............................cc..................cc.........ccc..cccccccccccccccccccccccc",
-   "ccccccccccccccc..............................................................ccccc.........cc...cccccccccccccccccccccccc",
+   "ccccccccccccccc.....................................................N........ccccc.........cc...cccccccccccccccccccccccc",
    "ccccccccccccccc............................../.................................................N/.cccccccccccccccccccccc",
    "ccccccccccccccc..........N.................../.c..............................ccc................ccccccccccccccccccccccc",
    "cccccccccccccccc...........................cc/cccc.............................cc................ccccccccccccccccccccccc",
@@ -2617995,6 +2622872,21 @@
     "no_tag": true
    },
    {
+    "text": "A snow-white Vulpix",
+    "action": "EVENT",
+    "_look": "mon:2006",
+    "event": {
+     "flag": "hi_rq83_0",
+     "lines": [
+      "The little Vulpix yips and runs home."
+     ]
+    },
+    "condition": [
+     "hi_rq83_task"
+    ],
+    "no_tag": true
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2618008,6 +2622900,81 @@
     },
     "condition": [
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA05_016"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A snow-white Vulpix",
+    "action": "EVENT",
+    "_look": "mon:2006",
+    "event": {
+     "flag": "hi_rq83_1",
+     "lines": [
+      "The little Vulpix yips and runs home."
+     ]
+    },
+    "condition": [
+     "hi_rq83_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A Froslass",
+    "action": "EVENT",
+    "_look": "mon:478",
+    "event": {
+     "flag": "hi_rq82_found",
+     "lines": [
+      "A Froslass hovers by the ruins - and drops an old journal at your feet."
+     ]
+    },
+    "condition": [
+     "hi_rq82_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A snow-white Vulpix",
+    "action": "EVENT",
+    "_look": "mon:2006",
+    "event": {
+     "flag": "hi_rq83_2",
+     "lines": [
+      "The little Vulpix yips and runs home."
+     ]
+    },
+    "condition": [
+     "hi_rq83_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A snow-white Vulpix",
+    "action": "EVENT",
+    "_look": "mon:2006",
+    "event": {
+     "flag": "hi_rq83_3",
+     "lines": [
+      "The little Vulpix yips and runs home."
+     ]
+    },
+    "condition": [
+     "hi_rq83_task"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "A snow-white Vulpix",
+    "action": "EVENT",
+    "_look": "mon:2006",
+    "event": {
+     "flag": "hi_rq83_4",
+     "lines": [
+      "The little Vulpix yips and runs home."
+     ]
+    },
+    "condition": [
+     "hi_rq83_task"
     ],
     "no_tag": true
    },
@@ -2618335,7 +2623302,7 @@
    "....cc...ccccccc..c...........................c/....\".\"\"............ccccccccccccccccc.......cccc....ccccccccccccccc/cccc",
    "....cc...cccc..//..c..........\".\"............\"./..\"..............c..cccccccccccccccccc......cccc....ccccccccccccccc/cccc",
    ".\"\"..c...cccc...c............\"\"\"..............\"..................cc.cccccccccccccccccc......cccc....ccccccccccccc......>",
-   "\"....cc\"cccc....cc................ccc...............................ccccccccccccccccc........///....ccccccccc..........>",
+   "\"....cc\"cccc....cc................ccc...N...........................ccccccccccccccccc........///....ccccccccc..........>",
    ".....cc.cccc.....ccc..............ccc...............................cccccccccccccccccc......ccccc..cccccccccc..........>",
    "...cccccccccc....ccc..............cc................................cccccccccccccccccc.......cccccccccccccccc..........>",
    ".\"ccccccccccc....ccc...............................................ccccccccccccccccccc......ccccccccccccccc..........cc>",
@@ -2618460,6 +2623427,21 @@
     },
     "condition": [
      "world:hisui_collect:wisp:81"
+    ],
+    "no_tag": true
+   },
+   {
+    "text": "Craig",
+    "action": "EVENT",
+    "_look": "sheet:hi_security_m.png",
+    "event": {
+     "flag": "hi_rq78_found",
+     "lines": [
+      "Craig: Lost in the snow... thanks!"
+     ]
+    },
+    "condition": [
+     "hi_rq78_task"
     ],
     "no_tag": true
    },
@@ -2618889,11 +2623871,11 @@
    "<......................cc......./cccc.ccccccc.cccccccccccccccccccccccccccccc.................c.cccccccccccccccccccc.cc......................",
    "<../.N..............ccccc......./ccccccccccccccccccccccccccccccccccccccccccc/ccc.................ccccccccccccccccccccc......................",
    "<.cccc..............ccccc........ccccccccccccccccccccccccccccccccccccccccccc/cccc.................ccccccccccccccccccc.......................",
-   "cccccc...............c......cccccccccccccccccccccccccccccccccccc.......ccccc/.ccc.c...................ccccccccccccc.........................",
+   "cccccc........N......c......cccccccccccccccccccccccccccccccccccc.......ccccc/.ccc.c...................ccccccccccccc.........................",
    "ccccc......................cccccccccccccccccccccccccccc.....//....................ccc...................cccccccccc..........................",
    "cccccc....N..................ccccccccccccccccccccccccc................................cccc....................///...........................",
    "ccccc...............c...cccccccccccc.....cccc.cccccccc................................ccccccc...............................................",
-   "cccccc.....c.......ccc..cccccccccccccccc........cccc......................................cccc/cc...........................................",
+   "cccccc.....c......Nccc..cccccccccccccccc........cccc......................................cccc/cc...........................................",
    "ccccccc..N.............ccccccccccccc.........................................................c/ccccc........................................",
    "ccccccccN.c............ccccccccccc................................................................cccc......................................",
    "ccccccc..ccc..........cccccccccc....................................................................cccc.c......c...........................",
@@ -2619053,6 +2624035,58 @@
    },
    [
     {
+     "text": "Keaka",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq83_task",
+      "lines": [
+       "Keaka: Five of my snow-white Vulpix are lost on the Avalanche Slopes!"
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "not:hi_rq83_task"
+     ]
+    },
+    {
+     "text": "Keaka",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_m.png",
+     "event": {
+      "flag": "hi_rq83_done",
+      "lines": [
+       "Keaka: All five! Please - take one with you."
+      ],
+      "gift_pokemon": 2006,
+      "gift_level": 50
+     },
+     "condition": [
+      "hi_rq83_task",
+      "hi_rq83_0",
+      "hi_rq83_1",
+      "hi_rq83_2",
+      "hi_rq83_3",
+      "hi_rq83_4",
+      "not:hi_rq83_done"
+     ]
+    },
+    {
+     "text": "Keaka",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Keaka: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_m.png",
+     "condition": [
+      "hi_rq83_done"
+     ]
+    }
+   ],
+   [
+    {
      "text": "Akari",
      "action": "EVENT",
      "_look": "sheet:hi_akari.png",
@@ -2619160,6 +2624194,86 @@
      "condition": [
       "hi_ice_senior",
       "world:hisui_story:female_player"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Wanda",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq86_task",
+      "lines": [
+       "Wanda: Now Zeke's the one who's lost! A Glalie cornered him."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "hi_rq77_done",
+      "not:hi_rq86_task"
+     ]
+    },
+    {
+     "text": "Wanda",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq86_won",
+      "heal": true,
+      "lines": [],
+      "battle": {
+       "name": "Glalie",
+       "class": "WILD",
+       "sprite": "security.png",
+       "team": [
+        362
+       ],
+       "levels": [
+        55
+       ],
+       "rewards": {
+        "balls": 3
+       }
+      }
+     },
+     "condition": [
+      "hi_rq86_task",
+      "hi_rq86_won",
+      "not:hi_rq86_won"
+     ]
+    },
+    {
+     "text": "Wanda",
+     "action": "EVENT",
+     "_look": "sheet:hi_villager_f.png",
+     "event": {
+      "flag": "hi_rq86_done",
+      "lines": [
+       "Wanda: My brother's safe! Thank you."
+      ],
+      "gift_item": {
+       "STAR_PIECE": 1
+      }
+     },
+     "condition": [
+      "hi_rq86_task",
+      "hi_rq86_won",
+      "hi_rq86_won",
+      "not:hi_rq86_done"
+     ]
+    },
+    {
+     "text": "Wanda",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Wanda: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_villager_f.png",
+     "condition": [
+      "hi_rq86_done"
      ]
     }
    ],
@@ -2621878,7 +2626992,7 @@
    "cccccccccccccccccccccccccccccccccccccccc.....N......cccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.N..N.......cccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccN.......N.ccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccN.N.....N.ccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.c.N........N...ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...c.........cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccc",
@@ -2622054,6 +2627168,59 @@
       "hi_blank_plate",
       "hi_fist_plate",
       "not:hi_pixie_plate"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Cogita",
+     "action": "EVENT",
+     "_look": "sheet:hi_elder_f2.png",
+     "event": {
+      "flag": "hi_rq94_task",
+      "lines": [
+       "Cogita: Four beings of wind, thunder, earth and love roam Hisui. Catch them all - then I'll show you their other faces."
+      ]
+     },
+     "condition": [
+      "world:hisui_story:rank:5",
+      "beat_hisui_champion",
+      "not:hi_rq94_task"
+     ]
+    },
+    {
+     "text": "Cogita",
+     "action": "EVENT",
+     "_look": "sheet:hi_elder_f2.png",
+     "event": {
+      "flag": "hi_rq94_done",
+      "lines": [
+       "Cogita: All four. This Reveal Glass shows their other forms."
+      ],
+      "gift_item": {
+       "REVEAL_GLASS": 1
+      }
+     },
+     "condition": [
+      "hi_rq94_task",
+      "hi_tornadus_caught",
+      "hi_thundurus_caught",
+      "hi_landorus_caught",
+      "hi_enamorus_caught",
+      "not:hi_rq94_done"
+     ]
+    },
+    {
+     "text": "Cogita",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Cogita: Thanks again for your help!"
+      ]
+     },
+     "_look": "sheet:hi_elder_f2.png",
+     "condition": [
+      "hi_rq94_done"
      ]
     }
    ],
