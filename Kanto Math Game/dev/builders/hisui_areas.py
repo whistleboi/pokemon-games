@@ -141,6 +141,42 @@ def name_of(key, geo_key, geo):
     return (places[0] if places else key.replace("_", " ").title()).replace("�", "'")
 
 
+MMO_STEP = {"ha_area01": 1, "ha_area02": 2, "ha_area03": 3, "ha_area04": 4, "ha_area05": 5}
+
+
+def outbreaks(hisui, hisui_wild):
+    """Batch 8 (hisui-2): the massive mass outbreaks for src/world/hisui_outbreaks.py - town_maps/hisui_outbreaks.json
+    (ploutbreaks.py, the file's tables) with our map keys, the Hisuian forms' own ids, and each area's camp."""
+    src = json.load(open(os.path.join(HERE, "town_maps", "hisui_outbreaks.json"), encoding="utf-8"))["areas"]
+    hisuian = hisui_wild._forms()
+    out = {}
+    for area, a in src.items():
+        groups = {k: [{"rate": g["rate"], "waves": [{"rate": w["rate"], "levels": w["levels"],
+                                                     "species": hisuian.get(w["species"], w["species"]) if w["form"] == 1
+                                                     else w["species"]} for w in g["waves"]]} for g in v]
+                  for k, v in a["groups"].items()}
+        spots = [[hisui._key(mk), x, y, fl] for mk, x, y, fl in a["spots"] if hisui._key(mk) in hisui.MAPS]
+        out[area] = {"camp": hisui._key(hisui.CAMPS[area][0]), "spots": spots, "groups": groups}
+    return {"source": src and "kanto_handoff/hisui_rom_tools/ploutbreaks.py", "areas": out}
+
+
+def training():
+    """Batch 8 (hisui-2): the Training Grounds' teams for src/world/hisui_training.py - town_maps/hisui_training.json
+    (pltraining.py, the file's trainer files); moves our game lacks dropped (none today)."""
+    src = json.load(open(os.path.join(HERE, "town_maps", "hisui_training.json"), encoding="utf-8"))
+    moves = set(json.load(open(os.path.join(GAME, "assets", "moves.json"), encoding="utf-8")))
+
+    def keep(e):
+        e = dict(e)
+        e["moves"] = {k: [m for m in v if m in moves] for k, v in (e.get("moves") or {}).items()}
+        if e.get("by_starter"):
+            e["by_starter"] = {k: keep(v) for k, v in e["by_starter"].items()}
+        return e
+    return {"regular": {k: keep(v) for k, v in src["regular"].items()},
+            "tenacity": {c: [dict(p, tiers=[keep(t) for t in p["tiers"]]) for p in ps] for c, ps in src["tenacity"].items()},
+            "solitude": {k: keep(v) for k, v in src["solitude"].items()}}
+
+
 def main():
     from town_maps import hisui
     import hisui_wild
@@ -176,7 +212,13 @@ def main():
             e["area_boss"] = b
             e["route_menu"].insert(0, {"text": "FACE " + b["name"].upper(), "action": "BOSS", "color": "PURPLE",
                                        "condition": b["condition"], "flag_condition": "not " + b["victory_flag"]})
+        if (geo.get(gk) or {}).get("area", "")[:9] in MMO_STEP:   # (batch 8: Mai's investigation there - the storm, PLA's)
+            ar = geo[gk]["area"][:9]
+            e["story_weather"] = [{"when": ["hi_db_mmo%d_brief" % MMO_STEP[ar], "not:hi_mmo_done_" + ar],
+                                   "weather": "SNOW" if ar == "ha_area05" else "RAIN", "show": True}]
         sp[key] = e
+    data["HISUI_OUTBREAKS"] = outbreaks(hisui, hisui_wild)
+    data["HISUI_TRAINING"] = training()
     json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     hisui_wild.PLACES.clear()
     hisui_wild.PLACES.update(dict(routes))
