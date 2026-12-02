@@ -661,9 +661,12 @@ def _camp_home(m, key, x, y):
 
 
 _camp_home(MIRE_MAPS["GOLDEN_LOWLANDS"], "GOLDEN_LOWLANDS", 65, 44)
+_add(MIRE_MAPS["SLUDGE_MOUND"], "SLUDGE_MOUND", 95, 24, _say(
+    "Pearl Clan", "Pearl Clan: Calaba's herbs cure anything. Except her temper.", _look="sheet:hi_pearl_clan.png"))
 
 # ---- the story (missions 8-9)
-AREZU, CALABA, COIN = "sheet:hi_arezu.png", "sheet:hi_calaba.png", "sheet:hi_villager_f.png"   # (Coin: stand-in sheet)
+AREZU, CALABA, COIN = "sheet:hi_arezu.png", "sheet:hi_calaba.png", "sheet:hi_coin.png"   # (Coin: the Pearl base, recoloured)
+DIAMOND, PEARL = "sheet:hi_diamond_clan.png", "sheet:hi_pearl_clan.png"   # (unnamed clan folk: the clan bases, Jordan 12-01)
 _more(_r["hall_3f"], "Commander Kamado", [
     _ev("Commander Kamado", KAMADO, {"flag": "hi_m8", "lines": [
         "Kamado: Another Noble has lost itself - Lilligant, in the Crimson Mirelands. The Diamond Clan's warden, Arezu, has"
@@ -713,6 +716,11 @@ _add(_DS, "DIAMOND_SETTLEMENT", 31, 154, [
          condition=["hi_lilligant_calmed"]),
 ])
 _DS["boss_spot"] = list(_reach_near(_DS, 7, 46))   # (Brava Arena's middle, on the settlement's west edge)
+for _x, _y, _line in ((96, 150, "Diamond Clan: We follow the god of time. The Galaxy Team just builds fences and calls it progress."),
+                      (104, 146, "Diamond Clan: Lord Lilligant dances when the bog flowers bloom. Not lately, though..."),
+                      (90, 140, "Diamond Clan: Adaman leads us. Arezu tends Lord Lilligant - don't get between those two and a bad mood!")):
+    _add(_DS, "DIAMOND_SETTLEMENT", _x, _y, _say("Diamond Clan", _line, _look=DIAMOND))
+_add(_DS["rooms"]["tent"], "DIAMOND_TENT", 5, 6, _say("Diamond Clan", "Diamond Clan: The tent's warm. Sit, if you like - outsiders rarely come in.", _look=DIAMOND))
 _SR = MIRE_MAPS["SOLACEON_RUINS"]
 _add(_SR, "SOLACEON_RUINS", 6, 37, [
     _ev("Volo", VOLO, {"flag": "hi_volo2_battled", "heal": True, "gift_item": {"WALL_FRAGMENT": 1}, "lines": [
