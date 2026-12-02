@@ -1339,6 +1339,10 @@
     "victory_flag": "hi_kleavor_calmed",
     "condition": "hi_irida_battled",
     "no_catch": true,
+    "noble": {
+     "gauge": 4,
+     "balm": "FOREST_BALM"
+    },
     "won": [
      "Kleavor's frenzy fades. It shakes its axes, looks at you... and lowers them.",
      "Lian: Lord Kleavor! You're yourself again!"

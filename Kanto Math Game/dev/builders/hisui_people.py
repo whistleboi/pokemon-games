@@ -34,7 +34,7 @@ ZENDER = {
 # Jordan from the numbered contact sheet (1-23 in file-name order).
 JORDAN = {
     "tao_hua": "dm15raz", "rye": "dm15rb5", "ress": "dm15rb8", "anthe": "dm15rbe", "pesselle": "dm15rbm",
-    "melli": "dm15rbr", "townsfolk_7": "dm1uugk", "townsfolk_8": "dm1uugu", "townsfolk_9": "dm1uugy",
+    "melli": "dm15rbr", "pearl_clan": "dm1uugk", "diamond_clan": "dm1uugu", "townsfolk_9": "dm1uugy",
     "townsfolk_10": "dm1uuh5", "townsfolk_11": "dm1uv4f", "cyllene": "dm1uv4m", "beni": "dm1uv4q-2396",
     "townsfolk_14": "dm1uv4q-b8e2", "vessa": "dm1uv4q-d59c", "townsfolk_16": "dm1uv51-302f",
     "townsfolk_17": "dm1uv51-68b5", "colza": "dm1uv54", "laventon": "dm1uv5d", "townsfolk_20": "dm1uv5l",
@@ -138,6 +138,8 @@ def main():
     hisui_zisu.zisu(os.path.join(out, "hi_zisu.png"))
     import hisui_recolour   # (Kamado: Jordan's template, colours swapped, 12-01)
     hisui_recolour.main(out)
+    import hisui_wardens   # (the ten wardens from the clan bases 7 / 8, Jordan 12-01)
+    hisui_wardens.main()
     print("wrote %d Zender + Jordan's + %d Apotheosis sheets%s" % (len(ZENDER) + len(JORDAN) - len(bad), len(APOTHEOSIS),
                                                         ("; failed: " + "; ".join(bad)) if bad else ""))
 
