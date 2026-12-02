@@ -1116,9 +1116,10 @@ class StoryManager:
         return random.choice(entries)
 
     def get_region_starts(self):
-        """REGION_START configs as (region, cfg) pairs in story order."""
+        """REGION_START configs as (region, cfg) pairs in story order. A region marked "hidden" (being built: Hisui until
+        its pilot plays, 12-01) is left out of every list - the start screen, Mom's move, the Pokedex's sections."""
         starts = self.game.loader.area_data.get("REGION_START", {})
-        return sorted(starts.items(), key=lambda kv: kv[1].get("order", 99))
+        return sorted(((r, c) for r, c in starts.items() if not c.get("hidden")), key=lambda kv: kv[1].get("order", 99))
 
     def get_region_start(self, region=None):
         region = (region or self.starting_region).upper()
