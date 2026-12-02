@@ -67,14 +67,14 @@ def _field_batch(area, n_maps, min_pairs, tiles=None, ground='."', skip=()):
 
 
 def _rooms(pairs):
-    """Rooms that open off a batch's field maps: drawn indoors, 20+ open tiles, and each one's door pairs with the map outside."""
+    """Rooms that open off a batch's field maps: drawn indoors, 15+ open tiles, and each one's door pairs with the map outside."""
     for k, out in pairs:
         e = _geo[k]
         sc = _l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0))
         n = sum(r.count(".") for r in e["rows"])
         to = {d.get("to") for d in e["doors"]}
         back = {d.get("to") for d in _geo[out]["doors"]}
-        check(sc is not None and sc.indoor and n >= 20 and out in to and k in back,
+        check(sc is not None and sc.indoor and n >= 15 and out in to and k in back,   # (15: the Pearl clan's tents)
               f"{k}: drawn indoors, {n} open, its door pairs with {out}'s")
 
 
@@ -160,7 +160,8 @@ check(_sea > 10000 and sum(r.count("o") for r in _fl["DEADWOOD_HAUNT"]["rows"]) 
 _rooms([("ISCANS_HOME", "AIPOM_HILL"), ("TURNBACK_CAVE", "SPRING_PATH"), ("LAVA_DOME_SANCTUM", "FIRESPIT_ISLAND"),
         ("SEASIDE_HOLLOW", "CASTAWAY_SHORE")])
 _opened = sorted((k, d["id"]) for k, e in _geo.items() for d in e["doors"] if d.get("opened"))
-check(_opened == [("FIRESPIT_ISLAND", "DOOR_AREA03_TO_AREA03_S03"), ("SPRING_PATH", "DOOR_AREA03_TO_AREA03_S02")],
+check(_opened == [("FIRESPIT_ISLAND", "DOOR_AREA03_TO_AREA03_S03"), ("PEARL_SETTLEMENT", "DOOR_AREA05_TO_AREA05_S01_1"),
+                  ("PEARL_SETTLEMENT", "DOOR_AREA05_TO_AREA05_S01_2"), ("SPRING_PATH", "DOOR_AREA03_TO_AREA03_S02")],
       f"doors with no ground by them (reached riding in the game) open their own tile and say so: {_opened}")
 
 print("6) batch 4: the Coronet Highlands, the Temple of Sinnoh apart")
@@ -169,5 +170,24 @@ _tp = _geo["TEMPLE_OF_SINNOH"]
 check(_l3.scene_of(g, "la_ground/%s.png" % _tp["scene"], at=(0, 0)) is not None and sum(r.count(".") for r in _tp["rows"]) > 300,
       "the Temple of Sinnoh stands apart at the summit, drawn live")
 _caves([("WAYWARD_CAVE", {"WAYWARD_WOOD", "SONOROUS_PATH"}), ("STONE_PORTAL", {"CELESTICA_RUINS"})])
+
+print("7) batch 5: the Alabaster Icelands - its maps, the Pearl clan's tents, Acuity Cavern, six caves, the Snowpoint Temple")
+_fl = _field_batch("ha_area05", 13, 12, tiles=360 * 130 + 470 * 120 + 380 * 120 + 380 * 115)
+_rooms([("PEARL_TENT", "PEARL_SETTLEMENT")] + [("PEARL_TENT_%s" % c, "PEARL_SETTLEMENT") for c in "ABCD"] + [("ACUITY_CAVERN", "LAKE_ACUITY")])
+_caves([("CREVASSE_PASSAGE", {"WHITEOUT_VALLEY"}), ("BONECHILL_CAVE", {"ICE_ROCK"}), ("ICEPEAK_CAVERN", {"ICEPEAK_CAMP"}),
+        ("ICE_COLUMN_CHAMBER", {"ARENAS_APPROACH", "AVALANCHE_SLOPES"}), ("HIBERNAL_CAVE", {"ICEBOUND_FALLS"}), ("SECRET_HOLLOW", {"ICEPEAK_CAMP"})])
+_tp = {k: _geo[k] for k in _geo if k.startswith("SNOWPOINT_TEMPLE_")}
+_in = {d.get("to") for k in ("SNOWPOINT_TEMPLE_1F", "SNOWPOINT_TEMPLE_TOP") for d in _geo[k]["doors"]}
+check(len(_tp) == 5 and all(_l3.scene_of(g, "la_ground/%s.png" % e["scene"], at=(0, 0)).indoor for e in _tp.values())
+      and _in == {"PEARL_SETTLEMENT"} and any(d.get("kind") == "stairs" for d in _geo["SNOWPOINT_TEMPLE_B1"]["doors"]),
+      "the Snowpoint Temple's five storeys drawn indoors, its front and upper doors from Pearl Settlement, B1-B2 stairs found"
+      " (its ramps between 1F and the others run over lower floors: not joined yet)")
+
+print("8) Jubilife's homes: the row houses, the Photography Studio, the homes and huts")
+_rooms([(k, "JUBILIFE_VILLAGE") for k in sorted(_geo) if k.startswith(("JUBILIFE_ROW_", "JUBILIFE_HOME_", "JUBILIFE_HUT_"))]
+       + [("PHOTOGRAPHY_STUDIO", "JUBILIFE_VILLAGE")])
+_dang = sorted((k, d["id"]) for k, e in _geo.items() for d in e["doors"] if not d.get("to"))
+check(_dang == [("STONE_PORTAL", "DOOR_AREA04_S03_2_TO_AREA04"), ("STONE_PORTAL", "DOOR_AREA04_S03_3_TO_AREA04")],
+      f"every door leads to a built map but the Stone Portal's way up Mount Coronet (batch 6): {_dang}")
 
 print(f"\n##### {len(fails)} failures")
