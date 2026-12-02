@@ -984,7 +984,7 @@
       ],
       "next_area": "AMBRETTE_TOWN"
     },
-    "FRIEND_SAFARI": {"area_type": "wild_route", "route_name": "Friend Safari", "region": "KALOS", "battle_type": "field", "level": 30, "friend_safari": true, "wild_pool_percentages": "FRIEND_SAFARI_PERCENTAGES", "wild_tables": {"ALL": {"grass": [[2, 0, 34, 30, 30]]}}},
+    "FRIEND_SAFARI": {"area_type": "wild_route", "route_name": "Friend Safari", "region": "KALOS", "battle_type": "field", "level": 30, "friend_safari": true, "wild_pool_percentages": "FRIEND_SAFARI_PERCENTAGES", "wild_tables": {"ALL": {"grass": []}}},
     "KALOS_ROUTE_9": {
       "area_type": "wild_route",
       "route_name": "Route 9",

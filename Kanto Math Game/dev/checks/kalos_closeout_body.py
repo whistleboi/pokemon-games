@@ -89,4 +89,19 @@ recs = flags.get("hall_of_fame_records") or []
 check(len(recs) > before and not flags.get("xy_diantha_again") and not flags.get("xy_e4r_malva"),
       f"the Hall of Fame records the team again ({before} -> {len(recs)}) and the round starts over")
 
+print("4) the encyclopedia's four notes (12-01)")
+_ad = json.load(open("assets/kalos_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]["FRIEND_SAFARI"]
+check(not (_ad.get("wild_tables") or {}).get("ALL", {}).get("grass"), "the Friend Safari has no fixed table (today's Safari fills it)")
+_rc = [c for o in _tm["LUMIOSE_NORTH_EAST"]["rooms"]["institute"]["people"] for c in (o if isinstance(o, list) else [o])
+       if isinstance(c, dict) and c.get("text") == "Receptionist"]
+check(any("not:beat_kalos_champion" in (c.get("condition") or []) for c in _rc), "the Battle Institute's receptionist talks before the League")
+for _a, _who in (("KALOS_ROUTE_9", "Rhyhorn"), ("KALOS_ROUTE_17", "Mamoswine")):
+    _ps = [c for o in _tm[_a]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+    check(not any(c.get("text") == _who for c in _ps) and sum(r.count("N") for r in _tm[_a]["art"]) == len(_tm[_a]["people"]),
+          f"{_a}: no standing {_who} (the enter scene mounts you), people still line up with the map")
+from src.pokemon import items as _it
+check("SPRINKLOTAD" in _it.STORY_TEXT and all(m in _it.VALUABLES for m in ("RICH_MULCH", "BOOST_MULCH", "SURPRISE_MULCH", "AMAZE_MULCH")),
+      "the Sprinklotad and X's four Mulches have Bag data")
+check('story.inventory.get("SPRINKLOTAD")' in open("src/world/kalos_story.py", encoding="utf-8").read(), "watering needs the Sprinklotad")
+
 print(f"##### {len(fails)} failures")

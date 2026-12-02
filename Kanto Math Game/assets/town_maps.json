@@ -2413731,7 +2413731,7 @@
    "ccccc.........cccccccccccccc...................0.................ccccccccccccccc................cc",
    "ccccccccc.....ccccccccccc........................................ccccccccccccccc............c...cc",
    "ccccccccc......................................0.................ccccccccccccccc............c...cc",
-   "ccccccccc......N.................................................ccccccccccccccc.......cccccc...cc",
+   "ccccccccc........................................................ccccccccccccccc.......cccccc...cc",
    "ccccccccc........................cccccccccccccccccccccccccc......ccccccNcccccc.Ncccccccc........cc",
    "ccccccccc........................cccccccccccccccccccccccccc.........0.c.cccccc..c...............cc",
    "ccccccccccc....................cccccccccccccccccccccccccccc.............cccccc..c............ccccc",
@@ -2413799,23 +2413799,6 @@
      "flag": "xy_ball_r9_1"
     },
     "_look": "sheet:b2_item_ball.png"
-   },
-   {
-    "text": "Rhyhorn",
-    "action": "EVENT",
-    "_look": "mon:111",
-    "event": {
-     "lines": [
-      "Rhyhorn: Groo... (It kneels down.)",
-      "{player_name} climbed onto Rhyhorn's back!"
-     ],
-     "flag_values": {
-      "xy_ride_rhyhorn": true
-     }
-    },
-    "condition": [
-     "not:xy_ride_rhyhorn"
-    ]
    },
    {
     "text": "Poke Ball on a ledge ",
@@ -2433385,7 +2433368,7 @@
         ]
        },
        "condition": [
-        "beat_kalos_champion"
+        "not:beat_kalos_champion"
        ],
        "_look": "sheet:kx_clerk.png"
       }
@@ -2457214,7 +2457197,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN....N...ccccccccccccccccc..ccccccccccccccccccNcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc....!ccc.........ccccccccccccccccc..cccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc<....................ccccccccccccccccc..ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc<..................N.ccccccccccccccccc..ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc<....................ccccccccccccccccc..ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc<....................ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.........ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2457480,19 +2457463,6 @@
      }
     }
    ],
-   {
-    "text": "Mamoswine",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Mamoswine: Swiii! (It looks eager to plow through the snow.)"
-     ]
-    },
-    "_look": "mon:473",
-    "condition": [
-     "not:xy_ride_mamoswine"
-    ]
-   },
    {
     "text": "Poke Ball north of the Anistar gate",
     "action": "EVENT",

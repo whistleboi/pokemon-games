@@ -6678,6 +6678,16 @@ def _b15r_person(m, text, fn):
     m["people"] = [fn(o) if isinstance(o, dict) and o.get("text") == text else o for o in m["people"]]
 
 
+def _b15r_unperson(m, text):
+    """(12-01, the encyclopedia: the enter scene mounts you every time, so the old standing ride Pokemon could never show)
+    Its person and its N tile out of the map (people go with the art's N tiles in reading order)."""
+    ns = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c == "N"]
+    i = next(i for i, o in enumerate(m["people"]) if isinstance(o, dict) and o.get("text") == text)
+    x, y = ns[i]
+    m["art"][y] = m["art"][y][:x] + "." + m["art"][y][x + 1:]
+    del m["people"][i]
+
+
 # ---------------------------------------------------------------------------------------- 1. Route 9's Rhyhorn
 # X: "much of the terrain is very rough and can only be traversed on Rhyhorn-back. Big boulders block various parts of the
 # route, but they can be easily smashed apart by Rhyhorn" - you climb on at the route's start and ride to Glittering Cave.
@@ -6696,9 +6706,7 @@ _b15r_rocks(_R9, 267, 8205)
 _R9["smash_words"] = ["Rhyhorn charged the rock and smashed it to pieces!"]
 _R9["scenes"] = list(_R9.get("scenes") or []) + [_b15r_mount("xy_ride_rhyhorn", [
     "Rhyhorn: Groooh! (A Rhyhorn kneels down for you.)", "{player_name} climbed onto Rhyhorn's back!"])]
-_b15r_person(_R9, "Rhyhorn", lambda o: dict(o, condition=["not:xy_ride_rhyhorn"], event={
-    "lines": ["Rhyhorn: Groo... (It kneels down.)", "{player_name} climbed onto Rhyhorn's back!"],
-    "flag_values": {"xy_ride_rhyhorn": True}}))
+_b15r_unperson(_R9, "Rhyhorn")
 for _m in (GATE_AMBRETTE, GLITTERING):
     _b15r_dismount(_m, "xy_ride_rhyhorn", ["{player_name} hopped down from Rhyhorn's back."])
 
@@ -6717,7 +6725,7 @@ _b15r_rocks(_R17, 278, 8245)
 _R17["smash_words"] = ["Mamoswine plowed into the snow-covered rock and smashed it!"]
 _R17["scenes"] = list(_R17.get("scenes") or []) + [_b15r_mount("xy_ride_mamoswine", [
     "Mamoswine: Swiii! (Mamoswine lowers its head for you.)", "{player_name} climbed onto Mamoswine's back!"])]
-_b15r_person(_R17, "Mamoswine", lambda o: dict(o, condition=["not:xy_ride_mamoswine"]))
+_b15r_unperson(_R17, "Mamoswine")
 for _m in (DENDEMILLE_GATE_EAST, ANISTAR_GATE_WEST):
     _b15r_dismount(_m, "xy_ride_mamoswine", ["{player_name} hopped down from Mamoswine's back."])
 
@@ -6948,7 +6956,8 @@ _add_person(COUMARINE, *_near_open(COUMARINE, _sg[1] + 1, _sg[0]), {"text": "Ber
 _BI = LUMIOSE_NORTH_E["rooms"]["institute"]
 for _i, _o in enumerate(_BI["people"]):
     if isinstance(_o, dict) and _o.get("text") == "Receptionist":
-        _BI["people"][_i] = [dict(_o, condition=[CHAMPION], event={"world": "kalos_story", "battle_test": True}), _o]
+        _BI["people"][_i] = [dict(_o, condition=[CHAMPION], event={"world": "kalos_story", "battle_test": True}),
+                             dict(_o, condition=["not:" + CHAMPION])]   # (12-01, the encyclopedia: she talks before the League)
 
 
 # Berry planting and blending (Jordan 12-01: "Planting + blending"; src/world/berry_farm.py): Route 7's Berry fields are

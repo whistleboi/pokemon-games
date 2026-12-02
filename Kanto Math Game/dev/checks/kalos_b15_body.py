@@ -312,6 +312,7 @@ check(bf.stage(story, 0) == "sprout" and story.inventory["ORAN_BERRY"] == 2 and 
 pp = bf.plots(story)["0"]
 pp["planted"] -= 10 * 3600; pp["tick"] = pp["planted"]
 pp["weeds"] = True; pp["pest"] = False
+story.inventory["SPRINKLOTAD"] = 1   # (watering needs the Sprinklotad, the fields' owner's gift: 12-01)
 _rnd = bf.random   # (12-01: the 10 hours ticked can roll a bug onto the plot at random, which turned this step into
 bf.random = type("NoRoll", (), {"random": staticmethod(lambda: 0.99)})   #  a bug battle once other suites' merge changed
 run(plot0)   #  the draws - no rolls for this step; the pest has its own check)

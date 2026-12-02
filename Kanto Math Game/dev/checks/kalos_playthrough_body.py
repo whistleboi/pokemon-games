@@ -1183,6 +1183,8 @@ def things(st):
                 out_.append((1, ("Z", t), [t], "a statue's switch", None))
             elif dec == "secret" and "%d,%d" % tuple(t) in ((st._here_art() or {}).get("secret_switches") or {}):
                 out_.append((1, ("Z", t), [t], "a secret switch", None))   # (batch 27: 5.7's island caves)
+            elif dec.startswith("sign:") and "%d,%d" % tuple(t) in ((st._here_art() or {}).get("sign_events") or {}):
+                out_.append((1, ("Z", t), [t], "a machine to press", None))   # (X's Poke Ball Factory conveyor switch, Kalos 12-01)
             elif dec and dec == str((st.recipe.get("gate") or {}).get("switch")):
                 out_.append((1, ("Z", t), [t], f"the {dec} (something to check)", None))
             elif dec.startswith("barrier:") and (getattr(st, "_bars", {}).get(tuple(t)) or {}).get("boss"):

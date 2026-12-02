@@ -502,9 +502,11 @@ def _plot(state, i, show):
     if p.get("weeds"):
         bf.care(story, i, "weeds")
         lines.append("You pulled the weeds round the %s plant." % name)
-    if bf.dry(story, i):
+    if bf.dry(story, i) and story.inventory.get("SPRINKLOTAD"):
         bf.care(story, i, "water")
         lines.append("You watered the %s plant with the Sprinklotad." % name)
+    elif bf.dry(story, i):   # (12-01, the encyclopedia: no watering without the Sprinklotad - the fields' owner gives it)
+        lines.append("The soil is dry. Something to water it with would help.")
     left = max(0, bf.BERRIES[p["berry"]][0] * 3600 - (time.time() - p["planted"]))
     lines.append("The %s plant is %s. About %d hours to go." % (name, "sprouting" if st == "sprout" else "growing well", int(left // 3600) + 1))
     return show(lines) or True
