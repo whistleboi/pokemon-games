@@ -142,4 +142,12 @@ w = WildBattleState(g, mon, "HORSESHOE_PLAINS")
 who, foes, asked, won = play(w)
 check(asked >= 1 and int(getattr(w, "opponent_hp", 1) or 0) <= 0 and g.current_state is not w,
       f"a wild Bidoof on Horseshoe Plains: fainted over {asked} turn(s), back on the map ({type(g.current_state).__name__})")
+
+print("4) the temple after the credits: a way up and a way down (Journal lane's walk-check)")
+def lift(key, name):
+    return [c for o in _tm[key]["people"] for c in (o if isinstance(o, list) else [o]) if c.get("text") == name]
+up, down = lift("TEMPLE_OF_SINNOH", "Temple steps"), lift("TEMPLE_OF_SINNOH_SKY", "Way down")
+check(up and up[0]["event"]["travel"] == "TEMPLE_STAIRWAY" and up[0]["condition"] == ["hi_credits"]
+      and down and down[0]["event"]["travel"] == "TEMPLE_OF_SINNOH" and down[0]["condition"] == ["hi_credits"],
+      "after the credits: the summit's guard takes you up the steps, the sky temple's brings you down")
 print(f"##### {len(fails)} failures")
