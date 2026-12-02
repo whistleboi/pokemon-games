@@ -9,6 +9,7 @@
 - {"charm": True}: Lucille's charm - the Shiny Charm once your Hisui Pokedex is complete (hisui_story "dex_complete").
 An event's own "flag" / "gift_item" are set here too (the story runner hands world events over before its own).
 """
+EVENT_HANDLES = ("flag", "gift_item")   # (this module sets an event's own flag and gifts: common.py leaves them to it)
 MP = "hi_merit_points"
 SHELF = (("RARE_CANDY", 40), ("PP_UP", 60), ("ABILITY_CAPSULE", 100), ("NUGGET", 20), ("STAR_PIECE", 30),
          ("COMET_SHARD", 80))   # (our pick: PLA's Trading Post sells Exp. Candy, Grit, Ability Capsules, rare berries...)
